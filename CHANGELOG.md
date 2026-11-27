@@ -22,6 +22,7 @@
 
 ### Fixed
 
+- **Changing the SAPI voice or quitting no longer crashes on Windows when certain third-party voices are installed.**
 - **VoiceOver announces the driver-name prompt after the on-screen keyboard opens on iPhone and iPad.**
 - **On iPhone and iPad, VoiceOver reads the keys during name entry.** Use the Characters rotor to move the cursor before typing or deleting.
 - **On iPhone and iPad, VoiceOver names text fields by what they ask for, such as Driver name.**
