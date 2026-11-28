@@ -57,6 +57,8 @@ iOS and Android compile the same Prism sources as the crates.io package.
   and quitting, when the worker released the whole catalog at once. Opening
   a fresh token for each selection avoids both, without bypassing shutdown of
   the voice or COM.
+  If `SetId` cannot open the ID, `select_voice()` enumerates the voice
+  categories again and uses the token whose ID matches, logging one warning.
 
 ## When the device goes away
 
