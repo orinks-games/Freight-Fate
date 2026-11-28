@@ -74909,7 +74909,31 @@
       "terrain": "flat",
       "divided": true,
       "lanes": 2,
-      "stops": [],
+      "stops": [
+        {
+          "name": "Jardins-de-Napierville rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break"
+          ],
+          "services": [
+            "parking",
+            "food",
+            "restrooms"
+          ],
+          "parking": "limited",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: Transports Qu\u00e9bec road park 'Halte des Jardins-de-Napierville' on Autoroute 15 at Saint-Bernard-de-Lacolle, from the Parc routier open data (https://www.donneesquebec.ca/recherche/dataset/parc-routier, layer ms:parc_routier, version 20261020, record updated 20250930): heavy vehicles allowed (acvehlourd Oui), open permanent (peroperat), fuel Non, restaurant Non, light food Oui, toilets Oui. Position read from the record. No overnight stay is claimed; the record does not say. Side read from the record (direction Sud-Nord, side D): it serves northbound traffic. Leg mile projected onto the leg's road.",
+          "at_mi": 24.7
+        }
+      ],
       "border_crossing": {
         "id": "lacolle_champlain",
         "from_country": "US",
@@ -99998,7 +100022,31 @@
       "terrain": "flat",
       "divided": true,
       "lanes": 2,
-      "stops": [],
+      "stops": [
+        {
+          "name": "Gananoque Truck Rest Area",
+          "type": "truck_parking",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28), Gananoque Truck Rest Area, Rest Area on Highway 401, westbound, 9.2km west of Jct. Hwy 137: truck parking Y, fuel N, lavatory Y, food not available, open year-round. Position read from the 511 map. Sleep derived: the ministry lists it among its truck rest areas, with truck parking, open year round; no posted time limit was read. Leg mile projected onto the leg's road.",
+          "at_mi": 39.0
+        }
+      ],
       "border_crossing": {
         "id": "lansdowne_thousand_islands",
         "from_country": "US",

@@ -6602,9 +6602,34 @@ a carrier slice (owner, 2026-10-26).
       Flying J travel centers, eight ONroute plazas (truck access
       assumed), Le Domaine fuel and the Réservoir-Dozois rest area on
       Mont-Laurier to Val-d'Or. Postings re-read with km/h kept.
-- [ ] (Found along the way) Second pass of Quebec and northern Ontario
-      stops: Petro-Canada and Ultramar truck stops on the 20 and 40, and
-      fuel on 11 and 17; those links are short and end in towns with fuel.
+- [x] (Found along the way) Second pass of Ontario and Quebec stops
+      (2026-11-28). Before it, 60 of 103 Ontario legs (about 4,400 of
+      8,800 miles) and 32 of 44 Quebec legs had no stop, Peterborough to
+      Ottawa (171 mi) and Barrie to North Bay (156 mi) among them. The
+      list in `docs/stops/ontario-quebec.json` grew from 16 to 106 stops,
+      100 of them with truck access read: 511 Ontario's truck rest area
+      list (every year-round ONroute centre, MTO lay-by, load check and
+      rest area with truck parking; the first pass's ONroutes now read
+      too), Transports Québec's Parc routier open data (year-round aires
+      de service, haltes and truckers' rest areas allowing heavy vehicles,
+      side from the record), and a contributor's check of Highway 69, 400
+      and 417 fuel stops. Six town stations stay assumed, each the only
+      diesel on its stretch.
+- [ ] (Found along the way) Sleep at a 511 Ontario lay-by or rest area
+      is derived from its being on the truck rest area list; no posted
+      time limit was read. A ministry statement on overnight stays would
+      make it a reading. Quebec haltes offer a break only for the same
+      reason.
+- [ ] (Found along the way) After the second pass, 70 of 103 Ontario
+      legs and 26 of 44 Quebec legs have a stop (about 1,600 and 1,300
+      miles without one). Still empty both ways: Longlac to Nipigon,
+      Ottawa to Pembroke, North Bay to Sudbury, Dryden to Ignace, Hearst
+      to Kapuskasing, Temiskaming Shores to Rouyn-Noranda, Rouyn-Noranda
+      to Val-d'Or, and Gatineau to Montreal; empty one way where the only
+      stops are one-sided: Montreal from Mont-Laurier, Trois-Rivières and
+      Sherbrooke, Dryden to Kenora. The Greater Toronto links are short
+      city legs. The 11 and 17 rest areas near Longlac and Petawawa are
+      seasonal on 511 and stay out; 13 off-map 511 sites were left out.
 - [x] (Found along the way) Quebec and Ontario exit lines named a road by
       its bare number ("exit 185 for 255"). `cargo tools osm-exit-routes`
       (2026-11-22) matches each bare number to the OpenStreetMap road
