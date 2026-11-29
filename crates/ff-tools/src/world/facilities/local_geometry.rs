@@ -22,7 +22,7 @@ use std::path::Path;
 use ff_core::data::world::World;
 use ff_core::pyfmt::round_py_n;
 
-use super::common::{self, merge_rows, Selection, Target};
+use super::common::{self, clean_text, merge_rows, Selection, Target};
 use super::endpoints::{split_list, str_values};
 use crate::cli::{Args, Spec};
 use crate::pyjson::{self, Object, Options, Value};
@@ -50,15 +50,27 @@ const ORS_STATUS: &str = "Feasible as a credential-gated future refinement for s
 
 /// The geometry row of one facility, a transform of its approach row.
 pub fn facility_geometry(b_row: &Value, t: &Target) -> Value {
-    let road = b_row
-        .get("road")
-        .and_then(Value::as_str)
-        .filter(|r| !r.is_empty())
-        .unwrap_or("local approach road");
+    let approach_road = b_row.get("road").and_then(Value::as_str).unwrap_or("");
     let approach = b_row
         .get("approach_miles")
         .and_then(Value::as_f64)
         .unwrap_or(0.0);
+    // clean_segments: the road falls back to a side street, the cue is cleaned.
+    let road = Some(clean_text(if approach_road.is_empty() {
+        "local approach road"
+    } else {
+        approach_road
+    }))
+    .filter(|r| !r.is_empty())
+    .unwrap_or_else(|| "a side street".to_string());
+    let cue = clean_text(&format!(
+        "Use {} for the local approach.",
+        if approach_road.is_empty() {
+            "the local approach road"
+        } else {
+            approach_road
+        }
+    ));
     let miles = round_py_n(approach.max(0.4), 2);
     Value::Object(pyobj! {
         "city" => t.city.as_str(),
@@ -72,11 +84,11 @@ pub fn facility_geometry(b_row: &Value, t: &Target) -> Value {
         "source_note" => t.source_note.as_str(),
         "source_type" => "nearest_road_context",
         "turn_level" => false,
-        "total_miles" => miles,
+        "total_miles" => round_py_n(approach, 2),
         "segments" => Value::Array(vec![Value::Object(pyobj! {
-            "road" => road,
+            "road" => road.as_str(),
             "miles" => miles,
-            "cue" => format!("Use {road} for the local approach."),
+            "cue" => cue.as_str(),
             "speed_mph" => 25.0f64,
             "turn_deg" => 0.0f64,
         })]),
@@ -164,6 +176,27 @@ pub fn build_rows(targets: &[Target], approaches: &Object) -> (Vec<(String, Valu
     (rows, missing)
 }
 
+/// The merged row map. Owned rows are the facility rows of selected cities
+/// (only the rebuilt ones when `--only` narrows the run); a facility skipped
+/// for want of an approach row keeps its existing row untouched.
+pub fn merge_geometry(
+    existing: &Object,
+    fresh: Vec<(String, Value)>,
+    skipped: &[String],
+    all_in_scope: bool,
+    owns_city: impl Fn(&str) -> bool,
+) -> Object {
+    let rebuilt: HashSet<String> = fresh.iter().map(|(k, _)| k.clone()).collect();
+    let skipped: HashSet<&str> = skipped.iter().map(String::as_str).collect();
+    merge_rows(existing, fresh, |key, row| {
+        let city = row.get("city").and_then(Value::as_str).unwrap_or("");
+        key.starts_with(OWNED_PREFIX)
+            && (all_in_scope || rebuilt.contains(key))
+            && !skipped.contains(key)
+            && owns_city(city)
+    })
+}
+
 fn load_object(path: &Path) -> Result<Object> {
     match pyjson::load_path(path)? {
         Value::Object(o) => Ok(o),
@@ -239,16 +272,13 @@ pub fn main(argv: &[String]) -> Result<i32> {
         .and_then(Value::as_object)
         .cloned()
         .unwrap_or_default();
-    let rebuilt: HashSet<String> = fresh.iter().map(|(k, _)| k.clone()).collect();
     let mut batch = Object::new();
     for (k, v) in &fresh {
         batch.insert(k.clone(), v.clone());
     }
     let batch_coverage = geometry_coverage(&batch);
-    let merged = merge_rows(&existing, fresh, |key, row| {
-        let city = row.get("city").and_then(Value::as_str).unwrap_or("");
-        let in_scope = sel.only_ids.is_empty() || rebuilt.contains(key);
-        key.starts_with(OWNED_PREFIX) && in_scope && sel.owns_city(&world, city)
+    let merged = merge_geometry(&existing, fresh, &missing, sel.only_ids.is_empty(), |c| {
+        sel.owns_city(&world, c)
     });
 
     let mut generated = payload

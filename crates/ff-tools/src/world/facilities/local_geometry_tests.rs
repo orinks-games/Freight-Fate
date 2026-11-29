@@ -2,7 +2,8 @@
 
 use super::common::{merge_rows, Target};
 use super::local_geometry::{
-    build_rows, facility_geometry, geometry_coverage, OWNED_PREFIX, ROUTING_DECISION,
+    build_rows, facility_geometry, geometry_coverage, merge_geometry, OWNED_PREFIX,
+    ROUTING_DECISION,
 };
 use crate::pyjson::{Object, Value};
 use crate::pyobj;
@@ -68,7 +69,7 @@ fn facility_row_is_a_transform_of_b() {
     let s = &segs[0];
     assert_eq!(get(s, "road").as_str(), Some("King Street"));
     assert_eq!(get(s, "miles").as_f64(), Some(0.4));
-    assert_eq!(get(&row, "total_miles").as_f64(), Some(0.4));
+    assert_eq!(get(&row, "total_miles").as_f64(), Some(0.1));
     assert_eq!(
         get(s, "cue").as_str(),
         Some("Use King Street for the local approach.")
@@ -79,6 +80,11 @@ fn facility_row_is_a_transform_of_b() {
     let far = facility_geometry(&b_row("", 2.345), &target());
     let s = &get(&far, "segments").as_array().expect("array")[0];
     assert_eq!(get(s, "road").as_str(), Some("local approach road"));
+    assert_eq!(
+        get(s, "cue").as_str(),
+        Some("Use the local approach road for the local approach.")
+    );
+    assert_eq!(get(&far, "total_miles").as_f64(), Some(2.35));
     assert_eq!(get(s, "miles").as_f64(), Some(2.35));
 }
 
@@ -130,4 +136,16 @@ fn routing_decision_text_survives() {
         .as_str()
         .expect("string");
     assert_eq!(text, ROUTING_DECISION);
+}
+
+#[test]
+fn skipped_facility_keeps_its_existing_row() {
+    let t = target();
+    let key = format!("{OWNED_PREFIX}{}", t.facility_id);
+    let old = facility_geometry(&b_row("Old Road", 3.0), &t);
+    let mut existing = Object::new();
+    existing.insert(key.clone(), old.clone());
+    let (fresh, missing) = build_rows(std::slice::from_ref(&t), &Object::new());
+    let merged = merge_geometry(&existing, fresh, &missing, true, |_| true);
+    assert_eq!(merged.get(&key), Some(&old));
 }
