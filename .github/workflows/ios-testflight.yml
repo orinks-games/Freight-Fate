@@ -21,8 +21,15 @@
 # testers=friends (the dispatch default) a real upload is also added to the
 # external Friends group and submitted to Apple's beta review; Friends get it
 # once Apple approves it. testers=internal stops at the Internal group, and a
-# push build is always internal. whats_new is the "What to Test" note testers
-# read; leave it empty for the branch, commit and commit subject.
+# push build is always internal.
+#
+# whats_new is the "What to Test" note testers read. A Friends upload
+# (upload=true, testers=friends) must have one: what to try in this build, in
+# plain words, with no commit hashes, pull request numbers, keyboard keys or
+# British spellings. The decide job checks it on a Linux runner before any Mac
+# time is spent, and stops the run with the reasons when it is empty or fails
+# (.github/scripts/what-to-test.cjs). Every other run may leave it empty for
+# the branch, commit and commit subject.
 #
 # The log and the TestFlight build notes show the exact commit that was built.
 # Any branch other than dev needs allow_other_ref set, so a build from
@@ -97,7 +104,7 @@ on:
           - internal
         default: friends
       whats_new:
-        description: "What to Test note for testers (default: the branch and commit)"
+        description: "What to Test note: what to try in this build, in plain words. Required for a Friends upload; otherwise defaults to the branch and commit"
         required: false
         type: string
 
@@ -105,7 +112,8 @@ jobs:
   decide:
     # A push whose every commit says "[skip ios]" builds nothing; see
     # .github/scripts/skip-tag.sh for what counts as every commit. A
-    # dispatch always builds.
+    # dispatch builds unless it is a Friends upload without a usable What to
+    # Test note, which fails here in seconds instead of after the Mac build.
     name: Decide whether to build
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -113,11 +121,20 @@ jobs:
       build: ${{ steps.tag.outputs.build }}
     steps:
       - uses: actions/checkout@v6
-        if: github.event_name == 'push'
         with:
-          fetch-depth: 0
+          # A push walks its commits for the skip tag; a dispatch needs only
+          # the note check.
+          fetch-depth: ${{ github.event_name != 'push' && 1 || 0 }}
           filter: blob:none
           sparse-checkout: .github/scripts
+      - name: Check the What to Test note for Friends
+        if: github.event_name != 'push'
+        shell: bash
+        env:
+          WHATS_NEW_INPUT: ${{ inputs.whats_new }}
+          UPLOAD: ${{ inputs.upload }}
+          TESTERS: ${{ inputs.testers }}
+        run: node .github/scripts/what-to-test.cjs check
       - id: tag
         shell: bash
         env:
@@ -180,24 +197,16 @@ jobs:
           echo "Started by \`${GITHUB_EVENT_NAME}\`: upload \`${UPLOAD}\`, testers \`${TESTERS}\`" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Write the What to Test note
+        # A Friends upload uses whats_new as written (decide already checked
+        # it, and this checks again). Any other run with whats_new empty gets
+        # the branch, the short commit and its subject line.
         shell: bash
         env:
           WHATS_NEW_INPUT: ${{ inputs.whats_new }}
         run: |
           set -euo pipefail
-          if [ -n "$WHATS_NEW_INPUT" ]; then
-            notes="$WHATS_NEW_INPUT"
-          else
-            # The branch, the short commit and its subject line.
-            subject="$(git log -1 --format=%s "$GITHUB_SHA")"
-            notes="Built from ${GITHUB_REF_NAME} at ${GITHUB_SHA:0:12}: ${subject}"
-          fi
-          delimiter="EOF_$(uuidgen)"
-          {
-            echo "WHATS_NEW<<$delimiter"
-            echo "$notes"
-            echo "$delimiter"
-          } >> "$GITHUB_ENV"
+          COMMIT_SUBJECT="$(git log -1 --format=%s "$GITHUB_SHA")" \
+            node .github/scripts/what-to-test.cjs write
 
       - name: Select Xcode 27 or later and verify the iOS SDK
         shell: bash
