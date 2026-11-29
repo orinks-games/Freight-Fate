@@ -9,6 +9,7 @@ use crate::models::enforcement::{
     CAUSE_RECORD, LAST_CHANCE_CARRIER_KEY, TRUST_FULL, TRUST_POOR,
 };
 use crate::models::profile::Profile;
+use crate::sim::hos::HosRules;
 
 #[cfg(test)]
 mod tests;
@@ -169,7 +170,9 @@ pub fn apply_carrier_move(
         return None;
     }
     let former = profile.carrier_name.clone();
+    let rules = HosRules::for_jurisdiction(&world.city(&opening.terminal_city).ok()?.state);
     profile.join_carrier_opening(opening);
+    profile.hos.set_rules(rules);
     let terminal = world.spoken_city(&opening.terminal_city, None);
     let moved = if opening.moves_home {
         format!(" Your home is now {terminal}.")

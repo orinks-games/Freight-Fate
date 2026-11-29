@@ -156,6 +156,30 @@ fn a_load_or_suspended_cdl_blocks_even_an_offer_already_reviewed() {
 }
 
 #[test]
+fn a_cross_border_move_uses_the_new_terminal_restart_rules_immediately() {
+    use crate::sim::hos::{HosRules, RestartOffer};
+
+    let world = get_world();
+    let mut p = Profile::named_in("Driver", "Chicago");
+    p.hos.on_duty(60.0 * 60.0);
+    assert_eq!(
+        p.hos.restart_offer("realistic"),
+        RestartOffer::Fresh { hours: 34 }
+    );
+    let canada = carrier_move_openings(&p, world)
+        .into_iter()
+        .find(|o| o.carrier.key == "speed_river_freight")
+        .unwrap();
+    assert!(apply_carrier_move(&mut p, world, &canada).is_some());
+    assert_eq!(p.hos.rules, HosRules::CanadaSouth60);
+    assert_eq!(p.hos.cycle_used_min(), 60.0 * 60.0);
+    assert_eq!(
+        p.hos.restart_offer("realistic"),
+        RestartOffer::Fresh { hours: 36 }
+    );
+}
+
+#[test]
 fn a_driver_can_relocate_across_the_border_in_both_directions() {
     let world = get_world();
     let mut p = Profile::named_in("Driver", "Chicago");
