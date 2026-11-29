@@ -20,8 +20,8 @@ fn test_local_approach_data_covers_supported_map() {
     let data = read_json("local_approaches.json");
     let coverage = &data["coverage"];
 
-    // The 1240 Canadian facilities (2.0) added 1240 rows: 258 road-snapped
-    //, 982 fallback. The rest is the US file.
+    // The 1240 Canadian facilities (2.0) added 1240 rows: 258 road-snapped,
+    // 982 fallback. The rest is the US file.
     assert_eq!(coverage["approaches"], 7397);
     assert_eq!(coverage["osm_road"], 1573);
     // Every road-snapped target carries a real road name where OSM has one:
