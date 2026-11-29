@@ -253,7 +253,10 @@ pub fn fallback_reason(t: &ApproachTarget, turn_level: bool, outcome: &RouteOutc
     match outcome {
         RouteOutcome::NotAttempted => NOT_ROUTED_REASON.to_string(),
         RouteOutcome::Failed(f) => route_failure_sentence(f).to_string(),
-        RouteOutcome::Chain(_) => route_failure_sentence(&RouteFailure::OverBudget).to_string(),
+        // Unreachable: a chain that is not turn level has its own reason.
+        RouteOutcome::Chain(_) => {
+            route_failure_sentence(&RouteFailure::TerminalOffGraph).to_string()
+        }
     }
 }
 
@@ -356,6 +359,13 @@ pub fn approach_record(t: &ApproachTarget, outcome: &RouteOutcome) -> Value {
         for key in ["yard_road", "street_counts", "driveway"] {
             if let Some(v) = c.fields.get(key).filter(|v| !matches!(v, Value::Null)) {
                 if key == "yard_road" && yard_miles == 0.0 {
+                    continue;
+                }
+                // The driveway rides with the street counts, and only when read.
+                if key == "driveway"
+                    && (!c.fields.contains_key("street_counts")
+                        || v.as_object().is_none_or(Object::is_empty))
+                {
                     continue;
                 }
                 yard_road |= key == "yard_road";

@@ -81,7 +81,9 @@ fn with_fields(old: &Value, fields: Vec<(&str, Value)>) -> Value {
 /// `owned` says which committed rows this run answers for (the facilities of
 /// the selected cities, narrowed by `--only-ids`); every other row is kept
 /// untouched and in place. An owned row the batch no longer builds is
-/// dropped: the world retired the facility. Per owned facility, in order:
+/// dropped: the world retired the facility, or it has no endpoint or local
+/// approach row to build from (as in the Python tool). Per owned facility,
+/// in order:
 ///
 /// 1. not in the old file: added;
 /// 2. the fresh row is turn level: taken;

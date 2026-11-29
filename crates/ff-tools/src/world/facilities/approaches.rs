@@ -7,7 +7,7 @@
 //! a real router goes in behind the same [`Router`] trait.
 //!
 //! cargo tools facility-approaches --country CA [--province ON;QC]
-//!     [--pbf FILE] [--max-route-mi 18] [--only-ids ID;ID] [--no-route]
+//!     [--pbf FILE] [--extract-date YYYY-MM-DD] [--max-route-mi 18] [--only-ids ID;ID] [--no-route]
 //!     [--output FILE] [--write]
 //!
 //! A dry run by default. Only the rows of the selected cities (and ids) are
@@ -32,6 +32,7 @@ use crate::cli::{Args, Spec};
 use crate::pyjson::{self, Object, Options, Value};
 use crate::pyobj;
 use crate::util::{self, Result};
+use crate::world::osm::pbf::extract_date;
 
 const USAGE: &str = "usage: facility-approaches --country CA [--province ON;QC] [--pbf FILE] \
                      [--max-route-mi 18] [--only-ids ID;ID] [--no-route] [--endpoints FILE] \
@@ -44,6 +45,22 @@ const ROAD_POLICY: &str = "Only source-backed endpoints in the bounded state/typ
     metadata.";
 const GATE_POLICY: &str = "No gate, yard, dock, driveway, or private entrance is claimed unless \
     future source data explicitly proves it.";
+
+/// The `sources` entry of one province: the extract it was read from, with
+/// the extract's date. With several extracts we cannot know which holds the
+/// province, so every path is recorded.
+pub fn approach_source(state: &str, pbfs: &[std::path::PathBuf], extract_day: &str) -> Value {
+    let mut o = match source_record(state, &pbfs[0]) {
+        Value::Object(o) => o,
+        _ => Object::new(),
+    };
+    if pbfs.len() > 1 {
+        let files = pbfs.iter().map(|p| p.display().to_string());
+        o.insert("files", str_values(files));
+    }
+    o.insert("extract_date", extract_day.into());
+    Value::Object(o)
+}
 
 fn load_object(path: &std::path::Path) -> Result<Object> {
     match pyjson::load_path(path)? {
@@ -89,6 +106,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
                 "local-approaches",
                 "output",
                 "accessed",
+                "extract-date",
             ],
             flags: &["write", "no-route"],
         },
@@ -98,6 +116,13 @@ pub fn main(argv: &[String]) -> Result<i32> {
         "accessed",
         &chrono::Utc::now().format("%Y-%m-%d").to_string(),
     );
+    let extract_day = match args.value("extract-date") {
+        Some(d) => d.to_string(),
+        None => match args.all("pbf").first() {
+            Some(p) => extract_date(std::path::Path::new(p))?.unwrap_or_default(),
+            None => String::new(),
+        },
+    };
     let max_route_mi: f64 = args
         .number("max-route-mi", MAX_ROUTE_MI)
         .map_err(|e| format!("{e}\n{USAGE}"))?;
@@ -137,7 +162,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
     if !skipped.is_empty() {
         eprintln!(
             "warning: {} facilities lack an endpoint or local approach row and were skipped \
-             (their existing rows are kept) -- run facility-endpoints and local-approaches first",
+             (their existing approach rows are dropped) -- run facility-endpoints and local-approaches first",
             skipped.len()
         );
     }
@@ -206,12 +231,10 @@ pub fn main(argv: &[String]) -> Result<i32> {
         pyobj! { "version" => 1i64 }
     };
     let old_rows = block(&payload, "approaches");
-    let skipped_ids: BTreeSet<&str> = skipped.iter().map(String::as_str).collect();
     let owned = |key: &str, row: &Value| {
         let city = row.get("city").and_then(Value::as_str).unwrap_or("");
         sel.owns_city(&world, city)
             && (sel.only_ids.is_empty() || sel.only_ids.iter().any(|i| i == key))
-            && !skipped_ids.contains(key)
     };
     let (merged, summary) = merge_existing(&old_rows, &fresh, &owned, &accessed, &provinces);
     shared_turn_level_guard(&old_rows, &merged)?;
@@ -248,6 +271,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
         run_key(&sel),
         Value::Object(pyobj! {
             "accessed" => accessed.as_str(),
+            "extract_date" => extract_day.as_str(),
             "family" => "Facility street chains and labelled fallbacks, one row per facility with an endpoint row and a local approach row",
             "provinces" => str_values(provinces.iter().cloned()),
             "facilities" => count("facilities"),
@@ -262,14 +286,14 @@ pub fn main(argv: &[String]) -> Result<i32> {
         .and_then(Value::as_array)
         .cloned()
         .unwrap_or_default();
-    if let Some(pbf) = pbfs.first() {
+    if !pbfs.is_empty() {
         sources.retain(|s| {
             s.get("state")
                 .and_then(Value::as_str)
                 .is_none_or(|st| !provinces.contains(st))
         });
         for state in &provinces {
-            sources.push(source_record(state, pbf));
+            sources.push(approach_source(state, &pbfs, &extract_day));
         }
         sources.sort_by(|a, b| {
             let key = |v: &Value| {

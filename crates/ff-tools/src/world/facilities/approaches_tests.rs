@@ -192,12 +192,16 @@ fn a_chain_carries_the_blocks_its_router_measured() {
     };
     c.fields
         .insert("driveway", Value::Object(pyobj! { "at_mi" => 1.9f64 }));
+    c.fields.insert(
+        "street_counts",
+        Value::Object(pyobj! { "intersections" => 3i64 }),
+    );
     c.fields.insert("exit_chains", Value::Array(vec![]));
     c.fields.insert("exit_chains_failed", Value::Array(vec![]));
     let row = approach_record(&t, &RouteOutcome::Chain(c));
     assert!(row.get("driveway").is_some());
     assert!(row.get("exit_chains").is_some());
-    assert_eq!(row.get("street_counts"), None);
+    assert!(row.get("street_counts").is_some());
 }
 
 fn fresh(id: &str, row: Value, attempted: bool) -> FreshRow {
@@ -558,4 +562,63 @@ fn coverage_reproduces_the_committed_file() {
         show(&approach_coverage(rows)),
         show(file.get("coverage").unwrap())
     );
+}
+
+#[test]
+fn an_owned_facility_with_no_endpoint_row_drops_from_the_merge() {
+    let world = [world_target("t:a", "warehouse")];
+    let a = Object::new();
+    let b = rows(vec![(
+        "facility:t:a",
+        Value::Object(pyobj! { "approach_miles" => 2.0f64, "road" => "X" }),
+    )]);
+    let (targets, skipped) = build_targets(&world, &a, &b, "facility:");
+    assert!(targets.is_empty());
+    assert_eq!(skipped, ["t:a"]);
+    let old = rows(vec![
+        ("t:a", stub("t:a", false, "x")),
+        ("us:z", stub("us:z", false, "y")),
+    ]);
+    let owned = |k: &str, _: &Value| k.starts_with("t:");
+    let (merged, _) = merge_existing(&old, &[], &owned, "d", &batch());
+    assert!(!merged.contains_key("t:a"));
+    assert!(merged.contains_key("us:z"));
+}
+
+#[test]
+fn a_source_record_carries_the_extract_date_and_every_path() {
+    use super::approaches::approach_source;
+    let one = approach_source("Ontario", &["a.osm.pbf".into()], "2026-11-01");
+    assert_eq!(text(&one, "extract_date"), "2026-11-01");
+    assert_eq!(text(&one, "file"), "a.osm.pbf");
+    assert!(one.get("files").is_none());
+    let two = approach_source("Ontario", &["a.pbf".into(), "b.pbf".into()], "2026-11-01");
+    assert_eq!(
+        two.get("files").and_then(Value::as_array).map(Vec::len),
+        Some(2)
+    );
+}
+
+#[test]
+fn a_driveway_is_written_only_with_street_counts() {
+    let t = target("a");
+    let mut c = Chain {
+        segments: vec![
+            seg("A", "Start on A.", 1.0),
+            seg("B", "Turn left onto B.", 1.0),
+        ],
+        total_miles: 2.0,
+        yard_miles: 0.0,
+        fields: Object::new(),
+    };
+    c.fields
+        .insert("driveway", Value::Object(pyobj! { "at_mi" => 1.9f64 }));
+    let row = approach_record(&t, &RouteOutcome::Chain(c.clone()));
+    assert!(row.get("driveway").is_none());
+    c.fields.insert(
+        "street_counts",
+        Value::Object(pyobj! { "intersections" => 3i64 }),
+    );
+    let row = approach_record(&t, &RouteOutcome::Chain(c));
+    assert!(row.get("driveway").is_some());
 }
