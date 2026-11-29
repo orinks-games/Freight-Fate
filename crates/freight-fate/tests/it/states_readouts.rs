@@ -90,7 +90,7 @@ fn test_first_day_briefing_is_a_screen_of_lines() {
 }
 
 #[test]
-fn ios_first_day_briefing_queues_navigation_cues_once() {
+fn phone_first_day_briefing_queues_navigation_cues_once() {
     struct Phone;
     impl Drop for Phone {
         fn drop(&mut self) {
@@ -139,7 +139,7 @@ fn ios_first_day_briefing_queues_navigation_cues_once() {
 }
 
 #[test]
-fn ios_briefing_navigation_cues_are_recoverable_after_a_swipe() {
+fn phone_briefing_navigation_cues_are_recoverable_after_a_swipe() {
     struct Phone;
     impl Drop for Phone {
         fn drop(&mut self) {
