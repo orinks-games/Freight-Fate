@@ -21,6 +21,7 @@ use ff_core::radio_content::content_duration_s;
 
 use freight_fate::app::testing::TestApp;
 use freight_fate::audio::{Audio, AudioError, SustainLoopSpec, VolumeUpdate};
+use freight_fate::states::base::{InputEvent, Key, Mods};
 use freight_fate::states::driving::DrivingState;
 use freight_fate::states::driving_core::DRIVE_PHASE_DELIVERY;
 
@@ -368,6 +369,38 @@ fn test_shift_page_up_raises_radio_volume_ten_percent() {
 }
 
 #[test]
+fn test_favorite_shortcuts_save_and_remove_without_toggling() {
+    let mut app = TestApp::new();
+    let mut d = a_denver_drive(&mut app, 777);
+    app.ctx.settings.radio_station_id = SAFE_ROUTE_PLAYLIST.to_string();
+    let save = InputEvent::key_mods(Key::O, Mods::NONE);
+    let remove = InputEvent::key_mods(Key::O, Mods::SHIFT);
+    let status = InputEvent::key_mods(Key::Y, Mods::NONE);
+
+    d.handle_key_event(&mut app.ctx, &status);
+    assert!(last(&app).contains("Not a favorite."));
+    let name = d.radio.current_station().display_name();
+    d.handle_key_event(&mut app.ctx, &save);
+    assert_eq!(last(&app), format!("Saved {name} to favorites."));
+    d.handle_key_event(&mut app.ctx, &save);
+    assert_eq!(last(&app), format!("{name} is already a favorite."));
+    assert_eq!(
+        app.ctx.profile.as_ref().unwrap().radio_favorites,
+        [SAFE_ROUTE_PLAYLIST]
+    );
+    d.handle_key_event(&mut app.ctx, &status);
+    assert!(last(&app).contains("Favorite."));
+
+    d.handle_key_event(&mut app.ctx, &remove);
+    assert_eq!(last(&app), format!("Removed {name} from favorites."));
+    d.handle_key_event(&mut app.ctx, &remove);
+    assert_eq!(last(&app), format!("{name} is not a favorite."));
+    assert!(app.ctx.profile.as_ref().unwrap().radio_favorites.is_empty());
+    d.handle_key_event(&mut app.ctx, &status);
+    assert!(last(&app).contains("Not a favorite."));
+}
+
+#[test]
 fn test_shift_page_down_lowers_radio_volume_ten_percent() {
     let mut app = TestApp::new();
     let mut d = a_denver_drive(&mut app, 777);
@@ -494,25 +527,28 @@ fn test_break_queue_delivers_host_id_ad_slots_in_order() {
     d.radio_airtime_s = 0.0;
     tune_to_fixture(&mut d, &mut app, "brk-fixture", "roadhouse");
     assert!(tape.last().0.starts_with("radio_country_"));
-    assert_eq!(tape.last_start(), 0.0);
+    assert!(tape.last_start() <= 0.5);
 
     play_next(&mut d, &mut app, &tape); // song 2
     assert!(tape.last().0.starts_with("radio_country_"));
     play_next(&mut d, &mut app, &tape); // after 2 songs: a host break
     let (track, fade) = tape.last();
     assert!(track.starts_with("host_roadhouse_"));
-    assert_eq!(fade, 600); // fade into a break
+    assert!(fade <= 80, "host voice should enter crisply, got {fade}ms");
 
     play_next(&mut d, &mut app, &tape); // break ends, music resumes (song 3)
     let (track, fade) = tape.last();
     assert!(track.starts_with("radio_country_"));
-    assert_eq!(fade, 1200); // fade back to music
+    assert!(
+        (200..=600).contains(&fade),
+        "music returning from a break should enter smoothly, got {fade}ms"
+    );
 
     play_next(&mut d, &mut app, &tape); // song 4
     play_next(&mut d, &mut app, &tape); // after 4 songs: an id break
     let (track, fade) = tape.last();
     assert!(track.starts_with("id_") || track.starts_with("host_"));
-    assert_eq!(fade, 600);
+    assert!(fade <= 80, "jingle/id should enter crisply, got {fade}ms");
 }
 
 #[test]
@@ -1116,4 +1152,93 @@ fn test_a_favorite_plays_on_past_its_range() {
     );
     assert_eq!(d.radio_signal_factor, 1.0);
     assert!(app.event_lines().is_empty(), "{:?}", app.event_lines());
+}
+
+#[test]
+fn test_holding_remove_favorite_does_not_remove_the_next_station() {
+    let mut app = TestApp::new();
+    app.ctx.settings.radio_streamer_safe = false;
+    let mut d = a_denver_drive(&mut app, 916);
+    let mut catalog = d.radio.catalog.clone();
+    catalog.retain(|station| station.id == SAFE_ROUTE_PLAYLIST);
+    catalog.push(a_ranged_stream("kmhf-denver"));
+    d.radio.set_catalog(catalog);
+    d.radio
+        .favorite_ids
+        .extend(["kmhf-denver".to_string(), SAFE_ROUTE_PLAYLIST.to_string()]);
+    d.radio.station_id = "kmhf-denver".to_string();
+    d.trip.position_mi = 120.0;
+    d.sync_radio_settings(&mut app.ctx);
+    assert_eq!(d.radio.station_id, "kmhf-denver");
+
+    d.handle_key_event(&mut app.ctx, &InputEvent::key_mods(Key::O, Mods::SHIFT));
+    assert!(!d.radio.favorite_ids.contains("kmhf-denver"));
+    d.sync_radio_settings(&mut app.ctx);
+    assert_eq!(d.radio.station_id, SAFE_ROUTE_PLAYLIST);
+
+    d.handle_key_event(
+        &mut app.ctx,
+        &InputEvent::KeyDown {
+            key: Key::O,
+            mods: Mods::SHIFT,
+            text: None,
+            repeat: true,
+        },
+    );
+    assert!(d.radio.favorite_ids.contains(SAFE_ROUTE_PLAYLIST));
+}
+
+#[test]
+fn test_menu_rotation_crossfades_before_trailing_silence() {
+    let mut app = TestApp::new();
+    let tape = MusicAudio::install(&mut app);
+    let first = app
+        .ctx
+        .play_music_sequence("menu", &["menu_theme", "menu_first_rig"]);
+    assert_eq!(first, "menu_theme");
+    let cue = ff_core::music_cues::track_cue("menu_theme").expect("menu_theme has cue");
+    let trigger_s = ff_core::music_playback::menu_segue_trigger_s("menu_theme", 180.0);
+    assert!(
+        trigger_s < f64::from(cue.content_end_s),
+        "menu segue trigger {trigger_s:.2}s should fire before content_end {:.2}s",
+        cue.content_end_s
+    );
+
+    // Just before the acoustic outro cue, the first track is still playing.
+    app.ctx.update_music_rotation(trigger_s - 1.0);
+    assert_eq!(tape.last().0, "menu_theme");
+
+    // Crossing the acoustic cue crossfades into the next menu track well
+    // before the nominal end-of-file silence.
+    app.ctx.update_music_rotation(1.5);
+    let (next, fade_in) = tape.last();
+    assert_eq!(next, "menu_first_rig");
+    assert!(
+        fade_in >= 1400,
+        "menu crossfade should blend smoothly, got {fade_in}ms"
+    );
+}
+
+#[test]
+fn test_radio_segues_trigger_at_acoustic_outro_before_catalog_end() {
+    let mut app = TestApp::new();
+    let mut d = a_denver_drive(&mut app, 42);
+    let tape = MusicAudio::install(&mut app);
+    d.radio_airtime_s = 0.0;
+    tune_to_fixture(&mut d, &mut app, "segue-fixture", "roadhouse");
+    let first = tape.last().0;
+    let full_len = content_duration_s(&first);
+    let next_song = d.radio_playlist[1].clone();
+    let trigger_s =
+        ff_core::music_playback::radio_segue_trigger_s(&first, Some(&next_song), full_len);
+    assert!(trigger_s < full_len);
+
+    // Advance just past the acoustic segue point (still before full catalog end).
+    d.update_radio_playback(&mut app.ctx, false, trigger_s + 0.1);
+    let (second, fade_in) = tape.last();
+    assert_eq!(second, next_song);
+    assert!(
+        (600..=3000).contains(&fade_in),
+        "song-to-song radio segue should crossfade naturally, got {fade_in}ms"
+    );
 }

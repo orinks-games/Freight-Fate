@@ -90,7 +90,7 @@ pub const CH_NATURE_OPEN: u32 = 28; // the same bed through the open window
 pub const CH_WATER_SEALED: u32 = 29; // a river under the truck, window closed
 pub const CH_WATER_OPEN: u32 = 30; // the same river, window open
 /// The four outside bed slots, sealed and open for nature then water.
-/// The tires' song: the whine on grooved concrete or the grate deck's hum.
+/// The tires' song: the grate deck's hum.
 pub const CH_ROAD_SONG: u32 = 31;
 pub const CH_OUTSIDE: [u32; 4] = [
     CH_NATURE_SEALED,
@@ -712,6 +712,14 @@ pub trait Audio {
     fn play_music_at(&mut self, track: &str, fade_ms: u32, start_s: f64) {
         let _ = start_s;
         self.play_music_with(track, fade_ms);
+    }
+    /// Start a music track with explicit crossfade, seek, and loudness trim.
+    fn play_music_transition(
+        &mut self,
+        track: &str,
+        transition: ff_core::music_playback::MusicTransition,
+    ) {
+        self.play_music_at(track, transition.fade_in_ms, transition.start_s);
     }
     fn play_radio_stream_with(&mut self, url: &str, fade_ms: u32) -> Result<(), AudioError>;
     fn play_radio_stream(&mut self, url: &str) -> Result<(), AudioError> {

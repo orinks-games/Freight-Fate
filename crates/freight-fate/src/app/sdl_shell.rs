@@ -43,7 +43,16 @@ mod tilt_sensor;
 #[cfg(target_os = "ios")]
 use ios::{install_touch_surface, next_gesture};
 #[cfg(target_os = "ios")]
-pub(crate) use ios::{set_touch_haptics, set_touch_tuning};
+pub(crate) use ios::{
+    set_touch_haptics, set_touch_tuning, software_keyboard_shown, voice_over_running,
+};
+
+#[cfg(target_os = "ios")]
+enum NativeField {
+    Closed,
+    Synced(String, Vec<char>, usize),
+    Edited,
+}
 
 /// Keep drawing while the window is covered (macOS stops otherwise), for
 /// capture software that records the window from behind other windows.
@@ -123,6 +132,8 @@ pub struct SdlShell {
     keyboard_shown: bool,
     #[cfg(touch_screen)]
     text_field_open: bool,
+    #[cfg(target_os = "ios")]
+    native_field: NativeField,
     #[cfg(touch_screen)]
     report_travel: bool,
 }
@@ -292,6 +303,8 @@ impl SdlShell {
             keyboard_shown: false,
             #[cfg(touch_screen)]
             text_field_open: false,
+            #[cfg(target_os = "ios")]
+            native_field: NativeField::Closed,
             #[cfg(touch_screen)]
             report_travel: false,
         })
@@ -387,7 +400,20 @@ impl SdlShell {
         #[cfg(not(touch_screen))]
         let events = translate_events(raw);
         #[cfg(target_os = "ios")]
-        let events = self.with_touch(translate_events(raw));
+        let events = {
+            let mut events = translate_events(raw);
+            if !matches!(self.native_field, NativeField::Closed) {
+                // GameController can send SDL keys even when UIKit owns the
+                // field. Only the game's help shortcuts still belong to SDL.
+                events.retain(|event| match event {
+                    InputEvent::KeyDown { key, .. } | InputEvent::KeyUp { key, .. } => {
+                        matches!(key, Key::F1 | Key::F2)
+                    }
+                    _ => true,
+                });
+            }
+            self.with_touch(events)
+        };
         #[cfg(target_os = "android")]
         let events = {
             let window = self.canvas.window().size();
@@ -420,6 +446,45 @@ impl SdlShell {
     /// Text input always runs off a phone; there is no keyboard to raise.
     #[cfg(not(touch_screen))]
     pub fn set_text_field(&mut self, _open: bool) {}
+
+    #[cfg(target_os = "ios")]
+    pub(super) fn set_native_field(
+        &mut self,
+        field: Option<(&str, &[char], usize)>,
+        translate: impl FnOnce(&str) -> String,
+    ) -> bool {
+        self.native_field = match (&self.native_field, field) {
+            (
+                NativeField::Synced(last_label, last_text, last_cursor),
+                Some((label, text, cursor)),
+            ) if last_label == label && last_text == text && *last_cursor == cursor => {
+                return true;
+            }
+            (_, Some((label, text, cursor))) => {
+                let value: String = text.iter().collect();
+                let offset = text[..cursor].iter().map(|ch| ch.len_utf16()).sum();
+                if ios::set_native_field(Some(&value), offset, &translate(label)) {
+                    NativeField::Synced(label.to_owned(), text.to_vec(), cursor)
+                } else {
+                    NativeField::Closed
+                }
+            }
+            (NativeField::Closed, None) => return false,
+            (_, None) => {
+                ios::set_native_field(None, 0, "");
+                NativeField::Closed
+            }
+        };
+        !matches!(self.native_field, NativeField::Closed)
+    }
+
+    #[cfg(target_os = "ios")]
+    pub(super) fn take_native_field_edit(&mut self) -> Option<(String, usize)> {
+        let edit = ios::take_native_field_edit()?;
+        // Reconcile even if Rust rejects the edit or normalizes its caret.
+        self.native_field = NativeField::Edited;
+        Some(edit)
+    }
 
     /// Follow the active screen: Practice gestures hears how far each hold
     /// travelled, and no other screen gets the lengths.
@@ -456,14 +521,16 @@ impl SdlShell {
     }
 
     /// Hold the screen's orientation while tilt steering is at the wheel.
-    /// Only iPhone and iPad can change it once the window is up.
+    /// Only a phone or tablet changes it.
     pub fn lock_orientation(&mut self, lock: bool) {
-        if !cfg!(target_os = "ios") {
+        if !cfg!(touch_screen) {
             return;
         }
         if self.tilt.lock(lock).is_some() {
             #[cfg(target_os = "ios")]
             ios::refresh_orientations(self.canvas.window());
+            #[cfg(target_os = "android")]
+            crate::android::lock_orientation(lock);
         }
     }
 

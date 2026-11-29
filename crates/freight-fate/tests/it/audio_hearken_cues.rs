@@ -195,12 +195,24 @@ fn test_hearken_music_never_loops_and_fades_in_to_the_music_level() {
         assert!(r.engine.music_playing());
         assert_eq!(r.engine.music_length_s(), Some(61.5));
     }
-    // The outgoing track faded over 800 ms when the next one started.
+    // The outgoing track ramped to silence over 800 ms when the next one
+    // started; its handle stays live through the crossfade, so it is not
+    // stopped until the fade has run.
     let first = r.channel(tracks[0]);
-    assert!(r.rec.calls().contains(&Call::Stop {
-        channel: first,
-        fade_ms: 800
-    }));
+    let fade_out = r.rec.calls().into_iter().find_map(|call| match call {
+        Call::SetMixRamped {
+            channel: c,
+            mix,
+            ramps,
+        } if c == first && mix.gain == 0.0 => Some(ramps.gain_ms),
+        Call::SetMix {
+            channel: c,
+            mix,
+            ramp_ms,
+        } if c == first && mix.gain == 0.0 => Some(ramp_ms),
+        _ => None,
+    });
+    assert_eq!(fade_out, Some(800));
     // The same track again is not restarted.
     let plays = play_count(&r);
     r.engine.play_music(tracks[1]);

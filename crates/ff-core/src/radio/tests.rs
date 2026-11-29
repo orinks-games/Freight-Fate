@@ -155,7 +155,7 @@ fn test_radio_defaults_to_full_dial_on_builtin_station() {
         .iter()
         .any(|s| s.source_type == "afn"));
     let status = radio.status_text();
-    assert!(status.contains("streamer-safe off"));
+    assert!(status.contains("Streamer-safe off"));
     assert!(status.contains("always available"));
 }
 
@@ -423,7 +423,7 @@ fn test_spoken_status_includes_signal_source_safety_and_volume() {
     assert!(text.contains("KEXP"));
     assert!(text.contains("strong signal"));
     assert!(text.contains("Volume 35 percent"));
-    assert!(text.contains("streamer-safe off"));
+    assert!(text.contains("Streamer-safe off"));
     assert!(text.contains("Source:"));
 }
 
@@ -1063,6 +1063,23 @@ fn test_favorite_pulls_a_web_station_ahead_of_terrestrial() {
     assert!(favorite_index < first_terrestrial);
     assert_eq!(radio.group(&web), FAVORITES_GROUP);
     assert_eq!(dial_category_name(FAVORITES_GROUP), "Favorites");
+}
+
+#[test]
+fn test_favoriting_station_keeps_the_current_dial_order() {
+    let mut all = vec![
+        web_fixture("web-a", "Alpha Web", "https://example.test/a"),
+        web_fixture("web-b", "Beta Web", "https://example.test/b"),
+    ];
+    all.extend(catalog());
+    let mut radio = RadioState::new(all)
+        .with_enabled(true)
+        .with_position(Some(DALLAS));
+    radio.select_station("web-a", None);
+    assert_eq!(radio.current_station().id, "web-a");
+    assert_eq!(radio.toggle_favorite(), "Saved Alpha Web to favorites.");
+    radio.tune(1, None);
+    assert_eq!(radio.current_station().id, "web-b");
 }
 
 #[test]
@@ -1938,6 +1955,57 @@ fn test_multi_site_favorite_survives_a_handover() {
     let current = radio.current_station();
     assert_eq!(current.id, "fixture-site-b");
     assert!(radio.favorite_ids.contains(&current.id));
+}
+
+#[test]
+fn test_explicit_favorite_actions_use_the_shared_station_identity() {
+    let mut radio = RadioState::new(fixture_catalog())
+        .with_station_id("fixture-site-a")
+        .with_position(Some(SITE_A_POS));
+    radio.set_favorite(true);
+    radio.update_position(Some(SITE_B_POS), None);
+    assert_eq!(radio.current_station().id, "fixture-site-b");
+    assert!(radio.status_text().contains("Favorite."));
+    assert!(radio.set_favorite(true).ends_with("is already a favorite."));
+    assert_eq!(radio.favorite_ids.len(), 2);
+    assert!(radio.set_favorite(false).starts_with("Removed "));
+    assert!(radio.favorite_ids.is_empty());
+    assert!(radio.status_text().contains("Not a favorite."));
+}
+
+#[test]
+fn test_removing_a_multi_site_favorite_keeps_its_dial_position() {
+    let far_site = (SITE_B_POS.0, SITE_B_POS.1 + 1.0);
+    let mut catalog = fixture_catalog();
+    let site_a = catalog
+        .iter_mut()
+        .find(|s| s.id == "fixture-site-a")
+        .unwrap();
+    site_a.lat = Some(far_site.0);
+    site_a.lon = Some(far_site.1);
+    let lone = catalog
+        .iter_mut()
+        .find(|s| s.id == "fixture-lone-station")
+        .unwrap();
+    lone.lat = Some(SITE_B_POS.0);
+    lone.lon = Some(SITE_B_POS.1);
+    let mut radio = RadioState::new(catalog)
+        .with_enabled(true)
+        .with_station_id("fixture-site-b")
+        .with_position(Some(SITE_B_POS));
+    radio
+        .favorite_ids
+        .extend(["fixture-site-a".to_string(), "fixture-site-b".to_string()]);
+
+    let listed = &identity_receptions(&radio)[0];
+    assert_eq!(listed.station.id, "fixture-site-a");
+    assert!(listed.streamed);
+    assert_eq!(radio.current_station().id, "fixture-site-b");
+    assert_eq!(
+        radio.toggle_favorite(),
+        format!("Removed {} from favorites.", listed.station.display_name())
+    );
+    assert_eq!(radio.tune(1, None).station.id, "fixture-lone-station");
 }
 
 #[test]

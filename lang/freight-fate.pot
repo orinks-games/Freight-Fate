@@ -2499,7 +2499,7 @@ msgstr ""
 msgid "prime"
 msgstr ""
 
-#: crates/ff-core/src/channel3000.rs crates/freight-fate/src/states/driving_menu_states/arrival.rs
+#: crates/ff-core/src/channel3000.rs crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
 msgid "late"
 msgstr ""
 
@@ -9626,29 +9626,30 @@ msgstr ""
 msgid "lou"
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #: crates/ff-core/src/models/co_driver.rs
-msgid "{name}, from your training class."
+msgid "{co_driver_name}, from your training class."
 msgstr ""
 
-#. placeholders: {name}, {carrier_name}
+#. placeholders: {co_driver_name}, {carrier_name}
 #: crates/ff-core/src/models/co_driver.rs
-msgid "{name}, from your training class, drives for {carrier_name} now."
+msgid ""
+"{co_driver_name}, from your training class, drives for {carrier_name} now."
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #: crates/ff-core/src/models/co_driver.rs
-msgid "{name}, your co-driver."
+msgid "{co_driver_name}, your co-driver."
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #: crates/ff-core/src/models/co_driver.rs
-msgid "{name}, back from Meridian with a story."
+msgid "{co_driver_name}, back from Meridian with a story."
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #: crates/ff-core/src/models/co_driver.rs
-msgid "{name}, your old trainer, along for one load."
+msgid "{co_driver_name}, your old trainer, along for one load."
 msgstr ""
 
 #: crates/ff-core/src/models/credentials.rs crates/ff-core/src/models/dispatch_fit.rs
@@ -9942,7 +9943,7 @@ msgid " Double tap books it."
 msgstr ""
 
 #. placeholders: {grouped}
-#: crates/ff-core/src/models/credentials.rs crates/ff-core/src/models/solvency.rs crates/freight-fate/src/states/driving_rest_states/rest_stop/cat_scale.rs crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
+#: crates/ff-core/src/models/credentials.rs crates/ff-core/src/models/solvency.rs crates/freight-fate/src/states/driving_rest_states/rest_stop/cat_scale.rs crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
 msgid "{grouped} dollars"
 msgstr ""
 
@@ -11482,7 +11483,7 @@ msgstr ""
 msgid "grade"
 msgstr ""
 
-#: crates/ff-core/src/models/profile/tests_origin.rs crates/ff-core/src/sim/real_weather_alerts.rs crates/ff-core/src/sim/truck_parking.rs crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
+#: crates/ff-core/src/models/profile/tests_origin.rs crates/ff-core/src/sim/real_weather_alerts.rs crates/ff-core/src/sim/truck_parking.rs crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
 msgid "id"
 msgstr ""
 
@@ -12925,11 +12926,19 @@ msgid "on"
 msgstr ""
 
 #: crates/ff-core/src/radio/state.rs
-msgid "streamer-safe"
+msgid "Favorite"
 msgstr ""
 
 #: crates/ff-core/src/radio/state.rs
-msgid "streamer-safe off"
+msgid "Not a favorite"
+msgstr ""
+
+#: crates/ff-core/src/radio/state.rs
+msgid "Streamer-safe"
+msgstr ""
+
+#: crates/ff-core/src/radio/state.rs
+msgid "Streamer-safe off"
 msgstr ""
 
 #. placeholders: {state}
@@ -12938,11 +12947,11 @@ msgstr ""
 msgid "Radio {state}."
 msgstr ""
 
-#. placeholders: {state}, {display_name}, {format}, {signal_label}, {round_py_int}, {safety}, {source}
+#. placeholders: {state}, {display_name}, {format}, {signal_label}, {round_py_int}, {safety}, {source}, {favorite}
 #: crates/ff-core/src/radio/state.rs
 msgid ""
 "Radio {state}. {display_name}, {format}. {signal_label}. Volume "
-"{round_py_int} percent. {safety}. Source: {source}."
+"{round_py_int} percent. {safety}. Source: {source}. {favorite}."
 msgstr ""
 
 #. placeholders: {source}
@@ -13048,6 +13057,16 @@ msgstr ""
 
 #: crates/ff-core/src/radio/state.rs
 msgid "The safety fallback is always on the dial."
+msgstr ""
+
+#. placeholders: {name}
+#: crates/ff-core/src/radio/state.rs
+msgid "{name} is already a favorite."
+msgstr ""
+
+#. placeholders: {name}
+#: crates/ff-core/src/radio/state.rs
+msgid "{name} is not a favorite."
 msgstr ""
 
 #. placeholders: {display_name}
@@ -13656,7 +13675,7 @@ msgstr ""
 msgid "past your duty window"
 msgstr ""
 
-#: crates/ff-core/src/sim/hos/clock.rs crates/ff-core/src/sim/hos.rs crates/ff-core/src/sim/team_shift.rs
+#: crates/ff-core/src/sim/hos/clock.rs crates/ff-core/src/sim/hos.rs crates/ff-core/src/sim/team_shift.rs crates/freight-fate/src/states/driving_core/state_helpers.rs
 msgid "driving"
 msgstr ""
 
@@ -14554,20 +14573,7 @@ msgid "assumed, concrete deck"
 msgstr ""
 
 #: crates/ff-core/src/sim/road_texture/song.rs
-msgid "whine"
-msgstr ""
-
-#: crates/ff-core/src/sim/road_texture/song.rs
 msgid "hum"
-msgstr ""
-
-#: crates/ff-core/src/sim/road_texture/song.rs
-msgid ", holding"
-msgstr ""
-
-#. placeholders: {grooves_origin}, {holding}
-#: crates/ff-core/src/sim/road_texture/song.rs
-msgid "whine ({grooves_origin}{holding})"
 msgstr ""
 
 #: crates/ff-core/src/sim/road_texture/song.rs
@@ -14897,7 +14903,7 @@ msgstr ""
 msgid "amount"
 msgstr ""
 
-#: crates/ff-core/src/sim/stimulant.rs crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
+#: crates/ff-core/src/sim/stimulant.rs crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
 msgid "group"
 msgstr ""
 
@@ -15033,6 +15039,24 @@ msgstr ""
 
 #: crates/ff-core/src/sim/touch_clutch.rs
 msgid "shifting"
+msgstr ""
+
+#. placeholders: {state}, {citation}
+#: crates/ff-core/src/sim/town_limits.rs
+msgid ""
+"assumed: no posting read on the town streets; {state}'s district limit, "
+"{citation}"
+msgstr ""
+
+#. placeholders: {state}
+#: crates/ff-core/src/sim/town_limits.rs
+msgid ""
+"assumed: no posting read on the town streets and no district limit on file "
+"for {state}; the street fallback"
+msgstr ""
+
+#: crates/ff-core/src/sim/town_limits.rs
+msgid "this state"
 msgstr ""
 
 #: crates/ff-core/src/sim/traffic_manager.rs
@@ -17670,10 +17694,6 @@ msgid "The joint at a bridge end: texture, not a decision."
 msgstr ""
 
 #: crates/ff-core/src/sound_catalog.rs
-msgid "Tires on concrete grooved across the lane: texture, not a decision."
-msgstr ""
-
-#: crates/ff-core/src/sound_catalog.rs
 msgid "Tires on a steel grate bridge deck: texture, not a decision."
 msgstr ""
 
@@ -18961,6 +18981,10 @@ msgstr ""
 
 #: crates/freight-fate/src/bindings.rs
 msgid "Save the station as a favorite"
+msgstr ""
+
+#: crates/freight-fate/src/bindings.rs
+msgid "Remove the station from favorites"
 msgstr ""
 
 #: crates/freight-fate/src/bindings.rs
@@ -20525,12 +20549,12 @@ msgstr ""
 msgid "{position} of {count}."
 msgstr ""
 
-#: crates/freight-fate/src/states/base/menu.rs crates/freight-fate/src/states/career_setback.rs crates/freight-fate/src/states/newspaper.rs
-msgid "Repeat this line."
-msgstr ""
-
 #: crates/freight-fate/src/states/base/menu.rs crates/freight-fate/src/states/logbook.rs
 msgid "Return to the previous menu."
+msgstr ""
+
+#: crates/freight-fate/src/states/base/menu.rs crates/freight-fate/src/states/career_setback.rs crates/freight-fate/src/states/newspaper.rs
+msgid "Repeat this line."
 msgstr ""
 
 #: crates/freight-fate/src/states/base/menu.rs
@@ -21486,7 +21510,7 @@ msgid "Distance: {distance_text}."
 msgstr ""
 
 #. placeholders: {pay_label}, {grouped}
-#: crates/freight-fate/src/states/city/board/details.rs crates/freight-fate/src/states/driving_menu_states/arrival.rs
+#: crates/freight-fate/src/states/city/board/details.rs crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
 msgid "{pay_label}: {grouped} dollars."
 msgstr ""
 
@@ -21849,6 +21873,15 @@ msgstr ""
 msgid "job"
 msgstr ""
 
+#: crates/freight-fate/src/states/city/terminal.rs
+msgid "Choose Back or use a two-finger scrub to return to the terminal."
+msgstr ""
+
+#: crates/freight-fate/src/states/city/terminal.rs
+msgid ""
+"Quit to main menu saves your career and returns you to the title screen."
+msgstr ""
+
 #: crates/freight-fate/src/states/city/terminal.rs crates/freight-fate/src/states/city.rs crates/freight-fate/src/states/driving_menu_states/arrival.rs
 msgid "Terminal"
 msgstr ""
@@ -21916,7 +21949,7 @@ msgstr ""
 msgid "Time and weather"
 msgstr ""
 
-#: crates/freight-fate/src/states/city/terminal.rs crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
+#: crates/freight-fate/src/states/city/terminal.rs crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
 msgid "pre-trip walk-around"
 msgstr ""
 
@@ -23430,11 +23463,11 @@ msgstr ""
 msgid "Wash truck: {f} percent road grime for {grouped} dollars"
 msgstr ""
 
-#: crates/freight-fate/src/states/city_garage.rs crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
+#: crates/freight-fate/src/states/city_garage.rs crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
 msgid "The tires are already in top shape."
 msgstr ""
 
-#: crates/freight-fate/src/states/city_garage.rs crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
+#: crates/freight-fate/src/states/city_garage.rs crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
 msgid "tire service"
 msgstr ""
 
@@ -23604,15 +23637,15 @@ msgstr ""
 msgid "brake service"
 msgstr ""
 
-#: crates/freight-fate/src/states/city_garage.rs crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
+#: crates/freight-fate/src/states/city_garage.rs crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
 msgid "The brakes are already in top shape."
 msgstr ""
 
-#: crates/freight-fate/src/states/city_garage.rs crates/freight-fate/src/states/driving_damage/maintenance.rs crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
+#: crates/freight-fate/src/states/city_garage.rs crates/freight-fate/src/states/driving_damage/maintenance.rs crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
 msgid "relined the brakes"
 msgstr ""
 
-#: crates/freight-fate/src/states/city_garage.rs crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
+#: crates/freight-fate/src/states/city_garage.rs crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
 msgid "Brakes relined."
 msgstr ""
 
@@ -24459,9 +24492,9 @@ msgstr ""
 msgid "Via {join}. Tap with three fingers for weather."
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #: crates/freight-fate/src/states/city_pickup_team.rs
-msgid "Depart with {name} driving, and ride along"
+msgid "Depart with {co_driver_name} driving, and ride along"
 msgstr ""
 
 #. placeholders: {who}
@@ -24475,21 +24508,23 @@ msgstr ""
 msgid "{who} You rest in the sleeper and hear the road. {terms}"
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #: crates/freight-fate/src/states/city_pickup_team.rs
-msgid "Depart with {name} driving, and sleep"
+msgid "Depart with {co_driver_name} driving, and sleep"
 msgstr ""
 
-#. placeholders: {who}, {name}
+#. placeholders: {who}, {co_driver_name}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/city_pickup_team.rs
-msgid "{who} You wake when {name} needs you, with a summary of the drive."
+msgid ""
+"{who} You wake when {co_driver_name} needs you, with a summary of the drive."
 msgstr ""
 
-#. placeholders: {who}, {name}, {terms}
+#. placeholders: {who}, {co_driver_name}, {terms}
 #: crates/freight-fate/src/states/city_pickup_team.rs crates/freight-fate/src/states/driving_team/handover.rs
 msgid ""
-"{who} You wake when {name} needs you, with a summary of the drive. {terms}"
+"{who} You wake when {co_driver_name} needs you, with a summary of the "
+"drive. {terms}"
 msgstr ""
 
 #: crates/freight-fate/src/states/cloud_save_states.rs
@@ -25908,13 +25943,29 @@ msgid ""
 msgstr ""
 
 #. placeholders: {favorite}
+#. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_controls/help.rs
-msgid "{favorite} saves the station as a favorite or removes it."
+msgid "{favorite} saves the station as a favorite."
+msgstr ""
+
+#. placeholders: {favorite}, {remove_favorite}
+#: crates/freight-fate/src/states/driving_controls/help.rs
+msgid ""
+"{favorite} saves the station as a favorite. {remove_favorite} removes it "
+"from favorites."
+msgstr ""
+
+#. placeholders: {remove_favorite}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_controls/help.rs
+msgid "{remove_favorite} removes it from favorites."
 msgstr ""
 
 #. placeholders: {radio_status}
 #: crates/freight-fate/src/states/driving_controls/help.rs
-msgid "{radio_status} speaks station, volume, and streamer-safe status."
+msgid ""
+"{radio_status} speaks station, favorite status, volume, and streamer-safe "
+"status."
 msgstr ""
 
 #. placeholders: {now_playing}
@@ -26364,8 +26415,9 @@ msgstr ""
 #. placeholders: {radio}, {favorite}, {radio_status}, {now_playing}
 #: crates/freight-fate/src/states/driving_controls/help.rs
 msgid ""
-"{radio} turns the radio on or off, {favorite} saves a favorite, "
-"{radio_status} reads radio status, and {now_playing} says what is playing."
+"{radio} turns the radio on or off, {favorite} saves or removes a favorite, "
+"{radio_status} reads radio status including whether the station is a "
+"favorite, and {now_playing} says what is playing."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_controls/help.rs
@@ -27823,7 +27875,7 @@ msgstr ""
 msgid "{cargo_condition_text}, {condition} percent"
 msgstr ""
 
-#: crates/freight-fate/src/states/driving_damage.rs crates/freight-fate/src/states/driving_menu_states/arrival.rs
+#: crates/freight-fate/src/states/driving_damage.rs crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
 msgid "Exception on the bill."
 msgstr ""
 
@@ -28490,7 +28542,7 @@ msgstr ""
 msgid "overhaul the engine"
 msgstr ""
 
-#: crates/freight-fate/src/states/driving_damage/maintenance.rs crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
+#: crates/freight-fate/src/states/driving_damage/maintenance.rs crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
 msgid "replaced the tires"
 msgstr ""
 
@@ -28680,6 +28732,10 @@ msgid ""
 "Dispatch moves the appointment so you can sleep, once per load. The load "
 "pays its base rate, with no on-time bonus. A third call inside a week costs "
 "dispatch trust."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_dispatch_call.rs
+msgid "Hang up and go back."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_dispatch_call.rs
@@ -28884,12 +28940,12 @@ msgstr ""
 msgid "trailer repair"
 msgstr ""
 
-#: crates/freight-fate/src/states/driving_dispatch_call.rs crates/freight-fate/src/states/driving_enforcement/inspections.rs crates/freight-fate/src/states/driving_pause_states.rs crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
+#: crates/freight-fate/src/states/driving_dispatch_call.rs crates/freight-fate/src/states/driving_enforcement/inspections.rs crates/freight-fate/src/states/driving_pause_states.rs crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
 msgid "on the carrier breakdown account"
 msgstr ""
 
 #. placeholders: {grouped}
-#: crates/freight-fate/src/states/driving_dispatch_call.rs crates/freight-fate/src/states/driving_enforcement/inspections.rs crates/freight-fate/src/states/driving_events/arrival.rs crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
+#: crates/freight-fate/src/states/driving_dispatch_call.rs crates/freight-fate/src/states/driving_enforcement/inspections.rs crates/freight-fate/src/states/driving_events/arrival.rs crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
 msgid "for {grouped} dollars"
 msgstr ""
 
@@ -32284,536 +32340,6 @@ msgstr ""
 msgid "Delivery complete"
 msgstr ""
 
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "Repositioned"
-msgstr ""
-
-#. placeholders: {grouped}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "Fines carried over from earlier loads: {grouped} dollars, settled."
-msgstr ""
-
-#. placeholders: {grouped}, {grouped2}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid ""
-"Pay for driving empty: {grouped} dollars. You now have {grouped2} dollars. "
-msgstr ""
-
-#. placeholders: {grouped2}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "You now have {grouped2} dollars."
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "No load and no pay. "
-msgstr ""
-
-#. placeholders: {destination}, {f}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "Drove without a trailer to {destination} in {f} hours."
-msgstr ""
-
-#. placeholders: {destination}, {f}, {clock_text}, {pay_clause}, {name}, {destination2}, {f2}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid ""
-"Drove without a trailer to {destination} in {f} hours. It is {clock_text}. "
-"{pay_clause}Parked at {name}. {destination2} dispatch board available. Fuel "
-"{f2} percent."
-msgstr ""
-
-#. placeholders: {f2}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "Fuel {f2} percent."
-msgstr ""
-
-#. placeholders: {destination2}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "{destination2} dispatch board available."
-msgstr ""
-
-#. placeholders: {pay_clause}, {name}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "{pay_clause}Parked at {name}."
-msgstr ""
-
-#. placeholders: {f}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "The empty run added {f} percent truck damage."
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "Claim against your own business"
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "Carrier carries the claim, on your record"
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "Freight claim."
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "Load refused."
-msgstr ""
-
-#. placeholders: {grouped}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid " Claim {grouped} dollars."
-msgstr ""
-
-#. placeholders: {grouped}, {claim}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "Pay down {grouped} dollars.{claim}"
-msgstr ""
-
-#. placeholders: {head}, {cargo_condition_text}, {f}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "{head} Load {cargo_condition_text}, {f} percent."
-msgstr ""
-
-#. placeholders: {head}, {cargo_condition_text}, {f}, {grouped}, {claim}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid ""
-"{head} Load {cargo_condition_text}, {f} percent. Pay down {grouped} "
-"dollars.{claim}"
-msgstr ""
-
-#. placeholders: {grouped}, {grouped2}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "No pay, {grouped} dollars gone, claim about {grouped2}."
-msgstr ""
-
-#. placeholders: {cargo_condition_text}, {f}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "Receiver refused the load, {cargo_condition_text} at {f} percent."
-msgstr ""
-
-#. placeholders: {cargo_condition_text}, {f}, {grouped}, {grouped2}, {claim_holder}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid ""
-"Receiver refused the load, {cargo_condition_text} at {f} percent. No pay, "
-"{grouped} dollars gone, claim about {grouped2}. {claim_holder}."
-msgstr ""
-
-#. placeholders: {grouped}, {grouped2}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "Claim about {grouped} dollars, {grouped2} off this settlement."
-msgstr ""
-
-#. placeholders: {cargo_condition_text}, {f}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid ""
-"Receiver took the load but noted damage, {cargo_condition_text} at {f} "
-"percent."
-msgstr ""
-
-#. placeholders: {cargo_condition_text}, {f}, {grouped}, {grouped2}, {claim_holder}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid ""
-"Receiver took the load but noted damage, {cargo_condition_text} at {f} "
-"percent. Claim about {grouped} dollars, {grouped2} off this settlement. "
-"{claim_holder}."
-msgstr ""
-
-#. placeholders: {cargo_condition_text}, {f}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid ""
-"The receiver noted damage on the paperwork: load arrived "
-"{cargo_condition_text} at {f} percent."
-msgstr ""
-
-#. placeholders: {cargo_condition_text}, {f}, {grouped}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid ""
-"The receiver noted damage on the paperwork: load arrived "
-"{cargo_condition_text} at {f} percent. {grouped} dollars held back."
-msgstr ""
-
-#. placeholders: {grouped}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "{grouped} dollars held back."
-msgstr ""
-
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "Carrier covers the repair."
-msgstr ""
-
-#. placeholders: {grouped}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "Deductible {grouped} dollars, safety bonus void."
-msgstr ""
-
-#. placeholders: {damage_reason}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "Preventable damage, {damage_reason}."
-msgstr ""
-
-#. placeholders: {damage_reason}, {grouped}, {f}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid ""
-"Preventable damage, {damage_reason}. Carrier covers the repair. Deductible "
-"{grouped} dollars, safety bonus void. Reputation down {f}."
-msgstr ""
-
-#. placeholders: {f}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "Reputation down {f}."
-msgstr ""
-
-#. placeholders: {grouped}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "This load covered {grouped} dollars of those charges."
-msgstr ""
-
-#. placeholders: {grouped}, {grouped2}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid ""
-"This load covered {grouped} dollars of those charges. {grouped2} dollars "
-"stays owed, paid down at a quarter of each settlement at most."
-msgstr ""
-
-#. placeholders: {grouped2}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid ""
-"{grouped2} dollars stays owed, paid down at a quarter of each settlement at "
-"most."
-msgstr ""
-
-#. placeholders: {speeding_tickets}, {grouped}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid ""
-"On-the-spot speeding tickets this trip: {speeding_tickets}, already paid, "
-"{grouped} dollars."
-msgstr ""
-
-#. placeholders: {jake_zone_fines}, {grouped}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid ""
-"Engine brake citations this trip: {jake_zone_fines}, already paid, "
-"{grouped} dollars."
-msgstr ""
-
-#. placeholders: {business_charge_summary}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "Owner-operator business costs: {business_charge_summary}."
-msgstr ""
-
-#. placeholders: {grouped}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "Manual transmission bonus: {grouped} dollars."
-msgstr ""
-
-#. placeholders: {grouped}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid ""
-"Balance owed: {grouped} dollars of this settlement paid it down, a quarter "
-"at most."
-msgstr ""
-
-#. placeholders: {grouped}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid " {grouped} dollars of advance still outstanding."
-msgstr ""
-
-#. placeholders: {grouped}, {outstanding}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid ""
-"Pay advance repaid from this settlement: {grouped} dollars.{outstanding}"
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "demanding freight"
-msgstr ""
-
-#. placeholders: {on_time_streak}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "a {on_time_streak}-delivery on-time streak"
-msgstr ""
-
-#. placeholders: {join}, {tail}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "Career experience bonus for {join}{tail}."
-msgstr ""
-
-#. placeholders: {rate_clause}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "Career experience is coming in {rate_clause}."
-msgstr ""
-
-#. placeholders: {grouped}, {reputation_text}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid ""
-"Dispatch trust bonus: {grouped} dollars for your reputation: "
-"{reputation_text}"
-msgstr ""
-
-#. placeholders: {f}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid " Receiver service after check-in took {f} hours."
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "These came off this settlement."
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "Billed to the carrier, not deducted from driver pay."
-msgstr ""
-
-#. placeholders: {grouped2}, {grouped3}, {charge_summary}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid ""
-"Charges {grouped2}: tolls {grouped3}, extra charges {charge_summary}."
-msgstr ""
-
-#. placeholders: {grouped4}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "Costs {grouped4}."
-msgstr ""
-
-#. placeholders: {f}, {label}, {destination}, {f2}, {else}, {receiver_service_clause}, {clock_text}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid ""
-"Delivered {f} tons of {label} to {destination} in {f2} hours, "
-"{else}.{receiver_service_clause} {clock_text}."
-msgstr ""
-
-#. placeholders: {f}, {label}, {destination}, {f2}, {else}, {receiver_service_clause}, {clock_text}, {pay_label}, {grouped}, {grouped2}, {grouped3}, {charge_summary}, {accessorial_clause}, {status_label}, {grouped4}, {grouped5}, {grouped6}, {grouped7}, {name}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid ""
-"Delivered {f} tons of {label} to {destination} in {f2} hours, "
-"{else}.{receiver_service_clause} {clock_text}. {pay_label}: {grouped} "
-"dollars. Charges {grouped2}: tolls {grouped3}, extra charges "
-"{charge_summary}. {accessorial_clause} Business status: {status_label}. "
-"Costs {grouped4}. Fines {grouped5}. Net {grouped6}, you have {grouped7}. "
-"Parked at {name}."
-msgstr ""
-
-#. placeholders: {grouped5}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "Fines {grouped5}."
-msgstr ""
-
-#. placeholders: {grouped6}, {grouped7}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "Net {grouped6}, you have {grouped7}."
-msgstr ""
-
-#. placeholders: {accessorial_clause}, {status_label}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "{accessorial_clause} Business status: {status_label}."
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "on time"
-msgstr ""
-
-#. placeholders: {grouped}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "On-time delivery bonus: {grouped} dollars."
-msgstr ""
-
-#. placeholders: {grouped}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "Early delivery bonus: {grouped} dollars."
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "tire wear"
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "brake wear"
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "engine wear"
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "road grime"
-msgstr ""
-
-#. placeholders: {f}, {meter}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "{f} percent {meter}"
-msgstr ""
-
-#. placeholders: {join}, {wear_parts}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "{join}, and {wear_parts}"
-msgstr ""
-
-#. placeholders: {joined}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "The run added {joined}."
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "No delivery bonus on this run."
-msgstr ""
-
-#. placeholders: {f}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "Truck damage added on this run: {f} percent."
-msgstr ""
-
-#. placeholders: {f}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "Fuel remaining: {f} percent."
-msgstr ""
-
-#. placeholders: {f}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "Truck damage now: {f} percent."
-msgstr ""
-
-#. placeholders: {grouped}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "Pay advance repaid: {grouped} dollars."
-msgstr ""
-
-#. placeholders: {grouped}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "Pay advance still outstanding: {grouped} dollars."
-msgstr ""
-
-#. placeholders: {grouped}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "Driver-responsibility charges this load: {grouped} dollars."
-msgstr ""
-
-#. placeholders: {grouped}, {grouped2}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid ""
-"Balance owed: {grouped} dollars of this settlement paid it down, leaving "
-"{grouped2} dollars owed."
-msgstr ""
-
-#. placeholders: {grouped}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "Business costs: {grouped} dollars."
-msgstr ""
-
-#. placeholders: {business_charge_summary}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "Business cost detail: {business_charge_summary}."
-msgstr ""
-
-#. placeholders: {grouped}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "Net {grouped} dollars."
-msgstr ""
-
-#. placeholders: {destination}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "On time in {destination}."
-msgstr ""
-
-#. placeholders: {destination}, {grouped}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "On time in {destination}. Net {grouped} dollars."
-msgstr ""
-
-#. placeholders: {destination}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "Late in {destination}."
-msgstr ""
-
-#. placeholders: {destination}, {grouped}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "Late in {destination}. Net {grouped} dollars."
-msgstr ""
-
-#. placeholders: {f}, {label}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "Load: {f} tons of {label}."
-msgstr ""
-
-#. placeholders: {f}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "Trip time: {f} hours."
-msgstr ""
-
-#. placeholders: {clock_text}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "It is {clock_text}."
-msgstr ""
-
-#. placeholders: {name}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "Parked at {name}."
-msgstr ""
-
-#. placeholders: {name}, {city}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "Parked at {name} in {city}."
-msgstr ""
-
-#. placeholders: {status_label}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "Business status: {status_label}."
-msgstr ""
-
-#. placeholders: {grouped}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "Tolls: {grouped} dollars."
-msgstr ""
-
-#. placeholders: {label}, {grouped}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "{label}: {grouped} dollars."
-msgstr ""
-
-#. placeholders: {f}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "Unloading took {f} minutes."
-msgstr ""
-
-#. placeholders: {grouped}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "Money after settlement: {grouped} dollars."
-msgstr ""
-
-#. placeholders: {join}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "Route: {join}."
-msgstr ""
-
-#. placeholders: {distance_text}
-#: crates/freight-fate/src/states/driving_menu_states/arrival.rs
-msgid "Distance credited: {distance_text}."
-msgstr ""
-
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_menu_states/arrival.rs
 msgid "The balance holds where it is."
@@ -32882,6 +32408,536 @@ msgstr ""
 #. placeholders: {name}
 #: crates/freight-fate/src/states/driving_menu_states/arrival.rs
 msgid "Continue to {name}"
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "Repositioned"
+msgstr ""
+
+#. placeholders: {grouped}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "Fines carried over from earlier loads: {grouped} dollars, settled."
+msgstr ""
+
+#. placeholders: {grouped}, {grouped2}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid ""
+"Pay for driving empty: {grouped} dollars. You now have {grouped2} dollars. "
+msgstr ""
+
+#. placeholders: {grouped2}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "You now have {grouped2} dollars."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "No load and no pay. "
+msgstr ""
+
+#. placeholders: {destination}, {f}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "Drove without a trailer to {destination} in {f} hours."
+msgstr ""
+
+#. placeholders: {destination}, {f}, {clock_text}, {pay_clause}, {name}, {destination2}, {f2}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid ""
+"Drove without a trailer to {destination} in {f} hours. It is {clock_text}. "
+"{pay_clause}Parked at {name}. {destination2} dispatch board available. Fuel "
+"{f2} percent."
+msgstr ""
+
+#. placeholders: {f2}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "Fuel {f2} percent."
+msgstr ""
+
+#. placeholders: {destination2}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "{destination2} dispatch board available."
+msgstr ""
+
+#. placeholders: {pay_clause}, {name}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "{pay_clause}Parked at {name}."
+msgstr ""
+
+#. placeholders: {f}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "The empty run added {f} percent truck damage."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "Claim against your own business"
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "Carrier carries the claim, on your record"
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "Freight claim."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "Load refused."
+msgstr ""
+
+#. placeholders: {grouped}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid " Claim {grouped} dollars."
+msgstr ""
+
+#. placeholders: {grouped}, {claim}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "Pay down {grouped} dollars.{claim}"
+msgstr ""
+
+#. placeholders: {head}, {cargo_condition_text}, {f}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "{head} Load {cargo_condition_text}, {f} percent."
+msgstr ""
+
+#. placeholders: {head}, {cargo_condition_text}, {f}, {grouped}, {claim}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid ""
+"{head} Load {cargo_condition_text}, {f} percent. Pay down {grouped} "
+"dollars.{claim}"
+msgstr ""
+
+#. placeholders: {grouped}, {grouped2}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "No pay, {grouped} dollars gone, claim about {grouped2}."
+msgstr ""
+
+#. placeholders: {cargo_condition_text}, {f}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "Receiver refused the load, {cargo_condition_text} at {f} percent."
+msgstr ""
+
+#. placeholders: {cargo_condition_text}, {f}, {grouped}, {grouped2}, {claim_holder}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid ""
+"Receiver refused the load, {cargo_condition_text} at {f} percent. No pay, "
+"{grouped} dollars gone, claim about {grouped2}. {claim_holder}."
+msgstr ""
+
+#. placeholders: {grouped}, {grouped2}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "Claim about {grouped} dollars, {grouped2} off this settlement."
+msgstr ""
+
+#. placeholders: {cargo_condition_text}, {f}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid ""
+"Receiver took the load but noted damage, {cargo_condition_text} at {f} "
+"percent."
+msgstr ""
+
+#. placeholders: {cargo_condition_text}, {f}, {grouped}, {grouped2}, {claim_holder}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid ""
+"Receiver took the load but noted damage, {cargo_condition_text} at {f} "
+"percent. Claim about {grouped} dollars, {grouped2} off this settlement. "
+"{claim_holder}."
+msgstr ""
+
+#. placeholders: {cargo_condition_text}, {f}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid ""
+"The receiver noted damage on the paperwork: load arrived "
+"{cargo_condition_text} at {f} percent."
+msgstr ""
+
+#. placeholders: {cargo_condition_text}, {f}, {grouped}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid ""
+"The receiver noted damage on the paperwork: load arrived "
+"{cargo_condition_text} at {f} percent. {grouped} dollars held back."
+msgstr ""
+
+#. placeholders: {grouped}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "{grouped} dollars held back."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "Carrier covers the repair."
+msgstr ""
+
+#. placeholders: {grouped}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "Deductible {grouped} dollars, safety bonus void."
+msgstr ""
+
+#. placeholders: {damage_reason}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "Preventable damage, {damage_reason}."
+msgstr ""
+
+#. placeholders: {damage_reason}, {grouped}, {f}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid ""
+"Preventable damage, {damage_reason}. Carrier covers the repair. Deductible "
+"{grouped} dollars, safety bonus void. Reputation down {f}."
+msgstr ""
+
+#. placeholders: {f}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "Reputation down {f}."
+msgstr ""
+
+#. placeholders: {grouped}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "This load covered {grouped} dollars of those charges."
+msgstr ""
+
+#. placeholders: {grouped}, {grouped2}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid ""
+"This load covered {grouped} dollars of those charges. {grouped2} dollars "
+"stays owed, paid down at a quarter of each settlement at most."
+msgstr ""
+
+#. placeholders: {grouped2}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid ""
+"{grouped2} dollars stays owed, paid down at a quarter of each settlement at "
+"most."
+msgstr ""
+
+#. placeholders: {speeding_tickets}, {grouped}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid ""
+"On-the-spot speeding tickets this trip: {speeding_tickets}, already paid, "
+"{grouped} dollars."
+msgstr ""
+
+#. placeholders: {jake_zone_fines}, {grouped}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid ""
+"Engine brake citations this trip: {jake_zone_fines}, already paid, "
+"{grouped} dollars."
+msgstr ""
+
+#. placeholders: {business_charge_summary}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "Owner-operator business costs: {business_charge_summary}."
+msgstr ""
+
+#. placeholders: {grouped}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "Manual transmission bonus: {grouped} dollars."
+msgstr ""
+
+#. placeholders: {grouped}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid ""
+"Balance owed: {grouped} dollars of this settlement paid it down, a quarter "
+"at most."
+msgstr ""
+
+#. placeholders: {grouped}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid " {grouped} dollars of advance still outstanding."
+msgstr ""
+
+#. placeholders: {grouped}, {outstanding}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid ""
+"Pay advance repaid from this settlement: {grouped} dollars.{outstanding}"
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "demanding freight"
+msgstr ""
+
+#. placeholders: {on_time_streak}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "a {on_time_streak}-delivery on-time streak"
+msgstr ""
+
+#. placeholders: {join}, {tail}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "Career experience bonus for {join}{tail}."
+msgstr ""
+
+#. placeholders: {rate_clause}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "Career experience is coming in {rate_clause}."
+msgstr ""
+
+#. placeholders: {grouped}, {reputation_text}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid ""
+"Dispatch trust bonus: {grouped} dollars for your reputation: "
+"{reputation_text}"
+msgstr ""
+
+#. placeholders: {f}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid " Receiver service after check-in took {f} hours."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "These came off this settlement."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "Billed to the carrier, not deducted from driver pay."
+msgstr ""
+
+#. placeholders: {grouped2}, {grouped3}, {charge_summary}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid ""
+"Charges {grouped2}: tolls {grouped3}, extra charges {charge_summary}."
+msgstr ""
+
+#. placeholders: {grouped4}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "Costs {grouped4}."
+msgstr ""
+
+#. placeholders: {f}, {label}, {destination}, {f2}, {else}, {receiver_service_clause}, {clock_text}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid ""
+"Delivered {f} tons of {label} to {destination} in {f2} hours, "
+"{else}.{receiver_service_clause} {clock_text}."
+msgstr ""
+
+#. placeholders: {f}, {label}, {destination}, {f2}, {else}, {receiver_service_clause}, {clock_text}, {pay_label}, {grouped}, {grouped2}, {grouped3}, {charge_summary}, {accessorial_clause}, {status_label}, {grouped4}, {grouped5}, {grouped6}, {grouped7}, {name}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid ""
+"Delivered {f} tons of {label} to {destination} in {f2} hours, "
+"{else}.{receiver_service_clause} {clock_text}. {pay_label}: {grouped} "
+"dollars. Charges {grouped2}: tolls {grouped3}, extra charges "
+"{charge_summary}. {accessorial_clause} Business status: {status_label}. "
+"Costs {grouped4}. Fines {grouped5}. Net {grouped6}, you have {grouped7}. "
+"Parked at {name}."
+msgstr ""
+
+#. placeholders: {grouped5}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "Fines {grouped5}."
+msgstr ""
+
+#. placeholders: {grouped6}, {grouped7}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "Net {grouped6}, you have {grouped7}."
+msgstr ""
+
+#. placeholders: {accessorial_clause}, {status_label}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "{accessorial_clause} Business status: {status_label}."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "on time"
+msgstr ""
+
+#. placeholders: {grouped}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "On-time delivery bonus: {grouped} dollars."
+msgstr ""
+
+#. placeholders: {grouped}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "Early delivery bonus: {grouped} dollars."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "tire wear"
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "brake wear"
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "engine wear"
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "road grime"
+msgstr ""
+
+#. placeholders: {f}, {meter}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "{f} percent {meter}"
+msgstr ""
+
+#. placeholders: {join}, {wear_parts}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "{join}, and {wear_parts}"
+msgstr ""
+
+#. placeholders: {joined}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "The run added {joined}."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "No delivery bonus on this run."
+msgstr ""
+
+#. placeholders: {f}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "Truck damage added on this run: {f} percent."
+msgstr ""
+
+#. placeholders: {f}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "Fuel remaining: {f} percent."
+msgstr ""
+
+#. placeholders: {f}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "Truck damage now: {f} percent."
+msgstr ""
+
+#. placeholders: {grouped}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "Pay advance repaid: {grouped} dollars."
+msgstr ""
+
+#. placeholders: {grouped}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "Pay advance still outstanding: {grouped} dollars."
+msgstr ""
+
+#. placeholders: {grouped}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "Driver-responsibility charges this load: {grouped} dollars."
+msgstr ""
+
+#. placeholders: {grouped}, {grouped2}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid ""
+"Balance owed: {grouped} dollars of this settlement paid it down, leaving "
+"{grouped2} dollars owed."
+msgstr ""
+
+#. placeholders: {grouped}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "Business costs: {grouped} dollars."
+msgstr ""
+
+#. placeholders: {business_charge_summary}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "Business cost detail: {business_charge_summary}."
+msgstr ""
+
+#. placeholders: {grouped}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "Net {grouped} dollars."
+msgstr ""
+
+#. placeholders: {destination}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "On time in {destination}."
+msgstr ""
+
+#. placeholders: {destination}, {grouped}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "On time in {destination}. Net {grouped} dollars."
+msgstr ""
+
+#. placeholders: {destination}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "Late in {destination}."
+msgstr ""
+
+#. placeholders: {destination}, {grouped}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "Late in {destination}. Net {grouped} dollars."
+msgstr ""
+
+#. placeholders: {f}, {label}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "Load: {f} tons of {label}."
+msgstr ""
+
+#. placeholders: {f}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "Trip time: {f} hours."
+msgstr ""
+
+#. placeholders: {clock_text}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
+msgid "It is {clock_text}."
+msgstr ""
+
+#. placeholders: {name}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "Parked at {name}."
+msgstr ""
+
+#. placeholders: {name}, {city}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "Parked at {name} in {city}."
+msgstr ""
+
+#. placeholders: {status_label}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "Business status: {status_label}."
+msgstr ""
+
+#. placeholders: {grouped}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "Tolls: {grouped} dollars."
+msgstr ""
+
+#. placeholders: {label}, {grouped}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "{label}: {grouped} dollars."
+msgstr ""
+
+#. placeholders: {f}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "Unloading took {f} minutes."
+msgstr ""
+
+#. placeholders: {grouped}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "Money after settlement: {grouped} dollars."
+msgstr ""
+
+#. placeholders: {join}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "Route: {join}."
+msgstr ""
+
+#. placeholders: {distance_text}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
+msgid "Distance credited: {distance_text}."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_menu_states/badges.rs
@@ -33113,6 +33169,10 @@ msgstr ""
 
 #: crates/freight-fate/src/states/driving_menu_states/facility_arrival.rs
 msgid "Docked. Unloading cargo."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_menu_states/facility_arrival.rs
+msgid "receiver unloading"
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_menu_states/facility_arrival.rs
@@ -35645,322 +35705,6 @@ msgid ""
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "The truck does not need repair."
-msgstr ""
-
-#. placeholders: {grouped}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "Repair costs {grouped} dollars."
-msgstr ""
-
-#. placeholders: {grouped}
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "Repair costs {grouped} dollars. You cannot afford it."
-msgstr ""
-
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "You cannot afford it."
-msgstr ""
-
-#. placeholders: {grouped}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "Truck repaired for {grouped} dollars."
-msgstr ""
-
-#. placeholders: {grouped}, {clock_text}, {grouped2}, {deadline_text}
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid ""
-"Truck repaired for {grouped} dollars. It is {clock_text}. You have "
-"{grouped2} dollars. {deadline_text}"
-msgstr ""
-
-#. placeholders: {f}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "Shop repaired {f} percent damage on the carrier account."
-msgstr ""
-
-#. placeholders: {f}, {clock_text}, {deadline_text}
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid ""
-"Shop repaired {f} percent damage on the carrier account. It is "
-"{clock_text}. {deadline_text}"
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "The truck does not need roadside assistance."
-msgstr ""
-
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "A repair shop can."
-msgstr ""
-
-#. placeholders: {f}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "A roadside patch cannot bring the truck under {f} percent damage."
-msgstr ""
-
-#. placeholders: {f}
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid ""
-"A roadside patch cannot bring the truck under {f} percent damage. A repair "
-"shop can."
-msgstr ""
-
-#. placeholders: {grouped}, {grouped2}
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid ""
-"Roadside assistance costs {grouped} dollars and you have {grouped2} dollars."
-msgstr ""
-
-#. placeholders: {f}, {billing}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid ""
-"Roadside assistance patched the truck to {f} percent damage {billing}."
-msgstr ""
-
-#. placeholders: {f}, {billing}, {clock_text}, {deadline_text}
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid ""
-"Roadside assistance patched the truck to {f} percent damage {billing}. It "
-"is {clock_text}. {deadline_text}"
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "Tires: top shape"
-msgstr ""
-
-#. placeholders: {f}
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "Replace tires: {f} percent wear, carrier billed"
-msgstr ""
-
-#. placeholders: {f}, {grouped}
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "Replace tires: {f} percent wear for {grouped} dollars"
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "road tire service"
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "Tires replaced."
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "road brake service"
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "a brake job"
-msgstr ""
-
-#. placeholders: {py_capitalize}, {grouped}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "{py_capitalize} costs {grouped} dollars here."
-msgstr ""
-
-#. placeholders: {py_capitalize}, {grouped}
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "{py_capitalize} costs {grouped} dollars here. You cannot afford it."
-msgstr ""
-
-#. placeholders: {carrier_done}, {f}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "The shop {carrier_done} at {f} percent wear on the carrier account."
-msgstr ""
-
-#. placeholders: {carrier_done}, {f}, {clock_text}, {deadline_text}
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid ""
-"The shop {carrier_done} at {f} percent wear on the carrier account. It is "
-"{clock_text}. {deadline_text}"
-msgstr ""
-
-#. placeholders: {done_say}, {grouped}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "{done_say} {grouped} dollars."
-msgstr ""
-
-#. placeholders: {done_say}, {grouped}, {clock_text}, {grouped2}, {deadline_text}
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid ""
-"{done_say} {grouped} dollars. It is {clock_text}. You have {grouped2} "
-"dollars. {deadline_text}"
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "1 cent"
-msgstr ""
-
-#. placeholders: {cents}
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "{cents} cents"
-msgstr ""
-
-#. placeholders: {label}
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "{label}: free with your fuel purchase"
-msgstr ""
-
-#. placeholders: {label}
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "{label}: free with your loyalty reward"
-msgstr ""
-
-#. placeholders: {label}
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "{label}: free"
-msgstr ""
-
-#. placeholders: {label}, {buff_price_amount}, {grouped}
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid ""
-"The {label} costs {buff_price_amount} and you have {grouped} dollars."
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs crates/freight-fate/src/states/online_states/profile.rs
-msgid "label"
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "rate"
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "Free with your loyalty reward."
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "Free with your fuel purchase."
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "Free."
-msgstr ""
-
-#. placeholders: {buff_price_amount}, {grouped}
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "{buff_price_amount}. You have {grouped} dollars."
-msgstr ""
-
-#. placeholders: {purchased}, {billing}, {clock_text}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "{purchased} {billing} It is {clock_text}."
-msgstr ""
-
-#. placeholders: {purchased}, {billing}, {clock_text}, {deadline_text}
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "{purchased} {billing} It is {clock_text}. {deadline_text}"
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "No lift while the last stimulant lasts."
-msgstr ""
-
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "Pull back onto the highway."
-msgstr ""
-
-#. placeholders: {name}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "{name} is closed."
-msgstr ""
-
-#. placeholders: {name}
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "{name} is closed. Pull back onto the highway."
-msgstr ""
-
-#. placeholders: {name}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "Inspection check-in complete at {name}."
-msgstr ""
-
-#. placeholders: {name}, {clock_text}, {deadline_text}
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid ""
-"Inspection check-in complete at {name}. The inspection decal on the "
-"windshield gets you waved straight back onto the highway. It is "
-"{clock_text}. {deadline_text}"
-msgstr ""
-
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid ""
-"The inspection decal on the windshield gets you waved straight back onto "
-"the highway."
-msgstr ""
-
-#. placeholders: {name}, {safety_record_line}, {clock_text}, {deadline_text}
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid ""
-"Inspection check-in complete at {name}. Officers wave you straight back "
-"onto the highway. {safety_record_line} It is {clock_text}. {deadline_text}"
-msgstr ""
-
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "Officers wave you straight back onto the highway."
-msgstr ""
-
-#. placeholders: {safety_record_line}, {clock_text}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "{safety_record_line} It is {clock_text}."
-msgstr ""
-
-#. placeholders: {name}, {outcome}, {safety_record_line}, {clock_text}, {deadline_text}
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid ""
-"Inspection check-in complete at {name}. Officers pull you into the "
-"inspection lane. {outcome} {safety_record_line} It is {clock_text}. "
-"{deadline_text}"
-msgstr ""
-
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "Officers pull you into the inspection lane."
-msgstr ""
-
-#. placeholders: {outcome}, {safety_record_line}, {clock_text}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "{outcome} {safety_record_line} It is {clock_text}."
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid ""
-"Nothing to write up: tires, brakes, lights and the trailer would all pass."
-msgstr ""
-
-#. placeholders: {f}, {body}, {clock_text}, {deadline_text}
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid ""
-"Walk-around done, {f} minutes. {body} It is {clock_text}. {deadline_text}"
-msgstr ""
-
-#. placeholders: {body}, {clock_text}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "{body} It is {clock_text}."
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
 msgid "No real-time parking data nearby."
 msgstr ""
 
@@ -36054,7 +35798,7 @@ msgstr ""
 msgid "CAT Scale weigh"
 msgstr ""
 
-#: crates/freight-fate/src/states/driving_rest_states/rest_stop/cat_scale.rs crates/freight-fate/src/states/driving_rest_states/rest_stop/chains.rs crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/cat_scale.rs crates/freight-fate/src/states/driving_rest_states/rest_stop/chains.rs crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
 msgid "Billed to the carrier."
 msgstr ""
 
@@ -36126,6 +35870,322 @@ msgstr ""
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_rest_states/rest_stop/chains.rs
 msgid "{billing} It is {clock_text}."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid "The truck does not need repair."
+msgstr ""
+
+#. placeholders: {grouped}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid "Repair costs {grouped} dollars."
+msgstr ""
+
+#. placeholders: {grouped}
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid "Repair costs {grouped} dollars. You cannot afford it."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid "You cannot afford it."
+msgstr ""
+
+#. placeholders: {grouped}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid "Truck repaired for {grouped} dollars."
+msgstr ""
+
+#. placeholders: {grouped}, {clock_text}, {grouped2}, {deadline_text}
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid ""
+"Truck repaired for {grouped} dollars. It is {clock_text}. You have "
+"{grouped2} dollars. {deadline_text}"
+msgstr ""
+
+#. placeholders: {f}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid "Shop repaired {f} percent damage on the carrier account."
+msgstr ""
+
+#. placeholders: {f}, {clock_text}, {deadline_text}
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid ""
+"Shop repaired {f} percent damage on the carrier account. It is "
+"{clock_text}. {deadline_text}"
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid "The truck does not need roadside assistance."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid "A repair shop can."
+msgstr ""
+
+#. placeholders: {f}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid "A roadside patch cannot bring the truck under {f} percent damage."
+msgstr ""
+
+#. placeholders: {f}
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid ""
+"A roadside patch cannot bring the truck under {f} percent damage. A repair "
+"shop can."
+msgstr ""
+
+#. placeholders: {grouped}, {grouped2}
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid ""
+"Roadside assistance costs {grouped} dollars and you have {grouped2} dollars."
+msgstr ""
+
+#. placeholders: {f}, {billing}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid ""
+"Roadside assistance patched the truck to {f} percent damage {billing}."
+msgstr ""
+
+#. placeholders: {f}, {billing}, {clock_text}, {deadline_text}
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid ""
+"Roadside assistance patched the truck to {f} percent damage {billing}. It "
+"is {clock_text}. {deadline_text}"
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid "Tires: top shape"
+msgstr ""
+
+#. placeholders: {f}
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid "Replace tires: {f} percent wear, carrier billed"
+msgstr ""
+
+#. placeholders: {f}, {grouped}
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid "Replace tires: {f} percent wear for {grouped} dollars"
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid "road tire service"
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid "Tires replaced."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid "road brake service"
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid "a brake job"
+msgstr ""
+
+#. placeholders: {py_capitalize}, {grouped}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid "{py_capitalize} costs {grouped} dollars here."
+msgstr ""
+
+#. placeholders: {py_capitalize}, {grouped}
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid "{py_capitalize} costs {grouped} dollars here. You cannot afford it."
+msgstr ""
+
+#. placeholders: {carrier_done}, {f}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid "The shop {carrier_done} at {f} percent wear on the carrier account."
+msgstr ""
+
+#. placeholders: {carrier_done}, {f}, {clock_text}, {deadline_text}
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid ""
+"The shop {carrier_done} at {f} percent wear on the carrier account. It is "
+"{clock_text}. {deadline_text}"
+msgstr ""
+
+#. placeholders: {done_say}, {grouped}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid "{done_say} {grouped} dollars."
+msgstr ""
+
+#. placeholders: {done_say}, {grouped}, {clock_text}, {grouped2}, {deadline_text}
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid ""
+"{done_say} {grouped} dollars. It is {clock_text}. You have {grouped2} "
+"dollars. {deadline_text}"
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid "1 cent"
+msgstr ""
+
+#. placeholders: {cents}
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid "{cents} cents"
+msgstr ""
+
+#. placeholders: {label}
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid "{label}: free with your fuel purchase"
+msgstr ""
+
+#. placeholders: {label}
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid "{label}: free with your loyalty reward"
+msgstr ""
+
+#. placeholders: {label}
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid "{label}: free"
+msgstr ""
+
+#. placeholders: {label}, {buff_price_amount}, {grouped}
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid ""
+"The {label} costs {buff_price_amount} and you have {grouped} dollars."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs crates/freight-fate/src/states/online_states/profile.rs
+msgid "label"
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid "rate"
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid "Free with your loyalty reward."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid "Free with your fuel purchase."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid "Free."
+msgstr ""
+
+#. placeholders: {buff_price_amount}, {grouped}
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid "{buff_price_amount}. You have {grouped} dollars."
+msgstr ""
+
+#. placeholders: {purchased}, {billing}, {clock_text}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid "{purchased} {billing} It is {clock_text}."
+msgstr ""
+
+#. placeholders: {purchased}, {billing}, {clock_text}, {deadline_text}
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid "{purchased} {billing} It is {clock_text}. {deadline_text}"
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid "No lift while the last stimulant lasts."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid "Pull back onto the highway."
+msgstr ""
+
+#. placeholders: {name}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid "{name} is closed."
+msgstr ""
+
+#. placeholders: {name}
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid "{name} is closed. Pull back onto the highway."
+msgstr ""
+
+#. placeholders: {name}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid "Inspection check-in complete at {name}."
+msgstr ""
+
+#. placeholders: {name}, {clock_text}, {deadline_text}
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid ""
+"Inspection check-in complete at {name}. The inspection decal on the "
+"windshield gets you waved straight back onto the highway. It is "
+"{clock_text}. {deadline_text}"
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid ""
+"The inspection decal on the windshield gets you waved straight back onto "
+"the highway."
+msgstr ""
+
+#. placeholders: {name}, {safety_record_line}, {clock_text}, {deadline_text}
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid ""
+"Inspection check-in complete at {name}. Officers wave you straight back "
+"onto the highway. {safety_record_line} It is {clock_text}. {deadline_text}"
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid "Officers wave you straight back onto the highway."
+msgstr ""
+
+#. placeholders: {safety_record_line}, {clock_text}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid "{safety_record_line} It is {clock_text}."
+msgstr ""
+
+#. placeholders: {name}, {outcome}, {safety_record_line}, {clock_text}, {deadline_text}
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid ""
+"Inspection check-in complete at {name}. Officers pull you into the "
+"inspection lane. {outcome} {safety_record_line} It is {clock_text}. "
+"{deadline_text}"
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid "Officers pull you into the inspection lane."
+msgstr ""
+
+#. placeholders: {outcome}, {safety_record_line}, {clock_text}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid "{outcome} {safety_record_line} It is {clock_text}."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid ""
+"Nothing to write up: tires, brakes, lights and the trailer would all pass."
+msgstr ""
+
+#. placeholders: {f}, {body}, {clock_text}, {deadline_text}
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid ""
+"Walk-around done, {f} minutes. {body} It is {clock_text}. {deadline_text}"
+msgstr ""
+
+#. placeholders: {body}, {clock_text}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
+msgid "{body} It is {clock_text}."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_rest_states/roadside.rs
@@ -37110,9 +37170,9 @@ msgstr ""
 msgid "trainer"
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #: crates/freight-fate/src/states/driving_team.rs
-msgid "{name} has the truck at the receiver's gate."
+msgid "{co_driver_name} has the truck at the receiver's gate."
 msgstr ""
 
 #. one sentence of a longer line
@@ -37120,15 +37180,16 @@ msgstr ""
 msgid "Their hours are up."
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_team.rs
-msgid "{name} has parked and hands you the wheel."
+msgid "{co_driver_name} has parked and hands you the wheel."
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #: crates/freight-fate/src/states/driving_team.rs
-msgid "{name} has parked and hands you the wheel. Their hours are up."
+msgid ""
+"{co_driver_name} has parked and hands you the wheel. Their hours are up."
 msgstr ""
 
 #. one sentence of a longer line
@@ -37136,32 +37197,33 @@ msgstr ""
 msgid "Their hours are up, and yours reach the receiver."
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #: crates/freight-fate/src/states/driving_team.rs
 msgid ""
-"{name} has parked and hands you the wheel. Their hours are up, and yours "
-"reach the receiver."
+"{co_driver_name} has parked and hands you the wheel. Their hours are up, "
+"and yours reach the receiver."
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_team.rs
 msgid ""
-"{name} stopped on the shoulder with no lot in reach and hands you the wheel."
+"{co_driver_name} stopped on the shoulder with no lot in reach and hands you "
+"the wheel."
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #: crates/freight-fate/src/states/driving_team.rs
 msgid ""
-"{name} stopped on the shoulder with no lot in reach and hands you the "
-"wheel. Their hours are up."
+"{co_driver_name} stopped on the shoulder with no lot in reach and hands you "
+"the wheel. Their hours are up."
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #: crates/freight-fate/src/states/driving_team.rs
 msgid ""
-"{name} stopped on the shoulder with no lot in reach and hands you the "
-"wheel. Their hours are up, and yours reach the receiver."
+"{co_driver_name} stopped on the shoulder with no lot in reach and hands you "
+"the wheel. Their hours are up, and yours reach the receiver."
 msgstr ""
 
 #. one sentence of a longer line
@@ -37169,49 +37231,52 @@ msgstr ""
 msgid "Their break is due."
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_team.rs
-msgid "{name} stopped on the shoulder and hands you the wheel."
+msgid "{co_driver_name} stopped on the shoulder and hands you the wheel."
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #: crates/freight-fate/src/states/driving_team.rs
 msgid ""
-"{name} stopped on the shoulder and hands you the wheel. Their break is due."
+"{co_driver_name} stopped on the shoulder and hands you the wheel. Their "
+"break is due."
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #: crates/freight-fate/src/states/driving_team.rs
-msgid "{name} has parked and hands you the wheel. Your 10-hour rest is in."
+msgid ""
+"{co_driver_name} has parked and hands you the wheel. Your 10-hour rest is "
+"in."
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_team.rs
-msgid "{name} parked when their hours ran out, and you slept on."
+msgid "{co_driver_name} parked when their hours ran out, and you slept on."
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #: crates/freight-fate/src/states/driving_team.rs
 msgid ""
-"{name} parked when their hours ran out, and you slept on. Your 10-hour rest "
-"is in."
+"{co_driver_name} parked when their hours ran out, and you slept on. Your "
+"10-hour rest is in."
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_team.rs
 msgid ""
-"{name} pulled onto the shoulder when their hours ran out, with no lot in "
-"reach, and you slept on there."
+"{co_driver_name} pulled onto the shoulder when their hours ran out, with no "
+"lot in reach, and you slept on there."
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #: crates/freight-fate/src/states/driving_team.rs
 msgid ""
-"{name} pulled onto the shoulder when their hours ran out, with no lot in "
-"reach, and you slept on there. Your 10-hour rest is in."
+"{co_driver_name} pulled onto the shoulder when their hours ran out, with no "
+"lot in reach, and you slept on there. Your 10-hour rest is in."
 msgstr ""
 
 #. one sentence of a longer line
@@ -37219,17 +37284,17 @@ msgstr ""
 msgid "Their hours run out before the next place to park."
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_team.rs
-msgid "{name} has parked for the end of their shift."
+msgid "{co_driver_name} has parked for the end of their shift."
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #: crates/freight-fate/src/states/driving_team.rs
 msgid ""
-"{name} has parked for the end of their shift. Their hours run out before "
-"the next place to park."
+"{co_driver_name} has parked for the end of their shift. Their hours run out "
+"before the next place to park."
 msgstr ""
 
 #. one sentence of a longer line
@@ -37237,15 +37302,15 @@ msgstr ""
 msgid "The truck took damage."
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_team.rs
-msgid "{name} needs you."
+msgid "{co_driver_name} needs you."
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #: crates/freight-fate/src/states/driving_team.rs
-msgid "{name} needs you. The truck took damage."
+msgid "{co_driver_name} needs you. The truck took damage."
 msgstr ""
 
 #. one sentence of a longer line
@@ -37253,9 +37318,9 @@ msgstr ""
 msgid "The tank is empty."
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #: crates/freight-fate/src/states/driving_team.rs
-msgid "{name} needs you. The tank is empty."
+msgid "{co_driver_name} needs you. The tank is empty."
 msgstr ""
 
 #. one sentence of a longer line
@@ -37263,9 +37328,9 @@ msgstr ""
 msgid "The truck has left the road."
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #: crates/freight-fate/src/states/driving_team.rs
-msgid "{name} needs you. The truck has left the road."
+msgid "{co_driver_name} needs you. The truck has left the road."
 msgstr ""
 
 #. one sentence of a longer line
@@ -37273,9 +37338,9 @@ msgstr ""
 msgid "The truck is stopped and will not go on."
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #: crates/freight-fate/src/states/driving_team.rs
-msgid "{name} needs you. The truck is stopped and will not go on."
+msgid "{co_driver_name} needs you. The truck is stopped and will not go on."
 msgstr ""
 
 #. one sentence of a longer line
@@ -37283,9 +37348,9 @@ msgstr ""
 msgid "There is not enough money for fuel."
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #: crates/freight-fate/src/states/driving_team.rs
-msgid "{name} needs you. There is not enough money for fuel."
+msgid "{co_driver_name} needs you. There is not enough money for fuel."
 msgstr ""
 
 #. one sentence of a longer line
@@ -37293,9 +37358,9 @@ msgstr ""
 msgid "A trooper has the truck stopped."
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #: crates/freight-fate/src/states/driving_team.rs
-msgid "{name} needs you. A trooper has the truck stopped."
+msgid "{co_driver_name} needs you. A trooper has the truck stopped."
 msgstr ""
 
 #. one sentence of a longer line
@@ -37303,9 +37368,9 @@ msgstr ""
 msgid "The lot is full."
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #: crates/freight-fate/src/states/driving_team.rs
-msgid "{name} needs you. The lot is full."
+msgid "{co_driver_name} needs you. The lot is full."
 msgstr ""
 
 #. one sentence of a longer line
@@ -37314,21 +37379,22 @@ msgid ""
 "The chain control is holding the truck, and there are no chains aboard."
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #: crates/freight-fate/src/states/driving_team.rs
 msgid ""
-"{name} needs you. The chain control is holding the truck, and there are no "
-"chains aboard."
+"{co_driver_name} needs you. The chain control is holding the truck, and "
+"there are no chains aboard."
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #: crates/freight-fate/src/states/driving_team.rs
-msgid "{name} has the truck stopped and needs you to choose what to do."
+msgid ""
+"{co_driver_name} has the truck stopped and needs you to choose what to do."
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #: crates/freight-fate/src/states/driving_team.rs
-msgid "{name} needs you to decide this one."
+msgid "{co_driver_name} needs you to decide this one."
 msgstr ""
 
 #. placeholders: {duration_text}
@@ -37351,9 +37417,9 @@ msgstr ""
 msgid "You slept {game_minutes} minutes."
 msgstr ""
 
-#. placeholders: {name}, {distance_text}
+#. placeholders: {co_driver_name}, {distance_text}
 #: crates/freight-fate/src/states/driving_team.rs
-msgid "{name} drove {distance_text}"
+msgid "{co_driver_name} drove {distance_text}"
 msgstr ""
 
 #. placeholders: {stop}
@@ -37361,21 +37427,22 @@ msgstr ""
 msgid " and fueled at {stop}"
 msgstr ""
 
-#. placeholders: {name}, {round}
+#. placeholders: {co_driver_name}, {round}
 #: crates/freight-fate/src/states/driving_team/handover.rs
 msgid ""
-"You pay {name} {round} percent of the settlement for the miles they drive."
+"You pay {co_driver_name} {round} percent of the settlement for the miles "
+"they drive."
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #: crates/freight-fate/src/states/driving_team/handover.rs
-msgid "Miles {name} drives pay you half."
+msgid "Miles {co_driver_name} drives pay you half."
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_team/handover.rs
-msgid "While {name} drives, you are logged in the sleeper berth."
+msgid "While {co_driver_name} drives, you are logged in the sleeper berth."
 msgstr ""
 
 #. placeholders: {pay}
@@ -37384,11 +37451,11 @@ msgstr ""
 msgid "{pay} Those miles earn you half the experience."
 msgstr ""
 
-#. placeholders: {pay}, {name}
+#. placeholders: {pay}, {co_driver_name}
 #: crates/freight-fate/src/states/driving_team/handover.rs
 msgid ""
-"{pay} Those miles earn you half the experience. While {name} drives, you "
-"are logged in the sleeper berth."
+"{pay} Those miles earn you half the experience. While {co_driver_name} "
+"drives, you are logged in the sleeper berth."
 msgstr ""
 
 #. one sentence of a longer line
@@ -37396,41 +37463,42 @@ msgstr ""
 msgid "Your own hours reach the receiver from there."
 msgstr ""
 
-#. placeholders: {name}, {left}
+#. placeholders: {co_driver_name}, {left}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_team/handover.rs
 msgid ""
-"{name} has {left} of driving left, then parks and hands you the wheel."
+"{co_driver_name} has {left} of driving left, then parks and hands you the "
+"wheel."
 msgstr ""
 
-#. placeholders: {name}, {left}
+#. placeholders: {co_driver_name}, {left}
 #: crates/freight-fate/src/states/driving_team/handover.rs
 msgid ""
-"{name} has {left} of driving left, then parks and hands you the wheel. Your "
-"own hours reach the receiver from there."
+"{co_driver_name} has {left} of driving left, then parks and hands you the "
+"wheel. Your own hours reach the receiver from there."
 msgstr ""
 
-#. placeholders: {name}, {left}
+#. placeholders: {co_driver_name}, {left}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_team/handover.rs
 msgid ""
-"{name} has {left} of driving left and no truck lot in reach, so they stop "
-"on the shoulder and hand you the wheel."
+"{co_driver_name} has {left} of driving left and no truck lot in reach, so "
+"they stop on the shoulder and hand you the wheel."
 msgstr ""
 
-#. placeholders: {name}, {left}
+#. placeholders: {co_driver_name}, {left}
 #: crates/freight-fate/src/states/driving_team/handover.rs
 msgid ""
-"{name} has {left} of driving left and no truck lot in reach, so they stop "
-"on the shoulder and hand you the wheel. Your own hours reach the receiver "
-"from there."
+"{co_driver_name} has {left} of driving left and no truck lot in reach, so "
+"they stop on the shoulder and hand you the wheel. Your own hours reach the "
+"receiver from there."
 msgstr ""
 
-#. placeholders: {name}, {left}
+#. placeholders: {co_driver_name}, {left}
 #: crates/freight-fate/src/states/driving_team/handover.rs
 msgid ""
-"{name} has {left} of driving left, short of your 10-hour rest, so they park "
-"and you finish it there."
+"{co_driver_name} has {left} of driving left, short of your 10-hour rest, so "
+"they park and you finish it there."
 msgstr ""
 
 #. one sentence of a longer line
@@ -37438,33 +37506,35 @@ msgstr ""
 msgid "Shoulder rest is poor and risks a ticket or minor damage."
 msgstr ""
 
-#. placeholders: {name}, {left}
+#. placeholders: {co_driver_name}, {left}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_team/handover.rs
 msgid ""
-"{name} has {left} of driving left, short of your 10-hour rest, and no truck "
-"lot in reach, so they stop on the shoulder and you finish it there."
+"{co_driver_name} has {left} of driving left, short of your 10-hour rest, "
+"and no truck lot in reach, so they stop on the shoulder and you finish it "
+"there."
 msgstr ""
 
-#. placeholders: {name}, {left}
+#. placeholders: {co_driver_name}, {left}
 #: crates/freight-fate/src/states/driving_team/handover.rs
 msgid ""
-"{name} has {left} of driving left, short of your 10-hour rest, and no truck "
-"lot in reach, so they stop on the shoulder and you finish it there. "
-"Shoulder rest is poor and risks a ticket or minor damage."
+"{co_driver_name} has {left} of driving left, short of your 10-hour rest, "
+"and no truck lot in reach, so they stop on the shoulder and you finish it "
+"there. Shoulder rest is poor and risks a ticket or minor damage."
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #: crates/freight-fate/src/states/driving_team/handover.rs
 msgid ""
-"{name} can drive from here, or take over later from the pause menu, while "
-"you rest in the sleeper."
+"{co_driver_name} can drive from here, or take over later from the pause "
+"menu, while you rest in the sleeper."
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #: crates/freight-fate/src/states/driving_team/handover.rs
 msgid ""
-"{name} can take the wheel from this menu while you rest in the sleeper."
+"{co_driver_name} can take the wheel from this menu while you rest in the "
+"sleeper."
 msgstr ""
 
 #. one sentence of a longer line
@@ -37477,19 +37547,21 @@ msgstr ""
 msgid "This load is long enough to share with a co-driver. {take}"
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #: crates/freight-fate/src/states/driving_team/handover.rs
-msgid "{name} drives to the receiver's gate unless something needs you."
+msgid ""
+"{co_driver_name} drives to the receiver's gate unless something needs you."
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #: crates/freight-fate/src/states/driving_team/handover.rs
-msgid "{name} drives until their own hours run out."
+msgid "{co_driver_name} drives until their own hours run out."
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #: crates/freight-fate/src/states/driving_team/handover.rs
-msgid "{name} hands the wheel back once you have had your 10-hour rest."
+msgid ""
+"{co_driver_name} hands the wheel back once you have had your 10-hour rest."
 msgstr ""
 
 #. placeholders: {status}
@@ -37509,24 +37581,24 @@ msgstr ""
 msgid "Take the wheel back"
 msgstr ""
 
-#. placeholders: {name}, {time}
+#. placeholders: {co_driver_name}, {time}
 #: crates/freight-fate/src/states/driving_team/handover.rs
-msgid "Hand the wheel to {name} for {time} and ride along"
+msgid "Hand the wheel to {co_driver_name} for {time} and ride along"
 msgstr ""
 
-#. placeholders: {name}, {time}
+#. placeholders: {co_driver_name}, {time}
 #: crates/freight-fate/src/states/driving_team/handover.rs
-msgid "Hand the wheel to {name} for {time} and sleep"
+msgid "Hand the wheel to {co_driver_name} for {time} and sleep"
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #: crates/freight-fate/src/states/driving_team/handover.rs
-msgid "Hand the wheel to {name} and ride along"
+msgid "Hand the wheel to {co_driver_name} and ride along"
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #: crates/freight-fate/src/states/driving_team/handover.rs
-msgid "Hand the wheel to {name} and sleep"
+msgid "Hand the wheel to {co_driver_name} and sleep"
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_team/handover.rs
@@ -37549,9 +37621,9 @@ msgstr ""
 msgid "to park for the end of their shift"
 msgstr ""
 
-#. placeholders: {name}, {place}, {distance}, {why}
+#. placeholders: {co_driver_name}, {place}, {distance}, {why}
 #: crates/freight-fate/src/states/driving_team/notes.rs
-msgid "{name} plans to stop at {place} in {distance}, {why}."
+msgid "{co_driver_name} plans to stop at {place} in {distance}, {why}."
 msgstr ""
 
 #. placeholders: {capitalize}
@@ -37559,41 +37631,42 @@ msgstr ""
 msgid "{capitalize} got across ahead of the truck."
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #: crates/freight-fate/src/states/driving_team/notes.rs
-msgid "{name} put the chains on at the chain control."
+msgid "{co_driver_name} put the chains on at the chain control."
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #: crates/freight-fate/src/states/driving_team/notes.rs
-msgid "{name} put the chains on when the chain law posted."
+msgid "{co_driver_name} put the chains on when the chain law posted."
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #: crates/freight-fate/src/states/driving_team/notes.rs
-msgid "{name} put the chains on before the chain control."
+msgid "{co_driver_name} put the chains on before the chain control."
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #: crates/freight-fate/src/states/driving_team/notes.rs
-msgid "{name} took the chains off on bare road."
+msgid "{co_driver_name} took the chains off on bare road."
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #: crates/freight-fate/src/states/driving_team/notes.rs
-msgid "{name} tightened a slapping chain."
+msgid "{co_driver_name} tightened a slapping chain."
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_team/notes.rs
-msgid "{name} fixed a broken chain with a spare link."
+msgid "{co_driver_name} fixed a broken chain with a spare link."
 msgstr ""
 
-#. placeholders: {name}, {damage_pct}
+#. placeholders: {co_driver_name}, {damage_pct}
 #: crates/freight-fate/src/states/driving_team/notes.rs
 msgid ""
-"{name} fixed a broken chain with a spare link. Damage {damage_pct} percent."
+"{co_driver_name} fixed a broken chain with a spare link. Damage "
+"{damage_pct} percent."
 msgstr ""
 
 #. one sentence of a longer line
@@ -37607,16 +37680,17 @@ msgid ""
 "A chain broke and there is no spare link. Damage {damage_pct} percent."
 msgstr ""
 
-#. placeholders: {name}, {animal}
+#. placeholders: {co_driver_name}, {animal}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_team/notes.rs
-msgid "{name} drove on after a collision with {animal}."
+msgid "{co_driver_name} drove on after a collision with {animal}."
 msgstr ""
 
-#. placeholders: {name}, {animal}, {damage}
+#. placeholders: {co_driver_name}, {animal}, {damage}
 #: crates/freight-fate/src/states/driving_team/notes.rs
 msgid ""
-"{name} drove on after a collision with {animal}. Damage {damage} percent."
+"{co_driver_name} drove on after a collision with {animal}. Damage {damage} "
+"percent."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_team/overlay.rs
@@ -37639,9 +37713,9 @@ msgstr ""
 msgid "off the road"
 msgstr ""
 
-#. placeholders: {name}, {duration_text}
+#. placeholders: {co_driver_name}, {duration_text}
 #: crates/freight-fate/src/states/driving_team/readouts.rs
-msgid "{name} needs you back in {duration_text}."
+msgid "{co_driver_name} needs you back in {duration_text}."
 msgstr ""
 
 #. one sentence of a longer line
@@ -37649,16 +37723,17 @@ msgstr ""
 msgid "Your 10-hour rest is in."
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #: crates/freight-fate/src/states/driving_team/readouts.rs
 msgid ""
-"Your 10-hour rest is in. {name} hands back at the next place to park."
+"Your 10-hour rest is in. {co_driver_name} hands back at the next place to "
+"park."
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_team/readouts.rs
-msgid "{name} hands back at the next place to park."
+msgid "{co_driver_name} hands back at the next place to park."
 msgstr ""
 
 #. placeholders: {rested}
@@ -37667,39 +37742,41 @@ msgstr ""
 msgid "Rest: {rested} of 10 hours."
 msgstr ""
 
-#. placeholders: {rested}, {name}, {duration_text}
+#. placeholders: {rested}, {co_driver_name}, {duration_text}
 #: crates/freight-fate/src/states/driving_team/readouts.rs
 msgid ""
-"Rest: {rested} of 10 hours. {name} hands back in about {duration_text}."
+"Rest: {rested} of 10 hours. {co_driver_name} hands back in about "
+"{duration_text}."
 msgstr ""
 
-#. placeholders: {name}, {duration_text}
+#. placeholders: {co_driver_name}, {duration_text}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_team/readouts.rs
-msgid "{name} hands back in about {duration_text}."
+msgid "{co_driver_name} hands back in about {duration_text}."
 msgstr ""
 
-#. placeholders: {rested}, {name}, {duration_text}
+#. placeholders: {rested}, {co_driver_name}, {duration_text}
 #: crates/freight-fate/src/states/driving_team/readouts.rs
 msgid ""
-"Rest: {rested} of 10 hours. {name} needs you back in {duration_text}, "
-"before your rest is in."
+"Rest: {rested} of 10 hours. {co_driver_name} needs you back in "
+"{duration_text}, before your rest is in."
 msgstr ""
 
-#. placeholders: {name}, {duration_text}
+#. placeholders: {co_driver_name}, {duration_text}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_team/readouts.rs
-msgid "{name} needs you back in {duration_text}, before your rest is in."
+msgid ""
+"{co_driver_name} needs you back in {duration_text}, before your rest is in."
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #: crates/freight-fate/src/states/driving_team/readouts.rs
-msgid "Co-driver: {name}, driving"
+msgid "Co-driver: {co_driver_name}, driving"
 msgstr ""
 
-#. placeholders: {name}, {bio}
+#. placeholders: {co_driver_name}, {bio}
 #: crates/freight-fate/src/states/driving_team/readouts.rs
-msgid "About {name}: {bio}"
+msgid "About {co_driver_name}: {bio}"
 msgstr ""
 
 #. placeholders: {join}
@@ -37707,27 +37784,27 @@ msgstr ""
 msgid "Last shift: {join}"
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #: crates/freight-fate/src/states/driving_team/readouts.rs
-msgid "Co-driver: {name}, in the sleeper"
+msgid "Co-driver: {co_driver_name}, in the sleeper"
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #: crates/freight-fate/src/states/driving_team/readouts.rs
-msgid "Co-driver: {name}, in the sleeper, rested."
+msgid "Co-driver: {co_driver_name}, in the sleeper, rested."
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_team/readouts.rs
-msgid "Co-driver: {name}, in the sleeper."
+msgid "Co-driver: {co_driver_name}, in the sleeper."
 msgstr ""
 
-#. placeholders: {name}, {duration_text}, {duration_text2}
+#. placeholders: {co_driver_name}, {duration_text}, {duration_text2}
 #: crates/freight-fate/src/states/driving_team/readouts.rs
 msgid ""
-"Co-driver: {name}, in the sleeper. Rest: {duration_text} of 10 hours. "
-"{duration_text2} of driving left."
+"Co-driver: {co_driver_name}, in the sleeper. Rest: {duration_text} of 10 "
+"hours. {duration_text2} of driving left."
 msgstr ""
 
 #. placeholders: {duration_text}
@@ -37742,9 +37819,9 @@ msgstr ""
 msgid "{duration_text2} of driving left."
 msgstr ""
 
-#. placeholders: {name}, {trim_end_matches}
+#. placeholders: {co_driver_name}, {trim_end_matches}
 #: crates/freight-fate/src/states/driving_team/readouts.rs
-msgid "ELD, {name}: {trim_end_matches}"
+msgid "ELD, {co_driver_name}: {trim_end_matches}"
 msgstr ""
 
 #. placeholders: {round}
@@ -37756,16 +37833,16 @@ msgstr ""
 msgid "their half of the pay"
 msgstr ""
 
-#. placeholders: {name}, {miles}, {share}, {grouped}
+#. placeholders: {co_driver_name}, {miles}, {share}, {grouped}
 #: crates/freight-fate/src/states/driving_team/settle.rs
 msgid ""
-"{name} drove {miles} of this load: {share} is {grouped} dollars, and those "
-"miles earn you half the experience."
+"{co_driver_name} drove {miles} of this load: {share} is {grouped} dollars, "
+"and those miles earn you half the experience."
 msgstr ""
 
-#. placeholders: {name}, {f}
+#. placeholders: {co_driver_name}, {f}
 #: crates/freight-fate/src/states/driving_team/settle.rs
-msgid "Team load: {name} drove {f} of the miles"
+msgid "Team load: {co_driver_name} drove {f} of the miles"
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_team/shift.rs crates/freight-fate/src/states/driving_team.rs
@@ -37788,34 +37865,35 @@ msgstr ""
 msgid "shoulder hours, yours reach"
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {co_driver_name}
 #: crates/freight-fate/src/states/driving_team/shoulder.rs
-msgid "{name} took a 30-minute break on the shoulder."
+msgid "{co_driver_name} took a 30-minute break on the shoulder."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_team/stop_work.rs crates/freight-fate/src/states/driving_team.rs
 msgid "slept on"
 msgstr ""
 
-#. placeholders: {name}, {gallons}, {place}
+#. placeholders: {co_driver_name}, {gallons}, {place}
 #: crates/freight-fate/src/states/driving_team/stop_work.rs
 msgid ""
-"{name} fueled {gallons} gallons and took a 30-minute break at {place}."
+"{co_driver_name} fueled {gallons} gallons and took a 30-minute break at "
+"{place}."
 msgstr ""
 
-#. placeholders: {name}, {gallons}, {place}
+#. placeholders: {co_driver_name}, {gallons}, {place}
 #: crates/freight-fate/src/states/driving_team/stop_work.rs
-msgid "{name} fueled {gallons} gallons at {place}."
+msgid "{co_driver_name} fueled {gallons} gallons at {place}."
 msgstr ""
 
-#. placeholders: {name}, {place}
+#. placeholders: {co_driver_name}, {place}
 #: crates/freight-fate/src/states/driving_team/stop_work.rs
-msgid "{name} took a 30-minute break at {place}."
+msgid "{co_driver_name} took a 30-minute break at {place}."
 msgstr ""
 
-#. placeholders: {name}, {place}
+#. placeholders: {co_driver_name}, {place}
 #: crates/freight-fate/src/states/driving_team/stop_work.rs
-msgid "{name} stopped at {place}."
+msgid "{co_driver_name} stopped at {place}."
 msgstr ""
 
 #. one sentence of a longer line
@@ -37823,33 +37901,34 @@ msgstr ""
 msgid "The inspection decal got the truck waved through."
 msgstr ""
 
-#. placeholders: {name}, {place}
+#. placeholders: {co_driver_name}, {place}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_team/stop_work.rs
-msgid "{name} checked in at {place}."
+msgid "{co_driver_name} checked in at {place}."
 msgstr ""
 
-#. placeholders: {name}, {place}
+#. placeholders: {co_driver_name}, {place}
 #: crates/freight-fate/src/states/driving_team/stop_work.rs
 msgid ""
-"{name} checked in at {place}. The inspection decal got the truck waved "
-"through."
+"{co_driver_name} checked in at {place}. The inspection decal got the truck "
+"waved through."
 msgstr ""
 
-#. placeholders: {name}, {place}
+#. placeholders: {co_driver_name}, {place}
 #: crates/freight-fate/src/states/driving_team/stop_work.rs
-msgid "{name} checked in at {place} and was waved through."
+msgid "{co_driver_name} checked in at {place} and was waved through."
 msgstr ""
 
-#. placeholders: {name}, {place}
+#. placeholders: {co_driver_name}, {place}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_team/stop_work.rs
-msgid "{name} was pulled in for an inspection at {place}."
+msgid "{co_driver_name} was pulled in for an inspection at {place}."
 msgstr ""
 
-#. placeholders: {name}, {place}, {outcome}
+#. placeholders: {co_driver_name}, {place}, {outcome}
 #: crates/freight-fate/src/states/driving_team/stop_work.rs
-msgid "{name} was pulled in for an inspection at {place}. {outcome}"
+msgid ""
+"{co_driver_name} was pulled in for an inspection at {place}. {outcome}"
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_turns.rs
@@ -41599,7 +41678,7 @@ msgstr ""
 #: crates/freight-fate/src/states/main_menu/settings_items.rs
 msgid ""
 "The thump of pavement seams and bridge joints under the wheels, and the "
-"tires' whine on grooved concrete and hum on steel grate decks."
+"tires' hum on steel grate decks."
 msgstr ""
 
 #. placeholders: {pct}
@@ -42568,6 +42647,27 @@ msgstr ""
 
 #: crates/freight-fate/src/states/main_menu/touch_gestures.rs
 msgid ""
+"How far the phone tilts from level before it steers at all. A bigger number "
+"lets the phone shake or drift more without steering. Flick up or down to "
+"change it."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu/touch_gestures.rs
+msgid ""
+"How far the phone tilts from level before it steers at all. A bigger number "
+"lets the phone shake or drift more without steering. D-pad Right or Left "
+"changes it."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu/touch_gestures.rs
+msgid ""
+"How far the phone tilts from level before it steers at all. A bigger number "
+"lets the phone shake or drift more without steering. Right or Left arrow "
+"changes it."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu/touch_gestures.rs
+msgid ""
 "How far the phone tilts for full steering. A smaller number steers harder. "
 "Flick up or down to change it."
 msgstr ""
@@ -42607,6 +42707,11 @@ msgstr ""
 #. placeholders: {touch_tilt_full}
 #: crates/freight-fate/src/states/main_menu/touch_gestures.rs
 msgid "Tilt for full steering: {touch_tilt_full} degrees"
+msgstr ""
+
+#. placeholders: {touch_tilt_dead}
+#: crates/freight-fate/src/states/main_menu/touch_gestures.rs
+msgid "Tilt dead zone: {touch_tilt_dead} degrees"
 msgstr ""
 
 #. placeholders: {touch_deep_swipe_points}
@@ -44542,20 +44647,6 @@ msgid ""
 "raises it, Page Down or apostrophe lowers it."
 msgstr ""
 
-#. placeholders: {control_radio_favorite}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/main_menu_help.rs
-msgid "{control_radio_favorite} saves or removes a favorite."
-msgstr ""
-
-#. placeholders: {control_radio_favorite}, {control_radio_status}, {control_radio_now_playing}
-#: crates/freight-fate/src/states/main_menu_help.rs crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
-"{control_radio_favorite} saves or removes a favorite. "
-"{control_radio_status} reads station, reception, volume, and streamer-safe "
-"status. {control_radio_now_playing} reads available song information."
-msgstr ""
-
 #. placeholders: {control_radio_now_playing}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/main_menu_help.rs
@@ -44566,8 +44657,29 @@ msgstr ""
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/main_menu_help.rs
 msgid ""
-"{control_radio_status} reads station, reception, volume, and streamer-safe "
-"status."
+"{control_radio_status} reads station, favorite status, reception, volume, "
+"and streamer-safe status."
+msgstr ""
+
+#. placeholders: {key_radio_favorite}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help.rs
+msgid "{key_radio_favorite} saves a favorite."
+msgstr ""
+
+#. placeholders: {key_radio_favorite}, {key_radio_remove_favorite}, {control_radio_status}, {control_radio_now_playing}
+#: crates/freight-fate/src/states/main_menu_help.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"{key_radio_favorite} saves a favorite. {key_radio_remove_favorite} removes "
+"it. {control_radio_status} reads station, favorite status, reception, "
+"volume, and streamer-safe status. {control_radio_now_playing} reads "
+"available song information."
+msgstr ""
+
+#. placeholders: {key_radio_remove_favorite}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help.rs
+msgid "{key_radio_remove_favorite} removes it."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_help.rs
@@ -45268,9 +45380,9 @@ msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_help_phone.rs
 msgid ""
-"Radio status reads station, reception, volume, and streamer-safe status. "
-"What the radio is playing reads available song information. Both are under "
-"Radio and CB."
+"Save or remove a favorite under Radio and CB. Radio status reads station, "
+"favorite status, reception, volume, and streamer-safe status. What the "
+"radio is playing reads available song information."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_help_phone.rs
@@ -45669,6 +45781,12 @@ msgstr ""
 msgid ""
 "With Tilt steering on under Touch gestures, tilting the phone steers too. "
 "With lane keeping on full, a tilt changes one lane."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"If small movements of the phone steer, raise Tilt dead zone or Tilt for "
+"full steering under Touch gestures, so the phone has to tilt further."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_help_phone.rs
@@ -47686,6 +47804,27 @@ msgid ""
 "Type with the on-screen keyboard, then double tap. Flick left or right to "
 "review the letters, flick up or down with three fingers to jump to the "
 "start or end, and flick down with two fingers to cancel."
+msgstr ""
+
+#: crates/freight-fate/src/states/text_entry.rs
+msgid ""
+"Type with the on-screen keyboard. In the text field, choose Characters in "
+"the VoiceOver rotor, then flick up or down to move the cursor. Use Delete "
+"to remove the character before the cursor, Return to confirm, or a "
+"two-finger scrub to cancel."
+msgstr ""
+
+#: crates/freight-fate/src/states/text_entry.rs
+msgid ""
+"Type with your keyboard. Use the left and right arrow keys to review "
+"letters, Return to confirm, or Escape to cancel."
+msgstr ""
+
+#: crates/freight-fate/src/states/text_entry.rs
+msgid ""
+"In the text field, choose Characters in the VoiceOver rotor, then flick up "
+"or down to move the cursor. Use Return to confirm, or a two-finger scrub to "
+"cancel."
 msgstr ""
 
 #: crates/freight-fate/src/states/text_entry.rs

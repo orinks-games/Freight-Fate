@@ -128,7 +128,7 @@ impl FrameClock {
 }
 
 /// The rest of the frame, asleep.
-#[cfg(not(target_os = "ios"))]
+#[cfg(not(any(target_os = "ios", target_os = "macos")))]
 fn wait_out_frame(rest: Duration) {
     std::thread::sleep(rest);
 }
@@ -139,7 +139,16 @@ fn wait_out_frame(rest: Duration) {
 /// main run loop runs. Sleeping made each of those questions wait for the
 /// next event pump, and a swipe's beep and line came about a quarter of a
 /// second late. Speech handed to the main thread waits on it the same way.
-#[cfg(target_os = "ios")]
+///
+/// A Mac is the same: AppKit answers VoiceOver's accessibility questions
+/// only while the main run loop runs, one per question. Asleep, each waited
+/// up to a frame (17.6 ms measured), and VoiceOver asks a couple of hundred
+/// of them when the player switches back to the game, so the game sat deaf
+/// to the keyboard for about three seconds after every Command-Tab.
+/// VoiceOver announcements are posted on the main queue and wait the same.
+/// Off the main thread (the tests) the run loop has nothing to run, and
+/// this sleeps as before.
+#[cfg(any(target_os = "ios", target_os = "macos"))]
 fn wait_out_frame(rest: Duration) {
     use std::ffi::c_void;
 
@@ -246,6 +255,9 @@ pub struct DrivingObservation {
     /// The limit enforcement is holding the truck to, once one has been
     /// read off the road (None on a drive's first frames).
     pub speed_limit_mph: Option<f64>,
+    /// True when the limit is an assumed town figure rather than a posting
+    /// (`sim::town_limits`).
+    pub town_limit_assumed: bool,
     /// Adaptive cruise's set point, when it is engaged.
     pub cruise_set_mph: Option<f64>,
     /// The speed keeper's hold, when it has the zone.
@@ -1034,6 +1046,10 @@ impl App {
             cargo_damage_pct: drive.trip.truck.cargo_damage_pct,
             speed_mph: drive.trip.truck.speed_mph(),
             speed_limit_mph: drive.enforced_limit_prev,
+            town_limit_assumed: drive
+                .trip
+                .town_limit_source_at(drive.trip.position_mi)
+                .is_some(),
             cruise_set_mph: drive.cruise_mph,
             keeper_mph: drive.keeper_mph,
             keeper_following: drive.keeper_follow.following(),
@@ -1615,6 +1631,16 @@ impl App {
             },
             None => Vec::new(),
         };
+        #[cfg(target_os = "ios")]
+        if let Some((text, cursor)) = self
+            .shell
+            .as_mut()
+            .and_then(SdlShell::take_native_field_edit)
+        {
+            if let Some(state) = self.ctx.state() {
+                state.borrow_mut().apply_ios_field_edit(&text, cursor);
+            }
+        }
         // The pad's own presses, not the queued ones (the agent server and
         // tests press the game's buttons, which are already the roles).
         events = self
@@ -1663,11 +1689,21 @@ impl App {
         let Some(shell) = self.shell.as_mut() else {
             return;
         };
-        let open = self.ctx.state().is_some_and(|state| {
-            state
-                .try_borrow()
-                .is_ok_and(|state| state.captures_text_input())
-        });
+        let state = self.ctx.state();
+        let state = state.as_ref().and_then(|state| state.try_borrow().ok());
+        let open = state
+            .as_ref()
+            .is_some_and(|state| state.captures_text_input());
+        #[cfg(target_os = "ios")]
+        let open = {
+            let field = if open && sdl_shell::voice_over_running() {
+                state.as_ref().and_then(|state| state.ios_field())
+            } else {
+                None
+            };
+            let native = shell.set_native_field(field, |label| self.ctx.tr(label));
+            open && !native
+        };
         shell.set_text_field(open);
         let practice = self.touch_mode() == crate::touch::TouchMode::Practice;
         let shared = self.ctx.settings.touch_shared_recogniser;

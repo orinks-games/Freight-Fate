@@ -1,6 +1,7 @@
 //! Driving simulation (port of `freight_fate/sim/`).
 pub mod alertness;
 pub mod arrival_gate;
+pub mod bend_approach;
 pub mod cab;
 pub mod chain_control;
 pub mod chain_work;
@@ -39,6 +40,7 @@ pub mod tilt_sensor;
 pub mod tilt_steering;
 pub mod timezones;
 pub mod touch_clutch;
+pub mod town_limits;
 pub mod traffic_manager;
 pub mod transmission;
 pub mod trip;
