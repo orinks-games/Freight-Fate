@@ -912,6 +912,13 @@ impl Menu for PickupFacilityState {
         ))
     }
 
+    /// The dock is part of the job: the driver stays on the drivers list
+    /// between the deadhead and the loaded leg, with the dock's own line.
+    fn online_presence(&self, ctx: &GameContext) -> Option<crate::online_presence::OnlineReport> {
+        self.presence(ctx)
+            .map(crate::online_presence::OnlineReport::hauling)
+    }
+
     fn enter(&mut self, ctx: &mut GameContext) {
         let sequence =
             select_menu_music_sequence(ctx.profile.as_ref().map(|p| p as &dyn MenuMusicProfile));

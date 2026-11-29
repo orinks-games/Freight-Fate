@@ -326,7 +326,7 @@ pub trait Menu: Sized + 'static {
         None
     }
 
-    fn online_presence(&self, _ctx: &GameContext) -> Option<PresenceState> {
+    fn online_presence(&self, _ctx: &GameContext) -> Option<crate::online_presence::OnlineReport> {
         None
     }
 
@@ -632,7 +632,7 @@ macro_rules! impl_state_for_menu {
             fn online_presence(
                 &self,
                 ctx: &$crate::app::GameContext,
-            ) -> Option<$crate::discord_presence::PresenceState> {
+            ) -> Option<$crate::online_presence::OnlineReport> {
                 <Self as $crate::states::base::Menu>::online_presence(self, ctx)
             }
             fn captures_text_input(&self) -> bool {

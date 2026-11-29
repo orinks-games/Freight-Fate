@@ -46,6 +46,7 @@ bookmarks usable.
 
 ## 1.9 in flight (`feat/career-1.9`)
 
+- [x] (Found along the way) Drivers stay on duty through pauses, the pickup dock, the terminal between loads and real-time hauls (2026-11-29); see [November 29](#november-29-duty-status-as-a-state-machine-found-along-the-way).
 - [x] (Found along the way) Seamless menu music crossfading and realistic internal radio broadcast transitions (2026-11-27). Measured acoustic cue points (`lead_in_s`, `outro_start_s`, `content_end_s`, `intro_ramp_s`, and per-track loudness normalization) across all 426 `music.pak` tracks and 3 classic tracks in `ff_core::music_cues`, added a pure broadcast transition planner in `ff_core::music_playback`, and added dual-deck crossfade support in `HearkenBackend`. Menu music now crossfades continuously across natural track endings, and internal radio stations use role-aware segues (overlapping song-to-song crossfades, crisp DJ voice and jingle entries without muffled first syllables, tight ad-to-ad transitions, and balanced loudness).
 - [x] Manual cloud backup checks the current cloud revision before saying copies match; a stale local copy leaves the newer cloud career untouched and explains how to restore it.
 - [x] (Found along the way) A Bluetooth keyboard on Android was opened as a game controller (Pixel 10 Pro, 2026-11-25: "Controller connected: MX MCHNCL Keyboard", and the arrow keys steered as D-pad buttons). SDL 2.26's `isDeviceSDLJoystick` takes any device reporting `SOURCE_DPAD` or a joystick axis, and Android lists a full keyboard's arrows as a D-pad and the MX Mechanical's volume wheel as a joystick axis (`GENERIC_1`). The game's copy of `SDLControllerManager.java` (`JAVA_OVERRIDES`) leaves out a device with an alphabetic keyboard and no stick, hat or trigger axis. Fixed 2026-11-25; the first fix checked the keyboard after the joystick test and missed this keyboard (2026-11-26).
@@ -4355,6 +4356,36 @@ holds the program's sound while it speaks. With the default device and the
 default communications device set to different devices, both voices played
 on the communications device before the patch and on the default device after
 it.
+
+### November 29 duty status as a state machine (Found along the way)
+
+A driver on the public list kept going off duty and back on, and it looked
+tied to pausing. Pausing had kept drivers on since September 14; the churn
+came from four other places. The terminal after a delivery reported nothing,
+so a driver was signed off 20 seconds into choosing the next load. The pickup
+dock reported nothing either, so a driver dropped off between the deadhead
+and the loaded leg. The half-hour idle rule read only the list line's text,
+which changes every 5 percent of the run: at real-time pacing that is over an
+hour on a long haul, so a rolling truck was signed off and listed again at
+the next pause. And on a phone the Paused post waited out the 15-second
+change throttle while the system suspended the app.
+
+Fixed 2026-11-29: duty is one enum, `ff_core::online_duty` (Off, On,
+PauseHeld, Paused, AtTerminal, Leaving, Away), with one `next` function and
+a transition table test; the presence service only syncs what it says. You
+are on duty from the start of a drive until you quit to the main menu, close
+the game, or nothing happens for half an hour. The truck covering ground is a
+sign of life, so a real-time haul stays listed; beats after one carry
+`alive: true` for the site's own idle filter. A pause under a minute tells
+the site nothing. The terminal lists "At the terminal" after a drive this
+session, and the pickup dock its own three lines. The app reaching the
+background posts Paused at once on the worker. The agent server's `status`
+has a DUTY line (state and clocks), and `duty_clocks` sets the clocks.
+
+- [ ] Whether the terminal counts as on duty is open with the owner; if it
+      does not, the terminal's report is the only part that changes.
+- [ ] The site half (`alive` keeping a rolling row inside the 30-minute
+      filter) takes effect when orinks-net's dev reaches main.
 
 ### November 22 a verified restore clears its own cloud status (Found along the way)
 

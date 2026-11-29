@@ -819,13 +819,13 @@ impl Menu for PauseMenuState {
         Some(PresenceState::new(PAUSED_ACTIVITY, &detail))
     }
 
-    fn online_presence(&self, ctx: &GameContext) -> Option<PresenceState> {
+    fn online_presence(&self, ctx: &GameContext) -> Option<crate::online_presence::OnlineReport> {
         // A pause is not the end of a shift: the player stays on the public
-        // drivers list, shown as paused over the drive's own detail, and
-        // nobody's duty watch calls them off duty for a bathroom break. The
-        // service posts this once and then stops heartbeating (see
-        // PAUSED_ACTIVITY); a pause left for half an hour ages off the list
-        // like a parked truck.
+        // drivers list, and nobody's duty watch calls them off duty for a
+        // bathroom break. A pause under a minute shows nothing; a longer one
+        // shows as paused over the drive's own detail, posted once with no
+        // heartbeats (see PAUSED_ACTIVITY), and a pause left for half an
+        // hour ages off the list.
         let detail = self
             .driving
             .read(|d| {
@@ -834,7 +834,9 @@ impl Menu for PauseMenuState {
                     .unwrap_or_default()
             })
             .unwrap_or_default();
-        Some(PresenceState::new(PAUSED_ACTIVITY, &detail))
+        Some(crate::online_presence::OnlineReport::pause_menu(
+            PresenceState::new(PAUSED_ACTIVITY, &detail),
+        ))
     }
 
     fn handle_controller(&mut self, ctx: &mut GameContext, event: &InputEvent) {

@@ -226,6 +226,13 @@ pub enum Command {
     /// Open a nod-off's reaction window on the live drive
     /// (`PlayerInputFrame::stage_nod`).
     Nod,
+    /// Set the drivers-board duty clocks (`ff_core::online_duty`) where the
+    /// player stands, without restaging anything.
+    DutyClocks {
+        quiet_s: Option<f64>,
+        paused_s: Option<f64>,
+        terminal_s: Option<f64>,
+    },
     /// Force the simulated sky on the live drive and later ones
     /// (`PlayerInputFrame::force_weather`); `None` unlocks it.
     Weather {
@@ -736,6 +743,7 @@ impl AgentPolicy {
                 ));
                 text.push_str(&format!("\nINPUT: {}.", input.input_state()));
                 text.push_str(&format!("\nNEWSPAPER: {}.", input.newspaper_state()));
+                text.push_str(&format!("\nDUTY: {}.", input.duty_state()));
             }
             let _ = waiting.reply.send(Ok(text));
         }
@@ -1033,6 +1041,13 @@ impl AgentPolicy {
                 }
                 Command::Hazard { name } => {
                     let _ = reply.send(input.stage_hazard(&name));
+                }
+                Command::DutyClocks {
+                    quiet_s,
+                    paused_s,
+                    terminal_s,
+                } => {
+                    let _ = reply.send(Ok(input.set_duty_clocks(quiet_s, paused_s, terminal_s)));
                 }
                 Command::Nod => {
                     let _ = reply.send(input.stage_nod());

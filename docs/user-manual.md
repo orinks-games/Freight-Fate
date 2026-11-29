@@ -1178,6 +1178,7 @@ Everything online lives in the [Online menu](#online-menu). You can look up othe
 To connect, choose **Set up orinks.net account**. The game opens the sign-in page in your browser with an activation code and links automatically once you sign in (the screen can also spell or copy the code if needed). Connecting turns on both profile sharing and cloud backups by default, and you can switch either one off right afterward.
 
 - **Public profile:** Can display lifetime earnings, activity, achievements, and road journal, but never shares your current cash, full saves, coordinates, or exact location. Detailed career stats require a validated private backup. Turning off sharing hides your profile without stopping backups. From the setup page on orinks.net, you can also change driver names and sign out other computers.
+- **Drivers on duty:** With profile sharing on, you are listed from the moment you start a drive until you quit to the main menu, close the game, or nothing happens for half an hour. Pausing, loading at a pickup and standing at the terminal between loads keep you on the list; a pause longer than a minute shows you as paused.
 - **Cloud backups:** Upload privately after every save, keeping up to 10 accepted revisions per career across up to 10 careers. Restoring checks the signature and keeps the replaced local save as a fallback. **Back up this career now** uploads immediately, and removing an old cloud career never touches your local save.
 
 ## Common questions
