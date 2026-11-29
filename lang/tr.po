@@ -9362,6 +9362,12 @@ msgstr ""
 msgid "Truck: none. You have no carrier, so no tractor is assigned to you."
 msgstr "Tır: yok. Taşıyıcı firmanız olmadığı için size çekici verilmedi."
 
+msgid "Finish your current load before changing carriers."
+msgstr ""
+
+msgid "Settle the pay advance on your current load."
+msgstr "Mevcut yükünüzdeki ücret avansını kapatın."
+
 #. placeholders: {MOVE_UP_LEVEL}, {title}
 msgid "Reach level {MOVE_UP_LEVEL}: {title}."
 msgstr "Seviye {MOVE_UP_LEVEL} olun: {title}."
@@ -9380,35 +9386,35 @@ msgid "Bring dispatch trust back to full with clean on-time runs."
 msgstr ""
 "Temiz ve zamanında seferlerle sevkiyat güvenini yeniden tama çıkarın."
 
-msgid "Settle the pay advance on your current load."
-msgstr "Mevcut yükünüzdeki ücret avansını kapatın."
-
-#. placeholders: {city}
-msgid ""
-" You start at their {city} terminal, where your assigned truck is waiting."
+msgid "Rebuild dispatch trust with clean on-time runs."
 msgstr ""
-" {city} terminalinde başlıyorsunuz; size verilen tır orada bekliyor."
 
-msgid " The next load runs on their pay and their tractor."
-msgstr " Sonraki yük onların ücretiyle ve onların çekicisiyle gidiyor."
-
-#. placeholders: {report}
-#. one sentence of a longer line
-msgid "Your level and record come with you.{report}"
-msgstr "Seviyeniz ve sürüş siciliniz sizinle geliyor.{report}"
-
-#. placeholders: {carrier_name}, {former}
-#. one sentence of a longer line
-msgid "{carrier_name} hires you away from {former}."
-msgstr "{carrier_name} sizi {former} firmasından transfer ediyor."
-
-#. placeholders: {carrier_name}, {former}, {report}
-msgid ""
-"{carrier_name} hires you away from {former}. Your level and record come "
-"with you.{report}"
+#. placeholders: {terminal}
+msgid " Your home is now {terminal}."
 msgstr ""
-"{carrier_name} sizi {former} firmasından alıyor. Seviyeniz ve sürüş "
-"siciliniz sizinle geliyor.{report}"
+
+#. placeholders: {terminal}, {moved}
+#. one sentence of a longer line
+msgid ""
+"You start at their {terminal} terminal, where your assigned truck is "
+"waiting.{moved}"
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Your level and record come with you."
+msgstr ""
+
+#. placeholders: {name}, {former}
+#. one sentence of a longer line
+msgid "{name} hires you away from {former}."
+msgstr ""
+
+#. placeholders: {name}, {former}, {terminal}, {moved}
+msgid ""
+"{name} hires you away from {former}. Your level and record come with you. "
+"You start at their {terminal} terminal, where your assigned truck is "
+"waiting.{moved}"
+msgstr ""
 
 msgid "local"
 msgstr "yerel"
@@ -23454,43 +23460,76 @@ msgstr "Başka taşıyıcı firmaya geç."
 msgid "Move to another carrier. {join}"
 msgstr "Başka taşıyıcı firmaya geç. {join}"
 
-msgid "What another carrier needs before it hires you away."
-msgstr "Başka bir taşıyıcı firmanın sizi işe alması için gerekenler."
-
-#. placeholders: {carrier_name}
-msgid "Move to {carrier_name}: double tap again to confirm"
+msgid "What you need before another carrier can hire you."
 msgstr ""
-"Taşıyıcı firma değişikliği: {carrier_name}. Onaylamak için yeniden iki kez "
-"dokunun"
 
-#. placeholders: {carrier_name}
-msgid "Move to {carrier_name}: press Enter again to confirm"
-msgstr "{carrier_name} firmasına geç: onaylamak için Enter'a yeniden basın"
-
-#. placeholders: {label}
-msgid "Move to {label}"
-msgstr "Şuraya geç: {label}"
-
-#. placeholders: {carrier_name}, {menu_summary}, {starts}
-msgid "{carrier_name}. {menu_summary}{starts} Double tap again to move."
+msgid "Move to another carrier"
 msgstr ""
-"{carrier_name}. {menu_summary}{starts} Geçmek için tekrar iki kez dokunun."
 
-#. placeholders: {menu_summary}, {starts}
+msgid ""
+"Review another company's driving seat, with or without moving your home."
+msgstr ""
+
+msgid ""
+"Choose a carrier to review its offer. No change is made until you accept."
+msgstr ""
+
+msgid "Carrier openings with relocation"
+msgstr ""
+
+msgid "Confirm carrier change"
+msgstr ""
+
+msgid "That carrier offer is no longer available."
+msgstr ""
+
 #. one sentence of a longer line
-msgid "{menu_summary}{starts} Double tap again to move."
-msgstr "{menu_summary}{starts} Geçmek için tekrar iki kez dokunun."
-
-#. placeholders: {carrier_name}, {menu_summary}, {starts}
-msgid "{carrier_name}. {menu_summary}{starts} Press Enter again to move."
+msgid ""
+"You leave your current company truck and start in the new carrier's truck."
 msgstr ""
-"{carrier_name}. {menu_summary}{starts} Geçmek için tekrar Enter tuşuna "
-"basın."
 
-#. placeholders: {menu_summary}, {starts}
 #. one sentence of a longer line
-msgid "{menu_summary}{starts} Press Enter again to move."
-msgstr "{menu_summary}{starts} Geçmek için tekrar Enter tuşuna basın."
+msgid "Your level and record carry over."
+msgstr ""
+
+#. placeholders: {offer}, {current}
+msgid ""
+"{offer}. You leave your current company truck and start in the new "
+"carrier's truck. Your level and record carry over. {current}"
+msgstr ""
+
+msgid "Keep my current carrier"
+msgstr ""
+
+msgid "Accept offer and move"
+msgstr ""
+
+msgid "Look for work with relocation"
+msgstr ""
+
+msgid ""
+"Browse carriers hiring in other regions, including across the border."
+msgstr ""
+
+msgid "United States"
+msgstr ""
+
+msgid "Canada"
+msgstr "Kanada"
+
+#. placeholders: {offer}, {country}
+msgid "Move to {offer}, {country}"
+msgstr ""
+
+#. placeholders: {offer}
+msgid "Move to {offer}"
+msgstr ""
+
+msgid "Review the offer and where the company truck is waiting."
+msgstr ""
+
+msgid "Back to previous menu"
+msgstr ""
 
 msgid "Upgrades"
 msgstr "Yükseltmeler"
@@ -26093,9 +26132,6 @@ msgid ""
 "{booth}, {agency}. The officer asks for your passport and checks the "
 "in-transit manifest for this load."
 msgstr ""
-
-msgid "Canada"
-msgstr "Kanada"
 
 msgid "the United States"
 msgstr "Amerika Birleşik Devletleri"
@@ -49692,6 +49728,56 @@ msgstr "{count} santimetre"
 
 msgid "{count} centimeter"
 msgstr "{count} santimetre"
+
+#~ msgid ""
+#~ " You start at their {city} terminal, where your assigned truck is waiting."
+#~ msgstr ""
+#~ " {city} terminalinde başlıyorsunuz; size verilen tır orada bekliyor."
+
+#~ msgid " The next load runs on their pay and their tractor."
+#~ msgstr " Sonraki yük onların ücretiyle ve onların çekicisiyle gidiyor."
+
+#~ msgid "Your level and record come with you.{report}"
+#~ msgstr "Seviyeniz ve sürüş siciliniz sizinle geliyor.{report}"
+
+#~ msgid "{carrier_name} hires you away from {former}."
+#~ msgstr "{carrier_name} sizi {former} firmasından transfer ediyor."
+
+#~ msgid ""
+#~ "{carrier_name} hires you away from {former}. Your level and record come "
+#~ "with you.{report}"
+#~ msgstr ""
+#~ "{carrier_name} sizi {former} firmasından alıyor. Seviyeniz ve sürüş "
+#~ "siciliniz sizinle geliyor.{report}"
+
+#~ msgid "What another carrier needs before it hires you away."
+#~ msgstr "Başka bir taşıyıcı firmanın sizi işe alması için gerekenler."
+
+#~ msgid "Move to {carrier_name}: double tap again to confirm"
+#~ msgstr ""
+#~ "Taşıyıcı firma değişikliği: {carrier_name}. Onaylamak için yeniden iki kez "
+#~ "dokunun"
+
+#~ msgid "Move to {carrier_name}: press Enter again to confirm"
+#~ msgstr "{carrier_name} firmasına geç: onaylamak için Enter'a yeniden basın"
+
+#~ msgid "Move to {label}"
+#~ msgstr "Şuraya geç: {label}"
+
+#~ msgid "{carrier_name}. {menu_summary}{starts} Double tap again to move."
+#~ msgstr ""
+#~ "{carrier_name}. {menu_summary}{starts} Geçmek için tekrar iki kez dokunun."
+
+#~ msgid "{menu_summary}{starts} Double tap again to move."
+#~ msgstr "{menu_summary}{starts} Geçmek için tekrar iki kez dokunun."
+
+#~ msgid "{carrier_name}. {menu_summary}{starts} Press Enter again to move."
+#~ msgstr ""
+#~ "{carrier_name}. {menu_summary}{starts} Geçmek için tekrar Enter tuşuna "
+#~ "basın."
+
+#~ msgid "{menu_summary}{starts} Press Enter again to move."
+#~ msgstr "{menu_summary}{starts} Geçmek için tekrar Enter tuşuna basın."
 
 #~ msgid "customs booth"
 #~ msgstr "gümrük kulübesi"

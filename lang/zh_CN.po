@@ -8501,6 +8501,12 @@ msgstr "卡车：{truck}，{label}，由承运商分配。到{min_level}级时�
 msgid "Truck: none. You have no carrier, so no tractor is assigned to you."
 msgstr "卡车：无。你没有承运商，所以没有给你分配牵引车。"
 
+msgid "Finish your current load before changing carriers."
+msgstr ""
+
+msgid "Settle the pay advance on your current load."
+msgstr "结清当前这单货物的预支工资。"
+
 #. placeholders: {MOVE_UP_LEVEL}, {title}
 msgid "Reach level {MOVE_UP_LEVEL}: {title}."
 msgstr "达到{MOVE_UP_LEVEL}级：{title}。"
@@ -8517,32 +8523,35 @@ msgstr "还掉你欠的钱。"
 msgid "Bring dispatch trust back to full with clean on-time runs."
 msgstr "靠准时、干净的行程，把调度信任度恢复到完全。"
 
-msgid "Settle the pay advance on your current load."
-msgstr "结清当前这单货物的预支工资。"
+msgid "Rebuild dispatch trust with clean on-time runs."
+msgstr ""
 
-#. placeholders: {city}
-msgid ""
-" You start at their {city} terminal, where your assigned truck is waiting."
-msgstr " 你从他们在{city}的场站出发，分配给你的卡车已经在那里等着。"
+#. placeholders: {terminal}
+msgid " Your home is now {terminal}."
+msgstr ""
 
-msgid " The next load runs on their pay and their tractor."
-msgstr " 下一单货由他们发薪水，开他们的牵引车。"
-
-#. placeholders: {report}
+#. placeholders: {terminal}, {moved}
 #. one sentence of a longer line
-msgid "Your level and record come with you.{report}"
-msgstr "你的级别和记录会一并带过去。{report}"
-
-#. placeholders: {carrier_name}, {former}
-#. one sentence of a longer line
-msgid "{carrier_name} hires you away from {former}."
-msgstr "{carrier_name}把你从{former}挖走了。"
-
-#. placeholders: {carrier_name}, {former}, {report}
 msgid ""
-"{carrier_name} hires you away from {former}. Your level and record come "
-"with you.{report}"
-msgstr "{carrier_name}把你从{former}挖走了。你的级别和记录会一并带过去。{report}"
+"You start at their {terminal} terminal, where your assigned truck is "
+"waiting.{moved}"
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Your level and record come with you."
+msgstr ""
+
+#. placeholders: {name}, {former}
+#. one sentence of a longer line
+msgid "{name} hires you away from {former}."
+msgstr ""
+
+#. placeholders: {name}, {former}, {terminal}, {moved}
+msgid ""
+"{name} hires you away from {former}. Your level and record come with you. "
+"You start at their {terminal} terminal, where your assigned truck is "
+"waiting.{moved}"
+msgstr ""
 
 msgid "local"
 msgstr "本地"
@@ -21579,38 +21588,76 @@ msgstr "换到另一家承运商。"
 msgid "Move to another carrier. {join}"
 msgstr "换到另一家承运商。{join}"
 
-msgid "What another carrier needs before it hires you away."
-msgstr "另一家承运商挖你过去之前需要什么。"
+msgid "What you need before another carrier can hire you."
+msgstr ""
 
-#. placeholders: {carrier_name}
-msgid "Move to {carrier_name}: double tap again to confirm"
-msgstr "转到{carrier_name}：再次双击确认"
+msgid "Move to another carrier"
+msgstr ""
 
-#. placeholders: {carrier_name}
-msgid "Move to {carrier_name}: press Enter again to confirm"
-msgstr "换到{carrier_name}：再按一次Enter确认"
+msgid ""
+"Review another company's driving seat, with or without moving your home."
+msgstr ""
 
-#. placeholders: {label}
-msgid "Move to {label}"
-msgstr "换到{label}"
+msgid ""
+"Choose a carrier to review its offer. No change is made until you accept."
+msgstr ""
 
-#. placeholders: {carrier_name}, {menu_summary}, {starts}
-msgid "{carrier_name}. {menu_summary}{starts} Double tap again to move."
-msgstr "{carrier_name}。{menu_summary}{starts}再双击一次即可继续。"
+msgid "Carrier openings with relocation"
+msgstr ""
 
-#. placeholders: {menu_summary}, {starts}
+msgid "Confirm carrier change"
+msgstr ""
+
+msgid "That carrier offer is no longer available."
+msgstr ""
+
 #. one sentence of a longer line
-msgid "{menu_summary}{starts} Double tap again to move."
-msgstr "{menu_summary}{starts}再双击一次即可继续。"
+msgid ""
+"You leave your current company truck and start in the new carrier's truck."
+msgstr ""
 
-#. placeholders: {carrier_name}, {menu_summary}, {starts}
-msgid "{carrier_name}. {menu_summary}{starts} Press Enter again to move."
-msgstr "{carrier_name}。{menu_summary}{starts}再按一次Enter即可继续。"
-
-#. placeholders: {menu_summary}, {starts}
 #. one sentence of a longer line
-msgid "{menu_summary}{starts} Press Enter again to move."
-msgstr "{menu_summary}{starts}再按一次Enter即可继续。"
+msgid "Your level and record carry over."
+msgstr ""
+
+#. placeholders: {offer}, {current}
+msgid ""
+"{offer}. You leave your current company truck and start in the new "
+"carrier's truck. Your level and record carry over. {current}"
+msgstr ""
+
+msgid "Keep my current carrier"
+msgstr ""
+
+msgid "Accept offer and move"
+msgstr ""
+
+msgid "Look for work with relocation"
+msgstr ""
+
+msgid ""
+"Browse carriers hiring in other regions, including across the border."
+msgstr ""
+
+msgid "United States"
+msgstr ""
+
+msgid "Canada"
+msgstr "加拿大"
+
+#. placeholders: {offer}, {country}
+msgid "Move to {offer}, {country}"
+msgstr ""
+
+#. placeholders: {offer}
+msgid "Move to {offer}"
+msgstr ""
+
+msgid "Review the offer and where the company truck is waiting."
+msgstr ""
+
+msgid "Back to previous menu"
+msgstr ""
 
 msgid "Upgrades"
 msgstr "升级"
@@ -23990,9 +24037,6 @@ msgid ""
 "{booth}, {agency}. The officer asks for your passport and checks the "
 "in-transit manifest for this load."
 msgstr ""
-
-msgid "Canada"
-msgstr "加拿大"
 
 msgid "the United States"
 msgstr "美国"
@@ -44962,6 +45006,48 @@ msgstr "{count}厘米"
 
 msgid "{count} centimeter"
 msgstr "{count}厘米"
+
+#~ msgid ""
+#~ " You start at their {city} terminal, where your assigned truck is waiting."
+#~ msgstr " 你从他们在{city}的场站出发，分配给你的卡车已经在那里等着。"
+
+#~ msgid " The next load runs on their pay and their tractor."
+#~ msgstr " 下一单货由他们发薪水，开他们的牵引车。"
+
+#~ msgid "Your level and record come with you.{report}"
+#~ msgstr "你的级别和记录会一并带过去。{report}"
+
+#~ msgid "{carrier_name} hires you away from {former}."
+#~ msgstr "{carrier_name}把你从{former}挖走了。"
+
+#~ msgid ""
+#~ "{carrier_name} hires you away from {former}. Your level and record come "
+#~ "with you.{report}"
+#~ msgstr "{carrier_name}把你从{former}挖走了。你的级别和记录会一并带过去。{report}"
+
+#~ msgid "What another carrier needs before it hires you away."
+#~ msgstr "另一家承运商挖你过去之前需要什么。"
+
+#~ msgid "Move to {carrier_name}: double tap again to confirm"
+#~ msgstr "转到{carrier_name}：再次双击确认"
+
+#~ msgid "Move to {carrier_name}: press Enter again to confirm"
+#~ msgstr "换到{carrier_name}：再按一次Enter确认"
+
+#~ msgid "Move to {label}"
+#~ msgstr "换到{label}"
+
+#~ msgid "{carrier_name}. {menu_summary}{starts} Double tap again to move."
+#~ msgstr "{carrier_name}。{menu_summary}{starts}再双击一次即可继续。"
+
+#~ msgid "{menu_summary}{starts} Double tap again to move."
+#~ msgstr "{menu_summary}{starts}再双击一次即可继续。"
+
+#~ msgid "{carrier_name}. {menu_summary}{starts} Press Enter again to move."
+#~ msgstr "{carrier_name}。{menu_summary}{starts}再按一次Enter即可继续。"
+
+#~ msgid "{menu_summary}{starts} Press Enter again to move."
+#~ msgstr "{menu_summary}{starts}再按一次Enter即可继续。"
 
 #~ msgid "customs booth"
 #~ msgstr "海关检查亭"

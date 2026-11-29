@@ -103,6 +103,7 @@
 
 ### Changed
 
+- **Company drivers can change carriers between loads from Business status, including when moving to the US or Canada.** (#893)
 - **All assists now brakes to a stop at the customs booth.** At lower assist levels the stop is still yours.
 - **The Weather app names the weather station.** A live report also gives wind, gusts and visibility when the station measures them.
 - **Waiting with the parking brake set now drops to normal clock speed when an hours notice comes due.**

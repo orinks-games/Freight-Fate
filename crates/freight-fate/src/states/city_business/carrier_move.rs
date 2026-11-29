@@ -1,101 +1,181 @@
-//! Business status: moving up from the training fleet to another carrier.
-//!
-//! The rows exist only for a company driver at Great Lakes Training
-//! Transport. Locked, the row says what is still in the way; open, there is
-//! one row per carrier, and each asks twice, because there is no moving back.
+//! Business status: review and accept another company's driving seat.
 
 use ff_core::models::carrier_move::{
-    apply_carrier_move, at_training_fleet, move_up_carriers, move_up_eligibility, move_up_home,
+    apply_carrier_move, carrier_move_openings, carrier_move_status, CarrierMoveEvent,
+    CarrierMovePage, CarrierMoveStatus, OpeningScope,
 };
-use ff_core::models::carriers::{carrier, home_terminal_city_for};
-use ff_core::models::start_options::CareerStartOption;
+use ff_core::models::enforcement::LAST_CHANCE_CARRIER_KEY;
+use ff_core::models::jobs::cross_border::CarrierBase;
 
 use super::{save_business_change, BusinessStatusState};
 use crate::app::GameContext;
-use crate::states::base::{Label, Menu, MenuItem};
-use crate::states::city::{profile, profile_mut};
+use crate::impl_state_for_menu;
+use crate::states::base::{default_announce_entry, Menu, MenuCore, MenuItem};
+use crate::states::city::{profile, profile_mut, ApplyToCarrierState, CityMenuState};
 
 impl BusinessStatusState {
-    pub(super) fn carrier_move_items(&self, ctx: &GameContext) -> Vec<MenuItem<Self>> {
-        let p = profile(ctx);
-        if !at_training_fleet(p) {
-            return Vec::new();
-        }
-        let (ok, reasons) = move_up_eligibility(p);
-        if !ok {
-            return vec![MenuItem::new(
-                "Move to another carrier: locked",
-                move |_s: &mut Self, ctx: &mut GameContext| {
-                    ctx.say(&format!("Move to another carrier. {}", reasons.join(" ")));
-                },
-            )
-            .help("What another carrier needs before it hires you away.")];
-        }
-        move_up_carriers(ctx.world, move_up_home(p))
-            .into_iter()
-            .map(|option| {
-                let key = option.key;
+    pub(super) fn carrier_move_items(&self, ctx: &GameContext) -> Option<MenuItem<Self>> {
+        match carrier_move_status(profile(ctx)) {
+            CarrierMoveStatus::Unavailable => None,
+            CarrierMoveStatus::Blocked(reasons) => Some(
                 MenuItem::new(
-                    Label::dynamic(move |s: &Self, ctx| {
-                        if s.move_armed == Some(key) && ctx.touch_hints() {
-                            format!(
-                                "Move to {}: double tap again to confirm",
-                                option.carrier_name
-                            )
-                        } else if s.move_armed == Some(key) {
-                            format!(
-                                "Move to {}: press Enter again to confirm",
-                                option.carrier_name
-                            )
-                        } else {
-                            format!("Move to {}", option.label)
-                        }
-                    }),
-                    move |s: &mut Self, ctx| s.move_to_carrier(ctx, option),
+                    "Move to another carrier: locked",
+                    move |_s: &mut Self, ctx| {
+                        ctx.say(&format!("Move to another carrier. {}", reasons.join(" ")));
+                    },
                 )
-                .help(option.summary_in(&ctx.settings))
-            })
-            .collect()
-    }
-
-    fn move_to_carrier(&mut self, ctx: &mut GameContext, option: &'static CareerStartOption) {
-        self.return_armed = false;
-        if self.move_armed != Some(option.key) {
-            self.move_armed = Some(option.key);
-            // The move cannot be undone and can take the truck to another
-            // city, so the confirmation names where it starts, the way the
-            // career start's carrier rows do (R1 review, 2026-11-22).
-            let starts = carrier(option.key)
-                .and_then(|c| {
-                    let home =
-                        home_terminal_city_for(Some(c), ctx.world, move_up_home(profile(ctx)))?;
-                    c.terminal_name(ctx.world, &home)
+                .help("What you need before another carrier can hire you."),
+            ),
+            CarrierMoveStatus::Available => Some(
+                MenuItem::new("Move to another carrier", |_s: &mut Self, ctx| {
+                    ctx.push_state(CarrierMoveState::new());
                 })
-                .map(|t| format!(" Truck starts at {t}."))
-                .unwrap_or_default();
-            let menu_summary = option.summary_in(&ctx.settings);
-            if ctx.touch_hints() {
-                ctx.say(&format!(
-                    "{}. {}{starts} Double tap again to move.",
-                    option.carrier_name, menu_summary
-                ));
-            } else {
-                ctx.say(&format!(
-                    "{}. {}{starts} Press Enter again to move.",
-                    option.carrier_name, menu_summary
-                ));
-            }
-            self.refresh(ctx, true);
-            return;
+                .help("Review another company's driving seat, with or without moving your home."),
+            ),
         }
-        self.move_armed = None;
-        let world = ctx.world;
-        let line = apply_carrier_move(profile_mut(ctx), world, option);
-        save_business_change(ctx);
-        ctx.audio.play("ui/notify");
-        ctx.say(&line);
-        ctx.award_achievement("carrier_step_up");
-        ctx.award_rehire_badge();
-        self.refresh(ctx, false);
     }
 }
+
+pub struct CarrierMoveState {
+    menu: MenuCore<Self>,
+    page: CarrierMovePage,
+}
+
+impl CarrierMoveState {
+    fn new() -> Self {
+        Self {
+            menu: MenuCore::new("Move to another carrier").with_intro_help(
+                "Choose a carrier to review its offer. No change is made until you accept.",
+            ),
+            page: CarrierMovePage::Browse(OpeningScope::KeepHome),
+        }
+    }
+
+    fn transition(&mut self, ctx: &mut GameContext, event: CarrierMoveEvent) {
+        let Some(page) = self.page.next(event) else {
+            return;
+        };
+        self.menu.title = match &page {
+            CarrierMovePage::Browse(OpeningScope::KeepHome) => "Move to another carrier",
+            CarrierMovePage::Browse(OpeningScope::Relocate) => "Carrier openings with relocation",
+            CarrierMovePage::Confirm(..) => "Confirm carrier change",
+        }
+        .to_string();
+        self.page = page;
+        self.refresh(ctx, false);
+        self.announce_entry(ctx);
+    }
+
+    fn confirm(&mut self, ctx: &mut GameContext) {
+        let CarrierMovePage::Confirm(_, opening) = &self.page else {
+            return;
+        };
+        let was_at_training = profile(ctx)
+            .hiring_carrier()
+            .is_some_and(|carrier| carrier.key == LAST_CHANCE_CARRIER_KEY);
+        let world = ctx.world;
+        let Some(line) = apply_carrier_move(profile_mut(ctx), world, opening) else {
+            self.transition(ctx, CarrierMoveEvent::Back);
+            ctx.say("That carrier offer is no longer available.");
+            return;
+        };
+        save_business_change(ctx);
+        ctx.audio.play("ui/notify");
+        if was_at_training {
+            ctx.award_achievement("carrier_step_up");
+        }
+        ctx.award_rehire_badge();
+        ctx.pop_state_with(true, false);
+        ctx.pop_state_with(true, false);
+        ctx.say(&line);
+        ctx.replace_state(CityMenuState::new(ctx, true));
+    }
+}
+
+impl Menu for CarrierMoveState {
+    fn menu(&self) -> &MenuCore<Self> {
+        &self.menu
+    }
+
+    fn menu_mut(&mut self) -> &mut MenuCore<Self> {
+        &mut self.menu
+    }
+
+    fn touch_back_row(&self) -> bool {
+        false
+    }
+
+    fn announce_entry(&mut self, ctx: &mut GameContext) {
+        let CarrierMovePage::Confirm(_, opening) = &self.page else {
+            default_announce_entry(self, ctx);
+            return;
+        };
+        let offer = ApplyToCarrierState::opening_label(ctx.world, opening);
+        let current = self.current_text(ctx);
+        ctx.say(&format!(
+            "{offer}. You leave your current company truck and start in the new carrier's truck. \
+             Your level and record carry over. {current}"
+        ));
+    }
+
+    fn build_items(&mut self, ctx: &mut GameContext) -> Vec<MenuItem<Self>> {
+        let CarrierMovePage::Browse(scope) = &self.page else {
+            return vec![
+                MenuItem::new("Keep my current carrier", |s: &mut Self, ctx| {
+                    s.go_back(ctx)
+                }),
+                MenuItem::new("Accept offer and move", |s: &mut Self, ctx| s.confirm(ctx)),
+            ];
+        };
+        let scope = *scope;
+        let relocating = matches!(scope, OpeningScope::Relocate);
+        let mut items = Vec::new();
+        if !relocating {
+            items.push(
+                MenuItem::new("Look for work with relocation", |s: &mut Self, ctx| {
+                    s.transition(ctx, CarrierMoveEvent::Relocate);
+                })
+                .help("Browse carriers hiring in other regions, including across the border."),
+            );
+        }
+        for opening in carrier_move_openings(profile(ctx), ctx.world)
+            .into_iter()
+            .filter(|opening| opening.moves_home == relocating)
+        {
+            let offer = ApplyToCarrierState::opening_label(ctx.world, &opening);
+            let label = if relocating {
+                let country = match opening.carrier.base {
+                    CarrierBase::Us => "United States",
+                    CarrierBase::Ca => "Canada",
+                };
+                format!("Move to {offer}, {country}")
+            } else {
+                format!("Move to {offer}")
+            };
+            items.push(
+                MenuItem::new(label, move |s: &mut Self, ctx| {
+                    s.transition(ctx, CarrierMoveEvent::Review(opening.clone()));
+                })
+                .help("Review the offer and where the company truck is waiting."),
+            );
+        }
+        items.push(MenuItem::new(
+            "Back to previous menu",
+            |s: &mut Self, ctx| {
+                s.go_back(ctx);
+            },
+        ));
+        items
+    }
+
+    fn go_back(&mut self, ctx: &mut GameContext) {
+        ctx.audio.play("ui/menu_back");
+        if matches!(self.page, CarrierMovePage::Browse(OpeningScope::KeepHome)) {
+            ctx.pop_state();
+        } else {
+            self.transition(ctx, CarrierMoveEvent::Back);
+        }
+    }
+}
+
+impl_state_for_menu!(CarrierMoveState);

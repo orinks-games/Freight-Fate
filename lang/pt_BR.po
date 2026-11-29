@@ -9620,6 +9620,12 @@ msgstr ""
 "Caminhão: nenhum. Você não tem transportadora, então nenhum cavalo mecânico "
 "é designado a você."
 
+msgid "Finish your current load before changing carriers."
+msgstr ""
+
+msgid "Settle the pay advance on your current load."
+msgstr "Quite o adiantamento da carga atual."
+
 #. placeholders: {MOVE_UP_LEVEL}, {title}
 msgid "Reach level {MOVE_UP_LEVEL}: {title}."
 msgstr "Chegue ao nível {MOVE_UP_LEVEL}: {title}."
@@ -9637,36 +9643,35 @@ msgid "Bring dispatch trust back to full with clean on-time runs."
 msgstr ""
 "Recupere a confiança da central até plena com viagens limpas e no prazo."
 
-msgid "Settle the pay advance on your current load."
-msgstr "Quite o adiantamento da carga atual."
-
-#. placeholders: {city}
-msgid ""
-" You start at their {city} terminal, where your assigned truck is waiting."
+msgid "Rebuild dispatch trust with clean on-time runs."
 msgstr ""
-" Você começa no terminal deles em {city}, onde seu caminhão designado está "
-"esperando."
 
-msgid " The next load runs on their pay and their tractor."
-msgstr " O próximo frete roda com o pagamento e o cavalo mecânico deles."
-
-#. placeholders: {report}
-#. one sentence of a longer line
-msgid "Your level and record come with you.{report}"
-msgstr "Seu nível e seu histórico vão com você.{report}"
-
-#. placeholders: {carrier_name}, {former}
-#. one sentence of a longer line
-msgid "{carrier_name} hires you away from {former}."
-msgstr "A {carrier_name} contrata você, tirando você da {former}."
-
-#. placeholders: {carrier_name}, {former}, {report}
-msgid ""
-"{carrier_name} hires you away from {former}. Your level and record come "
-"with you.{report}"
+#. placeholders: {terminal}
+msgid " Your home is now {terminal}."
 msgstr ""
-"{carrier_name} contrata você e tira você de {former}. Seu nível e seu "
-"histórico vão com você.{report}"
+
+#. placeholders: {terminal}, {moved}
+#. one sentence of a longer line
+msgid ""
+"You start at their {terminal} terminal, where your assigned truck is "
+"waiting.{moved}"
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Your level and record come with you."
+msgstr ""
+
+#. placeholders: {name}, {former}
+#. one sentence of a longer line
+msgid "{name} hires you away from {former}."
+msgstr ""
+
+#. placeholders: {name}, {former}, {terminal}, {moved}
+msgid ""
+"{name} hires you away from {former}. Your level and record come with you. "
+"You start at their {terminal} terminal, where your assigned truck is "
+"waiting.{moved}"
+msgstr ""
 
 # same as English
 msgid "local"
@@ -23939,40 +23944,76 @@ msgstr "Mudar para outra transportadora."
 msgid "Move to another carrier. {join}"
 msgstr "Mudar para outra transportadora. {join}"
 
-msgid "What another carrier needs before it hires you away."
-msgstr "O que outra transportadora exige antes de te contratar."
-
-#. placeholders: {carrier_name}
-msgid "Move to {carrier_name}: double tap again to confirm"
-msgstr "Mudar para {carrier_name}: toque duas vezes de novo para confirmar"
-
-#. placeholders: {carrier_name}
-msgid "Move to {carrier_name}: press Enter again to confirm"
-msgstr "Mudar para a {carrier_name}: aperte Enter de novo para confirmar"
-
-#. placeholders: {label}
-msgid "Move to {label}"
-msgstr "Mudar para {label}"
-
-#. placeholders: {carrier_name}, {menu_summary}, {starts}
-msgid "{carrier_name}. {menu_summary}{starts} Double tap again to move."
+msgid "What you need before another carrier can hire you."
 msgstr ""
-"{carrier_name}. {menu_summary}{starts} Toque duas vezes de novo para mover."
 
-#. placeholders: {menu_summary}, {starts}
-#. one sentence of a longer line
-msgid "{menu_summary}{starts} Double tap again to move."
-msgstr "{menu_summary}{starts} Toque duas vezes de novo para mover."
-
-#. placeholders: {carrier_name}, {menu_summary}, {starts}
-msgid "{carrier_name}. {menu_summary}{starts} Press Enter again to move."
+msgid "Move to another carrier"
 msgstr ""
-"{carrier_name}. {menu_summary}{starts} Aperte Enter de novo para mover."
 
-#. placeholders: {menu_summary}, {starts}
+msgid ""
+"Review another company's driving seat, with or without moving your home."
+msgstr ""
+
+msgid ""
+"Choose a carrier to review its offer. No change is made until you accept."
+msgstr ""
+
+msgid "Carrier openings with relocation"
+msgstr ""
+
+msgid "Confirm carrier change"
+msgstr ""
+
+msgid "That carrier offer is no longer available."
+msgstr ""
+
 #. one sentence of a longer line
-msgid "{menu_summary}{starts} Press Enter again to move."
-msgstr "{menu_summary}{starts} Aperte Enter de novo para mover."
+msgid ""
+"You leave your current company truck and start in the new carrier's truck."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Your level and record carry over."
+msgstr ""
+
+#. placeholders: {offer}, {current}
+msgid ""
+"{offer}. You leave your current company truck and start in the new "
+"carrier's truck. Your level and record carry over. {current}"
+msgstr ""
+
+msgid "Keep my current carrier"
+msgstr ""
+
+msgid "Accept offer and move"
+msgstr ""
+
+msgid "Look for work with relocation"
+msgstr ""
+
+msgid ""
+"Browse carriers hiring in other regions, including across the border."
+msgstr ""
+
+msgid "United States"
+msgstr ""
+
+msgid "Canada"
+msgstr "ao Canadá"
+
+#. placeholders: {offer}, {country}
+msgid "Move to {offer}, {country}"
+msgstr ""
+
+#. placeholders: {offer}
+msgid "Move to {offer}"
+msgstr ""
+
+msgid "Review the offer and where the company truck is waiting."
+msgstr ""
+
+msgid "Back to previous menu"
+msgstr ""
 
 msgid "Upgrades"
 msgstr "Melhorias"
@@ -26630,9 +26671,6 @@ msgid ""
 "{booth}, {agency}. The officer asks for your passport and checks the "
 "in-transit manifest for this load."
 msgstr ""
-
-msgid "Canada"
-msgstr "ao Canadá"
 
 msgid "the United States"
 msgstr "aos Estados Unidos"
@@ -50629,6 +50667,54 @@ msgstr "{count} centímetros"
 
 msgid "{count} centimeter"
 msgstr "{count} centímetro"
+
+#~ msgid ""
+#~ " You start at their {city} terminal, where your assigned truck is waiting."
+#~ msgstr ""
+#~ " Você começa no terminal deles em {city}, onde seu caminhão designado está "
+#~ "esperando."
+
+#~ msgid " The next load runs on their pay and their tractor."
+#~ msgstr " O próximo frete roda com o pagamento e o cavalo mecânico deles."
+
+#~ msgid "Your level and record come with you.{report}"
+#~ msgstr "Seu nível e seu histórico vão com você.{report}"
+
+#~ msgid "{carrier_name} hires you away from {former}."
+#~ msgstr "A {carrier_name} contrata você, tirando você da {former}."
+
+#~ msgid ""
+#~ "{carrier_name} hires you away from {former}. Your level and record come "
+#~ "with you.{report}"
+#~ msgstr ""
+#~ "{carrier_name} contrata você e tira você de {former}. Seu nível e seu "
+#~ "histórico vão com você.{report}"
+
+#~ msgid "What another carrier needs before it hires you away."
+#~ msgstr "O que outra transportadora exige antes de te contratar."
+
+#~ msgid "Move to {carrier_name}: double tap again to confirm"
+#~ msgstr "Mudar para {carrier_name}: toque duas vezes de novo para confirmar"
+
+#~ msgid "Move to {carrier_name}: press Enter again to confirm"
+#~ msgstr "Mudar para a {carrier_name}: aperte Enter de novo para confirmar"
+
+#~ msgid "Move to {label}"
+#~ msgstr "Mudar para {label}"
+
+#~ msgid "{carrier_name}. {menu_summary}{starts} Double tap again to move."
+#~ msgstr ""
+#~ "{carrier_name}. {menu_summary}{starts} Toque duas vezes de novo para mover."
+
+#~ msgid "{menu_summary}{starts} Double tap again to move."
+#~ msgstr "{menu_summary}{starts} Toque duas vezes de novo para mover."
+
+#~ msgid "{carrier_name}. {menu_summary}{starts} Press Enter again to move."
+#~ msgstr ""
+#~ "{carrier_name}. {menu_summary}{starts} Aperte Enter de novo para mover."
+
+#~ msgid "{menu_summary}{starts} Press Enter again to move."
+#~ msgstr "{menu_summary}{starts} Aperte Enter de novo para mover."
 
 #~ msgid "customs booth"
 #~ msgstr "guarita da alfândega"

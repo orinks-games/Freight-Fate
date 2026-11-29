@@ -9521,6 +9521,12 @@ msgid "Truck: none. You have no carrier, so no tractor is assigned to you."
 msgstr ""
 "Грузовик: нет. У вас нет перевозчика, поэтому тягач за вами не закреплён."
 
+msgid "Finish your current load before changing carriers."
+msgstr ""
+
+msgid "Settle the pay advance on your current load."
+msgstr "Погасите аванс по текущему грузу."
+
 #. placeholders: {MOVE_UP_LEVEL}, {title}
 msgid "Reach level {MOVE_UP_LEVEL}: {title}."
 msgstr "Достигните уровня {MOVE_UP_LEVEL}: {title}."
@@ -9537,35 +9543,35 @@ msgstr "Погасите долг."
 msgid "Bring dispatch trust back to full with clean on-time runs."
 msgstr "Восстановите полное доверие диспетчера чистыми рейсами вовремя."
 
-msgid "Settle the pay advance on your current load."
-msgstr "Погасите аванс по текущему грузу."
-
-#. placeholders: {city}
-msgid ""
-" You start at their {city} terminal, where your assigned truck is waiting."
+msgid "Rebuild dispatch trust with clean on-time runs."
 msgstr ""
-" Вы начинаете на их терминале, {city}, где вас ждёт закреплённый грузовик."
 
-msgid " The next load runs on their pay and their tractor."
-msgstr " Следующий груз идёт по их оплате и на их тягаче."
-
-#. placeholders: {report}
-#. one sentence of a longer line
-msgid "Your level and record come with you.{report}"
-msgstr "Ваш уровень и история вождения остаются с вами.{report}"
-
-#. placeholders: {carrier_name}, {former}
-#. one sentence of a longer line
-msgid "{carrier_name} hires you away from {former}."
-msgstr "{carrier_name} переманивает вас у {former}."
-
-#. placeholders: {carrier_name}, {former}, {report}
-msgid ""
-"{carrier_name} hires you away from {former}. Your level and record come "
-"with you.{report}"
+#. placeholders: {terminal}
+msgid " Your home is now {terminal}."
 msgstr ""
-"{carrier_name} переманивает вас у {former}. Ваш уровень и история вождения "
-"остаются с вами.{report}"
+
+#. placeholders: {terminal}, {moved}
+#. one sentence of a longer line
+msgid ""
+"You start at their {terminal} terminal, where your assigned truck is "
+"waiting.{moved}"
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Your level and record come with you."
+msgstr ""
+
+#. placeholders: {name}, {former}
+#. one sentence of a longer line
+msgid "{name} hires you away from {former}."
+msgstr ""
+
+#. placeholders: {name}, {former}, {terminal}, {moved}
+msgid ""
+"{name} hires you away from {former}. Your level and record come with you. "
+"You start at their {terminal} terminal, where your assigned truck is "
+"waiting.{moved}"
+msgstr ""
 
 msgid "local"
 msgstr "местная"
@@ -23855,42 +23861,76 @@ msgstr "Перейти к другому перевозчику."
 msgid "Move to another carrier. {join}"
 msgstr "Перейти к другому перевозчику. {join}"
 
-msgid "What another carrier needs before it hires you away."
-msgstr "Что нужно другому перевозчику, чтобы переманить вас."
-
-#. placeholders: {carrier_name}
-msgid "Move to {carrier_name}: double tap again to confirm"
+msgid "What you need before another carrier can hire you."
 msgstr ""
-"Перейти в {carrier_name}: коснитесь дважды ещё раз для подтверждения"
 
-#. placeholders: {carrier_name}
-msgid "Move to {carrier_name}: press Enter again to confirm"
-msgstr "Перейти в {carrier_name}: нажмите Enter ещё раз для подтверждения"
-
-#. placeholders: {label}
-msgid "Move to {label}"
-msgstr "Перейти в {label}"
-
-#. placeholders: {carrier_name}, {menu_summary}, {starts}
-msgid "{carrier_name}. {menu_summary}{starts} Double tap again to move."
+msgid "Move to another carrier"
 msgstr ""
-"{carrier_name}. {menu_summary}{starts} Чтобы перейти, коснитесь дважды ещё "
-"раз."
 
-#. placeholders: {menu_summary}, {starts}
+msgid ""
+"Review another company's driving seat, with or without moving your home."
+msgstr ""
+
+msgid ""
+"Choose a carrier to review its offer. No change is made until you accept."
+msgstr ""
+
+msgid "Carrier openings with relocation"
+msgstr ""
+
+msgid "Confirm carrier change"
+msgstr ""
+
+msgid "That carrier offer is no longer available."
+msgstr ""
+
 #. one sentence of a longer line
-msgid "{menu_summary}{starts} Double tap again to move."
-msgstr "{menu_summary}{starts} Чтобы перейти, коснитесь дважды ещё раз."
-
-#. placeholders: {carrier_name}, {menu_summary}, {starts}
-msgid "{carrier_name}. {menu_summary}{starts} Press Enter again to move."
+msgid ""
+"You leave your current company truck and start in the new carrier's truck."
 msgstr ""
-"{carrier_name}. {menu_summary}{starts} Чтобы перейти, нажмите Enter ещё раз."
 
-#. placeholders: {menu_summary}, {starts}
 #. one sentence of a longer line
-msgid "{menu_summary}{starts} Press Enter again to move."
-msgstr "{menu_summary}{starts} Чтобы перейти, нажмите Enter ещё раз."
+msgid "Your level and record carry over."
+msgstr ""
+
+#. placeholders: {offer}, {current}
+msgid ""
+"{offer}. You leave your current company truck and start in the new "
+"carrier's truck. Your level and record carry over. {current}"
+msgstr ""
+
+msgid "Keep my current carrier"
+msgstr ""
+
+msgid "Accept offer and move"
+msgstr ""
+
+msgid "Look for work with relocation"
+msgstr ""
+
+msgid ""
+"Browse carriers hiring in other regions, including across the border."
+msgstr ""
+
+msgid "United States"
+msgstr ""
+
+msgid "Canada"
+msgstr "Канаду"
+
+#. placeholders: {offer}, {country}
+msgid "Move to {offer}, {country}"
+msgstr ""
+
+#. placeholders: {offer}
+msgid "Move to {offer}"
+msgstr ""
+
+msgid "Review the offer and where the company truck is waiting."
+msgstr ""
+
+msgid "Back to previous menu"
+msgstr ""
 
 msgid "Upgrades"
 msgstr "Улучшения"
@@ -26649,9 +26689,6 @@ msgid ""
 "{booth}, {agency}. The officer asks for your passport and checks the "
 "in-transit manifest for this load."
 msgstr ""
-
-msgid "Canada"
-msgstr "Канаду"
 
 msgid "the United States"
 msgstr "Соединённые Штаты"
@@ -50885,6 +50922,55 @@ msgstr "{count} {count:сантиметр|сантиметра|сантимет�
 
 msgid "{count} centimeter"
 msgstr "{count} {count:сантиметр|сантиметра|сантиметров}"
+
+#~ msgid ""
+#~ " You start at their {city} terminal, where your assigned truck is waiting."
+#~ msgstr ""
+#~ " Вы начинаете на их терминале, {city}, где вас ждёт закреплённый грузовик."
+
+#~ msgid " The next load runs on their pay and their tractor."
+#~ msgstr " Следующий груз идёт по их оплате и на их тягаче."
+
+#~ msgid "Your level and record come with you.{report}"
+#~ msgstr "Ваш уровень и история вождения остаются с вами.{report}"
+
+#~ msgid "{carrier_name} hires you away from {former}."
+#~ msgstr "{carrier_name} переманивает вас у {former}."
+
+#~ msgid ""
+#~ "{carrier_name} hires you away from {former}. Your level and record come "
+#~ "with you.{report}"
+#~ msgstr ""
+#~ "{carrier_name} переманивает вас у {former}. Ваш уровень и история вождения "
+#~ "остаются с вами.{report}"
+
+#~ msgid "What another carrier needs before it hires you away."
+#~ msgstr "Что нужно другому перевозчику, чтобы переманить вас."
+
+#~ msgid "Move to {carrier_name}: double tap again to confirm"
+#~ msgstr ""
+#~ "Перейти в {carrier_name}: коснитесь дважды ещё раз для подтверждения"
+
+#~ msgid "Move to {carrier_name}: press Enter again to confirm"
+#~ msgstr "Перейти в {carrier_name}: нажмите Enter ещё раз для подтверждения"
+
+#~ msgid "Move to {label}"
+#~ msgstr "Перейти в {label}"
+
+#~ msgid "{carrier_name}. {menu_summary}{starts} Double tap again to move."
+#~ msgstr ""
+#~ "{carrier_name}. {menu_summary}{starts} Чтобы перейти, коснитесь дважды ещё "
+#~ "раз."
+
+#~ msgid "{menu_summary}{starts} Double tap again to move."
+#~ msgstr "{menu_summary}{starts} Чтобы перейти, коснитесь дважды ещё раз."
+
+#~ msgid "{carrier_name}. {menu_summary}{starts} Press Enter again to move."
+#~ msgstr ""
+#~ "{carrier_name}. {menu_summary}{starts} Чтобы перейти, нажмите Enter ещё раз."
+
+#~ msgid "{menu_summary}{starts} Press Enter again to move."
+#~ msgstr "{menu_summary}{starts} Чтобы перейти, нажмите Enter ещё раз."
 
 #~ msgid "customs booth"
 #~ msgstr "таможенный пост"
