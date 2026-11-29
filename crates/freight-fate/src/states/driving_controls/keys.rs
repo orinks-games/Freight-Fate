@@ -78,7 +78,15 @@ impl DrivingState {
             return;
         }
         if let Some(action) = ctx.bindings.action_for(key, mods) {
-            if repeat && matches!(action, Action::CruiseUp | Action::CruiseDown) {
+            if repeat
+                && matches!(
+                    action,
+                    Action::CruiseUp
+                        | Action::CruiseDown
+                        | Action::RadioFavorite
+                        | Action::RadioRemoveFavorite
+                )
+            {
                 return;
             }
             // The co-driver's truck: a control is a no-op, a question

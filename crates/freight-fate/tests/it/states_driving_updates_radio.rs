@@ -1155,6 +1155,40 @@ fn test_a_favorite_plays_on_past_its_range() {
 }
 
 #[test]
+fn test_holding_remove_favorite_does_not_remove_the_next_station() {
+    let mut app = TestApp::new();
+    app.ctx.settings.radio_streamer_safe = false;
+    let mut d = a_denver_drive(&mut app, 916);
+    let mut catalog = d.radio.catalog.clone();
+    catalog.retain(|station| station.id == SAFE_ROUTE_PLAYLIST);
+    catalog.push(a_ranged_stream("kmhf-denver"));
+    d.radio.set_catalog(catalog);
+    d.radio
+        .favorite_ids
+        .extend(["kmhf-denver".to_string(), SAFE_ROUTE_PLAYLIST.to_string()]);
+    d.radio.station_id = "kmhf-denver".to_string();
+    d.trip.position_mi = 120.0;
+    d.sync_radio_settings(&mut app.ctx);
+    assert_eq!(d.radio.station_id, "kmhf-denver");
+
+    d.handle_key_event(&mut app.ctx, &InputEvent::key_mods(Key::O, Mods::SHIFT));
+    assert!(!d.radio.favorite_ids.contains("kmhf-denver"));
+    d.sync_radio_settings(&mut app.ctx);
+    assert_eq!(d.radio.station_id, SAFE_ROUTE_PLAYLIST);
+
+    d.handle_key_event(
+        &mut app.ctx,
+        &InputEvent::KeyDown {
+            key: Key::O,
+            mods: Mods::SHIFT,
+            text: None,
+            repeat: true,
+        },
+    );
+    assert!(d.radio.favorite_ids.contains(SAFE_ROUTE_PLAYLIST));
+}
+
+#[test]
 fn test_menu_rotation_crossfades_before_trailing_silence() {
     let mut app = TestApp::new();
     let tape = MusicAudio::install(&mut app);
