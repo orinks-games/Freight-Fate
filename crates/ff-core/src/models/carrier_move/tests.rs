@@ -133,6 +133,21 @@ fn moving_changes_the_carrier_and_keeps_the_career() {
 }
 
 #[test]
+fn a_nearby_move_keeps_a_legacy_drivers_effective_home() {
+    let world = get_world();
+    let mut p = Profile::named_in("Driver", "Chicago");
+    assert!(p.home_city.is_empty());
+    let home = p.driver_home_city();
+    let opening = carrier_move_openings(&p, world)
+        .into_iter()
+        .find(|o| !o.moves_home && o.terminal_city != home)
+        .unwrap();
+    assert!(apply_carrier_move(&mut p, world, &opening).is_some());
+    assert_eq!(p.driver_home_city(), home);
+    assert_eq!(p.home_terminal_city, opening.terminal_city);
+}
+
+#[test]
 fn a_fallback_driver_needs_to_rebuild_reputation_before_leaving() {
     let world = get_world();
     let mut p = Profile::named_in("Driver", "Chicago");

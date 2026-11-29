@@ -173,6 +173,12 @@ pub fn apply_carrier_move(
     }
     let former = profile.carrier_name.clone();
     let rules = HosRules::for_jurisdiction(&world.city(&opening.terminal_city).ok()?.state);
+    if profile.home_city.trim().is_empty()
+        && !opening.moves_home
+        && opening.home_city != opening.terminal_city
+    {
+        profile.home_city = opening.home_city.clone();
+    }
     profile.join_carrier_opening(opening);
     profile.hos.set_rules(rules);
     let terminal = world.spoken_city(&opening.terminal_city, None);
