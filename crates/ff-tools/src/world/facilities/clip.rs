@@ -1,9 +1,11 @@
-//! Read only what falls inside a few small boxes out of a country-sized
-//! `.osm.pbf`. No location index of the whole file is built: the first pass
-//! keeps the nodes inside a box, the second the ways that touch one of them,
-//! and a way's refs are cut down to the nodes kept. The admin-border reader
-//! and the by-id tag reader follow the same shape (several passes, memory
-//! that follows the answer, not the extract).
+//! Read only what falls inside a few boxes out of a country-sized `.osm.pbf`.
+//! No location index of the whole file is built. Three passes: the ways that
+//! pass the filter give the node ids they reference (a sorted id list, the
+//! one country-sized structure, 8 bytes an id); then a node is kept only if
+//! it is inside a box and either on such a way or tagged as wanted; then the
+//! ways are read again with their refs cut to the nodes kept. Memory is the
+//! referenced-id list plus the in-box way nodes. The border and by-id readers
+//! follow the same multi-pass shape.
 
 use std::collections::{HashMap, HashSet};
 use std::path::PathBuf;
@@ -127,21 +129,45 @@ pub fn way_centroid(clip: &Clip, w: &ClipWay) -> Option<(f64, f64)> {
 
 type KeptNode = (i64, f64, f64, Option<Tags>);
 
-fn nodes_in(block: &PrimitiveBlock, grid: &BoxGrid, node_tag_keep: &TagFilter) -> Vec<KeptNode> {
+fn way_node_ids(block: &PrimitiveBlock, way_keep: &TagFilter) -> Vec<i64> {
+    let mut out = Vec::new();
+    for group in block.groups() {
+        for w in group.ways() {
+            let tags: Vec<(&str, &str)> = w.tags().collect();
+            if way_keep(&tags) {
+                out.extend(w.refs());
+            }
+        }
+    }
+    out.sort_unstable();
+    out.dedup();
+    out
+}
+
+fn nodes_in(
+    block: &PrimitiveBlock,
+    grid: &BoxGrid,
+    wanted: &[i64],
+    node_tag_keep: &TagFilter,
+) -> Vec<KeptNode> {
     let mut out = Vec::new();
     for group in block.groups() {
         for n in group.dense_nodes() {
             if grid.contains(n.lat(), n.lon()) {
                 let tags: Vec<(&str, &str)> = n.tags().collect();
                 let keep = !tags.is_empty() && node_tag_keep(&tags);
-                out.push((n.id(), n.lat(), n.lon(), keep.then(|| owned(&tags))));
+                if keep || wanted.binary_search(&n.id()).is_ok() {
+                    out.push((n.id(), n.lat(), n.lon(), keep.then(|| owned(&tags))));
+                }
             }
         }
         for n in group.nodes() {
             if grid.contains(n.lat(), n.lon()) {
                 let tags: Vec<(&str, &str)> = n.tags().collect();
                 let keep = !tags.is_empty() && node_tag_keep(&tags);
-                out.push((n.id(), n.lat(), n.lon(), keep.then(|| owned(&tags))));
+                if keep || wanted.binary_search(&n.id()).is_ok() {
+                    out.push((n.id(), n.lat(), n.lon(), keep.then(|| owned(&tags))));
+                }
             }
         }
     }
@@ -174,8 +200,8 @@ fn ways_touching(
     out
 }
 
-/// Read the nodes inside `boxes` and the ways (passing `way_keep`) that touch
-/// them. Node tags are kept for nodes passing `node_tag_keep`. A way present
+/// Read the ways (passing `way_keep`) that touch `boxes`, with the nodes of
+/// those ways that lie inside them. Node tags are kept for nodes passing `node_tag_keep`. A way present
 /// in several extracts is kept once.
 pub fn read_clip(
     paths: &[PathBuf],
@@ -185,8 +211,15 @@ pub fn read_clip(
 ) -> Result<Clip> {
     let grid = BoxGrid::new(boxes);
     let mut clip = Clip::default();
+    let mut wanted: Vec<i64> = Vec::new();
     for path in paths {
-        for (id, lat, lon, tags) in each_block(path, |b| nodes_in(b, &grid, node_tag_keep))? {
+        wanted.extend(each_block(path, |b| way_node_ids(b, way_keep))?);
+    }
+    wanted.sort_unstable();
+    wanted.dedup();
+    for path in paths {
+        let found = each_block(path, |b| nodes_in(b, &grid, &wanted, node_tag_keep))?;
+        for (id, lat, lon, tags) in found {
             clip.nodes.insert(id, (lat, lon));
             if let Some(t) = tags {
                 clip.node_tags.insert(id, t);
