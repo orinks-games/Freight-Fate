@@ -180,6 +180,8 @@ pub fn apply_carrier_move(
         profile.home_city = opening.home_city.clone();
     }
     profile.join_carrier_opening(opening);
+    profile.truck_conditions.clear();
+    profile.provision_truck_condition(&profile.active_truck_key(), None);
     profile.hos.set_rules(rules);
     let terminal = world.spoken_city(&opening.terminal_city, None);
     let moved = if opening.moves_home {

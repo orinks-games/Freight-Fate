@@ -133,6 +133,32 @@ fn moving_changes_the_carrier_and_keeps_the_career() {
 }
 
 #[test]
+fn a_move_starts_with_a_fresh_truck_even_if_both_carriers_use_the_same_model() {
+    let world = get_world();
+    let mut p = Profile::named_in("Driver", "Chicago");
+    let truck = p.active_truck_key();
+    let opening = carrier_move_openings(&p, world)
+        .into_iter()
+        .find(|o| {
+            let mut hired = p.clone();
+            hired.join_carrier_opening(o);
+            hired.active_truck_key() == truck
+        })
+        .unwrap();
+    p.provision_truck_condition(&truck, None);
+    let full_tank = p.truck_fuel_gal();
+    p.set_truck_fuel_gal(1.0);
+    p.set_tire_wear_pct(40.0);
+    p.set_truck_damage_pct(25.0);
+
+    assert!(apply_carrier_move(&mut p, world, &opening).is_some());
+    assert_eq!(p.active_truck_key(), truck);
+    assert_eq!(p.truck_fuel_gal(), full_tank);
+    assert_eq!(p.tire_wear_pct(), 0.0);
+    assert_eq!(p.truck_damage_pct(), 0.0);
+}
+
+#[test]
 fn a_nearby_move_keeps_a_legacy_drivers_effective_home() {
     let world = get_world();
     let mut p = Profile::named_in("Driver", "Chicago");
