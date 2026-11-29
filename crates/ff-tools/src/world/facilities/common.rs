@@ -20,7 +20,9 @@ pub fn haversine_mi(lat1: f64, lon1: f64, lat2: f64, lon2: f64) -> f64 {
     2.0 * EARTH_RADIUS_MI * a.sqrt().asin()
 }
 
-/// Text that must never reach a player: raw OpenStreetMap vocabulary.
+/// Text that must never reach a player: raw OpenStreetMap vocabulary. The
+/// Python seven (`osm_id`, `amenity=`, `highway=`, `operator=`, `node/`,
+/// `way/`, `relation/`) plus `source_ref`.
 pub const RAW_MARKERS: &[&str] = &[
     "osm_id",
     "amenity=",
@@ -28,6 +30,7 @@ pub const RAW_MARKERS: &[&str] = &[
     "operator=",
     "node/",
     "way/",
+    "relation/",
     "source_ref",
 ];
 
@@ -163,6 +166,7 @@ mod tests {
     #[test]
     fn clean_text_drops_raw_markers() {
         assert_eq!(clean_text("way/123 Depot"), "");
+        assert_eq!(clean_text("relation/9 Depot"), "");
         assert_eq!(clean_text("  ACME   Freight "), "ACME Freight");
     }
 
