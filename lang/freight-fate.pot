@@ -12926,19 +12926,19 @@ msgid "on"
 msgstr ""
 
 #: crates/ff-core/src/radio/state.rs
-msgid "Favorite."
+msgid "Favorite"
 msgstr ""
 
 #: crates/ff-core/src/radio/state.rs
-msgid "Not a favorite."
+msgid "Not a favorite"
 msgstr ""
 
 #: crates/ff-core/src/radio/state.rs
-msgid "streamer-safe"
+msgid "Streamer-safe"
 msgstr ""
 
 #: crates/ff-core/src/radio/state.rs
-msgid "streamer-safe off"
+msgid "Streamer-safe off"
 msgstr ""
 
 #. placeholders: {state}
@@ -12947,11 +12947,11 @@ msgstr ""
 msgid "Radio {state}."
 msgstr ""
 
-#. placeholders: {state}, {display_name}, {format}, {signal_label}, {round_py_int}, {safety}, {source}
+#. placeholders: {state}, {display_name}, {format}, {signal_label}, {round_py_int}, {safety}, {source}, {favorite}
 #: crates/ff-core/src/radio/state.rs
 msgid ""
 "Radio {state}. {display_name}, {format}. {signal_label}. Volume "
-"{round_py_int} percent. {safety}. Source: {source}."
+"{round_py_int} percent. {safety}. Source: {source}. {favorite}."
 msgstr ""
 
 #. placeholders: {source}

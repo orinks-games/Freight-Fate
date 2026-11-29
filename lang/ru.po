@@ -11537,31 +11537,31 @@ msgstr "в избранном"
 msgid "on"
 msgstr "включено"
 
-msgid "Favorite."
-msgstr ""
+msgid "Favorite"
+msgstr "В избранном"
 
-msgid "Not a favorite."
-msgstr ""
+msgid "Not a favorite"
+msgstr "Не в избранном"
 
-msgid "streamer-safe"
-msgstr "безопасно для стрима"
+msgid "Streamer-safe"
+msgstr "Безопасно для стрима"
 
-msgid "streamer-safe off"
-msgstr "безопасность для стрима выключена"
+msgid "Streamer-safe off"
+msgstr "Безопасность для стрима выключена"
 
 #. placeholders: {state}
 #. one sentence of a longer line
 msgid "Radio {state}."
 msgstr "Радио {state}."
 
-#. placeholders: {state}, {display_name}, {format}, {signal_label}, {round_py_int}, {safety}, {source}
+#. placeholders: {state}, {display_name}, {format}, {signal_label}, {round_py_int}, {safety}, {source}, {favorite}
 msgid ""
 "Radio {state}. {display_name}, {format}. {signal_label}. Volume "
-"{round_py_int} percent. {safety}. Source: {source}."
+"{round_py_int} percent. {safety}. Source: {source}. {favorite}."
 msgstr ""
 "Радио {state}. {display_name}, {format}. {signal_label}. Громкость "
 "{round_py_int} {round_py_int:процент|процента|процентов}. {safety}. "
-"Источник: {source}."
+"Источник: {source}. {favorite}."
 
 #. placeholders: {source}
 #. one sentence of a longer line

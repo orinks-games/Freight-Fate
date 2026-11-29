@@ -678,24 +678,23 @@ impl RadioState {
         let station = &reception.station;
         let state = if self.enabled { "on" } else { "off" };
         let favorite = if self.is_favorite(station) {
-            "Favorite."
+            "Favorite"
         } else {
-            "Not a favorite."
+            "Not a favorite"
         };
         let safety = if self.streamer_safe {
-            "streamer-safe"
+            "Streamer-safe"
         } else {
-            "streamer-safe off"
+            "Streamer-safe off"
         };
-        let status = format!(
-            "Radio {state}. {}, {}. {}. Volume {} percent. {safety}. Source: {}.",
+        format!(
+            "Radio {state}. {}, {}. {}. Volume {} percent. {safety}. Source: {}. {favorite}.",
             station.display_name(),
             station.format,
             reception.signal_label(),
             round_py_int(self.volume * 100.0),
             station.source
-        );
-        format!("{status} {favorite}")
+        )
     }
 
     pub fn toggle(&mut self, backend: Option<&mut dyn RadioPlaybackBackend>) -> RadioAction {

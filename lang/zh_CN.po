@@ -10218,16 +10218,16 @@ msgstr "收藏"
 msgid "on"
 msgstr "开启"
 
-msgid "Favorite."
-msgstr ""
+msgid "Favorite"
+msgstr "已收藏"
 
-msgid "Not a favorite."
-msgstr ""
+msgid "Not a favorite"
+msgstr "未收藏"
 
-msgid "streamer-safe"
+msgid "Streamer-safe"
 msgstr "直播安全"
 
-msgid "streamer-safe off"
+msgid "Streamer-safe off"
 msgstr "直播安全关闭"
 
 #. placeholders: {state}
@@ -10235,13 +10235,13 @@ msgstr "直播安全关闭"
 msgid "Radio {state}."
 msgstr "电台{state}。"
 
-#. placeholders: {state}, {display_name}, {format}, {signal_label}, {round_py_int}, {safety}, {source}
+#. placeholders: {state}, {display_name}, {format}, {signal_label}, {round_py_int}, {safety}, {source}, {favorite}
 msgid ""
 "Radio {state}. {display_name}, {format}. {signal_label}. Volume "
-"{round_py_int} percent. {safety}. Source: {source}."
+"{round_py_int} percent. {safety}. Source: {source}. {favorite}."
 msgstr ""
 "电台{state}。{display_name}，{format}。{signal_label}。音量百分之{round_py_int}。{safety"
-"}。来源：{source}。"
+"}。来源：{source}。{favorite}。"
 
 #. placeholders: {source}
 #. one sentence of a longer line

@@ -155,7 +155,7 @@ fn test_radio_defaults_to_full_dial_on_builtin_station() {
         .iter()
         .any(|s| s.source_type == "afn"));
     let status = radio.status_text();
-    assert!(status.contains("streamer-safe off"));
+    assert!(status.contains("Streamer-safe off"));
     assert!(status.contains("always available"));
 }
 
@@ -423,7 +423,7 @@ fn test_spoken_status_includes_signal_source_safety_and_volume() {
     assert!(text.contains("KEXP"));
     assert!(text.contains("strong signal"));
     assert!(text.contains("Volume 35 percent"));
-    assert!(text.contains("streamer-safe off"));
+    assert!(text.contains("Streamer-safe off"));
     assert!(text.contains("Source:"));
 }
 
