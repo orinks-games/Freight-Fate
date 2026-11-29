@@ -274,7 +274,8 @@ impl DrivingState {
             Action::LaneLocator => self.toggle_lane_locator(ctx),
             Action::Upcoming => self.speak_upcoming(ctx, 15.0),
             Action::Radio => self.toggle_radio(ctx),
-            Action::RadioFavorite => self.toggle_radio_favorite(ctx),
+            Action::RadioFavorite => self.set_radio_favorite(ctx, true),
+            Action::RadioRemoveFavorite => self.set_radio_favorite(ctx, false),
             Action::RadioTuneNext
             | Action::RadioTunePrev
             | Action::RadioVolumeUp

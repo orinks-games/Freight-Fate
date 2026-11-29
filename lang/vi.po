@@ -11766,6 +11766,12 @@ msgstr "yêu thích"
 msgid "on"
 msgstr "bật"
 
+msgid "Favorite."
+msgstr ""
+
+msgid "Not a favorite."
+msgstr ""
+
 msgid "streamer-safe"
 msgstr "an toàn khi phát trực tiếp"
 
@@ -11873,6 +11879,14 @@ msgstr ""
 
 msgid "The safety fallback is always on the dial."
 msgstr "Kênh dự phòng an toàn luôn có sẵn trên băng tần."
+
+#. placeholders: {name}
+msgid "{name} is already a favorite."
+msgstr ""
+
+#. placeholders: {name}
+msgid "{name} is not a favorite."
+msgstr ""
 
 #. placeholders: {display_name}
 msgid "Removed {display_name} from favorites."
@@ -16794,6 +16808,9 @@ msgstr "Bật hoặc tắt radio"
 
 msgid "Save the station as a favorite"
 msgstr "Lưu đài vào mục yêu thích"
+
+msgid "Remove the station from favorites"
+msgstr ""
 
 msgid "Tune to the next radio station"
 msgstr "Chuyển sang đài radio tiếp theo"
@@ -23065,14 +23082,26 @@ msgstr ""
 "cả khi đài đang bật hay tắt."
 
 #. placeholders: {favorite}
-msgid "{favorite} saves the station as a favorite or removes it."
-msgstr "{favorite} lưu đài đang nghe vào mục yêu thích hoặc bỏ lưu."
+#. one sentence of a longer line
+msgid "{favorite} saves the station as a favorite."
+msgstr ""
+
+#. placeholders: {favorite}, {remove_favorite}
+msgid ""
+"{favorite} saves the station as a favorite. {remove_favorite} removes it "
+"from favorites."
+msgstr ""
+
+#. placeholders: {remove_favorite}
+#. one sentence of a longer line
+msgid "{remove_favorite} removes it from favorites."
+msgstr ""
 
 #. placeholders: {radio_status}
-msgid "{radio_status} speaks station, volume, and streamer-safe status."
+msgid ""
+"{radio_status} speaks station, favorite status, volume, and streamer-safe "
+"status."
 msgstr ""
-"{radio_status} đọc tên đài, âm lượng và trạng thái chế độ an toàn phát trực "
-"tiếp."
 
 #. placeholders: {now_playing}
 msgid "{now_playing} speaks the song when the station sends it."
@@ -23511,11 +23540,10 @@ msgstr "{category_prev} hoặc {category_next} đổi nhóm đài radio."
 
 #. placeholders: {radio}, {favorite}, {radio_status}, {now_playing}
 msgid ""
-"{radio} turns the radio on or off, {favorite} saves a favorite, "
-"{radio_status} reads radio status, and {now_playing} says what is playing."
+"{radio} turns the radio on or off, {favorite} saves or removes a favorite, "
+"{radio_status} reads radio status including whether the station is a "
+"favorite, and {now_playing} says what is playing."
 msgstr ""
-"{radio} bật hoặc tắt radio, {favorite} lưu đài yêu thích, {radio_status} "
-"đọc trạng thái radio và {now_playing} đọc bài hát đang phát."
 
 msgid "Start pauses and unpauses."
 msgstr "Start để tạm dừng hoặc tiếp tục."
@@ -40370,22 +40398,6 @@ msgstr ""
 "Giữ Shift để chỉnh âm lượng từng nấc mười phần trăm: Page Up hoặc phím chấm "
 "phẩy để tăng, Page Down hoặc phím nháy đơn để giảm."
 
-#. placeholders: {control_radio_favorite}
-#. one sentence of a longer line
-msgid "{control_radio_favorite} saves or removes a favorite."
-msgstr "{control_radio_favorite} lưu hoặc bỏ khỏi danh sách yêu thích."
-
-#. placeholders: {control_radio_favorite}, {control_radio_status}, {control_radio_now_playing}
-msgid ""
-"{control_radio_favorite} saves or removes a favorite. "
-"{control_radio_status} reads station, reception, volume, and streamer-safe "
-"status. {control_radio_now_playing} reads available song information."
-msgstr ""
-"{control_radio_favorite} lưu hoặc bỏ khỏi danh sách yêu thích. "
-"{control_radio_status} đọc tên đài, độ bắt sóng, âm lượng và trạng thái chế "
-"độ an toàn phát trực tiếp. {control_radio_now_playing} đọc thông tin bài "
-"hát hiện có."
-
 #. placeholders: {control_radio_now_playing}
 #. one sentence of a longer line
 msgid "{control_radio_now_playing} reads available song information."
@@ -40394,11 +40406,27 @@ msgstr "{control_radio_now_playing} đọc thông tin bài hát hiện có."
 #. placeholders: {control_radio_status}
 #. one sentence of a longer line
 msgid ""
-"{control_radio_status} reads station, reception, volume, and streamer-safe "
-"status."
+"{control_radio_status} reads station, favorite status, reception, volume, "
+"and streamer-safe status."
 msgstr ""
-"{control_radio_status} đọc tên đài, độ bắt sóng, âm lượng và trạng thái chế "
-"độ an toàn phát trực tiếp."
+
+#. placeholders: {key_radio_favorite}
+#. one sentence of a longer line
+msgid "{key_radio_favorite} saves a favorite."
+msgstr ""
+
+#. placeholders: {key_radio_favorite}, {key_radio_remove_favorite}, {control_radio_status}, {control_radio_now_playing}
+msgid ""
+"{key_radio_favorite} saves a favorite. {key_radio_remove_favorite} removes "
+"it. {control_radio_status} reads station, favorite status, reception, "
+"volume, and streamer-safe status. {control_radio_now_playing} reads "
+"available song information."
+msgstr ""
+
+#. placeholders: {key_radio_remove_favorite}
+#. one sentence of a longer line
+msgid "{key_radio_remove_favorite} removes it."
+msgstr ""
 
 msgid ""
 "Radio status lists receivable stations. Use the Radio app to choose or "
@@ -41205,13 +41233,10 @@ msgstr ""
 "tuyến."
 
 msgid ""
-"Radio status reads station, reception, volume, and streamer-safe status. "
-"What the radio is playing reads available song information. Both are under "
-"Radio and CB."
+"Save or remove a favorite under Radio and CB. Radio status reads station, "
+"favorite status, reception, volume, and streamer-safe status. What the "
+"radio is playing reads available song information."
 msgstr ""
-"Trạng thái đài đọc tên đài, độ bắt sóng, âm lượng và trạng thái chế độ an "
-"toàn cho streamer. Đài đang phát gì đọc thông tin bài hát hiện có. Cả hai "
-"nằm trong Đài phát thanh và CB."
 
 msgid ""
 "Original uses the licensed menu and Roadhouse tracks. Synthesized plays "
@@ -45172,6 +45197,50 @@ msgid ""
 msgstr ""
 "Giữ nút vai trái để mở lớp nút thứ hai. {pad_engine} bật tắt động cơ, "
 "{pad_fuel} đọc nhiên liệu và {pad_speed_limit} đọc tốc độ giới hạn."
+
+#~ msgid "{control_radio_favorite} saves or removes a favorite."
+#~ msgstr "{control_radio_favorite} lưu hoặc bỏ khỏi danh sách yêu thích."
+
+#~ msgid "{favorite} saves the station as a favorite or removes it."
+#~ msgstr "{favorite} lưu đài đang nghe vào mục yêu thích hoặc bỏ lưu."
+
+#~ msgid "{radio_status} speaks station, volume, and streamer-safe status."
+#~ msgstr ""
+#~ "{radio_status} đọc tên đài, âm lượng và trạng thái chế độ an toàn phát trực "
+#~ "tiếp."
+
+#~ msgid ""
+#~ "{radio} turns the radio on or off, {favorite} saves a favorite, "
+#~ "{radio_status} reads radio status, and {now_playing} says what is playing."
+#~ msgstr ""
+#~ "{radio} bật hoặc tắt radio, {favorite} lưu đài yêu thích, {radio_status} "
+#~ "đọc trạng thái radio và {now_playing} đọc bài hát đang phát."
+
+#~ msgid ""
+#~ "{control_radio_favorite} saves or removes a favorite. "
+#~ "{control_radio_status} reads station, reception, volume, and streamer-safe "
+#~ "status. {control_radio_now_playing} reads available song information."
+#~ msgstr ""
+#~ "{control_radio_favorite} lưu hoặc bỏ khỏi danh sách yêu thích. "
+#~ "{control_radio_status} đọc tên đài, độ bắt sóng, âm lượng và trạng thái chế "
+#~ "độ an toàn phát trực tiếp. {control_radio_now_playing} đọc thông tin bài "
+#~ "hát hiện có."
+
+#~ msgid ""
+#~ "{control_radio_status} reads station, reception, volume, and streamer-safe "
+#~ "status."
+#~ msgstr ""
+#~ "{control_radio_status} đọc tên đài, độ bắt sóng, âm lượng và trạng thái chế "
+#~ "độ an toàn phát trực tiếp."
+
+#~ msgid ""
+#~ "Radio status reads station, reception, volume, and streamer-safe status. "
+#~ "What the radio is playing reads available song information. Both are under "
+#~ "Radio and CB."
+#~ msgstr ""
+#~ "Trạng thái đài đọc tên đài, độ bắt sóng, âm lượng và trạng thái chế độ an "
+#~ "toàn cho streamer. Đài đang phát gì đọc thông tin bài hát hiện có. Cả hai "
+#~ "nằm trong Đài phát thanh và CB."
 
 #~ msgid "{name} has the truck at the receiver's gate."
 #~ msgstr "{name} đã đưa xe tới cổng bên nhận hàng."

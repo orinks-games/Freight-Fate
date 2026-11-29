@@ -1958,6 +1958,22 @@ fn test_multi_site_favorite_survives_a_handover() {
 }
 
 #[test]
+fn test_explicit_favorite_actions_use_the_shared_station_identity() {
+    let mut radio = RadioState::new(fixture_catalog())
+        .with_station_id("fixture-site-a")
+        .with_position(Some(SITE_A_POS));
+    radio.set_favorite(true);
+    radio.update_position(Some(SITE_B_POS), None);
+    assert_eq!(radio.current_station().id, "fixture-site-b");
+    assert!(radio.status_text().contains("Favorite."));
+    assert!(radio.set_favorite(true).ends_with("is already a favorite."));
+    assert_eq!(radio.favorite_ids.len(), 2);
+    assert!(radio.set_favorite(false).starts_with("Removed "));
+    assert!(radio.favorite_ids.is_empty());
+    assert!(radio.status_text().contains("Not a favorite."));
+}
+
+#[test]
 fn test_removing_a_multi_site_favorite_keeps_its_dial_position() {
     let far_site = (SITE_B_POS.0, SITE_B_POS.1 + 1.0);
     let mut catalog = fixture_catalog();

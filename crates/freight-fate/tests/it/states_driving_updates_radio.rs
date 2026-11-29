@@ -21,6 +21,7 @@ use ff_core::radio_content::content_duration_s;
 
 use freight_fate::app::testing::TestApp;
 use freight_fate::audio::{Audio, AudioError, SustainLoopSpec, VolumeUpdate};
+use freight_fate::states::base::{InputEvent, Key, Mods};
 use freight_fate::states::driving::DrivingState;
 use freight_fate::states::driving_core::DRIVE_PHASE_DELIVERY;
 
@@ -365,6 +366,38 @@ fn test_shift_page_up_raises_radio_volume_ten_percent() {
 
     assert!((app.ctx.settings.radio_volume - 0.35).abs() < 1e-9);
     assert_eq!(last(&app), "Radio volume 35 percent.");
+}
+
+#[test]
+fn test_favorite_shortcuts_save_and_remove_without_toggling() {
+    let mut app = TestApp::new();
+    let mut d = a_denver_drive(&mut app, 777);
+    app.ctx.settings.radio_station_id = SAFE_ROUTE_PLAYLIST.to_string();
+    let save = InputEvent::key_mods(Key::O, Mods::NONE);
+    let remove = InputEvent::key_mods(Key::O, Mods::SHIFT);
+    let status = InputEvent::key_mods(Key::Y, Mods::NONE);
+
+    d.handle_key_event(&mut app.ctx, &status);
+    assert!(last(&app).contains("Not a favorite."));
+    let name = d.radio.current_station().display_name();
+    d.handle_key_event(&mut app.ctx, &save);
+    assert_eq!(last(&app), format!("Saved {name} to favorites."));
+    d.handle_key_event(&mut app.ctx, &save);
+    assert_eq!(last(&app), format!("{name} is already a favorite."));
+    assert_eq!(
+        app.ctx.profile.as_ref().unwrap().radio_favorites,
+        [SAFE_ROUTE_PLAYLIST]
+    );
+    d.handle_key_event(&mut app.ctx, &status);
+    assert!(last(&app).contains("Favorite."));
+
+    d.handle_key_event(&mut app.ctx, &remove);
+    assert_eq!(last(&app), format!("Removed {name} from favorites."));
+    d.handle_key_event(&mut app.ctx, &remove);
+    assert_eq!(last(&app), format!("{name} is not a favorite."));
+    assert!(app.ctx.profile.as_ref().unwrap().radio_favorites.is_empty());
+    d.handle_key_event(&mut app.ctx, &status);
+    assert!(last(&app).contains("Not a favorite."));
 }
 
 #[test]
