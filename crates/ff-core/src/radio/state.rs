@@ -677,13 +677,18 @@ impl RadioState {
         let reception = self.current_reception();
         let station = &reception.station;
         let state = if self.enabled { "on" } else { "off" };
-        let safety = if self.streamer_safe {
-            "streamer-safe"
+        let favorite = if self.is_favorite(station) {
+            "Favorite"
         } else {
-            "streamer-safe off"
+            "Not a favorite"
+        };
+        let safety = if self.streamer_safe {
+            "Streamer-safe"
+        } else {
+            "Streamer-safe off"
         };
         format!(
-            "Radio {state}. {}, {}. {}. Volume {} percent. {safety}. Source: {}.",
+            "Radio {state}. {}, {}. {}. Volume {} percent. {safety}. Source: {}. {favorite}.",
             station.display_name(),
             station.format,
             reception.signal_label(),
@@ -1161,6 +1166,15 @@ impl RadioState {
 
     /// Save or unsave the current station; the spoken confirmation.
     pub fn toggle_favorite(&mut self) -> String {
+        self.change_favorite(None)
+    }
+
+    /// Save or remove the current station without reversing an existing choice.
+    pub fn set_favorite(&mut self, favorite: bool) -> String {
+        self.change_favorite(Some(favorite))
+    }
+
+    fn change_favorite(&mut self, desired: Option<bool>) -> String {
         if self.station_locked() {
             return String::new();
         }
@@ -1168,9 +1182,19 @@ impl RadioState {
         if station.fallback {
             return "The safety fallback is always on the dial.".to_string();
         }
+        let saved = self.is_favorite(&station);
+        let favorite = desired.unwrap_or(!saved);
+        let name = station.display_name();
+        if saved == favorite {
+            return if saved {
+                format!("{name} is already a favorite.")
+            } else {
+                format!("{name} is not a favorite.")
+            };
+        }
         let _ = self.sweep_receptions();
         let ids = self.identity_ids(&station);
-        if ids.iter().any(|id| self.favorite_ids.contains(id)) {
+        if !favorite {
             for id in &ids {
                 self.favorite_ids.remove(id);
             }

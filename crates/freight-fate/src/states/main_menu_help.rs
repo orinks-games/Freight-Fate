@@ -232,7 +232,7 @@ pub static HELP_PAGES: &[(&str, &[&str])] = &[
             "With the engine running, {{radio}} switches the radio on or off. Page Down or apostrophe tunes forward. Page Up or semicolon tunes backward.",
             "Hold Control with a tune key to jump between categories, including route music, Freight Fate stations, your playlists, favorites, and broadcast or web stations.",
             "Hold Shift to change volume in ten percent steps: Page Up or semicolon raises it, Page Down or apostrophe lowers it.",
-            "{{radio_favorite}} saves or removes a favorite. {{radio_status}} reads station, reception, volume, and streamer-safe status. {{radio_now_playing}} reads available song information.",
+            "{{key:radio_favorite}} saves a favorite. {{key:radio_remove_favorite}} removes it. {{radio_status}} reads station, favorite status, reception, volume, and streamer-safe status. {{radio_now_playing}} reads available song information.",
             "Radio status lists receivable stations. Use the Radio app to choose or search for a station and browse favorites.",
             "Regional stations fade as you leave their range. Favorites play from anywhere and never fade. If reception fails, the radio tries a clear local station, then a fallback. A stream that fails is off the dial until you restart the game. Roadhouse and Night Line are available across the map.",
             "Put M3U, M3U8, or PLS playlists in the Playlists folder inside your saves folder. Radio status gives the folder location and reloads the playlists when opened. Entries can be audio files, network paths, or stream addresses.",

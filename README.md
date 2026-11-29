@@ -296,8 +296,9 @@ The radio:
 | M | Radio on / off |
 | Page Down / Page Up | Tune to the next / previous receivable station (semicolon and apostrophe also work) |
 | Ctrl + a tuning key | Jump a whole dial category |
-| O | Save or unsave the current station as a favorite |
-| Y | Station, volume, and streamer-safe status |
+| O | Save the current station as a favorite |
+| Shift+O | Remove the current station from favorites |
+| Y | Station, favorite status, volume, and streamer-safe status |
 | Shift+Y | What the radio is playing |
 
 ### Controller

@@ -146,6 +146,33 @@ fn a_called_off_lane_keeping_move_is_whole_spanish() {
 }
 
 #[test]
+fn the_radio_status_is_whole_spanish_with_favorites() {
+    let es = spanish();
+    let mut harness = PlaytestHarness::new();
+    harness.start_delivery(StartDelivery::named("Radio Status Listen"));
+    harness.with_drive(|drive, ctx| {
+        ctx.settings.radio_station_id = ff_core::radio::SAFE_ROUTE_PLAYLIST.to_string();
+        ctx.settings.radio_streamer_safe = false;
+        drive.trip.truck.start_engine();
+        drive.sync_radio_settings(ctx);
+        for (favorite, membership) in [(false, "No es favorita."), (true, "Favorita.")] {
+            drive.radio.set_favorite(favorite);
+            let line = drive.radio.status_text();
+            let translated = es.translate(&line);
+            assert!(
+                translated.contains("Volumen 25 por ciento."),
+                "{translated}"
+            );
+            assert!(
+                translated.contains("Apto para streaming desactivado."),
+                "{translated}"
+            );
+            assert!(translated.ends_with(membership), "{translated}");
+        }
+    });
+}
+
+#[test]
 fn the_radio_sound_row_is_whole_spanish_both_ways() {
     let es = spanish();
     assert_eq!(
