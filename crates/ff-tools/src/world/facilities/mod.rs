@@ -5,4 +5,6 @@
 
 // Later stages consume these; until then the binary sees them as unused.
 #[allow(dead_code)]
+pub mod clip;
+#[allow(dead_code)]
 pub mod common;
