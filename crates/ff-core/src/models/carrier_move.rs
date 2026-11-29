@@ -6,7 +6,7 @@ use crate::models::career_ladder::rank_for_level;
 use crate::models::carriers::{carrier_catalog, CarrierOpening};
 use crate::models::enforcement::{
     licence_band, record_band, standing_band, standing_cause, CAUSE_DEBT, CAUSE_LICENCE,
-    CAUSE_RECORD, LAST_CHANCE_CARRIER_KEY, TRUST_FULL, TRUST_POOR,
+    CAUSE_RECORD, LAST_CHANCE_CARRIER_KEY, REPUTATION_TERMINATION, TRUST_FULL, TRUST_POOR,
 };
 use crate::models::profile::Profile;
 use crate::sim::hos::HosRules;
@@ -95,6 +95,8 @@ pub fn carrier_move_status(profile: &Profile) -> CarrierMoveStatus {
         reasons.push("Hold a clear CDL.".to_string());
     } else if record_band(profile) == TRUST_POOR {
         reasons.push("Let your driving record clear the carrier's review.".to_string());
+    } else if profile.career.reputation < REPUTATION_TERMINATION {
+        reasons.push("Rebuild dispatch trust with clean on-time runs.".to_string());
     }
     if reasons.is_empty() {
         CarrierMoveStatus::Available

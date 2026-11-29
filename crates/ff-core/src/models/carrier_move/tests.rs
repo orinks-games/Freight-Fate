@@ -133,6 +133,26 @@ fn moving_changes_the_carrier_and_keeps_the_career() {
 }
 
 #[test]
+fn a_fallback_driver_needs_to_rebuild_reputation_before_leaving() {
+    let world = get_world();
+    let mut p = Profile::named_in("Driver", "Chicago");
+    p.career.reputation = REPUTATION_TERMINATION - 1.0;
+    p.take_fallback_after_let_go(DEFAULT_START_KEY).unwrap();
+    assert_ne!(p.carrier_key, LAST_CHANCE_CARRIER_KEY);
+    assert!(!crate::models::enforcement::carrier_termination_due(&p));
+    assert_eq!(
+        carrier_move_status(&p),
+        Blocked(vec![
+            "Rebuild dispatch trust with clean on-time runs.".to_string()
+        ])
+    );
+    p.career.reputation = REPUTATION_TERMINATION;
+    let opening = carrier_move_openings(&p, world).remove(0);
+    assert!(apply_carrier_move(&mut p, world, &opening).is_some());
+    assert!(p.driving_record.sufferance_carrier_key.is_empty());
+}
+
+#[test]
 fn a_load_or_suspended_cdl_blocks_even_an_offer_already_reviewed() {
     let world = get_world();
     let mut p = Profile::named_in("Driver", "Chicago");
