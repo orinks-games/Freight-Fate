@@ -3,14 +3,15 @@
 //! game loads. This module holds what every stage shares; each stage is a
 //! `cargo tools` command in a sibling module.
 
-// Later stages consume these; until then the binary sees them as unused.
+// Later stages (the re-screen, the street chains) still need items here.
 #[allow(dead_code)]
 pub mod clip;
-#[allow(dead_code)]
 pub mod common;
-#[allow(dead_code)]
+pub mod endpoints;
+pub mod endpoints_record;
+#[cfg(test)]
+mod endpoints_tests;
 pub mod matcher;
-#[allow(dead_code)]
 pub mod matcher_tables;
 #[allow(dead_code)]
 pub mod screen;

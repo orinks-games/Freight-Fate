@@ -224,6 +224,12 @@ const COMMANDS: &[(&str, &str, Command)] = &[
     ),
     #[cfg(feature = "world")]
     (
+        "facility-endpoints",
+        "match each freight facility to a real OpenStreetMap site (dry run unless --write)",
+        world::facilities::endpoints::main,
+    ),
+    #[cfg(feature = "world")]
+    (
         "osm-stops",
         "list stop leads near a leg from OpenStreetMap, or place a curated stop list on the legs",
         world::layers::stops::main,
