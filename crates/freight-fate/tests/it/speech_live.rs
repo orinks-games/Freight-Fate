@@ -12,6 +12,8 @@ use freight_fate::speech::{
     pick_backend, pick_event_backend, PrismRegistry, Speech, SpeechSink, VoiceRegistry,
     EVENT_BACKEND,
 };
+#[cfg(windows)]
+use hearken::speech::prismer::{BackendId, Prism};
 
 static LIVE_PRISM: Mutex<()> = Mutex::new(());
 
@@ -149,6 +151,42 @@ fn live_event_voice_is_sapi_and_separate_from_a_non_sapi_main() {
         .iter()
         .any(|name| name == "SAPI"));
     speech.shutdown();
+}
+
+#[cfg(windows)]
+#[test]
+fn live_sapi_switches_voices_without_reopening_audio_output() {
+    let _guard = LIVE_PRISM.lock().unwrap_or_else(|e| e.into_inner());
+    if !live_prism_allowed() {
+        return;
+    }
+    let context = Prism::new().expect("open Prism");
+    let sapi = context.create(BackendId::SAPI).expect("create SAPI");
+    sapi.initialize().expect("initialize SAPI");
+
+    let speak = || {
+        let mut rendered = None;
+        sapi.speak_to_memory("Freight Fate speech test.", |samples, channels, rate| {
+            rendered = Some((samples.len(), channels, rate));
+        })
+        .expect("synthesize with the selected voice");
+        let (samples, channels, rate) = rendered.expect("SAPI returned no audio");
+        assert!(samples > 0);
+        assert_eq!((channels, rate), (1, 22_050));
+    };
+    assert_eq!(sapi.channels().unwrap(), 1);
+    assert_eq!(sapi.sample_rate().unwrap(), 22_050);
+    assert_eq!(sapi.bit_depth().unwrap(), 16);
+    speak();
+
+    let start = sapi.voice().expect("get current SAPI voice");
+    let count = sapi.voice_count().expect("count SAPI voices");
+    assert!(count > 0);
+    for index in [(start + 1) % count, start] {
+        sapi.set_voice(index).expect("select SAPI voice");
+        assert_eq!(sapi.voice().unwrap(), index);
+        speak();
+    }
 }
 
 #[test]
