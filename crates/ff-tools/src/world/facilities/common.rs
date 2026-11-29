@@ -93,6 +93,22 @@ impl Selection {
     }
 }
 
+/// The `generated` key a run records itself under: `canada` for the Canada
+/// run, else the country codes joined, else `run`.
+pub fn run_key(sel: &Selection) -> String {
+    if sel.countries.len() == 1 && sel.countries[0].eq_ignore_ascii_case("CA") {
+        "canada".to_string()
+    } else if sel.countries.is_empty() {
+        "run".to_string()
+    } else {
+        sel.countries
+            .iter()
+            .map(|c| c.to_lowercase())
+            .collect::<Vec<_>>()
+            .join("_")
+    }
+}
+
 /// Every facility of the selected cities, sorted by facility id.
 pub fn targets(world: &World, sel: &Selection) -> Vec<Target> {
     let mut out = Vec::new();
