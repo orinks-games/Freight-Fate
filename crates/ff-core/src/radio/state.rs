@@ -1162,6 +1162,7 @@ impl RadioState {
         if station.fallback {
             return "The safety fallback is always on the dial.".to_string();
         }
+        let _ = self.sweep_receptions();
         let ids = self.identity_ids(&station);
         if ids.iter().any(|id| self.favorite_ids.contains(id)) {
             for id in &ids {

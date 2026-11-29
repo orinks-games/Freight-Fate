@@ -18,7 +18,11 @@ use crate::states::driving_core::*;
 impl DrivingState {
     /// Advance the HOS shift clock and fatigue on game time, not wall time.
     pub fn update_hours_and_fatigue(&mut self, ctx: &mut GameContext, dt: f64) {
-        let gm = dt * self.trip.effective_time_scale() / 60.0; // game minutes this frame
+        let gm = dt * self.trip.effective_time_scale() / 60.0;
+        self.update_hours_and_fatigue_with_minutes(ctx, gm);
+    }
+
+    pub(super) fn update_hours_and_fatigue_with_minutes(&mut self, ctx: &mut GameContext, gm: f64) {
         let moving = self.trip.truck.speed_mph() > 5.0;
         let mode = ctx.settings.hos_mode.clone();
 

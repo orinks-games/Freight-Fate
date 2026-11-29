@@ -1066,6 +1066,23 @@ fn test_favorite_pulls_a_web_station_ahead_of_terrestrial() {
 }
 
 #[test]
+fn test_favoriting_station_keeps_the_current_dial_order() {
+    let mut all = vec![
+        web_fixture("web-a", "Alpha Web", "https://example.test/a"),
+        web_fixture("web-b", "Beta Web", "https://example.test/b"),
+    ];
+    all.extend(catalog());
+    let mut radio = RadioState::new(all)
+        .with_enabled(true)
+        .with_position(Some(DALLAS));
+    radio.select_station("web-a", None);
+    assert_eq!(radio.current_station().id, "web-a");
+    assert_eq!(radio.toggle_favorite(), "Saved Alpha Web to favorites.");
+    radio.tune(1, None);
+    assert_eq!(radio.current_station().id, "web-b");
+}
+
+#[test]
 fn test_category_jump_lands_on_favorites() {
     let mut radio = dallas_radio();
     let web = radio
