@@ -9,6 +9,7 @@ use crate::models::enforcement::{
     CAUSE_RECORD, LAST_CHANCE_CARRIER_KEY, REPUTATION_TERMINATION, TRUST_FULL, TRUST_POOR,
 };
 use crate::models::profile::Profile;
+use crate::models::solvency::{company_debt_ceiling, debt_owed};
 use crate::sim::hos::HosRules;
 
 #[cfg(test)]
@@ -97,6 +98,10 @@ pub fn carrier_move_status(profile: &Profile) -> CarrierMoveStatus {
         reasons.push("Let your driving record clear the carrier's review.".to_string());
     } else if profile.career.reputation < REPUTATION_TERMINATION {
         reasons.push("Rebuild dispatch trust with clean on-time runs.".to_string());
+    }
+    if carrier.key != LAST_CHANCE_CARRIER_KEY && debt_owed(profile) >= company_debt_ceiling(profile)
+    {
+        reasons.push("Pay down what you owe.".to_string());
     }
     if reasons.is_empty() {
         CarrierMoveStatus::Available

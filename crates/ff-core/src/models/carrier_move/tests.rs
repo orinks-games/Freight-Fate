@@ -194,6 +194,34 @@ fn a_fallback_driver_needs_to_rebuild_reputation_before_leaving() {
 }
 
 #[test]
+fn a_fallback_driver_at_the_debt_ceiling_cannot_accept_a_reviewed_offer() {
+    use crate::models::solvency::company_termination_due;
+
+    let world = get_world();
+    let mut p = Profile::named_in("Driver", "Chicago");
+    p.take_fallback_after_let_go(DEFAULT_START_KEY).unwrap();
+    assert_ne!(p.carrier_key, LAST_CHANCE_CARRIER_KEY);
+    let opening = carrier_move_openings(&p, world).remove(0);
+    let ceiling = company_debt_ceiling(&p);
+    p.set_money(-ceiling);
+    assert!(!company_termination_due(&p));
+    let mut unprotected = p.clone();
+    unprotected.join_carrier_opening(&opening);
+    assert!(company_termination_due(&unprotected));
+
+    assert_eq!(
+        carrier_move_status(&p),
+        Blocked(vec!["Pay down what you owe.".to_string()])
+    );
+    assert!(apply_carrier_move(&mut p, world, &opening).is_none());
+    assert_eq!(p.driving_record.sufferance_carrier_key, p.carrier_key);
+
+    p.set_money(-(ceiling - 1.0));
+    assert!(apply_carrier_move(&mut p, world, &opening).is_some());
+    assert!(!company_termination_due(&p));
+}
+
+#[test]
 fn a_load_or_suspended_cdl_blocks_even_an_offer_already_reviewed() {
     let world = get_world();
     let mut p = Profile::named_in("Driver", "Chicago");
