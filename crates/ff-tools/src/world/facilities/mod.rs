@@ -8,3 +8,9 @@
 pub mod clip;
 #[allow(dead_code)]
 pub mod common;
+#[allow(dead_code)]
+pub mod matcher;
+#[allow(dead_code)]
+pub mod matcher_tables;
+#[allow(dead_code)]
+pub mod screen;
