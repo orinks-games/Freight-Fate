@@ -154,6 +154,7 @@
 
 ### Fixed
 
+- **Changing the Speech voice on Windows no longer crashes when using SAPI.**
 - **On a team load the co-driver now stops and clears customs.** You hear about it when you wake or as you ride along.
 - **Unit and hours-rule changes on a co-driver's shift are no longer lost.** You hear them once you are driving again.
 - **Level-ups from 19 to 30 name only what really opens,** such as LCV training at 20; the others say the level and title.
