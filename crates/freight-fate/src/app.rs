@@ -350,8 +350,8 @@ impl PlayerInputFrame<'_> {
         self.app.ctx.services.online.duty_status().line()
     }
 
-    /// The agent server's `duty_clocks`: set the duty clocks, and say where
-    /// they stand.
+    /// The agent server's `duty_clocks`: set the duty clocks, and the DUTY
+    /// line they leave.
     pub fn set_duty_clocks(
         &mut self,
         quiet_s: Option<f64>,
@@ -360,7 +360,7 @@ impl PlayerInputFrame<'_> {
     ) -> String {
         let online = &self.app.ctx.services.online;
         online.set_duty_clocks(quiet_s, paused_s, terminal_s);
-        format!("DUTY: {}.", online.duty_status().line())
+        online.duty_status().line()
     }
 
     pub fn cloud_resume_state(&self) -> ff_core::cloud_resume::CheckState {

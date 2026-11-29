@@ -243,7 +243,13 @@ impl OnlineDuty {
             DutyState::AtTerminal => since(self.terminal_t),
             _ => 0.0,
         };
-        (since(self.life_t), paused, terminal)
+        // Off has no quiet clock of its own: it reads zero until a drive starts it.
+        let quiet = if self.state == DutyState::Off {
+            0.0
+        } else {
+            since(self.life_t)
+        };
+        (quiet, paused, terminal)
     }
 
     /// Set the clocks to read these many seconds at `now` (the agent

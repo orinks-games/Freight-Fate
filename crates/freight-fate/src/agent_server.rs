@@ -1047,7 +1047,8 @@ impl AgentPolicy {
                     paused_s,
                     terminal_s,
                 } => {
-                    let _ = reply.send(Ok(input.set_duty_clocks(quiet_s, paused_s, terminal_s)));
+                    let line = input.set_duty_clocks(quiet_s, paused_s, terminal_s);
+                    let _ = reply.send(Ok(format!("DUTY: {line}.")));
                 }
                 Command::Nod => {
                     let _ = reply.send(input.stage_nod());
