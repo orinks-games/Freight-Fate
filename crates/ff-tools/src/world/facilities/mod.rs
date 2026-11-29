@@ -14,6 +14,9 @@ mod endpoints_tests;
 pub mod local_approaches;
 #[cfg(test)]
 mod local_approaches_tests;
+pub mod local_geometry;
+#[cfg(test)]
+mod local_geometry_tests;
 pub mod matcher;
 pub mod matcher_tables;
 #[allow(dead_code)]

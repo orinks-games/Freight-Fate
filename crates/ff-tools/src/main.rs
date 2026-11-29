@@ -236,6 +236,12 @@ const COMMANDS: &[(&str, &str, Command)] = &[
     ),
     #[cfg(feature = "world")]
     (
+        "local-geometry",
+        "turn each facility approach into a local geometry row, no OpenStreetMap (dry run unless --write)",
+        world::facilities::local_geometry::main,
+    ),
+    #[cfg(feature = "world")]
+    (
         "osm-stops",
         "list stop leads near a leg from OpenStreetMap, or place a curated stop list on the legs",
         world::layers::stops::main,
