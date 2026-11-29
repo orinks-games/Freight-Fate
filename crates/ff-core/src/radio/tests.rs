@@ -1958,6 +1958,41 @@ fn test_multi_site_favorite_survives_a_handover() {
 }
 
 #[test]
+fn test_removing_a_multi_site_favorite_keeps_its_dial_position() {
+    let far_site = (SITE_B_POS.0, SITE_B_POS.1 + 1.0);
+    let mut catalog = fixture_catalog();
+    let site_a = catalog
+        .iter_mut()
+        .find(|s| s.id == "fixture-site-a")
+        .unwrap();
+    site_a.lat = Some(far_site.0);
+    site_a.lon = Some(far_site.1);
+    let lone = catalog
+        .iter_mut()
+        .find(|s| s.id == "fixture-lone-station")
+        .unwrap();
+    lone.lat = Some(SITE_B_POS.0);
+    lone.lon = Some(SITE_B_POS.1);
+    let mut radio = RadioState::new(catalog)
+        .with_enabled(true)
+        .with_station_id("fixture-site-b")
+        .with_position(Some(SITE_B_POS));
+    radio
+        .favorite_ids
+        .extend(["fixture-site-a".to_string(), "fixture-site-b".to_string()]);
+
+    let listed = &identity_receptions(&radio)[0];
+    assert_eq!(listed.station.id, "fixture-site-a");
+    assert!(listed.streamed);
+    assert_eq!(radio.current_station().id, "fixture-site-b");
+    assert_eq!(
+        radio.toggle_favorite(),
+        format!("Removed {} from favorites.", listed.station.display_name())
+    );
+    assert_eq!(radio.tune(1, None).station.id, "fixture-lone-station");
+}
+
+#[test]
 fn test_first_refusal_retries_before_the_second_writes_the_station_off() {
     // owner, 2026-08-22: one miss is a slow server, not a dead station.
     struct FlakyOnce {
