@@ -9746,6 +9746,12 @@ msgid "Truck: none. You have no carrier, so no tractor is assigned to you."
 msgstr ""
 "Xe: chưa có. Bạn chưa có hãng vận tải nên chưa được giao xe đầu kéo."
 
+msgid "Finish your current load before changing carriers."
+msgstr ""
+
+msgid "Settle the pay advance on your current load."
+msgstr "Thanh toán hết khoản tạm ứng lương trên lô hàng hiện tại."
+
 #. placeholders: {MOVE_UP_LEVEL}, {title}
 msgid "Reach level {MOVE_UP_LEVEL}: {title}."
 msgstr "Đạt cấp {MOVE_UP_LEVEL}: {title}."
@@ -9764,35 +9770,32 @@ msgstr ""
 "Khôi phục tín nhiệm điều phối lên mức tối đa bằng các chuyến chạy đúng giờ, "
 "không sự cố."
 
-msgid "Settle the pay advance on your current load."
-msgstr "Thanh toán hết khoản tạm ứng lương trên lô hàng hiện tại."
-
-#. placeholders: {city}
-msgid ""
-" You start at their {city} terminal, where your assigned truck is waiting."
-msgstr " Bạn bắt đầu tại trạm {city} của hãng, nơi xe được giao đang chờ."
-
-msgid " The next load runs on their pay and their tractor."
+#. placeholders: {terminal}
+msgid " Your home is now {terminal}."
 msgstr ""
-" Lô hàng tiếp theo chạy theo lương của hãng và bằng xe đầu kéo của hãng."
 
-#. placeholders: {report}
+#. placeholders: {terminal}, {moved}
 #. one sentence of a longer line
-msgid "Your level and record come with you.{report}"
-msgstr "Cấp bậc và hồ sơ của bạn được giữ nguyên.{report}"
-
-#. placeholders: {carrier_name}, {former}
-#. one sentence of a longer line
-msgid "{carrier_name} hires you away from {former}."
-msgstr "{carrier_name} đã tuyển bạn từ {former} sang."
-
-#. placeholders: {carrier_name}, {former}, {report}
 msgid ""
-"{carrier_name} hires you away from {former}. Your level and record come "
-"with you.{report}"
+"You start at their {terminal} terminal, where your assigned truck is "
+"waiting.{moved}"
 msgstr ""
-"{carrier_name} đã tuyển bạn từ {former} sang. Cấp bậc và hồ sơ của bạn được "
-"giữ nguyên.{report}"
+
+#. one sentence of a longer line
+msgid "Your level and record come with you."
+msgstr ""
+
+#. placeholders: {name}, {former}
+#. one sentence of a longer line
+msgid "{name} hires you away from {former}."
+msgstr ""
+
+#. placeholders: {name}, {former}, {terminal}, {moved}
+msgid ""
+"{name} hires you away from {former}. Your level and record come with you. "
+"You start at their {terminal} terminal, where your assigned truck is "
+"waiting.{moved}"
+msgstr ""
 
 msgid "local"
 msgstr "địa phương"
@@ -23979,41 +23982,77 @@ msgstr "Chuyển sang hãng vận tải khác."
 msgid "Move to another carrier. {join}"
 msgstr "Chuyển sang hãng vận tải khác. {join}"
 
-msgid "What another carrier needs before it hires you away."
+msgid "What you need before another carrier can hire you."
 msgstr ""
-"Những điều kiện mà hãng vận tải khác yêu cầu trước khi nhận bạn về chạy."
 
-#. placeholders: {carrier_name}
-msgid "Move to {carrier_name}: double tap again to confirm"
-msgstr "Chuyển sang {carrier_name}: chạm đúp lần nữa để xác nhận"
-
-#. placeholders: {carrier_name}
-msgid "Move to {carrier_name}: press Enter again to confirm"
-msgstr "Chuyển sang {carrier_name}: nhấn Enter lần nữa để xác nhận"
-
-#. placeholders: {label}
-msgid "Move to {label}"
-msgstr "Chuyển sang {label}"
-
-#. placeholders: {carrier_name}, {menu_summary}, {starts}
-msgid "{carrier_name}. {menu_summary}{starts} Double tap again to move."
+msgid "Move to another carrier"
 msgstr ""
-"{carrier_name}. {menu_summary}{starts} Chạm đúp lần nữa để di chuyển."
 
-#. placeholders: {menu_summary}, {starts}
+msgid ""
+"Review another company's driving seat, with or without moving your home."
+msgstr ""
+
+msgid ""
+"Choose a carrier to review its offer. No change is made until you accept."
+msgstr ""
+
+msgid "Carrier openings with relocation"
+msgstr ""
+
+msgid "Confirm carrier change"
+msgstr ""
+
+msgid "That carrier offer is no longer available."
+msgstr ""
+
 #. one sentence of a longer line
-msgid "{menu_summary}{starts} Double tap again to move."
-msgstr "{menu_summary}{starts} Chạm đúp lần nữa để di chuyển."
-
-#. placeholders: {carrier_name}, {menu_summary}, {starts}
-msgid "{carrier_name}. {menu_summary}{starts} Press Enter again to move."
+msgid ""
+"You leave your current company truck and start in the new carrier's truck."
 msgstr ""
-"{carrier_name}. {menu_summary}{starts} Nhấn Enter lần nữa để di chuyển."
 
-#. placeholders: {menu_summary}, {starts}
 #. one sentence of a longer line
-msgid "{menu_summary}{starts} Press Enter again to move."
-msgstr "{menu_summary}{starts} Nhấn Enter lần nữa để di chuyển."
+msgid "Your level and record carry over."
+msgstr ""
+
+#. placeholders: {offer}, {current}
+msgid ""
+"{offer}. You leave your current company truck and start in the new "
+"carrier's truck. Your level and record carry over. {current}"
+msgstr ""
+
+msgid "Keep my current carrier"
+msgstr ""
+
+msgid "Accept offer and move"
+msgstr ""
+
+msgid "Look for work with relocation"
+msgstr ""
+
+msgid ""
+"Browse carriers hiring in other regions, including across the border."
+msgstr ""
+
+msgid "United States"
+msgstr ""
+
+# same as English
+msgid "Canada"
+msgstr "Canada"
+
+#. placeholders: {offer}, {country}
+msgid "Move to {offer}, {country}"
+msgstr ""
+
+#. placeholders: {offer}
+msgid "Move to {offer}"
+msgstr ""
+
+msgid "Review the offer and where the company truck is waiting."
+msgstr ""
+
+msgid "Back to previous menu"
+msgstr ""
 
 msgid "Upgrades"
 msgstr "Nâng cấp xe"
@@ -26629,10 +26668,6 @@ msgid ""
 "{booth}, {agency}. The officer asks for your passport and checks the "
 "in-transit manifest for this load."
 msgstr ""
-
-# same as English
-msgid "Canada"
-msgstr "Canada"
 
 msgid "the United States"
 msgstr "Hoa Kỳ"
@@ -50398,6 +50433,54 @@ msgstr "{count} xen-ti-mét"
 
 msgid "{count} centimeter"
 msgstr "{count} xen-ti-mét"
+
+#~ msgid ""
+#~ " You start at their {city} terminal, where your assigned truck is waiting."
+#~ msgstr " Bạn bắt đầu tại trạm {city} của hãng, nơi xe được giao đang chờ."
+
+#~ msgid " The next load runs on their pay and their tractor."
+#~ msgstr ""
+#~ " Lô hàng tiếp theo chạy theo lương của hãng và bằng xe đầu kéo của hãng."
+
+#~ msgid "Your level and record come with you.{report}"
+#~ msgstr "Cấp bậc và hồ sơ của bạn được giữ nguyên.{report}"
+
+#~ msgid "{carrier_name} hires you away from {former}."
+#~ msgstr "{carrier_name} đã tuyển bạn từ {former} sang."
+
+#~ msgid ""
+#~ "{carrier_name} hires you away from {former}. Your level and record come "
+#~ "with you.{report}"
+#~ msgstr ""
+#~ "{carrier_name} đã tuyển bạn từ {former} sang. Cấp bậc và hồ sơ của bạn được "
+#~ "giữ nguyên.{report}"
+
+#~ msgid "What another carrier needs before it hires you away."
+#~ msgstr ""
+#~ "Những điều kiện mà hãng vận tải khác yêu cầu trước khi nhận bạn về chạy."
+
+#~ msgid "Move to {carrier_name}: double tap again to confirm"
+#~ msgstr "Chuyển sang {carrier_name}: chạm đúp lần nữa để xác nhận"
+
+#~ msgid "Move to {carrier_name}: press Enter again to confirm"
+#~ msgstr "Chuyển sang {carrier_name}: nhấn Enter lần nữa để xác nhận"
+
+#~ msgid "Move to {label}"
+#~ msgstr "Chuyển sang {label}"
+
+#~ msgid "{carrier_name}. {menu_summary}{starts} Double tap again to move."
+#~ msgstr ""
+#~ "{carrier_name}. {menu_summary}{starts} Chạm đúp lần nữa để di chuyển."
+
+#~ msgid "{menu_summary}{starts} Double tap again to move."
+#~ msgstr "{menu_summary}{starts} Chạm đúp lần nữa để di chuyển."
+
+#~ msgid "{carrier_name}. {menu_summary}{starts} Press Enter again to move."
+#~ msgstr ""
+#~ "{carrier_name}. {menu_summary}{starts} Nhấn Enter lần nữa để di chuyển."
+
+#~ msgid "{menu_summary}{starts} Press Enter again to move."
+#~ msgstr "{menu_summary}{starts} Nhấn Enter lần nữa để di chuyển."
 
 #~ msgid "customs booth"
 #~ msgstr "trạm hải quan"

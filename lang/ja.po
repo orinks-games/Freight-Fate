@@ -8578,6 +8578,12 @@ msgstr ""
 msgid "Truck: none. You have no carrier, so no tractor is assigned to you."
 msgstr "トラック：なし。運送会社がないので、トラクターは割り当てられていません。"
 
+msgid "Finish your current load before changing carriers."
+msgstr ""
+
+msgid "Settle the pay advance on your current load."
+msgstr "今の積荷の前払いを精算してください。"
+
 #. placeholders: {MOVE_UP_LEVEL}, {title}
 msgid "Reach level {MOVE_UP_LEVEL}: {title}."
 msgstr "レベル{MOVE_UP_LEVEL}、{title}に到達してください。"
@@ -8594,32 +8600,32 @@ msgstr "借りている額を返済してください。"
 msgid "Bring dispatch trust back to full with clean on-time runs."
 msgstr "期限内の無事故運行で、配車係の信頼をフルに戻してください。"
 
-msgid "Settle the pay advance on your current load."
-msgstr "今の積荷の前払いを精算してください。"
+#. placeholders: {terminal}
+msgid " Your home is now {terminal}."
+msgstr ""
 
-#. placeholders: {city}
-msgid ""
-" You start at their {city} terminal, where your assigned truck is waiting."
-msgstr " {city}のターミナルから始めます。割り当てられたトラックがそこで待っています。"
-
-msgid " The next load runs on their pay and their tractor."
-msgstr " 次の積荷は、その運送会社の給料とトラクターで走ります。"
-
-#. placeholders: {report}
+#. placeholders: {terminal}, {moved}
 #. one sentence of a longer line
-msgid "Your level and record come with you.{report}"
-msgstr "レベルと記録は引き継がれます。{report}"
-
-#. placeholders: {carrier_name}, {former}
-#. one sentence of a longer line
-msgid "{carrier_name} hires you away from {former}."
-msgstr "{carrier_name}が{former}からあなたを引き抜きます。"
-
-#. placeholders: {carrier_name}, {former}, {report}
 msgid ""
-"{carrier_name} hires you away from {former}. Your level and record come "
-"with you.{report}"
-msgstr "{carrier_name}が{former}から引き抜きます。レベルと記録は引き継がれます。{report}"
+"You start at their {terminal} terminal, where your assigned truck is "
+"waiting.{moved}"
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Your level and record come with you."
+msgstr ""
+
+#. placeholders: {name}, {former}
+#. one sentence of a longer line
+msgid "{name} hires you away from {former}."
+msgstr ""
+
+#. placeholders: {name}, {former}, {terminal}, {moved}
+msgid ""
+"{name} hires you away from {former}. Your level and record come with you. "
+"You start at their {terminal} terminal, where your assigned truck is "
+"waiting.{moved}"
+msgstr ""
 
 msgid "local"
 msgstr "ローカル"
@@ -21846,38 +21852,76 @@ msgstr "別の運送会社に移る。"
 msgid "Move to another carrier. {join}"
 msgstr "別の運送会社に移る。{join}"
 
-msgid "What another carrier needs before it hires you away."
-msgstr "別の運送会社が引き抜いて雇う前に必要なもの。"
+msgid "What you need before another carrier can hire you."
+msgstr ""
 
-#. placeholders: {carrier_name}
-msgid "Move to {carrier_name}: double tap again to confirm"
-msgstr "{carrier_name}に移る：もう一度ダブルタップで確定"
+msgid "Move to another carrier"
+msgstr ""
 
-#. placeholders: {carrier_name}
-msgid "Move to {carrier_name}: press Enter again to confirm"
-msgstr "{carrier_name}に移る：確定するにはもう一度 Enter を押してください"
+msgid ""
+"Review another company's driving seat, with or without moving your home."
+msgstr ""
 
-#. placeholders: {label}
-msgid "Move to {label}"
-msgstr "{label}に移る"
+msgid ""
+"Choose a carrier to review its offer. No change is made until you accept."
+msgstr ""
 
-#. placeholders: {carrier_name}, {menu_summary}, {starts}
-msgid "{carrier_name}. {menu_summary}{starts} Double tap again to move."
-msgstr "{carrier_name}。{menu_summary}{starts}進むには、もう一度ダブルタップします。"
+msgid "Carrier openings with relocation"
+msgstr ""
 
-#. placeholders: {menu_summary}, {starts}
+msgid "Confirm carrier change"
+msgstr ""
+
+msgid "That carrier offer is no longer available."
+msgstr ""
+
 #. one sentence of a longer line
-msgid "{menu_summary}{starts} Double tap again to move."
-msgstr "{menu_summary}{starts}進むには、もう一度ダブルタップします。"
+msgid ""
+"You leave your current company truck and start in the new carrier's truck."
+msgstr ""
 
-#. placeholders: {carrier_name}, {menu_summary}, {starts}
-msgid "{carrier_name}. {menu_summary}{starts} Press Enter again to move."
-msgstr "{carrier_name}。{menu_summary}{starts}進むには、もう一度 Enter を押します。"
-
-#. placeholders: {menu_summary}, {starts}
 #. one sentence of a longer line
-msgid "{menu_summary}{starts} Press Enter again to move."
-msgstr "{menu_summary}{starts}進むには、もう一度 Enter を押します。"
+msgid "Your level and record carry over."
+msgstr ""
+
+#. placeholders: {offer}, {current}
+msgid ""
+"{offer}. You leave your current company truck and start in the new "
+"carrier's truck. Your level and record carry over. {current}"
+msgstr ""
+
+msgid "Keep my current carrier"
+msgstr ""
+
+msgid "Accept offer and move"
+msgstr ""
+
+msgid "Look for work with relocation"
+msgstr ""
+
+msgid ""
+"Browse carriers hiring in other regions, including across the border."
+msgstr ""
+
+msgid "United States"
+msgstr ""
+
+msgid "Canada"
+msgstr "カナダ"
+
+#. placeholders: {offer}, {country}
+msgid "Move to {offer}, {country}"
+msgstr ""
+
+#. placeholders: {offer}
+msgid "Move to {offer}"
+msgstr ""
+
+msgid "Review the offer and where the company truck is waiting."
+msgstr ""
+
+msgid "Back to previous menu"
+msgstr ""
 
 msgid "Upgrades"
 msgstr "アップグレード"
@@ -24288,9 +24332,6 @@ msgid ""
 "{booth}, {agency}. The officer asks for your passport and checks the "
 "in-transit manifest for this load."
 msgstr ""
-
-msgid "Canada"
-msgstr "カナダ"
 
 msgid "the United States"
 msgstr "アメリカ"
@@ -45785,6 +45826,48 @@ msgstr "{count}センチメートル"
 
 msgid "{count} centimeter"
 msgstr "{count}センチメートル"
+
+#~ msgid ""
+#~ " You start at their {city} terminal, where your assigned truck is waiting."
+#~ msgstr " {city}のターミナルから始めます。割り当てられたトラックがそこで待っています。"
+
+#~ msgid " The next load runs on their pay and their tractor."
+#~ msgstr " 次の積荷は、その運送会社の給料とトラクターで走ります。"
+
+#~ msgid "Your level and record come with you.{report}"
+#~ msgstr "レベルと記録は引き継がれます。{report}"
+
+#~ msgid "{carrier_name} hires you away from {former}."
+#~ msgstr "{carrier_name}が{former}からあなたを引き抜きます。"
+
+#~ msgid ""
+#~ "{carrier_name} hires you away from {former}. Your level and record come "
+#~ "with you.{report}"
+#~ msgstr "{carrier_name}が{former}から引き抜きます。レベルと記録は引き継がれます。{report}"
+
+#~ msgid "What another carrier needs before it hires you away."
+#~ msgstr "別の運送会社が引き抜いて雇う前に必要なもの。"
+
+#~ msgid "Move to {carrier_name}: double tap again to confirm"
+#~ msgstr "{carrier_name}に移る：もう一度ダブルタップで確定"
+
+#~ msgid "Move to {carrier_name}: press Enter again to confirm"
+#~ msgstr "{carrier_name}に移る：確定するにはもう一度 Enter を押してください"
+
+#~ msgid "Move to {label}"
+#~ msgstr "{label}に移る"
+
+#~ msgid "{carrier_name}. {menu_summary}{starts} Double tap again to move."
+#~ msgstr "{carrier_name}。{menu_summary}{starts}進むには、もう一度ダブルタップします。"
+
+#~ msgid "{menu_summary}{starts} Double tap again to move."
+#~ msgstr "{menu_summary}{starts}進むには、もう一度ダブルタップします。"
+
+#~ msgid "{carrier_name}. {menu_summary}{starts} Press Enter again to move."
+#~ msgstr "{carrier_name}。{menu_summary}{starts}進むには、もう一度 Enter を押します。"
+
+#~ msgid "{menu_summary}{starts} Press Enter again to move."
+#~ msgstr "{menu_summary}{starts}進むには、もう一度 Enter を押します。"
 
 #~ msgid "customs booth"
 #~ msgstr "税関の検問所"

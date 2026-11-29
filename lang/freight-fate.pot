@@ -10755,6 +10755,14 @@ msgstr ""
 msgid "Truck: none. You have no carrier, so no tractor is assigned to you."
 msgstr ""
 
+#: crates/ff-core/src/models/carrier_move.rs
+msgid "Finish your current load before changing carriers."
+msgstr ""
+
+#: crates/ff-core/src/models/carrier_move.rs
+msgid "Settle the pay advance on your current load."
+msgstr ""
+
 #. placeholders: {MOVE_UP_LEVEL}, {title}
 #: crates/ff-core/src/models/carrier_move.rs
 msgid "Reach level {MOVE_UP_LEVEL}: {title}."
@@ -10776,37 +10784,36 @@ msgstr ""
 msgid "Bring dispatch trust back to full with clean on-time runs."
 msgstr ""
 
+#. placeholders: {terminal}
 #: crates/ff-core/src/models/carrier_move.rs
-msgid "Settle the pay advance on your current load."
+msgid " Your home is now {terminal}."
 msgstr ""
 
-#. placeholders: {city}
-#: crates/ff-core/src/models/carrier_move.rs
-msgid ""
-" You start at their {city} terminal, where your assigned truck is waiting."
-msgstr ""
-
-#: crates/ff-core/src/models/carrier_move.rs
-msgid " The next load runs on their pay and their tractor."
-msgstr ""
-
-#. placeholders: {report}
+#. placeholders: {terminal}, {moved}
 #. one sentence of a longer line
 #: crates/ff-core/src/models/carrier_move.rs
-msgid "Your level and record come with you.{report}"
+msgid ""
+"You start at their {terminal} terminal, where your assigned truck is "
+"waiting.{moved}"
 msgstr ""
 
-#. placeholders: {carrier_name}, {former}
 #. one sentence of a longer line
 #: crates/ff-core/src/models/carrier_move.rs
-msgid "{carrier_name} hires you away from {former}."
+msgid "Your level and record come with you."
 msgstr ""
 
-#. placeholders: {carrier_name}, {former}, {report}
+#. placeholders: {name}, {former}
+#. one sentence of a longer line
+#: crates/ff-core/src/models/carrier_move.rs
+msgid "{name} hires you away from {former}."
+msgstr ""
+
+#. placeholders: {name}, {former}, {terminal}, {moved}
 #: crates/ff-core/src/models/carrier_move.rs
 msgid ""
-"{carrier_name} hires you away from {former}. Your level and record come "
-"with you.{report}"
+"{name} hires you away from {former}. Your level and record come with you. "
+"You start at their {terminal} terminal, where your assigned truck is "
+"waiting.{moved}"
 msgstr ""
 
 #: crates/ff-core/src/models/carriers.rs crates/ff-core/src/models/start_options.rs crates/ff-core/src/radio.rs crates/freight-fate/src/states/city/extras.rs
@@ -25335,7 +25342,7 @@ msgid "Stay with {carrier}: moves your home to {city}"
 msgstr ""
 
 #. placeholders: {t}
-#: crates/freight-fate/src/states/city/choose_carrier.rs crates/freight-fate/src/states/city_business/carrier_move.rs crates/freight-fate/src/states/main_menu_career.rs
+#: crates/freight-fate/src/states/city/choose_carrier.rs crates/freight-fate/src/states/main_menu_career.rs
 msgid " Truck starts at {t}."
 msgstr ""
 
@@ -27090,44 +27097,94 @@ msgid "Move to another carrier. {join}"
 msgstr ""
 
 #: crates/freight-fate/src/states/city_business/carrier_move.rs
-msgid "What another carrier needs before it hires you away."
+msgid "What you need before another carrier can hire you."
 msgstr ""
 
-#. placeholders: {carrier_name}
 #: crates/freight-fate/src/states/city_business/carrier_move.rs
-msgid "Move to {carrier_name}: double tap again to confirm"
+msgid "Move to another carrier"
 msgstr ""
 
-#. placeholders: {carrier_name}
 #: crates/freight-fate/src/states/city_business/carrier_move.rs
-msgid "Move to {carrier_name}: press Enter again to confirm"
+msgid ""
+"Review another company's driving seat, with or without moving your home."
 msgstr ""
 
-#. placeholders: {label}
 #: crates/freight-fate/src/states/city_business/carrier_move.rs
-msgid "Move to {label}"
+msgid ""
+"Choose a carrier to review its offer. No change is made until you accept."
 msgstr ""
 
-#. placeholders: {carrier_name}, {menu_summary}, {starts}
 #: crates/freight-fate/src/states/city_business/carrier_move.rs
-msgid "{carrier_name}. {menu_summary}{starts} Double tap again to move."
+msgid "Carrier openings with relocation"
 msgstr ""
 
-#. placeholders: {menu_summary}, {starts}
+#: crates/freight-fate/src/states/city_business/carrier_move.rs
+msgid "Confirm carrier change"
+msgstr ""
+
+#: crates/freight-fate/src/states/city_business/carrier_move.rs
+msgid "That carrier offer is no longer available."
+msgstr ""
+
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/city_business/carrier_move.rs
-msgid "{menu_summary}{starts} Double tap again to move."
+msgid ""
+"You leave your current company truck and start in the new carrier's truck."
 msgstr ""
 
-#. placeholders: {carrier_name}, {menu_summary}, {starts}
-#: crates/freight-fate/src/states/city_business/carrier_move.rs
-msgid "{carrier_name}. {menu_summary}{starts} Press Enter again to move."
-msgstr ""
-
-#. placeholders: {menu_summary}, {starts}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/city_business/carrier_move.rs
-msgid "{menu_summary}{starts} Press Enter again to move."
+msgid "Your level and record carry over."
+msgstr ""
+
+#. placeholders: {offer}, {current}
+#: crates/freight-fate/src/states/city_business/carrier_move.rs
+msgid ""
+"{offer}. You leave your current company truck and start in the new "
+"carrier's truck. Your level and record carry over. {current}"
+msgstr ""
+
+#: crates/freight-fate/src/states/city_business/carrier_move.rs
+msgid "Keep my current carrier"
+msgstr ""
+
+#: crates/freight-fate/src/states/city_business/carrier_move.rs
+msgid "Accept offer and move"
+msgstr ""
+
+#: crates/freight-fate/src/states/city_business/carrier_move.rs
+msgid "Look for work with relocation"
+msgstr ""
+
+#: crates/freight-fate/src/states/city_business/carrier_move.rs
+msgid ""
+"Browse carriers hiring in other regions, including across the border."
+msgstr ""
+
+#: crates/freight-fate/src/states/city_business/carrier_move.rs
+msgid "United States"
+msgstr ""
+
+#: crates/freight-fate/src/states/city_business/carrier_move.rs crates/freight-fate/src/states/driving_border.rs
+msgid "Canada"
+msgstr ""
+
+#. placeholders: {offer}, {country}
+#: crates/freight-fate/src/states/city_business/carrier_move.rs
+msgid "Move to {offer}, {country}"
+msgstr ""
+
+#. placeholders: {offer}
+#: crates/freight-fate/src/states/city_business/carrier_move.rs
+msgid "Move to {offer}"
+msgstr ""
+
+#: crates/freight-fate/src/states/city_business/carrier_move.rs
+msgid "Review the offer and where the company truck is waiting."
+msgstr ""
+
+#: crates/freight-fate/src/states/city_business/carrier_move.rs
+msgid "Back to previous menu"
 msgstr ""
 
 #: crates/freight-fate/src/states/city_business/equipment.rs crates/freight-fate/src/states/city_garage.rs
@@ -30068,10 +30125,6 @@ msgstr ""
 msgid ""
 "{booth}, {agency}. The officer asks for your passport and checks the "
 "in-transit manifest for this load."
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_border.rs
-msgid "Canada"
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_border.rs

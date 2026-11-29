@@ -3908,8 +3908,9 @@ money and home terminal; only the pay plan and dispatch change. Great Lakes
 stays a starting choice.
 
 - [x] Move to another carrier from Business status at the training fleet.
-- [ ] Changing carriers between the other three is not offered; add it if
-      players ask.
+- [x] Employed company drivers can change carriers between loads. Browse
+      nearby offers or separately review offers that move home, including
+      across the US–Canada border. Great Lakes keeps its graduation gates.
 
 ### October 17 speed-limit dips off the highway (Found along the way)
 
