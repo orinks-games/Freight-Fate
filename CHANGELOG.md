@@ -103,6 +103,7 @@
 
 ### Changed
 
+- **Canadian pickups and deliveries now lead to real sites where the map knows them.** Elsewhere they use the city's usual spot.
 - **All assists now brakes to a stop at the customs booth.** At lower assist levels the stop is still yours.
 - **The Weather app names the weather station.** A live report also gives wind, gusts and visibility when the station measures them.
 - **Waiting with the parking brake set now drops to normal clock speed when an hours notice comes due.**
