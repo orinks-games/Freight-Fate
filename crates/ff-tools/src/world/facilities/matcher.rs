@@ -578,6 +578,32 @@ mod tests {
     }
 
     #[test]
+    fn matcher_vetoes_via_rail_but_not_a_via_word() {
+        // The real tags of OSM way/35193873, a passenger train shop.
+        let via = classify(
+            "VIA Toronto Maintenance Centre",
+            &[
+                ("landuse", "railway"),
+                ("operator", "VIA Rail"),
+                ("railway", "yard"),
+            ],
+        );
+        assert!(!has(&via, "intermodal"));
+        assert!(!has(&via, "intermodal_ramp"));
+        assert!(via.is_empty());
+        let logistics = classify("Via Logistics Warehouse", &[("building", "warehouse")]);
+        assert!(has(&logistics, "dry_warehouse"));
+        let cn = classify(
+            "CN Brampton Intermodal Terminal",
+            &[
+                ("railway", "yard"),
+                ("operator", "Canadian National Railway"),
+            ],
+        );
+        assert!(has(&cn, "intermodal_ramp"));
+    }
+
+    #[test]
     fn matcher_keeps_the_rail_and_port_exceptions() {
         let yard = classify("Corwith Yard", &[("railway", "yard")]);
         let strip = classify("BNSF Railway", &[("landuse", "railway")]);

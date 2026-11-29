@@ -137,8 +137,11 @@ name_words! {
     INTERMODAL_TRADE_NAME =
         r"intermodal|transload(?:ing)?|rail ?port|logistics park|container (?:yard|terminal)";
     RAIL_YARD_NAME = r"yard|ramp|terminal";
+    // `via rail` is Canada's passenger railway: the operator tag reads "VIA Rail"
+    // on its maintenance centre (way/35193873), and the phrase is narrow enough
+    // to leave a freight name that merely contains the word "via" alone.
     PASSENGER_RAIL_NAME = concat!(
-        r"amtrak|metro|metrolink|metra|transit|light rail|commuter|subway|streetcar|trolley|",
+        r"via rail|amtrak|metro|metrolink|metra|transit|light rail|commuter|subway|streetcar|trolley|",
         r"passenger|museum|bart|marta|septa|mbta|njt|lirr|caltrain|sounder|trax|dart|max|",
         r"tourist|scenic|heritage|historic|zoo|miniature|maintenance facility|coach"
     );
