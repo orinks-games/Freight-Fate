@@ -449,6 +449,35 @@ fn test_with_the_assist_enter_waits_for_the_hold() {
     assert!(harness.read_drive(|d| d.arrival_menu_open));
 }
 
+#[test]
+fn test_waiting_at_the_assisted_gate_counts_toward_hours_and_fatigue() {
+    let mut harness = stopped_at_gate("Gate Duty", false);
+    harness.app.ctx.settings.destination_approach_assist = true;
+    frame(&mut harness);
+    assert!(harness.read_drive(|d| d.trip.finished && d.gate.is_holding()));
+    let (clock, duty, driving, fatigue) = harness.with_drive(|drive, ctx| {
+        let p = ctx.profile.as_ref().unwrap();
+        (
+            drive.trip.game_minutes,
+            p.hos.duty_min,
+            p.hos.driving_min,
+            p.fatigue,
+        )
+    });
+
+    frame(&mut harness);
+
+    harness.with_drive(|drive, ctx| {
+        let p = ctx.profile.as_ref().unwrap();
+        assert!(drive.gate.is_holding() && !drive.arrival_menu_open);
+        assert_eq!(drive.trip.game_minutes, clock);
+        assert_eq!(p.hos.driving_min, driving);
+        let expected = DT * drive.trip.effective_time_scale() / 60.0;
+        assert!((p.hos.duty_min - duty - expected).abs() < 1e-9);
+        assert!(p.fatigue > fatigue);
+    });
+}
+
 // -- what the trailer weighs ---------------------------------------------------------------
 
 #[test]

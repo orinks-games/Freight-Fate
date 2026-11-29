@@ -22,6 +22,10 @@
 
 ### Fixed
 
+- **Saving a radio favorite keeps your place on the dial.** (#825)
+- **Call dispatch has a Back option to hang up.** (#823)
+- **Hours of service and the trip clock stay in step when time slows for a turn.** (#817)
+
 - **Changing the Speech voice on Windows no longer crashes when using SAPI.**
 - **VoiceOver announces the driver-name prompt after the on-screen keyboard opens on iPhone and iPad.**
 - **On iPhone and iPad, VoiceOver reads the keys during name entry.** Use the Characters rotor to move the cursor before typing or deleting.
