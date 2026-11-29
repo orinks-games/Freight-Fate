@@ -25,6 +25,7 @@ fn target(id: &str, kind: &str, lat: f64, lon: f64, city: (f64, f64)) -> Target 
         city_lat: city.0,
         city_lon: city.1,
         estimated: false,
+        source_note: String::new(),
     }
 }
 

@@ -62,6 +62,8 @@ pub struct Target {
     pub city_lon: f64,
     /// A template or representative location: it never reads OSM.
     pub estimated: bool,
+    /// The location's own source note, carried into the rows built from it.
+    pub source_note: String,
 }
 
 /// Which cities (and facilities) a run owns. Empty lists mean "all".
@@ -116,6 +118,7 @@ pub fn targets(world: &World, sel: &Selection) -> Vec<Target> {
                 city_lat: city.lat,
                 city_lon: city.lon,
                 estimated,
+                source_note: loc.source_note.clone(),
             });
         }
     }

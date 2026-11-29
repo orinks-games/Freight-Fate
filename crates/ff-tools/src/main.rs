@@ -230,6 +230,12 @@ const COMMANDS: &[(&str, &str, Command)] = &[
     ),
     #[cfg(feature = "world")]
     (
+        "local-approaches",
+        "name the nearest road to each curated facility, or a generated context for stand-ins (dry run unless --write)",
+        world::facilities::local_approaches::main,
+    ),
+    #[cfg(feature = "world")]
+    (
         "osm-stops",
         "list stop leads near a leg from OpenStreetMap, or place a curated stop list on the legs",
         world::layers::stops::main,

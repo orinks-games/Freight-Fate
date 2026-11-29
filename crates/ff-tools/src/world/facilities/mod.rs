@@ -11,6 +11,9 @@ pub mod endpoints;
 pub mod endpoints_record;
 #[cfg(test)]
 mod endpoints_tests;
+pub mod local_approaches;
+#[cfg(test)]
+mod local_approaches_tests;
 pub mod matcher;
 pub mod matcher_tables;
 #[allow(dead_code)]

@@ -379,7 +379,7 @@ fn collect_candidates(pbfs: &[PathBuf], buckets: &mut [CityBucket]) -> Result<()
     Ok(())
 }
 
-fn split_list(values: &[String]) -> Vec<String> {
+pub(super) fn split_list(values: &[String]) -> Vec<String> {
     values
         .iter()
         .flat_map(|v| v.split([';', ',']))
@@ -388,7 +388,7 @@ fn split_list(values: &[String]) -> Vec<String> {
         .collect()
 }
 
-fn source_record(state: &str, file: &Path) -> Value {
+pub(super) fn source_record(state: &str, file: &Path) -> Value {
     let mut o = pyobj! {
         "state" => state,
         "file" => file.display().to_string(),
@@ -420,7 +420,7 @@ fn default_generated(radius_mi: f64, accessed: &str) -> Object {
     }
 }
 
-fn str_values(items: impl IntoIterator<Item = String>) -> Value {
+pub(super) fn str_values(items: impl IntoIterator<Item = String>) -> Value {
     Value::Array(items.into_iter().map(Value::from).collect())
 }
 
