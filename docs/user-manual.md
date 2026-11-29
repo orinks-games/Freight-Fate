@@ -1244,8 +1244,9 @@ Account setup connects an existing account through your browser. The game opens 
 
 Your public profile can show lifetime earnings, but it doesn't publish current cash, full saves, coordinates, or precise location. Detailed career statistics need a validated private backup. Turning off sharing hides the profile without turning off backups. On the setup page, you can change names and revoke computers you've signed in.
 
-Cloud backup uploads privately after each save and keeps ten accepted revisions per career, for up to ten careers. A 2.0 career backs up under its own name with "(Career 2)" on the end, such as Road Star (Career 2), so it never replaces the 1.9 backup of the same driver. A 1.9 backup restored in 2.0 becomes a 2.0 career. Connecting your account enables it. Restoring verifies the signature and keeps the replaced local save as a fallback. Back up this career now sends a backup immediately. Removing an old cloud career doesn't remove the local one.
+With profile sharing on, you are listed under Drivers on duty from the moment you start a drive until you quit to the main menu, close the game, or nothing happens for half an hour. Pausing, loading at a pickup and standing at the terminal between loads keep you on the list; a pause longer than a minute shows you as paused.
 
+Cloud backup uploads privately after each save and keeps ten accepted revisions per career, for up to ten careers. A 2.0 career backs up under its own name with "(Career 2)" on the end, such as Road Star (Career 2), so it never replaces the 1.9 backup of the same driver. A 1.9 backup restored in 2.0 becomes a 2.0 career. Connecting your account enables it. Restoring verifies the signature and keeps the replaced local save as a fallback. Back up this career now sends a backup immediately. Removing an old cloud career doesn't remove the local one.
 
 
 ## Common questions

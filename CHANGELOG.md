@@ -103,6 +103,8 @@
 
 ### Changed
 
+- **You stay on duty at the terminal between loads.** Quitting to the main menu, or half an hour there, takes you off.
+- **A pause shorter than a minute no longer shows on the drivers list.** A longer one still shows you as paused.
 - **All assists now brakes to a stop at the customs booth.** At lower assist levels the stop is still yours.
 - **The Weather app names the weather station.** A live report also gives wind, gusts and visibility when the station measures them.
 - **Waiting with the parking brake set now drops to normal clock speed when an hours notice comes due.**
@@ -154,6 +156,9 @@
 
 ### Fixed
 
+- **Loading at a pickup no longer takes you off duty.**
+- **Driving in real time no longer takes you off duty every half hour.** You stay on the drivers list for as long as the truck is moving.
+- **Leaving the app at the wheel now shows you as paused on the drivers list.** You used to go off duty a few minutes into a call.
 - **On a team load the co-driver now stops and clears customs.** You hear about it when you wake or as you ride along.
 - **Unit and hours-rule changes on a co-driver's shift are no longer lost.** You hear them once you are driving again.
 - **Level-ups from 19 to 30 name only what really opens,** such as LCV training at 20; the others say the level and title.

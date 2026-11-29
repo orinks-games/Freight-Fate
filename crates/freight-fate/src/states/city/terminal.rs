@@ -793,6 +793,14 @@ impl Menu for CityMenuState {
         Some(PresenceState::new("At the terminal", &detail))
     }
 
+    /// Between loads the driver stays on the drivers list as at the
+    /// terminal, once they have driven this session; quitting to the main
+    /// menu or half an hour here takes them off (`ff_core::online_duty`).
+    fn online_presence(&self, ctx: &GameContext) -> Option<crate::online_presence::OnlineReport> {
+        self.presence(ctx)
+            .map(crate::online_presence::OnlineReport::terminal)
+    }
+
     fn announce_entry(&mut self, ctx: &mut GameContext) {
         let interrupt = !self.queue_entry_announcement;
         self.queue_entry_announcement = false;
