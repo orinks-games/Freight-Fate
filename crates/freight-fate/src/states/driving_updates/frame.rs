@@ -646,6 +646,7 @@ impl DrivingState {
             (cruise, keeper) => cruise.or(keeper),
         };
         let frame_start_hour = self.absolute_game_hour(ctx, None);
+        let trip_already_finished = self.trip.finished;
         let mut events = self.trip.update(dt);
         let frame_elapsed_min = self.trip.last_frame_game_min;
         let frame_end_hour = self.absolute_game_hour(ctx, None);
@@ -723,7 +724,12 @@ impl DrivingState {
         // moved out of is only open once the bubble has been stepped.
         self.update_lane_gap(ctx, dt);
 
-        self.update_hours_and_fatigue_with_minutes(ctx, frame_elapsed_min);
+        if trip_already_finished {
+            // The route clock stops at the gate, but waiting to check in is still duty time.
+            self.update_hours_and_fatigue(ctx, dt);
+        } else {
+            self.update_hours_and_fatigue_with_minutes(ctx, frame_elapsed_min);
+        }
         self.update_audio(ctx, dt);
         self.update_announcements(ctx, dt);
         self.update_ambient_events(ctx, dt);
