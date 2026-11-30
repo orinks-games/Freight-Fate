@@ -12,6 +12,7 @@ pub mod driving_modes;
 pub mod enforcement_observe;
 pub mod enforcement_posts;
 pub mod fatigue_costs;
+pub mod ferry;
 pub mod hos;
 pub mod jake_zone;
 pub mod keeper_follow;

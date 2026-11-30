@@ -15,6 +15,7 @@ pub mod counties;
 pub mod curve_road;
 pub mod curves;
 pub mod data_resources;
+pub mod ferries;
 pub mod grades;
 pub mod lcv_turnpikes;
 pub mod legacy_aliases;

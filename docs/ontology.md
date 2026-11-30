@@ -253,6 +253,10 @@ from the words, and synonyms cost them a re-read.
 | Which way the truck is travelling, worded the way the shields sign it | direction, spoken as "Eastbound" | heading, bearing, compass direction (the signed direction is not the geometry) | `_leg_heading`, `DrivingLocationMixin._speak_current_direction` |
 | One drive, start to finish | run | trip, haul | `Trip` |
 | The pacing choice on the Driving mode row | relaxed, standard, real time | realistic (retired), 1x, normal speed, pacing level | `Settings.time_scale`, `TIME_SCALES`, `mode_name` |
+| The ship that carries the truck and driver between two ports, as a time jump | ferry; the operator by name ("Alaska Marine Highway") | boat, ship, vessel, barge (a barge carries freight with no driver) | `data::ferries::FerryData`, `sim::ferry::FerryPassage` |
+| One departure of a ferry on a route | sailing ("sails Friday 6 PM"); the terminal row is "Ferry sailings" | voyage, trip, crossing (the crossing is the time aboard: "{span} aboard"), run | `sim::ferry::Sailing`, `data::ferries::SailingPattern` |
+| Where the truck checks in and comes off the ship | ferry terminal, by its real name ("Bellingham Cruise Terminal", "Haines Ferry Terminal") | dock, landing, port (the port is the town) | `data::ferries::FerryPort.terminal` |
+| What the ferry charges for the truck and the driver | fare ("{fare} dollars"; "The fare is ...") | ticket, toll, price, ferry fee | `data::ferries::Fare`, `sim::ferry::fare_for` |
 | A truck stop or service POI | stop | POI, waypoint | `Stop`, `RoadStop` |
 | What the driver wants the planned stop for, chosen from the list T opens while rolling | Plan a stop (the list's title); its rows are Fuel, Break, Sleep, Fuel and sleep, Food and coffee | stop type, rest type, stop reason | `StopPlanPurpose`, `StopPurposeState` |
 | The level band | rank | tier, grade | `CareerRank` |

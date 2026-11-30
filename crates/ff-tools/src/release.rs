@@ -80,6 +80,7 @@ const RUST_BAKED_SOURCE_FILES: &[&str] = &[
     "city_services.json",
     "facility_approaches.json",
     "facility_endpoints.json",
+    "ferries.json",
     "local_approaches.json",
     "local_geometry.json",
     "radio_catalog.json",
