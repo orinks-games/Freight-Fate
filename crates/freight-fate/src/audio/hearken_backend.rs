@@ -127,16 +127,30 @@ pub(super) struct LoopEntry {
     pub rate: Option<f64>,
 }
 
-/// One band of the multisample ring, as BASS kept it, with the playback
+/// What one engine loop plays within its RPM band.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum BandRole {
+    /// The band's only loop, at the band's whole weight.
+    Solo,
+    /// The on-throttle half of a pair, weighted by the square root of throttle.
+    Pull,
+    /// The off-throttle half, weighted by the square root of what is left.
+    Coast,
+}
+
+/// One loop of the multisample ring, as BASS kept it, with the playback
 /// rate in place of BASS's frequency.
 pub(super) struct EngineBand {
     pub native: f64,
     pub sound: Sound,
     pub last_rate: f64,
     pub last_volume: f64,
+    /// The RPM band this loop belongs to, from idle (0) up.
+    pub band: usize,
+    pub role: BandRole,
 }
 
-/// A read-only view of one engine band, for tests and diagnostics.
+/// A read-only view of one engine loop, for tests and diagnostics.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct HearkenEngineBand {
     pub native: f64,
@@ -145,6 +159,8 @@ pub struct HearkenEngineBand {
     pub last_rate: f64,
     /// The last volume applied to the band.
     pub last_volume: f64,
+    pub band: usize,
+    pub role: BandRole,
 }
 
 /// A previous music sound still fading out during a crossfade, along with
@@ -804,6 +820,8 @@ impl HearkenBackend {
                 sound: band.sound,
                 last_rate: band.last_rate,
                 last_volume: band.last_volume,
+                band: band.band,
+                role: band.role,
             })
             .collect()
     }

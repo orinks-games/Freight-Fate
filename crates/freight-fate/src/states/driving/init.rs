@@ -900,6 +900,7 @@ impl DrivingState {
             manual_engage_clunk_pending: false,
             engine_audio_throttle: 0.0,
             turbo: ff_core::sim::turbo::TurboState::default(),
+            driveline: ff_core::sim::driveline_whine::DrivelineWhine::default(),
             reverse_brake_held: false,
             reverse_accel_held: false,
             direction_armed: String::new(),

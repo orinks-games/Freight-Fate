@@ -9,17 +9,19 @@ use hearken::audio::{Bus, LoopRegion, Sound, Start};
 
 use super::assets::{asset_bytes, stereo_engine_available};
 use super::backend::Category;
-use super::hearken_backend::{bus_of, level, EngineBand, HearkenBackend};
-use super::hearken_clips::{cab_loop_wav, cab_start_frames, CAB_SAMPLE_RATE};
+use super::hearken_backend::{bus_of, level, BandRole, EngineBand, HearkenBackend};
+use super::hearken_clips::{cab_loop_native, cab_loop_wav, cab_start_frames, CAB_SAMPLE_RATE};
 use super::{
     engine_band_weights, engine_load_gain, is_stereo_cab_loop, ENGINE_CLASSIC_LOOP_KEY,
-    ENGINE_LOOP_GAIN, ENGINE_RESUME_FADE_S, ENGINE_RPM_IDLE, SFX_EXTENSIONS, STEREO_ENGINE_BANDS,
-    STEREO_ENGINE_SHUTDOWN_KEY, STEREO_ENGINE_START_KEY, STEREO_HIGH_COAST, STEREO_HIGH_INDEX,
-    STEREO_HIGH_PULL,
+    ENGINE_LOOP_GAIN, ENGINE_RESUME_FADE_S, ENGINE_RPM_IDLE, SFX_EXTENSIONS, STEREO_COAST_NATIVES,
+    STEREO_ENGINE_BANDS, STEREO_ENGINE_PAIRS, STEREO_ENGINE_SHUTDOWN_KEY, STEREO_ENGINE_START_KEY,
 };
 
-const STEREO_RATE_MIN: f64 = 0.75;
-const STEREO_RATE_MAX: f64 = 1.30;
+// Wide enough for the idle loop to carry the engine from idle to the
+// hand-off with the low band (about 940 RPM in the Mack set, 1.44 times the
+// idle recording), and for the low band to reach back down to it.
+const STEREO_RATE_MIN: f64 = 0.68;
+const STEREO_RATE_MAX: f64 = 1.46;
 const STEREO_RATE_SLIDE_MS: u32 = 45;
 const STEREO_RATE_SNAP_MS: u32 = 20;
 const STEREO_RATE_SNAP_RPM: f64 = 150.0;
@@ -32,18 +34,77 @@ enum EngineLoopEntry {
     Resume,
 }
 
-fn stereo_bands() -> Vec<(&'static str, f64)> {
-    let valid_loop = |key| {
-        asset_bytes(key, &["wav"]).is_some_and(|(bytes, _)| cab_loop_wav(key, &bytes).is_some())
+/// One loop the cab engine will play: its key, recorded RPM, band and role.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub(super) struct CabLoop {
+    pub key: &'static str,
+    pub native: f64,
+    pub band: usize,
+    pub role: BandRole,
+}
+
+/// The loops on hand, the five bands first (index = band) and then each
+/// band's coast. A band's pull recording stands in for its plain loop, and
+/// is a pull only while its coast is also here.
+fn stereo_bands() -> Vec<CabLoop> {
+    let usable = |key| {
+        asset_bytes(key, &["wav"]).and_then(|(bytes, _)| {
+            cab_loop_wav(key, &bytes)?;
+            Some(cab_loop_native(key, &bytes))
+        })
     };
-    let mut bands = STEREO_ENGINE_BANDS.to_vec();
-    if valid_loop(STEREO_HIGH_PULL.0) {
-        bands[STEREO_HIGH_INDEX] = STEREO_HIGH_PULL;
-        if valid_loop(STEREO_HIGH_COAST.0) {
-            bands.push(STEREO_HIGH_COAST);
-        }
+    let mut loops = Vec::new();
+    let mut coasts = Vec::new();
+    for (band, (&(plain, default_native), &(pull, coast))) in STEREO_ENGINE_BANDS
+        .iter()
+        .zip(&STEREO_ENGINE_PAIRS)
+        .enumerate()
+    {
+        let (key, native) = match usable(pull) {
+            Some(native) => (pull, native.unwrap_or(default_native)),
+            None => (
+                plain,
+                asset_bytes(plain, &["wav"])
+                    .and_then(|(bytes, _)| cab_loop_native(plain, &bytes))
+                    .unwrap_or(default_native),
+            ),
+        };
+        let coast = usable(coast).map(|native| CabLoop {
+            key: coast,
+            native: native.unwrap_or(STEREO_COAST_NATIVES[band]),
+            band,
+            role: BandRole::Coast,
+        });
+        loops.push(CabLoop {
+            key,
+            native,
+            band,
+            role: if coast.is_some() {
+                BandRole::Pull
+            } else {
+                BandRole::Solo
+            },
+        });
+        coasts.extend(coast);
     }
-    bands
+    loops.extend(coasts);
+    loops
+}
+
+/// A pull whose coast did not start plays alone.
+fn settle_roles(bands: &mut [EngineBand]) {
+    let paired: Vec<usize> = bands
+        .iter()
+        .filter(|band| band.role == BandRole::Coast)
+        .map(|band| band.band)
+        .collect();
+    for band in bands.iter_mut().filter(|band| band.role != BandRole::Coast) {
+        band.role = if paired.contains(&band.band) {
+            BandRole::Pull
+        } else {
+            BandRole::Solo
+        };
+    }
 }
 
 impl HearkenBackend {
@@ -65,24 +126,27 @@ impl HearkenBackend {
         self.start_sfx(key, bus_of(Category::Engine), start)
     }
 
-    fn start_engine_bands(&mut self, bands: &[(&str, f64)]) {
-        for &(key, native) in bands {
-            let Some(sound) = self.start_engine_loop(key) else {
-                if key == STEREO_HIGH_COAST.0 {
-                    break;
+    fn start_engine_bands(&mut self, bands: &[CabLoop]) {
+        for cab in bands {
+            let Some(sound) = self.start_engine_loop(cab.key) else {
+                if cab.role == BandRole::Coast {
+                    continue;
                 }
                 for band in self.engine_bands.drain(..) {
                     self.audio.stop(band.sound, 0);
                 }
-                break;
+                return;
             };
             self.engine_bands.push(EngineBand {
-                native,
+                native: cab.native,
                 sound,
                 last_rate: 1.0,
                 last_volume: 0.0,
+                band: cab.band,
+                role: cab.role,
             });
         }
+        settle_roles(&mut self.engine_bands);
     }
 
     pub(super) fn engine_start(&mut self, play_start_sound: bool) {
@@ -144,14 +208,18 @@ impl HearkenBackend {
         let bands = stereo_bands();
         let keys: Vec<_> = bands
             .iter()
-            .map(|(key, _)| format!("{key}@{frames}"))
+            .map(|cab| format!("{}@{frames}", cab.key))
             .collect();
         let mut starts = vec![(STEREO_ENGINE_START_KEY, bus, start)];
         starts.extend(keys.iter().map(|key| (key.as_str(), bus, loop_config)));
         // These WAVs carry exactly the starter's length in silence. Start
         // them on the same sample so the handoff happens in the mixer.
         let sounds = self.audio.start_together(&starts);
-        if sounds[..=STEREO_ENGINE_BANDS.len()].contains(&Sound::NONE) {
+        let main_loops = bands
+            .iter()
+            .filter(|cab| cab.role != BandRole::Coast)
+            .count();
+        if sounds[..=main_loops].contains(&Sound::NONE) {
             for sound in sounds {
                 self.audio.stop(sound, 0);
             }
@@ -159,7 +227,7 @@ impl HearkenBackend {
         }
         if let Some(requested) = self.requested_keys.as_mut() {
             requested.push(STEREO_ENGINE_START_KEY.into());
-            requested.extend(bands.iter().map(|(key, _)| key.to_string()));
+            requested.extend(bands.iter().map(|cab| cab.key.to_string()));
         }
         self.engine_ignition = self
             .engine_ignition
@@ -169,13 +237,16 @@ impl HearkenBackend {
                 .iter()
                 .zip(&sounds[1..])
                 .filter(|(_, sound)| **sound != Sound::NONE)
-                .map(|(&(_, native), &sound)| EngineBand {
-                    native,
+                .map(|(cab, &sound)| EngineBand {
+                    native: cab.native,
                     sound,
                     last_rate: 1.0,
                     last_volume: 0.0,
+                    band: cab.band,
+                    role: cab.role,
                 }),
         );
+        settle_roles(&mut self.engine_bands);
         self.engine_stereo_ring = true;
         self.engine_intro_gain.set(1.0);
         self.set_engine_rpm(self.engine_last_rpm, self.engine_last_throttle);
@@ -361,20 +432,20 @@ impl HearkenBackend {
             } else {
                 0
             });
-            let coast_index = STEREO_ENGINE_BANDS.len();
-            if self
-                .engine_bands
-                .get(coast_index)
-                .is_some_and(|band| !self.audio.is_playing(band.sound))
-            {
-                self.engine_bands.pop();
+            // A coast that stopped on its own (a lost device voice) leaves
+            // its pull to carry the band alone.
+            let before = self.engine_bands.len();
+            let audio = &self.audio;
+            self.engine_bands
+                .retain(|band| band.role != BandRole::Coast || audio.is_playing(band.sound));
+            if self.engine_bands.len() != before {
+                settle_roles(&mut self.engine_bands);
             }
-            let has_coast = self.engine_bands.len() > coast_index;
             let pull = throttle.clamp(0.0, 1.0);
             let natives: Vec<f64> = self
                 .engine_bands
                 .iter()
-                .take(coast_index)
+                .filter(|band| band.role != BandRole::Coast)
                 .map(|band| band.native)
                 .collect();
             let weights = engine_band_weights(rpm, &natives);
@@ -384,20 +455,19 @@ impl HearkenBackend {
                 STEREO_RATE_SLIDE_MS
             };
             let mut failed = false;
-            for (i, band) in self.engine_bands.iter_mut().enumerate() {
+            for band in self.engine_bands.iter_mut() {
                 if !self.audio.is_playing(band.sound) {
                     failed = true;
                     break;
                 }
-                let w = if i == coast_index {
-                    weights[STEREO_HIGH_INDEX] * (1.0 - pull).sqrt()
-                } else if has_coast && i == STEREO_HIGH_INDEX {
-                    weights[i] * pull.sqrt()
-                } else {
-                    weights[i]
+                let band_weight = weights.get(band.band).copied().unwrap_or(0.0);
+                let w = match band.role {
+                    BandRole::Solo => band_weight,
+                    BandRole::Pull => band_weight * pull.sqrt(),
+                    BandRole::Coast => band_weight * (1.0 - pull).sqrt(),
                 };
                 let volume = level * w;
-                let rate = if i == 0 && rpm <= band.native {
+                let rate = if band.band == 0 && rpm <= band.native {
                     1.0
                 } else {
                     (rpm / band.native).clamp(STEREO_RATE_MIN, STEREO_RATE_MAX)
@@ -451,24 +521,79 @@ mod tests {
 
     static ENGINE_FIXTURES: Mutex<()> = Mutex::new(());
 
+    fn cab_source(frames: usize) -> Vec<u8> {
+        pcm16_wav(&[512, -256, -512, 256].repeat(frames / 2), 2, 48_000)
+    }
+
+    /// Every cab key, so a test hears only what it registered: an unusable
+    /// generated sound hides the pack's own recording under the same key.
+    fn all_cab_keys() -> Vec<&'static str> {
+        STEREO_ENGINE_BANDS
+            .iter()
+            .map(|(key, _)| *key)
+            .chain(
+                STEREO_ENGINE_PAIRS
+                    .iter()
+                    .flat_map(|(pull, coast)| [*pull, *coast]),
+            )
+            .chain([STEREO_ENGINE_START_KEY, STEREO_ENGINE_SHUTDOWN_KEY])
+            .collect()
+    }
+
+    /// Register the five plain bands, and pulls and coasts where asked.
+    fn register_ring(frames: usize, pulls: bool, coasts: bool) {
+        let source = cab_source(frames);
+        for (band, (&(plain, _), &(pull, coast))) in STEREO_ENGINE_BANDS
+            .iter()
+            .zip(&STEREO_ENGINE_PAIRS)
+            .enumerate()
+        {
+            register_generated_sound(plain, source.clone(), "wav");
+            let pair = band > 0;
+            let unusable = b"not a recording".to_vec();
+            register_generated_sound(
+                pull,
+                if pulls && pair {
+                    source.clone()
+                } else {
+                    unusable.clone()
+                },
+                "wav",
+            );
+            register_generated_sound(
+                coast,
+                if coasts && pair {
+                    source.clone()
+                } else {
+                    unusable
+                },
+                "wav",
+            );
+        }
+        register_generated_sound(STEREO_ENGINE_START_KEY, source.clone(), "wav");
+        register_generated_sound(STEREO_ENGINE_SHUTDOWN_KEY, source, "wav");
+    }
+
+    fn unregister_ring() {
+        for key in all_cab_keys() {
+            unregister_generated_sound(key);
+        }
+    }
+
     #[test]
     fn stereo_engine_tracks_rpm_inside_a_narrow_band_blend() {
         let _fixtures = ENGINE_FIXTURES.lock().unwrap();
-        let source = pcm16_wav(&[512, -256, -512, 256].repeat(100), 2, 48_000);
-        for (key, _) in STEREO_ENGINE_BANDS {
-            register_generated_sound(key, source.clone(), "wav");
-        }
-        // The five plain bands: an unusable pull hides the pack's own, so
-        // the top band stays the high loop this test reads.
-        register_generated_sound(STEREO_HIGH_PULL.0, b"not a recording".to_vec(), "wav");
+        register_ring(200, false, false);
         let (backend, _) = RecordingBackend::new();
         let mut engine = HearkenBackend::with_backend(Box::new(backend));
         engine.engine_start(false);
-        for (key, _) in STEREO_ENGINE_BANDS.into_iter().chain([STEREO_HIGH_PULL]) {
-            unregister_generated_sound(key);
-        }
+        unregister_ring();
         assert!(engine.engine_stereo_ring);
         assert_eq!(engine.engine_bands.len(), STEREO_ENGINE_BANDS.len());
+        assert!(engine
+            .engine_bands
+            .iter()
+            .all(|band| band.role == BandRole::Solo));
 
         let (_, native) = STEREO_ENGINE_BANDS[3];
         assert_eq!(engine.engine_bands[3].native, native);
@@ -489,122 +614,116 @@ mod tests {
     #[test]
     fn stereo_engine_uses_its_matching_shutdown() {
         let _fixtures = ENGINE_FIXTURES.lock().unwrap();
-        let source = pcm16_wav(&[512, -256, -512, 256].repeat(100), 2, 48_000);
-        for (key, _) in STEREO_ENGINE_BANDS {
-            register_generated_sound(key, source.clone(), "wav");
-        }
-        register_generated_sound(STEREO_ENGINE_SHUTDOWN_KEY, source, "wav");
+        register_ring(200, false, false);
         let (backend, recording) = RecordingBackend::new();
         let mut engine = HearkenBackend::with_backend(Box::new(backend));
 
         engine.engine_start(false);
         engine.engine_stop(true);
 
-        for (key, _) in STEREO_ENGINE_BANDS {
-            unregister_generated_sound(key);
-        }
-        unregister_generated_sound(STEREO_ENGINE_SHUTDOWN_KEY);
+        unregister_ring();
         assert!(recording.calls().iter().any(
             |call| matches!(call, Call::Play { key, .. } if key == STEREO_ENGINE_SHUTDOWN_KEY)
         ));
     }
 
     #[test]
-    fn high_cab_band_blends_by_load_and_survives_a_missing_coast() {
+    fn every_cab_band_blends_by_load_and_survives_a_missing_coast() {
         let _fixtures = ENGINE_FIXTURES.lock().unwrap();
-        let source = pcm16_wav(&[512, -256, -512, 256].repeat(6_000), 2, 48_000);
-        for (key, _) in STEREO_ENGINE_BANDS
-            .into_iter()
-            .chain([STEREO_HIGH_PULL, STEREO_HIGH_COAST])
-        {
-            register_generated_sound(key, source.clone(), "wav");
-        }
-        register_generated_sound(STEREO_ENGINE_START_KEY, source, "wav");
+        register_ring(12_000, true, true);
         let (backend, recording) = RecordingBackend::new();
         let mut engine = HearkenBackend::with_backend(Box::new(backend));
         engine.engine_start(true);
         assert!(engine.engine_ignition.starter().is_some());
-        assert_eq!(engine.engine_bands.len(), STEREO_ENGINE_BANDS.len() + 1);
-        assert!(recording.calls().iter().any(|call| matches!(
-            call, Call::Play { key, .. } if key.starts_with("engine_stereo/high_coast@")
-        )));
+        // Idle has no pair; the four bands above it each carry one.
+        assert_eq!(engine.engine_bands.len(), STEREO_ENGINE_BANDS.len() + 4);
+        for (_, coast) in &STEREO_ENGINE_PAIRS[1..] {
+            assert!(recording.calls().iter().any(|call| matches!(
+                call, Call::Play { key, .. } if key.starts_with(&format!("{coast}@"))
+            )));
+        }
         engine.engine_stop(false);
         engine.engine_start(false);
         engine.engine_intro_gain.set(1.0);
 
-        for load in [0.0, 0.5, 1.0] {
-            engine.set_engine_rpm(2_200.0, load);
-            let pull = &engine.engine_bands[STEREO_HIGH_INDEX];
-            let coast = &engine.engine_bands[STEREO_ENGINE_BANDS.len()];
-            assert!((pull.last_rate - 2_200.0 / STEREO_HIGH_PULL.1).abs() < 1e-9);
-            assert!((coast.last_rate - 2_200.0 / STEREO_HIGH_COAST.1).abs() < 1e-9);
-            let level = pull.last_volume.hypot(coast.last_volume);
-            assert!(level > 0.0);
-            assert!((pull.last_volume / level - load.sqrt()).abs() < 1e-9);
-            assert!((coast.last_volume / level - (1.0 - load).sqrt()).abs() < 1e-9);
+        for band in 1..STEREO_ENGINE_BANDS.len() {
+            let rpm = STEREO_ENGINE_BANDS[band].1;
+            for load in [0.0, 0.5, 1.0] {
+                engine.set_engine_rpm(rpm, load);
+                let pull = &engine.engine_bands[band];
+                let coast = engine
+                    .engine_bands
+                    .iter()
+                    .find(|b| b.band == band && b.role == BandRole::Coast)
+                    .unwrap();
+                assert_eq!(pull.role, BandRole::Pull);
+                assert!((pull.last_rate - rpm / pull.native).abs() < 1e-9);
+                assert!((coast.last_rate - rpm / STEREO_COAST_NATIVES[band]).abs() < 1e-9);
+                let level = pull.last_volume.hypot(coast.last_volume);
+                assert!(level > 0.0);
+                assert!((pull.last_volume / level - load.sqrt()).abs() < 1e-9);
+                assert!((coast.last_volume / level - (1.0 - load).sqrt()).abs() < 1e-9);
+            }
         }
 
         engine.engine_stop(false);
-        // A generated sound is found before the pack's, so an unusable one
-        // stands for a missing coast whether or not the pack carries one.
-        register_generated_sound(STEREO_HIGH_COAST.0, b"not a recording".to_vec(), "wav");
+        let (_, high_coast) = STEREO_ENGINE_PAIRS[STEREO_ENGINE_BANDS.len() - 1];
+        register_generated_sound(high_coast, b"not a recording".to_vec(), "wav");
         engine.engine_start(false);
         engine.engine_intro_gain.set(1.0);
         engine.set_engine_rpm(2_200.0, 0.0);
-        assert_eq!(engine.engine_bands.len(), STEREO_ENGINE_BANDS.len());
-        let pull = &engine.engine_bands[STEREO_HIGH_INDEX];
-        assert_eq!(pull.native, STEREO_HIGH_PULL.1);
-        assert!(pull.last_volume > 0.0);
+        assert_eq!(engine.engine_bands.len(), STEREO_ENGINE_BANDS.len() + 3);
+        let high = &engine.engine_bands[STEREO_ENGINE_BANDS.len() - 1];
+        assert_eq!(high.role, BandRole::Solo);
+        assert!(high.last_volume > 0.0);
 
-        for (key, _) in STEREO_ENGINE_BANDS
-            .into_iter()
-            .chain([STEREO_HIGH_PULL, STEREO_HIGH_COAST])
-        {
-            unregister_generated_sound(key);
+        unregister_ring();
+    }
+
+    #[test]
+    fn a_pack_without_pairs_plays_its_plain_bands() {
+        let _fixtures = ENGINE_FIXTURES.lock().unwrap();
+        register_ring(12_000, false, true);
+        let (backend, _recording) = RecordingBackend::new();
+        let mut engine = HearkenBackend::with_backend(Box::new(backend));
+        engine.engine_start(false);
+        unregister_ring();
+        // A coast with no pull still pairs with the plain loop.
+        assert_eq!(engine.engine_bands.len(), STEREO_ENGINE_BANDS.len() + 4);
+        for (band, &(_, native)) in STEREO_ENGINE_BANDS.iter().enumerate() {
+            assert_eq!(engine.engine_bands[band].native, native);
         }
-        unregister_generated_sound(STEREO_ENGINE_START_KEY);
     }
 
     #[test]
     fn overlapping_cab_bands_track_matching_rpm_without_clamp_mismatch() {
         let _fixtures = ENGINE_FIXTURES.lock().unwrap();
-        let source = pcm16_wav(&[512, -256, -512, 256].repeat(6_000), 2, 48_000);
-        for (key, _) in STEREO_ENGINE_BANDS
-            .into_iter()
-            .chain([STEREO_HIGH_PULL, STEREO_HIGH_COAST])
-        {
-            register_generated_sound(key, source.clone(), "wav");
-        }
-        register_generated_sound(STEREO_ENGINE_START_KEY, source, "wav");
+        register_ring(12_000, true, true);
         let (backend, _recording) = RecordingBackend::new();
         let mut engine = HearkenBackend::with_backend(Box::new(backend));
         engine.engine_start(false);
         engine.engine_intro_gain.set(1.0);
 
-        for rpm_i in (650..=2200).step_by(10) {
-            let rpm = rpm_i as f64;
-            engine.set_engine_rpm(rpm, 1.0);
-            for band in &engine.engine_bands {
-                if band.last_volume > 0.0 {
-                    let effective_rpm = band.last_rate * band.native;
-                    assert!(
-                        (effective_rpm - rpm).abs() < 1e-6,
-                        "band native {} clamped to {:.1} RPM while engine is at {:.1} RPM",
-                        band.native,
-                        effective_rpm,
-                        rpm
-                    );
+        for load in [0.0, 0.4, 1.0] {
+            for rpm_i in (650..=2200).step_by(10) {
+                let rpm = rpm_i as f64;
+                engine.set_engine_rpm(rpm, load);
+                for band in &engine.engine_bands {
+                    if band.last_volume > 0.0 {
+                        let effective_rpm = band.last_rate * band.native;
+                        assert!(
+                            (effective_rpm - rpm).abs() < 1e-6,
+                            "band native {} clamped to {:.1} RPM while engine is at {:.1} RPM",
+                            band.native,
+                            effective_rpm,
+                            rpm
+                        );
+                    }
                 }
             }
         }
 
         engine.engine_stop(false);
-        for (key, _) in STEREO_ENGINE_BANDS
-            .into_iter()
-            .chain([STEREO_HIGH_PULL, STEREO_HIGH_COAST])
-        {
-            unregister_generated_sound(key);
-        }
-        unregister_generated_sound(STEREO_ENGINE_START_KEY);
+        unregister_ring();
     }
 }

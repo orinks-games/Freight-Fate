@@ -276,6 +276,10 @@ pub struct DrivingObservation {
     pub nod: ff_core::sim::alertness::NodState,
     /// In a runaway or not.
     pub runaway: ff_core::sim::runaway::Runaway,
+    /// The turbocharger's phase.
+    pub turbo: ff_core::sim::turbo::TurboPhase,
+    /// How the rear axle is loaded, which sets its whine.
+    pub driveline: ff_core::sim::driveline_whine::DrivelinePhase,
     /// A coffee or drink's lift owed back, and the game hours until it is.
     pub lift_owed: Option<(f64, f64)>,
     /// This load's rest call to dispatch; `None` with no load on.
@@ -1199,6 +1203,8 @@ impl App {
             alertness: drive.alertness,
             nod: drive.nod,
             runaway: drive.runaway,
+            turbo: drive.turbo.phase,
+            driveline: drive.driveline.phase,
             lift_owed: self
                 .ctx
                 .profile

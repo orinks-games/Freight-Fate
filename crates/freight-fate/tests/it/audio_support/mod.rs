@@ -19,7 +19,7 @@ use std::time::{Duration, Instant};
 use ff_core::assets_pack;
 use freight_fate::audio::{
     asset_bytes, assets_dir, Audio, AudioEngine, HearkenBackend, SFX_EXTENSIONS,
-    STEREO_ENGINE_BANDS,
+    STEREO_ENGINE_BANDS, STEREO_ENGINE_PAIRS,
 };
 use hearken::audio::{Recorder, RecordingBackend};
 
@@ -83,18 +83,19 @@ impl HearkenRig {
 }
 
 /// The loops the recorded engine plays with the recordings on hand: the five
-/// bands, with the pull recording in place of the top band and the coast
-/// recording beside it when the pack carries them.
+/// bands, each band's pull recording in place of its plain loop, then each
+/// band's coast recording when the pack carries one.
 pub fn stereo_engine_loops() -> Vec<&'static str> {
     let have = |key| asset_bytes(key, SFX_EXTENSIONS).is_some();
-    let mut keys: Vec<&str> = STEREO_ENGINE_BANDS.iter().map(|(key, _)| *key).collect();
-    if have("engine_stereo/high_pull") {
-        keys.pop();
-        keys.push("engine_stereo/high_pull");
-        if have("engine_stereo/high_coast") {
-            keys.push("engine_stereo/high_coast");
+    let mut keys: Vec<&str> = Vec::new();
+    let mut coasts: Vec<&str> = Vec::new();
+    for (&(plain, _), &(pull, coast)) in STEREO_ENGINE_BANDS.iter().zip(&STEREO_ENGINE_PAIRS) {
+        keys.push(if have(pull) { pull } else { plain });
+        if have(coast) {
+            coasts.push(coast);
         }
     }
+    keys.extend(coasts);
     keys
 }
 

@@ -31,7 +31,9 @@ const CLIMB_HOLD_THRESHOLD: f64 = 0.85;
 /// Peak loop level at full boost and `turbo_level = 1.0`.
 const MAX_SPOOL_LEVEL: f64 = 0.34;
 /// Peak one-shot level for the release cue at full boost and `turbo_level = 1.0`.
-const MAX_BLOWOFF_LEVEL: f64 = 0.34;
+/// 0.40 rather than the 0.34 the earlier cue used: the Mack release peaks
+/// 1.5 dB under it at the same level (A-weighted, over 50 ms).
+const MAX_BLOWOFF_LEVEL: f64 = 0.40;
 /// Loop fade time in milliseconds.
 pub const TURBO_FADE_MS: u32 = 160;
 

@@ -21,27 +21,41 @@ pub(super) const CAB_SAMPLE_RATE: u32 = 48_000;
 pub(super) const CAB_START_MAX_FRAMES: usize = CAB_SAMPLE_RATE as usize * 10;
 const CAB_LOOP_CROSSFADE_FRAMES: usize = 4_800;
 const CAB_FRAME_BYTES: usize = 4;
-// These boundaries are zero-crossing and phase matches in the five approved
-// cab recordings. Cropping there avoids the comb filtering that a long
-// head/tail crossfade added to the steady engine note. The frame count guards
-// against applying an old recording's edit points to a replacement.
-const CAB_LOOP_RANGES: [(&str, usize, usize, usize); 13] = [
-    ("engine_stereo/idle", 141_773, 28_359, 108_091),
-    ("engine_stereo/low", 23_516, 0, 23_516),
-    ("engine_stereo/low", 115_761, 804, 84_393),
-    ("engine_stereo/mid", 95_062, 0, 95_062),
-    ("engine_stereo/mid", 121_569, 3_925, 118_938),
-    ("engine_stereo/midhigh", 68_512, 0, 68_512),
-    ("engine_stereo/midhigh", 175_932, 1_923, 141_387),
-    ("engine_stereo/high", 49_472, 0, 49_472),
-    ("engine_stereo/high", 136_293, 1_466, 128_564),
-    (STEREO_HIGH_PULL.0, 17_702, 0, 17_702),
-    // The pull loop in the committed pack. Measured on the owner's PC: the
-    // step across its ends is under half the 99th-percentile step between
-    // neighbouring samples inside the file, so it loops whole.
-    (STEREO_HIGH_PULL.0, 52_848, 0, 52_848),
-    (STEREO_HIGH_COAST.0, 16_372, 0, 16_372),
-    (STEREO_HIGH_COAST.0, 52_848, 0, 52_848),
+// Where each known cab recording loops, and the RPM it was recorded at. The
+// older rows are zero-crossing and phase matches in the first approved cab
+// recordings: cropping there avoids the comb filtering that a long head/tail
+// crossfade added to the steady engine note. The Mack rows (2026-11-30) were
+// cut to whole engine cycles with their seam already blended, so they loop
+// whole. The frame count guards against applying one recording's edit points
+// or native RPM to a replacement.
+const CAB_LOOP_RANGES: [(&str, usize, usize, usize, f64); 22] = [
+    ("engine_stereo/idle", 141_773, 28_359, 108_091, 650.0),
+    ("engine_stereo/low", 23_516, 0, 23_516, 898.0),
+    ("engine_stereo/low", 115_761, 804, 84_393, 898.0),
+    ("engine_stereo/mid", 95_062, 0, 95_062, 1274.0),
+    ("engine_stereo/mid", 121_569, 3_925, 118_938, 1274.0),
+    ("engine_stereo/midhigh", 68_512, 0, 68_512, 1473.0),
+    ("engine_stereo/midhigh", 175_932, 1_923, 141_387, 1473.0),
+    ("engine_stereo/high", 49_472, 0, 49_472, 1988.0),
+    ("engine_stereo/high", 136_293, 1_466, 128_564, 1988.0),
+    (STEREO_HIGH_PULL.0, 17_702, 0, 17_702, 2160.0),
+    // The pull loop in the pack before the Mack set. Measured on the owner's
+    // PC: the step across its ends is under half the 99th-percentile step
+    // between neighbouring samples inside the file, so it loops whole.
+    (STEREO_HIGH_PULL.0, 52_848, 0, 52_848, 2160.0),
+    (STEREO_HIGH_COAST.0, 16_372, 0, 16_372, 2115.0),
+    (STEREO_HIGH_COAST.0, 52_848, 0, 52_848, 2115.0),
+    // The in-cab Mack 427 set: native RPM measured from the half-order line
+    // spacing (rpm / 120) after each cut was time-warped to one steady RPM.
+    ("engine_stereo/idle", 141_928, 0, 141_928, 649.1),
+    ("engine_stereo/low", 88_068, 0, 88_068, 1133.8),
+    ("engine_stereo/low_coast", 63_914, 0, 63_914, 1126.3),
+    ("engine_stereo/mid", 159_616, 0, 159_616, 1322.4),
+    ("engine_stereo/mid_coast", 90_283, 0, 90_283, 1352.4),
+    ("engine_stereo/midhigh", 286_300, 0, 286_300, 1629.6),
+    ("engine_stereo/midhigh_coast", 105_715, 0, 105_715, 1588.9),
+    ("engine_stereo/high", 63_686, 0, 63_686, 1902.7),
+    ("engine_stereo/high_coast", 52_716, 0, 52_716, 1667.5),
 ];
 
 /// The game's sound lookup as a Hearken [`ClipSource`]. Stateless, so it
@@ -130,6 +144,32 @@ fn cab_band_with_preroll(key: &str, bytes: &[u8], frames: usize) -> Option<Arc<[
     Some(out.into())
 }
 
+/// The RPM a known cab recording was made at, read from the loop table by
+/// its key and length. A pull loop shares its band's plain rows, since the
+/// Mack set ships the same cut under both names. `None` for a recording the
+/// table does not know, which then plays at its band's default native.
+pub(super) fn cab_loop_native(key: &str, bytes: &[u8]) -> Option<f64> {
+    let frames = cab_wav_samples(bytes)?.len() / CAB_FRAME_BYTES;
+    cab_loop_row(key, frames).map(|&(.., native)| native)
+}
+
+fn cab_loop_row(
+    key: &str,
+    frames: usize,
+) -> Option<&'static (&'static str, usize, usize, usize, f64)> {
+    let plain = key.strip_suffix("_pull");
+    let matches = |candidate: &str, expected: usize| expected == frames && candidate == key;
+    CAB_LOOP_RANGES
+        .iter()
+        .find(|(candidate, expected, ..)| matches(candidate, *expected))
+        .or_else(|| {
+            let plain = plain?;
+            CAB_LOOP_RANGES
+                .iter()
+                .find(|(candidate, expected, ..)| *expected == frames && *candidate == plain)
+        })
+}
+
 pub(super) fn cab_loop_wav(key: &str, bytes: &[u8]) -> Option<Arc<[u8]>> {
     let samples = cab_loop_samples(key, bytes)?;
     let mut out = ff_core::wav::pcm16_header(samples.len() / 2, 2, CAB_SAMPLE_RATE);
@@ -140,10 +180,7 @@ pub(super) fn cab_loop_wav(key: &str, bytes: &[u8]) -> Option<Arc<[u8]>> {
 fn cab_loop_samples(key: &str, bytes: &[u8]) -> Option<Vec<u8>> {
     let samples = cab_wav_samples(bytes)?;
     let frames = samples.len() / CAB_FRAME_BYTES;
-    if let Some(&(_, _, start, end)) = CAB_LOOP_RANGES
-        .iter()
-        .find(|(candidate, expected, _, _)| *candidate == key && *expected == frames)
-    {
+    if let Some(&(_, _, start, end, _)) = cab_loop_row(key, frames) {
         return Some(
             samples
                 .get(start * CAB_FRAME_BYTES..end * CAB_FRAME_BYTES)?
@@ -251,7 +288,7 @@ mod tests {
 
     #[test]
     fn approved_cab_loop_uses_its_phase_matched_boundaries() {
-        let (_, frames, start, end) = CAB_LOOP_RANGES[0];
+        let (_, frames, start, end, _) = CAB_LOOP_RANGES[0];
         let pcm: Vec<i16> = (0..frames)
             .flat_map(|frame| {
                 let sample = (frame % i16::MAX as usize) as i16;
@@ -269,7 +306,7 @@ mod tests {
 
     #[test]
     fn retained_cab_loop_uses_its_original_phase_matched_boundaries() {
-        let (_, frames, start, end) = CAB_LOOP_RANGES[2];
+        let (_, frames, start, end, _) = CAB_LOOP_RANGES[2];
         let pcm: Vec<i16> = (0..frames)
             .flat_map(|frame| {
                 let sample = (frame % i16::MAX as usize) as i16;

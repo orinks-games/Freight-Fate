@@ -48,7 +48,7 @@ pub use backend::{loop_category, one_shot_category, AudioBackend, Buses, Categor
 pub use engine::{AudioEngine, BANK_JITTER};
 pub use ff_core::assets_pack::{generated_sound_keys, register_generated_sound};
 pub use ff_core::audio_loops::{to_seconds, LoopUnits, SustainLoopSpec};
-pub use hearken_backend::{headless_requested, HearkenBackend, HearkenEngineBand};
+pub use hearken_backend::{headless_requested, BandRole, HearkenBackend, HearkenEngineBand};
 // The device-free decode check, used by the smoke run and the music picker.
 pub use hearken::audio::{probe_clip, ClipInfo};
 pub use hearken_radio::radio_stream_options;
@@ -92,6 +92,8 @@ pub const CH_ROAD_SONG: u32 = 31;
 pub const CH_BRIDGE_DECK: u32 = 32;
 /// In-cab diesel turbocharger spool loop, driven by RPM and throttle load.
 pub const CH_TURBO: u32 = 33;
+/// The rear axle's whine, by driveshaft speed and how the gears are loaded.
+pub const CH_DIFF: u32 = 34;
 pub const CH_OUTSIDE: [u32; 4] = [
     CH_NATURE_SEALED,
     CH_NATURE_OPEN,
@@ -106,7 +108,7 @@ pub const CH_OUTSIDE: [u32; 4] = [
 // stop bar's held tone mid-warning. Guidance a blind driver is steering by
 // must never be stealable: keep this one past the last named slot.
 pub const RESERVED: u32 = CH_SURGE + 1;
-pub const NUM_CHANNELS: u32 = 34;
+pub const NUM_CHANNELS: u32 = 35;
 // (CH_LANE_GUIDE landed at 20 after RESERVED was set to CH_SURGE + 1 = 20; the
 // reservation only ever mattered to the pygame mixer, so the value is kept as
 // the Python module had it.)
@@ -114,6 +116,7 @@ const _: () = assert!(CH_WATER_OPEN < NUM_CHANNELS);
 const _: () = assert!(CH_ROAD_SONG < NUM_CHANNELS);
 const _: () = assert!(CH_BRIDGE_DECK < NUM_CHANNELS);
 const _: () = assert!(CH_TURBO < NUM_CHANNELS);
+const _: () = assert!(CH_DIFF < NUM_CHANNELS);
 
 /// A held alert tone is a dead man's switch. Its owner re-asserts it every
 /// frame through `hold_alert`, and it stops on its own the moment that stops
@@ -143,23 +146,43 @@ pub const HORN_LOOP_END: u32 = 12379;
 pub const HORN_LOOP: SustainLoopSpec =
     SustainLoopSpec::samples(HORN_LOOP_START as f64, HORN_LOOP_END as f64);
 
-/// The licensed cab engine: one calibrated stereo loop per RPM band.
+/// The licensed cab engine: one calibrated stereo loop per RPM band, and the
+/// RPM each was recorded at. The natives are those of the in-cab Mack set in
+/// the committed pack; an older pack's loops are recognised by their length
+/// and keep their own natives (see `hearken_clips::cab_loop_native`).
 pub const STEREO_ENGINE_BANDS: [(&str, f64); 5] = [
-    ("engine_stereo/idle", 650.0),
-    ("engine_stereo/low", 898.0),
-    ("engine_stereo/mid", 1274.0),
-    ("engine_stereo/midhigh", 1473.0),
-    ("engine_stereo/high", 1988.0),
+    ("engine_stereo/idle", 649.1),
+    ("engine_stereo/low", 1133.8),
+    ("engine_stereo/mid", 1322.4),
+    ("engine_stereo/midhigh", 1629.6),
+    ("engine_stereo/high", 1902.7),
 ];
 
-const STEREO_HIGH_PULL: (&str, f64) = ("engine_stereo/high_pull", 2160.0);
-const STEREO_HIGH_COAST: (&str, f64) = ("engine_stereo/high_coast", 2115.0);
-const STEREO_HIGH_INDEX: usize = STEREO_ENGINE_BANDS.len() - 1;
+/// Each band's optional on-throttle and off-throttle pair, by band. A pull
+/// loop stands in for its band's plain loop; a coast loop blends against it
+/// by throttle. Either may be missing from a pack, and a band with no coast
+/// plays its one loop at the band's whole weight.
+pub const STEREO_ENGINE_PAIRS: [(&str, &str); 5] = [
+    ("engine_stereo/idle_pull", "engine_stereo/idle_coast"),
+    ("engine_stereo/low_pull", "engine_stereo/low_coast"),
+    ("engine_stereo/mid_pull", "engine_stereo/mid_coast"),
+    ("engine_stereo/midhigh_pull", "engine_stereo/midhigh_coast"),
+    ("engine_stereo/high_pull", "engine_stereo/high_coast"),
+];
+
+/// The RPM each band's coast loop was recorded at, for a length
+/// `cab_loop_native` does not know. In the Mack set each coast was measured
+/// on its own, apart from its band's pull. The idle band has no coast.
+pub const STEREO_COAST_NATIVES: [f64; 5] = [649.1, 1126.3, 1352.4, 1588.9, 1667.5];
+
+const STEREO_HIGH_PULL: (&str, f64) = (STEREO_ENGINE_PAIRS[4].0, 1902.7);
+const STEREO_HIGH_COAST: (&str, f64) = (STEREO_ENGINE_PAIRS[4].1, 1667.5);
 
 fn is_stereo_cab_loop(key: &str) -> bool {
-    key == STEREO_HIGH_PULL.0
-        || key == STEREO_HIGH_COAST.0
-        || STEREO_ENGINE_BANDS.iter().any(|(band, _)| *band == key)
+    STEREO_ENGINE_BANDS.iter().any(|(band, _)| *band == key)
+        || STEREO_ENGINE_PAIRS
+            .iter()
+            .any(|(pull, coast)| *pull == key || *coast == key)
 }
 
 // The recorded engine-brake growl replaces every obsolete per-RPM and classic

@@ -9,7 +9,7 @@ use std::fmt;
 use ff_core::audio_loops::SustainLoopSpec;
 
 use super::{
-    AudioError, CH_BRIDGE_DECK, CH_ENGINE, CH_OUTSIDE, CH_ROAD_SONG, CH_SIREN, CH_TURBO,
+    AudioError, CH_BRIDGE_DECK, CH_DIFF, CH_ENGINE, CH_OUTSIDE, CH_ROAD_SONG, CH_SIREN, CH_TURBO,
     CH_WEATHER, CH_WEATHER_B, ENGINE_RPM_IDLE,
 };
 
@@ -81,7 +81,7 @@ fn is_road_surface(key: &str) -> bool {
 
 /// The bus a loop rides, by reserved slot.
 pub fn loop_category(channel: u32) -> Category {
-    if CH_ENGINE.contains(&channel) || channel == CH_TURBO {
+    if CH_ENGINE.contains(&channel) || channel == CH_TURBO || channel == CH_DIFF {
         Category::Engine
     } else if channel == CH_WEATHER || channel == CH_WEATHER_B {
         Category::Weather

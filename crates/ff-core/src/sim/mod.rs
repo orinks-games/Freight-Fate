@@ -8,6 +8,7 @@ pub mod cab;
 pub mod chain_control;
 pub mod chain_work;
 pub mod cross_traffic;
+pub mod driveline_whine;
 pub mod driving_modes;
 pub mod enforcement_observe;
 pub mod enforcement_posts;
