@@ -276,12 +276,19 @@ pub fn music_track_duration_s(track: &str) -> f64 {
     known_track_duration_s(track).unwrap_or(60.0)
 }
 
-/// A stable shuffled track order for one station on one trip.
+/// A stable shuffled track order for one station on one trip. The rap
+/// station has songs in two takes, and its order is then walked so the two
+/// never play back to back ([`crate::radio_rap::separate_takes`]).
 pub fn select_station_playlist(playlist: &str, seed_key: &str) -> Vec<String> {
-    crc_ordered(station_playlist(playlist), seed_key)
+    let order: Vec<String> = crc_ordered(station_playlist(playlist), seed_key)
         .into_iter()
         .map(|track| track.key)
-        .collect()
+        .collect();
+    if playlist == crate::radio_rap::RAP_PLAYLIST {
+        crate::radio_rap::separate_takes(order)
+    } else {
+        order
+    }
 }
 
 /// A stable shuffled host-break order for one station on one trip.

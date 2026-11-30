@@ -4,7 +4,8 @@
 //! The playback loop times each break item from the table
 //! (`content_duration_s`), not from the file, so a table number longer than
 //! the clip is dead air before the next song and a shorter one cuts the clip
-//! off. The pack is builder-local (`cargo tools build-release` downloads it),
+//! off. The rap station's songs and IDs are held to their own pack the
+//! same way, since its rotation times each song from the manifest. The pack is builder-local (`cargo tools build-release` downloads it),
 //! so the test skips, saying so, when it is absent.
 
 use std::path::PathBuf;
@@ -12,6 +13,7 @@ use std::path::PathBuf;
 use ff_core::assets_pack::{pack_available, StreamedPack, DEFAULT_MUSIC_PACK_NAME};
 use ff_core::music::STATION_HOST_SEGMENTS;
 use ff_core::radio_content::ContentTables;
+use ff_core::radio_rap::{CLIP_KEY_PREFIX, MANIFEST, RAP_PACK_NAME};
 
 /// How far a table number may sit from the clip, in seconds.
 const TOLERANCE_S: f64 = 0.25;
@@ -74,7 +76,12 @@ fn test_every_break_item_lasts_as_long_as_its_clip() {
         rows.extend(pool.iter().map(|t| (t.key.as_str(), t.duration_s)));
     }
     for (_, pool) in &tables.station_ids {
-        rows.extend(pool.iter().map(|t| (t.key.as_str(), t.duration_s)));
+        // The rap station's IDs are in its own pack: see the test below.
+        rows.extend(
+            pool.iter()
+                .filter(|t| !t.key.starts_with(CLIP_KEY_PREFIX))
+                .map(|t| (t.key.as_str(), t.duration_s)),
+        );
     }
     rows.extend(
         tables
@@ -99,6 +106,46 @@ fn test_every_break_item_lasts_as_long_as_its_clip() {
         if (file_s - table_s).abs() > TOLERANCE_S {
             wrong.push(format!(
                 "{key}: the table says {table_s:.1} s, the clip is {file_s:.2} s"
+            ));
+        }
+    }
+    assert!(wrong.is_empty(), "{}", wrong.join("\n"));
+}
+
+fn rap_pack() -> Option<StreamedPack> {
+    let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("../../assets")
+        .join(RAP_PACK_NAME);
+    if !pack_available(&path) {
+        eprintln!(
+            "SKIPPING {}: not present (radio-rap.pak is an optional download; \
+             cargo tools build-release fetches it)",
+            path.display()
+        );
+        return None;
+    }
+    Some(StreamedPack::open(&path).expect("radio-rap.pak opens"))
+}
+
+#[test]
+fn test_every_rap_clip_lasts_as_long_as_the_manifest_says() {
+    let Some(pack) = rap_pack() else {
+        return;
+    };
+    let mut wrong = Vec::new();
+    for clip in &MANIFEST.clips {
+        let Some(bytes) = pack.read(&clip.pack_entry()) else {
+            wrong.push(format!("{}: no clip in radio-rap.pak", clip.key));
+            continue;
+        };
+        let Some(file_s) = ogg_length_s(&bytes) else {
+            wrong.push(format!("{}: not an Ogg Opus file", clip.key));
+            continue;
+        };
+        if (file_s - clip.seconds).abs() > TOLERANCE_S {
+            wrong.push(format!(
+                "{}: the manifest says {:.1} s, the clip is {file_s:.2} s",
+                clip.key, clip.seconds
             ));
         }
     }

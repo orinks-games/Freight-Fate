@@ -777,6 +777,14 @@ static SHIPPED: Lazy<ContentTables> = Lazy::new(|| ContentTables {
                 .collect();
             (station.to_string(), pool)
         })
+        // The rap station's IDs are the `id` clips of its pack's manifest,
+        // so a row exists exactly when its clip ships.
+        .chain((!crate::radio_rap::RAP_STATION_IDS.is_empty()).then(|| {
+            (
+                crate::radio_rap::RAP_STATION_ID.to_string(),
+                crate::radio_rap::RAP_STATION_IDS.clone(),
+            )
+        }))
         .collect(),
     ad_spots: AD_ROWS
         .iter()
@@ -885,12 +893,17 @@ impl ContentTables {
         break_index: usize,
     ) -> Vec<String> {
         let hosts = Self::lookup(&self.host_segments, host);
+        let ids = Self::lookup(&self.station_ids, station_id);
         if hosts.is_empty() {
-            return Vec::new();
+            // A station with no voice runs song into song, or, when it has
+            // IDs of its own (the rap station), plays one ID per break.
+            if ids.is_empty() {
+                return Vec::new();
+            }
+            return vec![pick(ids, &format!("{seed_key}|id"), break_index)];
         }
         let cycle = break_index / BREAK_PATTERN.len();
         let pattern_pos = break_index % BREAK_PATTERN.len();
-        let ids = Self::lookup(&self.station_ids, station_id);
         let ads = self.station_ads(playlist);
         let slots: Vec<&str> = BREAK_PATTERN[pattern_pos].split('_').collect();
         let position = |token: &str, within: usize| {
@@ -1056,6 +1069,38 @@ mod tests {
         (0..count)
             .map(|i| tables.plan_break(STATION, "x", "country", "seed", i))
             .collect()
+    }
+
+    #[test]
+    fn test_a_station_with_no_host_plays_one_id_per_break_or_none() {
+        let tables = patched_pools();
+        // No host and no IDs: song into song, as before.
+        assert!(tables.plan_break("no-ids", "", "rap", "seed", 0).is_empty());
+        // No host, IDs of its own: one ID per break, every ID in turn.
+        let picked: Vec<Vec<String>> = (0..ID_COUNT)
+            .map(|i| tables.plan_break(STATION, "", "rap", "seed", i))
+            .collect();
+        assert!(picked
+            .iter()
+            .all(|b| b.len() == 1 && b[0].starts_with("id_x_")));
+        let mut distinct: Vec<&String> = picked.iter().map(|b| &b[0]).collect();
+        distinct.sort();
+        distinct.dedup();
+        assert_eq!(distinct.len(), ID_COUNT);
+        assert_eq!(
+            tables.plan_break(STATION, "", "rap", "seed", 1),
+            picked[1],
+            "the same break plans the same ID"
+        );
+    }
+
+    #[test]
+    fn test_the_rap_station_has_id_rows_only_when_its_pack_carries_ids() {
+        let shipped = station_ids(crate::radio_rap::RAP_STATION_ID);
+        assert_eq!(shipped, crate::radio_rap::RAP_STATION_IDS.as_slice());
+        for id in shipped {
+            assert!(id.key.starts_with(crate::radio_rap::CLIP_KEY_PREFIX));
+        }
     }
 
     #[test]

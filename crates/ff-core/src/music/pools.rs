@@ -260,6 +260,12 @@ pub static STATION_PLAYLISTS: Lazy<Vec<(String, Vec<MusicTrack>)>> = Lazy::new(|
         ("gospel".to_string(), GOSPEL_TRACKS.clone()),
         ("tejano".to_string(), TEJANO_TRACKS.clone()),
         ("synthwave".to_string(), SYNTHWAVE_TRACKS.clone()),
+        // The rap station's songs come from its own optional pack, not
+        // music.pak, so they stay out of ALL_MUSIC_TRACKS.
+        (
+            crate::radio_rap::RAP_PLAYLIST.to_string(),
+            crate::radio_rap::RAP_TRACKS.clone(),
+        ),
     ]
 });
 
@@ -324,6 +330,7 @@ pub(super) static TRACKS_BY_KEY: Lazy<HashMap<String, MusicTrack>> = Lazy::new(|
         .iter()
         .chain(ALL_HOST_SEGMENTS.iter())
         .chain(std::iter::once(&*SLEEPER_BERTH_TRACK))
+        .chain(crate::radio_rap::RAP_TRACKS.iter())
         .map(|track| (track.key.clone(), track.clone()))
         .collect()
 });
