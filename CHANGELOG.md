@@ -100,6 +100,7 @@
 - **Turbocharged tractors now spool under load and release pressure on shifts.** Heavy-spec trucks whistle loudest; trainer day cabs and city shuttles stay quiet.
 - **The Freight Fate Roadhouse now has a Coast to Coast station ID.**
 - **The Freight Fate Roadhouse now airs hiring ads for fifteen carriers.** Country, rock, gospel, Tejano, blues and jazz stations carry them too.
+- **The turbo is louder with the driver window down.**
 - **The rear axle whines at road speed.** Its pitch follows your speed in any gear, and it is loudest pulling on the highway.
 
 ### Changed
@@ -113,7 +114,7 @@
 - **The career start rows now speak in the units of the home city you are picking,** kilometers for a Canadian city on Automatic.
 - **Gearshifts, the turbo's pressure release, and the engine brake now use real vehicle recordings instead of synthesized sounds.** Saved classic engine-brake settings migrate to recorded playback.
 - **The main engine and startup now use approved stereo cab recordings in installed builds.**
-- **The engine is a new set of Mack cab recordings that sound different pulling and coasting above idle.** Lifting off the throttle now changes the sound at any engine speed.
+- **The engine plays Mack cab recordings taken about every 100 RPM, so most of the range no longer sounds sped up or slowed down.** Pulling and coasting sound different.
 - **The turbo spool and pressure release are now real Mack recordings.**
 - **Engine shutdown now uses a matching Mack cab recording.**
 - **Bridge crossings now play a concrete deck bed, recorded steel-grate hum, and clearer water ambience.** Highway seams now use recorded bumps.

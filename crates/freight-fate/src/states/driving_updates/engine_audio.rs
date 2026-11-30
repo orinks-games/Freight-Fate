@@ -494,6 +494,7 @@ impl DrivingState {
             shifting,
             clutch_out: clutch_out || t.transmission.in_neutral(),
             turbo_level: t.specs.turbo_level,
+            window_open: self.cab.glass(),
             dt,
         });
         if out.spool_level > 0.0 {

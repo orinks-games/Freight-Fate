@@ -34,6 +34,10 @@ const MAX_SPOOL_LEVEL: f64 = 0.34;
 /// 0.40 rather than the 0.34 the earlier cue used: the Mack release peaks
 /// 1.5 dB under it at the same level (A-weighted, over 50 ms).
 const MAX_BLOWOFF_LEVEL: f64 = 0.40;
+/// How much louder the spool and release are with the driver window all the
+/// way down, in decibels, scaled by how far down it is. A first guess for
+/// the owner's ear; with the window up the levels are as recorded.
+const WINDOW_OPEN_GAIN_DB: f64 = 6.0;
 /// Loop fade time in milliseconds.
 pub const TURBO_FADE_MS: u32 = 160;
 
@@ -74,6 +78,9 @@ pub struct TurboInput {
     pub clutch_out: bool,
     /// Per-truck turbo prominence in `0.0..=1.0` (`0.0` = no audible turbo).
     pub turbo_level: f64,
+    /// How far the driver window is down, `0.0` up to `1.0` down, as it
+    /// glides: the turbo is heard louder through the open window.
+    pub window_open: f64,
     pub dt: f64,
 }
 
@@ -86,6 +93,12 @@ pub struct TurboOutput {
     pub spool_rate: f64,
     /// One-shot volume if a lift-off or shift release occurred this frame.
     pub blowoff_volume: Option<f64>,
+}
+
+/// The turbo's lift through the driver window: 1 with it up, up to
+/// [`WINDOW_OPEN_GAIN_DB`] louder all the way down.
+pub fn window_gain(window_open: f64) -> f64 {
+    10f64.powf(WINDOW_OPEN_GAIN_DB * window_open.clamp(0.0, 1.0) / 20.0)
 }
 
 /// Persistent turbocharger boost state.
@@ -147,10 +160,11 @@ impl TurboState {
             rpm_frac.powf(0.85) * load
         };
 
+        let window = window_gain(input.window_open);
         let lifted = (unloaded || throttle < LIFT_THROTTLE) && self.boost >= BLOWOFF_MIN_BOOST;
         let blowoff_volume = if lifted && self.blowoff_cooldown_s <= 0.0 {
             self.blowoff_cooldown_s = BLOWOFF_COOLDOWN_S;
-            Some((self.boost * level * MAX_BLOWOFF_LEVEL).clamp(0.0, MAX_BLOWOFF_LEVEL))
+            Some((self.boost * level * MAX_BLOWOFF_LEVEL).clamp(0.0, MAX_BLOWOFF_LEVEL) * window)
         } else {
             None
         };
@@ -183,6 +197,7 @@ impl TurboState {
         } else {
             let audible = (self.boost - AUDIBLE_BOOST) / (1.0 - AUDIBLE_BOOST);
             (audible * audible.sqrt() * level * MAX_SPOOL_LEVEL).clamp(0.0, MAX_SPOOL_LEVEL)
+                * window
         };
         let spool_rate = 0.72 + 0.50 * self.boost;
 
@@ -209,8 +224,44 @@ mod tests {
             shifting: false,
             clutch_out: false,
             turbo_level: 0.85,
+            window_open: 0.0,
             dt: 0.1,
         }
+    }
+
+    #[test]
+    fn the_open_window_lifts_the_turbo_and_the_closed_one_leaves_it_be() {
+        let run = |window_open: f64| {
+            let mut s = TurboState::default();
+            let mut spool = 0.0;
+            for _ in 0..40 {
+                spool = s
+                    .step(TurboInput {
+                        window_open,
+                        ..base_input()
+                    })
+                    .spool_level;
+            }
+            let release = s
+                .step(TurboInput {
+                    throttle: 0.0,
+                    window_open,
+                    ..base_input()
+                })
+                .blowoff_volume
+                .unwrap();
+            (spool, release)
+        };
+        let (shut_spool, shut_release) = run(0.0);
+        let (half_spool, _) = run(0.5);
+        let (open_spool, open_release) = run(1.0);
+        assert!(shut_spool > 0.0);
+        let db = |a: f64, b: f64| 20.0 * (a / b).log10();
+        assert!((db(open_spool, shut_spool) - WINDOW_OPEN_GAIN_DB).abs() < 1e-9);
+        assert!((db(open_release, shut_release) - WINDOW_OPEN_GAIN_DB).abs() < 1e-9);
+        assert!((db(half_spool, shut_spool) - WINDOW_OPEN_GAIN_DB / 2.0).abs() < 1e-9);
+        assert_eq!(window_gain(0.0), 1.0);
+        assert_eq!(window_gain(-1.0), 1.0);
     }
 
     #[test]
