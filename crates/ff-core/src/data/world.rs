@@ -18,6 +18,7 @@ use serde_json::Value;
 
 use super::baked::{BakedData, CorridorRef};
 use super::border_yards::border_yards_at;
+use super::ferries::ferries_at;
 use super::branded_plazas::screen_branded_plazas;
 use super::data_resources::{baked_at, country_gameplay_text_at, data_root, read_text_at};
 use super::legacy_aliases::LEGACY_CITY_SLUGS;
@@ -137,6 +138,11 @@ impl World {
         let mut cities: IndexMap<String, City> = IndexMap::new();
         let mut facilities_by_id: HashMap<String, Location> = HashMap::new();
         let border = border_yards_at(&data_dir)?;
+        // A ferry port that is not a map city would strand a driver at the
+        // dock, so the timetable is checked against the map at load.
+        if let Some(ferries) = ferries_at(&data_dir)? {
+            ferries.validate_cities(|key| data.cities.contains_key(key))?;
+        }
         for (key, c) in &data.cities {
             let lat = py_float_or(&c.lat, 0.0)?;
             let lon = py_float_or(&c.lon, 0.0)?;

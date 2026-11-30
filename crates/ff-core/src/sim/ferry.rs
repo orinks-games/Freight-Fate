@@ -1,0 +1,365 @@
+//! A ferry passage: the truck boards at one port and the career resumes at
+//! the far one after a time jump (owner ruling, 2026-11-30: "All the ferries
+//! may need a time jump. It's a truck sim.").
+//!
+//! The timetable and fares are data (`data::ferries`). This module holds the
+//! passage's state machine, the pure lookups the menu and the agent server
+//! read (the next sailing, its arrival, the fare for the truck as it stands)
+//! and [`apply_passage`], the one function that moves a career across.
+//! Nothing here assumes the truck is empty or that the driver owns it, so a
+//! load that rides a ferry can use the same passage.
+//!
+//! # Hours of service
+//!
+//! The wait at the terminal and the crossing are logged off duty, as one
+//! span.
+//!
+//! - United States, FMCSA guidance on 49 CFR 395.2, question 12: "Time
+//!   spent on a ferry by drivers may be recorded as off-duty time if they
+//!   are completely relieved from work and all responsibility and obligation
+//!   to the motor carriers for which they drive." The Alaska Marine Highway
+//!   takes the truck on the car deck and the driver rides as a passenger, so
+//!   the whole span is off duty. It is never sleeper berth (395.1 question
+//!   24 rules out sleeping quarters carried as cargo, and nothing lets a
+//!   cabin count), so it cannot be half of a split rest.
+//! - Canada, SOR/2005-313 section 17: on a crossing over 5 hours the 8
+//!   consecutive hours off may be made up of sleeper berth rest at the
+//!   terminal, in rest accommodations aboard and at a stop within 25 km of
+//!   the landing, logged as sleeper berth. None of these routes touches
+//!   Canada, so the rule is recorded for the crossings that will.
+//!
+//! The exact wording of both rules, with links, is in `docs/ferry-design.md`.
+
+use chrono::{Datelike, NaiveDate};
+
+use crate::data::ferries::{FerryData, FerryRoute};
+use crate::data::world::World;
+use crate::models::profile::Profile;
+use crate::models::trucks::{truck_model, CAB_DAY};
+use crate::sim::hos::{self, clock_text, HosRules};
+use crate::sim::season::calendar_date;
+use crate::sim::timezones::{city_zone, to_local, TimeZone, EASTERN};
+use crate::sim::tunnel::wait_text;
+
+/// The logbook label for the span.
+pub const FERRY_DUTY_NOTE: &str = "ferry crossing";
+
+/// One sailing a driver can board, on the career clock (`game_hours`).
+#[derive(Debug, Clone, PartialEq)]
+pub struct Sailing {
+    /// Port codes, as `ferries.json` names them.
+    pub from: String,
+    pub to: String,
+    /// The last moment to check in, departure and docking, in career hours.
+    pub check_in_by_h: f64,
+    pub departs_h: f64,
+    pub arrives_h: f64,
+}
+
+impl Sailing {
+    pub fn crossing_minutes(&self) -> f64 {
+        (self.arrives_h - self.departs_h) * 60.0
+    }
+}
+
+/// Where a ferry passage stands. `None` is the usual state; a passage from
+/// the terminal walks Booked, Waiting, Aboard and Landed inside one confirm.
+#[derive(Debug, Clone, PartialEq, Default)]
+pub enum FerryPassage {
+    /// No ferry in play.
+    #[default]
+    None,
+    /// A sailing is chosen; the truck is not at the dock yet.
+    Booked(Sailing),
+    /// Checked in at the terminal.
+    Waiting(Sailing),
+    /// The sailing has left: the time jump.
+    Aboard(Sailing),
+    /// Off the ship at the far terminal.
+    Landed(Sailing),
+    /// Reached the dock after the check-in cutoff.
+    Missed(Sailing),
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub enum FerryEvent {
+    /// A sailing is chosen.
+    Book(Sailing),
+    /// The truck reaches the dock at this career hour.
+    ReachDock(f64),
+    /// The ship leaves.
+    Sail,
+    /// The ship docks at the far port.
+    Dock,
+    /// The truck leaves the far terminal.
+    LeaveTerminal,
+    /// Rebooked on another sailing after missing one.
+    Rebook(Sailing),
+    /// The booking is dropped before check-in.
+    Cancel,
+}
+
+impl FerryPassage {
+    /// The state after `event`, or `None` when the event does not apply.
+    pub fn next(&self, event: FerryEvent) -> Option<FerryPassage> {
+        use FerryEvent as E;
+        use FerryPassage as S;
+        match (self, event) {
+            (S::None, E::Book(sailing)) => Some(S::Booked(sailing)),
+            (S::Booked(sailing), E::ReachDock(at)) => {
+                if at <= sailing.check_in_by_h + 1e-9 {
+                    Some(S::Waiting(sailing.clone()))
+                } else {
+                    Some(S::Missed(sailing.clone()))
+                }
+            }
+            (S::Waiting(sailing), E::Sail) => Some(S::Aboard(sailing.clone())),
+            (S::Aboard(sailing), E::Dock) => Some(S::Landed(sailing.clone())),
+            (S::Landed(_), E::LeaveTerminal) => Some(S::None),
+            (S::Missed(_), E::Rebook(sailing)) => Some(S::Booked(sailing)),
+            (S::Booked(_) | S::Missed(_), E::Cancel) => Some(S::None),
+            _ => None,
+        }
+    }
+
+    /// The agent server's name for the state.
+    pub fn key(&self) -> &'static str {
+        match self {
+            Self::None => "none",
+            Self::Booked(_) => "booked",
+            Self::Waiting(_) => "waiting",
+            Self::Aboard(_) => "aboard",
+            Self::Landed(_) => "landed",
+            Self::Missed(_) => "missed",
+        }
+    }
+
+    pub fn sailing(&self) -> Option<&Sailing> {
+        match self {
+            Self::None => None,
+            Self::Booked(s) | Self::Waiting(s) | Self::Aboard(s) | Self::Landed(s) => Some(s),
+            Self::Missed(s) => Some(s),
+        }
+    }
+}
+
+/// The terminal's ferry menu: the sailings, or one sailing's confirm page.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum FerryMenuPage {
+    Sailings,
+    /// The confirm page for the route to this port code.
+    Confirm(String),
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum FerryMenuEvent {
+    Review(String),
+    Back,
+}
+
+impl FerryMenuPage {
+    pub fn next(&self, event: FerryMenuEvent) -> Option<Self> {
+        match (self, event) {
+            (Self::Sailings, FerryMenuEvent::Review(code)) => Some(Self::Confirm(code)),
+            (Self::Confirm(_), FerryMenuEvent::Back) => Some(Self::Sailings),
+            _ => None,
+        }
+    }
+}
+
+/// The 2026 date on `zone`'s wall clock at a point on the calendar clock.
+/// The career calendar is a 365-day year; its month and day are read on
+/// 2026, the year the timetable was published for.
+pub fn local_date_2026(calendar_h: f64, zone: TimeZone) -> NaiveDate {
+    let date = calendar_date(to_local(calendar_h, zone));
+    date.with_year(2026).unwrap_or(date)
+}
+
+/// The next sailing of `route` that a truck at the port at career hour
+/// `now_h` can still check in for. `calendar_shift_h` is the calendar the
+/// player hears less the career clock (`player_calendar_hours() -
+/// game_hours`): the timetable is read on the date the player is told.
+pub fn next_sailing(
+    route: &FerryRoute,
+    from_zone: TimeZone,
+    now_h: f64,
+    calendar_shift_h: f64,
+) -> Option<Sailing> {
+    let now_cal = now_h + calendar_shift_h;
+    let local_now = to_local(now_cal, from_zone);
+    let day_start = (local_now / 24.0).floor() * 24.0;
+    let check_in_h = f64::from(route.check_in_minutes) / 60.0;
+    // A year and a little: the calendar wraps, and the sparsest route
+    // (Whittier in winter) still sails within it.
+    for day in 0..=372 {
+        let day_local = day_start + f64::from(day) * 24.0;
+        let date = calendar_date(day_local);
+        let date = date.with_year(2026).unwrap_or(date);
+        for departure in route.departures_on(date) {
+            let departs_cal = day_local + f64::from(departure.departs_minute) / 60.0
+                - from_zone.offset_h;
+            if departs_cal - check_in_h + 1e-9 < now_cal {
+                continue;
+            }
+            let departs_h = departs_cal - calendar_shift_h;
+            return Some(Sailing {
+                from: route.from.clone(),
+                to: route.to.clone(),
+                check_in_by_h: departs_h - check_in_h,
+                departs_h,
+                arrives_h: departs_h + f64::from(departure.crossing_minutes) / 60.0,
+            });
+        }
+    }
+    None
+}
+
+/// The zone of a port's city, Eastern when the city is not on the map.
+pub fn port_zone(world: &World, data: &FerryData, code: &str) -> TimeZone {
+    data.port(code)
+        .and_then(|port| world.city(&port.city).ok())
+        .map(|city| city_zone(city))
+        .unwrap_or(EASTERN)
+}
+
+/// The overall length the fare is charged on: the tractor by its cab, and
+/// the trailer when one is hooked (`trailer_ft`).
+pub fn truck_length_ft(data: &FerryData, truck_key: &str, trailer_ft: Option<f64>) -> f64 {
+    let lengths = &data.tractor_length_ft;
+    let tractor = match truck_model(truck_key) {
+        Some(model) if model.cab == CAB_DAY => lengths.day_cab,
+        _ => lengths.sleeper,
+    };
+    tractor + trailer_ft.unwrap_or(0.0)
+}
+
+/// The fare for the truck as it stands, whole dollars.
+pub fn fare_for(route: &FerryRoute, length_ft: f64) -> Option<f64> {
+    route.fare_usd(length_ft).map(f64::round)
+}
+
+/// A spoken day: the weekday, and the month and day after it when the
+/// moment is a week or more after `now_cal_h` ("Friday December 4").
+pub fn day_text(at_cal_h: f64, now_cal_h: f64, zone: TimeZone) -> String {
+    let date = local_date_2026(at_cal_h, zone);
+    let weekday = crate::sim::season::WEEKDAY_NAMES[date.weekday().num_days_from_monday() as usize];
+    if at_cal_h - now_cal_h >= 7.0 * 24.0 {
+        format!("{weekday} {} {}", MONTHS[date.month0() as usize], date.day())
+    } else {
+        weekday.to_string()
+    }
+}
+
+/// A spoken day and clock: "Friday 6 PM".
+pub fn day_and_time_text(at_cal_h: f64, now_cal_h: f64, zone: TimeZone) -> String {
+    format!(
+        "{} {}",
+        day_text(at_cal_h, now_cal_h, zone),
+        clock_text(to_local(at_cal_h, zone))
+    )
+}
+
+const MONTHS: [&str; 12] = [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+];
+
+/// A span spoken in days and hours past a day, hours and minutes below one.
+pub fn span_text(minutes: f64) -> String {
+    let minutes = minutes.max(0.0).round() as i64;
+    if minutes < 24 * 60 {
+        return wait_text(minutes);
+    }
+    let hours = (minutes + 30) / 60;
+    let (days, hours) = (hours / 24, hours % 24);
+    let days_text = if days == 1 {
+        "1 day".to_string()
+    } else {
+        format!("{days} days")
+    };
+    match hours {
+        0 => days_text,
+        1 => format!("{days_text} 1 hour"),
+        h => format!("{days_text} {h} hours"),
+    }
+}
+
+/// What a passage did, for the arrival lines.
+#[derive(Debug, Clone, PartialEq)]
+pub struct PassageOutcome {
+    pub span_min: f64,
+    pub fare_usd: f64,
+    pub cycle_restarted: bool,
+    /// The far port's hours rules, when they differ from the ones before.
+    pub rules_changed: Option<HosRules>,
+    /// The far port's zone, when the clock changed with it.
+    pub zone_changed: Option<TimeZone>,
+    pub from_city: String,
+    pub to_city: String,
+}
+
+/// Move a career across on `sailing`: cash less the fare, the clock to the
+/// docking time, the wait and the crossing off duty on the logbook, fatigue
+/// rested as a sleep of that length, the market and calendar advanced, the
+/// career at the far terminal under that port's hours rules, and the board
+/// cache cleared. `None` when the sailing names a port the data lacks.
+pub fn apply_passage(
+    profile: &mut Profile,
+    world: &World,
+    data: &FerryData,
+    sailing: &Sailing,
+    fare_usd: f64,
+) -> Option<PassageOutcome> {
+    let from = data.port(&sailing.from)?;
+    let to = data.port(&sailing.to)?;
+    let from_zone = port_zone(world, data, &sailing.from);
+    let to_zone = port_zone(world, data, &sailing.to);
+    let start = profile.game_hours;
+    let end = sailing.arrives_h.max(start);
+    let span_min = (end - start) * 60.0;
+    profile.spend(fare_usd);
+    let place = profile.parked_at(world).name;
+    profile
+        .duty_log
+        .record("off_duty", start, end, &place, FERRY_DUTY_NOTE);
+    profile.game_hours = end;
+    let cycle_before = profile.hos.cycle_used_min();
+    profile.hos.off_duty(span_min);
+    let cycle_restarted = profile.hos.cycle_restarted_since(cycle_before);
+    profile.fatigue = hos::rest_sleep(profile.fatigue, span_min);
+    profile.repay_stimulant_loan(end);
+    let day = profile.market_day();
+    profile.market.advance_to(day);
+    profile.current_city = to.city.clone();
+    profile.parked_facility = to.terminal.clone();
+    profile.dispatch_board_cache = None;
+    let state = world
+        .city(&to.city)
+        .map(|c| c.state.clone())
+        .unwrap_or_default();
+    let rules = HosRules::for_jurisdiction(&state);
+    let rules_changed = profile.hos.set_rules(rules).then_some(rules);
+    Some(PassageOutcome {
+        span_min,
+        fare_usd,
+        cycle_restarted,
+        rules_changed,
+        zone_changed: (from_zone.key != to_zone.key).then_some(to_zone),
+        from_city: from.city.clone(),
+        to_city: to.city.clone(),
+    })
+}
+
+#[cfg(test)]
+#[path = "ferry_tests.rs"]
+mod tests;

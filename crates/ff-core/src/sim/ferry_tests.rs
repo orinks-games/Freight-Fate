@@ -1,0 +1,303 @@
+use super::*;
+use crate::data::ferries::{ferries, parse_ferries, FERRIES_FILE};
+use crate::data::world::get_world;
+use crate::sim::timezones::{ALASKA, PACIFIC};
+
+fn data() -> &'static FerryData {
+    ferries().expect("ferries.json loads")
+}
+
+fn route(from: &str, to: &str) -> &'static FerryRoute {
+    data()
+        .routes
+        .iter()
+        .find(|r| r.from == from && r.to == to)
+        .unwrap_or_else(|| panic!("route {from} to {to}"))
+}
+
+/// Career hours (calendar shift 0) for a 2026 date and a local wall-clock
+/// hour in `zone`, a year into a career so the clock is positive.
+fn at(date: &str, hour: f64, zone: TimeZone) -> f64 {
+    let d = NaiveDate::parse_from_str(date, "%Y-%m-%d").unwrap();
+    let ordinal = f64::from(d.ordinal());
+    let local = (ordinal - 80.0 + 365.0) * 24.0 + hour;
+    local - zone.offset_h
+}
+
+fn sailing(from: &str, to: &str, now: f64) -> Sailing {
+    let zone = port_zone(get_world(), data(), from);
+    next_sailing(route(from, to), zone, now, 0.0).expect("a sailing")
+}
+
+fn local(h: f64, zone: TimeZone) -> (NaiveDate, f64) {
+    (
+        local_date_2026(h, zone),
+        to_local(h, zone).rem_euclid(24.0),
+    )
+}
+
+fn sample() -> Sailing {
+    Sailing {
+        from: "BEL".into(),
+        to: "HNS".into(),
+        check_in_by_h: 10.0,
+        departs_h: 13.0,
+        arrives_h: 80.0,
+    }
+}
+
+#[test]
+fn transition_table() {
+    use FerryEvent as E;
+    use FerryPassage as S;
+    let s = sample();
+    let other = Sailing {
+        departs_h: 200.0,
+        ..sample()
+    };
+    let states = [
+        S::None,
+        S::Booked(s.clone()),
+        S::Waiting(s.clone()),
+        S::Aboard(s.clone()),
+        S::Landed(s.clone()),
+        S::Missed(s.clone()),
+    ];
+    let events = || {
+        vec![
+            E::Book(s.clone()),
+            E::ReachDock(9.0),
+            E::ReachDock(11.0),
+            E::Sail,
+            E::Dock,
+            E::LeaveTerminal,
+            E::Rebook(other.clone()),
+            E::Cancel,
+        ]
+    };
+    for state in &states {
+        for event in events() {
+            let expected = match (state, &event) {
+                (S::None, E::Book(x)) => Some(S::Booked(x.clone())),
+                (S::Booked(x), E::ReachDock(t)) if *t <= 10.0 => Some(S::Waiting(x.clone())),
+                (S::Booked(x), E::ReachDock(_)) => Some(S::Missed(x.clone())),
+                (S::Waiting(x), E::Sail) => Some(S::Aboard(x.clone())),
+                (S::Aboard(x), E::Dock) => Some(S::Landed(x.clone())),
+                (S::Landed(_), E::LeaveTerminal) => Some(S::None),
+                (S::Missed(_), E::Rebook(x)) => Some(S::Booked(x.clone())),
+                (S::Booked(_) | S::Missed(_), E::Cancel) => Some(S::None),
+                _ => None,
+            };
+            assert_eq!(
+                state.next(event.clone()),
+                expected,
+                "{} on {event:?}",
+                state.key()
+            );
+        }
+    }
+}
+
+#[test]
+fn the_menu_page_moves_between_list_and_confirm() {
+    let list = FerryMenuPage::Sailings;
+    let confirm = list.next(FerryMenuEvent::Review("HNS".into())).unwrap();
+    assert_eq!(confirm, FerryMenuPage::Confirm("HNS".into()));
+    assert_eq!(confirm.next(FerryMenuEvent::Back), Some(FerryMenuPage::Sailings));
+    assert_eq!(list.next(FerryMenuEvent::Back), None);
+    assert_eq!(confirm.next(FerryMenuEvent::Review("SGY".into())), None);
+}
+
+#[test]
+fn the_file_loads_and_every_port_is_a_map_city() {
+    let data = data();
+    assert_eq!(data.operator, "Alaska Marine Highway");
+    assert_eq!(data.routes.len(), 8);
+    let world = get_world();
+    data.validate_cities(|key| world.cities.contains_key(key))
+        .expect("ports are map cities");
+}
+
+#[test]
+fn a_broken_copy_fails_naming_the_route() {
+    let text = crate::data::data_resources::read_data_text(FERRIES_FILE).unwrap();
+    let mut value: serde_json::Value = serde_json::from_str(&text).unwrap();
+    value["routes"][0]["sailings"][0]["departs"] = "25:00".into();
+    let err = parse_ferries(&value.to_string()).unwrap_err().to_string();
+    assert!(err.contains("route BEL to HNS"), "{err}");
+
+    let mut value: serde_json::Value = serde_json::from_str(&text).unwrap();
+    value["routes"][2]["fare"]["source_url"] = "".into();
+    let err = parse_ferries(&value.to_string()).unwrap_err().to_string();
+    assert!(err.contains("route BEL to SGY fare"), "{err}");
+
+    // A route that stops sailing for a month with no note.
+    let mut value: serde_json::Value = serde_json::from_str(&text).unwrap();
+    for pattern in [2, 3] {
+        value["routes"][0]["sailings"][pattern]["valid_to"] = "2026-06-30".into();
+    }
+    let err = parse_ferries(&value.to_string()).unwrap_err().to_string();
+    assert!(err.contains("route BEL to HNS has no sailing"), "{err}");
+
+    let mut value: serde_json::Value = serde_json::from_str(&text).unwrap();
+    value["ports"][0]["city"] = "nowhere_wa_us".into();
+    let data = parse_ferries(&value.to_string()).unwrap();
+    let world = get_world();
+    let err = data
+        .validate_cities(|key| world.cities.contains_key(key))
+        .unwrap_err()
+        .to_string();
+    assert!(err.contains("port BEL"), "{err}");
+}
+
+#[test]
+fn the_bellingham_cutoff_is_three_hours_before_sailing() {
+    // Friday 10 July 2026; the ship sails at 6 PM Pacific.
+    let before = sailing("BEL", "HNS", at("2026-07-10", 14.9, PACIFIC));
+    assert_eq!(
+        local(before.departs_h, PACIFIC),
+        (NaiveDate::from_ymd_opt(2026, 7, 10).unwrap(), 18.0)
+    );
+    let after = sailing("BEL", "HNS", at("2026-07-10", 15.1, PACIFIC));
+    assert_eq!(
+        local(after.departs_h, PACIFIC).0,
+        NaiveDate::from_ymd_opt(2026, 7, 17).unwrap()
+    );
+    assert!((before.check_in_by_h - (before.departs_h - 3.0)).abs() < 1e-9);
+}
+
+#[test]
+fn the_arrival_is_on_the_far_port_clock() {
+    // 3 July is a direct week (the summer graph's week of 11 May).
+    let s = sailing("BEL", "SGY", at("2026-07-03", 8.0, PACIFIC));
+    let (date, hour) = local(s.arrives_h, ALASKA);
+    assert_eq!(date.weekday(), chrono::Weekday::Mon);
+    assert!((12.0..15.0).contains(&hour), "{hour}");
+    let (_, departs) = local(s.departs_h, PACIFIC);
+    assert_eq!(departs, 18.0);
+}
+
+#[test]
+fn the_week_with_no_bellingham_ship_names_december() {
+    let s = sailing("BEL", "HNS", at("2026-11-26", 9.0, PACIFIC));
+    assert_eq!(
+        local(s.departs_h, PACIFIC).0,
+        NaiveDate::from_ymd_opt(2026, 12, 4).unwrap()
+    );
+    let now = at("2026-11-26", 9.0, PACIFIC);
+    assert_eq!(day_text(s.departs_h, now, PACIFIC), "Friday December 4");
+    assert_eq!(
+        day_text(
+            sailing("BEL", "HNS", at("2026-07-08", 9.0, PACIFIC)).departs_h,
+            at("2026-07-08", 9.0, PACIFIC),
+            PACIFIC
+        ),
+        "Friday"
+    );
+}
+
+#[test]
+fn whittier_waits_out_the_aurora_overhaul() {
+    // Valdez in October: the next crossing is after the overhaul, which
+    // the calendar finds by wrapping into January.
+    let s = sailing("VDZ", "WTR", at("2026-10-05", 9.0, ALASKA));
+    let (date, _) = local(s.departs_h, ALASKA);
+    assert_eq!(date, NaiveDate::from_ymd_opt(2026, 1, 18).unwrap());
+    // A summer Monday sails the same day.
+    let s = sailing("WTR", "VDZ", at("2026-07-06", 9.0, ALASKA));
+    assert_eq!(
+        local(s.departs_h, ALASKA).0,
+        NaiveDate::from_ymd_opt(2026, 7, 6).unwrap()
+    );
+}
+
+#[test]
+fn the_season_change_moves_the_lynn_canal_days() {
+    // Thursday 30 April: winter has no Thursday day boat; Friday 1 May
+    // is summer's, at summer's time.
+    let s = sailing("HNS", "SGY", at("2026-04-30", 13.0, ALASKA));
+    assert_eq!(
+        local(s.departs_h, ALASKA),
+        (NaiveDate::from_ymd_opt(2026, 5, 1).unwrap(), 12.25)
+    );
+}
+
+#[test]
+fn the_year_end_wraps_into_the_same_timetable() {
+    // After the last Friday of 2026 the calendar comes round to January.
+    let s = sailing("BEL", "HNS", at("2026-12-26", 9.0, PACIFIC));
+    let (date, _) = local(s.departs_h, PACIFIC);
+    assert_eq!(date, NaiveDate::from_ymd_opt(2026, 1, 2).unwrap());
+    assert!(s.departs_h > at("2026-12-26", 9.0, PACIFIC));
+}
+
+#[test]
+fn the_fare_follows_the_cab_and_any_trailer() {
+    let data = data();
+    let day = truck_length_ft(data, "box_day_cab_starter", None);
+    let lengths = &data.tractor_length_ft;
+    let sleeper = truck_length_ft(data, "no_such_truck", None);
+    assert_eq!(sleeper, lengths.sleeper);
+    assert!(day == lengths.day_cab || day == lengths.sleeper);
+    let with_trailer = truck_length_ft(data, "no_such_truck", Some(48.0));
+    assert_eq!(with_trailer, lengths.sleeper + 48.0);
+    let r = route("BEL", "HNS");
+    assert!(fare_for(r, with_trailer).unwrap() > fare_for(r, sleeper).unwrap());
+}
+
+#[test]
+fn spans_read_in_days_past_a_day() {
+    assert_eq!(span_text(75.0), "1 hour 15 minutes");
+    assert_eq!(span_text(24.0 * 60.0), "1 day");
+    assert_eq!(span_text(69.0 * 60.0 + 20.0), "2 days 21 hours");
+}
+
+fn traveller(city: &str) -> Profile {
+    let mut p = Profile::named_in("Ferry", city);
+    p.set_money(6_000.0);
+    p.game_hours = at("2026-07-10", 9.0, PACIFIC);
+    p
+}
+
+#[test]
+fn the_long_crossing_lands_the_career_in_alaska_rested() {
+    let world = get_world();
+    let mut p = traveller("bellingham_wa_us");
+    p.hos.on_duty(600.0);
+    p.fatigue = 60.0;
+    p.dispatch_board_cache = Some(serde_json::json!({}));
+    let s = sailing("BEL", "HNS", p.game_hours);
+    let start = p.game_hours;
+    let out = apply_passage(&mut p, world, data(), &s, 900.0).expect("passage");
+    assert_eq!(p.money(), 5_100.0);
+    assert_eq!(p.game_hours, s.arrives_h);
+    assert_eq!(p.current_city, "haines_ak_us");
+    assert_eq!(p.parked_facility, data().port("HNS").unwrap().terminal);
+    assert_eq!(p.parked_at(world).name, p.parked_facility);
+    assert!(p.dispatch_board_cache.is_none());
+    assert_eq!(p.hos.rules, HosRules::Alaska);
+    assert_eq!(out.rules_changed, Some(HosRules::Alaska));
+    assert_eq!(out.zone_changed.map(|z| z.key), Some("alaska"));
+    assert!(out.cycle_restarted);
+    assert!(p.fatigue < 1.0, "{}", p.fatigue);
+    let last = p.duty_log.segments.last().unwrap();
+    assert_eq!(last.status, "off_duty");
+    assert_eq!(last.note, FERRY_DUTY_NOTE);
+    assert_eq!((last.start_hour, last.end_hour), (start, s.arrives_h));
+    assert!((out.span_min - (s.arrives_h - start) * 60.0).abs() < 1e-6);
+}
+
+#[test]
+fn the_short_crossing_does_not_restart_the_cycle() {
+    let world = get_world();
+    let mut p = traveller("haines_ak_us");
+    p.game_hours = at("2026-07-10", 9.0, ALASKA);
+    p.hos.set_rules(HosRules::Alaska);
+    p.hos.on_duty(600.0);
+    let s = sailing("HNS", "SGY", p.game_hours);
+    let out = apply_passage(&mut p, world, data(), &s, 150.0).expect("passage");
+    assert!(!out.cycle_restarted);
+    assert_eq!(out.rules_changed, None);
+    assert_eq!(out.zone_changed, None);
+    assert_eq!(p.current_city, "skagway_ak_us");
+}

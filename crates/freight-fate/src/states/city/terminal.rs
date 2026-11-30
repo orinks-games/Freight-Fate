@@ -994,6 +994,17 @@ impl Menu for CityMenuState {
                      of service, no load, no pay.",
                 ),
             );
+            // The same owner-operator test as the bobtail: the truck is the
+            // driver's to put on a ship (owner ruling, 2026-11-30).
+            if crate::states::city::has_sailings(ctx) {
+                items.push(
+                    MenuItem::new("Ferry sailings", |_s: &mut Self, ctx| {
+                        let state = crate::states::city::FerrySailingsState::new(ctx);
+                        ctx.push_state(state);
+                    })
+                    .help(crate::states::city::ferry_row_help(ctx)),
+                );
+            }
         }
         if !no_carrier {
             items.push(
