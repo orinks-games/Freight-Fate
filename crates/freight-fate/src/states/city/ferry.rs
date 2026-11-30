@@ -186,6 +186,9 @@ impl FerrySailingsState {
             return;
         };
         let mode = ctx.settings.hos_mode.clone();
+        // The docking time on the calendar the sailing was read on: a
+        // calendar that follows the real date does not move with the jump.
+        let docked_cal = sailing.arrives_h + calendar_shift(ctx);
         let world = ctx.world;
         let Some(outcome) = apply_passage(profile_mut(ctx), world, data, &sailing, offer.fare)
         else {
@@ -194,7 +197,7 @@ impl FerrySailingsState {
         ctx.mark_meaningful_play(MeaningfulPlayReason::DriveStarted);
         ctx.save_profile();
         ctx.audio.play("ui/notify");
-        let line = arrival_line(ctx, &outcome, &mode);
+        let line = arrival_line(ctx, &outcome, docked_cal, &mode);
         ctx.pop_state_with(true, false);
         ctx.say(&line);
         ctx.replace_state(CityMenuState::new(ctx, true));
@@ -203,16 +206,19 @@ impl FerrySailingsState {
 
 /// `Docked in {city}, {state}. {day}, {time}. {span} off duty.`, then the
 /// cycle line, the time zone and the hours rules when they changed.
-fn arrival_line(ctx: &mut GameContext, outcome: &PassageOutcome, mode: &str) -> String {
+fn arrival_line(
+    ctx: &mut GameContext,
+    outcome: &PassageOutcome,
+    docked_cal: f64,
+    mode: &str,
+) -> String {
     let world = ctx.world;
     let city = world.spoken_city(&outcome.to_city, Some(true));
     let zone = crate::states::city::city_local_zone(ctx);
-    let shift = calendar_shift(ctx);
-    let now_cal = profile(ctx).game_hours + shift;
-    let date = ff_core::sim::ferry::local_date_2026(now_cal, zone);
+    let date = ff_core::sim::ferry::local_date_2026(docked_cal, zone);
     let weekday = ff_core::sim::season::WEEKDAY_NAMES
         [chrono::Datelike::weekday(&date).num_days_from_monday() as usize];
-    let time = clock_text(to_local(now_cal, zone));
+    let time = clock_text(to_local(docked_cal, zone));
     let mut line = format!(
         "Docked in {city}. {weekday}, {time}. {} off duty.",
         span_text(outcome.span_min)
