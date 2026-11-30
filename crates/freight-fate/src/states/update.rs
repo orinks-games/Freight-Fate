@@ -214,11 +214,7 @@ impl UpdatePromptState {
             .then(|| ctx.settings.update_mirror_prefix.clone());
         // The rap station's pack is asked about once, here, while the
         // player has never answered.
-        let choice =
-            ff_core::radio_rap::install::Choice::from_setting(&ctx.settings.radio_rap_pack);
-        if choice == ff_core::radio_rap::install::Choice::Undecided
-            && !ctx.services.rap_pack.installed()
-        {
+        if rap_pack_offer_due(ctx) {
             ctx.replace_state(crate::states::rap_pack_offer::RapPackOfferState::new(
                 self.info.clone(),
                 mirror,
@@ -501,6 +497,18 @@ pub struct UpdateDownloadState {
     stash_for_manual_install: StashHook,
     apply: ApplyHook,
     fetch: Option<FetchHook>,
+}
+
+/// Whether "Download and restart" asks about the rap station first: only
+/// while the player has never answered and no copy is installed.
+pub fn rap_pack_offer_due(ctx: &GameContext) -> bool {
+    use ff_core::radio_rap::install::{Choice, RapPack};
+    let saved = Choice::from_setting(&ctx.settings.radio_rap_pack);
+    RapPack {
+        choice: saved,
+        install: ctx.services.rap_pack.state().install,
+    }
+    .offer_due()
 }
 
 impl UpdateDownloadState {

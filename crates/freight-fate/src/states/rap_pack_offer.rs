@@ -18,6 +18,9 @@ pub struct RapPackOfferState {
     menu: MenuCore<Self>,
     info: UpdateInfo,
     mirror: Option<String>,
+    /// The download screen the answer opens; built from `info` and
+    /// `mirror` when no test put one here.
+    download: Option<UpdateDownloadState>,
 }
 
 impl RapPackOfferState {
@@ -26,7 +29,14 @@ impl RapPackOfferState {
             menu: MenuCore::new(&station_name()),
             info,
             mirror,
+            download: None,
         }
+    }
+
+    /// Open `download` after the answer instead of a real download (test seam).
+    pub fn with_download(mut self, download: UpdateDownloadState) -> Self {
+        self.download = Some(download);
+        self
     }
 
     /// What the screen asks: the station, where it is, and its size.
@@ -55,10 +65,10 @@ impl RapPackOfferState {
                 log::warn!("Could not save settings: {e}");
             }
         }
-        ctx.replace_state(UpdateDownloadState::new_with_mirror(
-            self.info.clone(),
-            self.mirror.clone(),
-        ));
+        let download = self.download.take().unwrap_or_else(|| {
+            UpdateDownloadState::new_with_mirror(self.info.clone(), self.mirror.clone())
+        });
+        ctx.replace_state(download);
     }
 }
 
