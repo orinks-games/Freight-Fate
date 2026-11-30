@@ -984,18 +984,26 @@ impl Menu for CityMenuState {
         // fuel. Company drivers will get ASSIGNED repositions from
         // dispatch instead (ROADMAP).
         if is_owner_operator(status) {
+            // In Alaska the help also names the ferry, where an
+            // owner-operator who wants out without a load already looks
+            // (director, 2026-11-30). Whole lines, so each is translated.
+            let bobtail_help = if crate::states::city::in_alaska(ctx) {
+                "Drive empty to a nearby city for its dispatch board. Costs fuel and hours of \
+                 service, no load, no pay. The ferry to Bellingham sails from Haines and Skagway."
+            } else {
+                "Drive empty to a nearby city for its dispatch board. Costs fuel and hours of \
+                 service, no load, no pay."
+            };
             items.push(
                 MenuItem::new(
                     "Drive to a nearby city without a trailer",
                     |s: &mut Self, ctx| s.bobtail(ctx),
                 )
-                .help(
-                    "Drive empty to a nearby city for its dispatch board. Costs fuel and hours \
-                     of service, no load, no pay.",
-                ),
+                .help(bobtail_help),
             );
-            // The same owner-operator test as the bobtail: the truck is the
-            // driver's to put on a ship (owner ruling, 2026-11-30).
+            // The same owner-operator test as the bobtail (the director's
+            // decision of 2026-11-30, following the owner's 2026-08-20
+            // bobtail ruling): the truck is the driver's to put on a ship.
             if crate::states::city::has_sailings(ctx) {
                 items.push(
                     MenuItem::new("Ferry sailings", |_s: &mut Self, ctx| {

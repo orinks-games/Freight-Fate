@@ -5208,8 +5208,10 @@ msgstr ""
 msgid "{context} ends before it starts"
 msgstr ""
 
-#. placeholders: {name}, {day}
-msgid "{name} has no sailing in the 14 days to {day} and no note saying why"
+#. placeholders: {name}, {format}, {shift}
+msgid ""
+"{name} has no sailing in the 14 days to {format} (weekdays moved {shift}) "
+"and no note saying why"
 msgstr ""
 
 #. placeholders: {name}
@@ -21689,11 +21691,6 @@ msgstr ""
 "подробности. Escape — назад."
 
 msgid ""
-" Few loads leave Alaska. The ferry from Haines or Skagway sails to "
-"Bellingham."
-msgstr ""
-
-msgid ""
 "Double tap accepts. Flick up with two fingers for job details, and tap with "
 "three fingers for the market."
 msgstr ""
@@ -22686,11 +22683,6 @@ msgstr ""
 msgid "Ferry sailings from {town}"
 msgstr ""
 
-msgid ""
-"You and the truck ride the ferry and arrive at the far port. The wait and "
-"the crossing are off duty. Escape returns to the terminal."
-msgstr ""
-
 #. placeholders: {city}
 msgid "Ferry to {city}"
 msgstr ""
@@ -22730,8 +22722,8 @@ msgstr ""
 msgid "Sails {sails}."
 msgstr ""
 
-#. placeholders: {sails}, {arrives}
-msgid "Sails {sails}. You arrive {arrives}."
+#. placeholders: {sails}, {arrives}, {span_text}
+msgid "Sails {sails}. You arrive {arrives}. {span_text} off duty."
 msgstr ""
 
 #. placeholders: {arrives}
@@ -23040,6 +23032,12 @@ msgstr "Дилер грузовиков"
 msgid "Tractors at the local dealer. Buy a truck or switch between yours."
 msgstr ""
 "Тягачи у местного дилера. Купите грузовик или пересядьте на другой из своих."
+
+msgid ""
+"Drive empty to a nearby city for its dispatch board. Costs fuel and hours "
+"of service, no load, no pay. The ferry to Bellingham sails from Haines and "
+"Skagway."
+msgstr ""
 
 msgid ""
 "Drive empty to a nearby city for its dispatch board. Costs fuel and hours "

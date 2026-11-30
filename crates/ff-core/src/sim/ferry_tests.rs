@@ -16,21 +16,36 @@ fn route(from: &str, to: &str) -> &'static FerryRoute {
 }
 
 /// Career hours (calendar shift 0) for a 2026 date and a local wall-clock
-/// hour in `zone`, a year into a career so the clock is positive.
+/// hour in `zone`, on the career's third lap of the year. A lap moves the
+/// weekdays on by one (365 days is 52 weeks and a day), and on this lap the
+/// career calendar names every day as 2026 does, so these cases read the
+/// operator's own timetable.
 fn at(date: &str, hour: f64, zone: TimeZone) -> f64 {
+    at_lap(date, hour, zone, 3)
+}
+
+fn at_lap(date: &str, hour: f64, zone: TimeZone, lap: u32) -> f64 {
     let d = NaiveDate::parse_from_str(date, "%Y-%m-%d").unwrap();
     let ordinal = f64::from(d.ordinal());
-    let local = (ordinal - 80.0 + 365.0) * 24.0 + hour;
+    let local = (ordinal - 80.0 + 365.0 * f64::from(lap)) * 24.0 + hour;
     local - zone.offset_h
 }
 
 fn sailing(from: &str, to: &str, now: f64) -> Sailing {
+    sailing_on(from, to, now, FerryClock::CAREER)
+}
+
+fn sailing_on(from: &str, to: &str, now: f64, clock: FerryClock) -> Sailing {
     let zone = port_zone(get_world(), data(), from);
-    next_sailing(route(from, to), zone, now, 0.0).expect("a sailing")
+    next_sailing(route(from, to), zone, now, clock).expect("a sailing")
 }
 
 fn local(h: f64, zone: TimeZone) -> (NaiveDate, f64) {
-    (local_date_2026(h, zone), to_local(h, zone).rem_euclid(24.0))
+    let date = calendar_date(to_local(h, zone));
+    (
+        date.with_year(2026).unwrap(),
+        to_local(h, zone).rem_euclid(24.0),
+    )
 }
 
 fn sample() -> Sailing {
@@ -185,9 +200,14 @@ fn the_week_with_no_bellingham_ship_names_december() {
         NaiveDate::from_ymd_opt(2026, 12, 4).unwrap()
     );
     let now = at("2026-11-26", 9.0, PACIFIC);
-    assert_eq!(day_text(s.departs_h, now, PACIFIC), "Friday December 4");
+    let clock = FerryClock::CAREER;
+    assert_eq!(
+        day_text(clock, s.departs_h, now, PACIFIC),
+        "Friday December 4"
+    );
     assert_eq!(
         day_text(
+            clock,
             sailing("BEL", "HNS", at("2026-07-08", 9.0, PACIFIC)).departs_h,
             at("2026-07-08", 9.0, PACIFIC),
             PACIFIC
@@ -199,10 +219,17 @@ fn the_week_with_no_bellingham_ship_names_december() {
 #[test]
 fn whittier_waits_out_the_aurora_overhaul() {
     // Valdez in October: the next crossing is after the overhaul, which
-    // the calendar finds by wrapping into January.
-    let s = sailing("VDZ", "WTR", at("2026-10-05", 9.0, ALASKA));
+    // the calendar finds by wrapping into January. The next lap names each
+    // date a weekday later, and the week of the operator's first sailing
+    // (Sunday 18 January) is the game's week from Monday 19 January.
+    let now = at("2026-10-05", 9.0, ALASKA);
+    let s = sailing("VDZ", "WTR", now);
     let (date, _) = local(s.departs_h, ALASKA);
-    assert_eq!(date, NaiveDate::from_ymd_opt(2026, 1, 18).unwrap());
+    assert_eq!(date, NaiveDate::from_ymd_opt(2026, 1, 24).unwrap());
+    assert_eq!(
+        day_text(FerryClock::CAREER, s.departs_h, now, ALASKA),
+        "Sunday January 24"
+    );
     // A summer Monday sails the same day.
     let s = sailing("WTR", "VDZ", at("2026-07-06", 9.0, ALASKA));
     assert_eq!(
@@ -224,11 +251,17 @@ fn the_season_change_moves_the_lynn_canal_days() {
 
 #[test]
 fn the_year_end_wraps_into_the_same_timetable() {
-    // After the last Friday of 2026 the calendar comes round to January.
-    let s = sailing("BEL", "HNS", at("2026-12-26", 9.0, PACIFIC));
+    // After the last Friday of 2026 the calendar comes round to January,
+    // a weekday later on the next lap: 1 January is the game's Friday.
+    let now = at("2026-12-26", 9.0, PACIFIC);
+    let s = sailing("BEL", "HNS", now);
     let (date, _) = local(s.departs_h, PACIFIC);
-    assert_eq!(date, NaiveDate::from_ymd_opt(2026, 1, 2).unwrap());
-    assert!(s.departs_h > at("2026-12-26", 9.0, PACIFIC));
+    assert_eq!(date, NaiveDate::from_ymd_opt(2026, 1, 1).unwrap());
+    assert!(s.departs_h > now);
+    assert_eq!(
+        day_text(FerryClock::CAREER, s.departs_h, now, PACIFIC),
+        "Friday"
+    );
 }
 
 #[test]
@@ -300,4 +333,116 @@ fn the_short_crossing_does_not_restart_the_cycle() {
     assert_eq!(out.rules_changed, None);
     assert_eq!(out.zone_changed, None);
     assert_eq!(p.current_city, "skagway_ak_us");
+}
+
+/// Bellingham in July at what the game calls Friday 3 PM Pacific, on the
+/// first lap, whose weekdays are not 2026's.
+fn career_friday_3pm() -> f64 {
+    (1..=31)
+        .map(|d| at_lap(&format!("2026-07-{d:02}"), 15.0, PACIFIC, 1))
+        .find(|h| crate::sim::season::weekday_name(to_local(*h, PACIFIC)) == "Friday")
+        .expect("July has a Friday")
+}
+
+#[test]
+fn the_ship_sails_on_the_day_the_game_calls_friday() {
+    let now = career_friday_3pm();
+    let clock = FerryClock::CAREER;
+    let s = sailing_on("BEL", "SGY", now, clock);
+    assert_eq!(
+        day_and_time_text(clock, s.departs_h, now, PACIFIC),
+        "Friday 6 PM"
+    );
+    let span = s.arrives_h - now;
+    assert!(
+        (span - (3.0 + s.crossing_minutes() / 60.0)).abs() < 1e-9,
+        "{span}"
+    );
+    // The docking day is the one the rest of the game names.
+    assert_eq!(
+        day_text(clock, s.arrives_h, s.arrives_h, ALASKA),
+        crate::sim::season::weekday_name(s.arrives_h)
+    );
+}
+
+#[test]
+fn a_live_calendar_sails_on_the_real_friday() {
+    // Friday 10 July 2026, 3 PM Pacific (6 PM Eastern), with the career
+    // clock somewhere else entirely.
+    let real = NaiveDate::from_ymd_opt(2026, 7, 10)
+        .unwrap()
+        .and_hms_opt(18, 0, 0)
+        .unwrap();
+    let now = career_friday_3pm() + 1_000.0;
+    let clock = FerryClock {
+        shift_h: crate::sim::season::real_clock_game_hours(Some(real)) - now,
+        live_now: Some(real),
+    };
+    let s = sailing_on("BEL", "SGY", now, clock);
+    let now_cal = now + clock.shift_h;
+    assert_eq!(
+        day_and_time_text(clock, s.departs_h + clock.shift_h, now_cal, PACIFIC),
+        "Friday 6 PM"
+    );
+    let span = s.arrives_h - now;
+    assert!(
+        (span - (3.0 + s.crossing_minutes() / 60.0)).abs() < 1e-9,
+        "{span}"
+    );
+    let docked = s.arrives_h + clock.shift_h;
+    assert_eq!(
+        day_text(clock, docked, docked, ALASKA),
+        crate::sim::season::real_weekday_name(docked, Some(real))
+    );
+}
+
+#[test]
+fn a_second_lap_still_agrees_with_the_game_weekday() {
+    let clock = FerryClock::CAREER;
+    let now = career_friday_3pm() + 365.0 * 24.0;
+    let s = sailing_on("BEL", "HNS", now, clock);
+    assert_eq!(
+        day_text(clock, s.departs_h, now, PACIFIC),
+        crate::sim::season::weekday_name(s.departs_h)
+    );
+    assert_eq!(day_text(clock, s.departs_h, now, PACIFIC), "Friday");
+}
+
+#[test]
+fn every_week_has_one_bellingham_ship_each_way_on_any_weekday_alignment() {
+    let jan_1 = NaiveDate::from_ymd_opt(2026, 1, 1).unwrap();
+    for (from, to) in [
+        ("BEL", "HNS"),
+        ("HNS", "BEL"),
+        ("BEL", "SGY"),
+        ("SGY", "BEL"),
+    ] {
+        let r = route(from, to);
+        for shift in 0..7_i64 {
+            // Thursday 1 January moved on `shift` days.
+            let first = (3 + shift) % 7;
+            let mut weeks: std::collections::BTreeMap<i64, (usize, bool)> = Default::default();
+            for i in 0..730_i64 {
+                let weekday = Weekday::try_from(((first + i) % 7) as u8).unwrap();
+                let day = CalendarDay {
+                    date: jan_1 + chrono::Duration::days(i % 365),
+                    weekday,
+                };
+                let week = weeks.entry((i + first) / 7).or_default();
+                week.0 += r.departures_on(day).len();
+                week.1 |= r.cancelled_on(day);
+            }
+            for (week, (count, broken)) in weeks {
+                // The first and last weeks are cut by the two laps' ends.
+                if week == 0 || week == (729 + first) / 7 {
+                    continue;
+                }
+                if broken {
+                    assert!(count <= 1, "{from} to {to}, shift {shift}, week {week}");
+                } else {
+                    assert_eq!(count, 1, "{from} to {to}, shift {shift}, week {week}");
+                }
+            }
+        }
+    }
 }

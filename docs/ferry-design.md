@@ -33,21 +33,33 @@ file stops the world loading, and the error names the route), baked into
 Every record carries `source_url`, `access_date` and `kind`: `read`,
 `derived` (the `note` names the input and the arithmetic) or `assumed` (the
 `note` gives the reasoning). The loader rejects a derived or assumed value
-with no note, a route with no sailing in some 14 days of 2026 that is
+with no note, a route with no sailing in some 14 days (over two laps of
+the year, for each of the seven weekdays the year can start on) that is
 neither a declared break nor explained, an unparsable time, a fare that is
 not positive and rising, and a port that is not a map city.
 
-The career calendar is a 365-day year; its month and day are read on 2026.
-Sailings and the spoken weekday come from 2026's calendar, so "sails
-Friday" matches the operator's Friday. At the year's end the calendar wraps
-to January 2026 (Thursday 1 January), so the week after the last Friday of
-December has an eight-day gap.
+The timetable is read, and spoken, on the calendar the player hears
+(`FerryClock`). A season, the overhaul and a break are met by month and day.
+A pattern's weekday is met on the weekday the game names the day:
+`weekday_name` on the career calendar, whose weekdays run on from 2001, or
+the real weekday when live weather drives the calendar. In a live 2026
+calendar that is the operator's timetable exactly; on the career calendar
+"sails Friday" is the day the game calls Friday. Each week of the player's
+calendar is read as the operator's week its Monday falls in, and each day as
+the same weekday of that week, so a season, a break and the alternate weeks
+move a whole week at a time: each week has one Bellingham sailing each way,
+and the direct and by-Sitka weeks alternate. Where the two calendars name a
+date differently, a season can start up to six days off its printed date.
+Which week is which is assumed past the summer 2026 season.
 
 What was read, derived and assumed for 2026 is in each record's note. In
 short: seasons, ships and check-in
 times are read; departure and crossing times are read by eye from the
 operator's schedule graphs (derived, about half an hour either way); fares
 are assumed, because the operator prices only in its booking tool.
+
+Only owner-operators board without a load: the director's decision of
+2026-11-30, following the owner's 2026-08-20 bobtail ruling.
 
 ## The passage: `ff_core::sim::ferry`
 

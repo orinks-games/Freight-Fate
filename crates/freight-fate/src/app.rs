@@ -451,13 +451,16 @@ impl PlayerInputFrame<'_> {
         if routes.is_empty() {
             return "state none; no port here".to_string();
         }
-        let shift = p.player_calendar_hours() - p.game_hours;
+        let clock = ff_core::sim::ferry::FerryClock {
+            shift_h: p.player_calendar_hours() - p.game_hours,
+            live_now: p.live_calendar.then(|| chrono::Local::now().naive_local()),
+        };
         let length = truck_length_ft(data, &p.active_truck_key(), None);
         let rows: Vec<String> = routes
             .iter()
             .map(|route| {
                 let zone = port_zone(world, data, &route.from);
-                let sailing = next_sailing(route, zone, p.game_hours, shift);
+                let sailing = next_sailing(route, zone, p.game_hours, clock);
                 let fare = fare_for(route, length).unwrap_or(0.0);
                 match sailing {
                     Some(s) => format!(

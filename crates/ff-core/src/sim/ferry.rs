@@ -9,6 +9,15 @@
 //! Nothing here assumes the truck is empty or that the driver owns it, so a
 //! load that rides a ferry can use the same passage.
 //!
+//! # Calendar
+//!
+//! The timetable is read, and spoken, on the calendar the player hears
+//! ([`FerryClock`]): a pattern's weekday is met on the weekday the game names
+//! the day (`weekday_name`, or the real one when the calendar is live), and
+//! each week of that calendar is read as the operator's week its Monday
+//! falls in, by month and day, so seasons, breaks and alternate weeks move a
+//! whole week at a time.
+//!
 //! # Hours of service
 //!
 //! The wait at the terminal and the crossing are logged off duty, as one
@@ -30,14 +39,14 @@
 //!
 //! The exact wording of both rules, with links, is in `docs/ferry-design.md`.
 
-use chrono::{Datelike, NaiveDate};
+use chrono::{Datelike, NaiveDateTime, Weekday};
 
-use crate::data::ferries::{FerryData, FerryRoute};
+use crate::data::ferries::{CalendarDay, FerryData, FerryRoute};
 use crate::data::world::World;
 use crate::models::profile::Profile;
 use crate::models::trucks::{truck_model, CAB_DAY};
 use crate::sim::hos::{self, clock_text, HosRules};
-use crate::sim::season::calendar_date;
+use crate::sim::season::{calendar_date, day_of_week, real_date, WEEKDAY_NAMES};
 use crate::sim::timezones::{city_zone, to_local, TimeZone, EASTERN};
 use crate::sim::tunnel::wait_text;
 
@@ -167,25 +176,48 @@ impl FerryMenuPage {
     }
 }
 
-/// The 2026 date on `zone`'s wall clock at a point on the calendar clock.
-/// The career calendar is a 365-day year; its month and day are read on
-/// 2026, the year the timetable was published for.
-pub fn local_date_2026(calendar_h: f64, zone: TimeZone) -> NaiveDate {
-    let date = calendar_date(to_local(calendar_h, zone));
-    date.with_year(2026).unwrap_or(date)
+/// The calendar the player hears, as the timetable reads it: how far it runs
+/// from the career clock, and whether it is the real date.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct FerryClock {
+    /// The player's calendar hours less `game_hours`.
+    pub shift_h: f64,
+    /// The real moment, when live weather drives the calendar. Its weekday
+    /// is the real one, as `real_weekday_name` says it.
+    pub live_now: Option<NaiveDateTime>,
+}
+
+impl FerryClock {
+    /// The career calendar with no shift: the clock the tests stage.
+    pub const CAREER: FerryClock = FerryClock {
+        shift_h: 0.0,
+        live_now: None,
+    };
+
+    /// The day on `zone`'s wall clock at a point on the calendar clock: its
+    /// month and day on 2026, and the weekday the game names it
+    /// (`weekday_name`, or the real weekday when the calendar is live).
+    pub fn day(&self, calendar_h: f64, zone: TimeZone) -> CalendarDay {
+        let local = to_local(calendar_h, zone);
+        let date = calendar_date(local);
+        let date = date.with_year(2026).unwrap_or(date);
+        let weekday = match self.live_now {
+            Some(now) => real_date(local, Some(now)).weekday(),
+            None => Weekday::try_from(day_of_week(local) as u8).unwrap_or(Weekday::Mon),
+        };
+        CalendarDay { date, weekday }
+    }
 }
 
 /// The next sailing of `route` that a truck at the port at career hour
-/// `now_h` can still check in for. `calendar_shift_h` is the calendar the
-/// player hears less the career clock (`player_calendar_hours() -
-/// game_hours`): the timetable is read on the date the player is told.
+/// `now_h` can still check in for, read on the calendar the player hears.
 pub fn next_sailing(
     route: &FerryRoute,
     from_zone: TimeZone,
     now_h: f64,
-    calendar_shift_h: f64,
+    clock: FerryClock,
 ) -> Option<Sailing> {
-    let now_cal = now_h + calendar_shift_h;
+    let now_cal = now_h + clock.shift_h;
     let local_now = to_local(now_cal, from_zone);
     let day_start = (local_now / 24.0).floor() * 24.0;
     let check_in_h = f64::from(route.check_in_minutes) / 60.0;
@@ -193,15 +225,13 @@ pub fn next_sailing(
     // (Whittier in winter) still sails within it.
     for day in 0..=372 {
         let day_local = day_start + f64::from(day) * 24.0;
-        let date = calendar_date(day_local);
-        let date = date.with_year(2026).unwrap_or(date);
-        for departure in route.departures_on(date) {
-            let departs_cal =
-                day_local + f64::from(departure.departs_minute) / 60.0 - from_zone.offset_h;
+        let day_cal = day_local - from_zone.offset_h;
+        for departure in route.departures_on(clock.day(day_cal + 12.0, from_zone)) {
+            let departs_cal = day_cal + f64::from(departure.departs_minute) / 60.0;
             if departs_cal - check_in_h + 1e-9 < now_cal {
                 continue;
             }
-            let departs_h = departs_cal - calendar_shift_h;
+            let departs_h = departs_cal - clock.shift_h;
             return Some(Sailing {
                 from: route.from.clone(),
                 to: route.to.clone(),
@@ -240,14 +270,14 @@ pub fn fare_for(route: &FerryRoute, length_ft: f64) -> Option<f64> {
 
 /// A spoken day: the weekday, and the month and day after it when the
 /// moment is a week or more after `now_cal_h` ("Friday December 4").
-pub fn day_text(at_cal_h: f64, now_cal_h: f64, zone: TimeZone) -> String {
-    let date = local_date_2026(at_cal_h, zone);
-    let weekday = crate::sim::season::WEEKDAY_NAMES[date.weekday().num_days_from_monday() as usize];
+pub fn day_text(clock: FerryClock, at_cal_h: f64, now_cal_h: f64, zone: TimeZone) -> String {
+    let day = clock.day(at_cal_h, zone);
+    let weekday = WEEKDAY_NAMES[day.weekday.num_days_from_monday() as usize];
     if at_cal_h - now_cal_h >= 7.0 * 24.0 {
         format!(
             "{weekday} {} {}",
-            MONTHS[date.month0() as usize],
-            date.day()
+            MONTHS[day.date.month0() as usize],
+            day.date.day()
         )
     } else {
         weekday.to_string()
@@ -255,10 +285,15 @@ pub fn day_text(at_cal_h: f64, now_cal_h: f64, zone: TimeZone) -> String {
 }
 
 /// A spoken day and clock: "Friday 6 PM".
-pub fn day_and_time_text(at_cal_h: f64, now_cal_h: f64, zone: TimeZone) -> String {
+pub fn day_and_time_text(
+    clock: FerryClock,
+    at_cal_h: f64,
+    now_cal_h: f64,
+    zone: TimeZone,
+) -> String {
     format!(
         "{} {}",
-        day_text(at_cal_h, now_cal_h, zone),
+        day_text(clock, at_cal_h, now_cal_h, zone),
         clock_text(to_local(at_cal_h, zone))
     )
 }

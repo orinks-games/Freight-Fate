@@ -4,11 +4,13 @@ use crate::states_city_support::*;
 use ff_core::models::business::{COMPANY_DRIVER, LEASED_OWNER_OPERATOR};
 use freight_fate::app::testing::TestApp;
 use freight_fate::states::base::Key;
-use freight_fate::states::city::{CityMenuState, FerrySailingsState};
+use freight_fate::states::city::{CityMenuState, FerrySailingsState, JobBoardState};
 
-/// Career hours for a 2026 date and an Alaska wall-clock hour.
+/// Career hours for a 2026 date and an Alaska wall-clock hour, on the
+/// career's third lap of the year, where the game names each day as 2026
+/// does.
 fn alaska_time(ordinal: f64, hour: f64) -> f64 {
-    (ordinal - 80.0) * 24.0 + hour + 4.0
+    (ordinal - 80.0 + 3.0 * 365.0) * 24.0 + hour + 4.0
 }
 
 fn owner_in(app: &mut TestApp, city: &str, money: f64) {
@@ -82,7 +84,7 @@ fn haines_lists_its_sailings_and_boards_for_bellingham() {
     assert!(is::<FerrySailingsState>(&app));
     let rows = labels_and_help::<FerrySailingsState>(&app);
     assert_eq!(rows.len(), 3, "{rows:?}");
-    assert_eq!(rows[2].0, "Back to terminal");
+    assert_eq!(rows[2], ("Back to terminal".to_string(), String::new()));
     // Nearest sailing first: the day boat to Skagway before the Bellingham ship.
     assert!(
         rows[0].0.starts_with("Skagway, Alaska: sails Friday"),
@@ -102,6 +104,7 @@ fn haines_lists_its_sailings_and_boards_for_bellingham() {
     assert!(confirm[0].0.starts_with("Board for "), "{confirm:?}");
     assert!(confirm[0].1.starts_with("Sails "), "{confirm:?}");
     assert!(confirm[0].1.contains(". You arrive Friday "), "{confirm:?}");
+    assert!(confirm[0].1.ends_with(" off duty."), "{confirm:?}");
     assert_eq!(confirm[1].0, "Back");
     key(&mut app, Key::Escape);
     assert_eq!(labels::<FerrySailingsState>(&app).len(), 3);
@@ -145,4 +148,37 @@ fn not_enough_cash_for_the_fare_is_refused() {
         "{lines:?}"
     );
     assert_eq!(profile(&app).current_city, "skagway_ak_us");
+}
+
+#[test]
+fn in_alaska_the_bobtail_row_names_the_ferry_ports() {
+    let hint = "The ferry to Bellingham sails from Haines and Skagway.";
+    let bobtail = |rows: &[(String, String)]| {
+        rows.iter()
+            .find(|(l, _)| l == "Drive to a nearby city without a trailer")
+            .map(|(_, help)| help.clone())
+            .expect("the bobtail row")
+    };
+    let mut app = TestApp::new();
+    owner_in(&mut app, "anchorage_ak_us", 6_000.0);
+    let help = bobtail(&hub(&mut app));
+    assert!(help.ends_with(&format!("no pay. {hint}")), "{help}");
+    drop(app);
+
+    let mut app = TestApp::new();
+    owner_in(&mut app, "bellingham_wa_us", 6_000.0);
+    assert!(!bobtail(&hub(&mut app)).contains(hint));
+    drop(app);
+
+    // The board says nothing about the ferry.
+    let mut app = TestApp::new();
+    owner_in(&mut app, "haines_ak_us", 6_000.0);
+    hub(&mut app);
+    select::<CityMenuState>(&mut app, "Dispatch board");
+    assert!(is::<JobBoardState>(&app));
+    let rows = labels_and_help::<JobBoardState>(&app);
+    assert!(
+        !rows.iter().any(|(_, help)| help.contains("ferry")),
+        "{rows:?}"
+    );
 }

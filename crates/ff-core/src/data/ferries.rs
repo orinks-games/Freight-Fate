@@ -7,11 +7,15 @@
 //! checked when it loads, so a broken timetable stops the world loading
 //! instead of stranding a driver at the dock.
 //!
-//! Sailings are kept on the real 2026 calendar: a season is a date range and
-//! a weekly (or every-other-week) pattern of departures on 2026's weekdays.
-//! The career calendar maps every day of a career onto 2026 by month and
-//! day, so the same tables answer every lap of it. The passage itself (the
-//! state machine and what boarding does to a career) is `sim::ferry`.
+//! Sailings are kept as the operator publishes them, on the 2026 calendar: a
+//! season is a date range and a weekly (or every-other-week) pattern of
+//! departures on named weekdays. They are met on the calendar the player
+//! hears (a [`CalendarDay`]): a week of that calendar is read as the
+//! operator's week its Monday falls in, by month and day, and a day of it as
+//! the same weekday of that week, the weekday the game names it. In a live 2026 calendar that is the operator's
+//! timetable exactly; on the career calendar, whose weekdays run on from
+//! 2001, "sails Friday" is the day the game calls Friday. The passage itself
+//! (the state machine and what boarding does to a career) is `sim::ferry`.
 
 use std::path::Path;
 
@@ -24,6 +28,45 @@ use super::world_models::DataError;
 
 /// The data file, relative to the data root.
 pub const FERRIES_FILE: &str = "ferries.json";
+
+/// One day as the player hears it: its month and day (placed on 2026, the
+/// year the timetable was read for) and the weekday the game names it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct CalendarDay {
+    /// The month and day, on 2026.
+    pub date: NaiveDate,
+    pub weekday: Weekday,
+}
+
+impl CalendarDay {
+    /// A date on the operator's own 2026 calendar.
+    pub fn on_2026(date: NaiveDate) -> Self {
+        CalendarDay {
+            date,
+            weekday: date.weekday(),
+        }
+    }
+
+    /// The operator's date this day is read as: the same weekday in the
+    /// operator's week that holds this week's Monday. Where the game names
+    /// the days as the operator does it is the date itself; elsewhere a
+    /// week of the game is one week of the timetable, so a week never
+    /// straddles two seasons and the alternate weeks stay in step.
+    pub fn operator_date(&self) -> NaiveDate {
+        let into_week = i64::from(self.weekday.num_days_from_monday());
+        let monday = self.date - chrono::Duration::days(into_week);
+        let operator_monday =
+            monday - chrono::Duration::days(i64::from(monday.weekday().num_days_from_monday()));
+        let date = operator_monday + chrono::Duration::days(into_week);
+        // A week that runs over the year's end stays in the timetable's year,
+        // moved by whole weeks so its weekdays hold.
+        match date.year() {
+            2025 => date + chrono::Duration::weeks(52),
+            2027 => date - chrono::Duration::weeks(52),
+            _ => date,
+        }
+    }
+}
 
 /// The longest run of 2026 days a route may go without a sailing before the
 /// data has to say why.
@@ -194,8 +237,12 @@ impl SailingPattern {
         Some(time.hour_minutes())
     }
 
-    /// Whether this pattern sails on `day` (a 2026 date).
-    pub fn sails_on(&self, day: NaiveDate) -> bool {
+    /// Whether this pattern sails on `day`, read as the operator's date
+    /// ([`CalendarDay::operator_date`]): in season, on one of its weekdays,
+    /// and, for an every-other-week pattern, in a week of the right parity
+    /// from its anchor.
+    pub fn sails_on(&self, day: CalendarDay) -> bool {
+        let day = day.operator_date();
         let (Ok(from), Ok(to)) = (
             NaiveDate::parse_from_str(&self.valid_from, "%Y-%m-%d"),
             NaiveDate::parse_from_str(&self.valid_to, "%Y-%m-%d"),
@@ -247,7 +294,8 @@ pub struct Departure<'a> {
 
 impl FerryRoute {
     /// Whether the operator has cancelled every sailing on `day`.
-    pub fn cancelled_on(&self, day: NaiveDate) -> bool {
+    pub fn cancelled_on(&self, day: CalendarDay) -> bool {
+        let day = day.operator_date();
         self.no_sailing.iter().any(|gap| {
             matches!(
                 (
@@ -259,8 +307,8 @@ impl FerryRoute {
         })
     }
 
-    /// The departures on a 2026 date, earliest first.
-    pub fn departures_on(&self, day: NaiveDate) -> Vec<Departure<'_>> {
+    /// The departures on a day, earliest first.
+    pub fn departures_on(&self, day: CalendarDay) -> Vec<Departure<'_>> {
         if self.cancelled_on(day) {
             return Vec::new();
         }
@@ -270,7 +318,7 @@ impl FerryRoute {
             .filter(|p| p.sails_on(day))
             .filter_map(|p| {
                 Some(Departure {
-                    date: day,
+                    date: day.date,
                     departs_minute: p.departs_minute()?,
                     crossing_minutes: p.crossing_minutes,
                     pattern: p,
@@ -409,23 +457,34 @@ impl FerryData {
                 return Err(bad(format!("{context} ends before it starts")));
             }
         }
-        // Every 14 days of 2026 has a sailing, or the data says why not:
-        // a declared break, or a note for a seasonal route.
+        // Every 14 days has a sailing, or the data says why not: a declared
+        // break, or a note for a seasonal route. Checked over two laps of the
+        // year (the career calendar wraps to January) and for each of the
+        // seven weekdays the year can start on, since the game names the
+        // days.
         if route.gap_note.trim().is_empty() {
-            let mut last = NaiveDate::from_ymd_opt(2025, 12, 31).expect("valid date");
-            let mut day = NaiveDate::from_ymd_opt(2026, 1, 1).expect("valid date");
-            while day.year() == 2026 {
-                // A declared break says why there is no ship; the two weeks
-                // count again from its end.
-                if route.cancelled_on(day) || !route.departures_on(day).is_empty() {
-                    last = day;
+            let jan_1 = NaiveDate::from_ymd_opt(2026, 1, 1).expect("valid date");
+            for shift in 0..7 {
+                let first = jan_1.weekday().num_days_from_monday() as i64 + shift;
+                let mut last = -1_i64;
+                for i in 0..730_i64 {
+                    let day = CalendarDay {
+                        date: jan_1 + chrono::Duration::days(i % 365),
+                        weekday: Weekday::try_from(((first + i) % 7) as u8).unwrap_or(Weekday::Mon),
+                    };
+                    // A declared break says why there is no ship; the two
+                    // weeks count again from its end.
+                    if route.cancelled_on(day) || !route.departures_on(day).is_empty() {
+                        last = i;
+                    }
+                    if i - last >= MAX_DAYS_BETWEEN_SAILINGS {
+                        return Err(bad(format!(
+                            "{name} has no sailing in the 14 days to {} (weekdays moved \
+                             {shift}) and no note saying why",
+                            day.date.format("%B %-d")
+                        )));
+                    }
                 }
-                if (day - last).num_days() >= MAX_DAYS_BETWEEN_SAILINGS {
-                    return Err(bad(format!(
-                        "{name} has no sailing in the 14 days to {day} and no note saying why"
-                    )));
-                }
-                day = day.succ_opt().expect("valid date");
             }
         }
         if fare.bands.iter().all(|b| b.up_to_ft < lengths_max(self))

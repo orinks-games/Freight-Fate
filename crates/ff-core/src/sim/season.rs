@@ -167,11 +167,16 @@ pub fn weekday_name(game_hours: f64) -> &'static str {
 /// keeps the day of the year but not the year, so `weekday_name` read it on
 /// 2001's weekdays, three days off 2026's (seasonal audit, 2026-10-01).
 pub fn real_weekday_name(live_hours: f64, now: Option<NaiveDateTime>) -> &'static str {
+    WEEKDAY_NAMES[real_date(live_hours, now).weekday().num_days_from_monday() as usize]
+}
+
+/// The real date for a point on the live calendar clock, counted from the
+/// real moment `now` (the local clock when `None`).
+pub fn real_date(live_hours: f64, now: Option<NaiveDateTime>) -> NaiveDate {
     let now = now.unwrap_or_else(|| Local::now().naive_local());
     let now_hours = real_clock_game_hours(Some(now));
     let days = ((now_hours.rem_euclid(24.0) + (live_hours - now_hours)) / 24.0).floor() as i64;
-    let date = now.date() + chrono::Duration::days(days);
-    WEEKDAY_NAMES[date.weekday().num_days_from_monday() as usize]
+    now.date() + chrono::Duration::days(days)
 }
 
 /// Saturday or Sunday: commuter rush hours do not form.

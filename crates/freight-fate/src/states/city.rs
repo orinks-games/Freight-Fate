@@ -64,7 +64,7 @@ pub use choose_carrier::ChooseCarrierState;
 pub use close_out::CloseOutCareerState;
 pub use extras::{ApplyToCarrierState, BobtailDestState, PayDebtState};
 pub use ferry::FerrySailingsState;
-pub(crate) use ferry::{ferry_row_help, has_sailings};
+pub(crate) use ferry::{ferry_row_help, has_sailings, in_alaska};
 pub(crate) use terminal::local_zone as city_local_zone;
 pub use terminal::CityMenuState;
 pub use truck_status::TruckStatusState;

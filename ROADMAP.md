@@ -5470,8 +5470,10 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       Bear Valley round-trip toll.
 - [x] **Ferries of any kind.** The ferry is a time jump (owner ruling,
       2026-11-30): an owner-operator with no load boards at the terminal
-      (Ferry sailings) and the career resumes at the far port's ferry
-      terminal, the wait and the crossing off duty. Alaska Marine Highway
+      (Ferry sailings; owner-operators only is the director's decision,
+      following the owner's 2026-08-20 bobtail ruling) and the career
+      resumes at the far port's ferry terminal, the wait and the crossing
+      off duty. Sailings are met on the weekday the game names the day. Alaska Marine Highway
       timetables and check-in times for all of 2026 are in
       `data/ferries.json`, read from the operator's season schedules;
       `docs/ferry-design.md` has the format and the state table.
@@ -5485,6 +5487,10 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       2026-27 winter graphs carry placeholder dates, so which Friday sails
       direct to Skagway after October is assumed. Re-read from the published
       timetable when it is out.
+- [ ] (Found along the way) **A menu's intro help is never spoken on
+      desktop when the menu has rows**: F1 reads the focused row's help, and
+      the intro is heard only on an empty menu. Sweep which menus keep
+      information only there.
 - [ ] **Ferry weather cancellations.** No sailing is ever cancelled for
       weather.
 - [ ] **A full ship.** The Bellingham ships carry 16 or 17 commercial vans,
