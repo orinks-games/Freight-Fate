@@ -26,6 +26,21 @@ use super::{ladder_weights, STEREO_LADDER_MANIFEST_KEY, STEREO_LADDER_PREFIX};
 const KEEP_RATIO: f64 = 1.15;
 /// How fast a loop nobody hears is let go.
 const RELEASE_MS: u32 = 30;
+/// The engine load below which only the coast loops sound, and above which
+/// only the pull loops do. Between them the two hand over at equal power.
+/// A real engine is on load or off it: a wide blend left both sides
+/// sounding through a lift and all through a part-throttle cruise, which
+/// reads as two engines.
+const COAST_BELOW_LOAD: f64 = 0.04;
+const PULL_ABOVE_LOAD: f64 = 0.16;
+
+/// The pull side's power share at `load`: 0 at or under
+/// [`COAST_BELOW_LOAD`], 1 at or over [`PULL_ABOVE_LOAD`], a smoothstep
+/// between.
+pub(super) fn pull_share(load: f64) -> f64 {
+    let t = ((load - COAST_BELOW_LOAD) / (PULL_ABOVE_LOAD - COAST_BELOW_LOAD)).clamp(0.0, 1.0);
+    t * t * (3.0 - 2.0 * t)
+}
 
 /// One loop of the ladder, as the pack's table names it.
 #[derive(Debug, Clone, PartialEq)]
@@ -113,10 +128,10 @@ pub(super) fn ladder_loops() -> Option<Vec<LadderLoop>> {
 }
 
 /// Each loop's volume share at `rpm` and `throttle`: its weight on the pull
-/// ladder and on the coast ladder, mixed by load at equal power. A `Solo`
-/// loop stands on both ladders.
+/// ladder and on the coast ladder, mixed at equal power by
+/// [`pull_share`]. A `Solo` loop stands on both ladders.
 pub(super) fn ladder_volumes(loops: &[(f64, BandRole)], rpm: f64, throttle: f64) -> Vec<f64> {
-    let pull = throttle.clamp(0.0, 1.0);
+    let pull = pull_share(throttle);
     let side = |coast: bool| {
         let members: Vec<usize> = (0..loops.len())
             .filter(|&i| match loops[i].1 {
@@ -401,6 +416,33 @@ mod tests {
             ladder_volumes(&loops, 600.0, 1.0),
             ladder_volumes(&loops, 600.0, 0.0)
         );
+    }
+
+    #[test]
+    fn one_side_carries_the_engine_except_near_closed_throttle() {
+        assert_eq!(pull_share(0.0), 0.0);
+        assert_eq!(pull_share(COAST_BELOW_LOAD), 0.0);
+        assert_eq!(pull_share(PULL_ABOVE_LOAD), 1.0);
+        assert_eq!(pull_share(0.5), 1.0);
+        let mid = pull_share((COAST_BELOW_LOAD + PULL_ABOVE_LOAD) / 2.0);
+        assert!((mid - 0.5).abs() < 1e-12);
+        let mut last = 0.0;
+        for i in 0..=100 {
+            let share = pull_share(f64::from(i) / 100.0);
+            assert!(share >= last);
+            last = share;
+        }
+        // A part-throttle cruise plays the pull ladder alone.
+        let loops = [
+            (650.0, BandRole::Solo),
+            (1389.0, BandRole::Pull),
+            (1389.0, BandRole::Coast),
+            (1472.0, BandRole::Pull),
+            (1472.0, BandRole::Coast),
+        ];
+        let cruise = ladder_volumes(&loops, 1449.0, 0.3);
+        assert_eq!((cruise[2], cruise[4]), (0.0, 0.0));
+        assert!(cruise[1] > 0.0 || cruise[3] > 0.0);
     }
 
     #[test]

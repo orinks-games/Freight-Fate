@@ -1133,7 +1133,8 @@ impl AgentPolicy {
                              limit {}. Air ready: {}. Parking brake: {}. Speed control armed: \
                              {}. Keeper: {}. Cruise: {}. Hazard active: {}. Pull-over active: \
                              {}. Off pavement: {}. Truck damage: {:.0}%. Cargo damage: \
-                             {:.0}%. {rear}{}{cattle}",
+                             {:.0}%. Engine: {:.0} rpm, gear {}, throttle {:.2}, sound load \
+                             {:.2}. {rear}{}{cattle}",
                                 o.position_mi,
                                 o.speed_mph,
                                 o.speed_limit_mph.map_or("not read yet".to_string(), |mph| {
@@ -1157,6 +1158,10 @@ impl AgentPolicy {
                                 o.off_pavement,
                                 o.truck_damage_pct,
                                 o.cargo_damage_pct,
+                                o.engine.rpm,
+                                o.engine.gear,
+                                o.engine.throttle,
+                                o.engine.sound_load,
                                 fatigue_state_line(
                                     &o,
                                     input.touch_mode(),

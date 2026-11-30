@@ -270,6 +270,9 @@ pub struct DrivingObservation {
     pub livestock: Option<LivestockObservation>,
     /// Whether the keeper is matching a slower vehicle ahead.
     pub keeper_following: bool,
+    /// Engine speed, the gear (0 neutral, negative reverse), the pedal, and
+    /// the smoothed load the engine sound mixes pull and coast by.
+    pub engine: EngineReadout,
     /// The fatigue band the road last cued.
     pub alertness: ff_core::sim::alertness::Alertness,
     /// The nod-off machine: where it stands, its timer and the misses.
@@ -374,6 +377,15 @@ pub struct DrivingObservation {
     pub predictive_cruise: ff_core::sim::predictive_cruise::PredictiveCruiseState,
     pub assisted_lane_change: ff_core::sim::lane_change_assist::AssistedLaneChange,
     pub lane_keep_availability: ff_core::sim::lane_keep_status::LaneKeepAvailability,
+}
+
+/// What the engine is doing, for the agent server's readout.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct EngineReadout {
+    pub rpm: f64,
+    pub gear: i32,
+    pub throttle: f64,
+    pub sound_load: f64,
 }
 
 /// The state of a cattle load, for the agent server's inspector.
@@ -1200,6 +1212,12 @@ impl App {
                 hours_aboard: load.hours_aboard(),
             }),
             keeper_following: drive.keeper_follow.following(),
+            engine: EngineReadout {
+                rpm: drive.trip.truck.rpm,
+                gear: drive.trip.truck.transmission.gear,
+                throttle: drive.trip.truck.throttle,
+                sound_load: drive.engine_audio_throttle,
+            },
             alertness: drive.alertness,
             nod: drive.nod,
             runaway: drive.runaway,

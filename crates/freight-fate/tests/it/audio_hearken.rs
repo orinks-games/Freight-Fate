@@ -153,7 +153,7 @@ fn test_hearken_engine_tracks_rpm_within_a_recording() {
     // pack's build report lists; a recut that moves them updates both.
     let stretched: [(&str, &[(i32, i32)]); 2] = [
         ("pull", &[(689, 987), (2089, 2200)]),
-        ("coast", &[(746, 792), (870, 1043), (1813, 2200)]),
+        ("coast", &[(764, 1043), (1813, 2200)]),
     ];
     for (load, side) in [(1.0, "pull"), (0.0, "coast")] {
         let ranges = stretched.iter().find(|(s, _)| *s == side).unwrap().1;
