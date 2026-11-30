@@ -12,6 +12,9 @@ const DT: f64 = 1.0 / 60.0;
 pub(super) struct Launch {
     /// (seconds, from gear, to gear, RPM at the shift, lowest RPM in the next 0.6 s)
     pub shifts: Vec<(f64, i32, i32, f64, f64)>,
+    /// Before each shift out of gears 1 to 4: the acceleration the gear two up
+    /// would have kept (the skip test), as (from gear, m/s^2).
+    pub skip_accel: Vec<(i32, f64)>,
     /// Longest run of frames in one engaged gear within 50 RPM of the limiter.
     pub limiter_frames: usize,
     pub t30: Option<f64>,
@@ -37,12 +40,19 @@ pub(super) fn launch(mut t: TruckState, grade: f64, seconds: f64) -> Launch {
     let mut gear = t.transmission.gear;
     let mut run = 0usize;
     let mut pending: Option<(usize, f64)> = None;
+    let mut last_skip_accel = f64::NAN;
     for step in 0..((seconds / DT) as usize) {
         let before = t.rpm;
+        if (1..5).contains(&t.transmission.gear) && !t.transmission.shifting() {
+            last_skip_accel = t.skip_landing_accel(t.transmission.gear + 2);
+        }
         t.auto_shift();
         t.update(DT);
         let now = (step + 1) as f64 * DT;
         if t.transmission.gear != gear {
+            if (1..5).contains(&gear) && t.transmission.gear > gear {
+                out.skip_accel.push((gear, last_skip_accel));
+            }
             if gear >= 1 {
                 out.shifts
                     .push((now, gear, t.transmission.gear, before, t.rpm));
@@ -148,10 +158,49 @@ fn the_launch_skips_more_gears_the_lighter_the_load() {
     let gears = |cargo| launch(heavy_hauler(cargo), 0.0, 120.0).gears;
     assert_eq!(gears(Some(0.0)), vec![3, 5, 7, 9, 10]);
     assert_eq!(gears(Some(5.0 * KG_PER_TON)), vec![2, 4, 6, 8, 10]);
-    assert_eq!(gears(Some(10.0 * KG_PER_TON)), vec![2, 4, 5, 6, 8, 9, 10]);
-    // 20 tons is within 300 kg of the heavy hauler's legal gross: every gear.
-    assert_eq!(gears(Some(20.0 * KG_PER_TON)), (1..=10).collect::<Vec<_>>());
-    assert_eq!(gears(None), (1..=10).collect::<Vec<_>>());
+    assert_eq!(gears(Some(10.0 * KG_PER_TON)), vec![2, 4, 6, 8, 9, 10]);
+    // 20 tons is within 300 kg of the heavy hauler's legal gross.
+    let gross = vec![1, 3, 5, 6, 7, 8, 9, 10];
+    assert_eq!(gears(Some(20.0 * KG_PER_TON)), gross);
+    assert_eq!(gears(None), gross);
+}
+
+#[test]
+fn at_gross_a_half_percent_rise_skips_like_the_flat() {
+    let flat = launch(heavy_hauler(None), 0.0, 60.0).gears;
+    let rise = launch(heavy_hauler(None), 0.005, 60.0).gears;
+    assert_eq!(&rise[..3], &[1, 3, 5]);
+    assert_eq!(rise[..4], flat[..4]);
+}
+
+#[test]
+fn at_gross_a_grade_over_one_percent_takes_every_gear() {
+    let l = launch(heavy_hauler(None), 0.0101, 60.0);
+    let low: Vec<i32> = l.gears.iter().copied().take_while(|g| *g <= 6).collect();
+    assert_eq!(low, vec![1, 2, 3, 4, 5, 6]);
+}
+
+#[test]
+fn no_launch_skip_lands_under_the_lug_floor() {
+    for cargo in [
+        Some(0.0),
+        Some(5.0 * KG_PER_TON),
+        Some(10.0 * KG_PER_TON),
+        Some(20.0 * KG_PER_TON),
+        None,
+    ] {
+        for grade in [0.0, 0.005, 0.01] {
+            let l = launch(heavy_hauler(cargo), grade, 60.0);
+            for (_, from, to, _, low) in &l.shifts {
+                if *from <= 5 && to - from >= 2 {
+                    assert!(
+                        *low >= super::shifting::SKIP_LANDING_EMPTY_RPM,
+                        "{cargo:?} at {grade}: {from} -> {to} fell to {low:.0}"
+                    );
+                }
+            }
+        }
+    }
 }
 
 #[test]
@@ -181,5 +230,79 @@ fn every_low_box_shift_lets_the_revs_fall_audibly() {
                 );
             }
         }
+    }
+}
+
+#[test]
+#[ignore = "bench: every catalog truck at empty, half and gross on the flat"]
+fn bench_print_catalog_launches() {
+    use crate::models::trucks::TRUCK_CATALOG;
+    for key in TRUCK_CATALOG.keys() {
+        let none: [(&str, i64); 0] = [];
+        let make = |cargo: Option<f64>| {
+            let mut t = TruckState::new(build_truck_specs(key, &none));
+            t.transmission.automatic = true;
+            t.start_engine();
+            t.set_air_ready(false);
+            let gross = t.gross_weight_margin_with_cargo_kg(0.0);
+            t.cargo_kg = cargo.map_or(gross, |f| f * gross);
+            t
+        };
+        for (name, f) in [("empty", Some(0.0)), ("half", Some(0.5)), ("gross", None)] {
+            let a = launch(make(f), 0.0, 120.0);
+            let b = launch(make(f), 0.0, 120.0);
+            let lows: Vec<String> = a
+                .shifts
+                .iter()
+                .filter(|s| s.1 <= 5)
+                .map(|s| format!("{}>{} {:.0}/{:.0}", s.1, s.2, s.3, s.4))
+                .collect();
+            let skips: Vec<String> = a
+                .skip_accel
+                .iter()
+                .map(|(g, v)| format!("{g}:{v:.2}"))
+                .collect();
+            println!(
+                "{key:22} {name:5} gears {:?} 0-30 {:.1} 0-60 {:.1} limiter {} repeat {} | {} | skip accel {}",
+                a.gears,
+                a.t30.unwrap_or(f64::NAN),
+                a.t60.unwrap_or(f64::NAN),
+                a.limiter_frames,
+                if a.gears == b.gears { "same" } else { "DIFFERS" },
+                lows.join(", "),
+                skips.join(" ")
+            );
+        }
+    }
+}
+
+#[test]
+#[ignore = "bench: where wear, damage or grade turns the gross launch skip off"]
+fn bench_print_skip_edges() {
+    let seq = |t: TruckState, grade: f64| launch(t, grade, 20.0).gears;
+    for grade in [0.0, 0.005, 0.01, 0.0101] {
+        println!("gross, grade {grade}: {:?}", seq(heavy_hauler(None), grade));
+    }
+    for wear in [0.0, 5.0, 10.0, 20.0, 30.0, 40.0, 60.0, 80.0, 100.0] {
+        let mut t = heavy_hauler(None);
+        t.engine_wear_pct = wear;
+        let mut u = heavy_hauler(None);
+        u.engine_wear_pct = wear;
+        println!(
+            "gross, engine wear {wear}: flat {:?}, 1 percent {:?}",
+            seq(t, 0.0),
+            seq(u, 0.01)
+        );
+    }
+    for dmg in [0.0, 5.0, 10.0, 20.0, 30.0] {
+        let mut t = heavy_hauler(None);
+        t.damage_pct = dmg;
+        let mut u = heavy_hauler(None);
+        u.damage_pct = dmg;
+        println!(
+            "gross, damage {dmg}: flat {:?}, 1 percent {:?}",
+            seq(t, 0.0),
+            seq(u, 0.01)
+        );
     }
 }

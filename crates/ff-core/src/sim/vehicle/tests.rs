@@ -237,7 +237,9 @@ fn test_loaded_automatic_uses_progressive_early_upshifts() {
         .filter(|(_, gear)| (2..=5).contains(gear))
         .map(|(when, _)| *when)
         .collect();
-    assert_eq!(early_times.len(), 4);
+    // The default rig skips second on level ground at full throttle (1, 3,
+    // 4, 5; skips at full weight, Orinks 2026-11-30).
+    assert_eq!(early_times.len(), 3);
     // Each low gear is pulled to the power shift point and shifted there,
     // not held on the limiter for the comfort interval (Orinks, 2026-11-30):
     // a loaded rig still spends most of a second in each.
@@ -439,7 +441,7 @@ fn test_automatic_does_not_rush_through_low_gears_on_launch() {
 
     // Five seconds in, a loaded rig is through the short low gears and into
     // fifth at most, still at city-street pace.
-    assert!((5.0..=13.0).contains(&t.speed_mph()));
+    assert!((5.0..=14.0).contains(&t.speed_mph()));
     assert!(t.transmission.gear <= 5);
 }
 

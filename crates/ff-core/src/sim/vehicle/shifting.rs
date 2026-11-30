@@ -11,7 +11,7 @@ use crate::sim::transmission::{
 /// near 780), so an empty truck still rattled up through every single gear a
 /// second apart. Dropping it further for a bobtail just lands the skip in the
 /// weak end of the torque curve and bogs away the weight advantage.
-const SKIP_LANDING_EMPTY_RPM: f64 = 780.0;
+pub(super) const SKIP_LANDING_EMPTY_RPM: f64 = 780.0;
 
 /// Full-throttle upshift point through the low box (gears 1 to 5): the top
 /// of the power band, where gears 6 and up already shift. The low gears used
@@ -25,17 +25,40 @@ pub(crate) const LOW_BOX_POWER_SHIFT_RPM: f64 = 1775.0;
 pub(crate) const LOW_BOX_TOP_GEAR: i32 = 5;
 
 /// A skip out of the low box is taken only if the gear it lands in can still
-/// accelerate the whole rig at this rate on the road it is on. Calibrated
-/// against this engine model, not a published figure: on the flat a heavy
-/// hauler at its legal gross makes 1.55 to 1.61 m/s^2 in the gear a low-box
-/// skip lands in, 15 tons 1.3 to 2.1, 5 tons 1.9 to 2.8 and an empty truck
-/// 3.2 (the traction cap). 1.75 sits just over the gross figure, so a truck
-/// at gross walks through every gear and the lighter the load the more it
-/// skips; a downgrade can tip a near-gross truck into a skip, which is what
-/// a driver would do there too.
-pub(crate) const SKIP_LAUNCH_MIN_ACCEL_MPS2: f64 = 1.75;
+/// accelerate the whole rig at this rate on the road it is on. Set so that
+/// the grade rule, not this figure, is what turns skips off for a loaded
+/// truck (Orinks, 2026-11-30: gear skips at full weight). On the flat a
+/// heavy hauler at its legal gross keeps 1.59 m/s^2 in third at the 1-to-3
+/// decision and 1.60 in fifth at the 3-to-5 one. Skips are already off
+/// above a 1 percent grade, which costs 9.81 x 0.01 = 0.098 m/s^2, so at
+/// the steepest grade that allows them it keeps 1.49. Less 0.14 for room:
+/// 1.35. That room is about a third of the engine's wear loss at 100
+/// percent wear (a quarter of its power) where the decision is not already
+/// held at the traction cap. Weaker trucks at their gross may fall short in
+/// fifth and take every gear from third, which is right for them.
+pub(crate) const SKIP_LAUNCH_MIN_ACCEL_MPS2: f64 = 1.35;
 
 impl TruckState {
+    /// Wheel force the engine would make in `gear` at the current road speed
+    /// and pedal, capped by what the drive axles can put down.
+    fn skip_landing_force(&self, gear: i32) -> f64 {
+        let rpm = self.coupled_rpm(Some(gear));
+        (self.torque_at(rpm)
+            * self.throttle
+            * self.health_factor()
+            * self.engine_wear_factor()
+            * self.transmission.ratio_for(gear).abs()
+            * self.specs.driveline_efficiency
+            / self.specs.wheel_radius_m)
+            .min(self.drive_traction_limit())
+    }
+
+    /// Acceleration the whole rig would keep in `gear` on the road it is on:
+    /// the low-box skip test against `SKIP_LAUNCH_MIN_ACCEL_MPS2`.
+    pub(crate) fn skip_landing_accel(&self, gear: i32) -> f64 {
+        (self.skip_landing_force(gear) - self.resistance_force()) / self.gross_mass_kg()
+    }
+
     /// Run automatic shifting from road-speed-coupled RPM (immune to the
     /// free-revving RPM spike during a shift's torque interruption).
     pub fn auto_shift(&mut self) -> Option<i32> {
@@ -134,19 +157,10 @@ impl TruckState {
                     + (self.specs.peak_torque_rpm - SKIP_LANDING_EMPTY_RPM) * load_fraction
             };
             if skip_gear > tr.gear + 1 && landing_rpm >= landing_floor {
-                let skip_force = (self.torque_at(landing_rpm)
-                    * self.throttle
-                    * self.health_factor()
-                    * self.engine_wear_factor()
-                    * tr.ratio_for(skip_gear).abs()
-                    * self.specs.driveline_efficiency
-                    / self.specs.wheel_radius_m)
-                    .min(self.drive_traction_limit());
                 let pulls = if low_box {
-                    (skip_force - self.resistance_force()) / self.gross_mass_kg()
-                        >= SKIP_LAUNCH_MIN_ACCEL_MPS2
+                    self.skip_landing_accel(skip_gear) >= SKIP_LAUNCH_MIN_ACCEL_MPS2
                 } else {
-                    skip_force >= self.resistance_force() * 1.05
+                    self.skip_landing_force(skip_gear) >= self.resistance_force() * 1.05
                 };
                 if pulls {
                     upshift_steps = 2;
