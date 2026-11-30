@@ -231,7 +231,8 @@ fn the_defaults_match_the_python_dataclass() {
         "main_backend": "", "sapi_events": true, "event_backend": "SAPI", "braille_only": false,
         "speech_rate": 0.5, "speech_pitch": 0.5, "speech_volume": 1.0, "speech_voice": "",
         "update_channel": "", "update_mirror_enabled": false,
-        "update_mirror_prefix": "", "skipped_update": "", "discord_presence": true,
+        "update_mirror_prefix": "", "skipped_update": "", "radio_rap_pack": "",
+        "discord_presence": true,
         "online_presence": false, "duty_notifications": false,
         "profile_sharing_consent_version": 0,
         "profile_sharing_pending_off": false, "cloud_saves": false, "cloud_resume": false,
@@ -253,7 +254,7 @@ fn the_defaults_match_the_python_dataclass() {
     let Value::Object(expected) = expected else {
         unreachable!()
     };
-    assert_eq!(expected.len(), 112);
+    assert_eq!(expected.len(), 113);
     for (name, value) in s.ordered_values() {
         assert_eq!(Some(&value), expected.get(name), "{name}");
     }

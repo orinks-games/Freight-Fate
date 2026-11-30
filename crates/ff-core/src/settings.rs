@@ -676,6 +676,10 @@ settings_fields! {
     update_mirror_prefix: String = "" => str_plain,
     /// release tag the player chose to skip
     skipped_update: String = "" => str_plain,
+    /// The rap station's optional pack: "" never answered, "yes" keep it
+    /// installed, "no" keep it off (`ff_core::radio_rap::install::Choice`).
+    /// The update offer asks only while this is "".
+    radio_rap_pack: String = "" => str_plain,
     /// show broad activity in Discord (privacy-safe)
     discord_presence: bool = true => bool_truthy,
     /// Share the public driver profile and on-duty board status on
