@@ -310,9 +310,8 @@ fn test_ff_music_stations_share_the_ff_dial_group() {
     // 19 since 2026-10-06: Channel 3000 (87.7) joined the Freight Fate
     // stations. Its "playlist" names its own schedule rather than a music
     // pool, but it is ours, plays no stream, and leaves the dial with the
-    // others in Synthesized music mode. 20 since 2026-11-30: the rap
-    // station on 93.5, which leaves the dial when its optional pack is not
-    // installed.
+    // others in Synthesized music mode. 20 since 2026-11-30: The Sticky
+    // 89.9, which leaves the dial when its optional pack is not installed.
     assert_eq!(playlist_backed.len(), 20);
     assert!(playlist_backed.iter().all(|s| dial_group(s) == 1));
     assert!(playlist_backed.iter().all(|s| s.always_available));
@@ -330,20 +329,10 @@ fn test_channel_3000_does_not_head_the_ff_stations() {
         .filter(|r| dial_group(&r.station) == 1)
         .map(|r| r.station.id)
         .collect();
-    // The named stations with no call sign (Channel 3000, the rap station)
-    // follow every lettered one.
-    let c3k = ff
-        .iter()
-        .position(|id| id == crate::channel3000::CHANNEL_3000_ID)
-        .expect("Channel 3000 is on the dial");
-    let catalog = catalog();
-    let lettered = |id: &String| {
-        catalog
-            .iter()
-            .any(|s| &s.id == id && !s.call_sign.is_empty())
-    };
-    assert!(ff[..c3k].iter().all(lettered), "{ff:?}");
-    assert!(ff[c3k..].iter().all(|id| !lettered(id)), "{ff:?}");
+    assert_eq!(
+        ff.last().map(String::as_str),
+        Some(crate::channel3000::CHANNEL_3000_ID)
+    );
     assert_eq!(ff.first().map(String::as_str), Some("ff-night-line"));
 }
 
@@ -527,12 +516,10 @@ fn test_catalog_entries_have_spoken_identity() {
         // Web stations are named, not lettered; everything else leads with a
         // call sign, and display_name copes with either shape. Channel 3000
         // is named too: it is a television channel heard on the radio, and
-        // a made-up call sign would squat a real FCC one. The rap station
-        // has none for the same reason.
+        // a made-up call sign would squat a real FCC one.
         if station.call_sign.is_empty()
             && station.source_type != "web"
             && station.id != crate::channel3000::CHANNEL_3000_ID
-            && station.id != crate::radio_rap::RAP_STATION_ID
         {
             problems.push(format!("{where_}: no call sign and not a web station"));
         }

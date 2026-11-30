@@ -32,9 +32,9 @@ const DEFAULT_CHANNEL3000_SHA256: &str =
 /// fetches it only to prove the pinned file is published and whole. A
 /// mirror of the pin in `ff_core::radio_rap` (the game's own copy), held
 /// equal by a test.
-const DEFAULT_RADIO_RAP_URL: &str = "https://crisp-crystal-9a9y.here.now/radio-rap-1bd8f681.pak";
+const DEFAULT_RADIO_RAP_URL: &str = "https://crisp-crystal-9a9y.here.now/radio-rap-4e54e204.pak";
 const DEFAULT_RADIO_RAP_SHA256: &str =
-    "1bd8f6817180e0a358b86f1adde4ede78d155131ca251b5a0634e069c0db4cfd";
+    "4e54e204a5d11b6545f6fa20c7e2f9ef61a395fc5ad6b7f80bd58e105e9e7fe7";
 /// Git LFS writes this text in place of a pack that was never fetched.
 const LFS_POINTER_PREFIX: &[u8] = b"version https://git-lfs";
 

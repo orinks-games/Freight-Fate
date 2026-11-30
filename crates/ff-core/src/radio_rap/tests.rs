@@ -17,16 +17,15 @@ fn the_shipped_manifest_reads_and_names_the_station_and_pack() {
 }
 
 #[test]
-fn every_second_take_has_its_first_take() {
-    for track in RAP_TRACKS.iter() {
-        if let Some(song) = track.key.strip_suffix(SECOND_TAKE_SUFFIX) {
-            assert!(
-                RAP_TRACKS.iter().any(|t| t.key == song),
-                "{} has no first take",
-                track.key
-            );
-        }
-    }
+fn the_shipped_manifest_has_34_songs_8_host_breaks_and_7_ids() {
+    let count = |kind| MANIFEST.clips.iter().filter(|c| c.kind == kind).count();
+    assert_eq!(count(ClipKind::Song), 34);
+    assert_eq!(count(ClipKind::Host), 8);
+    assert_eq!(count(ClipKind::Id), 7);
+    assert_eq!(RAP_HOST_SEGMENTS.len(), 8);
+    assert!(RAP_HOST_SEGMENTS
+        .iter()
+        .all(|t| t.key.starts_with("rap/host_sticky_")));
 }
 
 #[test]
@@ -38,7 +37,7 @@ fn a_manifest_with_a_key_outside_rap_or_used_twice_is_refused() {
     };
     let doc = |clips: &[String]| {
         format!(
-            r#"{{"pack":"radio-rap.pak","station":"ff-rap-station","clips":[{}]}}"#,
+            r#"{{"pack":"radio-rap.pak","station":"wstk-sticky","clips":[{}]}}"#,
             clips.join(",")
         )
     };
@@ -55,19 +54,20 @@ fn a_manifest_with_a_key_outside_rap_or_used_twice_is_refused() {
         parse_manifest(&doc(&[clip("rap/one"), clip("rap/one")])),
         Err(ManifestError::BadKey("rap/one".into()))
     );
-    let ids_only = doc(&[clip("rap/id_rap_01").replace("song", "id")]);
+    let ids_only = doc(&[clip("rap/id_sticky_01").replace("song", "id")]);
     assert_eq!(parse_manifest(&ids_only), Err(ManifestError::NoSongs));
 }
 
 #[test]
-fn id_clips_are_the_station_ids_and_songs_are_the_playlist() {
-    let doc = r#"{"pack":"radio-rap.pak","station":"ff-rap-station","clips":[
+fn manifest_kinds_are_song_host_and_id() {
+    let doc = r#"{"pack":"radio-rap.pak","station":"wstk-sticky","clips":[
         {"key":"rap/one","kind":"song","title":"One","seconds":200.0,"bytes":1,"sha256":"x"},
-        {"key":"rap/id_rap_01","kind":"id","title":"ID 1","seconds":6.0,"bytes":1,"sha256":"y"}]}"#;
+        {"key":"rap/host_sticky_01","kind":"host","title":"Host 1","seconds":7.0,"bytes":1,"sha256":"z"},
+        {"key":"rap/id_sticky_01","kind":"id","title":"ID 1","seconds":6.0,"bytes":1,"sha256":"y"}]}"#;
     let manifest = parse_manifest(doc).unwrap();
     let kinds: Vec<ClipKind> = manifest.clips.iter().map(|c| c.kind).collect();
-    assert_eq!(kinds, vec![ClipKind::Song, ClipKind::Id]);
-    assert_eq!(manifest.clips[1].pack_entry(), "rap/id_rap_01.opus");
+    assert_eq!(kinds, vec![ClipKind::Song, ClipKind::Host, ClipKind::Id]);
+    assert_eq!(manifest.clips[2].pack_entry(), "rap/id_sticky_01.opus");
 }
 
 #[test]
@@ -79,54 +79,6 @@ fn the_pin_names_the_published_file_and_is_a_digest() {
         published_name("ABCDEF0123456789"),
         "radio-rap-abcdef01.pak".to_string()
     );
-}
-
-// -- the running order --------------------------------------------------------
-
-fn neighbours_clash(order: &[String]) -> Option<(String, String)> {
-    let n = order.len();
-    (0..n)
-        .map(|i| (&order[i], &order[(i + 1) % n]))
-        .find(|(a, b)| song_of(a) == song_of(b))
-        .map(|(a, b)| (a.clone(), b.clone()))
-}
-
-#[test]
-fn two_takes_of_one_song_never_play_back_to_back() {
-    for seed in 0..2_000 {
-        let order = crate::music::select_station_playlist(RAP_PLAYLIST, &format!("{seed}|x"));
-        assert_eq!(order.len(), RAP_TRACKS.len());
-        if let Some((a, b)) = neighbours_clash(&order) {
-            panic!("seed {seed}: {a} then {b}");
-        }
-    }
-}
-
-#[test]
-fn separating_takes_keeps_every_key_and_leaves_a_clean_order_alone() {
-    let keys = |v: &[&str]| v.iter().map(|s| s.to_string()).collect::<Vec<_>>();
-    let clean = keys(&["rap/a", "rap/b", "rap/a_f", "rap/c"]);
-    assert_eq!(separate_takes(clean.clone()), clean);
-    let tangled = keys(&["rap/a", "rap/a_f", "rap/b", "rap/c", "rap/b_f", "rap/d"]);
-    let fixed = separate_takes(tangled.clone());
-    assert_eq!(neighbours_clash(&fixed), None, "{fixed:?}");
-    let mut sorted = fixed.clone();
-    sorted.sort();
-    let mut expected = tangled;
-    expected.sort();
-    assert_eq!(sorted, expected);
-    // The wrap counts: the last song plays into the first.
-    let wrapped = keys(&["rap/a", "rap/b", "rap/c", "rap/a_f"]);
-    assert_eq!(neighbours_clash(&separate_takes(wrapped)), None);
-}
-
-#[test]
-fn a_pool_that_cannot_be_separated_still_comes_back_whole() {
-    let order: Vec<String> = ["rap/a", "rap/a_f", "rap/a"]
-        .iter()
-        .map(|s| s.to_string())
-        .collect();
-    assert_eq!(separate_takes(order.clone()).len(), order.len());
 }
 
 // -- the install state machine ------------------------------------------------

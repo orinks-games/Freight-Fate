@@ -276,19 +276,12 @@ pub fn music_track_duration_s(track: &str) -> f64 {
     known_track_duration_s(track).unwrap_or(60.0)
 }
 
-/// A stable shuffled track order for one station on one trip. The rap
-/// station has songs in two takes, and its order is then walked so the two
-/// never play back to back ([`crate::radio_rap::separate_takes`]).
+/// A stable shuffled track order for one station on one trip.
 pub fn select_station_playlist(playlist: &str, seed_key: &str) -> Vec<String> {
-    let order: Vec<String> = crc_ordered(station_playlist(playlist), seed_key)
+    crc_ordered(station_playlist(playlist), seed_key)
         .into_iter()
         .map(|track| track.key)
-        .collect();
-    if playlist == crate::radio_rap::RAP_PLAYLIST {
-        crate::radio_rap::separate_takes(order)
-    } else {
-        order
-    }
+        .collect()
 }
 
 /// A stable shuffled host-break order for one station on one trip.
@@ -600,9 +593,10 @@ mod tests {
     }
 
     #[test]
-    fn test_host_segments_number_one_hundred_fifty_two() {
-        // 19 voiced stations, 8 breaks each (the asset contract).
-        assert_eq!(ALL_HOST_SEGMENTS.len(), 152);
+    fn test_host_segments_number_one_hundred_sixty() {
+        // 20 voiced stations, 8 breaks each (the asset contract); The
+        // Sticky's 8 come from its optional pack.
+        assert_eq!(ALL_HOST_SEGMENTS.len(), 160);
         assert_eq!(ROADHOUSE_HOST_SEGMENTS[0].key, "host_roadhouse_01");
         assert_eq!(
             ROADHOUSE_HOST_SEGMENTS[0].title,

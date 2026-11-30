@@ -777,14 +777,12 @@ static SHIPPED: Lazy<ContentTables> = Lazy::new(|| ContentTables {
                 .collect();
             (station.to_string(), pool)
         })
-        // The rap station's IDs are the `id` clips of its pack's manifest,
-        // so a row exists exactly when its clip ships.
-        .chain((!crate::radio_rap::RAP_STATION_IDS.is_empty()).then(|| {
-            (
-                crate::radio_rap::RAP_STATION_ID.to_string(),
-                crate::radio_rap::RAP_STATION_IDS.clone(),
-            )
-        }))
+        // The Sticky's IDs are the `id` clips of its pack's manifest, so a
+        // row exists exactly when its clip ships.
+        .chain(std::iter::once((
+            crate::radio_rap::RAP_STATION_ID.to_string(),
+            crate::radio_rap::RAP_STATION_IDS.clone(),
+        )))
         .collect(),
     ad_spots: AD_ROWS
         .iter()
@@ -893,17 +891,12 @@ impl ContentTables {
         break_index: usize,
     ) -> Vec<String> {
         let hosts = Self::lookup(&self.host_segments, host);
-        let ids = Self::lookup(&self.station_ids, station_id);
         if hosts.is_empty() {
-            // A station with no voice runs song into song, or, when it has
-            // IDs of its own (the rap station), plays one ID per break.
-            if ids.is_empty() {
-                return Vec::new();
-            }
-            return vec![pick(ids, &format!("{seed_key}|id"), break_index)];
+            return Vec::new();
         }
         let cycle = break_index / BREAK_PATTERN.len();
         let pattern_pos = break_index % BREAK_PATTERN.len();
+        let ids = Self::lookup(&self.station_ids, station_id);
         let ads = self.station_ads(playlist);
         let slots: Vec<&str> = BREAK_PATTERN[pattern_pos].split('_').collect();
         let position = |token: &str, within: usize| {
@@ -1072,34 +1065,66 @@ mod tests {
     }
 
     #[test]
-    fn test_a_station_with_no_host_plays_one_id_per_break_or_none() {
-        let tables = patched_pools();
-        // No host and no IDs: song into song, as before.
-        assert!(tables.plan_break("no-ids", "", "rap", "seed", 0).is_empty());
-        // No host, IDs of its own: one ID per break, every ID in turn.
-        let picked: Vec<Vec<String>> = (0..ID_COUNT)
-            .map(|i| tables.plan_break(STATION, "", "rap", "seed", i))
-            .collect();
-        assert!(picked
-            .iter()
-            .all(|b| b.len() == 1 && b[0].starts_with("id_x_")));
-        let mut distinct: Vec<&String> = picked.iter().map(|b| &b[0]).collect();
-        distinct.sort();
-        distinct.dedup();
-        assert_eq!(distinct.len(), ID_COUNT);
-        assert_eq!(
-            tables.plan_break(STATION, "", "rap", "seed", 1),
-            picked[1],
-            "the same break plans the same ID"
-        );
-    }
-
-    #[test]
-    fn test_the_rap_station_has_id_rows_only_when_its_pack_carries_ids() {
+    fn test_the_sticky_ids_are_its_pack_clips() {
         let shipped = station_ids(crate::radio_rap::RAP_STATION_ID);
         assert_eq!(shipped, crate::radio_rap::RAP_STATION_IDS.as_slice());
+        assert_eq!(shipped.len(), 7);
         for id in shipped {
-            assert!(id.key.starts_with(crate::radio_rap::CLIP_KEY_PREFIX));
+            assert!(id.key.starts_with("rap/id_sticky_"), "{}", id.key);
+        }
+    }
+
+    /// With no ads in its format, The Sticky's ad slots fall back to a host
+    /// break: host, ID, host, host, ID, host, every item from its pack.
+    #[test]
+    fn test_the_sticky_breaks_are_host_and_id_with_no_ad_slots() {
+        use crate::radio_rap::{RAP_HOST, RAP_PLAYLIST, RAP_STATION_ID};
+        let tables = ContentTables::shipped();
+        assert!(tables.station_ads(RAP_PLAYLIST).is_empty());
+        let kinds: Vec<Vec<&str>> = (0..2 * BREAK_PATTERN.len())
+            .map(|i| {
+                tables
+                    .plan_break(RAP_STATION_ID, RAP_HOST, RAP_PLAYLIST, "seed", i)
+                    .iter()
+                    .map(|key| {
+                        if key.starts_with("rap/host_sticky_") {
+                            "host"
+                        } else if key.starts_with("rap/id_sticky_") {
+                            "id"
+                        } else {
+                            panic!("{key} is not a Sticky clip")
+                        }
+                    })
+                    .collect()
+            })
+            .collect();
+        let cycle = [
+            vec!["host"],
+            vec!["id"],
+            vec!["host"],
+            vec!["host"],
+            vec!["id"],
+            vec!["host"],
+        ];
+        assert_eq!(kinds[..6], cycle);
+        assert_eq!(kinds[6..], cycle);
+    }
+
+    /// The Sticky's host breaks and IDs live in an optional pack, so no
+    /// other station may ever ask for one.
+    #[test]
+    fn test_no_other_station_reaches_the_sticky_clips() {
+        let tables = ContentTables::shipped();
+        for station in crate::radio::default_radio_catalog() {
+            if station.id == crate::radio_rap::RAP_STATION_ID {
+                continue;
+            }
+            for i in 0..2 * BREAK_PATTERN.len() {
+                for key in tables.plan_break(&station.id, &station.host, &station.playlist, "s", i)
+                {
+                    assert!(!key.starts_with("rap/"), "{} plans {key}", station.id);
+                }
+            }
         }
     }
 

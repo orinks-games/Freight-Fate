@@ -49,7 +49,7 @@ use zip::write::SimpleFileOptions;
 mod archive;
 mod optional;
 mod streamed;
-pub use optional::{PackSlot, RAP_PACK_SLOT};
+pub use optional::{PackSlot, PackSpec, OPTIONAL_PACKS, RAP_PACK_SLOT};
 pub use streamed::{channel3000_pack_available, LazyPack, StreamedPack};
 use zip::{CompressionMethod, DateTime, ZipArchive, ZipWriter};
 

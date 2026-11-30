@@ -1,33 +1,21 @@
 {
   "pack": "radio-rap.pak",
-  "station": "ff-rap-station",
+  "station": "wstk-sticky",
   "clips": [
     {
       "key": "rap/nine_hundred_words_a_minute",
       "kind": "song",
       "title": "Nine Hundred Words a Minute",
       "explicit": true,
-      "voice": "male",
       "seconds": 172.53,
       "bytes": 1929516,
       "sha256": "b63edcee2f5718d3d9f9afe74809e329802fb7df3aa17ef22d71c0683a6288ef"
-    },
-    {
-      "key": "rap/nine_hundred_words_a_minute_f",
-      "kind": "song",
-      "title": "Nine Hundred Words a Minute",
-      "explicit": true,
-      "voice": "female",
-      "seconds": 160.04,
-      "bytes": 1653618,
-      "sha256": "5c56925d96d9517869c8a3e897ae55aa083467e678eb372ed57940557863b42b"
     },
     {
       "key": "rap/nvda_jaws_and_the_phone",
       "kind": "song",
       "title": "NVDA, JAWS, and the Phone",
       "explicit": true,
-      "voice": "male",
       "seconds": 211.13,
       "bytes": 1982939,
       "sha256": "295133324b5cdb5cab71d83a2db0942e8e3e22de47a79653caa0e47ad08f75a4"
@@ -37,7 +25,6 @@
       "kind": "song",
       "title": "Captcha From Hell",
       "explicit": true,
-      "voice": "male",
       "seconds": 196.01,
       "bytes": 1929675,
       "sha256": "23595ce4cd6c995801abdfc9249d39c8f08a86388e6ae1fd467677bc5d4a5e2e"
@@ -47,7 +34,6 @@
       "kind": "song",
       "title": "White Cane Swagger",
       "explicit": false,
-      "voice": "male",
       "seconds": 180.01,
       "bytes": 1910035,
       "sha256": "7ddc5efe29175b9714831b44879a7a1733df47a5a88eb804d22822443242f953"
@@ -57,17 +43,6 @@
       "kind": "song",
       "title": "Guide Dog Co-Pilot",
       "explicit": false,
-      "voice": "male",
-      "seconds": 227.53,
-      "bytes": 2477001,
-      "sha256": "3d5d4d1df39af14bd2186f28b7da9a0d8bb0156981a205896408bfe0af8948c1"
-    },
-    {
-      "key": "rap/guide_dog_co_pilot_f",
-      "kind": "song",
-      "title": "Guide Dog Co-Pilot",
-      "explicit": false,
-      "voice": "female",
       "seconds": 202.33,
       "bytes": 2242417,
       "sha256": "37a679e0392347df634781470b496a573a1b53d3501d08bc91a2cdee22a4a416"
@@ -77,27 +52,15 @@
       "kind": "song",
       "title": "Sighted People Be Weird",
       "explicit": true,
-      "voice": "male",
       "seconds": 160.32,
       "bytes": 1655554,
       "sha256": "8b183a90f73b8c162aec161b75f7fa2bf131b5e06eb880481be1e5ede08f25c2"
-    },
-    {
-      "key": "rap/sighted_people_be_weird_f",
-      "kind": "song",
-      "title": "Sighted People Be Weird",
-      "explicit": true,
-      "voice": "female",
-      "seconds": 135.94,
-      "bytes": 1390667,
-      "sha256": "6e90dfabe448fd628f55d027f9f906f44a304165cb171934d3ad2b433938b71f"
     },
     {
       "key": "rap/braille_display_flex",
       "kind": "song",
       "title": "Braille Display Flex",
       "explicit": true,
-      "voice": "male",
       "seconds": 167.0,
       "bytes": 1877566,
       "sha256": "966fd93a4d21b31a74e1d7a0d1443bd7bafd7dfb39cdc610132d62239a590b9e"
@@ -107,67 +70,33 @@
       "kind": "song",
       "title": "Eloquence",
       "explicit": false,
-      "voice": "male",
       "seconds": 135.33,
       "bytes": 1353310,
       "sha256": "ca56327e3f84619f4f282e2fff389483c17b0d5b00ca6726b8ae23be995fad07"
-    },
-    {
-      "key": "rap/eloquence_f",
-      "kind": "song",
-      "title": "Eloquence",
-      "explicit": false,
-      "voice": "female",
-      "seconds": 129.81,
-      "bytes": 1220756,
-      "sha256": "e8fc86d9586c7f93468f10238da1986a351d8a1cbc00b0140c9b83454e8a13a1"
     },
     {
       "key": "rap/alt_text_of_my_heart",
       "kind": "song",
       "title": "Alt Text of My Heart",
       "explicit": false,
-      "voice": "male",
       "seconds": 218.41,
       "bytes": 2309958,
       "sha256": "9758025a0352574fea0b91819c744fbc6d62c9fbdced2338f92e70d7ebad0a1f"
-    },
-    {
-      "key": "rap/alt_text_of_my_heart_f",
-      "kind": "song",
-      "title": "Alt Text of My Heart",
-      "explicit": false,
-      "voice": "female",
-      "seconds": 200.81,
-      "bytes": 2215213,
-      "sha256": "c6b3afe8f0e034f7554b5742b879e656014da436356595fe74b8a2282368ae3d"
     },
     {
       "key": "rap/is_this_game_accessible",
       "kind": "song",
       "title": "Is This Game Accessible?",
       "explicit": true,
-      "voice": "male",
       "seconds": 131.52,
       "bytes": 1314413,
       "sha256": "849774d14c5b0d16403024dbfd28231695ce1eab10d7acb43a48d75c01d54ab0"
-    },
-    {
-      "key": "rap/is_this_game_accessible_f",
-      "kind": "song",
-      "title": "Is This Game Accessible?",
-      "explicit": true,
-      "voice": "female",
-      "seconds": 144.62,
-      "bytes": 1408891,
-      "sha256": "3f772ba562ad0e234c68e793f88d09e18771ef58a435f40b425de4e8bd0788da"
     },
     {
       "key": "rap/dogpile_the_dev",
       "kind": "song",
       "title": "Dogpile the Dev",
       "explicit": true,
-      "voice": "male",
       "seconds": 186.83,
       "bytes": 1990130,
       "sha256": "3b8b4aabcfdfc6b79c7e4026483959adc66626eaa8f8c67e8fe2c223014f4528"
@@ -177,7 +106,6 @@
       "kind": "song",
       "title": "Read the Sticky",
       "explicit": false,
-      "voice": "male",
       "seconds": 132.69,
       "bytes": 1228764,
       "sha256": "9d2c09659d39fcff1c2cb15f136efd50898af45383912b7af5299173aa52e687"
@@ -187,27 +115,15 @@
       "kind": "song",
       "title": "Abandoned Project",
       "explicit": false,
-      "voice": "male",
       "seconds": 267.21,
       "bytes": 2866325,
       "sha256": "9c4265b28b690633b378cff9bd99ceaf117cb420044cf405d898388a3769ed99"
-    },
-    {
-      "key": "rap/abandoned_project_f",
-      "kind": "song",
-      "title": "Abandoned Project",
-      "explicit": false,
-      "voice": "female",
-      "seconds": 218.13,
-      "bytes": 2430830,
-      "sha256": "1a5227632ee348ddceb2b9fb881d3251ef0880544fabaac1527b0fb0dbb6f12e"
     },
     {
       "key": "rap/off_topic_since_2004",
       "kind": "song",
       "title": "Off Topic Since 2004",
       "explicit": false,
-      "voice": "male",
       "seconds": 158.55,
       "bytes": 1561458,
       "sha256": "8e37a355c47184cbf35523c677c9cb031f80e5ad00327f8ac9f74e9fc076a22c"
@@ -217,7 +133,6 @@
       "kind": "song",
       "title": "PM Me Your Demo",
       "explicit": true,
-      "voice": "male",
       "seconds": 157.58,
       "bytes": 1642004,
       "sha256": "4b220cadbaf30049be274c606c75651f28c82c587b87d1267a9a9a4ef408d1e3"
@@ -227,7 +142,6 @@
       "kind": "song",
       "title": "Ban Appeal",
       "explicit": true,
-      "voice": "male",
       "seconds": 160.69,
       "bytes": 1674123,
       "sha256": "067de1f6a6d6636f9f2880baeb01bf1c46e5c26f398fd5800c5148b10e014031"
@@ -237,7 +151,6 @@
       "kind": "song",
       "title": "Beta Testers Anonymous",
       "explicit": false,
-      "voice": "male",
       "seconds": 190.89,
       "bytes": 1914119,
       "sha256": "177f968d289585efde09d743c5f1b41f502cca3e5f9800d6209fae0f1641594b"
@@ -247,27 +160,15 @@
       "kind": "song",
       "title": "CB Radio",
       "explicit": false,
-      "voice": "male",
       "seconds": 125.95,
       "bytes": 1286129,
       "sha256": "4a84fa7ab7a7624323c3b4bd6fb432ab6d974e50b28e0ad977011db3aedaa1f6"
-    },
-    {
-      "key": "rap/cb_radio_f",
-      "kind": "song",
-      "title": "CB Radio",
-      "explicit": false,
-      "voice": "female",
-      "seconds": 122.79,
-      "bytes": 1175509,
-      "sha256": "e28322b4b87cfa904038c60a38839f2d8f897344b67e577c38d2348992ee87fe"
     },
     {
       "key": "rap/bad_wi_fi_at_the_loves",
       "kind": "song",
       "title": "Bad Wi-Fi at the Love's",
       "explicit": true,
-      "voice": "male",
       "seconds": 168.58,
       "bytes": 1834290,
       "sha256": "36f04659efae1bdb0b1d8aafa9d79c99537b01c66329ccf607811559c40e115a"
@@ -277,7 +178,6 @@
       "kind": "song",
       "title": "Late Night I-80",
       "explicit": false,
-      "voice": "male",
       "seconds": 224.01,
       "bytes": 2428935,
       "sha256": "8d0fb0723e43c0e2d756fe4cb0160795b6d58af393feea8e5c5698f1b6afe51c"
@@ -287,7 +187,6 @@
       "kind": "song",
       "title": "Black Ice",
       "explicit": true,
-      "voice": "male",
       "seconds": 187.44,
       "bytes": 1868688,
       "sha256": "d2e7f97fcc39f7d86ffcb23bf231bae6bb43bf2c2e1e4695f9f01f6680b3caae"
@@ -297,7 +196,6 @@
       "kind": "song",
       "title": "Detroit to Dallas",
       "explicit": true,
-      "voice": "male",
       "seconds": 160.04,
       "bytes": 1721879,
       "sha256": "e10c6fb80401698c0b1069aa4ae58c43cc9dc3cfca4b410598f866fd27a529c2"
@@ -307,7 +205,6 @@
       "kind": "song",
       "title": "Pre-Trip Prayer",
       "explicit": false,
-      "voice": "male",
       "seconds": 202.37,
       "bytes": 2138029,
       "sha256": "78cb6d859022fbc6b260998595f165eac6fbbf99ac5ace659bff3d530b0f8217"
@@ -317,7 +214,6 @@
       "kind": "song",
       "title": "Four-Wheeler in the Left Lane",
       "explicit": true,
-      "voice": "male",
       "seconds": 177.73,
       "bytes": 1905171,
       "sha256": "898ac227212f4da7566ffad702be9eced7e19c51543640e50417b64abb516c0f"
@@ -327,7 +223,6 @@
       "kind": "song",
       "title": "Reefer Don't Sleep",
       "explicit": false,
-      "voice": "male",
       "seconds": 118.1,
       "bytes": 1203054,
       "sha256": "a03c0054df2e2fe2f1c08f6300d086fc23836618845f6e28c18f08e5987bb878"
@@ -337,7 +232,6 @@
       "kind": "song",
       "title": "Pay the Lumper",
       "explicit": false,
-      "voice": "male",
       "seconds": 167.56,
       "bytes": 1495797,
       "sha256": "f66624bceb75a928cfd0edeccbf6a20eaa5f3a130d7e37bf2ac548b2b68491cf"
@@ -347,7 +241,6 @@
       "kind": "song",
       "title": "Detention Pay",
       "explicit": true,
-      "voice": "male",
       "seconds": 164.91,
       "bytes": 1723711,
       "sha256": "a749635858a3184a9811b02832bbb6b5c34a02ee55b310d5995ddeb90e17a492"
@@ -357,7 +250,6 @@
       "kind": "song",
       "title": "Call From Dispatch",
       "explicit": false,
-      "voice": "male",
       "seconds": 171.93,
       "bytes": 1762285,
       "sha256": "0c69f63755d2d1e2473b688d6dfab2b71614d28d60222f4e7ed921e60dbf0ab0"
@@ -367,7 +259,6 @@
       "kind": "song",
       "title": "The Link Is Dead",
       "explicit": false,
-      "voice": "male",
       "seconds": 230.67,
       "bytes": 2283949,
       "sha256": "95d5a5bef91ae214b89f0e89fd8a9653c09b135d4ca29bba7e67b1fe04ca006f"
@@ -377,7 +268,6 @@
       "kind": "song",
       "title": "Moved to Discord",
       "explicit": true,
-      "voice": "male",
       "seconds": 148.47,
       "bytes": 1478920,
       "sha256": "3fb09676356a0f15d8cf34832647669b547da45c9d90b4716d5b0792fc0c7dac"
@@ -387,7 +277,6 @@
       "kind": "song",
       "title": "Is the Site Down?",
       "explicit": true,
-      "voice": "male",
       "seconds": 146.9,
       "bytes": 1390964,
       "sha256": "6096508f11d8838cc3f1fe7484ad1863ccb0839b18e5dcd2d2d9522895d74255"
@@ -397,7 +286,6 @@
       "kind": "song",
       "title": "Thirty-Minute Window",
       "explicit": false,
-      "voice": "male",
       "seconds": 194.54,
       "bytes": 1841604,
       "sha256": "6df33c8a59d46dd51946279a15e6b87fbd99b9f7917c2974a87c2c2aadec0f6f"
@@ -407,7 +295,6 @@
       "kind": "song",
       "title": "Need a Pair of Eyes",
       "explicit": true,
-      "voice": "male",
       "seconds": 179.31,
       "bytes": 1764815,
       "sha256": "2b51093ea67e369a51edbc282d428d99e982c5b0ffd7a683d9dc150e7064d85b"
@@ -417,10 +304,144 @@
       "kind": "song",
       "title": "Federation vs. Council",
       "explicit": false,
-      "voice": "duet",
       "seconds": 176.29,
       "bytes": 1742743,
       "sha256": "8dee5fb3da5efb8d1ca9f400949674c9ea32c764a29d0fc61e16d565ff698f94"
+    },
+    {
+      "key": "rap/host_sticky_01",
+      "kind": "host",
+      "title": "The Sticky 89.9 host break 1",
+      "explicit": false,
+      "seconds": 7.97,
+      "bytes": 87766,
+      "sha256": "30ffdad77cee23478d6c6beac263648a359b6bad3d8e6e1e545aa0ca8223ab18"
+    },
+    {
+      "key": "rap/host_sticky_02",
+      "kind": "host",
+      "title": "The Sticky 89.9 host break 2",
+      "explicit": false,
+      "seconds": 8.78,
+      "bytes": 95905,
+      "sha256": "5c8290bebce7882b685a7dc47722f7901996a8c800ce86e71461dbbf60c31989"
+    },
+    {
+      "key": "rap/host_sticky_03",
+      "kind": "host",
+      "title": "The Sticky 89.9 host break 3",
+      "explicit": false,
+      "seconds": 6.52,
+      "bytes": 77131,
+      "sha256": "7d8ca4de5653189aa4bc052701635bc387aec8bbed9fe35e63e776b439b1d5e6"
+    },
+    {
+      "key": "rap/host_sticky_04",
+      "kind": "host",
+      "title": "The Sticky 89.9 host break 4",
+      "explicit": false,
+      "seconds": 8.91,
+      "bytes": 87299,
+      "sha256": "02390fa99fd887ee2d0d137c2de36093741720022bfb531cb5cd66a578163858"
+    },
+    {
+      "key": "rap/host_sticky_05",
+      "kind": "host",
+      "title": "The Sticky 89.9 host break 5",
+      "explicit": false,
+      "seconds": 6.54,
+      "bytes": 66935,
+      "sha256": "096081dbcc060084c99268590d2a86d61e81e52eaa529f7c8e70eec2cae5b39b"
+    },
+    {
+      "key": "rap/host_sticky_06",
+      "kind": "host",
+      "title": "The Sticky 89.9 host break 6",
+      "explicit": false,
+      "seconds": 8.78,
+      "bytes": 92099,
+      "sha256": "ed87d915738a60057186387c96257ac8f0ef9452049f262f92571f14957efe1c"
+    },
+    {
+      "key": "rap/host_sticky_07",
+      "kind": "host",
+      "title": "The Sticky 89.9 host break 7",
+      "explicit": false,
+      "seconds": 7.81,
+      "bytes": 88704,
+      "sha256": "f03bbfd4661b4371466666eddfe45d797f297dc9418c8becec3d8b0757419d52"
+    },
+    {
+      "key": "rap/host_sticky_08",
+      "kind": "host",
+      "title": "The Sticky 89.9 host break 8",
+      "explicit": false,
+      "seconds": 7.48,
+      "bytes": 76716,
+      "sha256": "4c7048a76238577bcc573b2b72938c7ccd4c21823b92758d4667e7c068601916"
+    },
+    {
+      "key": "rap/id_sticky_01",
+      "kind": "id",
+      "title": "The Sticky 89.9 sung ID 1",
+      "explicit": false,
+      "seconds": 6.05,
+      "bytes": 63612,
+      "sha256": "a634246a9dee5fa693d9c125195f9067fe4ead8ccade134c07d7d6e82e29d5ea"
+    },
+    {
+      "key": "rap/id_sticky_02",
+      "kind": "id",
+      "title": "The Sticky 89.9 sung ID 2",
+      "explicit": false,
+      "seconds": 6.07,
+      "bytes": 63674,
+      "sha256": "6f3cf860740f35d514a271323a7be612f1b4b987d29a6fac70729e82a8aa6429"
+    },
+    {
+      "key": "rap/id_sticky_03",
+      "kind": "id",
+      "title": "The Sticky 89.9 legal ID 3",
+      "explicit": false,
+      "seconds": 5.95,
+      "bytes": 68009,
+      "sha256": "b1f9bd635a6421b15bf3853b29e140b4c41e404039d20ab5fcb850b2ea598e21"
+    },
+    {
+      "key": "rap/id_sticky_04",
+      "kind": "id",
+      "title": "The Sticky 89.9 sung ID 4",
+      "explicit": false,
+      "seconds": 10.66,
+      "bytes": 111147,
+      "sha256": "9688f53930435ea85c68b6e4f5c3eed26f65004134fa972a262a81567c25dc6b"
+    },
+    {
+      "key": "rap/id_sticky_05",
+      "kind": "id",
+      "title": "The Sticky 89.9 liner 5",
+      "explicit": false,
+      "seconds": 6.47,
+      "bytes": 65657,
+      "sha256": "e21f4ffa7ac0ac95c765005d58581ec617141ff95fb7a9d05c826b30f5f06710"
+    },
+    {
+      "key": "rap/id_sticky_06",
+      "kind": "id",
+      "title": "The Sticky 89.9 liner 6",
+      "explicit": false,
+      "seconds": 5.51,
+      "bytes": 59174,
+      "sha256": "1e6faa9034881e25fa3d9d4d5f9036225fb63e7717d9573be5c1a2b379b13e78"
+    },
+    {
+      "key": "rap/id_sticky_07",
+      "kind": "id",
+      "title": "The Sticky 89.9 liner 7",
+      "explicit": false,
+      "seconds": 6.86,
+      "bytes": 69252,
+      "sha256": "cf221be7fa9c82a0795e29c430ae7523ba8f40cc6485ff60e66c955267f7933a"
     }
   ]
 }

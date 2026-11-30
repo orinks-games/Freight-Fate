@@ -226,10 +226,15 @@ pub static ROADHOUSE_HOST_SEGMENTS: Lazy<Vec<MusicTrack>> = Lazy::new(|| host_po
 pub static NIGHTLINE_HOST_SEGMENTS: Lazy<Vec<MusicTrack>> = Lazy::new(|| host_pool("nightline"));
 
 /// The per-station host pools (`STATION_HOST_SEGMENTS`), in table order.
+/// The Sticky's pool comes last, from its optional pack's manifest.
 pub static STATION_HOST_SEGMENTS: Lazy<Vec<(String, Vec<MusicTrack>)>> = Lazy::new(|| {
     HOST_TABLES
         .iter()
         .map(|(slug, ..)| (slug.to_string(), host_pool(slug)))
+        .chain(std::iter::once((
+            crate::radio_rap::RAP_HOST.to_string(),
+            crate::radio_rap::RAP_HOST_SEGMENTS.clone(),
+        )))
         .collect()
 });
 

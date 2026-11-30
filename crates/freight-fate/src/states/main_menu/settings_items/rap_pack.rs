@@ -4,7 +4,7 @@
 //! `crate::radio_pack`.
 
 use super::*;
-use crate::radio_pack::{row_state, station_frequency, station_name};
+use crate::radio_pack::{row_state, station_format, station_name};
 
 impl SettingsCategoryState {
     /// The row: "<station>: installed", "not installed", "downloading,
@@ -25,8 +25,8 @@ impl SettingsCategoryState {
                 .round()
                 .max(1.0);
             format!(
-                "A radio station on {}, an optional {megabytes} megabyte download. Enter adds or removes it.",
-                station_frequency()
+                "{} radio, an optional {megabytes} megabyte download. Enter adds or removes it.",
+                station_format()
             )
         }))
     }

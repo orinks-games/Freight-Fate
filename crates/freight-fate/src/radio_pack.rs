@@ -612,15 +612,19 @@ pub fn station_name() -> String {
         .unwrap_or_else(|| "The rap station".to_string())
 }
 
-/// The station's frequency as spoken, such as "93.5".
-pub fn station_frequency() -> String {
-    ff_core::radio::default_radio_catalog()
+/// The station's format from the catalog row, capitalized: "Hip-hop, rap
+/// and R&B".
+pub fn station_format() -> String {
+    let format = ff_core::radio::default_radio_catalog()
         .iter()
         .find(|s| s.id == ff_core::radio_rap::RAP_STATION_ID)
-        .map(|s| s.frequency_mhz)
-        .filter(|f| *f > 0.0)
-        .map(|f| format!("{f:.1}"))
-        .unwrap_or_default()
+        .map(|s| s.format.clone())
+        .unwrap_or_default();
+    let mut chars = format.chars();
+    match chars.next() {
+        Some(first) => first.to_uppercase().chain(chars).collect(),
+        None => String::new(),
+    }
 }
 
 /// What [`Line`] says.

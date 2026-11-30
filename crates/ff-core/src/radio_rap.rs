@@ -1,4 +1,5 @@
-//! The rap station on 93.5: its clips, its running order and its pack.
+//! The Sticky 89.9 (WSTK), the rap station: its clips, its running order
+//! and its pack.
 //!
 //! The station's audio is not in `music.pak` and not in the release archive.
 //! It is `radio-rap.pak`, an optional download the game keeps in the
@@ -10,8 +11,9 @@
 //!
 //! What the pack holds is the committed manifest,
 //! `assets/radio-rap/tracks.json`, compiled in here. Its `song` clips are
-//! the station's playlist and its `id` clips are the station's ID rows, so
-//! a new clip is a manifest line and a rebuild of the pack, and a row never
+//! the station's playlist, its `host` clips are Tasha V's host breaks (the
+//! `sticky` host pool) and its `id` clips are the station's ID rows, so a
+//! new clip is a manifest line and a rebuild of the pack, and a row never
 //! exists without the clip behind it. The `explicit` flag is kept in the
 //! manifest and read by nothing in the game.
 //!
@@ -33,25 +35,35 @@ use serde::{Deserialize, Serialize};
 use crate::music::MusicTrack;
 
 /// The station's id in `radio_catalog.json`.
-pub const RAP_STATION_ID: &str = "ff-rap-station";
+pub const RAP_STATION_ID: &str = "wstk-sticky";
+/// The catalog `host`: the key of the station's host pool.
+pub const RAP_HOST: &str = "sticky";
 /// The catalog `playlist` that picks [`RAP_TRACKS`].
 pub const RAP_PLAYLIST: &str = "rap";
 /// The pack file, in [`packs_dir`].
 pub const RAP_PACK_NAME: &str = "radio-rap.pak";
 /// Every clip's asset key starts with this.
 pub const CLIP_KEY_PREFIX: &str = "rap/";
-/// The suffix on the key of a second take of a song sung by a woman.
-pub const SECOND_TAKE_SUFFIX: &str = "_f";
 
 /// Where the published pack is. Each rebuild is published under a new name
 /// (`radio-rap-<first 8 hex of its SHA-256>.pak`), so a build pinned to an
 /// older pack keeps finding its own.
-pub const PACK_URL: &str = "https://crisp-crystal-9a9y.here.now/radio-rap-1bd8f681.pak";
+pub const PACK_URL: &str = "https://crisp-crystal-9a9y.here.now/radio-rap-4e54e204.pak";
 /// The SHA-256 every download and every installed copy is checked against.
-pub const PACK_SHA256: &str = "1bd8f6817180e0a358b86f1adde4ede78d155131ca251b5a0634e069c0db4cfd";
+pub const PACK_SHA256: &str = "4e54e204a5d11b6545f6fa20c7e2f9ef61a395fc5ad6b7f80bd58e105e9e7fe7";
 /// The pack's size in bytes. A download stops here, and the progress the
 /// settings row reads is a share of it.
-pub const PACK_BYTES: u64 = 75_231_092;
+pub const PACK_BYTES: u64 = 62_431_838;
+
+/// The pack's row in [`crate::assets_pack::OPTIONAL_PACKS`].
+pub const PACK: crate::assets_pack::PackSpec = crate::assets_pack::PackSpec {
+    name: RAP_PACK_NAME,
+    prefix: CLIP_KEY_PREFIX,
+    url: PACK_URL,
+    sha256: PACK_SHA256,
+    bytes: PACK_BYTES,
+    optional: true,
+};
 
 /// The committed manifest, compiled in.
 const MANIFEST_JSON: &str = include_str!("../../../assets/radio-rap/tracks.json");
@@ -62,6 +74,8 @@ const MANIFEST_JSON: &str = include_str!("../../../assets/radio-rap/tracks.json"
 pub enum ClipKind {
     /// A song in the playlist.
     Song,
+    /// A host break, spoken between songs.
+    Host,
     /// A station ID, played between songs.
     Id,
 }
@@ -76,8 +90,6 @@ pub struct ManifestClip {
     /// Kept for the record. Nothing in the game reads it.
     #[serde(default)]
     pub explicit: bool,
-    #[serde(default)]
-    pub voice: String,
     pub seconds: f64,
     pub bytes: u64,
     pub sha256: String,
@@ -157,59 +169,13 @@ fn tracks_of(kind: ClipKind, description: &str) -> Vec<MusicTrack> {
 /// The station's songs, every take.
 pub static RAP_TRACKS: Lazy<Vec<MusicTrack>> = Lazy::new(|| tracks_of(ClipKind::Song, "Rap song"));
 
-/// The station's IDs: empty until the pack carries some.
+/// The station's host breaks, the `sticky` host pool.
+pub static RAP_HOST_SEGMENTS: Lazy<Vec<MusicTrack>> =
+    Lazy::new(|| tracks_of(ClipKind::Host, "WSTK host segment"));
+
+/// The station's IDs, sweepers and liners.
 pub static RAP_STATION_IDS: Lazy<Vec<MusicTrack>> =
     Lazy::new(|| tracks_of(ClipKind::Id, "Station ID"));
-
-/// The song a take belongs to: its key without the second-take suffix.
-pub fn song_of(key: &str) -> &str {
-    key.strip_suffix(SECOND_TAKE_SUFFIX).unwrap_or(key)
-}
-
-/// Reorder a shuffled running order so no two takes of one song play back
-/// to back, the last song into the first included (the rotation wraps).
-///
-/// A key that follows a take of its own song trades places with the first
-/// key elsewhere that leaves neither spot next to a take of its own song. Keys
-/// that need no move keep their places, so the shuffle stays the shuffle.
-/// A pool that cannot be separated (one song, all takes) comes back as
-/// close as the walk gets it.
-pub fn separate_takes(mut order: Vec<String>) -> Vec<String> {
-    let n = order.len();
-    if n < 3 {
-        return order;
-    }
-    let clashes_at = |order: &[String], k: usize| {
-        let song = song_of(&order[k]);
-        song == song_of(&order[(k + n - 1) % n]) || song == song_of(&order[(k + 1) % n])
-    };
-    // A few passes settle any real pool; the bound keeps a hopeless one
-    // from spinning.
-    for _ in 0..4 {
-        let mut moved = false;
-        for i in 0..n {
-            let next = (i + 1) % n;
-            if song_of(&order[i]) != song_of(&order[next]) {
-                continue;
-            }
-            for j in 0..n {
-                if j == i || j == next {
-                    continue;
-                }
-                order.swap(next, j);
-                if !clashes_at(&order, next) && !clashes_at(&order, j) {
-                    moved = true;
-                    break;
-                }
-                order.swap(next, j);
-            }
-        }
-        if !moved {
-            break;
-        }
-    }
-    order
-}
 
 /// The folder optional packs live in: `<data dir>/packs`.
 pub fn packs_dir(data_dir: &Path) -> PathBuf {

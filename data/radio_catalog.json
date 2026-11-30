@@ -50,20 +50,21 @@
       "notes": "An FM radio can pick up analog TV channel 6's sound at 87.7. Its schedule is channel3000.json and its audio is channel3000.pak; the station leaves the dial when the pack is missing. No call sign: a fictional one must not squat a real FCC call sign."
     },
     {
-      "id": "ff-rap-station",
-      "call_sign": "",
-      "name": "Freight Fate Rap Station",
+      "id": "wstk-sticky",
+      "call_sign": "WSTK",
+      "name": "The Sticky 89.9",
       "format": "hip-hop, rap and R&B",
       "source": "Freight Fate original station",
       "source_type": "built_in",
       "station_type": "built_in",
-      "frequency_mhz": 93.5,
+      "frequency_mhz": 89.9,
       "safe_for_streaming": true,
       "always_available": true,
       "real_stream": false,
       "supported": true,
       "playlist": "rap",
-      "notes": "Its songs are radio-rap.pak, an optional download kept in the player's data folder; the station leaves the dial when the pack is not installed. No host and no station IDs yet: it runs song into song until the pack carries ID clips. No call sign: a fictional one must not squat a real FCC call sign."
+      "host": "sticky",
+      "notes": "Hosted by Tasha V. Its songs, host breaks and IDs are radio-rap.pak, an optional download kept in the player's data folder; the station leaves the dial when the pack is not installed. WSTK is a fictional call sign, in none of the imported catalogs (checked 2026-11-30)."
     },
     {
       "id": "ff-safety-satellite",

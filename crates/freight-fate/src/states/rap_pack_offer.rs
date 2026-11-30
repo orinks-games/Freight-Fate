@@ -1,4 +1,4 @@
-//! The rap station's one question, asked inside the update.
+//! The Sticky's one question, asked inside the update.
 //!
 //! "Download and restart" on the update prompt opens this screen while the
 //! player has never answered about the rap station's pack. Yes or No is
@@ -9,7 +9,7 @@
 
 use crate::app::GameContext;
 use crate::impl_state_for_menu;
-use crate::radio_pack::{station_frequency, station_name};
+use crate::radio_pack::{station_format, station_name};
 use crate::states::base::{Menu, MenuCore, MenuItem};
 use crate::states::update::UpdateDownloadState;
 use crate::updater::UpdateInfo;
@@ -39,21 +39,15 @@ impl RapPackOfferState {
         self
     }
 
-    /// What the screen asks: the station, where it is, and its size.
+    /// What the screen asks: the station, its music, and its size.
     pub fn question(ctx: &GameContext) -> String {
-        let format = ff_core::radio::default_radio_catalog()
-            .iter()
-            .find(|s| s.id == ff_core::radio_rap::RAP_STATION_ID)
-            .map(|s| s.format.clone())
-            .unwrap_or_default();
         let megabytes = (ctx.services.rap_pack.pack_bytes() as f64 / 1e6)
             .round()
             .max(1.0);
         format!(
-            "Add {name}? {format} on {frequency}, a {megabytes} megabyte download.",
-            name = station_name(),
-            format = capitalized(&format),
-            frequency = station_frequency(),
+            "Add {}? {}, a {megabytes} megabyte download.",
+            station_name(),
+            station_format(),
         )
     }
 
@@ -69,14 +63,6 @@ impl RapPackOfferState {
             UpdateDownloadState::new_with_mirror(self.info.clone(), self.mirror.clone())
         });
         ctx.replace_state(download);
-    }
-}
-
-fn capitalized(text: &str) -> String {
-    let mut chars = text.chars();
-    match chars.next() {
-        Some(first) => first.to_uppercase().chain(chars).collect(),
-        None => String::new(),
     }
 }
 

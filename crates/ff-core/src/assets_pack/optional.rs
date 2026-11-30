@@ -134,8 +134,46 @@ impl PackSlot {
 pub static RAP_PACK_SLOT: Lazy<Arc<PackSlot>> =
     Lazy::new(|| Arc::new(PackSlot::new(crate::radio_rap::CLIP_KEY_PREFIX)));
 
+/// One pack the game reads beside `sounds.pak`: its file name, the key
+/// prefix it serves, its pin, and whether the player may go without it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct PackSpec {
+    /// The file name, in the packs folder for an optional pack.
+    pub name: &'static str,
+    /// Every key the pack serves starts with this, and no other pack's do.
+    pub prefix: &'static str,
+    /// Where the published copy is.
+    pub url: &'static str,
+    /// The SHA-256 every download and installed copy is checked against.
+    pub sha256: &'static str,
+    /// Its size in bytes: a download stops here.
+    pub bytes: u64,
+    /// Downloaded on the player's word into their data folder, never shipped
+    /// in a release archive.
+    pub optional: bool,
+}
+
+/// The optional packs. A new one is a row here, a [`PackSlot`] routed by its
+/// prefix, and a manifest; today there is The Sticky's.
+pub const OPTIONAL_PACKS: &[PackSpec] = &[crate::radio_rap::PACK];
+
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn optional_packs_have_their_own_names_and_prefixes() {
+        use super::OPTIONAL_PACKS;
+        for (i, a) in OPTIONAL_PACKS.iter().enumerate() {
+            assert!(a.optional);
+            assert!(a.prefix.ends_with('/'), "{}", a.prefix);
+            assert!(!["music/", "c3k/"].contains(&a.prefix), "{}", a.prefix);
+            for b in &OPTIONAL_PACKS[i + 1..] {
+                assert_ne!(a.name, b.name);
+                assert!(!a.prefix.starts_with(b.prefix) && !b.prefix.starts_with(a.prefix));
+            }
+        }
+        assert!(super::RAP_PACK_SLOT.routes(&format!("{}x.opus", OPTIONAL_PACKS[0].prefix)));
+    }
+
     use super::super::{write_pack, CombinedPack, SoundPack};
     use super::*;
 

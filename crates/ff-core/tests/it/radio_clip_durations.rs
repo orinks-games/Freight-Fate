@@ -72,11 +72,16 @@ fn test_every_break_item_lasts_as_long_as_its_clip() {
     let names = pack.names();
     let tables = ContentTables::shipped();
     let mut rows: Vec<(&str, f64)> = Vec::new();
+    // The Sticky's host breaks and IDs are in its own pack: see the test
+    // below.
     for (_, pool) in STATION_HOST_SEGMENTS.iter() {
-        rows.extend(pool.iter().map(|t| (t.key.as_str(), t.duration_s)));
+        rows.extend(
+            pool.iter()
+                .filter(|t| !t.key.starts_with(CLIP_KEY_PREFIX))
+                .map(|t| (t.key.as_str(), t.duration_s)),
+        );
     }
     for (_, pool) in &tables.station_ids {
-        // The rap station's IDs are in its own pack: see the test below.
         rows.extend(
             pool.iter()
                 .filter(|t| !t.key.starts_with(CLIP_KEY_PREFIX))

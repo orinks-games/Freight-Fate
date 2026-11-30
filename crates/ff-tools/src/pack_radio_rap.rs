@@ -165,14 +165,14 @@ mod tests {
         let a = b"first song".to_vec();
         let b = b"second take".to_vec();
         std::fs::write(clips.join("rap/one.opus"), &a).unwrap();
-        std::fs::write(clips.join("rap/one_f.opus"), &b).unwrap();
+        std::fs::write(clips.join("rap/two.opus"), &b).unwrap();
         let manifest = dir.join("tracks.json");
         std::fs::write(
             &manifest,
             format!(
-                r#"{{"pack":"radio-rap.pak","station":"ff-rap-station","clips":[
+                r#"{{"pack":"radio-rap.pak","station":"wstk-sticky","clips":[
                 {{"key":"rap/one","kind":"song","title":"One","seconds":3.0,"bytes":{},"sha256":"{}"}},
-                {{"key":"rap/one_f","kind":"song","title":"One","seconds":3.0,"bytes":{},"sha256":"{}"}}]}}"#,
+                {{"key":"rap/two","kind":"song","title":"One","seconds":3.0,"bytes":{},"sha256":"{}"}}]}}"#,
                 a.len(),
                 sha(&a),
                 b.len(),
@@ -199,7 +199,7 @@ mod tests {
         let pack = ff_core::assets_pack::StreamedPack::open(&first.path).unwrap();
         let mut names = pack.names();
         names.sort();
-        assert_eq!(names, vec!["rap/one.opus", "rap/one_f.opus"]);
+        assert_eq!(names, vec!["rap/one.opus", "rap/two.opus"]);
         assert_eq!(pack.read("rap/one.opus").unwrap(), b"first song");
     }
 
@@ -207,10 +207,10 @@ mod tests {
     fn a_missing_clip_is_refused() {
         let dir = tempfile::tempdir().unwrap();
         let (manifest, clips) = fixture(dir.path());
-        std::fs::remove_file(clips.join("rap/one_f.opus")).unwrap();
+        std::fs::remove_file(clips.join("rap/two.opus")).unwrap();
         let out = dir.path().join("x.pak");
         let err = build(&manifest, &clips, &out).unwrap_err();
-        assert!(err.contains("rap/one_f.opus"), "{err}");
+        assert!(err.contains("rap/two.opus"), "{err}");
         assert!(err.contains("not in"), "{err}");
         assert!(!out.exists(), "nothing is written");
     }

@@ -13597,6 +13597,68 @@ msgstr "{display_name} удалена из избранного."
 msgid "Saved {display_name} to favorites."
 msgstr "{display_name} добавлена в избранное."
 
+msgid "wstk-sticky"
+msgstr ""
+
+msgid "sticky"
+msgstr ""
+
+msgid "rap"
+msgstr ""
+
+#. placeholders: {err}
+msgid "the rap manifest is not valid JSON: {err}"
+msgstr ""
+
+#. placeholders: {key}, {CLIP_KEY_PREFIX}
+msgid ""
+"the rap manifest key {key} is outside {CLIP_KEY_PREFIX} or used twice"
+msgstr ""
+
+msgid "the rap manifest lists no songs"
+msgstr ""
+
+msgid "Rap song"
+msgstr ""
+
+msgid "WSTK host segment"
+msgstr ""
+
+msgid "Station ID"
+msgstr ""
+
+msgid "yes"
+msgstr ""
+
+msgid "undecided"
+msgstr ""
+
+msgid "not installed"
+msgstr ""
+
+msgid "checking"
+msgstr ""
+
+#. placeholders: {done}, {total}
+msgid "downloading {done} of {total} bytes"
+msgstr ""
+
+msgid "installed"
+msgstr ""
+
+msgid "failed: network"
+msgstr ""
+
+msgid "failed: digest"
+msgstr ""
+
+msgid "failed: disk"
+msgstr ""
+
+#. placeholders: {choice}, {install}
+msgid "choice={choice} install={install}"
+msgstr ""
+
 #. placeholders: {trip_seed}
 msgid "{trip_seed}|radio airtime"
 msgstr "{trip_seed}|radio airtime"
@@ -21070,6 +21132,32 @@ msgstr "Content-Encoding"
 
 msgid "gzip"
 msgstr "gzip"
+
+msgid "rap-pack"
+msgstr ""
+
+msgid "The rap station"
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Try again from Settings, Audio."
+msgstr ""
+
+#. placeholders: {station_name}
+#. one sentence of a longer line
+msgid "{station_name} could not download."
+msgstr ""
+
+#. placeholders: {station_name}
+msgid "{station_name} could not download. Try again from Settings, Audio."
+msgstr ""
+
+#. placeholders: {percent}
+msgid "downloading, {percent} percent"
+msgstr ""
+
+msgid "download failed"
+msgstr ""
 
 msgid ""
 "Enter opens a category. Inside one, Enter repeats the achievement and "
@@ -43038,6 +43126,21 @@ msgstr ""
 "увеличивает дистанцию при любом выборе. Все три не доводят до штрафа за "
 "слишком короткую дистанцию. Предустановка выше её никогда не меняет."
 
+#. one sentence of a longer line
+msgid "Enter adds or removes it."
+msgstr ""
+
+#. placeholders: {station_format}, {megabytes}
+#. one sentence of a longer line
+msgid "{station_format} radio, an optional {megabytes} megabyte download."
+msgstr ""
+
+#. placeholders: {station_format}, {megabytes}
+msgid ""
+"{station_format} radio, an optional {megabytes} megabyte download. Enter "
+"adds or removes it."
+msgstr ""
+
 msgid ""
 "Realistic turns on every assist except facility stopping assistance, sets "
 "descent speed control to Light, and leaves lane keeping off. Balanced adds "
@@ -48889,6 +48992,30 @@ msgid ""
 msgstr ""
 "Никогда не спрашивать после сбоя. Настройки, Отчёты о проблемах снова "
 "включают вопрос."
+
+#. placeholders: {station_name}
+#. one sentence of a longer line
+msgid "Add {station_name}?"
+msgstr ""
+
+#. placeholders: {station_name}, {station_format}, {megabytes}
+msgid ""
+"Add {station_name}? {station_format}, a {megabytes} megabyte download."
+msgstr ""
+
+#. placeholders: {station_format}, {megabytes}
+#. one sentence of a longer line
+msgid "{station_format}, a {megabytes} megabyte download."
+msgstr ""
+
+msgid "Downloads the station after the update restarts the game."
+msgstr ""
+
+msgid "No"
+msgstr ""
+
+msgid "Leaves it out. You can add it later in Settings, Audio."
+msgstr ""
 
 msgid "Save file changed outside the game"
 msgstr "Файл сохранения изменён вне игры"

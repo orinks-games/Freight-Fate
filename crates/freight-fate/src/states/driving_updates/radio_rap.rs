@@ -1,4 +1,4 @@
-//! The rap station on 93.5: the dial gate and the clips that will not read.
+//! The Sticky 89.9: the dial gate and the clips that will not read.
 //!
 //! Its songs come from an optional pack in the player's data folder. A
 //! drive that starts without the pack installed leaves the station off the
@@ -166,7 +166,7 @@ mod tests {
         let list = playlist();
         let mut cue = RotationCue {
             track_index: 0,
-            break_queue: vec!["rap/id_rap_01".into()],
+            break_queue: vec!["rap/id_sticky_01".into()],
             elapsed_s: 2.0,
             ..RotationCue::default()
         };
