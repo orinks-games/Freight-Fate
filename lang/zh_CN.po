@@ -4533,6 +4533,123 @@ msgstr "目录"
 msgid "us"
 msgstr "us"
 
+#. placeholders: {context}
+msgid "{context} has no source URL"
+msgstr ""
+
+#. placeholders: {context}
+msgid "{context} has no valid access date"
+msgstr ""
+
+#. placeholders: {context}
+msgid "{context} is derived or assumed and does not say how"
+msgstr ""
+
+#. placeholders: {context}, {text}
+msgid "{context} has an invalid date {text}"
+msgstr ""
+
+msgid "the operator needs a plain spoken name"
+msgstr ""
+
+msgid "the file"
+msgstr ""
+
+msgid "no ports or no routes"
+msgstr ""
+
+#. placeholders: {code}
+msgid "port {code}"
+msgstr ""
+
+#. placeholders: {context}
+msgid "{context} needs a city and a terminal name"
+msgstr ""
+
+#. placeholders: {context}
+msgid "{context} terminal is not plain text"
+msgstr ""
+
+msgid "the tractor lengths"
+msgstr ""
+
+msgid "tractor lengths must be positive"
+msgstr ""
+
+#. placeholders: {from}, {to}
+msgid "route {from} to {to}"
+msgstr ""
+
+#. placeholders: {name}
+msgid "{name} names a port the file does not list"
+msgstr ""
+
+#. placeholders: {name}
+msgid "{name} sails to itself"
+msgstr ""
+
+#. placeholders: {name}
+msgid "{name} check-in"
+msgstr ""
+
+#. placeholders: {name}
+msgid "{name} fare"
+msgstr ""
+
+#. placeholders: {name}
+msgid "{name} has a fare that is not positive and rising"
+msgstr ""
+
+#. placeholders: {name}
+msgid "{name} has no sailings"
+msgstr ""
+
+#. placeholders: {name}, {valid_from}
+msgid "{name} sailings from {valid_from}"
+msgstr ""
+
+#. placeholders: {context}
+msgid "{context} is not a range inside 2026"
+msgstr ""
+
+#. placeholders: {context}, {departs}
+msgid "{context} has an invalid departure time {departs}"
+msgstr ""
+
+#. placeholders: {context}
+msgid "{context} has no crossing time"
+msgstr ""
+
+#. placeholders: {context}
+msgid "{context} has an invalid weekday"
+msgstr ""
+
+#. placeholders: {context}
+msgid "{context} has an invalid week pattern"
+msgstr ""
+
+#. placeholders: {name}, {from}
+msgid "{name} break from {from}"
+msgstr ""
+
+#. placeholders: {context}
+msgid "{context} ends before it starts"
+msgstr ""
+
+#. placeholders: {name}, {format}, {shift}
+msgid ""
+"{name} has no sailing in the 14 days to {format} (weekdays moved {shift}) "
+"and no note saying why"
+msgstr ""
+
+#. placeholders: {name}
+msgid "{name} has no fare for a tractor"
+msgstr ""
+
+#. placeholders: {code}, {city}
+msgid "port {code} names {city}, which is not a map city"
+msgstr ""
+
 msgid "interstate"
 msgstr "interstate"
 
@@ -8501,6 +8618,12 @@ msgstr "卡车：{truck}，{label}，由承运商分配。到{min_level}级时�
 msgid "Truck: none. You have no carrier, so no tractor is assigned to you."
 msgstr "卡车：无。你没有承运商，所以没有给你分配牵引车。"
 
+msgid "Finish your current load before changing carriers."
+msgstr ""
+
+msgid "Settle the pay advance on your current load."
+msgstr "结清当前这单货物的预支工资。"
+
 #. placeholders: {MOVE_UP_LEVEL}, {title}
 msgid "Reach level {MOVE_UP_LEVEL}: {title}."
 msgstr "达到{MOVE_UP_LEVEL}级：{title}。"
@@ -8517,32 +8640,35 @@ msgstr "还掉你欠的钱。"
 msgid "Bring dispatch trust back to full with clean on-time runs."
 msgstr "靠准时、干净的行程，把调度信任度恢复到完全。"
 
-msgid "Settle the pay advance on your current load."
-msgstr "结清当前这单货物的预支工资。"
+msgid "Rebuild dispatch trust with clean on-time runs."
+msgstr ""
 
-#. placeholders: {city}
-msgid ""
-" You start at their {city} terminal, where your assigned truck is waiting."
-msgstr " 你从他们在{city}的场站出发，分配给你的卡车已经在那里等着。"
+#. placeholders: {terminal}
+msgid " Your home is now {terminal}."
+msgstr ""
 
-msgid " The next load runs on their pay and their tractor."
-msgstr " 下一单货由他们发薪水，开他们的牵引车。"
-
-#. placeholders: {report}
+#. placeholders: {terminal}, {moved}
 #. one sentence of a longer line
-msgid "Your level and record come with you.{report}"
-msgstr "你的级别和记录会一并带过去。{report}"
-
-#. placeholders: {carrier_name}, {former}
-#. one sentence of a longer line
-msgid "{carrier_name} hires you away from {former}."
-msgstr "{carrier_name}把你从{former}挖走了。"
-
-#. placeholders: {carrier_name}, {former}, {report}
 msgid ""
-"{carrier_name} hires you away from {former}. Your level and record come "
-"with you.{report}"
-msgstr "{carrier_name}把你从{former}挖走了。你的级别和记录会一并带过去。{report}"
+"You start at their {terminal} terminal, where your assigned truck is "
+"waiting.{moved}"
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Your level and record come with you."
+msgstr ""
+
+#. placeholders: {name}, {former}
+#. one sentence of a longer line
+msgid "{name} hires you away from {former}."
+msgstr ""
+
+#. placeholders: {name}, {former}, {terminal}, {moved}
+msgid ""
+"{name} hires you away from {former}. Your level and record come with you. "
+"You start at their {terminal} terminal, where your assigned truck is "
+"waiting.{moved}"
+msgstr ""
 
 msgid "local"
 msgstr "本地"
@@ -12452,6 +12578,66 @@ msgstr "available"
 msgid "used"
 msgstr "已用"
 
+msgid "ferry crossing"
+msgstr ""
+
+msgid "booked"
+msgstr "已预订"
+
+msgid "waiting"
+msgstr ""
+
+msgid "aboard"
+msgstr "在车上"
+
+msgid "landed"
+msgstr ""
+
+msgid "missed"
+msgstr ""
+
+msgid "January"
+msgstr "一月"
+
+msgid "February"
+msgstr "二月"
+
+msgid "March"
+msgstr "三月"
+
+msgid "April"
+msgstr "四月"
+
+msgid "May"
+msgstr "五月"
+
+msgid "July"
+msgstr "七月"
+
+msgid "August"
+msgstr "八月"
+
+msgid "September"
+msgstr "九月"
+
+msgid "October"
+msgstr "十月"
+
+msgid "December"
+msgstr "十二月"
+
+#. placeholders: {days}
+msgid "{days} days"
+msgstr ""
+
+#. placeholders: {days_text}
+msgid "{days_text} 1 hour"
+msgstr ""
+
+#. placeholders: {days_text}, {h}
+msgid "{days_text} {h} hours"
+msgstr ""
+
 msgid "northwest territories"
 msgstr "西北地区"
 
@@ -13417,14 +13603,8 @@ msgstr "28小时限制还剩30分钟。"
 msgid "The cattle have been aboard 28 hours."
 msgstr "牛在车上已经28小时了。"
 
-msgid "booked"
-msgstr "已预订"
-
 msgid "loading"
 msgstr "加载中"
-
-msgid "aboard"
-msgstr "在车上"
 
 msgid "unloading"
 msgstr "卸货中"
@@ -14281,36 +14461,6 @@ msgstr "夏季"
 msgid "autumn"
 msgstr "秋季"
 
-msgid "January"
-msgstr "一月"
-
-msgid "February"
-msgstr "二月"
-
-msgid "March"
-msgstr "三月"
-
-msgid "April"
-msgstr "四月"
-
-msgid "May"
-msgstr "五月"
-
-msgid "July"
-msgstr "七月"
-
-msgid "August"
-msgstr "八月"
-
-msgid "September"
-msgstr "九月"
-
-msgid "October"
-msgstr "十月"
-
-msgid "December"
-msgstr "十二月"
-
 #. placeholders: {f}
 msgid "{f} degrees Fahrenheit"
 msgstr "华氏{f}度"
@@ -14366,9 +14516,6 @@ msgstr "读不到倾斜数据。请用滑动来转向。"
 
 msgid "Tilt steering back."
 msgstr "倾斜转向已恢复。"
-
-msgid "waiting"
-msgstr ""
 
 msgid "settling"
 msgstr ""
@@ -17210,6 +17357,25 @@ msgstr ""
 
 #. placeholders: {left}
 msgid "{left} min"
+msgstr ""
+
+msgid "state none; no timetable"
+msgstr ""
+
+msgid "state none; no port here"
+msgstr ""
+
+#. placeholders: {from}, {to}, {departs_h}, {arrives_h}, {fare}
+msgid ""
+"{from} to {to} departs_h {departs_h} arrives_h {arrives_h} fare {fare}"
+msgstr ""
+
+#. placeholders: {from}, {to}
+msgid "{from} to {to} no sailing"
+msgstr ""
+
+#. placeholders: {join}
+msgid "state none; {join}"
 msgstr ""
 
 #. placeholders: {key}, {carrier_key}, {home_city}, {home_terminal_city}
@@ -20428,6 +20594,75 @@ msgstr "眼下你家附近或你所在的州都没有承运商招人"
 msgid "Returns to the terminal."
 msgstr "回到场站。"
 
+#. placeholders: {town}
+msgid "Sailings from {town} and the fare for your truck."
+msgstr ""
+
+#. placeholders: {town}
+msgid "Ferry sailings from {town}"
+msgstr ""
+
+#. placeholders: {city}
+msgid "Ferry to {city}"
+msgstr ""
+
+#. placeholders: {money_text}
+#. one sentence of a longer line
+msgid "The fare is {money_text}."
+msgstr ""
+
+#. placeholders: {money_text}, {money_text2}
+msgid "The fare is {money_text}. You have {money_text2}."
+msgstr ""
+
+#. placeholders: {city}
+#. one sentence of a longer line
+msgid "Docked in {city}."
+msgstr ""
+
+#. placeholders: {city}, {weekday}, {time}, {span_text}
+msgid "Docked in {city}. {weekday}, {time}. {span_text} off duty."
+msgstr ""
+
+#. placeholders: {span_text}
+#. one sentence of a longer line
+msgid "{span_text} off duty."
+msgstr ""
+
+msgid " Cycle clock reset."
+msgstr " 周期时钟已重置。"
+
+#. placeholders: {grouped}
+msgid "Board for {grouped} dollars"
+msgstr ""
+
+#. placeholders: {sails}
+#. one sentence of a longer line
+msgid "Sails {sails}."
+msgstr ""
+
+#. placeholders: {sails}, {arrives}, {span_text}
+msgid "Sails {sails}. You arrive {arrives}. {span_text} off duty."
+msgstr ""
+
+#. placeholders: {arrives}
+#. one sentence of a longer line
+msgid "You arrive {arrives}."
+msgstr ""
+
+#. placeholders: {city}, {sails}, {arrives}, {grouped}
+msgid "{city}: sails {sails}, arrives {arrives}, {grouped} dollars"
+msgstr ""
+
+#. placeholders: {operator}, {span_text}
+msgid "{operator}. {span_text} aboard."
+msgstr ""
+
+#. placeholders: {span_text}
+#. one sentence of a longer line
+msgid "{span_text} aboard."
+msgstr ""
+
 msgid "job"
 msgstr "任务"
 
@@ -20551,9 +20786,6 @@ msgstr "已经休息过。仍要睡觉，请再次按Enter。"
 
 msgid "terminal sleep"
 msgstr "在基地睡觉"
-
-msgid " Cycle clock reset."
-msgstr " 周期时钟已重置。"
 
 #. placeholders: {clock_text}, {time_of_day}, {cycle}
 #. one sentence of a longer line
@@ -20696,8 +20928,17 @@ msgstr "本地经销商的牵引车。购买卡车或在你的卡车之间切换
 
 msgid ""
 "Drive empty to a nearby city for its dispatch board. Costs fuel and hours "
+"of service, no load, no pay. The ferry to Bellingham sails from Haines and "
+"Skagway."
+msgstr ""
+
+msgid ""
+"Drive empty to a nearby city for its dispatch board. Costs fuel and hours "
 "of service, no load, no pay."
 msgstr "空车开到附近城市，去看那里的调度板。要花燃油和驾驶工时，没有货物，也没有报酬。"
+
+msgid "Ferry sailings"
+msgstr ""
 
 msgid ""
 "Fuel and repairs. Company drivers bill the carrier account, owner-operators "
@@ -21579,38 +21820,76 @@ msgstr "换到另一家承运商。"
 msgid "Move to another carrier. {join}"
 msgstr "换到另一家承运商。{join}"
 
-msgid "What another carrier needs before it hires you away."
-msgstr "另一家承运商挖你过去之前需要什么。"
+msgid "What you need before another carrier can hire you."
+msgstr ""
 
-#. placeholders: {carrier_name}
-msgid "Move to {carrier_name}: double tap again to confirm"
-msgstr "转到{carrier_name}：再次双击确认"
+msgid "Move to another carrier"
+msgstr ""
 
-#. placeholders: {carrier_name}
-msgid "Move to {carrier_name}: press Enter again to confirm"
-msgstr "换到{carrier_name}：再按一次Enter确认"
+msgid ""
+"Review another company's driving seat, with or without moving your home."
+msgstr ""
 
-#. placeholders: {label}
-msgid "Move to {label}"
-msgstr "换到{label}"
+msgid ""
+"Choose a carrier to review its offer. No change is made until you accept."
+msgstr ""
 
-#. placeholders: {carrier_name}, {menu_summary}, {starts}
-msgid "{carrier_name}. {menu_summary}{starts} Double tap again to move."
-msgstr "{carrier_name}。{menu_summary}{starts}再双击一次即可继续。"
+msgid "Carrier openings with relocation"
+msgstr ""
 
-#. placeholders: {menu_summary}, {starts}
+msgid "Confirm carrier change"
+msgstr ""
+
+msgid "That carrier offer is no longer available."
+msgstr ""
+
 #. one sentence of a longer line
-msgid "{menu_summary}{starts} Double tap again to move."
-msgstr "{menu_summary}{starts}再双击一次即可继续。"
+msgid ""
+"You leave your current company truck and start in the new carrier's truck."
+msgstr ""
 
-#. placeholders: {carrier_name}, {menu_summary}, {starts}
-msgid "{carrier_name}. {menu_summary}{starts} Press Enter again to move."
-msgstr "{carrier_name}。{menu_summary}{starts}再按一次Enter即可继续。"
-
-#. placeholders: {menu_summary}, {starts}
 #. one sentence of a longer line
-msgid "{menu_summary}{starts} Press Enter again to move."
-msgstr "{menu_summary}{starts}再按一次Enter即可继续。"
+msgid "Your level and record carry over."
+msgstr ""
+
+#. placeholders: {offer}, {current}
+msgid ""
+"{offer}. You leave your current company truck and start in the new "
+"carrier's truck. Your level and record carry over. {current}"
+msgstr ""
+
+msgid "Keep my current carrier"
+msgstr ""
+
+msgid "Accept offer and move"
+msgstr ""
+
+msgid "Look for work with relocation"
+msgstr ""
+
+msgid ""
+"Browse carriers hiring in other regions, including across the border."
+msgstr ""
+
+msgid "United States"
+msgstr ""
+
+msgid "Canada"
+msgstr "加拿大"
+
+#. placeholders: {offer}, {country}
+msgid "Move to {offer}, {country}"
+msgstr ""
+
+#. placeholders: {offer}
+msgid "Move to {offer}"
+msgstr ""
+
+msgid "Review the offer and where the company truck is waiting."
+msgstr ""
+
+msgid "Back to previous menu"
+msgstr ""
 
 msgid "Upgrades"
 msgstr "升级"
@@ -23990,9 +24269,6 @@ msgid ""
 "{booth}, {agency}. The officer asks for your passport and checks the "
 "in-transit manifest for this load."
 msgstr ""
-
-msgid "Canada"
-msgstr "加拿大"
 
 msgid "the United States"
 msgstr "美国"
@@ -44962,6 +45238,48 @@ msgstr "{count}厘米"
 
 msgid "{count} centimeter"
 msgstr "{count}厘米"
+
+#~ msgid ""
+#~ " You start at their {city} terminal, where your assigned truck is waiting."
+#~ msgstr " 你从他们在{city}的场站出发，分配给你的卡车已经在那里等着。"
+
+#~ msgid " The next load runs on their pay and their tractor."
+#~ msgstr " 下一单货由他们发薪水，开他们的牵引车。"
+
+#~ msgid "Your level and record come with you.{report}"
+#~ msgstr "你的级别和记录会一并带过去。{report}"
+
+#~ msgid "{carrier_name} hires you away from {former}."
+#~ msgstr "{carrier_name}把你从{former}挖走了。"
+
+#~ msgid ""
+#~ "{carrier_name} hires you away from {former}. Your level and record come "
+#~ "with you.{report}"
+#~ msgstr "{carrier_name}把你从{former}挖走了。你的级别和记录会一并带过去。{report}"
+
+#~ msgid "What another carrier needs before it hires you away."
+#~ msgstr "另一家承运商挖你过去之前需要什么。"
+
+#~ msgid "Move to {carrier_name}: double tap again to confirm"
+#~ msgstr "转到{carrier_name}：再次双击确认"
+
+#~ msgid "Move to {carrier_name}: press Enter again to confirm"
+#~ msgstr "换到{carrier_name}：再按一次Enter确认"
+
+#~ msgid "Move to {label}"
+#~ msgstr "换到{label}"
+
+#~ msgid "{carrier_name}. {menu_summary}{starts} Double tap again to move."
+#~ msgstr "{carrier_name}。{menu_summary}{starts}再双击一次即可继续。"
+
+#~ msgid "{menu_summary}{starts} Double tap again to move."
+#~ msgstr "{menu_summary}{starts}再双击一次即可继续。"
+
+#~ msgid "{carrier_name}. {menu_summary}{starts} Press Enter again to move."
+#~ msgstr "{carrier_name}。{menu_summary}{starts}再按一次Enter即可继续。"
+
+#~ msgid "{menu_summary}{starts} Press Enter again to move."
+#~ msgstr "{menu_summary}{starts}再按一次Enter即可继续。"
 
 #~ msgid "customs booth"
 #~ msgstr "海关检查亭"

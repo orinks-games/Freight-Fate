@@ -34,6 +34,7 @@ mod carrier_move;
 mod equipment;
 
 pub use buy_in::BuyInState;
+pub use carrier_move::CarrierMoveState;
 pub use equipment::{TruckShopState, UpgradeShopState, TRUCK_SHOP_NO_CARRIER};
 
 pub(super) fn save_business_change(ctx: &mut GameContext) {
@@ -53,9 +54,6 @@ pub struct BusinessStatusState {
     /// "Go back to company driving" was pressed once; the next press on it
     /// does it. Hands back every tractor, so it is never a single Enter.
     return_armed: bool,
-    /// The carrier a "Move to" row was pressed for once; the next press on
-    /// the same row moves. There is no moving back to the training fleet.
-    move_armed: Option<&'static str>,
     /// The ownership stage this screen was last opened on. Coming back to it
     /// on another stage (the buy-in bought a tractor) rebuilds every row, so
     /// focus goes to the top rather than onto whatever row now sits there.
@@ -76,7 +74,6 @@ impl BusinessStatusState {
                  terminal.",
             ),
             return_armed: false,
-            move_armed: None,
             entered_stage: None,
         }
     }

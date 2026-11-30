@@ -4588,6 +4588,123 @@ msgstr "Contents"
 msgid "us"
 msgstr "us"
 
+#. placeholders: {context}
+msgid "{context} has no source URL"
+msgstr ""
+
+#. placeholders: {context}
+msgid "{context} has no valid access date"
+msgstr ""
+
+#. placeholders: {context}
+msgid "{context} is derived or assumed and does not say how"
+msgstr ""
+
+#. placeholders: {context}, {text}
+msgid "{context} has an invalid date {text}"
+msgstr ""
+
+msgid "the operator needs a plain spoken name"
+msgstr ""
+
+msgid "the file"
+msgstr ""
+
+msgid "no ports or no routes"
+msgstr ""
+
+#. placeholders: {code}
+msgid "port {code}"
+msgstr ""
+
+#. placeholders: {context}
+msgid "{context} needs a city and a terminal name"
+msgstr ""
+
+#. placeholders: {context}
+msgid "{context} terminal is not plain text"
+msgstr ""
+
+msgid "the tractor lengths"
+msgstr ""
+
+msgid "tractor lengths must be positive"
+msgstr ""
+
+#. placeholders: {from}, {to}
+msgid "route {from} to {to}"
+msgstr ""
+
+#. placeholders: {name}
+msgid "{name} names a port the file does not list"
+msgstr ""
+
+#. placeholders: {name}
+msgid "{name} sails to itself"
+msgstr ""
+
+#. placeholders: {name}
+msgid "{name} check-in"
+msgstr ""
+
+#. placeholders: {name}
+msgid "{name} fare"
+msgstr ""
+
+#. placeholders: {name}
+msgid "{name} has a fare that is not positive and rising"
+msgstr ""
+
+#. placeholders: {name}
+msgid "{name} has no sailings"
+msgstr ""
+
+#. placeholders: {name}, {valid_from}
+msgid "{name} sailings from {valid_from}"
+msgstr ""
+
+#. placeholders: {context}
+msgid "{context} is not a range inside 2026"
+msgstr ""
+
+#. placeholders: {context}, {departs}
+msgid "{context} has an invalid departure time {departs}"
+msgstr ""
+
+#. placeholders: {context}
+msgid "{context} has no crossing time"
+msgstr ""
+
+#. placeholders: {context}
+msgid "{context} has an invalid weekday"
+msgstr ""
+
+#. placeholders: {context}
+msgid "{context} has an invalid week pattern"
+msgstr ""
+
+#. placeholders: {name}, {from}
+msgid "{name} break from {from}"
+msgstr ""
+
+#. placeholders: {context}
+msgid "{context} ends before it starts"
+msgstr ""
+
+#. placeholders: {name}, {format}, {shift}
+msgid ""
+"{name} has no sailing in the 14 days to {format} (weekdays moved {shift}) "
+"and no note saying why"
+msgstr ""
+
+#. placeholders: {name}
+msgid "{name} has no fare for a tractor"
+msgstr ""
+
+#. placeholders: {code}, {city}
+msgid "port {code} names {city}, which is not a map city"
+msgstr ""
+
 msgid "interstate"
 msgstr "interstate"
 
@@ -8578,6 +8695,12 @@ msgstr ""
 msgid "Truck: none. You have no carrier, so no tractor is assigned to you."
 msgstr "トラック：なし。運送会社がないので、トラクターは割り当てられていません。"
 
+msgid "Finish your current load before changing carriers."
+msgstr ""
+
+msgid "Settle the pay advance on your current load."
+msgstr "今の積荷の前払いを精算してください。"
+
 #. placeholders: {MOVE_UP_LEVEL}, {title}
 msgid "Reach level {MOVE_UP_LEVEL}: {title}."
 msgstr "レベル{MOVE_UP_LEVEL}、{title}に到達してください。"
@@ -8594,32 +8717,35 @@ msgstr "借りている額を返済してください。"
 msgid "Bring dispatch trust back to full with clean on-time runs."
 msgstr "期限内の無事故運行で、配車係の信頼をフルに戻してください。"
 
-msgid "Settle the pay advance on your current load."
-msgstr "今の積荷の前払いを精算してください。"
+msgid "Rebuild dispatch trust with clean on-time runs."
+msgstr ""
 
-#. placeholders: {city}
-msgid ""
-" You start at their {city} terminal, where your assigned truck is waiting."
-msgstr " {city}のターミナルから始めます。割り当てられたトラックがそこで待っています。"
+#. placeholders: {terminal}
+msgid " Your home is now {terminal}."
+msgstr ""
 
-msgid " The next load runs on their pay and their tractor."
-msgstr " 次の積荷は、その運送会社の給料とトラクターで走ります。"
-
-#. placeholders: {report}
+#. placeholders: {terminal}, {moved}
 #. one sentence of a longer line
-msgid "Your level and record come with you.{report}"
-msgstr "レベルと記録は引き継がれます。{report}"
-
-#. placeholders: {carrier_name}, {former}
-#. one sentence of a longer line
-msgid "{carrier_name} hires you away from {former}."
-msgstr "{carrier_name}が{former}からあなたを引き抜きます。"
-
-#. placeholders: {carrier_name}, {former}, {report}
 msgid ""
-"{carrier_name} hires you away from {former}. Your level and record come "
-"with you.{report}"
-msgstr "{carrier_name}が{former}から引き抜きます。レベルと記録は引き継がれます。{report}"
+"You start at their {terminal} terminal, where your assigned truck is "
+"waiting.{moved}"
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Your level and record come with you."
+msgstr ""
+
+#. placeholders: {name}, {former}
+#. one sentence of a longer line
+msgid "{name} hires you away from {former}."
+msgstr ""
+
+#. placeholders: {name}, {former}, {terminal}, {moved}
+msgid ""
+"{name} hires you away from {former}. Your level and record come with you. "
+"You start at their {terminal} terminal, where your assigned truck is "
+"waiting.{moved}"
+msgstr ""
 
 msgid "local"
 msgstr "ローカル"
@@ -12612,6 +12738,66 @@ msgstr "available"
 msgid "used"
 msgstr "使用済み"
 
+msgid "ferry crossing"
+msgstr ""
+
+msgid "booked"
+msgstr "予約済み"
+
+msgid "waiting"
+msgstr ""
+
+msgid "aboard"
+msgstr "積載中"
+
+msgid "landed"
+msgstr ""
+
+msgid "missed"
+msgstr ""
+
+msgid "January"
+msgstr "1月"
+
+msgid "February"
+msgstr "2月"
+
+msgid "March"
+msgstr "3月"
+
+msgid "April"
+msgstr "4月"
+
+msgid "May"
+msgstr "5月"
+
+msgid "July"
+msgstr "7月"
+
+msgid "August"
+msgstr "8月"
+
+msgid "September"
+msgstr "9月"
+
+msgid "October"
+msgstr "10月"
+
+msgid "December"
+msgstr "12月"
+
+#. placeholders: {days}
+msgid "{days} days"
+msgstr ""
+
+#. placeholders: {days_text}
+msgid "{days_text} 1 hour"
+msgstr ""
+
+#. placeholders: {days_text}, {h}
+msgid "{days_text} {h} hours"
+msgstr ""
+
 msgid "northwest territories"
 msgstr "ノースウエスト準州"
 
@@ -13580,14 +13766,8 @@ msgstr "28時間の制限まで、残り30分です。"
 msgid "The cattle have been aboard 28 hours."
 msgstr "牛は28時間乗っています。"
 
-msgid "booked"
-msgstr "予約済み"
-
 msgid "loading"
 msgstr "読み込み中"
-
-msgid "aboard"
-msgstr "積載中"
 
 msgid "unloading"
 msgstr "荷降ろし中"
@@ -14444,36 +14624,6 @@ msgstr "夏"
 msgid "autumn"
 msgstr "秋"
 
-msgid "January"
-msgstr "1月"
-
-msgid "February"
-msgstr "2月"
-
-msgid "March"
-msgstr "3月"
-
-msgid "April"
-msgstr "4月"
-
-msgid "May"
-msgstr "5月"
-
-msgid "July"
-msgstr "7月"
-
-msgid "August"
-msgstr "8月"
-
-msgid "September"
-msgstr "9月"
-
-msgid "October"
-msgstr "10月"
-
-msgid "December"
-msgstr "12月"
-
 #. placeholders: {f}
 msgid "{f} degrees Fahrenheit"
 msgstr "華氏{f}度"
@@ -14529,9 +14679,6 @@ msgstr "傾きを読み取れません。スワイプで操舵してください
 
 msgid "Tilt steering back."
 msgstr "傾き操舵が戻りました。"
-
-msgid "waiting"
-msgstr ""
 
 msgid "settling"
 msgstr ""
@@ -17426,6 +17573,25 @@ msgstr ""
 
 #. placeholders: {left}
 msgid "{left} min"
+msgstr ""
+
+msgid "state none; no timetable"
+msgstr ""
+
+msgid "state none; no port here"
+msgstr ""
+
+#. placeholders: {from}, {to}, {departs_h}, {arrives_h}, {fare}
+msgid ""
+"{from} to {to} departs_h {departs_h} arrives_h {arrives_h} fare {fare}"
+msgstr ""
+
+#. placeholders: {from}, {to}
+msgid "{from} to {to} no sailing"
+msgstr ""
+
+#. placeholders: {join}
+msgid "state none; {join}"
 msgstr ""
 
 #. placeholders: {key}, {carrier_key}, {home_city}, {home_terminal_city}
@@ -20678,6 +20844,75 @@ msgstr "今は、本拠地の近くにも州内にも、採用している運送
 msgid "Returns to the terminal."
 msgstr "ターミナルに戻ります。"
 
+#. placeholders: {town}
+msgid "Sailings from {town} and the fare for your truck."
+msgstr ""
+
+#. placeholders: {town}
+msgid "Ferry sailings from {town}"
+msgstr ""
+
+#. placeholders: {city}
+msgid "Ferry to {city}"
+msgstr ""
+
+#. placeholders: {money_text}
+#. one sentence of a longer line
+msgid "The fare is {money_text}."
+msgstr ""
+
+#. placeholders: {money_text}, {money_text2}
+msgid "The fare is {money_text}. You have {money_text2}."
+msgstr ""
+
+#. placeholders: {city}
+#. one sentence of a longer line
+msgid "Docked in {city}."
+msgstr ""
+
+#. placeholders: {city}, {weekday}, {time}, {span_text}
+msgid "Docked in {city}. {weekday}, {time}. {span_text} off duty."
+msgstr ""
+
+#. placeholders: {span_text}
+#. one sentence of a longer line
+msgid "{span_text} off duty."
+msgstr ""
+
+msgid " Cycle clock reset."
+msgstr " サイクルの時計をリセットしました。"
+
+#. placeholders: {grouped}
+msgid "Board for {grouped} dollars"
+msgstr ""
+
+#. placeholders: {sails}
+#. one sentence of a longer line
+msgid "Sails {sails}."
+msgstr ""
+
+#. placeholders: {sails}, {arrives}, {span_text}
+msgid "Sails {sails}. You arrive {arrives}. {span_text} off duty."
+msgstr ""
+
+#. placeholders: {arrives}
+#. one sentence of a longer line
+msgid "You arrive {arrives}."
+msgstr ""
+
+#. placeholders: {city}, {sails}, {arrives}, {grouped}
+msgid "{city}: sails {sails}, arrives {arrives}, {grouped} dollars"
+msgstr ""
+
+#. placeholders: {operator}, {span_text}
+msgid "{operator}. {span_text} aboard."
+msgstr ""
+
+#. placeholders: {span_text}
+#. one sentence of a longer line
+msgid "{span_text} aboard."
+msgstr ""
+
 msgid "job"
 msgstr "依頼"
 
@@ -20801,9 +21036,6 @@ msgstr "もう十分休んでいます。それでも寝るなら、もう一度
 
 msgid "terminal sleep"
 msgstr "ターミナルでの睡眠"
-
-msgid " Cycle clock reset."
-msgstr " サイクルの時計をリセットしました。"
 
 #. placeholders: {clock_text}, {time_of_day}, {cycle}
 #. one sentence of a longer line
@@ -20949,8 +21181,17 @@ msgstr "地元の販売店のトラクターです。トラックを買うか、
 
 msgid ""
 "Drive empty to a nearby city for its dispatch board. Costs fuel and hours "
+"of service, no load, no pay. The ferry to Bellingham sails from Haines and "
+"Skagway."
+msgstr ""
+
+msgid ""
+"Drive empty to a nearby city for its dispatch board. Costs fuel and hours "
 "of service, no load, no pay."
 msgstr "配車ボードを見に、近くの都市まで空荷で走ります。燃料と運転時間を使い、積荷も報酬もありません。"
+
+msgid "Ferry sailings"
+msgstr ""
 
 msgid ""
 "Fuel and repairs. Company drivers bill the carrier account, owner-operators "
@@ -21846,38 +22087,76 @@ msgstr "別の運送会社に移る。"
 msgid "Move to another carrier. {join}"
 msgstr "別の運送会社に移る。{join}"
 
-msgid "What another carrier needs before it hires you away."
-msgstr "別の運送会社が引き抜いて雇う前に必要なもの。"
+msgid "What you need before another carrier can hire you."
+msgstr ""
 
-#. placeholders: {carrier_name}
-msgid "Move to {carrier_name}: double tap again to confirm"
-msgstr "{carrier_name}に移る：もう一度ダブルタップで確定"
+msgid "Move to another carrier"
+msgstr ""
 
-#. placeholders: {carrier_name}
-msgid "Move to {carrier_name}: press Enter again to confirm"
-msgstr "{carrier_name}に移る：確定するにはもう一度 Enter を押してください"
+msgid ""
+"Review another company's driving seat, with or without moving your home."
+msgstr ""
 
-#. placeholders: {label}
-msgid "Move to {label}"
-msgstr "{label}に移る"
+msgid ""
+"Choose a carrier to review its offer. No change is made until you accept."
+msgstr ""
 
-#. placeholders: {carrier_name}, {menu_summary}, {starts}
-msgid "{carrier_name}. {menu_summary}{starts} Double tap again to move."
-msgstr "{carrier_name}。{menu_summary}{starts}進むには、もう一度ダブルタップします。"
+msgid "Carrier openings with relocation"
+msgstr ""
 
-#. placeholders: {menu_summary}, {starts}
+msgid "Confirm carrier change"
+msgstr ""
+
+msgid "That carrier offer is no longer available."
+msgstr ""
+
 #. one sentence of a longer line
-msgid "{menu_summary}{starts} Double tap again to move."
-msgstr "{menu_summary}{starts}進むには、もう一度ダブルタップします。"
+msgid ""
+"You leave your current company truck and start in the new carrier's truck."
+msgstr ""
 
-#. placeholders: {carrier_name}, {menu_summary}, {starts}
-msgid "{carrier_name}. {menu_summary}{starts} Press Enter again to move."
-msgstr "{carrier_name}。{menu_summary}{starts}進むには、もう一度 Enter を押します。"
-
-#. placeholders: {menu_summary}, {starts}
 #. one sentence of a longer line
-msgid "{menu_summary}{starts} Press Enter again to move."
-msgstr "{menu_summary}{starts}進むには、もう一度 Enter を押します。"
+msgid "Your level and record carry over."
+msgstr ""
+
+#. placeholders: {offer}, {current}
+msgid ""
+"{offer}. You leave your current company truck and start in the new "
+"carrier's truck. Your level and record carry over. {current}"
+msgstr ""
+
+msgid "Keep my current carrier"
+msgstr ""
+
+msgid "Accept offer and move"
+msgstr ""
+
+msgid "Look for work with relocation"
+msgstr ""
+
+msgid ""
+"Browse carriers hiring in other regions, including across the border."
+msgstr ""
+
+msgid "United States"
+msgstr ""
+
+msgid "Canada"
+msgstr "カナダ"
+
+#. placeholders: {offer}, {country}
+msgid "Move to {offer}, {country}"
+msgstr ""
+
+#. placeholders: {offer}
+msgid "Move to {offer}"
+msgstr ""
+
+msgid "Review the offer and where the company truck is waiting."
+msgstr ""
+
+msgid "Back to previous menu"
+msgstr ""
 
 msgid "Upgrades"
 msgstr "アップグレード"
@@ -24288,9 +24567,6 @@ msgid ""
 "{booth}, {agency}. The officer asks for your passport and checks the "
 "in-transit manifest for this load."
 msgstr ""
-
-msgid "Canada"
-msgstr "カナダ"
 
 msgid "the United States"
 msgstr "アメリカ"
@@ -45785,6 +46061,48 @@ msgstr "{count}センチメートル"
 
 msgid "{count} centimeter"
 msgstr "{count}センチメートル"
+
+#~ msgid ""
+#~ " You start at their {city} terminal, where your assigned truck is waiting."
+#~ msgstr " {city}のターミナルから始めます。割り当てられたトラックがそこで待っています。"
+
+#~ msgid " The next load runs on their pay and their tractor."
+#~ msgstr " 次の積荷は、その運送会社の給料とトラクターで走ります。"
+
+#~ msgid "Your level and record come with you.{report}"
+#~ msgstr "レベルと記録は引き継がれます。{report}"
+
+#~ msgid "{carrier_name} hires you away from {former}."
+#~ msgstr "{carrier_name}が{former}からあなたを引き抜きます。"
+
+#~ msgid ""
+#~ "{carrier_name} hires you away from {former}. Your level and record come "
+#~ "with you.{report}"
+#~ msgstr "{carrier_name}が{former}から引き抜きます。レベルと記録は引き継がれます。{report}"
+
+#~ msgid "What another carrier needs before it hires you away."
+#~ msgstr "別の運送会社が引き抜いて雇う前に必要なもの。"
+
+#~ msgid "Move to {carrier_name}: double tap again to confirm"
+#~ msgstr "{carrier_name}に移る：もう一度ダブルタップで確定"
+
+#~ msgid "Move to {carrier_name}: press Enter again to confirm"
+#~ msgstr "{carrier_name}に移る：確定するにはもう一度 Enter を押してください"
+
+#~ msgid "Move to {label}"
+#~ msgstr "{label}に移る"
+
+#~ msgid "{carrier_name}. {menu_summary}{starts} Double tap again to move."
+#~ msgstr "{carrier_name}。{menu_summary}{starts}進むには、もう一度ダブルタップします。"
+
+#~ msgid "{menu_summary}{starts} Double tap again to move."
+#~ msgstr "{menu_summary}{starts}進むには、もう一度ダブルタップします。"
+
+#~ msgid "{carrier_name}. {menu_summary}{starts} Press Enter again to move."
+#~ msgstr "{carrier_name}。{menu_summary}{starts}進むには、もう一度 Enter を押します。"
+
+#~ msgid "{menu_summary}{starts} Press Enter again to move."
+#~ msgstr "{menu_summary}{starts}進むには、もう一度 Enter を押します。"
 
 #~ msgid "customs booth"
 #~ msgstr "税関の検問所"

@@ -214,6 +214,15 @@ pub fn parked_at(world: &World, inputs: ParkedInputs<'_>) -> ParkedAt {
                 city_key: here,
             };
         }
+        // Off a ferry, the truck stands at the far port's terminal, which
+        // is no freight facility of the city.
+        if crate::data::ferries::ferries().is_some_and(|f| f.is_terminal(&here, facility)) {
+            return ParkedAt {
+                kind: ParkedKind::Facility,
+                name: facility.to_string(),
+                city_key: here,
+            };
+        }
     }
     for lot_type in ["travel_center", "truck_parking"] {
         if let Some(loc) = city.locations.iter().find(|l| l.facility_type == lot_type) {

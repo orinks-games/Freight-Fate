@@ -112,6 +112,7 @@ mod states_chain_assist;
 mod states_chain_work;
 mod states_city;
 mod states_city_dealer_units;
+mod states_city_ferry;
 mod states_city_garage;
 mod states_city_hos;
 mod states_city_pickup;
