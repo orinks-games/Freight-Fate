@@ -2,6 +2,7 @@ use super::*;
 use crate::data::ferries::{ferries, parse_ferries, FERRIES_FILE};
 use crate::data::world::get_world;
 use crate::sim::timezones::{ALASKA, PACIFIC};
+use chrono::NaiveDate;
 
 fn data() -> &'static FerryData {
     ferries().expect("ferries.json loads")
