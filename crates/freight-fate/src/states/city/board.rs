@@ -55,6 +55,10 @@ const ASSIGNED_INTRO_HELP: &str =
     "Assigned load. Enter accepts. Declining costs reputation and uses one of your declines, \
      which refill at your next promotion. F1 is details. Escape goes back.";
 
+/// Added to the board's help in an Alaska city.
+const ALASKA_FERRY_HELP: &str =
+    " Few loads leave Alaska. The ferry from Haines or Skagway sails to Bellingham.";
+
 const JOB_BOARD_TOUCH_HELP: &str = "Double tap accepts. Flick up with two fingers for job \
      details, and tap with three fingers for the market.";
 
@@ -248,6 +252,17 @@ impl JobBoardState {
             state.menu.index = held.min(state.jobs.len().saturating_sub(1));
         } else if let Some(recommended) = state.recommended_row(ctx) {
             state.menu.index = recommended;
+        }
+        // An owner-operator in Alaska learns where the way south is: few
+        // boards there post a load out (director, 2026-11-30). A company
+        // driver cannot board, so is not told.
+        let p = profile(ctx);
+        let in_alaska = ctx.world.city(&p.current_city).is_ok_and(|city| {
+            ff_core::sim::hos::HosRules::for_jurisdiction(&city.state)
+                == ff_core::sim::hos::HosRules::Alaska
+        });
+        if in_alaska && ff_core::models::business::is_owner_operator(&p.business_status) {
+            state.menu.intro_help.push_str(ALASKA_FERRY_HELP);
         }
         state
     }

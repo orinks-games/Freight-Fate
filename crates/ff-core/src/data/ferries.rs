@@ -368,7 +368,9 @@ impl FerryData {
                 .windows(2)
                 .any(|w| w[1].up_to_ft <= w[0].up_to_ft || w[1].usd < w[0].usd)
         {
-            return Err(bad(format!("{name} has a fare that is not positive and rising")));
+            return Err(bad(format!(
+                "{name} has a fare that is not positive and rising"
+            )));
         }
         if route.sailings.is_empty() {
             return Err(bad(format!("{name} has no sailings")));

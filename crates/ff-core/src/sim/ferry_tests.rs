@@ -30,10 +30,7 @@ fn sailing(from: &str, to: &str, now: f64) -> Sailing {
 }
 
 fn local(h: f64, zone: TimeZone) -> (NaiveDate, f64) {
-    (
-        local_date_2026(h, zone),
-        to_local(h, zone).rem_euclid(24.0),
-    )
+    (local_date_2026(h, zone), to_local(h, zone).rem_euclid(24.0))
 }
 
 fn sample() -> Sailing {
@@ -103,7 +100,10 @@ fn the_menu_page_moves_between_list_and_confirm() {
     let list = FerryMenuPage::Sailings;
     let confirm = list.next(FerryMenuEvent::Review("HNS".into())).unwrap();
     assert_eq!(confirm, FerryMenuPage::Confirm("HNS".into()));
-    assert_eq!(confirm.next(FerryMenuEvent::Back), Some(FerryMenuPage::Sailings));
+    assert_eq!(
+        confirm.next(FerryMenuEvent::Back),
+        Some(FerryMenuPage::Sailings)
+    );
     assert_eq!(list.next(FerryMenuEvent::Back), None);
     assert_eq!(confirm.next(FerryMenuEvent::Review("SGY".into())), None);
 }

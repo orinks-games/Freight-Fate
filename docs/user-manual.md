@@ -432,7 +432,7 @@ The map reaches past the lower 48:
 - **Ontario and Quebec**, from Windsor and Sarnia through London, Toronto, Ottawa and Montréal to Quebec City, and across the north on Highways 17 and 11 from Kenora and Thunder Bay to Sault Ste. Marie, Timmins and North Bay. In northern Quebec, Routes 172 and 138 run from Saguenay along the north shore to Baie-Comeau and Sept-Îles, with no ferry, and Chibougamau is reached from Saguenay on Routes 170 and 167 and from Val-d'Or on Route 113.
 - **New Brunswick, Nova Scotia and Prince Edward Island**, through the Houlton and Calais crossings, with the Cobequid Pass toll each way and the Confederation Bridge toll, which is charged only leaving Prince Edward Island.
 
-Some places have no road yet. Juneau, Ketchikan, Sitka, Kodiak, Cordova, Nome and Bethel are reached only by sea or air, and Newfoundland only by ferry, so none of them is on the map. The Taylor and Top of the World highways close for winter and are not on the map either. Not built yet: Route 138 east of Sept-Îles, The Pas and Flin Flon, Route 389 and Labrador, the James Bay Road, the Dempster Highway to Inuvik, and the ice roads.
+Some places have no road yet. Juneau, Ketchikan, Sitka, Kodiak, Cordova, Nome and Bethel are reached only by sea or air, and Newfoundland only by a ferry the game does not run yet, so none of them is on the map. The Taylor and Top of the World highways close for winter and are not on the map either. Not built yet: Route 138 east of Sept-Îles, The Pas and Flin Flon, Route 389 and Labrador, the James Bay Road, the Dempster Highway to Inuvik, and the ice roads.
 
 ### Freight in Alaska and Canada
 
@@ -441,6 +441,14 @@ Fairbanks, Seward, Valdez, Kenai and the other Alaska towns offer their real fre
 Dispatch offers loads from US cities into Canada and loads from Canada back to the United States. A US carrier may not haul between two Canadian towns, so a board in Canada offers only loads to the United States. Twin trailers, live cattle and placarded hazardous loads stay in their own country. A road load between Alaska and the lower 48 crosses Canada, so only a carrier that runs to Canada offers one, and it carries flatbed freight (steel, lumber, machinery, building materials) or food and refrigerated freight. Every national except Great Lakes Training Transport runs to Canada, and so do the regionals whose terminals sit near the border; local carriers stay home. A load's deadline includes time at customs.
 
 A Canadian carrier's board is the mirror. It offers loads inside Canada and loads to the United States, and in a US city only loads back to Canada; it never hauls between two US towns. Canadian nationals post the most US loads, regionals fewer, and the Canadian locals and Mattawa River Freight stay in Canada. Across all the Canadian careers, about one load in five goes to the United States, as in Canadian trucking.
+
+### Ferries
+
+The Alaska Marine Highway sails from Bellingham, Washington, to Haines and Skagway, between Haines and Skagway, and between Whittier and Valdez. The Bellingham ship sails once a week, on Friday evening, and takes about three days to Haines or Skagway; it does not sail in the last week of November. The day boat between Haines and Skagway takes about an hour. The Whittier and Valdez ferry takes five to six hours and does not sail from October to mid-January.
+
+An owner-operator with no load can board at the terminal in any of these towns: choose Ferry sailings. Each row names the far port, when the next sailing you can still check in for leaves, when it arrives on the far port's clock, and the fare for your truck. Enter opens the sailing; choose Board to pay the fare and cross. The game saves, the clock moves to the docking time, and you are parked at the far port's ferry terminal with its dispatch board. You hear where you docked, the day and time, and how long you were off duty, then the cycle reset, the new time zone and the new hours rules if any of them changed. A company driver has no ferry row: the carrier decides where its truck goes.
+
+The wait at the terminal and the crossing are logged off duty, as US rules allow when the driver is relieved of all duty aboard. A crossing of 10 hours or more resets your daily hours, and the Bellingham crossing is long enough to restart your cycle.
 
 ### Speeds, distances and money
 

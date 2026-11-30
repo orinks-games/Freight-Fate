@@ -196,8 +196,8 @@ pub fn next_sailing(
         let date = calendar_date(day_local);
         let date = date.with_year(2026).unwrap_or(date);
         for departure in route.departures_on(date) {
-            let departs_cal = day_local + f64::from(departure.departs_minute) / 60.0
-                - from_zone.offset_h;
+            let departs_cal =
+                day_local + f64::from(departure.departs_minute) / 60.0 - from_zone.offset_h;
             if departs_cal - check_in_h + 1e-9 < now_cal {
                 continue;
             }
@@ -244,7 +244,11 @@ pub fn day_text(at_cal_h: f64, now_cal_h: f64, zone: TimeZone) -> String {
     let date = local_date_2026(at_cal_h, zone);
     let weekday = crate::sim::season::WEEKDAY_NAMES[date.weekday().num_days_from_monday() as usize];
     if at_cal_h - now_cal_h >= 7.0 * 24.0 {
-        format!("{weekday} {} {}", MONTHS[date.month0() as usize], date.day())
+        format!(
+            "{weekday} {} {}",
+            MONTHS[date.month0() as usize],
+            date.day()
+        )
     } else {
         weekday.to_string()
     }

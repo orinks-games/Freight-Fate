@@ -5341,6 +5341,121 @@ msgstr "Mục lục"
 msgid "us"
 msgstr "us"
 
+#. placeholders: {context}
+msgid "{context} has no source URL"
+msgstr ""
+
+#. placeholders: {context}
+msgid "{context} has no valid access date"
+msgstr ""
+
+#. placeholders: {context}
+msgid "{context} is derived or assumed and does not say how"
+msgstr ""
+
+#. placeholders: {context}, {text}
+msgid "{context} has an invalid date {text}"
+msgstr ""
+
+msgid "the operator needs a plain spoken name"
+msgstr ""
+
+msgid "the file"
+msgstr ""
+
+msgid "no ports or no routes"
+msgstr ""
+
+#. placeholders: {code}
+msgid "port {code}"
+msgstr ""
+
+#. placeholders: {context}
+msgid "{context} needs a city and a terminal name"
+msgstr ""
+
+#. placeholders: {context}
+msgid "{context} terminal is not plain text"
+msgstr ""
+
+msgid "the tractor lengths"
+msgstr ""
+
+msgid "tractor lengths must be positive"
+msgstr ""
+
+#. placeholders: {from}, {to}
+msgid "route {from} to {to}"
+msgstr ""
+
+#. placeholders: {name}
+msgid "{name} names a port the file does not list"
+msgstr ""
+
+#. placeholders: {name}
+msgid "{name} sails to itself"
+msgstr ""
+
+#. placeholders: {name}
+msgid "{name} check-in"
+msgstr ""
+
+#. placeholders: {name}
+msgid "{name} fare"
+msgstr ""
+
+#. placeholders: {name}
+msgid "{name} has a fare that is not positive and rising"
+msgstr ""
+
+#. placeholders: {name}
+msgid "{name} has no sailings"
+msgstr ""
+
+#. placeholders: {name}, {valid_from}
+msgid "{name} sailings from {valid_from}"
+msgstr ""
+
+#. placeholders: {context}
+msgid "{context} is not a range inside 2026"
+msgstr ""
+
+#. placeholders: {context}, {departs}
+msgid "{context} has an invalid departure time {departs}"
+msgstr ""
+
+#. placeholders: {context}
+msgid "{context} has no crossing time"
+msgstr ""
+
+#. placeholders: {context}
+msgid "{context} has an invalid weekday"
+msgstr ""
+
+#. placeholders: {context}
+msgid "{context} has an invalid week pattern"
+msgstr ""
+
+#. placeholders: {name}, {from}
+msgid "{name} break from {from}"
+msgstr ""
+
+#. placeholders: {context}
+msgid "{context} ends before it starts"
+msgstr ""
+
+#. placeholders: {name}, {day}
+msgid "{name} has no sailing in the 14 days to {day} and no note saying why"
+msgstr ""
+
+#. placeholders: {name}
+msgid "{name} has no fare for a tractor"
+msgstr ""
+
+#. placeholders: {code}, {city}
+msgid "port {code} names {city}, which is not a map city"
+msgstr ""
+
 msgid "interstate"
 msgstr "xa lộ liên bang"
 
@@ -14142,6 +14257,66 @@ msgstr "available"
 msgid "used"
 msgstr "đã dùng"
 
+msgid "ferry crossing"
+msgstr ""
+
+msgid "booked"
+msgstr "đã đặt"
+
+msgid "waiting"
+msgstr ""
+
+msgid "aboard"
+msgstr "đã lên xe"
+
+msgid "landed"
+msgstr ""
+
+msgid "missed"
+msgstr ""
+
+msgid "January"
+msgstr "Tháng Một"
+
+msgid "February"
+msgstr "Tháng Hai"
+
+msgid "March"
+msgstr "Tháng Ba"
+
+msgid "April"
+msgstr "Tháng Tư"
+
+msgid "May"
+msgstr "Tháng Năm"
+
+msgid "July"
+msgstr "Tháng Bảy"
+
+msgid "August"
+msgstr "Tháng Tám"
+
+msgid "September"
+msgstr "Tháng Chín"
+
+msgid "October"
+msgstr "Tháng Mười"
+
+msgid "December"
+msgstr "Tháng Mười Hai"
+
+#. placeholders: {days}
+msgid "{days} days"
+msgstr ""
+
+#. placeholders: {days_text}
+msgid "{days_text} 1 hour"
+msgstr ""
+
+#. placeholders: {days_text}, {h}
+msgid "{days_text} {h} hours"
+msgstr ""
+
 # same as English
 msgid "northwest territories"
 msgstr "northwest territories"
@@ -15144,14 +15319,8 @@ msgstr "Còn 30 phút nữa là hết giới hạn 28 giờ."
 msgid "The cattle have been aboard 28 hours."
 msgstr "Bò đã ở trên xe 28 giờ."
 
-msgid "booked"
-msgstr "đã đặt"
-
 msgid "loading"
 msgstr "đang bốc hàng"
-
-msgid "aboard"
-msgstr "đã lên xe"
 
 msgid "unloading"
 msgstr "đang dỡ hàng"
@@ -16015,36 +16184,6 @@ msgstr "mùa hè"
 msgid "autumn"
 msgstr "mùa thu"
 
-msgid "January"
-msgstr "Tháng Một"
-
-msgid "February"
-msgstr "Tháng Hai"
-
-msgid "March"
-msgstr "Tháng Ba"
-
-msgid "April"
-msgstr "Tháng Tư"
-
-msgid "May"
-msgstr "Tháng Năm"
-
-msgid "July"
-msgstr "Tháng Bảy"
-
-msgid "August"
-msgstr "Tháng Tám"
-
-msgid "September"
-msgstr "Tháng Chín"
-
-msgid "October"
-msgstr "Tháng Mười"
-
-msgid "December"
-msgstr "Tháng Mười Hai"
-
 #. placeholders: {f}
 msgid "{f} degrees Fahrenheit"
 msgstr "{f} độ F"
@@ -16100,9 +16239,6 @@ msgstr "Không đọc được độ nghiêng. Hãy vuốt để đánh lái."
 
 msgid "Tilt steering back."
 msgstr "Đã bật lại lái bằng nghiêng máy."
-
-msgid "waiting"
-msgstr ""
 
 msgid "settling"
 msgstr ""
@@ -19192,6 +19328,25 @@ msgstr ""
 msgid "{left} min"
 msgstr ""
 
+msgid "state none; no timetable"
+msgstr ""
+
+msgid "state none; no port here"
+msgstr ""
+
+#. placeholders: {from}, {to}, {departs_h}, {arrives_h}, {fare}
+msgid ""
+"{from} to {to} departs_h {departs_h} arrives_h {arrives_h} fare {fare}"
+msgstr ""
+
+#. placeholders: {from}, {to}
+msgid "{from} to {to} no sailing"
+msgstr ""
+
+#. placeholders: {join}
+msgid "state none; {join}"
+msgstr ""
+
 #. placeholders: {key}, {carrier_key}, {home_city}, {home_terminal_city}
 msgid ""
 "{key}; carrier {carrier_key}; home_city {home_city}; home_terminal_city "
@@ -21714,6 +21869,11 @@ msgstr ""
 "Escape để quay lại."
 
 msgid ""
+" Few loads leave Alaska. The ferry from Haines or Skagway sails to "
+"Bellingham."
+msgstr ""
+
+msgid ""
 "Double tap accepts. Flick up with two fingers for job details, and tap with "
 "three fingers for the market."
 msgstr ""
@@ -22695,6 +22855,80 @@ msgstr ""
 msgid "Returns to the terminal."
 msgstr "Quay lại trạm."
 
+#. placeholders: {town}
+msgid "Sailings from {town} and the fare for your truck."
+msgstr ""
+
+#. placeholders: {town}
+msgid "Ferry sailings from {town}"
+msgstr ""
+
+msgid ""
+"You and the truck ride the ferry and arrive at the far port. The wait and "
+"the crossing are off duty. Escape returns to the terminal."
+msgstr ""
+
+#. placeholders: {city}
+msgid "Ferry to {city}"
+msgstr ""
+
+#. placeholders: {money_text}
+#. one sentence of a longer line
+msgid "The fare is {money_text}."
+msgstr ""
+
+#. placeholders: {money_text}, {money_text2}
+msgid "The fare is {money_text}. You have {money_text2}."
+msgstr ""
+
+#. placeholders: {city}
+#. one sentence of a longer line
+msgid "Docked in {city}."
+msgstr ""
+
+#. placeholders: {city}, {weekday}, {time}, {span_text}
+msgid "Docked in {city}. {weekday}, {time}. {span_text} off duty."
+msgstr ""
+
+#. placeholders: {span_text}
+#. one sentence of a longer line
+msgid "{span_text} off duty."
+msgstr ""
+
+msgid " Cycle clock reset."
+msgstr " Đã đặt lại đồng hồ chu kỳ."
+
+#. placeholders: {grouped}
+msgid "Board for {grouped} dollars"
+msgstr ""
+
+#. placeholders: {sails}
+#. one sentence of a longer line
+msgid "Sails {sails}."
+msgstr ""
+
+#. placeholders: {sails}, {arrives}
+msgid "Sails {sails}. You arrive {arrives}."
+msgstr ""
+
+#. placeholders: {arrives}
+#. one sentence of a longer line
+msgid "You arrive {arrives}."
+msgstr ""
+
+#. placeholders: {city}, {sails}, {arrives}, {grouped}
+msgid "{city}: sails {sails}, arrives {arrives}, {grouped} dollars"
+msgstr ""
+
+#. placeholders: {operator}, {span_text}
+msgid "{operator}. {span_text} aboard."
+msgstr ""
+
+#. placeholders: {span_text}
+#. one sentence of a longer line
+msgid "{span_text} aboard."
+msgstr ""
+
 msgid "job"
 msgstr "đơn hàng"
 
@@ -22822,9 +23056,6 @@ msgstr "Bạn đã nghỉ đủ giấc rồi. Nhấn Enter lần nữa nếu v�
 
 msgid "terminal sleep"
 msgstr "ngủ nghỉ tại trạm"
-
-msgid " Cycle clock reset."
-msgstr " Đã đặt lại đồng hồ chu kỳ."
 
 #. placeholders: {clock_text}, {time_of_day}, {cycle}
 #. one sentence of a longer line
@@ -22991,6 +23222,9 @@ msgid ""
 msgstr ""
 "Chạy xe rỗng tới thành phố lân cận để xem bảng đơn hàng ở đó. Tốn dầu và "
 "giờ lái quy định, không hàng hóa, không tiền công."
+
+msgid "Ferry sailings"
+msgstr ""
 
 msgid ""
 "Fuel and repairs. Company drivers bill the carrier account, owner-operators "
