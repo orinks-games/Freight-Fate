@@ -22,6 +22,7 @@
 
 ### Fixed
 
+- **On Android, letters typed on a keyboard now reach the driver name and other text fields.** Each letter is spoken as you type it.
 - **Radio status says whether the station is a favorite.** O only saves it; Shift+O removes it. (#897)
 - **Saving a radio favorite keeps your place on the dial.** (#825)
 - **Call dispatch has a Back option to hang up.** (#823)
