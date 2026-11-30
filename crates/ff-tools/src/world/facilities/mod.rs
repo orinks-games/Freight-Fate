@@ -37,6 +37,10 @@ pub mod screen;
 pub mod segments;
 // The street-detail stage is its first caller.
 #[allow(dead_code)]
+pub mod street_chain;
+#[cfg(test)]
+mod street_chain_tests;
+#[allow(dead_code)]
 pub mod town;
 #[allow(dead_code)]
 pub mod yard_roads;

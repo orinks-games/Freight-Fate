@@ -6,6 +6,8 @@
 use ff_core::pyfmt::round_py_n;
 
 use super::common::haversine_mi;
+use super::street_chain::StreetDetail;
+use crate::pyjson::{Object, Value};
 
 /// What to call a road the map has no name for. A service way really is a
 /// service road and an unnamed residential street really is a side street;
@@ -60,6 +62,25 @@ pub struct Segment {
     /// Unrounded miles, and the miles a `maxspeed` tag covers.
     pub raw_miles: f64,
     pub read_miles: f64,
+    /// The limit's provenance and the controls, once
+    /// [`annotate`](super::street_chain::annotate) has filled them.
+    pub detail: Option<StreetDetail>,
+}
+
+impl Segment {
+    /// The segment as a row holds it, before the writer's cleaning.
+    pub fn to_value(&self) -> Value {
+        let mut out = Object::new();
+        out.insert("road", self.road.as_str().into());
+        out.insert("miles", self.miles.into());
+        out.insert("cue", self.cue.as_str().into());
+        out.insert("speed_mph", self.speed_mph.into());
+        out.insert("turn_deg", self.turn_deg.into());
+        if let Some(detail) = &self.detail {
+            detail.write_into(&mut out);
+        }
+        Value::Object(out)
+    }
 }
 
 /// A run of edges on one road, before it is worded.
@@ -318,6 +339,7 @@ pub fn collapse_segments(
             end_edge: run.end_edge,
             raw_miles: run.miles,
             read_miles: run.speed_miles.iter().map(|(_, miles)| miles).sum(),
+            detail: None,
         });
     }
     if let Some(max) = max_segments {

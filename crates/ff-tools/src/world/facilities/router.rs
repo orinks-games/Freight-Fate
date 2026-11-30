@@ -21,6 +21,7 @@ use super::screen::{tag, TagList};
 use super::segments::{
     collapse_segments, RawEdge, Segment, JUNCTION_LINK, UNNAMED_SERVICE, UNNAMED_STREET,
 };
+use super::street_chain::{control_of, ControlKind, Facing};
 use super::yard_roads::{bans_trucks, is_blocking_barrier, is_yard_road, yard_road_path};
 use crate::world::osm::bake::way_reading_in;
 
@@ -191,6 +192,8 @@ pub struct RouteGraph {
     pub service: HashSet<(i64, i64)>,
     pub major: HashSet<(i64, i64)>,
     pub street_deg: HashMap<i64, u32>,
+    /// The signal, stop and give-way nodes on this graph's roads.
+    pub controls: HashMap<i64, (ControlKind, Facing)>,
 }
 
 impl RouteGraph {
@@ -241,6 +244,7 @@ pub struct RoadNet {
     ways: Vec<NetWay>,
     cells: HashMap<(i32, i32), Vec<u32>>,
     barriers: HashSet<i64>,
+    controls: HashMap<i64, (ControlKind, Facing)>,
     truck_legal: bool,
 }
 
@@ -254,6 +258,11 @@ impl RoadNet {
             ways: Vec::new(),
             cells: HashMap::new(),
             barriers: HashSet::new(),
+            controls: clip
+                .node_tags
+                .iter()
+                .filter_map(|(id, tags)| control_of(tags).map(|found| (*id, found)))
+                .collect(),
             truck_legal: opts.truck_legal,
         };
         if opts.yard_roads {
@@ -364,6 +373,12 @@ impl RoadNet {
             .iter()
             .copied()
             .filter(|n| g.nodes.contains_key(n) || g.yard_nodes.contains_key(n))
+            .collect();
+        g.controls = self
+            .controls
+            .iter()
+            .filter(|(n, _)| g.nodes.contains_key(n))
+            .map(|(n, found)| (*n, *found))
             .collect();
         g
     }
