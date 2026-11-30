@@ -212,6 +212,19 @@ impl UpdatePromptState {
             .settings
             .update_mirror_enabled
             .then(|| ctx.settings.update_mirror_prefix.clone());
+        // The rap station's pack is asked about once, here, while the
+        // player has never answered.
+        let choice =
+            ff_core::radio_rap::install::Choice::from_setting(&ctx.settings.radio_rap_pack);
+        if choice == ff_core::radio_rap::install::Choice::Undecided
+            && !ctx.services.rap_pack.installed()
+        {
+            ctx.replace_state(crate::states::rap_pack_offer::RapPackOfferState::new(
+                self.info.clone(),
+                mirror,
+            ));
+            return;
+        }
         ctx.replace_state(UpdateDownloadState::new_with_mirror(
             self.info.clone(),
             mirror,

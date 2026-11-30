@@ -55,6 +55,7 @@ pub mod online_hub;
 pub mod online_offer;
 pub mod online_states;
 pub mod problem_report;
+pub mod rap_pack_offer;
 pub mod save_notice;
 pub mod text_entry;
 pub mod update;
