@@ -5490,12 +5490,50 @@ branch. The older Phase A/B plan checklists are not a live completion list.
 - [x] **Whittier tunnel.** Whittier is connected through the Anton Anderson
       Memorial Tunnel, including its published alternating vehicle gates and
       Bear Valley round-trip toll.
-- [ ] **Ferries of any kind.** A verified freight need is required before a
-      ferry becomes a driveable route.
+- [x] **Ferries of any kind.** The ferry is a time jump (owner ruling,
+      2026-11-30): an owner-operator with no load boards at the terminal
+      (Ferry sailings; owner-operators only is the director's decision,
+      following the owner's 2026-08-20 bobtail ruling) and the career
+      resumes at the far port's ferry terminal, the wait and the crossing
+      off duty. Sailings are met on the weekday the game names the day. Alaska Marine Highway
+      timetables and check-in times for all of 2026 are in
+      `data/ferries.json`, read from the operator's season schedules;
+      `docs/ferry-design.md` has the format and the state table.
+- [ ] (Found along the way) **Ferry fares are assumed.** The operator
+      prices only in its booking tool, with prices that rise as space
+      sells, and commercial vehicles through its Commercial Services Desk;
+      every fare in `data/ferries.json` is a stated per-foot assumption until
+      someone prices a sailing.
+- [ ] (Found along the way) **Ferry times are read by eye** from the
+      operator's schedule graphs (about half an hour either way), and the
+      2026-27 winter graphs carry placeholder dates, so which Friday sails
+      direct to Skagway after October is assumed. Re-read from the published
+      timetable when it is out.
+- [ ] (Found along the way) **A menu's intro help is never spoken on
+      desktop when the menu has rows**: F1 reads the focused row's help, and
+      the intro is heard only on an empty menu. Sweep which menus keep
+      information only there.
+- [ ] **Ferry weather cancellations.** No sailing is ever cancelled for
+      weather.
+- [ ] **A full ship.** The Bellingham ships carry 16 or 17 commercial vans,
+      the Aurora 7; the game never runs out of space.
+- [ ] **Cabins.** A cabin aboard changes nothing; the span stays off duty
+      (FMCSA guidance on 395.2, question 12).
+- [ ] **A driven ramp.** Boarding and coming off the ship are not driven.
+- [ ] **Loads that ride a ferry (Brief C)**, company drivers included. The
+      operator takes no trailer over 48 feet, no vehicle over 70 feet on the
+      Bellingham ships or 60 feet on the Aurora and the day boats, and no
+      truck over 70,000 pounds gross, so a 53-foot trailer cannot board.
+- [ ] **Ferry-only towns (Brief D):** Juneau, Ketchikan, Kodiak, Cordova.
+- [ ] **Newfoundland ferry** (Marine Atlantic, North Sydney to Port aux
+      Basques).
+- [ ] **Vancouver Island and Quebec ferries.**
 - [ ] **Cape May–Lewes ferry.** Cape May is on the map since 2026-11-22 and
       the ferry carries trucks across Delaware Bay to Lewes; it waits for
       ferries, and Lewes is not a city yet.
-- [ ] **Whittier–Valdez ferry.** No service or verified freight slice is modeled.
+- [x] **Whittier–Valdez ferry.** M/V Aurora, from mid-January to the end of
+      September in 2026 (overhaul from 1 October to 5 March 2027), as a
+      passage from the terminal; no freight rides it yet.
 - [ ] **Whittier tunnel special movements.** Permits for 10–11 foot loads and
       special Class E openings remain open.
 - [ ] **Whittier overnight parking.** Needs a real, verified facility. Until

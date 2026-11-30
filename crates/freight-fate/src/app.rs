@@ -435,6 +435,45 @@ impl PlayerInputFrame<'_> {
         }
     }
 
+    /// The ferry as `status` reports it: the passage state, and at a ferry
+    /// port the next sailing and fare on each route. A passage from the
+    /// terminal runs inside one confirm, so between tool calls it is none.
+    pub fn ferry_state(&self) -> String {
+        use ff_core::sim::ferry::{fare_for, next_sailing, port_zone, truck_length_ft};
+        let Some(p) = self.app.ctx.profile.as_ref() else {
+            return "no_career".to_string();
+        };
+        let Some(data) = ff_core::data::ferries::ferries() else {
+            return "state none; no timetable".to_string();
+        };
+        let world = self.app.ctx.world;
+        let routes = data.routes_from(&p.current_city);
+        if routes.is_empty() {
+            return "state none; no port here".to_string();
+        }
+        let clock = ff_core::sim::ferry::FerryClock {
+            shift_h: p.player_calendar_hours() - p.game_hours,
+            live_now: p.live_calendar.then(|| chrono::Local::now().naive_local()),
+        };
+        let length = truck_length_ft(data, &p.active_truck_key(), None);
+        let rows: Vec<String> = routes
+            .iter()
+            .map(|route| {
+                let zone = port_zone(world, data, &route.from);
+                let sailing = next_sailing(route, zone, p.game_hours, clock);
+                let fare = fare_for(route, length).unwrap_or(0.0);
+                match sailing {
+                    Some(s) => format!(
+                        "{} to {} departs_h {:.2} arrives_h {:.2} fare {fare:.0}",
+                        route.from, route.to, s.departs_h, s.arrives_h
+                    ),
+                    None => format!("{} to {} no sailing", route.from, route.to),
+                }
+            })
+            .collect();
+        format!("state none; {}", rows.join("; "))
+    }
+
     /// The carry-over as `status` reports it: the state key, the carrier
     /// and where the driver lives, or "no_career".
     pub fn carryover_state(&self) -> String {

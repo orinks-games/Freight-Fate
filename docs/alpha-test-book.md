@@ -77,8 +77,10 @@ that is refused, or a 1.9 backup that changed.
 
 Don't report these as missing; they are planned:
 
-- No ferries: Juneau, Kodiak, Newfoundland and the other places with no
-  road are not on the map.
+- Ferries run only from Bellingham to Haines and Skagway, between Haines
+  and Skagway, and between Whittier and Valdez, for owner-operators with
+  no load. Juneau, Kodiak, Newfoundland and the other places with no road
+  are not on the map.
 - Not yet built: Route 138 east of Sept-Îles, The Pas and Flin Flon,
   Route 389 and Labrador, the James Bay Road, the Dempster Highway to
   Inuvik, the Liard Highway, and the Taylor and Top of the World
