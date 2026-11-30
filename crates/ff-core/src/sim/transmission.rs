@@ -282,17 +282,18 @@ impl Transmission {
             return Some(self.gear);
         }
         // The comfort hold between shifts never delays engine protection
-        // (road past the jake ceiling upshifts NOW) -- and above the launch
-        // box it never delays an upshift the revs have already earned. Two
-        // owner rulings meet here: the hold IS part of the approved stately
-        // launch feel through the low gears (each gear revs out, then a
-        // beat), but past gear five the same hold left the engine hanging
-        // at the crest of the pull -- the driver heard the rev top out and
-        // then waited a second for the gear (owner report, 2026-07-23).
-        // After an upshift the rpm falls a whole ratio step, so up there
-        // the rev-out time is all the anti-hunt spacing the box needs.
-        let earned_upshift =
-            self.gear >= 5 && throttle > 0.2 && rpm > upshift_rpm && can_upshift && !braking;
+        // (road past the jake ceiling upshifts NOW), and never delays an
+        // upshift the revs have earned under power, in any gear. Past gear
+        // five the hold left the engine hanging at the crest of the pull
+        // (owner report, 2026-07-23); through the low box it held each gear
+        // on the 2,200 limiter for half a second, which read as an engine
+        // revving with the truck not moving (Orinks, 2026-11-30, overruling
+        // the July "each gear revs out, then a beat"). After an upshift the
+        // rpm falls a whole ratio step, so the rev-out time is all the
+        // anti-hunt spacing a power upshift needs. The hold still spaces
+        // everything else: downshifts, shifts while braking or on the jake,
+        // a grade hold, and light-throttle upshifts.
+        let earned_upshift = throttle > 0.2 && rpm > upshift_rpm && can_upshift && !braking;
         if self.gear_hold_timer < minimum_shift_interval_s
             && !(engine_braking && rpm > JAKE_MAX_RPM)
             && !earned_upshift
@@ -716,10 +717,11 @@ mod tests {
 
     #[test]
     fn test_auto_respects_minimum_interval_between_shifts() {
+        // Light throttle: the hold spaces upshifts the pedal has not earned.
         let mut tr = auto(2);
         let args = AutoUpdateArgs {
             rpm: 1800.0,
-            throttle: 0.8,
+            throttle: 0.15,
             moving: true,
             minimum_shift_interval_s: 3.5,
             ..Default::default()
@@ -730,6 +732,31 @@ mod tests {
         assert_eq!(tr.auto_update(args), None);
         tr.update(2.5);
         assert_eq!(tr.auto_update(args), Some(4));
+    }
+
+    #[test]
+    fn test_an_earned_power_upshift_skips_the_hold_in_the_low_box() {
+        // Under power the revs past the shift point earn the gear at once, so
+        // a low gear never waits on the limiter for the comfort interval.
+        let mut tr = auto(2);
+        let args = AutoUpdateArgs {
+            rpm: 1800.0,
+            throttle: 0.8,
+            moving: true,
+            minimum_shift_interval_s: 3.5,
+            ..Default::default()
+        };
+        assert_eq!(tr.auto_update(args), Some(3));
+        tr.update(0.5);
+        assert!(!tr.shifting());
+        assert_eq!(tr.auto_update(args), Some(4));
+        // Braking still holds the gear through the interval.
+        tr.update(0.5);
+        let braking = AutoUpdateArgs {
+            braking: true,
+            ..args
+        };
+        assert_eq!(tr.auto_update(braking), None);
     }
 
     #[test]

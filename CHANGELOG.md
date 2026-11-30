@@ -115,6 +115,7 @@
 - **Gearshifts, the turbo's pressure release, and the engine brake now use real vehicle recordings instead of synthesized sounds.** Saved classic engine-brake settings migrate to recorded playback.
 - **The main engine and startup now use approved stereo cab recordings in installed builds.**
 - **The engine plays Mack cab recordings taken about every 100 RPM, so most of the range no longer sounds sped up or slowed down.** Pulling and coasting sound different.
+- **Automatic trucks now shift the low gears near 1,800 RPM instead of holding the engine at its limit.** Lighter loads skip gears when pulling away.
 - **The turbo spool and pressure release are now real Mack recordings.**
 - **Engine shutdown now uses a matching Mack cab recording.**
 - **Bridge crossings now play a concrete deck bed, recorded steel-grate hum, and clearer water ambience.** Highway seams now use recorded bumps.

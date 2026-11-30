@@ -238,7 +238,10 @@ fn test_loaded_automatic_uses_progressive_early_upshifts() {
         .map(|(when, _)| *when)
         .collect();
     assert_eq!(early_times.len(), 4);
-    assert!(early_times.windows(2).all(|w| w[1] - w[0] >= 1.5));
+    // Each low gear is pulled to the power shift point and shifted there,
+    // not held on the limiter for the comfort interval (Orinks, 2026-11-30):
+    // a loaded rig still spends most of a second in each.
+    assert!(early_times.windows(2).all(|w| w[1] - w[0] >= 0.7));
 }
 
 #[test]
@@ -434,8 +437,10 @@ fn test_automatic_does_not_rush_through_low_gears_on_launch() {
 
     drive(&mut t, 5.0);
 
+    // Five seconds in, a loaded rig is through the short low gears and into
+    // fifth at most, still at city-street pace.
     assert!((5.0..=13.0).contains(&t.speed_mph()));
-    assert!(t.transmission.gear <= 4);
+    assert!(t.transmission.gear <= 5);
 }
 
 #[test]

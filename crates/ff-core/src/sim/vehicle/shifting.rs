@@ -13,6 +13,28 @@ use crate::sim::transmission::{
 /// weak end of the torque curve and bogs away the weight advantage.
 const SKIP_LANDING_EMPTY_RPM: f64 = 780.0;
 
+/// Full-throttle upshift point through the low box (gears 1 to 5): the top
+/// of the power band, where gears 6 and up already shift. The low gears used
+/// to rev on toward 1,980 and, with the comfort hold, wait on the 2,200
+/// limiter for half a second a gear -- "the engine is revving but isn't
+/// moving" (Orinks, 2026-11-30). Light throttle keeps the economy points.
+pub(crate) const LOW_BOX_POWER_SHIFT_RPM: f64 = 1775.0;
+
+/// Highest gear the launch rules (the power shift point above and the skip
+/// test below) apply to: the low box, where each gear covers a few mph.
+pub(crate) const LOW_BOX_TOP_GEAR: i32 = 5;
+
+/// A skip out of the low box is taken only if the gear it lands in can still
+/// accelerate the whole rig at this rate on the road it is on. Calibrated
+/// against this engine model, not a published figure: on the flat a heavy
+/// hauler at its legal gross makes 1.55 to 1.61 m/s^2 in the gear a low-box
+/// skip lands in, 15 tons 1.3 to 2.1, 5 tons 1.9 to 2.8 and an empty truck
+/// 3.2 (the traction cap). 1.75 sits just over the gross figure, so a truck
+/// at gross walks through every gear and the lighter the load the more it
+/// skips; a downgrade can tip a near-gross truck into a skip, which is what
+/// a driver would do there too.
+pub(crate) const SKIP_LAUNCH_MIN_ACCEL_MPS2: f64 = 1.75;
+
 impl TruckState {
     /// Run automatic shifting from road-speed-coupled RPM (immune to the
     /// free-revving RPM spike during a shift's torque interruption).
@@ -73,9 +95,18 @@ impl TruckState {
         // the low, economy-minded progression, so gentle driving still upshifts
         // early and quietly.
         let launch_taper = (1.0 - (current_gear - 1) as f64 / 7.0).max(0.0);
-        let throttle_raise = 600.0 * (self.throttle - 0.15).max(0.0) * launch_taper;
-        let upshift_rpm =
-            (self.specs.max_rpm * 0.9).min(progressive + load_raise + grade_raise + throttle_raise);
+        let economy_rpm = progressive + load_raise + grade_raise;
+        let upshift_rpm = if current_gear <= LOW_BOX_TOP_GEAR {
+            // Through the low box full throttle shifts at the top of the power
+            // band (plus the grade's raise), blending from the economy point
+            // as the pedal goes down.
+            let pedal = ((self.throttle - 0.15) / 0.85).clamp(0.0, 1.0);
+            let power_rpm = (LOW_BOX_POWER_SHIFT_RPM + grade_raise).max(economy_rpm);
+            economy_rpm + (power_rpm - economy_rpm) * pedal
+        } else {
+            economy_rpm + 600.0 * (self.throttle - 0.15).max(0.0) * launch_taper
+        };
+        let upshift_rpm = (self.specs.max_rpm * 0.9).min(upshift_rpm);
         let mut upshift_steps = 1;
         if 0 < tr.gear && tr.gear < tr.num_gears() && self.grade <= 0.01 {
             // Real drivers skip gears when the load allows instead of
@@ -87,10 +118,21 @@ impl TruckState {
             // with the load to the torque peak, which a full load never
             // reaches from the gear below, so a grossed-out truck still takes
             // every gear. The skip gear must also out-pull the road.
+            //
+            // Out of the low box the deciding test is the acceleration the
+            // landing gear leaves (`SKIP_LAUNCH_MIN_ACCEL_MPS2`), with the
+            // landing floor held at the empty truck's lug floor: there a
+            // skip from the power shift point lands near 950 rpm, which a
+            // load-scaled floor rising to the torque peak would never allow.
             let skip_gear = tr.num_gears().min(tr.gear + 2);
             let landing_rpm = self.coupled_rpm(Some(skip_gear));
-            let landing_floor = SKIP_LANDING_EMPTY_RPM
-                + (self.specs.peak_torque_rpm - SKIP_LANDING_EMPTY_RPM) * load_fraction;
+            let low_box = tr.gear < LOW_BOX_TOP_GEAR;
+            let landing_floor = if low_box {
+                SKIP_LANDING_EMPTY_RPM
+            } else {
+                SKIP_LANDING_EMPTY_RPM
+                    + (self.specs.peak_torque_rpm - SKIP_LANDING_EMPTY_RPM) * load_fraction
+            };
             if skip_gear > tr.gear + 1 && landing_rpm >= landing_floor {
                 let skip_force = (self.torque_at(landing_rpm)
                     * self.throttle
@@ -100,7 +142,13 @@ impl TruckState {
                     * self.specs.driveline_efficiency
                     / self.specs.wheel_radius_m)
                     .min(self.drive_traction_limit());
-                if skip_force >= self.resistance_force() * 1.05 {
+                let pulls = if low_box {
+                    (skip_force - self.resistance_force()) / self.gross_mass_kg()
+                        >= SKIP_LAUNCH_MIN_ACCEL_MPS2
+                } else {
+                    skip_force >= self.resistance_force() * 1.05
+                };
+                if pulls {
                     upshift_steps = 2;
                 }
             }
