@@ -206,3 +206,17 @@ fn haines_gives_a_level_1_driver_a_board() {
         assert_eq!(posted, 20, "{key}: Haines boards with a load at level 1");
     }
 }
+
+#[test]
+fn the_chatanika_start_says_it_leaves_alaska_and_knik_arm_does_not() {
+    let settings = ff_core::settings::Settings::default();
+    let chatanika = carrier("chatanika_freight").expect("chatanika");
+    let summary = ff_core::models::start_options::carrier_summary_in(chatanika, &settings);
+    assert!(
+        summary.ends_with("Longer runs leave Alaska by road as your level rises."),
+        "{summary}"
+    );
+    let knik = carrier("knik_arm_cartage").expect("knik arm");
+    let summary = ff_core::models::start_options::carrier_summary_in(knik, &settings);
+    assert!(!summary.contains("Alaska by road"), "{summary}");
+}

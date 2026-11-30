@@ -5356,8 +5356,8 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       driver gets dispatch's paid empty move to the nearest town with a
       load; an owner-operator meets an empty board and drives on empty.
 - [ ] (Found along the way) An owner-operator's boards at Skagway and
-      Haines post fewer than 8 loads (Skagway 3.9 to 7.1 from level 4,
-      Haines 0.7 to 2.3): a board slot whose destination takes none of the
+      Haines post fewer than 8 loads from level 4 (Skagway 3.9 to 7.1,
+      Haines 3.5 to 7.0 loads a board): a board slot whose destination takes none of the
       shipper's freight is dropped, not stepped past. Chatanika's boards
       step past such a town (brief B); doing it for every carrier changes
       boards map-wide and needs its own measurement.

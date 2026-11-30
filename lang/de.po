@@ -11439,6 +11439,9 @@ msgstr "Frachtmarkt {unwrap_or_else}"
 msgid "{name} yard"
 msgstr "Hof {name}"
 
+msgid "tanker"
+msgstr "Tanklaster"
+
 msgid "general freight"
 msgstr "Stückgut"
 
@@ -12818,14 +12821,39 @@ msgstr "seine Heimatregion"
 msgid "{name}: {tier} company driver"
 msgstr "{name}: angestellter Fahrer, {tier}"
 
-#. placeholders: {max}, {area}
-msgid "Loads of up to {max} miles in {area}."
-msgstr "Ladungen bis {max} Meilen in {area}."
+#. placeholders: {max}, {area}, {state}
+msgid ""
+"Loads of up to {max} miles in {area}. Longer runs leave {state} by road as "
+"your level rises."
+msgstr ""
+
+#. placeholders: {state}
+#. one sentence of a longer line
+msgid "Longer runs leave {state} by road as your level rises."
+msgstr ""
 
 #. placeholders: {tier}, {area}
 #. one sentence of a longer line
 msgid "A {tier} company-driver start in {area}."
 msgstr "Ein Start als angestellter Fahrer, {tier}, in {area}."
+
+#. placeholders: {tier}, {area}, {max}, {state}, {equipment}
+msgid ""
+"A {tier} company-driver start in {area}. Dispatch offers loads of up to "
+"{max} miles, and longer runs out of {state} and back as your level rises. "
+"{equipment}"
+msgstr ""
+
+#. placeholders: {max}, {state}
+#. one sentence of a longer line
+msgid ""
+"Dispatch offers loads of up to {max} miles, and longer runs out of {state} "
+"and back as your level rises."
+msgstr ""
+
+#. placeholders: {max}, {area}
+msgid "Loads of up to {max} miles in {area}."
+msgstr "Ladungen bis {max} Meilen in {area}."
 
 #. placeholders: {tier}, {area}, {max}, {equipment}
 msgid ""
@@ -16371,9 +16399,6 @@ msgstr "Van"
 
 msgid "sports car"
 msgstr "Sportwagen"
-
-msgid "tanker"
-msgstr "Tanklaster"
 
 msgid "car hauler"
 msgstr "Autotransporter"

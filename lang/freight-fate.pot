@@ -5487,7 +5487,7 @@ msgstr ""
 msgid "lon"
 msgstr ""
 
-#: crates/ff-core/src/data/border_yards.rs crates/ff-core/src/models/jobs/board.rs crates/ff-core/src/models/jobs/relay.rs
+#: crates/ff-core/src/data/border_yards.rs crates/ff-core/src/models/jobs/board/lanes.rs crates/ff-core/src/models/jobs/board.rs crates/ff-core/src/models/jobs/relay.rs
 msgid "ships"
 msgstr ""
 
@@ -7539,7 +7539,7 @@ msgstr ""
 msgid "steel"
 msgstr ""
 
-#: crates/ff-core/src/data/world_constants.rs crates/ff-core/src/models/cargo_condition.rs crates/ff-core/src/models/credentials.rs crates/ff-core/src/models/jobs/catalog.rs
+#: crates/ff-core/src/data/world_constants.rs crates/ff-core/src/models/cargo_condition.rs crates/ff-core/src/models/credentials.rs crates/ff-core/src/models/jobs/alaska_exit_probe_tmp.rs
 msgid "refrigerated"
 msgstr ""
 
@@ -11336,7 +11336,7 @@ msgid ""
 "it, and liquid food at level 21."
 msgstr ""
 
-#: crates/ff-core/src/models/credentials.rs crates/ff-core/src/models/jobs/catalog.rs crates/ff-core/src/models/jobs.rs
+#: crates/ff-core/src/models/credentials.rs crates/ff-core/src/models/jobs/alaska_exit_probe_tmp.rs crates/ff-core/src/models/jobs/catalog.rs crates/ff-core/src/models/jobs.rs
 msgid "hazmat"
 msgstr ""
 
@@ -12694,6 +12694,10 @@ msgstr ""
 #. placeholders: {name}
 #: crates/ff-core/src/models/jobs.rs
 msgid "{name} yard"
+msgstr ""
+
+#: crates/ff-core/src/models/jobs/alaska_exit_probe_tmp.rs crates/ff-core/src/sim/traffic_manager.rs
+msgid "tanker"
 msgstr ""
 
 #: crates/ff-core/src/models/jobs/catalog.rs
@@ -14180,15 +14184,44 @@ msgstr ""
 msgid "{name}: {tier} company driver"
 msgstr ""
 
-#. placeholders: {max}, {area}
+#. placeholders: {max}, {area}, {state}
 #: crates/ff-core/src/models/start_options.rs
-msgid "Loads of up to {max} miles in {area}."
+msgid ""
+"Loads of up to {max} miles in {area}. Longer runs leave {state} by road as "
+"your level rises."
+msgstr ""
+
+#. placeholders: {state}
+#. one sentence of a longer line
+#: crates/ff-core/src/models/start_options.rs
+msgid "Longer runs leave {state} by road as your level rises."
 msgstr ""
 
 #. placeholders: {tier}, {area}
 #. one sentence of a longer line
 #: crates/ff-core/src/models/start_options.rs
 msgid "A {tier} company-driver start in {area}."
+msgstr ""
+
+#. placeholders: {tier}, {area}, {max}, {state}, {equipment}
+#: crates/ff-core/src/models/start_options.rs
+msgid ""
+"A {tier} company-driver start in {area}. Dispatch offers loads of up to "
+"{max} miles, and longer runs out of {state} and back as your level rises. "
+"{equipment}"
+msgstr ""
+
+#. placeholders: {max}, {state}
+#. one sentence of a longer line
+#: crates/ff-core/src/models/start_options.rs
+msgid ""
+"Dispatch offers loads of up to {max} miles, and longer runs out of {state} "
+"and back as your level rises."
+msgstr ""
+
+#. placeholders: {max}, {area}
+#: crates/ff-core/src/models/start_options.rs
+msgid "Loads of up to {max} miles in {area}."
 msgstr ""
 
 #. placeholders: {tier}, {area}, {max}, {equipment}
@@ -18436,10 +18469,6 @@ msgstr ""
 
 #: crates/ff-core/src/sim/traffic_manager.rs crates/freight-fate/src/states/driving_lane_gap.rs crates/freight-fate/src/states/driving_traffic_sounds.rs
 msgid "sports car"
-msgstr ""
-
-#: crates/ff-core/src/sim/traffic_manager.rs
-msgid "tanker"
 msgstr ""
 
 #: crates/ff-core/src/sim/traffic_manager.rs crates/freight-fate/src/states/driving_lane_gap.rs crates/freight-fate/src/states/driving_traffic_sounds.rs crates/freight-fate/src/visuals/scene_drive.rs

@@ -10154,6 +10154,9 @@ msgstr "{unwrap_or_else}の貨物市場"
 msgid "{name} yard"
 msgstr "{name}のヤード"
 
+msgid "tanker"
+msgstr "タンクローリー"
+
 msgid "general freight"
 msgstr "一般貨物"
 
@@ -11395,14 +11398,39 @@ msgstr "本拠地の地域"
 msgid "{name}: {tier} company driver"
 msgstr "{name}：{tier}の社員ドライバー"
 
-#. placeholders: {max}, {area}
-msgid "Loads of up to {max} miles in {area}."
-msgstr "{area}で最大{max}マイルまでの積荷。"
+#. placeholders: {max}, {area}, {state}
+msgid ""
+"Loads of up to {max} miles in {area}. Longer runs leave {state} by road as "
+"your level rises."
+msgstr ""
+
+#. placeholders: {state}
+#. one sentence of a longer line
+msgid "Longer runs leave {state} by road as your level rises."
+msgstr ""
 
 #. placeholders: {tier}, {area}
 #. one sentence of a longer line
 msgid "A {tier} company-driver start in {area}."
 msgstr "{area}の{tier}の社員ドライバーとしてのスタートです。"
+
+#. placeholders: {tier}, {area}, {max}, {state}, {equipment}
+msgid ""
+"A {tier} company-driver start in {area}. Dispatch offers loads of up to "
+"{max} miles, and longer runs out of {state} and back as your level rises. "
+"{equipment}"
+msgstr ""
+
+#. placeholders: {max}, {state}
+#. one sentence of a longer line
+msgid ""
+"Dispatch offers loads of up to {max} miles, and longer runs out of {state} "
+"and back as your level rises."
+msgstr ""
+
+#. placeholders: {max}, {area}
+msgid "Loads of up to {max} miles in {area}."
+msgstr "{area}で最大{max}マイルまでの積荷。"
 
 #. placeholders: {tier}, {area}, {max}, {equipment}
 msgid ""
@@ -14756,9 +14784,6 @@ msgstr "ミニバン"
 
 msgid "sports car"
 msgstr "スポーツカー"
-
-msgid "tanker"
-msgstr "タンクローリー"
 
 msgid "car hauler"
 msgstr "車両運搬車"

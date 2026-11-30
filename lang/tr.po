@@ -11046,6 +11046,10 @@ msgstr "{unwrap_or_else} yük pazarı"
 msgid "{name} yard"
 msgstr "{name} sahası"
 
+# same as English
+msgid "tanker"
+msgstr "tanker"
+
 msgid "general freight"
 msgstr "genel yük"
 
@@ -12393,14 +12397,39 @@ msgstr "kendi bölgesi"
 msgid "{name}: {tier} company driver"
 msgstr "{name}: firma şoförü, {tier}"
 
-#. placeholders: {max}, {area}
-msgid "Loads of up to {max} miles in {area}."
-msgstr "{area} içinde {max} mile kadar yükler."
+#. placeholders: {max}, {area}, {state}
+msgid ""
+"Loads of up to {max} miles in {area}. Longer runs leave {state} by road as "
+"your level rises."
+msgstr ""
+
+#. placeholders: {state}
+#. one sentence of a longer line
+msgid "Longer runs leave {state} by road as your level rises."
+msgstr ""
 
 #. placeholders: {tier}, {area}
 #. one sentence of a longer line
 msgid "A {tier} company-driver start in {area}."
 msgstr "Firma şoförü olarak başlangıç, {tier}: {area}."
+
+#. placeholders: {tier}, {area}, {max}, {state}, {equipment}
+msgid ""
+"A {tier} company-driver start in {area}. Dispatch offers loads of up to "
+"{max} miles, and longer runs out of {state} and back as your level rises. "
+"{equipment}"
+msgstr ""
+
+#. placeholders: {max}, {state}
+#. one sentence of a longer line
+msgid ""
+"Dispatch offers loads of up to {max} miles, and longer runs out of {state} "
+"and back as your level rises."
+msgstr ""
+
+#. placeholders: {max}, {area}
+msgid "Loads of up to {max} miles in {area}."
+msgstr "{area} içinde {max} mile kadar yükler."
 
 #. placeholders: {tier}, {area}, {max}, {equipment}
 msgid ""
@@ -15880,10 +15909,6 @@ msgstr "minivan"
 
 msgid "sports car"
 msgstr "spor araba"
-
-# same as English
-msgid "tanker"
-msgstr "tanker"
 
 msgid "car hauler"
 msgstr "oto taşıyıcı"
