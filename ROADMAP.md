@@ -7642,6 +7642,36 @@ a carrier slice (owner, 2026-10-26).
       string only to an OpenSSL curl, since Windows' Schannel curl refused
       it and failed every HTTPS probe.
 
+### Rap station, an optional pack (November 30)
+
+- [x] A rap station on 93.5 (`ff-rap-station`, playlist `rap`) plays from
+      its own pack, `radio-rap.pak`, downloaded into the player's data
+      folder and never shipped in a release archive. The 42 clips and
+      their order come from `assets/radio-rap/tracks.json`; a song's
+      second take is kept apart from its first in each shuffle.
+      `cargo tools pack-radio-rap` builds the pack from that manifest,
+      and the release build verifies the pinned copy and refuses an
+      archive that carries it.
+- [x] The download is one state machine (`ff_core::radio_rap::install`,
+      `RapPack::next`) with a transition table. The update asks once
+      ("Add ...? Yes or No") before it restarts; the download runs after
+      the restart. Settings, Audio has a row that adds or removes the
+      station and reads its state. A wrong digest, a dropped connection
+      or a full disk leaves the installed copy alone. The agent server's
+      `status` reports the pack, and `scenario` stages one from a local
+      file (`rap_pack`).
+- [x] With no pack, or a clip that will not read, the station is off the
+      dial and a favorite or last station falls back; a clip that goes
+      missing mid-drive is skipped.
+- [ ] (Found along the way) The station's name, call sign, format and
+      station IDs are placeholders until the owner's renders arrive. The
+      IDs go in the same pack as `rap/id_rap_NN`; until then the station
+      runs song into song. The pack then gets a new name and pin.
+- [ ] (Found along the way) Publish the pack at its pinned address before
+      the branch merges, or release builds fail at the verify step.
+- [ ] (Found along the way) The manifest marks explicit songs, and nothing
+      in the game reads the mark yet.
+
 ### Winter cab, wipers and ice roads (designed November 22)
 
 The owner asked for heat and air that do something (frost with the heat
