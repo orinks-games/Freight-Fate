@@ -15,7 +15,7 @@ const HELD: &[&str] = &[
     "high_value",
     "hazmat",
     "doubles_triples",
-    "tanker",
+    "tank",
 ];
 
 fn board(world: &World, city: &str, seed: i64, level: i64, carrier_key: &str) -> Vec<Job> {
