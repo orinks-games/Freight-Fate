@@ -260,9 +260,30 @@ board full): Anchorage, Fairbanks, Deadhorse, Homer, Nenana, Palmer, Wasilla
 and Port MacKenzie none, for any carrier. Kenai about 29 percent of loads,
 Valdez 28 to 30 and Seward about 14, all seafood (food and refrigerated) to
 Canada and the lower 48, for Northstar and an owner-operator. Skagway 85,
-general freight to Whitehorse. Chatanika Freight, which does not run to
-Canada, posts none out of Alaska except its Whitehorse loads from Skagway.
-Tok and Haines have no freight site and post nothing.
+general freight to Whitehorse. Tok has no freight site and posts nothing.
+
+Loads out of Alaska (brief B, 2026-11-30; this amends the paragraphs above).
+Three sites ship south by road and carry no `ships_in_state`: Copper River
+Seafoods in Anchorage (seafood, the way the Kenai, Seward and Valdez plants
+ship), and Alaska West Express in Anchorage and Fairbanks (machinery, steel
+and construction; Lynden's page says the company trucks between Alaska,
+Canada and the lower 48). Haines gains Haines Packing Company (seafood) and
+the Alaska Marine Lines service center (general freight), unmarked like
+Skagway's sites. Every other port, terminal and yard keeps the trait.
+
+Chatanika Freight Lines carries `highway_home_state: "AK"`
+(`Carrier::lane_cap_mi`, director decision 2026-11-30): a lane with exactly
+one end in Alaska is capped by the level alone, not the 600-mile run band; a
+lane inside Alaska keeps the band; and at an origin outside Alaska its board
+posts only loads to Alaska. A run out is posted only to a town that ships
+freight the driver may haul back to the town the load left from
+(`JobBoard::run_out_has_load_home`), so the driver is never set down at an
+empty board. Its board steps past a town with no receiver for the cargo,
+and looks past the spread to the nearest town that takes it, so its boards
+outside Alaska stay full. Knik Arm Cartage keeps its band and its lanes.
+The lane law does not move: what leaves Alaska for Chatanika is the freight
+of the unmarked sites, on lanes `lane_permitted` allows, with the road
+freight list between Alaska and the lower 48.
 
 Sources for this section:
 

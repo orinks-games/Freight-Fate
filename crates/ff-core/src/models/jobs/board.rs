@@ -264,20 +264,33 @@ impl<'w> JobBoard<'w> {
         let Ok(city_obj) = self.world.city(&city) else {
             return jobs;
         };
-        // The lanes this carrier may haul (`cross_border::lane_permitted`).
+        // The lanes this carrier may haul (`cross_border::lane_permitted`),
+        // and posts loads on at all (`lane_cap_mi`: away from its highway
+        // home state, a carrier posts only loads home).
+        let held: Vec<&str> = endorsements.iter().map(AsRef::as_ref).collect();
         let candidates: Vec<Candidate> = self
             .candidates_for(&city, carrier_key)
             .into_iter()
             .filter(|c| c.1 >= MIN_JOB_DISTANCE_MI)
             .filter(|c| self.city_has_freight_receiver(&c.0))
+            .filter(|c| self.lane_cap_mi(level, carrier_key, &city, &c.0).is_some())
+            .filter(|c| self.run_out_has_load_home(level, carrier_key, &city, &c.0, &held))
             .collect();
         let cap = Self::distance_cap_for_carrier(level, carrier_key);
-        // Run-band *max* is already folded into `cap` (tighter of level cap and
-        // carrier max). The run-band *min* is stored on the carrier for slice 4
-        // lane-area enforcement; applying it here would wipe short national
-        // boards (Northstar 400–3000) that rookies still need.
-        let mut reachable: Vec<Candidate> =
-            candidates.iter().filter(|c| c.1 <= cap).cloned().collect();
+        // Each lane's cap is the tighter of the level cap and the carrier's
+        // run-band max, except a highway run out of or into its home state,
+        // which the level alone caps (`lane_cap_mi`). The run-band *min* is
+        // stored on the carrier for slice 4 lane-area enforcement; applying
+        // it here would wipe short national boards (Northstar 400–3000)
+        // that rookies still need.
+        let mut reachable: Vec<Candidate> = candidates
+            .iter()
+            .filter(|c| {
+                self.lane_cap_mi(level, carrier_key, &city, &c.0)
+                    .is_some_and(|lane_cap| c.1 <= lane_cap)
+            })
+            .cloned()
+            .collect();
         if reachable.is_empty() && !candidates.is_empty() {
             // remote terminals (long legs all around): offer the nearest few
             let mut sorted = candidates.clone();
@@ -306,7 +319,6 @@ impl<'w> JobBoard<'w> {
             carrier_key,
             came_from.as_deref(),
         );
-        let held: Vec<&str> = endorsements.iter().map(AsRef::as_ref).collect();
         let mut in_state_cycle: Option<Vec<Candidate>> = None;
         let mut attempts = 0;
         while jobs.len() < count && attempts < count * 30 {
@@ -386,11 +398,33 @@ impl<'w> JobBoard<'w> {
             // lane through the other country) takes the next destination in
             // the spread whose lane it fits, instead of being dropped, so no
             // board near the border thins out.
+            // A carrier with a highway home state steps past a town with no
+            // receiver too: its runs reach the Yukon and northern British
+            // Columbia, where many towns take only some freight, and a slot
+            // that kept landing on one thinned the board (Skagway 8 loads
+            // to 3.7, Haines to 1.2).
+            let highway = carrier(carrier_key).is_some_and(|c| c.highway_home_state.is_some());
+            let needs_receiver = in_state || highway;
+            let fits = |board: &Self, c: &Candidate| {
+                board.cargo_fits(carrier_key, &city, &c.0, cargo)
+                    && (!needs_receiver || board.city_receives(&c.0, cargo))
+            };
+            // Such a carrier also looks past the spread to the nearest town
+            // in reach that takes the freight: away from home its board
+            // holds only loads home, and eight spread towns that take none
+            // of a shipper's freight emptied the board (Dawson City).
             let Some((destination, miles, _legs)) = (0..cycle.len())
                 .map(|step| &cycle[(slot + step) % cycle.len()])
-                .find(|c| {
-                    self.cargo_fits(carrier_key, &city, &c.0, cargo)
-                        && (!in_state || self.city_receives(&c.0, cargo))
+                .find(|c| fits(self, c))
+                .or_else(|| {
+                    (highway && !in_state)
+                        .then(|| {
+                            reachable
+                                .iter()
+                                .filter(|c| fits(self, c))
+                                .min_by(|a, b| a.1.total_cmp(&b.1))
+                        })
+                        .flatten()
                 })
                 .cloned()
             else {
@@ -590,7 +624,10 @@ impl<'w> JobBoard<'w> {
         let exponent = exponent.unwrap_or(if level <= 2 { 2.0 } else { 1.0 });
         let mut weight = 1.0 / miles.powf(exponent);
         let option = start_option(Some(carrier_key));
-        let cap = Self::distance_cap_for_carrier(level, carrier_key).max(1.0);
+        let cap = self
+            .lane_cap_mi(level, carrier_key, origin, destination)
+            .unwrap_or_else(|| Self::distance_cap_for_carrier(level, carrier_key))
+            .max(1.0);
         let dispatch = option.dispatch_profile();
         if dispatch.short_haul_bias != 0.0 {
             let short_factor = (1.0 - miles.min(cap) / cap).max(0.0);

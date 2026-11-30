@@ -13,6 +13,7 @@
 //! process whichever ran first decided what the other one saw. They keep a
 //! binary each, which is what process-global state costs.
 
+mod alaska_highway_runs;
 mod data_support;
 mod sim_named_bridges;
 mod sim_support;

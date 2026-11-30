@@ -5339,6 +5339,28 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       Fairbanks, and Carlile and Lynden at Deadhorse (which replace the
       generated yard). Report:
       `/mnt/project-files/alaska-canada-freight/brief-1-report.md`.
+- [x] **Loads out of Alaska (2026-11-30, brief B of "Give Alaska drivers a
+      way out").** Copper River Seafoods and Alaska West Express in
+      Anchorage, and Alaska West Express in Fairbanks (its trait removed,
+      on Lynden's page), ship out of Alaska by road; Haines Packing Company
+      and the Alaska Marine Lines service center give Haines a board.
+      Chatanika Freight Lines carries `highway_home_state` (`AK`): a run
+      with one end in Alaska is capped by the level alone, a run inside
+      Alaska keeps 600 miles, away from Alaska its board posts only loads
+      home, and a run out ends only where a load home waits. Report:
+      `/mnt/project-files/alaska-way-out/brief-b-report.md`.
+- [ ] (Found along the way) About 1 load in 20 from Anchorage and Fairbanks
+      ends where there is no board for the driver: Nikiski and North Pole
+      (refineries whose fuel needs level 16 and the tank and hazmat
+      credentials) and the Fort Knox mine (receives only). A company
+      driver gets dispatch's paid empty move to the nearest town with a
+      load; an owner-operator meets an empty board and drives on empty.
+- [ ] (Found along the way) An owner-operator's boards at Skagway and
+      Haines post fewer than 8 loads (Skagway 3.9 to 7.1 from level 4,
+      Haines 0.7 to 2.3): a board slot whose destination takes none of the
+      shipper's freight is dropped, not stepped past. Chatanika's boards
+      step past such a town (brief B); doing it for every carrier changes
+      boards map-wide and needs its own measurement.
 - [ ] (Found along the way) Ship days at the Port of Alaska: TOTE and Matson
       each sail twice a week from Tacoma (Port of Alaska fact sheet); loads
       off the ship could post on those days only.

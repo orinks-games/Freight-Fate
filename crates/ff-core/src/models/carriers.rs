@@ -51,6 +51,20 @@ pub struct Carrier {
     /// Spoken freight the carrier is known for ("refrigerated freight"),
     /// named in a generated national start row. Empty when it has none.
     pub specialty: String,
+    /// A regional whose trucks run the highway out of its home state and
+    /// back (Chatanika and Alaska): the state code its terminals are in.
+    /// A load with exactly one end in that state is capped by the driver's
+    /// level alone, and away from it the board posts only loads home
+    /// ([`Carrier::lane_cap_mi`]). `None` for every other carrier.
+    pub highway_home_state: Option<String>,
+}
+
+/// Where one end of a lane is, for [`Carrier::lane_cap_mi`]: the city's
+/// country and state or province code.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct LaneEnd<'a> {
+    pub country: &'a str,
+    pub state_code: &'a str,
 }
 
 impl Carrier {
@@ -66,6 +80,34 @@ impl Carrier {
     /// carrier's run-band max.
     pub fn effective_distance_cap(&self, level_cap_mi: f64) -> f64 {
         level_cap_mi.min(self.run_band.max_mi)
+    }
+
+    /// The longest load this carrier dispatches between two ends at a level
+    /// whose own cap is `level_cap_mi`, or `None` when it posts no load on
+    /// that lane at all. The one place the highway rule lives:
+    ///
+    /// - no `highway_home_state`: the run band, as [`Self::effective_distance_cap`];
+    /// - both ends in the home state: the run band too;
+    /// - exactly one end in it: the level's cap alone, a run out or home;
+    /// - neither end in it: none. A driver set down away from home is
+    ///   offered only the way back.
+    pub fn lane_cap_mi(
+        &self,
+        level_cap_mi: f64,
+        origin: LaneEnd<'_>,
+        destination: LaneEnd<'_>,
+    ) -> Option<f64> {
+        let Some(home) = self.highway_home_state.as_deref() else {
+            return Some(self.effective_distance_cap(level_cap_mi));
+        };
+        let at_home = |end: LaneEnd<'_>| {
+            end.country.eq_ignore_ascii_case("US") && end.state_code.eq_ignore_ascii_case(home)
+        };
+        match (at_home(origin), at_home(destination)) {
+            (true, true) => Some(self.effective_distance_cap(level_cap_mi)),
+            (true, false) | (false, true) => Some(level_cap_mi),
+            (false, false) => None,
+        }
     }
 
     pub fn run_band_allows(&self, miles: f64) -> bool {
@@ -290,6 +332,8 @@ struct RawCarrier {
     base_country: Option<String>,
     #[serde(default)]
     specialty: String,
+    #[serde(default)]
+    highway_home_state: Option<String>,
 }
 
 fn inert_policy() -> String {
@@ -355,6 +399,26 @@ fn parse_catalog(text: &str) -> Result<IndexMap<String, Carrier>, DataError> {
                     ))
                 })?,
         };
+        if let Some(state) = raw.highway_home_state.as_deref() {
+            let suffix = format!("_{}_us", state.to_ascii_lowercase());
+            let well_formed = state.len() == 2 && state.chars().all(|ch| ch.is_ascii_uppercase());
+            if !well_formed || raw.tier != "regional" {
+                return Err(DataError::value(format!(
+                    "carriers.json: carrier {key} has highway_home_state {state}; it takes a \
+                     two-letter United States state code, on a regional carrier"
+                )));
+            }
+            if let Some(outside) = raw
+                .terminal_city_keys
+                .iter()
+                .find(|t| !t.ends_with(&suffix))
+            {
+                return Err(DataError::value(format!(
+                    "carriers.json: carrier {key} terminal {outside} is outside its \
+                     highway_home_state {state}"
+                )));
+            }
+        }
         let carrier = Carrier {
             key: key.clone(),
             name: raw.name,
@@ -384,6 +448,7 @@ fn parse_catalog(text: &str) -> Result<IndexMap<String, Carrier>, DataError> {
             cross_border: raw.cross_border,
             base,
             specialty: raw.specialty,
+            highway_home_state: raw.highway_home_state,
         };
         catalog.insert(key, carrier);
     }
@@ -436,6 +501,26 @@ fn validate_terminals_against<'a>(
             if !world.cities.contains_key(city_key) {
                 return Err(DataError::value(format!(
                     "carriers.json: carrier {} terminal city {city_key} is not a world city key",
+                    carrier.key
+                )));
+            }
+        }
+        if let Some(state) = carrier.highway_home_state.as_deref() {
+            let in_state = |key: &String| {
+                world
+                    .cities
+                    .get(key)
+                    .is_some_and(|c| c.country == "US" && c.state_code == state)
+            };
+            if !world
+                .cities
+                .values()
+                .any(|c| c.country == "US" && c.state_code == state)
+                || !carrier.terminal_city_keys.iter().all(in_state)
+            {
+                return Err(DataError::value(format!(
+                    "carriers.json: carrier {} highway_home_state {state} is not a map state \
+                     holding every terminal",
                     carrier.key
                 )));
             }
@@ -859,5 +944,26 @@ mod tests {
         assert!(prairie.run_band_allows(600.0));
         assert!(!prairie.run_band_allows(149.0));
         assert!(!prairie.run_band_allows(601.0));
+    }
+
+    #[test]
+    fn test_highway_home_state_is_checked_at_load() {
+        let text = read_data_text("carriers.json").expect("carriers.json");
+        let field = "\"highway_home_state\": \"AK\"";
+        assert_eq!(text.matches(field).count(), 1, "Chatanika alone has it");
+        for bad in [
+            "\"highway_home_state\": \"ak\"",
+            "\"highway_home_state\": \"WA\"",
+        ] {
+            assert!(parse_catalog(&text.replace(field, bad)).is_err(), "{bad}");
+        }
+        let chatanika = carrier("chatanika_freight").unwrap();
+        assert_eq!(chatanika.highway_home_state.as_deref(), Some("AK"));
+        assert!(validate_terminals_against([chatanika], get_world()).is_ok());
+        let mut astray = chatanika.clone();
+        astray.terminal_city_keys.push("seattle_wa_us".into());
+        assert!(validate_terminals_against([&astray], get_world()).is_err());
+        let knik = carrier("knik_arm_cartage").unwrap();
+        assert!(knik.highway_home_state.is_none());
     }
 }
