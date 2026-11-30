@@ -7539,7 +7539,7 @@ msgstr ""
 msgid "steel"
 msgstr ""
 
-#: crates/ff-core/src/data/world_constants.rs crates/ff-core/src/models/cargo_condition.rs crates/ff-core/src/models/credentials.rs crates/ff-core/src/models/jobs/alaska_exit_probe_tmp.rs
+#: crates/ff-core/src/data/world_constants.rs crates/ff-core/src/models/cargo_condition.rs crates/ff-core/src/models/credentials.rs crates/ff-core/src/models/jobs/catalog.rs
 msgid "refrigerated"
 msgstr ""
 
@@ -11336,7 +11336,7 @@ msgid ""
 "it, and liquid food at level 21."
 msgstr ""
 
-#: crates/ff-core/src/models/credentials.rs crates/ff-core/src/models/jobs/alaska_exit_probe_tmp.rs crates/ff-core/src/models/jobs/catalog.rs crates/ff-core/src/models/jobs.rs
+#: crates/ff-core/src/models/credentials.rs crates/ff-core/src/models/jobs/catalog.rs crates/ff-core/src/models/jobs.rs
 msgid "hazmat"
 msgstr ""
 
@@ -12694,10 +12694,6 @@ msgstr ""
 #. placeholders: {name}
 #: crates/ff-core/src/models/jobs.rs
 msgid "{name} yard"
-msgstr ""
-
-#: crates/ff-core/src/models/jobs/alaska_exit_probe_tmp.rs crates/ff-core/src/sim/traffic_manager.rs
-msgid "tanker"
 msgstr ""
 
 #: crates/ff-core/src/models/jobs/catalog.rs
@@ -18469,6 +18465,10 @@ msgstr ""
 
 #: crates/ff-core/src/sim/traffic_manager.rs crates/freight-fate/src/states/driving_lane_gap.rs crates/freight-fate/src/states/driving_traffic_sounds.rs
 msgid "sports car"
+msgstr ""
+
+#: crates/ff-core/src/sim/traffic_manager.rs
+msgid "tanker"
 msgstr ""
 
 #: crates/ff-core/src/sim/traffic_manager.rs crates/freight-fate/src/states/driving_lane_gap.rs crates/freight-fate/src/states/driving_traffic_sounds.rs crates/freight-fate/src/visuals/scene_drive.rs
