@@ -129,6 +129,13 @@ pub enum RouteOutcome {
 /// Routes one target over a road graph.
 pub trait Router {
     fn route(&self, t: &ApproachTarget) -> RouteOutcome;
+
+    /// Row blocks read while routing `t` that stand whatever became of its
+    /// default chain (`exit_chains`, `exit_chains_failed`). Asked once, after
+    /// [`Router::route`].
+    fn exit_fields(&self, _t: &ApproachTarget) -> Object {
+        Object::new()
+    }
 }
 
 /// The router with no road graph behind it: every target is left unattempted

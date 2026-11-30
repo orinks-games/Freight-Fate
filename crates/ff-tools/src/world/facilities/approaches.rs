@@ -2,13 +2,15 @@
 //!
 //! One row per facility that has both an endpoint row (`facility-endpoints`)
 //! and a local approach row (`local-approaches`): a street chain where a
-//! router found one, otherwise a labelled fallback that says why. No road
-//! graph is wired in yet, so every row of a run is a fallback (`NoRouter`);
-//! a real router goes in behind the same [`Router`] trait.
+//! router found one, otherwise a labelled fallback that says why. With an
+//! extract (`--pbf`) and without `--no-route`, the streets are routed over
+//! the extract's roads (`osm_router.rs`), which needs the town boundaries
+//! (`--statcan DIR`, see `town.rs`); otherwise every row of a run is a
+//! fallback.
 //!
 //! cargo tools facility-approaches --country CA [--province ON;QC]
-//!     [--pbf FILE] [--extract-date YYYY-MM-DD] [--max-route-mi 18] [--only-ids ID;ID] [--no-route]
-//!     [--output FILE] [--write]
+//!     [--pbf FILE] [--statcan DIR] [--extract-date YYYY-MM-DD] [--max-route-mi 18]
+//!     [--only-ids ID;ID] [--no-route] [--output FILE] [--write]
 //!
 //! A dry run by default. Only the rows of the selected cities (and ids) are
 //! rebuilt; every other row is kept untouched, a prior chain is never lost to
@@ -27,7 +29,10 @@ pub use super::approaches_record::{
 use super::clip::read_object_tags;
 use super::common::{self, run_key, Selection};
 use super::endpoints::{source_record, split_list, str_values};
+use super::osm_router::{OsmRouter, RouterInputs};
 use super::screen::screen_endpoint;
+use super::street_chain::{exit_terminals, LimitTable};
+use super::town::{StatCanCentres, TownJudge};
 use crate::cli::{Args, Spec};
 use crate::pyjson::{self, Object, Options, Value};
 use crate::pyobj;
@@ -35,7 +40,7 @@ use crate::util::{self, Result};
 use crate::world::osm::pbf::extract_date;
 
 const USAGE: &str = "usage: facility-approaches --country CA [--province ON;QC] [--pbf FILE] \
-                     [--max-route-mi 18] [--only-ids ID;ID] [--no-route] [--endpoints FILE] \
+                     [--statcan DIR] [--max-route-mi 18] [--only-ids ID;ID] [--no-route] [--endpoints FILE] \
                      [--local-approaches FILE] [--output FILE] [--accessed DATE] [--write]";
 
 const FAMILY: &str = "OpenStreetMap local Geofabrik extracts plus checked-in facility endpoints";
@@ -67,6 +72,26 @@ fn load_object(path: &std::path::Path) -> Result<Object> {
         Value::Object(o) => Ok(o),
         _ => Err(format!("{} is not a JSON object", path.display())),
     }
+}
+
+/// Every leg shard of the edited world tree.
+fn leg_shards(data: &std::path::Path) -> Result<Vec<Value>> {
+    let dir = data.join("world_source").join("legs");
+    let mut paths: Vec<std::path::PathBuf> = std::fs::read_dir(&dir)
+        .map_err(|e| format!("{}: {e}", dir.display()))?
+        .filter_map(|entry| entry.ok().map(|e| e.path()))
+        .filter(|p| p.extension().is_some_and(|ext| ext == "json"))
+        .collect();
+    paths.sort();
+    paths.iter().map(|p| pyjson::load_path(p)).collect()
+}
+
+fn shard_legs(shard: &Value) -> impl Iterator<Item = &Value> {
+    shard
+        .get("legs")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
 }
 
 fn block(payload: &Object, key: &str) -> Object {
@@ -107,6 +132,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
                 "output",
                 "accessed",
                 "extract-date",
+                "statcan",
             ],
             flags: &["write", "no-route"],
         },
@@ -190,10 +216,41 @@ pub fn main(argv: &[String]) -> Result<i32> {
     };
     let routable_ids: BTreeSet<&str> = routable.iter().map(|t| t.facility_id.as_str()).collect();
 
-    // No road graph yet: `NoRouter` leaves every target a labelled fallback,
-    // with or without --no-route.
-    let router: Box<dyn Router> = Box::new(NoRouter);
+    // Without an extract there is no road graph, and `NoRouter` leaves every
+    // target a labelled fallback.
     let route = !args.flag("no-route");
+    let mut town_boundary = String::new();
+    let router: Box<dyn Router> = if route && !pbfs.is_empty() {
+        // A bare maxspeed number is km/h in Canada and mph in the United
+        // States, so one run reads one country.
+        let canada = targets.iter().all(|t| t.country.eq_ignore_ascii_case("CA"));
+        if !canada {
+            return Err(
+                "street chains are routed for Canadian cities only: the town boundaries                  and the bare km/h reading are Canada's. Select --country CA."
+                    .into(),
+            );
+        }
+        let statcan = args.path("statcan").ok_or_else(|| {
+            format!(
+                "routing needs the town boundaries: --statcan DIR (see town.rs)
+{USAGE}"
+            )
+        })?;
+        let judge = StatCanCentres::load(&statcan)?;
+        town_boundary = judge.source_text().to_string();
+        let shards = leg_shards(&data)?;
+        let inputs = RouterInputs {
+            judge: Box::new(judge),
+            limits: LimitTable::load(&data.join("street_limits.json"))?,
+            terminals: exit_terminals(shards.iter().flat_map(shard_legs)),
+            max_route_mi,
+            accessed: accessed.clone(),
+            bare_kmh: true,
+        };
+        Box::new(OsmRouter::read(&pbfs, &routable, inputs)?)
+    } else {
+        Box::new(NoRouter)
+    };
     let mut fresh: Vec<FreshRow> = Vec::new();
     for t in &atargets {
         let mut outcome = RouteOutcome::NotAttempted;
@@ -213,9 +270,15 @@ pub fn main(argv: &[String]) -> Result<i32> {
                 None => RouteOutcome::NotAttempted,
             };
         }
+        let mut row = approach_record(t, &outcome);
+        if let Some(row) = row.as_object_mut() {
+            for (key, value) in router.exit_fields(t).iter() {
+                row.insert(key.clone(), value.clone());
+            }
+        }
         fresh.push(FreshRow {
             id: t.facility_id.clone(),
-            row: approach_record(t, &outcome),
+            row,
             attempted: outcome != RouteOutcome::NotAttempted,
         });
     }
@@ -267,9 +330,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
     let merge_block = summary.to_value(&accessed, &batch_states);
     generated.insert("merge", merge_block.clone());
     let count = |k: &str| batch_coverage.get(k).and_then(Value::as_i64).unwrap_or(0);
-    generated.insert(
-        run_key(&sel),
-        Value::Object(pyobj! {
+    let mut run = pyobj! {
             "accessed" => accessed.as_str(),
             "extract_date" => extract_day.as_str(),
             "family" => "Facility street chains and labelled fallbacks, one row per facility with an endpoint row and a local approach row",
@@ -278,8 +339,13 @@ pub fn main(argv: &[String]) -> Result<i32> {
             "attempted" => fresh.iter().filter(|f| f.attempted).count() as i64,
             "turn_level" => count("turn_level"),
             "skipped_no_input_rows" => skipped.len() as i64,
-        }),
-    );
+    };
+    if !town_boundary.is_empty() {
+        // The file's `street_sources` describes the United States bake; a
+        // routed Canadian run says here which boundary judged its streets.
+        run.insert("town_boundary", town_boundary.as_str().into());
+    }
+    generated.insert(run_key(&sel), Value::Object(run));
 
     let mut sources: Vec<Value> = payload
         .get("sources")
