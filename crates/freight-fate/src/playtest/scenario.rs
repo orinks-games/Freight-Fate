@@ -204,6 +204,10 @@ pub struct Scenario {
     /// The driver newspaper: `Some(Some(path))` holds the issue in that file
     /// (the site's body, version 1), `Some(None)` holds none.
     pub newspaper: Option<Option<String>>,
+    /// The rap station's pack: `Some(Some(path))` installs that local file
+    /// as the pack (it must be the pinned one to count), `Some(None)`
+    /// leaves the pack out and the choice unanswered. No network either way.
+    pub rap_pack: Option<Option<String>>,
 }
 
 /// A `date` field: "MM-DD", such as "05-01".
@@ -625,6 +629,10 @@ impl Scenario {
                 .map(|value| parse_date(&value))
                 .transpose()?,
             newspaper: text(args, "newspaper")?.map(|value| match value.as_str() {
+                "none" => None,
+                _ => Some(value),
+            }),
+            rap_pack: text(args, "rap_pack")?.map(|value| match value.as_str() {
                 "none" => None,
                 _ => Some(value),
             }),
@@ -1113,6 +1121,18 @@ pub fn apply(ctx: &mut GameContext, scenario: &Scenario) -> Result<Vec<String>, 
                 notes.push("The game holds no newspaper.".to_string());
             }
         }
+    }
+    if let Some(pack) = &scenario.rap_pack {
+        let file = pack.as_deref().map(std::path::Path::new);
+        ctx.services
+            .rap_pack
+            .stage(file)
+            .map_err(|e| format!("could not stage the rap pack: {e}"))?;
+        ctx.services.rap_pack.poll();
+        if let Some(choice) = ctx.services.rap_pack.take_choice_change() {
+            ctx.settings.radio_rap_pack = choice.as_setting().to_string();
+        }
+        notes.push(format!("Rap pack: {}.", ctx.services.rap_pack.status()));
     }
     ctx.save_profile();
     Ok(notes)
