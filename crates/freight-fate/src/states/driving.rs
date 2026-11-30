@@ -1132,6 +1132,8 @@ pub struct DrivingState {
     pub engine_audio_throttle: f64,
     /// In-cab diesel turbocharger boost and release state.
     pub turbo: ff_core::sim::turbo::TurboState,
+    /// The rear axle whine's phase and level.
+    pub driveline: ff_core::sim::driveline_whine::DrivelineWhine,
     // Prev-frame accel/brake state, so a forward<->reverse shift needs a
     // fresh press (release then press) rather than a held control.
     pub reverse_brake_held: bool,

@@ -179,7 +179,10 @@ pub fn shift_recovery_curve(t: f64) -> f64 {
 }
 
 // Low-pass raw throttle before it reaches the audible engine-load envelope.
-pub const ENGINE_LOAD_SMOOTH_S: f64 = 0.45;
+// Short enough that a lift changes the engine's tone within a fraction of a
+// second, as a real one does (0.45 s held both sides audible for over a
+// second on the stepped engine).
+pub const ENGINE_LOAD_SMOOTH_S: f64 = 0.15;
 
 // The jake's voice: synthesized growl loops at fixed rpm points, picked by
 // nearest engine speed. Retarding power goes as cylinders x rpm, so the

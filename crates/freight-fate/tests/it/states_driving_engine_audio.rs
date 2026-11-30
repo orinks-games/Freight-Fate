@@ -34,7 +34,7 @@ use freight_fate::playtest::harness::{PlaytestHarness, StartDelivery};
 use freight_fate::states::driving_core::shut_down_engine;
 use freight_fate::states::driving_updates::road_texture::SEAM_LEVEL;
 use freight_fate::states::driving_updates::{
-    JAKE_RATE_MAX, SHIFT_END_CLUNK_VOLUME, SHIFT_LOAD_CAP,
+    ENGINE_LOAD_SMOOTH_S, JAKE_RATE_MAX, SHIFT_END_CLUNK_VOLUME, SHIFT_LOAD_CAP,
 };
 
 // -- the recording backend --------------------------------------------------------------
@@ -436,13 +436,11 @@ fn test_engine_audio_load_tracks_manual_throttle_smoothly() {
     update_audio(&mut harness, 0.1);
     let falling = last_rpm(&log).1;
 
-    // Raw throttle still controls audible load, but the 450-millisecond
-    // filter prevents an immediate gain step for a cruise correction.
-    assert!(close(rising, 0.5 + (0.75 - 0.5) * (0.1 / 0.45)), "{rising}");
-    assert!(
-        close(falling, rising + (0.25 - rising) * (0.1 / 0.45)),
-        "{falling}"
-    );
+    // Raw throttle still controls audible load, but the filter prevents an
+    // immediate gain step for a cruise correction.
+    let step = 0.1 / ENGINE_LOAD_SMOOTH_S;
+    assert!(close(rising, 0.5 + (0.75 - 0.5) * step), "{rising}");
+    assert!(close(falling, rising + (0.25 - rising) * step), "{falling}");
     assert!(0.25 < falling && falling < rising && rising < 0.75);
 }
 

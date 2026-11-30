@@ -9,7 +9,7 @@ use ff_core::sim::vehicle::{
 };
 
 use crate::app::GameContext;
-use crate::audio::{CH_AIR, CH_JAKE, CH_TURBO};
+use crate::audio::{CH_AIR, CH_DIFF, CH_JAKE, CH_TURBO};
 use crate::states::driving::DrivingState;
 use crate::states::driving_core::*;
 use crate::states::driving_updates::{
@@ -321,6 +321,7 @@ impl DrivingState {
         ctx.audio
             .set_engine_rpm_with(self.trip.truck.rpm, engine_load);
         self.update_turbo_audio(ctx, dt, shifting, manual_clutch_out);
+        self.update_driveline_audio(ctx, dt, shifting, manual_clutch_out);
         ctx.audio.set_road_noise(self.trip.truck.velocity_mps);
 
         self.update_road_texture(ctx, dt);
@@ -493,6 +494,7 @@ impl DrivingState {
             shifting,
             clutch_out: clutch_out || t.transmission.in_neutral(),
             turbo_level: t.specs.turbo_level,
+            window_open: self.cab.glass(),
             dt,
         });
         if out.spool_level > 0.0 {
@@ -504,6 +506,36 @@ impl DrivingState {
         }
         if let Some(vol) = out.blowoff_volume {
             ctx.audio.play_with(TURBO_BLOWOFF_KEY, vol, 0.0);
+        }
+    }
+
+    /// The rear axle whine: pitch by driveshaft speed, level by how the
+    /// gears are loaded.
+    fn update_driveline_audio(
+        &mut self,
+        ctx: &mut GameContext,
+        dt: f64,
+        shifting: bool,
+        clutch_out: bool,
+    ) {
+        use ff_core::sim::driveline_whine::{
+            DrivelineInput, DRIVELINE_FADE_MS, DRIVELINE_WHINE_KEY,
+        };
+        let t = &self.trip.truck;
+        let out = self.driveline.step(DrivelineInput {
+            speed_mps: t.velocity_mps,
+            wheel_radius_m: t.specs.wheel_radius_m,
+            in_gear: !shifting && !clutch_out && !t.transmission.in_neutral(),
+            throttle: if t.engine_on { t.throttle } else { 0.0 },
+            engine_brake: t.jake_retard_torque_nm() > 0.0,
+            dt,
+        });
+        if out.level > 0.0 {
+            ctx.audio
+                .start_loop_with(CH_DIFF, DRIVELINE_WHINE_KEY, out.level, DRIVELINE_FADE_MS);
+            ctx.audio.set_loop_rate(CH_DIFF, out.rate);
+        } else {
+            ctx.audio.stop_loop_with(CH_DIFF, DRIVELINE_FADE_MS);
         }
     }
 

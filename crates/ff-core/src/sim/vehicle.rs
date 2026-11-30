@@ -53,6 +53,8 @@ mod chain_wear_tests;
 #[cfg(test)]
 mod damage_band_tests;
 #[cfg(test)]
+mod launch_tests;
+#[cfg(test)]
 mod physics_bench_tests;
 #[cfg(test)]
 mod realism_tests;
