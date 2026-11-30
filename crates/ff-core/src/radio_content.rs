@@ -894,22 +894,34 @@ impl ContentTables {
         if hosts.is_empty() {
             return Vec::new();
         }
-        let cycle = break_index / BREAK_PATTERN.len();
-        let pattern_pos = break_index % BREAK_PATTERN.len();
         let ids = Self::lookup(&self.station_ids, station_id);
         let ads = self.station_ads(playlist);
-        let slots: Vec<&str> = BREAK_PATTERN[pattern_pos].split('_').collect();
-        let position = |token: &str, within: usize| {
-            cycle * pool_uses(BREAK_PATTERN, token)
-                + pool_uses(&BREAK_PATTERN[..pattern_pos], token)
-                + within
-        };
         let pool_of = |token: &str| -> &[MusicTrack] {
             match token {
                 "host" => hosts,
                 "id" => ids,
                 _ => ads.as_slice(),
             }
+        };
+        // The pattern as this station plays it: a kind with an empty pool is
+        // a host break. Positions count over this, so a fallback host break
+        // is a host draw like any other and the next one moves on to another
+        // read instead of repeating it.
+        let pattern: Vec<&str> = BREAK_PATTERN
+            .iter()
+            .map(|kind| {
+                if kind.split('_').any(|token| pool_of(token).is_empty()) {
+                    "host"
+                } else {
+                    *kind
+                }
+            })
+            .collect();
+        let cycle = break_index / pattern.len();
+        let pattern_pos = break_index % pattern.len();
+        let slots: Vec<&str> = pattern[pattern_pos].split('_').collect();
+        let position = |token: &str, within: usize| {
+            cycle * pool_uses(&pattern, token) + pool_uses(&pattern[..pattern_pos], token) + within
         };
         if slots.iter().any(|token| pool_of(token).is_empty()) {
             return vec![pick(
@@ -1108,6 +1120,16 @@ mod tests {
         ];
         assert_eq!(kinds[..6], cycle);
         assert_eq!(kinds[6..], cycle);
+        // A fallback host break is a host draw: two host breaks in a row
+        // never repeat a read, and a cycle's four host breaks are four reads.
+        let hosts: Vec<String> = (0..BREAK_PATTERN.len())
+            .flat_map(|i| tables.plan_break(RAP_STATION_ID, RAP_HOST, RAP_PLAYLIST, "seed", i))
+            .filter(|key| key.starts_with("rap/host_"))
+            .collect();
+        let mut distinct = hosts.clone();
+        distinct.sort();
+        distinct.dedup();
+        assert_eq!(distinct.len(), hosts.len(), "{hosts:?}");
     }
 
     /// The Sticky's host breaks and IDs live in an optional pack, so no
@@ -1125,6 +1147,28 @@ mod tests {
                     assert!(!key.starts_with("rap/"), "{} plans {key}", station.id);
                 }
             }
+        }
+    }
+
+    /// No hosted station repeats a host read within a cycle of breaks,
+    /// whichever of its pools are empty.
+    #[test]
+    fn test_no_hosted_station_repeats_a_host_read_within_a_cycle() {
+        let tables = ContentTables::shipped();
+        for station in crate::radio::default_radio_catalog() {
+            if station.host.is_empty() {
+                continue;
+            }
+            let hosts: Vec<String> = (0..BREAK_PATTERN.len())
+                .flat_map(|i| {
+                    tables.plan_break(&station.id, &station.host, &station.playlist, "s", i)
+                })
+                .filter(|key| key.contains("host_"))
+                .collect();
+            let mut distinct = hosts.clone();
+            distinct.sort();
+            distinct.dedup();
+            assert_eq!(distinct.len(), hosts.len(), "{}: {hosts:?}", station.id);
         }
     }
 
