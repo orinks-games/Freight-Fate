@@ -41,6 +41,17 @@ pub(crate) fn first_readable(
         .find(|&i| readable(&playlist[i]))
 }
 
+/// Whether the tuned station must leave the dial: only The Sticky, and only
+/// when no clip of its pool reads. Any other station, even one with an empty
+/// pool, stays where it is and leaves The Sticky alone.
+pub(crate) fn leaves_the_dial(
+    station_id: &str,
+    playlist: &[String],
+    readable: &dyn Fn(&str) -> bool,
+) -> bool {
+    station_id == RAP_STATION_ID && first_readable(playlist, 0, readable).is_none()
+}
+
 /// Fit a cue to what reads: a break item that will not read ends the break,
 /// and a song that will not read gives way to the next one that does, from
 /// its top. `false` when nothing on the station reads.
@@ -179,6 +190,19 @@ mod tests {
     fn nothing_readable_says_so() {
         let mut cue = RotationCue::default();
         assert!(!fit_cue(&mut cue, &playlist(), &only(&[])));
+    }
+
+    #[test]
+    fn only_the_sticky_leaves_the_dial_and_only_when_nothing_reads() {
+        assert!(!leaves_the_dial("route_playlist", &[], &only(&[])));
+        assert!(!leaves_the_dial("route_playlist", &playlist(), &only(&[])));
+        assert!(leaves_the_dial(RAP_STATION_ID, &playlist(), &only(&[])));
+        assert!(leaves_the_dial(RAP_STATION_ID, &[], &only(&[])));
+        assert!(!leaves_the_dial(
+            RAP_STATION_ID,
+            &playlist(),
+            &only(&["rap/c"])
+        ));
     }
 
     #[test]

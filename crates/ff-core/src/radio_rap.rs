@@ -166,7 +166,7 @@ fn tracks_of(kind: ClipKind, description: &str) -> Vec<MusicTrack> {
         .collect()
 }
 
-/// The station's songs, every take.
+/// The station's songs.
 pub static RAP_TRACKS: Lazy<Vec<MusicTrack>> = Lazy::new(|| tracks_of(ClipKind::Song, "Rap song"));
 
 /// The station's host breaks, the `sticky` host pool.
@@ -188,7 +188,7 @@ pub fn installed_pack_path(data_dir: &Path) -> PathBuf {
 }
 
 /// The digest recorded beside an installed pack once it was checked, so
-/// the next start does not hash 100-odd megabytes again.
+/// the next start does not hash the whole pack again.
 pub fn digest_record_path(data_dir: &Path) -> PathBuf {
     packs_dir(data_dir).join(format!("{RAP_PACK_NAME}.sha256"))
 }

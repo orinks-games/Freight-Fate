@@ -375,9 +375,13 @@ impl DrivingState {
         self.radio_playing_key.clear();
         self.synth_music_applied = Some(self.roadhouse_synth_state(ctx));
         let mut cue = self.station_cue(ctx, station, &self.radio_playlist);
-        if !self.fit_cue_to_readable(&mut cue, &super::radio_rap::rap_clip_readable) {
+        let readable = &super::radio_rap::rap_clip_readable;
+        if super::radio_rap::leaves_the_dial(&station.id, &self.radio_playlist, readable) {
             self.take_rap_station_off_dial();
             return;
+        }
+        if Self::is_rap_station(station) {
+            self.fit_cue_to_readable(&mut cue, readable);
         }
         let key = if cue.in_break() {
             cue.current_key(&self.radio_playlist)
@@ -531,15 +535,16 @@ impl DrivingState {
     }
 
     fn play_station_track_segue(&mut self, ctx: &mut GameContext, outgoing_key: &str) {
-        match self
-            .first_readable_track(self.radio_track_index, &super::radio_rap::rap_clip_readable)
+        let readable = &super::radio_rap::rap_clip_readable;
+        if super::radio_rap::leaves_the_dial(&self.radio_station_id, &self.radio_playlist, readable)
         {
-            Some(index) => self.radio_track_index = index,
-            None if !self.radio_playlist.is_empty() => {
-                self.take_rap_station_off_dial();
-                return;
+            self.take_rap_station_off_dial();
+            return;
+        }
+        if self.radio_station_id == ff_core::radio_rap::RAP_STATION_ID {
+            if let Some(index) = self.first_readable_track(self.radio_track_index, readable) {
+                self.radio_track_index = index;
             }
-            None => {}
         }
         let key = self.resolve_station_track(ctx, self.radio_track_index);
         if !key.is_empty() {

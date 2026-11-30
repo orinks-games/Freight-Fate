@@ -752,7 +752,6 @@ pub fn verify_no_shipped_secrets(build: &Path) -> Result<()> {
     Ok(())
 }
 
-/// Prove the staged folder holds what the binary loads.
 /// The rap station's pack: downloaded by the game, never shipped.
 const RADIO_RAP_PACK: &str = "radio-rap.pak";
 
@@ -774,6 +773,7 @@ fn refuse_shipped_radio_rap_pack(resource_root: &Path) -> Result<()> {
     Ok(())
 }
 
+/// Prove the staged folder holds what the binary loads.
 fn verify_rust_payload(build: &Path, platform: &str, pack_lister: &Path) -> Result<()> {
     let executable_root = runtime_root(build);
     let root = if is_app(build) {
