@@ -11,6 +11,7 @@ use super::assets::{asset_bytes, stereo_engine_available};
 use super::backend::Category;
 use super::hearken_backend::{bus_of, level, BandRole, EngineBand, HearkenBackend};
 use super::hearken_clips::{cab_loop_native, cab_loop_wav, cab_start_frames, CAB_SAMPLE_RATE};
+use super::hearken_ladder::ladder_loops;
 use super::{
     engine_band_weights, engine_load_gain, is_stereo_cab_loop, ENGINE_CLASSIC_LOOP_KEY,
     ENGINE_LOOP_GAIN, ENGINE_RESUME_FADE_S, ENGINE_RPM_IDLE, SFX_EXTENSIONS, STEREO_COAST_NATIVES,
@@ -109,7 +110,7 @@ fn settle_roles(bands: &mut [EngineBand]) {
 
 impl HearkenBackend {
     /// One engine loop, silent, at the engine's pan.
-    fn start_engine_loop(&mut self, key: &str) -> Option<hearken::audio::Sound> {
+    pub(super) fn start_engine_loop(&mut self, key: &str) -> Option<hearken::audio::Sound> {
         let start = Start::LOOP.volume(0.0).pan(self.engine_pan as f32);
         if is_stereo_cab_loop(key) {
             let data = self.sfx_bytes(key)?;
@@ -205,6 +206,10 @@ impl HearkenBackend {
             .volume(0.0)
             .pan(self.engine_pan as f32)
             .region(LoopRegion::from(loop_start));
+        if let Some(loops) = ladder_loops() {
+            return self.start_ladder_ignition(loops, bus, start, frames, loop_config);
+        }
+        self.engine_ladder.clear();
         let bands = stereo_bands();
         let keys: Vec<_> = bands
             .iter()
@@ -279,7 +284,12 @@ impl HearkenBackend {
                 log::warn!("Classic engine cut {ENGINE_CLASSIC_LOOP_KEY} is not in this build");
             }
         } else if stereo_engine_available() {
-            self.start_engine_bands(&stereo_bands());
+            if let Some(loops) = ladder_loops() {
+                self.prepare_ladder(loops);
+            } else {
+                self.engine_ladder.clear();
+                self.start_engine_bands(&stereo_bands());
+            }
             self.engine_stereo_ring = !self.engine_bands.is_empty();
             if !self.engine_stereo_ring {
                 log::error!("Licensed stereo engine ring could not be started");
@@ -356,8 +366,11 @@ impl HearkenBackend {
         } else {
             250
         };
+        self.engine_ladder.clear();
         for band in std::mem::take(&mut self.engine_bands) {
-            self.audio.stop(band.sound, fade_ms);
+            if band.sound != Sound::NONE {
+                self.audio.stop(band.sound, fade_ms);
+            }
         }
         if let Some(sound) = self.engine_sound.take() {
             self.audio.stop(sound, fade_ms);
@@ -432,6 +445,22 @@ impl HearkenBackend {
             } else {
                 0
             });
+            let rate_ms = if rpm_delta > STEREO_RATE_SNAP_RPM {
+                STEREO_RATE_SNAP_MS
+            } else {
+                STEREO_RATE_SLIDE_MS
+            };
+            if !self.engine_ladder.is_empty() {
+                self.apply_ladder_rpm(
+                    rpm,
+                    throttle,
+                    level,
+                    gain_ms,
+                    rate_ms,
+                    (STEREO_RATE_MIN, STEREO_RATE_MAX),
+                );
+                return;
+            }
             // A coast that stopped on its own (a lost device voice) leaves
             // its pull to carry the band alone.
             let before = self.engine_bands.len();
@@ -449,11 +478,6 @@ impl HearkenBackend {
                 .map(|band| band.native)
                 .collect();
             let weights = engine_band_weights(rpm, &natives);
-            let rate_ms = if rpm_delta > STEREO_RATE_SNAP_RPM {
-                STEREO_RATE_SNAP_MS
-            } else {
-                STEREO_RATE_SLIDE_MS
-            };
             let mut failed = false;
             for band in self.engine_bands.iter_mut() {
                 if !self.audio.is_playing(band.sound) {
@@ -572,12 +596,142 @@ mod tests {
         }
         register_generated_sound(STEREO_ENGINE_START_KEY, source.clone(), "wav");
         register_generated_sound(STEREO_ENGINE_SHUTDOWN_KEY, source, "wav");
+        // No band table: the pack's own would turn these into a ladder.
+        register_generated_sound(
+            super::super::STEREO_LADDER_MANIFEST_KEY,
+            br#"{"loops": []}"#.to_vec(),
+            "json",
+        );
     }
 
     fn unregister_ring() {
         for key in all_cab_keys() {
             unregister_generated_sound(key);
         }
+        unregister_generated_sound(super::super::STEREO_LADDER_MANIFEST_KEY);
+    }
+
+    const LADDER: [(&str, f64, &str); 7] = [
+        ("engine_stereo/ladder/idle", 650.0, "both"),
+        ("engine_stereo/ladder/p1100", 1100.0, "pull"),
+        ("engine_stereo/ladder/p1166", 1166.0, "pull"),
+        ("engine_stereo/ladder/p1236", 1236.0, "pull"),
+        ("engine_stereo/ladder/c1100", 1100.0, "coast"),
+        ("engine_stereo/ladder/c1166", 1166.0, "coast"),
+        ("engine_stereo/ladder/c1236", 1236.0, "coast"),
+    ];
+
+    /// The five bands (so the ring counts as installed) plus a ladder table.
+    fn register_ladder() {
+        register_ring(12_000, false, false);
+        let rows: Vec<String> = LADDER
+            .iter()
+            .map(|(key, rpm, role)| {
+                format!(r#"{{"key": "{key}", "rpm": {rpm}, "role": "{role}"}}"#)
+            })
+            .collect();
+        let table = format!(r#"{{"loops": [{}]}}"#, rows.join(","));
+        register_generated_sound(
+            super::super::STEREO_LADDER_MANIFEST_KEY,
+            table.into_bytes(),
+            "json",
+        );
+        for (key, ..) in LADDER {
+            register_generated_sound(key, cab_source(12_000), "wav");
+        }
+    }
+
+    fn unregister_ladder() {
+        unregister_ring();
+        for (key, ..) in LADDER {
+            unregister_generated_sound(key);
+        }
+    }
+
+    #[test]
+    fn a_band_table_plays_the_ladder_near_each_loops_recorded_speed() {
+        let _fixtures = ENGINE_FIXTURES.lock().unwrap();
+        register_ladder();
+        let (backend, recording) = RecordingBackend::new();
+        let mut engine = HearkenBackend::with_backend(Box::new(backend));
+        engine.engine_start(false);
+        engine.engine_intro_gain.set(1.0);
+        assert_eq!(engine.engine_bands.len(), LADDER.len());
+        assert_eq!(engine.engine_ladder.len(), LADDER.len());
+        for load in [0.0, 0.5, 1.0] {
+            for rpm in (1100..=1236).step_by(4) {
+                let rpm = f64::from(rpm);
+                engine.set_engine_rpm(rpm, load);
+                let heard: Vec<_> = engine
+                    .engine_bands
+                    .iter()
+                    .filter(|band| band.last_volume > 0.0)
+                    .collect();
+                assert!(
+                    !heard.is_empty() && heard.len() <= 4,
+                    "{rpm}: {}",
+                    heard.len()
+                );
+                for band in heard {
+                    assert!(
+                        (band.last_rate - 1.0).abs() <= super::super::LADDER_PITCH_WINDOW + 1e-9,
+                        "{rpm}: loop at {} plays at {}",
+                        band.native,
+                        band.last_rate
+                    );
+                    if load == 1.0 {
+                        assert_ne!(band.role, BandRole::Coast);
+                    }
+                    if load == 0.0 {
+                        assert_ne!(band.role, BandRole::Pull);
+                    }
+                }
+                let running = engine
+                    .engine_bands
+                    .iter()
+                    .filter(|band| band.sound != Sound::NONE)
+                    .count();
+                assert!(running <= 6, "{rpm}: {running} loops running");
+            }
+        }
+        // Back at idle, the loops far above are let go.
+        engine.set_engine_rpm(650.0, 0.0);
+        let running: Vec<f64> = engine
+            .engine_bands
+            .iter()
+            .filter(|band| band.sound != Sound::NONE)
+            .map(|band| band.native)
+            .collect();
+        assert_eq!(running, vec![650.0]);
+        assert!(recording
+            .calls()
+            .iter()
+            .any(|call| matches!(call, Call::Stop { .. })));
+        engine.engine_stop(false);
+        assert!(engine.engine_bands.is_empty() && engine.engine_ladder.is_empty());
+        unregister_ladder();
+    }
+
+    #[test]
+    fn the_ladder_starts_with_the_cab_starter_on_its_idle_loop_alone() {
+        let _fixtures = ENGINE_FIXTURES.lock().unwrap();
+        register_ladder();
+        let (backend, recording) = RecordingBackend::new();
+        let mut engine = HearkenBackend::with_backend(Box::new(backend));
+        engine.engine_start(true);
+        assert!(engine.engine_ignition.starter().is_some());
+        let prerolled: Vec<String> = recording
+            .calls()
+            .iter()
+            .filter_map(|call| match call {
+                Call::Play { key, .. } if key.contains('@') => Some(key.clone()),
+                _ => None,
+            })
+            .collect();
+        assert_eq!(prerolled.len(), 1, "{prerolled:?}");
+        assert!(prerolled[0].starts_with("engine_stereo/ladder/idle@"));
+        engine.engine_stop(false);
+        unregister_ladder();
     }
 
     #[test]

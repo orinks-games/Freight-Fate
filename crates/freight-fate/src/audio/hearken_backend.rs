@@ -249,6 +249,8 @@ pub struct HearkenBackend {
     /// The recorded classic loop, when that voice is selected.
     pub(super) engine_sound: Option<Sound>,
     pub(super) engine_bands: Vec<EngineBand>,
+    /// The stepped engine's loop keys, one per band; empty for five bands.
+    pub(super) engine_ladder: Vec<String>,
     pub(super) engine_stereo_ring: bool,
     pub(super) engine_voice_classic: bool,
     pub(super) engine_ignition: ff_core::engine_audio::IgnitionPlayback<Sound>,
@@ -351,6 +353,7 @@ impl HearkenBackend {
             engine_running: false,
             engine_sound: None,
             engine_bands: Vec::new(),
+            engine_ladder: Vec::new(),
             engine_stereo_ring: false,
             engine_voice_classic: false,
             engine_ignition: ff_core::engine_audio::IgnitionPlayback::Inactive,

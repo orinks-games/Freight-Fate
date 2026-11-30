@@ -179,6 +179,10 @@ pub(super) fn cab_loop_wav(key: &str, bytes: &[u8]) -> Option<Arc<[u8]>> {
 
 fn cab_loop_samples(key: &str, bytes: &[u8]) -> Option<Vec<u8>> {
     let samples = cab_wav_samples(bytes)?;
+    if key.starts_with(super::STEREO_LADDER_PREFIX) {
+        // Cut seamless, so it loops whole.
+        return Some(samples.to_vec());
+    }
     let frames = samples.len() / CAB_FRAME_BYTES;
     if let Some(&(_, _, start, end, _)) = cab_loop_row(key, frames) {
         return Some(

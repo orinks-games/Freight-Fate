@@ -34,6 +34,7 @@ mod engine;
 mod hearken_backend;
 pub mod hearken_clips;
 mod hearken_engine;
+mod hearken_ladder;
 mod hearken_music;
 mod hearken_radio;
 mod null;
@@ -178,8 +179,17 @@ pub const STEREO_COAST_NATIVES: [f64; 5] = [649.1, 1126.3, 1352.4, 1588.9, 1667.
 const STEREO_HIGH_PULL: (&str, f64) = (STEREO_ENGINE_PAIRS[4].0, 1902.7);
 const STEREO_HIGH_COAST: (&str, f64) = (STEREO_ENGINE_PAIRS[4].1, 1667.5);
 
+/// Where a stepped cab engine keeps its loops: one per RPM step, named in
+/// the pack's band table ([`STEREO_LADDER_MANIFEST_KEY`]). Each file is a
+/// seamless loop as it stands.
+pub const STEREO_LADDER_PREFIX: &str = "engine_stereo/ladder/";
+/// The pack's band table for a stepped cab engine. Without it the engine
+/// plays the five bands.
+pub const STEREO_LADDER_MANIFEST_KEY: &str = "engine_stereo/ladder/bands";
+
 fn is_stereo_cab_loop(key: &str) -> bool {
-    STEREO_ENGINE_BANDS.iter().any(|(band, _)| *band == key)
+    (key.starts_with(STEREO_LADDER_PREFIX) && key != STEREO_LADDER_MANIFEST_KEY)
+        || STEREO_ENGINE_BANDS.iter().any(|(band, _)| *band == key)
         || STEREO_ENGINE_PAIRS
             .iter()
             .any(|(pull, coast)| *pull == key || *coast == key)
@@ -417,6 +427,55 @@ pub fn engine_band_weights(rpm: f64, natives: &[f64]) -> Vec<f64> {
         weights[i] = (blend * std::f64::consts::FRAC_PI_2).cos();
         weights[i + 1] = (blend * std::f64::consts::FRAC_PI_2).sin();
         return weights;
+    }
+    weights
+}
+
+/// How far a stepped loop may play from the speed it was recorded at, as a
+/// fraction: neighbours hand over inside this window wherever their steps
+/// are close enough.
+pub const LADDER_PITCH_WINDOW: f64 = 0.06;
+
+/// Equal-power weights for a ladder of loops recorded at `natives`
+/// (ascending) at `rpm`. At most two neighbours sound. Where the step
+/// between them is under twice [`LADDER_PITCH_WINDOW`], the hand-over sits
+/// where both are inside the window; a wider step hands over across its
+/// middle half, and the stretch is the price of the missing recording.
+pub fn ladder_weights(rpm: f64, natives: &[f64]) -> Vec<f64> {
+    let mut weights = vec![0.0; natives.len()];
+    let (Some(&first), Some(&last)) = (natives.first(), natives.last()) else {
+        return weights;
+    };
+    if rpm <= first {
+        weights[0] = 1.0;
+        return weights;
+    }
+    if rpm >= last {
+        weights[natives.len() - 1] = 1.0;
+        return weights;
+    }
+    let window = (1.0 + LADDER_PITCH_WINDOW).ln();
+    for i in 0..natives.len() - 1 {
+        if rpm > natives[i + 1] {
+            continue;
+        }
+        let gap = (natives[i + 1] / natives[i]).ln();
+        let x = (rpm / natives[i]).ln();
+        let (from, to) = if gap < 2.0 * window {
+            (gap - window, window)
+        } else {
+            (gap * 0.25, gap * 0.75)
+        };
+        let blend = ((x - from) / (to - from)).clamp(0.0, 1.0);
+        if blend <= 0.0 {
+            weights[i] = 1.0;
+        } else if blend >= 1.0 {
+            weights[i + 1] = 1.0;
+        } else {
+            weights[i] = (blend * std::f64::consts::FRAC_PI_2).cos();
+            weights[i + 1] = (blend * std::f64::consts::FRAC_PI_2).sin();
+        }
+        break;
     }
     weights
 }

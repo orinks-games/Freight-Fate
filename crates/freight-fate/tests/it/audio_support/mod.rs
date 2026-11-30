@@ -19,7 +19,7 @@ use std::time::{Duration, Instant};
 use ff_core::assets_pack;
 use freight_fate::audio::{
     asset_bytes, assets_dir, Audio, AudioEngine, HearkenBackend, SFX_EXTENSIONS,
-    STEREO_ENGINE_BANDS, STEREO_ENGINE_PAIRS,
+    STEREO_ENGINE_BANDS, STEREO_ENGINE_PAIRS, STEREO_LADDER_MANIFEST_KEY,
 };
 use hearken::audio::{Recorder, RecordingBackend};
 
@@ -82,10 +82,48 @@ impl HearkenRig {
     }
 }
 
-/// The loops the recorded engine plays with the recordings on hand: the five
-/// bands, each band's pull recording in place of its plain loop, then each
-/// band's coast recording when the pack carries one.
+/// The stepped engine's loops as the pack's band table lists them, in
+/// ascending RPM: (key, recorded RPM, role). Empty without a table.
+pub fn stereo_ladder() -> Vec<(String, f64, String)> {
+    let Some((bytes, _)) = asset_bytes(STEREO_LADDER_MANIFEST_KEY, &["json"]) else {
+        return Vec::new();
+    };
+    let Ok(table) = serde_json::from_slice::<serde_json::Value>(&bytes) else {
+        return Vec::new();
+    };
+    let mut loops: Vec<(String, f64, String)> = table["loops"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter_map(|row| {
+            Some((
+                row["key"].as_str()?.to_string(),
+                row["rpm"].as_f64()?,
+                row["role"].as_str()?.to_string(),
+            ))
+        })
+        .collect();
+    loops.sort_by(|a, b| a.1.total_cmp(&b.1));
+    loops
+}
+
+/// How many loops the recorded engine keeps track of: the ladder's length
+/// with a band table, else [`stereo_engine_loops`].
+pub fn stereo_engine_band_count() -> usize {
+    match stereo_ladder().len() {
+        0 => stereo_engine_loops().len(),
+        n => n,
+    }
+}
+
+/// The loops the recorded engine starts at idle. With a band table, the
+/// ladder's lowest loop. Without one, the five bands, each band's pull
+/// recording in place of its plain loop, then each band's coast recording
+/// when the pack carries one.
 pub fn stereo_engine_loops() -> Vec<&'static str> {
+    if let Some((key, ..)) = stereo_ladder().into_iter().next() {
+        return vec![Box::leak(key.into_boxed_str())];
+    }
     let have = |key| asset_bytes(key, SFX_EXTENSIONS).is_some();
     let mut keys: Vec<&str> = Vec::new();
     let mut coasts: Vec<&str> = Vec::new();

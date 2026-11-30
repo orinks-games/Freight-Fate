@@ -108,7 +108,14 @@ fn test_hearken_engine_pan_is_inherited_and_moves_without_restarting() {
         r.engine.set_engine_pan(-0.6);
         r.engine.engine_start_with(false);
         r.engine.update(1.0);
-        r.engine.set_engine_rpm_with(1150.0, 0.7);
+        // A stepped engine runs only the loops near its speed: stay at idle,
+        // where the loop it starts on is the one heard.
+        let rpm = if classic || stereo_ladder().is_empty() {
+            1150.0
+        } else {
+            650.0
+        };
+        r.engine.set_engine_rpm_with(rpm, 0.7);
         let keys: Vec<&str> = if classic {
             vec![ENGINE_CLASSIC_LOOP_KEY]
         } else if all_engine_cuts() {
