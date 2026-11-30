@@ -2595,3 +2595,24 @@ fn test_favoriting_station_does_not_kick_dial_into_favorites_list() {
     radio.tune(1, None);
     assert_eq!(radio.current_station().id, "web-b");
 }
+
+#[test]
+fn a_saved_sticky_favorite_waits_while_its_pack_is_gone() {
+    // The drive leaves The Sticky out of the catalog without its pack. The
+    // favorite stays saved and simply is not listed, then comes back with
+    // the pack.
+    let sticky = crate::radio_rap::RAP_STATION_ID.to_string();
+    let favorites = vec![sticky.clone(), SAFE_ROUTE_PLAYLIST.to_string()];
+    let without: Vec<RadioStation> = catalog().into_iter().filter(|s| s.id != sticky).collect();
+    let radio = RadioState::new(without)
+        .with_position(Some(DALLAS))
+        .with_favorites(&favorites);
+    let listed: Vec<String> = radio.favorites().into_iter().map(|(s, _)| s.id).collect();
+    assert!(!listed.contains(&sticky), "{listed:?}");
+    assert!(radio.favorite_ids.contains(&sticky), "still saved");
+    let radio = RadioState::new(catalog())
+        .with_position(Some(DALLAS))
+        .with_favorites(&favorites);
+    let listed: Vec<String> = radio.favorites().into_iter().map(|(s, _)| s.id).collect();
+    assert!(listed.contains(&sticky), "{listed:?}");
+}
