@@ -22,6 +22,7 @@
 
 ### Fixed
 
+- **On Android, the Back gesture goes back in the game instead of leaving it,** the same as a two-finger scrub.
 - **Radio status says whether the station is a favorite.** O only saves it; Shift+O removes it. (#897)
 - **Saving a radio favorite keeps your place on the dial.** (#825)
 - **Call dispatch has a Back option to hang up.** (#823)
