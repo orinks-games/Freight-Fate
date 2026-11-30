@@ -64,6 +64,11 @@ pub struct ClipWay {
     pub id: i64,
     pub tags: Tags,
     pub refs: Vec<i64>,
+    /// Indexes into `refs` whose node did not follow the one before it in
+    /// the source way: the nodes between lay outside the boxes. The two are
+    /// not joined by road as far as this clip knows, so a graph must not
+    /// draw an edge across the gap.
+    pub gaps: Vec<usize>,
 }
 
 /// Which boxes can hold a point, looked up by 0.1 degree cell.
@@ -108,6 +113,26 @@ pub fn filter_refs(refs: &[i64], nodes: &HashMap<i64, (f64, f64)>) -> Vec<i64> {
         .copied()
         .filter(|r| nodes.contains_key(r))
         .collect()
+}
+
+/// [`filter_refs`], plus where the kept refs skip over dropped ones (see
+/// [`ClipWay::gaps`]).
+pub fn cut_refs(refs: &[i64], nodes: &HashMap<i64, (f64, f64)>) -> (Vec<i64>, Vec<usize>) {
+    let mut kept = Vec::new();
+    let mut gaps = Vec::new();
+    let mut dropped = false;
+    for r in refs {
+        if nodes.contains_key(r) {
+            if dropped && !kept.is_empty() {
+                gaps.push(kept.len());
+            }
+            kept.push(*r);
+            dropped = false;
+        } else {
+            dropped = true;
+        }
+    }
+    (kept, gaps)
 }
 
 /// The plain mean of a way's resolved nodes.
@@ -187,12 +212,13 @@ fn ways_touching(
                 continue;
             }
             let refs: Vec<i64> = w.refs().collect();
-            let kept = filter_refs(&refs, nodes);
+            let (kept, gaps) = cut_refs(&refs, nodes);
             if !kept.is_empty() {
                 out.push(ClipWay {
                     id: w.id(),
                     tags: owned(&tags),
                     refs: kept,
+                    gaps,
                 });
             }
         }
@@ -438,14 +464,28 @@ mod tests {
             id: 1,
             tags: vec![],
             refs: vec![1, 2, 3, 99],
+            gaps: vec![],
         };
         assert_eq!(way_centroid(&clip, &w), Some((2.0, 2.0)));
         let empty = ClipWay {
             id: 2,
             tags: vec![],
             refs: vec![],
+            gaps: vec![],
         };
         assert_eq!(way_centroid(&clip, &empty), None);
+    }
+
+    #[test]
+    fn cut_refs_marks_where_a_way_left_the_boxes() {
+        let nodes: HashMap<i64, (f64, f64)> = [1, 2, 4, 5, 7]
+            .into_iter()
+            .map(|id| (id, (0.0, 0.0)))
+            .collect();
+        // 0 and 3 and 6 are outside: a lead-in is no gap, the two holes are.
+        let (kept, gaps) = cut_refs(&[0, 1, 2, 3, 4, 5, 6, 7, 8], &nodes);
+        assert_eq!(kept, vec![1, 2, 4, 5, 7]);
+        assert_eq!(gaps, vec![2, 4]);
     }
 
     #[test]
