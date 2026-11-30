@@ -643,6 +643,7 @@ pub fn load_imported_stations(
     }
     let reserved: std::collections::HashSet<String> = curated
         .iter()
+        .filter(|s| reserves_call_sign(s))
         .map(|s| call_sign_base(&s.call_sign))
         .filter(|base| !base.is_empty())
         .collect();
@@ -650,6 +651,15 @@ pub fn load_imported_stations(
         .into_iter()
         .filter(|station| !reserved.contains(&call_sign_base(&station.call_sign)))
         .collect())
+}
+
+/// Whether a station on the dial keeps another with its call sign off it.
+/// A real curated station does. The game's own stations (`source_type`
+/// `built_in`) do not: their call signs are made up, and one can be a real
+/// station's too (The Sticky's WSTK is a real FM station's), which must
+/// stay on the dial beside it. Ids and streams still dedupe as before.
+pub fn reserves_call_sign(station: &RadioStation) -> bool {
+    station.source_type != "built_in"
 }
 
 /// Curated plus imported (`DEFAULT_RADIO_CATALOG` in Python), plus the
