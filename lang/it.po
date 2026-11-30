@@ -11712,24 +11712,30 @@ msgstr "preferita"
 msgid "on"
 msgstr "acceso"
 
-msgid "streamer-safe"
-msgstr "modalità streaming attiva"
+msgid "Favorite"
+msgstr "Preferita"
 
-msgid "streamer-safe off"
-msgstr "modalità streaming disattivata"
+msgid "Not a favorite"
+msgstr "Non è tra le preferite"
+
+msgid "Streamer-safe"
+msgstr "Modalità streaming attiva"
+
+msgid "Streamer-safe off"
+msgstr "Modalità streaming disattivata"
 
 #. placeholders: {state}
 #. one sentence of a longer line
 msgid "Radio {state}."
 msgstr "Radio: {state}."
 
-#. placeholders: {state}, {display_name}, {format}, {signal_label}, {round_py_int}, {safety}, {source}
+#. placeholders: {state}, {display_name}, {format}, {signal_label}, {round_py_int}, {safety}, {source}, {favorite}
 msgid ""
 "Radio {state}. {display_name}, {format}. {signal_label}. Volume "
-"{round_py_int} percent. {safety}. Source: {source}."
+"{round_py_int} percent. {safety}. Source: {source}. {favorite}."
 msgstr ""
 "Radio: {state}. {display_name}, {format}. {signal_label}. Volume "
-"{round_py_int} per cento. {safety}. Fonte: {source}."
+"{round_py_int} per cento. {safety}. Fonte: {source}. {favorite}."
 
 #. placeholders: {source}
 #. one sentence of a longer line
@@ -11818,6 +11824,14 @@ msgstr ""
 
 msgid "The safety fallback is always on the dial."
 msgstr "La stazione di sicurezza di riserva è sempre disponibile."
+
+#. placeholders: {name}
+msgid "{name} is already a favorite."
+msgstr ""
+
+#. placeholders: {name}
+msgid "{name} is not a favorite."
+msgstr ""
 
 #. placeholders: {display_name}
 msgid "Removed {display_name} from favorites."
@@ -16770,6 +16784,9 @@ msgstr "Radio accesa o spenta"
 
 msgid "Save the station as a favorite"
 msgstr "Salva la stazione tra le preferite"
+
+msgid "Remove the station from favorites"
+msgstr ""
 
 msgid "Tune to the next radio station"
 msgstr "Sintonizza la stazione radio successiva"
@@ -23145,12 +23162,26 @@ msgstr ""
 "per cento, con la radio accesa o spenta."
 
 #. placeholders: {favorite}
-msgid "{favorite} saves the station as a favorite or removes it."
-msgstr "{favorite} salva la stazione tra i preferiti o la toglie."
+#. one sentence of a longer line
+msgid "{favorite} saves the station as a favorite."
+msgstr ""
+
+#. placeholders: {favorite}, {remove_favorite}
+msgid ""
+"{favorite} saves the station as a favorite. {remove_favorite} removes it "
+"from favorites."
+msgstr ""
+
+#. placeholders: {remove_favorite}
+#. one sentence of a longer line
+msgid "{remove_favorite} removes it from favorites."
+msgstr ""
 
 #. placeholders: {radio_status}
-msgid "{radio_status} speaks station, volume, and streamer-safe status."
-msgstr "{radio_status} dice stazione, volume e stato adatto allo streaming."
+msgid ""
+"{radio_status} speaks station, favorite status, volume, and streamer-safe "
+"status."
+msgstr ""
 
 #. placeholders: {now_playing}
 msgid "{now_playing} speaks the song when the station sends it."
@@ -23587,12 +23618,10 @@ msgstr "{category_prev} o {category_next} cambia la categoria della radio."
 
 #. placeholders: {radio}, {favorite}, {radio_status}, {now_playing}
 msgid ""
-"{radio} turns the radio on or off, {favorite} saves a favorite, "
-"{radio_status} reads radio status, and {now_playing} says what is playing."
+"{radio} turns the radio on or off, {favorite} saves or removes a favorite, "
+"{radio_status} reads radio status including whether the station is a "
+"favorite, and {now_playing} says what is playing."
 msgstr ""
-"{radio} accende o spegne la radio, {favorite} salva un preferito, "
-"{radio_status} legge lo stato della radio e {now_playing} dice cosa sta "
-"suonando."
 
 msgid "Start pauses and unpauses."
 msgstr "Start mette in pausa e riprende."
@@ -40632,22 +40661,6 @@ msgstr ""
 "Tieni premuto Shift per cambiare il volume a passi del dieci percento: Page "
 "Up o punto e virgola lo alzano, Page Down o apostrofo lo abbassano."
 
-#. placeholders: {control_radio_favorite}
-#. one sentence of a longer line
-msgid "{control_radio_favorite} saves or removes a favorite."
-msgstr "{control_radio_favorite} salva o rimuove un preferito."
-
-#. placeholders: {control_radio_favorite}, {control_radio_status}, {control_radio_now_playing}
-msgid ""
-"{control_radio_favorite} saves or removes a favorite. "
-"{control_radio_status} reads station, reception, volume, and streamer-safe "
-"status. {control_radio_now_playing} reads available song information."
-msgstr ""
-"{control_radio_favorite} salva o rimuove un preferito. "
-"{control_radio_status} legge stazione, ricezione, volume e stato della "
-"modalità streaming. {control_radio_now_playing} legge le informazioni "
-"disponibili sul brano."
-
 #. placeholders: {control_radio_now_playing}
 #. one sentence of a longer line
 msgid "{control_radio_now_playing} reads available song information."
@@ -40657,11 +40670,27 @@ msgstr ""
 #. placeholders: {control_radio_status}
 #. one sentence of a longer line
 msgid ""
-"{control_radio_status} reads station, reception, volume, and streamer-safe "
-"status."
+"{control_radio_status} reads station, favorite status, reception, volume, "
+"and streamer-safe status."
 msgstr ""
-"{control_radio_status} legge stazione, ricezione, volume e stato della "
-"modalità streaming."
+
+#. placeholders: {key_radio_favorite}
+#. one sentence of a longer line
+msgid "{key_radio_favorite} saves a favorite."
+msgstr ""
+
+#. placeholders: {key_radio_favorite}, {key_radio_remove_favorite}, {control_radio_status}, {control_radio_now_playing}
+msgid ""
+"{key_radio_favorite} saves a favorite. {key_radio_remove_favorite} removes "
+"it. {control_radio_status} reads station, favorite status, reception, "
+"volume, and streamer-safe status. {control_radio_now_playing} reads "
+"available song information."
+msgstr ""
+
+#. placeholders: {key_radio_remove_favorite}
+#. one sentence of a longer line
+msgid "{key_radio_remove_favorite} removes it."
+msgstr ""
 
 msgid ""
 "Radio status lists receivable stations. Use the Radio app to choose or "
@@ -41479,13 +41508,10 @@ msgstr ""
 "preferiti e le stazioni via etere o web."
 
 msgid ""
-"Radio status reads station, reception, volume, and streamer-safe status. "
-"What the radio is playing reads available song information. Both are under "
-"Radio and CB."
+"Save or remove a favorite under Radio and CB. Radio status reads station, "
+"favorite status, reception, volume, and streamer-safe status. What the "
+"radio is playing reads available song information."
 msgstr ""
-"Stato della radio legge stazione, ricezione, volume e stato della modalità "
-"streaming. Cosa suona la radio legge le informazioni disponibili sul brano. "
-"Sono entrambi in Radio e CB."
 
 msgid ""
 "Original uses the licensed menu and Roadhouse tracks. Synthesized plays "
@@ -45508,6 +45534,49 @@ msgstr ""
 "Tieni premuto il left bumper per un secondo livello di pulsanti. "
 "{pad_engine} controlla il motore, {pad_fuel} legge il carburante e "
 "{pad_speed_limit} legge il limite."
+
+#~ msgid "{control_radio_favorite} saves or removes a favorite."
+#~ msgstr "{control_radio_favorite} salva o rimuove un preferito."
+
+#~ msgid "{favorite} saves the station as a favorite or removes it."
+#~ msgstr "{favorite} salva la stazione tra i preferiti o la toglie."
+
+#~ msgid "{radio_status} speaks station, volume, and streamer-safe status."
+#~ msgstr "{radio_status} dice stazione, volume e stato adatto allo streaming."
+
+#~ msgid ""
+#~ "{radio} turns the radio on or off, {favorite} saves a favorite, "
+#~ "{radio_status} reads radio status, and {now_playing} says what is playing."
+#~ msgstr ""
+#~ "{radio} accende o spegne la radio, {favorite} salva un preferito, "
+#~ "{radio_status} legge lo stato della radio e {now_playing} dice cosa sta "
+#~ "suonando."
+
+#~ msgid ""
+#~ "{control_radio_favorite} saves or removes a favorite. "
+#~ "{control_radio_status} reads station, reception, volume, and streamer-safe "
+#~ "status. {control_radio_now_playing} reads available song information."
+#~ msgstr ""
+#~ "{control_radio_favorite} salva o rimuove un preferito. "
+#~ "{control_radio_status} legge stazione, ricezione, volume e stato della "
+#~ "modalità streaming. {control_radio_now_playing} legge le informazioni "
+#~ "disponibili sul brano."
+
+#~ msgid ""
+#~ "{control_radio_status} reads station, reception, volume, and streamer-safe "
+#~ "status."
+#~ msgstr ""
+#~ "{control_radio_status} legge stazione, ricezione, volume e stato della "
+#~ "modalità streaming."
+
+#~ msgid ""
+#~ "Radio status reads station, reception, volume, and streamer-safe status. "
+#~ "What the radio is playing reads available song information. Both are under "
+#~ "Radio and CB."
+#~ msgstr ""
+#~ "Stato della radio legge stazione, ricezione, volume e stato della modalità "
+#~ "streaming. Cosa suona la radio legge le informazioni disponibili sul brano. "
+#~ "Sono entrambi in Radio e CB."
 
 #~ msgid "{name} has the truck at the receiver's gate."
 #~ msgstr "{name} ha portato il camion al cancello del destinatario."

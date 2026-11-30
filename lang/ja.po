@@ -10363,10 +10363,16 @@ msgstr "お気に入り"
 msgid "on"
 msgstr "オン"
 
-msgid "streamer-safe"
+msgid "Favorite"
+msgstr "お気に入りです"
+
+msgid "Not a favorite"
+msgstr "お気に入りではありません"
+
+msgid "Streamer-safe"
 msgstr "配信向け"
 
-msgid "streamer-safe off"
+msgid "Streamer-safe off"
 msgstr "配信向けオフ"
 
 #. placeholders: {state}
@@ -10374,13 +10380,13 @@ msgstr "配信向けオフ"
 msgid "Radio {state}."
 msgstr "ラジオ{state}。"
 
-#. placeholders: {state}, {display_name}, {format}, {signal_label}, {round_py_int}, {safety}, {source}
+#. placeholders: {state}, {display_name}, {format}, {signal_label}, {round_py_int}, {safety}, {source}, {favorite}
 msgid ""
 "Radio {state}. {display_name}, {format}. {signal_label}. Volume "
-"{round_py_int} percent. {safety}. Source: {source}."
+"{round_py_int} percent. {safety}. Source: {source}. {favorite}."
 msgstr ""
 "ラジオ{state}。{display_name}、{format}。{signal_label}。音量{round_py_int}パーセント。{saf"
-"ety}。出典：{source}。"
+"ety}。出典：{source}。{favorite}。"
 
 #. placeholders: {source}
 #. one sentence of a longer line
@@ -10466,6 +10472,14 @@ msgstr "{display_name}は放送していません。このセッションの間�
 
 msgid "The safety fallback is always on the dial."
 msgstr "安全用の予備局はいつでも選べます。"
+
+#. placeholders: {name}
+msgid "{name} is already a favorite."
+msgstr ""
+
+#. placeholders: {name}
+msgid "{name} is not a favorite."
+msgstr ""
 
 #. placeholders: {display_name}
 msgid "Removed {display_name} from favorites."
@@ -15175,6 +15189,9 @@ msgstr "ラジオのオンとオフ"
 
 msgid "Save the station as a favorite"
 msgstr "放送局をお気に入りに保存"
+
+msgid "Remove the station from favorites"
+msgstr ""
 
 msgid "Tune to the next radio station"
 msgstr "次のラジオ局に合わせる"
@@ -20905,12 +20922,26 @@ msgid ""
 msgstr "Shift と選局キーでラジオ音量を 10 パーセントずつ変えます。ラジオがオンでもオフでも使えます。"
 
 #. placeholders: {favorite}
-msgid "{favorite} saves the station as a favorite or removes it."
-msgstr "{favorite} で局をお気に入りに保存、または解除します。"
+#. one sentence of a longer line
+msgid "{favorite} saves the station as a favorite."
+msgstr ""
+
+#. placeholders: {favorite}, {remove_favorite}
+msgid ""
+"{favorite} saves the station as a favorite. {remove_favorite} removes it "
+"from favorites."
+msgstr ""
+
+#. placeholders: {remove_favorite}
+#. one sentence of a longer line
+msgid "{remove_favorite} removes it from favorites."
+msgstr ""
 
 #. placeholders: {radio_status}
-msgid "{radio_status} speaks station, volume, and streamer-safe status."
-msgstr "{radio_status} は局、音量、配信セーフの状態を読み上げます。"
+msgid ""
+"{radio_status} speaks station, favorite status, volume, and streamer-safe "
+"status."
+msgstr ""
 
 #. placeholders: {now_playing}
 msgid "{now_playing} speaks the song when the station sends it."
@@ -21287,11 +21318,10 @@ msgstr "{category_prev} または {category_next} でラジオのカテゴリー
 
 #. placeholders: {radio}, {favorite}, {radio_status}, {now_playing}
 msgid ""
-"{radio} turns the radio on or off, {favorite} saves a favorite, "
-"{radio_status} reads radio status, and {now_playing} says what is playing."
+"{radio} turns the radio on or off, {favorite} saves or removes a favorite, "
+"{radio_status} reads radio status including whether the station is a "
+"favorite, and {now_playing} says what is playing."
 msgstr ""
-"{radio} でラジオのオンとオフ、{favorite} でお気に入りの保存、{radio_status} "
-"でラジオの状態、{now_playing} で再生中の曲を読み上げます。"
 
 msgid "Start pauses and unpauses."
 msgstr "Start でポーズと再開。"
@@ -36623,20 +36653,6 @@ msgid ""
 msgstr ""
 "Shift を押しながらだと、音量を10パーセントずつ変えます。Page Up かセミコロンで上げ、Page Down かアポストロフィーで下げます。"
 
-#. placeholders: {control_radio_favorite}
-#. one sentence of a longer line
-msgid "{control_radio_favorite} saves or removes a favorite."
-msgstr "{control_radio_favorite}でお気に入りに保存するか、外します。"
-
-#. placeholders: {control_radio_favorite}, {control_radio_status}, {control_radio_now_playing}
-msgid ""
-"{control_radio_favorite} saves or removes a favorite. "
-"{control_radio_status} reads station, reception, volume, and streamer-safe "
-"status. {control_radio_now_playing} reads available song information."
-msgstr ""
-"{control_radio_favorite}でお気に入りに保存するか、外します。{control_radio_status}で、局、受信状態、音量、"
-"配信向けモードの状態を読み上げます。{control_radio_now_playing}で、分かる範囲の曲の情報を読み上げます。"
-
 #. placeholders: {control_radio_now_playing}
 #. one sentence of a longer line
 msgid "{control_radio_now_playing} reads available song information."
@@ -36645,9 +36661,27 @@ msgstr "{control_radio_now_playing}で、分かる範囲の曲の情報を読み
 #. placeholders: {control_radio_status}
 #. one sentence of a longer line
 msgid ""
-"{control_radio_status} reads station, reception, volume, and streamer-safe "
-"status."
-msgstr "{control_radio_status}で、局、受信状態、音量、配信向けモードの状態を読み上げます。"
+"{control_radio_status} reads station, favorite status, reception, volume, "
+"and streamer-safe status."
+msgstr ""
+
+#. placeholders: {key_radio_favorite}
+#. one sentence of a longer line
+msgid "{key_radio_favorite} saves a favorite."
+msgstr ""
+
+#. placeholders: {key_radio_favorite}, {key_radio_remove_favorite}, {control_radio_status}, {control_radio_now_playing}
+msgid ""
+"{key_radio_favorite} saves a favorite. {key_radio_remove_favorite} removes "
+"it. {control_radio_status} reads station, favorite status, reception, "
+"volume, and streamer-safe status. {control_radio_now_playing} reads "
+"available song information."
+msgstr ""
+
+#. placeholders: {key_radio_remove_favorite}
+#. one sentence of a longer line
+msgid "{key_radio_remove_favorite} removes it."
+msgstr ""
 
 msgid ""
 "Radio status lists receivable stations. Use the Radio app to choose or "
@@ -37341,12 +37375,10 @@ msgstr ""
 "、Freight Fateの局、お気に入り、放送局やウェブの局があります。"
 
 msgid ""
-"Radio status reads station, reception, volume, and streamer-safe status. "
-"What the radio is playing reads available song information. Both are under "
-"Radio and CB."
+"Save or remove a favorite under Radio and CB. Radio status reads station, "
+"favorite status, reception, volume, and streamer-safe status. What the "
+"radio is playing reads available song information."
 msgstr ""
-"「ラジオの状態」で、局、受信状態、音量、配信向けモードの状態を読み上げます。「ラジオで流れている曲」で、わかる範囲の曲の情報を読み上げます。どちらも「ラ"
-"ジオと無線」にあります。"
 
 msgid ""
 "Original uses the licensed menu and Roadhouse tracks. Synthesized plays "
@@ -41079,6 +41111,43 @@ msgid ""
 msgstr ""
 "左バンパーを押したままにすると、ボタンの2段目を使えます。{pad_engine}でエンジンを操作し、{pad_fuel}で燃料を、{pad_speed"
 "_limit}で制限速度を読み上げます。"
+
+#~ msgid "{control_radio_favorite} saves or removes a favorite."
+#~ msgstr "{control_radio_favorite}でお気に入りに保存するか、外します。"
+
+#~ msgid "{favorite} saves the station as a favorite or removes it."
+#~ msgstr "{favorite} で局をお気に入りに保存、または解除します。"
+
+#~ msgid "{radio_status} speaks station, volume, and streamer-safe status."
+#~ msgstr "{radio_status} は局、音量、配信セーフの状態を読み上げます。"
+
+#~ msgid ""
+#~ "{radio} turns the radio on or off, {favorite} saves a favorite, "
+#~ "{radio_status} reads radio status, and {now_playing} says what is playing."
+#~ msgstr ""
+#~ "{radio} でラジオのオンとオフ、{favorite} でお気に入りの保存、{radio_status} "
+#~ "でラジオの状態、{now_playing} で再生中の曲を読み上げます。"
+
+#~ msgid ""
+#~ "{control_radio_favorite} saves or removes a favorite. "
+#~ "{control_radio_status} reads station, reception, volume, and streamer-safe "
+#~ "status. {control_radio_now_playing} reads available song information."
+#~ msgstr ""
+#~ "{control_radio_favorite}でお気に入りに保存するか、外します。{control_radio_status}で、局、受信状態、音量、"
+#~ "配信向けモードの状態を読み上げます。{control_radio_now_playing}で、分かる範囲の曲の情報を読み上げます。"
+
+#~ msgid ""
+#~ "{control_radio_status} reads station, reception, volume, and streamer-safe "
+#~ "status."
+#~ msgstr "{control_radio_status}で、局、受信状態、音量、配信向けモードの状態を読み上げます。"
+
+#~ msgid ""
+#~ "Radio status reads station, reception, volume, and streamer-safe status. "
+#~ "What the radio is playing reads available song information. Both are under "
+#~ "Radio and CB."
+#~ msgstr ""
+#~ "「ラジオの状態」で、局、受信状態、音量、配信向けモードの状態を読み上げます。「ラジオで流れている曲」で、わかる範囲の曲の情報を読み上げます。どちらも「ラ"
+#~ "ジオと無線」にあります。"
 
 #~ msgid "{name} has the truck at the receiver's gate."
 #~ msgstr "{name}が荷受人のゲートにトラックを着けました。"

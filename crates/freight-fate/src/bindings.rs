@@ -110,6 +110,7 @@ pub enum Action {
     TransmissionMode,
     Radio,
     RadioFavorite,
+    RadioRemoveFavorite,
     /// Pad only: the keyboard radio dial keys stay fixed.
     RadioTuneNext,
     RadioTunePrev,
@@ -516,6 +517,13 @@ const TABLE: &[Row] = &[
         "Save the station as a favorite",
         &[Chord::plain(Key::O)],
         &[PadChord::modified(Pad::RightStickDown)],
+    ),
+    (
+        Action::RadioRemoveFavorite,
+        "radio_remove_favorite",
+        "Remove the station from favorites",
+        &[Chord::shift(Key::O)],
+        &[],
     ),
     (
         Action::RadioTuneNext,
