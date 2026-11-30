@@ -374,7 +374,11 @@ impl DrivingState {
         self.radio_playlist = self.station_rotation_pool(ctx, station, night);
         self.radio_playing_key.clear();
         self.synth_music_applied = Some(self.roadhouse_synth_state(ctx));
-        let cue = self.station_cue(ctx, station, &self.radio_playlist);
+        let mut cue = self.station_cue(ctx, station, &self.radio_playlist);
+        if !self.fit_cue_to_readable(&mut cue, &super::radio_rap::rap_clip_readable) {
+            self.take_rap_station_off_dial();
+            return;
+        }
         let key = if cue.in_break() {
             cue.current_key(&self.radio_playlist)
         } else {
@@ -477,7 +481,11 @@ impl DrivingState {
         self.radio_elapsed_s = 0.0;
         if !self.radio_break_queue.is_empty() {
             self.radio_break_pos += 1;
-            if self.radio_break_pos < self.radio_break_queue.len() {
+            if self.radio_break_pos < self.radio_break_queue.len()
+                && super::radio_rap::rap_clip_readable(
+                    &self.radio_break_queue[self.radio_break_pos],
+                )
+            {
                 let next = self.radio_break_queue[self.radio_break_pos].clone();
                 let transition = ff_core::music_playback::plan_radio_segue(&outgoing_key, &next);
                 self.radio_elapsed_s = transition.start_s;
@@ -501,7 +509,7 @@ impl DrivingState {
                 self.radio_break_count,
             );
             self.radio_tracks_since_break = 0;
-            if !queue.is_empty() {
+            if !queue.is_empty() && super::radio_rap::rap_clip_readable(&queue[0]) {
                 let first = queue[0].clone();
                 self.radio_break_queue = queue;
                 self.radio_break_pos = 0;
@@ -523,6 +531,16 @@ impl DrivingState {
     }
 
     fn play_station_track_segue(&mut self, ctx: &mut GameContext, outgoing_key: &str) {
+        match self
+            .first_readable_track(self.radio_track_index, &super::radio_rap::rap_clip_readable)
+        {
+            Some(index) => self.radio_track_index = index,
+            None if !self.radio_playlist.is_empty() => {
+                self.take_rap_station_off_dial();
+                return;
+            }
+            None => {}
+        }
         let key = self.resolve_station_track(ctx, self.radio_track_index);
         if !key.is_empty() {
             let transition = ff_core::music_playback::plan_radio_segue(outgoing_key, &key);
