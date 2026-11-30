@@ -138,11 +138,6 @@ impl World {
         let mut cities: IndexMap<String, City> = IndexMap::new();
         let mut facilities_by_id: HashMap<String, Location> = HashMap::new();
         let border = border_yards_at(&data_dir)?;
-        // A ferry port that is not a map city would strand a driver at the
-        // dock, so the timetable is checked against the map at load.
-        if let Some(ferries) = ferries_at(&data_dir)? {
-            ferries.validate_cities(|key| data.cities.contains_key(key))?;
-        }
         for (key, c) in &data.cities {
             let lat = py_float_or(&c.lat, 0.0)?;
             let lon = py_float_or(&c.lon, 0.0)?;
@@ -501,7 +496,8 @@ impl World {
         // quietly dropping the overlay.
         if overlay.is_none() {
             if let Some(container) = baked_at(data_dir)? {
-                return World::from_baked(container, data_dir.to_path_buf());
+                return World::from_baked(container, data_dir.to_path_buf())?
+                    .with_checked_ferries();
             }
         }
         World::load_json_with_overlay(data_dir, overlay)
@@ -518,7 +514,18 @@ impl World {
                 data = merge_overlay(data, WorldData::from_json_str(&text)?);
             }
         }
-        World::from_data_at(data, data_dir.to_path_buf())
+        World::from_data_at(data, data_dir.to_path_buf())?.with_checked_ferries()
+    }
+
+    /// A loaded world, once its ferry timetable is checked against it: a
+    /// broken file, or a port that is not a map city, would strand a driver
+    /// at the dock, so either stops the world loading. Test fixtures built
+    /// from a value skip it; their maps hold no ports.
+    fn with_checked_ferries(self) -> Result<World, DataError> {
+        if let Some(ferries) = ferries_at(&self.data_dir)? {
+            ferries.validate_cities(|key| self.cities.contains_key(key))?;
+        }
+        Ok(self)
     }
 
     /// The data directory the lazy local-driving files are read from.
