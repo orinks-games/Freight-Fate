@@ -324,12 +324,16 @@ fn stage_release_docs(root: &Path) -> Result<()> {
     // not part of the game: a player never reads it.
 }
 
+/// The packs copied from `assets/` into a build beside `sounds.pak`. The rap
+/// station's pack is not one of them: the game downloads it.
+const STAGED_PACKS: [&str; 2] = ["music.pak", "channel3000.pak"];
+
 /// Stage the approved packs and keep the credits readable.
 fn stage_sound_pack(root: &Path) -> Result<()> {
     let assets = util::repo_root().join(SOURCE_ASSETS);
     let package = root.join("freight_fate");
     packs::stage_effects_pack(&assets, &package.join("sounds.pak"))?;
-    for pack in ["music.pak", "channel3000.pak"] {
+    for pack in STAGED_PACKS {
         util::copy_file(&assets.join(pack), &package.join(pack))?;
     }
     let credits = assets.join("sounds").join("CREDITS.md");
@@ -749,6 +753,27 @@ pub fn verify_no_shipped_secrets(build: &Path) -> Result<()> {
 }
 
 /// Prove the staged folder holds what the binary loads.
+/// The rap station's pack: downloaded by the game, never shipped.
+const RADIO_RAP_PACK: &str = "radio-rap.pak";
+
+/// A build must not carry the rap station's pack: the game keeps it in the
+/// player's data folder, where the player can add or remove it.
+fn refuse_shipped_radio_rap_pack(resource_root: &Path) -> Result<()> {
+    for dir in [
+        resource_root.to_path_buf(),
+        resource_root.join("freight_fate"),
+    ] {
+        if dir.join(RADIO_RAP_PACK).exists() {
+            return Err(format!(
+                "The build carries {RADIO_RAP_PACK} in {}; it is an optional download \
+                 and must not ship",
+                dir.display()
+            ));
+        }
+    }
+    Ok(())
+}
+
 fn verify_rust_payload(build: &Path, platform: &str, pack_lister: &Path) -> Result<()> {
     let executable_root = runtime_root(build);
     let root = if is_app(build) {
@@ -848,6 +873,11 @@ fn verify_rust_payload(build: &Path, platform: &str, pack_lister: &Path) -> Resu
     // macOS and Linux: SDL2, Prism and the audio engine are compiled into the
     // executable; staging refuses a dynamic SDL2 link.
     packs::verify_sound_packs(build, pack_lister)?;
+    packs::verify_radio_rap_pack(
+        &util::repo_root().join(SOURCE_ASSETS).join(RADIO_RAP_PACK),
+        pack_lister,
+    )?;
+    refuse_shipped_radio_rap_pack(&root)?;
     verify_no_shipped_secrets(build)?;
     if platform != "win32" && !is_executable(&exe) {
         return Err(format!(
@@ -932,6 +962,10 @@ fn build_rust(
     // Restore the verified music and Channel 3000 packs before Cargo runs.
     packs::ensure_music_pack(None)?;
     packs::ensure_channel3000_pack(None)?;
+    // The rap station's pack is not shipped: the game downloads it. It is
+    // fetched here only so a build fails while the pinned file is not
+    // published, or is not what the pin says.
+    packs::ensure_radio_rap_pack(None)?;
     util::run(&mut cargo_build_command(target_dir, label)?)?;
     let profile_dir = cargo_profile_dir(target_dir);
     let baked = bake_world_data_with(&release_tool(&profile_dir, BAKE_BIN), None)?;

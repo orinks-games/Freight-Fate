@@ -54,6 +54,8 @@ sound-source/
 assets/music.pak
 # Channel 3000's clips (tools/build_channel3000.py); downloaded like music.pak.
 assets/channel3000.pak
+# The rap station's optional pack (cargo tools pack-radio-rap); downloaded like music.pak.
+assets/radio-rap.pak
 # The loose assets/sounds tree is builder-local source material and never
 # ships through the repo (owner, 2026-08-08); only the credits ride along
 # so licensing stays reviewable in a clean clone.
