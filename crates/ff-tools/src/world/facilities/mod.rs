@@ -27,3 +27,6 @@ pub mod matcher;
 pub mod matcher_tables;
 #[allow(dead_code)]
 pub mod screen;
+// The street-detail stage is its first caller.
+#[allow(dead_code)]
+pub mod town;
