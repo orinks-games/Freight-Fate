@@ -4,7 +4,7 @@
 //! A province's in-town statutory speed limit governs inside a built-up
 //! district, which no map the game has draws. The US bake used the Census
 //! 2020 Urban Areas as the published stand-in; the Canadian one is the 2021
-//! Census **Population Centres** digital boundary file (`lpc_000b21a_e`):
+//! Census **Population Centres** digital boundary file (`lpc_000a21a_e`):
 //! Statistics Canada's own delineation of territory with at least 1,000
 //! people at 400 or more per square kilometre. DERIVED as that stand-in: the
 //! statute measures how built-up the road frontage is, the census measures
@@ -18,9 +18,12 @@
 //! projection, so a file in another projection is refused, not misread.
 //!
 //! Every record in the file is a population centre, so the attribute table
-//! is not read. Download (official, Statistics Canada), by hand, and unzip
-//! into the directory given to [`StatCanCentres::load`]:
-//!   <https://www12.statcan.gc.ca/census-recensement/2021/geo/sip-pis/boundary-limites/files-fichiers/lpc_000b21a_e.zip>
+//! is not read. Download it by hand (the site refuses automated clients) from
+//! Statistics Canada's "2021 Census - Boundary files" page: English, Digital
+//! Boundary Files, Population centres, Shapefile. Unzip it into the directory
+//! given to [`StatCanCentres::load`]. The digital file (`000a`) covers the
+//! centres' full extent, coastal water included; the cartographic one
+//! (`000b`) is cut to the shoreline and would put a bridge out of town.
 
 use std::collections::HashMap;
 use std::path::Path;
@@ -28,7 +31,7 @@ use std::path::Path;
 use crate::util::Result;
 
 /// The boundary file's name without its extension.
-pub const STATCAN_STEM: &str = "lpc_000b21a_e";
+pub const STATCAN_STEM: &str = "lpc_000a21a_e";
 
 /// Grid cell for the bounding-box index, degrees (the Python bake's value).
 const CELL_DEG: f64 = 0.1;
@@ -315,7 +318,7 @@ pub struct StatCanCentres {
 }
 
 impl StatCanCentres {
-    /// Reads `lpc_000b21a_e.shp` and its `.prj` from `dir`. Refuses loudly
+    /// Reads `lpc_000a21a_e.shp` and its `.prj` from `dir`. Refuses loudly
     /// without them: a street limit cannot be judged in town or out, and a
     /// bake that guessed would ship statutory numbers under the wrong
     /// statute.
@@ -359,7 +362,7 @@ impl TownJudge for StatCanCentres {
 
     fn source_text(&self) -> &str {
         "Statistics Canada 2021 Census Population Centres (digital boundary file \
-         lpc_000b21a_e) as the stand-in for a built-up district"
+         lpc_000a21a_e) as the stand-in for a built-up district"
     }
 }
 
