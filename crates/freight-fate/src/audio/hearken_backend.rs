@@ -249,8 +249,8 @@ pub struct HearkenBackend {
     /// The recorded classic loop, when that voice is selected.
     pub(super) engine_sound: Option<Sound>,
     pub(super) engine_bands: Vec<EngineBand>,
-    /// The stepped engine's loop keys, one per band; empty for five bands.
-    pub(super) engine_ladder: Vec<String>,
+    /// The stepped engine's loops, one per band; empty for five bands.
+    pub(super) engine_ladder: Vec<super::hearken_ladder::LadderLoop>,
     pub(super) engine_stereo_ring: bool,
     pub(super) engine_voice_classic: bool,
     pub(super) engine_ignition: ff_core::engine_audio::IgnitionPlayback<Sound>,
@@ -453,19 +453,23 @@ impl HearkenBackend {
     /// The bytes for one playback of `key`, through the recorder and the
     /// key filter, as BASS's `sfx_stream` asked for them.
     pub(super) fn sfx_bytes(&mut self, key: &str) -> Option<Arc<[u8]>> {
-        if let Some(recorder) = self.requested_keys.as_mut() {
-            recorder.push(key.to_string());
-        }
-        if let Some(filter) = &self.key_filter {
-            if !filter(key) {
-                return None;
-            }
+        if !self.sfx_allowed(key) {
+            return None;
         }
         let Some((data, _ext)) = FfClips::sfx(key) else {
             log::warn!("Missing sound: {key}");
             return None;
         };
         Some(data)
+    }
+
+    /// Notes `key` as requested and says whether the key filter lets it
+    /// play; every sound start passes through here.
+    pub(super) fn sfx_allowed(&mut self, key: &str) -> bool {
+        if let Some(recorder) = self.requested_keys.as_mut() {
+            recorder.push(key.to_string());
+        }
+        self.key_filter.as_ref().is_none_or(|filter| filter(key))
     }
 
     /// Start `key` as `start` says, on `bus`; `None` when there is nothing

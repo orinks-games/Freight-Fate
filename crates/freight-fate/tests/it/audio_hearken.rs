@@ -148,17 +148,23 @@ fn test_hearken_engine_tracks_rpm_within_a_recording() {
     assert!(band.last_volume > 0.0);
     let channel = r.channel(key);
     assert!((r.rec.last_mix(channel).unwrap().pitch - 1.02).abs() < 1e-6);
-    // Up and down the whole range, every loop heard stays near its speed
-    // wherever the next recording is close.
-    for (load, side) in [(0.0, "coast"), (1.0, "pull")] {
-        let top = ladder
-            .iter()
-            .filter(|(_, _, role)| role == side)
-            .map(|(_, rpm, _)| *rpm)
-            .fold(0.0, f64::max);
-        let top = (top * (1.0 + LADDER_PITCH_WINDOW)) as i32;
-        for rpm in (1100..=top).step_by(5) {
+    // From idle to the governor (2,200), every loop heard stays near its speed,
+    // except where no recording exists. These ranges are the ones the
+    // pack's build report lists; a recut that moves them updates both.
+    let stretched: [(&str, &[(i32, i32)]); 2] = [
+        ("pull", &[(689, 987), (2089, 2200)]),
+        ("coast", &[(746, 792), (870, 1043), (1813, 2200)]),
+    ];
+    for (load, side) in [(1.0, "pull"), (0.0, "coast")] {
+        let ranges = stretched.iter().find(|(s, _)| *s == side).unwrap().1;
+        for rpm in (600..=2200).step_by(5) {
             r.engine.set_engine_rpm_with(f64::from(rpm), load);
+            if ranges
+                .iter()
+                .any(|&(lo, hi)| (lo - 1..=hi + 1).contains(&rpm))
+            {
+                continue;
+            }
             for band in r.hearken().engine_bands() {
                 if band.last_volume > 0.0 {
                     assert!(

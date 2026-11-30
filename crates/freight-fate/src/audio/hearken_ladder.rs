@@ -8,12 +8,15 @@
 //! recut needs no code change. A pack without the table plays the five-band
 //! engine in `hearken_engine.rs`.
 
+use std::sync::Arc;
+
 use ff_core::engine_audio::IgnitionEvent;
 use hearken::audio::{Bus, Sound, Start};
 use serde::Deserialize;
 
 use super::assets::asset_bytes;
-use super::hearken_backend::{BandRole, EngineBand, HearkenBackend};
+use super::backend::Category;
+use super::hearken_backend::{bus_of, BandRole, EngineBand, HearkenBackend};
 use super::hearken_clips::cab_loop_wav;
 use super::{ladder_weights, STEREO_LADDER_MANIFEST_KEY, STEREO_LADDER_PREFIX};
 
@@ -31,6 +34,10 @@ pub(super) struct LadderLoop {
     pub native: f64,
     /// `Pull`, `Coast`, or `Solo` for a loop on both sides (idle).
     pub role: BandRole,
+    /// The loop ready to play, read and trimmed once when the engine starts
+    /// so a loop coming into range mid-drive does not read the pack on the
+    /// game loop. `None` until [`ladder_loops`] checks the recording.
+    pub clip: Option<Arc<[u8]>>,
 }
 
 #[derive(Deserialize)]
@@ -72,6 +79,7 @@ pub(super) fn parse_manifest(bytes: &[u8]) -> Option<Vec<LadderLoop>> {
                 key: row.key,
                 native: row.rpm,
                 role,
+                clip: None,
             })
         })
         .collect();
@@ -82,20 +90,20 @@ pub(super) fn parse_manifest(bytes: &[u8]) -> Option<Vec<LadderLoop>> {
         .then_some(loops)
 }
 
-/// The pack's ladder, keeping only loops whose recordings are here and
-/// readable. `None` when the pack has no table, or nothing of it plays.
+/// The pack's ladder with each loop's clip ready to play, keeping only
+/// loops whose recordings are here and readable. `None` when the pack has
+/// no table, or nothing of it plays.
 pub(super) fn ladder_loops() -> Option<Vec<LadderLoop>> {
     let (bytes, _) = asset_bytes(STEREO_LADDER_MANIFEST_KEY, &["json"])?;
     let loops: Vec<LadderLoop> = parse_manifest(&bytes)?
         .into_iter()
-        .filter(|cab| {
-            let usable = asset_bytes(&cab.key, &["wav"])
-                .and_then(|(bytes, _)| cab_loop_wav(&cab.key, &bytes))
-                .is_some();
-            if !usable {
+        .filter_map(|mut cab| {
+            cab.clip = asset_bytes(&cab.key, &["wav"])
+                .and_then(|(bytes, _)| cab_loop_wav(&cab.key, &bytes));
+            if cab.clip.is_none() {
                 log::warn!("Cab engine loop {} is missing or unreadable", cab.key);
             }
-            usable
+            cab.clip.is_some().then_some(cab)
         })
         .collect();
     loops
@@ -163,7 +171,7 @@ impl HearkenBackend {
                 role: cab.role,
             })
             .collect();
-        self.engine_ladder = loops.into_iter().map(|cab| cab.key).collect();
+        self.engine_ladder = loops;
     }
 
     /// The ladder's share of [`Self::apply_engine_rpm`]: start the loops
@@ -185,18 +193,23 @@ impl HearkenBackend {
         let shares = ladder_volumes(&roles, rpm, throttle);
         let lowest = roles.first().map_or(0.0, |(native, _)| *native);
         let starter_running = self.engine_ignition.starter().is_some();
-        for i in 0..self.engine_bands.len() {
+        for (i, &share) in shares.iter().enumerate() {
             let native = self.engine_bands[i].native;
             let mut sound = self.engine_bands[i].sound;
             if sound != Sound::NONE && !self.audio.is_playing(sound) {
                 // A lost voice comes back the next time it is heard.
                 sound = Sound::NONE;
             }
-            let share = shares[i];
             let near = (rpm / native).max(native / rpm) < KEEP_RATIO;
             if sound == Sound::NONE && share > 0.0 {
-                let key = self.engine_ladder[i].clone();
-                let Some(started) = self.start_engine_loop(&key) else {
+                let began = std::time::Instant::now();
+                let started = self.start_ladder_loop(i);
+                log::debug!(
+                    "engine loop {} started in {:?}",
+                    self.engine_ladder[i].key,
+                    began.elapsed()
+                );
+                let Some(started) = started else {
                     // A loop that cannot play leaves the engine silent, as a
                     // missing band does in the five-band ring.
                     self.drop_ladder();
@@ -238,7 +251,7 @@ impl HearkenBackend {
         let first: Vec<usize> = self.ladder_ignition_bands(super::ENGINE_RPM_IDLE);
         let keys: Vec<String> = first
             .iter()
-            .map(|&i| format!("{}@{frames}", self.engine_ladder[i]))
+            .map(|&i| format!("{}@{frames}", self.engine_ladder[i].key))
             .collect();
         let mut starts = vec![(super::STEREO_ENGINE_START_KEY, bus, start)];
         starts.extend(keys.iter().map(|key| (key.as_str(), bus, loop_config)));
@@ -253,7 +266,7 @@ impl HearkenBackend {
         }
         if let Some(requested) = self.requested_keys.as_mut() {
             requested.push(super::STEREO_ENGINE_START_KEY.into());
-            requested.extend(first.iter().map(|&i| self.engine_ladder[i].clone()));
+            requested.extend(first.iter().map(|&i| self.engine_ladder[i].key.clone()));
         }
         self.engine_ignition = self
             .engine_ignition
@@ -265,6 +278,28 @@ impl HearkenBackend {
         self.engine_intro_gain.set(1.0);
         self.set_engine_rpm(self.engine_last_rpm, self.engine_last_throttle);
         true
+    }
+
+    /// Start ladder loop `i` silent, from the clip prepared at engine start
+    /// (or read now, for a ladder set up without one).
+    fn start_ladder_loop(&mut self, i: usize) -> Option<Sound> {
+        let cab = self.engine_ladder.get(i)?;
+        let (key, clip) = (cab.key.clone(), cab.clip.clone());
+        let Some(clip) = clip else {
+            return self.start_engine_loop(&key);
+        };
+        if !self.sfx_allowed(&key) {
+            return None;
+        }
+        let start = Start::LOOP.volume(0.0).pan(self.engine_pan as f32);
+        let sound = self
+            .audio
+            .play_clip(&key, clip, bus_of(Category::Engine), start);
+        if sound == Sound::NONE {
+            log::warn!("Could not play {key}");
+            return None;
+        }
+        Some(sound)
     }
 
     /// Stop every ladder loop and forget the ladder.

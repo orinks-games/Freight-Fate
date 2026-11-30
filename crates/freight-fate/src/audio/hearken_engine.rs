@@ -713,6 +713,33 @@ mod tests {
     }
 
     #[test]
+    fn a_ladder_loop_coming_into_range_plays_the_clip_read_at_engine_start() {
+        let _fixtures = ENGINE_FIXTURES.lock().unwrap();
+        register_ladder();
+        let (backend, _recording) = RecordingBackend::new();
+        let mut engine = HearkenBackend::with_backend(Box::new(backend));
+        engine.engine_start(false);
+        engine.engine_intro_gain.set(1.0);
+        assert!(engine.engine_ladder.iter().all(|cab| cab.clip.is_some()));
+        // With the recordings gone, only clips read at engine start can play:
+        // a loop starting mid-drive must not go back to the pack.
+        for (key, ..) in LADDER {
+            unregister_generated_sound(key);
+        }
+        engine.set_engine_rpm(1236.0, 1.0);
+        assert_eq!(engine.engine_bands.len(), LADDER.len());
+        let top = engine
+            .engine_bands
+            .iter()
+            .find(|band| band.native == 1236.0 && band.role == BandRole::Pull)
+            .expect("the 1236 pull loop");
+        assert_ne!(top.sound, Sound::NONE);
+        assert!(top.last_volume > 0.0);
+        engine.engine_stop(false);
+        unregister_ladder();
+    }
+
+    #[test]
     fn the_ladder_starts_with_the_cab_starter_on_its_idle_loop_alone() {
         let _fixtures = ENGINE_FIXTURES.lock().unwrap();
         register_ladder();

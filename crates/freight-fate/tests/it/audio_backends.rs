@@ -21,7 +21,7 @@ use hearken::audio::Call;
 
 use crate::audio_support::{
     hearken_rig, recordings_rig, rig, shipped_music, shipped_sounds, sine_wav,
-    stereo_engine_band_count, stereo_engine_loops, wait_for, HearkenRig, IcyServer,
+    stereo_engine_band_count, wait_for, HearkenRig, IcyServer,
 };
 
 /// Every facade call must be safe regardless of backend.
