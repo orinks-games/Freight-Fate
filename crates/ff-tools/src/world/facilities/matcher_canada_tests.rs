@@ -141,6 +141,14 @@ fn the_same_words_on_the_wrong_place_state_nothing() {
         ),
         // way/46842768, Montreal: a city bus garage.
         ("Centre de transport Anjou - STM", INDUSTRIAL_BUILDING),
+        // way/68853860, Gatineau: the bus agency's offices, by its operator.
+        (
+            "Centre administratif Antoine-Grégoire",
+            &[
+                ("building", "industrial"),
+                ("operator", "Société de transport de l'Outaouais"),
+            ],
+        ),
         // way/321077946, Ottawa.
         ("Transport Training Centre of Canada", INDUSTRIAL_BUILDING),
         // way/733353790, North Bay: an air base's transport section.

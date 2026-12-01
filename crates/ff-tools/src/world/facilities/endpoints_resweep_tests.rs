@@ -6,7 +6,7 @@ use super::common::Target;
 use super::endpoints::{candidate_from_tags, Candidate};
 use super::endpoints_record::{fallback_record, sourced_record};
 use super::endpoints_resweep::{resweep_block, resweep_city, CityInput, Summary};
-use super::screen::{BORDER_REFUSAL, MATCHER_REFUSAL};
+use super::screen::{BORDER_REFUSAL, MATCHER_REFUSAL, STATE_LINE_REFUSAL};
 use crate::pyjson::{Object, Value};
 
 type TagList = Vec<(String, String)>;
@@ -59,6 +59,8 @@ struct Fixture {
     cands: Vec<Candidate>,
     object_tags: HashMap<String, TagList>,
     border: Vec<[(f64, f64); 2]>,
+    state_line: Vec<[(f64, f64); 2]>,
+    rivals: Vec<(f64, f64)>,
 }
 
 impl Fixture {
@@ -69,6 +71,8 @@ impl Fixture {
             cands: Vec::new(),
             object_tags: HashMap::new(),
             border: Vec::new(),
+            state_line: Vec::new(),
+            rivals: Vec::new(),
         }
     }
 
@@ -92,6 +96,8 @@ impl Fixture {
                 cands: &self.cands,
                 object_tags: &self.object_tags,
                 border: &self.border,
+                state_line: &self.state_line,
+                rivals: &self.rivals,
                 radius_mi: 6.4,
                 accessed: ACCESSED,
                 extract: EXTRACT,
@@ -317,4 +323,50 @@ fn the_resweep_block_unions_provinces() {
         text(&block, "matcher"),
         "matcher::match_roles gated by screen::screen_endpoint"
     );
+}
+
+/// A kept row 0.7 miles north of its city, with a line between them.
+fn row_over_the_line() -> Fixture {
+    let one = target("a:one", "warehouse");
+    let old = kept_row(&one, &cand("Plain Logistics Warehouse", 41.01, 1));
+    let mut fx = Fixture::new(vec![one])
+        .row("a:one", old)
+        .object("way/1", warehouse_tags("Plain Logistics Warehouse"));
+    fx.state_line = vec![[(41.005, -87.1), (41.005, -86.9)]];
+    fx
+}
+
+#[test]
+fn a_row_at_another_citys_site_over_the_state_line_is_refused() {
+    // Gatineau's ramp at Ottawa's CN Walkley Yard, driven 2026-12-01.
+    let mut fx = row_over_the_line();
+    fx.rivals = vec![(41.012, -87.0)];
+    let (rows, _) = fx.run();
+    assert_eq!(
+        text(&rows["a:one"], "endpoint_screen_reason"),
+        STATE_LINE_REFUSAL
+    );
+}
+
+#[test]
+fn a_row_over_the_state_line_but_nearest_its_own_city_is_kept() {
+    // Lloydminster: the line runs through town and no other city is nearer.
+    let mut fx = row_over_the_line();
+    fx.rivals = vec![(41.5, -87.0)];
+    let (rows, summary) = fx.run();
+    assert_eq!(text(&rows["a:one"], "endpoint_screen"), "passed");
+    assert_eq!(n(&summary, "kept_passing"), 1);
+}
+
+#[test]
+fn a_row_nearer_another_city_on_its_own_side_of_the_line_is_kept() {
+    // Sarnia: nearer Port Huron's centre, but no state line between.
+    let one = target("a:one", "warehouse");
+    let old = kept_row(&one, &cand("Plain Logistics Warehouse", 41.01, 1));
+    let mut fx = Fixture::new(vec![one])
+        .row("a:one", old)
+        .object("way/1", warehouse_tags("Plain Logistics Warehouse"));
+    fx.rivals = vec![(41.012, -87.0)];
+    let (rows, _) = fx.run();
+    assert_eq!(text(&rows["a:one"], "endpoint_screen"), "passed");
 }

@@ -128,6 +128,8 @@ pub const NAME_MATCHED_TYPES: &[&str] = &[
 pub const SCREEN_REFUSAL_PREFIX: &str = "Sourced endpoint failed the freight-site screen: ";
 pub const BORDER_REFUSAL: &str =
     "The sourced endpoint lies across the national border from its city.";
+pub const STATE_LINE_REFUSAL: &str = "The sourced endpoint lies across the provincial or state \
+     line from its city, nearer a city on the other side.";
 pub const MATCHER_REFUSAL: &str =
     "The sourced endpoint no longer states this facility's trade under the matcher's rules.";
 

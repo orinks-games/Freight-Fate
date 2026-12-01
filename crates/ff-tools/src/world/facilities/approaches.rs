@@ -300,7 +300,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
             && (sel.only_ids.is_empty() || sel.only_ids.iter().any(|i| i == key))
     };
     let (merged, summary) = merge_existing(&old_rows, &fresh, &owned, &accessed, &provinces);
-    shared_turn_level_guard(&old_rows, &merged)?;
+    shared_turn_level_guard(&old_rows, &merged, summary.dropped_on_purpose())?;
 
     let mut generated = block(&payload, "generated");
     for (k, v) in [

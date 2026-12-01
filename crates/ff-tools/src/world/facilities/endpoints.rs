@@ -6,7 +6,8 @@
 //! A facility then takes the best-ranked unused candidate within the radius of
 //! its pin. The radius (6.4 miles) is the city bound the 8-mile approach band
 //! implies once the 1.25 detour factor is applied. A candidate is dropped
-//! when the straight line from its city crosses a national border way.
+//! when the straight line from its city crosses a national border way, or
+//! when it is another city's site (`another_citys_site`).
 //!
 //! cargo tools facility-endpoints --pbf FILE --country CA [--province ON;QC]
 //!     [--radius-mi 6.4] [--accessed YYYY-MM-DD] [--write]
@@ -25,7 +26,9 @@ use std::path::{Path, PathBuf};
 
 use ff_core::data::world::World;
 
-use super::clip::{border_segments, read_clip, read_object_tags, way_centroid, BBox};
+use super::clip::{
+    border_segments, boundary_segments, read_clip, read_object_tags, way_centroid, BBox,
+};
 use super::common::{self, clean_text, haversine_mi, merge_rows, Selection, Target};
 use super::endpoints_record::{endpoint_coverage, fallback_record, sourced_record};
 use super::endpoints_resweep::{resweep_block, resweep_city, CityInput, Summary};
@@ -169,6 +172,27 @@ pub fn crosses_border(anchor: (f64, f64), obj: (f64, f64), segs: &[[(f64, f64); 
     })
 }
 
+/// Whether an object is another city's site: across a provincial or state
+/// line from its own city AND nearer one of the cities on the far side
+/// (`rivals`, the map cities of other provinces or states). Both, because
+/// each alone is wrong somewhere: the line runs down the main street of
+/// Lloydminster, and Sarnia's refineries are nearer Port Huron's centre than
+/// Sarnia's. Driven 2026-12-01: a load for the Gatineau intermodal ramp
+/// crossed into Quebec, was sent back over downtown Ottawa streets and was
+/// told it had arrived in Gatineau, at CN Walkley Yard in Ottawa.
+pub fn another_citys_site(
+    anchor: (f64, f64),
+    obj: (f64, f64),
+    state_line: &[[(f64, f64); 2]],
+    rivals: &[(f64, f64)],
+) -> bool {
+    let own = haversine_mi(anchor.0, anchor.1, obj.0, obj.1);
+    rivals
+        .iter()
+        .any(|r| haversine_mi(r.0, r.1, obj.0, obj.1) < own)
+        && crosses_border(anchor, obj, state_line)
+}
+
 fn open_candidates(
     target: &Target,
     cands: &[Candidate],
@@ -304,12 +328,16 @@ struct CityBucket {
     cands: Vec<Candidate>,
     /// The national border segments near the city.
     border: Vec<[(f64, f64); 2]>,
+    /// The provincial or state line segments near the city.
+    state_line: Vec<[(f64, f64); 2]>,
+    /// The map cities of other provinces or states of this country in reach.
+    rivals: Vec<(f64, f64)>,
     /// `(source_ref, name, tags)` of the named site objects in reach that
     /// the matcher read no trade from; filled only for the report.
     unmatched: Vec<Unmatched>,
 }
 
-fn buckets_for(targets: Vec<Target>, radius_mi: f64) -> Vec<CityBucket> {
+fn buckets_for(targets: Vec<Target>, radius_mi: f64, world: &World) -> Vec<CityBucket> {
     let mut by_city: BTreeMap<String, Vec<Target>> = BTreeMap::new();
     for t in targets {
         by_city.entry(t.city.clone()).or_default().push(t);
@@ -324,11 +352,21 @@ fn buckets_for(targets: Vec<Target>, radius_mi: f64) -> Vec<CityBucket> {
                 .iter()
                 .map(|t| haversine_mi(anchor.0, anchor.1, t.lat, t.lon))
                 .fold(0.0, f64::max);
+            let reach = radius_mi + far;
+            let rivals = world
+                .cities
+                .values()
+                .filter(|c| c.country == targets[0].country && c.state != targets[0].state)
+                .filter(|c| haversine_mi(anchor.0, anchor.1, c.lat, c.lon) <= 2.0 * reach)
+                .map(|c| (c.lat, c.lon))
+                .collect();
             CityBucket {
                 anchor,
-                reach: radius_mi + far,
+                reach,
                 targets,
                 cands: Vec::new(),
+                state_line: Vec::new(),
+                rivals,
                 border: Vec::new(),
                 unmatched: Vec::new(),
             }
@@ -362,6 +400,32 @@ fn collect_candidates(
         .collect();
     let border = border_segments(pbfs, &near)?;
     eprintln!("{} national border segments near the cities", border.len());
+    // Only a city with a rival across the line needs the line read.
+    let contested: Vec<(f64, f64, f64)> = buckets
+        .iter()
+        .filter(|b| !b.rivals.is_empty())
+        .map(|b| (b.anchor.0, b.anchor.1, b.reach * 1.5))
+        .collect();
+    let state_lines = if contested.is_empty() {
+        Vec::new()
+    } else {
+        boundary_segments(pbfs, &contested, "4")?
+    };
+    eprintln!(
+        "{} provincial or state line segments near {} cities with a city across the line",
+        state_lines.len(),
+        contested.len()
+    );
+    for b in buckets.iter_mut().filter(|b| !b.rivals.is_empty()) {
+        b.state_line = state_lines
+            .iter()
+            .filter(|s| {
+                s.iter()
+                    .any(|p| haversine_mi(p.0, p.1, b.anchor.0, b.anchor.1) <= b.reach * 1.5)
+            })
+            .copied()
+            .collect();
+    }
 
     let mut objects: Vec<SiteObject> = Vec::new();
     let mut node_ids: Vec<&i64> = clip.node_tags.keys().collect();
@@ -406,7 +470,10 @@ fn collect_candidates(
             continue;
         }
         for i in near {
-            if crosses_border(buckets[i].anchor, (lat, lon), &city_border[i]) {
+            let b = &buckets[i];
+            if crosses_border(b.anchor, (lat, lon), &city_border[i])
+                || another_citys_site(b.anchor, (lat, lon), &b.state_line, &b.rivals)
+            {
                 continue;
             }
             match &cand {
@@ -585,7 +652,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
         return Err("no facilities selected".into());
     }
     let provinces: BTreeSet<String> = targets.iter().map(|t| t.state.clone()).collect();
-    let mut buckets = buckets_for(targets, radius_mi);
+    let mut buckets = buckets_for(targets, radius_mi, &world);
     eprintln!(
         "{} facilities in {} cities of {}",
         buckets.iter().map(|b| b.targets.len()).sum::<usize>(),
@@ -656,6 +723,8 @@ pub fn main(argv: &[String]) -> Result<i32> {
                     cands: &b.cands,
                     object_tags: &object_tags,
                     border: &b.border,
+                    state_line: &b.state_line,
+                    rivals: &b.rivals,
                     radius_mi,
                     accessed: &accessed,
                     extract: &extract_name,
@@ -755,7 +824,10 @@ pub fn main(argv: &[String]) -> Result<i32> {
             println!("  {kind:30} {counts:?}");
         }
         // Every row the run changed its mind about, to be read by eye.
-        for (id, row) in batch.iter() {
+        for (id, row) in batch
+            .iter()
+            .filter(|(id, row)| existing.get(id) != Some(row))
+        {
             let text = |key: &str| row.get(key).and_then(Value::as_str).unwrap_or("");
             if let Some(old) = row.get("replaced") {
                 println!(

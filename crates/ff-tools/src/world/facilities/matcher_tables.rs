@@ -146,6 +146,7 @@ name_words! {
         // transport section all carry the carrier's word, "transport".
         r"minist[eè]re|gouvernement|ville de|municipalit[eé]|voirie|travaux publics|stm|",
         r"centre de transport|r[eé]seau de transport|transports? qu[eé]bec|training|",
+        r"soci[eé]t[eé] de transport|centre administratif|",
         r"\d+ wing|rceme"
     );
     INDUSTRIAL_PARK_NAME = concat!(

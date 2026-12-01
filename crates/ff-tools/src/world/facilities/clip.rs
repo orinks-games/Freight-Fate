@@ -328,7 +328,8 @@ pub fn read_object_tags(
     Ok(out)
 }
 
-fn national_border_ways(block: &PrimitiveBlock) -> Vec<i64> {
+/// The member ways of every administrative boundary relation of one level.
+fn boundary_ways(block: &PrimitiveBlock, wanted_level: &str) -> Vec<i64> {
     let mut out = Vec::new();
     for group in block.groups() {
         for rel in group.relations() {
@@ -336,7 +337,7 @@ fn national_border_ways(block: &PrimitiveBlock) -> Vec<i64> {
             for (k, v) in rel.tags() {
                 match k {
                     "boundary" => admin = v == "administrative",
-                    "admin_level" => level = v == "2",
+                    "admin_level" => level = v == wanted_level,
                     _ => {}
                 }
             }
@@ -358,9 +359,19 @@ pub fn border_segments(
     paths: &[PathBuf],
     near: &[(f64, f64, f64)],
 ) -> Result<Vec<[(f64, f64); 2]>> {
+    boundary_segments(paths, near, "2")
+}
+
+/// The same for the boundaries of one `admin_level`: 2 is the national
+/// border, 4 a province or state line.
+pub fn boundary_segments(
+    paths: &[PathBuf],
+    near: &[(f64, f64, f64)],
+    level: &str,
+) -> Result<Vec<[(f64, f64); 2]>> {
     let mut way_ids: Vec<i64> = Vec::new();
     for path in paths {
-        way_ids.extend(each_block(path, national_border_ways)?);
+        way_ids.extend(each_block(path, |b| boundary_ways(b, level))?);
     }
     way_ids.sort_unstable();
     way_ids.dedup();

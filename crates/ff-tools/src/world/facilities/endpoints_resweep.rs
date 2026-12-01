@@ -7,6 +7,8 @@
 //!   (it carries `match_kind`) must also still state the facility's trade
 //!   under the matcher, so a rule that turns out too broad can be tightened
 //!   and re-judged by a re-run.
+//!   It must also not have become another city's site: across the national
+//!   border, or across a provincial or state line and nearer a city there.
 //! * A sourced endpoint that fails is replaced when the matcher finds a
 //!   candidate. When it finds none the row keeps its endpoint and carries the
 //!   verdict (`endpoint_screen: refused` and the sentence why).
@@ -17,10 +19,10 @@
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
 use super::common::Target;
-use super::endpoints::{assign, crosses_border, no_endpoint_reason, Candidate};
+use super::endpoints::{another_citys_site, assign, crosses_border, no_endpoint_reason, Candidate};
 use super::endpoints_record::{fallback_record, sourced_record};
 use super::matcher::match_roles;
-use super::screen::{screen_endpoint, BORDER_REFUSAL, MATCHER_REFUSAL};
+use super::screen::{screen_endpoint, BORDER_REFUSAL, MATCHER_REFUSAL, STATE_LINE_REFUSAL};
 use crate::pyjson::{Object, Value};
 use crate::pyobj;
 
@@ -40,6 +42,10 @@ pub struct CityInput<'a> {
     pub object_tags: &'a HashMap<String, Vec<(String, String)>>,
     /// The national border segments near the city.
     pub border: &'a [[(f64, f64); 2]],
+    /// The provincial or state line segments near the city, and the map
+    /// cities across it (see `another_citys_site`).
+    pub state_line: &'a [[(f64, f64); 2]],
+    pub rivals: &'a [(f64, f64)],
     pub radius_mi: f64,
     pub accessed: &'a str,
     /// The extract's file name, for the fallback sentence.
@@ -76,6 +82,14 @@ fn judge(row: &Object, target: &Target, input: &CityInput) -> Result<(), String>
     let anchor = (target.city_lat, target.city_lon);
     if crosses_border(anchor, (at("lat"), at("lon")), input.border) {
         return Err(BORDER_REFUSAL.to_string());
+    }
+    if another_citys_site(
+        anchor,
+        (at("lat"), at("lon")),
+        input.state_line,
+        input.rivals,
+    ) {
+        return Err(STATE_LINE_REFUSAL.to_string());
     }
     Ok(())
 }
