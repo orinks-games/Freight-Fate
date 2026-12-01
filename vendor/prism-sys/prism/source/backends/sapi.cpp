@@ -298,7 +298,9 @@ private:
   std::vector<VoiceInfo> voice_names;
   std::size_t published_voice = 0;
   CComPtr<ISpVoice> voice;
-  std::vector<CComPtr<ISpObjectToken>> tokens;
+  // Token IDs, not tokens: a long-lived token from some third-party voices
+  // faults in SAPI on a later SetOutput or on release at worker exit.
+  std::vector<std::wstring> token_ids;
   std::size_t active_voice = std::numeric_limits<std::size_t>::max();
 
   std::jthread worker;
@@ -356,9 +358,9 @@ private:
     return pitch_value != 0 ? SPF_IS_XML : SPF_IS_NOT_XML;
   }
 
-  BackendResult<> enumerate_voices() {
-    std::vector<CComPtr<ISpObjectToken>> found;
-    std::vector<VoiceInfo> names;
+  // Calls visit(token) for each voice token in VOICE_CATEGORIES until it
+  // returns false. Each token is released before the next is fetched.
+  template <typename Visit> void for_each_voice_token(Visit &&visit) {
     for (const auto &category_id : VOICE_CATEGORIES) {
       CComPtr<ISpObjectTokenCategory> category;
       if (FAILED(category.CoCreateInstance(CLSID_SpObjectTokenCategory)))
@@ -372,29 +374,45 @@ private:
         continue;
       CComPtr<ISpObjectToken> token;
       while (tokens_enum->Next(1, &token, nullptr) == S_OK) {
-        CComHeapPtr<WCHAR> name;
-        if (SUCCEEDED(token->GetStringValue(nullptr, &name)) &&
-            name.m_pData != nullptr && name[0] != _T('\0')) {
-          names.push_back(VoiceInfo{.name = narrow(name.m_pData),
-                                    .language = token_language(*token)});
-          found.push_back(token);
-        }
+        const bool more = visit(token);
         token.Release();
+        if (!more)
+          return;
       }
     }
+  }
+
+  BackendResult<> enumerate_voices() {
+    std::vector<std::wstring> found;
+    std::vector<VoiceInfo> names;
+    for_each_voice_token([&](ISpObjectToken *token) {
+      CComHeapPtr<WCHAR> name;
+      CComHeapPtr<WCHAR> id;
+      if (SUCCEEDED(token->GetStringValue(nullptr, &name)) &&
+          name.m_pData != nullptr && name[0] != _T('\0') &&
+          SUCCEEDED(token->GetId(&id)) && id.m_pData != nullptr) {
+        names.push_back(VoiceInfo{.name = narrow(name.m_pData),
+                                  .language = token_language(*token)});
+        found.emplace_back(id.m_pData);
+      }
+      return true;
+    });
     if (found.empty())
       return std::unexpected(BackendError::NoVoices);
     std::size_t current = 0;
     CComPtr<ISpObjectToken> in_use;
-    if (SUCCEEDED(voice->GetVoice(&in_use)) && in_use != nullptr) {
+    CComHeapPtr<WCHAR> in_use_id;
+    if (SUCCEEDED(voice->GetVoice(&in_use)) && in_use != nullptr &&
+        SUCCEEDED(in_use->GetId(&in_use_id)) && in_use_id.m_pData != nullptr) {
       for (std::size_t i = 0; i < found.size(); ++i) {
-        if (found[i].IsEqualObject(in_use)) {
+        if (CompareStringOrdinal(found[i].c_str(), -1, in_use_id.m_pData, -1,
+                                 TRUE) == CSTR_EQUAL) {
           current = i;
           break;
         }
       }
     }
-    tokens = std::move(found);
+    token_ids = std::move(found);
     active_voice = current;
     {
       std::scoped_lock lock(state_mutex);
@@ -404,9 +422,29 @@ private:
   }
 
   BackendResult<> select_voice(std::size_t index) {
-    if (index >= tokens.size())
+    if (index >= token_ids.size())
       return std::unexpected(BackendError::RangeOutOfBounds);
-    if (FAILED(voice->SetVoice(tokens[index])))
+    CComPtr<ISpObjectToken> token;
+    if (FAILED(token.CoCreateInstance(CLSID_SpObjectToken)) ||
+        FAILED(token->SetId(nullptr, token_ids[index].c_str(), FALSE))) {
+      // A vendor enumerator may hand out IDs SetId cannot parse: find the
+      // token again by its ID in a fresh enumeration.
+      token.Release();
+      logger.warn("Opening voice {} by ID failed; looking it up in the voice "
+                  "list",
+                  index);
+      for_each_voice_token([&](ISpObjectToken *candidate) {
+        CComHeapPtr<WCHAR> id;
+        if (SUCCEEDED(candidate->GetId(&id)) && id.m_pData != nullptr &&
+            CompareStringOrdinal(token_ids[index].c_str(), -1, id.m_pData, -1,
+                                 TRUE) == CSTR_EQUAL) {
+          token = candidate;
+          return false;
+        }
+        return true;
+      });
+    }
+    if (token == nullptr || FAILED(voice->SetVoice(token)))
       return std::unexpected(BackendError::VoiceNotFound);
     active_voice = index;
     std::scoped_lock lock(state_mutex);
@@ -532,7 +570,6 @@ private:
                  pending);
     }
     jobs.clear();
-    tokens.clear();
     voice.Release();
   }
 

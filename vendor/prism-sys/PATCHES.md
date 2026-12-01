@@ -53,6 +53,20 @@ iOS and Android compile the same Prism sources as the crates.io package.
 - `build_graph_locked()`: tries `create_graph()` on the named default device,
   then without a device if that fails, logging a warning.
 
+`prism/source/backends/sapi.cpp` (SAPI voice catalog lifetime):
+
+- `enumerate_voices()` caches names, languages and token IDs rather than COM
+  tokens. `select_voice()` opens the requested token by ID on the SAPI worker.
+  Some third-party voices hand out tokens that forward to an object in the
+  voice's own DLL, and later in a session that DLL may no longer be loaded.
+  A token kept from the start then crashed `sapi.dll` in two places: changing
+  the voice, when `SetOutput` builds the engine from the token and reads it,
+  and quitting, when the worker released the whole catalog at once. Opening
+  a fresh token for each selection avoids both, without bypassing shutdown of
+  the voice or COM.
+  If `SetId` cannot open the ID, `select_voice()` enumerates the voice
+  categories again and uses the token whose ID matches, logging one warning.
+
 ## When the device goes away
 
 A named device no longer follows default changes by itself. SAPI: unplugging
@@ -69,5 +83,6 @@ lost is cut, as it was before.
 
 Drop `vendor/prism-sys`, its `exclude` entry and the `[patch.crates-io]`
 block in the root `Cargo.toml` once a prism-sys release names the device
-itself (or lets the program choose one) and switches SAPI voices without
-opening the default output device for a format probe.
+itself (or lets the program choose one), switches SAPI voices without
+opening the default output device for a format probe, and no longer keeps
+its SAPI catalog tokens until shutdown.
