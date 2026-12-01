@@ -68,6 +68,8 @@ pub use carryover::{carry_over_1_9_dict, CarrierChoiceRow};
 #[cfg(test)]
 pub(crate) mod tests;
 #[cfg(test)]
+mod tests_border_authority;
+#[cfg(test)]
 mod tests_carryover;
 #[cfg(test)]
 mod tests_compat;
