@@ -1,9 +1,8 @@
 //! Station packs on the dial: the gate, and the clips that will not read.
 //!
 //! A station whose songs come from a downloaded pack (The Sticky's
-//! `radio-rap.pak`, and the format packs as they become downloads) is on
-//! the dial only while its pack is installed, the way a build without
-//! Channel 3000's pack leaves that station out; the Radio app and
+//! `radio-rap.pak`, Channel 3000's and the format packs) is on the dial
+//! only while its pack is installed; the Radio app and
 //! favorites playback follow the dial. The Roadhouse is the exception:
 //! without its pack it stays where Synthesized music or streamer-safe mode
 //! wants it and plays synthesized music, and its Night Line leaves with
@@ -287,8 +286,9 @@ mod tests {
     #[test]
     fn clips_kept_in_the_game_always_read() {
         assert!(clip_readable("ad_bearclaw_diesel"));
-        assert!(clip_readable("c3k/anything"));
         assert!(clip_readable("synth/day_01"));
+        // Channel 3000's clips come from its pack, like any station's.
+        assert!(!clip_readable("c3k/not_in_any_pack"));
     }
 
     #[test]

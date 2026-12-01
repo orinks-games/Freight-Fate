@@ -792,6 +792,7 @@ fn checkout_rig(
         threaded: false,
         slots: vec![(COUNTRY, Arc::clone(&slot))],
         checkout_dir: checkout.then_some(assets),
+        beside_game: None,
     });
     service.start(&[(COUNTRY, choice)]);
     (dir, service, slot)

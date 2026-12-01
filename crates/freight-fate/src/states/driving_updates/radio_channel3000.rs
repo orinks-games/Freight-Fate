@@ -97,29 +97,30 @@ impl DrivingState {
         self.channel3000_serial = schedule.serial();
         let key = clip_asset_key(&clip.key);
         let elapsed_s = schedule.elapsed_s();
+        // Unreadable, the station is off the dial and the next frame's
+        // playback tunes wherever the dial landed.
         self.play_channel3000_clip(ctx, key, fade_ms, elapsed_s);
     }
 
-    /// Play one of the station's clips, or, when it will not read from the
-    /// pack, take the station off the dial and land elsewhere.
+    /// Play one of the station's clips. False, and nothing played, when it
+    /// will not read from the pack: the station then leaves the dial, the
+    /// way a music station whose clips will not read does.
     fn play_channel3000_clip(
         &mut self,
         ctx: &mut GameContext,
         key: String,
         fade_ms: u32,
         elapsed_s: f64,
-    ) {
+    ) -> bool {
         if !super::radio_packs::clip_readable(&key) {
             self.radio_station_id = CHANNEL_3000_ID.to_string();
             self.take_station_off_dial();
-            if self.radio.enabled && self.trip.truck.engine_on {
-                self.play_radio_current(ctx);
-            }
-            return;
+            return false;
         }
         self.radio_playing_key = key;
         ctx.audio
             .play_music_at(&self.radio_playing_key, fade_ms, elapsed_s);
+        true
     }
 
     /// While tuned: start each new clip as the schedule reaches it. The
@@ -141,7 +142,12 @@ impl DrivingState {
         self.channel3000_serial = schedule.serial();
         let key = clip_asset_key(&clip.key);
         let elapsed_s = schedule.elapsed_s();
-        self.play_channel3000_clip(ctx, key, 300, elapsed_s);
+        if !self.play_channel3000_clip(ctx, key, 300, elapsed_s)
+            && self.radio.enabled
+            && self.trip.truck.engine_on
+        {
+            self.play_radio_current(ctx);
+        }
     }
 
     /// Shift+Y on Channel 3000: the title of what is on, from the schedule.
