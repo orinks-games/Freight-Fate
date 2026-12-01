@@ -288,6 +288,13 @@ pub enum Command {
     /// Open a nod-off's reaction window on the live drive
     /// (`PlayerInputFrame::stage_nod`).
     Nod,
+    /// Set the drivers-board duty clocks (`ff_core::online_duty`) where the
+    /// player stands, without restaging anything.
+    DutyClocks {
+        quiet_s: Option<f64>,
+        paused_s: Option<f64>,
+        terminal_s: Option<f64>,
+    },
     /// Force the simulated sky on the live drive and later ones
     /// (`PlayerInputFrame::force_weather`); `None` unlocks it.
     Weather {
@@ -841,7 +848,10 @@ impl AgentPolicy {
                 text.push_str(&format!("\nUNITS: {}.", input.units_state()));
                 text.push_str(&format!("\nINPUT: {}.", input.input_state()));
                 text.push_str(&format!("\nNEWSPAPER: {}.", input.newspaper_state()));
-                text.push_str(&format!("\nRAP PACK: {}.", input.rap_pack_state()));
+                text.push_str(&format!("\nRADIO PACKS: {}.", input.radio_packs_state()));
+                if let Some(landing) = input.radio_landing_state() {
+                    text.push_str(&format!("\nRADIO LANDING: {landing}."));
+                }
                 text.push_str(&format!("\nBUSINESS: {}.", input.business_state()));
                 text.push_str(&format!("\nHOURS: {}.", input.hours_state()));
                 text.push_str(&format!("\nFERRY: {}.", input.ferry_state()));
@@ -849,6 +859,7 @@ impl AgentPolicy {
                     text.push_str(&format!("\nFERRY LOAD: {load}."));
                 }
                 text.push_str(&format!("\nCARRYOVER: {}.", input.carryover_state()));
+                text.push_str(&format!("\nDUTY: {}.", input.duty_state()));
             }
             let _ = waiting.reply.send(Ok(text));
         }
@@ -1185,6 +1196,14 @@ impl AgentPolicy {
                 }
                 Command::Hazard { name } => {
                     let _ = reply.send(input.stage_hazard(&name));
+                }
+                Command::DutyClocks {
+                    quiet_s,
+                    paused_s,
+                    terminal_s,
+                } => {
+                    let line = input.set_duty_clocks(quiet_s, paused_s, terminal_s);
+                    let _ = reply.send(Ok(format!("DUTY: {line}.")));
                 }
                 Command::Nod => {
                     let _ = reply.send(input.stage_nod());

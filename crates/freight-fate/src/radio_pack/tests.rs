@@ -1,6 +1,11 @@
 use std::sync::atomic::AtomicUsize;
 
+use ff_core::radio_packs::install::{Event, Install, PackState};
+use sha2::{Digest, Sha256};
+
 use super::*;
+
+const RAP: RadioPack = RadioPack::Rap;
 
 /// A small stand-in for the pack: what the fake server sends.
 const PACK: &[u8] = b"a rap pack, small enough for a test";
@@ -38,7 +43,17 @@ struct Rig {
     data: PathBuf,
     slot: Arc<PackSlot>,
     calls: Arc<AtomicUsize>,
-    service: RapPackService,
+    service: RadioPackService,
+}
+
+fn options(data: &Path, fetch: Fetch, threaded: bool, slot: &Arc<PackSlot>) -> RadioPackOptions {
+    RadioPackOptions {
+        data_dir: Some(data.to_path_buf()),
+        pins: vec![(RAP, pin())],
+        fetch,
+        threaded,
+        slots: vec![(RAP, Arc::clone(slot))],
+    }
 }
 
 fn rig_with(body: Vec<u8>, fail_after: Option<usize>) -> Rig {
@@ -46,13 +61,12 @@ fn rig_with(body: Vec<u8>, fail_after: Option<usize>) -> Rig {
     let data = dir.path().to_path_buf();
     let slot = Arc::new(PackSlot::new("rap/"));
     let calls = Arc::new(AtomicUsize::new(0));
-    let service = RapPackService::new(RapPackOptions {
-        data_dir: Some(data.clone()),
-        pin: pin(),
-        fetch: fake_fetch(body, fail_after, Arc::clone(&calls)),
-        threaded: false,
-        slot: Arc::clone(&slot),
-    });
+    let service = RadioPackService::new(options(
+        &data,
+        fake_fetch(body, fail_after, Arc::clone(&calls)),
+        false,
+        &slot,
+    ));
     Rig {
         _dir: dir,
         data,
@@ -68,9 +82,9 @@ fn rig() -> Rig {
 
 fn install(rig: &Rig, bytes: &[u8], record: Option<&str>) {
     std::fs::create_dir_all(packs_dir(&rig.data)).unwrap();
-    std::fs::write(installed_pack_path(&rig.data), bytes).unwrap();
+    std::fs::write(installed_path(&rig.data, RAP), bytes).unwrap();
     if let Some(record) = record {
-        std::fs::write(digest_record_path(&rig.data), record).unwrap();
+        std::fs::write(digest_record_path(&rig.data, RAP), record).unwrap();
     }
 }
 
@@ -88,17 +102,23 @@ fn leftovers(rig: &Rig) -> Vec<String> {
 #[test]
 fn adding_downloads_verifies_mounts_and_says_one_line() {
     let rig = rig();
-    rig.service.start(Choice::Undecided);
-    assert_eq!(rig.service.state().install, Install::NotInstalled);
-    rig.service.add();
+    rig.service.start(&[(RAP, Choice::Undecided)]);
+    assert_eq!(rig.service.state(RAP).install, Install::NotInstalled);
+    rig.service.add(RAP);
     let lines = rig.service.poll();
-    assert_eq!(lines, vec![Line::Installed]);
-    assert!(rig.service.installed());
-    assert_eq!(rig.service.take_choice_change(), Some(Choice::Yes));
-    assert_eq!(rig.service.take_choice_change(), None, "taken once");
-    assert_eq!(std::fs::read(installed_pack_path(&rig.data)).unwrap(), PACK);
     assert_eq!(
-        std::fs::read_to_string(digest_record_path(&rig.data)).unwrap(),
+        lines,
+        vec![Spoken {
+            pack: RAP,
+            line: Line::Installed
+        }]
+    );
+    assert!(rig.service.installed(RAP));
+    assert_eq!(rig.service.take_choice_changes(), vec![(RAP, Choice::Yes)]);
+    assert_eq!(rig.service.take_choice_changes(), vec![], "taken once");
+    assert_eq!(std::fs::read(installed_path(&rig.data, RAP)).unwrap(), PACK);
+    assert_eq!(
+        std::fs::read_to_string(digest_record_path(&rig.data, RAP)).unwrap(),
         pin().sha256
     );
     assert!(rig.slot.is_pointed());
@@ -112,15 +132,21 @@ fn a_wrong_digest_fails_and_leaves_the_installed_copy_alone() {
     let rig = rig_with(body, None);
     // An older pack is installed and checked against its own pin: stale now.
     install(&rig, b"an older pack of another size", Some("feed"));
-    rig.service.start(Choice::Undecided);
-    rig.service.add();
-    assert_eq!(rig.service.poll(), vec![Line::Failed]);
+    rig.service.start(&[(RAP, Choice::Undecided)]);
+    rig.service.add(RAP);
     assert_eq!(
-        rig.service.state().install,
+        rig.service.poll(),
+        vec![Spoken {
+            pack: RAP,
+            line: Line::Failed
+        }]
+    );
+    assert_eq!(
+        rig.service.state(RAP).install,
         Install::Failed(Failure::Digest)
     );
     assert_eq!(
-        std::fs::read(installed_pack_path(&rig.data)).unwrap(),
+        std::fs::read(installed_path(&rig.data, RAP)).unwrap(),
         b"an older pack of another size",
         "a failed download never replaces what is there"
     );
@@ -131,14 +157,20 @@ fn a_wrong_digest_fails_and_leaves_the_installed_copy_alone() {
 #[test]
 fn a_dropped_connection_fails_and_leaves_nothing() {
     let rig = rig_with(PACK.to_vec(), Some(3));
-    rig.service.start(Choice::Undecided);
-    rig.service.add();
-    assert_eq!(rig.service.poll(), vec![Line::Failed]);
+    rig.service.start(&[(RAP, Choice::Undecided)]);
+    rig.service.add(RAP);
     assert_eq!(
-        rig.service.state().install,
+        rig.service.poll(),
+        vec![Spoken {
+            pack: RAP,
+            line: Line::Failed
+        }]
+    );
+    assert_eq!(
+        rig.service.state(RAP).install,
         Install::Failed(Failure::Network)
     );
-    assert!(!installed_pack_path(&rig.data).exists());
+    assert!(!installed_path(&rig.data, RAP).exists());
     assert!(leftovers(&rig).is_empty());
 }
 
@@ -147,14 +179,20 @@ fn a_download_longer_than_the_pin_stops_at_the_pinned_size() {
     let mut body = PACK.to_vec();
     body.extend_from_slice(b" and then some more bytes");
     let rig = rig_with(body, None);
-    rig.service.start(Choice::Undecided);
-    rig.service.add();
-    assert_eq!(rig.service.poll(), vec![Line::Failed]);
+    rig.service.start(&[(RAP, Choice::Undecided)]);
+    rig.service.add(RAP);
     assert_eq!(
-        rig.service.state().install,
+        rig.service.poll(),
+        vec![Spoken {
+            pack: RAP,
+            line: Line::Failed
+        }]
+    );
+    assert_eq!(
+        rig.service.state(RAP).install,
         Install::Failed(Failure::Digest)
     );
-    assert!(!installed_pack_path(&rig.data).exists());
+    assert!(!installed_path(&rig.data, RAP).exists());
 }
 
 #[test]
@@ -173,28 +211,27 @@ fn removing_cancels_a_download_and_keeps_nothing() {
         }
         Ok(())
     });
-    let service = RapPackService::new(RapPackOptions {
-        data_dir: Some(data.clone()),
-        pin: pin(),
+    let service = RadioPackService::new(options(
+        &data,
         fetch,
-        threaded: true,
-        slot: Arc::new(PackSlot::new("rap/")),
-    });
-    service.start(Choice::Undecided);
-    service.add();
+        true,
+        &Arc::new(PackSlot::new("rap/")),
+    ));
+    service.start(&[(RAP, Choice::Undecided)]);
+    service.add(RAP);
     while !started.load(Ordering::SeqCst) {
         std::thread::sleep(Duration::from_millis(2));
     }
-    service.remove();
-    assert_eq!(service.state().install, Install::NotInstalled);
-    assert_eq!(service.state().choice, Choice::No);
+    service.remove(RAP);
+    assert_eq!(service.state(RAP).install, Install::NotInstalled);
+    assert_eq!(service.state(RAP).choice, Choice::No);
     service.shutdown();
     assert!(
         service.poll().is_empty(),
         "a cancelled download says nothing"
     );
-    assert_eq!(service.state().install, Install::NotInstalled);
-    assert!(!installed_pack_path(&data).exists());
+    assert_eq!(service.state(RAP).install, Install::NotInstalled);
+    assert!(!installed_path(&data, RAP).exists());
     let temp: Vec<_> = std::fs::read_dir(packs_dir(&data))
         .unwrap()
         .filter_map(Result::ok)
@@ -207,8 +244,8 @@ fn removing_cancels_a_download_and_keeps_nothing() {
 fn a_checked_copy_is_mounted_at_launch_without_a_download() {
     let rig = rig();
     install(&rig, PACK, Some(&pin().sha256));
-    rig.service.start(Choice::Yes);
-    assert!(rig.service.installed());
+    rig.service.start(&[(RAP, Choice::Yes)]);
+    assert!(rig.service.installed(RAP));
     assert!(rig.slot.is_pointed());
     assert_eq!(rig.calls.load(Ordering::SeqCst), 0);
 }
@@ -217,12 +254,12 @@ fn a_checked_copy_is_mounted_at_launch_without_a_download() {
 fn a_copy_with_no_record_is_hashed_once_and_then_recorded() {
     let rig = rig();
     install(&rig, PACK, None);
-    rig.service.start(Choice::Undecided);
+    rig.service.start(&[(RAP, Choice::Undecided)]);
     rig.service.poll();
-    assert!(rig.service.installed());
-    assert_eq!(rig.service.state().choice, Choice::Yes);
+    assert!(rig.service.installed(RAP));
+    assert_eq!(rig.service.state(RAP).choice, Choice::Yes);
     assert_eq!(
-        std::fs::read_to_string(digest_record_path(&rig.data)).unwrap(),
+        std::fs::read_to_string(digest_record_path(&rig.data, RAP)).unwrap(),
         pin().sha256
     );
     assert_eq!(rig.calls.load(Ordering::SeqCst), 0);
@@ -232,20 +269,20 @@ fn a_copy_with_no_record_is_hashed_once_and_then_recorded() {
 fn a_stale_copy_is_replaced_without_a_word_when_the_choice_is_yes() {
     let rig = rig();
     install(&rig, b"x".repeat(PACK.len()).as_slice(), Some("old digest"));
-    rig.service.start(Choice::Yes);
+    rig.service.start(&[(RAP, Choice::Yes)]);
     let lines = rig.service.poll();
     assert!(lines.is_empty(), "a launch download is not announced");
-    assert!(rig.service.installed());
-    assert_eq!(std::fs::read(installed_pack_path(&rig.data)).unwrap(), PACK);
+    assert!(rig.service.installed(RAP));
+    assert_eq!(std::fs::read(installed_path(&rig.data, RAP)).unwrap(), PACK);
 }
 
 #[test]
 fn a_no_stays_quiet_and_deletes_what_is_left() {
     let rig = rig();
     install(&rig, PACK, Some(&pin().sha256));
-    rig.service.start(Choice::No);
-    assert!(!rig.service.installed());
-    assert!(!installed_pack_path(&rig.data).exists());
+    rig.service.start(&[(RAP, Choice::No)]);
+    assert!(!rig.service.installed(RAP));
+    assert!(!installed_path(&rig.data, RAP).exists());
     assert_eq!(rig.calls.load(Ordering::SeqCst), 0);
 }
 
@@ -253,52 +290,56 @@ fn a_no_stays_quiet_and_deletes_what_is_left() {
 fn removing_an_installed_pack_unmounts_and_deletes_it() {
     let rig = rig();
     install(&rig, PACK, Some(&pin().sha256));
-    rig.service.start(Choice::Yes);
-    rig.service.remove();
+    rig.service.start(&[(RAP, Choice::Yes)]);
+    rig.service.remove(RAP);
     assert!(!rig.slot.is_pointed());
-    assert!(!installed_pack_path(&rig.data).exists());
-    assert!(!digest_record_path(&rig.data).exists());
-    assert_eq!(rig.service.take_choice_change(), Some(Choice::No));
+    assert!(!installed_path(&rig.data, RAP).exists());
+    assert!(!digest_record_path(&rig.data, RAP).exists());
+    assert_eq!(rig.service.take_choice_changes(), vec![(RAP, Choice::No)]);
 }
 
 #[test]
 fn a_delete_that_failed_is_finished_at_the_next_launch() {
     let rig = rig();
     install(&rig, PACK, Some(&pin().sha256));
-    std::fs::write(pending_delete_path(&rig.data), b"").unwrap();
-    rig.service.start(Choice::No);
-    assert!(!installed_pack_path(&rig.data).exists());
-    assert!(!pending_delete_path(&rig.data).exists());
+    std::fs::write(
+        ff_core::radio_packs::pending_delete_path(&rig.data, RAP),
+        b"",
+    )
+    .unwrap();
+    rig.service.start(&[(RAP, Choice::No)]);
+    assert!(!installed_path(&rig.data, RAP).exists());
+    assert!(!ff_core::radio_packs::pending_delete_path(&rig.data, RAP).exists());
 }
 
 #[test]
 fn the_offer_answer_is_saved_and_starts_nothing_now() {
     let rig = rig();
-    rig.service.start(Choice::Undecided);
+    rig.service.start(&[(RAP, Choice::Undecided)]);
     rig.service.offer_answered(true);
-    assert_eq!(rig.service.take_choice_change(), Some(Choice::Yes));
-    assert_eq!(rig.service.state().install, Install::NotInstalled);
+    assert_eq!(rig.service.take_choice_changes(), vec![(RAP, Choice::Yes)]);
+    assert_eq!(rig.service.state(RAP).install, Install::NotInstalled);
     assert_eq!(
         rig.calls.load(Ordering::SeqCst),
         0,
         "the download waits for the restart"
     );
     rig.service.offer_answered(false);
-    assert_eq!(rig.service.state().choice, Choice::Yes, "asked once");
+    assert_eq!(rig.service.state(RAP).choice, Choice::Yes, "asked once");
 }
 
 #[test]
 fn staging_installs_from_a_local_file_and_takes_it_away() {
     let rig = rig();
-    rig.service.start(Choice::Undecided);
+    rig.service.start(&[(RAP, Choice::Undecided)]);
     let source = rig.data.join("local.pak");
     std::fs::write(&source, PACK).unwrap();
-    rig.service.stage(Some(&source)).unwrap();
+    rig.service.stage(RAP, Some(&source)).unwrap();
     rig.service.poll();
-    assert!(rig.service.installed());
-    rig.service.stage(None).unwrap();
-    assert!(!rig.service.installed());
-    assert_eq!(rig.service.state().choice, Choice::Undecided);
+    assert!(rig.service.installed(RAP));
+    rig.service.stage(RAP, None).unwrap();
+    assert!(!rig.service.installed(RAP));
+    assert_eq!(rig.service.state(RAP).choice, Choice::Undecided);
     assert_eq!(rig.calls.load(Ordering::SeqCst), 0);
 }
 
@@ -315,25 +356,371 @@ fn an_offline_address_is_never_sent() {
     assert_eq!(crate::net::refused_requests().len(), before);
 }
 
+// -- several packs ----------------------------------------------------------
+
+const COUNTRY: RadioPack = RadioPack::Country;
+
+/// A real (small) pack file holding one clip, and its pin at `url`.
+fn real_pack(dir: &Path, name: &str, clip: &[u8], url: &str) -> (Vec<u8>, Pin) {
+    let src = dir.join(format!("{name}_src"));
+    std::fs::create_dir_all(src.join("music")).unwrap();
+    std::fs::write(src.join("music").join("clip.opus"), clip).unwrap();
+    let path = ff_core::assets_pack::write_pack(&src, &dir.join(name), None, None).unwrap();
+    let bytes = std::fs::read(path).unwrap();
+    let pin = Pin {
+        url: url.to_string(),
+        sha256: hex::encode(Sha256::digest(&bytes)),
+        bytes: bytes.len() as u64,
+    };
+    (bytes, pin)
+}
+
+/// A fetch that serves `files` by URL, and fails any URL in `broken`.
+fn serve(files: Vec<(String, Vec<u8>)>, broken: &'static [&'static str]) -> Fetch {
+    Arc::new(move |url, sink, _cancel| {
+        if broken.iter().any(|b| url.contains(b)) {
+            return Err(Failure::Network);
+        }
+        let (_, body) = files
+            .iter()
+            .find(|(u, _)| u == url)
+            .ok_or(Failure::Network)?;
+        for chunk in body.chunks(64) {
+            if !sink(chunk) {
+                break;
+            }
+        }
+        Ok(())
+    })
+}
+
+struct Many {
+    _dir: tempfile::TempDir,
+    data: PathBuf,
+    service: RadioPackService,
+}
+
+fn many(broken: &'static [&'static str]) -> Many {
+    let dir = tempfile::tempdir().unwrap();
+    let data = dir.path().join("data");
+    let (country, country_pin) = real_pack(dir.path(), "c.pak", b"country", "https://x/c.pak");
+    let (rap, rap_pin) = real_pack(dir.path(), "r.pak", b"rap", "https://x/r.pak");
+    let service = RadioPackService::new(RadioPackOptions {
+        data_dir: Some(data.clone()),
+        pins: vec![(COUNTRY, country_pin.clone()), (RAP, rap_pin.clone())],
+        fetch: serve(vec![(country_pin.url, country), (rap_pin.url, rap)], broken),
+        threaded: false,
+        slots: vec![
+            (COUNTRY, Arc::new(PackSlot::for_pack(COUNTRY))),
+            (RAP, Arc::new(PackSlot::new("rap/"))),
+        ],
+    });
+    service.start(&[]);
+    Many {
+        _dir: dir,
+        data,
+        service,
+    }
+}
+
+fn spoken(pack: RadioPack, line: Line) -> Spoken {
+    Spoken { pack, line }
+}
+
 #[test]
-fn the_row_reads_each_state() {
-    use ff_core::radio_rap::install::RapPack;
-    let at = |install| RapPack {
+fn a_second_pack_waits_for_the_first_then_downloads() {
+    let m = many(&[]);
+    assert_eq!(m.service.download_packs(), vec![COUNTRY, RAP]);
+    m.service.add(COUNTRY);
+    m.service.add(RAP);
+    assert!(m.service.state(RAP).queued());
+    let lines = m.service.poll();
+    assert_eq!(lines, vec![spoken(COUNTRY, Line::Installed)]);
+    assert!(m.service.state(RAP).downloading());
+    assert_eq!(m.service.poll(), vec![spoken(RAP, Line::Installed)]);
+    assert!(m.service.installed(COUNTRY) && m.service.installed(RAP));
+    assert!(installed_path(&m.data, COUNTRY).exists());
+}
+
+#[test]
+fn download_all_fetches_every_pack_and_speaks_once() {
+    let m = many(&[]);
+    m.service.add_all();
+    let mut lines = m.service.poll_lines(true);
+    lines.extend(m.service.poll_lines(true));
+    assert_eq!(lines, vec![spoken(RAP, Line::BatchDone { failed: 0 })]);
+    assert!(m.service.installed(COUNTRY) && m.service.installed(RAP));
+    let mut settings = ff_core::settings::Settings::default();
+    assert!(m.service.save_choices(&mut settings));
+    assert_eq!(settings.radio_rap_pack, "yes");
+    assert_eq!(settings.radio_pack_choices, "country=yes");
+}
+
+#[test]
+fn download_all_counts_what_failed() {
+    let m = many(&["c.pak"]);
+    m.service.add_all();
+    let mut lines = m.service.poll_lines(true);
+    lines.extend(m.service.poll_lines(true));
+    assert_eq!(lines, vec![spoken(RAP, Line::BatchDone { failed: 1 })]);
+    assert_eq!(
+        line_text(lines[0]),
+        "1 station pack could not download. Try again from Settings, Audio, Radio stations."
+    );
+}
+
+#[test]
+fn a_line_that_lands_during_a_drive_waits_for_it_to_end() {
+    let m = many(&[]);
+    m.service.add(RAP);
+    assert!(m.service.poll_lines(false).is_empty());
+    assert_eq!(
+        m.service.poll_lines(true),
+        vec![spoken(RAP, Line::Installed)]
+    );
+}
+
+#[test]
+fn an_update_keeps_the_old_copy_playing_then_swaps_it_in() {
+    let dir = tempfile::tempdir().unwrap();
+    let data = dir.path().join("data");
+    // A different length: a copy the pin's size with no record is hashed.
+    let (old, _) = real_pack(dir.path(), "old.pak", b"an old song", "https://x/old.pak");
+    let (new, new_pin) = real_pack(dir.path(), "new.pak", b"new song", "https://x/new.pak");
+    std::fs::create_dir_all(packs_dir(&data)).unwrap();
+    std::fs::write(installed_path(&data, RAP), &old).unwrap();
+    let slot = Arc::new(PackSlot::new("music/"));
+    let service = RadioPackService::new(RadioPackOptions {
+        data_dir: Some(data.clone()),
+        pins: vec![(RAP, new_pin.clone())],
+        fetch: serve(vec![(new_pin.url.clone(), new.clone())], &[]),
+        threaded: false,
+        slots: vec![(RAP, Arc::clone(&slot))],
+    });
+    service.start(&[(RAP, Choice::Yes)]);
+    // The old copy is mounted and plays while the update downloads.
+    assert!(matches!(
+        service.state(RAP).install,
+        Install::Updating { .. }
+    ));
+    assert!(service.installed(RAP));
+    assert_eq!(slot.read("music/clip.opus").unwrap(), b"an old song");
+    assert!(service.poll().is_empty(), "an update says nothing");
+    assert_eq!(service.state(RAP).install, Install::Installed);
+    assert_eq!(std::fs::read(installed_path(&data, RAP)).unwrap(), new);
+    assert_eq!(slot.read("music/clip.opus").unwrap(), b"new song");
+    assert_eq!(
+        std::fs::read_to_string(digest_record_path(&data, RAP)).unwrap(),
+        new_pin.sha256
+    );
+}
+
+#[test]
+fn a_failed_update_keeps_the_old_copy() {
+    let dir = tempfile::tempdir().unwrap();
+    let data = dir.path().join("data");
+    // A different length: a copy the pin's size with no record is hashed.
+    let (old, _) = real_pack(dir.path(), "old.pak", b"an old song", "https://x/old.pak");
+    let (_, new_pin) = real_pack(dir.path(), "new.pak", b"new song", "https://x/new.pak");
+    std::fs::create_dir_all(packs_dir(&data)).unwrap();
+    std::fs::write(installed_path(&data, RAP), &old).unwrap();
+    let slot = Arc::new(PackSlot::new("music/"));
+    let service = RadioPackService::new(RadioPackOptions {
+        data_dir: Some(data.clone()),
+        pins: vec![(RAP, new_pin)],
+        fetch: serve(vec![], &[]),
+        threaded: false,
+        slots: vec![(RAP, Arc::clone(&slot))],
+    });
+    service.start(&[(RAP, Choice::Yes)]);
+    service.poll();
+    assert_eq!(service.state(RAP).install, Install::Installed);
+    assert_eq!(slot.read("music/clip.opus").unwrap(), b"an old song");
+    assert_eq!(std::fs::read(installed_path(&data, RAP)).unwrap(), old);
+}
+
+#[test]
+fn a_pack_inside_the_music_pack_is_installed_until_a_scenario_takes_it() {
+    let m = many(&[]);
+    let blues = RadioPack::Blues;
+    assert!(!m.service.is_download(blues));
+    assert!(m.service.installed(blues));
+    m.service.stage(blues, None).unwrap();
+    assert!(!m.service.installed(blues));
+    assert!(m.service.status().contains("blues: absent"));
+    m.service.stage_installed(blues).unwrap();
+    assert!(m.service.installed(blues));
+    assert!(m.service.status().contains("blues: in music pack"));
+    assert!(m.service.status().contains("country: choice=undecided"));
+}
+
+#[test]
+fn the_stickys_saved_answer_keeps_its_setting() {
+    let mut settings = ff_core::settings::Settings {
+        radio_rap_pack: "no".into(),
+        radio_pack_choices: "country=yes".into(),
+        ..Default::default()
+    };
+    let choices = saved_choices(&settings);
+    assert!(choices.contains(&(RAP, Choice::No)));
+    assert!(choices.contains(&(COUNTRY, Choice::Yes)));
+    let m = many(&[]);
+    m.service.start(&choices);
+    m.service.add(RAP);
+    m.service.remove(COUNTRY);
+    m.service.save_choices(&mut settings);
+    assert_eq!(settings.radio_rap_pack, "yes");
+    assert_eq!(settings.radio_pack_choices, "country=no");
+}
+
+#[test]
+fn test_pin_urls_follow_the_base_url() {
+    let pins = HashMap::from([(
+        COUNTRY,
+        Pin {
+            url: "https://host/radio-country-1234abcd.pak".into(),
+            sha256: "x".into(),
+            bytes: 1,
+        },
+    )]);
+    let pin = Pin::shipped(COUNTRY, &pins).unwrap();
+    assert!(pin.url.ends_with("/radio-country-1234abcd.pak"));
+    assert!(Pin::shipped(RadioPack::Blues, &HashMap::new()).is_none());
+    assert!(Pin::shipped(RAP, &HashMap::new()).is_some());
+}
+
+#[test]
+fn the_rows_read_each_state() {
+    let at = |install| PackState {
         choice: Choice::Yes,
         install,
     };
-    assert_eq!(row_state(&at(Install::Installed)), "installed");
-    assert_eq!(row_state(&at(Install::NotInstalled)), "not installed");
+    let mb = 73_900_000;
+    assert_eq!(row_state(&at(Install::Installed), mb), "installed");
     assert_eq!(
-        row_state(&at(Install::Failed(Failure::Network))),
+        row_state(&at(Install::NotInstalled), mb),
+        "not installed, 74 megabytes"
+    );
+    assert_eq!(
+        row_state(&at(Install::Failed(Failure::Network)), mb),
         "download failed"
     );
     assert_eq!(
-        row_state(&at(Install::Downloading {
-            done: 30,
-            total: 100,
-            player_started: true
-        })),
+        row_state(
+            &at(Install::Queued {
+                player_started: true,
+                batch: false,
+                update: false
+            }),
+            mb
+        ),
+        "waiting"
+    );
+    assert_eq!(
+        row_state(
+            &at(Install::Downloading {
+                done: 30,
+                total: 100,
+                player_started: true,
+                batch: false
+            }),
+            mb
+        ),
         "downloading, 30 percent"
+    );
+    assert_eq!(
+        row_state(
+            &at(Install::Updating {
+                done: 50,
+                total: 100
+            }),
+            mb
+        ),
+        "updating, 50 percent"
+    );
+    assert_eq!(row_state(&at(Install::Checking), mb), "checking");
+}
+
+#[test]
+fn the_download_all_row_counts_what_it_would_add() {
+    let at = |install| PackState {
+        choice: Choice::Undecided,
+        install,
+    };
+    let none = at(Install::NotInstalled);
+    let failed = at(Install::Failed(Failure::Network));
+    let done = at(Install::Installed);
+    let busy = at(Install::Downloading {
+        done: 0,
+        total: 1,
+        player_started: true,
+        batch: true,
+    });
+    let row = |packs: &[PackState]| {
+        let rows: Vec<(RadioPack, PackState, u64)> = packs
+            .iter()
+            .map(|state| (COUNTRY, *state, 40_500_000))
+            .collect();
+        download_all_value(&rows)
+    };
+    assert_eq!(row(&[none; 10]), "10 packs, 405 megabytes");
+    assert_eq!(row(&[none, done]), "1 pack, 41 megabytes");
+    assert_eq!(row(&[failed, busy]), "1 pack, 41 megabytes");
+    assert_eq!(row(&[done, busy]), "downloading");
+    assert_eq!(row(&[done, done]), "all installed");
+}
+
+#[test]
+fn every_result_reads_as_written() {
+    assert_eq!(
+        line_text(spoken(COUNTRY, Line::Installed)),
+        "Country downloaded."
+    );
+    assert_eq!(
+        line_text(spoken(RAP, Line::Failed)),
+        "The Sticky 89.9 could not download. Try again from Settings, Audio, Radio stations."
+    );
+    assert_eq!(
+        line_text(spoken(RAP, Line::BatchDone { failed: 0 })),
+        "Radio stations downloaded."
+    );
+    assert_eq!(
+        line_text(spoken(RAP, Line::BatchDone { failed: 3 })),
+        "3 station packs could not download. Try again from Settings, Audio, Radio stations."
+    );
+    assert_eq!(
+        row_help(COUNTRY, 1),
+        "The Rawhide 98.1, Big Wheel Country 104.5, Prairie Line 95.7 and Big Sky Country 99.3."
+    );
+}
+
+#[test]
+fn a_result_from_a_replaced_job_is_not_listened_to() {
+    // A scenario restaged the pack while an old download was still on its
+    // way; that download's result landed on the new job's update.
+    let m = many(&[]);
+    let dir = tempfile::tempdir().unwrap();
+    let (old, _) = real_pack(dir.path(), "old.pak", b"an old rap", "https://x/old.pak");
+    let old_path = dir.path().join("old.pak");
+    std::fs::write(&old_path, &old).unwrap();
+    m.service.stage(RAP, Some(&old_path)).unwrap();
+    assert!(matches!(
+        m.service.state(RAP).install,
+        Install::Updating { .. }
+    ));
+    // The update ran and its result waits in the channel. A job it
+    // replaced reports a failure, read first.
+    let current = m
+        .service
+        .runtime(RAP)
+        .map(|r| r.job.load(std::sync::atomic::Ordering::SeqCst))
+        .unwrap();
+    lock(&m.service.inner.overflow).push((RAP, current - 1, Event::Failed(Failure::Network)));
+    m.service.poll();
+    assert_eq!(m.service.state(RAP).install, Install::Installed);
+    assert_ne!(
+        std::fs::read(installed_path(&m.data, RAP)).unwrap(),
+        old,
+        "the update went in"
     );
 }

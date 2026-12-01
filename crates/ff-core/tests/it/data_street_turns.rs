@@ -227,6 +227,7 @@ fn test_a_chain_that_begins_on_the_yards_own_road_speaks_it_as_a_service_road() 
     // 89 after the 2026-09-17 yard-road re-route; 121 after the 2026-09-20
     // sweep, which gave the four unruled families and the six sibling types
     // their first sourced endpoints -- a yard reached only over its own road
-    // is exactly the kind of site those families are.
-    assert_eq!(yard_chains, 121, "the 2026-09-20 family and sibling sweep");
+    // is exactly the kind of site those families are. 135 after the
+    // 2026-11-30 Canadian chain build, which added 14 Canadian yards.
+    assert_eq!(yard_chains, 135, "the 2026-11-30 Canadian chain build");
 }

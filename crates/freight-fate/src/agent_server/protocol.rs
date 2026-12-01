@@ -125,11 +125,17 @@ fn scenario_properties() -> Value {
     ] {
         properties[key] = json!({"type": "number"});
     }
+    properties["radio_packs"] = json!({"type": "object", "description": "station packs by slug (roadhouse, country, classic-rock, blues, jazz, oldies, gospel, tejano, synthwave, rap): \"installed\", \"absent\" (also for a pack still inside music.pak: the dial and the fallback treat it as missing), or a local pack file to install (only the pinned file counts); nothing is downloaded", "additionalProperties": {"type": "string"}});
     properties["rap_pack"] = json!({"type": "string", "description": "a local radio-rap.pak to install as the rap station's pack (only the pinned file counts), or none for no pack and an unanswered choice; nothing is downloaded"});
+    properties["trailer_programs"] = json!({"type": "array", "items": {"type": "string"}, "description": "trailer program keys the career runs (dry_van, reefer, flatbed, ...), replacing what it held"});
     properties["carrier"] = json!({"type": "string", "description": "a carriers.json key (prairie_link, northstar, ...): the career drives for it, or is leased to it as an owner-operator; the home terminal is re-derived, the truck stays"});
     properties["home_city"] = json!({"type": "string", "description": "the driver's home city; empty string for a blank home, as on a 1.9 save"});
     properties["first_delivery_city"] = json!({"type": "string", "description": "the city the first delivery loaded in, as a 1.9 save records it; empty string clears the record"});
     properties["copied_from_1_9"] = json!({"type": "boolean", "description": "true runs the 1.9 copy's carry-over on the career as staged (home fix and carryover state), after carrier, home_city and first_delivery_city"});
+    properties["border_authority"] = json!({"type": "string", "enum": ["not_held", "pending", "held"], "description": "an independent's Canadian (or US) authority; a scenario that sets business or business_stage without it stages not_held"});
+    properties["cdl_suspended_h"] = json!({"type": "number", "description": "hours the CDL stays suspended from now (0 clears a suspension)"});
+    properties["cdl_status"] = json!({"type": "string", "enum": ["suspended", "disqualified", "lifetime", "clear"], "description": "why the CDL is held, with cdl_suspended_h for the dated two: suspended (serious-violation ladder), disqualified (a major offense), lifetime (no date); clear lifts all"});
+    properties["border_authority_ready_in_h"] = json!({"type": "number", "description": "hours until a pending border_authority is approved (default 240)"});
     properties["carryover"] = json!({"type": "string", "enum": ["native", "settled", "carrier_choice_due"], "description": "the carry-over state, set directly, last"});
     properties["xp"] =
         json!({"type": "number", "description": "exact career experience; wins over level"});
@@ -385,8 +391,10 @@ fn tools_list() -> Value {
              when none), main (the voice bound now) and event (the event \
              voice bound now, or main voice when events share it). A BUSINESS line \
              gives business_stage (company_driver, company_by_choice, leased_on, \
-             leased_on_prepared or own_authority) and buy_in_paid (what the buy-in \
-             paid for the first tractor, 0 when none is on record). A CARRYOVER line \
+             leased_on_prepared or own_authority), buy_in_paid (what the buy-in \
+             paid for the first tractor, 0 when none is on record), border_authority \
+             (not_held, pending with the hours left, or held) and base (US or CA). \
+             A CARRYOVER line \
              gives the carry-over state of a career copied from 1.9 (native, settled \
              or carrier_choice_due), the carrier key, home_city (blank when none is \
              saved) and home_terminal_city. An HOURS line gives cycle_left (cycle \
@@ -399,7 +407,14 @@ fn tools_list() -> Value {
              reposition. An INPUT line \
              ends it: phone (whether this run plays as a phone), device (keyboard, \
              controller or touch: the input prompts name), last_used, and keyboard \
-             and controller (connected or none).",
+             and controller (connected or none). A DUTY line follows: the \
+             drivers-board duty state (off, on, pause_held, paused, at_terminal, \
+             leaving or away; it moves whether or not online presence is on) and \
+             its clocks in seconds: quiet (since the last sign of life, the truck \
+             covering ground or the drive's line changing; 30 minutes of it is away), \
+             paused (since the pause menu opened; one minute is paused) and \
+             at_terminal (since the terminal after a drive; 30 minutes is away). \
+             duty_clocks sets them.",
             json!({}),
             &[],
         ),
@@ -410,12 +425,14 @@ fn tools_list() -> Value {
              Control Center, the app switcher, the lock button; the window's focus is \
              lost with it), did_enter_background, will_enter_foreground, \
              did_become_active (focus comes back with it), audio_interruption_began, \
-             audio_interruption_ended and output_device_lost (headphones out). Leaving \
+             audio_interruption_ended, output_device_lost (headphones out) and \
+             will_terminate (the system ending the app; nothing moves the place \
+             after it, so send it last). Leaving \
              is will_resign_active then did_enter_background; coming back is \
              will_enter_foreground then did_become_active; Control Center is \
              will_resign_active then did_become_active. status reports app (active, \
-             inactive or background, and sound_taken while an interruption holds the \
-             sound).",
+             inactive, background or ending, and sound_taken while an interruption \
+             holds the sound).",
             json!({"name": {"type": "string"}}),
             &["name"],
         ),
@@ -499,7 +516,8 @@ fn tools_list() -> Value {
              and first_delivery_city (empty for blank), copied_from_1_9 (true runs the \
              1.9 copy's carry-over on the staged career), carryover (native, settled or \
              carrier_choice_due, set directly), owned_trucks (truck keys owned, the \
-             first driven, with fresh wear and a full tank), endorsements (a list of \
+             first driven, with fresh wear and a full tank), trailer_programs (trailer \
+             program keys run, replacing what was held), endorsements (a list of \
              credential keys bought outright, replacing what was held), hour (local \
              clock 0 to 24, moved forward to), fuel_pct, damage_pct, tire_wear_pct and \
              brake_wear_pct (0 to 100, what a roadside inspection reads), chains (true \
@@ -564,6 +582,24 @@ fn tools_list() -> Value {
                 "kind": {"type": "string", "description": "a condition, or free"},
             }),
             &["kind"],
+        ),
+        tool(
+            "duty_clocks",
+            "Set the drivers-board duty clocks where the player stands, without \
+             restaging anything (scenario reopens the terminal, which ends a drive): \
+             quiet_s (seconds since the last sign of life), paused_s (seconds since the \
+             pause menu opened) and terminal_s (seconds at the terminal), each \
+             optional. The state moves on the next frame as the clock would have \
+             moved it, so quiet_s 1790 with the truck parked reads away ten seconds \
+             later. Replies with the DUTY line status shows; with no fields it only \
+             reads it, and unlike status it presses no keys, so it reads safely over \
+             the pause menu or the terminal.",
+            json!({
+                "quiet_s": {"type": "number"},
+                "paused_s": {"type": "number"},
+                "terminal_s": {"type": "number"},
+            }),
+            &[],
         ),
         tool(
             "nod",
@@ -1108,6 +1144,14 @@ pub fn build_command(name: &str, args: &Map<String, Value>) -> Result<Command, S
             _ => Err("hazard needs name: the hazard's spoken name".to_string()),
         },
         "nod" => Ok(Command::Nod),
+        "duty_clocks" => {
+            let seconds = |key: &str| args.get(key).and_then(Value::as_f64);
+            Ok(Command::DutyClocks {
+                quiet_s: seconds("quiet_s"),
+                paused_s: seconds("paused_s"),
+                terminal_s: seconds("terminal_s"),
+            })
+        }
         "weather" => match args.get("kind").and_then(Value::as_str) {
             Some(kind) => {
                 crate::playtest::scenario::parse_weather(kind).map(|kind| Command::Weather { kind })

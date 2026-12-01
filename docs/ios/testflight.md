@@ -45,11 +45,29 @@ Who gets an uploaded build is the testers input:
   `cargo tools ios-signing distribute --build-number N`.
 
 The whats_new input is the "What to Test" note testers read in the TestFlight
-app. Leave it empty and the note is the branch and commit, which means nothing
-to Friends, so write one or two plain sentences for a build that goes to them:
+app. A build for Friends (upload=true with testers=friends) must have one, and
+the run stops in its first few seconds, before the Mac build, when it is empty
+or breaks one of these rules:
+
+- Say only what to try in this build, as concrete steps in plain words.
+- No commit hashes, pull request numbers, GitHub links, "Built from" lines,
+  commit prefixes such as "fix:", or skip tags.
+- No keyboard keys (Enter, Escape, arrow keys, F1 and so on). Friends play on
+  iPhone, so name the touch action or the on-screen button.
+- American spelling: color, center, traveled, tire.
+- At most 4000 characters.
+
+The run log lists every problem it found. For example:
 
     gh workflow run ios-testflight.yml -R orinks-games/Freight-Fate --ref dev \
-      -f upload=true -f whats_new="New touch controls: a flick is one step."
+      -f upload=true -f whats_new='Start a new career and, at the terminal, open First-day briefing. • It should tell you: "Choose Back or use a two-finger scrub to leave."'
+
+A verification run with testers=friends and a whats_new checks the note the
+same way, so you can try the wording first. A push build, a testers=internal
+upload and a verification run with whats_new empty keep the one-line note: the
+branch, the commit and the commit subject. The rules live in
+.github/scripts/what-to-test.cjs, with tests beside it that the Rust workflow
+runs.
 
 Recommended first run, verification only:
 

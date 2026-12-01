@@ -41,9 +41,11 @@ impl RapPackOfferState {
 
     /// What the screen asks: the station, its music, and its size.
     pub fn question(ctx: &GameContext) -> String {
-        let megabytes = (ctx.services.rap_pack.pack_bytes() as f64 / 1e6)
-            .round()
-            .max(1.0);
+        let megabytes = crate::radio_pack::megabytes_of(
+            ctx.services
+                .radio_packs
+                .pack_bytes(ff_core::radio_packs::RadioPack::Rap),
+        );
         format!(
             "Add {}? {}, a {megabytes} megabyte download.",
             station_name(),
@@ -52,9 +54,8 @@ impl RapPackOfferState {
     }
 
     fn answer(&mut self, ctx: &mut GameContext, yes: bool) {
-        ctx.services.rap_pack.offer_answered(yes);
-        if let Some(choice) = ctx.services.rap_pack.take_choice_change() {
-            ctx.settings.radio_rap_pack = choice.as_setting().to_string();
+        ctx.services.radio_packs.offer_answered(yes);
+        if ctx.services.radio_packs.save_choices(&mut ctx.settings) {
             if let Err(e) = ctx.settings.save() {
                 log::warn!("Could not save settings: {e}");
             }
@@ -90,7 +91,7 @@ impl Menu for RapPackOfferState {
             MenuItem::new("Yes", |s: &mut Self, ctx| s.answer(ctx, true))
                 .help("Downloads the station after the update restarts the game."),
             MenuItem::new("No", |s: &mut Self, ctx| s.answer(ctx, false))
-                .help("Leaves it out. You can add it later in Settings, Audio."),
+                .help("Leaves it out. You can add it later in Settings, Audio, Radio stations."),
         ]
     }
 

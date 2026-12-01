@@ -8872,6 +8872,29 @@
           "vehicle_access_basis": "read",
           "source": "Position read from OSM node 4346151710 (amenity=fuel, CO-OP Hadashville Cardlock, operator Ste. Anne Co-op, fuel:diesel=yes, opening_hours=24/7), OpenStreetMap planet extract 2026-11-16, on Trans-Canada Highway 1. Diesel and hours read; truck service read from its name, a cardlock. Leg mile projected onto the leg's road.",
           "at_mi": 57.9
+        },
+        {
+          "name": "Ontario-Manitoba border rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28), Ontario/Manitoba Border, Rest Area on Highway 17, eastbound, 5.3 km west of Jct. Hwy 673: truck parking Y, fuel N, lavatory Y, food not available, open year-round. Position read from the 511 map. Sleep derived: the ministry lists it among its truck rest areas, with truck parking, open year round; no posted time limit was read. Leg mile projected onto the leg's road.",
+          "at_mi": 95.9
         }
       ],
       "corridor": {

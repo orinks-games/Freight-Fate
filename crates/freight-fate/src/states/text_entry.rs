@@ -15,6 +15,8 @@
 
 use crate::app::{GameContext, Say};
 use crate::states::base::{spoken_char, InputEvent, Key, State};
+#[cfg(any(target_os = "ios", test))]
+use std::time::{Duration, Instant};
 
 /// The longest string a field takes.
 pub const MAX_LEN: usize = 24;
@@ -30,6 +32,186 @@ pub fn touch_prompt(ctx: &GameContext) -> bool {
     ctx.controller.device() == ff_core::input_hints::TOUCH
 }
 
+pub(crate) fn touch_field_help(ctx: &GameContext) -> Option<&'static str> {
+    if !touch_prompt(ctx) {
+        return None;
+    }
+    #[cfg(target_os = "ios")]
+    if crate::app::sdl_shell::voice_over_running() {
+        return Some(voice_over_field_help(
+            crate::app::sdl_shell::software_keyboard_shown(),
+            ctx.controller.hardware_keyboard(),
+        ));
+    }
+    Some(TOUCH_FIELD_HELP)
+}
+
+#[cfg(any(target_os = "ios", test))]
+fn voice_over_field_help(software_keyboard: bool, hardware_keyboard: bool) -> &'static str {
+    if software_keyboard {
+        return "Type with the on-screen keyboard. In the text field, choose Characters in the \
+                VoiceOver rotor, then flick up or down to move the cursor. Use Delete to remove \
+                the character before the cursor, Return to confirm, or a two-finger scrub to cancel.";
+    }
+    if hardware_keyboard {
+        return "Type with your keyboard. Use the left and right arrow keys to review letters, \
+                Return to confirm, or Escape to cancel.";
+    }
+    "In the text field, choose Characters in the VoiceOver rotor, then flick up or down to move the \
+     cursor. Use Return to confirm, or a two-finger scrub to cancel."
+}
+
+#[cfg(any(target_os = "ios", test))]
+#[derive(Default)]
+struct VoiceOverFieldPrompt {
+    deadline: Option<Instant>,
+}
+
+#[cfg(any(target_os = "ios", test))]
+impl VoiceOverFieldPrompt {
+    const WAIT: Duration = Duration::from_secs(1);
+
+    fn defer(&mut self, voice_over: bool, software_keyboard_shown: bool, now: Instant) -> bool {
+        self.deadline = (voice_over && !software_keyboard_shown).then_some(now + Self::WAIT);
+        self.deadline.is_some()
+    }
+
+    fn take_ready(
+        &mut self,
+        voice_over: bool,
+        software_keyboard_shown: bool,
+        now: Instant,
+    ) -> bool {
+        if self
+            .deadline
+            .is_some_and(|deadline| !voice_over || software_keyboard_shown || now >= deadline)
+        {
+            self.deadline = None;
+            return true;
+        }
+        false
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{
+        voice_over_field_help, Instant, State, TextEntryCore, TextEntryState, VoiceOverFieldPrompt,
+    };
+
+    #[test]
+    fn voice_over_waits_for_the_keyboard_then_announces_once() {
+        let now = Instant::now();
+        let mut prompt = VoiceOverFieldPrompt::default();
+        assert!(prompt.defer(true, false, now));
+        assert!(!prompt.take_ready(true, false, now));
+        assert!(prompt.take_ready(true, true, now));
+        assert!(!prompt.take_ready(true, true, now));
+    }
+
+    #[test]
+    fn voice_over_does_not_wait_indefinitely_if_the_keyboard_stays_hidden() {
+        let now = Instant::now();
+        let mut prompt = VoiceOverFieldPrompt::default();
+        assert!(prompt.defer(true, false, now));
+        assert!(prompt.take_ready(true, false, now + VoiceOverFieldPrompt::WAIT));
+        assert!(!prompt.take_ready(true, true, now + VoiceOverFieldPrompt::WAIT));
+    }
+
+    #[test]
+    fn voice_over_off_or_keyboard_already_shown_does_not_defer() {
+        let now = Instant::now();
+        let mut prompt = VoiceOverFieldPrompt::default();
+        assert!(!prompt.defer(false, false, now));
+        assert!(!prompt.defer(true, true, now));
+        assert!(!prompt.take_ready(true, true, now));
+    }
+
+    #[test]
+    fn voice_over_help_follows_the_keyboard_in_use() {
+        assert!(voice_over_field_help(false, true).contains("left and right arrow keys"));
+        assert!(voice_over_field_help(true, true).contains("Characters in the VoiceOver rotor"));
+        assert!(voice_over_field_help(true, true).contains("Delete"));
+        assert_eq!(
+            voice_over_field_help(true, false),
+            voice_over_field_help(true, true)
+        );
+        assert!(voice_over_field_help(false, false).contains("In the text field"));
+        assert!(voice_over_field_help(false, false).contains("two-finger scrub to cancel"));
+    }
+
+    #[test]
+    fn native_field_names_follow_the_current_field_label() {
+        let mut field = TextEntryState::new("Heading", "", |_, _| {});
+        assert_eq!(field.ios_field().map(|(label, _, _)| label), Some("Text"));
+        field.entry.field_label = "Station name".to_string();
+        assert_eq!(
+            field.ios_field().map(|(label, _, _)| label),
+            Some("Station name")
+        );
+        field.entry.field_label = "Stream address".to_string();
+        assert_eq!(
+            field.ios_field().map(|(label, _, _)| label),
+            Some("Stream address")
+        );
+    }
+
+    #[test]
+    fn native_field_syncs_utf16_cursor_and_mid_text_edits() {
+        let mut field = TextEntryState::new("Heading", "Field", |_, _| {});
+        let field: &mut dyn State = &mut field;
+        fn text_and_cursor(field: &dyn State) -> Option<(&[char], usize)> {
+            field.ios_field().map(|(_, text, cursor)| (text, cursor))
+        }
+        assert_eq!(text_and_cursor(field), Some(([].as_slice(), 0)));
+        field.apply_ios_field_edit("A🚚bc", 4);
+        assert_eq!(
+            text_and_cursor(field),
+            Some((['A', '🚚', 'b', 'c'].as_slice(), 3))
+        );
+        field.apply_ios_field_edit("A🚚bc", 3);
+        assert_eq!(
+            text_and_cursor(field),
+            Some((['A', '🚚', 'b', 'c'].as_slice(), 2))
+        );
+        field.apply_ios_field_edit("Abc", 1);
+        assert_eq!(
+            text_and_cursor(field),
+            Some((['A', 'b', 'c'].as_slice(), 1))
+        );
+        field.apply_ios_field_edit("Aëbc", 2);
+        assert_eq!(
+            text_and_cursor(field),
+            Some((['A', 'ë', 'b', 'c'].as_slice(), 2))
+        );
+    }
+
+    #[test]
+    fn native_field_rejects_invalid_text_without_losing_the_suffix() {
+        let mut entry = TextEntryCore::new("Heading", "Field");
+        entry.max_len = 3;
+        entry.apply_ios_edit("abc", 1);
+        entry.apply_ios_edit("axbc", 2);
+        entry.apply_ios_edit("a\nb", 2);
+        assert_eq!((entry.text().as_str(), entry.cursor), ("abc", 1));
+    }
+
+    #[test]
+    fn native_field_truncates_paste_at_the_cursor_and_keeps_the_suffix() {
+        let mut entry = TextEntryCore::new("Heading", "Field");
+        entry.max_len = 5;
+        entry.set_text("Abc");
+        entry.apply_ios_edit("A🚚xybc", 5);
+        assert_eq!((entry.text().as_str(), entry.cursor), ("A🚚xbc", 3));
+        entry.apply_ios_edit("A🚚xxyzbc", 7);
+        assert_eq!((entry.text().as_str(), entry.cursor), ("A🚚xbc", 3));
+
+        entry.set_text("Abccd");
+        entry.apply_ios_edit("AbZZZZcd", 6);
+        assert_eq!((entry.text().as_str(), entry.cursor), ("AbZcd", 3));
+    }
+}
+
 /// The field itself: what the Python class kept on `self`.
 pub struct TextEntryCore {
     pub heading: String,
@@ -41,6 +223,8 @@ pub struct TextEntryCore {
     /// caret works.
     pub cursor: usize,
     pub max_len: usize,
+    #[cfg(target_os = "ios")]
+    voice_over_prompt: VoiceOverFieldPrompt,
 }
 
 impl TextEntryCore {
@@ -51,6 +235,8 @@ impl TextEntryCore {
             name: Vec::new(),
             cursor: 0,
             max_len: MAX_LEN,
+            #[cfg(target_os = "ios")]
+            voice_over_prompt: VoiceOverFieldPrompt::default(),
         }
     }
 
@@ -63,6 +249,39 @@ impl TextEntryCore {
     pub fn set_text(&mut self, text: &str) {
         self.name = text.chars().collect();
         self.cursor = self.name.len();
+    }
+
+    #[cfg(any(target_os = "ios", test))]
+    pub(crate) fn apply_ios_edit(&mut self, text: &str, cursor_utf16: usize) {
+        let mut name = Vec::with_capacity(self.max_len);
+        let mut offset = 0;
+        let mut cursor = 0;
+        for ch in text.chars() {
+            if !is_printable(ch) {
+                return;
+            }
+            offset += ch.len_utf16();
+            name.push(ch);
+            if offset <= cursor_utf16 {
+                cursor += 1;
+            }
+        }
+        if name.len() > self.max_len {
+            let suffix_len = name[cursor..]
+                .iter()
+                .rev()
+                .zip(self.name.iter().rev())
+                .take_while(|(new, old)| new == old)
+                .count();
+            let Some(keep_before_suffix) = self.max_len.checked_sub(suffix_len) else {
+                return;
+            };
+            let suffix_start = name.len() - suffix_len;
+            name.drain(keep_before_suffix..suffix_start);
+            cursor = cursor.min(keep_before_suffix);
+        }
+        self.name = name;
+        self.cursor = cursor;
     }
 }
 
@@ -101,8 +320,8 @@ pub trait TextEntry: Sized + 'static {
 
     fn enter(&mut self, ctx: &mut GameContext) {
         let heading = self.entry().heading.clone();
-        if touch_prompt(ctx) {
-            ctx.say(&format!("{heading}. {TOUCH_FIELD_HELP}"));
+        if let Some(help) = touch_field_help(ctx) {
+            ctx.say(&format!("{heading}. {help}"));
             return;
         }
         ctx.say(&format!(
@@ -140,7 +359,13 @@ pub trait TextEntry: Sized + 'static {
             Key::Return | Key::KpEnter => self.confirm(ctx),
             // Help, a two-finger flick up on a phone: the field's opening
             // line again, which says how it works.
-            Key::F1 => self.enter(ctx),
+            Key::F1 => {
+                #[cfg(target_os = "ios")]
+                {
+                    self.entry_mut().voice_over_prompt = VoiceOverFieldPrompt::default();
+                }
+                self.enter(ctx);
+            }
             Key::Backspace => self.backspace(ctx),
             Key::Left => self.move_cursor(ctx, -1),
             Key::Right => self.move_cursor(ctx, 1),
@@ -173,13 +398,11 @@ pub trait TextEntry: Sized + 'static {
         let field = self.entry();
         let before: String = field.name[..field.cursor].iter().collect();
         let after: String = field.name[field.cursor..].iter().collect();
-        let help = if touch_prompt(ctx) {
-            TOUCH_FIELD_HELP
-        } else {
+        let help = touch_field_help(ctx).unwrap_or(
             "Left and right arrows review letters, Home and End jump to the \
              ends. Enter to confirm, Escape to cancel, F2 to hear the whole text, \
-             Control V to paste."
-        };
+             Control V to paste.",
+        );
         vec![
             field.heading.clone(),
             String::new(),
@@ -296,6 +519,33 @@ pub fn is_printable(ch: char) -> bool {
     !(ch.is_control() || ch.is_whitespace())
 }
 
+#[cfg(target_os = "ios")]
+pub(crate) fn defer_voice_over_prompt(field: &mut impl TextEntry) -> bool {
+    use crate::app::sdl_shell::{software_keyboard_shown, voice_over_running};
+    field.entry_mut().voice_over_prompt.defer(
+        voice_over_running(),
+        software_keyboard_shown(),
+        Instant::now(),
+    )
+}
+
+#[cfg(target_os = "ios")]
+pub(crate) fn announce_voice_over_prompt(field: &mut impl TextEntry, ctx: &mut GameContext) {
+    use crate::app::sdl_shell::{software_keyboard_shown, voice_over_running};
+    if field.entry().voice_over_prompt.deadline.is_none() {
+        return;
+    }
+    let keyboard_shown = software_keyboard_shown();
+    if field.entry_mut().voice_over_prompt.take_ready(
+        voice_over_running(),
+        keyboard_shown,
+        Instant::now(),
+    ) {
+        log::debug!("VoiceOver field prompt ready (software keyboard shown: {keyboard_shown})");
+        field.enter(ctx);
+    }
+}
+
 /// Write the [`State`] impl for a [`TextEntry`] screen, forwarding the
 /// hooks to the `TextEntry` methods of the same name.
 #[macro_export]
@@ -303,16 +553,22 @@ macro_rules! impl_state_for_text_entry {
     ($ty:ty) => {
         impl $crate::states::base::State for $ty {
             fn enter(&mut self, ctx: &mut $crate::app::GameContext) {
+                #[cfg(target_os = "ios")]
+                if $crate::states::text_entry::defer_voice_over_prompt(self) {
+                    return;
+                }
                 <Self as $crate::states::text_entry::TextEntry>::enter(self, ctx)
             }
             fn on_app_return(&mut self, ctx: &mut $crate::app::GameContext) {
                 // The field's own prompt, as it says on opening.
-                <Self as $crate::states::text_entry::TextEntry>::enter(self, ctx)
+                <Self as $crate::states::base::State>::enter(self, ctx)
             }
             fn exit(&mut self, ctx: &mut $crate::app::GameContext) {
                 <Self as $crate::states::text_entry::TextEntry>::exit(self, ctx)
             }
             fn update(&mut self, ctx: &mut $crate::app::GameContext, dt: f64) {
+                #[cfg(target_os = "ios")]
+                $crate::states::text_entry::announce_voice_over_prompt(self, ctx);
                 <Self as $crate::states::text_entry::TextEntry>::update(self, ctx, dt)
             }
             fn handle_event(
@@ -327,6 +583,23 @@ macro_rules! impl_state_for_text_entry {
             }
             fn captures_text_input(&self) -> bool {
                 <Self as $crate::states::text_entry::TextEntry>::captures_text_input(self)
+            }
+            #[cfg(any(target_os = "ios", test))]
+            fn ios_field(&self) -> Option<(&str, &[char], usize)> {
+                let entry = <Self as $crate::states::text_entry::TextEntry>::entry(self);
+                let label = if entry.field_label.is_empty() {
+                    "Text"
+                } else {
+                    &entry.field_label
+                };
+                Some((label, &entry.name, entry.cursor))
+            }
+            #[cfg(any(target_os = "ios", test))]
+            fn apply_ios_field_edit(&mut self, text: &str, cursor_utf16: usize) {
+                use $crate::states::text_entry::TextEntry;
+                if !TextEntry::input_paused(self) {
+                    TextEntry::entry_mut(self).apply_ios_edit(text, cursor_utf16);
+                }
             }
             fn touch_mode(&self) -> $crate::touch::TouchMode {
                 $crate::touch::TouchMode::Field

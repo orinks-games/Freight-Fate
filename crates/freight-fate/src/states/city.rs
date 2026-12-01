@@ -351,6 +351,12 @@ pub fn dispatch_cache_key(p: &Profile) -> Value {
         "force_dest".into(),
         Value::from(forced_dispatch_destination()),
     );
+    // A driver on their own authority finds their own freight; a board
+    // cached while their last carrier's routes still bound it (an empty one
+    // outside that carrier's home state) is drawn again.
+    if p.lane_authority().own_authority {
+        key.insert("own_freight".into(), Value::from(true));
+    }
     Value::Object(key)
 }
 
@@ -486,6 +492,7 @@ pub(crate) fn dispatch_board_jobs(ctx: &mut GameContext) -> (Vec<Job>, String) {
                         carrier_key: Some(&p.carrier_key),
                         direct_freight: p.business_status == INDEPENDENT_AUTHORITY,
                         came_from: came_from.as_deref(),
+                        lane_authority: Some(p.lane_authority()),
                     },
                 )
             };
@@ -539,6 +546,13 @@ pub fn open_freight_market(ctx: &mut GameContext) -> Vec<Job> {
              at the terminal to take a seat.",
         );
         return Vec::new();
+    }
+    // An application that came due since the terminal last looked is
+    // approved before the board is drawn, so the board and the line agree.
+    if let Some(line) = profile_mut(ctx).approve_border_authority_if_due(false) {
+        ctx.save_profile();
+        ctx.audio.play("ui/notify");
+        ctx.say_with(line, Say::queued());
     }
     let (jobs, lever_note) = dispatch_board_jobs(ctx);
     let mut board_state = JobBoardState::new(ctx, jobs.clone());
@@ -635,6 +649,7 @@ pub fn relay_load_for_board(ctx: &GameContext, key: &Value, local: &[Job]) -> Op
         carrier_key: Some(&p.carrier_key),
         direct_freight: p.business_status == INDEPENDENT_AUTHORITY,
         seed,
+        lane_authority: Some(p.lane_authority()),
     };
     // Nothing here the driver can take and nothing to relay: the carrier
     // sends the truck empty to the nearest city with a load for it.
@@ -712,6 +727,7 @@ fn add_forced_board_job(
                     carrier_key: Some(&p.carrier_key),
                     direct_freight: p.business_status == INDEPENDENT_AUTHORITY,
                     came_from: None,
+                    lane_authority: Some(p.lane_authority()),
                 },
             )
         })
@@ -1076,6 +1092,20 @@ mod tests {
         assert_eq!(sleeps_needed(5.0, 11.0, 11.0), 0);
         assert_eq!(sleeps_needed(12.0, 11.0, 11.0), 1);
         assert_eq!(sleeps_needed(25.0, 3.0, 11.0), 2);
+    }
+
+    #[test]
+    fn an_independents_board_cache_key_is_their_own() {
+        // A board cached under the old key (no `own_freight`) never matches
+        // an independent's key, so it is drawn again on opening.
+        let mut p = Profile::named_in("Indie", "seattle_wa_us");
+        p.carrier_key = "chatanika_freight".to_string();
+        assert!(dispatch_cache_key(&p).get("own_freight").is_none());
+        p.set_business_stage(ff_core::models::business_stage::BusinessStage::OwnAuthority);
+        assert_eq!(
+            dispatch_cache_key(&p).get("own_freight"),
+            Some(&Value::from(true))
+        );
     }
 
     #[test]

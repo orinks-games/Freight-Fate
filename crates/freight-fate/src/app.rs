@@ -414,9 +414,15 @@ fn staged_road_handoff(description: &str, start_mi: f64) -> String {
 }
 
 impl PlayerInputFrame<'_> {
-    /// The rap station's pack: "choice=<..> install=<..>".
-    pub fn rap_pack_state(&self) -> String {
-        self.app.ctx.services.rap_pack.status()
+    /// The station packs: "<slug>: choice=<..> install=<..>" per pack.
+    pub fn radio_packs_state(&self) -> String {
+        self.app.ctx.services.radio_packs.status()
+    }
+
+    /// The drive's radio landing: "tuned", "landed terrestrial", "landed"
+    /// or "landed past terrestrial".
+    pub fn radio_landing_state(&self) -> Option<&'static str> {
+        self.app.radio_landing()
     }
 
     /// The driver newspaper's state: "no_issue" or "holding issue N".
@@ -424,15 +430,27 @@ impl PlayerInputFrame<'_> {
         self.app.ctx.services.newspaper.status()
     }
 
-    /// The ownership ladder as `status` reports it: the stage key and what
-    /// the buy-in paid, or "no_career" before a career is loaded.
+    /// The ownership ladder as `status` reports it: the stage key, what
+    /// the buy-in paid, the independent's authority to leave the country and
+    /// the base country, or "no_career" before a career is loaded.
     pub fn business_state(&self) -> String {
+        use ff_core::models::border_authority::BorderAuthority;
         match self.app.ctx.profile.as_ref() {
-            Some(p) => format!(
-                "business_stage {}; buy_in_paid {:.0}",
-                p.business_stage().key(),
-                p.buy_in_paid
-            ),
+            Some(p) => {
+                let border = match p.border_authority {
+                    BorderAuthority::Pending { ready_at_h } => format!(
+                        "pending, ready in {:.0} hours",
+                        (ready_at_h - p.game_hours).max(0.0)
+                    ),
+                    state => state.key().to_string(),
+                };
+                format!(
+                    "business_stage {}; buy_in_paid {:.0}; border_authority {border}; base {}",
+                    p.business_stage().key(),
+                    p.buy_in_paid,
+                    p.base_country()
+                )
+            }
             None => "no_career".to_string(),
         }
     }
@@ -516,6 +534,25 @@ impl PlayerInputFrame<'_> {
             ),
             None => "no_career".to_string(),
         }
+    }
+
+    /// The drivers-board duty state and its clocks (`ff_core::online_duty`),
+    /// for the agent server's `status`.
+    pub fn duty_state(&self) -> String {
+        self.app.ctx.services.online.duty_status().line()
+    }
+
+    /// The agent server's `duty_clocks`: set the duty clocks, and the DUTY
+    /// line they leave.
+    pub fn set_duty_clocks(
+        &mut self,
+        quiet_s: Option<f64>,
+        paused_s: Option<f64>,
+        terminal_s: Option<f64>,
+    ) -> String {
+        let online = &self.app.ctx.services.online;
+        online.set_duty_clocks(quiet_s, paused_s, terminal_s);
+        online.duty_status().line()
     }
 
     pub fn cloud_resume_state(&self) -> ff_core::cloud_resume::CheckState {
@@ -1097,7 +1134,7 @@ impl App {
                 cloud,
                 journal,
                 newspaper,
-                rap_pack: crate::radio_pack::RapPackService::default(),
+                radio_packs: crate::radio_pack::RadioPackService::default(),
             },
         });
         // The windowed game speaks the player's language. Headless runs (the
@@ -1259,6 +1296,17 @@ impl App {
             .drive()
             .read(|d| line(d))
             .flatten()
+    }
+
+    /// Who chose the station the drive's radio plays (`radio::landing`),
+    /// or `None` with no drive on screen.
+    pub fn radio_landing(&self) -> Option<&'static str> {
+        let state = self.state()?;
+        let state = state.borrow();
+        let drive = state
+            .as_any()
+            .downcast_ref::<crate::states::driving::DrivingState>()?;
+        Some(drive.radio.landing.status())
     }
 
     pub fn driving_observation(&self) -> Option<DrivingObservation> {
@@ -1701,13 +1749,17 @@ impl App {
         self.push_state(ConfirmQuitState::with_unsaved_drive(unsaved));
     }
 
-    /// The rap pack's worker results: save a changed choice, and speak a
-    /// finished download the player started, once no drive is on.
-    pub fn poll_rap_pack(&mut self) {
+    /// The station packs' worker results: save changed choices, and speak
+    /// a finished download the player started, once no drive is on.
+    pub fn poll_radio_packs(&mut self) {
         let speak_now = !self.drive_in_progress();
-        let lines = self.ctx.services.rap_pack.poll_lines(speak_now);
-        if let Some(choice) = self.ctx.services.rap_pack.take_choice_change() {
-            self.ctx.settings.radio_rap_pack = choice.as_setting().to_string();
+        let lines = self.ctx.services.radio_packs.poll_lines(speak_now);
+        if self
+            .ctx
+            .services
+            .radio_packs
+            .save_choices(&mut self.ctx.settings)
+        {
             if let Err(e) = self.ctx.settings.save() {
                 log::warn!("Could not save settings: {e}");
             }
@@ -1859,7 +1911,7 @@ impl App {
         }
         // The rap station's pack: its download finishing, said once, and
         // never over a drive.
-        self.poll_rap_pack();
+        self.poll_radio_packs();
         // The JAWS arrow-key script finishing on its own thread.
         for line in self.ctx.services.jaws_script.take_announcements() {
             self.ctx.say_with(line, Say::queued());
@@ -1969,6 +2021,16 @@ impl App {
             },
             None => Vec::new(),
         };
+        #[cfg(target_os = "ios")]
+        if let Some((text, cursor)) = self
+            .shell
+            .as_mut()
+            .and_then(SdlShell::take_native_field_edit)
+        {
+            if let Some(state) = self.ctx.state() {
+                state.borrow_mut().apply_ios_field_edit(&text, cursor);
+            }
+        }
         // The pad's own presses, not the queued ones (the agent server and
         // tests press the game's buttons, which are already the roles).
         events = self
@@ -2017,11 +2079,21 @@ impl App {
         let Some(shell) = self.shell.as_mut() else {
             return;
         };
-        let open = self.ctx.state().is_some_and(|state| {
-            state
-                .try_borrow()
-                .is_ok_and(|state| state.captures_text_input())
-        });
+        let state = self.ctx.state();
+        let state = state.as_ref().and_then(|state| state.try_borrow().ok());
+        let open = state
+            .as_ref()
+            .is_some_and(|state| state.captures_text_input());
+        #[cfg(target_os = "ios")]
+        let open = {
+            let field = if open && sdl_shell::voice_over_running() {
+                state.as_ref().and_then(|state| state.ios_field())
+            } else {
+                None
+            };
+            let native = shell.set_native_field(field, |label| self.ctx.tr(label));
+            open && !native
+        };
         shell.set_text_field(open);
         let practice = self.touch_mode() == crate::touch::TouchMode::Practice;
         let shared = self.ctx.settings.touch_shared_recogniser;
@@ -2058,14 +2130,9 @@ impl App {
         self.ctx.services.duty.start(); // opt-in on/off duty notices; dormant unless on
         self.ctx.services.cloud.start(); // opt-in save backup; dormant unless confirmed
         self.ctx.services.newspaper.start(); // one read; holds nothing until the site publishes
-                                             // The rap station's pack: mount a checked copy, or fetch the pinned
-                                             // one off the loop when the player said yes.
-        self.ctx
-            .services
-            .rap_pack
-            .start(ff_core::radio_rap::install::Choice::from_setting(
-                &self.ctx.settings.radio_rap_pack,
-            ));
+                                             // The station packs: mount checked copies, and fetch the pinned
+                                             // ones off the loop where the player said yes.
+        self.ctx.services.radio_packs.start_from(&self.ctx.settings);
         boot_timing::mark("background services started");
         self.loop_watch = loop_watch::LoopWatch::start();
         let mut frames = 0u32;
@@ -2138,7 +2205,7 @@ impl App {
         let duty = self.ctx.services.duty.clone();
         let cloud = self.ctx.services.cloud.clone();
         let newspaper = self.ctx.services.newspaper.clone();
-        let rap_pack = self.ctx.services.rap_pack.clone();
+        let radio_packs = self.ctx.services.radio_packs.clone();
         run_while_pumping(
             move || {
                 let started = Instant::now();
@@ -2163,8 +2230,11 @@ impl App {
                 newspaper.shutdown();
                 log::info!("quit: newspaper in {} ms", started.elapsed().as_millis());
                 let started = Instant::now();
-                rap_pack.shutdown();
-                log::info!("quit: rap pack in {} ms", started.elapsed().as_millis());
+                radio_packs.shutdown();
+                log::info!(
+                    "quit: station packs in {} ms",
+                    started.elapsed().as_millis()
+                );
             },
             &mut pump,
         );

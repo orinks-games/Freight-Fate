@@ -21485,7 +21485,53 @@
       "terrain": "hills",
       "divided": true,
       "lanes": 2,
-      "stops": [],
+      "stops": [
+        {
+          "name": "Curtis rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break"
+          ],
+          "services": [
+            "parking",
+            "food",
+            "restrooms"
+          ],
+          "parking": "limited",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: Transports Qu\u00e9bec road park 'Halte Curtis' on Autoroute 55 at Stanstead-Est, from the Parc routier open data (https://www.donneesquebec.ca/recherche/dataset/parc-routier, layer ms:parc_routier, version 20261020, record updated 20250930): heavy vehicles allowed (acvehlourd Oui), open permanent (peroperat), fuel Non, restaurant Non, light food Oui, toilets Oui. Position read from the record. No overnight stay is claimed; the record does not say. Side read from the record (direction Nord, side D): it serves northbound traffic. Leg mile projected onto the leg's road.",
+          "at_mi": 52.4
+        },
+        {
+          "name": "Catherine-Day truck rest area",
+          "type": "truck_parking",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: Transports Qu\u00e9bec road park 'Halte Catherine-Day' on Autoroute 10 at Sherbrooke, from the Parc routier open data (https://www.donneesquebec.ca/recherche/dataset/parc-routier, layer ms:parc_routier, version 20261020, record updated 20190213): heavy vehicles allowed (acvehlourd Oui), open permanent (peroperat), fuel Non, restaurant Non, light food Non, toilets Non. Position read from the record. Sleep read from the kind: the ministry lists it as a rest area for truck drivers. Side read from the record (direction Est, side D): it serves eastbound traffic. Leg mile projected onto the leg's road.",
+          "at_mi": 79.4
+        }
+      ],
       "border_crossing": {
         "id": "stanstead_derby_line",
         "from_country": "US",

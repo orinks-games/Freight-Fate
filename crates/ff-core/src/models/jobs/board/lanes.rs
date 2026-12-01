@@ -28,7 +28,7 @@ impl<'w> JobBoard<'w> {
         destination: &str,
     ) -> Option<f64> {
         let level_cap = Self::distance_cap(level);
-        let Some(carrier) = crate::models::carriers::carrier(carrier_key) else {
+        let Some(carrier) = self.carrier_record(carrier_key) else {
             return Some(level_cap);
         };
         let end = |key: &str| {
@@ -47,14 +47,15 @@ impl<'w> JobBoard<'w> {
     }
 
     /// The carrier's run band ceiling where it caps this lane, `None` where
-    /// the level alone does (`Carrier::lane_band_max_mi`).
+    /// the level alone does (`Carrier::lane_band_max_mi`), and always `None`
+    /// for a driver on their own authority, who has no run band.
     pub(crate) fn lane_band_max_mi(
         &self,
         carrier_key: &str,
         origin: &str,
         destination: &str,
     ) -> Option<f64> {
-        let carrier = crate::models::carriers::carrier(carrier_key)?;
+        let carrier = self.carrier_record(carrier_key)?;
         let end = |key: &str| {
             let (country, state_code) = self
                 .world
@@ -85,7 +86,8 @@ impl<'w> JobBoard<'w> {
         destination: &str,
         held: &[&str],
     ) -> bool {
-        let Some(state) = crate::models::carriers::carrier(carrier_key)
+        let Some(state) = self
+            .carrier_record(carrier_key)
             .and_then(|c| c.highway_home_state.as_deref())
         else {
             return true;
@@ -105,13 +107,9 @@ impl<'w> JobBoard<'w> {
         // Every road between Alaska and the rest of the United States
         // crosses Canada, so a load home from the lower 48 is home transit.
         let through = town.country == "US";
-        let kind = cross_border::lane_kind(
-            cross_border::carrier_base(carrier_key),
-            &town.country,
-            "US",
-            through,
-        );
-        if !cross_border::lane_permitted(kind, cross_border::carrier_runs_to_canada(carrier_key)) {
+        let authority = self.authority_for(carrier_key);
+        let kind = cross_border::lane_kind(authority.base, &town.country, "US", through);
+        if !authority.permits(kind) {
             return false;
         }
         let Some(kind) = kind else {
@@ -168,7 +166,7 @@ impl<'w> JobBoard<'w> {
         origin: &str,
         destination: &str,
     ) -> Option<LaneKind> {
-        self.lane_for_base(cross_border::carrier_base(carrier_key), origin, destination)
+        self.lane_for_base(self.authority_for(carrier_key).base, origin, destination)
     }
 
     /// Whether `CANADIAN_BORDER_WEIGHT` applies to this draw: a carrier
@@ -181,7 +179,7 @@ impl<'w> JobBoard<'w> {
         origin: &str,
         destination: &str,
     ) -> bool {
-        cross_border::carrier_base(carrier_key) == CarrierBase::Ca
+        self.authority_for(carrier_key).base == CarrierBase::Ca
             && self.country_of(origin).eq_ignore_ascii_case("CA")
             && self.country_of(destination).eq_ignore_ascii_case("US")
     }
@@ -193,27 +191,26 @@ impl<'w> JobBoard<'w> {
         origin: &str,
         destination: &str,
     ) -> bool {
-        cross_border::lane_permitted(
-            self.lane(carrier_key, origin, destination),
-            cross_border::carrier_runs_to_canada(carrier_key),
-        )
+        self.authority_for(carrier_key)
+            .permits(self.lane(carrier_key, origin, destination))
     }
 
     /// The candidates from `city` on lanes this carrier may haul.
     pub(crate) fn candidates_for(&self, city: &str, carrier_key: &str) -> Vec<Candidate> {
         let set = self.candidate_set(city);
-        let base = cross_border::carrier_base(carrier_key);
-        let authority = cross_border::carrier_runs_to_canada(carrier_key);
+        let authority = self.authority_for(carrier_key);
         let origin_country = self.country_of(city);
         set.all
             .iter()
             .filter(|c| {
                 let destination_country = self.country_of(&c.0);
                 let through = set.through.contains(&c.0);
-                cross_border::lane_permitted(
-                    cross_border::lane_kind(base, origin_country, destination_country, through),
-                    authority,
-                )
+                authority.permits(cross_border::lane_kind(
+                    authority.base,
+                    origin_country,
+                    destination_country,
+                    through,
+                ))
             })
             .cloned()
             .collect()

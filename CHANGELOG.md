@@ -19,7 +19,7 @@
 
 - **Sleeping through a co-driver's shift now plays the Sleeper Berth track.** It loops until you wake.
 - **The driver resting in the berth now changes hours rules at the border too.** Berth time counts toward the 34-hour restart, or 36 hours in Canada.
-- **The Sticky 89.9, a rap station hosted by Tasha V, is an optional download.** The update asks once; Settings, Audio adds or removes it.
+- **The Sticky 89.9, a rap station hosted by Tasha V, is an optional download.** Add or remove it in Settings, Audio, Radio stations.
 - **Canadian radio stations are on the dial.** Stations come in near their real transmitters across Canada, and Suggest a station takes a province.
 - **Live weather now covers Canada.** Canadian roads get current conditions and weather alerts from Environment and Climate Change Canada.
 - **Canadian live weather reads the real weather stations.** The Weather app names the station and adds wind, gusts, visibility and a forecast.
@@ -28,6 +28,7 @@
 - **Driving assistance settings now let you set Steering assist and Speed assist independently.** Existing presets still work, and saved settings carry over.
 - **Assist handoffs now play short tones** when speed keeper locks onto traffic or curve assistance brakes.
 - **The map now reaches Alaska,** from Tok and Fairbanks to Deadhorse, Anchorage, the Kenai Peninsula and Valdez, with real freight sites and highways.
+- **Independent owner-operators apply for Canadian authority.** Business status has the application: 2,500 dollars and about 10 days, then dispatch lists loads into Canada.
 - **Owner-operators can ride the Alaska Marine Highway ferry.** Choose Ferry sailings at the terminal in Bellingham, Haines, Skagway, Whittier or Valdez.
 - **Some loads between Alaska and the lower 48 now ride the Bellingham ferry.** The board names the port, and you board at its terminal.
 - **A company driver stuck in Haines or Skagway with no load is sent to Bellingham by ferry.** The carrier pays the fare.
@@ -68,6 +69,7 @@
 - **Motel rooms now offer the 34-hour restart** at stops without a sleeper spot and at full lots, for a night's room per day.
 - **The clock now keeps Atlantic Time in the Maritimes and Mountain Time in the Yukon and the Northwest Territories.**
 - **Fuel stops, lodges and rest areas now line the northern roads.** Loaded trucks fuel at the lodges, and only year-round stops are offered.
+- **Ontario and Quebec highways now have their service centres, truck laybys and rest areas.** Long runs like Marathon to Wawa and Parry Sound to Sudbury have places to fuel and sleep.
 - **Fifty-six carriers now hire across the map, including Alaska.** Regional carriers serve every lower-48 city, and local carriers work 18 big cities and ports.
 - **Pennsauken Creek Drayage hires at the Port of Philadelphia and South Jersey, and Colgate Creek Drayage at the Port of Baltimore.**
 - **Kittatinny Crossroads Freight now covers the Mid-Atlantic from Newark through Philadelphia, Harrisburg and Baltimore to Pittsburgh.** It no longer covers Worcester.
@@ -108,9 +110,15 @@
 - **The Freight Fate Roadhouse now airs hiring ads for fifteen carriers.** Country, rock, gospel, Tejano, blues and jazz stations carry them too.
 - **The turbo is louder with the driver window down.**
 - **The rear axle whines at road speed.** Its pitch follows your speed in any gear, and it is loudest pulling on the highway.
+- **On iPhone and iPad, VoiceOver can read the current text in an open field without submitting it.**
+- **Tilt steering has a Tilt dead zone setting, and Tilt for full steering now reaches 60 degrees.** Raising either keeps small phone movements from steering.
+- **Driver apps and the Online menu have a Newspaper, the weekly driver paper from orinks.net.** Each section reads as a list of lines: driver news, records, carrier standings and the back page.
 
 ### Changed
 
+- **A lost station now goes to the strongest terrestrial station in range.** In streamer-safe mode it goes to the Roadhouse instead of silence.
+- **Approach distances to many Canadian pickups and deliveries now come from the mapped site.** The rest keep the city's standard approach.
+- **Many Canadian freight sites now have real streets from the exit to the gate.** With Facility streets on, you hear each turn and limit.
 - **Company drivers can change carriers between loads from Business status, including when moving to the US or Canada.** (#893)
 - **All assists now brakes to a stop at the customs booth.** At lower assist levels the stop is still yours.
 - **The Weather app names the weather station.** A live report also gives wind, gusts and visibility when the station measures them.
@@ -154,6 +162,8 @@
 - **Travel centers and truck parking lots are now for fuel, parking and rest only.** They never ship or receive freight.
 - **Simulated weather in Alaska and Canada now gets as cold as the real winters there.** A January morning in Fairbanks reads below zero Fahrenheit.
 - **Museums by the road are now said as you pass them.** "Gwinnett History Museum ahead" is now "Passing Gwinnett History Museum."
+- **You stay on duty at the terminal between loads.** Quitting to the main menu, or half an hour there, takes you off.
+- **A pause shorter than a minute no longer shows on the drivers list.** A longer one still shows you as paused.
 
 ### Improved
 
@@ -165,7 +175,20 @@
 
 ### Fixed
 
-- **Changing the Speech voice on Windows no longer crashes when using SAPI.**
+- **Independent owner-operators are no longer held to their last carrier's routes.** Dispatch lists loads as far as your level allows.
+- **Changing the Speech voice or quitting no longer crashes on Windows with SAPI voices, third-party voices included.**
+- **Loading at a pickup no longer takes you off duty.**
+- **Driving in real time no longer takes you off duty every half hour.** You stay on the drivers list for as long as the truck is moving.
+- **Leaving the app at the wheel now shows you as paused on the drivers list.** You used to go off duty a few minutes into a call.
+- **On Android, letters typed on a keyboard now reach the driver name and other text fields.** Each letter is spoken as you type it.
+- **On Android, the Back gesture goes back in the game instead of leaving it,** the same as a two-finger scrub.
+- **Radio status says whether the station is a favorite.** O only saves it; Shift+O removes it. (#897)
+- **VoiceOver announces the driver-name prompt after the on-screen keyboard opens on iPhone and iPad.**
+- **On iPhone and iPad, VoiceOver reads the keys during name entry.** Use the Characters rotor to move the cursor before typing or deleting.
+- **On iPhone and iPad, VoiceOver names text fields by what they ask for, such as Driver name.**
+- **On phones and tablets, the first-day briefing explains how to go back and save your career before returning to the main menu.**
+- **Closing the game from Android's recent apps screen no longer offers a problem report at the next start.** It also no longer reads the menu as it closes.
+- **On Android, a Bluetooth keyboard is no longer taken for a controller.** Its arrow keys work as arrow keys while driving and in menus.
 - **On a team load the co-driver now stops and clears customs.** You hear about it when you wake or as you ride along.
 - **Unit and hours-rule changes on a co-driver's shift are no longer lost.** You hear them once you are driving again.
 - **Level-ups from 19 to 30 name only what really opens,** such as LCV training at 20; the others say the level and title.

@@ -357,6 +357,8 @@ Owning the truck means paying for fuel, repairs, maintenance and insurance reser
 
 Authority preparation can open at level 21. Own authority can open at level 25, once you have 75 deliveries, reputation of 92, a specialty program, no advance, and the startup money plus working capital. Direct freight pays higher gross, with deductions for insurance, compliance, trailers, trucks, and billing fees. If you own a trailer that matches the freight, its reserve replaces the program charge.
 
+On your own authority, loads stay in your own country until you apply for Canadian authority in Business status (a driver based in Canada applies for US authority). The application costs 2,500 dollars, needs a CDL that isn't suspended and a record a carrier's review wouldn't hold back, and is approved about 10 days later while you keep driving. Then dispatch lists loads into Canada and through Canada to Alaska. Going back to company driving, or losing the truck, ends it.
+
 Owners can open Truck dealer from the terminal. Upgrades apply across the fleet, but the condition of each truck belongs to that truck.
 
 Company drivers never buy a truck: the carrier assigns one from a fleet that improves with your level. You start in the yard standard truck, then dispatch moves you up to the regional fleet at level 4, the long-haul fleet at level 9, the premium fleet at level 13, and first pick of the yard at level 17, at no cost to you. Before level 9, dispatch assigns a spare suited to each load, and each spare keeps its own fuel, wear, and damage. From level 9, you keep one truck for every load until the next fleet. Career stats names your current fleet and the next one.
@@ -919,8 +921,9 @@ Use a readout hotkey for a quick check of fuel or time left. Press Tab, or the r
 | ; / ' | Right stick left or right | The same, on keyboards where the Page keys are awkward: semicolon tunes to the previous station and apostrophe to the next. |
 | Ctrl with any tune key | Right bumper plus right stick left or right | Jump to the previous or next dial category: route playlist, Freight Fate stations, your playlists, favorites, terrestrial, AFN, satellite, international, fallback, web radio, and other stations. |
 | Shift with any tune key | Right stick up or down; hold it to keep stepping | Change the in-cab radio volume in 10 percent steps: up on Page Up or Shift+semicolon, down on Page Down or Shift+apostrophe. Works whether the radio is on or off, and speaks the new level. |
-| O | Right bumper plus right stick down | Save or unsave the current station as a favorite. Favorites become their own early dial category and play from anywhere on the map. |
-| Y | Right bumper plus left stick click | Speak radio station, source, signal or fallback state, volume, and streamer-safe status. |
+| O | Right bumper plus right stick down | Save the current station as a favorite. On a controller, this shortcut also removes a saved favorite. Favorites become their own early dial category and play from anywhere on the map. |
+| Shift+O | Driving commands | Remove the current station from favorites. |
+| Y | Right bumper plus left stick click | Speak radio station, whether it is a favorite, source, signal or fallback state, volume, and streamer-safe status. |
 | Shift+Y | Right bumper plus Back | Speak what the radio is playing right now. |
 | Tab | Right bumper plus Start | Grouped driving status screens. |
 
@@ -929,14 +932,14 @@ Use a readout hotkey for a quick check of fuel or time left. Press Tab, or the r
 | Route | Review your progress on the current route. |
 | Driver | Driver name, money, load, objective, truck fuel and damage, transmission, fatigue, hours, and deadline. |
 | Map | Route cities, highways, progress, next guidance, upcoming stops, map points, and toll exposure. |
-| Driver apps | A tablet-style app menu for Radio, Navigation, Weather, Traffic, Truck stops, Road chatter, and ELD. |
+| Driver apps | A tablet-style app menu for Radio, Navigation, Weather, Traffic, Truck stops, Road chatter, ELD, and Newspaper. |
 | Driving commands | Every driving command by name. Choose one to run it and return to the road. This is how a controller reaches the commands with no button of their own. |
 
 Inside a report, Up and Down move through the information, Enter repeats what you selected, and Escape returns. On a controller, use the D-pad, A, and B. See [Driver apps](#driver-apps) for the individual app walkthroughs.
 
 ## Driver apps
 
-Press Tab while driving, or the right bumper and Start on a controller, and choose Driver apps from Driving status. You'll find Radio, Navigation, Weather, Traffic, Truck stops, Road chatter, and ELD. Choose an app with Up and Down, then Enter. In a report, Up and Down move through the information and Enter repeats what you selected. Escape returns to Driver apps; from there, Escape takes you back to Driving status. On a controller, the D-pad moves, A opens or repeats, and B goes back.
+Press Tab while driving, or the right bumper and Start on a controller, and choose Driver apps from Driving status. You'll find Radio, Navigation, Weather, Traffic, Truck stops, Road chatter, and ELD. Newspaper joins them once orinks.net has published an issue. Choose an app with Up and Down, then Enter. In a report, Up and Down move through the information and Enter repeats what you selected. Escape returns to Driver apps; from there, Escape takes you back to Driving status. On a controller, the D-pad moves, A opens or repeats, and B goes back.
 
 ### Radio app
 
@@ -971,6 +974,14 @@ Road chatter gives informal reports from other drivers, including possible enfor
 ### ELD app
 
 ELD has your hours summary and the legal rest stops along your route. Use it when you're deciding whether you can reach the next stop before a limit. It also reminds you of Alt+A for time used, Alt+S for the break, and Alt+D for what ends the shift. Check again if traffic or weather makes the trip slower than expected.
+
+### Newspaper app
+
+**Newspaper** reads the latest issue of the weekly driver paper from orinks.net: driver news, new hires, records, carrier standings, freight and road reports, the blotter, achievements, game news, and the back page. The same screen opens from **Newspaper** on the main menu's Online menu, so you can read it off the road.
+
+Opening it says the paper's name, the issue, and the week it covers, then lists its sections. When the paper has a Since Monday summary of the week so far, it comes first. **Enter** opens a section. **Up** and **Down** move through its lines, **Enter** repeats a line, and **Escape** returns to the sections (controller: **D-pad**, **A**, and **B**).
+
+The game fetches the issue at launch and again when you open the app. It keeps the last issue, so the app opens without a connection. With Online services off, it keeps the issue it has and fetches nothing. Records and standings name only drivers who have Profile sharing on.
 
 ## Pause, save, and resume
 
@@ -1118,6 +1129,7 @@ If one sound is covering another, adjust that sound's volume rather than lowerin
 | In-cab radio volume | Driving radio music volume. It defaults lower than speech and safety cues. |
 | Radio streamer-safe mode | Limit the radio to built-in safe stations while streaming or recording. Off by default. See [Choosing music for your drive](#choosing-music-for-your-drive) for how it works with Synthesized music. |
 | Shuffle personal playlists | Play your music in a random order. Off by default; see [Playing your own music](#playing-your-own-music). |
+| Radio stations | Add or remove Freight Fate's radio station downloads. See [Radio stations](#radio-stations). |
 | Lower game sounds during speech | Off by default. On, the engine, weather, outside sounds, and radio drop to half volume while the road voice speaks, then come back. |
 | Menu and UI sounds volume | Menu movement, selection, warning, and cash sounds. |
 
@@ -1208,21 +1220,25 @@ The window can be resized or made full screen, and everything scales with it. To
 
 With the engine running, M switches the radio on or off. Page Down or apostrophe tunes forward, and Page Up or semicolon tunes backward. Hold Control to jump between categories.
 
-For volume, hold Shift: Page Up or semicolon raises it by ten percent, and Page Down or apostrophe lowers it. O saves the current station as a favorite, or removes it if it is already saved. Y reads radio status, while Shift+Y gives available song information.
+For volume, hold Shift: Page Up or semicolon raises it by ten percent, and Page Down or apostrophe lowers it. O saves the current station as a favorite, and Shift+O removes it. Y reads radio status, including whether the station is a favorite, while Shift+Y gives available song information.
 
-On a controller, the right stick runs the radio. Push it right or left to tune, and up or down to change the volume; hold it to keep stepping. With the right bumper held, up turns the radio on or off, down saves a favorite, and right or left changes category. The right bumper with the left stick click reads radio status, and the right bumper with Back says what's playing.
+On a controller, the right stick runs the radio. Push it right or left to tune, and up or down to change the volume; hold it to keep stepping. With the right bumper held, up turns the radio on or off, down saves or removes a favorite, and right or left changes category. The right bumper with the left stick click reads radio status, and the right bumper with Back says what's playing.
 
 ### Finding a station
 
 Hold Control with a tuning key to move between route music, Freight Fate stations, your playlists, favorites, terrestrial stations, AFN, satellite, international, fallback, web radio, and other stations. This saves you from moving through the whole dial one station at a time. Open the [Radio app](#radio-app) if you already know the name or want to browse your favorites.
 
-The Radio app lists the stations you can receive and lets you search, tune, and manage favorites. Regional stations fade as you leave their range. A favorite does not fade: once its signal thins, the radio plays the station's stream instead, and the signal reads as streaming. When a signal is lost, the game tries a clear local station, then a fallback if needed. A failed stream leaves the dial for that session. Roadhouse and Night Line are available across the map.
+The Radio app lists the stations you can receive and lets you search, tune, and manage favorites. Regional stations fade as you leave their range. A favorite does not fade: once its signal thins, the radio plays the station's stream instead, and the signal reads as streaming. When a station is lost, the radio goes to the strongest clear terrestrial station. With none in range, a station that faded out goes to the Roadhouse, and any other lost station goes to The Eagle. In streamer-safe mode, or with Synthesized music, it goes to the Roadhouse. A failed stream leaves the dial for that session. Roadhouse and Night Line are available across the map.
 
 ### Choosing music for your drive
 
 Original, the default, plays licensed menu and Roadhouse music. Synthesized uses music the game composes, along with the original three tracks from Freight Fate 1.5. It removes voiced breaks and fictional regional stations. Real streams and personal playlists remain available unless streamer-safe mode hides them.
 
 Streamer-safe mode limits the dial to built-in safe stations. With Synthesized music, only the synthesized Roadhouse remains. You can still switch the radio on or off, adjust its volume, and check what's playing, but other station controls do nothing.
+
+### Radio stations
+
+Some stations come as station packs you download, such as The Sticky 89.9, a rap station hosted by Tasha V. Settings, Audio, Radio stations lists each pack with its size or state; Enter adds a pack or removes it. Download all adds every pack you do not have, one at a time. A pack that finishes during a drive is announced once you stop driving. A station whose pack you have not added is not on the dial.
 
 ### Playing your own music
 
@@ -1260,7 +1276,7 @@ Your public profile can show lifetime earnings, but it doesn't publish current c
 
 Cloud backup uploads privately after each save and keeps ten accepted revisions per career, for up to ten careers. A 2.0 career backs up under its own name with "(Career 2)" on the end, such as Road Star (Career 2), so it never replaces the 1.9 backup of the same driver. A 1.9 backup restored in 2.0 becomes a 2.0 career. Connecting your account enables it. Restoring verifies the signature and keeps the replaced local save as a fallback. Back up this career now sends a backup immediately. Removing an old cloud career doesn't remove the local one.
 
-
+With profile sharing on, you're listed on Drivers on duty from the moment you start a drive until you quit to the main menu, close the game, or nothing happens for half an hour. Pausing, loading at a pickup and standing at the terminal between loads keep you listed; a pause longer than a minute shows you as paused.
 
 ## Common questions
 

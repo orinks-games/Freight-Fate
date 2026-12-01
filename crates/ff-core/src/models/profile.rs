@@ -48,6 +48,7 @@ use crate::sim::hos::{DutyLog, HosClock};
 use crate::sim::stimulant::Loan;
 use crate::sim::vehicle::{TruckSpecs, TruckState};
 
+mod border_authority;
 pub mod condition;
 pub mod origin;
 pub mod paths;
@@ -56,6 +57,7 @@ pub mod plausibility;
 pub mod sealed;
 pub mod serialize;
 pub mod signing;
+pub use border_authority::border_authority_eligibility;
 mod stage;
 mod stimulant;
 mod traits;
@@ -65,6 +67,8 @@ mod copy_forward;
 pub use carryover::{carry_over_1_9_dict, CarrierChoiceRow};
 #[cfg(test)]
 pub(crate) mod tests;
+#[cfg(test)]
+mod tests_border_authority;
 #[cfg(test)]
 mod tests_carryover;
 #[cfg(test)]
@@ -183,6 +187,8 @@ pub const PROFILE_FIELDS: &[&str] = &[
     "owner_operator_declined",
     "buy_in_paid",
     "carryover",
+    "border_authority",
+    "border_authority_ready_h",
     "career",
     "driving_record",
     "selection_score",
@@ -553,6 +559,11 @@ pub struct Profile {
     /// Where a career copied from 1.9 stands (see `models::carryover`):
     /// native for a 2.0 start, settled, or a carrier choice still owed.
     pub carryover: crate::models::carryover::Carryover,
+    /// An independent's authority to haul loads that leave the country (see
+    /// `models::border_authority`). Saved as `border_authority` and
+    /// `border_authority_ready_h`; written only by
+    /// `Profile::apply_border_authority_event`.
+    pub border_authority: crate::models::border_authority::BorderAuthority,
     pub career: Career,
     // Citations, serious violations, and CDL standing. Enforcement outlives a
     // trip: the old build kept the felony count on the trip snapshot and then
@@ -641,6 +652,7 @@ impl Default for Profile {
             owner_operator_declined: false,
             buy_in_paid: 0.0,
             carryover: crate::models::carryover::Carryover::Native,
+            border_authority: crate::models::border_authority::BorderAuthority::NotHeld,
             career: Career::new(),
             driving_record: DrivingRecord::new(),
             selection_score: SAFETY_RECORD_BASELINE,

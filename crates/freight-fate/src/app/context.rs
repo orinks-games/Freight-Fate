@@ -118,8 +118,8 @@ pub struct Services {
     pub journal: JournalOutbox,
     /// The driver newspaper the site published, when the game holds one.
     pub newspaper: crate::newspaper::Newspaper,
-    /// The rap station's optional pack: the startup check and the download.
-    pub rap_pack: crate::radio_pack::RapPackService,
+    /// The radio station packs: the startup checks and the downloads.
+    pub radio_packs: crate::radio_pack::RadioPackService,
 }
 
 /// A career achievement and whether this installation can publish it publicly.

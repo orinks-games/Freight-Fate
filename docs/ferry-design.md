@@ -143,6 +143,14 @@ local drayage carrier at Bellingham posts no load to Skagway. A highway
 carrier's lanes out of Alaska and home are capped by the level alone and
 keep the driven-miles test.
 
+Every rule here asks the driver's lane authority (`LaneAuthority`), the same
+one the road board asks: a company driver's or leased owner-operator's is
+their carrier's, an independent's is their own. An independent has no run
+band, so ruling 5 never applies to one, and crosses Canada only with
+Canadian authority. Without it, no ferry lane opens from Anchorage or
+Fairbanks, since the road to Haines and Skagway runs through the Yukon. The
+ferry relay and ruling 3 ask the same authority.
+
 Which freight rides is the road freight list for loads between Alaska and
 the lower 48 (flatbed freight, food and refrigerated freight), on one
 trailer, never placarded (`cargo_rides_ferry`). Haines and Skagway gained a

@@ -506,7 +506,11 @@ pub fn rap_pack_offer_due(ctx: &GameContext) -> bool {
     let saved = Choice::from_setting(&ctx.settings.radio_rap_pack);
     RapPack {
         choice: saved,
-        install: ctx.services.rap_pack.state().install,
+        install: ctx
+            .services
+            .radio_packs
+            .state(ff_core::radio_packs::RadioPack::Rap)
+            .install,
     }
     .offer_due()
 }

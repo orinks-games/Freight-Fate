@@ -3,6 +3,7 @@
 //!
 //! The `RadioState` half of `freight_fate/radio.py`.
 
+use super::landing::LandingEvent;
 use std::collections::{HashMap, HashSet};
 use std::path::Path;
 
@@ -84,6 +85,11 @@ pub struct RadioState {
     /// switched, or a category jump starts a new one.
     sweep_order: Vec<String>,
     sweep_anchor: Option<(f64, f64)>,
+    /// The Roadhouse's station pack is not installed: see `fallback.rs`.
+    pub roadhouse_absent: bool,
+    /// Whether the player or the radio chose the station playing: see
+    /// `landing.rs`.
+    pub landing: super::landing::Landing,
 }
 
 /// How far the truck moves before a dial sweep's order is rebuilt.
@@ -110,6 +116,8 @@ impl RadioState {
             identity_siblings,
             sweep_order: Vec::new(),
             sweep_anchor: None,
+            roadhouse_absent: false,
+            landing: super::landing::Landing::Tuned,
         }
     }
 
@@ -545,6 +553,18 @@ impl RadioState {
 
     pub fn current_station(&mut self) -> RadioStation {
         let station = self.tuned_station();
+        if station.id != self.station_id && !self.landing.landed() {
+            // The tuned station is gone and the dial resolved to a landing,
+            // unless it only handed over to a site of the same station.
+            let sibling = self
+                .station_by_id(&self.station_id)
+                .is_some_and(|before| station_identity(before) == station_identity(&station));
+            if !sibling {
+                self.landing = self.landing.next(LandingEvent::RadioLanded {
+                    terrestrial: dial_group(&station) == TERRESTRIAL_GROUP,
+                });
+            }
+        }
         // The write-back: a sibling handover or a fallback re-points the
         // dial, and on the ordinary path this assigns the id it already
         // holds. That is the whole reason this call needs `&mut self`.
@@ -627,63 +647,22 @@ impl RadioState {
         self.reception(&station)
     }
 
-    pub fn fallback_station(&self) -> RadioStation {
-        // The audible fallback first: losing a station must not mean
-        // silence (owner, 2026-08-31). `station_allowed` keeps this honest
-        // -- streamer-safe mode filters the real stream out, and an Eagle
-        // that failed to open sits in `unplayable_ids` -- so both of those
-        // still land on the silent satellite below, whose guarantee is
-        // exactly that it always "plays".
-        if let Some(station) = self.synth_fallback() {
-            return station;
-        }
-        if let Some(station) = self
-            .catalog
-            .iter()
-            .find(|s| s.id == super::AUDIBLE_FALLBACK_STATION_ID && self.station_allowed(s))
-        {
-            return station.clone();
-        }
-        if let Some(station) = self
-            .catalog
-            .iter()
-            .find(|s| s.fallback && self.station_allowed(s))
-        {
-            return station.clone();
-        }
-        if let Some(station) = self
-            .catalog
-            .iter()
-            .find(|s| !s.real_stream && self.station_allowed(s))
-        {
-            return station.clone();
-        }
-        self.catalog[0].clone()
-    }
-
-    pub fn fallback_reception(&self) -> RadioReception {
-        let station = self.fallback_station();
-        RadioReception {
-            station,
-            distance_miles: None,
-            signal: 1.0,
-            reason: "fallback".to_string(),
-            fallback: true,
-            streamed: false,
-        }
-    }
-
     pub fn status_text(&mut self) -> String {
         let reception = self.current_reception();
         let station = &reception.station;
         let state = if self.enabled { "on" } else { "off" };
-        let safety = if self.streamer_safe {
-            "streamer-safe"
+        let favorite = if self.is_favorite(station) {
+            "Favorite"
         } else {
-            "streamer-safe off"
+            "Not a favorite"
+        };
+        let safety = if self.streamer_safe {
+            "Streamer-safe"
+        } else {
+            "Streamer-safe off"
         };
         format!(
-            "Radio {state}. {}, {}. {}. Volume {} percent. {safety}. Source: {}.",
+            "Radio {state}. {}, {}. {}. Volume {} percent. {safety}. Source: {}. {favorite}.",
             station.display_name(),
             station.format,
             reception.signal_label(),
@@ -764,14 +743,15 @@ impl RadioState {
             return self.dial_is_off();
         }
         let receptions = self.sweep_receptions();
-        let current = self.current_station();
+        let current = station_identity(&self.current_station());
         let index = receptions
             .iter()
-            .position(|r| r.station.id == current.id)
+            .position(|r| station_identity(&r.station) == current)
             .unwrap_or(0) as i64;
         let len = receptions.len() as i64;
         let reception = &receptions[(index + direction).rem_euclid(len) as usize];
         self.station_id = reception.station.id.clone();
+        self.landing = self.landing.next(LandingEvent::PlayerTuned);
         let prefix = format!("Tuned to {}.", reception.station.display_name());
         self.play(backend, &prefix)
     }
@@ -781,8 +761,8 @@ impl RadioState {
     /// Built strongest-first when a sweep starts and held while the truck
     /// stays within `DIAL_SWEEP_MI` of where it started; a station that has
     /// since come into range joins at the end of its category, one that has
-    /// dropped out is skipped. So every press visits the next station, and
-    /// no station twice, however the signals drift under a moving truck.
+    /// dropped out is skipped. Each identity keeps its slot even when a
+    /// different transmitter represents it.
     pub fn sweep_receptions(&mut self) -> Vec<RadioReception> {
         let receptions = self.receivable_stations();
         let moved = match (self.sweep_anchor, self.position) {
@@ -798,15 +778,21 @@ impl RadioState {
             (Some(_), None) => 0.0,
         };
         if self.sweep_order.is_empty() || moved >= DIAL_SWEEP_MI {
-            self.sweep_order = receptions.iter().map(|r| r.station.id.clone()).collect();
+            self.sweep_order = receptions
+                .iter()
+                .map(|r| station_identity(&r.station))
+                .collect();
             self.sweep_anchor = self.position;
             return receptions;
         }
-        let rank = |id: &str| self.sweep_order.iter().position(|known| known == id);
+        let rank = |identity: &str| self.sweep_order.iter().position(|known| known == identity);
         let mut ordered: Vec<(usize, usize, RadioReception)> = receptions
             .into_iter()
             .enumerate()
-            .map(|(fresh, r)| (rank(&r.station.id).unwrap_or(usize::MAX), fresh, r))
+            .map(|(fresh, r)| {
+                let known = rank(&station_identity(&r.station)).unwrap_or(usize::MAX);
+                (known, fresh, r)
+            })
             .collect();
         ordered.sort_by_key(|(known, fresh, _)| (*known, *fresh));
         ordered.into_iter().map(|(_, _, r)| r).collect()
@@ -875,12 +861,38 @@ impl RadioState {
             .find(|r| self.group(&r.station) == target)
             .expect("the target group came from these receptions");
         self.station_id = reception.station.id.clone();
+        self.landing = self.landing.next(LandingEvent::PlayerTuned);
         let label = dial_category_name(target);
         let prefix = format!("{label}. Tuned to {}.", reception.station.display_name());
         self.play(backend, &prefix)
     }
 
+    /// The player picks a station (the Radio app, a favorite).
     pub fn select_station(
+        &mut self,
+        station_id: &str,
+        backend: Option<&mut dyn RadioPlaybackBackend>,
+    ) -> RadioAction {
+        self.landing = self.landing.next(LandingEvent::PlayerTuned);
+        self.move_dial(station_id, backend)
+    }
+
+    /// The radio lands on a station of its own accord: a signal lost, a
+    /// setting that took the station off the dial. A new landing tries
+    /// terrestrial radio again, wherever an earlier one failed.
+    pub fn land_on(
+        &mut self,
+        station_id: &str,
+        backend: Option<&mut dyn RadioPlaybackBackend>,
+    ) -> RadioAction {
+        let terrestrial = self
+            .station_by_id(station_id)
+            .is_some_and(|s| dial_group(s) == TERRESTRIAL_GROUP);
+        self.landing = self.landing.next(LandingEvent::RadioLanded { terrestrial });
+        self.move_dial(station_id, backend)
+    }
+
+    fn move_dial(
         &mut self,
         station_id: &str,
         backend: Option<&mut dyn RadioPlaybackBackend>,
@@ -975,10 +987,18 @@ impl RadioState {
             let refusal = backend
                 .refusal_note(&original.station)
                 .unwrap_or_else(|| Self::refusal_clause(&original.station));
+            // A landing that will not open goes to the next landing, not
+            // down its band; a station the player tuned hands over on its
+            // band (see `landing.rs`).
+            let was_landing = self.landing.landed();
+            self.landing = self.landing.next(LandingEvent::Refused);
             self.mark_unplayable(&original.station.id.clone());
-            let replacement = self
-                .same_band_replacement(&original.station)
-                .unwrap_or_else(|| self.fallback_reception());
+            let replacement = if was_landing {
+                self.fallback_reception()
+            } else {
+                self.same_band_replacement(&original.station)
+                    .unwrap_or_else(|| self.fallback_reception())
+            };
             self.station_id = replacement.station.id.clone();
             if backend.play_reception(&replacement, self.volume).is_err() {
                 backend.stop_radio();
@@ -1070,7 +1090,10 @@ impl RadioState {
         if !station.supported {
             return false;
         }
-        if self.unplayable_ids.contains(&station.id) || !self.synth_allows(station) {
+        if self.unplayable_ids.contains(&station.id)
+            || !self.synth_allows(station)
+            || !self.roadhouse_on_dial(station)
+        {
             return false;
         }
         if !station.real_stream && station.source_type != PERSONAL_PLAYLIST_SOURCE_TYPE {
@@ -1155,12 +1178,31 @@ impl RadioState {
 
     /// Save or unsave the current station; the spoken confirmation.
     pub fn toggle_favorite(&mut self) -> String {
+        self.change_favorite(None)
+    }
+
+    /// Save or remove the current station without reversing an existing choice.
+    pub fn set_favorite(&mut self, favorite: bool) -> String {
+        self.change_favorite(Some(favorite))
+    }
+
+    fn change_favorite(&mut self, desired: Option<bool>) -> String {
         if self.station_locked() {
             return String::new();
         }
         let station = self.current_station();
         if station.fallback {
             return "The safety fallback is always on the dial.".to_string();
+        }
+        let saved = self.is_favorite(&station);
+        let favorite = desired.unwrap_or(!saved);
+        let name = station.display_name();
+        if saved == favorite {
+            return if saved {
+                format!("{name} is already a favorite.")
+            } else {
+                format!("{name} is not a favorite.")
+            };
         }
         // Hold the current dial order around this station before its group
         // changes to Favorites, so stepping to the next station continues in
@@ -1169,7 +1211,7 @@ impl RadioState {
         // the truck's current position instead of pinning a stale local order.
         let _ = self.sweep_receptions();
         let ids = self.identity_ids(&station);
-        if ids.iter().any(|id| self.favorite_ids.contains(id)) {
+        if !favorite {
             for id in &ids {
                 self.favorite_ids.remove(id);
             }

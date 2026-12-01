@@ -1,0 +1,613 @@
+//! What a facility street chain knows about each street, beyond its name.
+//! Ported from the Python `street_chain.py` (owner order 2026-09-24: the
+//! streets from the ramp end to the facility made realistic).
+//!
+//! Four facts, each labelled with the kind of value it is:
+//!
+//! * **Posted limit per street.** `read` where the map tags a `maxspeed` on
+//!   most of the street's miles; `statutory` where it does not and the
+//!   state's or province's code sets a default for an unposted road
+//!   (`data/street_limits.json`); `assumed` where neither holds: the old 25
+//!   for a named street and 15 for an unnamed one, which nothing stands
+//!   behind. A mapped 25 and a filled-in 25 are not the same record.
+//! * **Traffic control at each intersection the chain passes.** READ from
+//!   `highway=traffic_signals|stop|give_way` nodes. Where the map is silent
+//!   there is no entry: silence is never filled in here.
+//! * **The driveway.** Where the chain leaves the public street for the
+//!   facility's own way: the first node of its final run of service or
+//!   private ways. DERIVED from road class; no property line is mapped.
+//! * **The ramp terminals a chain can start at** ([`exit_terminals`]).
+
+use std::collections::{BTreeMap, BTreeSet, HashMap};
+use std::path::Path;
+
+use ff_core::pyfmt::round_py_n;
+
+use super::common::haversine_mi;
+use super::router::{EdgeKind, RouteGraph, RoutePath};
+use super::screen::{tag, TagList};
+use super::segments::Segment;
+use super::town::TownJudge;
+use crate::pyjson::{Object, Value};
+use crate::pyobj;
+use crate::util::Result;
+
+pub const DRIVEWAY_SOURCE: &str =
+    "derived from OpenStreetMap road class: the first node of the chain's final \
+     run of highway=service or access=private ways; no property line is mapped";
+
+/// A traffic control, strongest first: where one intersection carries more
+/// than one kind, the strongest governs.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+pub enum ControlKind {
+    Signal,
+    AllWayStop,
+    Stop,
+    GiveWay,
+}
+
+impl ControlKind {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            ControlKind::Signal => "signal",
+            ControlKind::AllWayStop => "all_way_stop",
+            ControlKind::Stop => "stop",
+            ControlKind::GiveWay => "give_way",
+        }
+    }
+
+    /// Kinds that bind every approach, so a head mapped for the opposing
+    /// direction still says the intersection is controlled.
+    fn binds_every_approach(self) -> bool {
+        matches!(self, ControlKind::Signal | ControlKind::AllWayStop)
+    }
+}
+
+/// Which way along its way a control node faces, where the map says.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Facing {
+    Forward,
+    Backward,
+    /// Untagged, or given as a compass bearing.
+    Unstated,
+}
+
+/// The control a node's tags describe, or `None`.
+pub fn control_of(tags: &TagList) -> Option<(ControlKind, Facing)> {
+    let get = |key: &str| tag(tags, key).unwrap_or("");
+    let (kind, direction) = match get("highway") {
+        "traffic_signals" => {
+            let own = get("traffic_signals:direction");
+            let direction = if own.is_empty() {
+                get("direction")
+            } else {
+                own
+            };
+            (ControlKind::Signal, direction)
+        }
+        "stop" if get("stop").trim().eq_ignore_ascii_case("all") => {
+            (ControlKind::AllWayStop, get("direction"))
+        }
+        "stop" => (ControlKind::Stop, get("direction")),
+        "give_way" => (ControlKind::GiveWay, get("direction")),
+        _ => return None,
+    };
+    let facing = match direction.trim().to_lowercase().as_str() {
+        "forward" => Facing::Forward,
+        "backward" => Facing::Backward,
+        _ => Facing::Unstated,
+    };
+    Some((kind, facing))
+}
+
+/// What kind of value a street's limit is.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum LimitSource {
+    Read,
+    Statutory,
+    Assumed,
+}
+
+impl LimitSource {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            LimitSource::Read => "read",
+            LimitSource::Statutory => "statutory",
+            LimitSource::Assumed => "assumed",
+        }
+    }
+}
+
+/// Which of the code's two figures governed a filled limit.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum LimitBasis {
+    Town,
+    Rural,
+}
+
+impl LimitBasis {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            LimitBasis::Town => "town",
+            LimitBasis::Rural => "rural",
+        }
+    }
+}
+
+/// A control the chain meets, measured from the start of its street.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ControlAt {
+    pub at_mi: f64,
+    pub kind: ControlKind,
+}
+
+/// The street detail [`annotate`] fills on a segment.
+#[derive(Clone, Debug, PartialEq)]
+pub struct StreetDetail {
+    pub limit_mph: f64,
+    pub limit_source: LimitSource,
+    /// Absent for a read limit and past the driveway, where no statute reaches.
+    pub limit_basis: Option<LimitBasis>,
+    pub controls: Vec<ControlAt>,
+}
+
+impl StreetDetail {
+    /// The keys this adds to a written segment.
+    pub fn write_into(&self, out: &mut Object) {
+        out.insert("limit_mph", self.limit_mph.into());
+        out.insert("limit_source", self.limit_source.as_str().into());
+        if let Some(basis) = self.limit_basis {
+            out.insert("limit_basis", basis.as_str().into());
+        }
+        let controls: Vec<Value> = self
+            .controls
+            .iter()
+            .map(|c| Value::Object(pyobj! {"at_mi" => c.at_mi, "kind" => c.kind.as_str()}))
+            .collect();
+        out.insert("controls", controls.into());
+    }
+}
+
+/// Where the chain leaves the public street.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Driveway {
+    pub at_mi: f64,
+    pub node: i64,
+    pub lat: f64,
+    pub lon: f64,
+    pub private: bool,
+}
+
+impl Driveway {
+    pub fn to_value(&self) -> Value {
+        Value::Object(pyobj! {
+            "at_mi" => self.at_mi,
+            "node" => self.node,
+            "lat" => self.lat,
+            "lon" => self.lon,
+            "kind" => if self.private { "private_road" } else { "service_road" },
+            "source" => DRIVEWAY_SOURCE,
+        })
+    }
+}
+
+/// The intersection counts of one chain, for the layer's accounting.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct StreetCounts {
+    pub intersections: usize,
+    pub controlled: usize,
+    /// A stop or give-way drawn on the intersection node itself with no
+    /// direction: which approach it binds is not stated.
+    pub ambiguous: usize,
+    /// A signal and a sign at one intersection.
+    pub conflicts: usize,
+    /// Edges on a public street: zero is a ramp that leads straight into a lot.
+    pub street_edges: usize,
+    pub crosses_town_line: usize,
+}
+
+impl StreetCounts {
+    pub fn to_value(self) -> Value {
+        Value::Object(pyobj! {
+            "intersections" => self.intersections,
+            "controlled" => self.controlled,
+            "ambiguous" => self.ambiguous,
+            "conflicts" => self.conflicts,
+            "street_edges" => self.street_edges,
+            "crosses_town_line" => self.crosses_town_line,
+        })
+    }
+}
+
+/// One state's or province's rural default for an unposted road.
+#[derive(Clone, Copy, Debug, Default)]
+struct RuralRow {
+    /// Verified, and binding without signs.
+    usable: bool,
+    verified: bool,
+    highway_mph: Option<f64>,
+    local_mph: Option<f64>,
+}
+
+#[derive(Clone, Copy, Debug, Default)]
+struct LimitRow {
+    /// The in-town default: verified rows only, none where the figures bind
+    /// only once signs are posted, then business, urban, residence in order.
+    town_mph: Option<f64>,
+    rural: RuralRow,
+}
+
+/// `data/street_limits.json`, as the chain bake reads it. The in-town rule is
+/// the game's own (`StreetLimits::statutory_mph` in ff-core); the rural rows
+/// are read only here.
+#[derive(Clone, Debug, Default)]
+pub struct LimitTable {
+    rows: HashMap<String, LimitRow>,
+}
+
+impl LimitTable {
+    pub fn load(path: &Path) -> Result<Self> {
+        let text = std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))?;
+        let json: serde_json::Value =
+            serde_json::from_str(&text).map_err(|e| format!("{}: {e}", path.display()))?;
+        Self::from_json(&json).ok_or_else(|| format!("{}: no limits table", path.display()))
+    }
+
+    pub fn from_json(json: &serde_json::Value) -> Option<Self> {
+        let mut rows = HashMap::new();
+        for (state, row) in json.get("limits")?.as_object()? {
+            let flag = |v: &serde_json::Value, key: &str| {
+                v.get(key)
+                    .and_then(serde_json::Value::as_bool)
+                    .unwrap_or(false)
+            };
+            let num = |v: &serde_json::Value, key: &str| v.get(key).and_then(|n| n.as_f64());
+            let town_mph = if flag(row, "verified") && !flag(row, "signs_required") {
+                ["business_mph", "urban_mph", "residence_mph"]
+                    .iter()
+                    .find_map(|key| num(row, key))
+            } else {
+                None
+            };
+            let rural =
+                row.get("rural")
+                    .filter(|r| r.is_object())
+                    .map_or_else(RuralRow::default, |r| RuralRow {
+                        usable: flag(r, "verified") && !flag(r, "signs_required"),
+                        verified: flag(r, "verified"),
+                        highway_mph: num(r, "highway_mph"),
+                        local_mph: num(r, "local_mph"),
+                    });
+            rows.insert(state.clone(), LimitRow { town_mph, rural });
+        }
+        Some(LimitTable { rows })
+    }
+
+    /// The default for an unposted district street, or `None`.
+    pub fn statutory_mph(&self, state: &str) -> Option<f64> {
+        self.rows.get(state.trim())?.town_mph
+    }
+
+    /// The limit on an unposted road outside town: the code's rural default
+    /// for a numbered highway or a local road (statutory), or, where it has
+    /// none or it is unconfirmed, the table's median rural figure (assumed).
+    pub fn rural_mph(&self, state: &str, highway: bool) -> (f64, LimitSource) {
+        let rural = self
+            .rows
+            .get(state.trim())
+            .map(|row| row.rural)
+            .unwrap_or_default();
+        let value = if highway {
+            rural.highway_mph
+        } else {
+            rural.local_mph
+        };
+        match value {
+            Some(mph) if rural.usable => (mph, LimitSource::Statutory),
+            _ => (self.assumed_rural_mph(), LimitSource::Assumed),
+        }
+    }
+
+    /// The fill where the code sets no rural default: the median of every
+    /// confirmed row's rural local-road figure. DERIVED from the table, so it
+    /// moves if the table does, and it is always labelled `assumed`.
+    pub fn assumed_rural_mph(&self) -> f64 {
+        let mut values: Vec<f64> = self
+            .rows
+            .values()
+            .filter(|row| row.rural.verified)
+            .filter_map(|row| row.rural.local_mph)
+            .collect();
+        values.sort_by(f64::total_cmp);
+        values.get(values.len() / 2).copied().unwrap_or(55.0)
+    }
+}
+
+fn clip_mi(miles: f64, segment_miles: f64) -> f64 {
+    round_py_n(miles.max(0.0).min(segment_miles), 2)
+}
+
+/// Index of the first edge of the trailing non-street run, when a public
+/// street comes before it.
+fn driveway_edge(kinds: &[EdgeKind]) -> Option<usize> {
+    let mut j = kinds.len();
+    while j > 0 && kinds[j - 1] != EdgeKind::Street {
+        j -= 1;
+    }
+    (0 < j && j < kinds.len()).then_some(j)
+}
+
+/// Fill each segment's limit, its provenance and its controls, and return
+/// the path's driveway and intersection counts. `segments` are the
+/// [`collapse_segments`](super::segments::collapse_segments) of `path`.
+pub fn annotate(
+    segments: &mut [Segment],
+    path: &RoutePath,
+    g: &RouteGraph,
+    judge: &dyn TownJudge,
+    limits: &LimitTable,
+    state: &str,
+) -> (Option<Driveway>, StreetCounts) {
+    let nodes = &path.nodes;
+    let n = nodes.len().saturating_sub(1);
+    let driveway_at = driveway_edge(&path.kinds);
+    let mut junctions: BTreeSet<usize> = (1..n)
+        .filter(|&k| g.street_deg.get(&nodes[k]).copied().unwrap_or(0) >= 3)
+        .collect();
+    junctions.extend(segments.iter().skip(1).map(|seg| seg.first_edge));
+    let mut counts = StreetCounts {
+        intersections: junctions.len(),
+        street_edges: path
+            .kinds
+            .iter()
+            .filter(|k| **k == EdgeKind::Street)
+            .count(),
+        ..StreetCounts::default()
+    };
+    let mut along = vec![0.0];
+    for edge in &path.edges {
+        along.push(along[along.len() - 1] + edge.miles);
+    }
+    let mut kinds_at: BTreeMap<usize, BTreeSet<ControlKind>> = BTreeMap::new();
+    for k in 1..n {
+        let Some(&(kind, facing)) = g.controls.get(&nodes[k]) else {
+            continue;
+        };
+        let drawn_forward = g.forward.contains(&(nodes[k - 1], nodes[k]));
+        let faces = match facing {
+            Facing::Forward => Some(drawn_forward),
+            Facing::Backward => Some(!drawn_forward),
+            Facing::Unstated => None,
+        };
+        if junctions.contains(&k) {
+            if kind.binds_every_approach() || faces == Some(true) {
+                kinds_at.entry(k).or_default().insert(kind);
+            } else if faces.is_none() {
+                counts.ambiguous += 1;
+            }
+            continue;
+        }
+        let ahead = junctions.range(k + 1..).next().copied();
+        let behind = junctions.range(..k).next_back().copied();
+        // Untagged: it binds the nearer intersection.
+        let faces = faces.unwrap_or_else(|| {
+            let to_ahead = ahead.map_or(f64::INFINITY, |j| along[j] - along[k]);
+            let to_behind = behind.map_or(f64::INFINITY, |j| along[k] - along[j]);
+            to_ahead <= to_behind
+        });
+        let target = if faces {
+            ahead
+        } else if kind.binds_every_approach() {
+            behind
+        } else {
+            None
+        };
+        if let Some(target) = target {
+            kinds_at.entry(target).or_default().insert(kind);
+        }
+    }
+    let mut chosen: BTreeMap<usize, ControlKind> = BTreeMap::new();
+    for (&k, kinds) in &kinds_at {
+        if let Some(&strongest) = kinds.first() {
+            chosen.insert(k, strongest);
+        }
+        if kinds.contains(&ControlKind::Signal) && kinds.len() > 1 {
+            counts.conflicts += 1;
+        }
+    }
+    counts.controlled = chosen.len();
+
+    let town_fill = limits.statutory_mph(state);
+    let mut offset = 0.0;
+    let mut driveway: Option<Driveway> = None;
+    for (i, seg) in segments.iter_mut().enumerate() {
+        let (first, end) = (seg.first_edge, seg.end_edge);
+        let past_driveway = driveway_at.is_some_and(|d| first >= d);
+        let (limit_mph, limit_source, limit_basis) =
+            if seg.read_miles > 0.0 && seg.read_miles * 2.0 >= seg.raw_miles {
+                (seg.speed_mph, LimitSource::Read, None)
+            } else if past_driveway {
+                (seg.speed_mph, LimitSource::Assumed, None)
+            } else {
+                // Miles in town, outside, and outside on a numbered highway,
+                // each edge judged at its midpoint.
+                let (mut town, mut rural, mut major) = (0.0, 0.0, 0.0);
+                for e in first..end.min(n) {
+                    let lat = round_py_n((path.coords[e].0 + path.coords[e + 1].0) / 2.0, 4);
+                    let lon = round_py_n((path.coords[e].1 + path.coords[e + 1].1) / 2.0, 4);
+                    let miles = path.edges[e].miles;
+                    if judge.in_town(lat, lon) {
+                        town += miles;
+                    } else {
+                        rural += miles;
+                        if g.major.contains(&(nodes[e], nodes[e + 1])) {
+                            major += miles;
+                        }
+                    }
+                }
+                if town != 0.0 && rural != 0.0 {
+                    counts.crosses_town_line += 1;
+                }
+                if town >= rural {
+                    match town_fill {
+                        Some(mph) => (mph, LimitSource::Statutory, Some(LimitBasis::Town)),
+                        None => (seg.speed_mph, LimitSource::Assumed, Some(LimitBasis::Town)),
+                    }
+                } else {
+                    let (mph, source) = limits.rural_mph(state, major * 2.0 >= rural);
+                    (mph, source, Some(LimitBasis::Rural))
+                }
+            };
+        let controls = junctions
+            .iter()
+            .filter(|&&k| (first < k && k < end) || (i > 0 && k == first))
+            .filter_map(|&k| {
+                chosen.get(&k).map(|&kind| ControlAt {
+                    at_mi: clip_mi(along[k] - along[first], seg.miles),
+                    kind,
+                })
+            })
+            .collect();
+        seg.detail = Some(StreetDetail {
+            limit_mph,
+            limit_source,
+            limit_basis,
+            controls,
+        });
+        if let Some(d) = driveway_at.filter(|&d| driveway.is_none() && first <= d && d < end) {
+            driveway = Some(Driveway {
+                at_mi: round_py_n(offset + clip_mi(along[d] - along[first], seg.miles), 2),
+                node: nodes[d],
+                lat: round_py_n(path.coords[d].0, 7),
+                lon: round_py_n(path.coords[d].1, 7),
+                private: path.kinds[d] == EdgeKind::Private,
+            });
+        }
+        offset += seg.miles;
+    }
+    (driveway, counts)
+}
+
+/// The exit a ramp terminal belongs to.
+#[derive(Clone, Debug, PartialEq)]
+pub struct ExitRef {
+    pub from: String,
+    pub to: String,
+    pub highway: String,
+    pub exit_ref: String,
+    /// "forward" (arriving at the leg's `to`) or "backward".
+    pub direction: &'static str,
+}
+
+impl ExitRef {
+    pub fn to_value(&self) -> Value {
+        Value::Object(pyobj! {
+            "from" => self.from.as_str(),
+            "to" => self.to.as_str(),
+            "highway" => self.highway.as_str(),
+            "exit_ref" => self.exit_ref.as_str(),
+            "direction" => self.direction,
+        })
+    }
+}
+
+/// A ramp terminal a delivery into a city can arrive at.
+#[derive(Clone, Debug, PartialEq)]
+pub struct ExitTerminal {
+    pub node: i64,
+    pub lat: f64,
+    pub lon: f64,
+    pub exit: ExitRef,
+}
+
+fn leg_text(leg: &Value, key: &str) -> String {
+    leg.get(key)
+        .and_then(Value::as_str)
+        .unwrap_or("")
+        .to_string()
+}
+
+/// City key to the ramp terminals a delivery into that city can arrive at,
+/// sorted by node.
+///
+/// For every leg with an end at the city, the labelled exit or exits nearest
+/// that end, in the direction of arrival. That is the game's own choice of
+/// destination exit (the final leg, the exit nearest its destination end),
+/// so a chain is baked for each exit a route can hand over from. An exit
+/// whose ramp has no surface terminal offers none.
+pub fn exit_terminals<'a>(
+    legs: impl IntoIterator<Item = &'a Value>,
+) -> BTreeMap<String, Vec<ExitTerminal>> {
+    let mut out: BTreeMap<String, BTreeMap<i64, ExitTerminal>> = BTreeMap::new();
+    for leg in legs {
+        let interchanges = leg
+            .get("corridor")
+            .and_then(|c| c.get("interchanges"))
+            .and_then(Value::as_array)
+            .map_or(&[][..], Vec::as_slice);
+        let miles = leg.get("miles").and_then(Value::as_f64).unwrap_or(0.0);
+        let exit_ref = |ix: &Value| ix.get("exit_ref").map_or(String::new(), Value::py_str);
+        let labelled: Vec<&Value> = interchanges
+            .iter()
+            .filter(|ix| !exit_ref(ix).trim().is_empty())
+            .collect();
+        for (city_key, direction) in [("to", "forward"), ("from", "backward")] {
+            // Miles from the city end, the game's first ranking key.
+            let gaps: Vec<f64> = labelled
+                .iter()
+                .map(|ix| {
+                    let at_mi = ix.get("at_mi").and_then(Value::as_f64).unwrap_or(0.0);
+                    if direction == "forward" {
+                        miles - at_mi
+                    } else {
+                        at_mi
+                    }
+                })
+                .collect();
+            let Some(nearest) = gaps.iter().copied().min_by(f64::total_cmp) else {
+                continue;
+            };
+            for (ix, gap) in labelled.iter().zip(&gaps) {
+                let terminal = ix.get(&format!("ramp_terminal_{direction}"));
+                let Some(terminal) = terminal.filter(|t| t.as_object().is_some()) else {
+                    continue;
+                };
+                let at = |key: &str| terminal.get(key).and_then(Value::as_f64);
+                let node = terminal.get("node").and_then(Value::as_i64);
+                let (Some(node), Some(lat), Some(lon)) = (node, at("lat"), at("lon")) else {
+                    continue;
+                };
+                if (gap - nearest).abs() > 1e-9 {
+                    continue;
+                }
+                out.entry(leg_text(leg, city_key))
+                    .or_default()
+                    .entry(node)
+                    .or_insert_with(|| ExitTerminal {
+                        node,
+                        lat,
+                        lon,
+                        exit: ExitRef {
+                            from: leg_text(leg, "from"),
+                            to: leg_text(leg, "to"),
+                            highway: leg_text(leg, "highway"),
+                            exit_ref: exit_ref(ix),
+                            direction,
+                        },
+                    });
+            }
+        }
+    }
+    out.into_iter()
+        .map(|(city, nodes)| (city, nodes.into_values().collect()))
+        .collect()
+}
+
+/// The search budget for a chain from a ramp terminal: the straight line to
+/// the endpoint times the 1.25 detour factor, capped at 35 miles. DERIVED,
+/// the same measure as the default chain's. A terminal whose budget runs
+/// past the route limit is not routed.
+pub fn exit_budget_mi(terminal: &ExitTerminal, end: (f64, f64)) -> f64 {
+    let straight = haversine_mi(terminal.lat, terminal.lon, end.0, end.1);
+    round_py_n((straight * 1.25).min(35.0), 1)
+}

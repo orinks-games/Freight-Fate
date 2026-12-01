@@ -296,13 +296,17 @@ pub trait State: AsAny {
         None
     }
 
-    /// The on-duty snapshot for the live drivers board, or None.
+    /// What this screen tells the live drivers board, or None to leave it to
+    /// the screen under it.
     ///
-    /// Only the active hauling states (driving, pulled over, resting,
-    /// delivering, and the pause menu over any of them, which reports
-    /// `PAUSED_ACTIVITY`) report themselves; everything else returns None so
-    /// the player drops off the public board when they are not on a job.
-    fn online_presence(&self, _ctx: &GameContext) -> Option<PresenceState> {
+    /// The app reads down the stack to the first screen with a report. The
+    /// hauling screens (driving, pulled over, resting, delivering, the
+    /// pickup dock, the driving school) report their own line; the pause
+    /// menu over any of them reports as a pause, and the terminal as the
+    /// terminal, so a driver stays on duty through both. With no report at
+    /// all (the main menu, anything outside a career) the duty machine in
+    /// `ff_core::online_duty` takes the player off after a short grace.
+    fn online_presence(&self, _ctx: &GameContext) -> Option<crate::online_presence::OnlineReport> {
         None
     }
 
@@ -311,6 +315,14 @@ pub trait State: AsAny {
     fn captures_text_input(&self) -> bool {
         false
     }
+
+    #[cfg(any(target_os = "ios", test))]
+    fn ios_field(&self) -> Option<(&str, &[char], usize)> {
+        None
+    }
+
+    #[cfg(any(target_os = "ios", test))]
+    fn apply_ios_field_edit(&mut self, _text: &str, _cursor_utf16: usize) {}
 
     /// `wants_controller_repeat`: whether held D-pad left/right auto-repeat
     /// events are forwarded to `handle_controller` (menus say yes).

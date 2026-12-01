@@ -42,7 +42,8 @@ fn boards_on_debt(ctx: &mut GameContext, to_code: &str) -> bool {
     let world = ctx.world;
     let p = profile(ctx);
     let towns =
-        ff_core::models::jobs::reachable_cities_for(world, &p.current_city, &p.carrier_key).len();
+        ff_core::models::jobs::reachable_cities_with(world, &p.current_city, p.lane_authority())
+            .len();
     let endorsements: Vec<&str> = p.career.endorsements().into_iter().collect();
     let request = RelayRequest {
         here: &p.current_city,
@@ -52,6 +53,7 @@ fn boards_on_debt(ctx: &mut GameContext, to_code: &str) -> bool {
         carrier_key: Some(&p.carrier_key),
         direct_freight: p.business_status == INDEPENDENT_AUTHORITY,
         seed: relay_seed(p),
+        lane_authority: Some(p.lane_authority()),
     };
     may_board_on_debt(world, &request, data, &jobs, towns, to_code)
 }

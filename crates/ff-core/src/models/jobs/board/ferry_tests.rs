@@ -281,6 +281,7 @@ fn a_ferry_reposition_goes_to_the_far_port_on_a_ship_that_carries_a_loaded_truck
         carrier_key: Some("great_lakes_training"),
         direct_freight: false,
         seed: 3,
+        lane_authority: None,
     };
     let job = ferry_reposition(world, &request("skagway_ak_us"), data)
         .expect("Skagway has a ship to Bellingham");
@@ -311,6 +312,7 @@ fn an_owner_operator_with_no_load_and_no_road_may_board_on_debt() {
         carrier_key: Some("great_lakes_training"),
         direct_freight: false,
         seed: 3,
+        lane_authority: None,
     };
     let skagway = request("skagway_ak_us");
     // Stuck: nothing on the board, no town for the bobtail row.
@@ -334,4 +336,60 @@ fn an_owner_operator_with_no_load_and_no_road_may_board_on_debt() {
         towns.len(),
         "VDZ"
     ));
+}
+
+/// An independent's ferry lanes follow their own authority, never the
+/// carrier key the profile still holds. The road from Anchorage to Haines
+/// crosses the Yukon, so without Canadian authority no ferry lane opens;
+/// with it, a lower 48 town whose road is past the level's cap rides the
+/// ship.
+#[test]
+fn an_independent_at_anchorage_gets_the_ferry_lanes_their_authority_allows() {
+    use crate::models::jobs::cross_border::{CarrierBase, LaneAuthority};
+    let world = get_world();
+    let here = "anchorage_ak_us";
+    let by_ferry = |key: &str, crosses: bool| -> Vec<String> {
+        let board = JobBoard::seeded(world, 0).with_lane_authority(Some(
+            LaneAuthority::for_own_authority(CarrierBase::Us, crosses),
+        ));
+        let mut out: Vec<String> = board
+            .ferry_lanes(here)
+            .keys()
+            .filter(|d| board.ferry_lane_for(20, key, here, d, HELD).is_some())
+            .cloned()
+            .collect();
+        out.sort();
+        out
+    };
+    let keys = ["chatanika_freight", "great_lakes_training", "northstar"];
+    for key in keys {
+        assert!(
+            by_ferry(key, false).is_empty(),
+            "{key}: a ferry lane without Canadian authority"
+        );
+    }
+    let crossing = by_ferry(keys[0], true);
+    assert!(
+        !crossing.is_empty(),
+        "no ferry lane with Canadian authority"
+    );
+    for key in &keys[1..] {
+        assert_eq!(
+            by_ferry(key, true),
+            crossing,
+            "{key}: the lanes follow the key"
+        );
+    }
+    let board = JobBoard::seeded(world, 0).with_lane_authority(Some(
+        LaneAuthority::for_own_authority(CarrierBase::Us, true),
+    ));
+    let cap = JobBoard::distance_cap(20);
+    let roads = board.candidate_set(here);
+    for destination in &crossing {
+        let road = roads.all.iter().find(|c| &c.0 == destination);
+        assert!(
+            road.is_none_or(|c| c.1 > cap),
+            "{destination}: rides the ferry with its road inside the cap"
+        );
+    }
 }

@@ -47,10 +47,17 @@ bookmarks usable.
 
 ## 1.9 in flight (ships from `dev` and `main`)
 
+- [x] (Found along the way) Drivers stay on duty through pauses, the pickup dock, the terminal between loads and real-time hauls (2026-11-29); see [November 29](#november-29-duty-status-as-a-state-machine-found-along-the-way).
+- [x] (Found along the way) On Android no typed letter reached a text field, so a new career could only be named Driver (Pixel 10 Pro, 2026-11-30). SDL's Android Java sends a typed character's press and release before its `TextInput`, and the pump paired text only with a press immediately before it. Android now takes the iOS soft-keyboard pairing (`translate_events_with`). Fixed 2026-11-30.
+- [ ] (Found along the way) Typing on Android with TalkBack suspended: the name field raises Gboard, which a blind player cannot use without TalkBack, and the touch help says to type on it. Needs a design from the owner (an in-game talking keyboard with explore by touch and lift to type, a gesture letter picker, or asking the player to resume TalkBack to type).
+- [x] (Found along the way) Android 16 sent the game to the home screen on Back (Pixel 10 Pro, 2026-11-30). An app targeting API 36 no longer receives `KEYCODE_BACK` or `onBackPressed`, so `SDL_ANDROID_TRAP_BACK_BUTTON` never saw it. `FreightFateActivity` registers an `OnBackInvokedCallback` that hands SDL the Back key, and the manifest opts in on Android 14 and 15 so every version takes that path. Fixed 2026-11-30.
 - [x] (Found along the way) Seamless menu music crossfading and realistic internal radio broadcast transitions (2026-11-27). Measured acoustic cue points (`lead_in_s`, `outro_start_s`, `content_end_s`, `intro_ramp_s`, and per-track loudness normalization) across all 426 `music.pak` tracks and 3 classic tracks in `ff_core::music_cues`, added a pure broadcast transition planner in `ff_core::music_playback`, and added dual-deck crossfade support in `HearkenBackend`. Menu music now crossfades continuously across natural track endings, and internal radio stations use role-aware segues (overlapping song-to-song crossfades, crisp DJ voice and jingle entries without muffled first syllables, tight ad-to-ad transitions, and balanced loudness).
 - [x] Manual cloud backup checks the current cloud revision before saying copies match; a stale local copy leaves the newer cloud career untouched and explains how to restore it.
+- [x] (Found along the way) Closing the game from Android's recent apps screen read the menu aloud and offered a problem report at the next start (Pixel 10 Pro, 2026-11-24). Android ends a swiped-away app by waking it to quit: SDL queues the quit and `APP_TERMINATING`, then the four foreground events of the wake, which the lifecycle took as a return (the screen read again, the report session tracked again after the quit ended it). `ff_core::app_lifecycle` has an `Ending` place now, entered on `WillTerminate` from anywhere and left by nothing. Android also gives a swiped-away app about a second to finish, so the quit is cut short partway through speech's shutdown; the settings and the background save are written before then. Fixed 2026-11-25.
+- [x] (Found along the way) A Bluetooth keyboard on Android was opened as a game controller (Pixel 10 Pro, 2026-11-25: "Controller connected: MX MCHNCL Keyboard", and the arrow keys steered as D-pad buttons). SDL 2.26's `isDeviceSDLJoystick` takes any device reporting `SOURCE_DPAD` or a joystick axis, and Android lists a full keyboard's arrows as a D-pad and the MX Mechanical's volume wheel as a joystick axis (`GENERIC_1`). The game's copy of `SDLControllerManager.java` (`JAVA_OVERRIDES`) leaves out a device with an alphabetic keyboard and no stick, hat or trigger axis. Fixed 2026-11-25; the first fix checked the keyboard after the joystick test and missed this keyboard (2026-11-26).
 - [x] (Found along the way) A verified cloud restore could leave the old newer-copy warning in the parent Cloud backup menu; fixed 2026-11-22.
 - [x] (Found along the way) The Logbook kept the shipper as current after delivery and omitted driving and the 30-minute off-duty break (native report, 2026-11-23). Driving, receiver unloading and the explicit break now have separate chronological rows and accurate daily totals. Fixed 2026-11-23.
+- [x] (Found along the way) Keep the hours-of-service clock aligned with trip time through changes in turn pacing (#817).
 - [x] (Found along the way) Chain work follows the wheel (owner report, 2026-11-22: the chains wore out on dry road under the co-driver, who woke the player for the damage; the report's build predated the bare-road cue, and on dev the remaining gap was the co-driver's own descent brake cancelling their chain stop). Whoever holds the wheel does the chain work: the driver, Facility stopping assistance, or a co-driver, who chains up before the control, takes the chains off on bare road, tightens and repairs on their own logbook and leaves one note per job; only the player's own pedal cancels a stop. A chain control and the patrol cite only a truck that rolled into the area under a posted law; one already on the grade when the snow began is not cited there, nor is one that rolled in legally at a lower level when the law is raised on the grade (a Colorado tandem-drive truck at Level 1, say). The chain law calls lost "ahead". `ff_core::sim::chain_work` (`ChainWorker`, `ChainAreaEntry`); the agent server's `status` reports `chain_worker` and `chain_stop`, and `scenario` stages chains, their wear and spare links. Fixed 2026-11-22.
 - [x] (Found along the way) Rollover at Oshawa's exit 415 with the speed assists off (agent drive, 2026-11-25): cruise eased to 58 km/h on Highway 401 for a town limit past the exit, let go 800 meters out and built to 87 into a 50 ramp. Cruise's limit lookahead, and any limit it already holds (a hold caught before the exit was set, found at I-90 exit 96, Worcester), now end at the gore of the exit it is set for (`armed_exit_gore_mi`); the climb line needs the truck to be losing speed; the ramp curve warning is priced from the highway, through the gore and the deceleration lane, when nothing brakes the ramp. Regression: `states_driving_oshawa_exit`. Fixed 2026-11-25.
 - [x] (Found along the way) The "Speed limit drops to X" pacenote named a limit past the exit the truck was taking (Oshawa: "drops to 50 in 5 kilometers" before exit 415). `Trip::next_limit_drop` now stops at the gore of the exit in `exit_approach_mi`, as cruise's lookahead does. Regression in `states_driving_oshawa_exit`. Fixed 2026-11-25.
@@ -135,7 +142,16 @@ bookmarks usable.
 - [ ] (Found along the way) Six Florida legs named I-95 ride Florida's Turnpike for about 13 miles (West Palm Beach, Port St. Lucie, Coral Springs and Jacksonville to Miami and Palm Bay). The route is a reasonable truck choice; the label is what is wrong. Name the road the legs drive, or split the highway name where they change roads. On `feat/career-2.0` (2026-11-22, Florida and Georgia roads) Port Saint Lucie to Coral Springs and to Miami are renamed Florida's Turnpike, and West Palm Beach to Palm Bay is split at Port Saint Lucie with its southern piece on the Turnpike.
 - [ ] (Found along the way) Florida and Georgia roads (2026-11-22): billboards for the new legs, four tolls still unpriced, and seventeen long legs with no stop a tractor-trailer can use. Detail under "Florida and Georgia roads".
 - [ ] (Found along the way) Alabama, Mississippi and South Carolina roads (2026-11-23): billboards for the new legs, Grenada to Oxford off MS 7 for two posted bridges, and long legs with no stop a tractor-trailer can use. Detail under "Alabama, Mississippi and South Carolina roads".
-- [ ] (Found along the way, 2026-11-25) 60 US cities (all 36 towns of the missing roads pass, Alaska, Plattsburgh and Cape May among them) and all 149 Canadian cities have no street chains in `data/facility_approaches.json`, so a player leaving one of their sites starts on the leg and a delivery comes in on the made-up 5 mile approach (driven with Facility streets on: Reading to Lancaster left Sealed Air onto US-222 and docked at Armstrong World Industries). The builder was the Python `tools/build_facility_approaches.py`, deleted in a62d3e33; port it into `cargo tools` and build their chains. Its own small defect: the agent server's `start_at departure` fails from those cities, and the fallback it stages carries a generic load with the default destination type, so it calls a store a freight terminal.
+- [ ] (Found along the way, 2026-11-25) 60 US cities (all 36 towns of the missing roads pass, Alaska, Plattsburgh and Cape May among them) have no street chains in `data/facility_approaches.json`, so a player leaving one of their sites starts on the leg and a delivery comes in on the made-up 5 mile approach (driven with Facility streets on: Reading to Lancaster left Sealed Air onto US-222 and docked at Armstrong World Industries). The Canadian cities have chains since 2026-11-30 (next bullet). The builder was the Python `tools/build_facility_approaches.py`, deleted in a62d3e33; it is now `cargo tools facility-approaches`, with the street router, the yard-road rule and the street detail ported, but it routes Canadian cities only: the US run still needs the Census town boundaries read (the Canadian judge reads Statistics Canada's population centres) and the kept-chain matcher (`chain_match.py`) ported, since US rows carry chains from before the street detail. Its own small defect: the agent server's `start_at departure` fails from those cities, and the fallback it stages carries a generic load with the default destination type, so it calls a store a freight terminal.
+- [x] (Found along the way, 2026-11-30) Canadian street chains landed (2.0): of the 1,240 Canadian facilities, 437 stand at a real mapped site, and 320 of those now have a turn-by-turn street chain from the city (103 of the 150 cities have at least one), plus 620 chains from the ramp terminals a delivery can arrive at. Each street's limit is labelled: 633 miles read from a posted sign, 341 from the province's unposted default (in town or out, judged by Statistics Canada's 2021 population centres), 34 assumed past the driveway. The other 803 facilities sit on the city's representative spot and keep the made-up approach by design.
+- [ ] (Found along the way, 2026-11-30) 117 Canadian sites at a real mapped location have no chain: 73 because the roads at the site do not join the city's streets (a motorway, water or a closed road between, or the site was matched across town), 30 because the path is shorter than the playable floor, 7 over the search budget, 3 with a private yard road over a mile, 2 beyond 18 miles, 1 gated, 1 with no road near it. 47 cities have no chain at all. The disconnected ones are worth a look city by city.
+- [ ] (Found along the way, 2026-11-30) Street chains take the shortest path by miles, so a chain from a ramp can thread a run of residential streets where a truck would stay on the arterial (the Highway 410 exit 13 chain to the CN Brampton terminal names 24 streets). True of the US chains too. Weighting by road class, or refusing residential streets mid-chain, is a design call for the owner.
+- [ ] (Found along the way, 2026-11-30) On a long street chain the truck spends most of the chain at corner speed. Found when the exit assist matrix's pick moved to Abbotsford (6 km, eleven turns from the ramp): 15 of its 72 cases crawled under 5 mph for 10 to 17 minutes, 7 presets on the plain chain and all 8 with street lights and signs on, where the truck also stops about 400 metres short of a stop sign and inches up 20 metres at a time. A United States chain of the same shape (Bentonville Food Processing Plant from Fayetteville) fails the same 15 the same way, so it is the long chain, not the Canadian data. A person's drive of the Abbotsford chain on All assists at the relaxed pace (2026-11-30) held about 10 km/h through every short block, with cruise set to 60 on a 48 street, and built to the limit only on the one 1.6 km block. Unconfirmed reading: the speed keeper's corner window is sized in real seconds, so at the relaxed pace it covers a whole short block. The matrix is pinned to the Albert Lea chain it always drove until this is fixed; owner may promote.
+- [ ] (Found along the way, 2026-11-30) A posted Canadian limit is stored rounded to 5 mph (50 km/h reads 30) while the unposted default keeps the exact figure (50 km/h is 31.07), so the same sign value is two numbers in one chain. Check what the driver hears in km/h on each.
+- [ ] (Found along the way, 2026-11-29) The 259 hand-placed Canadian sites (the curated facilities in `cities.json`, against 258 facilities the road snap reached) should be their own endpoint: a curated pin that is already a checked location should be kept as the endpoint instead of being re-matched to the map. Owner decision pending.
+- [ ] (Found along the way, 2026-11-29) French and Canadian words are not in the site matcher: entrepot, usine, Loblaw, Sobeys and Canada Post find no match, so those chains are missed. Quebec has 43 of 110 facilities at a real site (39 percent) and Ontario 155 of 386 (40 percent), nearly equal today. "Metro" is not vetoed in general: Metro Distribution Centre and Metro Frozen Distribution Centre match as Toronto and Mississauga company yards and cross-docks. The passenger-rail veto blocks it only for the intermodal and rail-yard types. The veto did not know VIA Rail, so "Toronto Intermodal Ramp" matched "VIA Toronto Maintenance Centre", a passenger train shop. Fixed on 2026-11-29: VIA Rail is now vetoed, and that ramp matches CPKC Lambton Yard (3.9 miles out, so it keeps the made-up approach). No other Canadian row changed.
+- [ ] (Found along the way, 2026-11-29) The facility endpoint re-sweep was not ported to Rust, so a Canadian re-run rebuilds every row from the map instead of re-judging the rows already kept. Port it before the next Canadian pass.
+- [ ] (Found along the way, 2026-11-29) Canadian road labels carry the bare route number, for example "Boulevard Pierre-Ouellet (138)". Decide whether the number reads aloud as "Route 138" or "Highway 138".
 - [ ] (Found along the way, 2026-11-25) Elmira to Ithaca on NY 13 goes through the real roundabout at Newfield (OpenStreetMap way 909624721), about mile 23 of 31, and the GPS calls it as a bend: "Sharp left, too fast. Slow to 28 miles per hour." It has no roundabout call of its own.
 - [ ] (Found along the way) A whole-map run of the new layer builders (2026-11-05, dry run) would change most legs: lane counts and landmarks mostly by their source notes, villages by about 160 places, and low clearances from 118 legs to 543, mostly real posted bridges under 16 feet in the Northeast. Decide whether to apply it. The low clearances need no listening pass: the GPS no longer speaks them (2026-11-22).
 - [ ] (Found along the way, 2026-11-23) Cape Charles to Norfolk lacks bridge water sound across most of the Chesapeake crossing: the reverse leg has only a short Chesapeake Bay Bridge-Tunnel span, while the remaining catalogued spans are forward-only. Verify reverse spans from a current source before adding positions; do not copy forward offsets.
@@ -399,12 +415,14 @@ bookmarks usable.
       favorite is not counted as the strongest signal here when another
       station fades out. The Tab Radio screen's favorites count opens the
       same favorites list as the Radio app (Orinks, 2026-10-13).
+      Saving a station no longer changes the order of an active dial sweep (#825).
+      Radio status announces favorite membership; O saves and Shift+O removes (#897).
 - [x] Call dispatch, a 2.0 teaser for 1.9.4 (owner, 2026-10-10): the pause
       menu offers Call dispatch while the truck is stopped, with local answers
       about the delivery window, hours, the road ahead, truck trouble (which
       can authorize the roadside mechanic) and load trouble. Ported unchanged
       from `feat/career-2.0` (`7da21287`); routing calls to a remote
-      dispatcher stays 2.0 work.
+      dispatcher stays 2.0 work. The call menu has a Back row (#823).
 - [x] Traffic sounds (owner, 2026-10-08: "the sounds aren't synced with the
       NPC traffic"): the three nearest NPC vehicles each run a steady class
       loop whose level, pan and pitch are set every frame from where the
@@ -1589,6 +1607,11 @@ Everything found before 2026-09-25 moved to
       touch surface are answered at once and a menu swipe no longer beeps
       and speaks about 250 ms late (verified on an iPhone 18 Pro, iOS 27.2,
       2026-10-30).
+- [x] iOS field review: VoiceOver uses the native field, named for its purpose, to
+      review and edit at the cursor without submitting. The Freight Fate
+      control is absent while the native field is open.
+- [x] First-day briefing cues on iOS and Android name Back and the two-finger
+      scrub, then point to Quit to main menu after returning to the terminal.
 - [x] iOS sideload packaging: `cargo tools build-ios --sideload` builds a device
       IPA without an Apple certificate or provisioning profile, ready for
       re-signing in a sideloading tool; the signed `--device --ipa` path is
@@ -1677,6 +1700,14 @@ Everything found before 2026-09-25 moved to
       are two `ff-core` machines (`sim::tilt_steering`, `sim::lane_push`),
       and the agent server's `tilt` tool stands in for the sensor. Driven
       by agent only; nothing was tried on a phone.
+- [x] Tilt dead zone and a steeper full tilt (2026-11-25, a player's
+      request): Touch gestures has a "Tilt dead zone" row under "Tilt for
+      full steering" (2 to 12 degrees in twos, 4 by default), and full
+      steering now goes to 60 degrees; the defaults stay 30 and 4. A
+      player who cannot hold the phone steady found that at 30 a slight
+      movement changed lanes. Driven on a Pixel 10 Pro: at 60 with a dead
+      zone of 12 the truck changed lanes only on purpose. The phone help's
+      Steering and curves page says which rows to raise.
 - [x] Settings, Online and the name field on a phone (2026-11-22, the
       whole-game iPhone pass, brief 5): Controls lists the keyboard rows
       only while a hardware keyboard is connected and the controller rows
@@ -1698,10 +1729,13 @@ Everything found before 2026-09-25 moved to
       the wheel and turns again in menus (the lock goes through SDL's
       orientation hint and `ios/ff_orientation.m`), and tilt with VoiceOver
       on.
-- [ ] (Found along the way) Tilt steering on Android: the sensor path is
-      shared and compiles, but it was never run on a phone, and the screen
-      does not lock there (SDL reads its orientation hint only when the
-      window is made).
+- [x] Tilt steering on Android (2026-11-24): SDL's sensor module is built
+      again (a stand-in header replaces the `ALooper_pollAll` that NDK r27
+      and later refuse), and the activity holds the screen's orientation
+      while tilt is at the wheel, putting back SDL's request when it ends
+      (SDL reads its orientation hint only when the window is made). Driven
+      on a Pixel 10 Pro: it steers the right way and the screen stays put
+      during the drive.
 - [x] Second layer bumper (2026-11-18, a player's request): Settings,
       Gameplay, Controls swaps the bumpers, so the left bumper holds the
       second layer and the right bumper is the clutch. The pad's presses
@@ -4386,6 +4420,36 @@ default communications device set to different devices, both voices played
 on the communications device before the patch and on the default device after
 it.
 
+### November 29 duty status as a state machine (Found along the way)
+
+A driver on the public list kept going off duty and back on, and it looked
+tied to pausing. Pausing had kept drivers on since September 14; the churn
+came from four other places. The terminal after a delivery reported nothing,
+so a driver was signed off 20 seconds into choosing the next load. The pickup
+dock reported nothing either, so a driver dropped off between the deadhead
+and the loaded leg. The half-hour idle rule read only the list line's text,
+which changes every 5 percent of the run: at real-time pacing that is over an
+hour on a long haul, so a rolling truck was signed off and listed again at
+the next pause. And on a phone the Paused post waited out the 15-second
+change throttle while the system suspended the app.
+
+Fixed 2026-11-29: duty is one enum, `ff_core::online_duty` (Off, On,
+PauseHeld, Paused, AtTerminal, Leaving, Away), with one `next` function and
+a transition table test; the presence service only syncs what it says. You
+are on duty from the start of a drive until you quit to the main menu, close
+the game, or nothing happens for half an hour. The truck covering ground is a
+sign of life, so a real-time haul stays listed; beats after one carry
+`alive: true` for the site's own idle filter. A pause under a minute tells
+the site nothing. The terminal lists "At the terminal" after a drive this
+session, and the pickup dock its own three lines. The app reaching the
+background posts Paused at once on the worker. The agent server's `status`
+has a DUTY line (state and clocks), and `duty_clocks` sets the clocks.
+
+- [ ] Whether the terminal counts as on duty is open with the owner; if it
+      does not, the terminal's report is the only part that changes.
+- [ ] The site half (`alive` keeping a rolling row inside the 30-minute
+      filter) takes effect when orinks-net's dev reaches main.
+
 ### November 22 a verified restore clears its own cloud status (Found along the way)
 
 A native Nov 21 tester restored the newer cloud career successfully, then
@@ -5386,6 +5450,43 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       carrier without authority loses those and nothing else (688 US
       destinations for Northstar, 663 for Great Lakes Training, Ecorse River
       Cartage and Kittatinny Crossroads).
+- [x] Independent owner-operators apply for Canadian authority (US
+      authority for a Canadian-based driver) in Business status
+      (`models::border_authority`, director brief 2026-12-01). Own authority
+      is domestic until then: 2,500 dollars, about 10 game days, a CDL not
+      suspended and a record under the carrier review floor. Before this an
+      independent kept their last carrier's authority: one who left Great
+      Lakes Training could never cross, one who left Northstar crossed free.
+      Careers already at own authority keep their lanes (held on load).
+- [ ] (Found along the way) Realistic hiring phase 3 (the safety audit) must
+      end Canadian authority when own authority is revoked, and naming the
+      company must move base country onto the company's own record (today
+      it is read off the last carrier key).
+- [ ] (Found along the way) Canadian authority is one filing for every
+      province; real carriers register province by province (Ontario's CVOR
+      is one), and there is no renewal or loss over a later bad record.
+- [x] (Release gate) An independent's direct-freight board ran inside
+      their last carrier's run band and home-state rule. Measured
+      2026-12-01, level 25, 200 boards of 8: a Des Plaines Cartage key out
+      of Chicago topped out at 148 miles (a Northstar key: 2,355, 780 loads
+      over 600); a Prairie Link key out of Kansas City at 597 (Northstar:
+      2,032, 832 over 600); a Chatanika key in Anchorage at 388, all in
+      Alaska. Out of Chicago, Kansas City or Seattle a Chatanika
+      independent's board posted nothing: 200 empty boards each, which cost
+      the drive. Fixed 2026-12-01: at own authority the board reads no
+      carrier record (`LaneAuthority::own_authority`), so every US key gives
+      the Northstar figures from the same city (Chicago 2,355; Kansas City
+      2,032; Seattle 2,996), Chatanika in Anchorage reaches 856, and no
+      board is empty. A Northstar independent's board is unchanged to the
+      load. A board cached under the old rules is drawn again.
+- [ ] (Found along the way) An independent in Alaska with Canadian
+      authority held is listed fewer loads out of Alaska than a Chatanika key
+      gave (2026-12-01, level 25, 200 boards of 8): out of Anchorage 332 of
+      1,600 loads left Alaska before and 150 after, so about one board in
+      two lists a way out where five in six did; out of Fairbanks 320 before
+      and 184 after. It follows from the ruling (the board reads no carrier
+      record, so the home-state rule no longer pushes loads out), and is a
+      balance point for Orinks.
 - [x] Every Alaska site that ships, authored or stand-in, ships inside
       Alaska (director ruling, 2026-11-25), DERIVED from the site's kind;
       exceptions are the Kenai, Seward and Valdez seafood plants (ASSUMED:
@@ -5549,10 +5650,16 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       empty board, no road for the bobtail row and less cash than the fare,
       nothing caught them. Fixed by the director's ruling 3: they may board
       for a town with a load, and the fare goes on what they owe.
-- [ ] (Found along the way) **An owner-operator's Canadian authority is
-      their last carrier's.** Going independent keeps the old carrier key,
-      so an owner-operator who left a carrier without authority cannot run
-      through Canada; needs an owner's ruling.
+- [x] (Found along the way) **An owner-operator's Canadian authority was
+      their last carrier's.** Answered by the authority application (PR
+      917) and the independent's own board (PR 919): a leased owner-operator
+      runs under the carrier they are leased to, an independent under their
+      own authority. Ferry lanes, the ferry relay and ruling 3 ask the same
+      authority (2026-12-01). An independent without Canadian authority in
+      Skagway meets an empty board and no town by road, so ruling 3 lets
+      them board for Bellingham on what they owe. With it, Whitehorse is 110
+      miles by road and the ruling does not apply. In Anchorage, without it
+      no load leaves Alaska, since the road to Haines crosses the Yukon.
 - [ ] **Ferry-only towns (Brief D):** Juneau, Ketchikan, Kodiak, Cordova.
 - [ ] **Newfoundland ferry** (Marine Atlantic, North Sydney to Port aux
       Basques).
@@ -6692,9 +6799,34 @@ a carrier slice (owner, 2026-10-26).
       Flying J travel centers, eight ONroute plazas (truck access
       assumed), Le Domaine fuel and the Réservoir-Dozois rest area on
       Mont-Laurier to Val-d'Or. Postings re-read with km/h kept.
-- [ ] (Found along the way) Second pass of Quebec and northern Ontario
-      stops: Petro-Canada and Ultramar truck stops on the 20 and 40, and
-      fuel on 11 and 17; those links are short and end in towns with fuel.
+- [x] (Found along the way) Second pass of Ontario and Quebec stops
+      (2026-11-28). Before it, 60 of 103 Ontario legs (about 4,400 of
+      8,800 miles) and 32 of 44 Quebec legs had no stop, Peterborough to
+      Ottawa (171 mi) and Barrie to North Bay (156 mi) among them. The
+      list in `docs/stops/ontario-quebec.json` grew from 16 to 106 stops,
+      100 of them with truck access read: 511 Ontario's truck rest area
+      list (every year-round ONroute centre, MTO lay-by, load check and
+      rest area with truck parking; the first pass's ONroutes now read
+      too), Transports Québec's Parc routier open data (year-round aires
+      de service, haltes and truckers' rest areas allowing heavy vehicles,
+      side from the record), and a contributor's check of Highway 69, 400
+      and 417 fuel stops. Six town stations stay assumed, each the only
+      diesel on its stretch.
+- [ ] (Found along the way) Sleep at a 511 Ontario lay-by or rest area
+      is derived from its being on the truck rest area list; no posted
+      time limit was read. A ministry statement on overnight stays would
+      make it a reading. Quebec haltes offer a break only for the same
+      reason.
+- [ ] (Found along the way) After the second pass, 70 of 103 Ontario
+      legs and 26 of 44 Quebec legs have a stop (about 1,600 and 1,300
+      miles without one). Still empty both ways: Longlac to Nipigon,
+      Ottawa to Pembroke, North Bay to Sudbury, Dryden to Ignace, Hearst
+      to Kapuskasing, Temiskaming Shores to Rouyn-Noranda, Rouyn-Noranda
+      to Val-d'Or, and Gatineau to Montreal; empty one way where the only
+      stops are one-sided: Montreal from Mont-Laurier, Trois-Rivières and
+      Sherbrooke, Dryden to Kenora. The Greater Toronto links are short
+      city legs. The 11 and 17 rest areas near Longlac and Petawawa are
+      seasonal on 511 and stay out; 13 off-map 511 sites were left out.
 - [x] (Found along the way) Quebec and Ontario exit lines named a road by
       its bare number ("exit 185 for 255"). `cargo tools osm-exit-routes`
       (2026-11-22) matches each bare number to the OpenStreetMap road
@@ -7717,7 +7849,46 @@ a carrier slice (owner, 2026-10-26).
       explicit, and nothing in the game reads the mark; no station handles
       explicit songs today.
 - [ ] (Owner, 2026-11-30) Move every station into its own pack, splitting
-      `music.pak` by format, in a later change.
+      `music.pak` by format, in a later change. Under way: see Station
+      packs below.
+
+### Station packs, the list and the radio rule (December 1)
+
+- [x] Ten station packs in one table (`ff_core::radio_packs`): the
+      Roadhouse, Country, Classic Rock, Blues, Jazz, Oldies, Gospel,
+      Tejano, Synthwave and Rap, each with its stations, playlists and the
+      clips it holds, derived from the station tables (counts match the
+      measured split). A pack is either still in `music.pak` or a pinned
+      download; today only Rap is a download. A `music/` clip of a
+      downloaded pack reads from that pack's slot and never falls through
+      to `music.pak`.
+- [x] One install machine per pack (`radio_packs::install::PackState`,
+      one `next`, a transition table) with a FIFO queue, so packs download
+      one at a time, and an update that keeps the old copy playing until
+      the new one is verified. The choice is saved per pack
+      (`radio_pack_choices`; The Sticky keeps `radio_rap_pack`). One
+      service runs them all, with a test server override, offline
+      sandboxes, and a two-second shutdown bound.
+- [x] Settings, Audio, Radio stations: one row per downloadable pack, and
+      Download all first when the list has two or more. Results are spoken
+      once no drive is running; a launch download or an update says
+      nothing.
+- [x] A downloaded pack's stations are off the dial without it, and come
+      and go mid-drive as the pack does. Without its pack the Roadhouse
+      stays on the dial only with Synthesized music or streamer-safe mode, and
+      plays synthesized music; the Night Line leaves with the pack.
+- [x] A lost station goes to the strongest receivable terrestrial
+      station, then The Eagle, then the synthesized Roadhouse; Synthesized
+      music and streamer-safe mode go to the Roadhouse. A terrestrial landing
+      that will not open goes straight to The Eagle.
+- [x] The agent server's `status` reports every pack, and `scenario`
+      stages any pack installed, absent or from a file (`radio_packs`).
+- [ ] (Found along the way) Brief 2: cut `music.pak` into the packs, pin
+      each one, and the one-time message at start about where to get
+      them.
+- [ ] (Found along the way) Channel 3000 as a download in the same list.
+- [ ] (Found along the way) Resume a cut-off download instead of starting
+      it again.
 
 ### Winter cab, wipers and ice roads (designed November 22)
 

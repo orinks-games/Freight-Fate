@@ -49,6 +49,10 @@ mod restart;
 
 use restart::at_home_terminal;
 
+const BRIEFING_BACK_CUE: &str = "Choose Back or use a two-finger scrub to return to the terminal.";
+const TERMINAL_QUIT_CUE: &str =
+    "Quit to main menu saves your career and returns you to the title screen.";
+
 /// The hub screen while parked at a company terminal or yard.
 pub struct CityMenuState {
     menu: MenuCore<Self>,
@@ -68,6 +72,7 @@ pub struct CityMenuState {
     /// state: the briefing already said where the truck is parked (and, for
     /// an owner-operator, the cash), so the first entry line does not repeat it.
     after_briefing: bool,
+    briefing_navigation: BriefingNavigation,
     /// This screen's hold on the gate bed, while it is the holder's.
     ambience: Option<BedClaim>,
 }
@@ -80,6 +85,14 @@ pub fn no_truck_location_line(city_name: &str, city_state: &str) -> String {
     } else {
         format!("You are in {city_name}, {city_state}.")
     }
+}
+
+#[derive(Default, PartialEq, Eq)]
+enum BriefingNavigation {
+    #[default]
+    Unseen,
+    Returning,
+    Complete,
 }
 
 /// The wall-clock zone of the city the driver is standing in.
@@ -99,6 +112,7 @@ impl CityMenuState {
             queue_entry_announcement,
             backup_watch: None,
             after_briefing: false,
+            briefing_navigation: BriefingNavigation::default(),
             ambience: None,
         }
     }
@@ -141,7 +155,19 @@ impl CityMenuState {
 
     fn first_day_briefing(&mut self, ctx: &mut GameContext) {
         let lines = first_day_orientation_lines(ctx, "");
-        ctx.push_state(SimpleMenuState::readout("First-day briefing", lines));
+        if !crate::device::phone() {
+            ctx.push_state(SimpleMenuState::readout("First-day briefing", lines));
+            return;
+        }
+        ctx.push_state(SimpleMenuState::readout_with_back_help(
+            "First-day briefing",
+            lines,
+            BRIEFING_BACK_CUE,
+        ));
+        if self.briefing_navigation == BriefingNavigation::Unseen {
+            self.briefing_navigation = BriefingNavigation::Returning;
+            ctx.say_with(BRIEFING_BACK_CUE, Say::queued());
+        }
     }
 
     fn career_plan(&mut self, ctx: &mut GameContext) {
@@ -203,8 +229,11 @@ impl CityMenuState {
             return;
         }
         let p = profile(ctx);
-        let mut cands =
-            ff_core::models::jobs::reachable_cities_for(ctx.world, &p.current_city, &p.carrier_key);
+        let mut cands = ff_core::models::jobs::reachable_cities_with(
+            ctx.world,
+            &p.current_city,
+            p.lane_authority(),
+        );
         cands.sort_by(|a, b| a.1.partial_cmp(&b.1).unwrap_or(std::cmp::Ordering::Equal));
         let mut nearby: Vec<String> = cands
             .iter()
@@ -530,7 +559,8 @@ impl CityMenuState {
         let (activated, reminders) = {
             let p = profile_mut(ctx);
             let now = p.game_hours;
-            let activated = p.career.activate_pending(now, false);
+            let mut activated = p.career.activate_pending(now, false);
+            activated.extend(p.approve_border_authority_if_due(false));
             let reminders = p.career.take_unacknowledged_grants();
             if !activated.is_empty() {
                 p.dispatch_board_cache = None;
@@ -793,6 +823,14 @@ impl Menu for CityMenuState {
         Some(PresenceState::new("At the terminal", &detail))
     }
 
+    /// Between loads the driver stays on the drivers list as at the
+    /// terminal, once they have driven this session; quitting to the main
+    /// menu or half an hour here takes them off (`ff_core::online_duty`).
+    fn online_presence(&self, ctx: &GameContext) -> Option<crate::online_presence::OnlineReport> {
+        self.presence(ctx)
+            .map(crate::online_presence::OnlineReport::terminal)
+    }
+
     fn announce_entry(&mut self, ctx: &mut GameContext) {
         let interrupt = !self.queue_entry_announcement;
         self.queue_entry_announcement = false;
@@ -932,6 +970,10 @@ impl Menu for CityMenuState {
         // After a let-go line, or on a career that was let go and taken on
         // before the badge existed.
         ctx.award_rehire_badge();
+        if self.briefing_navigation == BriefingNavigation::Returning {
+            self.briefing_navigation = BriefingNavigation::Complete;
+            ctx.say_with(TERMINAL_QUIT_CUE, Say::queued());
+        }
     }
 
     fn build_items(&mut self, ctx: &mut GameContext) -> Vec<MenuItem<Self>> {
@@ -1108,7 +1150,11 @@ impl Menu for CityMenuState {
             MenuItem::new("Quit to main menu", |s: &mut Self, ctx| {
                 s.quit_to_main_menu(ctx)
             })
-            .help("Save your career and return to the title menu."),
+            .help(if crate::device::phone() {
+                TERMINAL_QUIT_CUE
+            } else {
+                "Save your career and return to the title menu."
+            }),
         );
         if Self::show_first_day_briefing(ctx) {
             items.insert(

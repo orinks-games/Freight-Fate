@@ -41,7 +41,7 @@ use serde::{Deserialize, Serialize};
 use crate::data::ferries::{FerryData, FerryRoute};
 use crate::data::world::World;
 use crate::models::jobs::catalog::CargoType;
-use crate::models::jobs::cross_border::{self, LaneKind, LaneSea};
+use crate::models::jobs::cross_border::{self, LaneAuthority, LaneKind, LaneSea};
 use crate::sim::ferry::{next_sailing, port_zone, FerryClock, FerryEvent, FerryPassage, Sailing};
 use crate::sim::livestock::LIVESTOCK_CARGO_KEY;
 
@@ -137,22 +137,15 @@ impl FerryLane {
         self.driven_mi() + sea
     }
 
-    /// The lane for a carrier based in the United States or Canada.
-    pub fn lane_kind(&self, carrier_key: &str) -> Option<LaneKind> {
-        cross_border::lane_kind(
-            cross_border::carrier_base(carrier_key),
-            "US",
-            "US",
-            self.through,
-        )
+    /// The lane for a driver whose lane law is `authority` (a carrier's,
+    /// or their own on their own authority).
+    pub fn lane_kind(&self, authority: LaneAuthority) -> Option<LaneKind> {
+        cross_border::lane_kind(authority.base, "US", "US", self.through)
     }
 
-    /// Whether the carrier may run the road parts.
-    pub fn permitted(&self, carrier_key: &str) -> bool {
-        cross_border::lane_permitted(
-            self.lane_kind(carrier_key),
-            cross_border::carrier_runs_to_canada(carrier_key),
-        )
+    /// Whether that driver may run the road parts.
+    pub fn permitted(&self, authority: LaneAuthority) -> bool {
+        authority.permits(self.lane_kind(authority))
     }
 }
 

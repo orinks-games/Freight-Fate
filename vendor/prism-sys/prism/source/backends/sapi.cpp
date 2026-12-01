@@ -298,7 +298,8 @@ private:
   std::vector<VoiceInfo> voice_names;
   std::size_t published_voice = 0;
   CComPtr<ISpVoice> voice;
-  // SAPI can fault when releasing long-lived catalog tokens on worker exit.
+  // Token IDs, not tokens: a long-lived token from some third-party voices
+  // faults in SAPI on a later SetOutput or on release at worker exit.
   std::vector<std::wstring> token_ids;
   std::size_t active_voice = std::numeric_limits<std::size_t>::max();
 
@@ -357,9 +358,9 @@ private:
     return pitch_value != 0 ? SPF_IS_XML : SPF_IS_NOT_XML;
   }
 
-  BackendResult<> enumerate_voices() {
-    std::vector<std::wstring> found;
-    std::vector<VoiceInfo> names;
+  // Calls visit(token) for each voice token in VOICE_CATEGORIES until it
+  // returns false. Each token is released before the next is fetched.
+  template <typename Visit> void for_each_voice_token(Visit &&visit) {
     for (const auto &category_id : VOICE_CATEGORIES) {
       CComPtr<ISpObjectTokenCategory> category;
       if (FAILED(category.CoCreateInstance(CLSID_SpObjectTokenCategory)))
@@ -373,18 +374,29 @@ private:
         continue;
       CComPtr<ISpObjectToken> token;
       while (tokens_enum->Next(1, &token, nullptr) == S_OK) {
-        CComHeapPtr<WCHAR> name;
-        CComHeapPtr<WCHAR> id;
-        if (SUCCEEDED(token->GetStringValue(nullptr, &name)) &&
-            name.m_pData != nullptr && name[0] != _T('\0') &&
-            SUCCEEDED(token->GetId(&id)) && id.m_pData != nullptr) {
-          names.push_back(VoiceInfo{.name = narrow(name.m_pData),
-                                    .language = token_language(*token)});
-          found.emplace_back(id.m_pData);
-        }
+        const bool more = visit(token);
         token.Release();
+        if (!more)
+          return;
       }
     }
+  }
+
+  BackendResult<> enumerate_voices() {
+    std::vector<std::wstring> found;
+    std::vector<VoiceInfo> names;
+    for_each_voice_token([&](ISpObjectToken *token) {
+      CComHeapPtr<WCHAR> name;
+      CComHeapPtr<WCHAR> id;
+      if (SUCCEEDED(token->GetStringValue(nullptr, &name)) &&
+          name.m_pData != nullptr && name[0] != _T('\0') &&
+          SUCCEEDED(token->GetId(&id)) && id.m_pData != nullptr) {
+        names.push_back(VoiceInfo{.name = narrow(name.m_pData),
+                                  .language = token_language(*token)});
+        found.emplace_back(id.m_pData);
+      }
+      return true;
+    });
     if (found.empty())
       return std::unexpected(BackendError::NoVoices);
     std::size_t current = 0;
@@ -414,8 +426,25 @@ private:
       return std::unexpected(BackendError::RangeOutOfBounds);
     CComPtr<ISpObjectToken> token;
     if (FAILED(token.CoCreateInstance(CLSID_SpObjectToken)) ||
-        FAILED(token->SetId(nullptr, token_ids[index].c_str(), FALSE)) ||
-        FAILED(voice->SetVoice(token)))
+        FAILED(token->SetId(nullptr, token_ids[index].c_str(), FALSE))) {
+      // A vendor enumerator may hand out IDs SetId cannot parse: find the
+      // token again by its ID in a fresh enumeration.
+      token.Release();
+      logger.warn("Opening voice {} by ID failed; looking it up in the voice "
+                  "list",
+                  index);
+      for_each_voice_token([&](ISpObjectToken *candidate) {
+        CComHeapPtr<WCHAR> id;
+        if (SUCCEEDED(candidate->GetId(&id)) && id.m_pData != nullptr &&
+            CompareStringOrdinal(token_ids[index].c_str(), -1, id.m_pData, -1,
+                                 TRUE) == CSTR_EQUAL) {
+          token = candidate;
+          return false;
+        }
+        return true;
+      });
+    }
+    if (token == nullptr || FAILED(voice->SetVoice(token)))
       return std::unexpected(BackendError::VoiceNotFound);
     active_voice = index;
     std::scoped_lock lock(state_mutex);

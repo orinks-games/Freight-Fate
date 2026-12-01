@@ -24,7 +24,6 @@ use crate::models::jobs::{
     MIN_JOB_DISTANCE_MI,
 };
 use crate::models::market::Market;
-use crate::models::start_options::start_option;
 use crate::pyfmt::round_py_n;
 use crate::sim::ferry::{fare_for, FerryClock, FerryPassage};
 use crate::sim::vehicle::{
@@ -176,7 +175,7 @@ impl<'w> JobBoard<'w> {
                 miles: c.1,
             });
         let ferry = Some(ferry_option(
-            home && lane.permitted(carrier_key),
+            home && lane.permitted(self.authority_for(carrier_key)),
             lane.driven_mi(),
             lane.freight_mi(self.world),
             self.lane_band_max_mi(carrier_key, origin, destination),
@@ -227,9 +226,10 @@ impl<'w> JobBoard<'w> {
         lane: &FerryLane,
         cargo: &CargoType,
     ) -> bool {
-        lane.lane_kind(carrier_key).is_some_and(|kind| {
-            cargo_type_rides_ferry(kind, self.lane_sea(origin, destination), cargo)
-        })
+        lane.lane_kind(self.authority_for(carrier_key))
+            .is_some_and(|kind| {
+                cargo_type_rides_ferry(kind, self.lane_sea(origin, destination), cargo)
+            })
     }
 
     /// A load on a ferry lane: priced on its driven miles with the fare in
@@ -263,8 +263,8 @@ impl<'w> JobBoard<'w> {
                 origin_facility.id, destination_facility.id
             ),
         );
-        let kind = lane.lane_kind(carrier_key)?;
-        if !lane.permitted(carrier_key)
+        let kind = lane.lane_kind(self.authority_for(carrier_key))?;
+        if !lane.permitted(self.authority_for(carrier_key))
             || !cargo_rides_ferry(
                 kind,
                 self.lane_sea(origin, destination),
@@ -349,9 +349,7 @@ impl<'w> JobBoard<'w> {
             DEADLINE_DISPATCH_SLACK_RANGE.1,
         );
         let slack = urgency.slack(slack_draw, DEADLINE_DISPATCH_SLACK_RANGE);
-        let carrier_slack = start_option(Some(carrier_key))
-            .dispatch_profile()
-            .deadline_slack;
+        let carrier_slack = self.dispatch_profile(carrier_key).deadline_slack;
         // The road after the far port starts on a rested clock: the
         // crossing is days off duty.
         let after_road_h = dispatch_deadline_hours(
@@ -422,7 +420,7 @@ impl<'w> JobBoard<'w> {
         market: Option<&Market>,
     ) -> Option<Job> {
         let lane = self.ferry_lanes(city).get(destination)?.clone();
-        if self.ferries_off || !lane.permitted(carrier_key) {
+        if self.ferries_off || !lane.permitted(self.authority_for(carrier_key)) {
             return None;
         }
         let city_obj = self.world.city(city).ok()?;

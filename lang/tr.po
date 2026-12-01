@@ -2282,6 +2282,9 @@ msgstr ""
 msgid "background"
 msgstr ""
 
+msgid "ending"
+msgstr ""
+
 #. placeholders: {path}
 msgid "Not a Freight Fate sound pack: {path}"
 msgstr "Bu bir Freight Fate ses paketi değil: {path}"
@@ -2301,6 +2304,18 @@ msgstr "music"
 
 msgid "ffpack-prefetch"
 msgstr "ffpack-prefetch"
+
+msgid "flac"
+msgstr "flac"
+
+msgid "ogg"
+msgstr "ogg"
+
+msgid "opus"
+msgstr "opus"
+
+msgid "wav"
+msgstr "wav"
 
 msgid "seek before the start of the pack payload"
 msgstr "paket verisinin başlangıcından önceye arama"
@@ -2326,9 +2341,6 @@ msgstr "bilinmeyen döngü noktası birimi: {units}"
 
 msgid "loop_end must be after loop_start"
 msgstr "loop_end, loop_start'tan sonra olmalı"
-
-msgid "wav"
-msgstr "wav"
 
 msgid "day"
 msgstr "gündüz"
@@ -7672,6 +7684,31 @@ msgstr "Olay"
 msgid "Co-driver"
 msgstr "Yardımcı şoför"
 
+msgid "pending"
+msgstr "beklemede"
+
+msgid "held"
+msgstr "basılı"
+
+msgid "US authority"
+msgstr ""
+
+msgid "Canadian authority"
+msgstr ""
+
+msgid "the United States"
+msgstr "Amerika Birleşik Devletleri"
+
+msgid "Canada"
+msgstr "Kanada"
+
+msgid ""
+"US authority approved. Dispatch now lists loads into the United States."
+msgstr ""
+
+msgid "Canadian authority approved. Dispatch now lists loads into Canada."
+msgstr ""
+
 #. placeholders: {label}, {grouped}
 msgid "{label} {grouped} dollars"
 msgstr "{label} {grouped} dolar"
@@ -10862,9 +10899,6 @@ msgstr "{label} türü"
 msgid "contract"
 msgstr "sözleşme"
 
-msgid "pending"
-msgstr "beklemede"
-
 msgid "completed"
 msgstr "tamamlandı"
 
@@ -11566,6 +11600,26 @@ msgstr "{city} şehrindeki eviniz"
 #. placeholders: {city}
 msgid "your terminal in {city}"
 msgstr "{city} şehrindeki ana terminaliniz"
+
+#. placeholders: {grouped}
+msgid "Have {grouped} dollars for the application."
+msgstr ""
+
+msgid "Your CDL is disqualified for life."
+msgstr ""
+
+#. placeholders: {clears}
+msgid "Your CDL is disqualified until {clears}."
+msgstr ""
+
+#. placeholders: {clears}
+msgid "Your CDL is suspended until {clears}."
+msgstr ""
+
+#. placeholders: {record_review_clears_text}
+msgid ""
+"Your record holds the application back until {record_review_clears_text}."
+msgstr ""
 
 msgid "carryover"
 msgstr ""
@@ -13289,6 +13343,18 @@ msgstr "menzilde"
 msgid "web"
 msgstr "internet"
 
+msgid "tuned"
+msgstr ""
+
+msgid "landed terrestrial"
+msgstr ""
+
+msgid "landed"
+msgstr ""
+
+msgid "landed past terrestrial"
+msgstr ""
+
 msgid "playlist"
 msgstr "çalma listesi"
 
@@ -13311,24 +13377,30 @@ msgstr "favori"
 msgid "on"
 msgstr "açık"
 
-msgid "streamer-safe"
-msgstr "yayına uygun"
+msgid "Favorite"
+msgstr "Favorilerde"
 
-msgid "streamer-safe off"
-msgstr "yayına uygun mod kapalı"
+msgid "Not a favorite"
+msgstr "Favorilerde değil"
+
+msgid "Streamer-safe"
+msgstr "Yayına uygun"
+
+msgid "Streamer-safe off"
+msgstr "Yayına uygun mod kapalı"
 
 #. placeholders: {state}
 #. one sentence of a longer line
 msgid "Radio {state}."
 msgstr "Radyo {state}."
 
-#. placeholders: {state}, {display_name}, {format}, {signal_label}, {round_py_int}, {safety}, {source}
+#. placeholders: {state}, {display_name}, {format}, {signal_label}, {round_py_int}, {safety}, {source}, {favorite}
 msgid ""
 "Radio {state}. {display_name}, {format}. {signal_label}. Volume "
-"{round_py_int} percent. {safety}. Source: {source}."
+"{round_py_int} percent. {safety}. Source: {source}. {favorite}."
 msgstr ""
 "Radyo {state}. {display_name}, {format}. {signal_label}. Ses yüzde "
-"{round_py_int}. {safety}. Kaynak: {source}."
+"{round_py_int}. {safety}. Kaynak: {source}. {favorite}."
 
 #. placeholders: {source}
 #. one sentence of a longer line
@@ -13418,6 +13490,14 @@ msgstr ""
 msgid "The safety fallback is always on the dial."
 msgstr "Güvenlik yedeği her zaman listede."
 
+#. placeholders: {name}
+msgid "{name} is already a favorite."
+msgstr ""
+
+#. placeholders: {name}
+msgid "{name} is not a favorite."
+msgstr ""
+
 #. placeholders: {display_name}
 msgid "Removed {display_name} from favorites."
 msgstr "{display_name} favorilerden çıkarıldı."
@@ -13426,13 +13506,116 @@ msgstr "{display_name} favorilerden çıkarıldı."
 msgid "Saved {display_name} to favorites."
 msgstr "{display_name} favorilere kaydedildi."
 
+msgid "roadhouse"
+msgstr ""
+
+msgid "Roadhouse and Night Line"
+msgstr ""
+
+msgid "night"
+msgstr "gece"
+
+msgid "Country"
+msgstr ""
+
+msgid "classic-rock"
+msgstr ""
+
+msgid "Classic rock"
+msgstr ""
+
+msgid "blues"
+msgstr ""
+
+msgid "Blues"
+msgstr ""
+
+msgid "jazz"
+msgstr ""
+
+msgid "Jazz"
+msgstr ""
+
+msgid "oldies"
+msgstr ""
+
+msgid "Oldies"
+msgstr ""
+
+msgid "gospel"
+msgstr ""
+
+msgid "Gospel"
+msgstr ""
+
+msgid "tejano"
+msgstr ""
+
+msgid "Tejano"
+msgstr ""
+
+msgid "synthwave"
+msgstr ""
+
+msgid "Synthwave"
+msgstr ""
+
+msgid "rap"
+msgstr ""
+
+msgid "The Sticky 89.9"
+msgstr ""
+
+#. placeholders: {join}, {last}
+msgid "{join} and {last}."
+msgstr ""
+
+msgid "yes"
+msgstr ""
+
+msgid "undecided"
+msgstr ""
+
+msgid "not installed"
+msgstr ""
+
+msgid "checking"
+msgstr ""
+
+msgid "waiting to update"
+msgstr ""
+
+msgid "waiting"
+msgstr ""
+
+#. placeholders: {done}, {total}
+msgid "downloading {done} of {total} bytes"
+msgstr ""
+
+#. placeholders: {done}, {total}
+msgid "updating {done} of {total} bytes"
+msgstr ""
+
+msgid "installed"
+msgstr ""
+
+msgid "failed: network"
+msgstr ""
+
+msgid "failed: digest"
+msgstr ""
+
+msgid "failed: disk"
+msgstr ""
+
+#. placeholders: {choice}, {install}
+msgid "choice={choice} install={install}"
+msgstr ""
+
 msgid "wstk-sticky"
 msgstr ""
 
 msgid "sticky"
-msgstr ""
-
-msgid "rap"
 msgstr ""
 
 #. placeholders: {err}
@@ -13454,38 +13637,6 @@ msgid "WSTK host segment"
 msgstr ""
 
 msgid "Station ID"
-msgstr ""
-
-msgid "yes"
-msgstr ""
-
-msgid "undecided"
-msgstr ""
-
-msgid "not installed"
-msgstr ""
-
-msgid "checking"
-msgstr ""
-
-#. placeholders: {done}, {total}
-msgid "downloading {done} of {total} bytes"
-msgstr ""
-
-msgid "installed"
-msgstr ""
-
-msgid "failed: network"
-msgstr ""
-
-msgid "failed: digest"
-msgstr ""
-
-msgid "failed: disk"
-msgstr ""
-
-#. placeholders: {choice}, {install}
-msgid "choice={choice} install={install}"
 msgstr ""
 
 #. placeholders: {trip_seed}
@@ -13944,14 +14095,8 @@ msgstr ""
 msgid "booked"
 msgstr "ayrıldı"
 
-msgid "waiting"
-msgstr ""
-
 msgid "aboard"
 msgstr "yüklendi"
-
-msgid "landed"
-msgstr ""
 
 msgid "missed"
 msgstr ""
@@ -14054,9 +14199,6 @@ msgstr "şafak"
 
 msgid "dusk"
 msgstr "alacakaranlık"
-
-msgid "night"
-msgstr "gece"
 
 msgid "About 1 hour of night driving."
 msgstr "Yaklaşık 1 saat gece sürüşü."
@@ -15653,9 +15795,6 @@ msgstr "okundu {name}"
 
 msgid "invented"
 msgstr "tahmini"
-
-msgid "held"
-msgstr "basılı"
 
 msgid "derived from build year"
 msgstr ""
@@ -18972,8 +19111,14 @@ msgstr ""
 msgid "You take the wheel {start_mi} miles up the road."
 msgstr "Direksiyona yolun {start_mi} mil ilerisinde geçiyorsunuz."
 
-#. placeholders: {key}, {buy_in_paid}
-msgid "business_stage {key}; buy_in_paid {buy_in_paid}"
+#. placeholders: {max}
+msgid "pending, ready in {max} hours"
+msgstr ""
+
+#. placeholders: {key}, {buy_in_paid}, {border}, {base_country}
+msgid ""
+"business_stage {key}; buy_in_paid {buy_in_paid}; border_authority {border}; "
+"base {base_country}"
 msgstr ""
 
 #. placeholders: {map_or}, {key}, {restart_remaining_min}, {key2}
@@ -19492,17 +19637,8 @@ msgstr "sanatçı"
 msgid "no desc"
 msgstr "açıklama yok"
 
-msgid "ogg"
-msgstr "ogg"
-
-msgid "flac"
-msgstr "flac"
-
 msgid "mod"
 msgstr "mod"
-
-msgid "opus"
-msgstr "opus"
 
 msgid "xm"
 msgstr "xm"
@@ -19740,6 +19876,9 @@ msgstr "Radyoyu aç veya kapat"
 
 msgid "Save the station as a favorite"
 msgstr "İstasyonu favorilere kaydet"
+
+msgid "Remove the station from favorites"
+msgstr ""
 
 msgid "Tune to the next radio station"
 msgstr "Sonraki radyo istasyonu"
@@ -20902,30 +21041,97 @@ msgstr "Content-Encoding"
 msgid "gzip"
 msgstr "gzip"
 
-msgid "rap-pack"
+msgid "absent"
+msgstr ""
+
+msgid "in music pack"
+msgstr ""
+
+#. placeholders: {file}
+msgid "no {file} in the packs folder"
 msgstr ""
 
 msgid "The rap station"
 msgstr ""
 
-#. one sentence of a longer line
-msgid "Try again from Settings, Audio."
+msgid "Try again from Settings, Audio, Radio stations."
 msgstr ""
 
-#. placeholders: {station_name}
-#. one sentence of a longer line
-msgid "{station_name} could not download."
+#. placeholders: {name}
+msgid "{name} downloaded."
 msgstr ""
 
-#. placeholders: {station_name}
-msgid "{station_name} could not download. Try again from Settings, Audio."
+#. placeholders: {name}
+#. one sentence of a longer line
+msgid "{name} could not download."
+msgstr ""
+
+#. placeholders: {name}, {TRY_AGAIN}
+msgid "{name} could not download. {TRY_AGAIN}"
+msgstr ""
+
+msgid "Radio stations downloaded."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "1 station pack could not download."
+msgstr ""
+
+#. placeholders: {TRY_AGAIN}
+msgid "1 station pack could not download. {TRY_AGAIN}"
+msgstr ""
+
+#. placeholders: {failed}
+#. one sentence of a longer line
+msgid "{failed} station packs could not download."
+msgstr ""
+
+#. placeholders: {failed}, {TRY_AGAIN}
+msgid "{failed} station packs could not download. {TRY_AGAIN}"
+msgstr ""
+
+#. placeholders: {megabytes}
+msgid "not installed, {megabytes} megabytes"
 msgstr ""
 
 #. placeholders: {percent}
 msgid "downloading, {percent} percent"
 msgstr ""
 
+#. placeholders: {percent}
+msgid "updating, {percent} percent"
+msgstr ""
+
 msgid "download failed"
+msgstr ""
+
+msgid "all installed"
+msgstr ""
+
+msgid "downloading"
+msgstr ""
+
+#. placeholders: {total}
+msgid "1 pack, {total} megabytes"
+msgstr ""
+
+#. placeholders: {n}, {total}
+msgid "{n} packs, {total} megabytes"
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Enter adds or removes it."
+msgstr ""
+
+#. placeholders: {station_format}, {megabytes}
+#. one sentence of a longer line
+msgid "{station_format} radio, an optional {megabytes} megabyte download."
+msgstr ""
+
+#. placeholders: {station_format}, {megabytes}
+msgid ""
+"{station_format} radio, an optional {megabytes} megabyte download. Enter "
+"adds or removes it."
 msgstr ""
 
 msgid ""
@@ -21177,11 +21383,11 @@ msgstr "Seçenek yok."
 msgid "{position} of {count}."
 msgstr "{position} / {count}."
 
-msgid "Repeat this line."
-msgstr "Bu satırı tekrarla."
-
 msgid "Return to the previous menu."
 msgstr "Önceki menüye dön."
+
+msgid "Repeat this line."
+msgstr "Bu satırı tekrarla."
 
 msgid ""
 "Up and Down read a line at a time, Enter repeats it, Escape goes back."
@@ -22644,6 +22850,14 @@ msgstr ""
 msgid "job"
 msgstr "iş"
 
+msgid "Choose Back or use a two-finger scrub to return to the terminal."
+msgstr "Terminale dönmek için “Geri”yi seç veya iki parmağınla Z çiz."
+
+msgid ""
+"Quit to main menu saves your career and returns you to the title screen."
+msgstr ""
+"“Ana menüye çık” kariyerini kaydeder ve seni başlık ekranına döndürür."
+
 #. placeholders: {city_name}
 msgid "You are in {city_name}."
 msgstr "{city_name} şehrindesiniz."
@@ -23294,6 +23508,29 @@ msgstr ""
 msgid "Press Enter again to do it."
 msgstr "Yapmak için yeniden Enter'a basın."
 
+#. placeholders: {carrier}, {grouped}
+msgid ""
+"Going back to company driving hands every tractor and trailer you own back "
+"to {carrier} for {grouped} dollars, and puts you in a carrier tractor on "
+"company wages. Your US authority ends with it. Press Enter again to do it."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Your US authority ends with it."
+msgstr ""
+
+#. placeholders: {carrier}, {grouped}
+msgid ""
+"Going back to company driving hands every tractor and trailer you own back "
+"to {carrier} for {grouped} dollars, and puts you in a carrier tractor on "
+"company wages. Your Canadian authority ends with it. Press Enter again to "
+"do it."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Your Canadian authority ends with it."
+msgstr ""
+
 msgid "Not available yet."
 msgstr "Henüz kullanılamıyor."
 
@@ -23372,15 +23609,13 @@ msgstr "Kendi yetki belgesiyle çalışma kilitli. {join}"
 msgid "Dispatch now lists direct freight."
 msgstr "Sevkiyat artık doğrudan yükleri listeliyor."
 
-#. placeholders: {grouped}, {grouped2}
+#. placeholders: {cost}, {left}
 msgid ""
-"Own authority active. Startup cost {grouped} dollars. You have {grouped2} "
-"dollars left. Dispatch now lists direct freight. Settlement includes "
-"insurance, compliance, trailer, truck and billing fees."
+"Own authority active. Startup cost {cost} dollars. You have {left} dollars "
+"left. Dispatch now lists direct freight. Settlement includes insurance, "
+"compliance, trailer, truck and billing fees. US authority is a separate "
+"application on this screen."
 msgstr ""
-"Kendi yetki belgeniz etkin. Başlangıç maliyeti {grouped} dolar. {grouped2} "
-"dolarınız kaldı. Sevkiyat artık doğrudan yükleri listeliyor. Hesap kesimi "
-"sigorta, uyum, dorse, tır ve faturalama ücretlerini içerir."
 
 #. one sentence of a longer line
 msgid ""
@@ -23388,10 +23623,26 @@ msgid ""
 msgstr ""
 "Hesap kesimi sigorta, uyum, dorse, tır ve faturalama ücretlerini içerir."
 
-#. placeholders: {grouped}
+#. placeholders: {cost}
 #. one sentence of a longer line
-msgid "Startup cost {grouped} dollars."
-msgstr "Başlangıç maliyeti {grouped} dolar."
+msgid "Startup cost {cost} dollars."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "US authority is a separate application on this screen."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Canadian authority is a separate application on this screen."
+msgstr ""
+
+#. placeholders: {cost}, {left}
+msgid ""
+"Own authority active. Startup cost {cost} dollars. You have {left} dollars "
+"left. Dispatch now lists direct freight. Settlement includes insurance, "
+"compliance, trailer, truck and billing fees. Canadian authority is a "
+"separate application on this screen."
+msgstr ""
 
 #. one sentence of a longer line
 msgid "Business status."
@@ -23800,6 +24051,135 @@ msgstr ""
 msgid "Return to the terminal menu."
 msgstr "Terminal menüsüne dön."
 
+msgid "US authority: active"
+msgstr ""
+
+msgid "Canadian authority: active"
+msgstr ""
+
+msgid ""
+"Dispatch lists loads into the United States, and through it to other "
+"provinces."
+msgstr ""
+
+msgid "Dispatch lists loads into Canada, and through Canada to Alaska."
+msgstr ""
+
+#. placeholders: {day}
+msgid "US authority: applied, approval expected {day}"
+msgstr ""
+
+#. placeholders: {day}
+msgid "Canadian authority: applied, approval expected {day}"
+msgstr ""
+
+msgid "Loads into the United States open when the approval comes through."
+msgstr ""
+
+msgid "Loads into Canada open when the approval comes through."
+msgstr ""
+
+#. placeholders: {fee}
+msgid "Apply for US authority: {fee} dollars"
+msgstr ""
+
+#. placeholders: {fee}
+msgid "Apply for Canadian authority: {fee} dollars"
+msgstr ""
+
+msgid ""
+"Opens loads into the United States, and through it to other provinces. "
+"Approval takes about 10 days."
+msgstr ""
+
+msgid ""
+"Opens loads into Canada, and through Canada to Alaska. Approval takes about "
+"10 days."
+msgstr ""
+
+msgid "US authority locked"
+msgstr ""
+
+msgid "Canadian authority locked"
+msgstr ""
+
+msgid "What the application still needs."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "US authority locked."
+msgstr ""
+
+#. placeholders: {reasons}
+msgid "US authority locked. {reasons}"
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Canadian authority locked."
+msgstr ""
+
+#. placeholders: {reasons}
+msgid "Canadian authority locked. {reasons}"
+msgstr ""
+
+#. placeholders: {fee}
+#. one sentence of a longer line
+msgid "Applied for US authority: {fee} dollars."
+msgstr ""
+
+#. placeholders: {fee}, {left}
+msgid ""
+"Applied for US authority: {fee} dollars. You have {left} dollars left. "
+"Approval takes about 10 days and comes through while you drive."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Approval takes about 10 days and comes through while you drive."
+msgstr ""
+
+#. placeholders: {left}
+#. one sentence of a longer line
+msgid "You have {left} dollars left."
+msgstr ""
+
+#. placeholders: {fee}
+#. one sentence of a longer line
+msgid "Applied for Canadian authority: {fee} dollars."
+msgstr ""
+
+#. placeholders: {fee}, {left}
+msgid ""
+"Applied for Canadian authority: {fee} dollars. You have {left} dollars "
+"left. Approval takes about 10 days and comes through while you drive."
+msgstr ""
+
+#. placeholders: {day}
+#. one sentence of a longer line
+msgid "Approval expected {day}."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "US authority applied for."
+msgstr ""
+
+#. placeholders: {day}
+msgid "US authority applied for. Approval expected {day}."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Canadian authority applied for."
+msgstr ""
+
+#. placeholders: {day}
+msgid "Canadian authority applied for. Approval expected {day}."
+msgstr ""
+
+msgid "US authority active."
+msgstr ""
+
+msgid "Canadian authority active."
+msgstr ""
+
 msgid "Owner-operator buy-in"
 msgstr "Kendi tırının sahibi şoför geçişi"
 
@@ -23968,9 +24348,6 @@ msgstr ""
 
 msgid "United States"
 msgstr ""
-
-msgid "Canada"
-msgstr "Kanada"
 
 #. placeholders: {offer}, {country}
 msgid "Move to {offer}, {country}"
@@ -26588,9 +26965,6 @@ msgid ""
 "in-transit manifest for this load."
 msgstr ""
 
-msgid "the United States"
-msgstr "Amerika Birleşik Devletleri"
-
 msgid "Answer the officer's questions and hand over your documents"
 msgstr "Memurun sorularını yanıtlayın ve belgelerinizi verin"
 
@@ -26896,14 +27270,26 @@ msgstr ""
 "radyo açık da kapalı da olsa."
 
 #. placeholders: {favorite}
-msgid "{favorite} saves the station as a favorite or removes it."
-msgstr "{favorite} istasyonu favorilere kaydeder ya da çıkarır."
+#. one sentence of a longer line
+msgid "{favorite} saves the station as a favorite."
+msgstr ""
+
+#. placeholders: {favorite}, {remove_favorite}
+msgid ""
+"{favorite} saves the station as a favorite. {remove_favorite} removes it "
+"from favorites."
+msgstr ""
+
+#. placeholders: {remove_favorite}
+#. one sentence of a longer line
+msgid "{remove_favorite} removes it from favorites."
+msgstr ""
 
 #. placeholders: {radio_status}
-msgid "{radio_status} speaks station, volume, and streamer-safe status."
+msgid ""
+"{radio_status} speaks station, favorite status, volume, and streamer-safe "
+"status."
 msgstr ""
-"{radio_status} istasyonu, ses düzeyini ve yayıncılar için güvenli olup "
-"olmadığını söyler."
 
 #. placeholders: {now_playing}
 msgid "{now_playing} speaks the song when the station sends it."
@@ -27364,11 +27750,10 @@ msgstr ""
 
 #. placeholders: {radio}, {favorite}, {radio_status}, {now_playing}
 msgid ""
-"{radio} turns the radio on or off, {favorite} saves a favorite, "
-"{radio_status} reads radio status, and {now_playing} says what is playing."
+"{radio} turns the radio on or off, {favorite} saves or removes a favorite, "
+"{radio_status} reads radio status including whether the station is a "
+"favorite, and {now_playing} says what is playing."
 msgstr ""
-"{radio} radyoyu açar ya da kapatır, {favorite} favori kaydeder, "
-"{radio_status} radyo durumunu okur, {now_playing} çalanı söyler."
 
 msgid "Start pauses and unpauses."
 msgstr "Start duraklatır ve devam ettirir."
@@ -42251,21 +42636,6 @@ msgstr ""
 "Üçü de çok yakından takip cezasından uzak kalır. Yukarıdaki ön ayar bunu "
 "hiç değiştirmez."
 
-#. one sentence of a longer line
-msgid "Enter adds or removes it."
-msgstr ""
-
-#. placeholders: {station_format}, {megabytes}
-#. one sentence of a longer line
-msgid "{station_format} radio, an optional {megabytes} megabyte download."
-msgstr ""
-
-#. placeholders: {station_format}, {megabytes}
-msgid ""
-"{station_format} radio, an optional {megabytes} megabyte download. Enter "
-"adds or removes it."
-msgstr ""
-
 msgid ""
 "Realistic turns on every assist except facility stopping assistance, sets "
 "descent speed control to Light, and leaves lane keeping off. Balanced adds "
@@ -42794,6 +43164,24 @@ msgstr ""
 "da sol ok bunu değiştirir."
 
 msgid ""
+"How far the phone tilts from level before it steers at all. A bigger number "
+"lets the phone shake or drift more without steering. Flick up or down to "
+"change it."
+msgstr ""
+
+msgid ""
+"How far the phone tilts from level before it steers at all. A bigger number "
+"lets the phone shake or drift more without steering. D-pad Right or Left "
+"changes it."
+msgstr ""
+
+msgid ""
+"How far the phone tilts from level before it steers at all. A bigger number "
+"lets the phone shake or drift more without steering. Right or Left arrow "
+"changes it."
+msgstr ""
+
+msgid ""
 "How far the phone tilts for full steering. A smaller number steers harder. "
 "Flick up or down to change it."
 msgstr ""
@@ -42832,6 +43220,10 @@ msgstr "Eğimle direksiyon: Kapalı"
 #. placeholders: {touch_tilt_full}
 msgid "Tilt for full steering: {touch_tilt_full} degrees"
 msgstr "Tam direksiyon için eğim: {touch_tilt_full} derece"
+
+#. placeholders: {touch_tilt_dead}
+msgid "Tilt dead zone: {touch_tilt_dead} degrees"
+msgstr ""
 
 #. placeholders: {touch_deep_swipe_points}
 msgid "Deep swipe starts at: {touch_deep_swipe_points}"
@@ -44937,22 +45329,6 @@ msgstr ""
 "Ses düzeyini yüzde onluk adımlarla değiştirmek için Shift'i basılı tutun: "
 "Page Up ya da semicolon açar, Page Down ya da apostrophe kısar."
 
-#. placeholders: {control_radio_favorite}
-#. one sentence of a longer line
-msgid "{control_radio_favorite} saves or removes a favorite."
-msgstr "{control_radio_favorite} bir favoriyi kaydeder ya da kaldırır."
-
-#. placeholders: {control_radio_favorite}, {control_radio_status}, {control_radio_now_playing}
-msgid ""
-"{control_radio_favorite} saves or removes a favorite. "
-"{control_radio_status} reads station, reception, volume, and streamer-safe "
-"status. {control_radio_now_playing} reads available song information."
-msgstr ""
-"{control_radio_favorite} bir favoriyi kaydeder ya da kaldırır. "
-"{control_radio_status} istasyonu, çekim kalitesini, ses düzeyini ve yayıncı "
-"için güvenli mod durumunu okur. {control_radio_now_playing} mevcut şarkı "
-"bilgisini okur."
-
 #. placeholders: {control_radio_now_playing}
 #. one sentence of a longer line
 msgid "{control_radio_now_playing} reads available song information."
@@ -44961,11 +45337,27 @@ msgstr "{control_radio_now_playing} mevcut şarkı bilgisini okur."
 #. placeholders: {control_radio_status}
 #. one sentence of a longer line
 msgid ""
-"{control_radio_status} reads station, reception, volume, and streamer-safe "
-"status."
+"{control_radio_status} reads station, favorite status, reception, volume, "
+"and streamer-safe status."
 msgstr ""
-"{control_radio_status} istasyonu, çekim kalitesini, ses düzeyini ve yayıncı "
-"için güvenli mod durumunu okur."
+
+#. placeholders: {key_radio_favorite}
+#. one sentence of a longer line
+msgid "{key_radio_favorite} saves a favorite."
+msgstr ""
+
+#. placeholders: {key_radio_favorite}, {key_radio_remove_favorite}, {control_radio_status}, {control_radio_now_playing}
+msgid ""
+"{key_radio_favorite} saves a favorite. {key_radio_remove_favorite} removes "
+"it. {control_radio_status} reads station, favorite status, reception, "
+"volume, and streamer-safe status. {control_radio_now_playing} reads "
+"available song information."
+msgstr ""
+
+#. placeholders: {key_radio_remove_favorite}
+#. one sentence of a longer line
+msgid "{key_radio_remove_favorite} removes it."
+msgstr ""
 
 msgid ""
 "Radio status lists receivable stations. Use the Radio app to choose or "
@@ -45778,13 +46170,10 @@ msgstr ""
 "yayın ya da web istasyonları vardır."
 
 msgid ""
-"Radio status reads station, reception, volume, and streamer-safe status. "
-"What the radio is playing reads available song information. Both are under "
-"Radio and CB."
+"Save or remove a favorite under Radio and CB. Radio status reads station, "
+"favorite status, reception, volume, and streamer-safe status. What the "
+"radio is playing reads available song information."
 msgstr ""
-"Radyo durumu istasyonu, çekim kalitesini, ses düzeyini ve yayıncı için "
-"güvenli mod durumunu okur. Radyoda ne çalıyor, mevcut şarkı bilgisini okur. "
-"İkisi de Radyo ve telsiz altındadır."
 
 msgid ""
 "Original uses the licensed menu and Roadhouse tracks. Synthesized plays "
@@ -46241,6 +46630,11 @@ msgid ""
 msgstr ""
 "Dokunma hareketleri altında Eğimle direksiyon açıksa telefonu eğmek de "
 "direksiyonu çevirir. Şerit takibi tamken bir eğme bir şerit değiştirir."
+
+msgid ""
+"If small movements of the phone steer, raise Tilt dead zone or Tilt for "
+"full steering under Touch gestures, so the phone has to tilt further."
+msgstr ""
 
 msgid ""
 "With lane keeping off and curve assistance off, swipe and hold toward a "
@@ -47990,6 +48384,19 @@ msgstr ""
 "Çökmeden sonra bir daha sormaz. Ayarlar menüsündeki Sorun bildirimleri "
 "seçeneğinden tekrar açabilirsiniz."
 
+msgid "Radio stations"
+msgstr ""
+
+msgid "Add or remove Freight Fate's radio station downloads."
+msgstr ""
+
+msgid "Downloads every station pack you do not have, one at a time."
+msgstr ""
+
+#. placeholders: {download_all_text}
+msgid "Download all: {download_all_text}"
+msgstr ""
+
 #. placeholders: {station_name}
 #. one sentence of a longer line
 msgid "Add {station_name}?"
@@ -48011,7 +48418,8 @@ msgstr ""
 msgid "No"
 msgstr ""
 
-msgid "Leaves it out. You can add it later in Settings, Audio."
+msgid ""
+"Leaves it out. You can add it later in Settings, Audio, Radio stations."
 msgstr ""
 
 msgid "Save file changed outside the game"
@@ -48270,6 +48678,24 @@ msgstr ""
 "Ekran klavyesiyle yazın, sonra iki kez dokunun. Harfleri gözden geçirmek "
 "için sola veya sağa kısa kaydırın. Başa ya da sona gitmek için üç parmakla "
 "yukarı veya aşağı, iptal etmek için iki parmakla aşağı kısa kaydırın."
+
+msgid ""
+"Type with the on-screen keyboard. In the text field, choose Characters in "
+"the VoiceOver rotor, then flick up or down to move the cursor. Use Delete "
+"to remove the character before the cursor, Return to confirm, or a "
+"two-finger scrub to cancel."
+msgstr ""
+
+msgid ""
+"Type with your keyboard. Use the left and right arrow keys to review "
+"letters, Return to confirm, or Escape to cancel."
+msgstr ""
+
+msgid ""
+"In the text field, choose Characters in the VoiceOver rotor, then flick up "
+"or down to move the cursor. Use Return to confirm, or a two-finger scrub to "
+"cancel."
+msgstr ""
 
 msgid "Text"
 msgstr "Metin"
@@ -50264,6 +50690,18 @@ msgstr "{count} santimetre"
 
 msgid "{count} centimeter"
 msgstr "{count} santimetre"
+
+#~ msgid "Startup cost {grouped} dollars."
+#~ msgstr "Başlangıç maliyeti {grouped} dolar."
+
+#~ msgid ""
+#~ "Own authority active. Startup cost {grouped} dollars. You have {grouped2} "
+#~ "dollars left. Dispatch now lists direct freight. Settlement includes "
+#~ "insurance, compliance, trailer, truck and billing fees."
+#~ msgstr ""
+#~ "Kendi yetki belgeniz etkin. Başlangıç maliyeti {grouped} dolar. {grouped2} "
+#~ "dolarınız kaldı. Sevkiyat artık doğrudan yükleri listeliyor. Hesap kesimi "
+#~ "sigorta, uyum, dorse, tır ve faturalama ücretlerini içerir."
 
 #~ msgid ""
 #~ " You start at their {city} terminal, where your assigned truck is waiting."
