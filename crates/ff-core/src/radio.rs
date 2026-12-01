@@ -15,6 +15,7 @@
 //! a parameter -- the game crate wires all three.
 
 pub mod community;
+mod fallback;
 pub mod playlists;
 pub mod state;
 mod synth_dial;

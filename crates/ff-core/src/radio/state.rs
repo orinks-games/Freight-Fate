@@ -84,6 +84,11 @@ pub struct RadioState {
     /// switched, or a category jump starts a new one.
     sweep_order: Vec<String>,
     sweep_anchor: Option<(f64, f64)>,
+    /// The Roadhouse's station pack is not installed: see `fallback.rs`.
+    pub roadhouse_absent: bool,
+    /// A terrestrial station the radio landed on would not open, so later
+    /// landings go to The Eagle rather than down the band.
+    pub fallback_terrestrial_failed: bool,
 }
 
 /// How far the truck moves before a dial sweep's order is rebuilt.
@@ -110,6 +115,8 @@ impl RadioState {
             identity_siblings,
             sweep_order: Vec::new(),
             sweep_anchor: None,
+            roadhouse_absent: false,
+            fallback_terrestrial_failed: false,
         }
     }
 
@@ -627,52 +634,6 @@ impl RadioState {
         self.reception(&station)
     }
 
-    pub fn fallback_station(&self) -> RadioStation {
-        // The audible fallback first: losing a station must not mean
-        // silence (owner, 2026-08-31). `station_allowed` keeps this honest
-        // -- streamer-safe mode filters the real stream out, and an Eagle
-        // that failed to open sits in `unplayable_ids` -- so both of those
-        // still land on the silent satellite below, whose guarantee is
-        // exactly that it always "plays".
-        if let Some(station) = self.synth_fallback() {
-            return station;
-        }
-        if let Some(station) = self
-            .catalog
-            .iter()
-            .find(|s| s.id == super::AUDIBLE_FALLBACK_STATION_ID && self.station_allowed(s))
-        {
-            return station.clone();
-        }
-        if let Some(station) = self
-            .catalog
-            .iter()
-            .find(|s| s.fallback && self.station_allowed(s))
-        {
-            return station.clone();
-        }
-        if let Some(station) = self
-            .catalog
-            .iter()
-            .find(|s| !s.real_stream && self.station_allowed(s))
-        {
-            return station.clone();
-        }
-        self.catalog[0].clone()
-    }
-
-    pub fn fallback_reception(&self) -> RadioReception {
-        let station = self.fallback_station();
-        RadioReception {
-            station,
-            distance_miles: None,
-            signal: 1.0,
-            reason: "fallback".to_string(),
-            fallback: true,
-            streamed: false,
-        }
-    }
-
     pub fn status_text(&mut self) -> String {
         let reception = self.current_reception();
         let station = &reception.station;
@@ -975,10 +936,16 @@ impl RadioState {
             let refusal = backend
                 .refusal_note(&original.station)
                 .unwrap_or_else(|| Self::refusal_clause(&original.station));
+            // A landing that will not open goes to the next landing, not
+            // down its band (see `fallback.rs`).
+            let was_landing = self.fallback_station().id == original.station.id;
             self.mark_unplayable(&original.station.id.clone());
-            let replacement = self
-                .same_band_replacement(&original.station)
-                .unwrap_or_else(|| self.fallback_reception());
+            let replacement = if was_landing {
+                self.fallback_reception()
+            } else {
+                self.same_band_replacement(&original.station)
+                    .unwrap_or_else(|| self.fallback_reception())
+            };
             self.station_id = replacement.station.id.clone();
             if backend.play_reception(&replacement, self.volume).is_err() {
                 backend.stop_radio();
@@ -1045,6 +1012,7 @@ impl RadioState {
     /// would just find a sibling site pointed at the same dead URL and try
     /// it again.
     pub fn mark_unplayable(&mut self, station_id: &str) {
+        self.note_refusal(station_id);
         self.unplayable_ids.insert(station_id.to_string());
         let Some(station) = self.station_by_id(station_id) else {
             return;
@@ -1070,7 +1038,10 @@ impl RadioState {
         if !station.supported {
             return false;
         }
-        if self.unplayable_ids.contains(&station.id) || !self.synth_allows(station) {
+        if self.unplayable_ids.contains(&station.id)
+            || !self.synth_allows(station)
+            || !self.roadhouse_on_dial(station)
+        {
             return false;
         }
         if !station.real_stream && station.source_type != PERSONAL_PLAYLIST_SOURCE_TYPE {

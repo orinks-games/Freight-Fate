@@ -399,7 +399,7 @@ fn test_dead_stream_with_empty_band_still_reaches_the_fallback() {
     let mut backend = RecordingBackend::failing(&afn_refs);
 
     // Every AFN stream is dead: repeated failures burn through the band and
-    // the last handover lands on the safe fallback station.
+    // the last handover, with The Eagle dead too, lands on the Roadhouse.
     let mut action = radio.play(Some(&mut backend), "");
     for _ in 0..afn_ids.len() {
         if action.station.source_type != "afn" {
@@ -408,8 +408,8 @@ fn test_dead_stream_with_empty_band_still_reaches_the_fallback() {
         action = radio.play(Some(&mut backend), "");
     }
 
-    assert_eq!(action.station.id, SAFE_FALLBACK_STATION_ID);
-    assert_eq!(radio.station_id, SAFE_FALLBACK_STATION_ID);
+    assert_eq!(action.station.id, SAFE_ROUTE_PLAYLIST);
+    assert_eq!(radio.station_id, SAFE_ROUTE_PLAYLIST);
 }
 
 #[test]
@@ -1254,26 +1254,32 @@ fn test_the_safety_fallback_cannot_be_favorited() {
     assert!(radio.favorite_ids.is_empty());
 }
 
-/// Losing a station lands on the Eagle, not on silence (owner, 2026-08-31);
-/// streamer-safe mode still lands on the silent satellite, whose guarantee
-/// is exactly that nothing licensable plays.
+/// Losing a station lands on the nearest terrestrial station, The Eagle
+/// where there is none, and never on silence (owner, 2026-08-31 and
+/// 2026-11-30); streamer-safe mode lands on the Roadhouse.
 #[test]
-fn test_fallback_is_the_eagle_unless_streamer_safe() {
+fn test_fallback_is_terrestrial_then_the_eagle_unless_streamer_safe() {
     let mut radio = dallas_radio();
+    let landing = radio.fallback_station();
+    assert_eq!(dial_group(&landing), TERRESTRIAL_GROUP, "{}", landing.id);
+    radio.update_position(None, None);
     assert_eq!(radio.fallback_station().id, AUDIBLE_FALLBACK_STATION_ID);
 
     radio.streamer_safe = true;
-    assert_eq!(radio.fallback_station().id, SAFE_FALLBACK_STATION_ID);
+    assert_eq!(radio.fallback_station().id, SAFE_ROUTE_PLAYLIST);
 }
 
 /// An Eagle that failed to open must not be re-tuned forever: once struck
-/// unplayable, the fallback moves on to the silent satellite.
+/// unplayable, the fallback moves on to the Roadhouse, and with the
+/// Roadhouse gone too, to the silent satellite.
 #[test]
 fn test_fallback_skips_an_unplayable_eagle() {
-    let mut radio = dallas_radio();
+    let mut radio = RadioState::new(catalog());
     radio
         .unplayable_ids
         .insert(AUDIBLE_FALLBACK_STATION_ID.to_string());
+    assert_eq!(radio.fallback_station().id, SAFE_ROUTE_PLAYLIST);
+    radio.unplayable_ids.insert(SAFE_ROUTE_PLAYLIST.to_string());
     assert_eq!(radio.fallback_station().id, SAFE_FALLBACK_STATION_ID);
 }
 
@@ -2645,4 +2651,37 @@ fn a_real_station_lettered_like_the_sticky_is_imported_beside_it() {
         .iter()
         .any(|s| call_sign_base(&s.call_sign) == "KRTS"));
     let _ = std::fs::remove_dir_all(&root);
+}
+
+/// A terrestrial landing that will not open goes to The Eagle, not on down
+/// the band: each failed open is seconds of silence (Orinks, 2026-11-30).
+#[test]
+fn test_a_terrestrial_landing_that_will_not_open_goes_to_the_eagle() {
+    let mut radio = dallas_radio().with_station_id("nonexistent-station");
+    let landing = radio.fallback_station();
+    assert_eq!(dial_group(&landing), TERRESTRIAL_GROUP);
+    let mut backend = RecordingBackend::failing(&[landing.id.as_str()]);
+    let action = radio.play(Some(&mut backend), "");
+    assert_eq!(action.station.id, AUDIBLE_FALLBACK_STATION_ID);
+    assert!(radio.fallback_terrestrial_failed);
+    assert_eq!(radio.fallback_station().id, AUDIBLE_FALLBACK_STATION_ID);
+}
+
+/// A station the player tuned that will not open still hands over along
+/// its band, as before.
+#[test]
+fn test_a_tuned_terrestrial_station_that_will_not_open_still_hands_over() {
+    let mut radio = dallas_radio();
+    let landing = radio.fallback_station();
+    let other = radio
+        .receivable_stations()
+        .into_iter()
+        .find(|r| dial_group(&r.station) == TERRESTRIAL_GROUP && r.station.id != landing.id)
+        .expect("Dallas has two terrestrial stations")
+        .station;
+    radio.station_id = other.id.clone();
+    let mut backend = RecordingBackend::failing(&[other.id.as_str()]);
+    let action = radio.play(Some(&mut backend), "");
+    assert_eq!(dial_group(&action.station), TERRESTRIAL_GROUP);
+    assert!(!radio.fallback_terrestrial_failed);
 }
