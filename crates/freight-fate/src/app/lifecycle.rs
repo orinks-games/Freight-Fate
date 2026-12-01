@@ -61,7 +61,13 @@ impl App {
                     self.ctx.run_deferred();
                 }
             }
-            AppAction::SaveForBackground => self.save_for_background(),
+            AppAction::SaveForBackground => {
+                // The drivers board hears "Paused" first, on the presence
+                // worker: the system suspends the app a few seconds from
+                // here, and the change throttle used to hold the post past it.
+                self.ctx.services.online.app_backgrounded();
+                self.save_for_background();
+            }
             AppAction::RestoreStopSave => self.restore_stop_save(),
             AppAction::EndReportSession => crate::problem_reports::end_session(),
             AppAction::ResumeReportSession => {

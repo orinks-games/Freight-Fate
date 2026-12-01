@@ -915,8 +915,9 @@ Use a readout hotkey for a quick check of fuel or time left. Press Tab, or the r
 | ; / ' | Right stick left or right | The same, on keyboards where the Page keys are awkward: semicolon tunes to the previous station and apostrophe to the next. |
 | Ctrl with any tune key | Right bumper plus right stick left or right | Jump to the previous or next dial category: route playlist, Freight Fate stations, your playlists, favorites, terrestrial, AFN, satellite, international, fallback, web radio, and other stations. |
 | Shift with any tune key | Right stick up or down; hold it to keep stepping | Change the in-cab radio volume in 10 percent steps: up on Page Up or Shift+semicolon, down on Page Down or Shift+apostrophe. Works whether the radio is on or off, and speaks the new level. |
-| O | Right bumper plus right stick down | Save or unsave the current station as a favorite. Favorites become their own early dial category and play from anywhere on the map. |
-| Y | Right bumper plus left stick click | Speak radio station, source, signal or fallback state, volume, and streamer-safe status. |
+| O | Right bumper plus right stick down | Save the current station as a favorite. On a controller, this shortcut also removes a saved favorite. Favorites become their own early dial category and play from anywhere on the map. |
+| Shift+O | Driving commands | Remove the current station from favorites. |
+| Y | Right bumper plus left stick click | Speak radio station, whether it is a favorite, source, signal or fallback state, volume, and streamer-safe status. |
 | Shift+Y | Right bumper plus Back | Speak what the radio is playing right now. |
 | Tab | Right bumper plus Start | Grouped driving status screens. |
 
@@ -925,14 +926,14 @@ Use a readout hotkey for a quick check of fuel or time left. Press Tab, or the r
 | Route | Review your progress on the current route. |
 | Driver | Driver name, money, load, objective, truck fuel and damage, transmission, fatigue, hours, and deadline. |
 | Map | Route cities, highways, progress, next guidance, upcoming stops, map points, and toll exposure. |
-| Driver apps | A tablet-style app menu for Radio, Navigation, Weather, Traffic, Truck stops, Road chatter, and ELD. |
+| Driver apps | A tablet-style app menu for Radio, Navigation, Weather, Traffic, Truck stops, Road chatter, ELD, and Newspaper. |
 | Driving commands | Every driving command by name. Choose one to run it and return to the road. This is how a controller reaches the commands with no button of their own. |
 
 Inside a report, Up and Down move through the information, Enter repeats what you selected, and Escape returns. On a controller, use the D-pad, A, and B. See [Driver apps](#driver-apps) for the individual app walkthroughs.
 
 ## Driver apps
 
-Press Tab while driving, or the right bumper and Start on a controller, and choose Driver apps from Driving status. You'll find Radio, Navigation, Weather, Traffic, Truck stops, Road chatter, and ELD. Choose an app with Up and Down, then Enter. In a report, Up and Down move through the information and Enter repeats what you selected. Escape returns to Driver apps; from there, Escape takes you back to Driving status. On a controller, the D-pad moves, A opens or repeats, and B goes back.
+Press Tab while driving, or the right bumper and Start on a controller, and choose Driver apps from Driving status. You'll find Radio, Navigation, Weather, Traffic, Truck stops, Road chatter, and ELD. Newspaper joins them once orinks.net has published an issue. Choose an app with Up and Down, then Enter. In a report, Up and Down move through the information and Enter repeats what you selected. Escape returns to Driver apps; from there, Escape takes you back to Driving status. On a controller, the D-pad moves, A opens or repeats, and B goes back.
 
 ### Radio app
 
@@ -967,6 +968,14 @@ Road chatter gives informal reports from other drivers, including possible enfor
 ### ELD app
 
 ELD has your hours summary and the legal rest stops along your route. Use it when you're deciding whether you can reach the next stop before a limit. It also reminds you of Alt+A for time used, Alt+S for the break, and Alt+D for what ends the shift. Check again if traffic or weather makes the trip slower than expected.
+
+### Newspaper app
+
+**Newspaper** reads the latest issue of the weekly driver paper from orinks.net: driver news, new hires, records, carrier standings, freight and road reports, the blotter, achievements, game news, and the back page. The same screen opens from **Newspaper** on the main menu's Online menu, so you can read it off the road.
+
+Opening it says the paper's name, the issue, and the week it covers, then lists its sections. When the paper has a Since Monday summary of the week so far, it comes first. **Enter** opens a section. **Up** and **Down** move through its lines, **Enter** repeats a line, and **Escape** returns to the sections (controller: **D-pad**, **A**, and **B**).
+
+The game fetches the issue at launch and again when you open the app. It keeps the last issue, so the app opens without a connection. With Online services off, it keeps the issue it has and fetches nothing. Records and standings name only drivers who have Profile sharing on.
 
 ## Pause, save, and resume
 
@@ -1205,9 +1214,9 @@ The window can be resized or made full screen, and everything scales with it. To
 
 With the engine running, M switches the radio on or off. Page Down or apostrophe tunes forward, and Page Up or semicolon tunes backward. Hold Control to jump between categories.
 
-For volume, hold Shift: Page Up or semicolon raises it by ten percent, and Page Down or apostrophe lowers it. O saves the current station as a favorite, or removes it if it is already saved. Y reads radio status, while Shift+Y gives available song information.
+For volume, hold Shift: Page Up or semicolon raises it by ten percent, and Page Down or apostrophe lowers it. O saves the current station as a favorite, and Shift+O removes it. Y reads radio status, including whether the station is a favorite, while Shift+Y gives available song information.
 
-On a controller, the right stick runs the radio. Push it right or left to tune, and up or down to change the volume; hold it to keep stepping. With the right bumper held, up turns the radio on or off, down saves a favorite, and right or left changes category. The right bumper with the left stick click reads radio status, and the right bumper with Back says what's playing.
+On a controller, the right stick runs the radio. Push it right or left to tune, and up or down to change the volume; hold it to keep stepping. With the right bumper held, up turns the radio on or off, down saves or removes a favorite, and right or left changes category. The right bumper with the left stick click reads radio status, and the right bumper with Back says what's playing.
 
 ### Finding a station
 
@@ -1261,7 +1270,7 @@ Your public profile can show lifetime earnings, but it doesn't publish current c
 
 Cloud backup uploads privately after each save and keeps ten accepted revisions per career, for up to ten careers. A 2.0 career backs up under its own name with "(Career 2)" on the end, such as Road Star (Career 2), so it never replaces the 1.9 backup of the same driver. A 1.9 backup restored in 2.0 becomes a 2.0 career. Connecting your account enables it. Restoring verifies the signature and keeps the replaced local save as a fallback. Back up this career now sends a backup immediately. Removing an old cloud career doesn't remove the local one.
 
-
+With profile sharing on, you're listed on Drivers on duty from the moment you start a drive until you quit to the main menu, close the game, or nothing happens for half an hour. Pausing, loading at a pickup and standing at the terminal between loads keep you listed; a pause longer than a minute shows you as paused.
 
 ## Common questions
 

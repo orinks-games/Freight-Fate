@@ -2222,6 +2222,9 @@ msgstr ""
 msgid "background"
 msgstr ""
 
+msgid "ending"
+msgstr ""
+
 #. placeholders: {path}
 msgid "Not a Freight Fate sound pack: {path}"
 msgstr "这不是Freight Fate声音包：{path}"
@@ -12119,10 +12122,16 @@ msgstr "收藏"
 msgid "on"
 msgstr "开启"
 
-msgid "streamer-safe"
+msgid "Favorite"
+msgstr "已收藏"
+
+msgid "Not a favorite"
+msgstr "未收藏"
+
+msgid "Streamer-safe"
 msgstr "直播安全"
 
-msgid "streamer-safe off"
+msgid "Streamer-safe off"
 msgstr "直播安全关闭"
 
 #. placeholders: {state}
@@ -12130,13 +12139,13 @@ msgstr "直播安全关闭"
 msgid "Radio {state}."
 msgstr "电台{state}。"
 
-#. placeholders: {state}, {display_name}, {format}, {signal_label}, {round_py_int}, {safety}, {source}
+#. placeholders: {state}, {display_name}, {format}, {signal_label}, {round_py_int}, {safety}, {source}, {favorite}
 msgid ""
 "Radio {state}. {display_name}, {format}. {signal_label}. Volume "
-"{round_py_int} percent. {safety}. Source: {source}."
+"{round_py_int} percent. {safety}. Source: {source}. {favorite}."
 msgstr ""
 "电台{state}。{display_name}，{format}。{signal_label}。音量百分之{round_py_int}。{safety"
-"}。来源：{source}。"
+"}。来源：{source}。{favorite}。"
 
 #. placeholders: {source}
 #. one sentence of a longer line
@@ -12222,6 +12231,14 @@ msgstr "{display_name}已停播。本次游戏剩下的时间里，它会从频�
 
 msgid "The safety fallback is always on the dial."
 msgstr "安全备用电台始终在频道列表里。"
+
+#. placeholders: {name}
+msgid "{name} is already a favorite."
+msgstr ""
+
+#. placeholders: {name}
+msgid "{name} is not a favorite."
+msgstr ""
 
 #. placeholders: {display_name}
 msgid "Removed {display_name} from favorites."
@@ -18285,6 +18302,9 @@ msgstr "收音机开关"
 msgid "Save the station as a favorite"
 msgstr "把这个电台存为收藏"
 
+msgid "Remove the station from favorites"
+msgstr ""
+
 msgid "Tune to the next radio station"
 msgstr "调到下一个电台"
 
@@ -19687,11 +19707,11 @@ msgstr "没有可用的选项。"
 msgid "{position} of {count}."
 msgstr "第 {position} 项，共 {count} 项。"
 
-msgid "Repeat this line."
-msgstr "重复这一行。"
-
 msgid "Return to the previous menu."
 msgstr "返回上一个菜单。"
+
+msgid "Repeat this line."
+msgstr "重复这一行。"
 
 msgid ""
 "Up and Down read a line at a time, Enter repeats it, Escape goes back."
@@ -20981,6 +21001,13 @@ msgstr "你在{city_name}。"
 #. placeholders: {city_name}, {city_state}
 msgid "You are in {city_name}, {city_state}."
 msgstr "你在{city_name}，{city_state}。"
+
+msgid "Choose Back or use a two-finger scrub to return to the terminal."
+msgstr "选择“Back”，或用两根手指划出 Z 字，即可返回货运站。"
+
+msgid ""
+"Quit to main menu saves your career and returns you to the title screen."
+msgstr "“退出到主菜单”会保存你的生涯并返回标题画面。"
 
 msgid "Terminal"
 msgstr "场站"
@@ -25003,12 +25030,26 @@ msgid ""
 msgstr "Shift 加上调台键以 10% 为单位调整收音机音量，收音机开着或关着都可以。"
 
 #. placeholders: {favorite}
-msgid "{favorite} saves the station as a favorite or removes it."
-msgstr "{favorite} 将电台加入收藏或移出收藏。"
+#. one sentence of a longer line
+msgid "{favorite} saves the station as a favorite."
+msgstr ""
+
+#. placeholders: {favorite}, {remove_favorite}
+msgid ""
+"{favorite} saves the station as a favorite. {remove_favorite} removes it "
+"from favorites."
+msgstr ""
+
+#. placeholders: {remove_favorite}
+#. one sentence of a longer line
+msgid "{remove_favorite} removes it from favorites."
+msgstr ""
 
 #. placeholders: {radio_status}
-msgid "{radio_status} speaks station, volume, and streamer-safe status."
-msgstr "{radio_status} 说出电台、音量和直播安全状态。"
+msgid ""
+"{radio_status} speaks station, favorite status, volume, and streamer-safe "
+"status."
+msgstr ""
 
 #. placeholders: {now_playing}
 msgid "{now_playing} speaks the song when the station sends it."
@@ -25404,11 +25445,10 @@ msgstr "{category_prev} 或 {category_next} 切换收音机分类。"
 
 #. placeholders: {radio}, {favorite}, {radio_status}, {now_playing}
 msgid ""
-"{radio} turns the radio on or off, {favorite} saves a favorite, "
-"{radio_status} reads radio status, and {now_playing} says what is playing."
+"{radio} turns the radio on or off, {favorite} saves or removes a favorite, "
+"{radio_status} reads radio status including whether the station is a "
+"favorite, and {now_playing} says what is playing."
 msgstr ""
-"{radio} 开关收音机，{favorite} 保存收藏，{radio_status} 读出收音机状态，{now_playing} "
-"说出正在播放的内容。"
 
 msgid "Start pauses and unpauses."
 msgstr "Start 暂停和继续。"
@@ -39373,6 +39413,24 @@ msgstr ""
 "。"
 
 msgid ""
+"How far the phone tilts from level before it steers at all. A bigger number "
+"lets the phone shake or drift more without steering. Flick up or down to "
+"change it."
+msgstr ""
+
+msgid ""
+"How far the phone tilts from level before it steers at all. A bigger number "
+"lets the phone shake or drift more without steering. D-pad Right or Left "
+"changes it."
+msgstr ""
+
+msgid ""
+"How far the phone tilts from level before it steers at all. A bigger number "
+"lets the phone shake or drift more without steering. Right or Left arrow "
+"changes it."
+msgstr ""
+
+msgid ""
 "How far the phone tilts for full steering. A smaller number steers harder. "
 "Flick up or down to change it."
 msgstr "手机倾斜多少算打满方向。数字越小，转向越猛。向上或向下轻扫来更改。"
@@ -39405,6 +39463,10 @@ msgstr "倾斜转向：关闭"
 #. placeholders: {touch_tilt_full}
 msgid "Tilt for full steering: {touch_tilt_full} degrees"
 msgstr "打满方向的倾斜角度：{touch_tilt_full}度"
+
+#. placeholders: {touch_tilt_dead}
+msgid "Tilt dead zone: {touch_tilt_dead} degrees"
+msgstr ""
 
 #. placeholders: {touch_deep_swipe_points}
 msgid "Deep swipe starts at: {touch_deep_swipe_points}"
@@ -41116,20 +41178,6 @@ msgid ""
 "raises it, Page Down or apostrophe lowers it."
 msgstr "按住Shift以百分之10为一档调音量：Page Up或分号调高，Page Down或单引号调低。"
 
-#. placeholders: {control_radio_favorite}
-#. one sentence of a longer line
-msgid "{control_radio_favorite} saves or removes a favorite."
-msgstr "{control_radio_favorite}保存或移除收藏。"
-
-#. placeholders: {control_radio_favorite}, {control_radio_status}, {control_radio_now_playing}
-msgid ""
-"{control_radio_favorite} saves or removes a favorite. "
-"{control_radio_status} reads station, reception, volume, and streamer-safe "
-"status. {control_radio_now_playing} reads available song information."
-msgstr ""
-"{control_radio_favorite}保存或移除收藏。{control_radio_status}读出电台、信号、音量和直播安全状态。{con"
-"trol_radio_now_playing}读出可用的歌曲信息。"
-
 #. placeholders: {control_radio_now_playing}
 #. one sentence of a longer line
 msgid "{control_radio_now_playing} reads available song information."
@@ -41138,9 +41186,27 @@ msgstr "{control_radio_now_playing}读出可用的歌曲信息。"
 #. placeholders: {control_radio_status}
 #. one sentence of a longer line
 msgid ""
-"{control_radio_status} reads station, reception, volume, and streamer-safe "
-"status."
-msgstr "{control_radio_status}读出电台、信号、音量和直播安全状态。"
+"{control_radio_status} reads station, favorite status, reception, volume, "
+"and streamer-safe status."
+msgstr ""
+
+#. placeholders: {key_radio_favorite}
+#. one sentence of a longer line
+msgid "{key_radio_favorite} saves a favorite."
+msgstr ""
+
+#. placeholders: {key_radio_favorite}, {key_radio_remove_favorite}, {control_radio_status}, {control_radio_now_playing}
+msgid ""
+"{key_radio_favorite} saves a favorite. {key_radio_remove_favorite} removes "
+"it. {control_radio_status} reads station, favorite status, reception, "
+"volume, and streamer-safe status. {control_radio_now_playing} reads "
+"available song information."
+msgstr ""
+
+#. placeholders: {key_radio_remove_favorite}
+#. one sentence of a longer line
+msgid "{key_radio_remove_favorite} removes it."
+msgstr ""
 
 msgid ""
 "Radio status lists receivable stations. Use the Radio app to choose or "
@@ -41784,10 +41850,10 @@ msgstr ""
 "Fate电台、收藏，以及广播或网络电台。"
 
 msgid ""
-"Radio status reads station, reception, volume, and streamer-safe status. "
-"What the radio is playing reads available song information. Both are under "
-"Radio and CB."
-msgstr "“收音机状态”读出电台、信号、音量和直播安全状态。“收音机在播什么”读出可用的歌曲信息。两者都在“收音机与CB电台”里。"
+"Save or remove a favorite under Radio and CB. Radio status reads station, "
+"favorite status, reception, volume, and streamer-safe status. What the "
+"radio is playing reads available song information."
+msgstr ""
 
 msgid ""
 "Original uses the licensed menu and Roadhouse tracks. Synthesized plays "
@@ -42126,6 +42192,11 @@ msgid ""
 "With Tilt steering on under Touch gestures, tilting the phone steers too. "
 "With lane keeping on full, a tilt changes one lane."
 msgstr "在“触摸手势”里开启倾斜转向后，倾斜手机也能转向。车道保持为完全时，倾斜一次换一条车道。"
+
+msgid ""
+"If small movements of the phone steer, raise Tilt dead zone or Tilt for "
+"full steering under Touch gestures, so the phone has to tilt further."
+msgstr ""
 
 msgid ""
 "With lane keeping off and curve assistance off, swipe and hold toward a "
@@ -43858,6 +43929,24 @@ msgid ""
 "review the letters, flick up or down with three fingers to jump to the "
 "start or end, and flick down with two fingers to cancel."
 msgstr "用屏幕键盘输入，然后双击。向左或向右轻扫检查字母，三指向上或向下轻扫跳到开头或结尾，双指向下轻扫取消。"
+
+msgid ""
+"Type with the on-screen keyboard. In the text field, choose Characters in "
+"the VoiceOver rotor, then flick up or down to move the cursor. Use Delete "
+"to remove the character before the cursor, Return to confirm, or a "
+"two-finger scrub to cancel."
+msgstr ""
+
+msgid ""
+"Type with your keyboard. Use the left and right arrow keys to review "
+"letters, Return to confirm, or Escape to cancel."
+msgstr ""
+
+msgid ""
+"In the text field, choose Characters in the VoiceOver rotor, then flick up "
+"or down to move the cursor. Use Return to confirm, or a two-finger scrub to "
+"cancel."
+msgstr ""
 
 msgid "Text"
 msgstr "文本"

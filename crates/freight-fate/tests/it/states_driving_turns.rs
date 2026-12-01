@@ -127,6 +127,28 @@ fn a_street_chain(d: &mut DrivingState) {
     street_chain(d, 1.0, 0.5);
 }
 
+#[test]
+fn hos_uses_trip_elapsed_minutes_when_the_turn_changes_pacing() {
+    let mut app = TestApp::new();
+    let mut d = a_drive(&mut app);
+    street_chain(&mut d, 20.0, 0.5);
+    d.departure_checked = true;
+    d.trip.position_mi = 0.56;
+    d.trip.truck.set_air_ready(false);
+    mph(&mut d, 24.0);
+    let before_min = d.trip.game_minutes;
+    let before_hos = hos_of(&app.ctx).driving_min;
+
+    app.ctx.input.begin_frame(DT);
+    d.update_frame(&mut app.ctx, DT);
+
+    let elapsed_min = d.trip.game_minutes - before_min;
+    let resampled_min = DT * d.trip.effective_time_scale() / 60.0;
+    assert!(elapsed_min > 0.0);
+    assert!((elapsed_min - resampled_min).abs() > 1e-6);
+    assert!((hos_of(&app.ctx).driving_min - before_hos - elapsed_min).abs() < 1e-9);
+}
+
 fn alt(k: Key) -> InputEvent {
     InputEvent::key_mods(k, Mods::ALT)
 }

@@ -298,6 +298,7 @@ impl Group {
                 Entry::Value(Value::RadioVolume),
                 Entry::Value(Value::RadioCategory),
                 Run(Action::RadioFavorite),
+                Run(Action::RadioRemoveFavorite),
                 Run(Action::RadioStatus),
                 Run(Action::RadioNowPlaying),
                 Run(Action::Cb),

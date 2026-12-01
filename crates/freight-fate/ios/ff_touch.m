@@ -6,7 +6,8 @@
 // VoiceOver on or off. The standard VoiceOver actions (double tap to
 // activate, swipe up and down on an adjustable element, the two-finger
 // scrub, the magic tap, the three-finger scroll) are answered too, for when
-// direct touch is not active.
+// direct touch is not active. While the system keyboard is open, it owns
+// VoiceOver touch exploration instead.
 //
 // The core rule: a flick is one step, a swipe and hold is continuous. A
 // stroke that travels ff_flick_points and lifts within ff_flick_seconds is
@@ -682,12 +683,77 @@ static FFDirection ff_direction(CGFloat dx, CGFloat dy) {
 
 @end
 
-@interface FFTouchView : UIView <UIGestureRecognizerDelegate>
+@interface FFTextField : UITextField <UITextFieldDelegate>
+@property(nonatomic, copy) NSString *publishedText;
+@property(nonatomic) NSUInteger publishedCursor;
+@property(nonatomic, strong) NSData *publishedBytes;
 @end
+
+@implementation FFTextField
+
+- (BOOL)textFieldShouldReturn:(UITextField *)textField {
+    ff_emit(FF_ACTIVATE);
+    return NO;
+}
+
+- (NSArray<UIKeyCommand *> *)keyCommands {
+    UIKeyCommand *escape = [UIKeyCommand keyCommandWithInput:UIKeyInputEscape
+                                              modifierFlags:0
+                                                     action:@selector(cancelField:)];
+    UIKeyCommand *paste = [UIKeyCommand keyCommandWithInput:@"v"
+                                             modifierFlags:UIKeyModifierControl
+                                                    action:@selector(paste:)];
+    if (@available(iOS 15.0, *)) {
+        paste.wantsPriorityOverSystemBehavior = YES;
+    }
+    return [(super.keyCommands ?: @[]) arrayByAddingObjectsFromArray:@[escape, paste]];
+}
+
+- (void)cancelField:(UIKeyCommand *)command {
+    [self accessibilityPerformEscape];
+}
+
+- (BOOL)accessibilityPerformEscape {
+    ff_emit(FF_ESCAPE);
+    return YES;
+}
+
+@end
+
+@interface FFTouchView : UIView <UIGestureRecognizerDelegate>
+@property(nonatomic) BOOL softwareKeyboardShown;
+- (BOOL)setFieldLabel:(NSString *)label text:(NSString *)text cursor:(NSUInteger)cursor;
+- (const char *)takeFieldEdit:(size_t *)len cursor:(size_t *)cursor;
+@end
+
+static __weak FFTouchView *ff_touch_surface;
+
+int32_t ff_touch_voice_over_running(void) {
+    return UIAccessibilityIsVoiceOverRunning();
+}
+
+int32_t ff_touch_software_keyboard_shown(void) {
+    return ff_touch_surface.softwareKeyboardShown;
+}
+
+int32_t ff_touch_set_field(const uint8_t *label, size_t labelLen, const uint8_t *text, size_t len, size_t cursor) {
+    if (!text) {
+        [ff_touch_surface setFieldLabel:nil text:nil cursor:0];
+        return 0;
+    }
+    NSString *name = [[NSString alloc] initWithBytes:label length:labelLen encoding:NSUTF8StringEncoding];
+    NSString *value = [[NSString alloc] initWithBytes:text length:len encoding:NSUTF8StringEncoding];
+    return [ff_touch_surface setFieldLabel:name text:value cursor:cursor];
+}
+
+const char *ff_touch_take_field_edit(size_t *len, size_t *cursor) {
+    return [ff_touch_surface takeFieldEdit:len cursor:cursor];
+}
 
 @implementation FFTouchView {
     UILongPressGestureRecognizer *_twoHold;
     UIRotationGestureRecognizer *_rotation;
+    FFTextField *_field;
     BOOL _rotationFired;
     BOOL _hornCancelled;
 }
@@ -713,6 +779,18 @@ static FFDirection ff_direction(CGFloat dx, CGFloat dy) {
     [center addObserver:self
                selector:@selector(voiceOverChanged:)
                    name:UIAccessibilityVoiceOverStatusDidChangeNotification
+                 object:nil];
+    [center addObserver:self
+               selector:@selector(keyboardWillShow:)
+                   name:UIKeyboardWillShowNotification
+                 object:nil];
+    [center addObserver:self
+               selector:@selector(keyboardDidShow:)
+                   name:UIKeyboardDidShowNotification
+                 object:nil];
+    [center addObserver:self
+               selector:@selector(keyboardDidHide:)
+                   name:UIKeyboardDidHideNotification
                  object:nil];
     if (@available(iOS 14.0, *)) {
         [center addObserver:self
@@ -845,7 +923,121 @@ static FFDirection ff_direction(CGFloat dx, CGFloat dy) {
 }
 
 - (void)voiceOverChanged:(NSNotification *)notification {
-    UIAccessibilityPostNotification(UIAccessibilityScreenChangedNotification, self);
+    if (!_field && (self.accessibilityTraits & UIAccessibilityTraitAllowsDirectInteraction)) {
+        UIAccessibilityPostNotification(UIAccessibilityScreenChangedNotification, self);
+    }
+}
+
+- (void)keyboardWillShow:(NSNotification *)notification {
+    self.accessibilityTraits &= ~UIAccessibilityTraitAllowsDirectInteraction;
+}
+
+- (void)keyboardDidShow:(NSNotification *)notification {
+    self.softwareKeyboardShown = YES;
+}
+
+- (void)keyboardDidHide:(NSNotification *)notification {
+    self.softwareKeyboardShown = NO;
+    self.accessibilityTraits |= UIAccessibilityTraitAllowsDirectInteraction;
+    if (!_field && UIAccessibilityIsVoiceOverRunning()) {
+        UIAccessibilityPostNotification(UIAccessibilityLayoutChangedNotification, self);
+    }
+}
+
+- (BOOL)setFieldLabel:(NSString *)label text:(NSString *)text cursor:(NSUInteger)cursor {
+    if (!text) {
+        if (_field) {
+            FFTextField *closed = _field;
+            _field = nil;
+            self.isAccessibilityElement = YES;
+            [closed resignFirstResponder];
+            [closed removeFromSuperview];
+            if (!self.softwareKeyboardShown && UIAccessibilityIsVoiceOverRunning()) {
+                UIAccessibilityPostNotification(UIAccessibilityLayoutChangedNotification, self);
+            }
+        }
+        return NO;
+    }
+    UIView *host = self.superview;
+    BOOL opening = !_field;
+    if (opening) {
+        if (!host.window) {
+            return NO;
+        }
+        _field = [[FFTextField alloc] initWithFrame:CGRectZero];
+        _field.delegate = _field;
+        _field.borderStyle = UITextBorderStyleRoundedRect;
+        _field.backgroundColor = UIColor.systemBackgroundColor;
+        _field.textColor = UIColor.labelColor;
+        _field.autocorrectionType = UITextAutocorrectionTypeNo;
+        _field.autocapitalizationType = UITextAutocapitalizationTypeNone;
+        _field.spellCheckingType = UITextSpellCheckingTypeNo;
+        _field.smartQuotesType = UITextSmartQuotesTypeNo;
+        _field.smartDashesType = UITextSmartDashesTypeNo;
+        _field.translatesAutoresizingMaskIntoConstraints = NO;
+        [host addSubview:_field];
+        UILayoutGuide *safe = host.safeAreaLayoutGuide;
+        NSLayoutYAxisAnchor *bottom = safe.bottomAnchor;
+        if (@available(iOS 15.0, *)) {
+            bottom = host.keyboardLayoutGuide.topAnchor;
+        }
+        [NSLayoutConstraint activateConstraints:@[
+            [_field.bottomAnchor constraintEqualToAnchor:bottom constant:-8],
+            [_field.leadingAnchor constraintEqualToAnchor:safe.leadingAnchor constant:8],
+            [_field.trailingAnchor constraintEqualToAnchor:safe.trailingAnchor constant:-8],
+            [_field.heightAnchor constraintEqualToConstant:44],
+        ]];
+    }
+    if (![_field.accessibilityLabel isEqualToString:label]) {
+        _field.accessibilityLabel = label;
+    }
+    if (opening) {
+        if (![_field becomeFirstResponder]) {
+            [_field removeFromSuperview];
+            _field = nil;
+            return NO;
+        }
+        self.isAccessibilityElement = NO;
+    }
+
+    BOOL textChanged = ![_field.text isEqualToString:text];
+    if (textChanged) {
+        _field.text = text;
+    }
+    NSInteger current = [_field offsetFromPosition:_field.beginningOfDocument
+                                        toPosition:_field.selectedTextRange.start ?: _field.endOfDocument];
+    if (opening || textChanged || current != (NSInteger)cursor) {
+        UITextPosition *position = [_field positionFromPosition:_field.beginningOfDocument
+                                                        offset:(NSInteger)cursor];
+        if (position) {
+            _field.selectedTextRange = [_field textRangeFromPosition:position toPosition:position];
+        }
+    }
+    _field.publishedText = text;
+    _field.publishedCursor = cursor;
+    if (opening) {
+        UIAccessibilityPostNotification(UIAccessibilityLayoutChangedNotification, _field);
+    }
+    return YES;
+}
+
+- (const char *)takeFieldEdit:(size_t *)len cursor:(size_t *)cursor {
+    FFTextField *field = _field;
+    if (!field || field.markedTextRange) {
+        return NULL;
+    }
+    NSString *text = field.text ?: @"";
+    NSUInteger offset = (NSUInteger)[field offsetFromPosition:field.beginningOfDocument
+                                                   toPosition:field.selectedTextRange.start ?: field.endOfDocument];
+    if ([text isEqualToString:field.publishedText] && offset == field.publishedCursor) {
+        return NULL;
+    }
+    field.publishedText = text;
+    field.publishedCursor = offset;
+    field.publishedBytes = [text dataUsingEncoding:NSUTF8StringEncoding];
+    *len = field.publishedBytes.length;
+    *cursor = offset;
+    return *len ? field.publishedBytes.bytes : "";
 }
 
 - (void)keyboardChanged:(NSNotification *)notification {
@@ -991,10 +1183,10 @@ int32_t ff_touch_install(void *window) {
     }
     FFTouchView *surface = [[FFTouchView alloc] initWithFrame:host.bounds];
     [host addSubview:surface];
+    ff_touch_surface = surface;
     ff_fingers_attach(surface);
     ff_defer_screen_edges(host.window.rootViewController);
     ff_no_editing_gestures(host.window.rootViewController);
     UIAccessibilityPostNotification(UIAccessibilityScreenChangedNotification, surface);
     return 1;
 }
-

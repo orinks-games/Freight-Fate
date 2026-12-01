@@ -11,10 +11,10 @@
 # that a path filter skips stays "expected -- waiting for status" forever,
 # so nothing here may be made required while the filter stays.
 #
-#   checks         fmt, the translation files, the test-target layout and the
-#                  Hearken leaf-type grep. No game build and a sparse checkout:
-#                  well under a minute, on GitHub's hosted runners (free for this
-#                  public repository).
+#   checks         fmt, the translation files, the test-target layout, the
+#                  Hearken leaf-type grep and the workflow script tests. No
+#                  game build and a sparse checkout: well under a minute, on
+#                  GitHub's hosted runners (free for this public repository).
 #   clippy_windows cargo clippy on windows-2025 via rust-setup (cache-key
 #                  clippy, with sccache).
 
@@ -44,6 +44,7 @@ on:
       - ".cargo/**"
       - ".github/workflows/rust.yml"
       - ".github/actions/**"
+      - ".github/scripts/**"
       # Read by the build or the tests from outside crates/: test fixtures
       # and the JAWS script.
       - "tests/fixtures/**"
@@ -65,6 +66,7 @@ on:
       - ".cargo/**"
       - ".github/workflows/rust.yml"
       - ".github/actions/**"
+      - ".github/scripts/**"
       - "tests/fixtures/**"
       - "tools/jaws/**"
       - "lang/**"
@@ -103,6 +105,7 @@ jobs:
             !/*/
             /.cargo/
             /.github/actions/update-source/
+            /.github/scripts/
             /crates/
             /vendor/
             /lang/
@@ -117,6 +120,9 @@ jobs:
 
       - name: Check shared channel source resolver
         run: node --test .github/actions/update-source/resolve.test.cjs
+
+      - name: Check the TestFlight What to Test note rules
+        run: node --test .github/scripts/what-to-test.test.cjs
 
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with:

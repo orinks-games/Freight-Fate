@@ -47,10 +47,17 @@ bookmarks usable.
 
 ## 1.9 in flight (ships from `dev` and `main`)
 
+- [x] (Found along the way) Drivers stay on duty through pauses, the pickup dock, the terminal between loads and real-time hauls (2026-11-29); see [November 29](#november-29-duty-status-as-a-state-machine-found-along-the-way).
+- [x] (Found along the way) On Android no typed letter reached a text field, so a new career could only be named Driver (Pixel 10 Pro, 2026-11-30). SDL's Android Java sends a typed character's press and release before its `TextInput`, and the pump paired text only with a press immediately before it. Android now takes the iOS soft-keyboard pairing (`translate_events_with`). Fixed 2026-11-30.
+- [ ] (Found along the way) Typing on Android with TalkBack suspended: the name field raises Gboard, which a blind player cannot use without TalkBack, and the touch help says to type on it. Needs a design from the owner (an in-game talking keyboard with explore by touch and lift to type, a gesture letter picker, or asking the player to resume TalkBack to type).
+- [x] (Found along the way) Android 16 sent the game to the home screen on Back (Pixel 10 Pro, 2026-11-30). An app targeting API 36 no longer receives `KEYCODE_BACK` or `onBackPressed`, so `SDL_ANDROID_TRAP_BACK_BUTTON` never saw it. `FreightFateActivity` registers an `OnBackInvokedCallback` that hands SDL the Back key, and the manifest opts in on Android 14 and 15 so every version takes that path. Fixed 2026-11-30.
 - [x] (Found along the way) Seamless menu music crossfading and realistic internal radio broadcast transitions (2026-11-27). Measured acoustic cue points (`lead_in_s`, `outro_start_s`, `content_end_s`, `intro_ramp_s`, and per-track loudness normalization) across all 426 `music.pak` tracks and 3 classic tracks in `ff_core::music_cues`, added a pure broadcast transition planner in `ff_core::music_playback`, and added dual-deck crossfade support in `HearkenBackend`. Menu music now crossfades continuously across natural track endings, and internal radio stations use role-aware segues (overlapping song-to-song crossfades, crisp DJ voice and jingle entries without muffled first syllables, tight ad-to-ad transitions, and balanced loudness).
 - [x] Manual cloud backup checks the current cloud revision before saying copies match; a stale local copy leaves the newer cloud career untouched and explains how to restore it.
+- [x] (Found along the way) Closing the game from Android's recent apps screen read the menu aloud and offered a problem report at the next start (Pixel 10 Pro, 2026-11-24). Android ends a swiped-away app by waking it to quit: SDL queues the quit and `APP_TERMINATING`, then the four foreground events of the wake, which the lifecycle took as a return (the screen read again, the report session tracked again after the quit ended it). `ff_core::app_lifecycle` has an `Ending` place now, entered on `WillTerminate` from anywhere and left by nothing. Android also gives a swiped-away app about a second to finish, so the quit is cut short partway through speech's shutdown; the settings and the background save are written before then. Fixed 2026-11-25.
+- [x] (Found along the way) A Bluetooth keyboard on Android was opened as a game controller (Pixel 10 Pro, 2026-11-25: "Controller connected: MX MCHNCL Keyboard", and the arrow keys steered as D-pad buttons). SDL 2.26's `isDeviceSDLJoystick` takes any device reporting `SOURCE_DPAD` or a joystick axis, and Android lists a full keyboard's arrows as a D-pad and the MX Mechanical's volume wheel as a joystick axis (`GENERIC_1`). The game's copy of `SDLControllerManager.java` (`JAVA_OVERRIDES`) leaves out a device with an alphabetic keyboard and no stick, hat or trigger axis. Fixed 2026-11-25; the first fix checked the keyboard after the joystick test and missed this keyboard (2026-11-26).
 - [x] (Found along the way) A verified cloud restore could leave the old newer-copy warning in the parent Cloud backup menu; fixed 2026-11-22.
 - [x] (Found along the way) The Logbook kept the shipper as current after delivery and omitted driving and the 30-minute off-duty break (native report, 2026-11-23). Driving, receiver unloading and the explicit break now have separate chronological rows and accurate daily totals. Fixed 2026-11-23.
+- [x] (Found along the way) Keep the hours-of-service clock aligned with trip time through changes in turn pacing (#817).
 - [x] (Found along the way) Chain work follows the wheel (owner report, 2026-11-22: the chains wore out on dry road under the co-driver, who woke the player for the damage; the report's build predated the bare-road cue, and on dev the remaining gap was the co-driver's own descent brake cancelling their chain stop). Whoever holds the wheel does the chain work: the driver, Facility stopping assistance, or a co-driver, who chains up before the control, takes the chains off on bare road, tightens and repairs on their own logbook and leaves one note per job; only the player's own pedal cancels a stop. A chain control and the patrol cite only a truck that rolled into the area under a posted law; one already on the grade when the snow began is not cited there, nor is one that rolled in legally at a lower level when the law is raised on the grade (a Colorado tandem-drive truck at Level 1, say). The chain law calls lost "ahead". `ff_core::sim::chain_work` (`ChainWorker`, `ChainAreaEntry`); the agent server's `status` reports `chain_worker` and `chain_stop`, and `scenario` stages chains, their wear and spare links. Fixed 2026-11-22.
 - [x] (Found along the way) Rollover at Oshawa's exit 415 with the speed assists off (agent drive, 2026-11-25): cruise eased to 58 km/h on Highway 401 for a town limit past the exit, let go 800 meters out and built to 87 into a 50 ramp. Cruise's limit lookahead, and any limit it already holds (a hold caught before the exit was set, found at I-90 exit 96, Worcester), now end at the gore of the exit it is set for (`armed_exit_gore_mi`); the climb line needs the truck to be losing speed; the ramp curve warning is priced from the highway, through the gore and the deceleration lane, when nothing brakes the ramp. Regression: `states_driving_oshawa_exit`. Fixed 2026-11-25.
 - [x] (Found along the way) The "Speed limit drops to X" pacenote named a limit past the exit the truck was taking (Oshawa: "drops to 50 in 5 kilometers" before exit 415). `Trip::next_limit_drop` now stops at the gore of the exit in `exit_approach_mi`, as cruise's lookahead does. Regression in `states_driving_oshawa_exit`. Fixed 2026-11-25.
@@ -408,12 +415,14 @@ bookmarks usable.
       favorite is not counted as the strongest signal here when another
       station fades out. The Tab Radio screen's favorites count opens the
       same favorites list as the Radio app (Orinks, 2026-10-13).
+      Saving a station no longer changes the order of an active dial sweep (#825).
+      Radio status announces favorite membership; O saves and Shift+O removes (#897).
 - [x] Call dispatch, a 2.0 teaser for 1.9.4 (owner, 2026-10-10): the pause
       menu offers Call dispatch while the truck is stopped, with local answers
       about the delivery window, hours, the road ahead, truck trouble (which
       can authorize the roadside mechanic) and load trouble. Ported unchanged
       from `feat/career-2.0` (`7da21287`); routing calls to a remote
-      dispatcher stays 2.0 work.
+      dispatcher stays 2.0 work. The call menu has a Back row (#823).
 - [x] Traffic sounds (owner, 2026-10-08: "the sounds aren't synced with the
       NPC traffic"): the three nearest NPC vehicles each run a steady class
       loop whose level, pan and pitch are set every frame from where the
@@ -1598,6 +1607,11 @@ Everything found before 2026-09-25 moved to
       touch surface are answered at once and a menu swipe no longer beeps
       and speaks about 250 ms late (verified on an iPhone 18 Pro, iOS 27.2,
       2026-10-30).
+- [x] iOS field review: VoiceOver uses the native field, named for its purpose, to
+      review and edit at the cursor without submitting. The Freight Fate
+      control is absent while the native field is open.
+- [x] First-day briefing cues on iOS and Android name Back and the two-finger
+      scrub, then point to Quit to main menu after returning to the terminal.
 - [x] iOS sideload packaging: `cargo tools build-ios --sideload` builds a device
       IPA without an Apple certificate or provisioning profile, ready for
       re-signing in a sideloading tool; the signed `--device --ipa` path is
@@ -1686,6 +1700,14 @@ Everything found before 2026-09-25 moved to
       are two `ff-core` machines (`sim::tilt_steering`, `sim::lane_push`),
       and the agent server's `tilt` tool stands in for the sensor. Driven
       by agent only; nothing was tried on a phone.
+- [x] Tilt dead zone and a steeper full tilt (2026-11-25, a player's
+      request): Touch gestures has a "Tilt dead zone" row under "Tilt for
+      full steering" (2 to 12 degrees in twos, 4 by default), and full
+      steering now goes to 60 degrees; the defaults stay 30 and 4. A
+      player who cannot hold the phone steady found that at 30 a slight
+      movement changed lanes. Driven on a Pixel 10 Pro: at 60 with a dead
+      zone of 12 the truck changed lanes only on purpose. The phone help's
+      Steering and curves page says which rows to raise.
 - [x] Settings, Online and the name field on a phone (2026-11-22, the
       whole-game iPhone pass, brief 5): Controls lists the keyboard rows
       only while a hardware keyboard is connected and the controller rows
@@ -1707,10 +1729,13 @@ Everything found before 2026-09-25 moved to
       the wheel and turns again in menus (the lock goes through SDL's
       orientation hint and `ios/ff_orientation.m`), and tilt with VoiceOver
       on.
-- [ ] (Found along the way) Tilt steering on Android: the sensor path is
-      shared and compiles, but it was never run on a phone, and the screen
-      does not lock there (SDL reads its orientation hint only when the
-      window is made).
+- [x] Tilt steering on Android (2026-11-24): SDL's sensor module is built
+      again (a stand-in header replaces the `ALooper_pollAll` that NDK r27
+      and later refuse), and the activity holds the screen's orientation
+      while tilt is at the wheel, putting back SDL's request when it ends
+      (SDL reads its orientation hint only when the window is made). Driven
+      on a Pixel 10 Pro: it steers the right way and the screen stays put
+      during the drive.
 - [x] Second layer bumper (2026-11-18, a player's request): Settings,
       Gameplay, Controls swaps the bumpers, so the left bumper holds the
       second layer and the right bumper is the clutch. The pad's presses
@@ -4394,6 +4419,36 @@ holds the program's sound while it speaks. With the default device and the
 default communications device set to different devices, both voices played
 on the communications device before the patch and on the default device after
 it.
+
+### November 29 duty status as a state machine (Found along the way)
+
+A driver on the public list kept going off duty and back on, and it looked
+tied to pausing. Pausing had kept drivers on since September 14; the churn
+came from four other places. The terminal after a delivery reported nothing,
+so a driver was signed off 20 seconds into choosing the next load. The pickup
+dock reported nothing either, so a driver dropped off between the deadhead
+and the loaded leg. The half-hour idle rule read only the list line's text,
+which changes every 5 percent of the run: at real-time pacing that is over an
+hour on a long haul, so a rolling truck was signed off and listed again at
+the next pause. And on a phone the Paused post waited out the 15-second
+change throttle while the system suspended the app.
+
+Fixed 2026-11-29: duty is one enum, `ff_core::online_duty` (Off, On,
+PauseHeld, Paused, AtTerminal, Leaving, Away), with one `next` function and
+a transition table test; the presence service only syncs what it says. You
+are on duty from the start of a drive until you quit to the main menu, close
+the game, or nothing happens for half an hour. The truck covering ground is a
+sign of life, so a real-time haul stays listed; beats after one carry
+`alive: true` for the site's own idle filter. A pause under a minute tells
+the site nothing. The terminal lists "At the terminal" after a drive this
+session, and the pickup dock its own three lines. The app reaching the
+background posts Paused at once on the worker. The agent server's `status`
+has a DUTY line (state and clocks), and `duty_clocks` sets the clocks.
+
+- [ ] Whether the terminal counts as on duty is open with the owner; if it
+      does not, the terminal's report is the only part that changes.
+- [ ] The site half (`alive` keeping a rolling row inside the 30-minute
+      filter) takes effect when orinks-net's dev reaches main.
 
 ### November 22 a verified restore clears its own cloud status (Found along the way)
 

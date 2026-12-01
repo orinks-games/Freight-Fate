@@ -34,6 +34,7 @@ pub mod music_cues;
 pub mod music_playback;
 pub mod music_synth;
 pub mod newspaper;
+pub mod online_duty;
 pub mod playtest_levers;
 pub mod profile_integrity_invariants;
 pub mod profile_invariants;

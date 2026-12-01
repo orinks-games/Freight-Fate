@@ -21,6 +21,7 @@ use ff_core::radio_content::content_duration_s;
 
 use freight_fate::app::testing::TestApp;
 use freight_fate::audio::{Audio, AudioError, SustainLoopSpec, VolumeUpdate};
+use freight_fate::states::base::{InputEvent, Key, Mods};
 use freight_fate::states::driving::DrivingState;
 use freight_fate::states::driving_core::DRIVE_PHASE_DELIVERY;
 
@@ -364,6 +365,38 @@ fn test_shift_page_up_raises_radio_volume_ten_percent() {
 
     assert!((app.ctx.settings.radio_volume - 0.35).abs() < 1e-9);
     assert_eq!(last(&app), "Radio volume 35 percent.");
+}
+
+#[test]
+fn test_favorite_shortcuts_save_and_remove_without_toggling() {
+    let mut app = TestApp::new();
+    let mut d = a_denver_drive(&mut app, 777);
+    app.ctx.settings.radio_station_id = SAFE_ROUTE_PLAYLIST.to_string();
+    let save = InputEvent::key_mods(Key::O, Mods::NONE);
+    let remove = InputEvent::key_mods(Key::O, Mods::SHIFT);
+    let status = InputEvent::key_mods(Key::Y, Mods::NONE);
+
+    d.handle_key_event(&mut app.ctx, &status);
+    assert!(last(&app).contains("Not a favorite."));
+    let name = d.radio.current_station().display_name();
+    d.handle_key_event(&mut app.ctx, &save);
+    assert_eq!(last(&app), format!("Saved {name} to favorites."));
+    d.handle_key_event(&mut app.ctx, &save);
+    assert_eq!(last(&app), format!("{name} is already a favorite."));
+    assert_eq!(
+        app.ctx.profile.as_ref().unwrap().radio_favorites,
+        [SAFE_ROUTE_PLAYLIST]
+    );
+    d.handle_key_event(&mut app.ctx, &status);
+    assert!(last(&app).contains("Favorite."));
+
+    d.handle_key_event(&mut app.ctx, &remove);
+    assert_eq!(last(&app), format!("Removed {name} from favorites."));
+    d.handle_key_event(&mut app.ctx, &remove);
+    assert_eq!(last(&app), format!("{name} is not a favorite."));
+    assert!(app.ctx.profile.as_ref().unwrap().radio_favorites.is_empty());
+    d.handle_key_event(&mut app.ctx, &status);
+    assert!(last(&app).contains("Not a favorite."));
 }
 
 #[test]
@@ -1178,6 +1211,40 @@ fn test_a_favorite_plays_on_past_its_range() {
     );
     assert_eq!(d.radio_signal_factor, 1.0);
     assert!(app.event_lines().is_empty(), "{:?}", app.event_lines());
+}
+
+#[test]
+fn test_holding_remove_favorite_does_not_remove_the_next_station() {
+    let mut app = TestApp::new();
+    app.ctx.settings.radio_streamer_safe = false;
+    let mut d = a_denver_drive(&mut app, 916);
+    let mut catalog = d.radio.catalog.clone();
+    catalog.retain(|station| station.id == SAFE_ROUTE_PLAYLIST);
+    catalog.push(a_ranged_stream("kmhf-denver"));
+    d.radio.set_catalog(catalog);
+    d.radio
+        .favorite_ids
+        .extend(["kmhf-denver".to_string(), SAFE_ROUTE_PLAYLIST.to_string()]);
+    d.radio.station_id = "kmhf-denver".to_string();
+    d.trip.position_mi = 120.0;
+    d.sync_radio_settings(&mut app.ctx);
+    assert_eq!(d.radio.station_id, "kmhf-denver");
+
+    d.handle_key_event(&mut app.ctx, &InputEvent::key_mods(Key::O, Mods::SHIFT));
+    assert!(!d.radio.favorite_ids.contains("kmhf-denver"));
+    d.sync_radio_settings(&mut app.ctx);
+    assert_eq!(d.radio.station_id, SAFE_ROUTE_PLAYLIST);
+
+    d.handle_key_event(
+        &mut app.ctx,
+        &InputEvent::KeyDown {
+            key: Key::O,
+            mods: Mods::SHIFT,
+            text: None,
+            repeat: true,
+        },
+    );
+    assert!(d.radio.favorite_ids.contains(SAFE_ROUTE_PLAYLIST));
 }
 
 #[test]

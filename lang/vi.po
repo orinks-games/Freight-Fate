@@ -2337,6 +2337,9 @@ msgstr ""
 msgid "background"
 msgstr ""
 
+msgid "ending"
+msgstr ""
+
 #. placeholders: {path}
 msgid "Not a Freight Fate sound pack: {path}"
 msgstr "Không phải gói âm thanh của Freight Fate: {path}"
@@ -13794,24 +13797,30 @@ msgstr "yêu thích"
 msgid "on"
 msgstr "bật"
 
-msgid "streamer-safe"
-msgstr "an toàn khi phát trực tiếp"
+msgid "Favorite"
+msgstr "Trong danh sách yêu thích"
 
-msgid "streamer-safe off"
-msgstr "tắt chế độ an toàn phát trực tiếp"
+msgid "Not a favorite"
+msgstr "Không có trong danh sách yêu thích"
+
+msgid "Streamer-safe"
+msgstr "An toàn khi phát trực tiếp"
+
+msgid "Streamer-safe off"
+msgstr "Tắt chế độ an toàn phát trực tiếp"
 
 #. placeholders: {state}
 #. one sentence of a longer line
 msgid "Radio {state}."
 msgstr "Đài {state}."
 
-#. placeholders: {state}, {display_name}, {format}, {signal_label}, {round_py_int}, {safety}, {source}
+#. placeholders: {state}, {display_name}, {format}, {signal_label}, {round_py_int}, {safety}, {source}, {favorite}
 msgid ""
 "Radio {state}. {display_name}, {format}. {signal_label}. Volume "
-"{round_py_int} percent. {safety}. Source: {source}."
+"{round_py_int} percent. {safety}. Source: {source}. {favorite}."
 msgstr ""
 "Đài {state}. {display_name}, {format}. {signal_label}. Âm lượng "
-"{round_py_int} phần trăm. {safety}. Nguồn: {source}."
+"{round_py_int} phần trăm. {safety}. Nguồn: {source}. {favorite}."
 
 #. placeholders: {source}
 #. one sentence of a longer line
@@ -13901,6 +13910,14 @@ msgstr ""
 
 msgid "The safety fallback is always on the dial."
 msgstr "Kênh dự phòng an toàn luôn có sẵn trên băng tần."
+
+#. placeholders: {name}
+msgid "{name} is already a favorite."
+msgstr ""
+
+#. placeholders: {name}
+msgid "{name} is not a favorite."
+msgstr ""
 
 #. placeholders: {display_name}
 msgid "Removed {display_name} from favorites."
@@ -20295,6 +20312,9 @@ msgstr "Bật hoặc tắt radio"
 msgid "Save the station as a favorite"
 msgstr "Lưu đài vào mục yêu thích"
 
+msgid "Remove the station from favorites"
+msgstr ""
+
 msgid "Tune to the next radio station"
 msgstr "Chuyển sang đài radio tiếp theo"
 
@@ -21804,11 +21824,11 @@ msgstr "Không có tùy chọn nào."
 msgid "{position} of {count}."
 msgstr "{position} trên {count}."
 
-msgid "Repeat this line."
-msgstr "Đọc lại dòng này."
-
 msgid "Return to the previous menu."
 msgstr "Quay về menu trước."
+
+msgid "Repeat this line."
+msgstr "Đọc lại dòng này."
 
 msgid ""
 "Up and Down read a line at a time, Enter repeats it, Escape goes back."
@@ -23240,6 +23260,14 @@ msgstr "Bạn đang ở {city_name}."
 #. placeholders: {city_name}, {city_state}
 msgid "You are in {city_name}, {city_state}."
 msgstr "Bạn đang ở {city_name}, {city_state}."
+
+msgid "Choose Back or use a two-finger scrub to return to the terminal."
+msgstr "Chọn “Quay lại” hoặc vẽ chữ Z bằng hai ngón tay để trở về bến xe."
+
+msgid ""
+"Quit to main menu saves your career and returns you to the title screen."
+msgstr ""
+"“Thoát về menu chính” sẽ lưu sự nghiệp và đưa bạn về màn hình tiêu đề."
 
 msgid "Terminal"
 msgstr "Trạm chính"
@@ -27677,14 +27705,26 @@ msgstr ""
 "cả khi đài đang bật hay tắt."
 
 #. placeholders: {favorite}
-msgid "{favorite} saves the station as a favorite or removes it."
-msgstr "{favorite} lưu đài đang nghe vào mục yêu thích hoặc bỏ lưu."
+#. one sentence of a longer line
+msgid "{favorite} saves the station as a favorite."
+msgstr ""
+
+#. placeholders: {favorite}, {remove_favorite}
+msgid ""
+"{favorite} saves the station as a favorite. {remove_favorite} removes it "
+"from favorites."
+msgstr ""
+
+#. placeholders: {remove_favorite}
+#. one sentence of a longer line
+msgid "{remove_favorite} removes it from favorites."
+msgstr ""
 
 #. placeholders: {radio_status}
-msgid "{radio_status} speaks station, volume, and streamer-safe status."
+msgid ""
+"{radio_status} speaks station, favorite status, volume, and streamer-safe "
+"status."
 msgstr ""
-"{radio_status} đọc tên đài, âm lượng và trạng thái chế độ an toàn phát trực "
-"tiếp."
 
 #. placeholders: {now_playing}
 msgid "{now_playing} speaks the song when the station sends it."
@@ -28152,11 +28192,10 @@ msgstr "{category_prev} hoặc {category_next} đổi nhóm đài radio."
 
 #. placeholders: {radio}, {favorite}, {radio_status}, {now_playing}
 msgid ""
-"{radio} turns the radio on or off, {favorite} saves a favorite, "
-"{radio_status} reads radio status, and {now_playing} says what is playing."
+"{radio} turns the radio on or off, {favorite} saves or removes a favorite, "
+"{radio_status} reads radio status including whether the station is a "
+"favorite, and {now_playing} says what is playing."
 msgstr ""
-"{radio} bật hoặc tắt radio, {favorite} lưu đài yêu thích, {radio_status} "
-"đọc trạng thái radio và {now_playing} đọc bài hát đang phát."
 
 msgid "Start pauses and unpauses."
 msgstr "Start để tạm dừng hoặc tiếp tục."
@@ -43631,6 +43670,24 @@ msgstr ""
 "phải hoặc trái để thay đổi."
 
 msgid ""
+"How far the phone tilts from level before it steers at all. A bigger number "
+"lets the phone shake or drift more without steering. Flick up or down to "
+"change it."
+msgstr ""
+
+msgid ""
+"How far the phone tilts from level before it steers at all. A bigger number "
+"lets the phone shake or drift more without steering. D-pad Right or Left "
+"changes it."
+msgstr ""
+
+msgid ""
+"How far the phone tilts from level before it steers at all. A bigger number "
+"lets the phone shake or drift more without steering. Right or Left arrow "
+"changes it."
+msgstr ""
+
+msgid ""
 "How far the phone tilts for full steering. A smaller number steers harder. "
 "Flick up or down to change it."
 msgstr ""
@@ -43669,6 +43726,10 @@ msgstr "Lái bằng nghiêng máy: Tắt"
 #. placeholders: {touch_tilt_full}
 msgid "Tilt for full steering: {touch_tilt_full} degrees"
 msgstr "Độ nghiêng để đánh lái hết cỡ: {touch_tilt_full} độ"
+
+#. placeholders: {touch_tilt_dead}
+msgid "Tilt dead zone: {touch_tilt_dead} degrees"
+msgstr ""
 
 #. placeholders: {touch_deep_swipe_points}
 msgid "Deep swipe starts at: {touch_deep_swipe_points}"
@@ -45825,22 +45886,6 @@ msgstr ""
 "Giữ Shift để chỉnh âm lượng từng nấc mười phần trăm: Page Up hoặc phím chấm "
 "phẩy để tăng, Page Down hoặc phím nháy đơn để giảm."
 
-#. placeholders: {control_radio_favorite}
-#. one sentence of a longer line
-msgid "{control_radio_favorite} saves or removes a favorite."
-msgstr "{control_radio_favorite} lưu hoặc bỏ khỏi danh sách yêu thích."
-
-#. placeholders: {control_radio_favorite}, {control_radio_status}, {control_radio_now_playing}
-msgid ""
-"{control_radio_favorite} saves or removes a favorite. "
-"{control_radio_status} reads station, reception, volume, and streamer-safe "
-"status. {control_radio_now_playing} reads available song information."
-msgstr ""
-"{control_radio_favorite} lưu hoặc bỏ khỏi danh sách yêu thích. "
-"{control_radio_status} đọc tên đài, độ bắt sóng, âm lượng và trạng thái chế "
-"độ an toàn phát trực tiếp. {control_radio_now_playing} đọc thông tin bài "
-"hát hiện có."
-
 #. placeholders: {control_radio_now_playing}
 #. one sentence of a longer line
 msgid "{control_radio_now_playing} reads available song information."
@@ -45849,11 +45894,27 @@ msgstr "{control_radio_now_playing} đọc thông tin bài hát hiện có."
 #. placeholders: {control_radio_status}
 #. one sentence of a longer line
 msgid ""
-"{control_radio_status} reads station, reception, volume, and streamer-safe "
-"status."
+"{control_radio_status} reads station, favorite status, reception, volume, "
+"and streamer-safe status."
 msgstr ""
-"{control_radio_status} đọc tên đài, độ bắt sóng, âm lượng và trạng thái chế "
-"độ an toàn phát trực tiếp."
+
+#. placeholders: {key_radio_favorite}
+#. one sentence of a longer line
+msgid "{key_radio_favorite} saves a favorite."
+msgstr ""
+
+#. placeholders: {key_radio_favorite}, {key_radio_remove_favorite}, {control_radio_status}, {control_radio_now_playing}
+msgid ""
+"{key_radio_favorite} saves a favorite. {key_radio_remove_favorite} removes "
+"it. {control_radio_status} reads station, favorite status, reception, "
+"volume, and streamer-safe status. {control_radio_now_playing} reads "
+"available song information."
+msgstr ""
+
+#. placeholders: {key_radio_remove_favorite}
+#. one sentence of a longer line
+msgid "{key_radio_remove_favorite} removes it."
+msgstr ""
 
 msgid ""
 "Radio status lists receivable stations. Use the Radio app to choose or "
@@ -46675,13 +46736,10 @@ msgstr ""
 "tuyến."
 
 msgid ""
-"Radio status reads station, reception, volume, and streamer-safe status. "
-"What the radio is playing reads available song information. Both are under "
-"Radio and CB."
+"Save or remove a favorite under Radio and CB. Radio status reads station, "
+"favorite status, reception, volume, and streamer-safe status. What the "
+"radio is playing reads available song information."
 msgstr ""
-"Trạng thái đài đọc tên đài, độ bắt sóng, âm lượng và trạng thái chế độ an "
-"toàn cho streamer. Đài đang phát gì đọc thông tin bài hát hiện có. Cả hai "
-"nằm trong Đài phát thanh và CB."
 
 msgid ""
 "Original uses the licensed menu and Roadhouse tracks. Synthesized plays "
@@ -47141,6 +47199,11 @@ msgid ""
 msgstr ""
 "Khi bật Lái bằng nghiêng máy trong Cử chỉ cảm ứng, nghiêng điện thoại cũng "
 "đánh lái được. Khi giữ làn toàn phần, mỗi lần nghiêng chuyển một làn."
+
+msgid ""
+"If small movements of the phone steer, raise Tilt dead zone or Tilt for "
+"full steering under Touch gestures, so the phone has to tilt further."
+msgstr ""
 
 msgid ""
 "With lane keeping off and curve assistance off, swipe and hold toward a "
@@ -49188,6 +49251,24 @@ msgstr ""
 "Gõ bằng bàn phím trên màn hình, rồi chạm đúp. Vuốt nhanh sang trái hoặc "
 "phải để xem lại các chữ, vuốt ba ngón lên hoặc xuống để nhảy tới đầu hoặc "
 "cuối, và vuốt hai ngón xuống để hủy."
+
+msgid ""
+"Type with the on-screen keyboard. In the text field, choose Characters in "
+"the VoiceOver rotor, then flick up or down to move the cursor. Use Delete "
+"to remove the character before the cursor, Return to confirm, or a "
+"two-finger scrub to cancel."
+msgstr ""
+
+msgid ""
+"Type with your keyboard. Use the left and right arrow keys to review "
+"letters, Return to confirm, or Escape to cancel."
+msgstr ""
+
+msgid ""
+"In the text field, choose Characters in the VoiceOver rotor, then flick up "
+"or down to move the cursor. Use Return to confirm, or a two-finger scrub to "
+"cancel."
+msgstr ""
 
 msgid "Text"
 msgstr "Văn bản"

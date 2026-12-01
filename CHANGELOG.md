@@ -108,6 +108,9 @@
 - **The Freight Fate Roadhouse now airs hiring ads for fifteen carriers.** Country, rock, gospel, Tejano, blues and jazz stations carry them too.
 - **The turbo is louder with the driver window down.**
 - **The rear axle whines at road speed.** Its pitch follows your speed in any gear, and it is loudest pulling on the highway.
+- **On iPhone and iPad, VoiceOver can read the current text in an open field without submitting it.**
+- **Tilt steering has a Tilt dead zone setting, and Tilt for full steering now reaches 60 degrees.** Raising either keeps small phone movements from steering.
+- **Driver apps and the Online menu have a Newspaper, the weekly driver paper from orinks.net.** Each section reads as a list of lines: driver news, records, carrier standings and the back page.
 
 ### Changed
 
@@ -157,6 +160,8 @@
 - **Travel centers and truck parking lots are now for fuel, parking and rest only.** They never ship or receive freight.
 - **Simulated weather in Alaska and Canada now gets as cold as the real winters there.** A January morning in Fairbanks reads below zero Fahrenheit.
 - **Museums by the road are now said as you pass them.** "Gwinnett History Museum ahead" is now "Passing Gwinnett History Museum."
+- **You stay on duty at the terminal between loads.** Quitting to the main menu, or half an hour there, takes you off.
+- **A pause shorter than a minute no longer shows on the drivers list.** A longer one still shows you as paused.
 
 ### Improved
 
@@ -168,7 +173,19 @@
 
 ### Fixed
 
-- **Changing the Speech voice on Windows no longer crashes when using SAPI.**
+- **Changing the Speech voice or quitting no longer crashes on Windows with SAPI voices, third-party voices included.**
+- **Loading at a pickup no longer takes you off duty.**
+- **Driving in real time no longer takes you off duty every half hour.** You stay on the drivers list for as long as the truck is moving.
+- **Leaving the app at the wheel now shows you as paused on the drivers list.** You used to go off duty a few minutes into a call.
+- **On Android, letters typed on a keyboard now reach the driver name and other text fields.** Each letter is spoken as you type it.
+- **On Android, the Back gesture goes back in the game instead of leaving it,** the same as a two-finger scrub.
+- **Radio status says whether the station is a favorite.** O only saves it; Shift+O removes it. (#897)
+- **VoiceOver announces the driver-name prompt after the on-screen keyboard opens on iPhone and iPad.**
+- **On iPhone and iPad, VoiceOver reads the keys during name entry.** Use the Characters rotor to move the cursor before typing or deleting.
+- **On iPhone and iPad, VoiceOver names text fields by what they ask for, such as Driver name.**
+- **On phones and tablets, the first-day briefing explains how to go back and save your career before returning to the main menu.**
+- **Closing the game from Android's recent apps screen no longer offers a problem report at the next start.** It also no longer reads the menu as it closes.
+- **On Android, a Bluetooth keyboard is no longer taken for a controller.** Its arrow keys work as arrow keys while driving and in menus.
 - **On a team load the co-driver now stops and clears customs.** You hear about it when you wake or as you ride along.
 - **Unit and hours-rule changes on a co-driver's shift are no longer lost.** You hear them once you are driving again.
 - **Level-ups from 19 to 30 name only what really opens,** such as LCV training at 20; the others say the level and title.
