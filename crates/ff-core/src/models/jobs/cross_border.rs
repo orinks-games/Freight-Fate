@@ -190,17 +190,23 @@ pub fn carrier_runs_to_canada(carrier_key: &str) -> bool {
     carrier_record(carrier_key).is_none_or(|c| c.cross_border)
 }
 
-/// The lane law's two questions answered once: which country the driver
-/// is based in, and whether they may haul a load that leaves it.
+/// Who is asking for a board, answered once: which country the driver is
+/// based in, whether they may haul a load that leaves it, and whether they
+/// run on a carrier's record at all.
 ///
 /// A carrier key answers for a company driver and a leased owner-operator
-/// ([`LaneAuthority::for_carrier`]); a driver on their own authority is
-/// answered by their profile (`Profile::lane_authority`), so every caller
-/// with a profile passes the profile's answer.
+/// ([`LaneAuthority::for_carrier`]): the board reads that carrier's record
+/// for its run band, highway home state, dispatch tendencies and favored
+/// freight. A driver on their own authority is answered by their profile
+/// (`Profile::lane_authority`, [`LaneAuthority::for_own_authority`]): no
+/// carrier record, so the level's cap alone, balanced dispatch and no
+/// favored freight. Every caller with a profile passes the profile's answer.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct LaneAuthority {
     pub base: CarrierBase,
     pub crosses: bool,
+    /// On their own authority: the board reads no carrier record.
+    pub own_authority: bool,
 }
 
 impl LaneAuthority {
@@ -209,6 +215,17 @@ impl LaneAuthority {
         LaneAuthority {
             base: carrier_base(carrier_key),
             crosses: carrier_runs_to_canada(carrier_key),
+            own_authority: false,
+        }
+    }
+
+    /// A driver on their own authority, based in `base`, who crosses only
+    /// with their own authority to.
+    pub fn for_own_authority(base: CarrierBase, crosses: bool) -> Self {
+        LaneAuthority {
+            base,
+            crosses,
+            own_authority: true,
         }
     }
 

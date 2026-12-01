@@ -24,6 +24,8 @@ mod cross_border_tests;
 mod deadline;
 pub mod hazmat;
 pub mod hos_stops;
+#[cfg(test)]
+mod own_authority_board_tests;
 pub mod relay;
 #[cfg(test)]
 mod team_tests;

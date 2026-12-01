@@ -351,6 +351,12 @@ pub fn dispatch_cache_key(p: &Profile) -> Value {
         "force_dest".into(),
         Value::from(forced_dispatch_destination()),
     );
+    // A driver on their own authority finds their own freight; a board
+    // cached while their last carrier's routes still bound it (an empty one
+    // outside that carrier's home state) is drawn again.
+    if p.lane_authority().own_authority {
+        key.insert("own_freight".into(), Value::from(true));
+    }
     Value::Object(key)
 }
 
@@ -996,6 +1002,20 @@ mod tests {
         assert_eq!(sleeps_needed(5.0, 11.0, 11.0), 0);
         assert_eq!(sleeps_needed(12.0, 11.0, 11.0), 1);
         assert_eq!(sleeps_needed(25.0, 3.0, 11.0), 2);
+    }
+
+    #[test]
+    fn an_independents_board_cache_key_is_their_own() {
+        // A board cached under the old key (no `own_freight`) never matches
+        // an independent's key, so it is drawn again on opening.
+        let mut p = Profile::named_in("Indie", "seattle_wa_us");
+        p.carrier_key = "chatanika_freight".to_string();
+        assert!(dispatch_cache_key(&p).get("own_freight").is_none());
+        p.set_business_stage(ff_core::models::business_stage::BusinessStage::OwnAuthority);
+        assert_eq!(
+            dispatch_cache_key(&p).get("own_freight"),
+            Some(&Value::from(true))
+        );
     }
 
     #[test]

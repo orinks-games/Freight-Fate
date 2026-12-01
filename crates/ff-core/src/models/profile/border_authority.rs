@@ -32,10 +32,10 @@ impl Profile {
     /// carrier's.
     pub fn lane_authority(&self) -> LaneAuthority {
         if self.business_stage() == BusinessStage::OwnAuthority {
-            LaneAuthority {
-                base: carrier_base(&self.carrier_key),
-                crosses: self.border_authority.held(),
-            }
+            LaneAuthority::for_own_authority(
+                carrier_base(&self.carrier_key),
+                self.border_authority.held(),
+            )
         } else {
             LaneAuthority::for_carrier(&self.carrier_key)
         }
