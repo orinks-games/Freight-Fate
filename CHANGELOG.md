@@ -175,6 +175,7 @@
 
 ### Fixed
 
+- **The engine runs smoother at low speed.** The tick while pulling away and the repeat heard while coasting on streets are gone.
 - **Driving into heavy traffic plays the slowing sound once.** It used to play twice when the brake lights ahead were called at the same moment.
 - **Independent owner-operators are no longer held to their last carrier's routes.** Dispatch lists loads as far as your level allows.
 - **Changing the Speech voice or quitting no longer crashes on Windows with SAPI voices, third-party voices included.**
