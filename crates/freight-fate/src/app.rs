@@ -414,6 +414,11 @@ fn staged_road_handoff(description: &str, start_mi: f64) -> String {
 }
 
 impl PlayerInputFrame<'_> {
+    /// The rap station's pack: "choice=<..> install=<..>".
+    pub fn rap_pack_state(&self) -> String {
+        self.app.ctx.services.rap_pack.status()
+    }
+
     /// The driver newspaper's state: "no_issue" or "holding issue N".
     pub fn newspaper_state(&self) -> String {
         self.app.ctx.services.newspaper.status()
@@ -1076,6 +1081,7 @@ impl App {
                 cloud,
                 journal,
                 newspaper,
+                rap_pack: crate::radio_pack::RapPackService::default(),
             },
         });
         // The windowed game speaks the player's language. Headless runs (the
@@ -1647,6 +1653,23 @@ impl App {
         self.push_state(ConfirmQuitState::with_unsaved_drive(unsaved));
     }
 
+    /// The rap pack's worker results: save a changed choice, and speak a
+    /// finished download the player started, once no drive is on.
+    pub fn poll_rap_pack(&mut self) {
+        let speak_now = !self.drive_in_progress();
+        let lines = self.ctx.services.rap_pack.poll_lines(speak_now);
+        if let Some(choice) = self.ctx.services.rap_pack.take_choice_change() {
+            self.ctx.settings.radio_rap_pack = choice.as_setting().to_string();
+            if let Err(e) = self.ctx.settings.save() {
+                log::warn!("Could not save settings: {e}");
+            }
+        }
+        for line in lines {
+            self.ctx
+                .say_with(crate::radio_pack::line_text(line), Say::queued());
+        }
+    }
+
     /// Whether a leg is being driven right now, saved nowhere.
     pub fn drive_in_progress(&self) -> bool {
         self.ctx
@@ -1786,6 +1809,9 @@ impl App {
         for line in self.ctx.services.duty.take_announcements() {
             self.ctx.say_with(line, Say::queued());
         }
+        // The rap station's pack: its download finishing, said once, and
+        // never over a drive.
+        self.poll_rap_pack();
         // The JAWS arrow-key script finishing on its own thread.
         for line in self.ctx.services.jaws_script.take_announcements() {
             self.ctx.say_with(line, Say::queued());
@@ -1984,6 +2010,14 @@ impl App {
         self.ctx.services.duty.start(); // opt-in on/off duty notices; dormant unless on
         self.ctx.services.cloud.start(); // opt-in save backup; dormant unless confirmed
         self.ctx.services.newspaper.start(); // one read; holds nothing until the site publishes
+                                             // The rap station's pack: mount a checked copy, or fetch the pinned
+                                             // one off the loop when the player said yes.
+        self.ctx
+            .services
+            .rap_pack
+            .start(ff_core::radio_rap::install::Choice::from_setting(
+                &self.ctx.settings.radio_rap_pack,
+            ));
         boot_timing::mark("background services started");
         self.loop_watch = loop_watch::LoopWatch::start();
         let mut frames = 0u32;
@@ -2056,6 +2090,7 @@ impl App {
         let duty = self.ctx.services.duty.clone();
         let cloud = self.ctx.services.cloud.clone();
         let newspaper = self.ctx.services.newspaper.clone();
+        let rap_pack = self.ctx.services.rap_pack.clone();
         run_while_pumping(
             move || {
                 let started = Instant::now();
@@ -2079,6 +2114,9 @@ impl App {
                 let started = Instant::now();
                 newspaper.shutdown();
                 log::info!("quit: newspaper in {} ms", started.elapsed().as_millis());
+                let started = Instant::now();
+                rap_pack.shutdown();
+                log::info!("quit: rap pack in {} ms", started.elapsed().as_millis());
             },
             &mut pump,
         );

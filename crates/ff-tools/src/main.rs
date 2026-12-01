@@ -30,6 +30,8 @@ mod util;
 mod windows_runtime;
 
 #[cfg(feature = "world")]
+mod pack_radio_rap;
+#[cfg(feature = "world")]
 mod pack_sounds;
 mod playtest_watch;
 #[cfg(feature = "world")]
@@ -161,6 +163,12 @@ const COMMANDS: &[(&str, &str, Command)] = &[
         "pack-sounds",
         "pack assets/sounds into the masked sounds.pak and music.pak",
         pack_sounds::main,
+    ),
+    #[cfg(feature = "world")]
+    (
+        "pack-radio-rap",
+        "build radio-rap.pak from a folder of clips and assets/radio-rap/tracks.json",
+        pack_radio_rap::main,
     ),
     #[cfg(feature = "world")]
     (

@@ -20,6 +20,7 @@
 //! * [`radio`] -- reception, the FM fringe, station rotation and personal
 //!   playlists, the dial keys, and the live-data source syncs.
 //! * [`radio_synth`] -- the Roadhouse in Synthesized mode.
+//! * [`radio_rap`] -- the rap station's dial gate and unreadable clips.
 //! * [`road_texture`] -- seams and bridge joints under the wheels.
 //! * [`outside`] -- birds, insects and the river outside the truck.
 //! * [`hazards`] -- the braking budget, automatic emergency braking, hazard
@@ -55,6 +56,7 @@ pub mod pacing;
 pub mod pending;
 pub mod radio;
 pub mod radio_channel3000;
+pub mod radio_rap;
 pub mod radio_synth;
 pub mod road_tally;
 pub mod road_texture;

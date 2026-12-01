@@ -318,6 +318,10 @@ impl DrivingState {
         if !channel3000_playable(channel3000.as_ref()) {
             catalog.retain(|station| !DrivingState::is_channel3000(station));
         }
+        crate::states::driving_updates::radio_rap::gate_rap_station(
+            &mut catalog,
+            ctx.services.rap_pack.installed(),
+        );
         let community = load_community_stations(&crate::community_stations::cache_path());
         catalog.extend(new_community_stations(&catalog, community));
         if crate::device::personal_playlists() {

@@ -1123,6 +1123,10 @@ fn test_every_row_answers_the_arrow_keys() {
         // arrows to step; they sit after every adjustable row so the two
         // lists still line up.
         let opens_a_screen = ["Back", "Keyboard shortcuts", "Controller buttons"];
+        // The rap station's row adds or removes a download on Enter only, so
+        // brushing an arrow never starts one; its adjust entry is a no-op
+        // that keeps the two lists lined up.
+        let rap_row = format!("{}: ", freight_fate::radio_pack::station_name());
         let rows: Vec<String> = labels::<Cat>(&app)
             .into_iter()
             .filter(|label| !opens_a_screen.contains(&label.as_str()))
@@ -1140,7 +1144,7 @@ fn test_every_row_answers_the_arrow_keys() {
                     break;
                 }
             }
-            if !answered {
+            if !answered && !row.starts_with(&rap_row) {
                 deaf.push(row.clone());
             }
         }

@@ -7642,6 +7642,40 @@ a carrier slice (owner, 2026-10-26).
       string only to an OpenSSL curl, since Windows' Schannel curl refused
       it and failed every HTTPS probe.
 
+### The Sticky 89.9, an optional pack (November 30)
+
+- [x] The Sticky 89.9 (WSTK, catalog id `wstk-sticky`, host `sticky`,
+      playlist `rap`), a nationwide rap station hosted by Tasha V, plays
+      from its own pack, `radio-rap.pak`: 34 songs, 8 host breaks and 7
+      IDs (62,431,838 bytes, SHA-256 `4e54e204...`). The pack is
+      downloaded into the player's data folder and never shipped in a
+      release archive. The clips, their kinds and durations come from
+      `assets/radio-rap/tracks.json`; `cargo tools pack-radio-rap` builds
+      the pack from it, and the release build verifies the pinned copy and
+      refuses an archive that carries it. Optional packs are a table
+      (`assets_pack::OPTIONAL_PACKS`: name, prefix, pin), so another can
+      join.
+- [x] Breaks follow the hosted stations' pattern. The format has no ads,
+      so the ad slots fall back to a host break: host, ID, host, host, ID,
+      host. No other station can reach the pack's host breaks or IDs.
+- [x] The download is one state machine (`ff_core::radio_rap::install`,
+      `RapPack::next`) with a transition table. The update asks once
+      before it restarts; the download runs after the restart. Settings,
+      Audio has a row that adds or removes the station and reads its
+      state. A wrong digest, a dropped connection or a full disk leaves the
+      installed copy alone. The agent server's `status` reports the pack,
+      and `scenario` stages one from a local file (`rap_pack`).
+- [x] With no pack, or a clip that will not read, the station is off the
+      dial and a favorite or last station falls back; a clip that goes
+      missing mid-drive is skipped.
+- [ ] (Found along the way) Publish the pack at its pinned address before
+      the branch merges, or release builds fail at the verify step.
+- [ ] (Found along the way) The manifest marks 17 of the 34 songs
+      explicit, and nothing in the game reads the mark; no station handles
+      explicit songs today.
+- [ ] (Owner, 2026-11-30) Move every station into its own pack, splitting
+      `music.pak` by format, in a later change.
+
 ### Winter cab, wipers and ice roads (designed November 22)
 
 The owner asked for heat and air that do something (frost with the heat

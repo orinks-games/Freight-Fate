@@ -310,8 +310,9 @@ fn test_ff_music_stations_share_the_ff_dial_group() {
     // 19 since 2026-10-06: Channel 3000 (87.7) joined the Freight Fate
     // stations. Its "playlist" names its own schedule rather than a music
     // pool, but it is ours, plays no stream, and leaves the dial with the
-    // others in Synthesized music mode.
-    assert_eq!(playlist_backed.len(), 19);
+    // others in Synthesized music mode. 20 since 2026-11-30: The Sticky
+    // 89.9, which leaves the dial when its optional pack is not installed.
+    assert_eq!(playlist_backed.len(), 20);
     assert!(playlist_backed.iter().all(|s| dial_group(s) == 1));
     assert!(playlist_backed.iter().all(|s| s.always_available));
 }
@@ -1718,6 +1719,7 @@ fn test_a_curated_web_station_does_not_reserve_every_call_sign_less_import() {
 fn test_curated_call_signs_always_win() {
     let curated_bases: HashSet<String> = curated()
         .iter()
+        .filter(|s| reserves_call_sign(s))
         .map(|s| call_sign_base(&s.call_sign))
         .collect();
     assert!(!imported()
@@ -2593,4 +2595,54 @@ fn test_favoriting_station_does_not_kick_dial_into_favorites_list() {
     // rather than jumping into Favorites and stepping to Terrestrial.
     radio.tune(1, None);
     assert_eq!(radio.current_station().id, "web-b");
+}
+
+#[test]
+fn a_saved_sticky_favorite_waits_while_its_pack_is_gone() {
+    // The drive leaves The Sticky out of the catalog without its pack. The
+    // favorite stays saved and simply is not listed, then comes back with
+    // the pack.
+    let sticky = crate::radio_rap::RAP_STATION_ID.to_string();
+    let favorites = vec![sticky.clone(), SAFE_ROUTE_PLAYLIST.to_string()];
+    let without: Vec<RadioStation> = catalog().into_iter().filter(|s| s.id != sticky).collect();
+    let radio = RadioState::new(without)
+        .with_position(Some(DALLAS))
+        .with_favorites(&favorites);
+    let listed: Vec<String> = radio.favorites().into_iter().map(|(s, _)| s.id).collect();
+    assert!(!listed.contains(&sticky), "{listed:?}");
+    assert!(radio.favorite_ids.contains(&sticky), "still saved");
+    let radio = RadioState::new(catalog())
+        .with_position(Some(DALLAS))
+        .with_favorites(&favorites);
+    let listed: Vec<String> = radio.favorites().into_iter().map(|(s, _)| s.id).collect();
+    assert!(listed.contains(&sticky), "{listed:?}");
+}
+
+#[test]
+fn a_real_station_lettered_like_the_sticky_is_imported_beside_it() {
+    // The Sticky's WSTK is also a real FM station's. The game's own
+    // stations reserve no call sign; a real curated one still does.
+    let root = std::env::temp_dir().join(format!("ff-wstk-{}", std::process::id()));
+    std::fs::create_dir_all(&root).unwrap();
+    let row = |id: &str, call_sign: &str, stream: &str| {
+        serde_json::json!({
+            "id": id, "name": format!("{call_sign} test"), "call_sign": call_sign,
+            "format": "variety", "source_type": "imported", "stream_url": stream,
+            "stream_format": "mp3", "real_stream": true, "safe_for_streaming": false,
+            "always_available": false, "lat": 35.4, "lon": -76.8, "range_miles": 40.0,
+        })
+    };
+    let file = serde_json::json!({"stations": [
+        row("imp-wstk", "WSTK-FM", "https://s.example/wstk"),
+        row("imp-krts", "KRTS", "https://s.example/krts"),
+    ]});
+    std::fs::write(root.join(RADIO_IMPORTED_RESOURCE), file.to_string()).unwrap();
+    let imported = load_imported_stations(&root, &curated()).unwrap();
+    let ids: Vec<&str> = imported.iter().map(|s| s.id.as_str()).collect();
+    assert_eq!(ids, vec!["imp-wstk"]);
+    assert!(curated().iter().any(|s| s.call_sign == "WSTK"));
+    assert!(curated()
+        .iter()
+        .any(|s| call_sign_base(&s.call_sign) == "KRTS"));
+    let _ = std::fs::remove_dir_all(&root);
 }

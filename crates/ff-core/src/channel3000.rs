@@ -76,10 +76,11 @@ pub fn clip_asset_key(key: &str) -> String {
     format!("{CLIP_KEY_PREFIX}{key}")
 }
 
-/// Where the audio engine finds a music-channel track: Channel 3000's clips
-/// under their own prefix, everything else under `music/`.
+/// Where the audio engine finds a music-channel track: Channel 3000's and
+/// the rap station's clips under their own prefixes, everything else under
+/// `music/`.
 pub fn music_asset_key(track: &str) -> String {
-    if track.starts_with(CLIP_KEY_PREFIX) {
+    if track.starts_with(CLIP_KEY_PREFIX) || track.starts_with(crate::radio_rap::CLIP_KEY_PREFIX) {
         track.to_string()
     } else {
         format!("music/{track}")

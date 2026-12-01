@@ -805,6 +805,10 @@ settings_fields! {
     /// (`ff_core::touch::recognizer`) instead of UIKit's (Touch gestures,
     /// New gesture reading). Kept until the native one is retired.
     touch_shared_recogniser: bool = false => bool_strict,
+    /// The rap station's optional pack: "" never answered, "yes" keep it
+    /// installed, "no" keep it off (`ff_core::radio_rap::install::Choice`).
+    /// The update offer asks only while this is "".
+    radio_rap_pack: String = "" => str_plain,
 }
 
 impl Settings {

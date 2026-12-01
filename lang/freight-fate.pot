@@ -12071,7 +12071,7 @@ msgstr ""
 msgid "nine"
 msgstr ""
 
-#: crates/ff-core/src/models/enforcement.rs
+#: crates/ff-core/src/models/enforcement.rs crates/ff-core/src/radio_rap/install.rs
 msgid "no"
 msgstr ""
 
@@ -15274,6 +15274,87 @@ msgstr ""
 #. placeholders: {display_name}
 #: crates/ff-core/src/radio/state.rs
 msgid "Saved {display_name} to favorites."
+msgstr ""
+
+#: crates/ff-core/src/radio_rap.rs
+msgid "wstk-sticky"
+msgstr ""
+
+#: crates/ff-core/src/radio_rap.rs
+msgid "sticky"
+msgstr ""
+
+#: crates/ff-core/src/radio_rap.rs
+msgid "rap"
+msgstr ""
+
+#. placeholders: {err}
+#: crates/ff-core/src/radio_rap.rs
+msgid "the rap manifest is not valid JSON: {err}"
+msgstr ""
+
+#. placeholders: {key}, {CLIP_KEY_PREFIX}
+#: crates/ff-core/src/radio_rap.rs
+msgid ""
+"the rap manifest key {key} is outside {CLIP_KEY_PREFIX} or used twice"
+msgstr ""
+
+#: crates/ff-core/src/radio_rap.rs
+msgid "the rap manifest lists no songs"
+msgstr ""
+
+#: crates/ff-core/src/radio_rap.rs
+msgid "Rap song"
+msgstr ""
+
+#: crates/ff-core/src/radio_rap.rs
+msgid "WSTK host segment"
+msgstr ""
+
+#: crates/ff-core/src/radio_rap.rs
+msgid "Station ID"
+msgstr ""
+
+#: crates/ff-core/src/radio_rap/install.rs
+msgid "yes"
+msgstr ""
+
+#: crates/ff-core/src/radio_rap/install.rs
+msgid "undecided"
+msgstr ""
+
+#: crates/ff-core/src/radio_rap/install.rs crates/freight-fate/src/radio_pack.rs
+msgid "not installed"
+msgstr ""
+
+#: crates/ff-core/src/radio_rap/install.rs crates/freight-fate/src/radio_pack.rs
+msgid "checking"
+msgstr ""
+
+#. placeholders: {done}, {total}
+#: crates/ff-core/src/radio_rap/install.rs
+msgid "downloading {done} of {total} bytes"
+msgstr ""
+
+#: crates/ff-core/src/radio_rap/install.rs crates/freight-fate/src/radio_pack.rs
+msgid "installed"
+msgstr ""
+
+#: crates/ff-core/src/radio_rap/install.rs
+msgid "failed: network"
+msgstr ""
+
+#: crates/ff-core/src/radio_rap/install.rs
+msgid "failed: digest"
+msgstr ""
+
+#: crates/ff-core/src/radio_rap/install.rs
+msgid "failed: disk"
+msgstr ""
+
+#. placeholders: {choice}, {install}
+#: crates/ff-core/src/radio_rap/install.rs
+msgid "choice={choice} install={install}"
 msgstr ""
 
 #. placeholders: {trip_seed}
@@ -20007,7 +20088,7 @@ msgstr ""
 msgid "roadway"
 msgstr ""
 
-#: crates/ff-core/src/sim/truck_parking.rs
+#: crates/ff-core/src/sim/truck_parking.rs crates/freight-fate/src/states/rap_pack_offer.rs
 msgid "Yes"
 msgstr ""
 
@@ -24115,6 +24196,39 @@ msgstr ""
 
 #: crates/freight-fate/src/problem_reports.rs
 msgid "gzip"
+msgstr ""
+
+#: crates/freight-fate/src/radio_pack.rs
+msgid "rap-pack"
+msgstr ""
+
+#: crates/freight-fate/src/radio_pack.rs
+msgid "The rap station"
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/radio_pack.rs
+msgid "Try again from Settings, Audio."
+msgstr ""
+
+#. placeholders: {station_name}
+#. one sentence of a longer line
+#: crates/freight-fate/src/radio_pack.rs
+msgid "{station_name} could not download."
+msgstr ""
+
+#. placeholders: {station_name}
+#: crates/freight-fate/src/radio_pack.rs
+msgid "{station_name} could not download. Try again from Settings, Audio."
+msgstr ""
+
+#. placeholders: {percent}
+#: crates/freight-fate/src/radio_pack.rs
+msgid "downloading, {percent} percent"
+msgstr ""
+
+#: crates/freight-fate/src/radio_pack.rs
+msgid "download failed"
 msgstr ""
 
 #: crates/freight-fate/src/states/account_achievements.rs
@@ -47771,6 +47885,24 @@ msgid ""
 "The preset above never changes it."
 msgstr ""
 
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu/settings_items/rap_pack.rs
+msgid "Enter adds or removes it."
+msgstr ""
+
+#. placeholders: {station_format}, {megabytes}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu/settings_items/rap_pack.rs
+msgid "{station_format} radio, an optional {megabytes} megabyte download."
+msgstr ""
+
+#. placeholders: {station_format}, {megabytes}
+#: crates/freight-fate/src/states/main_menu/settings_items/rap_pack.rs
+msgid ""
+"{station_format} radio, an optional {megabytes} megabyte download. Enter "
+"adds or removes it."
+msgstr ""
+
 #: crates/freight-fate/src/states/main_menu/settings_items/touch_help.rs
 msgid ""
 "Realistic turns on every assist except facility stopping assistance, sets "
@@ -53145,6 +53277,36 @@ msgstr ""
 #: crates/freight-fate/src/states/problem_report.rs
 msgid ""
 "Never ask again after a crash. Settings, Problem reports turns it back on."
+msgstr ""
+
+#. placeholders: {station_name}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/rap_pack_offer.rs
+msgid "Add {station_name}?"
+msgstr ""
+
+#. placeholders: {station_name}, {station_format}, {megabytes}
+#: crates/freight-fate/src/states/rap_pack_offer.rs
+msgid ""
+"Add {station_name}? {station_format}, a {megabytes} megabyte download."
+msgstr ""
+
+#. placeholders: {station_format}, {megabytes}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/rap_pack_offer.rs
+msgid "{station_format}, a {megabytes} megabyte download."
+msgstr ""
+
+#: crates/freight-fate/src/states/rap_pack_offer.rs
+msgid "Downloads the station after the update restarts the game."
+msgstr ""
+
+#: crates/freight-fate/src/states/rap_pack_offer.rs
+msgid "No"
+msgstr ""
+
+#: crates/freight-fate/src/states/rap_pack_offer.rs
+msgid "Leaves it out. You can add it later in Settings, Audio."
 msgstr ""
 
 #: crates/freight-fate/src/states/save_notice.rs

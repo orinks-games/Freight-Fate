@@ -841,6 +841,7 @@ impl AgentPolicy {
                 text.push_str(&format!("\nUNITS: {}.", input.units_state()));
                 text.push_str(&format!("\nINPUT: {}.", input.input_state()));
                 text.push_str(&format!("\nNEWSPAPER: {}.", input.newspaper_state()));
+                text.push_str(&format!("\nRAP PACK: {}.", input.rap_pack_state()));
                 text.push_str(&format!("\nBUSINESS: {}.", input.business_state()));
                 text.push_str(&format!("\nHOURS: {}.", input.hours_state()));
                 text.push_str(&format!("\nFERRY: {}.", input.ferry_state()));
