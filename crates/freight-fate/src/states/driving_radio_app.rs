@@ -87,7 +87,6 @@ impl RadioAppState {
     }
 
     fn toggle_favorite(&mut self, ctx: &mut GameContext) {
-        // The same toggle the O key uses, so the profile is written once.
         self.driving
             .with(ctx, |d, ctx| d.toggle_radio_favorite(ctx));
         self.refresh(ctx, true);

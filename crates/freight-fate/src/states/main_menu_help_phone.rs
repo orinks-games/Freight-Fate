@@ -63,9 +63,9 @@ pub(super) static PHONE_LINES: &[(&str, Option<&str>, Option<&str>)] = &[
         None,
     ),
     (
-        "{{radio_favorite}} saves or removes a favorite. {{radio_status}} reads station, reception, volume, and streamer-safe status. {{radio_now_playing}} reads available song information.",
-        Some("{{radio_favorite}} saves or removes a favorite. {{radio_status}} reads station, reception, volume, and streamer-safe status. {{radio_now_playing}} reads available song information."),
-        Some("Radio status reads station, reception, volume, and streamer-safe status. What the radio is playing reads available song information. Both are under Radio and CB."),
+        "{{key:radio_favorite}} saves a favorite. {{key:radio_remove_favorite}} removes it. {{radio_status}} reads station, favorite status, reception, volume, and streamer-safe status. {{radio_now_playing}} reads available song information.",
+        Some("{{key:radio_favorite}} saves a favorite. {{key:radio_remove_favorite}} removes it. {{radio_status}} reads station, favorite status, reception, volume, and streamer-safe status. {{radio_now_playing}} reads available song information."),
+        Some("Save or remove a favorite under Radio and CB. Radio status reads station, favorite status, reception, volume, and streamer-safe status. What the radio is playing reads available song information."),
     ),
     (
         "Put M3U, M3U8, or PLS playlists in the Playlists folder inside your saves folder. Radio status gives the folder location and reloads the playlists when opened. Entries can be audio files, network paths, or stream addresses.",

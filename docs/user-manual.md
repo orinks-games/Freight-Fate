@@ -839,8 +839,9 @@ Need a quick check on fuel, speed, or time left? Hit one of the readout hotkeys 
 | ; / ' | Right stick left or right | Same as Page Up / Page Down for keyboards where the Page keys are awkward: semicolon tunes back, apostrophe tunes forward. |
 | Ctrl with any tune key | Right bumper plus right stick left or right | Jump to the previous or next dial category: route playlist, Freight Fate stations, your playlists, favorites, terrestrial, AFN, satellite, international, fallback, web radio, and other stations. |
 | Shift with any tune key | Right stick up or down (hold to keep stepping) | Adjust in-cab radio volume in 10 percent steps: up on Page Up or Shift+semicolon, down on Page Down or Shift+apostrophe. Works even when the radio is off and speaks the new level. |
-| O | Right bumper plus right stick down | Save or unsave the current station as a favorite. Favorites get their own early dial category and play from anywhere on the map. |
-| Y | Right bumper plus left stick click | Read radio station, source, signal or fallback state, volume, and streamer-safe status. |
+| O | Right bumper plus right stick down | Save the current station as a favorite. On a controller, this shortcut still toggles the favorite. |
+| Shift+O | Driving commands | Remove the current station from favorites. |
+| Y | Right bumper plus left stick click | Read radio station, favorite status, source, signal or fallback state, volume, and streamer-safe status. |
 | Shift+Y | Right bumper plus Back | Read what is currently playing on the radio. |
 | Tab | Right bumper plus Start | Open the grouped driving status menu. |
 
@@ -1130,9 +1131,9 @@ You can resize the window or run full screen and everything scales smoothly. Tur
 
 With the engine running, press **M** to turn the radio on or off. Tune forward with **Page Down** or **apostrophe**, and backward with **Page Up** or **semicolon**. Hold **Ctrl** with any tune key to jump between dial categories instead of stepping one station at a time.
 
-Hold **Shift** with a tune key to adjust radio volume in 10 percent steps (**Page Up** or **Shift+semicolon** louder, **Page Down** or **Shift+apostrophe** quieter). Press **O** to save or remove the current station as a favorite, **Y** to hear full radio status, and **Shift+Y** to hear what song is playing.
+Hold **Shift** with a tune key to adjust radio volume in 10 percent steps (**Page Up** or **Shift+semicolon** louder, **Page Down** or **Shift+apostrophe** quieter). Press **O** to save the current station as a favorite and **Shift+O** to remove it. Press **Y** to hear radio status, including whether the station is a favorite, and **Shift+Y** to hear what song is playing.
 
-On a controller, the **right stick** runs the radio: push left or right to tune, and up or down for volume (hold to keep stepping). Hold **right bumper** with the right stick up to toggle power, down to favorite, or left/right to switch categories. **Right bumper + left stick click** reads radio status, and **right bumper + Back** reads what is playing.
+On a controller, the **right stick** runs the radio: push left or right to tune, and up or down for volume (hold to keep stepping). Hold **right bumper** with the right stick up to toggle power, down to save or remove a favorite, or left/right to switch categories. **Right bumper + left stick click** reads radio status, and **right bumper + Back** reads what is playing.
 
 ### Finding a station
 
