@@ -13,8 +13,9 @@
 //! `channel3000.pak` (see [`streamed`]) and each track is read from its own
 //! offset when it starts, so the several hundred megabytes of music stay on
 //! disk instead of in the game's memory for the whole session.
-//! In a source checkout `assets/sounds.pak` is an ordinary committed file and
-//! `assets/music.pak` is downloaded by `cargo tools build-release`. Tests can explicitly disable the default packs and exercise the loose-file
+//! In a source checkout `assets/sounds.pak` is an ordinary committed file,
+//! `assets/music.pak` is downloaded by `cargo tools build-release`, and the
+//! radio station packs by `cargo tools fetch-radio-packs`. Tests can explicitly disable the default packs and exercise the loose-file
 //! fallback.
 //!
 //! A third pack, `channel3000.pak`, carries Channel 3000's clips under
@@ -23,7 +24,9 @@
 //!
 //! Radio station packs (`crate::radio_packs`) are optional downloads in the
 //! player's data folder, not part of a build, and can arrive or go while
-//! the game runs: see [`optional`]. The Sticky's carries `rap/` names; the
+//! the game runs: see [`optional`]. `music.pak` keeps only what plays with
+//! no station pack: the menus' music, the sleeper berth, the ads and the
+//! station songs the menus borrow; [`split_pack`] cut the rest out of it. The Sticky's carries `rap/` names; the
 //! others carry `music/` names that [`crate::radio_packs::pack_for_key`]
 //! routes to them while their pack is a download.
 //!
@@ -795,6 +798,21 @@ pub fn default_pack_dir() -> PathBuf {
                 .last()
                 .expect("at least one candidate")
         })
+}
+
+/// The checkout's `assets/` folder when the game runs from a source
+/// checkout (its packs are found there, not beside a packaged executable),
+/// else `None`. A source checkout mounts a radio station pack it finds here
+/// (`cargo tools fetch-radio-packs`); a packaged build never looks.
+pub fn source_checkout_assets() -> Option<PathBuf> {
+    if std::env::var_os("FREIGHT_FATE_PACK_DIR").is_some() {
+        return None;
+    }
+    let assets = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("..")
+        .join("..")
+        .join("assets");
+    (default_pack_dir() == assets && assets.is_dir()).then_some(assets)
 }
 
 static DEFAULT_LOADER: Lazy<Arc<PackLoader>> = Lazy::new(|| {

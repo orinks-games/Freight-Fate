@@ -1,36 +1,43 @@
 //! Every host break, station ID and ad in the shipped content tables runs as
-//! long as its clip in `music.pak`.
+//! long as its clip: an ad's in `music.pak`, a station's break or ID in its
+//! station pack.
 //!
 //! The playback loop times each break item from the table
 //! (`content_duration_s`), not from the file, so a table number longer than
 //! the clip is dead air before the next song and a shorter one cuts the clip
 //! off. The rap station's songs and IDs are held to their own pack the
-//! same way, since its rotation times each song from the manifest. The pack is builder-local (`cargo tools build-release` downloads it),
-//! so the test skips, saying so, when it is absent.
+//! same way, since its rotation times each song from the manifest. The packs
+//! are not in git (`cargo tools build-release` downloads `music.pak`,
+//! `cargo tools fetch-radio-packs` the station packs), so each pack that is
+//! absent is skipped, saying so.
 
+use std::collections::HashMap;
 use std::path::PathBuf;
 
 use ff_core::assets_pack::{pack_available, StreamedPack, DEFAULT_MUSIC_PACK_NAME};
 use ff_core::music::STATION_HOST_SEGMENTS;
 use ff_core::radio_content::ContentTables;
+use ff_core::radio_packs::{pack_for_key, RadioPack};
 use ff_core::radio_rap::{CLIP_KEY_PREFIX, MANIFEST, RAP_PACK_NAME};
 
 /// How far a table number may sit from the clip, in seconds.
 const TOLERANCE_S: f64 = 0.25;
 
-fn music_pack() -> Option<StreamedPack> {
+/// The pack named `file` in the checkout's `assets/`, or `None` (said once)
+/// when it is not there.
+fn assets_pack(file: &str) -> Option<StreamedPack> {
     let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
         .join("../../assets")
-        .join(DEFAULT_MUSIC_PACK_NAME);
+        .join(file);
     if !pack_available(&path) {
         eprintln!(
-            "SKIPPING {}: not present (music.pak is builder-local and cargo tools \
-             build-release downloads it)",
+            "SKIPPING {}: not present (cargo tools build-release downloads music.pak, \
+             cargo tools fetch-radio-packs the station packs)",
             path.display()
         );
         return None;
     }
-    Some(StreamedPack::open(&path).expect("music.pak opens"))
+    Some(StreamedPack::open(&path).unwrap_or_else(|e| panic!("{file} opens: {e}")))
 }
 
 fn read_u16(b: &[u8], at: usize) -> Option<u16> {
@@ -66,14 +73,10 @@ fn ogg_length_s(bytes: &[u8]) -> Option<f64> {
 
 #[test]
 fn test_every_break_item_lasts_as_long_as_its_clip() {
-    let Some(pack) = music_pack() else {
-        return;
-    };
-    let names = pack.names();
     let tables = ContentTables::shipped();
     let mut rows: Vec<(&str, f64)> = Vec::new();
-    // The Sticky's host breaks and IDs are in its own pack: see the test
-    // below.
+    // The Sticky's host breaks and IDs are held to its manifest: see the
+    // test below.
     for (_, pool) in STATION_HOST_SEGMENTS.iter() {
         rows.extend(
             pool.iter()
@@ -96,11 +99,28 @@ fn test_every_break_item_lasts_as_long_as_its_clip() {
     );
     assert!(rows.len() > 100, "the tables are not empty: {}", rows.len());
 
+    // Each pack opened once, on its first row; an absent one skips its rows.
+    let mut packs: HashMap<Option<RadioPack>, Option<(StreamedPack, Vec<String>)>> = HashMap::new();
+    let mut checked = 0;
     let mut wrong = Vec::new();
     for (key, table_s) in rows {
+        let home = pack_for_key(key);
+        let file = home.map_or(DEFAULT_MUSIC_PACK_NAME, RadioPack::file);
+        let Some((pack, names)) = packs
+            .entry(home)
+            .or_insert_with(|| {
+                assets_pack(file).map(|p| {
+                    let names = p.names();
+                    (p, names)
+                })
+            })
+            .as_ref()
+        else {
+            continue;
+        };
         let prefix = format!("music/{key}.");
         let Some(name) = names.iter().find(|n| n.starts_with(&prefix)) else {
-            wrong.push(format!("{key}: no clip in music.pak"));
+            wrong.push(format!("{key}: no clip in {file}"));
             continue;
         };
         let bytes = pack.read(name).expect("a listed entry reads");
@@ -108,30 +128,20 @@ fn test_every_break_item_lasts_as_long_as_its_clip() {
             wrong.push(format!("{name}: not an Ogg Opus or Vorbis file"));
             continue;
         };
+        checked += 1;
         if (file_s - table_s).abs() > TOLERANCE_S {
             wrong.push(format!(
                 "{key}: the table says {table_s:.1} s, the clip is {file_s:.2} s"
             ));
         }
     }
+    eprintln!("checked {checked} clips");
     assert!(wrong.is_empty(), "{}", wrong.join("\n"));
 }
 
 fn rap_pack() -> Option<StreamedPack> {
-    let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .join("../../assets")
-        .join(RAP_PACK_NAME);
-    if !pack_available(&path) {
-        eprintln!(
-            "SKIPPING {}: not present (radio-rap.pak is an optional download; \
-             cargo tools build-release fetches it)",
-            path.display()
-        );
-        return None;
-    }
-    Some(StreamedPack::open(&path).expect("radio-rap.pak opens"))
+    assets_pack(RAP_PACK_NAME)
 }
-
 #[test]
 fn test_every_rap_clip_lasts_as_long_as_the_manifest_says() {
     let Some(pack) = rap_pack() else {

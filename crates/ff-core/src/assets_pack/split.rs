@@ -18,9 +18,15 @@ use super::{archive, mask_in_place, PackError, PACK_MAGIC};
 pub enum SplitError {
     Pack(PackError),
     /// `route` refused an entry, with its reason.
-    Unrouted { name: String, reason: String },
+    Unrouted {
+        name: String,
+        reason: String,
+    },
     /// `route` named an output that does not exist.
-    NoSuchOutput { name: String, index: usize },
+    NoSuchOutput {
+        name: String,
+        index: usize,
+    },
     /// An output that no entry went to.
     EmptyOutput(PathBuf),
 }
@@ -186,7 +192,11 @@ mod tests {
         .unwrap_err();
         assert!(err.to_string().contains("music/c.opus"), "{err}");
         assert!(!outs[0].exists());
-        let three = vec![outs[0].clone(), outs[1].clone(), dir.path().join("three.pak")];
+        let three = vec![
+            outs[0].clone(),
+            outs[1].clone(),
+            dir.path().join("three.pak"),
+        ];
         let err = split_pack(&src, &three, &route).unwrap_err();
         assert!(err.to_string().contains("three.pak"), "{err}");
     }

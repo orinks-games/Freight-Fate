@@ -984,9 +984,17 @@ impl RadioState {
             self.mark_unplayable(&original.station.id.clone());
             let replacement = if was_landing {
                 self.fallback_reception()
+            } else if let Some(handover) = self.same_band_replacement(&original.station) {
+                handover
             } else {
-                self.same_band_replacement(&original.station)
-                    .unwrap_or_else(|| self.fallback_reception())
+                // A tuned station with nothing else on its band: the radio
+                // lands, so a refusal of where it lands goes to the next
+                // landing rather than down that station's band.
+                let landing = self.fallback_reception();
+                self.landing = self.landing.next(LandingEvent::RadioLanded {
+                    terrestrial: dial_group(&landing.station) == TERRESTRIAL_GROUP,
+                });
+                landing
             };
             self.station_id = replacement.station.id.clone();
             if backend.play_reception(&replacement, self.volume).is_err() {

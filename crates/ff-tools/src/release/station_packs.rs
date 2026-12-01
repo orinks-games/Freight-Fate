@@ -119,7 +119,10 @@ pub fn ensure_station_pack(pin: &StationPin, path: &Path) -> Result<()> {
 }
 
 /// Whether a HEAD answer shows `pin`'s file published whole.
-fn check_head(pin: &StationPin, answer: std::result::Result<(u16, Option<u64>), String>) -> Result<()> {
+fn check_head(
+    pin: &StationPin,
+    answer: std::result::Result<(u16, Option<u64>), String>,
+) -> Result<()> {
     match answer {
         Ok((status, _)) if !(200..300).contains(&status) => Err(format!(
             "{} is not published at {} (HTTP {status}); publish it before building",
@@ -151,7 +154,11 @@ pub fn require_published() -> Result<()> {
             &[("User-Agent", "Freight-Fate-release-builder/2.0")],
         );
         check_head(&pin, answer)?;
-        println!("Station pack published: {} ({} bytes)", pin.published(), pin.bytes);
+        println!(
+            "Station pack published: {} ({} bytes)",
+            pin.published(),
+            pin.bytes
+        );
     }
     Ok(())
 }
@@ -164,7 +171,9 @@ mod tests {
     fn a_published_pack_must_answer_with_its_pinned_size() {
         let pin = STATION_PACKS[0];
         check_head(&pin, Ok((200, Some(pin.bytes)))).unwrap();
-        assert!(check_head(&pin, Ok((404, None))).unwrap_err().contains("not published"));
+        assert!(check_head(&pin, Ok((404, None)))
+            .unwrap_err()
+            .contains("not published"));
         assert!(check_head(&pin, Ok((200, Some(pin.bytes + 1))))
             .unwrap_err()
             .contains("not the pinned"));
@@ -197,7 +206,10 @@ mod tests {
             let Source::Download(game) = pack.row().source else {
                 panic!("{} is not a download in the game", pin.slug);
             };
-            assert_eq!((pin.url, pin.sha256, pin.bytes), (game.url, game.sha256, game.bytes));
+            assert_eq!(
+                (pin.url, pin.sha256, pin.bytes),
+                (game.url, game.sha256, game.bytes)
+            );
         }
     }
 }

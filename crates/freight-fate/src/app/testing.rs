@@ -256,6 +256,8 @@ impl TestApp {
             online_offer_seen: true,
             // The one-time Driving assistance picker likewise.
             assist_preset_chosen: true,
+            // And the message at start about the radio stations.
+            radio_packs_notice_seen: true,
             // The live diesel feed is on by default for players; a test app
             // must not ask the network for it on every frame (the guard
             // would refuse it, noisily, from a worker thread). Tests that

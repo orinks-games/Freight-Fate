@@ -53,6 +53,7 @@ fn options(data: &Path, fetch: Fetch, threaded: bool, slot: &Arc<PackSlot>) -> R
         fetch,
         threaded,
         slots: vec![(RAP, Arc::clone(slot))],
+        checkout_dir: None,
     }
 }
 
@@ -414,6 +415,7 @@ fn many(broken: &'static [&'static str]) -> Many {
             (COUNTRY, Arc::new(PackSlot::for_pack(COUNTRY))),
             (RAP, Arc::new(PackSlot::new("rap/"))),
         ],
+        checkout_dir: None,
     });
     service.start(&[]);
     Many {
@@ -496,6 +498,7 @@ fn an_update_keeps_the_old_copy_playing_then_swaps_it_in() {
         fetch: serve(vec![(new_pin.url.clone(), new.clone())], &[]),
         threaded: false,
         slots: vec![(RAP, Arc::clone(&slot))],
+        checkout_dir: None,
     });
     service.start(&[(RAP, Choice::Yes)]);
     // The old copy is mounted and plays while the update downloads.
@@ -531,6 +534,7 @@ fn a_failed_update_keeps_the_old_copy() {
         fetch: serve(vec![], &[]),
         threaded: false,
         slots: vec![(RAP, Arc::clone(&slot))],
+        checkout_dir: None,
     });
     service.start(&[(RAP, Choice::Yes)]);
     service.poll();
@@ -723,4 +727,67 @@ fn a_result_from_a_replaced_job_is_not_listened_to() {
         old,
         "the update went in"
     );
+}
+
+// -- a source checkout's copies -------------------------------------------------
+
+/// Country pinned and served nowhere; the checkout holds `copy` as its
+/// `assets/radio-country.pak` when `checkout` is true.
+fn checkout_rig(
+    checkout: bool,
+    copy: &[u8],
+    choice: Choice,
+) -> (tempfile::TempDir, RadioPackService, Arc<PackSlot>) {
+    let dir = tempfile::tempdir().unwrap();
+    let (bytes, pin) = real_pack(dir.path(), "c.pak", b"country", "https://x/c.pak");
+    let assets = dir.path().join("assets");
+    std::fs::create_dir_all(&assets).unwrap();
+    let body = if copy.is_empty() { &bytes[..] } else { copy };
+    std::fs::write(assets.join(COUNTRY.file()), body).unwrap();
+    let slot = Arc::new(PackSlot::for_pack(COUNTRY));
+    let service = RadioPackService::new(RadioPackOptions {
+        data_dir: Some(dir.path().join("data")),
+        pins: vec![(COUNTRY, pin)],
+        fetch: serve(vec![], &[]),
+        threaded: false,
+        slots: vec![(COUNTRY, Arc::clone(&slot))],
+        checkout_dir: checkout.then_some(assets),
+    });
+    service.start(&[(COUNTRY, choice)]);
+    (dir, service, slot)
+}
+
+#[test]
+fn a_checkout_plays_its_copy_without_the_network_and_keeps_the_choice() {
+    let (dir, service, slot) = checkout_rig(true, &[], Choice::Undecided);
+    assert!(service.installed(COUNTRY));
+    assert!(slot.has("music/clip.opus"));
+    assert_eq!(service.state(COUNTRY).choice, Choice::Undecided);
+    assert!(service.take_choice_changes().is_empty());
+    // Removing it lets the copy go and deletes nothing.
+    service.remove(COUNTRY);
+    assert!(!service.installed(COUNTRY));
+    assert!(!slot.is_pointed());
+    assert!(dir.path().join("assets").join(COUNTRY.file()).exists());
+}
+
+#[test]
+fn a_packaged_build_a_wrong_size_or_a_no_ignores_the_checkout() {
+    let (_d, service, slot) = checkout_rig(false, &[], Choice::Undecided);
+    assert!(!service.installed(COUNTRY));
+    assert!(!slot.is_pointed());
+    let (_d, service, _) = checkout_rig(true, b"short", Choice::Undecided);
+    assert!(!service.installed(COUNTRY));
+    let (_d, service, _) = checkout_rig(true, &[], Choice::No);
+    assert!(!service.installed(COUNTRY));
+}
+
+#[test]
+fn a_scenario_can_take_a_checkout_pack_away_and_bring_it_back() {
+    let (_d, service, slot) = checkout_rig(true, &[], Choice::Undecided);
+    service.stage(COUNTRY, None).unwrap();
+    assert!(!service.installed(COUNTRY));
+    service.stage_installed(COUNTRY).unwrap();
+    assert!(service.installed(COUNTRY));
+    assert!(slot.has("music/clip.opus"));
 }

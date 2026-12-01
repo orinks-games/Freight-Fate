@@ -813,6 +813,9 @@ settings_fields! {
     /// (`ff_core::radio_packs::parse_choices`). The Sticky's stays in
     /// `radio_rap_pack`, where its answer was saved before the list.
     radio_pack_choices: String = "" => str_plain,
+    /// The message at start that says where the radio stations are was
+    /// heard (`states::radio_packs_notice` in the game). Shown once.
+    radio_packs_notice_seen: bool = false => bool_strict,
 }
 
 impl Settings {

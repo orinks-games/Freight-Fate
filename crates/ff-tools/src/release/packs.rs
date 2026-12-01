@@ -33,7 +33,8 @@ const DEFAULT_CHANNEL3000_SHA256: &str =
 /// folder, so it is never in the release archive; it is one of
 /// [`super::station_packs::STATION_PACKS`]. A mirror of the pin in
 /// `ff_core::radio_rap` (the game's own copy), held equal by a test.
-pub(crate) const DEFAULT_RADIO_RAP_URL: &str = "https://crisp-crystal-9a9y.here.now/radio-rap-4e54e204.pak";
+pub(crate) const DEFAULT_RADIO_RAP_URL: &str =
+    "https://crisp-crystal-9a9y.here.now/radio-rap-4e54e204.pak";
 pub(crate) const DEFAULT_RADIO_RAP_SHA256: &str =
     "4e54e204a5d11b6545f6fa20c7e2f9ef61a395fc5ad6b7f80bd58e105e9e7fe7";
 /// Git LFS writes this text in place of a pack that was never fetched.
@@ -87,7 +88,12 @@ fn pinned_config(prefix: &str, url: &str, sha256: &str) -> Result<(String, Strin
 /// The download lands in a temporary file beside `path` and replaces it only
 /// once its digest matches, so a failed or tampered download never costs the
 /// copy already there.
-pub(crate) fn ensure_pinned_pack(path: &Path, url: &str, expected: &str, label: &str) -> Result<()> {
+pub(crate) fn ensure_pinned_pack(
+    path: &Path,
+    url: &str,
+    expected: &str,
+    label: &str,
+) -> Result<()> {
     if path.is_file() && !is_lfs_pointer(path) && util::file_sha256(path)? == expected {
         return Ok(());
     }
@@ -243,7 +249,12 @@ fn check_music_pack_names(names: &[String], homes: &[(String, String)]) -> Resul
         return Err(format!(
             "Packaged music pack is missing {} clip(s) the game keeps in it: {}",
             missing.len(),
-            missing.iter().take(5).copied().collect::<Vec<_>>().join(", ")
+            missing
+                .iter()
+                .take(5)
+                .copied()
+                .collect::<Vec<_>>()
+                .join(", ")
         ));
     }
     let moved: Vec<String> = homes
@@ -391,9 +402,11 @@ mod tests {
         ];
         let names = |list: &[&str]| list.iter().map(|s| s.to_string()).collect::<Vec<_>>();
         check_music_pack_names(&names(&["music/menu_theme.opus"]), &homes).unwrap();
-        assert!(check_music_pack_names(&names(&["music/other.opus"]), &homes)
-            .unwrap_err()
-            .contains("menu_theme"));
+        assert!(
+            check_music_pack_names(&names(&["music/other.opus"]), &homes)
+                .unwrap_err()
+                .contains("menu_theme")
+        );
         assert!(check_music_pack_names(
             &names(&["music/menu_theme.opus", "music/radio_country_two_lane.opus"]),
             &homes

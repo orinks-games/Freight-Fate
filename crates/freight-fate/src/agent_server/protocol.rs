@@ -125,6 +125,7 @@ fn scenario_properties() -> Value {
     ] {
         properties[key] = json!({"type": "number"});
     }
+    properties["radio_packs_notice"] = json!({"type": "boolean"});
     properties["radio_packs"] = json!({"type": "object", "description": "station packs by slug (roadhouse, country, classic-rock, blues, jazz, oldies, gospel, tejano, synthwave, rap): \"installed\", \"absent\" (also for a pack still inside music.pak: the dial and the fallback treat it as missing), or a local pack file to install (only the pinned file counts); nothing is downloaded", "additionalProperties": {"type": "string"}});
     properties["rap_pack"] = json!({"type": "string", "description": "a local radio-rap.pak to install as the rap station's pack (only the pinned file counts), or none for no pack and an unanswered choice; nothing is downloaded"});
     properties["trailer_programs"] = json!({"type": "array", "items": {"type": "string"}, "description": "trailer program keys the career runs (dry_van, reefer, flatbed, ...), replacing what it held"});
@@ -512,7 +513,9 @@ fn tools_list() -> Value {
              safety band that decides who is pulled into the inspection lane), \
              rested (true takes a full sleep), first_run (true teaches the first-run \
              walkthrough on the next drive), touch_gestures (true opens the iPhone \
-             Touch gestures settings screen over the terminal), phone (true plays the \
+             Touch gestures settings screen over the terminal), radio_packs_notice \
+             (true owes the message at start about the radio stations again, takes \
+             every station pack cut from the music pack away, and opens the message), phone (true plays the \
              run as an iPhone with no hardware keyboard, false as the desktop again; \
              applied first), tilt_steering (true or false: the Touch gestures switch; \
              the tilt tool is the phone's motion sensor), fatigue (0 to 100, set after rested; \

@@ -45,7 +45,10 @@ fn cut_packs() -> Vec<Option<RadioPack>> {
 }
 
 fn file_of(pack: Option<RadioPack>) -> &'static str {
-    pack.map_or(ff_core::assets_pack::DEFAULT_MUSIC_PACK_NAME, RadioPack::file)
+    pack.map_or(
+        ff_core::assets_pack::DEFAULT_MUSIC_PACK_NAME,
+        RadioPack::file,
+    )
 }
 
 fn slug_of(pack: Option<RadioPack>) -> &'static str {
@@ -90,7 +93,10 @@ pub fn cut(source: &Path, out_dir: &Path) -> Result<Vec<CutFile>> {
     };
     let names = split_pack(source, &outputs, &route).map_err(|e| format!("{e}"))?;
     let landed: HashSet<&str> = names.iter().flatten().filter_map(|n| key_of(n)).collect();
-    let missing: Vec<&String> = known.iter().filter(|k| !landed.contains(k.as_str())).collect();
+    let missing: Vec<&String> = known
+        .iter()
+        .filter(|k| !landed.contains(k.as_str()))
+        .collect();
     if !missing.is_empty() {
         let mut missing: Vec<&str> = missing.iter().map(|s| s.as_str()).collect();
         missing.sort_unstable();
@@ -133,8 +139,8 @@ fn pins_json(cut: &[CutFile]) -> String {
             }),
         );
     }
-    let mut text = serde_json::to_string_pretty(&serde_json::Value::Object(map))
-        .unwrap_or_default();
+    let mut text =
+        serde_json::to_string_pretty(&serde_json::Value::Object(map)).unwrap_or_default();
     text.push('\n');
     text
 }
@@ -235,7 +241,9 @@ pub fn check_pack_contents(pin: &StationPin, path: &Path) -> Result<()> {
         .names()
         .into_iter()
         .map(|name| {
-            let stem = name.rsplit_once('.').map_or(name.clone(), |(s, _)| s.into());
+            let stem = name
+                .rsplit_once('.')
+                .map_or(name.clone(), |(s, _)| s.into());
             (stem, name)
         })
         .collect();
@@ -258,8 +266,14 @@ pub fn check_pack_contents(pin: &StationPin, path: &Path) -> Result<()> {
 }
 
 pub fn fetch_main(argv: &[String]) -> Result<i32> {
-    Args::parse(argv, &Spec { values: &[], flags: &[] })
-        .map_err(|e| format!("{e}\nusage: fetch-radio-packs"))?;
+    Args::parse(
+        argv,
+        &Spec {
+            values: &[],
+            flags: &[],
+        },
+    )
+    .map_err(|e| format!("{e}\nusage: fetch-radio-packs"))?;
     let assets = util::repo_root().join("assets");
     for pin in STATION_PACKS {
         let path = assets.join(pin.file);
@@ -298,7 +312,11 @@ pub fn verify_main(argv: &[String]) -> Result<i32> {
         println!("All {} station packs verified.", STATION_PACKS.len());
         Ok(0)
     } else {
-        Err(format!("{} station pack(s) failed: {}", failed.len(), failed.join(", ")))
+        Err(format!(
+            "{} station pack(s) failed: {}",
+            failed.len(),
+            failed.join(", ")
+        ))
     }
 }
 
@@ -312,7 +330,10 @@ mod tests {
         assert_eq!(packs.len(), 10);
         assert_eq!(file_of(packs[0]), "music.pak");
         assert!(!packs.contains(&Some(RadioPack::Rap)));
-        assert_eq!(key_of("music/radio_country_two_lane.opus"), Some("radio_country_two_lane"));
+        assert_eq!(
+            key_of("music/radio_country_two_lane.opus"),
+            Some("radio_country_two_lane")
+        );
         assert_eq!(key_of("c3k/x.opus"), None);
     }
 

@@ -1002,9 +1002,12 @@ impl DrivingState {
         // Where any lost station lands: the Roadhouse under either setting,
         // and the strongest terrestrial station in range or The Eagle when the
         // Roadhouse itself left (no pack, and neither setting on).
-        let landing = self.radio.fallback_station().id;
+        // The radio chose it, so a landing that will not open goes to the
+        // next landing; and a settings change is a new landing, which tries
+        // terrestrial radio again.
+        let landing = self.radio.new_landing_station().id;
         let action = self.with_radio_backend(ctx, |radio, backend| {
-            radio.select_station(&landing, if powered { Some(backend) } else { None })
+            radio.land_on(&landing, if powered { Some(backend) } else { None })
         });
         self.write_radio_settings(ctx);
         let reason = if self.radio.streamer_safe {

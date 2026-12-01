@@ -1234,3 +1234,38 @@ fn test_radio_segues_trigger_at_acoustic_outro_before_catalog_end() {
         "song-to-song radio segue should crossfade naturally, got {fade_in}ms"
     );
 }
+
+#[test]
+fn test_a_settings_change_without_the_roadhouse_pack_lands_with_no_line() {
+    // The Roadhouse plays Synthesized music without its pack. Turning Music
+    // source back to Original takes it off the dial: the radio lands, so a
+    // landing that will not open goes to the next landing, not down a band.
+    let mut app = TestApp::new();
+    app.ctx.settings.radio_streamer_safe = false;
+    app.ctx.settings.synth_music = true;
+    let mut d = a_denver_drive(&mut app, 916);
+    let _tape = MusicAudio::install(&mut app);
+    d.radio.roadhouse_absent = true;
+    d.trip.truck.start_engine();
+    d.update_audio(&mut app.ctx, 0.0);
+    radio_frame(&mut d, &mut app);
+    tune(&mut d, &mut app, SAFE_ROUTE_PLAYLIST);
+    assert_eq!(d.radio.tuned_station().id, SAFE_ROUTE_PLAYLIST);
+    app.clear_speech();
+
+    app.ctx.settings.synth_music = false;
+    d.apply_radio_settings_to_drive(&mut app.ctx);
+
+    let on_air = d.radio.tuned_station();
+    assert_ne!(on_air.id, SAFE_ROUTE_PLAYLIST);
+    assert_eq!(dial_group(&on_air), TERRESTRIAL_GROUP, "{}", on_air.id);
+    assert_eq!(
+        d.radio.landing,
+        ff_core::radio::landing::Landing::Landed { terrestrial: true }
+    );
+    let said = app.event_lines();
+    assert!(
+        !said.iter().any(|line| line.contains("left the dial")),
+        "{said:?}"
+    );
+}

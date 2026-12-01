@@ -70,7 +70,11 @@ fn a_staged_build_never_carries_a_station_pack() {
     let dir = tempfile::tempdir().unwrap();
     std::fs::create_dir_all(dir.path().join("freight_fate")).unwrap();
     refuse_shipped_station_packs(dir.path()).unwrap();
-    std::fs::write(dir.path().join("freight_fate").join("radio-country.pak"), b"x").unwrap();
+    std::fs::write(
+        dir.path().join("freight_fate").join("radio-country.pak"),
+        b"x",
+    )
+    .unwrap();
     assert!(refuse_shipped_station_packs(dir.path())
         .unwrap_err()
         .contains("must not ship"));

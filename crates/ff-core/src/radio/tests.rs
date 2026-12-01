@@ -2721,3 +2721,30 @@ fn test_a_refusal_in_one_city_does_not_skip_terrestrial_at_the_next_landing() {
     assert_eq!(radio.landing, Landing::Landed { terrestrial: true });
     assert_eq!(radio.fallback_station().id, next.id);
 }
+
+/// A tuned station with nothing else on its band falls to a landing, and
+/// the radio records it as one: when that landing will not open either, it
+/// goes to the next landing, not down the terrestrial band.
+#[test]
+fn test_a_tuned_station_alone_on_its_band_lands_and_a_refused_landing_moves_on() {
+    let alone = web_fixture("web-a", "Alpha Web", "https://example.test/a");
+    let mut all: Vec<RadioStation> = catalog()
+        .into_iter()
+        .filter(|s| dial_group(s) != dial_group(&alone))
+        .collect();
+    all.push(alone);
+    let mut radio = RadioState::new(all)
+        .with_enabled(true)
+        .with_position(Some(DALLAS));
+    radio.select_station("web-a", None);
+    let landing = radio.new_landing_station();
+    assert_eq!(dial_group(&landing), TERRESTRIAL_GROUP);
+    let mut backend = RecordingBackend::failing(&["web-a"]);
+    let action = radio.play(Some(&mut backend), "");
+    assert_eq!(action.station.id, landing.id);
+    assert_eq!(radio.landing, Landing::Landed { terrestrial: true });
+    let mut backend = RecordingBackend::failing(&[landing.id.as_str()]);
+    let action = radio.play(Some(&mut backend), "");
+    assert_eq!(action.station.id, AUDIBLE_FALLBACK_STATION_ID);
+    assert_eq!(radio.landing, Landing::LandedPastTerrestrial);
+}

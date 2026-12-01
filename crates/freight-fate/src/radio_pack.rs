@@ -11,7 +11,11 @@
 //!   `music.pak` has no worker and counts as installed, unless a scenario
 //!   made it absent for a test drive.
 //! - **Where**: `<data dir>/packs/<file>`, with its checked digest in
-//!   `<file>.sha256` beside it. Nothing is written beside the game.
+//!   `<file>.sha256` beside it. Nothing is written beside the game. A source
+//!   checkout also plays a pack from `assets/<file>` at its pinned size when
+//!   the packs folder has none (`cargo tools fetch-radio-packs`), without
+//!   changing the player's choice; removing it lets the copy go and deletes
+//!   nothing. A packaged build looks only in the packs folder.
 //! - **The download** runs on its own thread: a temporary file in the packs
 //!   folder, a SHA-256 taken while the bytes stream in, a stop at the
 //!   pinned size, and a rename only once the digest is the pin's. A failed,
@@ -43,7 +47,9 @@ use std::thread::{self, JoinHandle};
 use std::time::Duration;
 
 use ff_core::assets_pack::PackSlot;
-use ff_core::radio_packs::install::{Choice, Effect, Event, Failure, Line, PackState, Packs};
+use ff_core::radio_packs::install::{
+    Choice, DiskCheck, Effect, Event, Failure, Install, Line, PackState, Packs,
+};
 use ff_core::radio_packs::{digest_record_path, installed_path, packs_dir, RadioPack, Source};
 
 pub use text::{
@@ -163,6 +169,10 @@ pub struct RadioPackOptions {
     pub threaded: bool,
     /// The slot the audio reads each pack from. Tests use their own.
     pub slots: Vec<(RadioPack, Arc<PackSlot>)>,
+    /// A source checkout's `assets/` folder: a pack found there at its
+    /// pinned size plays from it when the packs folder has none. `None` in
+    /// a packaged build.
+    pub checkout_dir: Option<PathBuf>,
 }
 
 impl Default for RadioPackOptions {
@@ -186,6 +196,7 @@ impl Default for RadioPackOptions {
             fetch: Arc::new(http_fetch),
             threaded: true,
             slots: RadioPack::ALL.iter().map(|p| (*p, p.slot())).collect(),
+            checkout_dir: ff_core::assets_pack::source_checkout_assets(),
         }
     }
 }
@@ -211,6 +222,10 @@ pub(crate) struct Inner {
     choice_dirty: Mutex<HashSet<RadioPack>>,
     /// Packs a scenario made absent although they are inside `music.pak`.
     absent: Mutex<HashSet<RadioPack>>,
+    /// See [`RadioPackOptions::checkout_dir`].
+    checkout_dir: Option<PathBuf>,
+    /// Packs playing from the checkout's copy, by its path.
+    from_checkout: Mutex<HashMap<RadioPack, PathBuf>>,
     tx: SyncSender<Message>,
     rx: Mutex<Receiver<Message>>,
     /// Results go through here when the channel is full: never dropped.
@@ -264,6 +279,8 @@ impl RadioPackService {
                 packs: Mutex::new(Packs::default()),
                 choice_dirty: Mutex::new(HashSet::new()),
                 absent: Mutex::new(HashSet::new()),
+                checkout_dir: options.checkout_dir,
+                from_checkout: Mutex::new(HashMap::new()),
                 tx,
                 rx: Mutex::new(rx),
                 overflow: Mutex::new(Vec::new()),
@@ -351,8 +368,43 @@ impl RadioPackService {
                 "Station pack {} at launch: {check:?}, choice {choice:?}",
                 runtime.pack.slug()
             );
+            if check == DiskCheck::Missing && choice != Choice::No && self.mount_checkout(runtime) {
+                continue;
+            }
             self.apply(runtime.pack, Event::Startup(check));
         }
+    }
+
+    /// The checkout's copy of `pack`, when this is a source checkout and it
+    /// is there at the pinned size.
+    fn checkout_copy(&self, runtime: &Runtime) -> Option<PathBuf> {
+        let path = self.inner.checkout_dir.as_ref()?.join(runtime.pack.file());
+        let size = std::fs::metadata(&path).ok()?.len();
+        (size == runtime.pin.bytes).then_some(path)
+    }
+
+    /// Play `pack` from the checkout's copy, as installed, leaving the
+    /// player's choice as it was. False when there is no copy.
+    fn mount_checkout(&self, runtime: &Runtime) -> bool {
+        let Some(path) = self.checkout_copy(runtime) else {
+            return false;
+        };
+        log::info!(
+            "Station pack {} plays from the checkout: {}",
+            runtime.pack.slug(),
+            path.display()
+        );
+        let choice = self.state(runtime.pack).choice;
+        lock(&self.inner.packs).reset(
+            runtime.pack,
+            PackState {
+                choice,
+                install: Install::Installed,
+            },
+        );
+        runtime.slot.point(&path);
+        lock(&self.inner.from_checkout).insert(runtime.pack, path);
+        true
     }
 
     /// [`RadioPackService::start`] with the choices saved in `settings`.
@@ -519,9 +571,15 @@ impl RadioPackService {
         }
         let path = installed_path(&self.data_dir(), pack);
         if !path.exists() {
+            if let Some(runtime) = self.runtime(pack) {
+                if self.mount_checkout(runtime) {
+                    lock(&self.inner.absent).remove(&pack);
+                    return Ok(());
+                }
+            }
             return Err(std::io::Error::new(
                 std::io::ErrorKind::NotFound,
-                format!("no {} in the packs folder", pack.file()),
+                format!("no {} in the packs folder or the checkout", pack.file()),
             ));
         }
         let copy = path.with_extension("staged");
@@ -583,12 +641,19 @@ impl RadioPackService {
                 Effect::Download => self.spawn(runtime, Job::Download),
                 Effect::Update => self.spawn(runtime, Job::Update),
                 Effect::Cancel => lock(&runtime.cancel).store(true, Ordering::SeqCst),
-                Effect::Mount => runtime.slot.point(&installed_path(&self.data_dir(), pack)),
+                Effect::Mount => {
+                    lock(&self.inner.from_checkout).remove(&pack);
+                    runtime.slot.point(&installed_path(&self.data_dir(), pack));
+                }
                 Effect::Unmount => runtime.slot.clear(),
                 Effect::Swap => {
                     swap_in_update(&self.data_dir(), pack, &runtime.pin);
                 }
-                Effect::Delete => delete_pack(&self.data_dir(), pack, &runtime.slot),
+                Effect::Delete => {
+                    // A checkout's copy is let go, never deleted.
+                    lock(&self.inner.from_checkout).remove(&pack);
+                    delete_pack(&self.data_dir(), pack, &runtime.slot);
+                }
                 Effect::RecordDigest => {
                     let path = digest_record_path(&self.data_dir(), pack);
                     if let Err(err) = std::fs::write(path, &runtime.pin.sha256) {

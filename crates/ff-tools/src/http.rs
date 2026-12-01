@@ -121,7 +121,11 @@ pub fn download(
 }
 
 /// A HEAD request: the status and the `Content-Length` it reports, if any.
-pub fn head(agent: &Agent, url: &str, headers: &[(&str, &str)]) -> Result<(u16, Option<u64>), String> {
+pub fn head(
+    agent: &Agent,
+    url: &str,
+    headers: &[(&str, &str)],
+) -> Result<(u16, Option<u64>), String> {
     let mut req = agent.head(url);
     for (k, v) in headers {
         req = req.header(*k, *v);

@@ -33,9 +33,9 @@ mod windows_runtime;
 mod pack_radio_rap;
 #[cfg(feature = "world")]
 mod pack_sounds;
+mod playtest_watch;
 #[cfg(feature = "world")]
 mod radio_packs;
-mod playtest_watch;
 #[cfg(feature = "world")]
 mod world;
 

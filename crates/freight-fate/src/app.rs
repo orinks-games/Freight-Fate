@@ -190,7 +190,8 @@ fn placeholder_main_menu(ctx: &mut GameContext) -> SharedState {
     if AssistPickerState::is_owed(ctx) {
         return share(AssistPickerState::new());
     }
-    share(crate::states::main_menu::MainMenuState::new())
+    // Then, once, where the radio stations are.
+    crate::states::radio_packs_notice::RadioPacksNoticeState::or_main_menu(ctx)
 }
 
 pub struct App {
@@ -856,6 +857,21 @@ impl PlayerInputFrame<'_> {
         while self.app.ctx.stack_len() > 1 {
             self.app.ctx.pop_state();
             self.app.ctx.run_deferred();
+        }
+        if scenario.radio_packs_notice {
+            // The launch's first screen, as a start with the message owed
+            // opens it.
+            self.app
+                .ctx
+                .reset_to(crate::states::radio_packs_notice::RadioPacksNoticeState::new());
+            self.app.ctx.run_deferred();
+            let mut text = "Scenario staged:".to_string();
+            for note in &notes {
+                text.push(' ');
+                text.push_str(note);
+            }
+            text.push_str(" The message at start is open; listen for it.");
+            return Ok(text);
         }
         let city = CityMenuState::new(&self.app.ctx, true);
         self.app.push_state(city);
@@ -2031,6 +2047,10 @@ impl App {
         F: FnMut(&mut PlayerInputFrame<'_>, f64) -> bool,
     {
         self.ctx.running = true;
+        // The station packs: mount checked copies, and fetch the pinned ones
+        // off the loop where the player said yes. Before the first screen,
+        // which asks whether the stations are installed.
+        self.ctx.services.radio_packs.start_from(&self.ctx.settings);
         let factory = self
             .initial_state
             .take()
@@ -2043,9 +2063,6 @@ impl App {
         self.ctx.services.duty.start(); // opt-in on/off duty notices; dormant unless on
         self.ctx.services.cloud.start(); // opt-in save backup; dormant unless confirmed
         self.ctx.services.newspaper.start(); // one read; holds nothing until the site publishes
-                                             // The station packs: mount checked copies, and fetch the pinned
-                                             // ones off the loop where the player said yes.
-        self.ctx.services.radio_packs.start_from(&self.ctx.settings);
         boot_timing::mark("background services started");
         self.loop_watch = loop_watch::LoopWatch::start();
         let mut frames = 0u32;

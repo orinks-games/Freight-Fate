@@ -150,6 +150,9 @@ pub struct Scenario {
     /// Open Touch gestures over the terminal: the iPhone and iPad settings
     /// screen, which a desktop build's Controls list leaves out.
     pub touch_gestures: bool,
+    /// Owe the message at start about the radio stations again, with every
+    /// station pack cut from the music pack absent, and open it.
+    pub radio_packs_notice: bool,
     /// Tilt steering on or off (Touch gestures, Tilt steering). The agent
     /// server's `tilt` tool is the phone's motion sensor.
     pub tilt_steering: Option<bool>,
@@ -676,6 +679,10 @@ impl Scenario {
                 .unwrap_or(false),
             touch_gestures: args
                 .get("touch_gestures")
+                .and_then(Value::as_bool)
+                .unwrap_or(false),
+            radio_packs_notice: args
+                .get("radio_packs_notice")
                 .and_then(Value::as_bool)
                 .unwrap_or(false),
             tilt_steering: args.get("tilt_steering").and_then(Value::as_bool),
@@ -1276,6 +1283,16 @@ pub fn apply(ctx: &mut GameContext, scenario: &Scenario) -> Result<Vec<String>, 
     if let Some(pack) = &scenario.rap_pack {
         let value = pack.clone().unwrap_or_else(|| "absent".to_string());
         packs.push((ff_core::radio_packs::RadioPack::Rap, value));
+    }
+    if scenario.radio_packs_notice {
+        ctx.settings.radio_packs_notice_seen = false;
+        packs.extend(
+            ff_core::radio_packs::RadioPack::ALL
+                .into_iter()
+                .filter(|pack| *pack != ff_core::radio_packs::RadioPack::Rap)
+                .map(|pack| (pack, "absent".to_string())),
+        );
+        notes.push("The message at start is owed.".to_string());
     }
     packs.extend(scenario.radio_packs.iter().cloned());
     if !packs.is_empty() {
