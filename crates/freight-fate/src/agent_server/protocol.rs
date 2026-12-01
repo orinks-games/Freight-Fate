@@ -131,6 +131,7 @@ fn scenario_properties() -> Value {
     properties["first_delivery_city"] = json!({"type": "string", "description": "the city the first delivery loaded in, as a 1.9 save records it; empty string clears the record"});
     properties["copied_from_1_9"] = json!({"type": "boolean", "description": "true runs the 1.9 copy's carry-over on the career as staged (home fix and carryover state), after carrier, home_city and first_delivery_city"});
     properties["border_authority"] = json!({"type": "string", "enum": ["not_held", "pending", "held"], "description": "an independent's Canadian (or US) authority; a scenario that sets business or business_stage without it stages not_held"});
+    properties["cdl_suspended_h"] = json!({"type": "number", "description": "hours the CDL stays suspended from now (0 clears a suspension)"});
     properties["border_authority_ready_in_h"] = json!({"type": "number", "description": "hours until a pending border_authority is approved (default 240)"});
     properties["carryover"] = json!({"type": "string", "enum": ["native", "settled", "carrier_choice_due"], "description": "the carry-over state, set directly, last"});
     properties["xp"] =

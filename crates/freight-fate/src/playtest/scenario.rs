@@ -136,6 +136,8 @@ pub struct Scenario {
     /// record band that decides who gets pulled into the inspection lane.
     pub citations: Option<i64>,
     pub out_of_service_events: Option<i64>,
+    /// Hours the CDL stays suspended from now; 0 clears a suspension.
+    pub cdl_suspended_h: Option<f64>,
     /// A full sleep taken: hours of service and fatigue reset.
     pub rested: bool,
     /// The first-run walkthrough taught again on the next drive.
@@ -606,6 +608,7 @@ impl Scenario {
             chain_wear_pct: number(args, "chain_wear_pct")?,
             chain_repair_links: integer(args, "chain_repair_links")?,
             citations: integer(args, "citations")?,
+            cdl_suspended_h: number(args, "cdl_suspended_h")?,
             out_of_service_events: integer(args, "out_of_service_events")?,
             rested: args.get("rested").and_then(Value::as_bool).unwrap_or(false),
             first_run: args
@@ -947,6 +950,10 @@ pub fn apply(ctx: &mut GameContext, scenario: &Scenario) -> Result<Vec<String>, 
             p.driving_record.citations = count;
             p.driving_record.citation_times = vec![p.game_hours; count.max(0) as usize];
             notes.push(format!("Citations on the record: {count}."));
+        }
+        if let Some(hours) = scenario.cdl_suspended_h {
+            p.driving_record.suspended_until_h = p.game_hours + hours.max(0.0);
+            notes.push(format!("CDL suspended for {hours:.0} hours."));
         }
         if let Some(count) = scenario.out_of_service_events {
             p.out_of_service_events = count;
