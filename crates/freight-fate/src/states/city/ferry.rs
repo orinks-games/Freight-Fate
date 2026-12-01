@@ -72,8 +72,8 @@ fn route_offer(
 ) -> Option<Offer> {
     let p = profile(ctx);
     let zone = port_zone(ctx.world, data, &route.from);
-    let sailing = next_sailing(route, zone, p.game_hours, clock)?;
-    let length = truck_length_ft(data, &p.active_truck_key(), None);
+    let length = truck_length_ft(data, &p.active_truck_key(), false);
+    let sailing = next_sailing(route, zone, p.game_hours, clock, length)?;
     let fare = fare_for(route, length)?;
     Some(Offer {
         to_code: route.to.clone(),

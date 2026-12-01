@@ -476,12 +476,12 @@ impl PlayerInputFrame<'_> {
             shift_h: p.player_calendar_hours() - p.game_hours,
             live_now: p.live_calendar.then(|| chrono::Local::now().naive_local()),
         };
-        let length = truck_length_ft(data, &p.active_truck_key(), None);
+        let length = truck_length_ft(data, &p.active_truck_key(), false);
         let rows: Vec<String> = routes
             .iter()
             .map(|route| {
                 let zone = port_zone(world, data, &route.from);
-                let sailing = next_sailing(route, zone, p.game_hours, clock);
+                let sailing = next_sailing(route, zone, p.game_hours, clock, length);
                 let fare = fare_for(route, length).unwrap_or(0.0);
                 match sailing {
                     Some(s) => format!(

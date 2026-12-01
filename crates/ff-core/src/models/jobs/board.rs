@@ -37,6 +37,7 @@ use crate::sim::vehicle::{
 use lanes::SHIPS_IN_STATE;
 
 mod cattle;
+mod ferry;
 mod lanes;
 
 /// A team load's deadline stays this far short of the solo driver's legal
@@ -186,6 +187,12 @@ pub struct JobBoard<'w> {
     pub standard_only: bool,
     /// `CANADIAN_BORDER_WEIGHT`, unless a calibration run sets another.
     border_weight: f64,
+    /// The career hour and the player's calendar a ferry load books its
+    /// sailing on (`with_ferry_clock`).
+    ferry_clock: Option<(f64, crate::sim::ferry::FerryClock)>,
+    /// No ferry lanes: the board as it was before loads rode a ferry, for
+    /// the before-and-after measurements. Not for play.
+    ferries_off: bool,
     rng: PyRandom,
 }
 
@@ -198,6 +205,8 @@ impl<'w> JobBoard<'w> {
             calendar_hours: None,
             standard_only: false,
             border_weight: CANADIAN_BORDER_WEIGHT,
+            ferry_clock: None,
+            ferries_off: false,
             rng: match seed {
                 Some(seed) => PyRandom::new_from_i64(seed),
                 None => PyRandom::new_unseeded(),
@@ -298,6 +307,19 @@ impl<'w> JobBoard<'w> {
             sorted.truncate(4);
             reachable = sorted;
         }
+        // A destination no road reaches for this carrier inside the cap may
+        // be offered by ferry (`ferry_lane::lane_mode`). The spread weighs it
+        // by the miles the freight travels; the load pays its driven miles.
+        // Appended in name order, after the road candidates, so a board with
+        // no ferry lane draws exactly as before.
+        let ferry = self.ferry_offers(&city, level, carrier_key, &held);
+        let mut by_ferry: Vec<&Candidate> = ferry
+            .values()
+            .map(|(_, candidate)| candidate)
+            .filter(|candidate| !reachable.iter().any(|c| c.0 == candidate.0))
+            .collect();
+        by_ferry.sort_by(|a, b| a.0.cmp(&b.0));
+        reachable.extend(by_ferry.into_iter().cloned());
         if reachable.is_empty() {
             return jobs;
         }
@@ -406,8 +428,13 @@ impl<'w> JobBoard<'w> {
             let highway = carrier(carrier_key).is_some_and(|c| c.highway_home_state.is_some());
             let needs_receiver = in_state || highway;
             let fits = |board: &Self, c: &Candidate| {
-                board.cargo_fits(carrier_key, &city, &c.0, cargo)
-                    && (!needs_receiver || board.city_receives(&c.0, cargo))
+                let lane_fits = match ferry.get(&c.0) {
+                    Some((lane, _)) => {
+                        board.cargo_fits_ferry(carrier_key, &city, &c.0, lane, cargo)
+                    }
+                    None => board.cargo_fits(carrier_key, &city, &c.0, cargo),
+                };
+                lane_fits && (!needs_receiver || board.city_receives(&c.0, cargo))
             };
             // Such a carrier also looks past the spread to the nearest town
             // in reach that takes the freight: away from home its board
@@ -447,19 +474,35 @@ impl<'w> JobBoard<'w> {
             let dest_location = dest_location.clone();
             let origin_name = location.name.clone();
             let location = location.clone();
-            if let Some(job) = self.make_job(
-                cargo,
-                &city,
-                &origin_name,
-                &destination,
-                miles,
-                opts.market,
-                level,
-                &location,
-                &dest_location,
-                carrier_key,
-                opts.direct_freight,
-            ) {
+            let job = match ferry.get(&destination) {
+                Some((lane, _)) => self.make_ferry_job(
+                    lane,
+                    cargo,
+                    &city,
+                    &origin_name,
+                    &destination,
+                    opts.market,
+                    level,
+                    &location,
+                    &dest_location,
+                    carrier_key,
+                    opts.direct_freight,
+                ),
+                None => self.make_job(
+                    cargo,
+                    &city,
+                    &origin_name,
+                    &destination,
+                    miles,
+                    opts.market,
+                    level,
+                    &location,
+                    &dest_location,
+                    carrier_key,
+                    opts.direct_freight,
+                ),
+            };
+            if let Some(job) = job {
                 jobs.push(job);
             }
         }
@@ -495,7 +538,15 @@ impl<'w> JobBoard<'w> {
             .filter(|c| c.0 == destination)
             .collect();
         if matches.is_empty() {
-            return None;
+            // No road this carrier may run: a ferry load, where one rides.
+            return self.offer_by_ferry(
+                &city,
+                &destination,
+                endorsements,
+                level,
+                carrier_key,
+                opts.market,
+            );
         }
         let (destination, miles, _legs) = matches
             .iter()

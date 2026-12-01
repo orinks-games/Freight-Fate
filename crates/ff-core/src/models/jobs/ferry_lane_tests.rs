@@ -1,0 +1,46 @@
+use super::*;
+
+fn road(permitted: bool, miles: f64) -> Option<LaneOption> {
+    Some(LaneOption { permitted, miles })
+}
+
+#[test]
+fn the_dispatch_rule_table() {
+    use LaneMode::*;
+    // (road, ferry, cap, expected)
+    let rows: [(
+        Option<LaneOption>,
+        Option<LaneOption>,
+        Option<f64>,
+        LaneMode,
+    ); 10] = [
+        // 1. The road, open and inside the cap, wins whatever the ferry.
+        (road(true, 500.0), road(true, 100.0), Some(850.0), Road),
+        (road(true, 850.0), None, Some(850.0), Road),
+        // 2. A road over the cap: the ferry when its driven miles fit.
+        (road(true, 2400.0), road(true, 848.0), Some(850.0), Ferry),
+        (
+            road(true, 2400.0),
+            road(true, 851.0),
+            Some(850.0),
+            NotPosted,
+        ),
+        // A road the carrier may not run: the ferry, when it may.
+        (road(false, 1800.0), road(true, 90.0), Some(300.0), Ferry),
+        (road(false, 200.0), road(true, 90.0), Some(300.0), Ferry),
+        (
+            road(false, 200.0),
+            road(false, 90.0),
+            Some(300.0),
+            NotPosted,
+        ),
+        // No road at all.
+        (None, road(true, 90.0), Some(300.0), Ferry),
+        (None, None, Some(3000.0), NotPosted),
+        // A carrier that posts nothing on the lane.
+        (road(true, 100.0), road(true, 10.0), None, NotPosted),
+    ];
+    for (i, (r, f, cap, expected)) in rows.into_iter().enumerate() {
+        assert_eq!(lane_mode(r, f, cap), expected, "row {i}");
+    }
+}

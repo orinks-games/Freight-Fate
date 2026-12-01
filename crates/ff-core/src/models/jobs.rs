@@ -22,6 +22,7 @@ pub mod cross_border;
 #[cfg(test)]
 mod cross_border_tests;
 mod deadline;
+pub mod ferry_lane;
 pub mod hazmat;
 pub mod hos_stops;
 pub mod relay;
@@ -184,6 +185,8 @@ pub struct Job {
     /// How fast the shipper needs it: a hot load pays more on a tight
     /// deadline, a flexible delivery less on a wide one.
     pub urgency: LoadUrgency,
+    /// A load that rides a ferry: its crossing, fare and passage.
+    pub ferry: Option<ferry_lane::FerryLoad>,
 }
 
 /// Seasonal weight restriction recorded when a job is dispatched.
@@ -278,6 +281,7 @@ impl Job {
             team: false,
             hazmat: hazmat::default_commodity(cargo.key),
             urgency: LoadUrgency::Standard,
+            ferry: None,
         }
     }
 
@@ -672,6 +676,11 @@ pub fn job_payload(job: &Job) -> Map<String, Value> {
             if job.dispatched_mi > 0.0 {
                 map.insert("dispatched_mi".into(), json!(job.dispatched_mi));
             }
+            if let Some(ferry) = &job.ferry {
+                if let Ok(value) = serde_json::to_value(ferry) {
+                    map.insert("ferry".into(), value);
+                }
+            }
             map
         }
         _ => unreachable!("json! object"),
@@ -766,6 +775,9 @@ pub fn job_from_payload(data: &Map<String, Value>) -> Option<Job> {
         job.hazmat = Some(material);
     }
     job.urgency = LoadUrgency::from_key(data.get("urgency").and_then(Value::as_str).unwrap_or(""));
+    job.ferry = data
+        .get("ferry")
+        .and_then(|v| serde_json::from_value(v.clone()).ok());
     Some(job)
 }
 

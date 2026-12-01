@@ -118,6 +118,8 @@ pub struct FerryData {
     pub ports: Vec<FerryPort>,
     /// The tractor's length by cab, for the fare.
     pub tractor_length_ft: TractorLengths,
+    /// What a truck under a load may weigh and measure to board.
+    pub load_limits: LoadLimits,
     pub routes: Vec<FerryRoute>,
 }
 
@@ -138,6 +140,34 @@ pub struct FerryPort {
 pub struct TractorLengths {
     pub day_cab: f64,
     pub sleeper: f64,
+    #[serde(flatten)]
+    pub source: Provenance,
+}
+
+/// The operator's limits for a truck under a load, and the overall length
+/// the game charges a loaded truck by.
+#[derive(Debug, Clone, PartialEq, Deserialize)]
+pub struct LoadLimits {
+    /// The longest trailer any of the operator's ships takes.
+    pub max_trailer_ft: SourcedValue,
+    /// The heaviest gross the loading ramps take.
+    pub max_gross_lb: SourcedValue,
+    /// A tractor with a 48-foot semitrailer, end to end.
+    pub loaded_length_ft: SourcedValue,
+}
+
+/// One number and where it came from.
+#[derive(Debug, Clone, PartialEq, Deserialize)]
+pub struct SourcedValue {
+    pub value: f64,
+    #[serde(flatten)]
+    pub source: Provenance,
+}
+
+/// The longest vehicle a sailing's ship takes.
+#[derive(Debug, Clone, PartialEq, Deserialize)]
+pub struct VehicleLimit {
+    pub max_length_ft: f64,
     #[serde(flatten)]
     pub source: Provenance,
 }
@@ -198,9 +228,12 @@ pub struct SailingPattern {
     /// A date the pattern sails on, for `every_weeks` above 1.
     #[serde(default)]
     pub anchor: String,
-    /// The ship, as the operator names it.
+    /// The ship, as the operator names it. Free text: what a ship takes is
+    /// `vehicle_limit`, never read off its name.
     #[serde(default)]
     pub vessel: String,
+    /// The longest vehicle the ship takes, overall.
+    pub vehicle_limit: VehicleLimit,
     #[serde(flatten)]
     pub source: Provenance,
 }
@@ -390,6 +423,17 @@ impl FerryData {
         if lengths.day_cab <= 0.0 || lengths.sleeper <= 0.0 {
             return Err(bad("tractor lengths must be positive".to_string()));
         }
+        let limits = &self.load_limits;
+        for (name, limit) in [
+            ("the trailer limit", &limits.max_trailer_ft),
+            ("the gross limit", &limits.max_gross_lb),
+            ("the loaded length", &limits.loaded_length_ft),
+        ] {
+            limit.source.check(name)?;
+            if limit.value <= 0.0 {
+                return Err(bad(format!("{name} must be positive")));
+            }
+        }
         for route in &self.routes {
             self.validate_route(route)?;
         }
@@ -435,6 +479,17 @@ impl FerryData {
                 return Err(bad(format!(
                     "{context} has an invalid departure time {:?}",
                     pattern.departs
+                )));
+            }
+            pattern
+                .vehicle_limit
+                .source
+                .check(&format!("{context} vehicle limit"))?;
+            if pattern.vehicle_limit.source.kind != ValueKind::Read
+                || pattern.vehicle_limit.max_length_ft <= 0.0
+            {
+                return Err(bad(format!(
+                    "{context} needs a vehicle limit read from the operator"
                 )));
             }
             if pattern.crossing_minutes == 0 {
