@@ -5775,6 +5775,23 @@ msgstr ""
 msgid "tractor lengths must be positive"
 msgstr ""
 
+#: crates/ff-core/src/data/ferries.rs
+msgid "the trailer limit"
+msgstr ""
+
+#: crates/ff-core/src/data/ferries.rs
+msgid "the gross limit"
+msgstr ""
+
+#: crates/ff-core/src/data/ferries.rs
+msgid "the loaded length"
+msgstr ""
+
+#. placeholders: {name}
+#: crates/ff-core/src/data/ferries.rs
+msgid "{name} must be positive"
+msgstr ""
+
 #. placeholders: {from}, {to}
 #: crates/ff-core/src/data/ferries.rs
 msgid "route {from} to {to}"
@@ -5823,6 +5840,16 @@ msgstr ""
 #. placeholders: {context}, {departs}
 #: crates/ff-core/src/data/ferries.rs
 msgid "{context} has an invalid departure time {departs}"
+msgstr ""
+
+#. placeholders: {context}
+#: crates/ff-core/src/data/ferries.rs
+msgid "{context} vehicle limit"
+msgstr ""
+
+#. placeholders: {context}
+#: crates/ff-core/src/data/ferries.rs
+msgid "{context} needs a vehicle limit read from the operator"
 msgstr ""
 
 #. placeholders: {context}
@@ -7291,7 +7318,7 @@ msgstr ""
 msgid "cold storage"
 msgstr ""
 
-#: crates/ff-core/src/data/world_constants.rs crates/ff-core/src/data/world_models.rs crates/ff-core/src/models/jobs.rs
+#: crates/ff-core/src/data/world_constants.rs crates/ff-core/src/data/world_models.rs crates/ff-core/src/models/jobs/relay.rs crates/ff-core/src/models/jobs.rs
 msgid "company yard"
 msgstr ""
 
@@ -12684,6 +12711,10 @@ msgstr ""
 
 #: crates/ff-core/src/models/jobs.rs
 msgid "urgency"
+msgstr ""
+
+#: crates/ff-core/src/models/jobs.rs
+msgid "ferry"
 msgstr ""
 
 #. placeholders: {unwrap_or_else}

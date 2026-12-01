@@ -5148,6 +5148,19 @@ msgstr ""
 msgid "tractor lengths must be positive"
 msgstr ""
 
+msgid "the trailer limit"
+msgstr ""
+
+msgid "the gross limit"
+msgstr ""
+
+msgid "the loaded length"
+msgstr ""
+
+#. placeholders: {name}
+msgid "{name} must be positive"
+msgstr ""
+
 #. placeholders: {from}, {to}
 msgid "route {from} to {to}"
 msgstr ""
@@ -5186,6 +5199,14 @@ msgstr ""
 
 #. placeholders: {context}, {departs}
 msgid "{context} has an invalid departure time {departs}"
+msgstr ""
+
+#. placeholders: {context}
+msgid "{context} vehicle limit"
+msgstr ""
+
+#. placeholders: {context}
+msgid "{context} needs a vehicle limit read from the operator"
 msgstr ""
 
 #. placeholders: {context}
@@ -11222,6 +11243,9 @@ msgstr "командный"
 
 msgid "urgency"
 msgstr "срочность"
+
+msgid "ferry"
+msgstr ""
 
 #. placeholders: {unwrap_or_else}
 msgid "{unwrap_or_else} freight market"

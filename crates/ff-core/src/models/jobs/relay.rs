@@ -21,8 +21,8 @@ use crate::pyfmt::round_py_n;
 use crate::sim::ferry::{fare_for, truck_length_ft, FerryPassage};
 
 use super::board::{reachable_cities, Candidate, JobBoard, OfferOptions};
-use super::deadline::{required_hours, route_drive_hours};
 use super::cargo_type;
+use super::deadline::{required_hours, route_drive_hours};
 use super::ferry_lane::FerryLoad;
 use super::{make_reposition_job, Job, ASSIGNED_REPOSITION_PAY_FRACTION, MIN_JOB_DISTANCE_MI};
 

@@ -255,14 +255,16 @@ fn no_carrier_starts_a_driver_in_an_alaska_port_town_where_only_a_ferry_leaves()
             assert!(
                 has_load,
                 "{} starts a driver from {} in {start} with an empty first board",
-                carrier.key,
-                port.city
+                carrier.key, port.city
             );
         }
     }
     // Today every carrier that hires a port-town driver starts them at a
     // terminal elsewhere; the loop above holds if that ever changes.
-    assert!(homes > 0, "no carrier hires a driver living in an Alaska port town");
+    assert!(
+        homes > 0,
+        "no carrier hires a driver living in an Alaska port town"
+    );
     println!("{homes} hires from a port town, {checked} of them start in one");
 }
 
@@ -284,7 +286,10 @@ fn a_ferry_reposition_goes_to_the_far_port_on_a_ship_that_carries_a_loaded_truck
         .expect("Skagway has a ship to Bellingham");
     let ferry = job.ferry.as_ref().unwrap();
     assert!(job.bobtail && job.assigned);
-    assert_eq!(world.resolve_city_key(&ferry.arrive_city), "bellingham_wa_us");
+    assert_eq!(
+        world.resolve_city_key(&ferry.arrive_city),
+        "bellingham_wa_us"
+    );
     assert_eq!((ferry.to_port_mi, ferry.from_port_mi), (0.0, 0.0));
     assert!(ferry.fare_usd > 0.0);
     // The Whittier-Valdez boat is too short for a loaded truck, and a town
