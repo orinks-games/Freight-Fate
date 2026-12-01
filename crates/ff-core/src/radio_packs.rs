@@ -11,14 +11,16 @@
 //! - [`Source::Download`]: a file the player adds or removes from Settings,
 //!   Audio, Radio stations, kept in `<data dir>/packs/`. Every pack is one
 //!   since the music pack was cut (`cargo tools split-music-pack`); The
-//!   Sticky's was the first. A source checkout also mounts a pack found in
+//!   Sticky's was the first, and Channel 3000's, once shipped beside the
+//!   game, the last. A source checkout also mounts a pack found in
 //!   `assets/` (`cargo tools fetch-radio-packs`).
 //! - [`Source::InMusicPack`]: inside `music.pak`, counted as installed with
 //!   no row in Settings. No pack is any more; a test can still make one so.
 //!
 //! Inside a station pack an entry keeps its `music/...` name, so the packs
 //! were cut from `music.pak` byte for byte, and [`pack_for_key`] routes the
-//! name to the pack's slot.
+//! name to the pack's slot. The Sticky's entries are under `rap/` and
+//! Channel 3000's under `c3k/`: neither was ever in `music.pak`.
 //!
 //! Which pack holds a clip is derived from the tables that define the
 //! stations, never from a hand list of keys: a song from the playlist pool
@@ -55,6 +57,7 @@ pub enum RadioPack {
     Tejano,
     Synthwave,
     Rap,
+    Channel3000,
 }
 
 /// Where a published pack is, and what it must be.
@@ -93,7 +96,7 @@ pub struct PackRow {
 }
 
 /// The pack table, in [`RadioPack`] order.
-pub const PACKS: [PackRow; 10] = [
+pub const PACKS: [PackRow; 11] = [
     PackRow {
         pack: RadioPack::Roadhouse,
         slug: "roadhouse",
@@ -214,11 +217,23 @@ pub const PACKS: [PackRow; 10] = [
             bytes: crate::radio_rap::PACK_BYTES,
         }),
     },
+    PackRow {
+        pack: RadioPack::Channel3000,
+        slug: "channel3000",
+        file: crate::channel3000::CHANNEL_3000_PACK_NAME,
+        spoken: "Channel 3000",
+        playlists: &["channel3000"],
+        source: Source::Download(PackPin {
+            url: "https://crisp-crystal-9a9y.here.now/channel3000-a8343d91.pak",
+            sha256: "a8343d916fdd31083a46497dd393865cbc78f4045faa9c6ef42f817f684dd179",
+            bytes: 114_351_763,
+        }),
+    },
 ];
 
 impl RadioPack {
     /// Every pack, in table order.
-    pub const ALL: [RadioPack; 10] = [
+    pub const ALL: [RadioPack; 11] = [
         RadioPack::Roadhouse,
         RadioPack::Country,
         RadioPack::ClassicRock,
@@ -229,6 +244,7 @@ impl RadioPack {
         RadioPack::Tejano,
         RadioPack::Synthwave,
         RadioPack::Rap,
+        RadioPack::Channel3000,
     ];
 
     /// The pack's place in the table.
@@ -284,7 +300,8 @@ const OVERRIDE_NONE: u8 = 0;
 const OVERRIDE_DOWNLOAD: u8 = 1;
 const OVERRIDE_IN_MUSIC_PACK: u8 = 2;
 
-static OVERRIDES: [AtomicU8; 10] = [const { AtomicU8::new(OVERRIDE_NONE) }; 10];
+static OVERRIDES: [AtomicU8; RadioPack::ALL.len()] =
+    [const { AtomicU8::new(OVERRIDE_NONE) }; RadioPack::ALL.len()];
 
 /// Make `pack` a download (`Some(true)`), a part of `music.pak`
 /// (`Some(false)`) or what the table says (`None`). Only the game's test
@@ -306,8 +323,7 @@ static SLOTS: Lazy<Vec<Arc<PackSlot>>> = Lazy::new(|| {
         .collect()
 });
 
-/// The pack whose stations play `playlist`. Channel 3000 and anything
-/// unknown is `None`.
+/// The pack whose stations play `playlist`; anything unknown is `None`.
 pub fn pack_for_playlist(playlist: &str) -> Option<RadioPack> {
     PACKS
         .iter()
@@ -329,10 +345,14 @@ pub fn stations_of(pack: RadioPack) -> Vec<&'static crate::radio::RadioStation> 
 }
 
 /// Which pack holds a music or radio clip, by its key (`radio_country_...`,
-/// `host_rawhide_01`, `rap/...`). `None` is a clip kept in the game.
+/// `host_rawhide_01`, `rap/...`, `c3k/...`). `None` is a clip kept in the
+/// game.
 pub fn pack_for_key(key: &str) -> Option<RadioPack> {
     if key.starts_with(crate::radio_rap::CLIP_KEY_PREFIX) {
         return Some(RadioPack::Rap);
+    }
+    if key.starts_with(crate::channel3000::CLIP_KEY_PREFIX) {
+        return Some(RadioPack::Channel3000);
     }
     KEY_HOMES.get(key).copied()
 }
@@ -393,8 +413,23 @@ static KEY_HOMES: Lazy<HashMap<String, RadioPack>> = Lazy::new(|| {
     homes
 });
 
-/// Every clip key a pack holds, sorted.
+/// Every clip key a pack holds, sorted. Channel 3000's come from its
+/// manifest, each as `c3k/<key>`; the rest from the station tables.
 pub fn keys_of(pack: RadioPack) -> Vec<String> {
+    if pack == RadioPack::Channel3000 {
+        let mut keys: Vec<String> = crate::channel3000::default_manifest()
+            .map(|manifest| {
+                manifest
+                    .clips
+                    .iter()
+                    .map(|clip| crate::channel3000::clip_asset_key(&clip.key))
+                    .collect()
+            })
+            .unwrap_or_default();
+        keys.sort();
+        keys.dedup();
+        return keys;
+    }
     let mut keys: Vec<String> = KEY_HOMES
         .iter()
         .filter(|(_, home)| **home == pack)

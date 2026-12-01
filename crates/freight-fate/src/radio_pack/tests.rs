@@ -54,6 +54,7 @@ fn options(data: &Path, fetch: Fetch, threaded: bool, slot: &Arc<PackSlot>) -> R
         threaded,
         slots: vec![(RAP, Arc::clone(slot))],
         checkout_dir: None,
+        beside_game: None,
     }
 }
 
@@ -416,6 +417,7 @@ fn many(broken: &'static [&'static str]) -> Many {
             (RAP, Arc::new(PackSlot::new("rap/"))),
         ],
         checkout_dir: None,
+        beside_game: None,
     });
     service.start(&[]);
     Many {
@@ -499,6 +501,7 @@ fn an_update_keeps_the_old_copy_playing_then_swaps_it_in() {
         threaded: false,
         slots: vec![(RAP, Arc::clone(&slot))],
         checkout_dir: None,
+        beside_game: None,
     });
     service.start(&[(RAP, Choice::Yes)]);
     // The old copy is mounted and plays while the update downloads.
@@ -535,6 +538,7 @@ fn a_failed_update_keeps_the_old_copy() {
         threaded: false,
         slots: vec![(RAP, Arc::clone(&slot))],
         checkout_dir: None,
+        beside_game: None,
     });
     service.start(&[(RAP, Choice::Yes)]);
     service.poll();
@@ -675,6 +679,42 @@ fn the_download_all_row_counts_what_it_would_add() {
 }
 
 #[test]
+fn download_all_over_the_eleven_pinned_packs() {
+    let rows: Vec<(RadioPack, PackState, u64)> = RadioPack::ALL
+        .into_iter()
+        .map(|pack| {
+            let ff_core::radio_packs::Source::Download(pin) = pack.source() else {
+                panic!("{pack:?} is a download");
+            };
+            (pack, PackState::default(), pin.bytes)
+        })
+        .collect();
+    assert_eq!(download_all_value(&rows), "11 packs, 521 megabytes");
+}
+
+#[test]
+fn channel_3000_reads_like_the_other_rows() {
+    let c3k = RadioPack::Channel3000;
+    let bytes = 114_351_763;
+    assert_eq!(
+        row_state(&PackState::default(), bytes),
+        "not installed, 114 megabytes"
+    );
+    assert_eq!(
+        row_help(c3k, bytes),
+        "A television channel on 87.7, with shows, sketches and commercials."
+    );
+    assert_eq!(
+        line_text(spoken(c3k, Line::Installed)),
+        "Channel 3000 downloaded."
+    );
+    assert_eq!(
+        line_text(spoken(c3k, Line::Failed)),
+        "Channel 3000 could not download. Try again from Settings, Audio, Radio stations."
+    );
+}
+
+#[test]
 fn every_result_reads_as_written() {
     assert_eq!(
         line_text(spoken(COUNTRY, Line::Installed)),
@@ -752,6 +792,7 @@ fn checkout_rig(
         threaded: false,
         slots: vec![(COUNTRY, Arc::clone(&slot))],
         checkout_dir: checkout.then_some(assets),
+        beside_game: None,
     });
     service.start(&[(COUNTRY, choice)]);
     (dir, service, slot)
@@ -790,4 +831,89 @@ fn a_scenario_can_take_a_checkout_pack_away_and_bring_it_back() {
     service.stage_installed(COUNTRY).unwrap();
     assert!(service.installed(COUNTRY));
     assert!(slot.has("music/clip.opus"));
+}
+
+// -- Channel 3000's copy from an older build ---------------------------------
+
+const C3K: RadioPack = RadioPack::Channel3000;
+
+struct Adoption {
+    _dir: tempfile::TempDir,
+    data: PathBuf,
+    old: PathBuf,
+    calls: Arc<AtomicUsize>,
+    service: RadioPackService,
+}
+
+/// A service whose game folder holds `channel3000.pak`, the way a build
+/// from before the download left it: the pinned pack, or `other` bytes.
+fn adoption(other: Option<&[u8]>, beside_game: bool) -> (Adoption, Vec<u8>) {
+    let dir = tempfile::tempdir().unwrap();
+    let data = dir.path().join("data");
+    let game = dir.path().join("game").join("freight_fate");
+    std::fs::create_dir_all(&game).unwrap();
+    let (pack, pin) = real_pack(dir.path(), "c3k.pak", b"weigh in", "https://x/c3k.pak");
+    let old = game.join("channel3000.pak");
+    std::fs::write(&old, other.unwrap_or(&pack)).unwrap();
+    let calls = Arc::new(AtomicUsize::new(0));
+    let service = RadioPackService::new(RadioPackOptions {
+        data_dir: Some(data.clone()),
+        pins: vec![(C3K, pin)],
+        fetch: fake_fetch(pack.clone(), None, Arc::clone(&calls)),
+        threaded: false,
+        slots: vec![(C3K, Arc::new(PackSlot::for_pack(C3K)))],
+        checkout_dir: None,
+        beside_game: beside_game.then(|| old.clone()),
+    });
+    (
+        Adoption {
+            _dir: dir,
+            data,
+            old,
+            calls,
+            service,
+        },
+        pack,
+    )
+}
+
+#[test]
+fn a_pinned_copy_beside_the_game_is_adopted_without_a_download() {
+    let (pack, bytes) = adoption(None, true);
+    pack.service.start(&[]);
+    assert!(pack.service.state(C3K).install == Install::Checking);
+    assert!(pack.service.poll().is_empty(), "adopted silently");
+    assert!(pack.service.installed(C3K));
+    assert!(!pack.old.exists(), "moved, not copied");
+    assert_eq!(
+        std::fs::read(installed_path(&pack.data, C3K)).unwrap(),
+        bytes
+    );
+    assert!(digest_record_path(&pack.data, C3K).exists());
+    assert_eq!(pack.calls.load(Ordering::SeqCst), 0, "nothing downloaded");
+    let mut settings = ff_core::settings::Settings::default();
+    assert!(pack.service.save_choices(&mut settings));
+    assert_eq!(settings.radio_pack_choices, "channel3000=yes");
+}
+
+#[test]
+fn a_copy_that_is_not_the_pin_is_deleted() {
+    let (rig, _) = adoption(Some(b"a 1.9 build's older Channel 3000 pack"), true);
+    rig.service.start(&[]);
+    rig.service.poll();
+    assert!(!rig.old.exists());
+    assert!(!rig.service.installed(C3K));
+    assert_eq!(rig.service.state(C3K).install, Install::NotInstalled);
+    assert_eq!(rig.calls.load(Ordering::SeqCst), 0);
+}
+
+#[test]
+fn a_source_checkout_never_touches_its_own_copy() {
+    // In a checkout `beside_game` is None: assets/channel3000.pak is the
+    // developer's.
+    let (rig, _) = adoption(Some(b"the developer's copy"), false);
+    rig.service.start(&[]);
+    rig.service.poll();
+    assert!(rig.old.exists());
+    assert!(!rig.service.installed(C3K));
 }

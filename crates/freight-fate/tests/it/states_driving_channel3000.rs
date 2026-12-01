@@ -1,10 +1,12 @@
 //! Channel 3000 on 87.7, in the cab: tuning in by daypart, the schedule
-//! running on while the radio is elsewhere, Shift+Y, and the station
-//! staying off the dial in a build without its pack.
+//! running on while the radio is elsewhere, Shift+Y, and the station on
+//! the dial only while its pack is installed: off without it, on when it
+//! arrives mid-drive, and the radio landing with no line when it is removed
+//! while tuned.
 //!
-//! The pack itself is never needed here: the audio is a recorder, so these
-//! tests put the station on the dial by hand where a build with the pack
-//! would, and take it off where a build without one would.
+//! The pack is the test app's stand-in (every clip name, one byte each);
+//! the audio is a recorder. The pack's slot is the process's, so each test
+//! holds `channel3000_pack_lock` while it adds or removes the pack.
 
 use ff_core::channel3000::{ClipKind, Daypart, CHANNEL_3000_ID};
 use ff_core::data::world::get_world;
@@ -12,10 +14,11 @@ use ff_core::models::jobs::{Job, CARGO_CATALOG};
 use ff_core::models::profile::Profile;
 use ff_core::radio::SAFE_ROUTE_PLAYLIST;
 
-use freight_fate::app::testing::{AudioLog, RecordingAudio, TestApp};
+use ff_core::radio_packs::RadioPack;
+
+use freight_fate::app::testing::{channel3000_pack_lock, AudioLog, RecordingAudio, TestApp};
 use freight_fate::states::driving::DrivingState;
 use freight_fate::states::driving_core::DRIVE_PHASE_DELIVERY;
-use freight_fate::states::driving_updates::radio_channel3000::channel3000_playable;
 
 /// The Denver run, starting at `local_hour` on Denver's clock.
 fn a_drive_at(app: &mut TestApp, local_hour: f64) -> DrivingState {
@@ -62,11 +65,11 @@ fn install_audio(app: &mut TestApp) -> AudioLog {
     log
 }
 
-/// A drive at `local_hour`, engine running, with Channel 3000 on the dial
-/// as a build with its pack would have it.
+/// A drive at `local_hour`, engine running, with Channel 3000's pack
+/// installed and the radio tuned to it. The caller holds the pack lock.
 fn tuned_at(app: &mut TestApp, local_hour: f64) -> (DrivingState, AudioLog) {
+    app.add_channel3000();
     let mut d = a_drive_at(app, local_hour);
-    d.set_channel3000_on_dial(true);
     let log = install_audio(app);
     d.trip.truck.start_engine();
     let said = d.tune_radio_to(&mut app.ctx, CHANNEL_3000_ID);
@@ -95,6 +98,7 @@ fn clip_for(d: &DrivingState, track: &str) -> &'static ff_core::channel3000::Cli
 
 #[test]
 fn tuning_in_by_day_plays_a_daytime_clip_part_way_in() {
+    let _pack = channel3000_pack_lock();
     let mut app = TestApp::new();
     let (d, log) = tuned_at(&mut app, 10.0);
     let (track, start) = last_track(&log);
@@ -109,6 +113,7 @@ fn tuning_in_by_day_plays_a_daytime_clip_part_way_in() {
 
 #[test]
 fn tuning_in_by_night_plays_a_late_night_clip() {
+    let _pack = channel3000_pack_lock();
     let mut app = TestApp::new();
     let (d, log) = tuned_at(&mut app, 23.5);
     let (track, _) = last_track(&log);
@@ -120,6 +125,7 @@ fn tuning_in_by_night_plays_a_late_night_clip() {
 
 #[test]
 fn shift_y_names_the_programme_on_the_air() {
+    let _pack = channel3000_pack_lock();
     let mut app = TestApp::new();
     let (mut d, _log) = tuned_at(&mut app, 10.0);
     // Run the station on to its next programme.
@@ -147,6 +153,7 @@ fn shift_y_names_the_programme_on_the_air() {
 
 #[test]
 fn shift_y_on_the_station_s_own_glue_says_its_name_once() {
+    let _pack = channel3000_pack_lock();
     let mut app = TestApp::new();
     let (mut d, _log) = tuned_at(&mut app, 10.0);
     for _ in 0..40 {
@@ -166,6 +173,7 @@ fn shift_y_on_the_station_s_own_glue_says_its_name_once() {
 
 #[test]
 fn each_new_clip_plays_as_the_schedule_reaches_it() {
+    let _pack = channel3000_pack_lock();
     let mut app = TestApp::new();
     let (mut d, log) = tuned_at(&mut app, 10.0);
     let (first, _) = last_track(&log);
@@ -184,6 +192,7 @@ fn each_new_clip_plays_as_the_schedule_reaches_it() {
 
 #[test]
 fn the_station_keeps_broadcasting_while_the_radio_is_elsewhere() {
+    let _pack = channel3000_pack_lock();
     let mut app = TestApp::new();
     let (mut d, log) = tuned_at(&mut app, 10.0);
     let before = d.channel3000.as_ref().unwrap().serial();
@@ -205,26 +214,117 @@ fn the_station_keeps_broadcasting_while_the_radio_is_elsewhere() {
     assert_eq!(track, format!("c3k/{on_air}"));
 }
 
-#[test]
-fn without_its_pack_the_station_is_off_the_dial() {
-    let mut app = TestApp::new();
-    let mut d = a_drive_at(&mut app, 10.0);
-    d.set_channel3000_on_dial(false);
-    let log = install_audio(&mut app);
-    d.trip.truck.start_engine();
-    assert!(!d
-        .radio
+fn on_the_dial(d: &DrivingState) -> bool {
+    d.radio
         .receivable_stations()
         .iter()
-        .any(|r| r.station.id == CHANNEL_3000_ID));
+        .any(|r| r.station.id == CHANNEL_3000_ID)
+}
+
+#[test]
+fn without_its_pack_the_station_is_off_the_dial() {
+    let _pack = channel3000_pack_lock();
+    let mut app = TestApp::new();
+    let mut d = a_drive_at(&mut app, 10.0);
+    let log = install_audio(&mut app);
+    d.trip.truck.start_engine();
+    assert!(!app
+        .ctx
+        .services
+        .radio_packs
+        .installed(RadioPack::Channel3000));
+    assert!(!on_the_dial(&d));
     d.tune_radio_to(&mut app.ctx, CHANNEL_3000_ID);
     assert!(log
         .borrow()
         .music
         .iter()
         .all(|(track, _)| !track.starts_with("c3k/")));
-    // And the build's own check agrees: no schedule, no station.
-    assert!(!channel3000_playable(None));
+}
+
+#[test]
+fn a_pack_added_mid_drive_joins_a_station_already_on_the_air() {
+    let _pack = channel3000_pack_lock();
+    let mut app = TestApp::new();
+    let mut d = a_drive_at(&mut app, 10.0);
+    let log = install_audio(&mut app);
+    d.trip.truck.start_engine();
+    // The schedule runs without the pack.
+    let before = d.channel3000.as_ref().unwrap().serial();
+    for _ in 0..1800 {
+        d.update_audio(&mut app.ctx, 1.0);
+    }
+    assert!(d.channel3000.as_ref().unwrap().serial() > before);
+    assert!(!on_the_dial(&d));
+
+    app.add_channel3000();
+    d.sync_station_packs(&mut app.ctx);
+    assert!(on_the_dial(&d), "on the dial without a restart");
+    d.tune_radio_to(&mut app.ctx, CHANNEL_3000_ID);
+    let (track, _) = last_track(&log);
+    let on_air = d
+        .channel3000
+        .as_ref()
+        .unwrap()
+        .on_air()
+        .unwrap()
+        .key
+        .clone();
+    assert_eq!(track, format!("c3k/{on_air}"));
+}
+
+#[test]
+fn removing_the_pack_while_tuned_lands_the_radio_with_no_line() {
+    let _pack = channel3000_pack_lock();
+    let mut app = TestApp::new();
+    app.ctx.settings.radio_streamer_safe = false;
+    let (mut d, log) = tuned_at(&mut app, 10.0);
+    assert_eq!(d.radio.tuned_station().id, CHANNEL_3000_ID);
+    app.clear_speech();
+    let plays = log.borrow().music.len();
+
+    app.ctx.services.radio_packs.remove(RadioPack::Channel3000);
+    assert!(!app
+        .ctx
+        .services
+        .radio_packs
+        .installed(RadioPack::Channel3000));
+    d.sync_station_packs(&mut app.ctx);
+    for _ in 0..5 {
+        d.update_audio(&mut app.ctx, 1.0);
+    }
+
+    assert!(!on_the_dial(&d));
+    let on_air = d.radio.tuned_station();
+    assert_ne!(on_air.id, CHANNEL_3000_ID);
+    assert!(d.radio.landing.landed(), "{:?}", d.radio.landing);
+    // Whatever the radio landed on, no Channel 3000 clip was asked for again.
+    assert!(log.borrow().music[plays..]
+        .iter()
+        .all(|(track, _)| !track.starts_with("c3k/")));
+    let said = app.event_lines();
+    assert!(said.is_empty(), "{said:?}");
+}
+
+#[test]
+fn a_clip_that_will_not_read_takes_the_station_off_rather_than_dead_air() {
+    let _pack = channel3000_pack_lock();
+    let mut app = TestApp::new();
+    app.ctx.settings.radio_streamer_safe = false;
+    let (mut d, log) = tuned_at(&mut app, 10.0);
+    // The pack's file goes from under the game (the slot is let go while
+    // the pack still reads as installed): the next clip will not read.
+    RadioPack::Channel3000.slot().clear();
+    let plays = log.borrow().music.len();
+    let schedule = d.channel3000.as_ref().unwrap();
+    let left = schedule.on_air().unwrap().duration_s - schedule.elapsed_s();
+    d.update_audio(&mut app.ctx, left + 0.05);
+    d.update_audio(&mut app.ctx, 0.1);
+    assert_ne!(d.radio.tuned_station().id, CHANNEL_3000_ID);
+    assert!(!on_the_dial(&d));
+    assert!(log.borrow().music[plays..]
+        .iter()
+        .all(|(track, _)| !track.starts_with("c3k/")));
 }
 
 #[test]

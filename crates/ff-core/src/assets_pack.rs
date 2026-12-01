@@ -9,8 +9,8 @@
 //! deflated zip XOR-masked with a fixed key, so renaming one does not turn it
 //! back into an openable archive; this deters casual editing, nothing more.
 //! `sounds.pak` is read into memory at startup, because a gameplay cue must
-//! never wait on the disk. `music.pak` is not: it is opened like
-//! `channel3000.pak` (see [`streamed`]) and each track is read from its own
+//! never wait on the disk. `music.pak` is not: it is opened as a
+//! [`StreamedPack`] (see [`streamed`]) and each track is read from its own
 //! offset when it starts, so the several hundred megabytes of music stay on
 //! disk instead of in the game's memory for the whole session.
 //! In a source checkout `assets/sounds.pak` is an ordinary committed file,
@@ -18,16 +18,13 @@
 //! radio station packs by `cargo tools fetch-radio-packs`. Tests can explicitly disable the default packs and exercise the loose-file
 //! fallback.
 //!
-//! A third pack, `channel3000.pak`, carries Channel 3000's clips under
-//! `c3k/`. It is never read into memory or opened at startup: see
-//! [`streamed`], which opens it on the first `c3k/` lookup.
-//!
 //! Radio station packs (`crate::radio_packs`) are optional downloads in the
 //! player's data folder, not part of a build, and can arrive or go while
 //! the game runs: see [`optional`]. `music.pak` keeps only what plays with
 //! no station pack: the menus' music, the sleeper berth, the ads and the
-//! station songs the menus borrow; [`split_pack`] cut the rest out of it. The Sticky's carries `rap/` names; the
-//! others carry `music/` names that [`crate::radio_packs::pack_for_key`]
+//! station songs the menus borrow; [`split_pack`] cut the rest out of it.
+//! The Sticky's pack carries `rap/` names and Channel 3000's `c3k/` names;
+//! the others carry `music/` names that [`crate::radio_packs::pack_for_key`]
 //! routes to them while their pack is a download.
 //!
 //! `cargo tools pack-sounds` writes both packs; the audio engine reads them
@@ -57,7 +54,7 @@ mod split;
 mod streamed;
 pub use optional::{PackSlot, CLIP_EXTENSIONS, RAP_PACK_SLOT};
 pub use split::{split_pack, SplitError};
-pub use streamed::{channel3000_pack_available, LazyPack, StreamedPack};
+pub use streamed::StreamedPack;
 use zip::{CompressionMethod, DateTime, ZipArchive, ZipWriter};
 
 pub const PACK_MAGIC: &[u8; 6] = b"FFPK1\0";
@@ -368,12 +365,13 @@ impl SoundPack {
     }
 }
 
-/// Routes a lookup between the sounds pack, the music pack and Channel
-/// 3000's pack by name.
+/// Routes a lookup between the sounds pack, the music pack and the radio
+/// station packs' slots by name.
 ///
-/// `c3k/...` names go to Channel 3000's [`LazyPack`], which opens its file
-/// on the first such lookup and never otherwise; [`CombinedPack::names`]
-/// leaves it out for the same reason.
+/// `rap/...` and `c3k/...` names go to The Sticky's and Channel 3000's
+/// slots; a station's `music/...` name to its pack's slot while that pack
+/// is a download. [`CombinedPack::names`] leaves the slots out: a slot
+/// opens its file only when a clip is asked for.
 ///
 /// Offers the read-only slice of [`SoundPack`] (`names`/`has`/`read`) so a
 /// caller that got a single pack back before keeps working unchanged: a
@@ -385,7 +383,6 @@ impl SoundPack {
 pub struct CombinedPack {
     sounds: Option<Arc<SoundPack>>,
     music: Option<MusicSide>,
-    channel3000: Option<Arc<LazyPack>>,
     /// The radio station packs' slots (see [`CombinedPack::with_optional`]).
     stations: Vec<Arc<PackSlot>>,
     /// Whether a station pack is a download, so its `music/` names go to
@@ -430,7 +427,6 @@ impl CombinedPack {
         Self {
             sounds,
             music: music.map(MusicSide::Memory),
-            channel3000: None,
             stations: Vec::new(),
             is_download: crate::radio_packs::RadioPack::is_download,
         }
@@ -445,7 +441,6 @@ impl CombinedPack {
         Self {
             sounds,
             music: music.map(MusicSide::Streamed),
-            channel3000: None,
             stations: Vec::new(),
             is_download: crate::radio_packs::RadioPack::is_download,
         }
@@ -456,14 +451,8 @@ impl CombinedPack {
         matches!(self.music, Some(MusicSide::Streamed(_)))
     }
 
-    /// Route `c3k/` names to `pack`, unopened until one is asked for.
-    pub fn with_channel3000(mut self, pack: Arc<LazyPack>) -> Self {
-        self.channel3000 = Some(pack);
-        self
-    }
-
     /// Route a station pack's names to `slot`, which may be empty: `rap/`
-    /// names to The Sticky's, and a `music/` name to the slot of the pack
+    /// names to The Sticky's, `c3k/` names to Channel 3000's, and a `music/` name to the slot of the pack
     /// [`crate::radio_packs::pack_for_key`] gives it while that pack is a
     /// download. A slot with no station pack answers for its prefix.
     pub fn with_optional(mut self, slot: Arc<PackSlot>) -> Self {
@@ -484,6 +473,8 @@ impl CombinedPack {
         use crate::radio_packs::{pack_for_key, RadioPack};
         let pack = if Self::is_rap(name) {
             RadioPack::Rap
+        } else if Self::is_channel3000(name) {
+            RadioPack::Channel3000
         } else {
             let rest = name.strip_prefix("music/")?;
             Some(pack_for_key(stem(rest))?).filter(|pack| (self.is_download)(*pack))?
@@ -515,9 +506,6 @@ impl CombinedPack {
     }
 
     pub fn has(&self, name: &str) -> bool {
-        if Self::is_channel3000(name) {
-            return self.channel3000.as_ref().is_some_and(|pack| pack.has(name));
-        }
         if let Some(slot) = self.station_slot(name) {
             return slot.is_some_and(|slot| slot.has(name));
         }
@@ -528,9 +516,6 @@ impl CombinedPack {
     }
 
     pub fn read(&self, name: &str) -> Option<Vec<u8>> {
-        if Self::is_channel3000(name) {
-            return self.channel3000.as_ref().and_then(|pack| pack.read(name));
-        }
         if let Some(slot) = self.station_slot(name) {
             return slot.and_then(|slot| slot.read(name));
         }
@@ -621,8 +606,6 @@ fn capitalize(label: &str) -> String {
 pub struct PackLoader {
     sounds_path: PathBuf,
     music_path: PathBuf,
-    /// Channel 3000's pack: handed to every combined view unopened.
-    channel3000: Option<Arc<LazyPack>>,
     /// The radio station packs' slots, handed to every combined view.
     stations: Vec<Arc<PackSlot>>,
     /// `None` until a load has been attempted; then the combined view, or
@@ -637,18 +620,11 @@ impl PackLoader {
         Self {
             sounds_path: sounds_path.into(),
             music_path: music_path.into(),
-            channel3000: None,
             stations: Vec::new(),
             state: Mutex::new(None),
             prefetch_started: AtomicBool::new(false),
             loads: AtomicUsize::new(0),
         }
-    }
-
-    /// Route `c3k/` names to `pack` in every view this loader opens.
-    pub fn with_channel3000(mut self, pack: Arc<LazyPack>) -> Self {
-        self.channel3000 = Some(pack);
-        self
     }
 
     /// Route a station pack's names to `slot` in every view this loader
@@ -681,15 +657,8 @@ impl PackLoader {
         self.loads.fetch_add(1, Ordering::SeqCst);
         let sounds = load_one_pack(&self.sounds_path, "sound");
         let music = stream_one_pack(&self.music_path, "music");
-        let channel3000 = self
-            .channel3000
-            .as_ref()
-            .filter(|pack| pack.path().exists());
-        let combined = if sounds.is_some() || music.is_some() || channel3000.is_some() {
+        let combined = if sounds.is_some() || music.is_some() {
             let mut combined = CombinedPack::with_streamed_music(sounds, music);
-            if let Some(pack) = channel3000 {
-                combined = combined.with_channel3000(Arc::clone(pack));
-            }
             // The slots ride along with the shipped packs; they are usually
             // empty here and filled once a station pack is found installed.
             for slot in &self.stations {
@@ -820,10 +789,7 @@ static DEFAULT_LOADER: Lazy<Arc<PackLoader>> = Lazy::new(|| {
     let mut loader = PackLoader::new(
         dir.join(DEFAULT_PACK_NAME),
         dir.join(DEFAULT_MUSIC_PACK_NAME),
-    )
-    .with_channel3000(Arc::new(LazyPack::new(
-        dir.join(crate::channel3000::CHANNEL_3000_PACK_NAME),
-    )));
+    );
     for pack in crate::radio_packs::RadioPack::ALL {
         loader = loader.with_optional(pack.slot());
     }

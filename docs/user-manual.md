@@ -1232,7 +1232,7 @@ Streamer-safe mode limits the dial to built-in safe stations. With Synthesized m
 
 ### Radio stations
 
-Every Freight Fate station comes in a station pack you download: Roadhouse and Night Line, Country, Classic rock, Blues, Jazz, Oldies, Gospel, Tejano, Synthwave, and The Sticky 89.9, a rap station hosted by Tasha V. The menu music, the sleeper berth music and the ads come with the game.
+Every Freight Fate station comes in a station pack you download: Roadhouse and Night Line, Country, Classic rock, Blues, Jazz, Oldies, Gospel, Tejano, Synthwave, The Sticky 89.9, a rap station hosted by Tasha V, and Channel 3000, a television channel on 87.7. The menu music, the sleeper berth music and the ads come with the game.
 
 The first time you start the game without the stations, a message says where to get them: "Freight Fate's radio stations are separate downloads. Add them in Settings, Audio, Radio stations." Enter goes on to the main menu, and the message is not shown again.
 

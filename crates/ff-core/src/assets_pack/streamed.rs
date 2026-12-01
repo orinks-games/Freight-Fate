@@ -1,34 +1,28 @@
-//! A pack read from disk one entry at a time, opened on first use.
+//! A pack read from disk one entry at a time.
 //!
-//! `channel3000.pak` is about 110 MB of Ogg Opus that most drives never
-//! play, so unlike `sounds.pak` it is never read into memory and never
-//! opened at startup. `music.pak` uses the same [`StreamedPack`], opened at
-//! startup (the title theme needs it) but read one track at a time. [`LazyPack`] does nothing until the
-//! first `c3k/` name is asked for; then [`StreamedPack`] opens the file and
-//! reads only the zip directory at its end. Each clip is read and unmasked
-//! from its own offset when it is played, so a 15-minute programme costs
-//! its own few megabytes for as long as it plays, and nothing is ever
-//! merged into the music pack's memory.
+//! `music.pak` and the radio station packs are hundreds of megabytes of Ogg
+//! Opus, so unlike `sounds.pak` they are never read into memory. Opening a
+//! [`StreamedPack`] reads only the zip directory at the file's end. Each
+//! clip is read and unmasked from its own offset when it is played, so a
+//! 15-minute Channel 3000 programme costs its own few megabytes for as long
+//! as it plays. `music.pak` is opened at startup (the title theme needs
+//! it); a station pack's slot (see [`super::optional`]) opens its file on
+//! the first clip asked for.
 //!
 //! The format is the same FFPK as the other packs (magic, then a zip
 //! XOR-masked with the repeating key, see [`super::mask_in_place`]); the
 //! mask is a pure function of the byte offset, which is what lets a reader
 //! unmask any slice of the file without the bytes before it.
-//!
-//! If the file is missing or unreadable the pack answers "absent" to every
-//! name, which is how the radio keeps the station off the dial
-//! ([`channel3000_pack_available`]) instead of tuning to dead air.
 
 use std::collections::HashSet;
 use std::fs::File;
 use std::io::{self, BufReader, Read, Seek, SeekFrom};
-use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicUsize, Ordering};
-use std::sync::{Mutex, OnceLock};
+use std::path::Path;
+use std::sync::Mutex;
 
 use zip::ZipArchive;
 
-use super::{pack_available, packs_disabled, PackError, PACK_MAGIC, XOR_KEY};
+use super::{PackError, PACK_MAGIC, XOR_KEY};
 
 /// The pack file seen through the mask: offset 0 is the first byte after
 /// [`PACK_MAGIC`], and every byte read comes back unmasked.
@@ -158,90 +152,11 @@ impl StreamedPack {
     }
 }
 
-/// A [`StreamedPack`] that is opened the first time a name is asked for.
-pub struct LazyPack {
-    path: PathBuf,
-    pack: OnceLock<Option<StreamedPack>>,
-    opens: AtomicUsize,
-}
-
-impl LazyPack {
-    /// Remember `path`; touch nothing on disk.
-    pub fn new(path: impl Into<PathBuf>) -> Self {
-        Self {
-            path: path.into(),
-            pack: OnceLock::new(),
-            opens: AtomicUsize::new(0),
-        }
-    }
-
-    pub fn path(&self) -> &Path {
-        &self.path
-    }
-
-    /// Whether a first lookup has opened the file (or given up on it).
-    pub fn opened(&self) -> bool {
-        self.pack.get().is_some()
-    }
-
-    /// How many times the file was opened; at most one.
-    pub fn opens(&self) -> usize {
-        self.opens.load(Ordering::SeqCst)
-    }
-
-    fn pack(&self) -> Option<&StreamedPack> {
-        self.pack
-            .get_or_init(|| {
-                self.opens.fetch_add(1, Ordering::SeqCst);
-                if !self.path.exists() {
-                    log::info!(
-                        "No pack at {}; its sounds are not here",
-                        self.path.display()
-                    );
-                    return None;
-                }
-                match StreamedPack::open(&self.path) {
-                    Ok(pack) => {
-                        log::info!(
-                            "Pack opened on first use: {} ({} entries)",
-                            self.path.display(),
-                            pack.len()
-                        );
-                        Some(pack)
-                    }
-                    Err(err) => {
-                        log::warn!("Unreadable pack at {} ({err})", self.path.display());
-                        None
-                    }
-                }
-            })
-            .as_ref()
-    }
-
-    pub fn has(&self, name: &str) -> bool {
-        self.pack().is_some_and(|pack| pack.has(name))
-    }
-
-    pub fn read(&self, name: &str) -> Option<Vec<u8>> {
-        self.pack().and_then(|pack| pack.read(name))
-    }
-}
-
-/// Whether this build can play Channel 3000: its pack is where the other
-/// packs are, it is a real file rather than a pointer, and packs are not
-/// switched off (`FREIGHT_FATE_IGNORE_SOUND_PACK=1`). Existence only; the
-/// file is not opened. Without it the station stays off the dial.
-pub fn channel3000_pack_available() -> bool {
-    !packs_disabled()
-        && pack_available(
-            &super::default_pack_dir().join(crate::channel3000::CHANNEL_3000_PACK_NAME),
-        )
-}
-
 #[cfg(test)]
 mod tests {
     use super::super::{write_pack, CombinedPack, PackLoader};
     use super::*;
+    use std::path::PathBuf;
 
     /// A small Channel 3000 pack built here, never the real 110 MB one:
     /// two clips under `c3k/`, one long enough to cross many mask cycles.
@@ -287,57 +202,42 @@ mod tests {
     }
 
     #[test]
-    fn the_pack_opens_on_the_first_c3k_lookup_and_only_then() {
+    fn a_c3k_clip_reads_from_its_slot_once_pointed_and_is_absent_after_a_clear() {
+        use crate::assets_pack::PackSlot;
+        use crate::radio_packs::RadioPack;
         let tmp = tempfile::tempdir().unwrap();
         let (c3k, long) = fixture_pack(tmp.path());
         let sounds = sounds_pack(tmp.path());
-        let lazy = std::sync::Arc::new(LazyPack::new(&c3k));
+        let slot = std::sync::Arc::new(PackSlot::for_pack(RadioPack::Channel3000));
+        assert_eq!(slot.prefix(), "c3k/");
         let loader = PackLoader::new(&sounds, tmp.path().join("no_music.pak"))
-            .with_channel3000(std::sync::Arc::clone(&lazy));
+            .with_optional(std::sync::Arc::clone(&slot));
         let combined = loader.open().unwrap();
-        // Startup, the menus and every other sound: the pack stays shut.
+        // Not installed: absent, and nothing is opened.
+        assert!(combined.read("c3k/day_weigh_in_01.opus").is_none());
+        assert!(!combined.has("c3k/id_channel3000_01.opus"));
+        assert_eq!(slot.opens(), 0);
+        // Startup, the menus and every other sound leave the pack shut.
+        slot.point(&c3k);
         assert_eq!(combined.read("ui/menu_select.ogg").unwrap(), b"menu select");
-        assert!(combined.read("music/open_road.ogg").is_none());
         let _ = combined.names();
-        assert!(!lazy.opened());
-        assert_eq!(lazy.opens(), 0);
+        assert!(!slot.is_open());
         // Tuning in: the first clip opens it, once.
         assert_eq!(combined.read("c3k/day_weigh_in_01.opus").unwrap(), long);
         assert!(combined.has("c3k/id_channel3000_01.opus"));
-        assert_eq!(
-            combined.read("c3k/id_channel3000_01.opus").unwrap(),
-            b"ident"
-        );
-        assert!(lazy.opened());
-        assert_eq!(lazy.opens(), 1);
-    }
-
-    #[test]
-    fn a_missing_pack_answers_absent_and_is_not_available() {
-        let tmp = tempfile::tempdir().unwrap();
-        let sounds = sounds_pack(tmp.path());
-        let lazy = std::sync::Arc::new(LazyPack::new(tmp.path().join("channel3000.pak")));
-        let combined = CombinedPack::new(
-            Some(std::sync::Arc::new(
-                super::super::SoundPack::open(&sounds).unwrap(),
-            )),
-            None,
-        )
-        .with_channel3000(std::sync::Arc::clone(&lazy));
+        assert_eq!(slot.opens(), 1);
+        // Removed: absent again, and the file can go.
+        slot.clear();
         assert!(combined.read("c3k/day_weigh_in_01.opus").is_none());
-        assert!(!combined.has("c3k/day_weigh_in_01.opus"));
-        assert_eq!(lazy.opens(), 1, "a missing file is looked for once");
-        assert!(combined.read("c3k/day_weigh_in_01.opus").is_none());
-        assert_eq!(lazy.opens(), 1);
+        std::fs::remove_file(&c3k).unwrap();
         // The sounds side is untouched.
         assert_eq!(combined.read("ui/menu_select.ogg").unwrap(), b"menu select");
-        assert!(!pack_available(lazy.path()));
     }
 
     #[test]
     fn c3k_names_never_reach_the_sounds_pack() {
-        // Without a Channel 3000 pack wired in, a c3k name is absent even if
-        // some other pack happened to carry it.
+        // Without Channel 3000's slot, a c3k name is absent even if some
+        // other pack happened to carry it.
         let tmp = tempfile::tempdir().unwrap();
         let (c3k, _) = fixture_pack(tmp.path());
         let combined = CombinedPack::new(

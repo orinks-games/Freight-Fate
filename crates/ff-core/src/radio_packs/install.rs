@@ -472,7 +472,7 @@ impl PackState {
 /// [`Packs::add_all`].
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Packs {
-    states: [PackState; 10],
+    states: [PackState; super::RadioPack::ALL.len()],
     /// Packs waiting for the slot, first come first served.
     queue: Vec<RadioPack>,
     /// Packs of the running batch that ended, and how many failed.
