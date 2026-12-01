@@ -167,6 +167,8 @@ pub struct DrivingState {
     pub radio_tracks_since_break: usize,
     // Synthesized Roadhouse: the (synthesized, seed) last applied, and the playing track's length.
     pub synth_music_applied: Option<(bool, i64)>,
+    /// Each station pack's installed flag as the dial last followed it.
+    pub station_packs_seen: [bool; ff_core::radio_packs::RadioPack::ALL.len()],
     pub radio_track_len: Option<(String, f64)>,
     // How long the stations have been on the air this drive, in real seconds.
     // A station keeps broadcasting while the driver is listening to another

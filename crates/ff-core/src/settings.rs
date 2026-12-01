@@ -809,6 +809,10 @@ settings_fields! {
     /// installed, "no" keep it off (`ff_core::radio_rap::install::Choice`).
     /// The update offer asks only while this is "".
     radio_rap_pack: String = "" => str_plain,
+    /// The other station packs' choices, "country=yes;blues=no"
+    /// (`ff_core::radio_packs::parse_choices`). The Sticky's stays in
+    /// `radio_rap_pack`, where its answer was saved before the list.
+    radio_pack_choices: String = "" => str_plain,
 }
 
 impl Settings {

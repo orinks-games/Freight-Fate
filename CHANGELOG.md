@@ -19,7 +19,7 @@
 
 - **Sleeping through a co-driver's shift now plays the Sleeper Berth track.** It loops until you wake.
 - **The driver resting in the berth now changes hours rules at the border too.** Berth time counts toward the 34-hour restart, or 36 hours in Canada.
-- **The Sticky 89.9, a rap station hosted by Tasha V, is an optional download.** The update asks once; Settings, Audio adds or removes it.
+- **The Sticky 89.9, a rap station hosted by Tasha V, is an optional download.** Add or remove it in Settings, Audio, Radio stations.
 - **Canadian radio stations are on the dial.** Stations come in near their real transmitters across Canada, and Suggest a station takes a province.
 - **Live weather now covers Canada.** Canadian roads get current conditions and weather alerts from Environment and Climate Change Canada.
 - **Canadian live weather reads the real weather stations.** The Weather app names the station and adds wind, gusts, visibility and a forecast.
@@ -110,6 +110,7 @@
 
 ### Changed
 
+- **A lost station now goes to the strongest terrestrial station in range.** In streamer-safe mode it goes to the Roadhouse instead of silence.
 - **Approach distances to many Canadian pickups and deliveries now come from the mapped site.** The rest keep the city's standard approach.
 - **Many Canadian freight sites now have real streets from the exit to the gate.** With Facility streets on, you hear each turn and limit.
 - **Company drivers can change carriers between loads from Business status, including when moving to the US or Canada.** (#893)

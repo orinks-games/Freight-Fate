@@ -2242,6 +2242,18 @@ msgstr "music"
 msgid "ffpack-prefetch"
 msgstr "ffpack-prefetch"
 
+msgid "flac"
+msgstr "flac"
+
+msgid "ogg"
+msgstr "ogg"
+
+msgid "opus"
+msgstr "opus"
+
+msgid "wav"
+msgstr "wav"
+
 msgid "seek before the start of the pack payload"
 msgstr "定位到了声音包数据开头之前"
 
@@ -2266,9 +2278,6 @@ msgstr "未知的循环点单位：{units}"
 
 msgid "loop_end must be after loop_start"
 msgstr "loop_end必须在loop_start之后"
-
-msgid "wav"
-msgstr "wav"
 
 msgid "day"
 msgstr "白天"
@@ -12034,6 +12043,18 @@ msgstr "在范围内"
 msgid "web"
 msgstr "网络"
 
+msgid "tuned"
+msgstr ""
+
+msgid "landed terrestrial"
+msgstr ""
+
+msgid "landed"
+msgstr ""
+
+msgid "landed past terrestrial"
+msgstr ""
+
 msgid "playlist"
 msgstr "播放列表"
 
@@ -12168,13 +12189,116 @@ msgstr "已把{display_name}从收藏中移除。"
 msgid "Saved {display_name} to favorites."
 msgstr "已把{display_name}加入收藏。"
 
+msgid "roadhouse"
+msgstr ""
+
+msgid "Roadhouse and Night Line"
+msgstr ""
+
+msgid "night"
+msgstr "夜间"
+
+msgid "Country"
+msgstr ""
+
+msgid "classic-rock"
+msgstr ""
+
+msgid "Classic rock"
+msgstr ""
+
+msgid "blues"
+msgstr ""
+
+msgid "Blues"
+msgstr ""
+
+msgid "jazz"
+msgstr ""
+
+msgid "Jazz"
+msgstr ""
+
+msgid "oldies"
+msgstr ""
+
+msgid "Oldies"
+msgstr ""
+
+msgid "gospel"
+msgstr ""
+
+msgid "Gospel"
+msgstr ""
+
+msgid "tejano"
+msgstr ""
+
+msgid "Tejano"
+msgstr ""
+
+msgid "synthwave"
+msgstr ""
+
+msgid "Synthwave"
+msgstr ""
+
+msgid "rap"
+msgstr ""
+
+msgid "The Sticky 89.9"
+msgstr ""
+
+#. placeholders: {join}, {last}
+msgid "{join} and {last}."
+msgstr ""
+
+msgid "yes"
+msgstr ""
+
+msgid "undecided"
+msgstr ""
+
+msgid "not installed"
+msgstr ""
+
+msgid "checking"
+msgstr ""
+
+msgid "waiting to update"
+msgstr ""
+
+msgid "waiting"
+msgstr ""
+
+#. placeholders: {done}, {total}
+msgid "downloading {done} of {total} bytes"
+msgstr ""
+
+#. placeholders: {done}, {total}
+msgid "updating {done} of {total} bytes"
+msgstr ""
+
+msgid "installed"
+msgstr ""
+
+msgid "failed: network"
+msgstr ""
+
+msgid "failed: digest"
+msgstr ""
+
+msgid "failed: disk"
+msgstr ""
+
+#. placeholders: {choice}, {install}
+msgid "choice={choice} install={install}"
+msgstr ""
+
 msgid "wstk-sticky"
 msgstr ""
 
 msgid "sticky"
-msgstr ""
-
-msgid "rap"
 msgstr ""
 
 #. placeholders: {err}
@@ -12196,38 +12320,6 @@ msgid "WSTK host segment"
 msgstr ""
 
 msgid "Station ID"
-msgstr ""
-
-msgid "yes"
-msgstr ""
-
-msgid "undecided"
-msgstr ""
-
-msgid "not installed"
-msgstr ""
-
-msgid "checking"
-msgstr ""
-
-#. placeholders: {done}, {total}
-msgid "downloading {done} of {total} bytes"
-msgstr ""
-
-msgid "installed"
-msgstr ""
-
-msgid "failed: network"
-msgstr ""
-
-msgid "failed: digest"
-msgstr ""
-
-msgid "failed: disk"
-msgstr ""
-
-#. placeholders: {choice}, {install}
-msgid "choice={choice} install={install}"
 msgstr ""
 
 #. placeholders: {trip_seed}
@@ -12683,14 +12775,8 @@ msgstr ""
 msgid "booked"
 msgstr "已预订"
 
-msgid "waiting"
-msgstr ""
-
 msgid "aboard"
 msgstr "在车上"
-
-msgid "landed"
-msgstr ""
 
 msgid "missed"
 msgstr ""
@@ -12787,9 +12873,6 @@ msgstr "黎明"
 
 msgid "dusk"
 msgstr "黄昏"
-
-msgid "night"
-msgstr "夜间"
 
 msgid "About 1 hour of night driving."
 msgstr "大约1小时夜间驾驶。"
@@ -17917,17 +18000,8 @@ msgstr "artist"
 msgid "no desc"
 msgstr "no desc"
 
-msgid "ogg"
-msgstr "ogg"
-
-msgid "flac"
-msgstr "flac"
-
 msgid "mod"
 msgstr "mod"
-
-msgid "opus"
-msgstr "opus"
 
 msgid "xm"
 msgstr "xm"
@@ -19255,30 +19329,97 @@ msgstr "Content-Encoding"
 msgid "gzip"
 msgstr "gzip"
 
-msgid "rap-pack"
+msgid "absent"
+msgstr ""
+
+msgid "in music pack"
+msgstr ""
+
+#. placeholders: {file}
+msgid "no {file} in the packs folder"
 msgstr ""
 
 msgid "The rap station"
 msgstr ""
 
-#. one sentence of a longer line
-msgid "Try again from Settings, Audio."
+msgid "Try again from Settings, Audio, Radio stations."
 msgstr ""
 
-#. placeholders: {station_name}
-#. one sentence of a longer line
-msgid "{station_name} could not download."
+#. placeholders: {name}
+msgid "{name} downloaded."
 msgstr ""
 
-#. placeholders: {station_name}
-msgid "{station_name} could not download. Try again from Settings, Audio."
+#. placeholders: {name}
+#. one sentence of a longer line
+msgid "{name} could not download."
+msgstr ""
+
+#. placeholders: {name}, {TRY_AGAIN}
+msgid "{name} could not download. {TRY_AGAIN}"
+msgstr ""
+
+msgid "Radio stations downloaded."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "1 station pack could not download."
+msgstr ""
+
+#. placeholders: {TRY_AGAIN}
+msgid "1 station pack could not download. {TRY_AGAIN}"
+msgstr ""
+
+#. placeholders: {failed}
+#. one sentence of a longer line
+msgid "{failed} station packs could not download."
+msgstr ""
+
+#. placeholders: {failed}, {TRY_AGAIN}
+msgid "{failed} station packs could not download. {TRY_AGAIN}"
+msgstr ""
+
+#. placeholders: {megabytes}
+msgid "not installed, {megabytes} megabytes"
 msgstr ""
 
 #. placeholders: {percent}
 msgid "downloading, {percent} percent"
 msgstr ""
 
+#. placeholders: {percent}
+msgid "updating, {percent} percent"
+msgstr ""
+
 msgid "download failed"
+msgstr ""
+
+msgid "all installed"
+msgstr ""
+
+msgid "downloading"
+msgstr ""
+
+#. placeholders: {total}
+msgid "1 pack, {total} megabytes"
+msgstr ""
+
+#. placeholders: {n}, {total}
+msgid "{n} packs, {total} megabytes"
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Enter adds or removes it."
+msgstr ""
+
+#. placeholders: {station_format}, {megabytes}
+#. one sentence of a longer line
+msgid "{station_format} radio, an optional {megabytes} megabyte download."
+msgstr ""
+
+#. placeholders: {station_format}, {megabytes}
+msgid ""
+"{station_format} radio, an optional {megabytes} megabyte download. Enter "
+"adds or removes it."
 msgstr ""
 
 msgid ""
@@ -38602,21 +38743,6 @@ msgid ""
 "The preset above never changes it."
 msgstr "巡航与前车保持的空间。近为两秒半，正常为三秒，远为三秒半。无论选哪个，天气都会拉大车距。三种都不会被罚跟车过近。上方的预设从不改变它。"
 
-#. one sentence of a longer line
-msgid "Enter adds or removes it."
-msgstr ""
-
-#. placeholders: {station_format}, {megabytes}
-#. one sentence of a longer line
-msgid "{station_format} radio, an optional {megabytes} megabyte download."
-msgstr ""
-
-#. placeholders: {station_format}, {megabytes}
-msgid ""
-"{station_format} radio, an optional {megabytes} megabyte download. Enter "
-"adds or removes it."
-msgstr ""
-
 msgid ""
 "Realistic turns on every assist except facility stopping assistance, sets "
 "descent speed control to Light, and leaves lane keeping off. Balanced adds "
@@ -43272,6 +43398,19 @@ msgid ""
 "Never ask again after a crash. Settings, Problem reports turns it back on."
 msgstr "崩溃后不再询问。可在设置的“问题报告”中重新开启。"
 
+msgid "Radio stations"
+msgstr ""
+
+msgid "Add or remove Freight Fate's radio station downloads."
+msgstr ""
+
+msgid "Downloads every station pack you do not have, one at a time."
+msgstr ""
+
+#. placeholders: {download_all_text}
+msgid "Download all: {download_all_text}"
+msgstr ""
+
 #. placeholders: {station_name}
 #. one sentence of a longer line
 msgid "Add {station_name}?"
@@ -43293,7 +43432,8 @@ msgstr ""
 msgid "No"
 msgstr ""
 
-msgid "Leaves it out. You can add it later in Settings, Audio."
+msgid ""
+"Leaves it out. You can add it later in Settings, Audio, Radio stations."
 msgstr ""
 
 msgid "Save file changed outside the game"

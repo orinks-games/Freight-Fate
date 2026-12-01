@@ -55,16 +55,6 @@ pub const PACK_SHA256: &str = "4e54e204a5d11b6545f6fa20c7e2f9ef61a395fc5ad6b7f80
 /// settings row reads is a share of it.
 pub const PACK_BYTES: u64 = 62_431_838;
 
-/// The pack's row in [`crate::assets_pack::OPTIONAL_PACKS`].
-pub const PACK: crate::assets_pack::PackSpec = crate::assets_pack::PackSpec {
-    name: RAP_PACK_NAME,
-    prefix: CLIP_KEY_PREFIX,
-    url: PACK_URL,
-    sha256: PACK_SHA256,
-    bytes: PACK_BYTES,
-    optional: true,
-};
-
 /// The committed manifest, compiled in.
 const MANIFEST_JSON: &str = include_str!("../../../assets/radio-rap/tracks.json");
 
