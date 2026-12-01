@@ -290,6 +290,67 @@ fn test_entering_the_yard_access_road_is_a_notice_not_slowing_traffic() {
     assert!(played.iter().any(|key| key == "ui/notify"), "{played:?}");
 }
 
+#[test]
+fn test_a_jam_entry_and_its_brake_lights_play_the_slowing_cue_once() {
+    // Entering heavy traffic and the brake lights of the car ahead arrive in
+    // the same tick. Each carried the slowing cue, and the two copies played
+    // 20 ms apart (agent drive, Houston to Dallas, 2026-12-01). The second
+    // keeps its words; a later cue, once the moment has passed, plays again.
+    let mut harness = a_drive("Jam Entry");
+    let log = harness.app.record_audio();
+    let jam = || {
+        let mut zone = Zone::new(0.0, 2.0, 48.0, "heavy traffic");
+        zone.aadt = Some(90_000.0);
+        TripEvent {
+            kind: TripEventKind::ZoneEnter,
+            message: SpokenMessage::new("Heavy traffic. Traffic slowing to 48."),
+            data: TripEventData {
+                zone: Some(zone),
+                ..Default::default()
+            },
+        }
+    };
+    let brake_lights = || {
+        let cue = NavigationCue::new("traffic:jam", "traffic", 0.2, "traffic ahead", "");
+        TripEvent {
+            kind: TripEventKind::GpsCue,
+            message: SpokenMessage::new("Brake lights, 0.2 miles. Traffic is backing up."),
+            data: TripEventData {
+                cue: Some(cue),
+                npc_vehicle: Some(TrafficVehicle::new(
+                    "npc", 0.2, 40.0, 40.0, 1, "cruising", "car",
+                )),
+                ..Default::default()
+            },
+        }
+    };
+    let slowing = |log: &freight_fate::app::testing::AudioLog| -> usize {
+        log.borrow()
+            .played
+            .iter()
+            .filter(|(key, _, _)| key == "events/traffic_slowing")
+            .count()
+    };
+    arm(&mut harness, jam());
+    arm(&mut harness, brake_lights());
+    assert_eq!(slowing(&log), 1);
+    assert!(
+        event_lines(&harness)
+            .iter()
+            .any(|line| line.contains("Brake lights")),
+        "{:?}",
+        event_lines(&harness)
+    );
+
+    harness.with_drive(|drive, ctx| {
+        for _ in 0..120 {
+            drive.update_ambient_events(ctx, DT);
+        }
+    });
+    arm(&mut harness, brake_lights());
+    assert_eq!(slowing(&log), 2);
+}
+
 // -- resolution -----------------------------------------------------------------------
 
 #[test]

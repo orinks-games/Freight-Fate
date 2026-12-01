@@ -215,6 +215,17 @@ impl DrivingState {
         // whoosh is the road itself and keeps playing.
         let silenced = !ctx.event_speaks(category);
         let sound = sound.filter(|key| !(silenced && key.starts_with("events/")));
+        // One jam, one slowing cue. Entering heavy traffic and the brake
+        // lights of the car ahead land in the same instant, and each played
+        // the cue: two onsets 20 ms apart, heard as one doubled sound (agent
+        // drive, Houston to Dallas, 2026-12-01). The second event keeps its
+        // words and loses only the repeat.
+        let repeat_slowing =
+            sound == Some(TRAFFIC_SLOWING_SOUND) && self.traffic_slowing_quiet_s > 0.0;
+        let sound = sound.filter(|_| !repeat_slowing);
+        if sound == Some(TRAFFIC_SLOWING_SOUND) {
+            self.traffic_slowing_quiet_s = TRAFFIC_SLOWING_REPEAT_S;
+        }
         match kind {
             TripEventKind::Hazard => self.handle_hazard_event(ctx, event, sound, message),
             TripEventKind::Inspection => self.handle_inspection(ctx, event),
@@ -283,7 +294,7 @@ impl DrivingState {
             }
         }
         if kind == TripEventKind::ZoneEnter {
-            if !silenced {
+            if !silenced && !repeat_slowing {
                 ctx.audio.play(sound.unwrap_or("ui/notify"));
             }
             let reason = event
