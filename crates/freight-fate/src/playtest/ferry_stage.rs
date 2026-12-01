@@ -18,6 +18,7 @@ pub fn stage_ferry_load(
     ctx: &mut GameContext,
     driving: &mut DrivingState,
     receiver_city: &str,
+    late: bool,
 ) -> Result<String, String> {
     let data = ferries().ok_or("there is no ferry data")?;
     let world = ctx.world;
@@ -90,8 +91,27 @@ pub fn stage_ferry_load(
     };
     let now = driving.absolute_game_hour(ctx, None);
     let clock = ferry_clock(ctx);
-    let (sailing, deadline) = book(world, data, &load, now, load.to_port_h, clock)
-        .ok_or("no sailing on the schedule from that port")?;
+    let (sailing, deadline) = if late {
+        // The sailing the truck has just missed: the latest one booked from
+        // an earlier hour whose check-in closed before now.
+        (1..=24 * 21)
+            .rev()
+            .filter_map(|back| {
+                book(
+                    world,
+                    data,
+                    &load,
+                    now - f64::from(back),
+                    load.to_port_h,
+                    clock,
+                )
+            })
+            .filter(|(sailing, _)| sailing.check_in_by_h < now)
+            .max_by(|a, b| a.0.check_in_by_h.total_cmp(&b.0.check_in_by_h))
+    } else {
+        book(world, data, &load, now, load.to_port_h, clock)
+    }
+    .ok_or("no sailing on the schedule from that port")?;
     load.passage = FerryPassage::Booked(sailing);
     let mut job = driving.job.clone();
     job.destination = receiver_key.clone();

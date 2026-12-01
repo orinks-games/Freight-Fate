@@ -471,6 +471,7 @@ fn tools_list() -> Value {
                 "origin": {"type": "string", "description": "search one corridor from this city (fast and thorough)"},
                 "destination": {"type": "string", "description": "with origin: the corridor's far end"},
                 "ferry_to": {"type": "string", "description": "book the load across the water to this receiver city; the drive's destination must be a ferry port (bellingham_wa_us), and it ends at the terminal under the load"},
+                "ferry_late": {"type": "boolean", "description": "with ferry_to: book the sailing whose check-in has just closed, so the truck reaches the terminal late"},
                 "seed": {"type": "integer", "description": "default 7"},
                 "pick": {"type": "integer", "description": "1-based match index, default 1"},
                 "unit": {"type": "string", "description": "plant a staffed enforcement unit ahead of the start: one of median_crossover, roving_patrol, work_zone_post, scale_apron_post, fixed_scale, urban_unit, cmv_unit, chain_control"},
@@ -1081,6 +1082,10 @@ pub fn build_command(name: &str, args: &Map<String, Value>) -> Result<Command, S
                 .get("ferry_to")
                 .and_then(Value::as_str)
                 .map(|city| city.trim().to_string());
+            opts.ferry_late = args
+                .get("ferry_late")
+                .and_then(Value::as_bool)
+                .unwrap_or(false);
             let weather = args
                 .get("weather")
                 .and_then(Value::as_str)

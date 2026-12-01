@@ -218,6 +218,8 @@ pub struct RoadOptions {
     /// staged drive's end, which must be a ferry port (`start_at`'s
     /// `ferry_to`). The drive is then the road to the terminal.
     pub ferry_to: Option<String>,
+    /// With `ferry_to`: book the sailing whose check-in has just closed.
+    pub ferry_late: bool,
 }
 
 impl Default for RoadOptions {
@@ -261,6 +263,7 @@ impl Default for RoadOptions {
             log: None,
             unit: None,
             ferry_to: None,
+            ferry_late: false,
             sandbox: true,
         }
     }

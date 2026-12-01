@@ -344,6 +344,12 @@ pub fn world_entry_state(ctx: &mut GameContext, queue_entry_announcement: bool) 
                 })
         };
         if let Some(state) = resumed {
+            // Checked in at a ferry terminal: back in the lanes.
+            if let Some(terminal) =
+                crate::states::driving_menu_states::FerryTerminalState::resume(ctx, &state)
+            {
+                return share(terminal);
+            }
             return state;
         }
         // An unreadable snapshot: clear it rather than retry it on every load.

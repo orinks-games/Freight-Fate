@@ -182,3 +182,61 @@ fn in_alaska_the_bobtail_row_names_the_ferry_ports() {
         "{rows:?}"
     );
 }
+
+#[test]
+fn a_drive_saved_at_the_terminal_resumes_in_the_lanes_on_the_same_sailing() {
+    use ff_core::sim::ferry::FerryPassage;
+    use freight_fate::playtest::ferry_stage::stage_ferry_load;
+    use freight_fate::playtest::road::{build_driving, find_feature, RoadOptions};
+    use freight_fate::states::driving_menu_states::FerryTerminalState;
+
+    let mut app = TestApp::new();
+    career(&mut app, "Ferry", "anchorage_ak_us");
+    let opts = RoadOptions {
+        feature: "destination".to_string(),
+        lead: Some(2.0),
+        trip_seed: Some(7),
+        ..Default::default()
+    };
+    let pairs = vec![("anchorage_ak_us".to_string(), "haines_ak_us".to_string())];
+    let hit = find_feature(app.ctx.world, &pairs, "destination", &opts, Some(7))
+        .into_iter()
+        .next()
+        .expect("the Haines terminal exit");
+    let (mut drive, _) = build_driving(&mut app.ctx, &hit, &opts);
+    stage_ferry_load(&mut app.ctx, &mut drive, "seattle_wa_us", false).unwrap();
+    // Checked in: the passage the terminal saves before it speaks.
+    let ferry = drive.job.ferry.as_mut().unwrap();
+    let FerryPassage::Booked(sailing) = ferry.passage.clone() else {
+        panic!("staged without a booking: {:?}", ferry.passage);
+    };
+    ferry.passage = FerryPassage::Waiting(sailing.clone());
+    let snapshot = drive.snapshot(&app.ctx);
+    profile_mut(&mut app).active_trip = Some(snapshot);
+    app.clear_speech();
+
+    let state = freight_fate::states::main_menu::world_entry_state(&mut app.ctx, false);
+    let resumed = state.borrow();
+    let terminal = resumed
+        .as_any()
+        .downcast_ref::<FerryTerminalState>()
+        .expect("resumed in the terminal lanes");
+    let passage = terminal
+        .drive()
+        .read(|d| d.job.ferry.as_ref().map(|f| f.passage.clone()))
+        .flatten();
+    assert_eq!(passage, Some(FerryPassage::Waiting(sailing)));
+    let lines = app.main_lines();
+    assert!(
+        lines
+            .iter()
+            .any(|l| l.starts_with("Checked in for the ferry to Bellingham, Washington. Sails ")),
+        "{lines:?}"
+    );
+    assert!(
+        !lines
+            .iter()
+            .any(|l| l.contains("Missed the destination exit")),
+        "{lines:?}"
+    );
+}

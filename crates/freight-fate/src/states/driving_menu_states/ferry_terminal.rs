@@ -85,6 +85,21 @@ impl FerryTerminalState {
         state
     }
 
+    /// A saved drive checked in at the terminal resumes in the lanes, on the
+    /// same sailing, instead of on the road short of the exit. None when the
+    /// drive is not waiting for a ship.
+    pub fn resume(ctx: &mut GameContext, drive: &crate::app::SharedState) -> Option<Self> {
+        let driving = DriveRef::of(drive);
+        driving.clone().with(ctx, |d, ctx| {
+            Self::waiting_sailing(d)?;
+            let mut state = Self::with_drive(driving, &terminal_name(d));
+            state.check_in(ctx, d);
+            d.set_status("Parked at the ferry terminal.");
+            ctx.say_with(state.opening.clone(), crate::app::Say::queued());
+            Some(state)
+        })?
+    }
+
     fn check_in(&mut self, ctx: &mut GameContext, d: &mut DrivingState) {
         let Some(data) = ferries() else {
             return;
@@ -265,7 +280,15 @@ impl FerryTerminalState {
         // The terminal screen covers the drive to the port; the drive from
         // the far port takes its place. The terminal menu under it stays
         // silent: it is the town the load left, not where the ship docked.
-        ctx.pop_state_with(true, false);
+        // A drive resumed from a save at the terminal has nothing under it:
+        // the terminal's town takes its place, silent, so the stack never
+        // empties.
+        if ctx.stack_len() > 1 {
+            ctx.pop_state_with(true, false);
+        } else {
+            let town = crate::states::city::CityMenuState::new(ctx, false);
+            ctx.replace_state_with(town, true, false);
+        }
         launch_driving(ctx, launch);
     }
 }

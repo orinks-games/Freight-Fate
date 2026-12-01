@@ -4576,6 +4576,19 @@ msgstr ""
 msgid "tractor lengths must be positive"
 msgstr ""
 
+msgid "the trailer limit"
+msgstr ""
+
+msgid "the gross limit"
+msgstr ""
+
+msgid "the loaded length"
+msgstr ""
+
+#. placeholders: {name}
+msgid "{name} must be positive"
+msgstr ""
+
 #. placeholders: {from}, {to}
 msgid "route {from} to {to}"
 msgstr ""
@@ -4614,6 +4627,14 @@ msgstr ""
 
 #. placeholders: {context}, {departs}
 msgid "{context} has an invalid departure time {departs}"
+msgstr ""
+
+#. placeholders: {context}
+msgid "{context} vehicle limit"
+msgstr ""
+
+#. placeholders: {context}
+msgid "{context} needs a vehicle limit read from the operator"
 msgstr ""
 
 #. placeholders: {context}
@@ -10044,6 +10065,9 @@ msgstr "双人"
 
 msgid "urgency"
 msgstr "紧急程度"
+
+msgid "ferry"
+msgstr ""
 
 #. placeholders: {unwrap_or_else}
 msgid "{unwrap_or_else} freight market"
@@ -17635,6 +17659,17 @@ msgstr "在线服务"
 msgid "volumes and voice"
 msgstr "音量和语音"
 
+#. placeholders: {check_in_by_h}, {departs_h}, {arrives_h}
+msgid ""
+"check_in_by {check_in_by_h} h, departs {departs_h} h, arrives {arrives_h} h"
+msgstr ""
+
+#. placeholders: {key}, {from}, {to}, {sailing}, {fare_usd}, {bobtail}
+msgid ""
+"passage {key}; {from} to {to}; sailing {sailing}; fare {fare_usd} dollars; "
+"reposition {bobtail}"
+msgstr ""
+
 msgid "Lane keeping is on full. Flick left or right to change lanes."
 msgstr "车道保持为完全。向左或向右轻扫来换道。"
 
@@ -19790,16 +19825,16 @@ msgstr "count"
 msgid "trust"
 msgstr "trust"
 
-msgid ""
-"You have no carrier, so there is no dispatch board. Choose Apply to a "
-"carrier at the terminal to take a seat."
-msgstr "你没有承运商，所以没有调度板。在场站选择“申请承运商”，就能得到一个位置。"
-
 msgid "key"
 msgstr "key"
 
 msgid "jobs"
 msgstr "jobs"
+
+msgid ""
+"You have no carrier, so there is no dispatch board. Choose Apply to a "
+"carrier at the terminal to take a seat."
+msgstr "你没有承运商，所以没有调度板。在场站选择“申请承运商”，就能得到一个位置。"
 
 msgid "dispatch-warm"
 msgstr "dispatch-warm"
@@ -19962,6 +19997,10 @@ msgstr "调度今天发布的其他货物。{assignment_ends}之前只能接指�
 
 msgid "Back to terminal"
 msgstr "返回场站"
+
+#. placeholders: {destination}
+msgid "a reposition to {destination} by ferry, no cargo"
+msgstr ""
 
 #. placeholders: {destination}, {distance_text}
 msgid "a reposition to {destination}, {distance_text}, no cargo"
@@ -20245,6 +20284,10 @@ msgstr "本季节在{highway}行驶的卡车必须携带防滑链。你没有防
 msgid "Job {i} of {total}: "
 msgstr "第{i}个任务，共{total}个： "
 
+#. placeholders: {prefix}, {destination}
+msgid "{prefix}Reposition to {destination} by ferry."
+msgstr ""
+
 #. placeholders: {grouped}
 #. one sentence of a longer line
 msgid "Pays {grouped} dollars."
@@ -20260,6 +20303,10 @@ msgid ""
 "{prefix}Reposition, empty, to {destination}, {distance_text}. Pays "
 "{grouped} dollars."
 msgstr "{prefix}空车调位至{destination}，距离{distance_text}。报酬{grouped}美元。"
+
+#. placeholders: {distance}, {town}
+msgid "{distance} and the ferry from {town}"
+msgstr ""
 
 msgid "a drive"
 msgstr "一段行驶"
@@ -20755,21 +20802,33 @@ msgid " Cycle clock reset."
 msgstr " 周期时钟已重置。"
 
 #. placeholders: {grouped}
+msgid ""
+" You have {grouped} dollars. The rest of the fare goes on what you owe."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "The rest of the fare goes on what you owe."
+msgstr ""
+
+msgid " The fare goes on what you owe."
+msgstr ""
+
+#. placeholders: {grouped}
 msgid "Board for {grouped} dollars"
 msgstr ""
 
-#. placeholders: {sails}
-#. one sentence of a longer line
-msgid "Sails {sails}."
-msgstr ""
-
-#. placeholders: {sails}, {arrives}, {span_text}
-msgid "Sails {sails}. You arrive {arrives}. {span_text} off duty."
+#. placeholders: {sails}, {arrives}, {span_text}, {owed}
+msgid "Sails {sails}. You arrive {arrives}. {span_text} off duty.{owed}"
 msgstr ""
 
 #. placeholders: {arrives}
 #. one sentence of a longer line
 msgid "You arrive {arrives}."
+msgstr ""
+
+#. placeholders: {span_text}, {owed}
+#. one sentence of a longer line
+msgid "{span_text} off duty.{owed}"
 msgstr ""
 
 #. placeholders: {city}, {sails}, {arrives}, {grouped}
@@ -20783,6 +20842,38 @@ msgstr ""
 #. placeholders: {span_text}
 #. one sentence of a longer line
 msgid "{span_text} aboard."
+msgstr ""
+
+#. placeholders: {town}, {sails}, {check_in}
+msgid ""
+"Booked on the ferry from {town}: sails {sails}, check in by {check_in}."
+msgstr ""
+
+#. placeholders: {grouped}
+msgid " The fare is {grouped} dollars."
+msgstr ""
+
+#. placeholders: {receiver}, {town}
+msgid "Dispatch routed you to {receiver} by the ferry from {town}. "
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Dispatch has no load for you here."
+msgstr ""
+
+#. placeholders: {destination}, {sails}, {arrives}, {span_text}
+msgid ""
+"Dispatch has no load for you here. The carrier pays your ferry to "
+"{destination}. Sails {sails}. You arrive {arrives}. {span_text} off duty."
+msgstr ""
+
+#. placeholders: {destination}
+#. one sentence of a longer line
+msgid "The carrier pays your ferry to {destination}."
+msgstr ""
+
+#. placeholders: {sails}
+msgid "Sails {sails}."
 msgstr ""
 
 msgid "job"
@@ -27856,6 +27947,9 @@ msgstr "正在驶入{facility}。"
 msgid "Pulling into the destination facility."
 msgstr "正在驶入目的地厂区。"
 
+msgid "Parked at the ferry terminal."
+msgstr ""
+
 msgid "Parked at destination. Dock and deliver."
 msgstr "已在目的地停好。靠装卸口卸货交付。"
 
@@ -30897,6 +30991,46 @@ msgstr "{finish}来完成。"
 msgid "Stopping required before delivery settlement."
 msgstr "送货结算之前必须停车。"
 
+#. placeholders: {city}
+#. one sentence of a longer line
+msgid "Checked in for the ferry to {city}."
+msgstr ""
+
+#. placeholders: {city}, {sails}
+msgid "Checked in for the ferry to {city}. Sails {sails}."
+msgstr ""
+
+#. placeholders: {sails}
+#. one sentence of a longer line
+msgid "Rebooked for {sails}."
+msgstr ""
+
+#. placeholders: {city}, {sailed}
+#. one sentence of a longer line
+msgid "The ferry to {city} sailed {sailed}."
+msgstr ""
+
+#. placeholders: {city}, {sailed}, {sails}
+msgid "The ferry to {city} sailed {sailed}. Rebooked for {sails}."
+msgstr ""
+
+msgid "Board the ferry"
+msgstr ""
+
+#. placeholders: {sails}, {arrives}, {span_text}
+msgid "Sails {sails}. You arrive {arrives}. {span_text} off duty."
+msgstr ""
+
+msgid "Saves the drive at this stop."
+msgstr "在这个停靠点保存驾驶进度。"
+
+#. placeholders: {name}
+msgid "Saved at {name}."
+msgstr "已在{name}存档。"
+
+msgid "ferry fare"
+msgstr ""
+
 msgid "Route"
 msgstr "路线"
 
@@ -32357,10 +32491,6 @@ msgid ""
 msgstr ""
 "加了{volume_text}油，花费{grouped}美元。你有{grouped2}美元。加油用了{f}分钟。{margin}。{loyalty_te"
 "xt}"
-
-#. placeholders: {name}
-msgid "Saved at {name}."
-msgstr "已在{name}存档。"
 
 msgid "Shut the engine off before you fuel."
 msgstr "加油前先关掉发动机。"
@@ -33857,9 +33987,6 @@ msgid ""
 "off in two hours, and a second coffee before then adds nothing. Does not "
 "satisfy the 30-minute break rule."
 msgstr "离岗休息15分钟。咖啡能稍减疲劳，但提神效果2小时后消退，期间再喝一杯也不会增强效果。不满足30分钟中途休息规定。"
-
-msgid "Saves the drive at this stop."
-msgstr "在这个停靠点保存驾驶进度。"
 
 #. one sentence of a longer line
 msgid "Break requirement reset."

@@ -746,6 +746,7 @@ impl PlayerInputFrame<'_> {
                 &mut self.app.ctx,
                 &mut driving,
                 receiver,
+                opts.ferry_late,
             )?;
             handoff = format!("{handoff} {booked}");
         }

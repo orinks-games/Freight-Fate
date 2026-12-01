@@ -1063,21 +1063,20 @@ impl AgentPolicy {
                     // and the STATE line is the whole answer.
                     // Any other menu takes them as menu keys too: at the
                     // ferry terminal Space boarded the ship.
-                    let keys: &[(Key, Option<char>)] = if input.dispatch_board_state().is_some()
-                        || input.menu_rows().is_some()
-                    {
-                        &[]
-                    } else {
-                        &[
-                            (Key::Space, None),
-                            (Key::S, Some('s')),
-                            (Key::G, Some('g')),
-                            (Key::U, Some('u')),
-                            (Key::R, Some('r')),
-                            (Key::C, Some('c')),
-                            (Key::F, Some('f')),
-                        ]
-                    };
+                    let keys: &[(Key, Option<char>)] =
+                        if input.dispatch_board_state().is_some() || input.menu_rows().is_some() {
+                            &[]
+                        } else {
+                            &[
+                                (Key::Space, None),
+                                (Key::S, Some('s')),
+                                (Key::G, Some('g')),
+                                (Key::U, Some('u')),
+                                (Key::R, Some('r')),
+                                (Key::C, Some('c')),
+                                (Key::F, Some('f')),
+                            ]
+                        };
                     for &(key, text) in keys {
                         self.tap(key, text, Mods::NONE);
                     }

@@ -914,6 +914,7 @@ fn road_options(args: &[String]) -> road::RoadOptions {
         sandbox: !has(args, "--no-sandbox"),
         unit: None,
         ferry_to: None,
+        ferry_late: false,
     };
     if has(args, "--no-cruise") {
         opts.cruise = 0.0;
