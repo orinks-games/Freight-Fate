@@ -676,18 +676,18 @@ impl Audio for RecordingAudio {
     fn shutdown(&mut self) {}
 }
 
-/// One stand-in per station pack except the Sticky's, written once per
-/// process: every clip name the pack holds, one byte each. A test app
-/// mounts them so the dial is whole on any machine, with or without the
-/// real packs in `assets/`. The Sticky stays a pack the player has not
-/// added, as it was before the cut, and so does Channel 3000 until a test
-/// adds it ([`TestApp::add_channel3000`]).
 /// Held by every test that adds or removes Channel 3000's pack.
 pub fn channel3000_pack_lock() -> std::sync::MutexGuard<'static, ()> {
     static LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
     LOCK.lock().unwrap_or_else(|e| e.into_inner())
 }
 
+/// One stand-in per station pack except the Sticky's, written once per
+/// process: every clip name the pack holds, one byte each. A test app
+/// mounts them so the dial is whole on any machine, with or without the
+/// real packs in `assets/`. The Sticky stays a pack the player has not
+/// added, as it was before the cut, and so does Channel 3000 until a test
+/// adds it ([`TestApp::add_channel3000`]).
 fn stand_in_station_packs() -> &'static [(ff_core::radio_packs::RadioPack, std::path::PathBuf)] {
     use ff_core::radio_packs::{keys_of, RadioPack};
     static PACKS: once_cell::sync::Lazy<Vec<(RadioPack, std::path::PathBuf)>> =
