@@ -83,7 +83,7 @@ impl WorkerCtx {
     fn download(&self, update: bool) -> Option<Event> {
         let name = self.pack.slug();
         let dir = packs_dir(&self.data_dir);
-        if let Err(err) = std::fs::create_dir_all(&dir) {
+        if let Err(err) = make_packs_dir(&dir) {
             log::warn!("Station pack {name}: cannot make {}: {err}", dir.display());
             return Some(Event::Failed(Failure::Disk));
         }
@@ -329,5 +329,31 @@ pub fn http_fetch(
         if !sink(&buf[..n]) {
             return Ok(());
         }
+    }
+}
+
+/// Make the packs folder, kept out of the device's backup where the system
+/// would otherwise copy it: the packs are downloads the game can fetch
+/// again. Android leaves it out in `data_extraction_rules.xml`.
+pub(super) fn make_packs_dir(dir: &Path) -> std::io::Result<()> {
+    std::fs::create_dir_all(dir)?;
+    #[cfg(target_os = "ios")]
+    exclude_from_backup(dir);
+    Ok(())
+}
+
+#[cfg(target_os = "ios")]
+fn exclude_from_backup(dir: &Path) {
+    extern "C" {
+        fn ff_exclude_from_backup(path: *const std::ffi::c_char) -> i32;
+    }
+    let Ok(path) = std::ffi::CString::new(dir.to_string_lossy().as_bytes()) else {
+        return;
+    };
+    // SAFETY: `path` is a NUL-terminated string that outlives the call, and
+    // the bridge only reads it.
+    let done = unsafe { ff_exclude_from_backup(path.as_ptr()) };
+    if done != 1 {
+        log::warn!("Could not keep {} out of the backup", dir.display());
     }
 }

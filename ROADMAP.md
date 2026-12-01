@@ -7856,9 +7856,15 @@ a carrier slice (owner, 2026-10-26).
       that will not open goes straight to The Eagle.
 - [x] The agent server's `status` reports every pack, and `scenario`
       stages any pack installed, absent or from a file (`radio_packs`).
-- [ ] (Found along the way) Brief 2: cut `music.pak` into the packs, pin
-      each one, and the one-time message at start about where to get
-      them.
+- [x] Brief 2 (December 1): `cargo tools split-music-pack` cut the 2.0
+      music pack into a 41 MB `music.pak` (menus, sleeper berth, ads, the
+      eight songs the menus borrow) and nine station packs, entries copied
+      byte for byte; all ten packs are pinned downloads. A message at the
+      first start without the stations says where to add them. Release
+      builds check each pack's published size, `verify-radio-packs` checks
+      digests and clips nightly, and a source checkout plays packs fetched
+      into `assets/` (`fetch-radio-packs`). A player updating from an older
+      alpha downloads the whole archive once, for the new `music.pak`.
 - [ ] (Found along the way) Channel 3000 as a download in the same list.
 - [ ] (Found along the way) Resume a cut-off download instead of starting
       it again.

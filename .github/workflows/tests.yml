@@ -103,6 +103,12 @@ jobs:
         if: steps.tested.outputs.cache-hit != 'true'
         run: cargo test -p freight-fate --test agent_server --locked
 
+      # The published radio station packs, downloaded and checked whole, on
+      # a branch whose tooling has the command (the 2.0 line).
+      - name: Verify the published radio station packs
+        if: steps.tested.outputs.cache-hit != 'true' && hashFiles('assets/radio-packs/README.md') != ''
+        run: cargo tools verify-radio-packs
+
       # Saved whether clippy and the suite passed or failed (a clippy
       # failure skips the suite), so a failing commit is reported once, not
       # again every night until dev moves. A cancelled run marks nothing.

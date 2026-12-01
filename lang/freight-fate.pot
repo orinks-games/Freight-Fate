@@ -2908,6 +2908,16 @@ msgstr ""
 msgid "wav"
 msgstr ""
 
+#. placeholders: {name}, {index}
+#: crates/ff-core/src/assets_pack/split.rs
+msgid "{name} was sent to output {index}, which does not exist"
+msgstr ""
+
+#. placeholders: {path}
+#: crates/ff-core/src/assets_pack/split.rs
+msgid "nothing went into {path}"
+msgstr ""
+
 #: crates/ff-core/src/assets_pack/streamed.rs
 msgid "seek before the start of the pack payload"
 msgstr ""
@@ -22386,6 +22396,14 @@ msgid ""
 "opens on the next rolling frame, so listen for the warning."
 msgstr ""
 
+#: crates/freight-fate/src/app.rs
+msgid "Scenario staged:"
+msgstr ""
+
+#: crates/freight-fate/src/app.rs
+msgid " The message at start is open; listen for it."
+msgstr ""
+
 #. placeholders: {name}, {the_city}, {level}, {deliveries}, {grouped}, {business_status}
 #: crates/freight-fate/src/app.rs
 msgid ""
@@ -24418,7 +24436,7 @@ msgstr ""
 
 #. placeholders: {file}
 #: crates/freight-fate/src/radio_pack.rs
-msgid "no {file} in the packs folder"
+msgid "no {file} in the packs folder or the checkout"
 msgstr ""
 
 #: crates/freight-fate/src/radio_pack/text.rs
@@ -53820,8 +53838,14 @@ msgid ""
 "Never ask again after a crash. Settings, Problem reports turns it back on."
 msgstr ""
 
-#: crates/freight-fate/src/states/radio_stations_menu.rs
+#: crates/freight-fate/src/states/radio_packs_notice.rs crates/freight-fate/src/states/radio_stations_menu.rs
 msgid "Radio stations"
+msgstr ""
+
+#: crates/freight-fate/src/states/radio_packs_notice.rs
+msgid ""
+"Freight Fate's radio stations are separate downloads. Add them in Settings, "
+"Audio, Radio stations."
 msgstr ""
 
 #: crates/freight-fate/src/states/radio_stations_menu.rs

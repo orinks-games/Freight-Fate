@@ -20,9 +20,22 @@ fn the_table_is_in_enum_order_with_its_own_names() {
 }
 
 #[test]
-fn only_the_sticky_downloads_until_the_music_pack_is_cut() {
+fn every_pack_is_a_download_published_under_its_own_name() {
     for pack in RadioPack::ALL {
-        assert_eq!(pack.is_download(), pack == RadioPack::Rap, "{pack:?}");
+        assert!(pack.is_download(), "{pack:?}");
+        let Source::Download(pin) = pack.source() else {
+            panic!("{pack:?} is a download");
+        };
+        assert_eq!(
+            pin.url,
+            format!(
+                "https://crisp-crystal-9a9y.here.now/{}",
+                published_name(pack.file(), pin.sha256)
+            ),
+            "{pack:?}"
+        );
+        assert_eq!(pin.sha256.len(), 64, "{pack:?}");
+        assert!(pin.bytes > 1_000_000, "{pack:?}");
     }
     let Source::Download(pin) = RadioPack::Rap.source() else {
         panic!("The Sticky is a download");
@@ -95,22 +108,15 @@ fn choices_round_trip_and_leave_the_sticky_to_its_own_setting() {
 /// Every key `music.pak` and the rap pack hold, by its home: a pack slug,
 /// or "game" for what stays in `music.pak`.
 fn homes() -> BTreeMap<String, Vec<String>> {
-    use crate::music::*;
-    let mut keys: Vec<String> = ALL_MUSIC_TRACKS
+    let mut keys = music_keys();
+    // The Sticky's songs, host breaks and IDs, which music_keys leaves out.
+    let rap = crate::radio_rap::RAP_TRACKS
         .iter()
-        .chain(ALL_HOST_SEGMENTS.iter())
-        .chain(std::iter::once(&*SLEEPER_BERTH_TRACK))
-        .chain(crate::radio_content::ad_spots().iter())
-        .chain(crate::radio_rap::RAP_TRACKS.iter())
+        .chain(crate::music::ALL_HOST_SEGMENTS.iter())
+        .chain(crate::radio_content::station_ids("wstk-sticky").iter())
         .map(|track| track.key.clone())
-        .collect();
-    for station in crate::radio::default_radio_catalog() {
-        keys.extend(
-            crate::radio_content::station_ids(&station.id)
-                .iter()
-                .map(|t| t.key.clone()),
-        );
-    }
+        .filter(|key| key.starts_with(crate::radio_rap::CLIP_KEY_PREFIX));
+    keys.extend(rap);
     keys.sort();
     keys.dedup();
     let mut out: BTreeMap<String, Vec<String>> = BTreeMap::new();

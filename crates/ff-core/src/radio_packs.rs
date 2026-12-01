@@ -6,18 +6,19 @@
 //! Country is The Rawhide, Big Wheel Country, Prairie Line and Big Sky
 //! Country. [`RadioPack`] names the packs and [`PACKS`] is their table.
 //!
-//! A pack's [`Source`] says where its clips are today:
+//! A pack's [`Source`] says where its clips are:
 //!
-//! - [`Source::InMusicPack`]: still inside `music.pak`. The pack counts as
-//!   installed, has no row in Settings, and nothing downloads.
 //! - [`Source::Download`]: a file the player adds or removes from Settings,
-//!   Audio, Radio stations, kept in `<data dir>/packs/`. The Sticky's pack
-//!   was the first.
+//!   Audio, Radio stations, kept in `<data dir>/packs/`. Every pack is one
+//!   since the music pack was cut (`cargo tools split-music-pack`); The
+//!   Sticky's was the first. A source checkout also mounts a pack found in
+//!   `assets/` (`cargo tools fetch-radio-packs`).
+//! - [`Source::InMusicPack`]: inside `music.pak`, counted as installed with
+//!   no row in Settings. No pack is any more; a test can still make one so.
 //!
-//! Moving a pack out of `music.pak` is a data change here: give its row a
-//! [`PackPin`]. No track key changes: inside a station pack an entry keeps
-//! its `music/...` name, so a pack can be cut from `music.pak` byte for
-//! byte, and [`pack_for_key`] routes the name to the pack's slot.
+//! Inside a station pack an entry keeps its `music/...` name, so the packs
+//! were cut from `music.pak` byte for byte, and [`pack_for_key`] routes the
+//! name to the pack's slot.
 //!
 //! Which pack holds a clip is derived from the tables that define the
 //! stations, never from a hand list of keys: a song from the playlist pool
@@ -99,7 +100,11 @@ pub const PACKS: [PackRow; 10] = [
         file: "radio-roadhouse.pak",
         spoken: "Roadhouse and Night Line",
         playlists: &["route", "night"],
-        source: Source::InMusicPack,
+        source: Source::Download(PackPin {
+            url: "https://crisp-crystal-9a9y.here.now/radio-roadhouse-50f17ee5.pak",
+            sha256: "50f17ee53e414c149440121b69ae9aad17c303b938baefb1b2492cc459b83103",
+            bytes: 90_635_613,
+        }),
     },
     PackRow {
         pack: RadioPack::Country,
@@ -107,7 +112,11 @@ pub const PACKS: [PackRow; 10] = [
         file: "radio-country.pak",
         spoken: "Country",
         playlists: &["country"],
-        source: Source::InMusicPack,
+        source: Source::Download(PackPin {
+            url: "https://crisp-crystal-9a9y.here.now/radio-country-887e4629.pak",
+            sha256: "887e462966e0d5c8f3836f844eab86b26068b6f1c98df7efd995a17fc889dd5c",
+            bytes: 73_929_507,
+        }),
     },
     PackRow {
         pack: RadioPack::ClassicRock,
@@ -115,7 +124,11 @@ pub const PACKS: [PackRow; 10] = [
         file: "radio-classic-rock.pak",
         spoken: "Classic rock",
         playlists: &["classic_rock"],
-        source: Source::InMusicPack,
+        source: Source::Download(PackPin {
+            url: "https://crisp-crystal-9a9y.here.now/radio-classic-rock-65120e9c.pak",
+            sha256: "65120e9ca5f5e2ea84afb00e21f90f113a28e429d599a1436e17ce31b618cc3c",
+            bytes: 43_107_964,
+        }),
     },
     PackRow {
         pack: RadioPack::Blues,
@@ -123,7 +136,11 @@ pub const PACKS: [PackRow; 10] = [
         file: "radio-blues.pak",
         spoken: "Blues",
         playlists: &["blues"],
-        source: Source::InMusicPack,
+        source: Source::Download(PackPin {
+            url: "https://crisp-crystal-9a9y.here.now/radio-blues-f914d910.pak",
+            sha256: "f914d910570c36261de7305427b73a4f60553b5a5da853d365354782de67da14",
+            bytes: 35_737_420,
+        }),
     },
     PackRow {
         pack: RadioPack::Jazz,
@@ -131,7 +148,11 @@ pub const PACKS: [PackRow; 10] = [
         file: "radio-jazz.pak",
         spoken: "Jazz",
         playlists: &["jazz"],
-        source: Source::InMusicPack,
+        source: Source::Download(PackPin {
+            url: "https://crisp-crystal-9a9y.here.now/radio-jazz-da59082d.pak",
+            sha256: "da59082d2b24a10753ab4c48eb6cca850645b4d7ee3afd793ef5b3aaf40fb87c",
+            bytes: 35_889_230,
+        }),
     },
     PackRow {
         pack: RadioPack::Oldies,
@@ -139,7 +160,11 @@ pub const PACKS: [PackRow; 10] = [
         file: "radio-oldies.pak",
         spoken: "Oldies",
         playlists: &["oldies"],
-        source: Source::InMusicPack,
+        source: Source::Download(PackPin {
+            url: "https://crisp-crystal-9a9y.here.now/radio-oldies-d0488bcc.pak",
+            sha256: "d0488bcc54b3b9630a3b5778a1895192f9eef4eef0614ab9a07aa47519b45e10",
+            bytes: 14_034_352,
+        }),
     },
     PackRow {
         pack: RadioPack::Gospel,
@@ -147,7 +172,11 @@ pub const PACKS: [PackRow; 10] = [
         file: "radio-gospel.pak",
         spoken: "Gospel",
         playlists: &["gospel"],
-        source: Source::InMusicPack,
+        source: Source::Download(PackPin {
+            url: "https://crisp-crystal-9a9y.here.now/radio-gospel-78ca4cc8.pak",
+            sha256: "78ca4cc8fb0e5e4efdb1cc9fd7f310b47d6f97714c139074e8c7f89de0bda374",
+            bytes: 16_845_512,
+        }),
     },
     PackRow {
         pack: RadioPack::Tejano,
@@ -155,7 +184,11 @@ pub const PACKS: [PackRow; 10] = [
         file: "radio-tejano.pak",
         spoken: "Tejano",
         playlists: &["tejano"],
-        source: Source::InMusicPack,
+        source: Source::Download(PackPin {
+            url: "https://crisp-crystal-9a9y.here.now/radio-tejano-f69fd06c.pak",
+            sha256: "f69fd06ce6686876f89eaaf9d2df2c1d936c55112e5d5b5b8bd6f241874532fa",
+            bytes: 15_988_963,
+        }),
     },
     PackRow {
         pack: RadioPack::Synthwave,
@@ -163,7 +196,11 @@ pub const PACKS: [PackRow; 10] = [
         file: "radio-synthwave.pak",
         spoken: "Synthwave",
         playlists: &["synthwave"],
-        source: Source::InMusicPack,
+        source: Source::Download(PackPin {
+            url: "https://crisp-crystal-9a9y.here.now/radio-synthwave-e0948eed.pak",
+            sha256: "e0948eed47b4219e3682ec06f1057da9cd0a587fc4f6c7d09bf0eb35d8c35058",
+            bytes: 18_427_884,
+        }),
     },
     PackRow {
         pack: RadioPack::Rap,
@@ -365,6 +402,42 @@ pub fn keys_of(pack: RadioPack) -> Vec<String> {
         .collect();
     keys.sort();
     keys
+}
+
+/// Every `music/` clip key the game reads, sorted: songs, host breaks,
+/// station IDs, the sleeper berth and the ads. Each is in `music.pak` or in
+/// the station pack [`pack_for_key`] names.
+pub fn music_keys() -> Vec<String> {
+    use crate::music::*;
+    let mut keys: Vec<String> = ALL_MUSIC_TRACKS
+        .iter()
+        .chain(ALL_HOST_SEGMENTS.iter())
+        .chain(std::iter::once(&*SLEEPER_BERTH_TRACK))
+        .chain(crate::radio_content::ad_spots().iter())
+        .map(|track| track.key.clone())
+        .collect();
+    for station in crate::radio::default_radio_catalog() {
+        keys.extend(
+            crate::radio_content::station_ids(&station.id)
+                .iter()
+                .map(|t| t.key.clone()),
+        );
+    }
+    keys.retain(|key| !key.starts_with(crate::radio_rap::CLIP_KEY_PREFIX));
+    keys.sort();
+    keys.dedup();
+    keys
+}
+
+/// The name a pack file is published under: its own name with the first
+/// eight hex digits of its SHA-256 (`radio-country-1a2b3c4d.pak`), so a
+/// rebuild never replaces a file an older build still pins.
+pub fn published_name(file: &str, sha256: &str) -> String {
+    let stem = file.strip_suffix(".pak").unwrap_or(file);
+    format!(
+        "{stem}-{}.pak",
+        &sha256.to_ascii_lowercase()[..8.min(sha256.len())]
+    )
 }
 
 /// The folder station packs live in: `<data dir>/packs`.

@@ -10,13 +10,15 @@ use crate::util::{self, Result};
 /// The music pack. Each rebuild is published under a new name beside the
 /// old one (`music-<first 8 hex of its SHA-256>.pak`), so a branch still
 /// pinned to an older pack keeps building; a rebuild moves both lines. The
-/// 2.0 pack is the 1.9 pack plus `assets/radio-2.0/pack-overlay/` and the
-/// Sleeper Berth loop (`music/sleeper_berth`, whose clip is in no repo
-/// folder), and that folder's README has the rebuild command. The SHA-256 is
+/// 2.0 pack holds only what plays with no station pack: the menus' music,
+/// the sleeper berth, the ads and the station songs the menus borrow. It
+/// was cut from the 2.0 music pack with every station inside
+/// (`music-9782a9ba.pak`) by `cargo tools split-music-pack`, which writes the
+/// station packs beside it (`assets/radio-packs/README.md`). The SHA-256 is
 /// what gates the download.
-const DEFAULT_MUSIC_URL: &str = "https://crisp-crystal-9a9y.here.now/music-9782a9ba.pak";
+const DEFAULT_MUSIC_URL: &str = "https://crisp-crystal-9a9y.here.now/music-cb6ed704.pak";
 const DEFAULT_MUSIC_SHA256: &str =
-    "9782a9ba3f259f60609a5df5097cfcc2a9ddbc970d607687fe115608ee4bf691";
+    "cb6ed704fc1cca3a51d9e0bc2cd36105fbc8828e299bb7dbcec15ed2b5b3784d";
 /// Channel 3000's clips, packed from the owner's local clips folder. Its own
 /// pack rather than more of music.pak, which the game reads whole into
 /// memory; the game opens this one only when the radio is first tuned to
@@ -27,13 +29,13 @@ const DEFAULT_CHANNEL3000_URL: &str =
     "https://crisp-crystal-9a9y.here.now/channel3000-a8343d91.pak";
 const DEFAULT_CHANNEL3000_SHA256: &str =
     "a8343d916fdd31083a46497dd393865cbc78f4045faa9c6ef42f817f684dd179";
-/// The rap station's optional pack. The game downloads it into the player's
-/// data folder, so it is never in the release archive; the release build
-/// fetches it only to prove the pinned file is published and whole. A
-/// mirror of the pin in `ff_core::radio_rap` (the game's own copy), held
-/// equal by a test.
-const DEFAULT_RADIO_RAP_URL: &str = "https://crisp-crystal-9a9y.here.now/radio-rap-4e54e204.pak";
-const DEFAULT_RADIO_RAP_SHA256: &str =
+/// The rap station's pack. The game downloads it into the player's data
+/// folder, so it is never in the release archive; it is one of
+/// [`super::station_packs::STATION_PACKS`]. A mirror of the pin in
+/// `ff_core::radio_rap` (the game's own copy), held equal by a test.
+pub(crate) const DEFAULT_RADIO_RAP_URL: &str =
+    "https://crisp-crystal-9a9y.here.now/radio-rap-4e54e204.pak";
+pub(crate) const DEFAULT_RADIO_RAP_SHA256: &str =
     "4e54e204a5d11b6545f6fa20c7e2f9ef61a395fc5ad6b7f80bd58e105e9e7fe7";
 /// Git LFS writes this text in place of a pack that was never fetched.
 const LFS_POINTER_PREFIX: &[u8] = b"version https://git-lfs";
@@ -86,7 +88,12 @@ fn pinned_config(prefix: &str, url: &str, sha256: &str) -> Result<(String, Strin
 /// The download lands in a temporary file beside `path` and replaces it only
 /// once its digest matches, so a failed or tampered download never costs the
 /// copy already there.
-fn ensure_pinned_pack(path: &Path, url: &str, expected: &str, label: &str) -> Result<()> {
+pub(crate) fn ensure_pinned_pack(
+    path: &Path,
+    url: &str,
+    expected: &str,
+    label: &str,
+) -> Result<()> {
     if path.is_file() && !is_lfs_pointer(path) && util::file_sha256(path)? == expected {
         return Ok(());
     }
@@ -182,88 +189,88 @@ pub fn ensure_channel3000_pack(path: Option<&Path>) -> Result<()> {
     ensure_pinned_pack(&path, &url, &sha, "Channel 3000 pack")
 }
 
-/// Download and verify the rap station's pack when it is not already
-/// present. It goes to `assets/radio-rap.pak` for [`verify_radio_rap_pack`];
-/// nothing copies it into a build.
-pub fn ensure_radio_rap_pack(path: Option<&Path>) -> Result<()> {
-    let (url, sha) = pinned_config(
-        "FREIGHT_FATE_RADIO_RAP",
-        DEFAULT_RADIO_RAP_URL,
-        DEFAULT_RADIO_RAP_SHA256,
-    )?;
-    let path = path.map_or_else(|| assets().join("radio-rap.pak"), Path::to_path_buf);
-    ensure_pinned_pack(&path, &url, &sha, "Rap station pack")
-}
-
-/// The asset key of every clip the game's rap station plays, from the
-/// committed manifest, as pack entries (`rap/<name>.opus`).
-fn radio_rap_entries() -> Result<Vec<String>> {
-    let path = util::repo_root()
-        .join("assets")
-        .join("radio-rap")
-        .join("tracks.json");
-    let text = std::fs::read_to_string(&path)
-        .map_err(|e| format!("cannot read {}: {e}", path.display()))?;
-    let doc: serde_json::Value =
-        serde_json::from_str(&text).map_err(|e| format!("{}: {e}", path.display()))?;
-    let clips = doc["clips"]
-        .as_array()
-        .ok_or_else(|| format!("{} lists no clips", path.display()))?;
-    clips
-        .iter()
-        .map(|clip| {
-            clip["key"]
-                .as_str()
-                .map(|key| format!("{key}.opus"))
-                .ok_or_else(|| format!("{} has a clip with no key", path.display()))
-        })
-        .collect()
-}
-
-/// Open the fetched rap pack and prove it carries every clip the station
-/// plays and nothing outside `rap/`.
-pub fn verify_radio_rap_pack(pack: &Path, lister: &Path) -> Result<()> {
-    check_radio_rap_names(&pack_names(lister, pack)?, &radio_rap_entries()?)
-}
-
-fn check_radio_rap_names(names: &[String], wanted: &[String]) -> Result<()> {
-    if let Some(stray) = names.iter().find(|n| !n.starts_with("rap/")) {
-        return Err(format!(
-            "The rap station pack holds {stray}, outside rap/; rebuild it with \
-             `cargo tools pack-radio-rap`"
-        ));
-    }
-    let missing: Vec<&String> = wanted.iter().filter(|w| !names.contains(w)).collect();
-    if !missing.is_empty() {
-        return Err(format!(
-            "The rap station pack is missing {} clip(s) the station plays ({}); rebuild it \
-             with `cargo tools pack-radio-rap` and move the pin",
-            missing.len(),
-            missing
-                .iter()
-                .take(5)
-                .map(|s| s.as_str())
-                .collect::<Vec<_>>()
-                .join(", ")
-        ));
-    }
-    Ok(())
-}
-
 /// The names a pack holds. A light build of the tooling (no `world`
 /// feature) asks `lister`, the `ff-pack-names` program the release build
 /// compiled beside the game; a `world` build reads the pack itself.
 #[cfg(feature = "world")]
-fn pack_names(_lister: &Path, path: &Path) -> Result<Vec<String>> {
+pub(crate) fn pack_names(_lister: &Path, path: &Path) -> Result<Vec<String>> {
     ff_core::assets_pack::SoundPack::open(path)
         .map(|p| p.names())
         .map_err(|e| format!("{}: {e}", path.display()))
 }
 
 #[cfg(not(feature = "world"))]
-fn pack_names(lister: &Path, path: &Path) -> Result<Vec<String>> {
+pub(crate) fn pack_names(lister: &Path, path: &Path) -> Result<Vec<String>> {
     let text = util::output(std::process::Command::new(lister).arg(path))?;
     Ok(text.lines().map(str::to_string).collect())
+}
+
+/// Every `music/` clip key the game reads and its home (`music`, or a
+/// station pack's slug), from the pack lister the release build compiled.
+#[cfg(not(feature = "world"))]
+fn music_homes(lister: &Path) -> Result<Vec<(String, String)>> {
+    let text = util::output(std::process::Command::new(lister).arg("--music-homes"))?;
+    Ok(text
+        .lines()
+        .filter_map(|line| line.split_once('\t'))
+        .map(|(key, home)| (key.to_string(), home.to_string()))
+        .collect())
+}
+
+#[cfg(feature = "world")]
+fn music_homes(_lister: &Path) -> Result<Vec<(String, String)>> {
+    use ff_core::radio_packs::{music_keys, pack_for_key, RadioPack};
+    Ok(music_keys()
+        .into_iter()
+        .map(|key| {
+            let home = pack_for_key(&key).map_or("music", RadioPack::slug);
+            (key, home.to_string())
+        })
+        .collect())
+}
+
+/// The staged `music.pak` must carry every clip kept in the game and none
+/// that moved to a station pack, which would ship it twice.
+fn check_music_pack_names(names: &[String], homes: &[(String, String)]) -> Result<()> {
+    if homes.is_empty() {
+        return Err("The pack lister named no music clips; it is older than this build".into());
+    }
+    let stems: std::collections::HashSet<&str> = names
+        .iter()
+        .filter_map(|n| n.strip_prefix("music/"))
+        .map(|n| n.rsplit_once('.').map_or(n, |(stem, _)| stem))
+        .collect();
+    let missing: Vec<&str> = homes
+        .iter()
+        .filter(|(key, home)| home == "music" && !stems.contains(key.as_str()))
+        .map(|(key, _)| key.as_str())
+        .collect();
+    if !missing.is_empty() {
+        return Err(format!(
+            "Packaged music pack is missing {} clip(s) the game keeps in it: {}",
+            missing.len(),
+            missing
+                .iter()
+                .take(5)
+                .copied()
+                .collect::<Vec<_>>()
+                .join(", ")
+        ));
+    }
+    let moved: Vec<String> = homes
+        .iter()
+        .filter(|(key, home)| home != "music" && stems.contains(key.as_str()))
+        .map(|(key, home)| format!("{key} ({home})"))
+        .collect();
+    if !moved.is_empty() {
+        return Err(format!(
+            "Packaged music pack still carries {} station pack clip(s), so they would ship \
+             twice; stage the music pack the pin names: {}",
+            moved.len(),
+            moved.iter().take(5).cloned().collect::<Vec<_>>().join(", ")
+        ));
+    }
+    Ok(())
 }
 
 /// The calibrated stereo cab engine startup, shutdown, and running loops
@@ -362,12 +369,11 @@ pub fn verify_sound_packs(build: &Path, lister: &Path) -> Result<()> {
             ));
         }
     }
-    if !pack_names(lister, &package.join("music.pak"))?
-        .iter()
-        .any(|n| n.starts_with("music/"))
-    {
+    let music = pack_names(lister, &package.join("music.pak"))?;
+    if !music.iter().any(|n| n.starts_with("music/")) {
         return Err("Packaged music pack contains no music files".into());
     }
+    check_music_pack_names(&music, &music_homes(lister)?)?;
     if !pack_names(lister, &package.join("channel3000.pak"))?
         .iter()
         .any(|n| n.starts_with("c3k/"))
@@ -389,19 +395,25 @@ mod tests {
     }
 
     #[test]
-    fn the_rap_pack_must_hold_every_clip_and_nothing_else() {
-        let wanted = radio_rap_entries().unwrap();
-        assert!(!wanted.is_empty());
-        check_radio_rap_names(&wanted, &wanted).unwrap();
-        let short: Vec<String> = wanted[1..].to_vec();
-        assert!(check_radio_rap_names(&short, &wanted)
-            .unwrap_err()
-            .contains(&wanted[0]));
-        let mut stray = wanted.clone();
-        stray.push("music/open_road.ogg".into());
-        assert!(check_radio_rap_names(&stray, &wanted)
-            .unwrap_err()
-            .contains("outside rap/"));
+    fn the_staged_music_pack_holds_what_stays_and_nothing_that_moved() {
+        let homes = vec![
+            ("menu_theme".to_string(), "music".to_string()),
+            ("radio_country_two_lane".to_string(), "country".to_string()),
+        ];
+        let names = |list: &[&str]| list.iter().map(|s| s.to_string()).collect::<Vec<_>>();
+        check_music_pack_names(&names(&["music/menu_theme.opus"]), &homes).unwrap();
+        assert!(
+            check_music_pack_names(&names(&["music/other.opus"]), &homes)
+                .unwrap_err()
+                .contains("menu_theme")
+        );
+        assert!(check_music_pack_names(
+            &names(&["music/menu_theme.opus", "music/radio_country_two_lane.opus"]),
+            &homes
+        )
+        .unwrap_err()
+        .contains("radio_country_two_lane (country)"));
+        assert!(check_music_pack_names(&names(&["music/menu_theme.opus"]), &[]).is_err());
     }
 
     #[test]
@@ -458,7 +470,11 @@ mod tests {
         std::fs::create_dir_all(src.join("music")).unwrap();
         std::fs::create_dir_all(src.join("c3k")).unwrap();
         std::fs::write(src.join("engine_classic/idle.ogg"), b"idle").unwrap();
-        std::fs::write(src.join("music/track.ogg"), b"music").unwrap();
+        for (key, home) in music_homes(Path::new("ff-pack-names")).unwrap() {
+            if home == "music" {
+                std::fs::write(src.join(format!("music/{key}.opus")), b"music").unwrap();
+            }
+        }
         std::fs::write(src.join("c3k/clip.ogg"), b"c3k").unwrap();
 
         ff_core::assets_pack::write_pack(

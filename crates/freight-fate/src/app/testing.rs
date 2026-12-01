@@ -256,6 +256,8 @@ impl TestApp {
             online_offer_seen: true,
             // The one-time Driving assistance picker likewise.
             assist_preset_chosen: true,
+            // And the message at start about the radio stations.
+            radio_packs_notice_seen: true,
             // The live diesel feed is on by default for players; a test app
             // must not ask the network for it on every frame (the guard
             // would refuse it, noisily, from a worker thread). Tests that
@@ -276,6 +278,9 @@ impl TestApp {
         let capture = Rc::new(RefCell::new(speech));
         let mut app = App::new_headless(Box::new(SharedCapture(Rc::clone(&capture))));
         app.ctx.dispatch_board_seed = Some(DISPATCH_BOARD_SEED);
+        for (pack, path) in stand_in_station_packs() {
+            app.ctx.services.radio_packs.mount_stand_in(*pack, path);
+        }
         TestApp {
             app,
             data_dir,
@@ -649,4 +654,40 @@ impl Audio for RecordingAudio {
         self.log.borrow_mut().volumes.push(*volumes);
     }
     fn shutdown(&mut self) {}
+}
+
+/// One stand-in per station pack except the Sticky's, written once per
+/// process: every clip name the pack holds, one byte each. A test app
+/// mounts them so the dial is whole on any machine, with or without the
+/// real packs in `assets/`. The Sticky stays a pack the player has not
+/// added, as it was before the cut.
+fn stand_in_station_packs() -> &'static [(ff_core::radio_packs::RadioPack, std::path::PathBuf)] {
+    use ff_core::radio_packs::{keys_of, RadioPack};
+    static PACKS: once_cell::sync::Lazy<Vec<(RadioPack, std::path::PathBuf)>> =
+        once_cell::sync::Lazy::new(|| {
+            let root =
+                std::env::temp_dir().join(format!("ff-stand-in-packs-{}", std::process::id()));
+            RadioPack::ALL
+                .into_iter()
+                .filter(|pack| *pack != RadioPack::Rap)
+                .filter_map(|pack| {
+                    let tree = root.join(pack.slug());
+                    let folder = pack.slot().prefix();
+                    for key in keys_of(pack) {
+                        let stem = if key.starts_with(folder) {
+                            key
+                        } else {
+                            format!("{folder}{key}")
+                        };
+                        let file = tree.join(format!("{stem}.ogg"));
+                        std::fs::create_dir_all(file.parent()?).ok()?;
+                        std::fs::write(&file, b"x").ok()?;
+                    }
+                    let out = root.join(pack.file());
+                    ff_core::assets_pack::write_pack(&tree, &out, None, None).ok()?;
+                    Some((pack, out))
+                })
+                .collect()
+        });
+    &PACKS
 }

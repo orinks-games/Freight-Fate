@@ -131,6 +131,10 @@ pub const LIVE_SETTINGS: [&str; 4] = [
     "real_fuel_prices",
 ];
 
+/// Settings a sandbox starts with spent, so a drive does not open on a
+/// one-time message it is not testing. A scenario can owe one again.
+pub const SPENT_IN_SANDBOX: [&str; 1] = ["radio_packs_notice_seen"];
+
 /// Copy the real settings in, with everything that publishes turned off
 /// and every live-data feed turned on.
 ///
@@ -149,6 +153,9 @@ pub fn seed_settings(sandbox: &Path, source: &Path) -> bool {
         data.insert(key.to_string(), Value::Bool(false));
     }
     for key in LIVE_SETTINGS {
+        data.insert(key.to_string(), Value::Bool(true));
+    }
+    for key in SPENT_IN_SANDBOX {
         data.insert(key.to_string(), Value::Bool(true));
     }
     if copied.is_none() {
@@ -179,13 +186,21 @@ pub fn force_live_settings(sandbox: &Path) {
     let Ok(Value::Object(mut data)) = serde_json::from_str::<Value>(&text) else {
         return;
     };
-    if LIVE_SETTINGS
+    // A sandbox from before a one-time message existed has spent it too;
+    // one a scenario set owing keeps it owing.
+    let unset_spent: Vec<&str> = SPENT_IN_SANDBOX
         .iter()
-        .all(|key| data.get(*key) == Some(&Value::Bool(true)))
+        .copied()
+        .filter(|key| !data.contains_key(*key))
+        .collect();
+    if unset_spent.is_empty()
+        && LIVE_SETTINGS
+            .iter()
+            .all(|key| data.get(*key) == Some(&Value::Bool(true)))
     {
         return;
     }
-    for key in LIVE_SETTINGS {
+    for key in LIVE_SETTINGS.iter().chain(unset_spent.iter()) {
         data.insert(key.to_string(), Value::Bool(true));
     }
     let sorted: Map<String, Value> = data.into_iter().collect();

@@ -35,6 +35,8 @@ mod pack_radio_rap;
 mod pack_sounds;
 mod playtest_watch;
 #[cfg(feature = "world")]
+mod radio_packs;
+#[cfg(feature = "world")]
 mod world;
 
 type Command = fn(&[String]) -> util::Result<i32>;
@@ -169,6 +171,24 @@ const COMMANDS: &[(&str, &str, Command)] = &[
         "pack-radio-rap",
         "build radio-rap.pak from a folder of clips and assets/radio-rap/tracks.json",
         pack_radio_rap::main,
+    ),
+    #[cfg(feature = "world")]
+    (
+        "split-music-pack",
+        "cut the 2.0 music pack into music.pak and the station packs (build/radio-packs/)",
+        radio_packs::split_main,
+    ),
+    #[cfg(feature = "world")]
+    (
+        "fetch-radio-packs",
+        "download every pinned radio station pack into assets/",
+        radio_packs::fetch_main,
+    ),
+    #[cfg(feature = "world")]
+    (
+        "verify-radio-packs",
+        "download every pinned radio station pack and check its digest and clips (--published: sizes only)",
+        radio_packs::verify_main,
     ),
     #[cfg(feature = "world")]
     (

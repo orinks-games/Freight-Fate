@@ -2372,6 +2372,14 @@ msgstr "opus"
 msgid "wav"
 msgstr "wav"
 
+#. placeholders: {name}, {index}
+msgid "{name} was sent to output {index}, which does not exist"
+msgstr ""
+
+#. placeholders: {path}
+msgid "nothing went into {path}"
+msgstr ""
+
 msgid "seek before the start of the pack payload"
 msgstr "recherche avant le début des données du pack"
 
@@ -19935,6 +19943,12 @@ msgstr ""
 "jusqu'ici ; il commence à la prochaine image en roulant, alors écoutez "
 "l'avertissement."
 
+msgid "Scenario staged:"
+msgstr ""
+
+msgid " The message at start is open; listen for it."
+msgstr ""
+
 #. placeholders: {name}, {the_city}, {level}, {deliveries}, {grouped}, {business_status}
 msgid ""
 "Scenario staged: {name} at {the_city} terminal, level {level}, {deliveries} "
@@ -21746,7 +21760,7 @@ msgid "in music pack"
 msgstr ""
 
 #. placeholders: {file}
-msgid "no {file} in the packs folder"
+msgid "no {file} in the packs folder or the checkout"
 msgstr ""
 
 msgid "The rap station"
@@ -49903,6 +49917,11 @@ msgstr ""
 "problèmes le réactive."
 
 msgid "Radio stations"
+msgstr ""
+
+msgid ""
+"Freight Fate's radio stations are separate downloads. Add them in Settings, "
+"Audio, Radio stations."
 msgstr ""
 
 msgid "Add or remove Freight Fate's radio station downloads."

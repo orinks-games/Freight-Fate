@@ -1232,7 +1232,13 @@ Streamer-safe mode limits the dial to built-in safe stations. With Synthesized m
 
 ### Radio stations
 
-Some stations come as station packs you download, such as The Sticky 89.9, a rap station hosted by Tasha V. Settings, Audio, Radio stations lists each pack with its size or state; Enter adds a pack or removes it. Download all adds every pack you do not have, one at a time. A pack that finishes during a drive is announced once you stop driving. A station whose pack you have not added is not on the dial.
+Every Freight Fate station comes in a station pack you download: Roadhouse and Night Line, Country, Classic rock, Blues, Jazz, Oldies, Gospel, Tejano, Synthwave, and The Sticky 89.9, a rap station hosted by Tasha V. The menu music, the sleeper berth music and the ads come with the game.
+
+The first time you start the game without the stations, a message says where to get them: "Freight Fate's radio stations are separate downloads. Add them in Settings, Audio, Radio stations." Enter goes on to the main menu, and the message is not shown again.
+
+Settings, Audio, Radio stations lists each pack with its size or state; Enter adds a pack or removes it. Download all, the first row, adds every pack you do not have, one at a time. A pack that finishes during a drive is announced once you stop driving, and its stations come on the dial at once.
+
+A station whose pack you have not added is not on the dial. With no pack at all, the radio plays the strongest terrestrial station in range, or The Eagle when there is none. In streamer-safe mode, or with Synthesized music, it plays the Roadhouse with synthesized music.
 
 ### Playing your own music
 

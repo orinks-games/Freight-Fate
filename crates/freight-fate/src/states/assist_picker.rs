@@ -12,7 +12,6 @@
 use crate::app::{GameContext, Say};
 use crate::impl_state_for_menu;
 use crate::states::base::{Label, Menu, MenuCore, MenuItem};
-use crate::states::main_menu::MainMenuState;
 use crate::states::main_menu_help::render_help_line;
 
 /// `(preset, row, help)`, the recommended one first.
@@ -80,7 +79,9 @@ impl AssistPickerState {
             // The worst case is answering it again next launch.
             log::warn!("Could not save settings: {e}");
         }
-        ctx.reset_to(MainMenuState::new());
+        // The message about the radio stations comes next, when owed.
+        let next = crate::states::radio_packs_notice::RadioPacksNoticeState::or_main_menu(ctx);
+        ctx.reset_shared_with(next, true, true);
     }
 }
 
