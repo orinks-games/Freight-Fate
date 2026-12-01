@@ -12093,6 +12093,12 @@ msgid "Safety record: targeted. Expect to be pulled in at every open scale."
 msgstr ""
 "Ficha de segurança: marcada. Conte com ser chamado em toda balança aberta."
 
+msgid "ferry fare"
+msgstr ""
+
+msgid "the crossing, settled with the load"
+msgstr ""
+
 msgid "carrier-authorized unloading service"
 msgstr "serviço de descarga autorizado pela transportadora"
 
@@ -22453,6 +22459,10 @@ msgstr ""
 "{prefix}Reposicionamento vazio para {destination}, {distance_text}. Paga "
 "{grouped} dólares."
 
+#. placeholders: {town}
+msgid "By the ferry from {town}"
+msgstr ""
+
 #. placeholders: {distance}, {town}
 msgid "{distance} and the ferry from {town}"
 msgstr ""
@@ -23048,7 +23058,7 @@ msgid ""
 msgstr ""
 
 #. placeholders: {grouped}
-msgid " The fare is {grouped} dollars."
+msgid " The fare, {grouped} dollars, comes out of this load's pay."
 msgstr ""
 
 #. placeholders: {receiver}, {town}
@@ -34242,8 +34252,13 @@ msgstr ""
 msgid "Board the ferry"
 msgstr ""
 
-#. placeholders: {sails}, {arrives}, {span_text}
-msgid "Sails {sails}. You arrive {arrives}. {span_text} off duty."
+#. placeholders: {sails}, {arrives}, {span_text}, {fare}
+msgid "Sails {sails}. You arrive {arrives}. {span_text} off duty.{fare}"
+msgstr ""
+
+#. placeholders: {span_text}, {fare}
+#. one sentence of a longer line
+msgid "{span_text} off duty.{fare}"
 msgstr ""
 
 msgid "Saves the drive at this stop."
@@ -34252,9 +34267,6 @@ msgstr "Salva a direção nesta parada."
 #. placeholders: {name}
 msgid "Saved at {name}."
 msgstr "Salvo em {name}."
-
-msgid "ferry fare"
-msgstr ""
 
 msgid "Route"
 msgstr "Rota"
@@ -40565,6 +40577,10 @@ msgstr "carregado para"
 
 msgid "picking up for"
 msgstr "coletando para"
+
+#. placeholders: {facility}
+msgid "at {facility}"
+msgstr ""
 
 #. placeholders: {facility}
 msgid "on the road to {facility}"

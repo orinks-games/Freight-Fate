@@ -68,6 +68,23 @@ pub fn carrier_accessorial_charges<P: TrailerOwner + ?Sized>(
             charges.push(detention.into());
         }
     }
+    // A load that crossed on a ferry settles its fare with the load, the
+    // way tolls are settled, but it is not a toll: its own named line.
+    if !job.bobtail {
+        if let Some(ferry) = job
+            .ferry
+            .as_ref()
+            .filter(|f| f.crossed() && f.fare_usd > 0.0)
+        {
+            charges.push(SettlementCharge::new(
+                "ferry_fare",
+                "ferry fare",
+                ferry.fare_usd,
+                CARRIER_PAID,
+                "the crossing, settled with the load",
+            ));
+        }
+    }
     if LUMPER_DESTINATION_TYPES.contains(&job.destination_type.as_str()) {
         charges.push(SettlementCharge::new(
             "delivery_lumper",

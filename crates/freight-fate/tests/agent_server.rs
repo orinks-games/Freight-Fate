@@ -669,3 +669,31 @@ fn the_tool_list_carries_the_driving_tools() {
         assert!(props.get(key).is_some(), "scenario missing {key}");
     }
 }
+
+#[test]
+fn status_on_a_menu_presses_nothing() {
+    // The readout keys are driving keys: on a menu Space activates the row
+    // (it boarded the ship at a ferry terminal) and a letter jumps rows.
+    let mut app = TestApp::new();
+    let (tx, rx) = mpsc::channel();
+    let (reply, answer) = mpsc::channel();
+    tx.send(freight_fate::agent_server::Request::for_test(
+        Command::Status,
+        reply,
+    ))
+    .unwrap();
+    let mut agent = policy(Ears::shared(), rx, None);
+    let keys = [Key::Space, Key::S, Key::G, Key::U, Key::R, Key::C, Key::F];
+    let mut pressed = Vec::new();
+    app.run_with_player_input(Some(240), |input, _dt| {
+        for key in keys {
+            if input.key_reads_pressed(key) {
+                pressed.push(key);
+            }
+        }
+        agent.step(input, FRAME)
+    });
+    let text = answer.try_recv().unwrap().unwrap();
+    assert!(text.contains("UNITS: "), "{text}");
+    assert!(pressed.is_empty(), "status pressed {pressed:?} on a menu");
+}

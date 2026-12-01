@@ -513,6 +513,16 @@ pub fn career_location(ctx: &GameContext, profile: &Profile) -> String {
             };
             return format!("{loaded} {facility}");
         }
+        // Checked in at a ferry terminal: parked in its lanes.
+        let checked_in = job
+            .get("ferry")
+            .and_then(|f| f.get("passage"))
+            .and_then(|p| p.get("state"))
+            .and_then(serde_json::Value::as_str)
+            == Some("waiting");
+        if checked_in {
+            return format!("at {facility}");
+        }
         return format!("on the road to {facility}");
     }
     if profile.is_unassigned_company_driver() {

@@ -10873,6 +10873,12 @@ msgstr "安全評価：要注意。開いている計量所では、たいてい
 msgid "Safety record: targeted. Expect to be pulled in at every open scale."
 msgstr "安全評価：重点監視。開いている計量所では、毎回呼び止められると思ってください。"
 
+msgid "ferry fare"
+msgstr ""
+
+msgid "the crossing, settled with the load"
+msgstr ""
+
 msgid "carrier-authorized unloading service"
 msgstr "運送会社が認めた荷降ろしサービス"
 
@@ -20547,6 +20553,10 @@ msgid ""
 "{grouped} dollars."
 msgstr "{prefix}{destination}への空荷回送、{distance_text}。報酬は{grouped}ドル。"
 
+#. placeholders: {town}
+msgid "By the ferry from {town}"
+msgstr ""
+
 #. placeholders: {distance}, {town}
 msgid "{distance} and the ferry from {town}"
 msgstr ""
@@ -21100,7 +21110,7 @@ msgid ""
 msgstr ""
 
 #. placeholders: {grouped}
-msgid " The fare is {grouped} dollars."
+msgid " The fare, {grouped} dollars, comes out of this load's pay."
 msgstr ""
 
 #. placeholders: {receiver}, {town}
@@ -31373,8 +31383,13 @@ msgstr ""
 msgid "Board the ferry"
 msgstr ""
 
-#. placeholders: {sails}, {arrives}, {span_text}
-msgid "Sails {sails}. You arrive {arrives}. {span_text} off duty."
+#. placeholders: {sails}, {arrives}, {span_text}, {fare}
+msgid "Sails {sails}. You arrive {arrives}. {span_text} off duty.{fare}"
+msgstr ""
+
+#. placeholders: {span_text}, {fare}
+#. one sentence of a longer line
+msgid "{span_text} off duty.{fare}"
 msgstr ""
 
 msgid "Saves the drive at this stop."
@@ -31383,9 +31398,6 @@ msgstr "この停車地で運転を保存します。"
 #. placeholders: {name}
 msgid "Saved at {name}."
 msgstr "{name}で保存しました。"
-
-msgid "ferry fare"
-msgstr ""
 
 msgid "Route"
 msgstr "ルート"
@@ -37074,6 +37086,10 @@ msgstr "積み込み済み"
 
 msgid "picking up for"
 msgstr "積み込みに向かう先"
+
+#. placeholders: {facility}
+msgid "at {facility}"
+msgstr ""
 
 #. placeholders: {facility}
 msgid "on the road to {facility}"

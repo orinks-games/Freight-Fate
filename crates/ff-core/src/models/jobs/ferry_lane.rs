@@ -83,6 +83,23 @@ pub fn lane_mode(
     }
 }
 
+/// The ferry as the dispatch rule weighs it. Its driven miles meet the cap;
+/// where the cap on the lane is the carrier's own run band
+/// (`band_max_mi`), the miles the freight travels, the sea included, must
+/// fit that band too: a crossing takes the truck out of the area the
+/// carrier works. A level-alone lane (a highway run out or home) has none.
+pub fn ferry_option(
+    permitted: bool,
+    driven_mi: f64,
+    freight_mi: f64,
+    band_max_mi: Option<f64>,
+) -> LaneOption {
+    LaneOption {
+        permitted: permitted && band_max_mi.is_none_or(|max| freight_mi <= max),
+        miles: driven_mi,
+    }
+}
+
 /// A way between two cities with one crossing on a Bellingham ship.
 #[derive(Debug, Clone, PartialEq)]
 pub struct FerryLane {

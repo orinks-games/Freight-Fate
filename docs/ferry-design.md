@@ -131,8 +131,17 @@ Canadian port.
 `lane_mode` is the dispatch rule, one function with a test table: the road
 when the road is permitted for the carrier and inside the level's mileage
 cap, else the ferry when the ferry lane is permitted and its driven miles
-are inside the cap, else the load is not posted. A load that can go by road
-never goes by ferry.
+are inside the cap, else the load is not posted. A load whose road is
+permitted and inside the cap never goes by ferry.
+
+Where the cap on the lane is the carrier's own run band (every lane but a
+highway carrier's run out of its home state or home), the miles the freight
+travels, the sea included (`FerryLane::freight_mi`), must also fit the run
+band's longest run (`ferry_option`, director's ruling 5). A run band is the
+area a carrier's trucks work in, and a crossing takes the truck out of it: a
+local drayage carrier at Bellingham posts no load to Skagway. A highway
+carrier's lanes out of Alaska and home are capped by the level alone and
+keep the driven-miles test.
 
 Which freight rides is the road freight list for loads between Alaska and
 the lower 48 (flatbed freight, food and refrigerated freight), on one
@@ -162,8 +171,8 @@ names a sailing that has gone by.
 The first drive ends at the terminal; its destination is the terminal's
 name and the receiver waits in `FerryLoad::final_stop`. Arrival checks in
 (`check_in`): on time, the booking becomes `Waiting`; past the cutoff, the
-truck is rebooked on the next sailing it can make and the deadline moves
-with it. Boarding runs the passage through the shared core
+truck is rebooked on the next sailing it can make. The deadline does not
+move, so the load runs late. Boarding runs the passage through the shared core
 (`apply_load_passage`), restores the final stop, takes the first drive's
 hours and the span off the deadline, and starts the second drive at the far
 terminal. Which drive is running is read off the passage: `Booked`,
@@ -176,10 +185,15 @@ the terminal resumes there on the same sailing.
 The shipper pays the fare inside the load's pay: the offer is priced on the
 driven miles, with the fare for the loaded truck added. A company driver's
 pay is the share of the pay without the fare, and the carrier buys the
-ticket. An owner-operator buys the ticket at the window from cash; short of
-cash, the fare rides the load's toll ledger and comes out of the settlement,
-the way a toll booth the truck cannot turn back from is paid. Odometer, fuel,
-wear and pay miles count driven miles only.
+ticket. Under a load the fare is never paid at the window (director's
+ruling 4): it is settled with the load, as tolls are, on its own settlement
+line, "Ferry fare" (`settlement::carrier_accessorial_charges`, once the load
+has crossed). It is not a toll and never reaches the Tolls line or a toll
+total. An owner-operator's cash pays it at settlement; a company driver's
+settlement speaks the line and moves no money. With a port at both ends a
+load drives under a mile: its pay is the hookup fee and the level's minimum
+times the market, plus the fare, and the board names only the ferry.
+Odometer, fuel, wear and pay miles count driven miles only.
 
 ### The ferry relay
 

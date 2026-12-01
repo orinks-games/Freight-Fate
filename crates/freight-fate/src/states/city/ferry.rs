@@ -410,7 +410,7 @@ pub(crate) fn load_booking_line(ctx: &mut GameContext, job: &Job) -> Option<Stri
         format!("Booked on the ferry from {town}: sails {sails}, check in by {check_in}.");
     if is_owner_operator(&profile(ctx).business_status) {
         line.push_str(&format!(
-            " The fare is {} dollars.",
+            " The fare, {} dollars, comes out of this load's pay.",
             fmt_grouped(ferry.fare_usd, 0)
         ));
     }

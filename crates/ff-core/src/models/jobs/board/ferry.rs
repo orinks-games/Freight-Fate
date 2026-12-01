@@ -15,8 +15,8 @@ use crate::data::world::World;
 use crate::data::world_models::{Location, Route};
 use crate::models::business_constants::DIRECT_FREIGHT_PAY_MULT;
 use crate::models::jobs::ferry_lane::{
-    book, cargo_rides_ferry, cargo_type_rides_ferry, lane_mode, route_carries_loads, FerryLane,
-    FerryLoad, LaneMode, LaneOption,
+    book, cargo_rides_ferry, cargo_type_rides_ferry, ferry_option, lane_mode, route_carries_loads,
+    FerryLane, FerryLoad, LaneMode, LaneOption,
 };
 use crate::models::jobs::{
     cargo_type, dispatch_deadline_hours, minimum_pay_for_level, required_hours, CargoType, Job,
@@ -175,10 +175,12 @@ impl<'w> JobBoard<'w> {
                 permitted: home && self.carrier_may_haul(carrier_key, origin, destination),
                 miles: c.1,
             });
-        let ferry = Some(LaneOption {
-            permitted: home && lane.permitted(carrier_key),
-            miles: lane.driven_mi(),
-        });
+        let ferry = Some(ferry_option(
+            home && lane.permitted(carrier_key),
+            lane.driven_mi(),
+            lane.freight_mi(self.world),
+            self.lane_band_max_mi(carrier_key, origin, destination),
+        ));
         let cap = self.lane_cap_mi(level, carrier_key, origin, destination);
         (lane_mode(road, ferry, cap) == LaneMode::Ferry).then(|| lane.clone())
     }

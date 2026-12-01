@@ -10769,6 +10769,12 @@ msgstr "安全档案：受关注。开放的称重站多半会查你。"
 msgid "Safety record: targeted. Expect to be pulled in at every open scale."
 msgstr "安全档案：重点盯防。每个开放的称重站都会让你进站。"
 
+msgid "ferry fare"
+msgstr ""
+
+msgid "the crossing, settled with the load"
+msgstr ""
+
 msgid "carrier-authorized unloading service"
 msgstr "承运商授权的卸货服务"
 
@@ -20304,6 +20310,10 @@ msgid ""
 "{grouped} dollars."
 msgstr "{prefix}空车调位至{destination}，距离{distance_text}。报酬{grouped}美元。"
 
+#. placeholders: {town}
+msgid "By the ferry from {town}"
+msgstr ""
+
 #. placeholders: {distance}, {town}
 msgid "{distance} and the ferry from {town}"
 msgstr ""
@@ -20850,7 +20860,7 @@ msgid ""
 msgstr ""
 
 #. placeholders: {grouped}
-msgid " The fare is {grouped} dollars."
+msgid " The fare, {grouped} dollars, comes out of this load's pay."
 msgstr ""
 
 #. placeholders: {receiver}, {town}
@@ -31017,8 +31027,13 @@ msgstr ""
 msgid "Board the ferry"
 msgstr ""
 
-#. placeholders: {sails}, {arrives}, {span_text}
-msgid "Sails {sails}. You arrive {arrives}. {span_text} off duty."
+#. placeholders: {sails}, {arrives}, {span_text}, {fare}
+msgid "Sails {sails}. You arrive {arrives}. {span_text} off duty.{fare}"
+msgstr ""
+
+#. placeholders: {span_text}, {fare}
+#. one sentence of a longer line
+msgid "{span_text} off duty.{fare}"
 msgstr ""
 
 msgid "Saves the drive at this stop."
@@ -31027,9 +31042,6 @@ msgstr "在这个停靠点保存驾驶进度。"
 #. placeholders: {name}
 msgid "Saved at {name}."
 msgstr "已在{name}存档。"
-
-msgid "ferry fare"
-msgstr ""
 
 msgid "Route"
 msgstr "路线"
@@ -36637,6 +36649,10 @@ msgstr "载货前往"
 
 msgid "picking up for"
 msgstr "正去装货，目的地"
+
+#. placeholders: {facility}
+msgid "at {facility}"
+msgstr ""
 
 #. placeholders: {facility}
 msgid "on the road to {facility}"

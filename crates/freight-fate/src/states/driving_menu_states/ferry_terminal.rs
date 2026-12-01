@@ -7,14 +7,13 @@
 //! the passage is `ff_core::sim::ferry::apply_load_passage`.
 
 use ff_core::data::ferries::ferries;
-use ff_core::data::world_models::{Route, TollEvent};
+use ff_core::data::world_models::Route;
 use ff_core::models::jobs::ferry_lane::CheckIn;
 use ff_core::models::jobs::Job;
 use ff_core::pyfmt::{fmt_grouped, round_py_n};
 use ff_core::sim::ferry::{
     apply_load_passage, span_text, FarePayer, FerryEvent, FerryPassage, Sailing,
 };
-use ff_core::sim::trip_models::TollCharge;
 
 use crate::app::GameContext;
 use crate::impl_state_for_menu;
@@ -148,17 +147,17 @@ impl FerryTerminalState {
             let now = d.absolute_game_hour(ctx, None);
             let (sails, arrives) = sail_and_arrive_at(ctx, &sailing, now);
             let span = (sailing.arrives_h - now) * 60.0;
-            let label = if is_owner_operator(&profile_of(ctx).business_status) {
+            let fare = if is_owner_operator(&profile_of(ctx).business_status) {
                 format!(
-                    "Board for {} dollars",
+                    " The fare, {} dollars, comes out of this load's pay.",
                     fmt_grouped(d.job.ferry_fare_usd(), 0)
                 )
             } else {
-                "Board the ferry".to_string()
+                String::new()
             };
             items.push(
-                MenuItem::new(label, |s: &mut Self, ctx| s.board(ctx)).help(format!(
-                    "Sails {sails}. You arrive {arrives}. {} off duty.",
+                MenuItem::new("Board the ferry", |s: &mut Self, ctx| s.board(ctx)).help(format!(
+                    "Sails {sails}. You arrive {arrives}. {} off duty.{fare}",
                     span_text(span)
                 )),
             );
@@ -199,30 +198,14 @@ impl FerryTerminalState {
                 .next(FerryEvent::Sail)
                 .and_then(|s| s.next(FerryEvent::Dock))?;
             let fare = d.job.ferry_fare_usd();
-            let owner = is_owner_operator(&profile_of(ctx).business_status);
             let first_drive_h = d.trip.game_minutes / 60.0;
-            let mut carry = FerryCarry::from_drive(d);
-            // An owner-operator buys the ticket at the window. Short of
-            // cash, the fare rides the load's toll ledger and comes out of
-            // the settlement, the way a toll booth the truck cannot turn
-            // back from is paid. The carrier pays a company driver's fare.
-            let payer = if owner && profile_of(ctx).money() >= fare {
-                FarePayer::Driver
-            } else {
-                if owner {
-                    carry.tolls.push(TollCharge {
-                        event: TollEvent {
-                            name: terminal_name(d),
-                            authority: data.operator.clone(),
-                            method: "ferry fare".to_string(),
-                            amount: fare,
-                            ..Default::default()
-                        },
-                        amount: fare,
-                    });
-                }
-                FarePayer::NotFromCash
-            };
+            let carry = FerryCarry::from_drive(d);
+            // Under a load the fare is never paid at the window: it is
+            // settled with the load on its own line, as tolls are
+            // (`settlement::carrier_accessorial_charges`), for every
+            // owner-operator; a company driver hears the line and pays
+            // nothing.
+            let payer = FarePayer::NotFromCash;
             let clock = ferry_clock(ctx);
             let docked_cal = sailing.arrives_h + clock.shift_h;
             let mode = ctx.settings.hos_mode.clone();

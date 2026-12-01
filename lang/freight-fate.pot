@@ -13584,6 +13584,14 @@ msgid "Safety record: targeted. Expect to be pulled in at every open scale."
 msgstr ""
 
 #: crates/ff-core/src/models/settlement.rs
+msgid "ferry fare"
+msgstr ""
+
+#: crates/ff-core/src/models/settlement.rs
+msgid "the crossing, settled with the load"
+msgstr ""
+
+#: crates/ff-core/src/models/settlement.rs
 msgid "carrier-authorized unloading service"
 msgstr ""
 
@@ -16015,7 +16023,7 @@ msgstr ""
 msgid "booked"
 msgstr ""
 
-#: crates/ff-core/src/sim/ferry.rs crates/ff-core/src/sim/tilt_steering.rs
+#: crates/ff-core/src/sim/ferry.rs crates/ff-core/src/sim/tilt_steering.rs crates/freight-fate/src/states/main_menu.rs
 msgid "waiting"
 msgstr ""
 
@@ -25527,6 +25535,11 @@ msgid ""
 "{grouped} dollars."
 msgstr ""
 
+#. placeholders: {town}
+#: crates/freight-fate/src/states/city/board/details.rs
+msgid "By the ferry from {town}"
+msgstr ""
+
 #. placeholders: {distance}, {town}
 #: crates/freight-fate/src/states/city/board/details.rs
 msgid "{distance} and the ferry from {town}"
@@ -26158,7 +26171,7 @@ msgid " The fare goes on what you owe."
 msgstr ""
 
 #. placeholders: {grouped}
-#: crates/freight-fate/src/states/city/ferry.rs crates/freight-fate/src/states/driving_menu_states/ferry_terminal.rs
+#: crates/freight-fate/src/states/city/ferry.rs
 msgid "Board for {grouped} dollars"
 msgstr ""
 
@@ -26202,8 +26215,8 @@ msgid ""
 msgstr ""
 
 #. placeholders: {grouped}
-#: crates/freight-fate/src/states/city/ferry.rs
-msgid " The fare is {grouped} dollars."
+#: crates/freight-fate/src/states/city/ferry.rs crates/freight-fate/src/states/driving_menu_states/ferry_terminal.rs
+msgid " The fare, {grouped} dollars, comes out of this load's pay."
 msgstr ""
 
 #. placeholders: {receiver}, {town}
@@ -38749,9 +38762,15 @@ msgstr ""
 msgid "Board the ferry"
 msgstr ""
 
-#. placeholders: {sails}, {arrives}, {span_text}
+#. placeholders: {sails}, {arrives}, {span_text}, {fare}
 #: crates/freight-fate/src/states/driving_menu_states/ferry_terminal.rs
-msgid "Sails {sails}. You arrive {arrives}. {span_text} off duty."
+msgid "Sails {sails}. You arrive {arrives}. {span_text} off duty.{fare}"
+msgstr ""
+
+#. placeholders: {span_text}, {fare}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_menu_states/ferry_terminal.rs
+msgid "{span_text} off duty.{fare}"
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_menu_states/ferry_terminal.rs crates/freight-fate/src/states/driving_rest_states/short_stay.rs
@@ -38761,10 +38780,6 @@ msgstr ""
 #. placeholders: {name}
 #: crates/freight-fate/src/states/driving_menu_states/ferry_terminal.rs crates/freight-fate/src/states/driving_rest_states/fuel_pump.rs
 msgid "Saved at {name}."
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_menu_states/ferry_terminal.rs
-msgid "ferry fare"
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_menu_states/status.rs
@@ -45582,6 +45597,11 @@ msgstr ""
 
 #: crates/freight-fate/src/states/main_menu.rs
 msgid "picking up for"
+msgstr ""
+
+#. placeholders: {facility}
+#: crates/freight-fate/src/states/main_menu.rs
+msgid "at {facility}"
 msgstr ""
 
 #. placeholders: {facility}

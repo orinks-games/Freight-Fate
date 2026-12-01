@@ -110,6 +110,19 @@ impl Carrier {
         }
     }
 
+    /// The run band's longest run when it is the cap on this lane (the
+    /// cases [`Self::lane_cap_mi`] answers with the run band), `None` on a
+    /// lane the level alone caps or one the carrier does not post.
+    pub fn lane_band_max_mi(&self, origin: LaneEnd<'_>, destination: LaneEnd<'_>) -> Option<f64> {
+        let Some(home) = self.highway_home_state.as_deref() else {
+            return Some(self.run_band.max_mi);
+        };
+        let at_home = |end: LaneEnd<'_>| {
+            end.country.eq_ignore_ascii_case("US") && end.state_code.eq_ignore_ascii_case(home)
+        };
+        (at_home(origin) && at_home(destination)).then_some(self.run_band.max_mi)
+    }
+
     pub fn run_band_allows(&self, miles: f64) -> bool {
         miles + f64::EPSILON >= self.run_band.min_mi && miles <= self.run_band.max_mi + f64::EPSILON
     }

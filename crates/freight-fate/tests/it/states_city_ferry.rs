@@ -2,9 +2,18 @@
 
 use crate::states_city_support::*;
 use ff_core::models::business::{COMPANY_DRIVER, LEASED_OWNER_OPERATOR};
+use ff_core::pyfmt::fmt_grouped;
+use ff_core::sim::ferry::FerryPassage;
+use freight_fate::app::share;
 use freight_fate::app::testing::TestApp;
+use freight_fate::playtest::ferry_stage::stage_ferry_load;
+use freight_fate::playtest::road::{build_driving, find_feature, RoadOptions};
 use freight_fate::states::base::Key;
-use freight_fate::states::city::{CityMenuState, FerrySailingsState, JobBoardState};
+use freight_fate::states::city::{
+    open_freight_market, CityMenuState, FerrySailingsState, JobBoardState, DRIVE_PHASE_DELIVERY,
+};
+use freight_fate::states::driving::DrivingState;
+use freight_fate::states::driving_menu_states::{ArrivalState, DriveRef, FerryTerminalState};
 
 /// Career hours for a 2026 date and an Alaska wall-clock hour, on the
 /// career's third lap of the year, where the game names each day as 2026
@@ -183,15 +192,10 @@ fn in_alaska_the_bobtail_row_names_the_ferry_ports() {
     );
 }
 
-#[test]
-fn a_drive_saved_at_the_terminal_resumes_in_the_lanes_on_the_same_sailing() {
-    use ff_core::sim::ferry::FerryPassage;
-    use freight_fate::playtest::ferry_stage::stage_ferry_load;
-    use freight_fate::playtest::road::{build_driving, find_feature, RoadOptions};
-    use freight_fate::states::driving_menu_states::FerryTerminalState;
-
-    let mut app = TestApp::new();
-    career(&mut app, "Ferry", "anchorage_ak_us");
+/// A drive from Anchorage staged two miles short of the Haines terminal,
+/// under a load booked across the water to `receiver`; `late` books the
+/// sailing whose check-in has just closed.
+fn staged_ferry_drive(app: &mut TestApp, receiver: &str, late: bool) -> DrivingState {
     let opts = RoadOptions {
         feature: "destination".to_string(),
         lead: Some(2.0),
@@ -204,7 +208,142 @@ fn a_drive_saved_at_the_terminal_resumes_in_the_lanes_on_the_same_sailing() {
         .next()
         .expect("the Haines terminal exit");
     let (mut drive, _) = build_driving(&mut app.ctx, &hit, &opts);
-    stage_ferry_load(&mut app.ctx, &mut drive, "seattle_wa_us", false).unwrap();
+    stage_ferry_load(&mut app.ctx, &mut drive, receiver, late).unwrap();
+    drive
+}
+
+/// The terminal opened over `drive`, as a pull-in opens it, on top of the
+/// stack.
+fn terminal_over(app: &mut TestApp, drive: DrivingState) {
+    let shared = share(drive);
+    let terminal = {
+        let mut borrowed = shared.borrow_mut();
+        let d = borrowed
+            .as_any_mut()
+            .downcast_mut::<DrivingState>()
+            .unwrap();
+        FerryTerminalState::open(&mut app.ctx, DriveRef::of(&shared), d)
+    };
+    app.push_state(terminal);
+}
+
+#[test]
+fn the_terminal_checks_in_and_offers_the_sailing_to_a_company_driver() {
+    let mut app = TestApp::new();
+    career(&mut app, "Ferry", "anchorage_ak_us");
+    let drive = staged_ferry_drive(&mut app, "seattle_wa_us", false);
+    app.clear_speech();
+    terminal_over(&mut app, drive);
+    let lines = app.main_lines();
+    assert!(
+        lines
+            .iter()
+            .any(|l| l.starts_with("Checked in for the ferry to Bellingham, Washington. Sails ")),
+        "{lines:?}"
+    );
+    let rows = labels_and_help::<FerryTerminalState>(&app);
+    assert_eq!(rows[0].0, "Board the ferry");
+    assert!(rows[0].1.starts_with("Sails "), "{rows:?}");
+    assert!(rows[0].1.contains(". You arrive "), "{rows:?}");
+    assert!(rows[0].1.ends_with(" off duty."), "{rows:?}");
+}
+
+#[test]
+fn an_owner_operator_hears_the_fare_comes_out_of_the_load() {
+    let mut app = TestApp::new();
+    career(&mut app, "Ferry", "anchorage_ak_us");
+    {
+        let p = profile_mut(&mut app);
+        p.business_status = LEASED_OWNER_OPERATOR.to_string();
+        p.set_money(300.0);
+    }
+    let drive = staged_ferry_drive(&mut app, "seattle_wa_us", false);
+    let fare = drive.job.ferry_fare_usd();
+    terminal_over(&mut app, drive);
+    let rows = labels_and_help::<FerryTerminalState>(&app);
+    // The same row for everyone: under a load nothing is paid at the window.
+    assert_eq!(rows[0].0, "Board the ferry");
+    assert!(
+        rows[0].1.ends_with(&format!(
+            " off duty. The fare, {} dollars, comes out of this load's pay.",
+            fmt_grouped(fare, 0)
+        )),
+        "{rows:?}"
+    );
+    select::<FerryTerminalState>(&mut app, "Board the ferry");
+    app.ctx.run_deferred();
+    // Nothing left the cash at the terminal.
+    assert_eq!(profile(&app).money(), 300.0);
+}
+
+#[test]
+fn arriving_after_check_in_closed_rebooks_with_a_warning() {
+    let mut app = TestApp::new();
+    career(&mut app, "Ferry", "anchorage_ak_us");
+    let drive = staged_ferry_drive(&mut app, "seattle_wa_us", true);
+    app.clear_speech();
+    terminal_over(&mut app, drive);
+    let lines = app.main_lines();
+    let line = lines
+        .iter()
+        .find(|l| l.starts_with("The ferry to Bellingham, Washington sailed "))
+        .unwrap_or_else(|| panic!("{lines:?}"));
+    assert!(line.contains(". Rebooked for "), "{line}");
+    assert_eq!(labels::<FerryTerminalState>(&app)[0], "Board the ferry");
+}
+
+#[test]
+fn the_fare_settles_on_its_own_line_and_never_as_a_toll() {
+    for owner in [false, true] {
+        let mut app = TestApp::new();
+        career(&mut app, "Ferry", "anchorage_ak_us");
+        if owner {
+            profile_mut(&mut app).business_status = LEASED_OWNER_OPERATOR.to_string();
+        }
+        let staged = staged_ferry_drive(&mut app, "seattle_wa_us", false);
+        let mut job = staged.job.clone();
+        let fare = job.ferry_fare_usd();
+        let ferry = job.ferry.as_mut().unwrap();
+        let sailing = ferry.sailing().unwrap().clone();
+        ferry.passage = FerryPassage::Landed(sailing);
+        job.restore_final_stop();
+        let route = app
+            .ctx
+            .world
+            .supported_route_options("bellingham_wa_us", &job.destination, 1)
+            .expect("the world routes")
+            .into_iter()
+            .next()
+            .expect("Bellingham to Seattle");
+        let mut driving = DrivingState::new(
+            &mut app.ctx,
+            job,
+            route,
+            Some(4),
+            DRIVE_PHASE_DELIVERY,
+            None,
+        );
+        driving.trip.game_minutes = 60.0;
+        let arrival = ArrivalState::new(&mut app.ctx, &mut driving);
+        app.push_state(arrival);
+        let rows = &labels::<ArrivalState>(&app);
+        assert!(
+            rows.iter()
+                .any(|l| l == &format!("Ferry fare: {} dollars.", fmt_grouped(fare, 0))),
+            "owner {owner}: {rows:?}"
+        );
+        assert!(
+            !rows.iter().any(|l| l.starts_with("Tolls: ")),
+            "owner {owner}: {rows:?}"
+        );
+    }
+}
+
+#[test]
+fn a_drive_saved_at_the_terminal_resumes_in_the_lanes_on_the_same_sailing() {
+    let mut app = TestApp::new();
+    career(&mut app, "Ferry", "anchorage_ak_us");
+    let mut drive = staged_ferry_drive(&mut app, "seattle_wa_us", false);
     // Checked in: the passage the terminal saves before it speaks.
     let ferry = drive.job.ferry.as_mut().unwrap();
     let FerryPassage::Booked(sailing) = ferry.passage.clone() else {
@@ -213,6 +352,8 @@ fn a_drive_saved_at_the_terminal_resumes_in_the_lanes_on_the_same_sailing() {
     ferry.passage = FerryPassage::Waiting(sailing.clone());
     let snapshot = drive.snapshot(&app.ctx);
     profile_mut(&mut app).active_trip = Some(snapshot);
+    let place = freight_fate::states::main_menu::career_location(&app.ctx, profile(&app));
+    assert_eq!(place, "at Haines Ferry Terminal in Haines, Alaska");
     app.clear_speech();
 
     let state = freight_fate::states::main_menu::world_entry_state(&mut app.ctx, false);
@@ -239,4 +380,93 @@ fn a_drive_saved_at_the_terminal_resumes_in_the_lanes_on_the_same_sailing() {
             .any(|l| l.contains("Missed the destination exit")),
         "{lines:?}"
     );
+}
+
+fn company_in_skagway(app: &mut TestApp) {
+    career(app, "Ferry", "skagway_ak_us");
+    let p = profile_mut(app);
+    p.business_status = COMPANY_DRIVER.to_string();
+    // A carrier without Canadian authority: no road out of Skagway.
+    p.carrier_key = "great_lakes_training".to_string();
+    p.career.deliveries = 20;
+    p.achievements.push("first_day".to_string());
+    p.game_hours = alaska_time(191.0, 9.0);
+}
+
+#[test]
+fn a_company_driver_stuck_in_skagway_is_sent_to_bellingham_by_ferry() {
+    let mut app = TestApp::new();
+    company_in_skagway(&mut app);
+    open_freight_market(&mut app.ctx);
+    let rows = labels::<JobBoardState>(&app);
+    assert_eq!(
+        rows[0], "Assigned load: Reposition to Bellingham, Washington by ferry.",
+        "{rows:?}"
+    );
+    // F1 reads the sailing, not job details.
+    app.clear_speech();
+    key(&mut app, Key::F1);
+    assert!(is::<JobBoardState>(&app));
+    let lines = app.main_lines();
+    let help = lines
+        .iter()
+        .find(|l| l.starts_with("Dispatch has no load for you here. "))
+        .unwrap_or_else(|| panic!("{lines:?}"));
+    assert!(
+        help.starts_with(
+            "Dispatch has no load for you here. The carrier pays your ferry to Bellingham, \
+             Washington. Sails "
+        ),
+        "{help}"
+    );
+    assert!(help.ends_with(" off duty."), "{help}");
+
+    let cash = profile(&app).money();
+    app.clear_speech();
+    activate::<JobBoardState>(&mut app, "Reposition to");
+    app.ctx.run_deferred();
+    let p = profile(&app);
+    assert_eq!(p.current_city, "bellingham_wa_us");
+    assert_eq!(p.money(), cash, "the carrier pays");
+    let lines = app.main_lines();
+    let docked = lines
+        .iter()
+        .position(|l| l.starts_with("Docked in Bellingham, Washington. "))
+        .unwrap_or_else(|| panic!("{lines:?}"));
+    assert!(
+        !lines[docked..].iter().any(|l| l.starts_with("Skagway")),
+        "Skagway's menu spoke after the docking: {lines:?}"
+    );
+}
+
+#[test]
+fn an_owner_operator_with_no_way_out_boards_on_what_they_owe() {
+    for (cash, tail) in [
+        (
+            300.0,
+            " off duty. You have 300 dollars. The rest of the fare goes on what you owe.",
+        ),
+        (0.0, " off duty. The fare goes on what you owe."),
+    ] {
+        let mut app = TestApp::new();
+        owner_in(&mut app, "skagway_ak_us", cash);
+        profile_mut(&mut app).carrier_key = "great_lakes_training".to_string();
+        hub(&mut app);
+        select::<CityMenuState>(&mut app, "Ferry sailings");
+        select::<FerrySailingsState>(&mut app, "Bellingham");
+        let confirm = labels_and_help::<FerrySailingsState>(&app);
+        assert!(confirm[0].0.starts_with("Board for "), "{confirm:?}");
+        assert!(confirm[0].1.ends_with(tail), "{confirm:?}");
+        let fare: f64 = confirm[0]
+            .0
+            .trim_start_matches("Board for ")
+            .trim_end_matches(" dollars")
+            .replace(',', "")
+            .parse()
+            .unwrap();
+        select::<FerrySailingsState>(&mut app, "Board for");
+        let p = profile(&app);
+        assert_eq!(p.current_city, "bellingham_wa_us");
+        assert_eq!(p.money(), cash - fare);
+    }
 }

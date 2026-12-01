@@ -11800,6 +11800,12 @@ msgid "Safety record: targeted. Expect to be pulled in at every open scale."
 msgstr ""
 "Güvenlik sicili: hedefte. Her açık kantarda içeri çağrılmayı bekleyin."
 
+msgid "ferry fare"
+msgstr ""
+
+msgid "the crossing, settled with the load"
+msgstr ""
+
 msgid "carrier-authorized unloading service"
 msgstr "taşıyıcı firma onaylı boşaltma hizmeti"
 
@@ -22016,6 +22022,10 @@ msgstr ""
 "{prefix}Boş yer değiştirme, varış {destination}, {distance_text}. Ücret "
 "{grouped} dolar."
 
+#. placeholders: {town}
+msgid "By the ferry from {town}"
+msgstr ""
+
 #. placeholders: {distance}, {town}
 msgid "{distance} and the ferry from {town}"
 msgstr ""
@@ -22605,7 +22615,7 @@ msgid ""
 msgstr ""
 
 #. placeholders: {grouped}
-msgid " The fare is {grouped} dollars."
+msgid " The fare, {grouped} dollars, comes out of this load's pay."
 msgstr ""
 
 #. placeholders: {receiver}, {town}
@@ -33607,8 +33617,13 @@ msgstr ""
 msgid "Board the ferry"
 msgstr ""
 
-#. placeholders: {sails}, {arrives}, {span_text}
-msgid "Sails {sails}. You arrive {arrives}. {span_text} off duty."
+#. placeholders: {sails}, {arrives}, {span_text}, {fare}
+msgid "Sails {sails}. You arrive {arrives}. {span_text} off duty.{fare}"
+msgstr ""
+
+#. placeholders: {span_text}, {fare}
+#. one sentence of a longer line
+msgid "{span_text} off duty.{fare}"
 msgstr ""
 
 msgid "Saves the drive at this stop."
@@ -33617,9 +33632,6 @@ msgstr "Sürüşü bu mola yerinde kaydeder."
 #. placeholders: {name}
 msgid "Saved at {name}."
 msgstr "Kaydedildi: {name}."
-
-msgid "ferry fare"
-msgstr ""
 
 msgid "Route"
 msgstr "Güzergâh"
@@ -39817,6 +39829,10 @@ msgstr "yüklü, varış:"
 
 msgid "picking up for"
 msgstr "yükleme yapılıyor, varış:"
+
+#. placeholders: {facility}
+msgid "at {facility}"
+msgstr ""
 
 #. placeholders: {facility}
 msgid "on the road to {facility}"

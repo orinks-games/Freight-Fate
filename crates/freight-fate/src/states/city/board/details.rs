@@ -51,9 +51,14 @@ pub fn describe_job(ctx: &GameContext, total: usize, job: &Job, index: Option<us
     let weight = load_weight_margin(ctx.world, &ctx.settings, p, job);
     let preview = market_preview(&business);
     let mut distance = ctx.settings.distance_text(job.distance_mi, false);
-    // A ferry load's miles are the driven ones; the crossing is named.
+    // A ferry load's miles are the driven ones; the crossing is named. With
+    // a port at both ends nothing is driven, and no line says 0 miles.
     if let Some(town) = crate::states::city::ferry::load_port_town(ctx, job) {
-        distance = format!("{distance} and the ferry from {town}");
+        distance = if job.distance_mi < 1.0 {
+            format!("By the ferry from {town}")
+        } else {
+            format!("{distance} and the ferry from {town}")
+        };
     }
     // A load dispatch relayed from a nearby city: the empty drive to the
     // pickup comes first, and the board line says how far.
@@ -155,30 +160,39 @@ impl JobDetailState {
         // load's deadhead can run longer than the deadline's slack.
         let loaded_departure_h =
             pickup_drive_hours(ctx, job) + (PICKUP_CHECK_IN_MIN + PICKUP_LOADING_MIN) / 60.0;
+        // A ferry load with a port at both ends drives under a mile: no
+        // Distance row and no per-mile figure, which would divide the pay
+        // by nothing. The booking line names the crossing.
+        let driven = job.distance_mi >= 1.0 || self.ferry_line.is_none();
         let mut lines = vec![
             format!("Cargo: {}.", job.spoken_cargo_label()),
             format!("Origin: {}.", job.origin_facility_text()),
             format!("Destination: {destination_text}."),
-            format!("Distance: {}.", s.distance_text(job.distance_mi, false)),
         ];
+        if driven {
+            lines.push(format!(
+                "Distance: {}.",
+                s.distance_text(job.distance_mi, false)
+            ));
+        }
         lines.extend(self.ferry_line.clone());
-        lines.extend([
-            format!(
-                "{}: {} dollars.",
-                pay_label(&p.business_status),
-                fmt_grouped(business.gross_pay, 0)
-            ),
-            format!(
+        lines.push(format!(
+            "{}: {} dollars.",
+            pay_label(&p.business_status),
+            fmt_grouped(business.gross_pay, 0)
+        ));
+        if driven {
+            lines.push(format!(
                 "Dollars per {}: {}.",
                 s.distance_unit_text(false),
                 fmt_f(s.per_distance(dollars_per_mile), 2)
-            ),
-            format!(
-                "Deadline {} hours after loading, about {}.",
-                fmt_f(job.deadline_game_h, 0),
-                appointment_text(p.game_hours, loaded_departure_h + job.deadline_game_h, zone)
-            ),
-        ]);
+            ));
+        }
+        lines.extend([format!(
+            "Deadline {} hours after loading, about {}.",
+            fmt_f(job.deadline_game_h, 0),
+            appointment_text(p.game_hours, loaded_departure_h + job.deadline_game_h, zone)
+        )]);
         let urgency = job.urgency.details_line();
         if !urgency.is_empty() {
             lines.push(urgency.to_string());

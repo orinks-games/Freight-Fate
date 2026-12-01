@@ -47,3 +47,29 @@ fn the_dispatch_rule_table() {
         assert_eq!(lane_mode(r, f, cap), expected, "row {i}");
     }
 }
+
+#[test]
+fn the_sea_counts_against_a_carrier_s_own_run_band() {
+    use LaneMode::*;
+    // (driven, freight, band ceiling, cap, expected): the road is closed.
+    let rows: [(f64, f64, Option<f64>, f64, LaneMode); 6] = [
+        // Bellingham to Skagway for a drayage band of 300: 0 driven, 1,050
+        // with the sea. Out of the band.
+        (0.0, 1050.0, Some(300.0), 300.0, NotPosted),
+        // Seattle to Skagway, 89 driven: the band still holds the sea.
+        (89.0, 1139.0, Some(300.0), 300.0, NotPosted),
+        // A band long enough to hold the crossing.
+        (89.0, 1139.0, Some(1200.0), 1200.0, Ferry),
+        // Just inside and just over the band.
+        (0.0, 1200.0, Some(1200.0), 1200.0, Ferry),
+        (0.0, 1200.5, Some(1200.0), 1200.0, NotPosted),
+        // A lane the level alone caps (a highway run out or home): the
+        // driven miles only, as before.
+        (848.0, 2400.0, None, 850.0, Ferry),
+    ];
+    for (i, (driven, freight, band, cap, expected)) in rows.into_iter().enumerate() {
+        let ferry = Some(ferry_option(true, driven, freight, band));
+        assert_eq!(lane_mode(None, ferry, Some(cap)), expected, "row {i}");
+    }
+    assert!(!ferry_option(false, 0.0, 10.0, None).permitted);
+}
