@@ -5401,6 +5401,17 @@ branch. The older Phase A/B plan checklists are not a live completion list.
 - [ ] (Found along the way) Canadian authority is one filing for every
       province; real carriers register province by province (Ontario's CVOR
       is one), and there is no renewal or loss over a later bad record.
+- [ ] (Found along the way) An independent's direct-freight board still
+      runs inside their last carrier's run band and home-state rule
+      (`lane_cap_mi`, `distance_cap_for_carrier`, `run_out_has_load_home`
+      read the carrier key). Measured 2026-12-01, level 25, 200 boards of 8:
+      a Des Plaines Cartage key out of Chicago tops out at 148 miles (a
+      Northstar key: 2,355, 780 loads over 600); a Prairie Link key out of
+      Kansas City at 597 (Northstar: 2,032, 832 over 600); a Chatanika key
+      in Anchorage at 388, all in Alaska, and with Canadian authority held
+      at 2,922 out to BC, Washington and Alberta. Out of Chicago, Kansas
+      City or Seattle a Chatanika independent's board posts nothing: 200
+      empty boards each.
 - [x] Every Alaska site that ships, authored or stand-in, ships inside
       Alaska (director ruling, 2026-11-25), DERIVED from the site's kind;
       exceptions are the Kenai, Seward and Valdez seafood plants (ASSUMED:

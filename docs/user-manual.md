@@ -357,7 +357,7 @@ Owning the truck means paying for fuel, repairs, maintenance and insurance reser
 
 Authority preparation can open at level 21. Own authority can open at level 25, once you have 75 deliveries, reputation of 92, a specialty program, no advance, and the startup money plus working capital. Direct freight pays higher gross, with deductions for insurance, compliance, trailers, trucks, and billing fees. If you own a trailer that matches the freight, its reserve replaces the program charge.
 
-On your own authority, loads stay in your own country until you apply for Canadian authority in Business status (a driver based in Canada applies for US authority). The application costs 2,500 dollars, needs a CDL that isn't suspended and a record your carrier's review wouldn't hold back, and is approved about 10 days later while you keep driving. Then dispatch lists loads into Canada and through Canada to Alaska. Going back to company driving, or losing the truck, ends it.
+On your own authority, loads stay in your own country until you apply for Canadian authority in Business status (a driver based in Canada applies for US authority). The application costs 2,500 dollars, needs a CDL that isn't suspended and a record a carrier's review wouldn't hold back, and is approved about 10 days later while you keep driving. Then dispatch lists loads into Canada and through Canada to Alaska. Going back to company driving, or losing the truck, ends it.
 
 Owners can open Truck dealer from the terminal. Upgrades apply across the fleet, but the condition of each truck belongs to that truck.
 
