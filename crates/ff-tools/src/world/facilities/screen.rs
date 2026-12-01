@@ -156,7 +156,10 @@ pub static TRADE_RULES: [TradeRule; 3] = [
         ],
         product_words: LazyLock::new(|| re(r"\b(steel|metal|iron|alumin(i)?um)\b")),
         name_words: LazyLock::new(|| {
-            re(r"\b(steel|metals?|foundry|iron ?works|alumin(i)?um|forge|forging)\b")
+            re(concat!(
+                r"\b(steel|metals?|foundry|iron ?works|alumin(i)?um|forge|forging|",
+                r"aciers?|aci[eé]rie|fonderie|aluminerie|m[eé]taux)\b"
+            ))
         }),
     },
     TradeRule {

@@ -1,6 +1,11 @@
 //! The word lists and `industrial=*` value sets the matcher reads. Every name
 //! pattern is a whole-word alternation over an object's lowercased name,
 //! operator and brand, so "steel" matches and "Steele" does not.
+//!
+//! The French words and Canadian names (2026-12-01) each came from a real
+//! object the Canadian run left unmatched; `matcher.rs` tests name one per
+//! word. French that would sweep in the wrong places was left out: a
+//! "carrière" in the extract is a street name, and a "brasserie" is a pub.
 
 use std::sync::LazyLock;
 
@@ -79,6 +84,7 @@ pub const FOREST_INDUSTRIAL: &[&str] = &[
     "timber",
     "lumber",
     "paper_mill",
+    "papermill",
     "paper",
     "pulp_mill",
     "furniture",
@@ -98,7 +104,11 @@ name_words! {
     WAREHOUSE_NAME = concat!(
         r"logistics|freight|warehouses?|warehousing|distribution|distributing|distributors?|",
         r"cross[- ]?dock|trucking|cartage|truck (?:terminal|lines?)|motor (?:freight|lines?)|",
-        r"freight (?:terminal|lines?)|supply chain|transfer (?:&|and) storage"
+        r"freight (?:terminal|lines?)|supply chain|transfer (?:&|and) storage|",
+        // A Canadian carrier is "Manitoulin Transport"; Quebec's warehouse is
+        // an entrepôt, and Sobeys calls its distribution centre a retail
+        // support centre.
+        r"transports?|camionnage|entrep[oô]ts?|entreposage|retail support cent(?:er|re)"
     );
     SELF_STORAGE_NAME = concat!(
         r"self[- ]storage|mini[- ]storage|storage units?|public storage|u-haul|uhaul|extra space|",
@@ -107,7 +117,8 @@ name_words! {
     MANUFACTURING_NAME = concat!(
         r"manufacturing|manufacturers?|mfg|factory|plant|works|mills?|foundry|fabrication|",
         r"fabricators?|fabricating|industries|machining|machine (?:shop|works|company|co)|",
-        r"plastics|packaging|castings?|forge|forgings?|assembly plant|tool (?:&|and) die"
+        r"plastics|packaging|castings?|forge|forgings?|assembly plant|tool (?:&|and) die|",
+        r"usines?|fonderie|aluminerie|aci[eé]rie"
     );
     UTILITY_NAME = concat!(
         r"wastewater|sewage|sewer|septic|water|treatment|pump(?:ing)? station|substation|power|",
@@ -120,7 +131,9 @@ name_words! {
         r"schools?|university|college|academy|institute|hotel|restaurant|library|",
         // Behind a gate no carrier drives through unannounced, or a pipeline yard.
         r"army|navy|naval|air force|afb|national guard|coast guard|squadron|military|",
-        r"marine corps|armory|ammunition|base supply|pipeline|gas"
+        r"marine corps|armory|ammunition|base supply|pipeline|gas|",
+        // Quebec's water works are an "usine" too, and "ancienne" is former.
+        r"eau potable|eaux|[eé]puration|usine de filtration|ancien(?:ne)?s?|d[eé]saffect[eé]e?s?"
     );
     CIVIC_NAME = concat!(
         r"fire|police|sheriff|county|city of|town of|village of|township|district|department|",
@@ -128,11 +141,17 @@ name_words! {
         r"hospital|clinic|medical|jail|prison|correctional|animal|humane|caltrans|dot|highway|",
         r"road (?:&|and) bridge|parks?|body shop|auto body|collision|repair|tires?|car wash|",
         r"post office|cbp|customs|border patrol|port of entry|federal|municipal|authority|",
-        r"traffic|housing"
+        r"traffic|housing|",
+        // The province's road depots, the city's bus garages and a base's
+        // transport section all carry the carrier's word, "transport".
+        r"minist[eè]re|gouvernement|ville de|municipalit[eé]|voirie|travaux publics|stm|",
+        r"centre de transport|r[eé]seau de transport|transports? qu[eé]bec|training|",
+        r"\d+ wing|rceme"
     );
     INDUSTRIAL_PARK_NAME = concat!(
         r"(?:industrial|business|commerce|logistics|distribution|trade) ",
-        r"(?:park|center|centre|district|complex|campus)"
+        r"(?:park|center|centre|district|complex|campus)|",
+        r"parc industriel|zone industrielle"
     );
     INTERMODAL_TRADE_NAME =
         r"intermodal|transload(?:ing)?|rail ?port|logistics park|container (?:yard|terminal)";
@@ -143,7 +162,10 @@ name_words! {
     PASSENGER_RAIL_NAME = concat!(
         r"via rail|amtrak|metro|metrolink|metra|transit|light rail|commuter|subway|streetcar|trolley|",
         r"passenger|museum|bart|marta|septa|mbta|njt|lirr|caltrain|sounder|trax|dart|max|",
-        r"tourist|scenic|heritage|historic|zoo|miniature|maintenance facility|coach"
+        r"tourist|scenic|heritage|historic|zoo|miniature|maintenance facility|coach|",
+        // Vancouver's commuter train and Ottawa's transit agency: a layover
+        // yard and a light-rail shop had each been taken for a freight ramp.
+        r"west coast express|oc transpo"
     );
     PORT_NAME = concat!(
         r"port of|seaport|port authority|river ?port|",
@@ -158,7 +180,8 @@ name_words! {
     FOOD_NAME = concat!(
         r"foods?|meats?|packing|packers|poultry|dairy|dairies|creamery|bakery|bakeries|baking|",
         r"beef|pork|cannery|canning|flour|sugar|beverages?|bottling|bottlers|snacks?|frozen|",
-        r"cheese|milk|produce|seafoods?|eggs?|tortillas?|potato(?:es)?|rice"
+        r"cheese|milk|produce|seafoods?|eggs?|tortillas?|potato(?:es)?|rice|",
+        r"aliments?|alimentaires?|viandes?|volailles?|laiterie|fromagerie|boulangerie|abattoirs?"
     );
     FOOD_PRODUCT = concat!(
         r"food|foods|meat|poultry|dairy|milk|cheese|bread|flour|sugar|beverages?|soft_drinks|",
@@ -173,13 +196,15 @@ name_words! {
         r"associated (?:wholesale )?grocers|supervalu|unfi|c&s wholesale|spartannash|mclane|",
         r"gordon food service|performance food|core-mark|trader joe's|whole foods|save mart|",
         r"raley's|food 4 less|smart & final|winn-dixie|piggly wiggly|ingles|harris teeter|",
-        r"hannaford|price chopper|fareway|schnucks|dierbergs|brookshire|united supermarkets"
+        r"hannaford|price chopper|fareway|schnucks|dierbergs|brookshire|united supermarkets|",
+        r"canadian tire|sobeys|loblaws?"
     );
     FOOD_TERMINAL_NAME = r"produce|food|foods|farmers";
     FOOD_TERMINAL_KIND = r"terminal|market|distribution";
     PARCEL_NAME = concat!(
         r"ups|fedex|dhl|usps|postal|parcel|packages?|sortation|sort (?:center|facility)|",
-        r"fulfillment|amazon|ontrac|lasership|purolator"
+        r"fulfillment|amazon|ontrac|lasership|purolator|",
+        r"canada post|postes canada|traitement du courrier|canpar"
     );
     // A parcel counter is not a hub, whatever amenity it was given.
     NOT_PARCEL_NAME = r"store|fedex office|mailbox(?:es)?|pak ?mail|postnet|lockers?|drop ?box";
@@ -200,7 +225,7 @@ name_words! {
         r"grains?|silos?|agronomy|agri\w*|soybeans?|wheat|milo|sorghum|",
         r"(?:farmers|country|co-?op|cooperative|grain)(?: \w+)? elevators?|",
         r"co-?op|cooperative|feed (?:mill|and grain)|seed (?:company|co|house)|",
-        r"elevator (?:company|co|inc|llc)"
+        r"elevator (?:company|co|inc|llc)|meunerie"
     );
     NOT_ELEVATOR_NAME = concat!(
         r"otis|schindler|thyssen\w*|kone|escalators?|",
@@ -220,13 +245,13 @@ name_words! {
         r"concrete|ready[- ]?mix|redi[- ]?mix|asphalt|aggregates?|cement|masonry|",
         r"brick (?:&|and) block|brickyard|block (?:plant|company|co)|precast|",
         r"building (?:materials|supply|products)|builders (?:supply|warehouse)|",
-        r"sand (?:&|and) gravel|crushed stone|quarry"
+        r"sand (?:&|and) gravel|crushed stone|quarry|b[eé]ton|asphalte|ciment"
     );
     // Lumber and paper. "Paper" alone is a stationer and "mill" a Miller.
     FOREST_NAME = concat!(
         r"lumber|sawmills?|saw mills?|timber|hardwoods?|softwoods?|plywood|veneer|pulp|",
         r"paper ?(?:mill|board|products|company|co)|containerboard|corrugated|",
         r"wood (?:products|preserving|treating)|forest products|millwork|particle ?board|",
-        r"cellulose|pallets?|logging"
+        r"cellulose|pallets?|logging|scieries?|produits forestiers|papiers"
     );
 }

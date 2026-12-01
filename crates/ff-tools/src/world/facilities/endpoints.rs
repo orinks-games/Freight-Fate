@@ -754,6 +754,26 @@ pub fn main(argv: &[String]) -> Result<i32> {
         for (kind, counts) in &by_type {
             println!("  {kind:30} {counts:?}");
         }
+        // Every row the run changed its mind about, to be read by eye.
+        for (id, row) in batch.iter() {
+            let text = |key: &str| row.get(key).and_then(Value::as_str).unwrap_or("");
+            if let Some(old) = row.get("replaced") {
+                println!(
+                    "  replaced {id}: {} -> {} ({})",
+                    old.get("endpoint_name")
+                        .and_then(Value::as_str)
+                        .unwrap_or(""),
+                    text("endpoint_name"),
+                    old.get("reason").and_then(Value::as_str).unwrap_or("")
+                );
+            } else if text("endpoint_screen") == "refused" {
+                println!(
+                    "  refused {id}: {} ({})",
+                    text("endpoint_name"),
+                    text("endpoint_screen_reason")
+                );
+            }
+        }
     }
     for (id, row) in batch
         .iter()

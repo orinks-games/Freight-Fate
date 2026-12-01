@@ -64,7 +64,8 @@ pub fn match_roles(tags: &TagList, name: &str) -> BTreeMap<String, RoleMatch> {
     let text = naming_text(tags, name);
     let industrial = tag(tags, "industrial").unwrap_or("");
     let utility = UTILITY_NAME.is_match(&text);
-    let civic = CIVIC_NAME.is_match(&text);
+    // "Tires" is a tire shop, except in the name of the retailer.
+    let civic = CIVIC_NAME.is_match(&text.replace("canadian tire", "canadian retailer"));
     let self_storage = SELF_STORAGE_NAME.is_match(&text);
     let mut out = BTreeMap::new();
     let is = |key: &str, value: &str| tag_is(tags, key, value);
@@ -734,9 +735,12 @@ mod tests {
             "terminal",
             "company_yard",
         ];
+        // The tag and the French word agree since 2026-12-01 (it was the tag
+        // alone before "entrepôt" was in the tables), and still as nothing
+        // but a warehouse.
         for (role, m) in &roles {
             assert!(allowed.contains(&role.as_str()), "{role}");
-            assert!(m.tier < 3, "{role} reached tier {}", m.tier);
+            assert_eq!(m.tier, 3, "{role}");
         }
         assert!(has(&roles, "warehouse"));
     }
