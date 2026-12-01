@@ -12,14 +12,18 @@
 //! Everything here is deterministic from the board's own seed, so the same
 //! board relays the same load every time it is reopened.
 
+use crate::data::ferries::FerryData;
 use crate::data::world::World;
 use crate::models::market::Market;
 use crate::models::start_options::pay_plan_for_key;
 use crate::music::crc32;
 use crate::pyfmt::round_py_n;
+use crate::sim::ferry::{fare_for, truck_length_ft, FerryPassage};
 
 use super::board::{reachable_cities, Candidate, JobBoard, OfferOptions};
 use super::deadline::{required_hours, route_drive_hours};
+use super::cargo_type;
+use super::ferry_lane::FerryLoad;
 use super::{make_reposition_job, Job, ASSIGNED_REPOSITION_PAY_FRACTION, MIN_JOB_DISTANCE_MI};
 
 /// Fewer loads than this that the driver can actually take, and the board
@@ -319,27 +323,93 @@ pub fn fallback_reposition(
         if !ships(city) || !request.may_run(world, &here, city) {
             continue;
         }
-        let seed = request.seed ^ i64::from(crc32(city.as_bytes()));
-        let mut board = JobBoard::new(world, Some(seed), None);
-        board.standard_only = true;
-        let has_load = board
-            .offers(
-                city,
-                request.endorsements,
-                OfferOptions {
-                    count: THIN_BOARD_LOADS,
-                    level: request.level,
-                    market: request.market,
-                    carrier_key: request.carrier_key,
-                    direct_freight: request.direct_freight,
-                    came_from: None,
-                },
-            )
-            .iter()
-            .any(|job| usable(job, request.endorsements));
-        if has_load {
+        if has_load(world, request, city) {
             return make_reposition_job(world, &here, city, true, request.carrier_key);
         }
+    }
+    None
+}
+
+/// Whether the board a driver would find in `city` has a load they can
+/// take: drawn the way a relay town's board is.
+fn has_load(world: &World, request: &RelayRequest<'_>, city: &str) -> bool {
+    let seed = request.seed ^ i64::from(crc32(city.as_bytes()));
+    let mut board = JobBoard::new(world, Some(seed), None);
+    board.standard_only = true;
+    board
+        .offers(
+            city,
+            request.endorsements,
+            OfferOptions {
+                count: THIN_BOARD_LOADS,
+                level: request.level,
+                market: request.market,
+                carrier_key: request.carrier_key,
+                direct_freight: request.direct_freight,
+                came_from: None,
+            },
+        )
+        .iter()
+        .any(|job| usable(job, request.endorsements))
+}
+
+/// [`fallback_reposition`] across the water: when no town by road has a
+/// load for the driver and their city is a ferry port, the carrier sends
+/// the truck empty on the ship to the far port, when that town's board has
+/// a load for them. Only routes whose ships take a loaded truck count
+/// (`ferry_lane::route_carries_loads`), read from `data/ferries.json`. The
+/// carrier pays the fare; the driver drives no miles, so the assigned
+/// reposition pays nothing. The sailing is booked where the board knows the
+/// clock (`FerryLoad::rebook_from`).
+pub fn ferry_reposition(
+    world: &World,
+    request: &RelayRequest<'_>,
+    data: &FerryData,
+) -> Option<Job> {
+    let here = world.resolve_city_key(request.here);
+    for route in data.routes_from(&here) {
+        if !super::ferry_lane::route_carries_loads(data, route) {
+            continue;
+        }
+        let (Some(from), Some(to)) = (data.port(&route.from), data.port(&route.to)) else {
+            continue;
+        };
+        if to.city == here || !has_load(world, request, &to.city) {
+            continue;
+        }
+        let length = truck_length_ft(data, "", false);
+        let fare = fare_for(route, length).unwrap_or(0.0);
+        let mut job = Job::new(
+            cargo_type("general").expect("general freight is on the catalog"),
+            0.0,
+            &here,
+            "company yard",
+            &to.city,
+            0.0,
+            0.0,
+            24.0,
+        );
+        job.origin_type = "company_yard".to_string();
+        job.destination_location = to.terminal.clone();
+        job.destination_type = super::ferry_lane::FERRY_TERMINAL_TYPE.to_string();
+        job.bobtail = true;
+        job.assigned = true;
+        job.origin_spoken = world.spoken_city(&here, Some(true));
+        job.destination_spoken = world.spoken_city(&to.city, Some(true));
+        job.ferry = Some(FerryLoad {
+            from: route.from.clone(),
+            to: route.to.clone(),
+            depart_city: from.city.clone(),
+            arrive_city: to.city.clone(),
+            to_port_mi: 0.0,
+            from_port_mi: 0.0,
+            fare_usd: fare,
+            after_road_h: 0.0,
+            to_port_h: 0.0,
+            passage: FerryPassage::None,
+            final_stop: None,
+        });
+        return Some(job);
     }
     None
 }

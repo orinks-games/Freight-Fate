@@ -374,6 +374,7 @@ impl<'w> JobBoard<'w> {
             from_port_mi: round_py_n(lane.from_port_mi, 1),
             fare_usd: fare,
             after_road_h,
+            to_port_h,
             passage: FerryPassage::None,
             final_stop: None,
         };
@@ -463,7 +464,3 @@ impl<'w> JobBoard<'w> {
 #[cfg(test)]
 #[path = "ferry_tests.rs"]
 mod tests;
-
-#[cfg(test)]
-#[path = "ferry_probe.rs"]
-mod probe;

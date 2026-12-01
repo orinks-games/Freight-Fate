@@ -212,3 +212,83 @@ fn a_board_with_no_ferry_lane_draws_as_before() {
         }
     }
 }
+
+#[test]
+fn no_carrier_starts_a_driver_in_an_alaska_port_town_where_only_a_ferry_leaves() {
+    // A new hire gets no relay, so a start in a port town whose own level 1
+    // board is empty would leave the driver with nothing but the ship.
+    let world = get_world();
+    let data = ferries().unwrap();
+    let (mut homes, mut checked) = (0, 0);
+    for port in &data.ports {
+        if !world
+            .city(&port.city)
+            .is_ok_and(|c| c.country == "US" && c.state_code == "AK")
+        {
+            continue;
+        }
+        for carrier in crate::models::carriers::carrier_catalog().values() {
+            // Where a new hire living in the port town starts: the
+            // carrier's terminal for that home.
+            let Some(start) = carrier.hiring_terminal_city(world, &port.city) else {
+                continue;
+            };
+            homes += 1;
+            if data.port_in(&start).is_none() {
+                continue;
+            }
+            checked += 1;
+            let has_load = (0..5).any(|seed| {
+                !JobBoard::seeded(world, seed)
+                    .offers(
+                        &start,
+                        &[] as &[&str],
+                        OfferOptions {
+                            count: 5,
+                            level: 1,
+                            carrier_key: Some(&carrier.key),
+                            ..Default::default()
+                        },
+                    )
+                    .is_empty()
+            });
+            assert!(
+                has_load,
+                "{} starts a driver from {} in {start} with an empty first board",
+                carrier.key,
+                port.city
+            );
+        }
+    }
+    // Today every carrier that hires a port-town driver starts them at a
+    // terminal elsewhere; the loop above holds if that ever changes.
+    assert!(homes > 0, "no carrier hires a driver living in an Alaska port town");
+    println!("{homes} hires from a port town, {checked} of them start in one");
+}
+
+#[test]
+fn a_ferry_reposition_goes_to_the_far_port_on_a_ship_that_carries_a_loaded_truck() {
+    use crate::models::jobs::relay::{ferry_reposition, RelayRequest};
+    let world = get_world();
+    let data = ferries().unwrap();
+    let request = |here| RelayRequest {
+        here,
+        endorsements: &[],
+        level: 5,
+        market: None,
+        carrier_key: Some("great_lakes_training"),
+        direct_freight: false,
+        seed: 3,
+    };
+    let job = ferry_reposition(world, &request("skagway_ak_us"), data)
+        .expect("Skagway has a ship to Bellingham");
+    let ferry = job.ferry.as_ref().unwrap();
+    assert!(job.bobtail && job.assigned);
+    assert_eq!(world.resolve_city_key(&ferry.arrive_city), "bellingham_wa_us");
+    assert_eq!((ferry.to_port_mi, ferry.from_port_mi), (0.0, 0.0));
+    assert!(ferry.fare_usd > 0.0);
+    // The Whittier-Valdez boat is too short for a loaded truck, and a town
+    // with no port has no ferry at all.
+    assert!(ferry_reposition(world, &request("whittier_ak_us"), data).is_none());
+    assert!(ferry_reposition(world, &request("anchorage_ak_us"), data).is_none());
+}

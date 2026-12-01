@@ -220,6 +220,10 @@ pub struct FerryLoad {
     pub fare_usd: f64,
     /// The deadline's hours for the road after the far port, slack in.
     pub after_road_h: f64,
+    /// The estimate for the road to the port, rests included: where the
+    /// booking looks for the first sailing the truck can make.
+    #[serde(default)]
+    pub to_port_h: f64,
     pub passage: FerryPassage,
     /// Set while the drive to the port runs with the terminal as its end.
     #[serde(default)]
@@ -234,6 +238,21 @@ impl FerryLoad {
     /// Off the ship: the drive left is the road from the far port.
     pub fn crossed(&self) -> bool {
         matches!(self.passage, FerryPassage::Landed(_))
+    }
+
+    /// Book again for a loaded departure at `depart_h`: the first sailing
+    /// the truck can make at the estimate's pace. Returns the deadline in
+    /// hours from `depart_h`; `None` leaves the load as it was.
+    pub fn rebook_from(
+        &mut self,
+        world: &World,
+        data: &FerryData,
+        depart_h: f64,
+        clock: FerryClock,
+    ) -> Option<f64> {
+        let (sailing, deadline) = book(world, data, self, depart_h, self.to_port_h, clock)?;
+        self.passage = FerryPassage::Booked(sailing);
+        Some(deadline)
     }
 
     /// The deadline, in hours from a loaded departure at `depart_h`: the
@@ -328,6 +347,15 @@ impl crate::models::jobs::Job {
     /// figured on the pay without it.
     pub fn pay_without_fare(&self) -> f64 {
         (self.pay - self.ferry_fare_usd()).max(0.0)
+    }
+
+    /// The miles a drive's settlement minimum hours count: the road from
+    /// the far port once the load is across, else the whole load.
+    pub fn settlement_mi(&self) -> f64 {
+        match &self.ferry {
+            Some(f) if f.crossed() => f.from_port_mi,
+            _ => self.credited_mi(),
+        }
     }
 
     /// A ferry load still on its way to the departure port.

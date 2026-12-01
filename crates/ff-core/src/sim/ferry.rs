@@ -435,16 +435,22 @@ pub fn apply_passage(
     sailing: &Sailing,
     fare_usd: f64,
 ) -> Option<PassageOutcome> {
+    apply_passage_paid_by(profile, world, data, sailing, fare_usd, FarePayer::Driver)
+}
+
+/// [`apply_passage`] with `payer` saying whose cash the fare comes from: the
+/// carrier's, for a company driver dispatch sends home on the ship from a
+/// port town with no road out for that carrier.
+pub fn apply_passage_paid_by(
+    profile: &mut Profile,
+    world: &World,
+    data: &FerryData,
+    sailing: &Sailing,
+    fare_usd: f64,
+    payer: FarePayer,
+) -> Option<PassageOutcome> {
     let place = profile.parked_at(world).name;
-    let outcome = cross(
-        profile,
-        world,
-        data,
-        sailing,
-        fare_usd,
-        FarePayer::Driver,
-        &place,
-    )?;
+    let outcome = cross(profile, world, data, sailing, fare_usd, payer, &place)?;
     let to = data.port(&sailing.to)?;
     profile.current_city = to.city.clone();
     profile.parked_facility = to.terminal.clone();
