@@ -119,6 +119,7 @@
 - **A lost station now goes to the strongest terrestrial station in range.** In streamer-safe mode it goes to the Roadhouse instead of silence.
 - **Approach distances to many Canadian pickups and deliveries now come from the mapped site.** The rest keep the city's standard approach.
 - **Many Canadian freight sites now have real streets from the exit to the gate.** With Facility streets on, you hear each turn and limit.
+- **Ten more Canadian mills, smelters and terminals have real streets to the gate,** the Horne smelter in Rouyn-Noranda and Resolute's Gatineau mill among them.
 - **Company drivers can change carriers between loads from Business status, including when moving to the US or Canada.** (#893)
 - **All assists now brakes to a stop at the customs booth.** At lower assist levels the stop is still yours.
 - **The Weather app names the weather station.** A live report also gives wind, gusts and visibility when the station measures them.
