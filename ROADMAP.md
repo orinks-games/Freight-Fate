@@ -47,6 +47,7 @@ bookmarks usable.
 
 ## 1.9 in flight (ships from `dev` and `main`)
 
+- [x] (Found along the way) A scenario's `market_seed` set the seed but kept the multipliers a fresh career drew from an unseeded one, so one board script paid differently on each run of one build (360 and 392 dollars for the same Haines load). A scenario now builds the market from its seed. Fixed 2026-12-01.
 - [x] (Found along the way) Drivers stay on duty through pauses, the pickup dock, the terminal between loads and real-time hauls (2026-11-29); see [November 29](#november-29-duty-status-as-a-state-machine-found-along-the-way).
 - [x] (Found along the way) On Android no typed letter reached a text field, so a new career could only be named Driver (Pixel 10 Pro, 2026-11-30). SDL's Android Java sends a typed character's press and release before its `TextInput`, and the pump paired text only with a press immediately before it. Android now takes the iOS soft-keyboard pairing (`translate_events_with`). Fixed 2026-11-30.
 - [ ] (Found along the way) Typing on Android with TalkBack suspended: the name field raises Gboard, which a blind player cannot use without TalkBack, and the touch help says to type on it. Needs a design from the owner (an in-game talking keyboard with explore by touch and lift to type, a gesture letter picker, or asking the player to resume TalkBack to type).

@@ -933,7 +933,9 @@ pub fn apply(ctx: &mut GameContext, scenario: &Scenario) -> Result<Vec<String>, 
             });
         }
         if let Some(seed) = scenario.market_seed {
-            p.market.seed = seed;
+            // The whole market, not the seed alone: the multipliers a fresh
+            // career drew from its own unseeded seed would otherwise stay.
+            p.market = ff_core::models::market::Market::with_seed(seed);
             notes.push(format!("Market seed {seed}."));
         }
         if scenario.fuel_pct.is_some()
