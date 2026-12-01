@@ -174,7 +174,7 @@
 
 ### Fixed
 
-- **The engine no longer ticks at idle or at low speed.**
+- **The engine no longer ticks at low speed.**
 - **Independent owner-operators are no longer held to their last carrier's routes.** Dispatch lists loads as far as your level allows.
 - **Changing the Speech voice or quitting no longer crashes on Windows with SAPI voices, third-party voices included.**
 - **Loading at a pickup no longer takes you off duty.**
