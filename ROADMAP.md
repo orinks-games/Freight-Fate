@@ -5465,17 +5465,28 @@ branch. The older Phase A/B plan checklists are not a live completion list.
 - [ ] (Found along the way) Canadian authority is one filing for every
       province; real carriers register province by province (Ontario's CVOR
       is one), and there is no renewal or loss over a later bad record.
-- [ ] (Found along the way) An independent's direct-freight board still
-      runs inside their last carrier's run band and home-state rule
-      (`lane_cap_mi`, `distance_cap_for_carrier`, `run_out_has_load_home`
-      read the carrier key). Measured 2026-12-01, level 25, 200 boards of 8:
-      a Des Plaines Cartage key out of Chicago tops out at 148 miles (a
-      Northstar key: 2,355, 780 loads over 600); a Prairie Link key out of
-      Kansas City at 597 (Northstar: 2,032, 832 over 600); a Chatanika key
-      in Anchorage at 388, all in Alaska, and with Canadian authority held
-      at 2,922 out to BC, Washington and Alberta. Out of Chicago, Kansas
-      City or Seattle a Chatanika independent's board posts nothing: 200
-      empty boards each.
+- [x] (Release gate) An independent's direct-freight board ran inside
+      their last carrier's run band and home-state rule. Measured
+      2026-12-01, level 25, 200 boards of 8: a Des Plaines Cartage key out
+      of Chicago topped out at 148 miles (a Northstar key: 2,355, 780 loads
+      over 600); a Prairie Link key out of Kansas City at 597 (Northstar:
+      2,032, 832 over 600); a Chatanika key in Anchorage at 388, all in
+      Alaska. Out of Chicago, Kansas City or Seattle a Chatanika
+      independent's board posted nothing: 200 empty boards each, which cost
+      the drive. Fixed 2026-12-01: at own authority the board reads no
+      carrier record (`LaneAuthority::own_authority`), so every US key gives
+      the Northstar figures from the same city (Chicago 2,355; Kansas City
+      2,032; Seattle 2,996), Chatanika in Anchorage reaches 856, and no
+      board is empty. A Northstar independent's board is unchanged to the
+      load. A board cached under the old rules is drawn again.
+- [ ] (Found along the way) An independent in Alaska with Canadian
+      authority held is listed fewer loads out of Alaska than a Chatanika key
+      gave (2026-12-01, level 25, 200 boards of 8): out of Anchorage 332 of
+      1,600 loads left Alaska before and 150 after, so about one board in
+      two lists a way out where five in six did; out of Fairbanks 320 before
+      and 184 after. It follows from the ruling (the board reads no carrier
+      record, so the home-state rule no longer pushes loads out), and is a
+      balance point for Orinks.
 - [x] Every Alaska site that ships, authored or stand-in, ships inside
       Alaska (director ruling, 2026-11-25), DERIVED from the site's kind;
       exceptions are the Kenai, Seward and Valdez seafood plants (ASSUMED:

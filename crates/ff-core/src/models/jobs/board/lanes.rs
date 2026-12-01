@@ -28,7 +28,7 @@ impl<'w> JobBoard<'w> {
         destination: &str,
     ) -> Option<f64> {
         let level_cap = Self::distance_cap(level);
-        let Some(carrier) = crate::models::carriers::carrier(carrier_key) else {
+        let Some(carrier) = self.carrier_record(carrier_key) else {
             return Some(level_cap);
         };
         let end = |key: &str| {
@@ -61,7 +61,8 @@ impl<'w> JobBoard<'w> {
         destination: &str,
         held: &[&str],
     ) -> bool {
-        let Some(state) = crate::models::carriers::carrier(carrier_key)
+        let Some(state) = self
+            .carrier_record(carrier_key)
             .and_then(|c| c.highway_home_state.as_deref())
         else {
             return true;

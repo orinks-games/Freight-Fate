@@ -173,6 +173,7 @@
 
 ### Fixed
 
+- **Independent owner-operators are no longer held to their last carrier's routes.** Dispatch lists loads as far as your level allows.
 - **Changing the Speech voice or quitting no longer crashes on Windows with SAPI voices, third-party voices included.**
 - **Loading at a pickup no longer takes you off duty.**
 - **Driving in real time no longer takes you off duty every half hour.** You stay on the drivers list for as long as the truck is moving.
