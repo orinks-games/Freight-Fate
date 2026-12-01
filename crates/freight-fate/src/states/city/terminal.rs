@@ -137,7 +137,7 @@ impl CityMenuState {
 
     fn first_day_briefing(&mut self, ctx: &mut GameContext) {
         let lines = first_day_orientation_lines(ctx, "");
-        if !crate::device::iphone() {
+        if !crate::device::phone() {
             ctx.push_state(SimpleMenuState::readout("First-day briefing", lines));
             return;
         }
@@ -871,7 +871,7 @@ impl Menu for CityMenuState {
             MenuItem::new("Quit to main menu", |s: &mut Self, ctx| {
                 s.quit_to_main_menu(ctx)
             })
-            .help(if crate::device::iphone() {
+            .help(if crate::device::phone() {
                 TERMINAL_QUIT_CUE
             } else {
                 "Save your career and return to the title menu."

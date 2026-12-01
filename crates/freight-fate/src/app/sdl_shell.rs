@@ -607,15 +607,16 @@ pub fn last_touch_tuning() -> Option<[f64; 5]> {
 /// SDL events to game events, pairing each `KeyDown` with the `TextInput`
 /// that follows it.
 pub fn translate_events(raw: Vec<Event>) -> Vec<InputEvent> {
-    translate_events_with(raw, cfg!(target_os = "ios"))
+    translate_events_with(raw, cfg!(touch_screen))
 }
 
-/// [`translate_events`], with the iOS on-screen keyboard's order allowed.
+/// [`translate_events`], with a phone's on-screen keyboard order allowed.
 ///
 /// UIKit's keyboard reaches SDL as a finished edit: each character's key
 /// press and release first, then one `TextInput` for the lot -- or, while
 /// SDL believes a hardware keyboard is attached (the Simulator, always),
-/// the `TextInput` alone. With `soft_keyboard` set, each character finds the
+/// the `TextInput` alone. Android's keyboards, on screen or Bluetooth, send
+/// the same press, release and text, and a Bluetooth key's own press after. With `soft_keyboard` set, each character finds the
 /// unpaired press of its own key earlier in the batch, and a character with
 /// none becomes a press of its own, so typed names are not lost.
 pub fn translate_events_with(raw: Vec<Event>, soft_keyboard: bool) -> Vec<InputEvent> {
@@ -714,6 +715,13 @@ pub fn translate_events_with(raw: Vec<Event>, soft_keyboard: bool) -> Vec<InputE
             #[cfg(touch_screen)]
             Event::AppDidEnterForeground { .. } => {
                 out.push(InputEvent::App(AppEvent::DidBecomeActive));
+            }
+            // Android ends an app swiped out of recent apps by queueing the
+            // quit and this, then waking the loop with the four foreground
+            // events above, which this makes the lifecycle ignore.
+            #[cfg(touch_screen)]
+            Event::AppTerminating { .. } => {
+                out.push(InputEvent::App(AppEvent::WillTerminate));
             }
             Event::Quit { .. } => out.push(InputEvent::Quit),
             _ => {}
@@ -848,6 +856,21 @@ mod tests {
         let events = translate_events_with(raw, true);
         assert_eq!(typed(&events), "i");
         assert_eq!(events.len(), 2, "{events:?}");
+    }
+
+    #[test]
+    fn android_key_types_once_before_its_own_press() {
+        // SDL's Android Java: the typed character's press, release and text,
+        // then the hardware key's own press.
+        let raw = vec![
+            down(Keycode::J),
+            up(Keycode::J),
+            text("j"),
+            down(Keycode::J),
+            up(Keycode::J),
+        ];
+        let events = translate_events_with(raw, true);
+        assert_eq!(typed(&events), "j");
     }
 
     #[test]
