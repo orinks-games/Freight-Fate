@@ -26,7 +26,7 @@ use crate::models::jobs::{
 use crate::models::jobs::{required_hours, team_deadline_hours};
 use crate::models::jobs::{BEHIND_HEADING_PENALTY, RETURN_LANE_MIN_POOL, RETURN_LANE_SHARE};
 use crate::models::market::Market;
-use crate::models::start_options::{start_option, DEFAULT_START_KEY};
+use crate::models::start_options::{start_option, DispatchProfile, DEFAULT_START_KEY};
 use crate::pyfmt::round_py_n;
 use crate::pyrandom::PyRandom;
 use crate::sim::hos::HosClock;
@@ -248,6 +248,49 @@ impl<'w> JobBoard<'w> {
             .unwrap_or_else(|| LaneAuthority::for_carrier(carrier_key))
     }
 
+    /// The carrier record this board's rules read for `carrier_key`: none
+    /// for a driver on their own authority, who finds their own freight
+    /// (no run band, no highway home state, no favored freight).
+    pub(crate) fn carrier_record(
+        &self,
+        carrier_key: &str,
+    ) -> Option<&'static crate::models::carriers::Carrier> {
+        if self.authority_for(carrier_key).own_authority {
+            None
+        } else {
+            carrier(carrier_key)
+        }
+    }
+
+    /// The dispatch tendencies this board draws with: the carrier's, or
+    /// balanced for a driver on their own authority.
+    pub(crate) fn dispatch_profile(&self, carrier_key: &str) -> DispatchProfile {
+        if self.authority_for(carrier_key).own_authority {
+            DispatchProfile::BALANCED
+        } else {
+            start_option(Some(carrier_key)).dispatch_profile()
+        }
+    }
+
+    /// The carrier's extra weight on this cargo; none on own authority.
+    fn cargo_bonus(&self, carrier_key: &str, cargo_key: &str) -> f64 {
+        if self.authority_for(carrier_key).own_authority {
+            0.0
+        } else {
+            start_option(Some(carrier_key)).cargo_weight_bonus_for(cargo_key)
+        }
+    }
+
+    /// The level cap and the run band of the carrier record this board
+    /// reads (the level cap alone on own authority).
+    fn distance_cap_for_board(&self, level: i64, carrier_key: &str) -> f64 {
+        let level_cap = Self::level_distance_cap_only(level);
+        match self.carrier_record(carrier_key) {
+            Some(c) => c.effective_distance_cap(level_cap),
+            None => level_cap,
+        }
+    }
+
     pub fn with_calendar_hours(mut self, hours: f64) -> Self {
         self.calendar_hours = Some(hours);
         self
@@ -309,7 +352,7 @@ impl<'w> JobBoard<'w> {
             .filter(|c| self.lane_cap_mi(level, carrier_key, &city, &c.0).is_some())
             .filter(|c| self.run_out_has_load_home(level, carrier_key, &city, &c.0, &held))
             .collect();
-        let cap = Self::distance_cap_for_carrier(level, carrier_key);
+        let cap = self.distance_cap_for_board(level, carrier_key);
         // Each lane's cap is the tighter of the level cap and the carrier's
         // run-band max, except a highway run out of or into its home state,
         // which the level alone caps (`lane_cap_mi`). The run-band *min* is
@@ -436,7 +479,9 @@ impl<'w> JobBoard<'w> {
             // Columbia, where many towns take only some freight, and a slot
             // that kept landing on one thinned the board (Skagway 8 loads
             // to 3.7, Haines to 1.2).
-            let highway = carrier(carrier_key).is_some_and(|c| c.highway_home_state.is_some());
+            let highway = self
+                .carrier_record(carrier_key)
+                .is_some_and(|c| c.highway_home_state.is_some());
             let needs_receiver = in_state || highway;
             let fits = |board: &Self, c: &Candidate| {
                 board.cargo_fits(carrier_key, &city, &c.0, cargo)
@@ -659,12 +704,11 @@ impl<'w> JobBoard<'w> {
         let miles = *miles;
         let exponent = exponent.unwrap_or(if level <= 2 { 2.0 } else { 1.0 });
         let mut weight = 1.0 / miles.powf(exponent);
-        let option = start_option(Some(carrier_key));
         let cap = self
             .lane_cap_mi(level, carrier_key, origin, destination)
-            .unwrap_or_else(|| Self::distance_cap_for_carrier(level, carrier_key))
+            .unwrap_or_else(|| self.distance_cap_for_board(level, carrier_key))
             .max(1.0);
-        let dispatch = option.dispatch_profile();
+        let dispatch = self.dispatch_profile(carrier_key);
         if dispatch.short_haul_bias != 0.0 {
             let short_factor = (1.0 - miles.min(cap) / cap).max(0.0);
             weight *= 1.0 + dispatch.short_haul_bias * short_factor;
@@ -864,7 +908,9 @@ impl<'w> JobBoard<'w> {
         let weights: Vec<f64> = plausible
             .iter()
             .map(|location| {
-                let mut weight = Self::facility_weight(city, location, carrier_key);
+                let favoring =
+                    (!self.authority_for(carrier_key).own_authority).then_some(carrier_key);
+                let mut weight = Self::facility_weight(city, location, favoring);
                 // Thin-outbound cross-docks (Fairbanks Carlile): inbound should
                 // outweigh outbound, so origin selection down-weights the ship role.
                 if location.traits.iter().any(|t| t == "thin_outbound") {
@@ -916,7 +962,7 @@ impl<'w> JobBoard<'w> {
         let weights: Vec<f64> = cargo_keys
             .iter()
             .map(|key| {
-                let weight = Self::cargo_weight(city, key, carrier_key, level);
+                let weight = self.board_cargo_weight(city, key, carrier_key, level);
                 if Self::credentialed_and_held(key, held) {
                     weight * HELD_CREDENTIAL_CARGO_WEIGHT
                 } else {
@@ -982,13 +1028,13 @@ impl<'w> JobBoard<'w> {
         }
         let weights: Vec<f64> = plausible
             .iter()
-            .map(|loc| Self::facility_weight(city_obj, loc, DEFAULT_START_KEY))
+            .map(|loc| Self::facility_weight(city_obj, loc, Some(DEFAULT_START_KEY)))
             .collect();
         let idx = self.rng.choices_indices_weighted(&weights, 1)[0];
         Some(plausible[idx])
     }
 
-    fn facility_weight(city: &City, location: &Location, carrier_key: &str) -> f64 {
+    fn facility_weight(city: &City, location: &Location, carrier_key: Option<&str>) -> f64 {
         let mut weight = FACILITY_SELECTION_WEIGHTS
             .iter()
             .find(|(k, _)| *k == location.facility_type)
@@ -1009,13 +1055,16 @@ impl<'w> JobBoard<'w> {
         // The carrier's favored freight, read from `carriers.json` like the
         // cargo weight, so a generated start leans the same way a
         // hand-written one does.
-        let favors_here = match crate::models::carriers::carrier(carrier_key) {
-            Some(c) => c.cargo_weight_bonus.iter().any(|(key, _)| handled(key)),
-            None => start_option(Some(carrier_key))
-                .cargo_weight_bonus
-                .iter()
-                .any(|(key, _)| handled(key)),
-        };
+        // No carrier (`None`, a driver on their own authority) favors nothing.
+        let favors_here = carrier_key.is_some_and(|carrier_key| {
+            match crate::models::carriers::carrier(carrier_key) {
+                Some(c) => c.cargo_weight_bonus.iter().any(|(key, _)| handled(key)),
+                None => start_option(Some(carrier_key))
+                    .cargo_weight_bonus
+                    .iter()
+                    .any(|(key, _)| handled(key)),
+            }
+        });
         if favors_here {
             weight += 0.2;
         }
@@ -1024,6 +1073,25 @@ impl<'w> JobBoard<'w> {
 
     /// `_cargo_weight(city, cargo_key, carrier_key, level)`.
     pub fn cargo_weight(city: &City, cargo_key: &str, carrier_key: &str, level: i64) -> f64 {
+        Self::cargo_weight_before_carrier(city, cargo_key, level)
+            + start_option(Some(carrier_key)).cargo_weight_bonus_for(cargo_key)
+    }
+
+    /// [`Self::cargo_weight`] as this board weighs it: no carrier bonus on
+    /// own authority.
+    fn board_cargo_weight(
+        &self,
+        city: &City,
+        cargo_key: &str,
+        carrier_key: &str,
+        level: i64,
+    ) -> f64 {
+        Self::cargo_weight_before_carrier(city, cargo_key, level)
+            + self.cargo_bonus(carrier_key, cargo_key)
+    }
+
+    /// The market and credential weight of a cargo, before any carrier's.
+    fn cargo_weight_before_carrier(city: &City, cargo_key: &str, level: i64) -> f64 {
         let mut weight = 1.0;
         for tag in &city.market_tags {
             if market_tag_cargo_bonus(tag).contains(&cargo_key) {
@@ -1040,7 +1108,6 @@ impl<'w> JobBoard<'w> {
                 0.8
             };
         }
-        weight += start_option(Some(carrier_key)).cargo_weight_bonus_for(cargo_key);
         weight
     }
 
@@ -1217,9 +1284,7 @@ impl<'w> JobBoard<'w> {
             route.as_ref(),
             Some(self.world),
             self.hos.as_ref(),
-        ) * start_option(Some(carrier_key))
-            .dispatch_profile()
-            .deadline_slack;
+        ) * self.dispatch_profile(carrier_key).deadline_slack;
         // Speak the stretch when the driver's current clock forces a sleep a
         // fresh clock would not have needed -- the long number is the law.
         let covers_rest = match &self.hos {
@@ -1268,9 +1333,7 @@ impl<'w> JobBoard<'w> {
             job.team = true;
             job.deadline_covers_rest = false;
             job.pay = round_py_n(job.pay * TEAM_LOAD_PAY_MULT, 2);
-            let carrier_slack = start_option(Some(carrier_key))
-                .dispatch_profile()
-                .deadline_slack;
+            let carrier_slack = self.dispatch_profile(carrier_key).deadline_slack;
             job.deadline_game_h = round_py_n(
                 team_load_deadline_hours(miles, slack, carrier_slack, route.as_ref(), self.world),
                 1,

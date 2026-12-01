@@ -6,7 +6,6 @@ use crate::data::world_models::Location;
 use crate::models::co_driver::TEAM_LOAD_PAY_MULT;
 use crate::models::jobs::cross_border::LaneKind;
 use crate::models::jobs::{route_drive_hours, Job, DEADLINE_AVG_MPH};
-use crate::models::start_options::start_option;
 use crate::pyfmt::round_py_n;
 use crate::sim::livestock::{cattle_run, livestock_lane_ok, CattleKind, LIVESTOCK_CARGO_KEY};
 use crate::sim::trip_route_helpers::haversine_distance_mi;
@@ -88,9 +87,7 @@ impl<'w> JobBoard<'w> {
         if run.team {
             job.pay = round_py_n(job.pay * TEAM_LOAD_PAY_MULT, 2);
         }
-        let profile_slack = start_option(Some(carrier_key))
-            .dispatch_profile()
-            .deadline_slack;
+        let profile_slack = self.dispatch_profile(carrier_key).deadline_slack;
         job.deadline_game_h = round_py_n(run.deadline_h(slack * profile_slack), 1);
         true
     }
