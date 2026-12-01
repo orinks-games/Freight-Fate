@@ -32,6 +32,7 @@ pub(super) enum Job {
 
 pub(super) struct WorkerCtx {
     pub pack: RadioPack,
+    pub job: u64,
     pub data_dir: std::path::PathBuf,
     pub pin: Pin,
     pub fetch: Fetch,
@@ -60,7 +61,7 @@ impl WorkerCtx {
 
     /// A result never drops: a full channel puts it in the overflow list.
     fn send(&self, event: Event) {
-        if let Err(TrySendError::Full(message)) = self.tx.try_send((self.pack, event)) {
+        if let Err(TrySendError::Full(message)) = self.tx.try_send((self.pack, self.job, event)) {
             lock(&self.inner.overflow).push(message);
         }
     }
@@ -69,6 +70,7 @@ impl WorkerCtx {
         // Progress may drop when the loop is behind; the next one carries on.
         let _ = self.tx.try_send((
             self.pack,
+            self.job,
             Event::Progress {
                 done,
                 total: self.pin.bytes,
@@ -284,10 +286,24 @@ pub fn http_fetch(
         return Err(Failure::Network);
     }
     crate::net::require_real_network("GET", url);
-    let response = crate::net::download_agent()
-        .get(url)
-        .header("User-Agent", "Freight-Fate")
-        .call()
+    // A batch asks one host for pack after pack, and the client reuses the
+    // idle connection the last download left. A server that has closed it
+    // answers "peer disconnected" before a byte arrives, so the request
+    // goes once more on a fresh connection before it counts as a failure.
+    let get = || {
+        crate::net::download_agent()
+            .get(url)
+            .header("User-Agent", "Freight-Fate")
+            .call()
+    };
+    let response = get()
+        .or_else(|err| match err {
+            ureq::Error::Io(_) => {
+                log::info!("Station pack request failed ({err}); asking once more");
+                get()
+            }
+            err => Err(err),
+        })
         .map_err(|err| {
             log::warn!("Station pack request failed: {err}");
             Failure::Network

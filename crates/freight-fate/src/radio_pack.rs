@@ -35,7 +35,7 @@ mod worker;
 
 use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::mpsc::{sync_channel, Receiver, SyncSender};
 use std::sync::{Arc, Mutex};
 use std::thread::{self, JoinHandle};
@@ -67,7 +67,9 @@ pub const PINS_ENV: &str = "FREIGHT_FATE_RADIO_PACK_PINS";
 const PROGRESS_SLOTS: usize = 8;
 
 /// What a worker tells the loop.
-type Message = (RadioPack, Event);
+/// What a worker tells the loop: its pack, the job it ran (a worker
+/// superseded by a newer job is not listened to), and what happened.
+type Message = (RadioPack, u64, Event);
 
 /// Stream `url` into `sink` a chunk at a time, stopping when `cancel` is
 /// set. The real one is [`http_fetch`]; tests pass their own.
@@ -186,6 +188,8 @@ struct Runtime {
     pin: Pin,
     slot: Arc<PackSlot>,
     cancel: Mutex<Arc<AtomicBool>>,
+    /// The job now running; each spawn takes the next number.
+    job: AtomicU64,
     worker: Mutex<Option<JoinHandle<()>>>,
 }
 
@@ -239,6 +243,7 @@ impl RadioPackService {
                 pin,
                 slot: slot_of(pack),
                 cancel: Mutex::new(Arc::new(AtomicBool::new(false))),
+                job: AtomicU64::new(0),
                 worker: Mutex::new(None),
             })
             .collect();
@@ -399,7 +404,14 @@ impl RadioPackService {
         }
         messages
             .into_iter()
-            .flat_map(|(pack, event)| self.apply(pack, event))
+            .filter(|(pack, job, _)| {
+                // A result from a job since replaced (a remove, then an add
+                // before the old worker wound down, or a scenario restaging
+                // the pack) belongs to nothing now.
+                self.runtime(*pack)
+                    .is_some_and(|r| r.job.load(Ordering::SeqCst) == *job)
+            })
+            .flat_map(|(pack, _, event)| self.apply(pack, event))
             .collect()
     }
 
@@ -465,6 +477,10 @@ impl RadioPackService {
         let data_dir = self.data_dir();
         match file {
             Some(file) => {
+                // Whatever the pack was doing stops: its worker's result
+                // must not land on the staged copy.
+                lock(&runtime.cancel).store(true, Ordering::SeqCst);
+                runtime.job.fetch_add(1, Ordering::SeqCst);
                 runtime.slot.clear();
                 std::fs::create_dir_all(packs_dir(&data_dir))?;
                 std::fs::copy(file, installed_path(&data_dir, pack))?;
@@ -585,8 +601,10 @@ impl RadioPackService {
         // down keeps its own, already set.
         let cancel = Arc::new(AtomicBool::new(false));
         *lock(&runtime.cancel) = Arc::clone(&cancel);
+        let job_id = runtime.job.fetch_add(1, Ordering::SeqCst) + 1;
         let ctx = WorkerCtx {
             pack: runtime.pack,
+            job: job_id,
             data_dir: self.data_dir(),
             pin: runtime.pin.clone(),
             fetch: Arc::clone(&self.inner.fetch),
@@ -615,10 +633,10 @@ impl RadioPackService {
                     "Station pack {} worker failed to start: {err}",
                     runtime.pack.slug()
                 );
-                let _ = self
-                    .inner
-                    .tx
-                    .try_send((runtime.pack, Event::Failed(Failure::Disk)));
+                let _ =
+                    self.inner
+                        .tx
+                        .try_send((runtime.pack, job_id, Event::Failed(Failure::Disk)));
             }
         }
     }

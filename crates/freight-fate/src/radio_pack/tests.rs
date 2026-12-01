@@ -1,6 +1,6 @@
 use std::sync::atomic::AtomicUsize;
 
-use ff_core::radio_packs::install::{Install, PackState};
+use ff_core::radio_packs::install::{Event, Install, PackState};
 use sha2::{Digest, Sha256};
 
 use super::*;
@@ -691,5 +691,36 @@ fn every_result_reads_as_written() {
     assert_eq!(
         row_help(COUNTRY, 1),
         "The Rawhide 98.1, Big Wheel Country 104.5, Prairie Line 95.7 and Big Sky Country 99.3."
+    );
+}
+
+#[test]
+fn a_result_from_a_replaced_job_is_not_listened_to() {
+    // A scenario restaged the pack while an old download was still on its
+    // way; that download's result landed on the new job's update.
+    let m = many(&[]);
+    let dir = tempfile::tempdir().unwrap();
+    let (old, _) = real_pack(dir.path(), "old.pak", b"an old rap", "https://x/old.pak");
+    let old_path = dir.path().join("old.pak");
+    std::fs::write(&old_path, &old).unwrap();
+    m.service.stage(RAP, Some(&old_path)).unwrap();
+    assert!(matches!(
+        m.service.state(RAP).install,
+        Install::Updating { .. }
+    ));
+    // The update ran and its result waits in the channel. A job it
+    // replaced reports a failure, read first.
+    let current = m
+        .service
+        .runtime(RAP)
+        .map(|r| r.job.load(std::sync::atomic::Ordering::SeqCst))
+        .unwrap();
+    lock(&m.service.inner.overflow).push((RAP, current - 1, Event::Failed(Failure::Network)));
+    m.service.poll();
+    assert_eq!(m.service.state(RAP).install, Install::Installed);
+    assert_ne!(
+        std::fs::read(installed_path(&m.data, RAP)).unwrap(),
+        old,
+        "the update went in"
     );
 }
