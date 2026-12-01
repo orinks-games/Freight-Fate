@@ -119,3 +119,18 @@ pub fn download(
     }
     Ok(status)
 }
+
+/// A HEAD request: the status and the `Content-Length` it reports, if any.
+pub fn head(agent: &Agent, url: &str, headers: &[(&str, &str)]) -> Result<(u16, Option<u64>), String> {
+    let mut req = agent.head(url);
+    for (k, v) in headers {
+        req = req.header(*k, *v);
+    }
+    let response = req.call().map_err(|e| describe(&e))?;
+    let length = response
+        .headers()
+        .get("content-length")
+        .and_then(|v| v.to_str().ok())
+        .and_then(|v| v.trim().parse().ok());
+    Ok((response.status().as_u16(), length))
+}

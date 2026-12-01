@@ -50,8 +50,10 @@ use zip::write::SimpleFileOptions;
 
 mod archive;
 mod optional;
+mod split;
 mod streamed;
 pub use optional::{PackSlot, CLIP_EXTENSIONS, RAP_PACK_SLOT};
+pub use split::{split_pack, SplitError};
 pub use streamed::{channel3000_pack_available, LazyPack, StreamedPack};
 use zip::{CompressionMethod, DateTime, ZipArchive, ZipWriter};
 
