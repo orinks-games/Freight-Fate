@@ -82,6 +82,9 @@ pub struct RelayRequest<'a> {
     pub direct_freight: bool,
     /// The board's own seed; the candidate boards draw from it.
     pub seed: i64,
+    /// The driver's own answer to the lane law (`Profile::lane_authority`);
+    /// `None` asks the carrier key.
+    pub lane_authority: Option<crate::models::jobs::cross_border::LaneAuthority>,
 }
 
 impl RelayRequest<'_> {
@@ -93,7 +96,9 @@ impl RelayRequest<'_> {
             Some(key) if !key.is_empty() => key,
             _ => crate::models::start_options::DEFAULT_START_KEY,
         };
-        JobBoard::new(world, Some(0), None).carrier_may_haul(carrier, here, town)
+        JobBoard::new(world, Some(0), None)
+            .with_lane_authority(self.lane_authority)
+            .carrier_may_haul(carrier, here, town)
     }
 }
 
@@ -217,6 +222,7 @@ pub fn best_relay(
                 carrier_key: request.carrier_key,
                 direct_freight: request.direct_freight,
                 came_from: None,
+                lane_authority: request.lane_authority,
             },
         );
         for job in offers {
@@ -333,6 +339,7 @@ pub fn fallback_reposition(
                     carrier_key: request.carrier_key,
                     direct_freight: request.direct_freight,
                     came_from: None,
+                    lane_authority: request.lane_authority,
                 },
             )
             .iter()
@@ -372,6 +379,7 @@ mod tests {
             carrier_key: None,
             direct_freight: false,
             seed: 7,
+            lane_authority: None,
         }
     }
 

@@ -410,6 +410,13 @@ pub fn open_freight_market(ctx: &mut GameContext) -> Vec<Job> {
         );
         return Vec::new();
     }
+    // An application that came due since the terminal last looked is
+    // approved before the board is drawn, so the board and the line agree.
+    if let Some(line) = profile_mut(ctx).approve_border_authority_if_due(false) {
+        ctx.save_profile();
+        ctx.audio.play("ui/notify");
+        ctx.say_with(line, Say::queued());
+    }
     let world = ctx.world;
     let (key, cache, hos) = {
         let p = profile_mut(ctx);
@@ -487,6 +494,7 @@ pub fn open_freight_market(ctx: &mut GameContext) -> Vec<Job> {
                         carrier_key: Some(&p.carrier_key),
                         direct_freight: p.business_status == INDEPENDENT_AUTHORITY,
                         came_from: came_from.as_deref(),
+                        lane_authority: Some(p.lane_authority()),
                     },
                 )
             };
@@ -610,6 +618,7 @@ pub fn relay_load_for_board(ctx: &GameContext, key: &Value, local: &[Job]) -> Op
         carrier_key: Some(&p.carrier_key),
         direct_freight: p.business_status == INDEPENDENT_AUTHORITY,
         seed,
+        lane_authority: Some(p.lane_authority()),
     };
     // Nothing here the driver can take and nothing to relay: the carrier
     // sends the truck empty to the nearest city with a load for it.
@@ -682,6 +691,7 @@ fn add_forced_board_job(
                     carrier_key: Some(&p.carrier_key),
                     direct_freight: p.business_status == INDEPENDENT_AUTHORITY,
                     came_from: None,
+                    lane_authority: Some(p.lane_authority()),
                 },
             )
         })

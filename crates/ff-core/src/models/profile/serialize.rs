@@ -169,6 +169,14 @@ impl Profile {
         );
         d.insert("buy_in_paid".into(), Value::from(self.buy_in_paid));
         d.insert("carryover".into(), Value::from(self.carryover.key()));
+        d.insert(
+            "border_authority".into(),
+            Value::from(self.border_authority.key()),
+        );
+        d.insert(
+            "border_authority_ready_h".into(),
+            Value::from(self.border_authority.ready_at_h()),
+        );
         d.insert("career".into(), {
             let mut career = serde_json::to_value(&self.career).expect("a career serialises");
             // The number the public profile shows, computed here rather
@@ -406,6 +414,19 @@ impl Profile {
             // Missing on every save from 1.9 and from 2.0 builds before the
             // carry-over: native (see `copy_forward` for earlier copies).
             carryover,
+            // Missing on every save before the application existed, and an
+            // unknown value reads as missing: a career already on its own
+            // authority keeps its lanes (held); any other is not held.
+            border_authority: crate::models::border_authority::BorderAuthority::from_key(
+                &s("border_authority", ""),
+                f("border_authority_ready_h", 0.0),
+            )
+            .unwrap_or_else(|| {
+                crate::models::border_authority::BorderAuthority::for_save_without_field(
+                    s("business_status", &defaults.business_status)
+                        == crate::models::business_constants::INDEPENDENT_AUTHORITY,
+                )
+            }),
             career,
             driving_record,
             selection_score: f("selection_score", SAFETY_RECORD_BASELINE),

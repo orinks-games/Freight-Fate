@@ -5395,6 +5395,32 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       carrier without authority loses those and nothing else (688 US
       destinations for Northstar, 663 for Great Lakes Training, Ecorse River
       Cartage and Kittatinny Crossroads).
+- [x] Independent owner-operators apply for Canadian authority (US
+      authority for a Canadian-based driver) in Business status
+      (`models::border_authority`, director brief 2026-12-01). Own authority
+      is domestic until then: 2,500 dollars, about 10 game days, a CDL not
+      suspended and a record under the carrier review floor. Before this an
+      independent kept their last carrier's authority: one who left Great
+      Lakes Training could never cross, one who left Northstar crossed free.
+      Careers already at own authority keep their lanes (held on load).
+- [ ] (Found along the way) Realistic hiring phase 3 (the safety audit) must
+      end Canadian authority when own authority is revoked, and naming the
+      company must move base country onto the company's own record (today
+      it is read off the last carrier key).
+- [ ] (Found along the way) Canadian authority is one filing for every
+      province; real carriers register province by province (Ontario's CVOR
+      is one), and there is no renewal or loss over a later bad record.
+- [ ] (Found along the way) An independent's direct-freight board still
+      runs inside their last carrier's run band and home-state rule
+      (`lane_cap_mi`, `distance_cap_for_carrier`, `run_out_has_load_home`
+      read the carrier key). Measured 2026-12-01, level 25, 200 boards of 8:
+      a Des Plaines Cartage key out of Chicago tops out at 148 miles (a
+      Northstar key: 2,355, 780 loads over 600); a Prairie Link key out of
+      Kansas City at 597 (Northstar: 2,032, 832 over 600); a Chatanika key
+      in Anchorage at 388, all in Alaska, and with Canadian authority held
+      at 2,922 out to BC, Washington and Alberta. Out of Chicago, Kansas
+      City or Seattle a Chatanika independent's board posts nothing: 200
+      empty boards each.
 - [x] Every Alaska site that ships, authored or stand-in, ships inside
       Alaska (director ruling, 2026-11-25), DERIVED from the site's kind;
       exceptions are the Kenai, Seward and Valdez seafood plants (ASSUMED:

@@ -99,6 +99,8 @@ pub struct Scenario {
     /// Tractors the career owns, replacing what it held; the first is the
     /// one driven. Wear and fuel are fresh. `buy_in_paid` is left alone.
     pub owned_trucks: Option<Vec<String>>,
+    /// Trailer program keys the career runs, replacing what it held.
+    pub trailer_programs: Option<Vec<String>>,
     /// A `carriers.json` key the career drives for (or, as an
     /// owner-operator, is leased to). The truck stays where it is.
     pub carrier: Option<String>,
@@ -112,6 +114,10 @@ pub struct Scenario {
     pub copied_from_1_9: bool,
     /// The carry-over state, set directly, last.
     pub carryover: Option<ff_core::models::carryover::Carryover>,
+    /// An independent's Canadian (or US) authority: not_held, held, or
+    /// pending with `border_authority_ready_in_h` hours left. A scenario
+    /// that puts the career at own authority without it stages not_held.
+    pub border_authority: Option<ff_core::models::border_authority::BorderAuthority>,
     /// Credential keys bought outright, replacing what the career held.
     pub endorsements: Option<Vec<String>>,
     /// Local clock, 0 to 24, moved forward to.
@@ -132,6 +138,11 @@ pub struct Scenario {
     /// record band that decides who gets pulled into the inspection lane.
     pub citations: Option<i64>,
     pub out_of_service_events: Option<i64>,
+    /// Hours the CDL stays suspended from now; 0 clears a suspension.
+    pub cdl_suspended_h: Option<f64>,
+    /// Why: suspended (the serious-violation ladder), disqualified (a major
+    /// offense) or lifetime (a second one, no date); clear lifts all three.
+    pub cdl_status: Option<String>,
     /// A full sleep taken: hours of service and fatigue reset.
     pub rested: bool,
     /// The first-run walkthrough taught again on the next drive.
@@ -553,9 +564,31 @@ impl Scenario {
             }
             Some(_) => return Err("owned_trucks must be a list of truck keys".to_string()),
         };
+        let trailer_programs = match args.get("trailer_programs") {
+            None | Some(Value::Null) => None,
+            Some(Value::Array(items)) => {
+                let mut keys = Vec::new();
+                for item in items {
+                    let key = item
+                        .as_str()
+                        .ok_or("trailer_programs must be a list of trailer keys")?;
+                    if ff_core::models::trailers::trailer_type(key).is_none() {
+                        return Err(format!("unknown trailer program {key}"));
+                    }
+                    keys.push(key.to_string());
+                }
+                Some(keys)
+            }
+            Some(_) => return Err("trailer_programs must be a list of trailer keys".to_string()),
+        };
         let carrier = text(args, "carrier")?;
         if let Some(key) = &carrier {
-            if ff_core::models::carriers::carrier(key).is_none() {
+            // A carrier, or a start option's key (an owner-operator start
+            // has no carrier record of its own).
+            let start = ff_core::models::start_options::all_start_options()
+                .into_iter()
+                .any(|option| option.key == *key);
+            if ff_core::models::carriers::carrier(key).is_none() && !start {
                 return Err(format!("no carrier with the key {key}"));
             }
         }
@@ -571,7 +604,28 @@ impl Scenario {
                 )?,
             ),
         };
+        let border_authority = match text(args, "border_authority")? {
+            None => None,
+            Some(key) => {
+                let ready_in = number(args, "border_authority_ready_in_h")?.unwrap_or(240.0);
+                if ready_in < 0.0 {
+                    return Err("border_authority_ready_in_h must be zero or more".to_string());
+                }
+                // The approval hour is placed from the career clock once the
+                // rest of the scenario has moved it (see `apply`).
+                Some(
+                    ff_core::models::border_authority::BorderAuthority::from_key(
+                        &key.to_lowercase(),
+                        ready_in,
+                    )
+                    .ok_or_else(|| {
+                        format!("border_authority must be not_held, pending or held, not {key}")
+                    })?,
+                )
+            }
+        };
         Ok(Scenario {
+            border_authority,
             carrier,
             home_city: text_or_blank(args, "home_city")?,
             first_delivery_city: text_or_blank(args, "first_delivery_city")?,
@@ -591,6 +645,7 @@ impl Scenario {
             reputation: number(args, "reputation")?,
             business,
             owned_trucks,
+            trailer_programs,
             endorsements,
             hour,
             fuel_pct: number(args, "fuel_pct")?,
@@ -601,6 +656,18 @@ impl Scenario {
             chain_wear_pct: number(args, "chain_wear_pct")?,
             chain_repair_links: integer(args, "chain_repair_links")?,
             citations: integer(args, "citations")?,
+            cdl_suspended_h: number(args, "cdl_suspended_h")?,
+            cdl_status: match text(args, "cdl_status")? {
+                None => None,
+                Some(word) => match word.to_lowercase().as_str() {
+                    w @ ("suspended" | "disqualified" | "lifetime" | "clear") => Some(w.to_string()),
+                    other => {
+                        return Err(format!(
+                            "cdl_status must be suspended, disqualified, lifetime or clear, not {other}"
+                        ))
+                    }
+                },
+            },
             out_of_service_events: integer(args, "out_of_service_events")?,
             rested: args.get("rested").and_then(Value::as_bool).unwrap_or(false),
             first_run: args
@@ -780,6 +847,10 @@ pub fn apply(ctx: &mut GameContext, scenario: &Scenario) -> Result<Vec<String>, 
             p.set_business_stage(stage);
             notes.push(format!("Business stage {}.", stage.key()));
         }
+        if let Some(programs) = &scenario.trailer_programs {
+            p.trailer_programs = programs.clone();
+            notes.push(format!("Trailer programs {}.", programs.join(", ")));
+        }
         if let Some(trucks) = &scenario.owned_trucks {
             p.owned_trucks = trucks.clone();
             for key in trucks {
@@ -797,8 +868,15 @@ pub fn apply(ctx: &mut GameContext, scenario: &Scenario) -> Result<Vec<String>, 
             });
         }
         if let Some(key) = &scenario.carrier {
+            // A start option's key takes the name that start gives.
             let name = ff_core::models::carriers::carrier(key)
                 .map(|c| c.name.clone())
+                .or_else(|| {
+                    ff_core::models::start_options::all_start_options()
+                        .into_iter()
+                        .find(|option| option.key == *key)
+                        .map(|option| option.carrier_name.to_string())
+                })
                 .unwrap_or_default();
             p.change_carrier(key, &name);
             notes.push(format!("Carrier {name}."));
@@ -944,6 +1022,35 @@ pub fn apply(ctx: &mut GameContext, scenario: &Scenario) -> Result<Vec<String>, 
             p.driving_record.citation_times = vec![p.game_hours; count.max(0) as usize];
             notes.push(format!("Citations on the record: {count}."));
         }
+        if let Some(hours) = scenario.cdl_suspended_h {
+            p.driving_record.suspended_until_h = p.game_hours + hours.max(0.0);
+            notes.push(format!("CDL suspended for {hours:.0} hours."));
+        }
+        if let Some(status) = scenario.cdl_status.as_deref() {
+            use ff_core::models::enforcement::{SUSPENSION_LIFETIME, SUSPENSION_MAJOR};
+            let record = &mut p.driving_record;
+            match status {
+                "clear" => {
+                    record.lifetime_disqualified = false;
+                    record.suspended_until_h = 0.0;
+                    record.suspension_reason.clear();
+                }
+                "lifetime" => {
+                    record.lifetime_disqualified = true;
+                    record.suspension_reason = SUSPENSION_LIFETIME.to_string();
+                }
+                "disqualified" => {
+                    record.lifetime_disqualified = false;
+                    record.suspension_reason = SUSPENSION_MAJOR.to_string();
+                }
+                _ => {
+                    record.lifetime_disqualified = false;
+                    record.suspension_reason =
+                        ff_core::models::enforcement::SUSPENSION_SERIOUS.to_string();
+                }
+            }
+            notes.push(format!("CDL status {status}."));
+        }
         if let Some(count) = scenario.out_of_service_events {
             p.out_of_service_events = count;
             p.driving_record.out_of_service_times = vec![p.game_hours; count.max(0) as usize];
@@ -1024,6 +1131,28 @@ pub fn apply(ctx: &mut GameContext, scenario: &Scenario) -> Result<Vec<String>, 
     }
     if let Some(hour) = scenario.hour {
         notes.extend(apply_clock(ctx, hour));
+    }
+    // After the clock, so a pending approval counts from the hour staged.
+    if let Some(p) = ctx.profile.as_mut() {
+        use ff_core::models::border_authority::BorderAuthority;
+        let staged = match scenario.border_authority {
+            Some(BorderAuthority::Pending {
+                ready_at_h: ready_in,
+            }) => Some(BorderAuthority::Pending {
+                ready_at_h: p.game_hours + ready_in,
+            }),
+            Some(state) => Some(state),
+            // A scenario that puts the career at own authority starts it
+            // with no authority to leave the country.
+            None if scenario.business.is_some() => Some(BorderAuthority::NotHeld),
+            None => None,
+        };
+        if let Some(state) = staged {
+            // Staged, not played into: the scenario sets the state directly.
+            p.border_authority = state;
+            p.dispatch_board_cache = None;
+            notes.push(format!("Border authority {}.", state.key()));
+        }
     }
     // After the clock: a jump past ten hours rests the driver, and the
     // fatigue asked for must be the one the scenario ends with.

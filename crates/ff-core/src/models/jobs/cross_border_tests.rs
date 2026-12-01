@@ -314,6 +314,7 @@ fn company_board(city: &str, carrier: &str, level: i64, seed: i64) -> Vec<Job> {
         carrier_key: Some(carrier),
         direct_freight: false,
         seed,
+        lane_authority: None,
     };
     relay_load(world, &request, &local, &nearby)
         .map(|relay| relay.job)

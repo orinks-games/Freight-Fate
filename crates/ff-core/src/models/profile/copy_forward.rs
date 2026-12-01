@@ -163,6 +163,22 @@ mod tests {
     }
 
     #[test]
+    fn a_copied_own_authority_career_keeps_its_border_lanes() {
+        use crate::models::border_authority::BorderAuthority;
+        with_data_dir(|_| {
+            let p = copied("Indie19", |d| {
+                d.insert("carrier_key".into(), json!("great_lakes_training"));
+                d.insert("business_status".into(), json!("independent_authority"));
+                d.insert("authority_readiness".into(), json!(true));
+                d.remove("border_authority");
+                d.remove("border_authority_ready_h");
+            });
+            assert_eq!(p.border_authority, BorderAuthority::Held);
+            assert!(p.lane_authority().crosses);
+        });
+    }
+
+    #[test]
     fn a_northstar_career_takes_its_home_from_the_first_delivery_and_its_truck_stays() {
         with_data_dir(|_| {
             let p = copied("North", |d| {
