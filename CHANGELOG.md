@@ -4,6 +4,8 @@
 
 ### Added
 
+- **On Android with TalkBack suspended, text fields have a talking keyboard.** Slide to hear keys, lift to type, flick up or down to move the cursor.
+
 - **On iPhone and iPad, VoiceOver can read the current text in an open field without submitting it.**
 
 - **Tilt steering has a Tilt dead zone setting, and Tilt for full steering now reaches 60 degrees.** Raising either keeps small phone movements from steering.

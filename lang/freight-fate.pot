@@ -47812,6 +47812,36 @@ msgstr ""
 
 #: crates/freight-fate/src/states/text_entry.rs
 msgid ""
+"The keyboard is at the bottom of the screen, in the same rows as the "
+"phone's own keyboard, with the numbers along the top. Slide a finger to "
+"find a key, and lift to type it. Delete is at the right end of the fourth "
+"row, and Done at the right end of the bottom row. Above the keyboard is the "
+"text field: touch it to hear what you typed. Flick up or down anywhere to "
+"move the cursor through it. Flick down with two fingers to cancel."
+msgstr ""
+
+#: crates/freight-fate/src/states/text_entry.rs
+msgid "Shift"
+msgstr ""
+
+#: crates/freight-fate/src/states/text_entry.rs
+msgid "Symbols"
+msgstr ""
+
+#: crates/freight-fate/src/states/text_entry.rs
+msgid "Letters"
+msgstr ""
+
+#: crates/freight-fate/src/states/text_entry.rs
+msgid "Delete"
+msgstr ""
+
+#: crates/freight-fate/src/states/text_entry.rs
+msgid "Done"
+msgstr ""
+
+#: crates/freight-fate/src/states/text_entry.rs
+msgid ""
 "Type with the on-screen keyboard. In the text field, choose Characters in "
 "the VoiceOver rotor, then flick up or down to move the cursor. Use Delete "
 "to remove the character before the cursor, Return to confirm, or a "
@@ -47870,6 +47900,45 @@ msgstr ""
 
 #: crates/freight-fate/src/states/text_entry.rs
 msgid "Empty."
+msgstr ""
+
+#: crates/freight-fate/src/states/text_entry.rs
+msgid "Beginning of field"
+msgstr ""
+
+#: crates/freight-fate/src/states/text_entry.rs
+msgid "End of field"
+msgstr ""
+
+#. placeholders: {passed}
+#: crates/freight-fate/src/states/text_entry.rs
+msgid "{passed}, beginning of field"
+msgstr ""
+
+#. placeholders: {passed}
+#: crates/freight-fate/src/states/text_entry.rs
+msgid "{passed}, end of field"
+msgstr ""
+
+#: crates/freight-fate/src/states/text_entry.rs
+msgid "Text field"
+msgstr ""
+
+#. placeholders: {label}
+#: crates/freight-fate/src/states/text_entry.rs
+msgid "{label}, empty"
+msgstr ""
+
+#: crates/freight-fate/src/states/text_entry.rs
+msgid "Shift on"
+msgstr ""
+
+#: crates/freight-fate/src/states/text_entry.rs
+msgid "Shift off"
+msgstr ""
+
+#: crates/freight-fate/src/states/text_entry.rs
+msgid "Numbers and symbols"
 msgstr ""
 
 #: crates/freight-fate/src/states/text_entry.rs
@@ -49556,10 +49625,6 @@ msgstr ""
 
 #: lang/extra.pot
 msgid "insert"
-msgstr ""
-
-#: lang/extra.pot
-msgid "Delete"
 msgstr ""
 
 #: lang/extra.pot

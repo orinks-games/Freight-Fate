@@ -447,6 +447,13 @@ impl SdlShell {
     #[cfg(not(touch_screen))]
     pub fn set_text_field(&mut self, _open: bool) {}
 
+    /// Follow the active screen: the talking keyboard is up over a text
+    /// field, so the raw fingers go to the field.
+    #[cfg(target_os = "android")]
+    pub fn set_talking_keyboard(&mut self, on: bool) {
+        self.android_touch.set_talking_keyboard(on);
+    }
+
     #[cfg(target_os = "ios")]
     pub(super) fn set_native_field(
         &mut self,

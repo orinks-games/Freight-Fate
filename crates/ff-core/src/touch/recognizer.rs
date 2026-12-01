@@ -28,7 +28,9 @@ use std::collections::BTreeMap;
 use super::{FingerEvent, FingerKind, Gesture, MAX_TRAVEL_POINTS};
 
 mod geometry;
+mod stroke;
 use geometry::{along, centroid, direction, pair_angle, wrap_degrees, Direction, Point};
+pub use stroke::Stroke;
 
 /// How long a still pair of fingers waits before it is the horn.
 const HOLD_S: f64 = 0.35;
