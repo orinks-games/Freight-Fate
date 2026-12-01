@@ -40,6 +40,8 @@ pub mod profile_integrity_invariants;
 pub mod profile_invariants;
 pub mod radio;
 pub mod radio_content;
+pub mod radio_packs;
+pub mod radio_rap;
 pub mod radio_rotation;
 pub mod rumble;
 pub mod session_end;

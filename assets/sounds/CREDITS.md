@@ -55,7 +55,8 @@ current idle, start, and shutdown cues.
 | Concrete bridge deck bed | `vehicle/bridge_deck.ogg` | Seamless equal-power loop cut from "over the bridge Highway drive interior" by gecop (https://freesound.org/people/gecop/sounds/521767/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), high-passed at 130 Hz |
 | Tire whine on grooved concrete | `vehicle/tined_whine.ogg` | Broadband textured grooved-concrete tire hum synthesized in-repo (FHWA random transverse tining spectrum with tire-cavity resonance and tread hiss, replacing the earlier pure-sine cut) |
 | Steel grate deck hum | `vehicle/grate_hum.ogg` | Seamless equal-power loop cut from "Brooklyn Bridge steel grate" by Mike_Leister (https://freesound.org/people/Mike_Leister/sounds/488092/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), band-shaped for in-cab playback |
-| Diesel turbocharger spool & release | `vehicle/turbo_spool.wav`, `vehicle/turbo_blowoff.ogg` | Seamless in-cab turbine spool loop synthesized in-repo (steady compressor whine with cab-filtered intake airflow, replacing the earlier looped exterior diesel recording) and turbo deceleration release cut from "Diesel Drive by #3 MZ000007.wav" by DAVESTALKER (https://freesound.org/people/DAVESTALKER/sounds/443321/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), high-passed and trimmed for clean onset and decay |
+| Diesel turbocharger spool & release | `vehicle/turbo_spool.wav`, `vehicle/turbo_blowoff.wav` | In-cab turbo spool loop and lift-off release cut from licensed Splice recordings of Mack trucks (see "Licensed Driving Sounds" below), replacing the earlier synthesized whine and the Freesound exterior release |
+| Rear axle whine | `vehicle/driveline_whine.ogg` | Drive-pinion gear whine synthesized in-repo (`sound-test/synth_driveline_whine.py`), voiced to the whine measured in a licensed in-cab Mack recording; no recording is in the loop |
 | Car, pickup and patrol pass-by | `traffic/car_pass.ogg`, `traffic/pickup_pass.ogg`, `traffic/trooper_pass.ogg` | "Car passing by" by colorsCrimsonTears (https://freesound.org/people/colorsCrimsonTears/sounds/538687/), CC0 1.0; `trooper_pass.ogg` rebuilt on 2026-11-26 from CC0 highway rolling sources (`car_loop.ogg`, `highway_bed.ogg`) with full approach, Doppler peak and receding tail |
 | Semi and box-truck pass-by | `traffic/semi_pass.ogg`, `traffic/box_truck_pass.ogg` | "Semi Pass.wav" by ecfike (https://freesound.org/people/ecfike/sounds/183488/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/); mono cuts from the 0:06–0:12 diesel pass with wind trimmed/reduced and level-matched |
 | Motorcycle pass-by | `traffic/motorcycle_pass.ogg` | "HARLEY DAVIDSON - 2" by SamuelGremaud (https://freesound.org/people/SamuelGremaud/sounds/545763/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/); mono pass cut trimmed and level-matched |
@@ -88,6 +89,11 @@ current idle, start, and shutdown cues.
 The encrypted Career 1.9 sound pack includes commercially licensed sounds
 obtained through Splice. The original source recordings remain local and are
 not distributed in this repository.
+
+| Sound | File | Source |
+| --- | --- | --- |
+| Cab engine, idle to governed speed, on and off the throttle | `engine_stereo/idle.wav`, `low`, `mid`, `midhigh`, `high`, `high_pull`, and the `_coast` loops | Splice "Large Vehicles" pack: in-cab recordings of a 1997 Mack 427 (`SemiTruck_S08IN.858`, `.859`), each loop time-warped to one steady RPM and cut to whole engine cycles |
+| Turbo spool and release | `vehicle/turbo_spool.wav`, `vehicle/turbo_blowoff.wav` | Same pack: the under-hood rush and release of a Mack (`SemiTruckStart_BWU.103`) shaped toward the cab, with the in-cab compressor whistle of a Mack E7-460 (`SemiTruckMac_S08IN.888`) |
 
 ## Weather
 

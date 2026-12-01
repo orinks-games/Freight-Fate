@@ -634,3 +634,49 @@ fn changing_channel_discards_the_old_subscription_check() {
     assert_eq!(MainMenuState::update_check_status(), (false, false));
     app.shutdown();
 }
+
+/// "Download and restart" asks about the rap station once: Yes or No is
+/// saved, the download screen follows, and the question is not due again.
+#[test]
+fn the_rap_station_is_asked_about_once_inside_the_update() {
+    use freight_fate::states::base::{InputEvent, Key, Mods};
+    use freight_fate::states::rap_pack_offer::RapPackOfferState;
+    use freight_fate::states::update::{rap_pack_offer_due, UpdateDownloadState};
+
+    for (row, saved) in [(0, "yes"), (1, "no")] {
+        let mut app = TestApp::new();
+        assert!(rap_pack_offer_due(&app.ctx), "never answered");
+        let mut offer = RapPackOfferState::new(info("1.9.9"), None)
+            .with_download(UpdateDownloadState::in_progress(info("1.9.9")));
+        app.clear_speech();
+        Menu::enter(&mut offer, &mut app.ctx);
+        let heard = app.main_lines().join(" ");
+        assert!(heard.contains("megabyte download"), "{heard}");
+        assert!(heard.contains("Yes"), "{heard}");
+        offer.jump(&mut app.ctx, row);
+        Menu::handle_event(
+            &mut offer,
+            &mut app.ctx,
+            &InputEvent::KeyDown {
+                key: Key::Return,
+                mods: Mods::NONE,
+                text: None,
+                repeat: false,
+            },
+        );
+        assert_eq!(app.ctx.settings.radio_rap_pack, saved);
+        assert_eq!(app.ctx.stack_len(), 1, "the download screen follows");
+        assert!(!rap_pack_offer_due(&app.ctx), "not asked twice");
+        assert_eq!(
+            app.ctx
+                .services
+                .radio_packs
+                .state(ff_core::radio_packs::RadioPack::Rap)
+                .install,
+            ff_core::radio_rap::install::Install::NotInstalled,
+            "the download waits for the restart"
+        );
+        app.shutdown();
+        drop(app);
+    }
+}

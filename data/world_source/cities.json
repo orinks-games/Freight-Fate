@@ -8774,10 +8774,7 @@
             "construction",
             "general"
           ],
-          "traits": [
-            "ships_in_state"
-          ],
-          "source_note": "Alaska West Express (Lynden), 1095 Sanduri Street, Fairbanks AK 99701. READ: https://www.lynden.com/awe/about/contact-us/ . Position: OSM way 8958852, the building at that address (address geocode), accessed 2026-11-25. ASSUMED: the yard handles flatbed and heavy freight for the oil fields (the type is a stand-in; the page lists the terminal, not its freight). ships_in_state: hauls to the Slope."
+          "source_note": "Alaska West Express (Lynden), 1095 Sanduri Street, Fairbanks AK 99701. READ: https://www.lynden.com/awe/about/contact-us/ . Position: OSM way 8958852, the building at that address (address geocode), accessed 2026-11-25. ASSUMED: the yard handles flatbed and heavy freight for the oil fields (the type is a stand-in; the page lists the terminal, not its freight). Not ships_in_state since 2026-11-30: READ https://www.lynden.com/awe/ (read 2026-11-30): \"Alaska West Express provides heavy haul and bulk trucking throughout the United States and Canada, specializing in shipments to and from Alaska\", so its freight may leave Alaska by road."
         },
         {
           "name": "Sourdough Express Fairbanks Terminal",
@@ -9052,6 +9049,44 @@
             "general"
           ],
           "source_note": "Costco Wholesale, 330 West Dimond Blvd, Anchorage AK 99515. READ: OSM way 183107551 (shop=wholesale, Costco), accessed 2026-11-25; no Costco page read. Receive-only big-box retail, like the Fairbanks Costco."
+        },
+        {
+          "name": "Copper River Seafoods Anchorage",
+          "type": "food_processor",
+          "lat": 61.221252,
+          "lon": -149.8559272,
+          "ships": [
+            "refrigerated",
+            "food"
+          ],
+          "receives": [
+            "general"
+          ],
+          "source_note": "Copper River Seafoods, Inc., 1400 E. 1st Avenue, Anchorage AK 99501. READ: the company page https://www.copperriverseafoods.com/ (address, read 2026-11-30) and NOAA Fisheries' federal processor permit list https://www.fisheries.noaa.gov/sites/default/files/akro/24ffp_current_processor.htm (Copper River Seafoods, Inc., Anchorage, shoreside processor permits, read 2026-11-30). Position: READ OSM way 772277853, a building named Copper River Seafoods on East 1st Avenue (Nominatim, 2026-11-30); the Census geocoder puts the address 60 m away. ASSUMED: its frozen and fresh product leaves Anchorage by road as well as by sea; no page read gives a share. Not ships_in_state, like the Kenai, Seward and Valdez plants."
+        },
+        {
+          "name": "Alaska West Express Anchorage",
+          "type": "steel_industrial",
+          "lat": 61.162958,
+          "lon": -149.973086,
+          "ships": [
+            "machinery",
+            "steel",
+            "construction"
+          ],
+          "receives": [
+            "machinery",
+            "steel",
+            "construction",
+            "general"
+          ],
+          "cargo": [
+            "machinery",
+            "steel",
+            "construction",
+            "general"
+          ],
+          "source_note": "Alaska West Express (Lynden), 6520 Kulis Drive, Anchorage AK 99502. READ: https://www.lynden.com/awe/about/contact-us/ (address, read 2026-11-30) and https://www.lynden.com/awe/ (read 2026-11-30): \"heavy haul and bulk trucking throughout the United States and Canada, specializing in shipments to and from Alaska\". Position: DERIVED, the centroid of OSM way 1043256985 (Kulis Business Park, the former Kulis Air National Guard Base, landuse=commercial) that Kulis Drive runs through; no OSM object or geocoder match carries the address, so the building is not identified. ASSUMED: machinery, steel and construction freight, as the Fairbanks yard. Not ships_in_state: the page says the company trucks between Alaska, Canada and the lower 48."
         }
       ]
     },
@@ -9631,6 +9666,33 @@
           "lat": 59.23564,
           "lon": -135.463908,
           "source_note": "Read: OpenStreetMap node 2058194642 (amenity=fuel, fuel:diesel=yes, name Delta Western, checked 2026-07-10), OpenStreetMap planet file of 2026-11-16. Diesel is read; truck parking and tractor-trailer access are not claimed."
+        },
+        {
+          "name": "Alaska Marine Lines Haines",
+          "type": "cross_dock",
+          "lat": 59.23707,
+          "lon": -135.45478,
+          "ships": [
+            "general"
+          ],
+          "receives": [
+            "general"
+          ],
+          "source_note": "Alaska Marine Lines (Lynden) Haines Service Center, 758 Union Street, Haines AK 99827. READ: https://www.lynden.com/aml/about/locations/haines/ (address, hours, weekly barge to Seattle, read 2026-11-30; the locations list gives 790 Union Street) and https://www.lynden.com/aml/solutions/southeast-alaska/ (Haines among the barge stops, read 2026-11-30). Position: DERIVED, the centroid of OSM way 8966240 (Union Street, Port Chilkoot); no OSM object or geocoder match carries the address, so the building is not identified. General freight only, as at Skagway. Not ships_in_state: the hinterland of Haines is the Yukon (2026-11-25 ruling)."
+        },
+        {
+          "name": "Haines Packing Company",
+          "type": "food_processor",
+          "lat": 59.17486,
+          "lon": -135.39015,
+          "ships": [
+            "refrigerated",
+            "food"
+          ],
+          "receives": [
+            "general"
+          ],
+          "source_note": "Haines Packing Company, production at 5 Mile Mud Bay Road, Haines AK 99827. READ: the company page https://www.hainespacking.com/about (a seafood processor in Haines, stores in Haines and Whitehorse, read 2026-11-30); Chilkat Valley News 2016-07-14 (https://www.chilkatvalleynews.com/2016/07/14/cannery-canning-again-on-eve-of-centennial/) puts the Haines Packing plant at Letnikof Cove; Edible Alaska 2025-05-22 on its Whitehorse store. Position: READ OSM way 233001316, the pier at Letnikof Cove (OSM names neither the pier nor the plant). DERIVED: its fish reaches Whitehorse by the Haines Highway, the only road out of Haines. Not ships_in_state: the hinterland of Haines is the Yukon (2026-11-25 ruling)."
         }
       ]
     },

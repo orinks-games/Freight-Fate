@@ -5,6 +5,7 @@
 mod controls;
 pub(super) use controls::{row_key, ControlsHardware};
 mod dynamic;
+mod radio_stations;
 mod touch_help;
 mod voice_groups;
 
@@ -537,6 +538,9 @@ impl SettingsCategoryState {
                 }
                 actions.extend([
                     adjust(|s, ctx, d| s.toggle_radio_cab_speakers(ctx, d)),
+                    // Radio stations: Enter opens the list of station
+                    // packs, so Left and Right leave it alone.
+                    adjust(|_s, _ctx, _d| {}),
                     adjust(|s, ctx, d| s.toggle_duck_for_speech(ctx, d)),
                     adjust(|s, ctx, d| s.volume(ctx, "ui_volume", 0.1 * d as f64)),
                 ]);
@@ -942,6 +946,7 @@ impl SettingsCategoryState {
                  speakers in the small cab, and lowering the driver window \
                  brightens it. Clean plays it exactly as the station sends it.",
             ),
+            Self::radio_stations_row(),
             row(
                 dyn_label(|s| {
                     format!(

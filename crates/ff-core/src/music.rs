@@ -593,9 +593,10 @@ mod tests {
     }
 
     #[test]
-    fn test_host_segments_number_one_hundred_fifty_two() {
-        // 19 voiced stations, 8 breaks each (the asset contract).
-        assert_eq!(ALL_HOST_SEGMENTS.len(), 152);
+    fn test_host_segments_number_one_hundred_sixty() {
+        // 20 voiced stations, 8 breaks each (the asset contract); The
+        // Sticky's 8 come from its optional pack.
+        assert_eq!(ALL_HOST_SEGMENTS.len(), 160);
         assert_eq!(ROADHOUSE_HOST_SEGMENTS[0].key, "host_roadhouse_01");
         assert_eq!(
             ROADHOUSE_HOST_SEGMENTS[0].title,

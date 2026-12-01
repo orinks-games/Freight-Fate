@@ -88,6 +88,14 @@ bookmarks usable.
 - [x] Pre-alpha audio realism pass (2026-11-24): removed a baked-in repeating 3 kHz beep burst from `traffic/highway_bed.ogg`, suppressed highway slab seams while crossing bridge spans (`road_texture.rs`) while lowering `BRIDGE_DECK_LEVEL` and `BRIDGE_JOINT_LEVEL`, added the recut `engine_stereo/high` boundary in `hearken_clips.rs`, softened automatic shift ducking/clunk levels in `driving_updates.rs`, and stopped `ramp_crossing.rs` from playing `events/ramp_light_green` on yellow passes.
 - [x] (Found along the way) Pre-alpha automatic upshift timing: under power, the engine note drops during the shift and a single clunk marks the next gear taking load.
 - [x] (Found along the way) Blend separate high-RPM Mack pull and coast recordings by engine load when supplied by the licensed pack.
+- [x] Matched Mack cab engine set, real turbo and axle whine (2026-11-30): every band of the stereo cab engine has a pull loop and, where the recordings allow, a coast loop, blended by throttle; cut from the Mack 427 coast and pull recordings with seam, narrow-tone and channel-balance checks (`/mnt/project-files/mack-engine/report.md`). The turbo spool and release are cut from Mack turbo recordings. A rear axle whine on `CH_DIFF` follows driveshaft speed, its level set by load (`ff_core::sim::driveline_whine::DrivelinePhase`, reported on the agent server's STATE line; it is derived from the drive every frame, so a scenario cannot hold it).
+- [ ] (Found along the way) Mack engine, turbo and axle whine levels are first guesses for Orinks's ear, from the audition clips in `/mnt/project-files/mack-engine/audition/`; the real in-cab turbo whistle sits near 10.7 kHz, far higher than the old synthesized one.
+- [x] Launch through the low gears (2026-11-30, Orinks: the first five gears sounded like the engine revving with the truck not moving): an upshift the revs have earned under power is taken in any gear, not only from fifth, so no gear waits on the 2,200 limiter; full throttle shifts gears 1 to 5 at 1,775 RPM (plus the grade's raise), and a skip out of the low box is taken when the landing gear still accelerates the rig at 1.35 m/s^2 (Orinks picked skips at full weight, 2026-11-30: the heavy hauler at gross keeps about 1.6 in the landing gear on the flat, 1.49 at the 1 percent grade where skips already stop, less 0.14 for room). An empty heavy hauler goes 3-5-7-9-10, half load 2-4-6-8-9-10 and gross 1-3-5-6-7-8-9-10; above a 1 percent grade every truck takes every gear, and at gross 60 percent engine wear or 30 percent damage on the flat (40 and 20 on a 1 percent grade) turns the skip off. Of the catalog's 35 trucks at gross the weaker twelve go 1-3-4-5; six sit within 0.1 of the threshold in fifth and change between 3-5 and 3-4 with a slight rise. The July ruling that each low gear revs out then waits is retired. A loaded launch to 30 mph takes 12.5 s against 15.1 on the old build.
+- [x] Stepped cab engine (2026-11-30, second and third passes on the same change): 12 pull and 10 coast loops plus idle, cut about every 6 percent of RPM from the Mack 427 sweeps and its two steady highway cruises, listed in the pack's band table (`engine_stereo/ladder/bands.json`); neighbours hand over at equal power inside a 6 percent pitch window, and only loops near the engine's speed run. Where the truck dwells (cruise at 55 to 70 mph, the top of a gear) loops run 3 to 8 seconds, several chained from more than one sweep. Pull and coast hand over between 4 and 16 percent engine load, so a lift changes the sound within a fraction of a second and a part-throttle cruise plays the pull side alone. The cutter rejects a window far quieter than the rest (the idle tail of 858 once shipped as the 1,970 RPM pull) and one whose lines fit a half or a third of its RPM. A fourth pass evened each loop along its length and held the turbo whistle recorded in some takes at the loop's quiet level, so nothing in a loop swells and comes back with it (Orinks heard one every few seconds in the 65 mph cruise). A pack without the table plays the five bands.
+- [ ] (Found along the way) No Mack recording has in-gear sound between idle and about 1,050 RPM, or coasting between 720 and 1,110 RPM, so the engine still stretches there: on the throttle from 689 to 987 RPM and above 2,089, off it from 764 to 1,043 and above 1,813. A recording in those ranges would replace the stretch.
+- [ ] (Found along the way) Three loops the truck can dwell on are under 3 seconds because only fast sweeps cover them: the 1,236 RPM pull (2.5 s, cruise near 55 mph), the 1,389 RPM pull (2.7 s, near 60 mph) and the 1,970 RPM pull (1.5 s, the top of a gear). A steady recording at those speeds would lengthen them.
+- [ ] (Found along the way) The turbo is 6 dB louder with the driver window all the way down: a first guess for Orinks's ear.
+- [ ] (Found along the way) The axle whine changes only in level between drive and coast, from one loop; a separate coast-side recording would give coast its own character.
 - [ ] (Found along the way) Pre-alpha audio follow-up: replace the temporary Mack shutdown source with a cleaner single-perspective spin-down recording.
 - [ ] (Found along the way) Grate hum level (`HUM.level`), hold (`HUM_MIN_S`) and pitch pick (grate a, 5 inch bars, raised 4 dB) are first guesses for Orinks's ear.
 - [ ] (Found along the way) `start_at grating` stages at highway speed, so the Main Street Bridge, 0.9 mile from Jacksonville, cannot be reached at 30 or 45 mph; drives at those speeds use Cape Fear Memorial.
@@ -128,7 +136,16 @@ bookmarks usable.
 - [ ] (Found along the way) Six Florida legs named I-95 ride Florida's Turnpike for about 13 miles (West Palm Beach, Port St. Lucie, Coral Springs and Jacksonville to Miami and Palm Bay). The route is a reasonable truck choice; the label is what is wrong. Name the road the legs drive, or split the highway name where they change roads. On `feat/career-2.0` (2026-11-22, Florida and Georgia roads) Port Saint Lucie to Coral Springs and to Miami are renamed Florida's Turnpike, and West Palm Beach to Palm Bay is split at Port Saint Lucie with its southern piece on the Turnpike.
 - [ ] (Found along the way) Florida and Georgia roads (2026-11-22): billboards for the new legs, four tolls still unpriced, and seventeen long legs with no stop a tractor-trailer can use. Detail under "Florida and Georgia roads".
 - [ ] (Found along the way) Alabama, Mississippi and South Carolina roads (2026-11-23): billboards for the new legs, Grenada to Oxford off MS 7 for two posted bridges, and long legs with no stop a tractor-trailer can use. Detail under "Alabama, Mississippi and South Carolina roads".
-- [ ] (Found along the way, 2026-11-25) 60 US cities (all 36 towns of the missing roads pass, Alaska, Plattsburgh and Cape May among them) and all 149 Canadian cities have no street chains in `data/facility_approaches.json`, so a player leaving one of their sites starts on the leg and a delivery comes in on the made-up 5 mile approach (driven with Facility streets on: Reading to Lancaster left Sealed Air onto US-222 and docked at Armstrong World Industries). The builder was the Python `tools/build_facility_approaches.py`, deleted in a62d3e33; port it into `cargo tools` and build their chains. Its own small defect: the agent server's `start_at departure` fails from those cities, and the fallback it stages carries a generic load with the default destination type, so it calls a store a freight terminal.
+- [ ] (Found along the way, 2026-11-25) 60 US cities (all 36 towns of the missing roads pass, Alaska, Plattsburgh and Cape May among them) have no street chains in `data/facility_approaches.json`, so a player leaving one of their sites starts on the leg and a delivery comes in on the made-up 5 mile approach (driven with Facility streets on: Reading to Lancaster left Sealed Air onto US-222 and docked at Armstrong World Industries). The Canadian cities have chains since 2026-11-30 (next bullet). The builder was the Python `tools/build_facility_approaches.py`, deleted in a62d3e33; it is now `cargo tools facility-approaches`, with the street router, the yard-road rule and the street detail ported, but it routes Canadian cities only: the US run still needs the Census town boundaries read (the Canadian judge reads Statistics Canada's population centres) and the kept-chain matcher (`chain_match.py`) ported, since US rows carry chains from before the street detail. Its own small defect: the agent server's `start_at departure` fails from those cities, and the fallback it stages carries a generic load with the default destination type, so it calls a store a freight terminal.
+- [x] (Found along the way, 2026-11-30) Canadian street chains landed (2.0): of the 1,240 Canadian facilities, 437 stand at a real mapped site, and 320 of those now have a turn-by-turn street chain from the city (103 of the 150 cities have at least one), plus 620 chains from the ramp terminals a delivery can arrive at. Each street's limit is labelled: 633 miles read from a posted sign, 341 from the province's unposted default (in town or out, judged by Statistics Canada's 2021 population centres), 34 assumed past the driveway. The other 803 facilities sit on the city's representative spot and keep the made-up approach by design.
+- [ ] (Found along the way, 2026-11-30) 117 Canadian sites at a real mapped location have no chain: 73 because the roads at the site do not join the city's streets (a motorway, water or a closed road between, or the site was matched across town), 30 because the path is shorter than the playable floor, 7 over the search budget, 3 with a private yard road over a mile, 2 beyond 18 miles, 1 gated, 1 with no road near it. 47 cities have no chain at all. The disconnected ones are worth a look city by city.
+- [ ] (Found along the way, 2026-11-30) Street chains take the shortest path by miles, so a chain from a ramp can thread a run of residential streets where a truck would stay on the arterial (the Highway 410 exit 13 chain to the CN Brampton terminal names 24 streets). True of the US chains too. Weighting by road class, or refusing residential streets mid-chain, is a design call for the owner.
+- [ ] (Found along the way, 2026-11-30) On a long street chain the truck spends most of the chain at corner speed. Found when the exit assist matrix's pick moved to Abbotsford (6 km, eleven turns from the ramp): 15 of its 72 cases crawled under 5 mph for 10 to 17 minutes, 7 presets on the plain chain and all 8 with street lights and signs on, where the truck also stops about 400 metres short of a stop sign and inches up 20 metres at a time. A United States chain of the same shape (Bentonville Food Processing Plant from Fayetteville) fails the same 15 the same way, so it is the long chain, not the Canadian data. A person's drive of the Abbotsford chain on All assists at the relaxed pace (2026-11-30) held about 10 km/h through every short block, with cruise set to 60 on a 48 street, and built to the limit only on the one 1.6 km block. Unconfirmed reading: the speed keeper's corner window is sized in real seconds, so at the relaxed pace it covers a whole short block. The matrix is pinned to the Albert Lea chain it always drove until this is fixed; owner may promote.
+- [ ] (Found along the way, 2026-11-30) A posted Canadian limit is stored rounded to 5 mph (50 km/h reads 30) while the unposted default keeps the exact figure (50 km/h is 31.07), so the same sign value is two numbers in one chain. Check what the driver hears in km/h on each.
+- [ ] (Found along the way, 2026-11-29) The 259 hand-placed Canadian sites (the curated facilities in `cities.json`, against 258 facilities the road snap reached) should be their own endpoint: a curated pin that is already a checked location should be kept as the endpoint instead of being re-matched to the map. Owner decision pending.
+- [ ] (Found along the way, 2026-11-29) French and Canadian words are not in the site matcher: entrepot, usine, Loblaw, Sobeys and Canada Post find no match, so those chains are missed. Quebec has 43 of 110 facilities at a real site (39 percent) and Ontario 155 of 386 (40 percent), nearly equal today. "Metro" is not vetoed in general: Metro Distribution Centre and Metro Frozen Distribution Centre match as Toronto and Mississauga company yards and cross-docks. The passenger-rail veto blocks it only for the intermodal and rail-yard types. The veto did not know VIA Rail, so "Toronto Intermodal Ramp" matched "VIA Toronto Maintenance Centre", a passenger train shop. Fixed on 2026-11-29: VIA Rail is now vetoed, and that ramp matches CPKC Lambton Yard (3.9 miles out, so it keeps the made-up approach). No other Canadian row changed.
+- [ ] (Found along the way, 2026-11-29) The facility endpoint re-sweep was not ported to Rust, so a Canadian re-run rebuilds every row from the map instead of re-judging the rows already kept. Port it before the next Canadian pass.
+- [ ] (Found along the way, 2026-11-29) Canadian road labels carry the bare route number, for example "Boulevard Pierre-Ouellet (138)". Decide whether the number reads aloud as "Route 138" or "Highway 138".
 - [ ] (Found along the way, 2026-11-25) Elmira to Ithaca on NY 13 goes through the real roundabout at Newfield (OpenStreetMap way 909624721), about mile 23 of 31, and the GPS calls it as a bend: "Sharp left, too fast. Slow to 28 miles per hour." It has no roundabout call of its own.
 - [ ] (Found along the way) A whole-map run of the new layer builders (2026-11-05, dry run) would change most legs: lane counts and landmarks mostly by their source notes, villages by about 160 places, and low clearances from 118 legs to 543, mostly real posted bridges under 16 feet in the Northeast. Decide whether to apply it. The low clearances need no listening pass: the GPS no longer speaks them (2026-11-22).
 - [ ] (Found along the way, 2026-11-23) Cape Charles to Norfolk lacks bridge water sound across most of the Chesapeake crossing: the reverse leg has only a short Chesapeake Bay Bridge-Tunnel span, while the remaining catalogued spans are forward-only. Verify reverse spans from a current source before adding positions; do not copy forward offsets.
@@ -3909,8 +3926,9 @@ money and home terminal; only the pay plan and dispatch change. Great Lakes
 stays a starting choice.
 
 - [x] Move to another carrier from Business status at the training fleet.
-- [ ] Changing carriers between the other three is not offered; add it if
-      players ask.
+- [x] Employed company drivers can change carriers between loads. Browse
+      nearby offers or separately review offers that move home, including
+      across the US–Canada border. Great Lakes keeps its graduation gates.
 
 ### October 17 speed-limit dips off the highway (Found along the way)
 
@@ -5369,6 +5387,28 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       Fairbanks, and Carlile and Lynden at Deadhorse (which replace the
       generated yard). Report:
       `/mnt/project-files/alaska-canada-freight/brief-1-report.md`.
+- [x] **Loads out of Alaska (2026-11-30, brief B of "Give Alaska drivers a
+      way out").** Copper River Seafoods and Alaska West Express in
+      Anchorage, and Alaska West Express in Fairbanks (its trait removed,
+      on Lynden's page), ship out of Alaska by road; Haines Packing Company
+      and the Alaska Marine Lines service center give Haines a board.
+      Chatanika Freight Lines carries `highway_home_state` (`AK`): a run
+      with one end in Alaska is capped by the level alone, a run inside
+      Alaska keeps 600 miles, away from Alaska its board posts only loads
+      home, and a run out ends only where a load home waits. Report:
+      `/mnt/project-files/alaska-way-out/brief-b-report.md`.
+- [ ] (Found along the way) About 1 load in 20 from Anchorage and Fairbanks
+      ends where there is no board for the driver: Nikiski and North Pole
+      (refineries whose fuel needs level 16 and the tank and hazmat
+      credentials) and the Fort Knox mine (receives only). A company
+      driver gets dispatch's paid empty move to the nearest town with a
+      load; an owner-operator meets an empty board and drives on empty.
+- [ ] (Found along the way) An owner-operator's boards at Skagway and
+      Haines post fewer than 8 loads from level 4 (Skagway 3.9 to 7.1,
+      Haines 3.5 to 7.0 loads a board): a board slot whose destination takes none of the
+      shipper's freight is dropped, not stepped past. Chatanika's boards
+      step past such a town (brief B); doing it for every carrier changes
+      boards map-wide and needs its own measurement.
 - [ ] (Found along the way) Ship days at the Port of Alaska: TOTE and Matson
       each sail twice a week from Tacoma (Port of Alaska fact sheet); loads
       off the ship could post on those days only.
@@ -5386,6 +5426,32 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       carrier without authority loses those and nothing else (688 US
       destinations for Northstar, 663 for Great Lakes Training, Ecorse River
       Cartage and Kittatinny Crossroads).
+- [x] Independent owner-operators apply for Canadian authority (US
+      authority for a Canadian-based driver) in Business status
+      (`models::border_authority`, director brief 2026-12-01). Own authority
+      is domestic until then: 2,500 dollars, about 10 game days, a CDL not
+      suspended and a record under the carrier review floor. Before this an
+      independent kept their last carrier's authority: one who left Great
+      Lakes Training could never cross, one who left Northstar crossed free.
+      Careers already at own authority keep their lanes (held on load).
+- [ ] (Found along the way) Realistic hiring phase 3 (the safety audit) must
+      end Canadian authority when own authority is revoked, and naming the
+      company must move base country onto the company's own record (today
+      it is read off the last carrier key).
+- [ ] (Found along the way) Canadian authority is one filing for every
+      province; real carriers register province by province (Ontario's CVOR
+      is one), and there is no renewal or loss over a later bad record.
+- [ ] (Found along the way) An independent's direct-freight board still
+      runs inside their last carrier's run band and home-state rule
+      (`lane_cap_mi`, `distance_cap_for_carrier`, `run_out_has_load_home`
+      read the carrier key). Measured 2026-12-01, level 25, 200 boards of 8:
+      a Des Plaines Cartage key out of Chicago tops out at 148 miles (a
+      Northstar key: 2,355, 780 loads over 600); a Prairie Link key out of
+      Kansas City at 597 (Northstar: 2,032, 832 over 600); a Chatanika key
+      in Anchorage at 388, all in Alaska, and with Canadian authority held
+      at 2,922 out to BC, Washington and Alberta. Out of Chicago, Kansas
+      City or Seattle a Chatanika independent's board posts nothing: 200
+      empty boards each.
 - [x] Every Alaska site that ships, authored or stand-in, ships inside
       Alaska (director ruling, 2026-11-25), DERIVED from the site's kind;
       exceptions are the Kenai, Seward and Valdez seafood plants (ASSUMED:
@@ -5498,12 +5564,50 @@ branch. The older Phase A/B plan checklists are not a live completion list.
 - [x] **Whittier tunnel.** Whittier is connected through the Anton Anderson
       Memorial Tunnel, including its published alternating vehicle gates and
       Bear Valley round-trip toll.
-- [ ] **Ferries of any kind.** A verified freight need is required before a
-      ferry becomes a driveable route.
+- [x] **Ferries of any kind.** The ferry is a time jump (owner ruling,
+      2026-11-30): an owner-operator with no load boards at the terminal
+      (Ferry sailings; owner-operators only is the director's decision,
+      following the owner's 2026-08-20 bobtail ruling) and the career
+      resumes at the far port's ferry terminal, the wait and the crossing
+      off duty. Sailings are met on the weekday the game names the day. Alaska Marine Highway
+      timetables and check-in times for all of 2026 are in
+      `data/ferries.json`, read from the operator's season schedules;
+      `docs/ferry-design.md` has the format and the state table.
+- [ ] (Found along the way) **Ferry fares are assumed.** The operator
+      prices only in its booking tool, with prices that rise as space
+      sells, and commercial vehicles through its Commercial Services Desk;
+      every fare in `data/ferries.json` is a stated per-foot assumption until
+      someone prices a sailing.
+- [ ] (Found along the way) **Ferry times are read by eye** from the
+      operator's schedule graphs (about half an hour either way), and the
+      2026-27 winter graphs carry placeholder dates, so which Friday sails
+      direct to Skagway after October is assumed. Re-read from the published
+      timetable when it is out.
+- [ ] (Found along the way) **A menu's intro help is never spoken on
+      desktop when the menu has rows**: F1 reads the focused row's help, and
+      the intro is heard only on an empty menu. Sweep which menus keep
+      information only there.
+- [ ] **Ferry weather cancellations.** No sailing is ever cancelled for
+      weather.
+- [ ] **A full ship.** The Bellingham ships carry 16 or 17 commercial vans,
+      the Aurora 7; the game never runs out of space.
+- [ ] **Cabins.** A cabin aboard changes nothing; the span stays off duty
+      (FMCSA guidance on 395.2, question 12).
+- [ ] **A driven ramp.** Boarding and coming off the ship are not driven.
+- [ ] **Loads that ride a ferry (Brief C)**, company drivers included. The
+      operator takes no trailer over 48 feet, no vehicle over 70 feet on the
+      Bellingham ships or 60 feet on the Aurora and the day boats, and no
+      truck over 70,000 pounds gross, so a 53-foot trailer cannot board.
+- [ ] **Ferry-only towns (Brief D):** Juneau, Ketchikan, Kodiak, Cordova.
+- [ ] **Newfoundland ferry** (Marine Atlantic, North Sydney to Port aux
+      Basques).
+- [ ] **Vancouver Island and Quebec ferries.**
 - [ ] **Cape May–Lewes ferry.** Cape May is on the map since 2026-11-22 and
       the ferry carries trucks across Delaware Bay to Lewes; it waits for
       ferries, and Lewes is not a city yet.
-- [ ] **Whittier–Valdez ferry.** No service or verified freight slice is modeled.
+- [x] **Whittier–Valdez ferry.** M/V Aurora, from mid-January to the end of
+      September in 2026 (overhaul from 1 October to 5 March 2027), as a
+      passage from the terminal; no freight rides it yet.
 - [ ] **Whittier tunnel special movements.** Permits for 10–11 foot loads and
       special Class E openings remain open.
 - [ ] **Whittier overnight parking.** Needs a real, verified facility. Until
@@ -6633,9 +6737,34 @@ a carrier slice (owner, 2026-10-26).
       Flying J travel centers, eight ONroute plazas (truck access
       assumed), Le Domaine fuel and the Réservoir-Dozois rest area on
       Mont-Laurier to Val-d'Or. Postings re-read with km/h kept.
-- [ ] (Found along the way) Second pass of Quebec and northern Ontario
-      stops: Petro-Canada and Ultramar truck stops on the 20 and 40, and
-      fuel on 11 and 17; those links are short and end in towns with fuel.
+- [x] (Found along the way) Second pass of Ontario and Quebec stops
+      (2026-11-28). Before it, 60 of 103 Ontario legs (about 4,400 of
+      8,800 miles) and 32 of 44 Quebec legs had no stop, Peterborough to
+      Ottawa (171 mi) and Barrie to North Bay (156 mi) among them. The
+      list in `docs/stops/ontario-quebec.json` grew from 16 to 106 stops,
+      100 of them with truck access read: 511 Ontario's truck rest area
+      list (every year-round ONroute centre, MTO lay-by, load check and
+      rest area with truck parking; the first pass's ONroutes now read
+      too), Transports Québec's Parc routier open data (year-round aires
+      de service, haltes and truckers' rest areas allowing heavy vehicles,
+      side from the record), and a contributor's check of Highway 69, 400
+      and 417 fuel stops. Six town stations stay assumed, each the only
+      diesel on its stretch.
+- [ ] (Found along the way) Sleep at a 511 Ontario lay-by or rest area
+      is derived from its being on the truck rest area list; no posted
+      time limit was read. A ministry statement on overnight stays would
+      make it a reading. Quebec haltes offer a break only for the same
+      reason.
+- [ ] (Found along the way) After the second pass, 70 of 103 Ontario
+      legs and 26 of 44 Quebec legs have a stop (about 1,600 and 1,300
+      miles without one). Still empty both ways: Longlac to Nipigon,
+      Ottawa to Pembroke, North Bay to Sudbury, Dryden to Ignace, Hearst
+      to Kapuskasing, Temiskaming Shores to Rouyn-Noranda, Rouyn-Noranda
+      to Val-d'Or, and Gatineau to Montreal; empty one way where the only
+      stops are one-sided: Montreal from Mont-Laurier, Trois-Rivières and
+      Sherbrooke, Dryden to Kenora. The Greater Toronto links are short
+      city legs. The 11 and 17 rest areas near Longlac and Petawawa are
+      seasonal on 511 and stay out; 13 off-map 511 sites were left out.
 - [x] (Found along the way) Quebec and Ontario exit lines named a road by
       its bare number ("exit 185 for 255"). `cargo tools osm-exit-routes`
       (2026-11-22) matches each bare number to the OpenStreetMap road
@@ -7625,6 +7754,79 @@ a carrier slice (owner, 2026-10-26).
       131 playlists). `check-radio-streams` now passes its OpenSSL cipher
       string only to an OpenSSL curl, since Windows' Schannel curl refused
       it and failed every HTTPS probe.
+
+### The Sticky 89.9, an optional pack (November 30)
+
+- [x] The Sticky 89.9 (WSTK, catalog id `wstk-sticky`, host `sticky`,
+      playlist `rap`), a nationwide rap station hosted by Tasha V, plays
+      from its own pack, `radio-rap.pak`: 34 songs, 8 host breaks and 7
+      IDs (62,431,838 bytes, SHA-256 `4e54e204...`). The pack is
+      downloaded into the player's data folder and never shipped in a
+      release archive. The clips, their kinds and durations come from
+      `assets/radio-rap/tracks.json`; `cargo tools pack-radio-rap` builds
+      the pack from it, and the release build verifies the pinned copy and
+      refuses an archive that carries it. Optional packs are a table
+      (`assets_pack::OPTIONAL_PACKS`: name, prefix, pin), so another can
+      join.
+- [x] Breaks follow the hosted stations' pattern. The format has no ads,
+      so the ad slots fall back to a host break: host, ID, host, host, ID,
+      host. No other station can reach the pack's host breaks or IDs.
+- [x] The download is one state machine (`ff_core::radio_rap::install`,
+      `RapPack::next`) with a transition table. The update asks once
+      before it restarts; the download runs after the restart. Settings,
+      Audio has a row that adds or removes the station and reads its
+      state. A wrong digest, a dropped connection or a full disk leaves the
+      installed copy alone. The agent server's `status` reports the pack,
+      and `scenario` stages one from a local file (`rap_pack`).
+- [x] With no pack, or a clip that will not read, the station is off the
+      dial and a favorite or last station falls back; a clip that goes
+      missing mid-drive is skipped.
+- [ ] (Found along the way) Publish the pack at its pinned address before
+      the branch merges, or release builds fail at the verify step.
+- [ ] (Found along the way) The manifest marks 17 of the 34 songs
+      explicit, and nothing in the game reads the mark; no station handles
+      explicit songs today.
+- [ ] (Owner, 2026-11-30) Move every station into its own pack, splitting
+      `music.pak` by format, in a later change. Under way: see Station
+      packs below.
+
+### Station packs, the list and the radio rule (December 1)
+
+- [x] Ten station packs in one table (`ff_core::radio_packs`): the
+      Roadhouse, Country, Classic Rock, Blues, Jazz, Oldies, Gospel,
+      Tejano, Synthwave and Rap, each with its stations, playlists and the
+      clips it holds, derived from the station tables (counts match the
+      measured split). A pack is either still in `music.pak` or a pinned
+      download; today only Rap is a download. A `music/` clip of a
+      downloaded pack reads from that pack's slot and never falls through
+      to `music.pak`.
+- [x] One install machine per pack (`radio_packs::install::PackState`,
+      one `next`, a transition table) with a FIFO queue, so packs download
+      one at a time, and an update that keeps the old copy playing until
+      the new one is verified. The choice is saved per pack
+      (`radio_pack_choices`; The Sticky keeps `radio_rap_pack`). One
+      service runs them all, with a test server override, offline
+      sandboxes, and a two-second shutdown bound.
+- [x] Settings, Audio, Radio stations: one row per downloadable pack, and
+      Download all first when the list has two or more. Results are spoken
+      once no drive is running; a launch download or an update says
+      nothing.
+- [x] A downloaded pack's stations are off the dial without it, and come
+      and go mid-drive as the pack does. Without its pack the Roadhouse
+      stays on the dial only with Synthesized music or streamer-safe mode, and
+      plays synthesized music; the Night Line leaves with the pack.
+- [x] A lost station goes to the strongest receivable terrestrial
+      station, then The Eagle, then the synthesized Roadhouse; Synthesized
+      music and streamer-safe mode go to the Roadhouse. A terrestrial landing
+      that will not open goes straight to The Eagle.
+- [x] The agent server's `status` reports every pack, and `scenario`
+      stages any pack installed, absent or from a file (`radio_packs`).
+- [ ] (Found along the way) Brief 2: cut `music.pak` into the packs, pin
+      each one, and the one-time message at start about where to get
+      them.
+- [ ] (Found along the way) Channel 3000 as a download in the same list.
+- [ ] (Found along the way) Resume a cut-off download instead of starting
+      it again.
 
 ### Winter cab, wipers and ice roads (designed November 22)
 

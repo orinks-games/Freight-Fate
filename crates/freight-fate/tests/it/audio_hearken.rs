@@ -14,7 +14,8 @@ use freight_fate::audio::*;
 use hearken::audio::{Call, LoopRegion};
 
 use crate::audio_support::{
-    audio_lock, hearken_rig, shipped_sounds, sine_wav, stereo_engine_loops, HearkenRig,
+    audio_lock, hearken_rig, shipped_sounds, sine_wav, stereo_engine_band_count,
+    stereo_engine_loops, stereo_ladder, HearkenRig,
 };
 
 /// Every facade call must be safe on this backend too.
@@ -95,10 +96,7 @@ fn test_hearken_engine_model_matches_available_cuts() {
     r.engine.engine_start_with(false);
     assert!(r.engine.engine_running());
     if all_engine_cuts() {
-        assert_eq!(
-            r.hearken().engine_bands().len(),
-            stereo_engine_loops().len()
-        );
+        assert_eq!(r.hearken().engine_bands().len(), stereo_engine_band_count());
         assert!(r.hearken().engine_sound().is_none());
         for key in stereo_engine_loops() {
             let Call::Play { looping, mix, .. } = play_call(&r, r.channel(key)) else {
@@ -127,12 +125,58 @@ fn test_hearken_engine_tracks_rpm_within_a_recording() {
     }
     let mut r = hearken_rig();
     r.engine.engine_start_with(false);
-    let (key, native) = STEREO_ENGINE_BANDS[1];
-    let channel = r.channel(key);
-    r.engine.set_engine_rpm_with(native * 1.02, 0.0);
-    let band = r.hearken().engine_bands()[1];
+    let ladder = stereo_ladder();
+    if ladder.is_empty() {
+        let (key, native) = STEREO_ENGINE_BANDS[1];
+        let channel = r.channel(key);
+        r.engine.set_engine_rpm_with(native * 1.02, 0.0);
+        let band = r.hearken().engine_bands()[1];
+        assert!((band.last_rate - 1.02).abs() < 1e-9);
+        assert!((r.rec.last_mix(channel).unwrap().pitch - 1.02).abs() < 1e-6);
+        return;
+    }
+    r.engine.update(1.0);
+    // A pull loop in the middle of the ladder, two percent above its speed.
+    let index = ladder
+        .iter()
+        .position(|(_, rpm, role)| role == "pull" && *rpm > 1200.0)
+        .expect("a pull loop above 1200 RPM");
+    let (key, native, _) = &ladder[index];
+    r.engine.set_engine_rpm_with(native * 1.02, 1.0);
+    let band = r.hearken().engine_bands()[index];
     assert!((band.last_rate - 1.02).abs() < 1e-9);
+    assert!(band.last_volume > 0.0);
+    let channel = r.channel(key);
     assert!((r.rec.last_mix(channel).unwrap().pitch - 1.02).abs() < 1e-6);
+    // From idle to the governor (2,200), every loop heard stays near its speed,
+    // except where no recording exists. These ranges are the ones the
+    // pack's build report lists; a recut that moves them updates both.
+    let stretched: [(&str, &[(i32, i32)]); 2] = [
+        ("pull", &[(689, 987), (2089, 2200)]),
+        ("coast", &[(764, 1043), (1813, 2200)]),
+    ];
+    for (load, side) in [(1.0, "pull"), (0.0, "coast")] {
+        let ranges = stretched.iter().find(|(s, _)| *s == side).unwrap().1;
+        for rpm in (600..=2200).step_by(5) {
+            r.engine.set_engine_rpm_with(f64::from(rpm), load);
+            if ranges
+                .iter()
+                .any(|&(lo, hi)| (lo - 1..=hi + 1).contains(&rpm))
+            {
+                continue;
+            }
+            for band in r.hearken().engine_bands() {
+                if band.last_volume > 0.0 {
+                    assert!(
+                        (band.last_rate - 1.0).abs() <= LADDER_PITCH_WINDOW + 1e-9,
+                        "{rpm} RPM at load {load}: the {} loop plays at {}",
+                        band.native,
+                        band.last_rate
+                    );
+                }
+            }
+        }
+    }
 }
 
 #[test]
@@ -148,10 +192,7 @@ fn test_hearken_engine_voice_setting_switches_models_live() {
     if all_engine_cuts() {
         r.engine.set_engine_voice(false);
         assert!(r.engine.engine_running());
-        assert_eq!(
-            r.hearken().engine_bands().len(),
-            stereo_engine_loops().len()
-        );
+        assert_eq!(r.hearken().engine_bands().len(), stereo_engine_band_count());
         assert!(r.hearken().engine_sound().is_none());
     }
     r.engine.engine_stop();
@@ -238,10 +279,7 @@ fn test_hearken_silent_engine_start_skips_the_ignition_crank() {
         .iter()
         .any(|k| k == "engine/start"));
     if all_engine_cuts() {
-        assert_eq!(
-            r.hearken().engine_bands().len(),
-            stereo_engine_loops().len()
-        );
+        assert_eq!(r.hearken().engine_bands().len(), stereo_engine_band_count());
     } else {
         assert!(r.hearken().engine_bands().is_empty());
         assert!(r.hearken().engine_sound().is_none());

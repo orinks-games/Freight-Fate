@@ -203,8 +203,11 @@ impl CityMenuState {
             return;
         }
         let p = profile(ctx);
-        let mut cands =
-            ff_core::models::jobs::reachable_cities_for(ctx.world, &p.current_city, &p.carrier_key);
+        let mut cands = ff_core::models::jobs::reachable_cities_with(
+            ctx.world,
+            &p.current_city,
+            p.lane_authority(),
+        );
         cands.sort_by(|a, b| a.1.partial_cmp(&b.1).unwrap_or(std::cmp::Ordering::Equal));
         let mut nearby: Vec<String> = cands
             .iter()
@@ -530,7 +533,8 @@ impl CityMenuState {
         let (activated, reminders) = {
             let p = profile_mut(ctx);
             let now = p.game_hours;
-            let activated = p.career.activate_pending(now, false);
+            let mut activated = p.career.activate_pending(now, false);
+            activated.extend(p.approve_border_authority_if_due(false));
             let reminders = p.career.take_unacknowledged_grants();
             if !activated.is_empty() {
                 p.dispatch_board_cache = None;
@@ -992,16 +996,35 @@ impl Menu for CityMenuState {
         // fuel. Company drivers will get ASSIGNED repositions from
         // dispatch instead (ROADMAP).
         if is_owner_operator(status) {
+            // In Alaska the help also names the ferry, where an
+            // owner-operator who wants out without a load already looks
+            // (director, 2026-11-30). Whole lines, so each is translated.
+            let bobtail_help = if crate::states::city::in_alaska(ctx) {
+                "Drive empty to a nearby city for its dispatch board. Costs fuel and hours of \
+                 service, no load, no pay. The ferry to Bellingham sails from Haines and Skagway."
+            } else {
+                "Drive empty to a nearby city for its dispatch board. Costs fuel and hours of \
+                 service, no load, no pay."
+            };
             items.push(
                 MenuItem::new(
                     "Drive to a nearby city without a trailer",
                     |s: &mut Self, ctx| s.bobtail(ctx),
                 )
-                .help(
-                    "Drive empty to a nearby city for its dispatch board. Costs fuel and hours \
-                     of service, no load, no pay.",
-                ),
+                .help(bobtail_help),
             );
+            // The same owner-operator test as the bobtail (the director's
+            // decision of 2026-11-30, following the owner's 2026-08-20
+            // bobtail ruling): the truck is the driver's to put on a ship.
+            if crate::states::city::has_sailings(ctx) {
+                items.push(
+                    MenuItem::new("Ferry sailings", |_s: &mut Self, ctx| {
+                        let state = crate::states::city::FerrySailingsState::new(ctx);
+                        ctx.push_state(state);
+                    })
+                    .help(crate::states::city::ferry_row_help(ctx)),
+                );
+            }
         }
         if !no_carrier {
             items.push(

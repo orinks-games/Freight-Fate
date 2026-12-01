@@ -1342,6 +1342,7 @@ pub fn build_driving(ctx: &mut GameContext, hit: &Hit, opts: &RoadOptions) -> (D
         profile.owned_trailers = previous.owned_trailers.clone();
         profile.trailer_programs = previous.trailer_programs.clone();
         profile.buy_in_paid = previous.buy_in_paid;
+        profile.border_authority = previous.border_authority;
         profile.carrier_key = previous.carrier_key.clone();
         profile.carrier_name = previous.carrier_name.clone();
         // And a staged 1.9 carry-over: where the driver lives and the choice

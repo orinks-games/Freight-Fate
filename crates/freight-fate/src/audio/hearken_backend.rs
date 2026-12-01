@@ -127,16 +127,30 @@ pub(super) struct LoopEntry {
     pub rate: Option<f64>,
 }
 
-/// One band of the multisample ring, as BASS kept it, with the playback
+/// What one engine loop plays within its RPM band.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum BandRole {
+    /// The band's only loop, at the band's whole weight.
+    Solo,
+    /// The on-throttle half of a pair, weighted by the square root of throttle.
+    Pull,
+    /// The off-throttle half, weighted by the square root of what is left.
+    Coast,
+}
+
+/// One loop of the multisample ring, as BASS kept it, with the playback
 /// rate in place of BASS's frequency.
 pub(super) struct EngineBand {
     pub native: f64,
     pub sound: Sound,
     pub last_rate: f64,
     pub last_volume: f64,
+    /// The RPM band this loop belongs to, from idle (0) up.
+    pub band: usize,
+    pub role: BandRole,
 }
 
-/// A read-only view of one engine band, for tests and diagnostics.
+/// A read-only view of one engine loop, for tests and diagnostics.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct HearkenEngineBand {
     pub native: f64,
@@ -145,6 +159,8 @@ pub struct HearkenEngineBand {
     pub last_rate: f64,
     /// The last volume applied to the band.
     pub last_volume: f64,
+    pub band: usize,
+    pub role: BandRole,
 }
 
 /// A previous music sound still fading out during a crossfade, along with
@@ -233,6 +249,8 @@ pub struct HearkenBackend {
     /// The recorded classic loop, when that voice is selected.
     pub(super) engine_sound: Option<Sound>,
     pub(super) engine_bands: Vec<EngineBand>,
+    /// The stepped engine's loops, one per band; empty for five bands.
+    pub(super) engine_ladder: Vec<super::hearken_ladder::LadderLoop>,
     pub(super) engine_stereo_ring: bool,
     pub(super) engine_voice_classic: bool,
     pub(super) engine_ignition: ff_core::engine_audio::IgnitionPlayback<Sound>,
@@ -335,6 +353,7 @@ impl HearkenBackend {
             engine_running: false,
             engine_sound: None,
             engine_bands: Vec::new(),
+            engine_ladder: Vec::new(),
             engine_stereo_ring: false,
             engine_voice_classic: false,
             engine_ignition: ff_core::engine_audio::IgnitionPlayback::Inactive,
@@ -434,19 +453,23 @@ impl HearkenBackend {
     /// The bytes for one playback of `key`, through the recorder and the
     /// key filter, as BASS's `sfx_stream` asked for them.
     pub(super) fn sfx_bytes(&mut self, key: &str) -> Option<Arc<[u8]>> {
-        if let Some(recorder) = self.requested_keys.as_mut() {
-            recorder.push(key.to_string());
-        }
-        if let Some(filter) = &self.key_filter {
-            if !filter(key) {
-                return None;
-            }
+        if !self.sfx_allowed(key) {
+            return None;
         }
         let Some((data, _ext)) = FfClips::sfx(key) else {
             log::warn!("Missing sound: {key}");
             return None;
         };
         Some(data)
+    }
+
+    /// Notes `key` as requested and says whether the key filter lets it
+    /// play; every sound start passes through here.
+    pub(super) fn sfx_allowed(&mut self, key: &str) -> bool {
+        if let Some(recorder) = self.requested_keys.as_mut() {
+            recorder.push(key.to_string());
+        }
+        self.key_filter.as_ref().is_none_or(|filter| filter(key))
     }
 
     /// Start `key` as `start` says, on `bus`; `None` when there is nothing
@@ -804,6 +827,8 @@ impl HearkenBackend {
                 sound: band.sound,
                 last_rate: band.last_rate,
                 last_volume: band.last_volume,
+                band: band.band,
+                role: band.role,
             })
             .collect()
     }

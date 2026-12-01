@@ -1,9 +1,9 @@
 {
   "about": "Curated stops for the Ontario and Quebec legs, placed by cargo tools osm-stops --stops. lat, lon, reach_mi, season and heading steer placement; every other key is the stop as the game reads it. A stop whose season is not 'year round' is left out.",
   "truck_access": {
-    "read": 6,
-    "assumed": 10,
-    "about": "Stops whose tractor-trailer access was read from a source, and those where it is assumed with the reason in source. The Flying J centers carry hgv=yes in OpenStreetMap; the ONroute plazas, Le Domaine and the Réservoir-Dozois rest area have no source either way."
+    "read": 100,
+    "assumed": 6,
+    "about": "Stops whose tractor-trailer access was read from a source, and those where it is assumed with the reason in source. The Flying J centers carry hgv=yes in OpenStreetMap; the ONroute centres and the Ontario laybys and rest areas are read from 511 Ontario's truck rest area list; the Quebec rest and service areas, Le Domaine and Réservoir-Dozois from Transports Québec's Parc routier open data; Herb's Travel Plaza and several Highway 69 and 400 fuel stops from a contributor's check of listings and reviews. The assumed ones are town fuel stations, the only diesel on their stretch."
   },
   "stops": [
     {
@@ -194,7 +194,11 @@
       "reach_mi": 0.3,
       "heading": "Westbound",
       "actions": [
-        "fuel"
+        "park",
+        "save",
+        "fuel",
+        "food",
+        "break"
       ],
       "services": [
         "parking",
@@ -203,14 +207,14 @@
         "food",
         "restrooms"
       ],
-      "parking": "unknown",
+      "parking": "confirmed",
       "directions": [
         "both"
       ],
       "curation": "curated",
       "vehicle_access": "tractor_trailer",
-      "vehicle_access_basis": "assumed",
-      "source": "Confirmed a service plaza: ONroute runs the Highway 401 service centres, and OSM maps this one as highway=services. Position and name read from OSM way 338688734 (OpenStreetMap planet extract 2026-11-16), an ONroute service centre on Highway 401; open 24/7 read from OSM. Diesel assumed for an ONroute centre, not tagged. Side derived: an Ontario 401 centre on the north side serves westbound traffic, the south side eastbound. Tractor-trailer access assumed, not verified; parking capacity is not claimed. Leg mile projected onto the leg's road. Truck parking is not verified, so the stop offers fuel only."
+      "vehicle_access_basis": "read",
+      "source": "Confirmed a service plaza: ONroute runs the Highway 401 service centres, and OSM maps this one as highway=services. Position and name read from OSM way 338688734 (OpenStreetMap planet extract 2026-11-16), an ONroute service centre on Highway 401; open 24/7 read from OSM. Diesel assumed for an ONroute centre, not tagged. Side derived: an Ontario 401 centre on the north side serves westbound traffic, the south side eastbound. Leg mile projected onto the leg's road. Truck parking, toilets and food read from 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28) (Service Centre on Highway 401, westbound, Between Exit # 56 and # 63: truck parking Y, fuel Y, lavatory Y, food yes, open year-round). No overnight stay is claimed."
     },
     {
       "name": "ONroute Tilbury South",
@@ -220,7 +224,11 @@
       "reach_mi": 0.3,
       "heading": "Eastbound",
       "actions": [
-        "fuel"
+        "park",
+        "save",
+        "fuel",
+        "food",
+        "break"
       ],
       "services": [
         "parking",
@@ -229,14 +237,14 @@
         "food",
         "restrooms"
       ],
-      "parking": "unknown",
+      "parking": "confirmed",
       "directions": [
         "both"
       ],
       "curation": "curated",
       "vehicle_access": "tractor_trailer",
-      "vehicle_access_basis": "assumed",
-      "source": "Confirmed a service plaza: ONroute runs the Highway 401 service centres, and OSM maps this one as highway=services. Position and name read from OSM way 338688735 (OpenStreetMap planet extract 2026-11-16), an ONroute service centre on Highway 401; open 24/7 assumed (ONroute centres run around the clock; this one's hours are not tagged). Diesel assumed for an ONroute centre, not tagged. Side derived: an Ontario 401 centre on the north side serves westbound traffic, the south side eastbound. Tractor-trailer access assumed, not verified; parking capacity is not claimed. Leg mile projected onto the leg's road. Truck parking is not verified, so the stop offers fuel only."
+      "vehicle_access_basis": "read",
+      "source": "Confirmed a service plaza: ONroute runs the Highway 401 service centres, and OSM maps this one as highway=services. Position and name read from OSM way 338688735 (OpenStreetMap planet extract 2026-11-16), an ONroute service centre on Highway 401; open 24/7 assumed (ONroute centres run around the clock; this one's hours are not tagged). Diesel assumed for an ONroute centre, not tagged. Side derived: an Ontario 401 centre on the north side serves westbound traffic, the south side eastbound. Leg mile projected onto the leg's road. Truck parking, toilets and food read from 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28) (Service Centre on Highway 401, eastbound, Between Exit # 56 and # 63: truck parking Y, fuel Y, lavatory Y, food yes, open year-round). No overnight stay is claimed."
     },
     {
       "name": "ONroute Cambridge North",
@@ -246,7 +254,11 @@
       "reach_mi": 0.3,
       "heading": "Westbound",
       "actions": [
-        "fuel"
+        "park",
+        "save",
+        "fuel",
+        "food",
+        "break"
       ],
       "services": [
         "parking",
@@ -255,14 +267,14 @@
         "food",
         "restrooms"
       ],
-      "parking": "unknown",
+      "parking": "confirmed",
       "directions": [
         "both"
       ],
       "curation": "curated",
       "vehicle_access": "tractor_trailer",
-      "vehicle_access_basis": "assumed",
-      "source": "Confirmed a service plaza: ONroute runs the Highway 401 service centres, and OSM maps this one as highway=services. Position and name read from OSM way 338397359 (OpenStreetMap planet extract 2026-11-16), an ONroute service centre on Highway 401; open 24/7 assumed (ONroute centres run around the clock; this one's hours are not tagged). Diesel assumed for an ONroute centre, not tagged. Side derived: an Ontario 401 centre on the north side serves westbound traffic, the south side eastbound. Tractor-trailer access assumed, not verified; parking capacity is not claimed. Leg mile projected onto the leg's road. Truck parking is not verified, so the stop offers fuel only."
+      "vehicle_access_basis": "read",
+      "source": "Confirmed a service plaza: ONroute runs the Highway 401 service centres, and OSM maps this one as highway=services. Position and name read from OSM way 338397359 (OpenStreetMap planet extract 2026-11-16), an ONroute service centre on Highway 401; open 24/7 assumed (ONroute centres run around the clock; this one's hours are not tagged). Diesel assumed for an ONroute centre, not tagged. Side derived: an Ontario 401 centre on the north side serves westbound traffic, the south side eastbound. Leg mile projected onto the leg's road. Truck parking, toilets and food read from 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28) (Service Centre on Highway 401, westbound, Between Hwy 6 and Hwy 24: truck parking Y, fuel Y, lavatory Y, food yes, open year-round). No overnight stay is claimed."
     },
     {
       "name": "ONroute Cambridge South",
@@ -272,7 +284,11 @@
       "reach_mi": 0.3,
       "heading": "Eastbound",
       "actions": [
-        "fuel"
+        "park",
+        "save",
+        "fuel",
+        "food",
+        "break"
       ],
       "services": [
         "parking",
@@ -281,14 +297,14 @@
         "food",
         "restrooms"
       ],
-      "parking": "unknown",
+      "parking": "confirmed",
       "directions": [
         "both"
       ],
       "curation": "curated",
       "vehicle_access": "tractor_trailer",
-      "vehicle_access_basis": "assumed",
-      "source": "Confirmed a service plaza: ONroute runs the Highway 401 service centres, and OSM maps this one as highway=services. Position and name read from OSM way 338371886 (OpenStreetMap planet extract 2026-11-16), an ONroute service centre on Highway 401; open 24/7 assumed (ONroute centres run around the clock; this one's hours are not tagged). Diesel assumed for an ONroute centre, not tagged. Side derived: an Ontario 401 centre on the north side serves westbound traffic, the south side eastbound. Tractor-trailer access assumed, not verified; parking capacity is not claimed. Leg mile projected onto the leg's road. Truck parking is not verified, so the stop offers fuel only."
+      "vehicle_access_basis": "read",
+      "source": "Confirmed a service plaza: ONroute runs the Highway 401 service centres, and OSM maps this one as highway=services. Position and name read from OSM way 338371886 (OpenStreetMap planet extract 2026-11-16), an ONroute service centre on Highway 401; open 24/7 assumed (ONroute centres run around the clock; this one's hours are not tagged). Diesel assumed for an ONroute centre, not tagged. Side derived: an Ontario 401 centre on the north side serves westbound traffic, the south side eastbound. Leg mile projected onto the leg's road. Truck parking, toilets and food read from 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28) (Service Centre on Highway 401, eastbound, Between Hwy 6 and Hwy 24: truck parking Y, fuel Y, lavatory Y, food yes, open year-round). No overnight stay is claimed."
     },
     {
       "name": "ONroute Trenton North",
@@ -298,7 +314,11 @@
       "reach_mi": 0.3,
       "heading": "Westbound",
       "actions": [
-        "fuel"
+        "park",
+        "save",
+        "fuel",
+        "food",
+        "break"
       ],
       "services": [
         "parking",
@@ -307,14 +327,14 @@
         "food",
         "restrooms"
       ],
-      "parking": "unknown",
+      "parking": "confirmed",
       "directions": [
         "both"
       ],
       "curation": "curated",
       "vehicle_access": "tractor_trailer",
-      "vehicle_access_basis": "assumed",
-      "source": "Confirmed a service plaza: ONroute runs the Highway 401 service centres, and OSM maps this one as highway=services. Position and name read from OSM way 338648434 (OpenStreetMap planet extract 2026-11-16), an ONroute service centre on Highway 401; open 24/7 read from OSM. Diesel assumed for an ONroute centre, not tagged. Side derived: an Ontario 401 centre on the north side serves westbound traffic, the south side eastbound. Tractor-trailer access assumed, not verified; parking capacity is not claimed. Leg mile projected onto the leg's road. Truck parking is not verified, so the stop offers fuel only."
+      "vehicle_access_basis": "read",
+      "source": "Confirmed a service plaza: ONroute runs the Highway 401 service centres, and OSM maps this one as highway=services. Position and name read from OSM way 338648434 (OpenStreetMap planet extract 2026-11-16), an ONroute service centre on Highway 401; open 24/7 read from OSM. Diesel assumed for an ONroute centre, not tagged. Side derived: an Ontario 401 centre on the north side serves westbound traffic, the south side eastbound. Leg mile projected onto the leg's road. Truck parking, toilets and food read from 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28) (Service Centre on Highway 401, westbound, Between Upper Canada & Dickinson Road: truck parking Y, fuel Y, lavatory Y, food yes, open year-round). No overnight stay is claimed."
     },
     {
       "name": "ONroute Trenton South",
@@ -324,7 +344,11 @@
       "reach_mi": 0.3,
       "heading": "Eastbound",
       "actions": [
-        "fuel"
+        "park",
+        "save",
+        "fuel",
+        "food",
+        "break"
       ],
       "services": [
         "parking",
@@ -333,14 +357,14 @@
         "food",
         "restrooms"
       ],
-      "parking": "unknown",
+      "parking": "confirmed",
       "directions": [
         "both"
       ],
       "curation": "curated",
       "vehicle_access": "tractor_trailer",
-      "vehicle_access_basis": "assumed",
-      "source": "Confirmed a service plaza: ONroute runs the Highway 401 service centres, and OSM maps this one as highway=services. Position and name read from OSM way 338648439 (OpenStreetMap planet extract 2026-11-16), an ONroute service centre on Highway 401; open 24/7 assumed (ONroute centres run around the clock; this one's hours are not tagged). Diesel assumed for an ONroute centre, not tagged. Side derived: an Ontario 401 centre on the north side serves westbound traffic, the south side eastbound. Tractor-trailer access assumed, not verified; parking capacity is not claimed. Leg mile projected onto the leg's road. Truck parking is not verified, so the stop offers fuel only."
+      "vehicle_access_basis": "read",
+      "source": "Confirmed a service plaza: ONroute runs the Highway 401 service centres, and OSM maps this one as highway=services. Position and name read from OSM way 338648439 (OpenStreetMap planet extract 2026-11-16), an ONroute service centre on Highway 401; open 24/7 assumed (ONroute centres run around the clock; this one's hours are not tagged). Diesel assumed for an ONroute centre, not tagged. Side derived: an Ontario 401 centre on the north side serves westbound traffic, the south side eastbound. Leg mile projected onto the leg's road. Truck parking, toilets and food read from 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28) (Service Centre on Highway 401, eastbound, 7 km west of Trenton: truck parking Y, fuel Y, lavatory Y, food yes, open year-round). No overnight stay is claimed."
     },
     {
       "name": "ONroute Mallorytown North",
@@ -350,7 +374,11 @@
       "reach_mi": 0.3,
       "heading": "Westbound",
       "actions": [
-        "fuel"
+        "park",
+        "save",
+        "fuel",
+        "food",
+        "break"
       ],
       "services": [
         "parking",
@@ -359,14 +387,14 @@
         "food",
         "restrooms"
       ],
-      "parking": "unknown",
+      "parking": "confirmed",
       "directions": [
         "both"
       ],
       "curation": "curated",
       "vehicle_access": "tractor_trailer",
-      "vehicle_access_basis": "assumed",
-      "source": "Confirmed a service plaza: ONroute runs the Highway 401 service centres, and OSM maps this one as highway=services. Position and name read from OSM way 338671717 (OpenStreetMap planet extract 2026-11-16), an ONroute service centre on Highway 401; open 24/7 assumed (ONroute centres run around the clock; this one's hours are not tagged). Diesel assumed for an ONroute centre, not tagged. Side derived: an Ontario 401 centre on the north side serves westbound traffic, the south side eastbound. Tractor-trailer access assumed, not verified; parking capacity is not claimed. Leg mile projected onto the leg's road. Truck parking is not verified, so the stop offers fuel only."
+      "vehicle_access_basis": "read",
+      "source": "Confirmed a service plaza: ONroute runs the Highway 401 service centres, and OSM maps this one as highway=services. Position and name read from OSM way 338671717 (OpenStreetMap planet extract 2026-11-16), an ONroute service centre on Highway 401; open 24/7 assumed (ONroute centres run around the clock; this one's hours are not tagged). Diesel assumed for an ONroute centre, not tagged. Side derived: an Ontario 401 centre on the north side serves westbound traffic, the south side eastbound. Leg mile projected onto the leg's road. Truck parking, toilets and food read from 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28) (Service Centre on Highway 401, westbound, Between Exit # 675 and # 687: truck parking Y, fuel Y, lavatory Y, food yes, open year-round). No overnight stay is claimed."
     },
     {
       "name": "ONroute Mallorytown South",
@@ -376,7 +404,11 @@
       "reach_mi": 0.3,
       "heading": "Eastbound",
       "actions": [
-        "fuel"
+        "park",
+        "save",
+        "fuel",
+        "food",
+        "break"
       ],
       "services": [
         "parking",
@@ -385,14 +417,14 @@
         "food",
         "restrooms"
       ],
-      "parking": "unknown",
+      "parking": "confirmed",
       "directions": [
         "both"
       ],
       "curation": "curated",
       "vehicle_access": "tractor_trailer",
-      "vehicle_access_basis": "assumed",
-      "source": "Confirmed a service plaza: ONroute runs the Highway 401 service centres, and OSM maps this one as highway=services. Position and name read from OSM way 236134060 (OpenStreetMap planet extract 2026-11-16), an ONroute service centre on Highway 401; open 24/7 assumed (ONroute centres run around the clock; this one's hours are not tagged). Diesel assumed for an ONroute centre, not tagged. Side derived: an Ontario 401 centre on the north side serves westbound traffic, the south side eastbound. Tractor-trailer access assumed, not verified; parking capacity is not claimed. Leg mile projected onto the leg's road. Truck parking is not verified, so the stop offers fuel only."
+      "vehicle_access_basis": "read",
+      "source": "Confirmed a service plaza: ONroute runs the Highway 401 service centres, and OSM maps this one as highway=services. Position and name read from OSM way 236134060 (OpenStreetMap planet extract 2026-11-16), an ONroute service centre on Highway 401; open 24/7 assumed (ONroute centres run around the clock; this one's hours are not tagged). Diesel assumed for an ONroute centre, not tagged. Side derived: an Ontario 401 centre on the north side serves westbound traffic, the south side eastbound. Leg mile projected onto the leg's road. Truck parking, toilets and food read from 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28) (Service Centre on Highway 401, eastbound, Between Exit # 675 and # 687: truck parking Y, fuel Y, lavatory Y, food yes, open year-round). No overnight stay is claimed."
     },
     {
       "name": "Le Domaine",
@@ -416,12 +448,12 @@
       ],
       "curation": "curated",
       "vehicle_access": "tractor_trailer",
-      "vehicle_access_basis": "assumed",
-      "source": "Position read from OSM node 5737019507 (services, Le Domaine) and way 419744777 (fuel, operator Garage Kevin B. Murphy), OpenStreetMap planet extract 2026-11-16, the one fuel stop on Route 117 through the La Vérendrye reserve between Grand-Remous and Louvicourt. Diesel, food and year-round opening assumed, not read. Tractor-trailer access assumed, not verified; parking capacity is not claimed. Leg mile projected onto the leg's road. Truck parking is not verified, so the stop offers fuel only."
+      "vehicle_access_basis": "read",
+      "source": "Position read from OSM node 5737019507 (services, Le Domaine) and way 419744777 (fuel, operator Garage Kevin B. Murphy), OpenStreetMap planet extract 2026-11-16, the one fuel stop on Route 117 through the La Vérendrye reserve between Grand-Remous and Louvicourt. Read: Transports Québec lists Le Domaine as a service area on Route 117 with heavy vehicles allowed, open permanently, fuel, restaurant and toilets (Parc routier open data, https://www.donneesquebec.ca/recherche/dataset/parc-routier, version 20261020). Diesel assumed at a fuel pump open to heavy vehicles. Parking capacity is not claimed. Leg mile projected onto the leg's road. Truck parking is not verified, so the stop offers fuel only."
     },
     {
       "name": "Réservoir-Dozois rest area",
-      "type": "public_rest_area",
+      "type": "truck_parking",
       "lat": 47.52691,
       "lon": -77.12969,
       "reach_mi": 0.3,
@@ -434,14 +466,2398 @@
       "services": [
         "parking"
       ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Position and name read from OSM node 1829923220 (highway=rest_area, Aire de repos de Réservoir-Dozois (Sureau), toilets=no), OpenStreetMap planet extract 2026-11-16, on Route 117 in the La Vérendrye reserve. Read: Transports Québec lists it as a rest area for truck drivers (Aire de repos pour camionneurs) with heavy vehicles allowed and open permanently (Parc routier open data, https://www.donneesquebec.ca/recherche/dataset/parc-routier, version 20261020); sleep read from that kind. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "ONroute Barrie",
+      "type": "service_plaza",
+      "lat": 44.35248,
+      "lon": -79.68805,
+      "reach_mi": 0.3,
+      "heading": "Northbound",
+      "actions": [
+        "park",
+        "save",
+        "fuel",
+        "food",
+        "break"
+      ],
+      "services": [
+        "parking",
+        "diesel",
+        "gasoline",
+        "food",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Confirmed a service plaza: ONroute runs the Highway 400 service centres, and OSM maps this one as highway=services. Position and name read from OSM way 338832328 (OpenStreetMap Canada extract (Geofabrik) 2026-11-28). Diesel assumed for an ONroute centre, not tagged. Side derived from the plaza's position against the leg's road: east of the southbound road, so it serves northbound traffic. Leg mile projected onto the leg's road. Truck parking, toilets and food read from 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28) (Service Centre on Highway 400, northbound, 201 Fairview Road: truck parking Y, fuel Y, lavatory Y, food yes, open year-round). No overnight stay is claimed."
+    },
+    {
+      "name": "ONroute Innisfil",
+      "type": "service_plaza",
+      "lat": 44.24669,
+      "lon": -79.67135,
+      "reach_mi": 0.3,
+      "heading": "Southbound",
+      "actions": [
+        "park",
+        "save",
+        "fuel",
+        "food",
+        "break"
+      ],
+      "services": [
+        "parking",
+        "diesel",
+        "gasoline",
+        "food",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Confirmed a service plaza: ONroute runs the Highway 400 service centres, and OSM maps this one as highway=services. Position and name read from OSM way 357220967 (OpenStreetMap Canada extract (Geofabrik) 2026-11-28). Diesel assumed for an ONroute centre, not tagged. Side derived from the plaza's position against the leg's road: west of the road, so it serves southbound traffic. Leg mile projected onto the leg's road. Truck parking, toilets and food read from 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28) (Service Centre on Highway 400, southbound, Hwy 400 South: truck parking Y, fuel Y, lavatory Y, food yes, open year-round). No overnight stay is claimed."
+    },
+    {
+      "name": "ONroute King City",
+      "type": "service_plaza",
+      "lat": 43.89512,
+      "lon": -79.55793,
+      "reach_mi": 0.3,
+      "heading": "Northbound",
+      "actions": [
+        "park",
+        "save",
+        "fuel",
+        "food",
+        "break"
+      ],
+      "services": [
+        "parking",
+        "diesel",
+        "gasoline",
+        "food",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Confirmed a service plaza: ONroute runs the Highway 400 service centres, and OSM maps this one as highway=services. Position and name read from OSM way 172877401 (OpenStreetMap Canada extract (Geofabrik) 2026-11-28). Diesel assumed for an ONroute centre, not tagged. Side derived from the plaza's position against the leg's road: east of the southbound road, so it serves northbound traffic; open 24/7 read from OSM. Leg mile projected onto the leg's road. Truck parking, toilets and food read from 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28) (Service Centre on Highway 400, northbound, Between King Rd and Major Mackenzie: truck parking Y, fuel Y, lavatory Y, food yes, open year-round). No overnight stay is claimed."
+    },
+    {
+      "name": "ONroute Dutton",
+      "type": "service_plaza",
+      "lat": 42.64416,
+      "lon": -81.56063,
+      "reach_mi": 0.3,
+      "heading": "Eastbound",
+      "actions": [
+        "park",
+        "save",
+        "fuel",
+        "food",
+        "break"
+      ],
+      "services": [
+        "parking",
+        "diesel",
+        "gasoline",
+        "food",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Confirmed a service plaza: ONroute runs the Highway 401 service centres, and OSM maps this one as highway=services. Position and name read from OSM way 338978724 (OpenStreetMap Canada extract (Geofabrik) 2026-11-28). Diesel assumed for an ONroute centre, not tagged. Side derived from the plaza's position against the leg's road: on the south side, so it serves eastbound traffic. Leg mile projected onto the leg's road. Truck parking, toilets and food read from 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28) (Service Centre on Highway 401, eastbound, Between Exit West Lorne # 137 and Dutton # 149: truck parking Y, fuel Y, lavatory Y, food yes, open year-round). No overnight stay is claimed."
+    },
+    {
+      "name": "ONroute West Lorne",
+      "type": "service_plaza",
+      "lat": 42.65072,
+      "lon": -81.55634,
+      "reach_mi": 0.3,
+      "heading": "Westbound",
+      "actions": [
+        "park",
+        "save",
+        "fuel",
+        "food",
+        "break"
+      ],
+      "services": [
+        "parking",
+        "diesel",
+        "gasoline",
+        "food",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Confirmed a service plaza: ONroute runs the Highway 401 service centres, and OSM maps this one as highway=services. Position and name read from OSM way 338978727 (OpenStreetMap Canada extract (Geofabrik) 2026-11-28). Diesel assumed for an ONroute centre, not tagged. Side derived from the plaza's position against the leg's road: on the north side, so it serves westbound traffic. Leg mile projected onto the leg's road. Truck parking, toilets and food read from 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28) (Service Centre on Highway 401, westbound, Between Lorne and Dutton 5 km from Exit # 149: truck parking Y, fuel Y, lavatory Y, food yes, open year-round). No overnight stay is claimed."
+    },
+    {
+      "name": "ONroute Morrisburg",
+      "type": "service_plaza",
+      "lat": 44.94334,
+      "lon": -75.13024,
+      "reach_mi": 0.3,
+      "heading": "Eastbound",
+      "actions": [
+        "park",
+        "save",
+        "fuel",
+        "food",
+        "break"
+      ],
+      "services": [
+        "parking",
+        "diesel",
+        "gasoline",
+        "food",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Confirmed a service plaza: ONroute runs the Highway 401 service centres, and OSM maps this one as highway=services. Position and name read from OSM way 338680118 (OpenStreetMap Canada extract (Geofabrik) 2026-11-28). Diesel assumed for an ONroute centre, not tagged. Side derived from the plaza's position against the leg's road: on the south side, so it serves eastbound traffic. Leg mile projected onto the leg's road. Truck parking, toilets and food read from 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28) (Service Centre on Highway 401, eastbound, Between Exit # 750 and # 758: truck parking Y, fuel Y, lavatory Y, food yes, open year-round). No overnight stay is claimed."
+    },
+    {
+      "name": "ONroute Ingleside",
+      "type": "service_plaza",
+      "lat": 44.97283,
+      "lon": -75.08127,
+      "reach_mi": 0.3,
+      "heading": "Westbound",
+      "actions": [
+        "park",
+        "save",
+        "fuel",
+        "food",
+        "break"
+      ],
+      "services": [
+        "parking",
+        "diesel",
+        "gasoline",
+        "food",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Confirmed a service plaza: ONroute runs the Highway 401 service centres, and OSM maps this one as highway=services. Position and name read from OSM way 338675105 (OpenStreetMap Canada extract (Geofabrik) 2026-11-28). Diesel assumed for an ONroute centre, not tagged. Side derived from the plaza's position against the leg's road: on the north side, so it serves westbound traffic. Leg mile projected onto the leg's road. Truck parking, toilets and food read from 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28) (Service Centre on Highway 401, westbound, Between Upper Canada & Dickinson Road: truck parking Y, fuel Y, lavatory Y, food yes, open year-round). No overnight stay is claimed."
+    },
+    {
+      "name": "Herb's Travel Plaza",
+      "type": "travel_center",
+      "lat": 45.46624,
+      "lon": -74.67704,
+      "reach_mi": 0.3,
+      "actions": [
+        "park",
+        "save",
+        "fuel",
+        "food",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking",
+        "diesel",
+        "gasoline",
+        "food",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Position and name read from OSM way 92381176 (OpenStreetMap Canada extract (Geofabrik) 2026-11-28), at Highway 417 exit 27 near Vankleek Hill. Open 24 hours with truck parking read by a contributor from the plaza's listing, 2026-11-28. Diesel, food and restrooms assumed for a truck travel plaza, not read. Leg mile projected onto the leg's road; it sits off the highway at the exit."
+    },
+    {
+      "name": "Kamouraska rest area",
+      "type": "public_rest_area",
+      "lat": 47.4865,
+      "lon": -69.8679,
+      "reach_mi": 0.4,
+      "heading": "Westbound",
+      "actions": [
+        "park",
+        "save",
+        "break"
+      ],
+      "services": [
+        "parking",
+        "food",
+        "restrooms"
+      ],
       "parking": "limited",
       "directions": [
         "both"
       ],
       "curation": "curated",
       "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: Transports Québec road park 'Halte de Kamouraska' on Autoroute 20 at Saint-Philippe-de-Néri, from the Parc routier open data (https://www.donneesquebec.ca/recherche/dataset/parc-routier, layer ms:parc_routier, version 20261020, record updated 20100308): heavy vehicles allowed (acvehlourd Oui), open permanent (peroperat), fuel Non, restaurant Non, light food Oui, toilets Oui. Position read from the record. No overnight stay is claimed; the record does not say. Side read from the record (direction Ouest, side G): it serves westbound traffic. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Monadnocks rest area",
+      "type": "public_rest_area",
+      "lat": 47.4901,
+      "lon": -69.861,
+      "reach_mi": 0.4,
+      "heading": "Eastbound",
+      "actions": [
+        "park",
+        "save",
+        "break"
+      ],
+      "services": [
+        "parking",
+        "food",
+        "restrooms"
+      ],
+      "parking": "limited",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: Transports Québec road park 'Halte des Monadnocks' on Autoroute 20 at Saint-Philippe-de-Néri, from the Parc routier open data (https://www.donneesquebec.ca/recherche/dataset/parc-routier, layer ms:parc_routier, version 20261020, record updated 20100308): heavy vehicles allowed (acvehlourd Oui), open permanent (peroperat), fuel Non, restaurant Non, light food Oui, toilets Oui. Position read from the record. No overnight stay is claimed; the record does not say. Side read from the record (direction Est, side D): it serves eastbound traffic. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Portage rest area",
+      "type": "public_rest_area",
+      "lat": 47.7761,
+      "lon": -69.5915,
+      "reach_mi": 0.4,
+      "heading": "Eastbound",
+      "actions": [
+        "park",
+        "save",
+        "break"
+      ],
+      "services": [
+        "parking",
+        "restrooms"
+      ],
+      "parking": "limited",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: Transports Québec road park 'Halte du Portage' on Autoroute 20 at Notre-Dame-du-Portage, from the Parc routier open data (https://www.donneesquebec.ca/recherche/dataset/parc-routier, layer ms:parc_routier, version 20261020, record updated 20230130): heavy vehicles allowed (acvehlourd Oui), open permanent (peroperat), fuel Non, restaurant Non, light food Non, toilets Oui. Position read from the record. No overnight stay is claimed; the record does not say. Side read from the record (direction Est, side D): it serves eastbound traffic. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Catherine-Day truck rest area",
+      "type": "truck_parking",
+      "lat": 45.3857,
+      "lon": -72.0102,
+      "reach_mi": 0.4,
+      "heading": "Eastbound",
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: Transports Québec road park 'Halte Catherine-Day' on Autoroute 10 at Sherbrooke, from the Parc routier open data (https://www.donneesquebec.ca/recherche/dataset/parc-routier, layer ms:parc_routier, version 20261020, record updated 20190213): heavy vehicles allowed (acvehlourd Oui), open permanent (peroperat), fuel Non, restaurant Non, light food Non, toilets Non. Position read from the record. Sleep read from the kind: the ministry lists it as a rest area for truck drivers. Side read from the record (direction Est, side D): it serves eastbound traffic. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Curtis rest area",
+      "type": "public_rest_area",
+      "lat": 45.0597,
+      "lon": -72.0823,
+      "reach_mi": 0.4,
+      "heading": "Northbound",
+      "actions": [
+        "park",
+        "save",
+        "break"
+      ],
+      "services": [
+        "parking",
+        "food",
+        "restrooms"
+      ],
+      "parking": "limited",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: Transports Québec road park 'Halte Curtis' on Autoroute 55 at Stanstead-Est, from the Parc routier open data (https://www.donneesquebec.ca/recherche/dataset/parc-routier, layer ms:parc_routier, version 20261020, record updated 20250930): heavy vehicles allowed (acvehlourd Oui), open permanent (peroperat), fuel Non, restaurant Non, light food Oui, toilets Oui. Position read from the record. No overnight stay is claimed; the record does not say. Side read from the record (direction Nord, side D): it serves northbound traffic. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Daveluyville rest area",
+      "type": "public_rest_area",
+      "lat": 46.1859,
+      "lon": -72.1054,
+      "reach_mi": 0.4,
+      "heading": "Eastbound",
+      "actions": [
+        "park",
+        "save",
+        "break"
+      ],
+      "services": [
+        "parking",
+        "food",
+        "restrooms"
+      ],
+      "parking": "limited",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: Transports Québec road park 'Halte de Daveluyville' on Autoroute 20 at Daveluyville, from the Parc routier open data (https://www.donneesquebec.ca/recherche/dataset/parc-routier, layer ms:parc_routier, version 20261020, record updated 20250930): heavy vehicles allowed (acvehlourd Oui), open permanent (peroperat), fuel Non, restaurant Non, light food Oui, toilets Oui. Position read from the record. No overnight stay is claimed; the record does not say. Side read from the record (direction Est, side G): it serves eastbound traffic. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Lac-à-la-Truite rest area",
+      "type": "public_rest_area",
+      "lat": 46.1955,
+      "lon": -72.0937,
+      "reach_mi": 0.4,
+      "heading": "Westbound",
+      "actions": [
+        "park",
+        "save",
+        "break"
+      ],
+      "services": [
+        "parking",
+        "food",
+        "restrooms"
+      ],
+      "parking": "limited",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: Transports Québec road park 'Halte du Lac-à-la-Truite' on Autoroute 20 at Daveluyville, from the Parc routier open data (https://www.donneesquebec.ca/recherche/dataset/parc-routier, layer ms:parc_routier, version 20261020, record updated 20250930): heavy vehicles allowed (acvehlourd Oui), open permanent (peroperat), fuel Non, restaurant Oui, light food Non, toilets Oui. Position read from the record. No overnight stay is claimed; the record does not say. Side read from the record (direction Ouest, side G): it serves westbound traffic. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Villeroy rest area",
+      "type": "public_rest_area",
+      "lat": 46.3878,
+      "lon": -71.8442,
+      "reach_mi": 0.4,
+      "heading": "Westbound",
+      "actions": [
+        "park",
+        "save",
+        "break"
+      ],
+      "services": [
+        "parking",
+        "food",
+        "restrooms"
+      ],
+      "parking": "limited",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: Transports Québec road park 'Halte de Villeroy' on Autoroute 20 at Villeroy, from the Parc routier open data (https://www.donneesquebec.ca/recherche/dataset/parc-routier, layer ms:parc_routier, version 20261020, record updated 20250930): heavy vehicles allowed (acvehlourd Oui), open permanent (peroperat), fuel Non, restaurant Non, light food Oui, toilets Oui. Position read from the record. No overnight stay is claimed; the record does not say. Side read from the record (direction Ouest, side G): it serves westbound traffic. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Chaudière-Appalaches rest area",
+      "type": "public_rest_area",
+      "lat": 46.6975,
+      "lon": -71.3002,
+      "reach_mi": 0.4,
+      "heading": "Eastbound",
+      "actions": [
+        "park",
+        "save",
+        "break"
+      ],
+      "services": [
+        "parking",
+        "food",
+        "restrooms"
+      ],
+      "parking": "limited",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: Transports Québec road park 'Halte de la Chaudière-Appalaches' on Autoroute 20 at Lévis, from the Parc routier open data (https://www.donneesquebec.ca/recherche/dataset/parc-routier, layer ms:parc_routier, version 20261020, record updated 20190213): heavy vehicles allowed (acvehlourd Oui), open permanent (peroperat), fuel Non, restaurant Non, light food Oui, toilets Oui. Position read from the record. No overnight stay is claimed; the record does not say. Side read from the record (direction Est, side D): it serves eastbound traffic. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "La Durantaye rest area",
+      "type": "public_rest_area",
+      "lat": 46.8421,
+      "lon": -70.9275,
+      "reach_mi": 0.4,
+      "heading": "Eastbound",
+      "actions": [
+        "park",
+        "save",
+        "break"
+      ],
+      "services": [
+        "parking",
+        "food",
+        "restrooms"
+      ],
+      "parking": "limited",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: Transports Québec road park 'Halte de La Durantaye' on Autoroute 20 at Saint-Michel-de-Bellechasse, from the Parc routier open data (https://www.donneesquebec.ca/recherche/dataset/parc-routier, layer ms:parc_routier, version 20261020, record updated 20190213): heavy vehicles allowed (acvehlourd Oui), open permanent (peroperat), fuel Non, restaurant Non, light food Oui, toilets Oui. Position read from the record. No overnight stay is claimed; the record does not say. Side read from the record (direction Est, side D): it serves eastbound traffic. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Saint-Michel-de-Bellechasse rest area",
+      "type": "public_rest_area",
+      "lat": 46.8475,
+      "lon": -70.9233,
+      "reach_mi": 0.4,
+      "heading": "Westbound",
+      "actions": [
+        "park",
+        "save",
+        "break"
+      ],
+      "services": [
+        "parking",
+        "food",
+        "restrooms"
+      ],
+      "parking": "limited",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: Transports Québec road park 'Halte de Saint-Michel-de-Bellechasse' on Autoroute 20 at Saint-Michel-de-Bellechasse, from the Parc routier open data (https://www.donneesquebec.ca/recherche/dataset/parc-routier, layer ms:parc_routier, version 20261020, record updated 20100308): heavy vehicles allowed (acvehlourd Oui), open permanent (peroperat), fuel Non, restaurant Non, light food Oui, toilets Oui. Position read from the record. No overnight stay is claimed; the record does not say. Side read from the record (direction Ouest, side G): it serves westbound traffic. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Point-du-Jour service area",
+      "type": "service_plaza",
+      "lat": 45.8905,
+      "lon": -73.3499,
+      "reach_mi": 0.4,
+      "heading": "Eastbound",
+      "actions": [
+        "park",
+        "save",
+        "food",
+        "break"
+      ],
+      "services": [
+        "parking",
+        "food",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: Transports Québec road park 'Aire de service du Point-du-Jour' on Autoroute 40 at Lavaltrie, from the Parc routier open data (https://www.donneesquebec.ca/recherche/dataset/parc-routier, layer ms:parc_routier, version 20261020, record updated 20250930): heavy vehicles allowed (acvehlourd Oui), open permanent (peroperat), fuel Non, restaurant Non, light food Oui, toilets Oui. Position read from the record. No overnight stay is claimed. Side read from the record (direction Ouest-Est, side D): it serves eastbound traffic. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Porte-du-Nord service area",
+      "type": "service_plaza",
+      "lat": 45.8419,
+      "lon": -74.0679,
+      "reach_mi": 0.4,
+      "heading": "Northbound",
+      "actions": [
+        "park",
+        "save",
+        "fuel",
+        "food",
+        "break"
+      ],
+      "services": [
+        "parking",
+        "diesel",
+        "gasoline",
+        "food",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: Transports Québec road park 'Aire de service de la Porte-du-Nord' on Autoroute 15 at Saint-Jérôme, from the Parc routier open data (https://www.donneesquebec.ca/recherche/dataset/parc-routier, layer ms:parc_routier, version 20261020, record updated 20151118): heavy vehicles allowed (acvehlourd Oui), open permanent (peroperat), fuel Oui, restaurant Oui, light food Non, toilets Oui. Position read from the record. Diesel assumed at a fuel pump open to heavy vehicles; the record says fuel, not which. No overnight stay is claimed. Side read from the record (direction Sud-Nord, side D): it serves northbound traffic. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Jardins-de-Napierville rest area",
+      "type": "public_rest_area",
+      "lat": 45.0482,
+      "lon": -73.4526,
+      "reach_mi": 0.4,
+      "heading": "Northbound",
+      "actions": [
+        "park",
+        "save",
+        "break"
+      ],
+      "services": [
+        "parking",
+        "food",
+        "restrooms"
+      ],
+      "parking": "limited",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: Transports Québec road park 'Halte des Jardins-de-Napierville' on Autoroute 15 at Saint-Bernard-de-Lacolle, from the Parc routier open data (https://www.donneesquebec.ca/recherche/dataset/parc-routier, layer ms:parc_routier, version 20261020, record updated 20250930): heavy vehicles allowed (acvehlourd Oui), open permanent (peroperat), fuel Non, restaurant Non, light food Oui, toilets Oui. Position read from the record. No overnight stay is claimed; the record does not say. Side read from the record (direction Sud-Nord, side D): it serves northbound traffic. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Rivière-Beaudette service area",
+      "type": "service_plaza",
+      "lat": 45.213,
+      "lon": -74.3381,
+      "reach_mi": 0.4,
+      "heading": "Eastbound",
+      "actions": [
+        "park",
+        "save",
+        "fuel",
+        "food",
+        "break"
+      ],
+      "services": [
+        "parking",
+        "diesel",
+        "gasoline",
+        "food",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: Transports Québec road park 'Aire de service de Rivière-Beaudette' on Autoroute 20 at Rivière-Beaudette, from the Parc routier open data (https://www.donneesquebec.ca/recherche/dataset/parc-routier, layer ms:parc_routier, version 20261020, record updated 20161110): heavy vehicles allowed (acvehlourd Oui), open permanent (peroperat), fuel Oui, restaurant Oui, light food Non, toilets Oui. Position read from the record. Diesel assumed at a fuel pump open to heavy vehicles; the record says fuel, not which. No overnight stay is claimed. Side read from the record (direction Est, side D): it serves eastbound traffic. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Sainte-Madeleine rest area",
+      "type": "public_rest_area",
+      "lat": 45.5973,
+      "lon": -73.128,
+      "reach_mi": 0.4,
+      "heading": "Eastbound",
+      "actions": [
+        "park",
+        "save",
+        "break"
+      ],
+      "services": [
+        "parking",
+        "food",
+        "restrooms"
+      ],
+      "parking": "limited",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: Transports Québec road park 'Halte de Sainte-Madeleine' on Autoroute 20 at Sainte-Marie-Madeleine, from the Parc routier open data (https://www.donneesquebec.ca/recherche/dataset/parc-routier, layer ms:parc_routier, version 20261020, record updated 20230130): heavy vehicles allowed (acvehlourd Oui), open permanent (peroperat), fuel Non, restaurant Non, light food Oui, toilets Oui. Position read from the record. No overnight stay is claimed; the record does not say. Side read from the record (direction Est, side D): it serves eastbound traffic. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Hurons rest area",
+      "type": "public_rest_area",
+      "lat": 45.6001,
+      "lon": -73.1259,
+      "reach_mi": 0.4,
+      "heading": "Westbound",
+      "actions": [
+        "park",
+        "save",
+        "break"
+      ],
+      "services": [
+        "parking",
+        "restrooms"
+      ],
+      "parking": "limited",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: Transports Québec road park 'Halte des Hurons' on Autoroute 20 at Sainte-Marie-Madeleine, from the Parc routier open data (https://www.donneesquebec.ca/recherche/dataset/parc-routier, layer ms:parc_routier, version 20261020, record updated 20230130): heavy vehicles allowed (acvehlourd Oui), open permanent (peroperat), fuel Non, restaurant Non, light food Non, toilets Oui. Position read from the record. No overnight stay is claimed; the record does not say. Side read from the record (direction Ouest, side G): it serves westbound traffic. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Saint-Nazaire-d'Acton rest area",
+      "type": "public_rest_area",
+      "lat": 45.7601,
+      "lon": -72.7025,
+      "reach_mi": 0.4,
+      "heading": "Westbound",
+      "actions": [
+        "park",
+        "save",
+        "break"
+      ],
+      "services": [
+        "parking",
+        "restrooms"
+      ],
+      "parking": "limited",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: Transports Québec road park 'Halte de Saint-Nazaire-d'Acton' on Autoroute 20 at Saint-Nazaire-d'Acton, from the Parc routier open data (https://www.donneesquebec.ca/recherche/dataset/parc-routier, layer ms:parc_routier, version 20261020, record updated 20230130): heavy vehicles allowed (acvehlourd Oui), open permanent (peroperat), fuel Non, restaurant Non, light food Non, toilets Oui. Position read from the record. No overnight stay is claimed; the record does not say. Side read from the record (direction Ouest, side G): it serves westbound traffic. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Cap-de-Pierre service area",
+      "type": "service_plaza",
+      "lat": 46.742,
+      "lon": -71.5423,
+      "reach_mi": 0.4,
+      "heading": "Eastbound",
+      "actions": [
+        "park",
+        "save",
+        "food",
+        "break"
+      ],
+      "services": [
+        "parking",
+        "food",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: Transports Québec road park 'Aire de service du Cap-de-Pierre' on Autoroute 40 at Saint-Augustin-de-Desmaures, from the Parc routier open data (https://www.donneesquebec.ca/recherche/dataset/parc-routier, layer ms:parc_routier, version 20261020, record updated 20151118): heavy vehicles allowed (acvehlourd Oui), open permanent (peroperat), fuel Non, restaurant Oui, light food Non, toilets Oui. Position read from the record. No overnight stay is claimed. Side read from the record (direction Est, side D): it serves eastbound traffic. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "L'Étape service area",
+      "type": "service_plaza",
+      "lat": 47.5607,
+      "lon": -71.2309,
+      "reach_mi": 0.4,
+      "heading": "Northbound",
+      "actions": [
+        "park",
+        "save",
+        "fuel",
+        "food",
+        "break"
+      ],
+      "services": [
+        "parking",
+        "diesel",
+        "gasoline",
+        "food",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: Transports Québec road park 'L'Étape' on Route 175 at Lac-Jacques-Cartier, from the Parc routier open data (https://www.donneesquebec.ca/recherche/dataset/parc-routier, layer ms:parc_routier, version 20261020, record updated 20120427): heavy vehicles allowed (acvehlourd Oui), open permanent (peroperat), fuel Oui, restaurant Oui, light food Non, toilets Oui. Position read from the record. Diesel assumed at a fuel pump open to heavy vehicles; the record says fuel, not which. No overnight stay is claimed. Side read from the record (direction Sud-Nord, side D): it serves northbound traffic. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Rigaud service area",
+      "type": "service_plaza",
+      "lat": 45.477,
+      "lon": -74.2838,
+      "reach_mi": 0.4,
+      "heading": "Eastbound",
+      "actions": [
+        "park",
+        "save",
+        "fuel",
+        "food",
+        "break"
+      ],
+      "services": [
+        "parking",
+        "diesel",
+        "gasoline",
+        "food",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: Transports Québec road park 'Aire de service de Rigaud' on Autoroute 40 at Rigaud, from the Parc routier open data (https://www.donneesquebec.ca/recherche/dataset/parc-routier, layer ms:parc_routier, version 20261020, record updated 20221031): heavy vehicles allowed (acvehlourd Oui), open permanent (peroperat), fuel Oui, restaurant Oui, light food Non, toilets Oui. Position read from the record. Diesel assumed at a fuel pump open to heavy vehicles; the record says fuel, not which. No overnight stay is claimed. Side read from the record (direction Ouest-Est, side D): it serves eastbound traffic. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Melbourne service area",
+      "type": "service_plaza",
+      "lat": 45.6357,
+      "lon": -72.1447,
+      "reach_mi": 0.4,
+      "heading": "Southbound",
+      "actions": [
+        "park",
+        "save",
+        "fuel",
+        "food",
+        "break"
+      ],
+      "services": [
+        "parking",
+        "diesel",
+        "gasoline",
+        "food",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: Transports Québec road park 'Aire de service de Melbourne' on Autoroute 55 at Melbourne, from the Parc routier open data (https://www.donneesquebec.ca/recherche/dataset/parc-routier, layer ms:parc_routier, version 20261020, record updated 20161110): heavy vehicles allowed (acvehlourd Oui), open permanent (peroperat), fuel Oui, restaurant Oui, light food Non, toilets Oui. Position read from the record. Diesel assumed at a fuel pump open to heavy vehicles; the record says fuel, not which. No overnight stay is claimed. Side read from the record (direction Sud-Nord, side G): it serves southbound traffic. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Baie-de-Maskinongé service area",
+      "type": "service_plaza",
+      "lat": 46.1957,
+      "lon": -73.0033,
+      "reach_mi": 0.4,
+      "heading": "Eastbound",
+      "actions": [
+        "park",
+        "save",
+        "fuel",
+        "food",
+        "break"
+      ],
+      "services": [
+        "parking",
+        "diesel",
+        "gasoline",
+        "food",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: Transports Québec road park 'Aire de service de la Baie-de-Maskinongé' on Autoroute 40 at Maskinongé, from the Parc routier open data (https://www.donneesquebec.ca/recherche/dataset/parc-routier, layer ms:parc_routier, version 20261020, record updated 20151118): heavy vehicles allowed (acvehlourd Oui), open permanent (peroperat), fuel Oui, restaurant Oui, light food Non, toilets Oui. Position read from the record. Diesel assumed at a fuel pump open to heavy vehicles; the record says fuel, not which. No overnight stay is claimed. Side read from the record (direction Est, side D): it serves eastbound traffic. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Memphrémagog service area",
+      "type": "service_plaza",
+      "lat": 45.2914,
+      "lon": -72.2138,
+      "reach_mi": 0.4,
+      "heading": "Eastbound",
+      "actions": [
+        "park",
+        "save",
+        "fuel",
+        "food",
+        "break"
+      ],
+      "services": [
+        "parking",
+        "diesel",
+        "gasoline",
+        "food",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: Transports Québec road park 'Aire de service de Memphrémagog' on Autoroute 10 at Magog, from the Parc routier open data (https://www.donneesquebec.ca/recherche/dataset/parc-routier, layer ms:parc_routier, version 20261020, record updated 20230703): heavy vehicles allowed (acvehlourd Oui), open permanent (peroperat), fuel Oui, restaurant Oui, light food Non, toilets Oui. Position read from the record. Diesel assumed at a fuel pump open to heavy vehicles; the record says fuel, not which. No overnight stay is claimed. Side read from the record (direction Ouest-Est, side D): it serves eastbound traffic. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Lac-Pikauba truck rest area",
+      "type": "truck_parking",
+      "lat": 47.8053,
+      "lon": -71.2404,
+      "reach_mi": 0.4,
+      "heading": "Southbound",
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: Transports Québec road park 'Aire de repos pour camionneurs de Lac-Pikauba (km 164 en dir' on Route 175 at Lac-Pikauba, from the Parc routier open data (https://www.donneesquebec.ca/recherche/dataset/parc-routier, layer ms:parc_routier, version 20261020): heavy vehicles allowed (acvehlourd Oui), open permanent (peroperat), fuel Non, restaurant Non, light food Non, toilets Non. Position read from the record. Sleep read from the kind: the ministry lists it as a rest area for truck drivers. Side read from the record (direction Sud, side D): it serves southbound traffic. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Lac-Pikauba truck rest area",
+      "type": "truck_parking",
+      "lat": 47.8108,
+      "lon": -71.2443,
+      "reach_mi": 0.4,
+      "heading": "Northbound",
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: Transports Québec road park 'Aire de repos pour camionneurs de Lac-Pikauba (km 164 en dir' on Route 175 at Lac-Pikauba, from the Parc routier open data (https://www.donneesquebec.ca/recherche/dataset/parc-routier, layer ms:parc_routier, version 20261020): heavy vehicles allowed (acvehlourd Oui), open permanent (peroperat), fuel Non, restaurant Non, light food Non, toilets Non. Position read from the record. Sleep read from the kind: the ministry lists it as a rest area for truck drivers. Side read from the record (direction Nord, side D): it serves northbound traffic. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Airport Park rest area",
+      "type": "public_rest_area",
+      "lat": 48.751666,
+      "lon": -80.792981,
+      "reach_mi": 0.4,
+      "heading": "Northbound",
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28), Airport Park Rest Area, Rest Area on Highway 11, northbound, 500m S of Majalahti Road: truck parking Y, fuel N, lavatory Y, food not available, open year-round. Position read from the 511 map. Sleep derived: the ministry lists it among its truck rest areas, with truck parking, open year round; no posted time limit was read. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Argon Park rest area",
+      "type": "public_rest_area",
+      "lat": 48.90245595,
+      "lon": -90.02696072,
+      "reach_mi": 0.4,
+      "heading": "Eastbound",
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28), Argon Park , Rest Area on Highway 17, eastbound, 38 km west of junction Highway 11/17: truck parking Y, fuel N, lavatory Y, food not available, open year-round. Position read from the 511 map. Sleep derived: the ministry lists it among its truck rest areas, with truck parking, open year round; no posted time limit was read. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Atlantic-Arctic Watershed rest area",
+      "type": "public_rest_area",
+      "lat": 48.67354041,
+      "lon": -90.78338849,
+      "reach_mi": 0.4,
+      "heading": "Southbound",
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28), Atlantic-Arctic Watershed, Rest Area on Highway 11, southbound, 70.4 km west of junction of Highway 11/17: truck parking Y, fuel N, lavatory Y, food not available, open year-round. Position read from the 511 map. Sleep derived: the ministry lists it among its truck rest areas, with truck parking, open year round; no posted time limit was read. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Batchawana rest area",
+      "type": "public_rest_area",
+      "lat": 46.943327,
+      "lon": -84.548863,
+      "reach_mi": 0.4,
+      "heading": "Eastbound",
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28), Batchawana Rest Area, Rest Area on Highway 17, eastbound, 61.0 km W of Sault Ste. Marie, 2.5km E of HWY 563: truck parking Y, fuel N, lavatory Y, food not available, open year-round. Position read from the 511 map. Sleep derived: the ministry lists it among its truck rest areas, with truck parking, open year round; no posted time limit was read. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Blind River tourism pull-off",
+      "type": "public_rest_area",
+      "lat": 46.18485,
+      "lon": -82.93273,
+      "reach_mi": 0.4,
+      "heading": "Westbound",
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28), Blind River Tourism, Picnic Park on Highway 17, westbound, 2 km east of Blind River: truck parking Y, fuel N, lavatory N, food not available, open year-round. Position read from the 511 map. Sleep derived: the ministry lists it among its truck rest areas, with truck parking, open year round; no posted time limit was read. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Highway 11 brake check area",
+      "type": "public_rest_area",
+      "lat": 46.365197,
+      "lon": -79.46688,
+      "reach_mi": 0.4,
+      "heading": "Southbound",
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28), Brake Check Area, Rest Area on Highway 11, southbound, 4.2 km North of Jct. 11/17: truck parking Y, fuel N, lavatory Y, food not available, open year-round. Position read from the 511 map. Sleep derived: the ministry lists it among its truck rest areas, with truck parking, open year round; no posted time limit was read. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Burwash North Layby",
+      "type": "truck_parking",
+      "lat": 46.26231,
+      "lon": -80.809134,
+      "reach_mi": 0.4,
+      "heading": "Northbound",
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28), Burwash North Layby, TIS Lay-by Area on Highway 69, northbound, 32 km south of Sudbury: truck parking Y, fuel N, lavatory Y, food not available, open year-round. Position read from the 511 map. Sleep derived: the ministry lists it among its truck rest areas, with truck parking, open year round; no posted time limit was read. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Burwash South Layby",
+      "type": "truck_parking",
+      "lat": 46.262421,
+      "lon": -80.810073,
+      "reach_mi": 0.4,
+      "heading": "Southbound",
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28), Burwash South Layby, TIS Lay-by Area on Highway 69, southbound, 32 km south of Sudbury: truck parking Y, fuel N, lavatory Y, food not available, open year-round. Position read from the 511 map. Sleep derived: the ministry lists it among its truck rest areas, with truck parking, open year round; no posted time limit was read. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Dryden Layby",
+      "type": "truck_parking",
+      "lat": 49.799648,
+      "lon": -92.847766,
+      "reach_mi": 0.4,
+      "heading": "Eastbound",
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28), Dryden Layby, TIS Lay-by Area on Highway 17, eastbound, East of Dryden: truck parking Y, fuel N, lavatory Y, food not available, open year-round. Position read from the 511 map. Sleep derived: the ministry lists it among its truck rest areas, with truck parking, open year round; no posted time limit was read. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Fire Memorial rest area",
+      "type": "public_rest_area",
+      "lat": 47.69745,
+      "lon": -79.787618,
+      "reach_mi": 0.4,
+      "heading": "Westbound",
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28), Fire Memorial Rest Area-Earlton , Picnic Park on Highway 11, westbound, 1.5km South of Earlton: truck parking Y, fuel N, lavatory Y, food not available, open year-round. Position read from the 511 map. Sleep derived: the ministry lists it among its truck rest areas, with truck parking, open year round; no posted time limit was read. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Gananoque Truck Rest Area",
+      "type": "truck_parking",
+      "lat": 44.359459,
+      "lon": -76.085228,
+      "reach_mi": 0.4,
+      "heading": "Westbound",
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28), Gananoque Truck Rest Area, Rest Area on Highway 401, westbound, 9.2km west of Jct. Hwy 137: truck parking Y, fuel N, lavatory Y, food not available, open year-round. Position read from the 511 map. Sleep derived: the ministry lists it among its truck rest areas, with truck parking, open year round; no posted time limit was read. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Highway 402 Truck Rest Area",
+      "type": "truck_parking",
+      "lat": 42.992897,
+      "lon": -82.17334,
+      "reach_mi": 0.4,
+      "heading": "Westbound",
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28), Highway 402 Truck Rest Area, Rest Area on Highway 402, westbound, 0.8 km West of Camlachie Road: truck parking Y, fuel N, lavatory Y, food not available, open year-round. Position read from the 511 map. Sleep derived: the ministry lists it among its truck rest areas, with truck parking, open year round; no posted time limit was read. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Nighthawk Layby",
+      "type": "truck_parking",
+      "lat": 48.545978,
+      "lon": -80.941901,
+      "reach_mi": 0.4,
+      "heading": "Westbound",
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28), Hwy 101 East Nighthawk Layby, TIS Lay-by Area on Highway 101, westbound, 10 km South of South Porcupine: truck parking Y, fuel N, lavatory N, food not available, open year-round. Position read from the 511 map. Sleep derived: the ministry lists it among its truck rest areas, with truck parking, open year round; no posted time limit was read. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Highway 11 and 655 rest area",
+      "type": "public_rest_area",
+      "lat": 49.126124,
+      "lon": -81.385067,
+      "reach_mi": 0.4,
+      "heading": "Westbound",
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28), Hwy 11 & 655, Rest Area on Highway 11, westbound, 0.2 km North of Concession 6&7 Road West: truck parking Y, fuel N, lavatory Y, food not available, open year-round. Position read from the 511 map. Sleep derived: the ministry lists it among its truck rest areas, with truck parking, open year round; no posted time limit was read. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Shabaqua Layby",
+      "type": "truck_parking",
+      "lat": 48.603832,
+      "lon": -89.934457,
+      "reach_mi": 0.4,
+      "heading": "Eastbound",
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28), Hwy 11 Shabaqua Layby , TIS Lay-by Area on Highway 11, eastbound, 2 km west of Hwy 11/17 junction: truck parking Y, fuel N, lavatory Y, food not available, open year-round. Position read from the 511 map. Sleep derived: the ministry lists it among its truck rest areas, with truck parking, open year round; no posted time limit was read. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Highway 11 pull-off west of Matheson",
+      "type": "public_rest_area",
+      "lat": 48.536378,
+      "lon": -80.510406,
+      "reach_mi": 0.4,
+      "heading": "Northbound",
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28), Hwy 11 West of Matheson, Picnic Park on Highway 11, northbound, 3 km west of Matheson: truck parking Y, fuel N, lavatory N, food not available, open year-round. Position read from the 511 map. Sleep derived: the ministry lists it among its truck rest areas, with truck parking, open year round; no posted time limit was read. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Highway 144 Layby",
+      "type": "truck_parking",
+      "lat": 48.383512,
+      "lon": -81.571002,
+      "reach_mi": 0.4,
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28), Hwy 144 Layby, TIS Lay-by Area on Highway 144, both, 150 m south of Hwy 101 junction: truck parking Y, fuel N, lavatory N, food not available, open year-round. Position read from the 511 map. Sleep derived: the ministry lists it among its truck rest areas, with truck parking, open year round; no posted time limit was read. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Little Joe Lake rest area",
+      "type": "public_rest_area",
+      "lat": 49.84708754,
+      "lon": -93.85757972,
+      "reach_mi": 0.4,
+      "heading": "Eastbound",
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28), Little Joe Lake, Rest Area on Highway 17, eastbound, North of Little Joe Lake: truck parking Y, fuel N, lavatory Y, food not available, open year-round. Position read from the 511 map. Sleep derived: the ministry lists it among its truck rest areas, with truck parking, open year round; no posted time limit was read. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Load check east of Terrace Bay",
+      "type": "truck_parking",
+      "lat": 48.80138889,
+      "lon": -86.78388889,
+      "reach_mi": 0.4,
+      "heading": "Eastbound",
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28), Load Check East of Terrace Bay, Rest Area on Highway 17, eastbound, 35 km east of Terrace Bay: truck parking Y, fuel N, lavatory Y, food not available, open year-round. Position read from the 511 map. Sleep derived: the ministry lists it among its truck rest areas, with truck parking, open year round; no posted time limit was read. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Load check north of Cartier",
+      "type": "truck_parking",
+      "lat": 46.89775,
+      "lon": -81.630569,
+      "reach_mi": 0.4,
+      "heading": "Southbound",
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28), Load Check North of Cartier, Picnic Park on Highway 144, southbound, 23 km north of Cartier, Halfway Lake Provincial Park: truck parking Y, fuel N, lavatory N, food not available, open year-round. Position read from the 511 map. Sleep derived: the ministry lists it among its truck rest areas, with truck parking, open year round; no posted time limit was read. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Load check west of Wawa",
+      "type": "truck_parking",
+      "lat": 48.123686,
+      "lon": -84.810628,
+      "reach_mi": 0.4,
+      "heading": "Eastbound",
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28), Load Check West of Wawa, Picnic Park on Highway 17, eastbound, 15 km north of Wawa: truck parking Y, fuel N, lavatory N, food not available, open year-round. Position read from the 511 map. Sleep derived: the ministry lists it among its truck rest areas, with truck parking, open year round; no posted time limit was read. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Lodge Lake rest area",
+      "type": "public_rest_area",
+      "lat": 49.25315364,
+      "lon": -91.11279437,
+      "reach_mi": 0.4,
+      "heading": "Eastbound",
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28), Lodge Lake, Picnic Park on Highway 17, eastbound, 44 km east of Ignace, Highway 17 & 599: truck parking Y, fuel N, lavatory Y, food not available, open year-round. Position read from the 511 map. Sleep derived: the ministry lists it among its truck rest areas, with truck parking, open year round; no posted time limit was read. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Manitouwadge rest area",
+      "type": "public_rest_area",
+      "lat": 48.703919,
+      "lon": -85.859341,
+      "reach_mi": 0.4,
+      "heading": "Westbound",
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28), Manitouwadge, Rest Area on Highway 17, westbound, Junction Highway 17 & Highway 614: truck parking Y, fuel N, lavatory Y, food not available, open year-round. Position read from the 511 map. Sleep derived: the ministry lists it among its truck rest areas, with truck parking, open year round; no posted time limit was read. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "ONroute Maple",
+      "type": "service_plaza",
+      "lat": 43.875053,
+      "lon": -79.558142,
+      "reach_mi": 0.4,
+      "heading": "Southbound",
+      "actions": [
+        "park",
+        "save",
+        "fuel",
+        "food",
+        "break"
+      ],
+      "services": [
+        "parking",
+        "diesel",
+        "gasoline",
+        "food"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Confirmed a service plaza: 511 Ontario lists it as a Service Centre. Read: 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28), Maple Service Centre, Service Centre on Highway 400, southbound, Between King Rd and Major Mackenzie: truck parking Y, fuel Y, lavatory N, food yes, open year-round. Position read from the 511 map. Diesel assumed at a service centre with truck parking; the record says fuel, not which. No overnight stay is claimed. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Marathon Layby",
+      "type": "truck_parking",
+      "lat": 48.71222222,
+      "lon": -86.32166667,
+      "reach_mi": 0.4,
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28), Marathon Layby, TIS Lay-by Area on Highway 17, both, 4 km east of Peninsula Rd (Marathon): truck parking Y, fuel N, lavatory Y, food not available, open year-round. Position read from the 511 map. Sleep derived: the ministry lists it among its truck rest areas, with truck parking, open year round; no posted time limit was read. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Melissa Northbound Layby",
+      "type": "truck_parking",
+      "lat": 45.421914,
+      "lon": -79.237264,
+      "reach_mi": 0.4,
+      "heading": "Northbound",
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28), Melissa Northbound Layby, TIS Lay-by Area on Highway 11, northbound, 10 km north of Hunstville: truck parking Y, fuel N, lavatory Y, food not available, open year-round. Position read from the 511 map. Sleep derived: the ministry lists it among its truck rest areas, with truck parking, open year round; no posted time limit was read. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Melissa Southbound Layby",
+      "type": "truck_parking",
+      "lat": 45.429539,
+      "lon": -79.240193,
+      "reach_mi": 0.4,
+      "heading": "Southbound",
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28), Melissa Southbound Layby, TIS Lay-by Area on Highway 11, southbound, 10 km north of Hunstville: truck parking Y, fuel N, lavatory Y, food not available, open year-round. Position read from the 511 map. Sleep derived: the ministry lists it among its truck rest areas, with truck parking, open year round; no posted time limit was read. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "ONroute Newcastle",
+      "type": "service_plaza",
+      "lat": 43.923526,
+      "lon": -78.532563,
+      "reach_mi": 0.4,
+      "heading": "Westbound",
+      "actions": [
+        "park",
+        "save",
+        "fuel",
+        "food",
+        "break"
+      ],
+      "services": [
+        "parking",
+        "diesel",
+        "gasoline",
+        "food",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Confirmed a service plaza: 511 Ontario lists it as a Service Centre. Read: 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28), Newcastle Service Centre, Service Centre on Highway 401, westbound, Between Exit 440 and 448: truck parking Y, fuel Y, lavatory Y, food yes, open year-round. Position read from the 511 map. Diesel assumed at a service centre with truck parking; the record says fuel, not which. No overnight stay is claimed. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "ONroute Bainsville",
+      "type": "service_plaza",
+      "lat": 45.20139,
+      "lon": -74.366979,
+      "reach_mi": 0.4,
+      "heading": "Westbound",
+      "actions": [
+        "park",
+        "save",
+        "fuel",
+        "food",
+        "break"
+      ],
+      "services": [
+        "parking",
+        "diesel",
+        "gasoline",
+        "food",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Confirmed a service plaza: 511 Ontario lists it as a Service Centre. Read: 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28), ONroute Bainsville, Service Centre on Highway 401, westbound, Hwy 401 Westbound, Exit Curry Hill # 825 and Riviere Boudette 25 km East of Cornwall: truck parking Y, fuel Y, lavatory Y, food yes, open year-round. Position read from the 511 map. Diesel assumed at a service centre with truck parking; the record says fuel, not which. No overnight stay is claimed. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "ONroute Napanee",
+      "type": "service_plaza",
+      "lat": 44.279515,
+      "lon": -76.805606,
+      "reach_mi": 0.4,
+      "heading": "Westbound",
+      "actions": [
+        "park",
+        "save",
+        "fuel",
+        "food",
+        "break"
+      ],
+      "services": [
+        "parking",
+        "diesel",
+        "gasoline",
+        "food",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Confirmed a service plaza: 511 Ontario lists it as a Service Centre. Read: 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28), ONroute Napanee, Service Centre on Highway 401, westbound, 2 km west of Exit # 593: truck parking Y, fuel Y, lavatory Y, food yes, open year-round. Position read from the 511 map. Diesel assumed at a service centre with truck parking; the record says fuel, not which. No overnight stay is claimed. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "ONroute Odessa",
+      "type": "service_plaza",
+      "lat": 44.283653,
+      "lon": -76.65492,
+      "reach_mi": 0.4,
+      "heading": "Eastbound",
+      "actions": [
+        "park",
+        "save",
+        "fuel",
+        "food",
+        "break"
+      ],
+      "services": [
+        "parking",
+        "diesel",
+        "gasoline",
+        "food",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Confirmed a service plaza: 511 Ontario lists it as a Service Centre. Read: 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28), ONroute Odessa, Service Centre on Highway 401, eastbound, Between Exit # 599 and # 611: truck parking Y, fuel Y, lavatory Y, food yes, open year-round. Position read from the 511 map. Diesel assumed at a service centre with truck parking; the record says fuel, not which. No overnight stay is claimed. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "ONroute Port Hope",
+      "type": "service_plaza",
+      "lat": 43.942348,
+      "lon": -78.43208,
+      "reach_mi": 0.4,
+      "heading": "Eastbound",
+      "actions": [
+        "park",
+        "save",
+        "fuel",
+        "food",
+        "break"
+      ],
+      "services": [
+        "parking",
+        "diesel",
+        "gasoline",
+        "food",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Confirmed a service plaza: 511 Ontario lists it as a Service Centre. Read: 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28), ONroute Port Hope, Service Centre on Highway 401, eastbound, Between Exit 448 and 459: truck parking Y, fuel Y, lavatory Y, food yes, open year-round. Position read from the 511 map. Diesel assumed at a service centre with truck parking; the record says fuel, not which. No overnight stay is claimed. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "ONroute Woodstock",
+      "type": "service_plaza",
+      "lat": 43.066716,
+      "lon": -80.797073,
+      "reach_mi": 0.4,
+      "heading": "Eastbound",
+      "actions": [
+        "park",
+        "save",
+        "fuel",
+        "food",
+        "break"
+      ],
+      "services": [
+        "parking",
+        "diesel",
+        "gasoline",
+        "food",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Confirmed a service plaza: 511 Ontario lists it as a Service Centre. Read: 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28), ONroute Woodstock, Service Centre on Highway 401, eastbound, Between Exit # 222 and # 230: truck parking Y, fuel Y, lavatory Y, food yes, open year-round. Position read from the 511 map. Diesel assumed at a service centre with truck parking; the record says fuel, not which. No overnight stay is claimed. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Ontario-Manitoba border rest area",
+      "type": "public_rest_area",
+      "lat": 49.739607,
+      "lon": -95.136839,
+      "reach_mi": 0.4,
+      "heading": "Eastbound",
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28), Ontario/Manitoba Border, Rest Area on Highway 17, eastbound, 5.3 km west of Jct. Hwy 673: truck parking Y, fuel N, lavatory Y, food not available, open year-round. Position read from the 511 map. Sleep derived: the ministry lists it among its truck rest areas, with truck parking, open year round; no posted time limit was read. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Parry Sound North Layby",
+      "type": "truck_parking",
+      "lat": 45.301544,
+      "lon": -79.880057,
+      "reach_mi": 0.4,
+      "heading": "Northbound",
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28), Parry Sound North Layby, TIS Lay-by Area on Highway 400, northbound, 8 km South of Parry Sound: truck parking Y, fuel N, lavatory Y, food not available, open year-round. Position read from the 511 map. Sleep derived: the ministry lists it among its truck rest areas, with truck parking, open year round; no posted time limit was read. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Parry Sound South Layby",
+      "type": "truck_parking",
+      "lat": 45.30097,
+      "lon": -79.882546,
+      "reach_mi": 0.4,
+      "heading": "Southbound",
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28), Parry Sound South Layby, TIS Lay-by Area on Highway 400, southbound, 8 km South of Parry Sound: truck parking Y, fuel N, lavatory Y, food not available, open year-round. Position read from the 511 map. Sleep derived: the ministry lists it among its truck rest areas, with truck parking, open year round; no posted time limit was read. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Ryland rest area",
+      "type": "public_rest_area",
+      "lat": 49.731224,
+      "lon": -83.913356,
+      "reach_mi": 0.4,
+      "heading": "Westbound",
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28), Ryland Rest Area, Rest Area on Highway 11, westbound, 15.6 km East of Highway 663: truck parking Y, fuel N, lavatory Y, food not available, open year-round. Position read from the 511 map. Sleep derived: the ministry lists it among its truck rest areas, with truck parking, open year round; no posted time limit was read. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Sarnia North rest area",
+      "type": "public_rest_area",
+      "lat": 42.992857,
+      "lon": -82.173327,
+      "reach_mi": 0.4,
+      "heading": "Westbound",
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28), Sarnia North, Rest Area on Highway 402, westbound, 0.8 km west of Camlachie Rd Overpass: truck parking Y, fuel N, lavatory Y, food not available, open year-round. Position read from the 511 map. Sleep derived: the ministry lists it among its truck rest areas, with truck parking, open year round; no posted time limit was read. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Terrace Bay rest area",
+      "type": "public_rest_area",
+      "lat": 48.793508,
+      "lon": -87.087828,
+      "reach_mi": 0.4,
+      "heading": "Eastbound",
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28), Terrace Bay (Rest Area), Rest Area on Highway 17, eastbound, Highway 17 and Mill Street South, Terrace Bay: truck parking Y, fuel N, lavatory Y, food not available, open year-round. Position read from the 511 map. Sleep derived: the ministry lists it among its truck rest areas, with truck parking, open year round; no posted time limit was read. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Thunder Bay South Layby",
+      "type": "truck_parking",
+      "lat": 48.380418,
+      "lon": -89.451878,
+      "reach_mi": 0.4,
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28), Thunder Bay South Layby, TIS Lay-by Area on Highway 17, both, 4.7 km north of CPR Overpass: truck parking Y, fuel N, lavatory Y, food not available, open year-round. Position read from the 511 map. Sleep derived: the ministry lists it among its truck rest areas, with truck parking, open year round; no posted time limit was read. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Thunder Bay East Layby",
+      "type": "truck_parking",
+      "lat": 48.511886,
+      "lon": -89.032314,
+      "reach_mi": 0.4,
+      "heading": "Eastbound",
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28), Thunder Bay East Layby, TIS Lay-by Area on Highway 17, eastbound, 8.2km east of Hwy 527, across from Thunder Bay E CVIF: truck parking Y, fuel N, lavatory N, food not available, open year-round. Position read from the 511 map. Sleep derived: the ministry lists it among its truck rest areas, with truck parking, open year round; no posted time limit was read. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Wahta Northbound Layby",
+      "type": "truck_parking",
+      "lat": 45.076582,
+      "lon": -79.7843,
+      "reach_mi": 0.4,
+      "heading": "Northbound",
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28), Wahta (Mactier) Northbound Layby, TIS Lay-by Area on Highway 400, northbound, 1.9 km south of Lake Joseph Road Northbound: truck parking Y, fuel N, lavatory Y, food not available, open year-round. Position read from the 511 map. Sleep derived: the ministry lists it among its truck rest areas, with truck parking, open year round; no posted time limit was read. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Wahta Southbound Layby",
+      "type": "truck_parking",
+      "lat": 45.077004,
+      "lon": -79.785314,
+      "reach_mi": 0.4,
+      "heading": "Southbound",
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28), Wahta (Mactier) Southboud Layby, TIS Lay-by Area on Highway 400, southbound, 1.9 km south of Lake Joseph Road Northbound: truck parking Y, fuel N, lavatory Y, food not available, open year-round. Position read from the 511 map. Sleep derived: the ministry lists it among its truck rest areas, with truck parking, open year round; no posted time limit was read. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Watershed Truck Rest",
+      "type": "truck_parking",
+      "lat": 47.469723,
+      "lon": -81.846591,
+      "reach_mi": 0.4,
+      "heading": "Northbound",
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28), Watershed Truck Rest, Picnic Park on Highway 144, northbound, 0.1 km S of Hwy 560: truck parking Y, fuel N, lavatory Y, food yes, open year-round. Position read from the 511 map. Sleep derived: the ministry lists it among its truck rest areas, with truck parking, open year round; no posted time limit was read. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "White Clay Park rest area",
+      "type": "public_rest_area",
+      "lat": 48.235228,
+      "lon": -80.257205,
+      "reach_mi": 0.4,
+      "heading": "Southbound",
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking",
+        "restrooms"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28), White Clay Park, Picnic Park on Highway 11, southbound, At White Clay River Bridge (2.9 km N of Jct of Hwy 570): truck parking Y, fuel N, lavatory Y, food not available, open year-round. Position read from the 511 map. Sleep derived: the ministry lists it among its truck rest areas, with truck parking, open year round; no posted time limit was read. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Fort Frances Layby",
+      "type": "truck_parking",
+      "lat": 48.608859,
+      "lon": -93.513236,
+      "reach_mi": 0.4,
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Read: 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28), Fort Frances Layby, TIS Lay-by Area on Highway 17, both, 350 m east of Hwy 611: truck parking Y, fuel N, lavatory N, food not available, open year-round. Position read from the 511 map. Sleep derived: the ministry lists it among its truck rest areas, with truck parking, open year round; no posted time limit was read. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Wolf Energy",
+      "type": "fuel_station",
+      "lat": 45.03531,
+      "lon": -79.76996,
+      "reach_mi": 0.4,
+      "actions": [
+        "fuel"
+      ],
+      "services": [
+        "diesel",
+        "gasoline"
+      ],
+      "parking": "unknown",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Position read from OSM way 987727332 (OpenStreetMap Canada extract (Geofabrik) 2026-11-28). Highway 400 exit 177 at Wahta. Diesel, a 24-hour cardlock and pumps that take tractor-trailers read by a contributor from map listings and driver reviews, 2026-11-28, not from an operator page. Open year round. Fuel only: no parking or sleep is claimed. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Esso Britt",
+      "type": "truck_stop",
+      "lat": 45.77044,
+      "lon": -80.49721,
+      "reach_mi": 0.4,
+      "actions": [
+        "park",
+        "save",
+        "fuel",
+        "food",
+        "break"
+      ],
+      "services": [
+        "parking",
+        "diesel",
+        "gasoline",
+        "food",
+        "restrooms"
+      ],
+      "parking": "limited",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Position read from OSM node 5067550168 (OpenStreetMap Canada extract (Geofabrik) 2026-11-28). Highway 69 at Highway 526, Britt. Diesel (fuel:diesel=yes in OSM), open year round 6 a.m. to 11 p.m., a coffee shop, and truck parking for a rest read by a contributor from map listings and driver reviews, 2026-11-28, not from an operator page. No overnight stay is claimed. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "S.N. Gas and Convenience",
+      "type": "truck_stop",
+      "lat": 45.85096,
+      "lon": -80.56211,
+      "reach_mi": 0.4,
+      "actions": [
+        "park",
+        "save",
+        "fuel",
+        "food",
+        "break"
+      ],
+      "services": [
+        "parking",
+        "diesel",
+        "gasoline",
+        "food"
+      ],
+      "parking": "limited",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Position read from OSM node 10557792427 (OpenStreetMap Canada extract (Geofabrik) 2026-11-28). Off Highway 69 at French River. Diesel (fuel:diesel=yes in OSM), year round, 24-hour pumps outside store hours, and parking for four tractor-trailers read by a contributor from map listings and driver reviews, 2026-11-28, not from an operator page. No overnight stay is claimed. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Orono Petro-Pass",
+      "type": "fuel_station",
+      "lat": 44.03644,
+      "lon": -78.61478,
+      "reach_mi": 0.4,
+      "actions": [
+        "fuel"
+      ],
+      "services": [
+        "diesel"
+      ],
+      "parking": "unknown",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Position read from OSM way 528999096 (OpenStreetMap Canada extract (Geofabrik) 2026-11-28). Highway 35 and 115 at Orono. Tractor-trailer access read from OSM (hgv=yes); a 24-hour commercial Petro-Pass read by a contributor from map listings and driver reviews, 2026-11-28, not from an operator page. Fuel only: no parking or sleep is claimed. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Esso White River",
+      "type": "fuel_station",
+      "lat": 48.59286,
+      "lon": -85.27492,
+      "reach_mi": 0.4,
+      "actions": [
+        "fuel"
+      ],
+      "services": [
+        "diesel",
+        "gasoline",
+        "food"
+      ],
+      "parking": "unknown",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
       "vehicle_access_basis": "assumed",
-      "source": "Position and name read from OSM node 1829923220 (highway=rest_area, Aire de repos de Réservoir-Dozois (Sureau), toilets=no), OpenStreetMap planet extract 2026-11-16, on Route 117 in the La Vérendrye reserve. Year-round opening, truck parking and an overnight stay are assumed, not read. Leg mile projected onto the leg's road. Truck parking assumed limited, as at other Quebec highway rest areas; capacity not read."
+      "source": "Position read from OSM node 2480656677 (OpenStreetMap Canada extract (Geofabrik) 2026-11-28). Highway 17 at White River, midway between Marathon and Wawa. Diesel, a restaurant, and year-round opening 5 a.m. to 9:30 p.m. read by a contributor from map listings and driver reviews, 2026-11-28, not from an operator page. Tractor-trailer access assumed, not verified: it is the diesel on this stretch. Fuel only: no parking, food or sleep is claimed. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Esso Sharbot Lake",
+      "type": "fuel_station",
+      "lat": 44.79841,
+      "lon": -76.67806,
+      "reach_mi": 0.4,
+      "actions": [
+        "fuel"
+      ],
+      "services": [
+        "diesel",
+        "gasoline"
+      ],
+      "parking": "unknown",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "assumed",
+      "source": "Position read from OSM node 7855778992 (OpenStreetMap Canada extract (Geofabrik) 2026-11-28). Highway 7 at Sharbot Lake. Diesel (fuel:diesel=yes in OSM); year-round opening, 6 a.m. to 8 p.m. weekdays, read by a contributor from map listings and driver reviews, 2026-11-28, not from an operator page. Tractor-trailer access assumed, not verified: it is the diesel on this stretch. Fuel only: no parking, food or sleep is claimed. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Ultramar Kaladar",
+      "type": "fuel_station",
+      "lat": 44.64815,
+      "lon": -77.12158,
+      "reach_mi": 0.4,
+      "actions": [
+        "fuel"
+      ],
+      "services": [
+        "diesel",
+        "gasoline"
+      ],
+      "parking": "unknown",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "assumed",
+      "source": "Position read from OSM way 205667444 (OpenStreetMap Canada extract (Geofabrik) 2026-11-28). Highway 7 at Highway 41, Kaladar. Diesel (fuel:diesel=yes in OSM); year-round opening, 7 a.m. to 9 p.m., read by a contributor from map listings and driver reviews, 2026-11-28, not from an operator page. Tractor-trailer access assumed, not verified: it is the diesel on this stretch. Fuel only: no parking, food or sleep is claimed. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Canadian Tire Gas+ Deep River",
+      "type": "fuel_station",
+      "lat": 46.10008,
+      "lon": -77.49994,
+      "reach_mi": 0.4,
+      "actions": [
+        "fuel"
+      ],
+      "services": [
+        "diesel",
+        "gasoline"
+      ],
+      "parking": "unknown",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "assumed",
+      "source": "Position read from OSM node 1394961940 (OpenStreetMap Canada extract (Geofabrik) 2026-11-28). Highway 17 at Deep River. Diesel (fuel:diesel=yes in OSM); year-round opening, 6 a.m. to 10 p.m. most days, read by a contributor from map listings and driver reviews, 2026-11-28, not from an operator page. Tractor-trailer access assumed, not verified: it is the diesel on this stretch. Fuel only: no parking, food or sleep is claimed. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "MacEwen Kemptville",
+      "type": "fuel_station",
+      "lat": 45.02997,
+      "lon": -75.63758,
+      "reach_mi": 0.7,
+      "actions": [
+        "fuel"
+      ],
+      "services": [
+        "diesel",
+        "gasoline"
+      ],
+      "parking": "unknown",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "assumed",
+      "source": "Position read from OSM way 243071067 (OpenStreetMap Canada extract (Geofabrik) 2026-11-28). Kemptville, near Highway 416. Diesel (fuel:diesel=yes in OSM); open until late evening, read by a contributor from map listings and driver reviews, 2026-11-28, not from an operator page. Tractor-trailer access assumed, not verified: it is the diesel on this stretch. Fuel only: no parking, food or sleep is claimed. Leg mile projected onto the leg's road."
+    },
+    {
+      "name": "Ultramar Highway 11",
+      "type": "fuel_station",
+      "lat": 45.19651,
+      "lon": -79.31231,
+      "reach_mi": 0.4,
+      "actions": [
+        "fuel"
+      ],
+      "services": [
+        "diesel",
+        "gasoline"
+      ],
+      "parking": "unknown",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "assumed",
+      "source": "Position read from OSM way 521515656 (OpenStreetMap Canada extract (Geofabrik) 2026-11-28). Highway 11 north of Bracebridge. Diesel and 24/7 opening read from OSM (fuel:diesel=yes, opening_hours=24/7); 24/7 also read by a contributor from map listings and driver reviews, 2026-11-28, not from an operator page. Tractor-trailer access assumed, not verified: it is the diesel on this stretch. Fuel only: no parking, food or sleep is claimed. Leg mile projected onto the leg's road."
     }
   ]
 }

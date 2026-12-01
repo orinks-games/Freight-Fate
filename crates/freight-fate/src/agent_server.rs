@@ -410,7 +410,7 @@ fn fatigue_state_line(
          touch_clutch {}; lane {}; lane_push {}; window {}; outside {} ({}, {}); water {} (last river named: {}); bridge {}; road_surface {}, {}; \
          tire song {}; structure {}; chain_control {}; bond {}; full_night {}; chains {}; abs {}; drive_traction {}; trailer_sway {}; mirror_glance {}; \
          predictive_cruise {}; assisted_lane_change {}; lane_keep_availability {}; chain_worker {}; chain_stop {}; chain_wear {:.3} at {:.2} mph; \
-         air {:.1} psi; brake {:.2}{}; jake {}; weather_service {}; weather_station {}; app {}.",
+         air {:.1} psi; brake {:.2}{}; jake {}; turbo {}; driveline {}; weather_service {}; weather_station {}; app {}.",
         o.alertness.key(),
         o.nod.key(),
         o.nod.misses,
@@ -456,6 +456,8 @@ fn fatigue_state_line(
         o.brake,
         if o.cruise_snubbing { ", cruise snubbing" } else { "" },
         o.jake_stage,
+        o.turbo.name(),
+        o.driveline.key(),
         ff_core::sim::weather_service::service_key(o.weather_service),
         o.weather_station,
         place.key()
@@ -846,8 +848,13 @@ impl AgentPolicy {
                 text.push_str(&format!("\nUNITS: {}.", input.units_state()));
                 text.push_str(&format!("\nINPUT: {}.", input.input_state()));
                 text.push_str(&format!("\nNEWSPAPER: {}.", input.newspaper_state()));
+                text.push_str(&format!("\nRADIO PACKS: {}.", input.radio_packs_state()));
+                if let Some(landing) = input.radio_landing_state() {
+                    text.push_str(&format!("\nRADIO LANDING: {landing}."));
+                }
                 text.push_str(&format!("\nBUSINESS: {}.", input.business_state()));
                 text.push_str(&format!("\nHOURS: {}.", input.hours_state()));
+                text.push_str(&format!("\nFERRY: {}.", input.ferry_state()));
                 text.push_str(&format!("\nCARRYOVER: {}.", input.carryover_state()));
                 text.push_str(&format!("\nDUTY: {}.", input.duty_state()));
             }
@@ -1139,7 +1146,8 @@ impl AgentPolicy {
                              limit {}. Air ready: {}. Parking brake: {}. Speed control armed: \
                              {}. Keeper: {}. Cruise: {}. Hazard active: {}. Pull-over active: \
                              {}. Off pavement: {}. Truck damage: {:.0}%. Cargo damage: \
-                             {:.0}%. {rear}{}{cattle}",
+                             {:.0}%. Engine: {:.0} rpm, gear {}, throttle {:.2}, sound load \
+                             {:.2}. {rear}{}{cattle}",
                                 o.position_mi,
                                 o.speed_mph,
                                 o.speed_limit_mph.map_or("not read yet".to_string(), |mph| {
@@ -1163,6 +1171,10 @@ impl AgentPolicy {
                                 o.off_pavement,
                                 o.truck_damage_pct,
                                 o.cargo_damage_pct,
+                                o.engine.rpm,
+                                o.engine.gear,
+                                o.engine.throttle,
+                                o.engine.sound_load,
                                 fatigue_state_line(
                                     &o,
                                     input.touch_mode(),

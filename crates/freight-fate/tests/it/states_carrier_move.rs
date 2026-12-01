@@ -1,4 +1,4 @@
-//! Business status: moving up from the training fleet to another carrier.
+//! Business status: moving between carriers.
 
 use crate::states_city_support::*;
 use ff_core::models::business::LEASED_OWNER_OPERATOR;
@@ -6,7 +6,9 @@ use ff_core::models::career::LEVEL_XP;
 use ff_core::models::carrier_move::MOVE_UP_LEVEL;
 use ff_core::models::enforcement::{LAST_CHANCE_CARRIER_KEY, LAST_CHANCE_CARRIER_NAME};
 use freight_fate::app::testing::TestApp;
-use freight_fate::states::city::BusinessStatusState;
+use freight_fate::states::base::Key;
+use freight_fate::states::city::{BusinessStatusState, CityMenuState};
+use freight_fate::states::city_business::CarrierMoveState;
 
 fn at_training_fleet(app: &mut TestApp, level: i64) {
     career(app, "Trainee", "Milwaukee");
@@ -37,12 +39,15 @@ fn a_new_trainee_hears_what_the_move_still_needs() {
 }
 
 #[test]
-fn a_qualified_trainee_moves_on_the_second_press() {
+fn a_qualified_trainee_can_review_and_accept_an_offer() {
     let mut app = TestApp::new();
     at_training_fleet(&mut app, MOVE_UP_LEVEL);
     profile_mut(&mut app).dispatch_board_cache = Some(serde_json::json!({"old": true}));
-    app.push_state(BusinessStatusState::new());
-    let rows = labels::<BusinessStatusState>(&app);
+    let terminal = CityMenuState::new(&app.ctx, false);
+    app.push_state(terminal);
+    select::<CityMenuState>(&mut app, "Business status");
+    select::<BusinessStatusState>(&mut app, "Move to another carrier");
+    let rows = labels::<CarrierMoveState>(&app);
     for carrier in [
         "Northstar Freight Lines",
         "Des Plaines River Cartage",
@@ -64,21 +69,22 @@ fn a_qualified_trainee_moves_on_the_second_press() {
     );
 
     app.clear_speech();
-    select::<BusinessStatusState>(&mut app, "Move to Summit Value Logistics");
+    select::<CarrierMoveState>(&mut app, "Move to Summit Value Logistics");
     assert_eq!(profile(&app).carrier_key, LAST_CHANCE_CARRIER_KEY);
     // The first press names where the truck will start, before a move that
     // cannot be undone (R1 review, 2026-11-22).
     assert!(
-        app.main_lines().iter().any(|l| l.contains(
-            "Truck starts at Summit Value Logistics Milwaukee terminal. Press Enter again to move."
-        )),
+        app.main_lines()
+            .iter()
+            .any(|l| l
+                .contains("Summit Value Logistics: national carrier, hires into its Milwaukee")),
         "{:?}",
         app.main_lines()
     );
-    assert!(current_label::<BusinessStatusState>(&app).contains("press Enter again"));
+    assert!(current_label::<CarrierMoveState>(&app).contains("Keep my current carrier"));
 
     app.clear_speech();
-    key(&mut app, freight_fate::states::base::Key::Return);
+    select::<CarrierMoveState>(&mut app, "Accept offer and move");
     let p = profile(&app);
     assert_eq!(p.carrier_key, "summit_value");
     assert_eq!(p.carrier_name, "Summit Value Logistics");
@@ -87,17 +93,61 @@ fn a_qualified_trainee_moves_on_the_second_press() {
         .main_lines()
         .iter()
         .any(|l| l.starts_with("Summit Value Logistics hires you away from Great Lakes")));
-    let rows = labels::<BusinessStatusState>(&app);
-    assert!(!rows.iter().any(|t| t.starts_with("Move to")), "{rows:?}");
+    select::<CityMenuState>(&mut app, "Business status");
+    select::<BusinessStatusState>(&mut app, "Move to another carrier");
+    let rows = labels::<CarrierMoveState>(&app);
+    assert!(
+        !rows.iter().any(|t| t.contains("Summit Value Logistics")),
+        "{rows:?}"
+    );
 }
 
 #[test]
-fn a_driver_at_another_carrier_sees_no_move_rows() {
+fn a_driver_at_another_carrier_can_cancel_then_accept_a_cross_border_offer() {
     let mut app = TestApp::new();
     career(&mut app, "Northstar Driver", "Chicago");
+    let original_home = profile(&app).driver_home_city();
+    let terminal = CityMenuState::new(&app.ctx, false);
+    app.push_state(terminal);
+    select::<CityMenuState>(&mut app, "Business status");
+    select::<BusinessStatusState>(&mut app, "Move to another carrier");
+    let rows = labels::<CarrierMoveState>(&app);
+    assert!(
+        !rows.iter().any(|t| t.contains("Speed River Freight")),
+        "{rows:?}"
+    );
+    select::<CarrierMoveState>(&mut app, "Look for work with relocation");
+    app.clear_speech();
+    select::<CarrierMoveState>(&mut app, "Speed River Freight");
+    assert!(
+        app.main_lines()
+            .iter()
+            .any(|l| l.contains("moves your home to")),
+        "{:?}",
+        app.main_lines()
+    );
+    key(&mut app, Key::Return);
+    assert_eq!(profile(&app).carrier_key, "northstar");
+    assert_eq!(profile(&app).driver_home_city(), original_home);
+    select::<CarrierMoveState>(&mut app, "Speed River Freight");
+    select::<CarrierMoveState>(&mut app, "Accept offer and move");
+    assert_eq!(profile(&app).carrier_key, "speed_river_freight");
+    assert_eq!(profile(&app).base_country(), "CA");
+    assert_ne!(profile(&app).driver_home_city(), original_home);
+}
+
+#[test]
+fn an_active_load_locks_the_carrier_move() {
+    let mut app = TestApp::new();
+    career(&mut app, "Northstar Driver", "Chicago");
+    profile_mut(&mut app).active_trip = Some(serde_json::json!({}));
     app.push_state(BusinessStatusState::new());
-    let rows = labels::<BusinessStatusState>(&app);
-    assert!(!rows.iter().any(|t| t.starts_with("Move to")), "{rows:?}");
+    app.clear_speech();
+    select::<BusinessStatusState>(&mut app, "Move to another carrier: locked");
+    assert!(app
+        .main_lines()
+        .iter()
+        .any(|l| l.contains("Finish your current load before changing carriers.")));
 }
 
 #[test]

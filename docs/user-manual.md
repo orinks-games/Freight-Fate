@@ -125,7 +125,7 @@ Sixty-seven carriers hire drivers, thirteen of them in Canada. The career start 
 | Regional | Within about 250 miles of one of its terminals. | Shorter runs, mostly inside its area. |
 | Local | Within about 50 miles of its terminal. | Short runs around one city or port. |
 
-In Alaska, Chatanika Freight Lines hires as a regional out of Anchorage and Fairbanks, and Knik Arm Cartage as a local around Anchorage.
+In Alaska, Chatanika Freight Lines hires as a regional out of Anchorage and Fairbanks, with longer runs out of Alaska and back as your level rises, and Knik Arm Cartage as a local around Anchorage.
 
 Your carrier affects the work dispatch offers and how you're paid. Four carriers have their own pay rules:
 
@@ -357,6 +357,8 @@ Owning the truck means paying for fuel, repairs, maintenance and insurance reser
 
 Authority preparation can open at level 21. Own authority can open at level 25, once you have 75 deliveries, reputation of 92, a specialty program, no advance, and the startup money plus working capital. Direct freight pays higher gross, with deductions for insurance, compliance, trailers, trucks, and billing fees. If you own a trailer that matches the freight, its reserve replaces the program charge.
 
+On your own authority, loads stay in your own country until you apply for Canadian authority in Business status (a driver based in Canada applies for US authority). The application costs 2,500 dollars, needs a CDL that isn't suspended and a record a carrier's review wouldn't hold back, and is approved about 10 days later while you keep driving. Then dispatch lists loads into Canada and through Canada to Alaska. Going back to company driving, or losing the truck, ends it.
+
 Owners can open Truck dealer from the terminal. Upgrades apply across the fleet, but the condition of each truck belongs to that truck.
 
 Company drivers never buy a truck: the carrier assigns one from a fleet that improves with your level. You start in the yard standard truck, then dispatch moves you up to the regional fleet at level 4, the long-haul fleet at level 9, the premium fleet at level 13, and first pick of the yard at level 17, at no cost to you. Before level 9, dispatch assigns a spare suited to each load, and each spare keeps its own fuel, wear, and damage. From level 9, you keep one truck for every load until the next fleet. Career stats names your current fleet and the next one.
@@ -432,15 +434,23 @@ The map reaches past the lower 48:
 - **Ontario and Quebec**, from Windsor and Sarnia through London, Toronto, Ottawa and Montréal to Quebec City, and across the north on Highways 17 and 11 from Kenora and Thunder Bay to Sault Ste. Marie, Timmins and North Bay. In northern Quebec, Routes 172 and 138 run from Saguenay along the north shore to Baie-Comeau and Sept-Îles, with no ferry, and Chibougamau is reached from Saguenay on Routes 170 and 167 and from Val-d'Or on Route 113.
 - **New Brunswick, Nova Scotia and Prince Edward Island**, through the Houlton and Calais crossings, with the Cobequid Pass toll each way and the Confederation Bridge toll, which is charged only leaving Prince Edward Island.
 
-Some places have no road yet. Juneau, Ketchikan, Sitka, Kodiak, Cordova, Nome and Bethel are reached only by sea or air, and Newfoundland only by ferry, so none of them is on the map. The Taylor and Top of the World highways close for winter and are not on the map either. Not built yet: Route 138 east of Sept-Îles, The Pas and Flin Flon, Route 389 and Labrador, the James Bay Road, the Dempster Highway to Inuvik, and the ice roads.
+Some places have no road yet. Juneau, Ketchikan, Sitka, Kodiak, Cordova, Nome and Bethel are reached only by sea or air, and Newfoundland only by a ferry the game does not run yet, so none of them is on the map. The Taylor and Top of the World highways close for winter and are not on the map either. Not built yet: Route 138 east of Sept-Îles, The Pas and Flin Flon, Route 389 and Labrador, the James Bay Road, the Dempster Highway to Inuvik, and the ice roads.
 
 ### Freight in Alaska and Canada
 
-Fairbanks, Seward, Valdez, Kenai and the other Alaska towns offer their real freight sites, and Deadhorse sells diesel. Most of Alaska's freight comes north by sea: loads from across the West go to the TOTE and Matson terminals at Tacoma and the Alaska Marine Lines barge terminal in Seattle, and the TOTE and Matson terminals at the Port of Alaska in Anchorage ship it on to Alaska towns. Freight from Alaska's ports, docks, terminals and yards stays in Alaska. To leave Alaska with a load, take seafood from a plant at Kenai, Seward or Valdez, which ships to Canada and the lower 48, or a Skagway load to Whitehorse. Between April and mid-June, thawing Alaska highways carry lighter loads under spring weight limits, and an offer names the road setting the limit.
+Fairbanks, Seward, Valdez, Kenai and the other Alaska towns offer their real freight sites, and Deadhorse sells diesel. Most of Alaska's freight comes north by sea: loads from across the West go to the TOTE and Matson terminals at Tacoma and the Alaska Marine Lines barge terminal in Seattle, and the TOTE and Matson terminals at the Port of Alaska in Anchorage ship it on to Alaska towns. Freight from Alaska's ports, docks, terminals and yards stays in Alaska. To leave Alaska with a load, take seafood from a plant at Anchorage, Kenai, Seward, Valdez or Haines, machinery, steel or building materials from Alaska West Express in Anchorage or Fairbanks, or a Skagway or Haines load into the Yukon. Chatanika Freight Lines sends its drivers out on these loads as their level rises, first to the Yukon and northern British Columbia and later to the lower 48, and away from Alaska it offers them only loads home. Any other United States carrier that takes you into the Yukon offers only loads back to Alaska there until your runs are long enough to reach the lower 48, because it may not haul between two Canadian towns. Between April and mid-June, thawing Alaska highways carry lighter loads under spring weight limits, and an offer names the road setting the limit.
 
 Dispatch offers loads from US cities into Canada and loads from Canada back to the United States. A US carrier may not haul between two Canadian towns, so a board in Canada offers only loads to the United States. Twin trailers, live cattle and placarded hazardous loads stay in their own country. A road load between Alaska and the lower 48 crosses Canada, so only a carrier that runs to Canada offers one, and it carries flatbed freight (steel, lumber, machinery, building materials) or food and refrigerated freight. Every national except Great Lakes Training Transport runs to Canada, and so do the regionals whose terminals sit near the border; local carriers stay home. A load's deadline includes time at customs.
 
 A Canadian carrier's board is the mirror. It offers loads inside Canada and loads to the United States, and in a US city only loads back to Canada; it never hauls between two US towns. Canadian nationals post the most US loads, regionals fewer, and the Canadian locals and Mattawa River Freight stay in Canada. Across all the Canadian careers, about one load in five goes to the United States, as in Canadian trucking.
+
+### Ferries
+
+The Alaska Marine Highway sails from Bellingham, Washington, to Haines and Skagway, between Haines and Skagway, and between Whittier and Valdez. The Bellingham ship sails once a week, on Friday evening, and takes about three days to Haines or Skagway; it does not sail in the last week of November. The day boat between Haines and Skagway takes about an hour. The Whittier and Valdez ferry takes five to six hours and does not sail from October to mid-January.
+
+An owner-operator with no load can board at the terminal in any of these towns: choose Ferry sailings. Each row names the far port, when the next sailing you can still check in for leaves, when it arrives on the far port's clock, and the fare for your truck. Enter opens the sailing; choose Board to pay the fare and cross. F1 on Board says how long you will be off duty in all. The game saves, the clock moves to the docking time, and you are parked at the far port's ferry terminal with its dispatch board. You hear where you docked, the day and time, and how long you were off duty, then the cycle reset, the new time zone and the new hours rules if any of them changed. A company driver has no ferry row: the carrier decides where its truck goes. In Alaska, the help of "Drive to a nearby city without a trailer" names the ports the Bellingham ship sails from.
+
+The wait at the terminal and the crossing are logged off duty, as US rules allow when the driver is relieved of all duty aboard. A crossing of 10 hours or more resets your daily hours, and the Bellingham crossing is long enough to restart your cycle.
 
 ### Speeds, distances and money
 
@@ -1104,6 +1114,7 @@ If one sound is covering another, adjust that sound's volume rather than lowerin
 | In-cab radio volume | Driving radio music volume. It defaults lower than speech and safety cues. |
 | Radio streamer-safe mode | Limit the radio to built-in safe stations while streaming or recording. Off by default. See [Choosing music for your drive](#choosing-music-for-your-drive) for how it works with Synthesized music. |
 | Shuffle personal playlists | Play your music in a random order. Off by default; see [Playing your own music](#playing-your-own-music). |
+| Radio stations | Add or remove Freight Fate's radio station downloads. See [Radio stations](#radio-stations). |
 | Lower game sounds during speech | Off by default. On, the engine, weather, outside sounds, and radio drop to half volume while the road voice speaks, then come back. |
 | Menu and UI sounds volume | Menu movement, selection, warning, and cash sounds. |
 
@@ -1202,13 +1213,17 @@ On a controller, the right stick runs the radio. Push it right or left to tune, 
 
 Hold Control with a tuning key to move between route music, Freight Fate stations, your playlists, favorites, terrestrial stations, AFN, satellite, international, fallback, web radio, and other stations. This saves you from moving through the whole dial one station at a time. Open the [Radio app](#radio-app) if you already know the name or want to browse your favorites.
 
-The Radio app lists the stations you can receive and lets you search, tune, and manage favorites. Regional stations fade as you leave their range. A favorite does not fade: once its signal thins, the radio plays the station's stream instead, and the signal reads as streaming. When a signal is lost, the game tries a clear local station, then a fallback if needed. A failed stream leaves the dial for that session. Roadhouse and Night Line are available across the map.
+The Radio app lists the stations you can receive and lets you search, tune, and manage favorites. Regional stations fade as you leave their range. A favorite does not fade: once its signal thins, the radio plays the station's stream instead, and the signal reads as streaming. When a station is lost, the radio goes to the strongest clear terrestrial station. With none in range, a station that faded out goes to the Roadhouse, and any other lost station goes to The Eagle. In streamer-safe mode, or with Synthesized music, it goes to the Roadhouse. A failed stream leaves the dial for that session. Roadhouse and Night Line are available across the map.
 
 ### Choosing music for your drive
 
 Original, the default, plays licensed menu and Roadhouse music. Synthesized uses music the game composes, along with the original three tracks from Freight Fate 1.5. It removes voiced breaks and fictional regional stations. Real streams and personal playlists remain available unless streamer-safe mode hides them.
 
 Streamer-safe mode limits the dial to built-in safe stations. With Synthesized music, only the synthesized Roadhouse remains. You can still switch the radio on or off, adjust its volume, and check what's playing, but other station controls do nothing.
+
+### Radio stations
+
+Some stations come as station packs you download, such as The Sticky 89.9, a rap station hosted by Tasha V. Settings, Audio, Radio stations lists each pack with its size or state; Enter adds a pack or removes it. Download all adds every pack you do not have, one at a time. A pack that finishes during a drive is announced once you stop driving. A station whose pack you have not added is not on the dial.
 
 ### Playing your own music
 

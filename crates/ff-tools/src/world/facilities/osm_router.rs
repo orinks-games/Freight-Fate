@@ -1,0 +1,238 @@
+//! The road-graph router behind `facility-approaches`: for each routable
+//! facility, the default chain from the city context and one chain from every
+//! ramp terminal a delivery into the city can arrive at, each with its street
+//! detail. Ported from the routing half of the Python
+//! `build_facility_approaches.py`.
+
+use std::cell::RefCell;
+use std::collections::{BTreeMap, HashMap};
+use std::path::PathBuf;
+
+use ff_core::pyfmt::round_py_n;
+
+use super::approaches_record::{
+    clean_segment, routed_approach_miles, ApproachTarget, Chain, RouteFailure, RouteOutcome,
+    Router, MAX_YARD_STRETCH_MI, OWNER_ALLOWED_LONG_YARD_ROADS,
+};
+use super::clip::{read_clip, BBox};
+use super::router::{route, target_bounds, GraphOpts, RoadNet, RouteGraph, Routed, Start};
+use super::segments::{Segment, MAX_SPOKEN_SEGMENTS};
+use super::street_chain::{annotate, exit_budget_mi, ExitTerminal, LimitTable};
+use super::town::TownJudge;
+use crate::pyjson::{Object, Value};
+use crate::pyobj;
+use crate::util::Result;
+
+/// What the router needs besides the extract.
+pub struct RouterInputs {
+    pub judge: Box<dyn TownJudge>,
+    pub limits: LimitTable,
+    /// City key to its ramp terminals, sorted by node.
+    pub terminals: BTreeMap<String, Vec<ExitTerminal>>,
+    pub max_route_mi: f64,
+    pub accessed: String,
+    /// A bare `maxspeed` number is km/h (Canada).
+    pub bare_kmh: bool,
+}
+
+pub struct OsmRouter {
+    net: RoadNet,
+    inputs: RouterInputs,
+    /// The exit chains of the target last routed, until its row takes them.
+    exits: RefCell<HashMap<String, Object>>,
+}
+
+/// A terminal's search budget when it is within the route limit.
+fn exit_start(terminal: &ExitTerminal, t: &ApproachTarget, max_route_mi: f64) -> Option<f64> {
+    let budget = exit_budget_mi(terminal, (t.lat, t.lon));
+    (budget <= max_route_mi).then_some(budget)
+}
+
+fn bounds_of(t: &ApproachTarget, terminals: &[ExitTerminal], max_route_mi: f64) -> BBox {
+    let starts: Vec<(f64, f64)> = terminals
+        .iter()
+        .filter(|term| exit_start(term, t, max_route_mi).is_some())
+        .map(|term| (term.lat, term.lon))
+        .collect();
+    target_bounds((t.start_lat, t.start_lon), (t.lat, t.lon), &starts)
+}
+
+fn is_road(tags: &[(&str, &str)]) -> bool {
+    tags.iter().any(|(k, _)| *k == "highway")
+}
+
+fn is_barrier_or_control(tags: &[(&str, &str)]) -> bool {
+    tags.iter().any(|(k, v)| {
+        *k == "barrier" || (*k == "highway" && ["traffic_signals", "stop", "give_way"].contains(v))
+    })
+}
+
+impl OsmRouter {
+    /// Read the roads around every target out of the extracts.
+    pub fn read(
+        pbfs: &[PathBuf],
+        targets: &[&ApproachTarget],
+        inputs: RouterInputs,
+    ) -> Result<Self> {
+        let none = Vec::new();
+        let boxes: Vec<BBox> = targets
+            .iter()
+            .map(|t| {
+                let terminals = inputs.terminals.get(&t.city).unwrap_or(&none);
+                bounds_of(t, terminals, inputs.max_route_mi)
+            })
+            .collect();
+        let clip = read_clip(pbfs, &boxes, &is_road, &is_barrier_or_control)?;
+        println!(
+            "Road graph: {} ways, {} nodes around {} facilities.",
+            clip.ways.len(),
+            clip.nodes.len(),
+            targets.len()
+        );
+        let opts = GraphOpts {
+            truck_legal: true,
+            yard_roads: true,
+            bare_kmh: inputs.bare_kmh,
+        };
+        Ok(OsmRouter {
+            net: RoadNet::new(&clip, opts),
+            inputs,
+            exits: RefCell::new(HashMap::new()),
+        })
+    }
+
+    /// Route and annotate one chain.
+    fn chain(
+        &self,
+        g: &RouteGraph,
+        t: &ApproachTarget,
+        start: Start,
+        approach_miles: f64,
+        max_segments: Option<usize>,
+    ) -> std::result::Result<(Routed, Object), RouteFailure> {
+        let mut routed = route(g, start, (t.lat, t.lon), approach_miles, max_segments)?;
+        let (driveway, counts) = annotate(
+            &mut routed.segments,
+            &routed.path,
+            g,
+            self.inputs.judge.as_ref(),
+            &self.inputs.limits,
+            &t.state,
+        );
+        let mut fields = pyobj! { "street_counts" => counts.to_value() };
+        if let Some(driveway) = driveway {
+            fields.insert("driveway", driveway.to_value());
+        }
+        Ok((routed, fields))
+    }
+
+    fn exit_chains(&self, g: &RouteGraph, t: &ApproachTarget) -> Object {
+        let mut chains: Vec<Value> = Vec::new();
+        let mut failed: Vec<Value> = Vec::new();
+        let mut fail = |node: i64, code: &str| {
+            failed.push(Value::Object(pyobj! {
+                "terminal_node" => node,
+                "route_failure" => code,
+            }));
+        };
+        for terminal in self.inputs.terminals.get(&t.city).into_iter().flatten() {
+            let Some(budget) = exit_start(terminal, t, self.inputs.max_route_mi) else {
+                fail(terminal.node, RouteFailure::BeyondRouteLimit.code());
+                continue;
+            };
+            match self.chain(g, t, Start::Terminal(terminal.node), budget, None) {
+                Err(failure) => fail(terminal.node, failure.code()),
+                // The yard-stretch rule holds here as on the default chain;
+                // no other floor does, because a short chain from a terminal
+                // is simply a facility by the exit.
+                Ok((routed, _)) if routed.path.yard_miles > MAX_YARD_STRETCH_MI => {
+                    fail(terminal.node, RouteFailure::YardTooLong.code());
+                }
+                Ok((routed, fields)) => {
+                    let mut chain = pyobj! {
+                        "terminal_node" => terminal.node,
+                        "exit" => terminal.exit.to_value(),
+                        "total_miles" => routed.total_miles,
+                        "segments" => written(&routed.segments),
+                    };
+                    for (key, value) in fields.iter() {
+                        chain.insert(key.clone(), value.clone());
+                    }
+                    if routed.path.yard_miles != 0.0 {
+                        chain.insert("yard_miles", routed.path.yard_miles.into());
+                    }
+                    chains.push(Value::Object(chain));
+                }
+            }
+        }
+        pyobj! { "exit_chains" => chains, "exit_chains_failed" => failed }
+    }
+}
+
+fn written(segments: &[Segment]) -> Vec<Value> {
+    segments
+        .iter()
+        .map(|seg| clean_segment(&seg.to_value()))
+        .collect()
+}
+
+/// The row block of a chain whose last link is the facility's own road.
+fn yard_road_block(t: &ApproachTarget, routed: &Routed, accessed: &str) -> Value {
+    let yard_miles = routed.path.yard_miles;
+    let owner_allowed = OWNER_ALLOWED_LONG_YARD_ROADS.contains(&t.facility_id.as_str())
+        && yard_miles > MAX_YARD_STRETCH_MI;
+    let spoken_as = routed.segments.last().map_or("", |seg| seg.road.as_str());
+    Value::Object(pyobj! {
+        "miles" => round_py_n(yard_miles, 2),
+        "public_miles" => round_py_n(routed.total_miles - yard_miles, 2),
+        "spoken_as" => spoken_as,
+        "source" => format!(
+            "Read: the last link of this chain, at the facility, is the facility's own road, \
+             tagged access=private in the local OpenStreetMap extract; the public roads alone \
+             do not reach the endpoint. Only its geometry is used: it is spoken as a service \
+             road, never by a name or ref of its own, and its miles do not count toward the \
+             chain floor. Accessed {accessed}.{}",
+            if owner_allowed {
+                " The owner allowed this site's long private road by name on 2026-09-17."
+            } else {
+                ""
+            }
+        ),
+    })
+}
+
+impl Router for OsmRouter {
+    fn route(&self, t: &ApproachTarget) -> RouteOutcome {
+        let none = Vec::new();
+        let terminals = self.inputs.terminals.get(&t.city).unwrap_or(&none);
+        let g = self
+            .net
+            .graph(&bounds_of(t, terminals, self.inputs.max_route_mi));
+        let exits = self.exit_chains(&g, t);
+        self.exits.borrow_mut().insert(t.facility_id.clone(), exits);
+        let start = Start::Near(t.start_lat, t.start_lon);
+        let miles = routed_approach_miles(t);
+        match self.chain(&g, t, start, miles, Some(MAX_SPOKEN_SEGMENTS)) {
+            Err(failure) => RouteOutcome::Failed(failure),
+            Ok((routed, mut fields)) => {
+                if routed.path.yard_miles != 0.0 {
+                    let block = yard_road_block(t, &routed, &self.inputs.accessed);
+                    fields.insert("yard_road", block);
+                }
+                RouteOutcome::Chain(Chain {
+                    segments: routed.segments.iter().map(Segment::to_value).collect(),
+                    total_miles: routed.total_miles,
+                    yard_miles: routed.path.yard_miles,
+                    fields,
+                })
+            }
+        }
+    }
+
+    fn exit_fields(&self, t: &ApproachTarget) -> Object {
+        self.exits
+            .borrow_mut()
+            .remove(&t.facility_id)
+            .unwrap_or_default()
+    }
+}

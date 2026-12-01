@@ -20,6 +20,7 @@
 //! * [`radio`] -- reception, the FM fringe, station rotation and personal
 //!   playlists, the dial keys, and the live-data source syncs.
 //! * [`radio_synth`] -- the Roadhouse in Synthesized mode.
+//! * [`radio_rap`] -- the rap station's dial gate and unreadable clips.
 //! * [`road_texture`] -- seams and bridge joints under the wheels.
 //! * [`outside`] -- birds, insects and the river outside the truck.
 //! * [`hazards`] -- the braking budget, automatic emergency braking, hazard
@@ -55,6 +56,7 @@ pub mod pacing;
 pub mod pending;
 pub mod radio;
 pub mod radio_channel3000;
+pub mod radio_packs;
 pub mod radio_synth;
 pub mod road_tally;
 pub mod road_texture;
@@ -179,7 +181,10 @@ pub fn shift_recovery_curve(t: f64) -> f64 {
 }
 
 // Low-pass raw throttle before it reaches the audible engine-load envelope.
-pub const ENGINE_LOAD_SMOOTH_S: f64 = 0.45;
+// Short enough that a lift changes the engine's tone within a fraction of a
+// second, as a real one does (0.45 s held both sides audible for over a
+// second on the stepped engine).
+pub const ENGINE_LOAD_SMOOTH_S: f64 = 0.15;
 
 // The jake's voice: synthesized growl loops at fixed rpm points, picked by
 // nearest engine speed. Retarding power goes as cylinders x rpm, so the

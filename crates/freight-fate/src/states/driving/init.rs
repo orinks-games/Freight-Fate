@@ -318,6 +318,10 @@ impl DrivingState {
         if !channel3000_playable(channel3000.as_ref()) {
             catalog.retain(|station| !DrivingState::is_channel3000(station));
         }
+        let station_packs = crate::states::driving_updates::radio_packs::installed_packs(ctx);
+        crate::states::driving_updates::radio_packs::gate_station_packs(&mut catalog, &|pack| {
+            station_packs[pack.index()]
+        });
         let community = load_community_stations(&crate::community_stations::cache_path());
         catalog.extend(new_community_stations(&catalog, community));
         if crate::device::personal_playlists() {
@@ -327,7 +331,8 @@ impl DrivingState {
             catalog,
             &RadioSettingsView(&ctx.settings),
             &profile_of(ctx).radio_favorites,
-        );
+        )
+        .with_roadhouse_absent(!station_packs[ff_core::radio_packs::RadioPack::Roadhouse.index()]);
 
         let tutorial: Option<Box<dyn Instructor>> = if profile_of(ctx).tutorial_done {
             None
@@ -442,6 +447,7 @@ impl DrivingState {
             radio_break_count: 0,
             radio_tracks_since_break: 0,
             synth_music_applied: None,
+            station_packs_seen: station_packs,
             radio_track_len: None,
             // The stations were already on the air before this drive began.
             radio_airtime_s: initial_airtime_s(trip_seed),
@@ -900,6 +906,7 @@ impl DrivingState {
             manual_engage_clunk_pending: false,
             engine_audio_throttle: 0.0,
             turbo: ff_core::sim::turbo::TurboState::default(),
+            driveline: ff_core::sim::driveline_whine::DrivelineWhine::default(),
             reverse_brake_held: false,
             reverse_accel_held: false,
             direction_armed: String::new(),

@@ -270,12 +270,19 @@ pub struct DrivingObservation {
     pub livestock: Option<LivestockObservation>,
     /// Whether the keeper is matching a slower vehicle ahead.
     pub keeper_following: bool,
+    /// Engine speed, the gear (0 neutral, negative reverse), the pedal, and
+    /// the smoothed load the engine sound mixes pull and coast by.
+    pub engine: EngineReadout,
     /// The fatigue band the road last cued.
     pub alertness: ff_core::sim::alertness::Alertness,
     /// The nod-off machine: where it stands, its timer and the misses.
     pub nod: ff_core::sim::alertness::NodState,
     /// In a runaway or not.
     pub runaway: ff_core::sim::runaway::Runaway,
+    /// The turbocharger's phase.
+    pub turbo: ff_core::sim::turbo::TurboPhase,
+    /// How the rear axle is loaded, which sets its whine.
+    pub driveline: ff_core::sim::driveline_whine::DrivelinePhase,
     /// A coffee or drink's lift owed back, and the game hours until it is.
     pub lift_owed: Option<(f64, f64)>,
     /// This load's rest call to dispatch; `None` with no load on.
@@ -372,6 +379,15 @@ pub struct DrivingObservation {
     pub lane_keep_availability: ff_core::sim::lane_keep_status::LaneKeepAvailability,
 }
 
+/// What the engine is doing, for the agent server's readout.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct EngineReadout {
+    pub rpm: f64,
+    pub gear: i32,
+    pub throttle: f64,
+    pub sound_load: f64,
+}
+
 /// The state of a cattle load, for the agent server's inspector.
 #[derive(Debug, Clone, Copy)]
 pub struct LivestockObservation {
@@ -398,20 +414,43 @@ fn staged_road_handoff(description: &str, start_mi: f64) -> String {
 }
 
 impl PlayerInputFrame<'_> {
+    /// The station packs: "<slug>: choice=<..> install=<..>" per pack.
+    pub fn radio_packs_state(&self) -> String {
+        self.app.ctx.services.radio_packs.status()
+    }
+
+    /// The drive's radio landing: "tuned", "landed terrestrial", "landed"
+    /// or "landed past terrestrial".
+    pub fn radio_landing_state(&self) -> Option<&'static str> {
+        self.app.radio_landing()
+    }
+
     /// The driver newspaper's state: "no_issue" or "holding issue N".
     pub fn newspaper_state(&self) -> String {
         self.app.ctx.services.newspaper.status()
     }
 
-    /// The ownership ladder as `status` reports it: the stage key and what
-    /// the buy-in paid, or "no_career" before a career is loaded.
+    /// The ownership ladder as `status` reports it: the stage key, what
+    /// the buy-in paid, the independent's authority to leave the country and
+    /// the base country, or "no_career" before a career is loaded.
     pub fn business_state(&self) -> String {
+        use ff_core::models::border_authority::BorderAuthority;
         match self.app.ctx.profile.as_ref() {
-            Some(p) => format!(
-                "business_stage {}; buy_in_paid {:.0}",
-                p.business_stage().key(),
-                p.buy_in_paid
-            ),
+            Some(p) => {
+                let border = match p.border_authority {
+                    BorderAuthority::Pending { ready_at_h } => format!(
+                        "pending, ready in {:.0} hours",
+                        (ready_at_h - p.game_hours).max(0.0)
+                    ),
+                    state => state.key().to_string(),
+                };
+                format!(
+                    "business_stage {}; buy_in_paid {:.0}; border_authority {border}; base {}",
+                    p.business_stage().key(),
+                    p.buy_in_paid,
+                    p.base_country()
+                )
+            }
             None => "no_career".to_string(),
         }
     }
@@ -433,6 +472,45 @@ impl PlayerInputFrame<'_> {
             ),
             None => "no_career".to_string(),
         }
+    }
+
+    /// The ferry as `status` reports it: the passage state, and at a ferry
+    /// port the next sailing and fare on each route. A passage from the
+    /// terminal runs inside one confirm, so between tool calls it is none.
+    pub fn ferry_state(&self) -> String {
+        use ff_core::sim::ferry::{fare_for, next_sailing, port_zone, truck_length_ft};
+        let Some(p) = self.app.ctx.profile.as_ref() else {
+            return "no_career".to_string();
+        };
+        let Some(data) = ff_core::data::ferries::ferries() else {
+            return "state none; no timetable".to_string();
+        };
+        let world = self.app.ctx.world;
+        let routes = data.routes_from(&p.current_city);
+        if routes.is_empty() {
+            return "state none; no port here".to_string();
+        }
+        let clock = ff_core::sim::ferry::FerryClock {
+            shift_h: p.player_calendar_hours() - p.game_hours,
+            live_now: p.live_calendar.then(|| chrono::Local::now().naive_local()),
+        };
+        let length = truck_length_ft(data, &p.active_truck_key(), None);
+        let rows: Vec<String> = routes
+            .iter()
+            .map(|route| {
+                let zone = port_zone(world, data, &route.from);
+                let sailing = next_sailing(route, zone, p.game_hours, clock);
+                let fare = fare_for(route, length).unwrap_or(0.0);
+                match sailing {
+                    Some(s) => format!(
+                        "{} to {} departs_h {:.2} arrives_h {:.2} fare {fare:.0}",
+                        route.from, route.to, s.departs_h, s.arrives_h
+                    ),
+                    None => format!("{} to {} no sailing", route.from, route.to),
+                }
+            })
+            .collect();
+        format!("state none; {}", rows.join("; "))
     }
 
     /// The carry-over as `status` reports it: the state key, the carrier
@@ -1040,6 +1118,7 @@ impl App {
                 cloud,
                 journal,
                 newspaper,
+                radio_packs: crate::radio_pack::RadioPackService::default(),
             },
         });
         // The windowed game speaks the player's language. Headless runs (the
@@ -1171,6 +1250,17 @@ impl App {
         self.operator_keys_ignored = false;
     }
 
+    /// Who chose the station the drive's radio plays (`radio::landing`),
+    /// or `None` with no drive on screen.
+    pub fn radio_landing(&self) -> Option<&'static str> {
+        let state = self.state()?;
+        let state = state.borrow();
+        let drive = state
+            .as_any()
+            .downcast_ref::<crate::states::driving::DrivingState>()?;
+        Some(drive.radio.landing.status())
+    }
+
     pub fn driving_observation(&self) -> Option<DrivingObservation> {
         let state = self.state()?;
         let state = state.borrow();
@@ -1215,9 +1305,17 @@ impl App {
                 hours_aboard: load.hours_aboard(),
             }),
             keeper_following: drive.keeper_follow.following(),
+            engine: EngineReadout {
+                rpm: drive.trip.truck.rpm,
+                gear: drive.trip.truck.transmission.gear,
+                throttle: drive.trip.truck.throttle,
+                sound_load: drive.engine_audio_throttle,
+            },
             alertness: drive.alertness,
             nod: drive.nod,
             runaway: drive.runaway,
+            turbo: drive.turbo.phase,
+            driveline: drive.driveline.phase,
             lift_owed: self
                 .ctx
                 .profile
@@ -1603,6 +1701,27 @@ impl App {
         self.push_state(ConfirmQuitState::with_unsaved_drive(unsaved));
     }
 
+    /// The station packs' worker results: save changed choices, and speak
+    /// a finished download the player started, once no drive is on.
+    pub fn poll_radio_packs(&mut self) {
+        let speak_now = !self.drive_in_progress();
+        let lines = self.ctx.services.radio_packs.poll_lines(speak_now);
+        if self
+            .ctx
+            .services
+            .radio_packs
+            .save_choices(&mut self.ctx.settings)
+        {
+            if let Err(e) = self.ctx.settings.save() {
+                log::warn!("Could not save settings: {e}");
+            }
+        }
+        for line in lines {
+            self.ctx
+                .say_with(crate::radio_pack::line_text(line), Say::queued());
+        }
+    }
+
     /// Whether a leg is being driven right now, saved nowhere.
     pub fn drive_in_progress(&self) -> bool {
         self.ctx
@@ -1742,6 +1861,9 @@ impl App {
         for line in self.ctx.services.duty.take_announcements() {
             self.ctx.say_with(line, Say::queued());
         }
+        // The rap station's pack: its download finishing, said once, and
+        // never over a drive.
+        self.poll_radio_packs();
         // The JAWS arrow-key script finishing on its own thread.
         for line in self.ctx.services.jaws_script.take_announcements() {
             self.ctx.say_with(line, Say::queued());
@@ -1940,6 +2062,9 @@ impl App {
         self.ctx.services.duty.start(); // opt-in on/off duty notices; dormant unless on
         self.ctx.services.cloud.start(); // opt-in save backup; dormant unless confirmed
         self.ctx.services.newspaper.start(); // one read; holds nothing until the site publishes
+                                             // The station packs: mount checked copies, and fetch the pinned
+                                             // ones off the loop where the player said yes.
+        self.ctx.services.radio_packs.start_from(&self.ctx.settings);
         boot_timing::mark("background services started");
         self.loop_watch = loop_watch::LoopWatch::start();
         let mut frames = 0u32;
@@ -2012,6 +2137,7 @@ impl App {
         let duty = self.ctx.services.duty.clone();
         let cloud = self.ctx.services.cloud.clone();
         let newspaper = self.ctx.services.newspaper.clone();
+        let radio_packs = self.ctx.services.radio_packs.clone();
         run_while_pumping(
             move || {
                 let started = Instant::now();
@@ -2035,6 +2161,12 @@ impl App {
                 let started = Instant::now();
                 newspaper.shutdown();
                 log::info!("quit: newspaper in {} ms", started.elapsed().as_millis());
+                let started = Instant::now();
+                radio_packs.shutdown();
+                log::info!(
+                    "quit: station packs in {} ms",
+                    started.elapsed().as_millis()
+                );
             },
             &mut pump,
         );

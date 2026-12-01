@@ -29,11 +29,13 @@ use crate::meaningful_play::MeaningfulPlayReason;
 use crate::states::base::{default_enter, Label, Menu, MenuCore, MenuItem};
 use crate::states::city::{city_local_zone, profile, profile_mut, py_capitalize};
 
+mod border_authority;
 mod buy_in;
 mod carrier_move;
 mod equipment;
 
 pub use buy_in::BuyInState;
+pub use carrier_move::CarrierMoveState;
 pub use equipment::{TruckShopState, UpgradeShopState, TRUCK_SHOP_NO_CARRIER};
 
 pub(super) fn save_business_change(ctx: &mut GameContext) {
@@ -53,9 +55,6 @@ pub struct BusinessStatusState {
     /// "Go back to company driving" was pressed once; the next press on it
     /// does it. Hands back every tractor, so it is never a single Enter.
     return_armed: bool,
-    /// The carrier a "Move to" row was pressed for once; the next press on
-    /// the same row moves. There is no moving back to the training fleet.
-    move_armed: Option<&'static str>,
     /// The ownership stage this screen was last opened on. Coming back to it
     /// on another stage (the buy-in bought a tractor) rebuilds every row, so
     /// focus goes to the top rather than onto whatever row now sits there.
@@ -76,7 +75,6 @@ impl BusinessStatusState {
                  terminal.",
             ),
             return_armed: false,
-            move_armed: None,
             entered_stage: None,
         }
     }
@@ -149,12 +147,27 @@ impl BusinessStatusState {
             self.return_armed = true;
             let carrier = ff_core::models::career::carrier_name_of(profile(ctx));
             let buy_back = company_return_buy_back(profile(ctx));
-            ctx.say(&format!(
-                "Going back to company driving hands every tractor and trailer you own back \
-                 to {carrier} for {} dollars, and puts you in a carrier tractor on company \
-                 wages. Press Enter again to do it.",
-                fmt_grouped(buy_back, 0)
-            ));
+            let grouped = fmt_grouped(buy_back, 0);
+            // Whole lines, so each is translated.
+            let line = match border_authority::ends_on_return(profile(ctx)) {
+                None => format!(
+                    "Going back to company driving hands every tractor and trailer you own back \
+                     to {carrier} for {grouped} dollars, and puts you in a carrier tractor on \
+                     company wages. Press Enter again to do it."
+                ),
+                Some(true) => format!(
+                    "Going back to company driving hands every tractor and trailer you own back \
+                     to {carrier} for {grouped} dollars, and puts you in a carrier tractor on \
+                     company wages. Your US authority ends with it. Press Enter again to do it."
+                ),
+                Some(false) => format!(
+                    "Going back to company driving hands every tractor and trailer you own back \
+                     to {carrier} for {grouped} dollars, and puts you in a carrier tractor on \
+                     company wages. Your Canadian authority ends with it. Press Enter again to \
+                     do it."
+                ),
+            };
+            ctx.say(&line);
             self.refresh(ctx, true);
             return;
         }
@@ -268,15 +281,27 @@ impl BusinessStatusState {
         };
         save_business_change(ctx);
         ctx.audio.play("ui/cash");
-        ctx.say(&format!(
-            "Own authority active. Startup cost \
-             {} dollars. You have \
-             {} dollars left. Dispatch now lists direct freight. \
-             Settlement includes insurance, compliance, trailer, truck and \
-             billing fees.",
+        let (cost, left) = (
             fmt_grouped(AUTHORITY_ACTIVATION_COST, 0),
-            fmt_grouped(money, 0)
-        ));
+            fmt_grouped(money, 0),
+        );
+        // Whole lines, so each is translated.
+        let line = if border_authority::canadian(profile(ctx)) {
+            format!(
+                "Own authority active. Startup cost {cost} dollars. You have {left} dollars \
+                 left. Dispatch now lists direct freight. Settlement includes insurance, \
+                 compliance, trailer, truck and billing fees. US authority is a separate \
+                 application on this screen."
+            )
+        } else {
+            format!(
+                "Own authority active. Startup cost {cost} dollars. You have {left} dollars \
+                 left. Dispatch now lists direct freight. Settlement includes insurance, \
+                 compliance, trailer, truck and billing fees. Canadian authority is a separate \
+                 application on this screen."
+            )
+        };
+        ctx.say(&line);
         ctx.award_achievement("authority_active");
         self.refresh(ctx, true);
     }
@@ -388,6 +413,7 @@ impl Menu for BusinessStatusState {
                              insurance, compliance and billing fees.",
                     ),
                 );
+                items.push(Self::border_authority_item(p));
             } else if has_authority_readiness(p) {
                 items.push(
                     MenuItem::new("Authority prep reserve: set", |s: &mut Self, ctx| {

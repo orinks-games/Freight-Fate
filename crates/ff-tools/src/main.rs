@@ -30,6 +30,8 @@ mod util;
 mod windows_runtime;
 
 #[cfg(feature = "world")]
+mod pack_radio_rap;
+#[cfg(feature = "world")]
 mod pack_sounds;
 mod playtest_watch;
 #[cfg(feature = "world")]
@@ -164,6 +166,12 @@ const COMMANDS: &[(&str, &str, Command)] = &[
     ),
     #[cfg(feature = "world")]
     (
+        "pack-radio-rap",
+        "build radio-rap.pak from a folder of clips and assets/radio-rap/tracks.json",
+        pack_radio_rap::main,
+    ),
+    #[cfg(feature = "world")]
+    (
         "index-world",
         "regenerate data/world_data/ from data/world_source/ (--check: verify in sync)",
         world::index::main,
@@ -221,6 +229,30 @@ const COMMANDS: &[(&str, &str, Command)] = &[
         "osm-exit-routes",
         "name the Canadian roads exits sign by bare number (Route 255, Highway 8), from OpenStreetMap",
         world::layers::exit_routes::main,
+    ),
+    #[cfg(feature = "world")]
+    (
+        "facility-endpoints",
+        "match each freight facility to a real OpenStreetMap site (dry run unless --write)",
+        world::facilities::endpoints::main,
+    ),
+    #[cfg(feature = "world")]
+    (
+        "local-approaches",
+        "name the nearest road to each curated facility, or a generated context for stand-ins (dry run unless --write)",
+        world::facilities::local_approaches::main,
+    ),
+    #[cfg(feature = "world")]
+    (
+        "local-geometry",
+        "turn each facility approach into a local geometry row, no OpenStreetMap (dry run unless --write)",
+        world::facilities::local_geometry::main,
+    ),
+    #[cfg(feature = "world")]
+    (
+        "facility-approaches",
+        "write each facility's street chain or a labelled fallback row (dry run unless --write)",
+        world::facilities::approaches::main,
     ),
     #[cfg(feature = "world")]
     (

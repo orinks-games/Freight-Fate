@@ -60,3 +60,18 @@ fn appimage_launcher_runs_the_staged_executable() {
     assert!(apprun.contains(&format!("\"$HERE/opt/freightfate/{APP_NAME}\"")));
     assert_eq!(staged_dir(), build_dir().join(APP_NAME));
 }
+
+#[test]
+fn a_staged_build_never_carries_the_rap_pack() {
+    assert!(!STAGED_PACKS.contains(&RADIO_RAP_PACK));
+    assert!(!UPDATE_SKIPPED_PACKS
+        .iter()
+        .any(|p| p.ends_with(RADIO_RAP_PACK)));
+    let dir = tempfile::tempdir().unwrap();
+    std::fs::create_dir_all(dir.path().join("freight_fate")).unwrap();
+    refuse_shipped_radio_rap_pack(dir.path()).unwrap();
+    std::fs::write(dir.path().join("freight_fate").join(RADIO_RAP_PACK), b"x").unwrap();
+    assert!(refuse_shipped_radio_rap_pack(dir.path())
+        .unwrap_err()
+        .contains("must not ship"));
+}

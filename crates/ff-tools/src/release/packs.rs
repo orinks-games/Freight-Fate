@@ -27,6 +27,14 @@ const DEFAULT_CHANNEL3000_URL: &str =
     "https://crisp-crystal-9a9y.here.now/channel3000-a8343d91.pak";
 const DEFAULT_CHANNEL3000_SHA256: &str =
     "a8343d916fdd31083a46497dd393865cbc78f4045faa9c6ef42f817f684dd179";
+/// The rap station's optional pack. The game downloads it into the player's
+/// data folder, so it is never in the release archive; the release build
+/// fetches it only to prove the pinned file is published and whole. A
+/// mirror of the pin in `ff_core::radio_rap` (the game's own copy), held
+/// equal by a test.
+const DEFAULT_RADIO_RAP_URL: &str = "https://crisp-crystal-9a9y.here.now/radio-rap-4e54e204.pak";
+const DEFAULT_RADIO_RAP_SHA256: &str =
+    "4e54e204a5d11b6545f6fa20c7e2f9ef61a395fc5ad6b7f80bd58e105e9e7fe7";
 /// Git LFS writes this text in place of a pack that was never fetched.
 const LFS_POINTER_PREFIX: &[u8] = b"version https://git-lfs";
 
@@ -174,6 +182,74 @@ pub fn ensure_channel3000_pack(path: Option<&Path>) -> Result<()> {
     ensure_pinned_pack(&path, &url, &sha, "Channel 3000 pack")
 }
 
+/// Download and verify the rap station's pack when it is not already
+/// present. It goes to `assets/radio-rap.pak` for [`verify_radio_rap_pack`];
+/// nothing copies it into a build.
+pub fn ensure_radio_rap_pack(path: Option<&Path>) -> Result<()> {
+    let (url, sha) = pinned_config(
+        "FREIGHT_FATE_RADIO_RAP",
+        DEFAULT_RADIO_RAP_URL,
+        DEFAULT_RADIO_RAP_SHA256,
+    )?;
+    let path = path.map_or_else(|| assets().join("radio-rap.pak"), Path::to_path_buf);
+    ensure_pinned_pack(&path, &url, &sha, "Rap station pack")
+}
+
+/// The asset key of every clip the game's rap station plays, from the
+/// committed manifest, as pack entries (`rap/<name>.opus`).
+fn radio_rap_entries() -> Result<Vec<String>> {
+    let path = util::repo_root()
+        .join("assets")
+        .join("radio-rap")
+        .join("tracks.json");
+    let text = std::fs::read_to_string(&path)
+        .map_err(|e| format!("cannot read {}: {e}", path.display()))?;
+    let doc: serde_json::Value =
+        serde_json::from_str(&text).map_err(|e| format!("{}: {e}", path.display()))?;
+    let clips = doc["clips"]
+        .as_array()
+        .ok_or_else(|| format!("{} lists no clips", path.display()))?;
+    clips
+        .iter()
+        .map(|clip| {
+            clip["key"]
+                .as_str()
+                .map(|key| format!("{key}.opus"))
+                .ok_or_else(|| format!("{} has a clip with no key", path.display()))
+        })
+        .collect()
+}
+
+/// Open the fetched rap pack and prove it carries every clip the station
+/// plays and nothing outside `rap/`.
+pub fn verify_radio_rap_pack(pack: &Path, lister: &Path) -> Result<()> {
+    check_radio_rap_names(&pack_names(lister, pack)?, &radio_rap_entries()?)
+}
+
+fn check_radio_rap_names(names: &[String], wanted: &[String]) -> Result<()> {
+    if let Some(stray) = names.iter().find(|n| !n.starts_with("rap/")) {
+        return Err(format!(
+            "The rap station pack holds {stray}, outside rap/; rebuild it with \
+             `cargo tools pack-radio-rap`"
+        ));
+    }
+    let missing: Vec<&String> = wanted.iter().filter(|w| !names.contains(w)).collect();
+    if !missing.is_empty() {
+        return Err(format!(
+            "The rap station pack is missing {} clip(s) the station plays ({}); rebuild it \
+             with `cargo tools pack-radio-rap` and move the pin",
+            missing.len(),
+            missing
+                .iter()
+                .take(5)
+                .map(|s| s.as_str())
+                .collect::<Vec<_>>()
+                .join(", ")
+        ));
+    }
+    Ok(())
+}
+
 /// The names a pack holds. A light build of the tooling (no `world`
 /// feature) asks `lister`, the `ff-pack-names` program the release build
 /// compiled beside the game; a `world` build reads the pack itself.
@@ -304,6 +380,29 @@ pub fn verify_sound_packs(build: &Path, lister: &Path) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[cfg(feature = "world")]
+    #[test]
+    fn the_rap_pin_is_the_games_own() {
+        assert_eq!(DEFAULT_RADIO_RAP_URL, ff_core::radio_rap::PACK_URL);
+        assert_eq!(DEFAULT_RADIO_RAP_SHA256, ff_core::radio_rap::PACK_SHA256);
+    }
+
+    #[test]
+    fn the_rap_pack_must_hold_every_clip_and_nothing_else() {
+        let wanted = radio_rap_entries().unwrap();
+        assert!(!wanted.is_empty());
+        check_radio_rap_names(&wanted, &wanted).unwrap();
+        let short: Vec<String> = wanted[1..].to_vec();
+        assert!(check_radio_rap_names(&short, &wanted)
+            .unwrap_err()
+            .contains(&wanted[0]));
+        let mut stray = wanted.clone();
+        stray.push("music/open_road.ogg".into());
+        assert!(check_radio_rap_names(&stray, &wanted)
+            .unwrap_err()
+            .contains("outside rap/"));
+    }
 
     #[test]
     fn lfs_pointers_are_refused() {

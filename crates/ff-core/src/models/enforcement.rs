@@ -1008,7 +1008,7 @@ pub fn record_clears_text<P: StandingProfile + ?Sized>(
 /// differ, and a suspension once "cleared" on a day already gone
 /// (reported 2026-09-29). A day a new year away says so, or a year-long
 /// disqualification would name today's own date.
-fn calendar_day_text<P: StandingProfile + ?Sized>(profile: &P, career_hours: f64) -> String {
+pub fn calendar_day_text<P: StandingProfile + ?Sized>(profile: &P, career_hours: f64) -> String {
     let now = profile.calendar_now_hours();
     let at = now + (career_hours - profile.game_hours()).max(0.0);
     let year = |h: f64| ((CAREER_START_DAY_OF_YEAR + h / HOURS_PER_DAY) / DAYS_PER_YEAR).floor();

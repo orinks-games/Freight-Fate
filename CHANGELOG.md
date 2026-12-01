@@ -19,6 +19,7 @@
 
 - **Sleeping through a co-driver's shift now plays the Sleeper Berth track.** It loops until you wake.
 - **The driver resting in the berth now changes hours rules at the border too.** Berth time counts toward the 34-hour restart, or 36 hours in Canada.
+- **The Sticky 89.9, a rap station hosted by Tasha V, is an optional download.** Add or remove it in Settings, Audio, Radio stations.
 - **Canadian radio stations are on the dial.** Stations come in near their real transmitters across Canada, and Suggest a station takes a province.
 - **Live weather now covers Canada.** Canadian roads get current conditions and weather alerts from Environment and Climate Change Canada.
 - **Canadian live weather reads the real weather stations.** The Weather app names the station and adds wind, gusts, visibility and a forecast.
@@ -27,6 +28,8 @@
 - **Driving assistance settings now let you set Steering assist and Speed assist independently.** Existing presets still work, and saved settings carry over.
 - **Assist handoffs now play short tones** when speed keeper locks onto traffic or curve assistance brakes.
 - **The map now reaches Alaska,** from Tok and Fairbanks to Deadhorse, Anchorage, the Kenai Peninsula and Valdez, with real freight sites and highways.
+- **Independent owner-operators apply for Canadian authority.** Business status has the application: 2,500 dollars and about 10 days, then dispatch lists loads into Canada.
+- **Owner-operators can ride the Alaska Marine Highway ferry.** Choose Ferry sailings at the terminal in Bellingham, Haines, Skagway, Whittier or Valdez.
 - **Skagway and Haines cross into the Yukon,** and Whittier is reached through the Anton Anderson Memorial Tunnel, with its one-lane gate and toll.
 - **Alaska's spring weight limits now apply.** From April to mid-June, offers on thawing highways carry lighter loads and name the road.
 - **The map now follows the Alaska Highway from Blaine through Prince George and Dawson Creek to Whitehorse,** on the real roads, bends and towns.
@@ -37,6 +40,8 @@
 - **The map now reaches Thompson, Baie-Comeau, Sept-Îles and Chibougamau,** on Manitoba's Highway 6 and Quebec's northern routes.
 - **The map now reaches New Brunswick, Nova Scotia and Prince Edward Island,** through Houlton and Calais, with the Cobequid Pass and Confederation Bridge tolls.
 - **Big bridges are on the map by name.** You hear the bridge under the wheels for its whole length, and its name as you drive onto it.
+- **Loads now leave Alaska from Anchorage, Fairbanks and Haines.** Seafood plants and Alaska West Express ship to Canada and the lower 48, and Haines has a board.
+- **Chatanika Freight Lines now sends its drivers out of Alaska as their level rises.** Away from Alaska, its board offers only loads home.
 - **You can now start a career in Canada,** with thirteen Canadian carriers and a home region row for each province group.
 - **A Canadian owner-operator start leases you to Longspur Transport.** It is offered in the ten provinces.
 - **Canadian carriers' boards carry about as many loads into the United States as Canadian trucking does.** A national's board still crosses far more often than a regional's.
@@ -62,6 +67,7 @@
 - **Motel rooms now offer the 34-hour restart** at stops without a sleeper spot and at full lots, for a night's room per day.
 - **The clock now keeps Atlantic Time in the Maritimes and Mountain Time in the Yukon and the Northwest Territories.**
 - **Fuel stops, lodges and rest areas now line the northern roads.** Loaded trucks fuel at the lodges, and only year-round stops are offered.
+- **Ontario and Quebec highways now have their service centres, truck laybys and rest areas.** Long runs like Marathon to Wawa and Parry Sound to Sudbury have places to fuel and sleep.
 - **Fifty-six carriers now hire across the map, including Alaska.** Regional carriers serve every lower-48 city, and local carriers work 18 big cities and ports.
 - **Pennsauken Creek Drayage hires at the Port of Philadelphia and South Jersey, and Colgate Creek Drayage at the Port of Baltimore.**
 - **Kittatinny Crossroads Freight now covers the Mid-Atlantic from Newark through Philadelphia, Harrisburg and Baltimore to Pittsburgh.** It no longer covers Worcester.
@@ -100,11 +106,17 @@
 - **Turbocharged tractors now spool under load and release pressure on shifts.** Heavy-spec trucks whistle loudest; trainer day cabs and city shuttles stay quiet.
 - **The Freight Fate Roadhouse now has a Coast to Coast station ID.**
 - **The Freight Fate Roadhouse now airs hiring ads for fifteen carriers.** Country, rock, gospel, Tejano, blues and jazz stations carry them too.
+- **The turbo is louder with the driver window down.**
+- **The rear axle whines at road speed.** Its pitch follows your speed in any gear, and it is loudest pulling on the highway.
 
 ### Changed
 
 - **You stay on duty at the terminal between loads.** Quitting to the main menu, or half an hour there, takes you off.
 - **A pause shorter than a minute no longer shows on the drivers list.** A longer one still shows you as paused.
+- **A lost station now goes to the strongest terrestrial station in range.** In streamer-safe mode it goes to the Roadhouse instead of silence.
+- **Approach distances to many Canadian pickups and deliveries now come from the mapped site.** The rest keep the city's standard approach.
+- **Many Canadian freight sites now have real streets from the exit to the gate.** With Facility streets on, you hear each turn and limit.
+- **Company drivers can change carriers between loads from Business status, including when moving to the US or Canada.** (#893)
 - **All assists now brakes to a stop at the customs booth.** At lower assist levels the stop is still yours.
 - **The Weather app names the weather station.** A live report also gives wind, gusts and visibility when the station measures them.
 - **Waiting with the parking brake set now drops to normal clock speed when an hours notice comes due.**
@@ -113,7 +125,9 @@
 - **The career start rows now speak in the units of the home city you are picking,** kilometers for a Canadian city on Automatic.
 - **Gearshifts, the turbo's pressure release, and the engine brake now use real vehicle recordings instead of synthesized sounds.** Saved classic engine-brake settings migrate to recorded playback.
 - **The main engine and startup now use approved stereo cab recordings in installed builds.**
-- **The Mack sounds different at high RPM when pulling than when coasting.**
+- **The engine plays Mack cab recordings taken about every 100 RPM, so most of the range no longer sounds sped up or slowed down.** Pulling and coasting sound different.
+- **Automatic trucks now shift the low gears near 1,800 RPM instead of holding the engine at its limit.** On level ground they skip gears pulling away, even fully loaded.
+- **The turbo spool and pressure release are now real Mack recordings.**
 - **Engine shutdown now uses a matching Mack cab recording.**
 - **Bridge crossings now play a concrete deck bed, recorded steel-grate hum, and clearer water ambience.** Highway seams now use recorded bumps.
 
@@ -159,6 +173,7 @@
 - **Loading at a pickup no longer takes you off duty.**
 - **Driving in real time no longer takes you off duty every half hour.** You stay on the drivers list for as long as the truck is moving.
 - **Leaving the app at the wheel now shows you as paused on the drivers list.** You used to go off duty a few minutes into a call.
+- **Changing the Speech voice on Windows no longer crashes when using SAPI.**
 - **On a team load the co-driver now stops and clears customs.** You hear about it when you wake or as you ride along.
 - **Unit and hours-rule changes on a co-driver's shift are no longer lost.** You hear them once you are driving again.
 - **Level-ups from 19 to 30 name only what really opens,** such as LCV training at 20; the others say the level and title.

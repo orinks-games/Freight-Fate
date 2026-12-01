@@ -167,6 +167,8 @@ pub struct DrivingState {
     pub radio_tracks_since_break: usize,
     // Synthesized Roadhouse: the (synthesized, seed) last applied, and the playing track's length.
     pub synth_music_applied: Option<(bool, i64)>,
+    /// Each station pack's installed flag as the dial last followed it.
+    pub station_packs_seen: [bool; ff_core::radio_packs::RadioPack::ALL.len()],
     pub radio_track_len: Option<(String, f64)>,
     // How long the stations have been on the air this drive, in real seconds.
     // A station keeps broadcasting while the driver is listening to another
@@ -1132,6 +1134,8 @@ pub struct DrivingState {
     pub engine_audio_throttle: f64,
     /// In-cab diesel turbocharger boost and release state.
     pub turbo: ff_core::sim::turbo::TurboState,
+    /// The rear axle whine's phase and level.
+    pub driveline: ff_core::sim::driveline_whine::DrivelineWhine,
     // Prev-frame accel/brake state, so a forward<->reverse shift needs a
     // fresh press (release then press) rather than a held control.
     pub reverse_brake_held: bool,

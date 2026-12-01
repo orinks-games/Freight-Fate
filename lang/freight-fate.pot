@@ -22,7 +22,7 @@ msgstr ""
 msgid "receives"
 msgstr ""
 
-#: crates/ff-core/src/achievements/career_two.rs crates/ff-core/src/sim/season.rs crates/freight-fate/src/online_activation.rs
+#: crates/ff-core/src/achievements/career_two.rs crates/ff-core/src/sim/ferry.rs crates/ff-core/src/sim/season.rs crates/freight-fate/src/online_activation.rs
 msgid "November"
 msgstr ""
 
@@ -2888,6 +2888,22 @@ msgstr ""
 msgid "ffpack-prefetch"
 msgstr ""
 
+#: crates/ff-core/src/assets_pack/optional.rs crates/freight-fate/src/audio/assets.rs
+msgid "flac"
+msgstr ""
+
+#: crates/ff-core/src/assets_pack/optional.rs crates/freight-fate/src/audio/assets.rs crates/freight-fate/src/audio/classic_music.rs
+msgid "ogg"
+msgstr ""
+
+#: crates/ff-core/src/assets_pack/optional.rs crates/freight-fate/src/audio/assets.rs
+msgid "opus"
+msgstr ""
+
+#: crates/ff-core/src/assets_pack/optional.rs crates/ff-core/src/cab_sounds.rs crates/ff-core/src/lane_guide_tone.rs crates/ff-core/src/music_synth/worker.rs
+msgid "wav"
+msgstr ""
+
 #: crates/ff-core/src/assets_pack/streamed.rs
 msgid "seek before the start of the pack payload"
 msgstr ""
@@ -2919,10 +2935,6 @@ msgstr ""
 
 #: crates/ff-core/src/audio_loops.rs
 msgid "loop_end must be after loop_start"
-msgstr ""
-
-#: crates/ff-core/src/cab_sounds.rs crates/ff-core/src/lane_guide_tone.rs crates/ff-core/src/music_synth/worker.rs crates/freight-fate/src/audio/assets.rs
-msgid "wav"
 msgstr ""
 
 #: crates/ff-core/src/channel3000.rs crates/ff-core/src/models/trucks.rs crates/ff-core/src/sim/hos.rs
@@ -3257,7 +3269,7 @@ msgstr ""
 msgid "directory"
 msgstr ""
 
-#: crates/ff-core/src/data/baked/bake.rs
+#: crates/ff-core/src/data/baked/bake.rs crates/freight-fate/src/audio/hearken_ladder.rs
 msgid "json"
 msgstr ""
 
@@ -5487,7 +5499,7 @@ msgstr ""
 msgid "lon"
 msgstr ""
 
-#: crates/ff-core/src/data/border_yards.rs crates/ff-core/src/models/jobs/board.rs crates/ff-core/src/models/jobs/relay.rs
+#: crates/ff-core/src/data/border_yards.rs crates/ff-core/src/models/jobs/board/lanes.rs crates/ff-core/src/models/jobs/board.rs crates/ff-core/src/models/jobs/relay.rs
 msgid "ships"
 msgstr ""
 
@@ -5718,6 +5730,153 @@ msgstr ""
 
 #: crates/ff-core/src/data/data_resources.rs crates/ff-core/src/data/grades.rs crates/ff-core/src/models/jobs/cross_border.rs crates/ff-core/src/sim/hos.rs
 msgid "us"
+msgstr ""
+
+#. placeholders: {context}
+#: crates/ff-core/src/data/ferries.rs
+msgid "{context} has no source URL"
+msgstr ""
+
+#. placeholders: {context}
+#: crates/ff-core/src/data/ferries.rs
+msgid "{context} has no valid access date"
+msgstr ""
+
+#. placeholders: {context}
+#: crates/ff-core/src/data/ferries.rs
+msgid "{context} is derived or assumed and does not say how"
+msgstr ""
+
+#. placeholders: {context}, {text}
+#: crates/ff-core/src/data/ferries.rs
+msgid "{context} has an invalid date {text}"
+msgstr ""
+
+#: crates/ff-core/src/data/ferries.rs
+msgid "the operator needs a plain spoken name"
+msgstr ""
+
+#: crates/ff-core/src/data/ferries.rs
+msgid "the file"
+msgstr ""
+
+#: crates/ff-core/src/data/ferries.rs
+msgid "no ports or no routes"
+msgstr ""
+
+#. placeholders: {code}
+#: crates/ff-core/src/data/ferries.rs
+msgid "port {code}"
+msgstr ""
+
+#. placeholders: {context}
+#: crates/ff-core/src/data/ferries.rs
+msgid "{context} needs a city and a terminal name"
+msgstr ""
+
+#. placeholders: {context}
+#: crates/ff-core/src/data/ferries.rs
+msgid "{context} terminal is not plain text"
+msgstr ""
+
+#: crates/ff-core/src/data/ferries.rs
+msgid "the tractor lengths"
+msgstr ""
+
+#: crates/ff-core/src/data/ferries.rs
+msgid "tractor lengths must be positive"
+msgstr ""
+
+#. placeholders: {from}, {to}
+#: crates/ff-core/src/data/ferries.rs
+msgid "route {from} to {to}"
+msgstr ""
+
+#. placeholders: {name}
+#: crates/ff-core/src/data/ferries.rs
+msgid "{name} names a port the file does not list"
+msgstr ""
+
+#. placeholders: {name}
+#: crates/ff-core/src/data/ferries.rs
+msgid "{name} sails to itself"
+msgstr ""
+
+#. placeholders: {name}
+#: crates/ff-core/src/data/ferries.rs
+msgid "{name} check-in"
+msgstr ""
+
+#. placeholders: {name}
+#: crates/ff-core/src/data/ferries.rs
+msgid "{name} fare"
+msgstr ""
+
+#. placeholders: {name}
+#: crates/ff-core/src/data/ferries.rs
+msgid "{name} has a fare that is not positive and rising"
+msgstr ""
+
+#. placeholders: {name}
+#: crates/ff-core/src/data/ferries.rs
+msgid "{name} has no sailings"
+msgstr ""
+
+#. placeholders: {name}, {valid_from}
+#: crates/ff-core/src/data/ferries.rs
+msgid "{name} sailings from {valid_from}"
+msgstr ""
+
+#. placeholders: {context}
+#: crates/ff-core/src/data/ferries.rs
+msgid "{context} is not a range inside 2026"
+msgstr ""
+
+#. placeholders: {context}, {departs}
+#: crates/ff-core/src/data/ferries.rs
+msgid "{context} has an invalid departure time {departs}"
+msgstr ""
+
+#. placeholders: {context}
+#: crates/ff-core/src/data/ferries.rs
+msgid "{context} has no crossing time"
+msgstr ""
+
+#. placeholders: {context}
+#: crates/ff-core/src/data/ferries.rs
+msgid "{context} has an invalid weekday"
+msgstr ""
+
+#. placeholders: {context}
+#: crates/ff-core/src/data/ferries.rs
+msgid "{context} has an invalid week pattern"
+msgstr ""
+
+#. placeholders: {name}, {from}
+#: crates/ff-core/src/data/ferries.rs
+msgid "{name} break from {from}"
+msgstr ""
+
+#. placeholders: {context}
+#: crates/ff-core/src/data/ferries.rs
+msgid "{context} ends before it starts"
+msgstr ""
+
+#. placeholders: {name}, {format}, {shift}
+#: crates/ff-core/src/data/ferries.rs
+msgid ""
+"{name} has no sailing in the 14 days to {format} (weekdays moved {shift}) "
+"and no note saying why"
+msgstr ""
+
+#. placeholders: {name}
+#: crates/ff-core/src/data/ferries.rs
+msgid "{name} has no fare for a tractor"
+msgstr ""
+
+#. placeholders: {code}, {city}
+#: crates/ff-core/src/data/ferries.rs
+msgid "port {code} names {city}, which is not a map city"
 msgstr ""
 
 #: crates/ff-core/src/data/grades.rs crates/ff-core/src/sim/trip_models.rs crates/freight-fate/src/visuals/scene_drive.rs
@@ -6673,7 +6832,7 @@ msgstr ""
 msgid "store"
 msgstr ""
 
-#: crates/ff-core/src/data/stop_twins.rs crates/ff-core/src/radio.rs
+#: crates/ff-core/src/data/stop_twins.rs crates/ff-core/src/radio.rs crates/ff-core/src/radio_packs.rs
 msgid "country"
 msgstr ""
 
@@ -7084,7 +7243,7 @@ msgstr ""
 msgid "truck dealer"
 msgstr ""
 
-#: crates/ff-core/src/data/world_constants.rs crates/ff-core/src/data/world_local_data.rs crates/ff-core/src/data/world_models.rs crates/ff-core/src/radio/state.rs
+#: crates/ff-core/src/data/world_constants.rs crates/ff-core/src/data/world_local_data.rs crates/ff-core/src/data/world_models.rs crates/ff-core/src/radio/fallback.rs
 msgid "fallback"
 msgstr ""
 
@@ -8634,7 +8793,7 @@ msgstr ""
 msgid "D-pad up"
 msgstr ""
 
-#: crates/ff-core/src/input_hints.rs crates/freight-fate/src/bindings.rs crates/freight-fate/src/states/driving_menu_states/status.rs
+#: crates/ff-core/src/input_hints.rs crates/ff-core/src/radio_packs.rs crates/freight-fate/src/bindings.rs crates/freight-fate/src/states/driving_menu_states/status.rs
 msgid "route"
 msgstr ""
 
@@ -8696,6 +8855,39 @@ msgstr ""
 
 #: crates/ff-core/src/message_log.rs
 msgid "Co-driver"
+msgstr ""
+
+#: crates/ff-core/src/models/border_authority.rs crates/ff-core/src/models/exchange.rs crates/freight-fate/src/online_activation.rs
+msgid "pending"
+msgstr ""
+
+#: crates/ff-core/src/models/border_authority.rs crates/ff-core/src/sim/road_texture.rs crates/freight-fate/src/app/key_probe.rs
+msgid "held"
+msgstr ""
+
+#: crates/ff-core/src/models/border_authority.rs
+msgid "US authority"
+msgstr ""
+
+#: crates/ff-core/src/models/border_authority.rs
+msgid "Canadian authority"
+msgstr ""
+
+#: crates/ff-core/src/models/border_authority.rs crates/freight-fate/src/states/driving_border.rs
+msgid "the United States"
+msgstr ""
+
+#: crates/ff-core/src/models/border_authority.rs crates/freight-fate/src/states/city_business/carrier_move.rs crates/freight-fate/src/states/driving_border.rs
+msgid "Canada"
+msgstr ""
+
+#: crates/ff-core/src/models/border_authority.rs
+msgid ""
+"US authority approved. Dispatch now lists loads into the United States."
+msgstr ""
+
+#: crates/ff-core/src/models/border_authority.rs
+msgid "Canadian authority approved. Dispatch now lists loads into Canada."
 msgstr ""
 
 #. placeholders: {label}, {grouped}
@@ -10755,6 +10947,14 @@ msgstr ""
 msgid "Truck: none. You have no carrier, so no tractor is assigned to you."
 msgstr ""
 
+#: crates/ff-core/src/models/carrier_move.rs
+msgid "Finish your current load before changing carriers."
+msgstr ""
+
+#: crates/ff-core/src/models/carrier_move.rs
+msgid "Settle the pay advance on your current load."
+msgstr ""
+
 #. placeholders: {MOVE_UP_LEVEL}, {title}
 #: crates/ff-core/src/models/carrier_move.rs
 msgid "Reach level {MOVE_UP_LEVEL}: {title}."
@@ -10777,36 +10977,39 @@ msgid "Bring dispatch trust back to full with clean on-time runs."
 msgstr ""
 
 #: crates/ff-core/src/models/carrier_move.rs
-msgid "Settle the pay advance on your current load."
+msgid "Rebuild dispatch trust with clean on-time runs."
 msgstr ""
 
-#. placeholders: {city}
+#. placeholders: {terminal}
 #: crates/ff-core/src/models/carrier_move.rs
-msgid ""
-" You start at their {city} terminal, where your assigned truck is waiting."
+msgid " Your home is now {terminal}."
 msgstr ""
 
-#: crates/ff-core/src/models/carrier_move.rs
-msgid " The next load runs on their pay and their tractor."
-msgstr ""
-
-#. placeholders: {report}
+#. placeholders: {terminal}, {moved}
 #. one sentence of a longer line
 #: crates/ff-core/src/models/carrier_move.rs
-msgid "Your level and record come with you.{report}"
+msgid ""
+"You start at their {terminal} terminal, where your assigned truck is "
+"waiting.{moved}"
 msgstr ""
 
-#. placeholders: {carrier_name}, {former}
 #. one sentence of a longer line
 #: crates/ff-core/src/models/carrier_move.rs
-msgid "{carrier_name} hires you away from {former}."
+msgid "Your level and record come with you."
 msgstr ""
 
-#. placeholders: {carrier_name}, {former}, {report}
+#. placeholders: {name}, {former}
+#. one sentence of a longer line
+#: crates/ff-core/src/models/carrier_move.rs
+msgid "{name} hires you away from {former}."
+msgstr ""
+
+#. placeholders: {name}, {former}, {terminal}, {moved}
 #: crates/ff-core/src/models/carrier_move.rs
 msgid ""
-"{carrier_name} hires you away from {former}. Your level and record come "
-"with you.{report}"
+"{name} hires you away from {former}. Your level and record come with you. "
+"You start at their {terminal} terminal, where your assigned truck is "
+"waiting.{moved}"
 msgstr ""
 
 #: crates/ff-core/src/models/carriers.rs crates/ff-core/src/models/start_options.rs crates/ff-core/src/radio.rs crates/freight-fate/src/states/city/extras.rs
@@ -10862,7 +11065,7 @@ msgstr ""
 msgid "june"
 msgstr ""
 
-#: crates/ff-core/src/models/co_driver.rs crates/ff-core/src/sim/season.rs
+#: crates/ff-core/src/models/co_driver.rs crates/ff-core/src/sim/ferry.rs crates/ff-core/src/sim/season.rs
 msgid "June"
 msgstr ""
 
@@ -11913,7 +12116,7 @@ msgstr ""
 msgid "nine"
 msgstr ""
 
-#: crates/ff-core/src/models/enforcement.rs
+#: crates/ff-core/src/models/enforcement.rs crates/ff-core/src/radio_packs/install.rs
 msgid "no"
 msgstr ""
 
@@ -11950,7 +12153,7 @@ msgstr ""
 msgid "{n}th"
 msgstr ""
 
-#: crates/ff-core/src/models/enforcement.rs
+#: crates/ff-core/src/models/enforcement.rs crates/ff-core/src/sim/ferry.rs
 msgid "1 day"
 msgstr ""
 
@@ -12280,10 +12483,6 @@ msgstr ""
 
 #: crates/ff-core/src/models/exchange.rs crates/freight-fate/src/states/driving_dispatch_call.rs
 msgid "contract"
-msgstr ""
-
-#: crates/ff-core/src/models/exchange.rs crates/freight-fate/src/online_activation.rs
-msgid "pending"
 msgstr ""
 
 #: crates/ff-core/src/models/exchange.rs
@@ -13122,6 +13321,31 @@ msgstr ""
 #. placeholders: {city}
 #: crates/ff-core/src/models/profile.rs
 msgid "your terminal in {city}"
+msgstr ""
+
+#. placeholders: {grouped}
+#: crates/ff-core/src/models/profile/border_authority.rs
+msgid "Have {grouped} dollars for the application."
+msgstr ""
+
+#: crates/ff-core/src/models/profile/border_authority.rs
+msgid "Your CDL is disqualified for life."
+msgstr ""
+
+#. placeholders: {clears}
+#: crates/ff-core/src/models/profile/border_authority.rs
+msgid "Your CDL is disqualified until {clears}."
+msgstr ""
+
+#. placeholders: {clears}
+#: crates/ff-core/src/models/profile/border_authority.rs
+msgid "Your CDL is suspended until {clears}."
+msgstr ""
+
+#. placeholders: {record_review_clears_text}
+#: crates/ff-core/src/models/profile/border_authority.rs
+msgid ""
+"Your record holds the application back until {record_review_clears_text}."
 msgstr ""
 
 #: crates/ff-core/src/models/profile/carryover.rs crates/ff-core/src/models/profile/serialize.rs crates/ff-core/src/models/profile.rs
@@ -14022,15 +14246,44 @@ msgstr ""
 msgid "{name}: {tier} company driver"
 msgstr ""
 
-#. placeholders: {max}, {area}
+#. placeholders: {max}, {area}, {state}
 #: crates/ff-core/src/models/start_options.rs
-msgid "Loads of up to {max} miles in {area}."
+msgid ""
+"Loads of up to {max} miles in {area}. Longer runs leave {state} by road as "
+"your level rises."
+msgstr ""
+
+#. placeholders: {state}
+#. one sentence of a longer line
+#: crates/ff-core/src/models/start_options.rs
+msgid "Longer runs leave {state} by road as your level rises."
 msgstr ""
 
 #. placeholders: {tier}, {area}
 #. one sentence of a longer line
 #: crates/ff-core/src/models/start_options.rs
 msgid "A {tier} company-driver start in {area}."
+msgstr ""
+
+#. placeholders: {tier}, {area}, {max}, {state}, {equipment}
+#: crates/ff-core/src/models/start_options.rs
+msgid ""
+"A {tier} company-driver start in {area}. Dispatch offers loads of up to "
+"{max} miles, and longer runs out of {state} and back as your level rises. "
+"{equipment}"
+msgstr ""
+
+#. placeholders: {max}, {state}
+#. one sentence of a longer line
+#: crates/ff-core/src/models/start_options.rs
+msgid ""
+"Dispatch offers loads of up to {max} miles, and longer runs out of {state} "
+"and back as your level rises."
+msgstr ""
+
+#. placeholders: {max}, {area}
+#: crates/ff-core/src/models/start_options.rs
+msgid "Loads of up to {max} miles in {area}."
 msgstr ""
 
 #. placeholders: {tier}, {area}, {max}, {equipment}
@@ -14953,6 +15206,22 @@ msgstr ""
 msgid "web"
 msgstr ""
 
+#: crates/ff-core/src/radio/landing.rs
+msgid "tuned"
+msgstr ""
+
+#: crates/ff-core/src/radio/landing.rs
+msgid "landed terrestrial"
+msgstr ""
+
+#: crates/ff-core/src/radio/landing.rs crates/ff-core/src/sim/ferry.rs
+msgid "landed"
+msgstr ""
+
+#: crates/ff-core/src/radio/landing.rs
+msgid "landed past terrestrial"
+msgstr ""
+
 #: crates/ff-core/src/radio/playlists.rs crates/ff-core/src/radio.rs
 msgid "playlist"
 msgstr ""
@@ -15116,6 +15385,181 @@ msgstr ""
 #. placeholders: {display_name}
 #: crates/ff-core/src/radio/state.rs
 msgid "Saved {display_name} to favorites."
+msgstr ""
+
+#: crates/ff-core/src/radio_packs.rs
+msgid "roadhouse"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs.rs
+msgid "Roadhouse and Night Line"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs.rs crates/ff-core/src/sim/hos.rs crates/ff-core/src/sim/trip_models/hazards.rs
+msgid "night"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs.rs
+msgid "Country"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs.rs
+msgid "classic-rock"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs.rs
+msgid "Classic rock"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs.rs
+msgid "blues"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs.rs
+msgid "Blues"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs.rs
+msgid "jazz"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs.rs
+msgid "Jazz"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs.rs
+msgid "oldies"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs.rs
+msgid "Oldies"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs.rs
+msgid "gospel"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs.rs
+msgid "Gospel"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs.rs
+msgid "tejano"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs.rs
+msgid "Tejano"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs.rs
+msgid "synthwave"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs.rs
+msgid "Synthwave"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs.rs crates/ff-core/src/radio_rap.rs
+msgid "rap"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs.rs
+msgid "The Sticky 89.9"
+msgstr ""
+
+#. placeholders: {join}, {last}
+#: crates/ff-core/src/radio_packs.rs
+msgid "{join} and {last}."
+msgstr ""
+
+#: crates/ff-core/src/radio_packs/install.rs
+msgid "yes"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs/install.rs
+msgid "undecided"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs/install.rs
+msgid "not installed"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs/install.rs crates/freight-fate/src/radio_pack/text.rs
+msgid "checking"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs/install.rs
+msgid "waiting to update"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs/install.rs crates/ff-core/src/sim/ferry.rs crates/ff-core/src/sim/tilt_steering.rs crates/freight-fate/src/radio_pack/text.rs
+msgid "waiting"
+msgstr ""
+
+#. placeholders: {done}, {total}
+#: crates/ff-core/src/radio_packs/install.rs
+msgid "downloading {done} of {total} bytes"
+msgstr ""
+
+#. placeholders: {done}, {total}
+#: crates/ff-core/src/radio_packs/install.rs
+msgid "updating {done} of {total} bytes"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs/install.rs crates/freight-fate/src/radio_pack/text.rs
+msgid "installed"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs/install.rs
+msgid "failed: network"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs/install.rs
+msgid "failed: digest"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs/install.rs
+msgid "failed: disk"
+msgstr ""
+
+#. placeholders: {choice}, {install}
+#: crates/ff-core/src/radio_packs/install.rs
+msgid "choice={choice} install={install}"
+msgstr ""
+
+#: crates/ff-core/src/radio_rap.rs
+msgid "wstk-sticky"
+msgstr ""
+
+#: crates/ff-core/src/radio_rap.rs
+msgid "sticky"
+msgstr ""
+
+#. placeholders: {err}
+#: crates/ff-core/src/radio_rap.rs
+msgid "the rap manifest is not valid JSON: {err}"
+msgstr ""
+
+#. placeholders: {key}, {CLIP_KEY_PREFIX}
+#: crates/ff-core/src/radio_rap.rs
+msgid ""
+"the rap manifest key {key} is outside {CLIP_KEY_PREFIX} or used twice"
+msgstr ""
+
+#: crates/ff-core/src/radio_rap.rs
+msgid "the rap manifest lists no songs"
+msgstr ""
+
+#: crates/ff-core/src/radio_rap.rs
+msgid "Rap song"
+msgstr ""
+
+#: crates/ff-core/src/radio_rap.rs
+msgid "WSTK host segment"
+msgstr ""
+
+#: crates/ff-core/src/radio_rap.rs
+msgid "Station ID"
 msgstr ""
 
 #. placeholders: {trip_seed}
@@ -15555,6 +15999,22 @@ msgstr ""
 msgid "tractor"
 msgstr ""
 
+#: crates/ff-core/src/sim/driveline_whine.rs
+msgid "still"
+msgstr ""
+
+#: crates/ff-core/src/sim/driveline_whine.rs crates/ff-core/src/sim/hos/clock.rs crates/ff-core/src/sim/hos/warnings.rs
+msgid "drive"
+msgstr ""
+
+#: crates/ff-core/src/sim/driveline_whine.rs
+msgid "coast"
+msgstr ""
+
+#: crates/ff-core/src/sim/driveline_whine.rs
+msgid "float"
+msgstr ""
+
 #: crates/ff-core/src/sim/driving_modes.rs crates/ff-core/src/sim/hos.rs crates/freight-fate/src/states/main_menu/settings_actions.rs
 msgid "relaxed"
 msgstr ""
@@ -15692,6 +16152,77 @@ msgstr ""
 msgid "used"
 msgstr ""
 
+#: crates/ff-core/src/sim/ferry.rs
+msgid "ferry crossing"
+msgstr ""
+
+#: crates/ff-core/src/sim/ferry.rs crates/ff-core/src/sim/livestock/phase.rs
+msgid "booked"
+msgstr ""
+
+#: crates/ff-core/src/sim/ferry.rs crates/ff-core/src/sim/livestock/phase.rs
+msgid "aboard"
+msgstr ""
+
+#: crates/ff-core/src/sim/ferry.rs
+msgid "missed"
+msgstr ""
+
+#: crates/ff-core/src/sim/ferry.rs crates/ff-core/src/sim/season.rs
+msgid "January"
+msgstr ""
+
+#: crates/ff-core/src/sim/ferry.rs crates/ff-core/src/sim/season.rs
+msgid "February"
+msgstr ""
+
+#: crates/ff-core/src/sim/ferry.rs crates/ff-core/src/sim/season.rs
+msgid "March"
+msgstr ""
+
+#: crates/ff-core/src/sim/ferry.rs crates/ff-core/src/sim/season.rs
+msgid "April"
+msgstr ""
+
+#: crates/ff-core/src/sim/ferry.rs crates/ff-core/src/sim/season.rs
+msgid "May"
+msgstr ""
+
+#: crates/ff-core/src/sim/ferry.rs crates/ff-core/src/sim/season.rs
+msgid "July"
+msgstr ""
+
+#: crates/ff-core/src/sim/ferry.rs crates/ff-core/src/sim/season.rs
+msgid "August"
+msgstr ""
+
+#: crates/ff-core/src/sim/ferry.rs crates/ff-core/src/sim/season.rs
+msgid "September"
+msgstr ""
+
+#: crates/ff-core/src/sim/ferry.rs crates/ff-core/src/sim/season.rs
+msgid "October"
+msgstr ""
+
+#: crates/ff-core/src/sim/ferry.rs crates/ff-core/src/sim/season.rs
+msgid "December"
+msgstr ""
+
+#. placeholders: {days}
+#: crates/ff-core/src/sim/ferry.rs
+msgid "{days} days"
+msgstr ""
+
+#. placeholders: {days_text}
+#: crates/ff-core/src/sim/ferry.rs
+msgid "{days_text} 1 hour"
+msgstr ""
+
+#. placeholders: {days_text}, {h}
+#: crates/ff-core/src/sim/ferry.rs
+msgid "{days_text} {h} hours"
+msgstr ""
+
 #: crates/ff-core/src/sim/hos.rs
 msgid "northwest territories"
 msgstr ""
@@ -15759,10 +16290,6 @@ msgstr ""
 msgid "dusk"
 msgstr ""
 
-#: crates/ff-core/src/sim/hos.rs crates/ff-core/src/sim/trip_models/hazards.rs
-msgid "night"
-msgstr ""
-
 #: crates/ff-core/src/sim/hos.rs
 msgid "About 1 hour of night driving."
 msgstr ""
@@ -15805,10 +16332,6 @@ msgstr ""
 
 #: crates/ff-core/src/sim/hos/clock.rs
 msgid "Sleep 10 hours at a rest stop to reset."
-msgstr ""
-
-#: crates/ff-core/src/sim/hos/clock.rs crates/ff-core/src/sim/hos/warnings.rs
-msgid "drive"
 msgstr ""
 
 #: crates/ff-core/src/sim/hos/clock.rs
@@ -16915,16 +17438,8 @@ msgstr ""
 msgid "The cattle have been aboard 28 hours."
 msgstr ""
 
-#: crates/ff-core/src/sim/livestock/phase.rs
-msgid "booked"
-msgstr ""
-
 #: crates/ff-core/src/sim/livestock/phase.rs crates/ff-core/src/sim/weather.rs crates/freight-fate/src/states/city_pickup.rs
 msgid "loading"
-msgstr ""
-
-#: crates/ff-core/src/sim/livestock/phase.rs
-msgid "aboard"
 msgstr ""
 
 #: crates/ff-core/src/sim/livestock/phase.rs
@@ -17762,10 +18277,6 @@ msgstr ""
 msgid "invented"
 msgstr ""
 
-#: crates/ff-core/src/sim/road_texture.rs crates/freight-fate/src/app/key_probe.rs
-msgid "held"
-msgstr ""
-
 #: crates/ff-core/src/sim/road_texture/song.rs
 msgid "derived from build year"
 msgstr ""
@@ -18035,46 +18546,6 @@ msgstr ""
 msgid "autumn"
 msgstr ""
 
-#: crates/ff-core/src/sim/season.rs
-msgid "January"
-msgstr ""
-
-#: crates/ff-core/src/sim/season.rs
-msgid "February"
-msgstr ""
-
-#: crates/ff-core/src/sim/season.rs
-msgid "March"
-msgstr ""
-
-#: crates/ff-core/src/sim/season.rs
-msgid "April"
-msgstr ""
-
-#: crates/ff-core/src/sim/season.rs
-msgid "May"
-msgstr ""
-
-#: crates/ff-core/src/sim/season.rs
-msgid "July"
-msgstr ""
-
-#: crates/ff-core/src/sim/season.rs
-msgid "August"
-msgstr ""
-
-#: crates/ff-core/src/sim/season.rs
-msgid "September"
-msgstr ""
-
-#: crates/ff-core/src/sim/season.rs
-msgid "October"
-msgstr ""
-
-#: crates/ff-core/src/sim/season.rs
-msgid "December"
-msgstr ""
-
 #. placeholders: {f}
 #: crates/ff-core/src/sim/season.rs
 msgid "{f} degrees Fahrenheit"
@@ -18147,10 +18618,6 @@ msgstr ""
 
 #: crates/ff-core/src/sim/tilt_steering.rs
 msgid "Tilt steering back."
-msgstr ""
-
-#: crates/ff-core/src/sim/tilt_steering.rs
-msgid "waiting"
 msgstr ""
 
 #: crates/ff-core/src/sim/tilt_steering.rs
@@ -19810,7 +20277,7 @@ msgstr ""
 msgid "roadway"
 msgstr ""
 
-#: crates/ff-core/src/sim/truck_parking.rs
+#: crates/ff-core/src/sim/truck_parking.rs crates/freight-fate/src/states/rap_pack_offer.rs
 msgid "Yes"
 msgstr ""
 
@@ -21711,9 +22178,16 @@ msgstr ""
 msgid "You take the wheel {start_mi} miles up the road."
 msgstr ""
 
-#. placeholders: {key}, {buy_in_paid}
+#. placeholders: {max}
 #: crates/freight-fate/src/app.rs
-msgid "business_stage {key}; buy_in_paid {buy_in_paid}"
+msgid "pending, ready in {max} hours"
+msgstr ""
+
+#. placeholders: {key}, {buy_in_paid}, {border}, {base_country}
+#: crates/freight-fate/src/app.rs
+msgid ""
+"business_stage {key}; buy_in_paid {buy_in_paid}; border_authority {border}; "
+"base {base_country}"
 msgstr ""
 
 #. placeholders: {map_or}, {key}, {restart_remaining_min}, {key2}
@@ -21730,6 +22204,30 @@ msgstr ""
 #. placeholders: {left}
 #: crates/freight-fate/src/app.rs
 msgid "{left} min"
+msgstr ""
+
+#: crates/freight-fate/src/app.rs
+msgid "state none; no timetable"
+msgstr ""
+
+#: crates/freight-fate/src/app.rs
+msgid "state none; no port here"
+msgstr ""
+
+#. placeholders: {from}, {to}, {departs_h}, {arrives_h}, {fare}
+#: crates/freight-fate/src/app.rs
+msgid ""
+"{from} to {to} departs_h {departs_h} arrives_h {arrives_h} fare {fare}"
+msgstr ""
+
+#. placeholders: {from}, {to}
+#: crates/freight-fate/src/app.rs
+msgid "{from} to {to} no sailing"
+msgstr ""
+
+#. placeholders: {join}
+#: crates/freight-fate/src/app.rs
+msgid "state none; {join}"
 msgstr ""
 
 #. placeholders: {key}, {carrier_key}, {home_city}, {home_terminal_city}
@@ -22273,20 +22771,8 @@ msgstr ""
 msgid "no desc"
 msgstr ""
 
-#: crates/freight-fate/src/audio/assets.rs crates/freight-fate/src/audio/classic_music.rs
-msgid "ogg"
-msgstr ""
-
-#: crates/freight-fate/src/audio/assets.rs
-msgid "flac"
-msgstr ""
-
 #: crates/freight-fate/src/audio/assets.rs
 msgid "mod"
-msgstr ""
-
-#: crates/freight-fate/src/audio/assets.rs
-msgid "opus"
 msgstr ""
 
 #: crates/freight-fate/src/audio/assets.rs
@@ -23896,6 +24382,123 @@ msgstr ""
 msgid "gzip"
 msgstr ""
 
+#: crates/freight-fate/src/radio_pack.rs
+msgid "absent"
+msgstr ""
+
+#: crates/freight-fate/src/radio_pack.rs
+msgid "in music pack"
+msgstr ""
+
+#. placeholders: {file}
+#: crates/freight-fate/src/radio_pack.rs
+msgid "no {file} in the packs folder"
+msgstr ""
+
+#: crates/freight-fate/src/radio_pack/text.rs
+msgid "The rap station"
+msgstr ""
+
+#: crates/freight-fate/src/radio_pack/text.rs
+msgid "Try again from Settings, Audio, Radio stations."
+msgstr ""
+
+#. placeholders: {name}
+#: crates/freight-fate/src/radio_pack/text.rs
+msgid "{name} downloaded."
+msgstr ""
+
+#. placeholders: {name}
+#. one sentence of a longer line
+#: crates/freight-fate/src/radio_pack/text.rs
+msgid "{name} could not download."
+msgstr ""
+
+#. placeholders: {name}, {TRY_AGAIN}
+#: crates/freight-fate/src/radio_pack/text.rs
+msgid "{name} could not download. {TRY_AGAIN}"
+msgstr ""
+
+#: crates/freight-fate/src/radio_pack/text.rs
+msgid "Radio stations downloaded."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/radio_pack/text.rs
+msgid "1 station pack could not download."
+msgstr ""
+
+#. placeholders: {TRY_AGAIN}
+#: crates/freight-fate/src/radio_pack/text.rs
+msgid "1 station pack could not download. {TRY_AGAIN}"
+msgstr ""
+
+#. placeholders: {failed}
+#. one sentence of a longer line
+#: crates/freight-fate/src/radio_pack/text.rs
+msgid "{failed} station packs could not download."
+msgstr ""
+
+#. placeholders: {failed}, {TRY_AGAIN}
+#: crates/freight-fate/src/radio_pack/text.rs
+msgid "{failed} station packs could not download. {TRY_AGAIN}"
+msgstr ""
+
+#. placeholders: {megabytes}
+#: crates/freight-fate/src/radio_pack/text.rs
+msgid "not installed, {megabytes} megabytes"
+msgstr ""
+
+#. placeholders: {percent}
+#: crates/freight-fate/src/radio_pack/text.rs
+msgid "downloading, {percent} percent"
+msgstr ""
+
+#. placeholders: {percent}
+#: crates/freight-fate/src/radio_pack/text.rs
+msgid "updating, {percent} percent"
+msgstr ""
+
+#: crates/freight-fate/src/radio_pack/text.rs
+msgid "download failed"
+msgstr ""
+
+#: crates/freight-fate/src/radio_pack/text.rs
+msgid "all installed"
+msgstr ""
+
+#: crates/freight-fate/src/radio_pack/text.rs
+msgid "downloading"
+msgstr ""
+
+#. placeholders: {total}
+#: crates/freight-fate/src/radio_pack/text.rs
+msgid "1 pack, {total} megabytes"
+msgstr ""
+
+#. placeholders: {n}, {total}
+#: crates/freight-fate/src/radio_pack/text.rs
+msgid "{n} packs, {total} megabytes"
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/radio_pack/text.rs
+msgid "Enter adds or removes it."
+msgstr ""
+
+#. placeholders: {station_format}, {megabytes}
+#. one sentence of a longer line
+#: crates/freight-fate/src/radio_pack/text.rs
+msgid "{station_format} radio, an optional {megabytes} megabyte download."
+msgstr ""
+
+#. placeholders: {station_format}, {megabytes}
+#: crates/freight-fate/src/radio_pack/text.rs
+msgid ""
+"{station_format} radio, an optional {megabytes} megabyte download. Enter "
+"adds or removes it."
+msgstr ""
+
 #: crates/freight-fate/src/states/account_achievements.rs
 msgid ""
 "Enter opens a category. Inside one, Enter repeats the achievement and "
@@ -24137,7 +24740,7 @@ msgstr ""
 msgid "Return to "
 msgstr ""
 
-#: crates/freight-fate/src/states/base/menu.rs crates/freight-fate/src/states/career_stats.rs crates/freight-fate/src/states/city/extras.rs crates/freight-fate/src/states/city/truck_status.rs
+#: crates/freight-fate/src/states/base/menu.rs crates/freight-fate/src/states/career_stats.rs crates/freight-fate/src/states/city/extras.rs crates/freight-fate/src/states/city/ferry.rs
 msgid "Back"
 msgstr ""
 
@@ -24741,7 +25344,7 @@ msgid ""
 "{assignment_ends}."
 msgstr ""
 
-#: crates/freight-fate/src/states/city/board.rs crates/freight-fate/src/states/city/choose_carrier.rs crates/freight-fate/src/states/city/extras.rs crates/freight-fate/src/states/driving_school.rs
+#: crates/freight-fate/src/states/city/board.rs crates/freight-fate/src/states/city/choose_carrier.rs crates/freight-fate/src/states/city/extras.rs crates/freight-fate/src/states/city/ferry.rs
 msgid "Back to terminal"
 msgstr ""
 
@@ -25335,7 +25938,7 @@ msgid "Stay with {carrier}: moves your home to {city}"
 msgstr ""
 
 #. placeholders: {t}
-#: crates/freight-fate/src/states/city/choose_carrier.rs crates/freight-fate/src/states/city_business/carrier_move.rs crates/freight-fate/src/states/main_menu_career.rs
+#: crates/freight-fate/src/states/city/choose_carrier.rs crates/freight-fate/src/states/main_menu_career.rs
 msgid " Truck starts at {t}."
 msgstr ""
 
@@ -25672,6 +26275,91 @@ msgstr ""
 msgid "Returns to the terminal."
 msgstr ""
 
+#. placeholders: {town}
+#: crates/freight-fate/src/states/city/ferry.rs
+msgid "Sailings from {town} and the fare for your truck."
+msgstr ""
+
+#. placeholders: {town}
+#: crates/freight-fate/src/states/city/ferry.rs
+msgid "Ferry sailings from {town}"
+msgstr ""
+
+#. placeholders: {city}
+#: crates/freight-fate/src/states/city/ferry.rs
+msgid "Ferry to {city}"
+msgstr ""
+
+#. placeholders: {money_text}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city/ferry.rs
+msgid "The fare is {money_text}."
+msgstr ""
+
+#. placeholders: {money_text}, {money_text2}
+#: crates/freight-fate/src/states/city/ferry.rs
+msgid "The fare is {money_text}. You have {money_text2}."
+msgstr ""
+
+#. placeholders: {city}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city/ferry.rs
+msgid "Docked in {city}."
+msgstr ""
+
+#. placeholders: {city}, {weekday}, {time}, {span_text}
+#: crates/freight-fate/src/states/city/ferry.rs
+msgid "Docked in {city}. {weekday}, {time}. {span_text} off duty."
+msgstr ""
+
+#. placeholders: {span_text}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city/ferry.rs
+msgid "{span_text} off duty."
+msgstr ""
+
+#: crates/freight-fate/src/states/city/ferry.rs crates/freight-fate/src/states/city/terminal.rs
+msgid " Cycle clock reset."
+msgstr ""
+
+#. placeholders: {grouped}
+#: crates/freight-fate/src/states/city/ferry.rs
+msgid "Board for {grouped} dollars"
+msgstr ""
+
+#. placeholders: {sails}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city/ferry.rs
+msgid "Sails {sails}."
+msgstr ""
+
+#. placeholders: {sails}, {arrives}, {span_text}
+#: crates/freight-fate/src/states/city/ferry.rs
+msgid "Sails {sails}. You arrive {arrives}. {span_text} off duty."
+msgstr ""
+
+#. placeholders: {arrives}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city/ferry.rs
+msgid "You arrive {arrives}."
+msgstr ""
+
+#. placeholders: {city}, {sails}, {arrives}, {grouped}
+#: crates/freight-fate/src/states/city/ferry.rs
+msgid "{city}: sails {sails}, arrives {arrives}, {grouped} dollars"
+msgstr ""
+
+#. placeholders: {operator}, {span_text}
+#: crates/freight-fate/src/states/city/ferry.rs
+msgid "{operator}. {span_text} aboard."
+msgstr ""
+
+#. placeholders: {span_text}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city/ferry.rs
+msgid "{span_text} aboard."
+msgstr ""
+
 #: crates/freight-fate/src/states/city/held_load.rs crates/freight-fate/src/states/city_pickup.rs crates/freight-fate/src/states/driving/snapshot.rs
 msgid "job"
 msgstr ""
@@ -25826,10 +26514,6 @@ msgstr ""
 
 #: crates/freight-fate/src/states/city/terminal.rs
 msgid "terminal sleep"
-msgstr ""
-
-#: crates/freight-fate/src/states/city/terminal.rs
-msgid " Cycle clock reset."
 msgstr ""
 
 #. placeholders: {clock_text}, {time_of_day}, {cycle}
@@ -26002,7 +26686,18 @@ msgstr ""
 #: crates/freight-fate/src/states/city/terminal.rs
 msgid ""
 "Drive empty to a nearby city for its dispatch board. Costs fuel and hours "
+"of service, no load, no pay. The ferry to Bellingham sails from Haines and "
+"Skagway."
+msgstr ""
+
+#: crates/freight-fate/src/states/city/terminal.rs
+msgid ""
+"Drive empty to a nearby city for its dispatch board. Costs fuel and hours "
 "of service, no load, no pay."
+msgstr ""
+
+#: crates/freight-fate/src/states/city/terminal.rs
+msgid "Ferry sailings"
 msgstr ""
 
 #: crates/freight-fate/src/states/city/terminal.rs
@@ -26398,6 +27093,33 @@ msgstr ""
 msgid "Press Enter again to do it."
 msgstr ""
 
+#. placeholders: {carrier}, {grouped}
+#: crates/freight-fate/src/states/city_business.rs
+msgid ""
+"Going back to company driving hands every tractor and trailer you own back "
+"to {carrier} for {grouped} dollars, and puts you in a carrier tractor on "
+"company wages. Your US authority ends with it. Press Enter again to do it."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city_business.rs
+msgid "Your US authority ends with it."
+msgstr ""
+
+#. placeholders: {carrier}, {grouped}
+#: crates/freight-fate/src/states/city_business.rs
+msgid ""
+"Going back to company driving hands every tractor and trailer you own back "
+"to {carrier} for {grouped} dollars, and puts you in a carrier tractor on "
+"company wages. Your Canadian authority ends with it. Press Enter again to "
+"do it."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city_business.rs
+msgid "Your Canadian authority ends with it."
+msgstr ""
+
 #: crates/freight-fate/src/states/city_business.rs
 msgid "Not available yet."
 msgstr ""
@@ -26486,12 +27208,13 @@ msgstr ""
 msgid "Dispatch now lists direct freight."
 msgstr ""
 
-#. placeholders: {grouped}, {grouped2}
+#. placeholders: {cost}, {left}
 #: crates/freight-fate/src/states/city_business.rs
 msgid ""
-"Own authority active. Startup cost {grouped} dollars. You have {grouped2} "
-"dollars left. Dispatch now lists direct freight. Settlement includes "
-"insurance, compliance, trailer, truck and billing fees."
+"Own authority active. Startup cost {cost} dollars. You have {left} dollars "
+"left. Dispatch now lists direct freight. Settlement includes insurance, "
+"compliance, trailer, truck and billing fees. US authority is a separate "
+"application on this screen."
 msgstr ""
 
 #. one sentence of a longer line
@@ -26500,10 +27223,29 @@ msgid ""
 "Settlement includes insurance, compliance, trailer, truck and billing fees."
 msgstr ""
 
-#. placeholders: {grouped}
+#. placeholders: {cost}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/city_business.rs
-msgid "Startup cost {grouped} dollars."
+msgid "Startup cost {cost} dollars."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city_business.rs
+msgid "US authority is a separate application on this screen."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city_business.rs
+msgid "Canadian authority is a separate application on this screen."
+msgstr ""
+
+#. placeholders: {cost}, {left}
+#: crates/freight-fate/src/states/city_business.rs
+msgid ""
+"Own authority active. Startup cost {cost} dollars. You have {left} dollars "
+"left. Dispatch now lists direct freight. Settlement includes insurance, "
+"compliance, trailer, truck and billing fees. Canadian authority is a "
+"separate application on this screen."
 msgstr ""
 
 #. one sentence of a longer line
@@ -26960,6 +27702,167 @@ msgstr ""
 msgid "Return to the terminal menu."
 msgstr ""
 
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "US authority: active"
+msgstr ""
+
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "Canadian authority: active"
+msgstr ""
+
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid ""
+"Dispatch lists loads into the United States, and through it to other "
+"provinces."
+msgstr ""
+
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "Dispatch lists loads into Canada, and through Canada to Alaska."
+msgstr ""
+
+#. placeholders: {day}
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "US authority: applied, approval expected {day}"
+msgstr ""
+
+#. placeholders: {day}
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "Canadian authority: applied, approval expected {day}"
+msgstr ""
+
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "Loads into the United States open when the approval comes through."
+msgstr ""
+
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "Loads into Canada open when the approval comes through."
+msgstr ""
+
+#. placeholders: {fee}
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "Apply for US authority: {fee} dollars"
+msgstr ""
+
+#. placeholders: {fee}
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "Apply for Canadian authority: {fee} dollars"
+msgstr ""
+
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid ""
+"Opens loads into the United States, and through it to other provinces. "
+"Approval takes about 10 days."
+msgstr ""
+
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid ""
+"Opens loads into Canada, and through Canada to Alaska. Approval takes about "
+"10 days."
+msgstr ""
+
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "US authority locked"
+msgstr ""
+
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "Canadian authority locked"
+msgstr ""
+
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "What the application still needs."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "US authority locked."
+msgstr ""
+
+#. placeholders: {reasons}
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "US authority locked. {reasons}"
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "Canadian authority locked."
+msgstr ""
+
+#. placeholders: {reasons}
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "Canadian authority locked. {reasons}"
+msgstr ""
+
+#. placeholders: {fee}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "Applied for US authority: {fee} dollars."
+msgstr ""
+
+#. placeholders: {fee}, {left}
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid ""
+"Applied for US authority: {fee} dollars. You have {left} dollars left. "
+"Approval takes about 10 days and comes through while you drive."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "Approval takes about 10 days and comes through while you drive."
+msgstr ""
+
+#. placeholders: {left}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "You have {left} dollars left."
+msgstr ""
+
+#. placeholders: {fee}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "Applied for Canadian authority: {fee} dollars."
+msgstr ""
+
+#. placeholders: {fee}, {left}
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid ""
+"Applied for Canadian authority: {fee} dollars. You have {left} dollars "
+"left. Approval takes about 10 days and comes through while you drive."
+msgstr ""
+
+#. placeholders: {day}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "Approval expected {day}."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "US authority applied for."
+msgstr ""
+
+#. placeholders: {day}
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "US authority applied for. Approval expected {day}."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "Canadian authority applied for."
+msgstr ""
+
+#. placeholders: {day}
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "Canadian authority applied for. Approval expected {day}."
+msgstr ""
+
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "US authority active."
+msgstr ""
+
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "Canadian authority active."
+msgstr ""
+
 #: crates/freight-fate/src/states/city_business/buy_in.rs
 msgid "Owner-operator buy-in"
 msgstr ""
@@ -27090,44 +27993,90 @@ msgid "Move to another carrier. {join}"
 msgstr ""
 
 #: crates/freight-fate/src/states/city_business/carrier_move.rs
-msgid "What another carrier needs before it hires you away."
+msgid "What you need before another carrier can hire you."
 msgstr ""
 
-#. placeholders: {carrier_name}
 #: crates/freight-fate/src/states/city_business/carrier_move.rs
-msgid "Move to {carrier_name}: double tap again to confirm"
+msgid "Move to another carrier"
 msgstr ""
 
-#. placeholders: {carrier_name}
 #: crates/freight-fate/src/states/city_business/carrier_move.rs
-msgid "Move to {carrier_name}: press Enter again to confirm"
+msgid ""
+"Review another company's driving seat, with or without moving your home."
 msgstr ""
 
-#. placeholders: {label}
 #: crates/freight-fate/src/states/city_business/carrier_move.rs
-msgid "Move to {label}"
+msgid ""
+"Choose a carrier to review its offer. No change is made until you accept."
 msgstr ""
 
-#. placeholders: {carrier_name}, {menu_summary}, {starts}
 #: crates/freight-fate/src/states/city_business/carrier_move.rs
-msgid "{carrier_name}. {menu_summary}{starts} Double tap again to move."
+msgid "Carrier openings with relocation"
 msgstr ""
 
-#. placeholders: {menu_summary}, {starts}
+#: crates/freight-fate/src/states/city_business/carrier_move.rs
+msgid "Confirm carrier change"
+msgstr ""
+
+#: crates/freight-fate/src/states/city_business/carrier_move.rs
+msgid "That carrier offer is no longer available."
+msgstr ""
+
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/city_business/carrier_move.rs
-msgid "{menu_summary}{starts} Double tap again to move."
+msgid ""
+"You leave your current company truck and start in the new carrier's truck."
 msgstr ""
 
-#. placeholders: {carrier_name}, {menu_summary}, {starts}
-#: crates/freight-fate/src/states/city_business/carrier_move.rs
-msgid "{carrier_name}. {menu_summary}{starts} Press Enter again to move."
-msgstr ""
-
-#. placeholders: {menu_summary}, {starts}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/city_business/carrier_move.rs
-msgid "{menu_summary}{starts} Press Enter again to move."
+msgid "Your level and record carry over."
+msgstr ""
+
+#. placeholders: {offer}, {current}
+#: crates/freight-fate/src/states/city_business/carrier_move.rs
+msgid ""
+"{offer}. You leave your current company truck and start in the new "
+"carrier's truck. Your level and record carry over. {current}"
+msgstr ""
+
+#: crates/freight-fate/src/states/city_business/carrier_move.rs
+msgid "Keep my current carrier"
+msgstr ""
+
+#: crates/freight-fate/src/states/city_business/carrier_move.rs
+msgid "Accept offer and move"
+msgstr ""
+
+#: crates/freight-fate/src/states/city_business/carrier_move.rs
+msgid "Look for work with relocation"
+msgstr ""
+
+#: crates/freight-fate/src/states/city_business/carrier_move.rs
+msgid ""
+"Browse carriers hiring in other regions, including across the border."
+msgstr ""
+
+#: crates/freight-fate/src/states/city_business/carrier_move.rs
+msgid "United States"
+msgstr ""
+
+#. placeholders: {offer}, {country}
+#: crates/freight-fate/src/states/city_business/carrier_move.rs
+msgid "Move to {offer}, {country}"
+msgstr ""
+
+#. placeholders: {offer}
+#: crates/freight-fate/src/states/city_business/carrier_move.rs
+msgid "Move to {offer}"
+msgstr ""
+
+#: crates/freight-fate/src/states/city_business/carrier_move.rs
+msgid "Review the offer and where the company truck is waiting."
+msgstr ""
+
+#: crates/freight-fate/src/states/city_business/carrier_move.rs
+msgid "Back to previous menu"
 msgstr ""
 
 #: crates/freight-fate/src/states/city_business/equipment.rs crates/freight-fate/src/states/city_garage.rs
@@ -30068,14 +31017,6 @@ msgstr ""
 msgid ""
 "{booth}, {agency}. The officer asks for your passport and checks the "
 "in-transit manifest for this load."
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_border.rs
-msgid "Canada"
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_border.rs
-msgid "the United States"
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_border.rs
@@ -52786,6 +53727,54 @@ msgstr ""
 #: crates/freight-fate/src/states/problem_report.rs
 msgid ""
 "Never ask again after a crash. Settings, Problem reports turns it back on."
+msgstr ""
+
+#: crates/freight-fate/src/states/radio_stations_menu.rs
+msgid "Radio stations"
+msgstr ""
+
+#: crates/freight-fate/src/states/radio_stations_menu.rs
+msgid "Add or remove Freight Fate's radio station downloads."
+msgstr ""
+
+#: crates/freight-fate/src/states/radio_stations_menu.rs
+msgid "Downloads every station pack you do not have, one at a time."
+msgstr ""
+
+#. placeholders: {download_all_text}
+#: crates/freight-fate/src/states/radio_stations_menu.rs
+msgid "Download all: {download_all_text}"
+msgstr ""
+
+#. placeholders: {station_name}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/rap_pack_offer.rs
+msgid "Add {station_name}?"
+msgstr ""
+
+#. placeholders: {station_name}, {station_format}, {megabytes}
+#: crates/freight-fate/src/states/rap_pack_offer.rs
+msgid ""
+"Add {station_name}? {station_format}, a {megabytes} megabyte download."
+msgstr ""
+
+#. placeholders: {station_format}, {megabytes}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/rap_pack_offer.rs
+msgid "{station_format}, a {megabytes} megabyte download."
+msgstr ""
+
+#: crates/freight-fate/src/states/rap_pack_offer.rs
+msgid "Downloads the station after the update restarts the game."
+msgstr ""
+
+#: crates/freight-fate/src/states/rap_pack_offer.rs
+msgid "No"
+msgstr ""
+
+#: crates/freight-fate/src/states/rap_pack_offer.rs
+msgid ""
+"Leaves it out. You can add it later in Settings, Audio, Radio stations."
 msgstr ""
 
 #: crates/freight-fate/src/states/save_notice.rs

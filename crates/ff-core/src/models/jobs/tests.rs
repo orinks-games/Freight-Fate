@@ -1826,7 +1826,6 @@ fn test_generated_jobs_never_use_travel_center_or_truck_parking_endpoints() {
     for city in [
         "tok_ak_us",
         "healy_ak_us",
-        "haines_ak_us",
         "haines_junction_yt_ca",
         "blaine_wa_us",
     ] {

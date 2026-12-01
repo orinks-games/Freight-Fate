@@ -8410,7 +8410,52 @@
       "terrain": "flat",
       "divided": true,
       "lanes": 2,
-      "stops": [],
+      "stops": [
+        {
+          "name": "Saint-Nazaire-d'Acton rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "limited",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: Transports Qu\u00e9bec road park 'Halte de Saint-Nazaire-d'Acton' on Autoroute 20 at Saint-Nazaire-d'Acton, from the Parc routier open data (https://www.donneesquebec.ca/recherche/dataset/parc-routier, layer ms:parc_routier, version 20261020, record updated 20230130): heavy vehicles allowed (acvehlourd Oui), open permanent (peroperat), fuel Non, restaurant Non, light food Non, toilets Oui. Position read from the record. No overnight stay is claimed; the record does not say. Side read from the record (direction Ouest, side G): it serves westbound traffic. Leg mile projected onto the leg's road.",
+          "at_mi": 15.9
+        },
+        {
+          "name": "Hurons rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "limited",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: Transports Qu\u00e9bec road park 'Halte des Hurons' on Autoroute 20 at Sainte-Marie-Madeleine, from the Parc routier open data (https://www.donneesquebec.ca/recherche/dataset/parc-routier, layer ms:parc_routier, version 20261020, record updated 20230130): heavy vehicles allowed (acvehlourd Oui), open permanent (peroperat), fuel Non, restaurant Non, light food Non, toilets Oui. Position read from the record. No overnight stay is claimed; the record does not say. Side read from the record (direction Ouest, side G): it serves westbound traffic. Leg mile projected onto the leg's road.",
+          "at_mi": 39.7
+        }
+      ],
       "corridor": {
         "tollway_detected": false,
         "route_points": [
@@ -9748,7 +9793,54 @@
       "terrain": "flat",
       "divided": true,
       "lanes": 2,
-      "stops": [],
+      "stops": [
+        {
+          "name": "Daveluyville rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break"
+          ],
+          "services": [
+            "parking",
+            "food",
+            "restrooms"
+          ],
+          "parking": "limited",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: Transports Qu\u00e9bec road park 'Halte de Daveluyville' on Autoroute 20 at Daveluyville, from the Parc routier open data (https://www.donneesquebec.ca/recherche/dataset/parc-routier, layer ms:parc_routier, version 20261020, record updated 20250930): heavy vehicles allowed (acvehlourd Oui), open permanent (peroperat), fuel Non, restaurant Non, light food Oui, toilets Oui. Position read from the record. No overnight stay is claimed; the record does not say. Side read from the record (direction Est, side G): it serves eastbound traffic. Leg mile projected onto the leg's road.",
+          "at_mi": 29.0
+        },
+        {
+          "name": "Chaudi\u00e8re-Appalaches rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break"
+          ],
+          "services": [
+            "parking",
+            "food",
+            "restrooms"
+          ],
+          "parking": "limited",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: Transports Qu\u00e9bec road park 'Halte de la Chaudi\u00e8re-Appalaches' on Autoroute 20 at L\u00e9vis, from the Parc routier open data (https://www.donneesquebec.ca/recherche/dataset/parc-routier, layer ms:parc_routier, version 20261020, record updated 20190213): heavy vehicles allowed (acvehlourd Oui), open permanent (peroperat), fuel Non, restaurant Non, light food Oui, toilets Oui. Position read from the record. No overnight stay is claimed; the record does not say. Side read from the record (direction Est, side D): it serves eastbound traffic. Leg mile projected onto the leg's road.",
+          "at_mi": 82.6
+        }
+      ],
       "corridor": {
         "tollway_detected": false,
         "route_points": [
@@ -11406,7 +11498,35 @@
       "terrain": "flat",
       "divided": true,
       "lanes": 2,
-      "stops": [],
+      "stops": [
+        {
+          "name": "Melbourne service area",
+          "type": "service_plaza",
+          "actions": [
+            "park",
+            "save",
+            "fuel",
+            "food",
+            "break"
+          ],
+          "services": [
+            "parking",
+            "diesel",
+            "gasoline",
+            "food",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: Transports Qu\u00e9bec road park 'Aire de service de Melbourne' on Autoroute 55 at Melbourne, from the Parc routier open data (https://www.donneesquebec.ca/recherche/dataset/parc-routier, layer ms:parc_routier, version 20261020, record updated 20161110): heavy vehicles allowed (acvehlourd Oui), open permanent (peroperat), fuel Oui, restaurant Oui, light food Non, toilets Oui. Position read from the record. Diesel assumed at a fuel pump open to heavy vehicles; the record says fuel, not which. No overnight stay is claimed. Side read from the record (direction Sud-Nord, side G): it serves southbound traffic. Leg mile projected onto the leg's road.",
+          "at_mi": 26.9
+        }
+      ],
       "corridor": {
         "tollway_detected": false,
         "route_points": [
@@ -19191,13 +19311,13 @@
           ],
           "curation": "curated",
           "vehicle_access": "tractor_trailer",
-          "vehicle_access_basis": "assumed",
-          "source": "Position read from OSM node 5737019507 (services, Le Domaine) and way 419744777 (fuel, operator Garage Kevin B. Murphy), OpenStreetMap planet extract 2026-11-16, the one fuel stop on Route 117 through the La V\u00e9rendrye reserve between Grand-Remous and Louvicourt. Diesel, food and year-round opening assumed, not read. Tractor-trailer access assumed, not verified; parking capacity is not claimed. Leg mile projected onto the leg's road. Truck parking is not verified, so the stop offers fuel only.",
+          "vehicle_access_basis": "read",
+          "source": "Position read from OSM node 5737019507 (services, Le Domaine) and way 419744777 (fuel, operator Garage Kevin B. Murphy), OpenStreetMap planet extract 2026-11-16, the one fuel stop on Route 117 through the La V\u00e9rendrye reserve between Grand-Remous and Louvicourt. Read: Transports Qu\u00e9bec lists Le Domaine as a service area on Route 117 with heavy vehicles allowed, open permanently, fuel, restaurant and toilets (Parc routier open data, https://www.donneesquebec.ca/recherche/dataset/parc-routier, version 20261020). Diesel assumed at a fuel pump open to heavy vehicles. Parking capacity is not claimed. Leg mile projected onto the leg's road. Truck parking is not verified, so the stop offers fuel only.",
           "at_mi": 67.3
         },
         {
           "name": "R\u00e9servoir-Dozois rest area",
-          "type": "public_rest_area",
+          "type": "truck_parking",
           "actions": [
             "park",
             "save",
@@ -19207,14 +19327,14 @@
           "services": [
             "parking"
           ],
-          "parking": "limited",
+          "parking": "confirmed",
           "directions": [
             "both"
           ],
           "curation": "curated",
           "vehicle_access": "tractor_trailer",
-          "vehicle_access_basis": "assumed",
-          "source": "Position and name read from OSM node 1829923220 (highway=rest_area, Aire de repos de R\u00e9servoir-Dozois (Sureau), toilets=no), OpenStreetMap planet extract 2026-11-16, on Route 117 in the La V\u00e9rendrye reserve. Year-round opening, truck parking and an overnight stay are assumed, not read. Leg mile projected onto the leg's road. Truck parking assumed limited, as at other Quebec highway rest areas; capacity not read.",
+          "vehicle_access_basis": "read",
+          "source": "Position and name read from OSM node 1829923220 (highway=rest_area, Aire de repos de R\u00e9servoir-Dozois (Sureau), toilets=no), OpenStreetMap planet extract 2026-11-16, on Route 117 in the La V\u00e9rendrye reserve. Read: Transports Qu\u00e9bec lists it as a rest area for truck drivers (Aire de repos pour camionneurs) with heavy vehicles allowed and open permanently (Parc routier open data, https://www.donneesquebec.ca/recherche/dataset/parc-routier, version 20261020); sleep read from that kind. Leg mile projected onto the leg's road.",
           "at_mi": 115.9
         }
       ],
@@ -21337,6 +21457,33 @@
       "lanes": 2,
       "stops": [
         {
+          "name": "ONroute Bainsville",
+          "type": "service_plaza",
+          "actions": [
+            "park",
+            "save",
+            "fuel",
+            "food",
+            "break"
+          ],
+          "services": [
+            "parking",
+            "diesel",
+            "gasoline",
+            "food",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Confirmed a service plaza: 511 Ontario lists it as a Service Centre. Read: 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28), ONroute Bainsville, Service Centre on Highway 401, westbound, Hwy 401 Westbound, Exit Curry Hill # 825 and Riviere Boudette 25 km East of Cornwall: truck parking Y, fuel Y, lavatory Y, food yes, open year-round. Position read from the 511 map. Diesel assumed at a service centre with truck parking; the record says fuel, not which. No overnight stay is claimed. Leg mile projected onto the leg's road.",
+          "at_mi": 46.5
+        },
+        {
           "name": "Flying J Travel Center Lancaster",
           "type": "travel_center",
           "actions": [
@@ -22660,7 +22807,31 @@
       "terrain": "flat",
       "divided": true,
       "lanes": 2,
-      "stops": [],
+      "stops": [
+        {
+          "name": "Sainte-Madeleine rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break"
+          ],
+          "services": [
+            "parking",
+            "food",
+            "restrooms"
+          ],
+          "parking": "limited",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: Transports Qu\u00e9bec road park 'Halte de Sainte-Madeleine' on Autoroute 20 at Sainte-Marie-Madeleine, from the Parc routier open data (https://www.donneesquebec.ca/recherche/dataset/parc-routier, layer ms:parc_routier, version 20261020, record updated 20230130): heavy vehicles allowed (acvehlourd Oui), open permanent (peroperat), fuel Non, restaurant Non, light food Oui, toilets Oui. Position read from the record. No overnight stay is claimed; the record does not say. Side read from the record (direction Est, side D): it serves eastbound traffic. Leg mile projected onto the leg's road.",
+          "at_mi": 31.6
+        }
+      ],
       "corridor": {
         "tollway_detected": false,
         "route_points": [
@@ -26688,7 +26859,35 @@
       "terrain": "flat",
       "divided": false,
       "lanes": 2,
-      "stops": [],
+      "stops": [
+        {
+          "name": "Porte-du-Nord service area",
+          "type": "service_plaza",
+          "actions": [
+            "park",
+            "save",
+            "fuel",
+            "food",
+            "break"
+          ],
+          "services": [
+            "parking",
+            "diesel",
+            "gasoline",
+            "food",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: Transports Qu\u00e9bec road park 'Aire de service de la Porte-du-Nord' on Autoroute 15 at Saint-J\u00e9r\u00f4me, from the Parc routier open data (https://www.donneesquebec.ca/recherche/dataset/parc-routier, layer ms:parc_routier, version 20261020, record updated 20151118): heavy vehicles allowed (acvehlourd Oui), open permanent (peroperat), fuel Oui, restaurant Oui, light food Non, toilets Oui. Position read from the record. Diesel assumed at a fuel pump open to heavy vehicles; the record says fuel, not which. No overnight stay is claimed. Side read from the record (direction Sud-Nord, side D): it serves northbound traffic. Leg mile projected onto the leg's road.",
+          "at_mi": 40.6
+        }
+      ],
       "corridor": {
         "tollway_detected": false,
         "route_points": [
@@ -29070,7 +29269,36 @@
       "terrain": "flat",
       "divided": true,
       "lanes": 2,
-      "stops": [],
+      "stops": [
+        {
+          "name": "Herb's Travel Plaza",
+          "type": "travel_center",
+          "actions": [
+            "park",
+            "save",
+            "fuel",
+            "food",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "diesel",
+            "gasoline",
+            "food",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Position and name read from OSM way 92381176 (OpenStreetMap Canada extract (Geofabrik) 2026-11-28), at Highway 417 exit 27 near Vankleek Hill. Open 24 hours with truck parking read by a contributor from the plaza's listing, 2026-11-28. Diesel, food and restrooms assumed for a truck travel plaza, not read. Leg mile projected onto the leg's road; it sits off the highway at the exit.",
+          "at_mi": 65.6
+        }
+      ],
       "corridor": {
         "tollway_detected": false,
         "route_points": [
@@ -31877,7 +32105,57 @@
       "terrain": "flat",
       "divided": true,
       "lanes": 2,
-      "stops": [],
+      "stops": [
+        {
+          "name": "Memphr\u00e9magog service area",
+          "type": "service_plaza",
+          "actions": [
+            "park",
+            "save",
+            "fuel",
+            "food",
+            "break"
+          ],
+          "services": [
+            "parking",
+            "diesel",
+            "gasoline",
+            "food",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: Transports Qu\u00e9bec road park 'Aire de service de Memphr\u00e9magog' on Autoroute 10 at Magog, from the Parc routier open data (https://www.donneesquebec.ca/recherche/dataset/parc-routier, layer ms:parc_routier, version 20261020, record updated 20230703): heavy vehicles allowed (acvehlourd Oui), open permanent (peroperat), fuel Oui, restaurant Oui, light food Non, toilets Oui. Position read from the record. Diesel assumed at a fuel pump open to heavy vehicles; the record says fuel, not which. No overnight stay is claimed. Side read from the record (direction Ouest-Est, side D): it serves eastbound traffic. Leg mile projected onto the leg's road.",
+          "at_mi": 72.8
+        },
+        {
+          "name": "Catherine-Day truck rest area",
+          "type": "truck_parking",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: Transports Qu\u00e9bec road park 'Halte Catherine-Day' on Autoroute 10 at Sherbrooke, from the Parc routier open data (https://www.donneesquebec.ca/recherche/dataset/parc-routier, layer ms:parc_routier, version 20261020, record updated 20190213): heavy vehicles allowed (acvehlourd Oui), open permanent (peroperat), fuel Non, restaurant Non, light food Non, toilets Non. Position read from the record. Sleep read from the kind: the ministry lists it as a rest area for truck drivers. Side read from the record (direction Est, side D): it serves eastbound traffic. Leg mile projected onto the leg's road.",
+          "at_mi": 86.4
+        }
+      ],
       "corridor": {
         "tollway_detected": false,
         "route_points": [
@@ -33707,7 +33985,59 @@
       "terrain": "flat",
       "divided": true,
       "lanes": 2,
-      "stops": [],
+      "stops": [
+        {
+          "name": "Point-du-Jour service area",
+          "type": "service_plaza",
+          "actions": [
+            "park",
+            "save",
+            "food",
+            "break"
+          ],
+          "services": [
+            "parking",
+            "food",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: Transports Qu\u00e9bec road park 'Aire de service du Point-du-Jour' on Autoroute 40 at Lavaltrie, from the Parc routier open data (https://www.donneesquebec.ca/recherche/dataset/parc-routier, layer ms:parc_routier, version 20261020, record updated 20250930): heavy vehicles allowed (acvehlourd Oui), open permanent (peroperat), fuel Non, restaurant Non, light food Oui, toilets Oui. Position read from the record. No overnight stay is claimed. Side read from the record (direction Ouest-Est, side D): it serves eastbound traffic. Leg mile projected onto the leg's road.",
+          "at_mi": 43.6
+        },
+        {
+          "name": "Baie-de-Maskinong\u00e9 service area",
+          "type": "service_plaza",
+          "actions": [
+            "park",
+            "save",
+            "fuel",
+            "food",
+            "break"
+          ],
+          "services": [
+            "parking",
+            "diesel",
+            "gasoline",
+            "food",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: Transports Qu\u00e9bec road park 'Aire de service de la Baie-de-Maskinong\u00e9' on Autoroute 40 at Maskinong\u00e9, from the Parc routier open data (https://www.donneesquebec.ca/recherche/dataset/parc-routier, layer ms:parc_routier, version 20261020, record updated 20151118): heavy vehicles allowed (acvehlourd Oui), open permanent (peroperat), fuel Oui, restaurant Oui, light food Non, toilets Oui. Position read from the record. Diesel assumed at a fuel pump open to heavy vehicles; the record says fuel, not which. No overnight stay is claimed. Side read from the record (direction Est, side D): it serves eastbound traffic. Leg mile projected onto the leg's road.",
+          "at_mi": 71.7
+        }
+      ],
       "corridor": {
         "tollway_detected": false,
         "route_points": [
@@ -35336,7 +35666,54 @@
       "terrain": "flat",
       "divided": true,
       "lanes": 2,
-      "stops": [],
+      "stops": [
+        {
+          "name": "Villeroy rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break"
+          ],
+          "services": [
+            "parking",
+            "food",
+            "restrooms"
+          ],
+          "parking": "limited",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: Transports Qu\u00e9bec road park 'Halte de Villeroy' on Autoroute 20 at Villeroy, from the Parc routier open data (https://www.donneesquebec.ca/recherche/dataset/parc-routier, layer ms:parc_routier, version 20261020, record updated 20250930): heavy vehicles allowed (acvehlourd Oui), open permanent (peroperat), fuel Non, restaurant Non, light food Oui, toilets Oui. Position read from the record. No overnight stay is claimed; the record does not say. Side read from the record (direction Ouest, side G): it serves westbound traffic. Leg mile projected onto the leg's road.",
+          "at_mi": 45.2
+        },
+        {
+          "name": "Lac-\u00e0-la-Truite rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break"
+          ],
+          "services": [
+            "parking",
+            "food",
+            "restrooms"
+          ],
+          "parking": "limited",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: Transports Qu\u00e9bec road park 'Halte du Lac-\u00e0-la-Truite' on Autoroute 20 at Daveluyville, from the Parc routier open data (https://www.donneesquebec.ca/recherche/dataset/parc-routier, layer ms:parc_routier, version 20261020, record updated 20250930): heavy vehicles allowed (acvehlourd Oui), open permanent (peroperat), fuel Non, restaurant Oui, light food Non, toilets Oui. Position read from the record. No overnight stay is claimed; the record does not say. Side read from the record (direction Ouest, side G): it serves westbound traffic. Leg mile projected onto the leg's road.",
+          "at_mi": 63.7
+        }
+      ],
       "corridor": {
         "tollway_detected": false,
         "route_points": [
@@ -36836,7 +37213,76 @@
       "terrain": "flat",
       "divided": true,
       "lanes": 2,
-      "stops": [],
+      "stops": [
+        {
+          "name": "La Durantaye rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break"
+          ],
+          "services": [
+            "parking",
+            "food",
+            "restrooms"
+          ],
+          "parking": "limited",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: Transports Qu\u00e9bec road park 'Halte de La Durantaye' on Autoroute 20 at Saint-Michel-de-Bellechasse, from the Parc routier open data (https://www.donneesquebec.ca/recherche/dataset/parc-routier, layer ms:parc_routier, version 20261020, record updated 20190213): heavy vehicles allowed (acvehlourd Oui), open permanent (peroperat), fuel Non, restaurant Non, light food Oui, toilets Oui. Position read from the record. No overnight stay is claimed; the record does not say. Side read from the record (direction Est, side D): it serves eastbound traffic. Leg mile projected onto the leg's road.",
+          "at_mi": 28.2
+        },
+        {
+          "name": "Monadnocks rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break"
+          ],
+          "services": [
+            "parking",
+            "food",
+            "restrooms"
+          ],
+          "parking": "limited",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: Transports Qu\u00e9bec road park 'Halte des Monadnocks' on Autoroute 20 at Saint-Philippe-de-N\u00e9ri, from the Parc routier open data (https://www.donneesquebec.ca/recherche/dataset/parc-routier, layer ms:parc_routier, version 20261020, record updated 20100308): heavy vehicles allowed (acvehlourd Oui), open permanent (peroperat), fuel Non, restaurant Non, light food Oui, toilets Oui. Position read from the record. No overnight stay is claimed; the record does not say. Side read from the record (direction Est, side D): it serves eastbound traffic. Leg mile projected onto the leg's road.",
+          "at_mi": 99.1
+        },
+        {
+          "name": "Portage rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "limited",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: Transports Qu\u00e9bec road park 'Halte du Portage' on Autoroute 20 at Notre-Dame-du-Portage, from the Parc routier open data (https://www.donneesquebec.ca/recherche/dataset/parc-routier, layer ms:parc_routier, version 20261020, record updated 20230130): heavy vehicles allowed (acvehlourd Oui), open permanent (peroperat), fuel Non, restaurant Non, light food Non, toilets Oui. Position read from the record. No overnight stay is claimed; the record does not say. Side read from the record (direction Est, side D): it serves eastbound traffic. Leg mile projected onto the leg's road.",
+          "at_mi": 122.9
+        }
+      ],
       "corridor": {
         "tollway_detected": false,
         "route_points": [
@@ -38594,7 +39040,57 @@
       "terrain": "hills",
       "divided": true,
       "lanes": 2,
-      "stops": [],
+      "stops": [
+        {
+          "name": "L'\u00c9tape service area",
+          "type": "service_plaza",
+          "actions": [
+            "park",
+            "save",
+            "fuel",
+            "food",
+            "break"
+          ],
+          "services": [
+            "parking",
+            "diesel",
+            "gasoline",
+            "food",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: Transports Qu\u00e9bec road park 'L'\u00c9tape' on Route 175 at Lac-Jacques-Cartier, from the Parc routier open data (https://www.donneesquebec.ca/recherche/dataset/parc-routier, layer ms:parc_routier, version 20261020, record updated 20120427): heavy vehicles allowed (acvehlourd Oui), open permanent (peroperat), fuel Oui, restaurant Oui, light food Non, toilets Oui. Position read from the record. Diesel assumed at a fuel pump open to heavy vehicles; the record says fuel, not which. No overnight stay is claimed. Side read from the record (direction Sud-Nord, side D): it serves northbound traffic. Leg mile projected onto the leg's road.",
+          "at_mi": 62.1
+        },
+        {
+          "name": "Lac-Pikauba truck rest area",
+          "type": "truck_parking",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: Transports Qu\u00e9bec road park 'Aire de repos pour camionneurs de Lac-Pikauba (km 164 en dir' on Route 175 at Lac-Pikauba, from the Parc routier open data (https://www.donneesquebec.ca/recherche/dataset/parc-routier, layer ms:parc_routier, version 20261020): heavy vehicles allowed (acvehlourd Oui), open permanent (peroperat), fuel Non, restaurant Non, light food Non, toilets Non. Position read from the record. Sleep read from the kind: the ministry lists it as a rest area for truck drivers. Side read from the record (direction Nord, side D): it serves northbound traffic. Leg mile projected onto the leg's road.",
+          "at_mi": 80.4
+        }
+      ],
       "corridor": {
         "tollway_detected": false,
         "route_points": [
@@ -43116,7 +43612,54 @@
       "terrain": "flat",
       "divided": true,
       "lanes": 2,
-      "stops": [],
+      "stops": [
+        {
+          "name": "Kamouraska rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break"
+          ],
+          "services": [
+            "parking",
+            "food",
+            "restrooms"
+          ],
+          "parking": "limited",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: Transports Qu\u00e9bec road park 'Halte de Kamouraska' on Autoroute 20 at Saint-Philippe-de-N\u00e9ri, from the Parc routier open data (https://www.donneesquebec.ca/recherche/dataset/parc-routier, layer ms:parc_routier, version 20261020, record updated 20100308): heavy vehicles allowed (acvehlourd Oui), open permanent (peroperat), fuel Non, restaurant Non, light food Oui, toilets Oui. Position read from the record. No overnight stay is claimed; the record does not say. Side read from the record (direction Ouest, side G): it serves westbound traffic. Leg mile projected onto the leg's road.",
+          "at_mi": 29.5
+        },
+        {
+          "name": "Saint-Michel-de-Bellechasse rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break"
+          ],
+          "services": [
+            "parking",
+            "food",
+            "restrooms"
+          ],
+          "parking": "limited",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: Transports Qu\u00e9bec road park 'Halte de Saint-Michel-de-Bellechasse' on Autoroute 20 at Saint-Michel-de-Bellechasse, from the Parc routier open data (https://www.donneesquebec.ca/recherche/dataset/parc-routier, layer ms:parc_routier, version 20261020, record updated 20100308): heavy vehicles allowed (acvehlourd Oui), open permanent (peroperat), fuel Non, restaurant Non, light food Oui, toilets Oui. Position read from the record. No overnight stay is claimed; the record does not say. Side read from the record (direction Ouest, side G): it serves westbound traffic. Leg mile projected onto the leg's road.",
+          "at_mi": 99.8
+        }
+      ],
       "corridor": {
         "tollway_detected": false,
         "route_points": [
@@ -51278,7 +51821,30 @@
       "terrain": "hills",
       "divided": true,
       "lanes": 2,
-      "stops": [],
+      "stops": [
+        {
+          "name": "Lac-Pikauba truck rest area",
+          "type": "truck_parking",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: Transports Qu\u00e9bec road park 'Aire de repos pour camionneurs de Lac-Pikauba (km 164 en dir' on Route 175 at Lac-Pikauba, from the Parc routier open data (https://www.donneesquebec.ca/recherche/dataset/parc-routier, layer ms:parc_routier, version 20261020): heavy vehicles allowed (acvehlourd Oui), open permanent (peroperat), fuel Non, restaurant Non, light food Non, toilets Non. Position read from the record. Sleep read from the kind: the ministry lists it as a rest area for truck drivers. Side read from the record (direction Sud, side D): it serves southbound traffic. Leg mile projected onto the leg's road.",
+          "at_mi": 51.1
+        }
+      ],
       "corridor": {
         "tollway_detected": false,
         "route_points": [
@@ -65442,7 +66008,32 @@
       "terrain": "flat",
       "divided": true,
       "lanes": 2,
-      "stops": [],
+      "stops": [
+        {
+          "name": "Cap-de-Pierre service area",
+          "type": "service_plaza",
+          "actions": [
+            "park",
+            "save",
+            "food",
+            "break"
+          ],
+          "services": [
+            "parking",
+            "food",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: Transports Qu\u00e9bec road park 'Aire de service du Cap-de-Pierre' on Autoroute 40 at Saint-Augustin-de-Desmaures, from the Parc routier open data (https://www.donneesquebec.ca/recherche/dataset/parc-routier, layer ms:parc_routier, version 20261020, record updated 20151118): heavy vehicles allowed (acvehlourd Oui), open permanent (peroperat), fuel Non, restaurant Oui, light food Non, toilets Oui. Position read from the record. No overnight stay is claimed. Side read from the record (direction Est, side D): it serves eastbound traffic. Leg mile projected onto the leg's road.",
+          "at_mi": 63.4
+        }
+      ],
       "corridor": {
         "tollway_detected": false,
         "route_points": [
@@ -69235,7 +69826,7 @@
       "stops": [
         {
           "name": "R\u00e9servoir-Dozois rest area",
-          "type": "public_rest_area",
+          "type": "truck_parking",
           "actions": [
             "park",
             "save",
@@ -69245,14 +69836,14 @@
           "services": [
             "parking"
           ],
-          "parking": "limited",
+          "parking": "confirmed",
           "directions": [
             "both"
           ],
           "curation": "curated",
           "vehicle_access": "tractor_trailer",
-          "vehicle_access_basis": "assumed",
-          "source": "Position and name read from OSM node 1829923220 (highway=rest_area, Aire de repos de R\u00e9servoir-Dozois (Sureau), toilets=no), OpenStreetMap planet extract 2026-11-16, on Route 117 in the La V\u00e9rendrye reserve. Year-round opening, truck parking and an overnight stay are assumed, not read. Leg mile projected onto the leg's road. Truck parking assumed limited, as at other Quebec highway rest areas; capacity not read.",
+          "vehicle_access_basis": "read",
+          "source": "Position and name read from OSM node 1829923220 (highway=rest_area, Aire de repos de R\u00e9servoir-Dozois (Sureau), toilets=no), OpenStreetMap planet extract 2026-11-16, on Route 117 in the La V\u00e9rendrye reserve. Read: Transports Qu\u00e9bec lists it as a rest area for truck drivers (Aire de repos pour camionneurs) with heavy vehicles allowed and open permanently (Parc routier open data, https://www.donneesquebec.ca/recherche/dataset/parc-routier, version 20261020); sleep read from that kind. Leg mile projected onto the leg's road.",
           "at_mi": 64.1
         },
         {
@@ -69274,8 +69865,8 @@
           ],
           "curation": "curated",
           "vehicle_access": "tractor_trailer",
-          "vehicle_access_basis": "assumed",
-          "source": "Position read from OSM node 5737019507 (services, Le Domaine) and way 419744777 (fuel, operator Garage Kevin B. Murphy), OpenStreetMap planet extract 2026-11-16, the one fuel stop on Route 117 through the La V\u00e9rendrye reserve between Grand-Remous and Louvicourt. Diesel, food and year-round opening assumed, not read. Tractor-trailer access assumed, not verified; parking capacity is not claimed. Leg mile projected onto the leg's road. Truck parking is not verified, so the stop offers fuel only.",
+          "vehicle_access_basis": "read",
+          "source": "Position read from OSM node 5737019507 (services, Le Domaine) and way 419744777 (fuel, operator Garage Kevin B. Murphy), OpenStreetMap planet extract 2026-11-16, the one fuel stop on Route 117 through the La V\u00e9rendrye reserve between Grand-Remous and Louvicourt. Read: Transports Qu\u00e9bec lists Le Domaine as a service area on Route 117 with heavy vehicles allowed, open permanently, fuel, restaurant and toilets (Parc routier open data, https://www.donneesquebec.ca/recherche/dataset/parc-routier, version 20261020). Diesel assumed at a fuel pump open to heavy vehicles. Parking capacity is not claimed. Leg mile projected onto the leg's road. Truck parking is not verified, so the stop offers fuel only.",
           "at_mi": 112.7
         }
       ],

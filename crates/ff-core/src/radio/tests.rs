@@ -10,6 +10,7 @@
 use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 
+use super::landing::Landing;
 use super::playlists::py_path_string;
 use super::*;
 
@@ -310,8 +311,9 @@ fn test_ff_music_stations_share_the_ff_dial_group() {
     // 19 since 2026-10-06: Channel 3000 (87.7) joined the Freight Fate
     // stations. Its "playlist" names its own schedule rather than a music
     // pool, but it is ours, plays no stream, and leaves the dial with the
-    // others in Synthesized music mode.
-    assert_eq!(playlist_backed.len(), 19);
+    // others in Synthesized music mode. 20 since 2026-11-30: The Sticky
+    // 89.9, which leaves the dial when its optional pack is not installed.
+    assert_eq!(playlist_backed.len(), 20);
     assert!(playlist_backed.iter().all(|s| dial_group(s) == 1));
     assert!(playlist_backed.iter().all(|s| s.always_available));
 }
@@ -398,7 +400,7 @@ fn test_dead_stream_with_empty_band_still_reaches_the_fallback() {
     let mut backend = RecordingBackend::failing(&afn_refs);
 
     // Every AFN stream is dead: repeated failures burn through the band and
-    // the last handover lands on the safe fallback station.
+    // the last handover, with The Eagle dead too, lands on the Roadhouse.
     let mut action = radio.play(Some(&mut backend), "");
     for _ in 0..afn_ids.len() {
         if action.station.source_type != "afn" {
@@ -407,8 +409,8 @@ fn test_dead_stream_with_empty_band_still_reaches_the_fallback() {
         action = radio.play(Some(&mut backend), "");
     }
 
-    assert_eq!(action.station.id, SAFE_FALLBACK_STATION_ID);
-    assert_eq!(radio.station_id, SAFE_FALLBACK_STATION_ID);
+    assert_eq!(action.station.id, SAFE_ROUTE_PLAYLIST);
+    assert_eq!(radio.station_id, SAFE_ROUTE_PLAYLIST);
 }
 
 #[test]
@@ -1253,26 +1255,32 @@ fn test_the_safety_fallback_cannot_be_favorited() {
     assert!(radio.favorite_ids.is_empty());
 }
 
-/// Losing a station lands on the Eagle, not on silence (owner, 2026-08-31);
-/// streamer-safe mode still lands on the silent satellite, whose guarantee
-/// is exactly that nothing licensable plays.
+/// Losing a station lands on the strongest terrestrial station in range, The Eagle
+/// where there is none, and never on silence (owner, 2026-08-31 and
+/// 2026-11-30); streamer-safe mode lands on the Roadhouse.
 #[test]
-fn test_fallback_is_the_eagle_unless_streamer_safe() {
+fn test_fallback_is_terrestrial_then_the_eagle_unless_streamer_safe() {
     let mut radio = dallas_radio();
+    let landing = radio.fallback_station();
+    assert_eq!(dial_group(&landing), TERRESTRIAL_GROUP, "{}", landing.id);
+    radio.update_position(None, None);
     assert_eq!(radio.fallback_station().id, AUDIBLE_FALLBACK_STATION_ID);
 
     radio.streamer_safe = true;
-    assert_eq!(radio.fallback_station().id, SAFE_FALLBACK_STATION_ID);
+    assert_eq!(radio.fallback_station().id, SAFE_ROUTE_PLAYLIST);
 }
 
 /// An Eagle that failed to open must not be re-tuned forever: once struck
-/// unplayable, the fallback moves on to the silent satellite.
+/// unplayable, the fallback moves on to the Roadhouse, and with the
+/// Roadhouse gone too, to the silent satellite.
 #[test]
 fn test_fallback_skips_an_unplayable_eagle() {
-    let mut radio = dallas_radio();
+    let mut radio = RadioState::new(catalog());
     radio
         .unplayable_ids
         .insert(AUDIBLE_FALLBACK_STATION_ID.to_string());
+    assert_eq!(radio.fallback_station().id, SAFE_ROUTE_PLAYLIST);
+    radio.unplayable_ids.insert(SAFE_ROUTE_PLAYLIST.to_string());
     assert_eq!(radio.fallback_station().id, SAFE_FALLBACK_STATION_ID);
 }
 
@@ -1718,6 +1726,7 @@ fn test_a_curated_web_station_does_not_reserve_every_call_sign_less_import() {
 fn test_curated_call_signs_always_win() {
     let curated_bases: HashSet<String> = curated()
         .iter()
+        .filter(|s| reserves_call_sign(s))
         .map(|s| call_sign_base(&s.call_sign))
         .collect();
     assert!(!imported()
@@ -2593,4 +2602,122 @@ fn test_favoriting_station_does_not_kick_dial_into_favorites_list() {
     // rather than jumping into Favorites and stepping to Terrestrial.
     radio.tune(1, None);
     assert_eq!(radio.current_station().id, "web-b");
+}
+
+#[test]
+fn a_saved_sticky_favorite_waits_while_its_pack_is_gone() {
+    // The drive leaves The Sticky out of the catalog without its pack. The
+    // favorite stays saved and simply is not listed, then comes back with
+    // the pack.
+    let sticky = crate::radio_rap::RAP_STATION_ID.to_string();
+    let favorites = vec![sticky.clone(), SAFE_ROUTE_PLAYLIST.to_string()];
+    let without: Vec<RadioStation> = catalog().into_iter().filter(|s| s.id != sticky).collect();
+    let radio = RadioState::new(without)
+        .with_position(Some(DALLAS))
+        .with_favorites(&favorites);
+    let listed: Vec<String> = radio.favorites().into_iter().map(|(s, _)| s.id).collect();
+    assert!(!listed.contains(&sticky), "{listed:?}");
+    assert!(radio.favorite_ids.contains(&sticky), "still saved");
+    let radio = RadioState::new(catalog())
+        .with_position(Some(DALLAS))
+        .with_favorites(&favorites);
+    let listed: Vec<String> = radio.favorites().into_iter().map(|(s, _)| s.id).collect();
+    assert!(listed.contains(&sticky), "{listed:?}");
+}
+
+#[test]
+fn a_real_station_lettered_like_the_sticky_is_imported_beside_it() {
+    // The Sticky's WSTK is also a real FM station's. The game's own
+    // stations reserve no call sign; a real curated one still does.
+    let root = std::env::temp_dir().join(format!("ff-wstk-{}", std::process::id()));
+    std::fs::create_dir_all(&root).unwrap();
+    let row = |id: &str, call_sign: &str, stream: &str| {
+        serde_json::json!({
+            "id": id, "name": format!("{call_sign} test"), "call_sign": call_sign,
+            "format": "variety", "source_type": "imported", "stream_url": stream,
+            "stream_format": "mp3", "real_stream": true, "safe_for_streaming": false,
+            "always_available": false, "lat": 35.4, "lon": -76.8, "range_miles": 40.0,
+        })
+    };
+    let file = serde_json::json!({"stations": [
+        row("imp-wstk", "WSTK-FM", "https://s.example/wstk"),
+        row("imp-krts", "KRTS", "https://s.example/krts"),
+    ]});
+    std::fs::write(root.join(RADIO_IMPORTED_RESOURCE), file.to_string()).unwrap();
+    let imported = load_imported_stations(&root, &curated()).unwrap();
+    let ids: Vec<&str> = imported.iter().map(|s| s.id.as_str()).collect();
+    assert_eq!(ids, vec!["imp-wstk"]);
+    assert!(curated().iter().any(|s| s.call_sign == "WSTK"));
+    assert!(curated()
+        .iter()
+        .any(|s| call_sign_base(&s.call_sign) == "KRTS"));
+    let _ = std::fs::remove_dir_all(&root);
+}
+
+/// A terrestrial landing that will not open goes to The Eagle, not on down
+/// the band: each failed open is seconds of silence (Orinks, 2026-11-30).
+#[test]
+fn test_a_terrestrial_landing_that_will_not_open_goes_to_the_eagle() {
+    let mut radio = dallas_radio().with_station_id("nonexistent-station");
+    let landing = radio.fallback_station();
+    assert_eq!(dial_group(&landing), TERRESTRIAL_GROUP);
+    let mut backend = RecordingBackend::failing(&[landing.id.as_str()]);
+    let action = radio.play(Some(&mut backend), "");
+    assert_eq!(action.station.id, AUDIBLE_FALLBACK_STATION_ID);
+    assert_eq!(radio.landing, Landing::LandedPastTerrestrial);
+    assert_eq!(radio.fallback_station().id, AUDIBLE_FALLBACK_STATION_ID);
+}
+
+/// A station the player tuned that will not open still hands over along
+/// its band, as before.
+#[test]
+fn test_a_tuned_terrestrial_station_that_will_not_open_still_hands_over() {
+    let mut radio = dallas_radio();
+    let landing = radio.fallback_station();
+    let other = radio
+        .receivable_stations()
+        .into_iter()
+        .find(|r| dial_group(&r.station) == TERRESTRIAL_GROUP && r.station.id != landing.id)
+        .expect("Dallas has two terrestrial stations")
+        .station;
+    radio.select_station(&other.id, None);
+    let mut backend = RecordingBackend::failing(&[other.id.as_str()]);
+    let action = radio.play(Some(&mut backend), "");
+    assert_eq!(dial_group(&action.station), TERRESTRIAL_GROUP);
+    assert_eq!(radio.landing, Landing::Tuned);
+}
+
+/// The strongest local station, tuned by hand, is the player's choice: when
+/// it will not open it hands over on its band like any other, even though a
+/// landing would pick it too.
+#[test]
+fn test_a_hand_tuned_strongest_station_that_will_not_open_hands_over_on_its_band() {
+    let mut radio = dallas_radio();
+    let strongest = radio.fallback_station();
+    assert_eq!(dial_group(&strongest), TERRESTRIAL_GROUP);
+    radio.select_station(&strongest.id, None);
+    let mut backend = RecordingBackend::failing(&[strongest.id.as_str()]);
+    let action = radio.play(Some(&mut backend), "");
+    assert_ne!(action.station.id, strongest.id);
+    assert_eq!(dial_group(&action.station), TERRESTRIAL_GROUP);
+    assert_ne!(action.station.id, AUDIBLE_FALLBACK_STATION_ID);
+    assert_eq!(radio.landing, Landing::Tuned);
+}
+
+/// A terrestrial refusal belongs to its landing: the next landing, in the
+/// next city, tries terrestrial radio again.
+#[test]
+fn test_a_refusal_in_one_city_does_not_skip_terrestrial_at_the_next_landing() {
+    let mut radio = dallas_radio().with_station_id("nonexistent-station");
+    let landing = radio.fallback_station();
+    let mut backend = RecordingBackend::failing(&[landing.id.as_str()]);
+    radio.play(Some(&mut backend), "");
+    assert_eq!(radio.landing, Landing::LandedPastTerrestrial);
+    // On to Oklahoma City, where the next station fades out.
+    radio.update_position(Some((35.4676, -97.5164)), None);
+    let next = radio.new_landing_station();
+    assert_eq!(dial_group(&next), TERRESTRIAL_GROUP, "{}", next.id);
+    radio.land_on(&next.id.clone(), None);
+    assert_eq!(radio.landing, Landing::Landed { terrestrial: true });
+    assert_eq!(radio.fallback_station().id, next.id);
 }

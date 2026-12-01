@@ -253,6 +253,10 @@ from the words, and synonyms cost them a re-read.
 | Which way the truck is travelling, worded the way the shields sign it | direction, spoken as "Eastbound" | heading, bearing, compass direction (the signed direction is not the geometry) | `_leg_heading`, `DrivingLocationMixin._speak_current_direction` |
 | One drive, start to finish | run | trip, haul | `Trip` |
 | The pacing choice on the Driving mode row | relaxed, standard, real time | realistic (retired), 1x, normal speed, pacing level | `Settings.time_scale`, `TIME_SCALES`, `mode_name` |
+| The ship that carries the truck and driver between two ports, as a time jump | ferry; the operator by name ("Alaska Marine Highway") | boat, ship, vessel, barge (a barge carries freight with no driver) | `data::ferries::FerryData`, `sim::ferry::FerryPassage` |
+| One departure of a ferry on a route | sailing ("sails Friday 6 PM"); the terminal row is "Ferry sailings" | voyage, trip, crossing (the crossing is the time aboard: "{span} aboard"), run | `sim::ferry::Sailing`, `data::ferries::SailingPattern` |
+| Where the truck checks in and comes off the ship | ferry terminal, by its real name ("Bellingham Cruise Terminal", "Haines Ferry Terminal") | dock, landing, port (the port is the town) | `data::ferries::FerryPort.terminal` |
+| What the ferry charges for the truck and the driver | fare ("{fare} dollars"; "The fare is ...") | ticket, toll, price, ferry fee | `data::ferries::Fare`, `sim::ferry::fare_for` |
 | A truck stop or service POI | stop | POI, waypoint | `Stop`, `RoadStop` |
 | What the driver wants the planned stop for, chosen from the list T opens while rolling | Plan a stop (the list's title); its rows are Fuel, Break, Sleep, Fuel and sleep, Food and coffee | stop type, rest type, stop reason | `StopPlanPurpose`, `StopPurposeState` |
 | The level band | rank | tier, grade | `CareerRank` |
@@ -437,6 +441,7 @@ from the words, and synonyms cost them a re-read.
 | What the carrier owes for freight it damaged | freight claim | damages, cargo insurance, write-off | `CargoSettlement.claim_value` |
 | The receiver refusing a load outright | the receiver refused the load | bounced, returned, kicked back | `CARGO_OUTCOME_REJECTED` |
 | The Mexican city a southbound load is finally bound for, spoken on the load card and at the yard; never a place the truck drives | consignee; "for consignee Saltillo, Coahuila" | destination (that is the yard's US city), receiver (that is the yard), customer | `border_yards.json` `consignees` |
+| The filing that lets a driver on their own authority haul loads that leave the country | Canadian authority (US-based driver); US authority (Canadian-based driver) | cross-border authority, border permit, customs license, bond (that is the in-bond guarantee) | `models::border_authority::BorderAuthority`, `Profile::lane_authority` |
 | The papers a load crossing once is filed under, checked at its one booth | eManifest; "checks the eManifest filed for this load" | customs papers, declaration, paperwork | `BoothPapers::Ordinary`, `states/driving_border.rs` |
 | The guarantee that lets a home load (lower 48 to Alaska) ride through the other country without entering its commerce | bond; "the bond is closed" | customs bond (on its own), surety, T&E | `sim::bond::BondState` |
 | A load riding through the other country under that guarantee | in bond; "Cleared in bond." | in transit (on its own), sealed, bonded load | `BondState::InBond` |
@@ -504,6 +509,9 @@ from the words, and synonyms cost them a re-read.
 | The sounding entry for liquid running back and forth inside a tank trailer (the concept itself is "surge", above) | Surge | slosh, sloshing, wave action | `vehicle/liquid_wash`, `sim/surge.LiquidLoad` |
 | The load hitting the front or back of the tank | Surge strike | liquid hit, fore-aft strike | `vehicle/liquid_hit`, `sim/surge.SloshAxis` |
 | The load hitting the side of the tank -- the one that rolls trucks | Surge strike, sideways | lateral hit, side slosh | `vehicle/liquid_hit_lateral`, `sim/surge.SloshAxis` |
+| A radio station whose songs come in an optional download rather than with the game (today The Sticky 89.9, WSTK) | the station's name; the download is "a <N> megabyte download" | add-on, DLC, expansion, content pack | `ff_core::radio_packs`, `RadioPackService`, `RadioPack::slot` |
+| One download that holds a format's stations (Country, Rap, ...), listed by name in Settings, Audio, Radio stations | station pack; the list is "Radio stations" | radio pack, music pack, add-on, DLC | `ff_core::radio_packs::RadioPack`, `radio_stations_menu` |
+| Getting or dropping a station pack from Radio stations, or The Sticky from the one question the update asks | add, remove, Download all ("Add <station>?"); its states: installed, waiting, downloading, updating, checking, download failed, not installed | install, uninstall, enable, subscribe | `ff_core::radio_packs::install::PackState`, `row_state` |
 | A station built from one of the player's own playlist files | playlist; what is in it is tracks, whether a track is a file or an internet station | mix, folder, media library, your files | `PERSONAL_PLAYLIST_SOURCE_TYPE`, `RadioStation.playlist_entries` |
 | A personal playlist playing its tracks in a random order, every track once per lap | shuffle | random play, mix mode, randomize | `radio_shuffle_playlists`, `PlaylistShuffleLap` |
 | Music the game composes itself, plus the restored 1.5 tracks; what Music source: Synthesized plays in menus and on the Roadhouse | synthesized music | no-AI music, generated music, procedural music | `Settings.synth_music`, `ff_core::music_synth` |

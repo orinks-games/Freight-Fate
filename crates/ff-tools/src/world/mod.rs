@@ -17,6 +17,7 @@
 pub mod billboards;
 pub mod counties;
 pub mod country;
+pub mod facilities;
 pub mod index;
 pub mod layers;
 pub mod osm;
