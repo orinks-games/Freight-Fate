@@ -1080,6 +1080,12 @@ impl Menu for JobBoardState {
                 if let Some(index) = self.focused_job() {
                     let board: SharedState = ctx.state().expect("the board is the active state");
                     let job = self.jobs[index].clone();
+                    // A reposition by ferry has no miles or pay to detail:
+                    // F1 reads the sailing, the arrival and who pays.
+                    if let Some(help) = self.ferry_help(&job) {
+                        ctx.say(&help);
+                        return;
+                    }
                     let ferry = super::ferry::load_booking_line(ctx, &job);
                     ctx.push_state(JobDetailState::new(board, job, index).with_ferry_line(ferry));
                     return;

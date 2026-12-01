@@ -101,6 +101,8 @@ pub fn stage_ferry_load(
     job.destination_locality = receiver.locality.clone();
     job.destination_spoken = world.spoken_city(&receiver_key, None);
     job.distance_mi = to_port_mi + from_port_mi;
+    // The shipper pays the fare inside the load's pay, as the board prices it.
+    job.pay += load.fare_usd;
     job.deadline_game_h = deadline;
     job.ferry = Some(load);
     driving.job = job.to_port_leg(world, data);
