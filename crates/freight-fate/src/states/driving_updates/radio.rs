@@ -116,9 +116,10 @@ impl DrivingState {
             // in-house playlist is only where it lands when nothing is on
             // the air (Brandon, 2026-09-17).
             let next = self.radio.strongest_terrestrial(&before);
-            let landing = next
-                .as_ref()
-                .map_or_else(|| self.radio.fallback_station().id, |r| r.station.id.clone());
+            let landing = next.as_ref().map_or_else(
+                || self.radio.fallback_station().id,
+                |r| r.station.id.clone(),
+            );
             let action = self.with_radio_backend(ctx, |radio, backend| {
                 radio.select_station(&landing, Some(backend))
             });
@@ -487,9 +488,7 @@ impl DrivingState {
         if !self.radio_break_queue.is_empty() {
             self.radio_break_pos += 1;
             if self.radio_break_pos < self.radio_break_queue.len()
-                && super::radio_packs::clip_readable(
-                    &self.radio_break_queue[self.radio_break_pos],
-                )
+                && super::radio_packs::clip_readable(&self.radio_break_queue[self.radio_break_pos])
             {
                 let next = self.radio_break_queue[self.radio_break_pos].clone();
                 let transition = ff_core::music_playback::plan_radio_segue(&outgoing_key, &next);

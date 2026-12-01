@@ -1035,32 +1035,28 @@ fn test_driving_out_of_a_stations_range_says_so_and_retunes_the_cab() {
     app.clear_speech();
 
     // Past the contour.
-    let tracks_before = tape.tracks().len();
     d.trip.position_mi = 120.0;
     radio_frame(&mut d, &mut app);
 
-    // The announced landing is the Roadhouse, receivable everywhere. The
-    // Eagle is only ever where the dial's silent resolution lands, which is
-    // exactly what the drivers board used to read out.
+    // With no terrestrial station left in range the landing is The Eagle,
+    // the audible fallback (Orinks, 2026-11-30), and the line, the cab and
+    // the drivers board all name it.
     let on_air = d.radio.tuned_station();
-    assert_eq!(on_air.id, SAFE_ROUTE_PLAYLIST);
+    assert_eq!(on_air.id, ff_core::radio::AUDIBLE_FALLBACK_STATION_ID);
+    let eagle = on_air.display_name();
     let said = app.event_lines();
-    assert!(
-        said.iter()
-            .any(|line| line.contains("Mile High 91.5 faded out of range. Falling back to FFR")),
-        "{said:?}"
-    );
-    assert!(
-        tape.tracks().len() > tracks_before,
+    let expected = format!("Mile High 91.5 faded out of range. Falling back to {eagle}");
+    assert!(said.iter().any(|line| line.contains(&expected)), "{said:?}");
+    assert_eq!(
+        tape.last_stream().as_deref(),
+        Some(on_air.stream_url.as_str()),
         "the cab retunes to what the dial says"
     );
     let presence = d
         .online_presence_state(&app.ctx)
         .expect("a drivers-board line");
     assert!(
-        presence
-            .detail
-            .contains("listening to FFR, Freight Fate Roadhouse"),
+        presence.detail.contains(&format!("listening to {eagle}")),
         "{}",
         presence.detail
     );

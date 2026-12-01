@@ -2016,10 +2016,7 @@ impl App {
         self.ctx.services.newspaper.start(); // one read; holds nothing until the site publishes
                                              // The station packs: mount checked copies, and fetch the pinned
                                              // ones off the loop where the player said yes.
-        self.ctx
-            .services
-            .radio_packs
-            .start_from(&self.ctx.settings);
+        self.ctx.services.radio_packs.start_from(&self.ctx.settings);
         boot_timing::mark("background services started");
         self.loop_watch = loop_watch::LoopWatch::start();
         let mut frames = 0u32;

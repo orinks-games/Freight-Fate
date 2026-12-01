@@ -92,7 +92,10 @@ impl WorkerCtx {
         {
             Ok(temp) => temp,
             Err(err) => {
-                log::warn!("Station pack {name}: cannot write in {}: {err}", dir.display());
+                log::warn!(
+                    "Station pack {name}: cannot write in {}: {err}",
+                    dir.display()
+                );
                 return Some(Event::Failed(Failure::Disk));
             }
         };
@@ -159,10 +162,16 @@ impl WorkerCtx {
         let target = installed_path(&self.data_dir, self.pack);
         self.slot.clear();
         if let Err(err) = temp.persist(&target) {
-            log::warn!("Station pack {name}: cannot put the download in place: {}", err.error);
+            log::warn!(
+                "Station pack {name}: cannot put the download in place: {}",
+                err.error
+            );
             return Some(Event::Failed(Failure::Disk));
         }
-        let _ = std::fs::write(digest_record_path(&self.data_dir, self.pack), &self.pin.sha256);
+        let _ = std::fs::write(
+            digest_record_path(&self.data_dir, self.pack),
+            &self.pin.sha256,
+        );
         let _ = std::fs::remove_file(pending_delete_path(&self.data_dir, self.pack));
         log::info!("Station pack {name} installed: {done} bytes, SHA-256 {digest}");
         Some(Event::Verified)
@@ -172,7 +181,12 @@ impl WorkerCtx {
 /// What the packs folder holds for `pack`, without reading the pack itself
 /// unless there is no record. A pack left from a failed delete goes first;
 /// so does an update left half done.
-pub(super) fn disk_check(data_dir: &Path, pack: RadioPack, pin: &Pin, slot: &PackSlot) -> DiskCheck {
+pub(super) fn disk_check(
+    data_dir: &Path,
+    pack: RadioPack,
+    pin: &Pin,
+    slot: &PackSlot,
+) -> DiskCheck {
     if pending_delete_path(data_dir, pack).exists() {
         delete_pack(data_dir, pack, slot);
     }

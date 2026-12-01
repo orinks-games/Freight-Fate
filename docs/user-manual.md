@@ -1112,6 +1112,7 @@ If one sound is covering another, adjust that sound's volume rather than lowerin
 | In-cab radio volume | Driving radio music volume. It defaults lower than speech and safety cues. |
 | Radio streamer-safe mode | Limit the radio to built-in safe stations while streaming or recording. Off by default. See [Choosing music for your drive](#choosing-music-for-your-drive) for how it works with Synthesized music. |
 | Shuffle personal playlists | Play your music in a random order. Off by default; see [Playing your own music](#playing-your-own-music). |
+| Radio stations | Add or remove Freight Fate's radio station downloads. See [Radio stations](#radio-stations). |
 | Lower game sounds during speech | Off by default. On, the engine, weather, outside sounds, and radio drop to half volume while the road voice speaks, then come back. |
 | Menu and UI sounds volume | Menu movement, selection, warning, and cash sounds. |
 
@@ -1210,13 +1211,17 @@ On a controller, the right stick runs the radio. Push it right or left to tune, 
 
 Hold Control with a tuning key to move between route music, Freight Fate stations, your playlists, favorites, terrestrial stations, AFN, satellite, international, fallback, web radio, and other stations. This saves you from moving through the whole dial one station at a time. Open the [Radio app](#radio-app) if you already know the name or want to browse your favorites.
 
-The Radio app lists the stations you can receive and lets you search, tune, and manage favorites. Regional stations fade as you leave their range. A favorite does not fade: once its signal thins, the radio plays the station's stream instead, and the signal reads as streaming. When a signal is lost, the game tries a clear local station, then a fallback if needed. A failed stream leaves the dial for that session. Roadhouse and Night Line are available across the map.
+The Radio app lists the stations you can receive and lets you search, tune, and manage favorites. Regional stations fade as you leave their range. A favorite does not fade: once its signal thins, the radio plays the station's stream instead, and the signal reads as streaming. When a signal is lost, the radio goes to the strongest clear terrestrial station, or to The Eagle when none is in range. In streamer-safe mode, or with Synthesized music, it goes to the Roadhouse. A failed stream leaves the dial for that session. Roadhouse and Night Line are available across the map.
 
 ### Choosing music for your drive
 
 Original, the default, plays licensed menu and Roadhouse music. Synthesized uses music the game composes, along with the original three tracks from Freight Fate 1.5. It removes voiced breaks and fictional regional stations. Real streams and personal playlists remain available unless streamer-safe mode hides them.
 
 Streamer-safe mode limits the dial to built-in safe stations. With Synthesized music, only the synthesized Roadhouse remains. You can still switch the radio on or off, adjust its volume, and check what's playing, but other station controls do nothing.
+
+### Radio stations
+
+Some stations come as station packs you download, such as The Sticky 89.9, a rap station hosted by Tasha V. Settings, Audio, Radio stations lists each pack with its size or state; Enter adds a pack or removes it. Download all adds every pack you do not have, one at a time. A pack that finishes during a drive is announced once you stop driving. A station whose pack you have not added is not on the dial.
 
 ### Playing your own music
 

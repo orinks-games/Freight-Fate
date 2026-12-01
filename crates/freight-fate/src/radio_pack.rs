@@ -106,7 +106,12 @@ impl Pin {
         if let Some(url) = env(URL_ENV).filter(|_| pack == RadioPack::Rap) {
             pin.url = url;
         } else if let Some(base) = env(URL_BASE_ENV) {
-            let file = pin.url.rsplit('/').next().unwrap_or(pack.file()).to_string();
+            let file = pin
+                .url
+                .rsplit('/')
+                .next()
+                .unwrap_or(pack.file())
+                .to_string();
             pin.url = format!("{}/{file}", base.trim_end_matches('/'));
         }
         Some(pin)
@@ -606,8 +611,14 @@ impl RadioPackService {
                 *lock(&runtime.worker) = Some(handle);
             }
             Err(err) => {
-                log::warn!("Station pack {} worker failed to start: {err}", runtime.pack.slug());
-                let _ = self.inner.tx.try_send((runtime.pack, Event::Failed(Failure::Disk)));
+                log::warn!(
+                    "Station pack {} worker failed to start: {err}",
+                    runtime.pack.slug()
+                );
+                let _ = self
+                    .inner
+                    .tx
+                    .try_send((runtime.pack, Event::Failed(Failure::Disk)));
             }
         }
     }

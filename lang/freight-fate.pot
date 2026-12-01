@@ -2888,6 +2888,22 @@ msgstr ""
 msgid "ffpack-prefetch"
 msgstr ""
 
+#: crates/ff-core/src/assets_pack/optional.rs crates/freight-fate/src/audio/assets.rs
+msgid "flac"
+msgstr ""
+
+#: crates/ff-core/src/assets_pack/optional.rs crates/freight-fate/src/audio/assets.rs crates/freight-fate/src/audio/classic_music.rs
+msgid "ogg"
+msgstr ""
+
+#: crates/ff-core/src/assets_pack/optional.rs crates/freight-fate/src/audio/assets.rs
+msgid "opus"
+msgstr ""
+
+#: crates/ff-core/src/assets_pack/optional.rs crates/ff-core/src/cab_sounds.rs crates/ff-core/src/lane_guide_tone.rs crates/ff-core/src/music_synth/worker.rs
+msgid "wav"
+msgstr ""
+
 #: crates/ff-core/src/assets_pack/streamed.rs
 msgid "seek before the start of the pack payload"
 msgstr ""
@@ -2919,10 +2935,6 @@ msgstr ""
 
 #: crates/ff-core/src/audio_loops.rs
 msgid "loop_end must be after loop_start"
-msgstr ""
-
-#: crates/ff-core/src/cab_sounds.rs crates/ff-core/src/lane_guide_tone.rs crates/ff-core/src/music_synth/worker.rs crates/freight-fate/src/audio/assets.rs
-msgid "wav"
 msgstr ""
 
 #: crates/ff-core/src/channel3000.rs crates/ff-core/src/models/trucks.rs crates/ff-core/src/sim/hos.rs
@@ -6820,7 +6832,7 @@ msgstr ""
 msgid "store"
 msgstr ""
 
-#: crates/ff-core/src/data/stop_twins.rs crates/ff-core/src/radio.rs
+#: crates/ff-core/src/data/stop_twins.rs crates/ff-core/src/radio.rs crates/ff-core/src/radio_packs.rs
 msgid "country"
 msgstr ""
 
@@ -7231,7 +7243,7 @@ msgstr ""
 msgid "truck dealer"
 msgstr ""
 
-#: crates/ff-core/src/data/world_constants.rs crates/ff-core/src/data/world_local_data.rs crates/ff-core/src/data/world_models.rs crates/ff-core/src/radio/state.rs
+#: crates/ff-core/src/data/world_constants.rs crates/ff-core/src/data/world_local_data.rs crates/ff-core/src/data/world_models.rs crates/ff-core/src/radio/fallback.rs
 msgid "fallback"
 msgstr ""
 
@@ -8781,7 +8793,7 @@ msgstr ""
 msgid "D-pad up"
 msgstr ""
 
-#: crates/ff-core/src/input_hints.rs crates/freight-fate/src/bindings.rs crates/freight-fate/src/states/driving_menu_states/status.rs
+#: crates/ff-core/src/input_hints.rs crates/ff-core/src/radio_packs.rs crates/freight-fate/src/bindings.rs crates/freight-fate/src/states/driving_menu_states/status.rs
 msgid "route"
 msgstr ""
 
@@ -12071,7 +12083,7 @@ msgstr ""
 msgid "nine"
 msgstr ""
 
-#: crates/ff-core/src/models/enforcement.rs crates/ff-core/src/radio_rap/install.rs
+#: crates/ff-core/src/models/enforcement.rs crates/ff-core/src/radio_packs/install.rs
 msgid "no"
 msgstr ""
 
@@ -15276,16 +15288,152 @@ msgstr ""
 msgid "Saved {display_name} to favorites."
 msgstr ""
 
+#: crates/ff-core/src/radio_packs.rs
+msgid "roadhouse"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs.rs
+msgid "Roadhouse and Night Line"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs.rs crates/ff-core/src/sim/hos.rs crates/ff-core/src/sim/trip_models/hazards.rs
+msgid "night"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs.rs
+msgid "Country"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs.rs
+msgid "classic-rock"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs.rs
+msgid "Classic rock"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs.rs
+msgid "blues"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs.rs
+msgid "Blues"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs.rs
+msgid "jazz"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs.rs
+msgid "Jazz"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs.rs
+msgid "oldies"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs.rs
+msgid "Oldies"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs.rs
+msgid "gospel"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs.rs
+msgid "Gospel"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs.rs
+msgid "tejano"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs.rs
+msgid "Tejano"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs.rs
+msgid "synthwave"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs.rs
+msgid "Synthwave"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs.rs crates/ff-core/src/radio_rap.rs
+msgid "rap"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs.rs
+msgid "The Sticky 89.9"
+msgstr ""
+
+#. placeholders: {join}, {last}
+#: crates/ff-core/src/radio_packs.rs
+msgid "{join} and {last}."
+msgstr ""
+
+#: crates/ff-core/src/radio_packs/install.rs
+msgid "yes"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs/install.rs
+msgid "undecided"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs/install.rs
+msgid "not installed"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs/install.rs crates/freight-fate/src/radio_pack/text.rs
+msgid "checking"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs/install.rs
+msgid "waiting to update"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs/install.rs crates/ff-core/src/sim/ferry.rs crates/ff-core/src/sim/tilt_steering.rs crates/freight-fate/src/radio_pack/text.rs
+msgid "waiting"
+msgstr ""
+
+#. placeholders: {done}, {total}
+#: crates/ff-core/src/radio_packs/install.rs
+msgid "downloading {done} of {total} bytes"
+msgstr ""
+
+#. placeholders: {done}, {total}
+#: crates/ff-core/src/radio_packs/install.rs
+msgid "updating {done} of {total} bytes"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs/install.rs crates/freight-fate/src/radio_pack/text.rs
+msgid "installed"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs/install.rs
+msgid "failed: network"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs/install.rs
+msgid "failed: digest"
+msgstr ""
+
+#: crates/ff-core/src/radio_packs/install.rs
+msgid "failed: disk"
+msgstr ""
+
+#. placeholders: {choice}, {install}
+#: crates/ff-core/src/radio_packs/install.rs
+msgid "choice={choice} install={install}"
+msgstr ""
+
 #: crates/ff-core/src/radio_rap.rs
 msgid "wstk-sticky"
 msgstr ""
 
 #: crates/ff-core/src/radio_rap.rs
 msgid "sticky"
-msgstr ""
-
-#: crates/ff-core/src/radio_rap.rs
-msgid "rap"
 msgstr ""
 
 #. placeholders: {err}
@@ -15313,48 +15461,6 @@ msgstr ""
 
 #: crates/ff-core/src/radio_rap.rs
 msgid "Station ID"
-msgstr ""
-
-#: crates/ff-core/src/radio_rap/install.rs
-msgid "yes"
-msgstr ""
-
-#: crates/ff-core/src/radio_rap/install.rs
-msgid "undecided"
-msgstr ""
-
-#: crates/ff-core/src/radio_rap/install.rs crates/freight-fate/src/radio_pack.rs
-msgid "not installed"
-msgstr ""
-
-#: crates/ff-core/src/radio_rap/install.rs crates/freight-fate/src/radio_pack.rs
-msgid "checking"
-msgstr ""
-
-#. placeholders: {done}, {total}
-#: crates/ff-core/src/radio_rap/install.rs
-msgid "downloading {done} of {total} bytes"
-msgstr ""
-
-#: crates/ff-core/src/radio_rap/install.rs crates/freight-fate/src/radio_pack.rs
-msgid "installed"
-msgstr ""
-
-#: crates/ff-core/src/radio_rap/install.rs
-msgid "failed: network"
-msgstr ""
-
-#: crates/ff-core/src/radio_rap/install.rs
-msgid "failed: digest"
-msgstr ""
-
-#: crates/ff-core/src/radio_rap/install.rs
-msgid "failed: disk"
-msgstr ""
-
-#. placeholders: {choice}, {install}
-#: crates/ff-core/src/radio_rap/install.rs
-msgid "choice={choice} install={install}"
 msgstr ""
 
 #. placeholders: {trip_seed}
@@ -15955,10 +16061,6 @@ msgstr ""
 msgid "booked"
 msgstr ""
 
-#: crates/ff-core/src/sim/ferry.rs crates/ff-core/src/sim/tilt_steering.rs
-msgid "waiting"
-msgstr ""
-
 #: crates/ff-core/src/sim/ferry.rs crates/ff-core/src/sim/livestock/phase.rs
 msgid "aboard"
 msgstr ""
@@ -16091,10 +16193,6 @@ msgstr ""
 
 #: crates/ff-core/src/sim/hos.rs crates/ff-core/src/sim/trip_models/hazards.rs
 msgid "dusk"
-msgstr ""
-
-#: crates/ff-core/src/sim/hos.rs crates/ff-core/src/sim/trip_models/hazards.rs
-msgid "night"
 msgstr ""
 
 #: crates/ff-core/src/sim/hos.rs
@@ -22575,20 +22673,8 @@ msgstr ""
 msgid "no desc"
 msgstr ""
 
-#: crates/freight-fate/src/audio/assets.rs crates/freight-fate/src/audio/classic_music.rs
-msgid "ogg"
-msgstr ""
-
-#: crates/freight-fate/src/audio/assets.rs
-msgid "flac"
-msgstr ""
-
 #: crates/freight-fate/src/audio/assets.rs
 msgid "mod"
-msgstr ""
-
-#: crates/freight-fate/src/audio/assets.rs
-msgid "opus"
 msgstr ""
 
 #: crates/freight-fate/src/audio/assets.rs
@@ -24199,36 +24285,120 @@ msgid "gzip"
 msgstr ""
 
 #: crates/freight-fate/src/radio_pack.rs
-msgid "rap-pack"
+msgid "absent"
 msgstr ""
 
 #: crates/freight-fate/src/radio_pack.rs
+msgid "in music pack"
+msgstr ""
+
+#. placeholders: {file}
+#: crates/freight-fate/src/radio_pack.rs
+msgid "no {file} in the packs folder"
+msgstr ""
+
+#: crates/freight-fate/src/radio_pack/text.rs
 msgid "The rap station"
 msgstr ""
 
-#. one sentence of a longer line
-#: crates/freight-fate/src/radio_pack.rs
-msgid "Try again from Settings, Audio."
+#: crates/freight-fate/src/radio_pack/text.rs
+msgid "Try again from Settings, Audio, Radio stations."
 msgstr ""
 
-#. placeholders: {station_name}
-#. one sentence of a longer line
-#: crates/freight-fate/src/radio_pack.rs
-msgid "{station_name} could not download."
+#. placeholders: {name}
+#: crates/freight-fate/src/radio_pack/text.rs
+msgid "{name} downloaded."
 msgstr ""
 
-#. placeholders: {station_name}
-#: crates/freight-fate/src/radio_pack.rs
-msgid "{station_name} could not download. Try again from Settings, Audio."
+#. placeholders: {name}
+#. one sentence of a longer line
+#: crates/freight-fate/src/radio_pack/text.rs
+msgid "{name} could not download."
+msgstr ""
+
+#. placeholders: {name}, {TRY_AGAIN}
+#: crates/freight-fate/src/radio_pack/text.rs
+msgid "{name} could not download. {TRY_AGAIN}"
+msgstr ""
+
+#: crates/freight-fate/src/radio_pack/text.rs
+msgid "Radio stations downloaded."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/radio_pack/text.rs
+msgid "1 station pack could not download."
+msgstr ""
+
+#. placeholders: {TRY_AGAIN}
+#: crates/freight-fate/src/radio_pack/text.rs
+msgid "1 station pack could not download. {TRY_AGAIN}"
+msgstr ""
+
+#. placeholders: {failed}
+#. one sentence of a longer line
+#: crates/freight-fate/src/radio_pack/text.rs
+msgid "{failed} station packs could not download."
+msgstr ""
+
+#. placeholders: {failed}, {TRY_AGAIN}
+#: crates/freight-fate/src/radio_pack/text.rs
+msgid "{failed} station packs could not download. {TRY_AGAIN}"
+msgstr ""
+
+#. placeholders: {megabytes}
+#: crates/freight-fate/src/radio_pack/text.rs
+msgid "not installed, {megabytes} megabytes"
 msgstr ""
 
 #. placeholders: {percent}
-#: crates/freight-fate/src/radio_pack.rs
+#: crates/freight-fate/src/radio_pack/text.rs
 msgid "downloading, {percent} percent"
 msgstr ""
 
-#: crates/freight-fate/src/radio_pack.rs
+#. placeholders: {percent}
+#: crates/freight-fate/src/radio_pack/text.rs
+msgid "updating, {percent} percent"
+msgstr ""
+
+#: crates/freight-fate/src/radio_pack/text.rs
 msgid "download failed"
+msgstr ""
+
+#: crates/freight-fate/src/radio_pack/text.rs
+msgid "all installed"
+msgstr ""
+
+#: crates/freight-fate/src/radio_pack/text.rs
+msgid "downloading"
+msgstr ""
+
+#. placeholders: {total}
+#: crates/freight-fate/src/radio_pack/text.rs
+msgid "1 pack, {total} megabytes"
+msgstr ""
+
+#. placeholders: {n}, {total}
+#: crates/freight-fate/src/radio_pack/text.rs
+msgid "{n} packs, {total} megabytes"
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/radio_pack/text.rs
+msgid "Enter adds or removes it."
+msgstr ""
+
+#. placeholders: {station_format}, {megabytes}
+#. one sentence of a longer line
+#: crates/freight-fate/src/radio_pack/text.rs
+msgid "{station_format} radio, an optional {megabytes} megabyte download."
+msgstr ""
+
+#. placeholders: {station_format}, {megabytes}
+#: crates/freight-fate/src/radio_pack/text.rs
+msgid ""
+"{station_format} radio, an optional {megabytes} megabyte download. Enter "
+"adds or removes it."
 msgstr ""
 
 #: crates/freight-fate/src/states/account_achievements.rs
@@ -47885,24 +48055,6 @@ msgid ""
 "The preset above never changes it."
 msgstr ""
 
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/main_menu/settings_items/rap_pack.rs
-msgid "Enter adds or removes it."
-msgstr ""
-
-#. placeholders: {station_format}, {megabytes}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/main_menu/settings_items/rap_pack.rs
-msgid "{station_format} radio, an optional {megabytes} megabyte download."
-msgstr ""
-
-#. placeholders: {station_format}, {megabytes}
-#: crates/freight-fate/src/states/main_menu/settings_items/rap_pack.rs
-msgid ""
-"{station_format} radio, an optional {megabytes} megabyte download. Enter "
-"adds or removes it."
-msgstr ""
-
 #: crates/freight-fate/src/states/main_menu/settings_items/touch_help.rs
 msgid ""
 "Realistic turns on every assist except facility stopping assistance, sets "
@@ -53279,6 +53431,23 @@ msgid ""
 "Never ask again after a crash. Settings, Problem reports turns it back on."
 msgstr ""
 
+#: crates/freight-fate/src/states/radio_stations_menu.rs
+msgid "Radio stations"
+msgstr ""
+
+#: crates/freight-fate/src/states/radio_stations_menu.rs
+msgid "Add or remove Freight Fate's radio station downloads."
+msgstr ""
+
+#: crates/freight-fate/src/states/radio_stations_menu.rs
+msgid "Downloads every station pack you do not have, one at a time."
+msgstr ""
+
+#. placeholders: {download_all_text}
+#: crates/freight-fate/src/states/radio_stations_menu.rs
+msgid "Download all: {download_all_text}"
+msgstr ""
+
 #. placeholders: {station_name}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/rap_pack_offer.rs
@@ -53306,7 +53475,8 @@ msgid "No"
 msgstr ""
 
 #: crates/freight-fate/src/states/rap_pack_offer.rs
-msgid "Leaves it out. You can add it later in Settings, Audio."
+msgid ""
+"Leaves it out. You can add it later in Settings, Audio, Radio stations."
 msgstr ""
 
 #: crates/freight-fate/src/states/save_notice.rs

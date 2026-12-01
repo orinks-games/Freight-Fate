@@ -7674,7 +7674,46 @@ a carrier slice (owner, 2026-10-26).
       explicit, and nothing in the game reads the mark; no station handles
       explicit songs today.
 - [ ] (Owner, 2026-11-30) Move every station into its own pack, splitting
-      `music.pak` by format, in a later change.
+      `music.pak` by format, in a later change. Under way: see Station
+      packs below.
+
+### Station packs, the list and the radio rule (December 1)
+
+- [x] Ten station packs in one table (`ff_core::radio_packs`): the
+      Roadhouse, Country, Classic Rock, Blues, Jazz, Oldies, Gospel,
+      Tejano, Synthwave and Rap, each with its stations, playlists and the
+      clips it holds, derived from the station tables (counts match the
+      measured split). A pack is either still in `music.pak` or a pinned
+      download; today only Rap is a download. A `music/` clip of a
+      downloaded pack reads from that pack's slot and never falls through
+      to `music.pak`.
+- [x] One install machine per pack (`radio_packs::install::PackState`,
+      one `next`, a transition table) with a FIFO queue, so packs download
+      one at a time, and an update that keeps the old copy playing until
+      the new one is verified. The choice is saved per pack
+      (`radio_pack_choices`; The Sticky keeps `radio_rap_pack`). One
+      service runs them all, with a test server override, offline
+      sandboxes, and a two-second shutdown bound.
+- [x] Settings, Audio, Radio stations: one row per downloadable pack, and
+      Download all first when the list has two or more. Results are spoken
+      once no drive is running; a launch download or an update says
+      nothing.
+- [x] A downloaded pack's stations are off the dial without it, and come
+      and go mid-drive as the pack does. Without its pack the Roadhouse
+      stays on the dial only with Synthesized music or streamer mode, and
+      plays synthesized music; the Night Line leaves with the pack.
+- [x] A lost station goes to the strongest receivable terrestrial
+      station, then The Eagle, then the synthesized Roadhouse; Synthesized
+      music and streamer mode go to the Roadhouse. A terrestrial landing
+      that will not open goes straight to The Eagle.
+- [x] The agent server's `status` reports every pack, and `scenario`
+      stages any pack installed, absent or from a file (`radio_packs`).
+- [ ] (Found along the way) Brief 2: cut `music.pak` into the packs, pin
+      each one, and the one-time message at start about where to get
+      them.
+- [ ] (Found along the way) Channel 3000 as a download in the same list.
+- [ ] (Found along the way) Resume a cut-off download instead of starting
+      it again.
 
 ### Winter cab, wipers and ice roads (designed November 22)
 
