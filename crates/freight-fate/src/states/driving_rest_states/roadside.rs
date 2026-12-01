@@ -357,8 +357,9 @@ impl Menu for TrafficStopState {
         Some(PresenceState::new("Pulled over", &self.presence_detail))
     }
 
-    fn online_presence(&self, ctx: &GameContext) -> Option<PresenceState> {
+    fn online_presence(&self, ctx: &GameContext) -> Option<crate::online_presence::OnlineReport> {
         self.presence(ctx)
+            .map(crate::online_presence::OnlineReport::hauling)
     }
 
     fn go_back(&mut self, ctx: &mut GameContext) {

@@ -173,6 +173,7 @@ impl DrivingState {
             Action::Neutral | Action::Reverse | Action::TransmissionMode => {}
             Action::Radio => self.toggle_radio(ctx),
             Action::RadioFavorite => self.toggle_radio_favorite(ctx),
+            Action::RadioRemoveFavorite => self.set_radio_favorite(ctx, false),
             Action::RadioTuneNext => self.tune_radio(ctx, 1),
             Action::RadioTunePrev => self.tune_radio(ctx, -1),
             Action::RadioVolumeUp => self.adjust_radio_volume(ctx, 1),

@@ -126,8 +126,13 @@ impl State for DrivingState {
         self.presence_state(ctx)
     }
 
-    fn online_presence(&self, ctx: &GameContext) -> Option<PresenceState> {
-        self.online_presence_state(ctx)
+    fn online_presence(&self, ctx: &GameContext) -> Option<crate::online_presence::OnlineReport> {
+        // The run position rides beside the line: the truck covering ground
+        // is a sign of life that keeps a real-time haul on the board.
+        self.online_presence_state(ctx).map(|line| {
+            crate::online_presence::OnlineReport::hauling(line)
+                .with_progress(self.journey_position_mi())
+        })
     }
 
     fn ticks_covered_music(&self) -> bool {

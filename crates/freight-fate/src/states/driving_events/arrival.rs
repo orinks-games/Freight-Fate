@@ -703,6 +703,17 @@ impl DrivingState {
         (done / total).clamp(0.0, 1.0)
     }
 
+    /// Miles covered along the whole run, the highway and street chains
+    /// counted as one (the numerator of `journey_progress_fraction`). The
+    /// drivers board reads it moving as a sign of life.
+    pub fn journey_position_mi(&self) -> f64 {
+        let mut done = self.trip.position_mi;
+        if let Some(highway) = &self.highway_trip {
+            done += highway.position_mi;
+        }
+        done
+    }
+
     /// `journey_progress_fraction` as the whole percent the readouts speak.
     ///
     /// Never 100 before the gate: the last mile of streets is a tenth of a

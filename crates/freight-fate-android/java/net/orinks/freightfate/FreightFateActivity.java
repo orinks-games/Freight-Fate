@@ -8,6 +8,7 @@
 
 package net.orinks.freightfate;
 
+import android.content.pm.ActivityInfo;
 import android.content.pm.PackageManager;
 import android.content.res.AssetManager;
 import android.content.res.Configuration;
@@ -15,8 +16,10 @@ import android.os.Bundle;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
 import android.util.Log;
+import android.view.KeyEvent;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityManager;
+import android.window.OnBackInvokedDispatcher;
 
 import com.github.ethindp.prism.PrismContext;
 
@@ -69,6 +72,15 @@ public class FreightFateActivity extends SDLActivity {
         // context is handed over here instead.
         PrismContext.set(this);
         super.onCreate(savedInstanceState);
+        // Back goes back in the game, as the two-finger scrub does. Android
+        // 16 no longer sends the Back key to an app built for it: Back runs
+        // the app's callback, or with none sends the game to the home
+        // screen. The manifest opts in on Android 14 and 15 as well, so every
+        // version takes this one path. The on-screen keyboard's own callback
+        // comes first, so Back still lowers the keyboard.
+        getOnBackInvokedDispatcher()
+                .registerOnBackInvokedCallback(
+                        OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::sendBackToGame);
         AccessibilityManager manager = getSystemService(AccessibilityManager.class);
         if (manager != null) {
             manager.addTouchExplorationStateChangeListener(
@@ -78,6 +90,15 @@ public class FreightFateActivity extends SDLActivity {
                         }
                     });
         }
+    }
+
+    /** Hand Back to SDL as the key the game's Escape gesture listens for. */
+    private void sendBackToGame() {
+        if (mBrokenLibraries) {
+            return;
+        }
+        SDLActivity.onNativeKeyDown(KeyEvent.KEYCODE_BACK);
+        SDLActivity.onNativeKeyUp(KeyEvent.KEYCODE_BACK);
     }
 
     @Override
@@ -195,6 +216,28 @@ public class FreightFateActivity extends SDLActivity {
                 break;
         }
         vibrator.vibrate(VibrationEffect.createPredefined(effect));
+    }
+
+    /** The orientation request a lock replaced, put back when it ends. */
+    private Integer orientationBeforeLock;
+
+    /**
+     * Hold the screen in the orientation it has, for tilt steering at the
+     * wheel, or put back the request it replaced (the one SDL made when the
+     * window was made). Runs on the UI thread.
+     */
+    public void lockOrientation(boolean lock) {
+        runOnUiThread(() -> {
+            if (lock) {
+                if (orientationBeforeLock == null) {
+                    orientationBeforeLock = getRequestedOrientation();
+                }
+                setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_LOCKED);
+            } else if (orientationBeforeLock != null) {
+                setRequestedOrientation(orientationBeforeLock);
+                orientationBeforeLock = null;
+            }
+        });
     }
 
     private PadRumble padRumble;

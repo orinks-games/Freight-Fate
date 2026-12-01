@@ -18,7 +18,7 @@ console default after it (2026-11-20). The patch names the console default devic
 falls back to the unpatched call, with one warning in the log, if the device
 cannot be named.
 
-All changed sources are wrapped whole in `#ifdef _WIN32`, so Linux, macOS,
+The changed files are wrapped whole in `#ifdef _WIN32`, so Linux, macOS,
 iOS and Android compile the same Prism sources as the crates.io package.
 
 ## Changes against 0.1.6
@@ -57,8 +57,15 @@ iOS and Android compile the same Prism sources as the crates.io package.
 
 - `enumerate_voices()` caches names, languages and token IDs rather than COM
   tokens. `select_voice()` opens the requested token by ID on the SAPI worker.
-  This avoids the bulk release of long-lived catalog tokens at quit that
-  crashed inside `sapi.dll`, without bypassing shutdown of the voice or COM.
+  Some third-party voices hand out tokens that forward to an object in the
+  voice's own DLL, and later in a session that DLL may no longer be loaded.
+  A token kept from the start then crashed `sapi.dll` in two places: changing
+  the voice, when `SetOutput` builds the engine from the token and reads it,
+  and quitting, when the worker released the whole catalog at once. Opening
+  a fresh token for each selection avoids both, without bypassing shutdown of
+  the voice or COM.
+  If `SetId` cannot open the ID, `select_voice()` enumerates the voice
+  categories again and uses the token whose ID matches, logging one warning.
 
 ## When the device goes away
 
@@ -75,6 +82,7 @@ lost is cut, as it was before.
 ## Removing it
 
 Drop `vendor/prism-sys`, its `exclude` entry and the `[patch.crates-io]`
-block in the root `Cargo.toml` once a prism-sys release handles default device
-selection, avoids retaining SAPI catalog tokens until shutdown, and switches
-SAPI voices without opening the default output device for a format probe.
+block in the root `Cargo.toml` once a prism-sys release names the device
+itself (or lets the program choose one), switches SAPI voices without
+opening the default output device for a format probe, and no longer keeps
+its SAPI catalog tokens until shutdown.

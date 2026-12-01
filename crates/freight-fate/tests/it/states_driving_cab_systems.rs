@@ -199,8 +199,10 @@ fn test_pause_menu_stays_on_the_drivers_board_as_paused() {
         (state.online_presence(ctx), state.presence(ctx))
     });
     let board = board.expect("a paused drive stays on the public board");
-    assert_eq!(board.activity, PAUSED_ACTIVITY);
-    assert_eq!(board.detail, drive_detail);
+    // It reports as a pause, which the duty machine keeps on duty.
+    assert_eq!(board.kind, ff_core::online_duty::Report::PauseMenu);
+    assert_eq!(board.line.activity, PAUSED_ACTIVITY);
+    assert_eq!(board.line.detail, drive_detail);
     // ...and Discord presence tells friends the game is paused too.
     assert_eq!(
         discord.expect("Discord presence stays on").activity,

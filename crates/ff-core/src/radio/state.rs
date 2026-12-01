@@ -651,13 +651,18 @@ impl RadioState {
         let reception = self.current_reception();
         let station = &reception.station;
         let state = if self.enabled { "on" } else { "off" };
-        let safety = if self.streamer_safe {
-            "streamer-safe"
+        let favorite = if self.is_favorite(station) {
+            "Favorite"
         } else {
-            "streamer-safe off"
+            "Not a favorite"
+        };
+        let safety = if self.streamer_safe {
+            "Streamer-safe"
+        } else {
+            "Streamer-safe off"
         };
         format!(
-            "Radio {state}. {}, {}. {}. Volume {} percent. {safety}. Source: {}.",
+            "Radio {state}. {}, {}. {}. Volume {} percent. {safety}. Source: {}. {favorite}.",
             station.display_name(),
             station.format,
             reception.signal_label(),
@@ -738,10 +743,10 @@ impl RadioState {
             return self.dial_is_off();
         }
         let receptions = self.sweep_receptions();
-        let current = self.current_station();
+        let current = station_identity(&self.current_station());
         let index = receptions
             .iter()
-            .position(|r| r.station.id == current.id)
+            .position(|r| station_identity(&r.station) == current)
             .unwrap_or(0) as i64;
         let len = receptions.len() as i64;
         let reception = &receptions[(index + direction).rem_euclid(len) as usize];
@@ -756,8 +761,8 @@ impl RadioState {
     /// Built strongest-first when a sweep starts and held while the truck
     /// stays within `DIAL_SWEEP_MI` of where it started; a station that has
     /// since come into range joins at the end of its category, one that has
-    /// dropped out is skipped. So every press visits the next station, and
-    /// no station twice, however the signals drift under a moving truck.
+    /// dropped out is skipped. Each identity keeps its slot even when a
+    /// different transmitter represents it.
     pub fn sweep_receptions(&mut self) -> Vec<RadioReception> {
         let receptions = self.receivable_stations();
         let moved = match (self.sweep_anchor, self.position) {
@@ -773,15 +778,21 @@ impl RadioState {
             (Some(_), None) => 0.0,
         };
         if self.sweep_order.is_empty() || moved >= DIAL_SWEEP_MI {
-            self.sweep_order = receptions.iter().map(|r| r.station.id.clone()).collect();
+            self.sweep_order = receptions
+                .iter()
+                .map(|r| station_identity(&r.station))
+                .collect();
             self.sweep_anchor = self.position;
             return receptions;
         }
-        let rank = |id: &str| self.sweep_order.iter().position(|known| known == id);
+        let rank = |identity: &str| self.sweep_order.iter().position(|known| known == identity);
         let mut ordered: Vec<(usize, usize, RadioReception)> = receptions
             .into_iter()
             .enumerate()
-            .map(|(fresh, r)| (rank(&r.station.id).unwrap_or(usize::MAX), fresh, r))
+            .map(|(fresh, r)| {
+                let known = rank(&station_identity(&r.station)).unwrap_or(usize::MAX);
+                (known, fresh, r)
+            })
             .collect();
         ordered.sort_by_key(|(known, fresh, _)| (*known, *fresh));
         ordered.into_iter().map(|(_, _, r)| r).collect()
@@ -1175,12 +1186,31 @@ impl RadioState {
 
     /// Save or unsave the current station; the spoken confirmation.
     pub fn toggle_favorite(&mut self) -> String {
+        self.change_favorite(None)
+    }
+
+    /// Save or remove the current station without reversing an existing choice.
+    pub fn set_favorite(&mut self, favorite: bool) -> String {
+        self.change_favorite(Some(favorite))
+    }
+
+    fn change_favorite(&mut self, desired: Option<bool>) -> String {
         if self.station_locked() {
             return String::new();
         }
         let station = self.current_station();
         if station.fallback {
             return "The safety fallback is always on the dial.".to_string();
+        }
+        let saved = self.is_favorite(&station);
+        let favorite = desired.unwrap_or(!saved);
+        let name = station.display_name();
+        if saved == favorite {
+            return if saved {
+                format!("{name} is already a favorite.")
+            } else {
+                format!("{name} is not a favorite.")
+            };
         }
         // Hold the current dial order around this station before its group
         // changes to Favorites, so stepping to the next station continues in
@@ -1189,7 +1219,7 @@ impl RadioState {
         // the truck's current position instead of pinning a stale local order.
         let _ = self.sweep_receptions();
         let ids = self.identity_ids(&station);
-        if ids.iter().any(|id| self.favorite_ids.contains(id)) {
+        if !favorite {
             for id in &ids {
                 self.favorite_ids.remove(id);
             }

@@ -6,7 +6,7 @@ use ff_core::pyrandom::PyRandom;
 use ff_core::radio::{
     effective_range_miles, is_stream_entry, signal_volume_factor, station_identity,
     truck_elevation_ft, truck_position, RadioAction, RadioPlaybackError, RadioReception,
-    RadioStation, PERSONAL_PLAYLIST_SOURCE_TYPE,
+    RadioState, RadioStation, PERSONAL_PLAYLIST_SOURCE_TYPE,
 };
 use ff_core::radio_content::{content_duration_s, plan_break};
 use ff_core::radio_rotation::{cue_after, RotationCue, StationRotation};
@@ -1269,14 +1269,27 @@ impl DrivingState {
     }
 
     pub fn toggle_radio_favorite(&mut self, ctx: &mut GameContext) {
+        self.change_radio_favorite(ctx, RadioState::toggle_favorite);
+    }
+
+    pub(crate) fn set_radio_favorite(&mut self, ctx: &mut GameContext, favorite: bool) {
+        self.change_radio_favorite(ctx, |radio| radio.set_favorite(favorite));
+    }
+
+    fn change_radio_favorite(
+        &mut self,
+        ctx: &mut GameContext,
+        change: impl FnOnce(&mut RadioState) -> String,
+    ) {
         self.sync_radio_settings(ctx);
-        let message = self.radio.toggle_favorite();
+        let previous_count = self.radio.favorite_ids.len();
+        let message = change(&mut self.radio);
         // A locked dial answers with an empty message and touches nothing:
         // favorites stay exactly as they were.
         if message.is_empty() {
             return;
         }
-        if ctx.profile.is_some() {
+        if ctx.profile.is_some() && self.radio.favorite_ids.len() != previous_count {
             let mut favorites: Vec<String> = self.radio.favorite_ids.iter().cloned().collect();
             favorites.sort();
             profile_mut_of(ctx).radio_favorites = favorites;
