@@ -48,6 +48,7 @@ fn clip(ways: &[Way]) -> Clip {
             id: i as i64 + 1,
             tags: tags(t),
             refs,
+            gaps: vec![],
         });
     }
     c

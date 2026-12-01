@@ -359,7 +359,7 @@ Python disagree on purpose, the plan says so.
 ### Task 9: Town judge from StatCan population centres
 
 **Prerequisite:** download StatCan 2021 Population Centres boundary file
-`lpc_000b21a_e.zip` into `<extracts>/statcan/` (ask first; do not fetch from the tool).
+`lpc_000a21a_e.zip` (the digital file; done 2026-11-30, in `E:\osm\statcan`) into `<extracts>/statcan/` (ask first; do not fetch from the tool).
 
 **Files:**
 - Create: `crates/ff-tools/src/world/facilities/town.rs` (SHP polygon reader, inverse Lambert

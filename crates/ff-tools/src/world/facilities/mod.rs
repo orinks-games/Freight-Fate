@@ -25,5 +25,23 @@ pub mod local_geometry;
 mod local_geometry_tests;
 pub mod matcher;
 pub mod matcher_tables;
+pub mod osm_router;
+// The chain build (the command's `OsmRouter`) is the first caller of the
+// router, the segments and the yard-road rule.
+#[allow(dead_code)]
+pub mod router;
+#[cfg(test)]
+mod router_tests;
 #[allow(dead_code)]
 pub mod screen;
+#[allow(dead_code)]
+pub mod segments;
+// The street-detail stage is its first caller.
+#[allow(dead_code)]
+pub mod street_chain;
+#[cfg(test)]
+mod street_chain_tests;
+#[allow(dead_code)]
+pub mod town;
+#[allow(dead_code)]
+pub mod yard_roads;
