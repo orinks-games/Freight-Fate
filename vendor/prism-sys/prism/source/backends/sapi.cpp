@@ -72,7 +72,7 @@ const T *lifetime_as_array(const void *p PRISM_LIFETIMEBOUND,
 #endif
 }
 
-constexpr WAVEFORMATEX FALLBACK_FORMAT{
+constexpr WAVEFORMATEX CAPTURE_FORMAT{
     .wFormatTag = WAVE_FORMAT_PCM,
     .nChannels = 1,
     .nSamplesPerSec = 22050,
@@ -297,16 +297,11 @@ private:
   std::uint64_t rendering_generation = 0;
   std::vector<VoiceInfo> voice_names;
   std::size_t published_voice = 0;
-  std::size_t audio_channels = 0;
-  std::size_t audio_sample_rate = 0;
-  std::size_t audio_bit_depth = 0;
-
   CComPtr<ISpVoice> voice;
   // Token IDs, not tokens: a long-lived token from some third-party voices
   // faults in SAPI on a later SetOutput or on release at worker exit.
   std::vector<std::wstring> token_ids;
   std::size_t active_voice = std::numeric_limits<std::size_t>::max();
-  WAVEFORMATEX format = FALLBACK_FORMAT;
 
   std::jthread worker;
   LogSource logger{"SAPI"};
@@ -452,23 +447,8 @@ private:
     if (token == nullptr || FAILED(voice->SetVoice(token)))
       return std::unexpected(BackendError::VoiceNotFound);
     active_voice = index;
-    format = FALLBACK_FORMAT;
-    CComPtr<ISpStreamFormat> output;
-    GUID format_id{};
-    WAVEFORMATEX *reported = nullptr;
-    if (SUCCEEDED(voice->SetOutput(nullptr, TRUE)) &&
-        SUCCEEDED(voice->GetOutputStream(&output)) && output != nullptr &&
-        SUCCEEDED(output->GetFormat(&format_id, &reported)) &&
-        reported != nullptr && reported->wFormatTag == WAVE_FORMAT_PCM)
-      format = *reported;
-    if (reported != nullptr)
-      CoTaskMemFree(reported);
-    format.cbSize = 0;
     std::scoped_lock lock(state_mutex);
     published_voice = index;
-    audio_channels = format.nChannels;
-    audio_sample_rate = format.nSamplesPerSec;
-    audio_bit_depth = format.wBitsPerSample;
     return {};
   }
 
@@ -490,7 +470,7 @@ private:
     CComPtr<ISpStream> stream;
     if (FAILED(stream.CoCreateInstance(CLSID_SpStream)) ||
         FAILED(stream->SetBaseStream(capture_stream, SPDFID_WaveFormatEx,
-                                     &format)) ||
+                                     &CAPTURE_FORMAT)) ||
         FAILED(voice->SetOutput(stream, FALSE)))
       return std::unexpected(BackendError::InternalBackendError);
     const HRESULT hr =
@@ -498,35 +478,12 @@ private:
     if (FAILED(hr))
       return std::unexpected(hr == E_ABORT ? BackendError::NotSpeaking
                                            : BackendError::SpeakFailure);
-    const std::size_t channels = format.nChannels;
-    const std::size_t block_align = format.nBlockAlign;
-    const std::size_t bit_depth = format.wBitsPerSample;
-    if (channels == 0 || block_align == 0 || bit_depth % 8 != 0)
-      return std::unexpected(BackendError::InvalidAudioFormat);
     const auto bytes = capture->bytes();
-    const std::size_t total_samples = bytes.size() / block_align * channels;
-    const auto *data = reinterpret_cast<const std::uint8_t *>(bytes.data());
+    const std::size_t total_samples = bytes.size() / sizeof(drwav_int16);
     std::vector<float> samples(total_samples);
-    switch (bit_depth) {
-    case 8:
-      drwav_u8_to_f32(samples.data(), data, total_samples);
-      break;
-    case 16:
-      drwav_s16_to_f32(samples.data(),
-                       lifetime_as_array<drwav_int16>(data, total_samples),
-                       total_samples);
-      break;
-    case 24:
-      drwav_s24_to_f32(samples.data(), data, total_samples);
-      break;
-    case 32:
-      drwav_s32_to_f32(samples.data(),
-                       lifetime_as_array<drwav_int32>(data, total_samples),
-                       total_samples);
-      break;
-    default:
-      return std::unexpected(BackendError::InvalidAudioFormat);
-    }
+    drwav_s16_to_f32(samples.data(),
+                     lifetime_as_array<drwav_int16>(bytes.data(), total_samples),
+                     total_samples);
     return samples;
   }
 
@@ -539,8 +496,8 @@ private:
                      std::to_underlying(samples.error()));
       return;
     }
-    player.play(job.generation, std::move(*samples), format.nChannels,
-                format.nSamplesPerSec);
+    player.play(job.generation, std::move(*samples), CAPTURE_FORMAT.nChannels,
+                CAPTURE_FORMAT.nSamplesPerSec);
   }
 
   BackendResult<> render_to_memory(const MemoryJob &job) {
@@ -548,11 +505,12 @@ private:
     if (!samples)
       return std::unexpected(samples.error());
     auto trimmed = trim_silence_rms_gate_inplace(
-        std::span<float>(*samples), format.nChannels, format.nSamplesPerSec);
+        std::span<float>(*samples), CAPTURE_FORMAT.nChannels,
+        CAPTURE_FORMAT.nSamplesPerSec);
     for (float &sample : trimmed.view)
       sample = std::clamp(sample * job.volume, -1.0F, 1.0F);
     (*job.callback)(job.userdata, trimmed.view.data(), trimmed.view.size(),
-                    format.nChannels, format.nSamplesPerSec);
+                    CAPTURE_FORMAT.nChannels, CAPTURE_FORMAT.nSamplesPerSec);
     return {};
   }
 
@@ -891,22 +849,19 @@ public:
   BackendResult<std::size_t> get_channels() override {
     if (!ready)
       return std::unexpected(BackendError::NotInitialized);
-    std::scoped_lock lock(state_mutex);
-    return audio_channels;
+    return CAPTURE_FORMAT.nChannels;
   }
 
   BackendResult<std::size_t> get_sample_rate() override {
     if (!ready)
       return std::unexpected(BackendError::NotInitialized);
-    std::scoped_lock lock(state_mutex);
-    return audio_sample_rate;
+    return CAPTURE_FORMAT.nSamplesPerSec;
   }
 
   BackendResult<std::size_t> get_bit_depth() override {
     if (!ready)
       return std::unexpected(BackendError::NotInitialized);
-    std::scoped_lock lock(state_mutex);
-    return audio_bit_depth;
+    return CAPTURE_FORMAT.wBitsPerSample;
   }
 };
 

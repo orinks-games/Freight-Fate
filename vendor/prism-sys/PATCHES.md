@@ -18,10 +18,17 @@ console default after it (2026-11-20). The patch names the console default devic
 falls back to the unpatched call, with one warning in the log, if the device
 cannot be named.
 
-All changed sources are wrapped whole in `#ifdef _WIN32`, so Linux, macOS,
+The changed files are wrapped whole in `#ifdef _WIN32`, so Linux, macOS,
 iOS and Android compile the same Prism sources as the crates.io package.
 
 ## Changes against 0.1.6
+
+`prism/source/backends/sapi.cpp` (SAPI voice changes):
+
+- `select_voice()` no longer opens the SAPI default output device to probe its
+  format. That call could crash inside SAPI while switching voices. The SAPI
+  voice renders into the existing 22.05 kHz mono, 16-bit PCM capture format;
+  XAudio2 still plays the captured samples on the game's output device.
 
 `prism/source/speech_player.cpp` (SAPI playback through XAudio2):
 
@@ -75,5 +82,7 @@ lost is cut, as it was before.
 ## Removing it
 
 Drop `vendor/prism-sys`, its `exclude` entry and the `[patch.crates-io]`
-block in the root `Cargo.toml` once a prism-sys release handles default device
-selection and no longer retains its SAPI catalog tokens until shutdown.
+block in the root `Cargo.toml` once a prism-sys release names the device
+itself (or lets the program choose one), switches SAPI voices without
+opening the default output device for a format probe, and no longer keeps
+its SAPI catalog tokens until shutdown.
