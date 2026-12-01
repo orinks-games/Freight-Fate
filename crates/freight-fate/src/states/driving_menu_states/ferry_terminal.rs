@@ -263,8 +263,9 @@ impl FerryTerminalState {
         launch.resume = Some(resume);
         launch.ferry_carry = Some(carry);
         // The terminal screen covers the drive to the port; the drive from
-        // the far port takes its place.
-        ctx.pop_state();
+        // the far port takes its place. The terminal menu under it stays
+        // silent: it is the town the load left, not where the ship docked.
+        ctx.pop_state_with(true, false);
         launch_driving(ctx, launch);
     }
 }

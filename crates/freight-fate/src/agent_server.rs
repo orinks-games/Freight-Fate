@@ -1061,7 +1061,11 @@ impl AgentPolicy {
                     // On the dispatch board the readout keys are menu keys
                     // (Space accepts, letters jump), so nothing is pressed
                     // and the STATE line is the whole answer.
-                    let keys: &[(Key, Option<char>)] = if input.dispatch_board_state().is_some() {
+                    // Any other menu takes them as menu keys too: at the
+                    // ferry terminal Space boarded the ship.
+                    let keys: &[(Key, Option<char>)] = if input.dispatch_board_state().is_some()
+                        || input.menu_rows().is_some()
+                    {
                         &[]
                     } else {
                         &[
