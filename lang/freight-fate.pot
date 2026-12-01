@@ -13316,9 +13316,18 @@ msgstr ""
 msgid "Have {grouped} dollars for the application."
 msgstr ""
 
-#. placeholders: {clears_text}
 #: crates/ff-core/src/models/profile/border_authority.rs
-msgid "Your CDL is suspended until {clears_text}."
+msgid "Your CDL is disqualified for life."
+msgstr ""
+
+#. placeholders: {clears}
+#: crates/ff-core/src/models/profile/border_authority.rs
+msgid "Your CDL is disqualified until {clears}."
+msgstr ""
+
+#. placeholders: {clears}
+#: crates/ff-core/src/models/profile/border_authority.rs
+msgid "Your CDL is suspended until {clears}."
 msgstr ""
 
 #. placeholders: {record_review_clears_text}
