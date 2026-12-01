@@ -38,9 +38,7 @@ use crate::app::GameContext;
 use crate::net::UreqTransport;
 use crate::states::driving_core::*;
 use crate::states::driving_events::billboard_moment::BillboardWatch;
-use crate::states::driving_updates::radio_channel3000::{
-    channel3000_for_drive, channel3000_playable,
-};
+use crate::states::driving_updates::radio_channel3000::channel3000_for_drive;
 use crate::states::driving_updates::road_texture::RoadTexture;
 
 use super::DrivingState;
@@ -315,7 +313,7 @@ impl DrivingState {
             trip.local_start_hour(),
             initial_airtime_s(trip_seed),
         );
-        if !channel3000_playable(channel3000.as_ref()) {
+        if channel3000.is_none() {
             catalog.retain(|station| !DrivingState::is_channel3000(station));
         }
         let station_packs = crate::states::driving_updates::radio_packs::installed_packs(ctx);

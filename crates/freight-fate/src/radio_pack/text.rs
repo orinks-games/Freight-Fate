@@ -96,13 +96,20 @@ pub fn download_all_value(rows: &[(RadioPack, PackState, u64)]) -> String {
 
 /// A pack row's help: the stations it holds, from the catalog. The
 /// Sticky's keeps the help its row had before the list, which says more.
+/// Channel 3000's one station has the pack's own name, so a station list
+/// would only repeat the label: its help says what is on it.
 pub fn row_help(pack: RadioPack, bytes: u64) -> String {
-    if pack == RadioPack::Rap {
-        return format!(
+    match pack {
+        RadioPack::Rap => format!(
             "{} radio, an optional {} megabyte download. Enter adds or removes it.",
             station_format(),
             megabytes(bytes)
-        );
+        ),
+        RadioPack::Channel3000 => CHANNEL_3000_HELP.to_string(),
+        _ => ff_core::radio_packs::station_list(pack),
     }
-    ff_core::radio_packs::station_list(pack)
 }
+
+/// Channel 3000's row help.
+pub const CHANNEL_3000_HELP: &str =
+    "A television channel on 87.7, with shows, sketches and commercials.";

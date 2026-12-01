@@ -40,7 +40,7 @@ impl StationPin {
 }
 
 /// Every station pack, in the game's table order.
-pub const STATION_PACKS: [StationPin; 10] = [
+pub const STATION_PACKS: [StationPin; 11] = [
     StationPin {
         slug: "roadhouse",
         file: "radio-roadhouse.pak",
@@ -110,6 +110,13 @@ pub const STATION_PACKS: [StationPin; 10] = [
         url: super::packs::DEFAULT_RADIO_RAP_URL,
         sha256: super::packs::DEFAULT_RADIO_RAP_SHA256,
         bytes: 62_431_838,
+    },
+    StationPin {
+        slug: "channel3000",
+        file: "channel3000.pak",
+        url: "https://crisp-crystal-9a9y.here.now/channel3000-a8343d91.pak",
+        sha256: "a8343d916fdd31083a46497dd393865cbc78f4045faa9c6ef42f817f684dd179",
+        bytes: 114_351_763,
     },
 ];
 
@@ -253,6 +260,7 @@ mod tests {
     #[test]
     fn the_pins_are_the_games_own() {
         use ff_core::radio_packs::{RadioPack, Source};
+        assert_eq!(STATION_PACKS.len(), RadioPack::ALL.len());
         for (pin, pack) in STATION_PACKS.iter().zip(RadioPack::ALL) {
             assert_eq!(pin.slug, pack.slug());
             assert_eq!(pin.file, pack.file());

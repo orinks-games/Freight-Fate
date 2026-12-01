@@ -279,7 +279,9 @@ impl TestApp {
         let mut app = App::new_headless(Box::new(SharedCapture(Rc::clone(&capture))));
         app.ctx.dispatch_board_seed = Some(DISPATCH_BOARD_SEED);
         for (pack, path) in stand_in_station_packs() {
-            app.ctx.services.radio_packs.mount_stand_in(*pack, path);
+            if *pack != ff_core::radio_packs::RadioPack::Channel3000 {
+                app.ctx.services.radio_packs.mount_stand_in(*pack, path);
+            }
         }
         TestApp {
             app,
@@ -297,6 +299,24 @@ impl TestApp {
     /// The capture behind `ctx.speech`, to script how it answers.
     pub fn speech_mut(&self) -> std::cell::RefMut<'_, CaptureSpeech> {
         self.capture.borrow_mut()
+    }
+
+    /// Install Channel 3000's stand-in pack, as a player who added it from
+    /// Settings has it: the station goes on the dial of the next drive.
+    /// Every test that adds or removes the pack holds
+    /// [`channel3000_pack_lock`] first, since the pack's slot is the
+    /// process's.
+    pub fn add_channel3000(&mut self) {
+        use ff_core::radio_packs::RadioPack;
+        if let Some((_, path)) = stand_in_station_packs()
+            .iter()
+            .find(|(pack, _)| *pack == RadioPack::Channel3000)
+        {
+            self.ctx
+                .services
+                .radio_packs
+                .mount_stand_in(RadioPack::Channel3000, path);
+        }
     }
 
     /// Raise the loaded career past the new-driver warnings, so a test of
@@ -660,7 +680,14 @@ impl Audio for RecordingAudio {
 /// process: every clip name the pack holds, one byte each. A test app
 /// mounts them so the dial is whole on any machine, with or without the
 /// real packs in `assets/`. The Sticky stays a pack the player has not
-/// added, as it was before the cut.
+/// added, as it was before the cut, and so does Channel 3000 until a test
+/// adds it ([`TestApp::add_channel3000`]).
+/// Held by every test that adds or removes Channel 3000's pack.
+pub fn channel3000_pack_lock() -> std::sync::MutexGuard<'static, ()> {
+    static LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+    LOCK.lock().unwrap_or_else(|e| e.into_inner())
+}
+
 fn stand_in_station_packs() -> &'static [(ff_core::radio_packs::RadioPack, std::path::PathBuf)] {
     use ff_core::radio_packs::{keys_of, RadioPack};
     static PACKS: once_cell::sync::Lazy<Vec<(RadioPack, std::path::PathBuf)>> =

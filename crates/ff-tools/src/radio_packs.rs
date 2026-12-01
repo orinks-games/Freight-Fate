@@ -34,13 +34,14 @@ pub const SOURCE_MUSIC_SHA256: &str =
 const OUT_DIR: &str = "build/radio-packs";
 
 /// The packs a cut writes, in order: `music.pak` first, then every station
-/// pack but The Sticky, which was never in the music pack.
+/// pack but The Sticky's and Channel 3000's, which were never in the music
+/// pack.
 fn cut_packs() -> Vec<Option<RadioPack>> {
     std::iter::once(None)
         .chain(
             RadioPack::ALL
                 .into_iter()
-                .filter(|pack| *pack != RadioPack::Rap)
+                .filter(|pack| !matches!(pack, RadioPack::Rap | RadioPack::Channel3000))
                 .map(Some),
         )
         .collect()
@@ -219,20 +220,26 @@ pub fn split_main(argv: &[String]) -> Result<i32> {
 }
 
 /// The clips the game routes to `pin`'s pack, as entry names without the
-/// extension (`music/radio_country_two_lane`).
+/// extension (`music/radio_country_two_lane`, `rap/...`, `c3k/...`).
+/// Channel 3000's are every clip its manifest names.
 fn wanted_entries(pin: &StationPin) -> Result<BTreeSet<String>> {
     let pack = RadioPack::from_slug(pin.slug)
         .ok_or_else(|| format!("{} is not a station pack the game knows", pin.slug))?;
-    Ok(ff_core::radio_packs::keys_of(pack)
+    let folder = pack.slot().prefix();
+    let wanted: BTreeSet<String> = ff_core::radio_packs::keys_of(pack)
         .into_iter()
         .map(|key| {
-            if pack == RadioPack::Rap {
+            if key.starts_with(folder) {
                 key
             } else {
-                format!("music/{key}")
+                format!("{folder}{key}")
             }
         })
-        .collect())
+        .collect();
+    if wanted.is_empty() {
+        return Err(format!("the game routes no clips to {}", pin.slug));
+    }
+    Ok(wanted)
 }
 
 /// Prove a fetched pack carries every clip the game routes to it and
@@ -333,16 +340,42 @@ mod tests {
     use super::*;
 
     #[test]
-    fn the_cut_writes_music_first_then_every_station_pack_but_the_sticky() {
+    fn the_cut_writes_music_first_then_every_station_pack_but_the_sticky_and_channel_3000() {
         let packs = cut_packs();
         assert_eq!(packs.len(), 10);
         assert_eq!(file_of(packs[0]), "music.pak");
         assert!(!packs.contains(&Some(RadioPack::Rap)));
+        assert!(!packs.contains(&Some(RadioPack::Channel3000)));
         assert_eq!(
             key_of("music/radio_country_two_lane.opus"),
             Some("radio_country_two_lane")
         );
         assert_eq!(key_of("c3k/x.opus"), None);
+    }
+
+    #[test]
+    fn channel_3000_must_hold_every_manifest_clip_and_nothing_else() {
+        let pin = STATION_PACKS
+            .iter()
+            .find(|pin| pin.slug == "channel3000")
+            .expect("Channel 3000 is pinned");
+        let wanted = wanted_entries(pin).unwrap();
+        let manifest = ff_core::channel3000::default_manifest().expect("the manifest loads");
+        assert_eq!(wanted.len(), manifest.clips.len());
+        assert!(wanted.iter().all(|w| w.starts_with("c3k/")));
+
+        let dir = tempfile::tempdir().unwrap();
+        let tree = dir.path().join("tree");
+        std::fs::create_dir_all(tree.join("c3k")).unwrap();
+        for name in &wanted {
+            std::fs::write(tree.join(format!("{name}.opus")), b"x").unwrap();
+        }
+        let pack = dir.path().join("channel3000.pak");
+        ff_core::assets_pack::write_pack(&tree, &pack, None, None).unwrap();
+        check_pack_contents(pin, &pack).unwrap();
+        std::fs::write(tree.join("c3k/not_in_the_manifest.opus"), b"x").unwrap();
+        ff_core::assets_pack::write_pack(&tree, &pack, None, None).unwrap();
+        assert!(check_pack_contents(pin, &pack).is_err());
     }
 
     /// A small music pack holding every clip the game reads, cut twice:

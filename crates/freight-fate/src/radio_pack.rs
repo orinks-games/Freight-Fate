@@ -173,6 +173,13 @@ pub struct RadioPackOptions {
     /// pinned size plays from it when the packs folder has none. `None` in
     /// a packaged build.
     pub checkout_dir: Option<PathBuf>,
+    /// Where an older packaged build kept Channel 3000's pack, beside the
+    /// game (the in-game updater leaves a file the new build no longer
+    /// lists). At launch, a copy there with no pack in the packs folder is
+    /// adopted when it is the pinned pack and deleted when it is not.
+    /// `None` in a source checkout, whose `assets/channel3000.pak` is the
+    /// developer's own.
+    pub beside_game: Option<PathBuf>,
 }
 
 impl Default for RadioPackOptions {
@@ -197,8 +204,21 @@ impl Default for RadioPackOptions {
             threaded: true,
             slots: RadioPack::ALL.iter().map(|p| (*p, p.slot())).collect(),
             checkout_dir: ff_core::assets_pack::source_checkout_assets(),
+            beside_game: old_channel3000_beside_game(),
         }
     }
+}
+
+/// See [`RadioPackOptions::beside_game`].
+fn old_channel3000_beside_game() -> Option<PathBuf> {
+    if ff_core::assets_pack::source_checkout_assets().is_some()
+        || std::env::var("FREIGHT_FATE_IGNORE_SOUND_PACK").as_deref() == Ok("1")
+    {
+        return None;
+    }
+    Some(
+        ff_core::assets_pack::default_pack_dir().join(ff_core::channel3000::CHANNEL_3000_PACK_NAME),
+    )
 }
 
 /// One download pack's worker side.
@@ -224,6 +244,8 @@ pub(crate) struct Inner {
     absent: Mutex<HashSet<RadioPack>>,
     /// See [`RadioPackOptions::checkout_dir`].
     checkout_dir: Option<PathBuf>,
+    /// See [`RadioPackOptions::beside_game`].
+    beside_game: Option<PathBuf>,
     /// Packs playing from the checkout's copy, by its path.
     from_checkout: Mutex<HashMap<RadioPack, PathBuf>>,
     tx: SyncSender<Message>,
@@ -280,6 +302,7 @@ impl RadioPackService {
                 choice_dirty: Mutex::new(HashSet::new()),
                 absent: Mutex::new(HashSet::new()),
                 checkout_dir: options.checkout_dir,
+                beside_game: options.beside_game,
                 from_checkout: Mutex::new(HashMap::new()),
                 tx,
                 rx: Mutex::new(rx),
@@ -371,8 +394,46 @@ impl RadioPackService {
             if check == DiskCheck::Missing && choice != Choice::No && self.mount_checkout(runtime) {
                 continue;
             }
+            if check == DiskCheck::Missing && self.adopt_beside_game(runtime, choice) {
+                continue;
+            }
             self.apply(runtime.pack, Event::Startup(check));
         }
+    }
+
+    /// Channel 3000's copy from an older build, beside the game: check it
+    /// off the loop as the pack's startup check (see
+    /// [`RadioPackOptions::beside_game`]). False when there is none.
+    fn adopt_beside_game(&self, runtime: &Runtime, choice: Choice) -> bool {
+        if runtime.pack != RadioPack::Channel3000 {
+            return false;
+        }
+        let Some(old) = self.inner.beside_game.as_ref() else {
+            return false;
+        };
+        let installed = installed_path(&self.data_dir(), runtime.pack);
+        if !old.is_file() || *old == installed {
+            return false;
+        }
+        if choice == Choice::No {
+            // Removed from Settings since: the old copy is only in the way.
+            let _ = std::fs::remove_file(old);
+            return false;
+        }
+        log::info!(
+            "Station pack {} found beside the game at {}",
+            runtime.pack.slug(),
+            old.display()
+        );
+        lock(&self.inner.packs).reset(
+            runtime.pack,
+            PackState {
+                choice,
+                install: Install::Checking,
+            },
+        );
+        self.spawn(runtime, Job::Adopt(old.clone()));
+        true
     }
 
     /// The checkout's copy of `pack`, when this is a source checkout and it

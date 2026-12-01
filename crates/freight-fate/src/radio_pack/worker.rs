@@ -21,9 +21,13 @@ use super::{lock, Fetch, Inner, Message, Pin};
 /// Bytes between progress reports.
 const PROGRESS_STEP: u64 = 512 * 1024;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) enum Job {
     Hash,
+    /// Take in the copy an older build left beside the game (Channel 3000
+    /// shipped there until it became a download): moved into the packs
+    /// folder when it is the pinned pack, deleted when it is not.
+    Adopt(std::path::PathBuf),
     /// A download that goes in place of the pack.
     Download,
     /// A download that waits beside the mounted pack for the swap.
@@ -49,6 +53,7 @@ impl WorkerCtx {
                 file_sha256(&installed_path(&self.data_dir, self.pack)).as_deref()
                     == Some(self.pin.sha256.as_str()),
             )),
+            Job::Adopt(old) => Some(Event::Hashed(self.adopt(&old))),
             Job::Download => self.download(false),
             Job::Update => self.download(true),
         };
@@ -76,6 +81,50 @@ impl WorkerCtx {
                 total: self.pin.bytes,
             },
         ));
+    }
+
+    /// Whether `old` was the pinned pack and is now installed. Either way
+    /// it is gone from beside the game afterwards, unless it could not be
+    /// removed: a dead 114 MB file helps nobody.
+    fn adopt(&self, old: &Path) -> bool {
+        let name = self.pack.slug();
+        let pinned = std::fs::metadata(old).is_ok_and(|m| m.len() == self.pin.bytes)
+            && file_sha256(old).as_deref() == Some(self.pin.sha256.as_str());
+        if !pinned {
+            log::info!(
+                "Station pack {name}: the copy at {} is not the pinned pack; deleting it",
+                old.display()
+            );
+            if let Err(err) = std::fs::remove_file(old) {
+                log::warn!(
+                    "Station pack {name}: cannot delete {}: {err}",
+                    old.display()
+                );
+            }
+            return false;
+        }
+        let dir = packs_dir(&self.data_dir);
+        let target = installed_path(&self.data_dir, self.pack);
+        let moved = make_packs_dir(&dir).is_ok()
+            && (std::fs::rename(old, &target).is_ok() || copy_then_remove(old, &dir, &target));
+        if moved {
+            let _ = std::fs::write(
+                digest_record_path(&self.data_dir, self.pack),
+                &self.pin.sha256,
+            );
+            log::info!(
+                "Station pack {name}: adopted the copy from {} into {}",
+                old.display(),
+                target.display()
+            );
+        } else {
+            log::warn!(
+                "Station pack {name}: could not move {} into {}",
+                old.display(),
+                dir.display()
+            );
+        }
+        moved
     }
 
     /// One download. `None` when cancelled. An update's verified file is
@@ -178,6 +227,24 @@ impl WorkerCtx {
         log::info!("Station pack {name} installed: {done} bytes, SHA-256 {digest}");
         Some(Event::Verified)
     }
+}
+
+/// Copy `from` into `dir` under a temporary name, rename it to `to`, then
+/// remove `from`: a move across drives, where a rename cannot go.
+fn copy_then_remove(from: &Path, dir: &Path, to: &Path) -> bool {
+    let Ok(temp) = tempfile::Builder::new().suffix(".adopt").tempfile_in(dir) else {
+        return false;
+    };
+    if std::fs::copy(from, temp.path()).is_err() || temp.persist(to).is_err() {
+        return false;
+    }
+    if let Err(err) = std::fs::remove_file(from) {
+        log::warn!(
+            "Could not remove {} after copying it: {err}",
+            from.display()
+        );
+    }
+    true
 }
 
 /// What the packs folder holds for `pack`, without reading the pack itself
