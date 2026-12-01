@@ -1012,7 +1012,10 @@ mod tests {
         p.carrier_key = "chatanika_freight".to_string();
         assert!(dispatch_cache_key(&p).get("own_freight").is_none());
         p.set_business_stage(ff_core::models::business_stage::BusinessStage::OwnAuthority);
-        assert_eq!(dispatch_cache_key(&p).get("own_freight"), Some(&Value::from(true)));
+        assert_eq!(
+            dispatch_cache_key(&p).get("own_freight"),
+            Some(&Value::from(true))
+        );
     }
 
     #[test]
