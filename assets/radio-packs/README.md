@@ -69,8 +69,10 @@ the same change.
 - `cargo tools verify-radio-packs` downloads every pinned station pack,
   checks its SHA-256, and checks that it holds every clip the game routes
   to it and nothing else. The nightly tests run it.
-- A release build sends one HEAD request per pinned pack and fails unless
-  each is published at its pinned size. It stages only `music.pak` and
+- A release build asks for the first byte of each pinned pack and fails
+  unless the answer gives its pinned size (`cargo tools verify-radio-packs
+  --published` makes the same check). It never trusts a HEAD answer for the
+  size: here.now leaves the size off one some of the time. It stages only `music.pak` and
   `channel3000.pak`, and fails if a station pack is in the build or the
   staged `music.pak` holds a clip that moved to a station pack.
 - `cargo tools fetch-radio-packs` downloads every pinned pack into

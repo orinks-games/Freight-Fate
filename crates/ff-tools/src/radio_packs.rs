@@ -10,7 +10,9 @@
 //! - `fetch-radio-packs` downloads every pinned station pack into
 //!   `assets/`, where a source checkout mounts it.
 //! - `verify-radio-packs` downloads every pinned station pack and checks its
-//!   digest and that it carries every clip the game routes to it.
+//!   digest and that it carries every clip the game routes to it. With
+//!   `--published` it only asks each file's size, the check a release build
+//!   makes.
 
 use std::collections::{BTreeMap, BTreeSet, HashSet};
 use std::path::{Path, PathBuf};
@@ -288,10 +290,16 @@ pub fn verify_main(argv: &[String]) -> Result<i32> {
         argv,
         &Spec {
             values: &["dir"],
-            flags: &[],
+            flags: &["published"],
         },
     )
-    .map_err(|e| format!("{e}\nusage: verify-radio-packs [--dir DIR]"))?;
+    .map_err(|e| format!("{e}\nusage: verify-radio-packs [--dir DIR] [--published]"))?;
+    if args.flag("published") {
+        // Sizes only: the check a release build makes, without downloads.
+        station_packs::require_published()?;
+        println!("All {} station packs published.", STATION_PACKS.len());
+        return Ok(0);
+    }
     let dir = args
         .path("dir")
         .unwrap_or_else(|| util::repo_root().join(OUT_DIR).join("verify"));

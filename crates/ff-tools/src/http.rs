@@ -121,20 +121,50 @@ pub fn download(
 }
 
 /// A HEAD request: the status and the `Content-Length` it reports, if any.
-pub fn head(
+/// Ask for `url`'s size without downloading it: a GET for its first byte.
+/// The answer is the status and the total size, read from `Content-Range`
+/// on a 206 or `Content-Length` on a 200 (a server that ignores the range).
+/// here.now leaves `Content-Length` off a HEAD answer some of the time, so
+/// a HEAD cannot be trusted for the size.
+pub fn published_size(
     agent: &Agent,
     url: &str,
     headers: &[(&str, &str)],
 ) -> Result<(u16, Option<u64>), String> {
-    let mut req = agent.head(url);
+    let mut req = agent.get(url).header("Range", "bytes=0-0");
     for (k, v) in headers {
         req = req.header(*k, *v);
     }
     let response = req.call().map_err(|e| describe(&e))?;
-    let length = response
-        .headers()
-        .get("content-length")
-        .and_then(|v| v.to_str().ok())
-        .and_then(|v| v.trim().parse().ok());
-    Ok((response.status().as_u16(), length))
+    let header = |name: &str| {
+        response
+            .headers()
+            .get(name)
+            .and_then(|v| v.to_str().ok())
+            .map(str::to_string)
+    };
+    let status = response.status().as_u16();
+    let size = total_size(
+        status,
+        header("content-range").as_deref(),
+        header("content-length").as_deref(),
+    );
+    Ok((status, size))
+}
+
+/// The whole file's size from a ranged GET's answer: the total after the
+/// slash of a 206's `Content-Range` (`bytes 0-0/41168672`), or a 200's
+/// `Content-Length`. `None` when the answer does not say.
+pub fn total_size(
+    status: u16,
+    content_range: Option<&str>,
+    content_length: Option<&str>,
+) -> Option<u64> {
+    match status {
+        206 => content_range?
+            .rsplit_once('/')
+            .and_then(|(_, total)| total.trim().parse().ok()),
+        200 => content_length?.trim().parse().ok(),
+        _ => None,
+    }
 }

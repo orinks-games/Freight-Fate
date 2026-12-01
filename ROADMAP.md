@@ -7861,7 +7861,7 @@ a carrier slice (owner, 2026-10-26).
       eight songs the menus borrow) and nine station packs, entries copied
       byte for byte; all ten packs are pinned downloads. A message at the
       first start without the stations says where to add them. Release
-      builds check each pack by HEAD and size, `verify-radio-packs` checks
+      builds check each pack's published size, `verify-radio-packs` checks
       digests and clips nightly, and a source checkout plays packs fetched
       into `assets/` (`fetch-radio-packs`). A player updating from an older
       alpha downloads the whole archive once, for the new `music.pak`.

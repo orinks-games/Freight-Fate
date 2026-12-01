@@ -187,7 +187,7 @@ const COMMANDS: &[(&str, &str, Command)] = &[
     #[cfg(feature = "world")]
     (
         "verify-radio-packs",
-        "download every pinned radio station pack and check its digest and clips",
+        "download every pinned radio station pack and check its digest and clips (--published: sizes only)",
         radio_packs::verify_main,
     ),
     #[cfg(feature = "world")]

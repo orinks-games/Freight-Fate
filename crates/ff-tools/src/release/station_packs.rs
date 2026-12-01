@@ -2,9 +2,10 @@
 //! and the check a release build makes that each is published.
 //!
 //! A station pack is never staged into a build: the game downloads it into
-//! the player's data folder. A release build sends one HEAD request per
-//! pack and fails unless the file is published with its pinned size, so a
-//! build never ships pointing at a pack that is not there. The full digest
+//! the player's data folder. A release build asks for each pack's first
+//! byte and fails unless the answer gives the pinned size, so a build never
+//! ships pointing at a pack that is not there. (Not a HEAD: here.now leaves
+//! the size off a HEAD answer some of the time.) The full digest
 //! and contents check is `cargo tools verify-radio-packs`, which the nightly
 //! tests run.
 //!
@@ -118,11 +119,10 @@ pub fn ensure_station_pack(pin: &StationPin, path: &Path) -> Result<()> {
     super::packs::ensure_pinned_pack(path, pin.url, pin.sha256, pin.file)
 }
 
-/// Whether a HEAD answer shows `pin`'s file published whole.
-fn check_head(
-    pin: &StationPin,
-    answer: std::result::Result<(u16, Option<u64>), String>,
-) -> Result<()> {
+type Answer = std::result::Result<(u16, Option<u64>), String>;
+
+/// Whether a size answer shows `pin`'s file published whole.
+fn check_size(pin: &StationPin, answer: Answer) -> Result<()> {
     match answer {
         Ok((status, _)) if !(200..300).contains(&status) => Err(format!(
             "{} is not published at {} (HTTP {status}); publish it before building",
@@ -143,17 +143,27 @@ fn check_head(
     }
 }
 
-/// HEAD every pinned station pack; fail unless each is published with its
-/// pinned size.
+/// Check `pin` with the answers `ask` gives, asking once more when the
+/// first does not pass: a dropped connection or an answer with no size.
+fn check_with_retry(pin: &StationPin, mut ask: impl FnMut() -> Answer) -> Result<()> {
+    check_size(pin, ask()).or_else(|first| {
+        eprintln!("{first} Asking once more.");
+        check_size(pin, ask())
+    })
+}
+
+/// Ask for every pinned station pack's size; fail unless each is published
+/// with its pinned size.
 pub fn require_published() -> Result<()> {
     let agent = http::agent(Some(std::time::Duration::from_secs(60)));
     for pin in STATION_PACKS {
-        let answer = http::head(
-            &agent,
-            pin.url,
-            &[("User-Agent", "Freight-Fate-release-builder/2.0")],
-        );
-        check_head(&pin, answer)?;
+        check_with_retry(&pin, || {
+            http::published_size(
+                &agent,
+                pin.url,
+                &[("User-Agent", "Freight-Fate-release-builder/2.0")],
+            )
+        })?;
         println!(
             "Station pack published: {} ({} bytes)",
             pin.published(),
@@ -170,15 +180,58 @@ mod tests {
     #[test]
     fn a_published_pack_must_answer_with_its_pinned_size() {
         let pin = STATION_PACKS[0];
-        check_head(&pin, Ok((200, Some(pin.bytes)))).unwrap();
-        assert!(check_head(&pin, Ok((404, None)))
+        check_size(&pin, Ok((206, Some(pin.bytes)))).unwrap();
+        check_size(&pin, Ok((200, Some(pin.bytes)))).unwrap();
+        assert!(check_size(&pin, Ok((404, None)))
             .unwrap_err()
             .contains("not published"));
-        assert!(check_head(&pin, Ok((200, Some(pin.bytes + 1))))
+        assert!(check_size(&pin, Ok((206, Some(pin.bytes + 1))))
             .unwrap_err()
             .contains("not the pinned"));
-        assert!(check_head(&pin, Ok((200, None))).is_err());
-        assert!(check_head(&pin, Err("host not found".into())).is_err());
+        assert!(check_size(&pin, Ok((206, None))).is_err());
+        assert!(check_size(&pin, Err("host not found".into())).is_err());
+    }
+
+    #[test]
+    fn the_size_comes_from_the_range_total_or_a_full_answer() {
+        use crate::http::total_size;
+        assert_eq!(
+            total_size(206, Some("bytes 0-0/41168672"), Some("1")),
+            Some(41_168_672)
+        );
+        assert_eq!(total_size(206, Some("bytes 0-0/*"), None), None);
+        assert_eq!(total_size(206, None, Some("1")), None);
+        assert_eq!(total_size(200, None, Some(" 90635613 ")), Some(90_635_613));
+        assert_eq!(total_size(200, None, None), None);
+        assert_eq!(total_size(404, Some("bytes */5"), Some("5")), None);
+    }
+
+    #[test]
+    fn an_answer_with_no_size_is_asked_once_more_and_then_fails() {
+        let pin = STATION_PACKS[1];
+        let answers = |list: Vec<Answer>| {
+            let mut list = list.into_iter();
+            let mut asked = 0;
+            let result = check_with_retry(&pin, || {
+                asked += 1;
+                list.next().unwrap()
+            });
+            (result.is_ok(), asked)
+        };
+        assert_eq!(answers(vec![Ok((206, Some(pin.bytes)))]), (true, 1));
+        assert_eq!(
+            answers(vec![Ok((200, None)), Ok((206, Some(pin.bytes)))]),
+            (true, 2)
+        );
+        assert_eq!(
+            answers(vec![Err("reset".into()), Ok((206, Some(pin.bytes)))]),
+            (true, 2)
+        );
+        assert_eq!(answers(vec![Ok((200, None)), Ok((200, None))]), (false, 2));
+        assert_eq!(
+            answers(vec![Ok((206, Some(1))), Ok((206, Some(2)))]),
+            (false, 2)
+        );
     }
 
     #[test]
