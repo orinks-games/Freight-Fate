@@ -5424,6 +5424,14 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       2,032; Seattle 2,996), Chatanika in Anchorage reaches 856, and no
       board is empty. A Northstar independent's board is unchanged to the
       load. A board cached under the old rules is drawn again.
+- [ ] (Found along the way) An independent in Alaska with Canadian
+      authority held is listed fewer loads out of Alaska than a Chatanika key
+      gave (2026-12-01, level 25, 200 boards of 8): out of Anchorage 332 of
+      1,600 loads left Alaska before and 150 after, so about one board in
+      two lists a way out where five in six did; out of Fairbanks 320 before
+      and 184 after. It follows from the ruling (the board reads no carrier
+      record, so the home-state rule no longer pushes loads out), and is a
+      balance point for Orinks.
 - [x] Every Alaska site that ships, authored or stand-in, ships inside
       Alaska (director ruling, 2026-11-25), DERIVED from the site's kind;
       exceptions are the Kenai, Seward and Valdez seafood plants (ASSUMED:
