@@ -15,7 +15,7 @@ use ff_core::models::jobs::{Job, CARGO_CATALOG};
 use ff_core::models::profile::Profile;
 use ff_core::radio::{
     dial_group, RadioPlaybackBackend, RadioStation, PERSONAL_PLAYLIST_SOURCE_TYPE,
-    SAFE_ROUTE_PLAYLIST, TERRESTRIAL_GROUP,
+    TERRESTRIAL_GROUP,
 };
 use ff_core::radio_content::content_duration_s;
 

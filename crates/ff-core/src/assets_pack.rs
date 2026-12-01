@@ -479,14 +479,9 @@ impl CombinedPack {
         use crate::radio_packs::{pack_for_key, RadioPack};
         let pack = if Self::is_rap(name) {
             RadioPack::Rap
-        } else if let Some(rest) = name.strip_prefix("music/") {
-            let pack = pack_for_key(stem(rest))?;
-            if !(self.is_download)(pack) {
-                return None;
-            }
-            pack
         } else {
-            return None;
+            let rest = name.strip_prefix("music/")?;
+            Some(pack_for_key(stem(rest))?).filter(|pack| (self.is_download)(*pack))?
         };
         Some(self.stations.iter().find(|slot| match slot.radio_pack() {
             Some(held) => held == pack,

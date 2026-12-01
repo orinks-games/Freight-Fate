@@ -47,8 +47,7 @@ pub fn download_pack_of(station: &RadioStation) -> Option<RadioPack> {
 /// Roadhouse's row stays: whether it is on the dial is `RadioState`'s call.
 pub fn gate_station_packs(catalog: &mut Vec<RadioStation>, installed: &dyn Fn(RadioPack) -> bool) {
     catalog.retain(|station| {
-        station.id == SAFE_ROUTE_PLAYLIST
-            || pack_for_station(station).is_none_or(|pack| installed(pack))
+        station.id == SAFE_ROUTE_PLAYLIST || pack_for_station(station).is_none_or(installed)
     });
 }
 
