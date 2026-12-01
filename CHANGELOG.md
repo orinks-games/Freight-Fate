@@ -31,6 +31,7 @@
 - **Driving in real time no longer takes you off duty every half hour.** You stay on the drivers list for as long as the truck is moving.
 - **Leaving the app at the wheel now shows you as paused on the drivers list.** You used to go off duty a few minutes into a call.
 - **On Android, letters typed on a keyboard now reach the driver name and other text fields.** Each letter is spoken as you type it.
+- **On Android, the Back gesture goes back in the game instead of leaving it,** the same as a two-finger scrub.
 - **Radio status says whether the station is a favorite.** O only saves it; Shift+O removes it. (#897)
 - **Saving a radio favorite keeps your place on the dial.** (#825)
 - **Call dispatch has a Back option to hang up.** (#823)

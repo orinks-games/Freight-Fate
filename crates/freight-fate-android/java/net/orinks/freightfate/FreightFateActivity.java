@@ -16,8 +16,10 @@ import android.os.Bundle;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
 import android.util.Log;
+import android.view.KeyEvent;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityManager;
+import android.window.OnBackInvokedDispatcher;
 
 import com.github.ethindp.prism.PrismContext;
 
@@ -70,6 +72,15 @@ public class FreightFateActivity extends SDLActivity {
         // context is handed over here instead.
         PrismContext.set(this);
         super.onCreate(savedInstanceState);
+        // Back goes back in the game, as the two-finger scrub does. Android
+        // 16 no longer sends the Back key to an app built for it: Back runs
+        // the app's callback, or with none sends the game to the home
+        // screen. The manifest opts in on Android 14 and 15 as well, so every
+        // version takes this one path. The on-screen keyboard's own callback
+        // comes first, so Back still lowers the keyboard.
+        getOnBackInvokedDispatcher()
+                .registerOnBackInvokedCallback(
+                        OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::sendBackToGame);
         AccessibilityManager manager = getSystemService(AccessibilityManager.class);
         if (manager != null) {
             manager.addTouchExplorationStateChangeListener(
@@ -79,6 +90,15 @@ public class FreightFateActivity extends SDLActivity {
                         }
                     });
         }
+    }
+
+    /** Hand Back to SDL as the key the game's Escape gesture listens for. */
+    private void sendBackToGame() {
+        if (mBrokenLibraries) {
+            return;
+        }
+        SDLActivity.onNativeKeyDown(KeyEvent.KEYCODE_BACK);
+        SDLActivity.onNativeKeyUp(KeyEvent.KEYCODE_BACK);
     }
 
     @Override
