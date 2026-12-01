@@ -4,16 +4,19 @@ fn road(permitted: bool, miles: f64) -> Option<LaneOption> {
     Some(LaneOption { permitted, miles })
 }
 
+/// One row of the table: the road, the ferry, the cap, and the mode.
+type Row = (
+    Option<LaneOption>,
+    Option<LaneOption>,
+    Option<f64>,
+    LaneMode,
+);
+
 #[test]
 fn the_dispatch_rule_table() {
     use LaneMode::*;
     // (road, ferry, cap, expected)
-    let rows: [(
-        Option<LaneOption>,
-        Option<LaneOption>,
-        Option<f64>,
-        LaneMode,
-    ); 10] = [
+    let rows: [Row; 10] = [
         // 1. The road, open and inside the cap, wins whatever the ferry.
         (road(true, 500.0), road(true, 100.0), Some(850.0), Road),
         (road(true, 850.0), None, Some(850.0), Road),
