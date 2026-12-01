@@ -389,8 +389,24 @@ impl RadioPackService {
         let Some(path) = self.checkout_copy(runtime) else {
             return false;
         };
+        self.mount_outside(runtime, path);
+        true
+    }
+
+    /// Play `pack` from a copy outside the packs folder, as installed,
+    /// leaving the choice as it was. The test app mounts a stand-in for
+    /// every station pack this way, so a test hears the whole dial on any
+    /// machine. Removing the pack unmounts the copy and never deletes it.
+    #[doc(hidden)]
+    pub fn mount_stand_in(&self, pack: RadioPack, path: &Path) {
+        if let Some(runtime) = self.runtime(pack) {
+            self.mount_outside(runtime, path.to_path_buf());
+        }
+    }
+
+    fn mount_outside(&self, runtime: &Runtime, path: PathBuf) {
         log::info!(
-            "Station pack {} plays from the checkout: {}",
+            "Station pack {} plays from {}",
             runtime.pack.slug(),
             path.display()
         );
@@ -404,7 +420,6 @@ impl RadioPackService {
         );
         runtime.slot.point(&path);
         lock(&self.inner.from_checkout).insert(runtime.pack, path);
-        true
     }
 
     /// [`RadioPackService::start`] with the choices saved in `settings`.
@@ -542,7 +557,7 @@ impl RadioPackService {
                 lock(&runtime.cancel).store(true, Ordering::SeqCst);
                 runtime.job.fetch_add(1, Ordering::SeqCst);
                 runtime.slot.clear();
-                std::fs::create_dir_all(packs_dir(&data_dir))?;
+                worker::make_packs_dir(&packs_dir(&data_dir))?;
                 std::fs::copy(file, installed_path(&data_dir, pack))?;
                 let _ = std::fs::remove_file(digest_record_path(&data_dir, pack));
                 let choice = match self.state(pack).choice {

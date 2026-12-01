@@ -3,14 +3,17 @@
      already turns off cloud backup, but some Android 12+ phones still copy
      an app's files in a phone-to-phone transfer. The orinks.net sign-in is
      a plain file there (Android has no keyring the game can use), so it
-     never leaves the phone; a new phone links again. -->
+     never leaves the phone; a new phone links again. The radio station
+     packs stay too: they are downloads the game fetches again. -->
 <data-extraction-rules>
     <cloud-backup>
         <exclude domain="file" path="FreightFate/online.json" />
         <exclude domain="file" path="FreightFate/online.token" />
+        <exclude domain="file" path="FreightFate/packs/" />
     </cloud-backup>
     <device-transfer>
         <exclude domain="file" path="FreightFate/online.json" />
         <exclude domain="file" path="FreightFate/online.token" />
+        <exclude domain="file" path="FreightFate/packs/" />
     </device-transfer>
 </data-extraction-rules>

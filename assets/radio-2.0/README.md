@@ -19,9 +19,12 @@ the same way from the approved finals.
 
 ## Rebuilding the pack
 
-The rebuild is the previous pack plus this folder. The base pack is the one
-pinned in `crates/ff-tools/src/release/packs.rs`: now
-`https://crisp-crystal-9a9y.here.now/music-9782a9ba.pak`, SHA-256
+The rebuild is the previous pack plus this folder. Since the station packs
+were cut, the game pins the small `music.pak` and the nine station packs
+instead (`assets/radio-packs/README.md`), so a rebuild of a station's clips
+starts from the last whole pack and is cut again with
+`cargo tools split-music-pack --from build/music-next.pak`. The last whole
+pack is `https://crisp-crystal-9a9y.here.now/music-9782a9ba.pak`, SHA-256
 `9782a9ba3f259f60609a5df5097cfcc2a9ddbc970d607687fe115608ee4bf691`
 (442 entries, 385,764,865 bytes). Put it at `assets/music.pak`, then:
 

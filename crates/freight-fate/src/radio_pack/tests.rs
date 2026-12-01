@@ -589,7 +589,7 @@ fn test_pin_urls_follow_the_base_url() {
     )]);
     let pin = Pin::shipped(COUNTRY, &pins).unwrap();
     assert!(pin.url.ends_with("/radio-country-1234abcd.pak"));
-    assert!(Pin::shipped(RadioPack::Blues, &HashMap::new()).is_none());
+    assert!(Pin::shipped(RadioPack::Blues, &HashMap::new()).is_some());
     assert!(Pin::shipped(RAP, &HashMap::new()).is_some());
 }
 

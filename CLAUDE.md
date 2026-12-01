@@ -388,6 +388,11 @@ cleanup](https://doc.rust-lang.org/book/ch21-03-graceful-shutdown-and-cleanup.ht
   build without the game: `cargo run -p ff-tools --no-default-features --
   <command>`.
 - Tests: `cargo test -p ff-tools`, locally; no CI runs them.
+- Radio station packs: `cargo tools fetch-radio-packs` downloads every
+  pinned station pack into `assets/`, where a source checkout plays them,
+  so tests and agent drives have every station. `music.pak` holds only the
+  menus' music, the sleeper berth and the ads; see
+  `assets/radio-packs/README.md`.
 - Git hooks: `git config core.hooksPath .githooks` once per clone (cargo fmt
   and the world index check on commit, the changelog gate on push).
 

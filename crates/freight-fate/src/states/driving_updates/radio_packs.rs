@@ -286,7 +286,7 @@ mod tests {
 
     #[test]
     fn clips_kept_in_the_game_always_read() {
-        assert!(clip_readable("open_road"));
+        assert!(clip_readable("ad_bearclaw_diesel"));
         assert!(clip_readable("c3k/anything"));
         assert!(clip_readable("synth/day_01"));
     }
