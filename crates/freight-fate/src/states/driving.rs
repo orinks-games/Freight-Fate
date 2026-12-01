@@ -805,6 +805,9 @@ pub struct DrivingState {
     /// the same shape for the same reason.
     pub acc_limit_hold: Option<(f64, f64, Option<String>)>,
     pub acc_follow_cue_s: f64, // quiet window between "Traffic ahead" cues
+    /// Real seconds left in which the traffic-slowing earcon has just
+    /// played and a second route event must not play it again.
+    pub traffic_slowing_quiet_s: f64,
     pub descent_control_active: bool,
     pub descent_limit_state: String,
     // How long the truck has been over what descent control works to AND

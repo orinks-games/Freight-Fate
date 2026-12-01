@@ -750,6 +750,7 @@ impl DrivingState {
             construction_taper_stage: None,
             acc_limit_hold: None,
             acc_follow_cue_s: 0.0,
+            traffic_slowing_quiet_s: 0.0,
             descent_control_active: false,
             descent_limit_state: String::new(),
             descent_beaten_s: 0.0,
