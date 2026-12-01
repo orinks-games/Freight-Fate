@@ -1,0 +1,29 @@
+//! The facility street pipeline: endpoints, local approaches, local geometry
+//! and facility street chains, written into the four `data/*.json` files the
+//! game loads. This module holds what every stage shares; each stage is a
+//! `cargo tools` command in a sibling module.
+
+pub mod approaches;
+pub mod approaches_coverage;
+pub mod approaches_merge;
+pub mod approaches_record;
+#[cfg(test)]
+mod approaches_tests;
+// Later stages (the re-screen, the street chains) still need items here.
+#[allow(dead_code)]
+pub mod clip;
+pub mod common;
+pub mod endpoints;
+pub mod endpoints_record;
+#[cfg(test)]
+mod endpoints_tests;
+pub mod local_approaches;
+#[cfg(test)]
+mod local_approaches_tests;
+pub mod local_geometry;
+#[cfg(test)]
+mod local_geometry_tests;
+pub mod matcher;
+pub mod matcher_tables;
+#[allow(dead_code)]
+pub mod screen;
