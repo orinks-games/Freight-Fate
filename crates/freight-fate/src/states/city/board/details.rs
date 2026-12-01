@@ -27,7 +27,10 @@ fn describe_reposition(ctx: &GameContext, total: usize, job: &Job, index: Option
         None => String::new(),
     };
     if job.ferry.is_some() {
-        return format!("{prefix}Reposition to {} by ferry.", job.spoken_destination());
+        return format!(
+            "{prefix}Reposition to {} by ferry.",
+            job.spoken_destination()
+        );
     }
     format!(
         "{prefix}Reposition, empty, to {}, {}. Pays {} dollars.",

@@ -105,8 +105,8 @@ fn trip_hours(ctx: &GameContext, job: &Job) -> (f64, f64) {
                         .flatten()
                 })
                 .flatten();
-            let after_h = plan_hos(ferry.from_port_mi, after_route.as_ref(), Some(world), None)
-                .total_h();
+            let after_h =
+                plan_hos(ferry.from_port_mi, after_route.as_ref(), Some(world), None).total_h();
             let loaded_h = (sailing.arrives_h - leaves_h).max(0.0) + after_h;
             return (pickup_h + work_min / 60.0 + loaded_h, loaded_h);
         }

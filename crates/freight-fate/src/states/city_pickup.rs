@@ -801,7 +801,8 @@ impl PickupFacilityState {
                 self.job = self.job.to_port_leg(ctx.world, data);
             }
             let world = ctx.world;
-            if world.resolve_city_key(&self.job.origin) == world.resolve_city_key(&self.job.destination)
+            if world.resolve_city_key(&self.job.origin)
+                == world.resolve_city_key(&self.job.destination)
             {
                 // The shipper is in the port town: the street to the
                 // terminal is the whole drive.

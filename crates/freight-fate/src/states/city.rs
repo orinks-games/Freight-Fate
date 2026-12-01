@@ -400,16 +400,10 @@ fn py_repr_sorted_items(key: &Value) -> String {
 /// Open the dispatch board: restore the cached board when it is still
 /// current, else build a fresh one and cache it. Pushes the board and
 /// returns its jobs.
-pub fn open_freight_market(ctx: &mut GameContext) -> Vec<Job> {
-    if profile(ctx).is_unassigned_company_driver() {
-        // No carrier, no dispatcher: say so instead of an empty board.
-        ctx.audio.play("ui/error");
-        ctx.say(
-            "You have no carrier, so there is no dispatch board. Choose Apply to a carrier \
-             at the terminal to take a seat.",
-        );
-        return Vec::new();
-    }
+/// The dispatch board's jobs as the driver would open them: the cached
+/// board when it is still current, else a fresh one, cached. The second
+/// value is the playtest lever's note, when a lever forced a load.
+pub(crate) fn dispatch_board_jobs(ctx: &mut GameContext) -> (Vec<Job>, String) {
     let world = ctx.world;
     let (key, cache, hos) = {
         let p = profile_mut(ctx);
@@ -533,6 +527,20 @@ pub fn open_freight_market(ctx: &mut GameContext) -> Vec<Job> {
     };
     let mut jobs = jobs;
     board::rebook_ferry_loads(ctx, &mut jobs);
+    (jobs, lever_note)
+}
+
+pub fn open_freight_market(ctx: &mut GameContext) -> Vec<Job> {
+    if profile(ctx).is_unassigned_company_driver() {
+        // No carrier, no dispatcher: say so instead of an empty board.
+        ctx.audio.play("ui/error");
+        ctx.say(
+            "You have no carrier, so there is no dispatch board. Choose Apply to a carrier \
+             at the terminal to take a seat.",
+        );
+        return Vec::new();
+    }
+    let (jobs, lever_note) = dispatch_board_jobs(ctx);
     let mut board_state = JobBoardState::new(ctx, jobs.clone());
     board_state.read_reposition_help(ctx);
     ctx.push_state(board_state);
@@ -590,6 +598,14 @@ pub(crate) fn warm_dispatch_board(world: &'static World, city: &str) {
 /// Seeded off the board's own cache key so the same board relays the same
 /// load every time it is reopened, exactly like the rest of the cached
 /// offers -- see dispatch_cache_key.
+/// The seed a relay's candidate boards draw from: the dispatch board's own
+/// cache key, so the towns it tests are the towns the board would.
+pub(crate) fn relay_seed(p: &Profile) -> i64 {
+    i64::from(crc32(
+        py_repr_sorted_items(&dispatch_cache_key(p)).as_bytes(),
+    ))
+}
+
 pub fn relay_load_for_board(ctx: &GameContext, key: &Value, local: &[Job]) -> Option<Job> {
     let p = profile(ctx);
     let status = if p.business_status.is_empty() {
@@ -628,7 +644,8 @@ pub fn relay_load_for_board(ctx: &GameContext, key: &Value, local: &[Job]) -> Op
         .or_else(|| stranded.then(|| fallback_reposition(world, &request, &nearby))?)
         .or_else(|| {
             let data = ff_core::data::ferries::ferries()?;
-            stranded.then(|| ff_core::models::jobs::relay::ferry_reposition(world, &request, data))?
+            stranded
+                .then(|| ff_core::models::jobs::relay::ferry_reposition(world, &request, data))?
         })
 }
 

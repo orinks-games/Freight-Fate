@@ -644,9 +644,10 @@ impl DrivingState {
                         // terminal's lanes, not a dock.
                         if drive.job.ferry_ahead() {
                             drive.set_status("Parked at the ferry terminal.");
-                            let state = crate::states::driving_menu_states::FerryTerminalState::open(
-                                ctx, handle, drive,
-                            );
+                            let state =
+                                crate::states::driving_menu_states::FerryTerminalState::open(
+                                    ctx, handle, drive,
+                                );
                             replace_drive_with(ctx, state);
                             return;
                         }

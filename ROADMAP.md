@@ -5544,6 +5544,11 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       ships.** The day boats and the Aurora are 60 feet, under the loaded
       truck's 69, so the Haines-Skagway and Whittier-Valdez crossings carry
       no freight.
+- [x] (Found along the way) **An owner-operator stuck in a port town.**
+      Leased to a carrier without Canadian authority, in Skagway with an
+      empty board, no road for the bobtail row and less cash than the fare,
+      nothing caught them. Fixed by the director's ruling 3: they may board
+      for a town with a load, and the fare goes on what they owe.
 - [ ] (Found along the way) **An owner-operator's Canadian authority is
       their last carrier's.** Going independent keeps the old carrier key,
       so an owner-operator who left a carrier without authority cannot run

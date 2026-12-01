@@ -255,14 +255,16 @@ fn no_carrier_starts_a_driver_in_an_alaska_port_town_where_only_a_ferry_leaves()
             assert!(
                 has_load,
                 "{} starts a driver from {} in {start} with an empty first board",
-                carrier.key,
-                port.city
+                carrier.key, port.city
             );
         }
     }
     // Today every carrier that hires a port-town driver starts them at a
     // terminal elsewhere; the loop above holds if that ever changes.
-    assert!(homes > 0, "no carrier hires a driver living in an Alaska port town");
+    assert!(
+        homes > 0,
+        "no carrier hires a driver living in an Alaska port town"
+    );
     println!("{homes} hires from a port town, {checked} of them start in one");
 }
 
@@ -284,11 +286,52 @@ fn a_ferry_reposition_goes_to_the_far_port_on_a_ship_that_carries_a_loaded_truck
         .expect("Skagway has a ship to Bellingham");
     let ferry = job.ferry.as_ref().unwrap();
     assert!(job.bobtail && job.assigned);
-    assert_eq!(world.resolve_city_key(&ferry.arrive_city), "bellingham_wa_us");
+    assert_eq!(
+        world.resolve_city_key(&ferry.arrive_city),
+        "bellingham_wa_us"
+    );
     assert_eq!((ferry.to_port_mi, ferry.from_port_mi), (0.0, 0.0));
     assert!(ferry.fare_usd > 0.0);
     // The Whittier-Valdez boat is too short for a loaded truck, and a town
     // with no port has no ferry at all.
     assert!(ferry_reposition(world, &request("whittier_ak_us"), data).is_none());
     assert!(ferry_reposition(world, &request("anchorage_ak_us"), data).is_none());
+}
+
+#[test]
+fn an_owner_operator_with_no_load_and_no_road_may_board_on_debt() {
+    use crate::models::jobs::relay::{may_board_on_debt, RelayRequest};
+    let world = get_world();
+    let data = ferries().unwrap();
+    let request = |here| RelayRequest {
+        here,
+        endorsements: &[],
+        level: 5,
+        market: None,
+        carrier_key: Some("great_lakes_training"),
+        direct_freight: false,
+        seed: 3,
+    };
+    let skagway = request("skagway_ak_us");
+    // Stuck: nothing on the board, no town for the bobtail row.
+    assert!(may_board_on_debt(world, &skagway, data, &[], 0, "BEL"));
+    // One load on the board they can take: Brief A's refusal stands.
+    let load = board("bellingham_wa_us", 1, 5, "great_lakes_training")
+        .into_iter()
+        .find(|job| !job.bobtail && job.cargo.missing_credentials(&[] as &[&str]).is_empty())
+        .expect("a Bellingham board has a load");
+    assert!(!may_board_on_debt(world, &skagway, data, &[load], 0, "BEL"));
+    // A road out: Whittier's bobtail row reaches Anchorage.
+    let whittier = request("whittier_ak_us");
+    let towns =
+        crate::models::jobs::reachable_cities_for(world, "whittier_ak_us", "great_lakes_training");
+    assert!(!towns.is_empty());
+    assert!(!may_board_on_debt(
+        world,
+        &whittier,
+        data,
+        &[],
+        towns.len(),
+        "VDZ"
+    ));
 }

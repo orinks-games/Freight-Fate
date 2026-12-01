@@ -21,8 +21,8 @@ use crate::pyfmt::round_py_n;
 use crate::sim::ferry::{fare_for, truck_length_ft, FerryPassage};
 
 use super::board::{reachable_cities, Candidate, JobBoard, OfferOptions};
-use super::deadline::{required_hours, route_drive_hours};
 use super::cargo_type;
+use super::deadline::{required_hours, route_drive_hours};
 use super::ferry_lane::FerryLoad;
 use super::{make_reposition_job, Job, ASSIGNED_REPOSITION_PAY_FRACTION, MIN_JOB_DISTANCE_MI};
 
@@ -412,6 +412,33 @@ pub fn ferry_reposition(
         return Some(job);
     }
     None
+}
+
+/// Whether an owner-operator in a ferry port may board for the far port
+/// with less cash than the fare (director's ruling 3): their board holds no
+/// load they can take, the bobtail row has no town, and the ship goes to a
+/// town whose board has a load for them, the same test the ferry relay
+/// makes. The fare then runs the balance below zero, as a toll does.
+pub fn may_board_on_debt(
+    world: &World,
+    request: &RelayRequest<'_>,
+    data: &FerryData,
+    board: &[Job],
+    bobtail_towns: usize,
+    to_code: &str,
+) -> bool {
+    if bobtail_towns > 0 || board.iter().any(|job| usable(job, request.endorsements)) {
+        return false;
+    }
+    let here = world.resolve_city_key(request.here);
+    let Some(to) = data.port(to_code) else {
+        return false;
+    };
+    data.routes_from(&here)
+        .iter()
+        .any(|route| route.to == to_code)
+        && to.city != here
+        && has_load(world, request, &to.city)
 }
 
 #[cfg(test)]

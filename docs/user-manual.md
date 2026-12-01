@@ -450,6 +450,8 @@ An owner-operator with no load can board at the terminal in any of these towns: 
 
 Some loads ride the Bellingham ship. When a load can go by road, it goes by road; when the only way your carrier may run it is across the water, dispatch books it on the first sailing you can make, and the board line reads "and the ferry from" the port town. F1 on the load names the sailing and the check-in time, and for an owner-operator the fare. A load rides only on one trailer of 48 feet or less, under 70,000 pounds gross, and never placarded. Drive to the ferry terminal and you check in. If the sailing has left, you are rebooked on the next one, and the deadline moves with it. Choose Board the ferry, or Board for the fare as an owner-operator; you hear where you docked, then drive on to the receiver. The shipper pays the fare inside the load's pay: the carrier buys a company driver's ticket, and an owner-operator pays at the window, or out of the settlement when cash runs short. Pay counts only the miles you drive.
 
+If you are in a port town with no load and no road out, you can board without the fare, and it goes on what you owe.
+
 A company driver in Haines or Skagway with no load to take and no road their carrier may run is sent across on the ship by dispatch: the row reads "Reposition to Bellingham by ferry". The carrier pays the fare, and the crossing pays nothing, since no miles are driven. Accepting it boards you at once.
 
 The wait at the terminal and the crossing are logged off duty, as US rules allow when the driver is relieved of all duty aboard. A crossing of 10 hours or more resets your daily hours, and the Bellingham crossing is long enough to restart your cycle.

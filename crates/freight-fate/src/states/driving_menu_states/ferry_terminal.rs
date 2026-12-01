@@ -8,8 +8,8 @@
 
 use ff_core::data::ferries::ferries;
 use ff_core::data::world_models::{Route, TollEvent};
-use ff_core::models::jobs::Job;
 use ff_core::models::jobs::ferry_lane::CheckIn;
+use ff_core::models::jobs::Job;
 use ff_core::pyfmt::{fmt_grouped, round_py_n};
 use ff_core::sim::ferry::{
     apply_load_passage, span_text, FarePayer, FerryEvent, FerryPassage, Sailing,
@@ -37,7 +37,12 @@ pub struct FerryTerminalState {
 
 /// The terminal's name for the departure port of the load on `d`.
 fn terminal_name(d: &DrivingState) -> String {
-    let code = d.job.ferry.as_ref().map(|f| f.from.clone()).unwrap_or_default();
+    let code = d
+        .job
+        .ferry
+        .as_ref()
+        .map(|f| f.from.clone())
+        .unwrap_or_default();
     ferries()
         .and_then(|data| data.port(&code))
         .map(|port| port.terminal.clone())
@@ -129,7 +134,10 @@ impl FerryTerminalState {
             let (sails, arrives) = sail_and_arrive_at(ctx, &sailing, now);
             let span = (sailing.arrives_h - now) * 60.0;
             let label = if is_owner_operator(&profile_of(ctx).business_status) {
-                format!("Board for {} dollars", fmt_grouped(d.job.ferry_fare_usd(), 0))
+                format!(
+                    "Board for {} dollars",
+                    fmt_grouped(d.job.ferry_fare_usd(), 0)
+                )
             } else {
                 "Board the ferry".to_string()
             };
@@ -275,7 +283,10 @@ fn far_side_route(ctx: &GameContext, job: &Job) -> Option<Route> {
             )
             .ok();
     }
-    world.supported_route(&arrive, &job.destination, None).ok().flatten()
+    world
+        .supported_route(&arrive, &job.destination, None)
+        .ok()
+        .flatten()
 }
 
 impl Menu for FerryTerminalState {

@@ -8,9 +8,9 @@ use ff_core::models::jobs::Job;
 use ff_core::models::solvency::money_text;
 use ff_core::pyfmt::fmt_grouped;
 use ff_core::sim::ferry::{
-    apply_passage, apply_passage_paid_by, day_and_time_text, fare_for, FarePayer, next_sailing, port_zone, span_text,
-    truck_length_ft, FerryClock, FerryEvent, FerryMenuEvent, FerryMenuPage, FerryPassage,
-    PassageOutcome, Sailing,
+    apply_passage, apply_passage_paid_by, day_and_time_text, fare_for, next_sailing, port_zone,
+    span_text, truck_length_ft, FarePayer, FerryClock, FerryEvent, FerryMenuEvent, FerryMenuPage,
+    FerryPassage, PassageOutcome, Sailing,
 };
 use ff_core::sim::hos::{self, clock_text};
 use ff_core::sim::timezones::to_local;
@@ -18,13 +18,42 @@ use ff_core::sim::timezones::to_local;
 use crate::app::GameContext;
 use crate::impl_state_for_menu;
 use crate::states::base::{default_announce_entry, Menu, MenuCore, MenuItem};
-use crate::states::city::{dispatch_calendar_hours, profile, profile_mut, CityMenuState};
+use crate::states::city::{
+    dispatch_board_jobs, dispatch_calendar_hours, profile, profile_mut, relay_seed, CityMenuState,
+};
 use crate::states::driving_updates::fatigue::hours_rules_line;
+use ff_core::models::business::INDEPENDENT_AUTHORITY;
+use ff_core::models::jobs::relay::{may_board_on_debt, RelayRequest};
 
 /// The terminal row's help.
 pub fn ferry_row_help(ctx: &GameContext) -> String {
     let town = ctx.world.spoken_city(&profile(ctx).current_city, None);
     format!("Sailings from {town} and the fare for your truck.")
+}
+
+/// Ruling 3: an owner-operator whose board holds no load they can take and
+/// whose bobtail row has no town may board for `to_code` on what they owe,
+/// when the far town's board has a load for them.
+fn boards_on_debt(ctx: &mut GameContext, to_code: &str) -> bool {
+    let Some(data) = ferries() else {
+        return false;
+    };
+    let (jobs, _) = dispatch_board_jobs(ctx);
+    let world = ctx.world;
+    let p = profile(ctx);
+    let towns =
+        ff_core::models::jobs::reachable_cities_for(world, &p.current_city, &p.carrier_key).len();
+    let endorsements: Vec<&str> = p.career.endorsements().into_iter().collect();
+    let request = RelayRequest {
+        here: &p.current_city,
+        endorsements: &endorsements,
+        level: p.career.level(),
+        market: Some(&p.market),
+        carrier_key: Some(&p.carrier_key),
+        direct_freight: p.business_status == INDEPENDENT_AUTHORITY,
+        seed: relay_seed(p),
+    };
+    may_board_on_debt(world, &request, data, &jobs, towns, to_code)
 }
 
 /// Whether the driver's city is in Alaska.
@@ -181,7 +210,7 @@ impl FerrySailingsState {
             return;
         }
         let cash = profile(ctx).money();
-        if cash < offer.fare {
+        if cash < offer.fare && !boards_on_debt(ctx, &offer.to_code) {
             ctx.audio.play("ui/error");
             ctx.say(&format!(
                 "The fare is {}. You have {}.",
@@ -294,13 +323,26 @@ impl Menu for FerrySailingsState {
             let (sails, arrives) = sail_and_arrive(ctx, &offer.sailing);
             // Now to docking: the span the docking line then says.
             let span = (offer.sailing.arrives_h - profile(ctx).game_hours) * 60.0;
+            let cash = profile(ctx).money();
+            let owed = if cash < offer.fare && boards_on_debt(ctx, &offer.to_code) {
+                if cash > 0.0 {
+                    format!(
+                        " You have {} dollars. The rest of the fare goes on what you owe.",
+                        fmt_grouped(cash.floor(), 0)
+                    )
+                } else {
+                    " The fare goes on what you owe.".to_string()
+                }
+            } else {
+                String::new()
+            };
             return vec![
                 MenuItem::new(
                     format!("Board for {} dollars", fmt_grouped(offer.fare, 0)),
                     |s: &mut Self, ctx| s.board(ctx),
                 )
                 .help(format!(
-                    "Sails {sails}. You arrive {arrives}. {} off duty.",
+                    "Sails {sails}. You arrive {arrives}. {} off duty.{owed}",
                     span_text(span)
                 )),
                 MenuItem::new("Back", |s: &mut Self, ctx| s.go_back(ctx)),
@@ -364,7 +406,8 @@ pub(crate) fn load_booking_line(ctx: &mut GameContext, job: &Job) -> Option<Stri
     let sails = day_and_time_text(clock, sailing.departs_h + clock.shift_h, now, zone);
     let check_in = clock_text(to_local(sailing.check_in_by_h + clock.shift_h, zone));
     let town = ctx.world.spoken_city(&ferry.depart_city, None);
-    let mut line = format!("Booked on the ferry from {town}: sails {sails}, check in by {check_in}.");
+    let mut line =
+        format!("Booked on the ferry from {town}: sails {sails}, check in by {check_in}.");
     if is_owner_operator(&profile(ctx).business_status) {
         line.push_str(&format!(
             " The fare is {} dollars.",

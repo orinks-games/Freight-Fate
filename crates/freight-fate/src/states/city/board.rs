@@ -6,6 +6,7 @@ use std::collections::HashSet;
 
 use serde_json::Value;
 
+use ff_core::data::ferries::ferries;
 use ff_core::models::business::{
     build_business_settlement, has_weigh_station_transponder, is_owner_operator,
     BusinessSettlement, SettlementTerms, INDEPENDENT_AUTHORITY,
@@ -21,7 +22,6 @@ use ff_core::models::profile::Profile;
 use ff_core::models::trailers::{
     compatible_with_programs, owned_trailer_for_cargo, required_program_text,
 };
-use ff_core::data::ferries::ferries;
 use ff_core::pyfmt::{fmt_grouped, round_py_n};
 use ff_core::sim::hos::limits;
 
@@ -458,7 +458,10 @@ impl JobBoardState {
             .map(|&i| &self.jobs[i])
             .map(|job| {
                 if job.bobtail && job.ferry.is_some() {
-                    format!("a reposition to {} by ferry, no cargo", job.spoken_destination())
+                    format!(
+                        "a reposition to {} by ferry, no cargo",
+                        job.spoken_destination()
+                    )
                 } else if job.bobtail {
                     format!(
                         "a reposition to {}, \

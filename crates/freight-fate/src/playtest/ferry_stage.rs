@@ -49,7 +49,12 @@ pub fn stage_ferry_load(
             Some((r, arrive, from_port_mi))
         })
         .min_by(|a, b| a.2.total_cmp(&b.2))
-        .ok_or_else(|| format!("no ferry from {} carries a load toward {receiver_key}", depart.code))?;
+        .ok_or_else(|| {
+            format!(
+                "no ferry from {} carries a load toward {receiver_key}",
+                depart.code
+            )
+        })?;
     let (route, arrive, from_port_mi) = crossing;
     let cargo = driving.job.cargo.key;
     let receiver = world
