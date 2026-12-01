@@ -1,0 +1,47 @@
+//! The facility street pipeline: endpoints, local approaches, local geometry
+//! and facility street chains, written into the four `data/*.json` files the
+//! game loads. This module holds what every stage shares; each stage is a
+//! `cargo tools` command in a sibling module.
+
+pub mod approaches;
+pub mod approaches_coverage;
+pub mod approaches_merge;
+pub mod approaches_record;
+#[cfg(test)]
+mod approaches_tests;
+// Later stages (the re-screen, the street chains) still need items here.
+#[allow(dead_code)]
+pub mod clip;
+pub mod common;
+pub mod endpoints;
+pub mod endpoints_record;
+#[cfg(test)]
+mod endpoints_tests;
+pub mod local_approaches;
+#[cfg(test)]
+mod local_approaches_tests;
+pub mod local_geometry;
+#[cfg(test)]
+mod local_geometry_tests;
+pub mod matcher;
+pub mod matcher_tables;
+pub mod osm_router;
+// The chain build (the command's `OsmRouter`) is the first caller of the
+// router, the segments and the yard-road rule.
+#[allow(dead_code)]
+pub mod router;
+#[cfg(test)]
+mod router_tests;
+#[allow(dead_code)]
+pub mod screen;
+#[allow(dead_code)]
+pub mod segments;
+// The street-detail stage is its first caller.
+#[allow(dead_code)]
+pub mod street_chain;
+#[cfg(test)]
+mod street_chain_tests;
+#[allow(dead_code)]
+pub mod town;
+#[allow(dead_code)]
+pub mod yard_roads;

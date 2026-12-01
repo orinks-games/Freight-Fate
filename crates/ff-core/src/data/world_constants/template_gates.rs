@@ -400,6 +400,9 @@ pub const CURATED_COMPLETE_MARKET_CITY_KEYS: &[&str] = &[
     "deadhorse_ak_us",
     "fairbanks_ak_us",
     "fort_knox_ak_us",
+    // Haines carries its fuel stop and the Haines Packing plant (brief B,
+    // 2026-11-30), no stamped yard.
+    "haines_ak_us",
     "kenai_ak_us",
     "nikiski_ak_us",
     "north_pole_ak_us",

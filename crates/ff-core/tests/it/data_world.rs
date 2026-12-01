@@ -2455,7 +2455,6 @@ fn test_alaska_pass_through_fuel_towns_have_no_board_offers() {
         "delta_junction_ak_us",
         "coldfoot_ak_us",
         "soldotna_ak_us",
-        "haines_ak_us",
         "haines_junction_yt_ca",
     ] {
         assert!(
@@ -2489,6 +2488,7 @@ fn test_alaska_road_towns_of_2026_11_22_board_their_real_freight() {
         ("nikiski_ak_us", "Marathon Kenai Refinery"),
         ("port_mackenzie_ak_us", "Port MacKenzie"),
         ("skagway_ak_us", "Alaska Marine Lines Skagway"),
+        ("haines_ak_us", "Haines Packing Company"),
     ] {
         let city = world.cities.get(city_key).expect("new Alaska town");
         assert!(
@@ -2527,7 +2527,6 @@ fn test_alaska_stand_in_markets_preserve_authored_facilities() {
         "delta_junction_ak_us",
         "coldfoot_ak_us",
         "soldotna_ak_us",
-        "haines_ak_us",
         "haines_junction_yt_ca",
     ] {
         let city = world

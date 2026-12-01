@@ -3,6 +3,7 @@
 //! stays in the state it ships from.
 
 use super::{Candidate, JobBoard};
+use crate::models::carriers::LaneEnd;
 use crate::models::jobs::cross_border::{self, CarrierBase, LaneKind};
 use crate::models::jobs::{CargoType, MIN_JOB_DISTANCE_MI};
 
@@ -13,6 +14,101 @@ use crate::models::jobs::{CargoType, MIN_JOB_DISTANCE_MI};
 pub const SHIPS_IN_STATE: &str = "ships_in_state";
 
 impl<'w> JobBoard<'w> {
+    /// The longest load this carrier dispatches from `origin` to
+    /// `destination` at `level`, or `None` when it posts none on that lane
+    /// (`Carrier::lane_cap_mi`: a carrier with a highway home state runs a
+    /// load out or home on the level's cap alone, and away from home posts
+    /// only loads back). A carrier key the catalog does not know takes the
+    /// level's cap.
+    pub fn lane_cap_mi(
+        &self,
+        level: i64,
+        carrier_key: &str,
+        origin: &str,
+        destination: &str,
+    ) -> Option<f64> {
+        let level_cap = Self::distance_cap(level);
+        let Some(carrier) = crate::models::carriers::carrier(carrier_key) else {
+            return Some(level_cap);
+        };
+        let end = |key: &str| {
+            let (country, state_code) = self
+                .world
+                .cities
+                .get(key)
+                .map(|c| (c.country.as_str(), c.state_code.as_str()))
+                .unwrap_or(("US", ""));
+            LaneEnd {
+                country,
+                state_code,
+            }
+        };
+        carrier.lane_cap_mi(level_cap, end(origin), end(destination))
+    }
+
+    /// Whether this carrier may send a load from `origin` to `destination`
+    /// as far as its highway home state goes: always, unless the load is a
+    /// run out of that state to a town whose sites ship nothing, at this
+    /// level and with the credentials the driver holds, that the carrier
+    /// may haul back to the town the load left from and that town receives. A run out ends only where a load home
+    /// waits; a town that ships nothing for the way back (Watson Lake, Fort
+    /// Nelson) would set the driver down at an empty board.
+    pub(crate) fn run_out_has_load_home(
+        &self,
+        level: i64,
+        carrier_key: &str,
+        origin: &str,
+        destination: &str,
+        held: &[&str],
+    ) -> bool {
+        let Some(state) = crate::models::carriers::carrier(carrier_key)
+            .and_then(|c| c.highway_home_state.as_deref())
+        else {
+            return true;
+        };
+        let in_home = |key: &str| {
+            self.world
+                .cities
+                .get(key)
+                .is_some_and(|c| c.country == "US" && c.state_code == state)
+        };
+        if !in_home(origin) || in_home(destination) {
+            return true;
+        }
+        let Some(town) = self.world.cities.get(destination) else {
+            return false;
+        };
+        // Every road between Alaska and the rest of the United States
+        // crosses Canada, so a load home from the lower 48 is home transit.
+        let through = town.country == "US";
+        let kind = cross_border::lane_kind(
+            cross_border::carrier_base(carrier_key),
+            &town.country,
+            "US",
+            through,
+        );
+        if !cross_border::lane_permitted(kind, cross_border::carrier_runs_to_canada(carrier_key)) {
+            return false;
+        }
+        let Some(kind) = kind else {
+            return false;
+        };
+        // The way back to the town the load left from is in reach at this
+        // level (the same road), so a load home there means one is on the
+        // board.
+        let sea = self.lane_sea(destination, origin);
+        town.locations
+            .iter()
+            .filter(|loc| loc.min_level <= level)
+            .flat_map(|loc| Self::cargo_for_location(loc, "ships", Some(level)))
+            .filter_map(crate::models::jobs::cargo_type)
+            .any(|cargo| {
+                cargo.missing_credentials(held).is_empty()
+                    && cross_border::cargo_type_fits_lane(kind, sea, cargo)
+                    && self.city_receives(origin, cargo)
+            })
+    }
+
     fn country_of(&self, key: &str) -> &str {
         self.world
             .cities

@@ -420,6 +420,21 @@ fn generated_start_words(c: &carriers::Carrier, max: &str) -> (String, String, S
     };
     // The area is said once, in the summary: the start row reads the label
     // and the summary together.
+    if let Some(state) = highway_home_state_name(c) {
+        // A carrier that runs the highway out of its home state
+        // (`Carrier::lane_cap_mi`) says so; the state comes from the field.
+        return (
+            format!("{}: {tier} company driver", c.name),
+            format!(
+                "Loads of up to {max} miles in {area}. Longer runs leave {state} by road as \
+                 your level rises."
+            ),
+            format!(
+                "A {tier} company-driver start in {area}. Dispatch offers loads of up to {max} \
+                 miles, and longer runs out of {state} and back as your level rises. {equipment}"
+            ),
+        );
+    }
     (
         format!("{}: {tier} company driver", c.name),
         format!("Loads of up to {max} miles in {area}."),
@@ -428,6 +443,18 @@ fn generated_start_words(c: &carriers::Carrier, max: &str) -> (String, String, S
              miles. {equipment}"
         ),
     )
+}
+
+/// The spoken name of the state a carrier runs the highway out of ("Alaska"),
+/// read from the map's own cities in that state. `None` for a carrier with no
+/// `highway_home_state`.
+fn highway_home_state_name(c: &carriers::Carrier) -> Option<String> {
+    let code = c.highway_home_state.as_deref()?;
+    crate::data::world::get_world()
+        .cities
+        .values()
+        .find(|city| city.country == "US" && city.state_code == code)
+        .map(|city| city.state.clone())
 }
 
 /// The generated menu summary for `c` ("Loads of up to 600 miles in the

@@ -232,6 +232,30 @@ const COMMANDS: &[(&str, &str, Command)] = &[
     ),
     #[cfg(feature = "world")]
     (
+        "facility-endpoints",
+        "match each freight facility to a real OpenStreetMap site (dry run unless --write)",
+        world::facilities::endpoints::main,
+    ),
+    #[cfg(feature = "world")]
+    (
+        "local-approaches",
+        "name the nearest road to each curated facility, or a generated context for stand-ins (dry run unless --write)",
+        world::facilities::local_approaches::main,
+    ),
+    #[cfg(feature = "world")]
+    (
+        "local-geometry",
+        "turn each facility approach into a local geometry row, no OpenStreetMap (dry run unless --write)",
+        world::facilities::local_geometry::main,
+    ),
+    #[cfg(feature = "world")]
+    (
+        "facility-approaches",
+        "write each facility's street chain or a labelled fallback row (dry run unless --write)",
+        world::facilities::approaches::main,
+    ),
+    #[cfg(feature = "world")]
+    (
         "osm-stops",
         "list stop leads near a leg from OpenStreetMap, or place a curated stop list on the legs",
         world::layers::stops::main,

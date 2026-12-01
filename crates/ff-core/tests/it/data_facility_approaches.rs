@@ -303,3 +303,43 @@ fn test_facility_chains_never_say_unnamed_public_road() {
         "Start on North Williams Street."
     );
 }
+
+/// A chain from a ramp terminal is found by the node the exit's ramp ends
+/// at. A chain keyed to a node no interchange hands over at can never be
+/// driven, so every Canadian exit chain must start at a terminal some leg
+/// touching its city still carries.
+#[test]
+fn every_exit_chain_terminal_is_current() {
+    let w = world();
+    let mut terminals: std::collections::HashMap<&str, HashSet<i64>> =
+        std::collections::HashMap::new();
+    for leg in &w.legs {
+        for ix in leg.interchanges() {
+            if let Some(node) = ix.ramp_terminal_node_forward {
+                terminals.entry(leg.b.as_str()).or_default().insert(node);
+            }
+            if let Some(node) = ix.ramp_terminal_node_backward {
+                terminals.entry(leg.a.as_str()).or_default().insert(node);
+            }
+        }
+    }
+    let data = read_json("facility_approaches.json");
+    let mut chains = 0;
+    for (id, row) in data["approaches"].as_object().expect("approaches") {
+        let city = row["city"].as_str().unwrap_or_default();
+        if !city.ends_with("_ca") {
+            continue;
+        }
+        for chain in row["exit_chains"].as_array().into_iter().flatten() {
+            let node = chain["terminal_node"].as_i64().expect("terminal_node");
+            assert!(
+                terminals
+                    .get(city)
+                    .is_some_and(|nodes| nodes.contains(&node)),
+                "{id}: exit chain starts at node {node}, which no exit into {city} ends at"
+            );
+            chains += 1;
+        }
+    }
+    assert!(chains > 0, "no Canadian exit chains are baked");
+}

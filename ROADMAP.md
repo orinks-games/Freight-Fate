@@ -135,7 +135,16 @@ bookmarks usable.
 - [ ] (Found along the way) Six Florida legs named I-95 ride Florida's Turnpike for about 13 miles (West Palm Beach, Port St. Lucie, Coral Springs and Jacksonville to Miami and Palm Bay). The route is a reasonable truck choice; the label is what is wrong. Name the road the legs drive, or split the highway name where they change roads. On `feat/career-2.0` (2026-11-22, Florida and Georgia roads) Port Saint Lucie to Coral Springs and to Miami are renamed Florida's Turnpike, and West Palm Beach to Palm Bay is split at Port Saint Lucie with its southern piece on the Turnpike.
 - [ ] (Found along the way) Florida and Georgia roads (2026-11-22): billboards for the new legs, four tolls still unpriced, and seventeen long legs with no stop a tractor-trailer can use. Detail under "Florida and Georgia roads".
 - [ ] (Found along the way) Alabama, Mississippi and South Carolina roads (2026-11-23): billboards for the new legs, Grenada to Oxford off MS 7 for two posted bridges, and long legs with no stop a tractor-trailer can use. Detail under "Alabama, Mississippi and South Carolina roads".
-- [ ] (Found along the way, 2026-11-25) 60 US cities (all 36 towns of the missing roads pass, Alaska, Plattsburgh and Cape May among them) and all 149 Canadian cities have no street chains in `data/facility_approaches.json`, so a player leaving one of their sites starts on the leg and a delivery comes in on the made-up 5 mile approach (driven with Facility streets on: Reading to Lancaster left Sealed Air onto US-222 and docked at Armstrong World Industries). The builder was the Python `tools/build_facility_approaches.py`, deleted in a62d3e33; port it into `cargo tools` and build their chains. Its own small defect: the agent server's `start_at departure` fails from those cities, and the fallback it stages carries a generic load with the default destination type, so it calls a store a freight terminal.
+- [ ] (Found along the way, 2026-11-25) 60 US cities (all 36 towns of the missing roads pass, Alaska, Plattsburgh and Cape May among them) have no street chains in `data/facility_approaches.json`, so a player leaving one of their sites starts on the leg and a delivery comes in on the made-up 5 mile approach (driven with Facility streets on: Reading to Lancaster left Sealed Air onto US-222 and docked at Armstrong World Industries). The Canadian cities have chains since 2026-11-30 (next bullet). The builder was the Python `tools/build_facility_approaches.py`, deleted in a62d3e33; it is now `cargo tools facility-approaches`, with the street router, the yard-road rule and the street detail ported, but it routes Canadian cities only: the US run still needs the Census town boundaries read (the Canadian judge reads Statistics Canada's population centres) and the kept-chain matcher (`chain_match.py`) ported, since US rows carry chains from before the street detail. Its own small defect: the agent server's `start_at departure` fails from those cities, and the fallback it stages carries a generic load with the default destination type, so it calls a store a freight terminal.
+- [x] (Found along the way, 2026-11-30) Canadian street chains landed (2.0): of the 1,240 Canadian facilities, 437 stand at a real mapped site, and 320 of those now have a turn-by-turn street chain from the city (103 of the 150 cities have at least one), plus 620 chains from the ramp terminals a delivery can arrive at. Each street's limit is labelled: 633 miles read from a posted sign, 341 from the province's unposted default (in town or out, judged by Statistics Canada's 2021 population centres), 34 assumed past the driveway. The other 803 facilities sit on the city's representative spot and keep the made-up approach by design.
+- [ ] (Found along the way, 2026-11-30) 117 Canadian sites at a real mapped location have no chain: 73 because the roads at the site do not join the city's streets (a motorway, water or a closed road between, or the site was matched across town), 30 because the path is shorter than the playable floor, 7 over the search budget, 3 with a private yard road over a mile, 2 beyond 18 miles, 1 gated, 1 with no road near it. 47 cities have no chain at all. The disconnected ones are worth a look city by city.
+- [ ] (Found along the way, 2026-11-30) Street chains take the shortest path by miles, so a chain from a ramp can thread a run of residential streets where a truck would stay on the arterial (the Highway 410 exit 13 chain to the CN Brampton terminal names 24 streets). True of the US chains too. Weighting by road class, or refusing residential streets mid-chain, is a design call for the owner.
+- [ ] (Found along the way, 2026-11-30) On a long street chain the truck spends most of the chain at corner speed. Found when the exit assist matrix's pick moved to Abbotsford (6 km, eleven turns from the ramp): 15 of its 72 cases crawled under 5 mph for 10 to 17 minutes, 7 presets on the plain chain and all 8 with street lights and signs on, where the truck also stops about 400 metres short of a stop sign and inches up 20 metres at a time. A United States chain of the same shape (Bentonville Food Processing Plant from Fayetteville) fails the same 15 the same way, so it is the long chain, not the Canadian data. A person's drive of the Abbotsford chain on All assists at the relaxed pace (2026-11-30) held about 10 km/h through every short block, with cruise set to 60 on a 48 street, and built to the limit only on the one 1.6 km block. Unconfirmed reading: the speed keeper's corner window is sized in real seconds, so at the relaxed pace it covers a whole short block. The matrix is pinned to the Albert Lea chain it always drove until this is fixed; owner may promote.
+- [ ] (Found along the way, 2026-11-30) A posted Canadian limit is stored rounded to 5 mph (50 km/h reads 30) while the unposted default keeps the exact figure (50 km/h is 31.07), so the same sign value is two numbers in one chain. Check what the driver hears in km/h on each.
+- [ ] (Found along the way, 2026-11-29) The 259 hand-placed Canadian sites (the curated facilities in `cities.json`, against 258 facilities the road snap reached) should be their own endpoint: a curated pin that is already a checked location should be kept as the endpoint instead of being re-matched to the map. Owner decision pending.
+- [ ] (Found along the way, 2026-11-29) French and Canadian words are not in the site matcher: entrepot, usine, Loblaw, Sobeys and Canada Post find no match, so those chains are missed. Quebec has 43 of 110 facilities at a real site (39 percent) and Ontario 155 of 386 (40 percent), nearly equal today. "Metro" is not vetoed in general: Metro Distribution Centre and Metro Frozen Distribution Centre match as Toronto and Mississauga company yards and cross-docks. The passenger-rail veto blocks it only for the intermodal and rail-yard types. The veto did not know VIA Rail, so "Toronto Intermodal Ramp" matched "VIA Toronto Maintenance Centre", a passenger train shop. Fixed on 2026-11-29: VIA Rail is now vetoed, and that ramp matches CPKC Lambton Yard (3.9 miles out, so it keeps the made-up approach). No other Canadian row changed.
+- [ ] (Found along the way, 2026-11-29) The facility endpoint re-sweep was not ported to Rust, so a Canadian re-run rebuilds every row from the map instead of re-judging the rows already kept. Port it before the next Canadian pass.
+- [ ] (Found along the way, 2026-11-29) Canadian road labels carry the bare route number, for example "Boulevard Pierre-Ouellet (138)". Decide whether the number reads aloud as "Route 138" or "Highway 138".
 - [ ] (Found along the way, 2026-11-25) Elmira to Ithaca on NY 13 goes through the real roundabout at Newfield (OpenStreetMap way 909624721), about mile 23 of 31, and the GPS calls it as a bend: "Sharp left, too fast. Slow to 28 miles per hour." It has no roundabout call of its own.
 - [ ] (Found along the way) A whole-map run of the new layer builders (2026-11-05, dry run) would change most legs: lane counts and landmarks mostly by their source notes, villages by about 160 places, and low clearances from 118 legs to 543, mostly real posted bridges under 16 feet in the Northeast. Decide whether to apply it. The low clearances need no listening pass: the GPS no longer speaks them (2026-11-22).
 - [ ] (Found along the way, 2026-11-23) Cape Charles to Norfolk lacks bridge water sound across most of the Chesapeake crossing: the reverse leg has only a short Chesapeake Bay Bridge-Tunnel span, while the remaining catalogued spans are forward-only. Verify reverse spans from a current source before adding positions; do not copy forward offsets.
@@ -5347,6 +5356,28 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       Fairbanks, and Carlile and Lynden at Deadhorse (which replace the
       generated yard). Report:
       `/mnt/project-files/alaska-canada-freight/brief-1-report.md`.
+- [x] **Loads out of Alaska (2026-11-30, brief B of "Give Alaska drivers a
+      way out").** Copper River Seafoods and Alaska West Express in
+      Anchorage, and Alaska West Express in Fairbanks (its trait removed,
+      on Lynden's page), ship out of Alaska by road; Haines Packing Company
+      and the Alaska Marine Lines service center give Haines a board.
+      Chatanika Freight Lines carries `highway_home_state` (`AK`): a run
+      with one end in Alaska is capped by the level alone, a run inside
+      Alaska keeps 600 miles, away from Alaska its board posts only loads
+      home, and a run out ends only where a load home waits. Report:
+      `/mnt/project-files/alaska-way-out/brief-b-report.md`.
+- [ ] (Found along the way) About 1 load in 20 from Anchorage and Fairbanks
+      ends where there is no board for the driver: Nikiski and North Pole
+      (refineries whose fuel needs level 16 and the tank and hazmat
+      credentials) and the Fort Knox mine (receives only). A company
+      driver gets dispatch's paid empty move to the nearest town with a
+      load; an owner-operator meets an empty board and drives on empty.
+- [ ] (Found along the way) An owner-operator's boards at Skagway and
+      Haines post fewer than 8 loads from level 4 (Skagway 3.9 to 7.1,
+      Haines 3.5 to 7.0 loads a board): a board slot whose destination takes none of the
+      shipper's freight is dropped, not stepped past. Chatanika's boards
+      step past such a town (brief B); doing it for every carrier changes
+      boards map-wide and needs its own measurement.
 - [ ] (Found along the way) Ship days at the Port of Alaska: TOTE and Matson
       each sail twice a week from Tacoma (Port of Alaska fact sheet); loads
       off the ship could post on those days only.
@@ -6649,9 +6680,34 @@ a carrier slice (owner, 2026-10-26).
       Flying J travel centers, eight ONroute plazas (truck access
       assumed), Le Domaine fuel and the Réservoir-Dozois rest area on
       Mont-Laurier to Val-d'Or. Postings re-read with km/h kept.
-- [ ] (Found along the way) Second pass of Quebec and northern Ontario
-      stops: Petro-Canada and Ultramar truck stops on the 20 and 40, and
-      fuel on 11 and 17; those links are short and end in towns with fuel.
+- [x] (Found along the way) Second pass of Ontario and Quebec stops
+      (2026-11-28). Before it, 60 of 103 Ontario legs (about 4,400 of
+      8,800 miles) and 32 of 44 Quebec legs had no stop, Peterborough to
+      Ottawa (171 mi) and Barrie to North Bay (156 mi) among them. The
+      list in `docs/stops/ontario-quebec.json` grew from 16 to 106 stops,
+      100 of them with truck access read: 511 Ontario's truck rest area
+      list (every year-round ONroute centre, MTO lay-by, load check and
+      rest area with truck parking; the first pass's ONroutes now read
+      too), Transports Québec's Parc routier open data (year-round aires
+      de service, haltes and truckers' rest areas allowing heavy vehicles,
+      side from the record), and a contributor's check of Highway 69, 400
+      and 417 fuel stops. Six town stations stay assumed, each the only
+      diesel on its stretch.
+- [ ] (Found along the way) Sleep at a 511 Ontario lay-by or rest area
+      is derived from its being on the truck rest area list; no posted
+      time limit was read. A ministry statement on overnight stays would
+      make it a reading. Quebec haltes offer a break only for the same
+      reason.
+- [ ] (Found along the way) After the second pass, 70 of 103 Ontario
+      legs and 26 of 44 Quebec legs have a stop (about 1,600 and 1,300
+      miles without one). Still empty both ways: Longlac to Nipigon,
+      Ottawa to Pembroke, North Bay to Sudbury, Dryden to Ignace, Hearst
+      to Kapuskasing, Temiskaming Shores to Rouyn-Noranda, Rouyn-Noranda
+      to Val-d'Or, and Gatineau to Montreal; empty one way where the only
+      stops are one-sided: Montreal from Mont-Laurier, Trois-Rivières and
+      Sherbrooke, Dryden to Kenora. The Greater Toronto links are short
+      city legs. The 11 and 17 rest areas near Longlac and Petawawa are
+      seasonal on 511 and stay out; 13 off-map 511 sites were left out.
 - [x] (Found along the way) Quebec and Ontario exit lines named a road by
       its bare number ("exit 185 for 255"). `cargo tools osm-exit-routes`
       (2026-11-22) matches each bare number to the OpenStreetMap road
