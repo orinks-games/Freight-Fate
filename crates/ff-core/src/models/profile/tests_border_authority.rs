@@ -54,6 +54,31 @@ fn a_suspended_cdl_names_the_day_it_clears() {
 }
 
 #[test]
+fn a_major_offense_names_the_day_the_disqualification_clears() {
+    let mut p = independent("northstar", "seattle_wa_us");
+    p.driving_record.suspended_until_h = p.game_hours + 72.0;
+    p.driving_record.suspension_reason = crate::models::enforcement::SUSPENSION_MAJOR.to_string();
+    let (ok, reasons) = eligibility(&p);
+    assert!(!ok);
+    assert_eq!(reasons.len(), 1, "{reasons:?}");
+    assert!(
+        reasons[0].starts_with("Your CDL is disqualified until ") && reasons[0].ends_with('.'),
+        "{reasons:?}"
+    );
+}
+
+#[test]
+fn a_lifetime_disqualification_names_no_day_and_never_opens_the_row() {
+    let mut p = independent("northstar", "seattle_wa_us");
+    p.driving_record.lifetime_disqualified = true;
+    // No dated suspension at all: the lifetime flag alone keeps it closed.
+    p.driving_record.suspended_until_h = 0.0;
+    let (ok, reasons) = eligibility(&p);
+    assert!(!ok);
+    assert_eq!(reasons, vec!["Your CDL is disqualified for life."]);
+}
+
+#[test]
 fn a_record_over_the_review_floor_names_the_day_it_clears() {
     let mut p = independent("northstar", "seattle_wa_us");
     for _ in 0..4 {

@@ -138,6 +138,9 @@ pub struct Scenario {
     pub out_of_service_events: Option<i64>,
     /// Hours the CDL stays suspended from now; 0 clears a suspension.
     pub cdl_suspended_h: Option<f64>,
+    /// Why: suspended (the serious-violation ladder), disqualified (a major
+    /// offense) or lifetime (a second one, no date); clear lifts all three.
+    pub cdl_status: Option<String>,
     /// A full sleep taken: hours of service and fatigue reset.
     pub rested: bool,
     /// The first-run walkthrough taught again on the next drive.
@@ -609,6 +612,17 @@ impl Scenario {
             chain_repair_links: integer(args, "chain_repair_links")?,
             citations: integer(args, "citations")?,
             cdl_suspended_h: number(args, "cdl_suspended_h")?,
+            cdl_status: match text(args, "cdl_status")? {
+                None => None,
+                Some(word) => match word.to_lowercase().as_str() {
+                    w @ ("suspended" | "disqualified" | "lifetime" | "clear") => Some(w.to_string()),
+                    other => {
+                        return Err(format!(
+                            "cdl_status must be suspended, disqualified, lifetime or clear, not {other}"
+                        ))
+                    }
+                },
+            },
             out_of_service_events: integer(args, "out_of_service_events")?,
             rested: args.get("rested").and_then(Value::as_bool).unwrap_or(false),
             first_run: args
@@ -954,6 +968,31 @@ pub fn apply(ctx: &mut GameContext, scenario: &Scenario) -> Result<Vec<String>, 
         if let Some(hours) = scenario.cdl_suspended_h {
             p.driving_record.suspended_until_h = p.game_hours + hours.max(0.0);
             notes.push(format!("CDL suspended for {hours:.0} hours."));
+        }
+        if let Some(status) = scenario.cdl_status.as_deref() {
+            use ff_core::models::enforcement::{SUSPENSION_LIFETIME, SUSPENSION_MAJOR};
+            let record = &mut p.driving_record;
+            match status {
+                "clear" => {
+                    record.lifetime_disqualified = false;
+                    record.suspended_until_h = 0.0;
+                    record.suspension_reason.clear();
+                }
+                "lifetime" => {
+                    record.lifetime_disqualified = true;
+                    record.suspension_reason = SUSPENSION_LIFETIME.to_string();
+                }
+                "disqualified" => {
+                    record.lifetime_disqualified = false;
+                    record.suspension_reason = SUSPENSION_MAJOR.to_string();
+                }
+                _ => {
+                    record.lifetime_disqualified = false;
+                    record.suspension_reason =
+                        ff_core::models::enforcement::SUSPENSION_SERIOUS.to_string();
+                }
+            }
+            notes.push(format!("CDL status {status}."));
         }
         if let Some(count) = scenario.out_of_service_events {
             p.out_of_service_events = count;
