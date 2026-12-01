@@ -49,6 +49,7 @@ impl DrivingState {
         let clock = n(Action::Clock);
         let radio = n(Action::Radio);
         let favorite = n(Action::RadioFavorite);
+        let remove_favorite = n(Action::RadioRemoveFavorite);
         let radio_status = n(Action::RadioStatus);
         let now_playing = n(Action::RadioNowPlaying);
         let status = n(Action::Status);
@@ -187,10 +188,10 @@ impl DrivingState {
                 .to_string(),
         );
         lines.push(format!(
-            "{favorite} saves the station as a favorite or removes it."
+            "{favorite} saves the station as a favorite. {remove_favorite} removes it from favorites."
         ));
         lines.push(format!(
-            "{radio_status} speaks station, volume, and streamer-safe status."
+            "{radio_status} speaks station, favorite status, volume, and streamer-safe status."
         ));
         lines.push(format!(
             "{now_playing} speaks the song when the station sends it."
@@ -480,8 +481,9 @@ impl DrivingState {
             "{category_prev} or {category_next} changes the radio category."
         ));
         lines.push(format!(
-            "{radio} turns the radio on or off, {favorite} saves a favorite, \
-             {radio_status} reads radio status, and {now_playing} says what is playing."
+            "{radio} turns the radio on or off, {favorite} saves or removes a favorite, \
+             {radio_status} reads radio status including whether the station is a favorite, \
+             and {now_playing} says what is playing."
         ));
         lines.push("Start pauses and unpauses.".to_string());
         lines.push(

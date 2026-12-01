@@ -2862,6 +2862,10 @@ msgstr ""
 msgid "background"
 msgstr ""
 
+#: crates/ff-core/src/app_lifecycle.rs
+msgid "ending"
+msgstr ""
+
 #. placeholders: {path}
 #: crates/ff-core/src/assets_pack.rs
 msgid "Not a Freight Fate sound pack: {path}"
@@ -15252,11 +15256,19 @@ msgid "on"
 msgstr ""
 
 #: crates/ff-core/src/radio/state.rs
-msgid "streamer-safe"
+msgid "Favorite"
 msgstr ""
 
 #: crates/ff-core/src/radio/state.rs
-msgid "streamer-safe off"
+msgid "Not a favorite"
+msgstr ""
+
+#: crates/ff-core/src/radio/state.rs
+msgid "Streamer-safe"
+msgstr ""
+
+#: crates/ff-core/src/radio/state.rs
+msgid "Streamer-safe off"
 msgstr ""
 
 #. placeholders: {state}
@@ -15265,11 +15277,11 @@ msgstr ""
 msgid "Radio {state}."
 msgstr ""
 
-#. placeholders: {state}, {display_name}, {format}, {signal_label}, {round_py_int}, {safety}, {source}
+#. placeholders: {state}, {display_name}, {format}, {signal_label}, {round_py_int}, {safety}, {source}, {favorite}
 #: crates/ff-core/src/radio/state.rs
 msgid ""
 "Radio {state}. {display_name}, {format}. {signal_label}. Volume "
-"{round_py_int} percent. {safety}. Source: {source}."
+"{round_py_int} percent. {safety}. Source: {source}. {favorite}."
 msgstr ""
 
 #. placeholders: {source}
@@ -15375,6 +15387,16 @@ msgstr ""
 
 #: crates/ff-core/src/radio/state.rs
 msgid "The safety fallback is always on the dial."
+msgstr ""
+
+#. placeholders: {name}
+#: crates/ff-core/src/radio/state.rs
+msgid "{name} is already a favorite."
+msgstr ""
+
+#. placeholders: {name}
+#: crates/ff-core/src/radio/state.rs
+msgid "{name} is not a favorite."
 msgstr ""
 
 #. placeholders: {display_name}
@@ -23090,6 +23112,10 @@ msgid "Save the station as a favorite"
 msgstr ""
 
 #: crates/freight-fate/src/bindings.rs
+msgid "Remove the station from favorites"
+msgstr ""
+
+#: crates/freight-fate/src/bindings.rs
 msgid "Tune to the next radio station"
 msgstr ""
 
@@ -24769,12 +24795,12 @@ msgstr ""
 msgid "{position} of {count}."
 msgstr ""
 
-#: crates/freight-fate/src/states/base/menu.rs crates/freight-fate/src/states/career_setback.rs crates/freight-fate/src/states/newspaper.rs
-msgid "Repeat this line."
-msgstr ""
-
 #: crates/freight-fate/src/states/base/menu.rs crates/freight-fate/src/states/logbook.rs
 msgid "Return to the previous menu."
+msgstr ""
+
+#: crates/freight-fate/src/states/base/menu.rs crates/freight-fate/src/states/career_setback.rs crates/freight-fate/src/states/newspaper.rs
+msgid "Repeat this line."
 msgstr ""
 
 #: crates/freight-fate/src/states/base/menu.rs
@@ -26362,6 +26388,15 @@ msgstr ""
 
 #: crates/freight-fate/src/states/city/held_load.rs crates/freight-fate/src/states/city_pickup.rs crates/freight-fate/src/states/driving/snapshot.rs
 msgid "job"
+msgstr ""
+
+#: crates/freight-fate/src/states/city/terminal.rs
+msgid "Choose Back or use a two-finger scrub to return to the terminal."
+msgstr ""
+
+#: crates/freight-fate/src/states/city/terminal.rs
+msgid ""
+"Quit to main menu saves your career and returns you to the title screen."
 msgstr ""
 
 #. placeholders: {city_name}
@@ -31341,13 +31376,29 @@ msgid ""
 msgstr ""
 
 #. placeholders: {favorite}
+#. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_controls/help.rs
-msgid "{favorite} saves the station as a favorite or removes it."
+msgid "{favorite} saves the station as a favorite."
+msgstr ""
+
+#. placeholders: {favorite}, {remove_favorite}
+#: crates/freight-fate/src/states/driving_controls/help.rs
+msgid ""
+"{favorite} saves the station as a favorite. {remove_favorite} removes it "
+"from favorites."
+msgstr ""
+
+#. placeholders: {remove_favorite}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_controls/help.rs
+msgid "{remove_favorite} removes it from favorites."
 msgstr ""
 
 #. placeholders: {radio_status}
 #: crates/freight-fate/src/states/driving_controls/help.rs
-msgid "{radio_status} speaks station, volume, and streamer-safe status."
+msgid ""
+"{radio_status} speaks station, favorite status, volume, and streamer-safe "
+"status."
 msgstr ""
 
 #. placeholders: {now_playing}
@@ -31827,8 +31878,9 @@ msgstr ""
 #. placeholders: {radio}, {favorite}, {radio_status}, {now_playing}
 #: crates/freight-fate/src/states/driving_controls/help.rs
 msgid ""
-"{radio} turns the radio on or off, {favorite} saves a favorite, "
-"{radio_status} reads radio status, and {now_playing} says what is playing."
+"{radio} turns the radio on or off, {favorite} saves or removes a favorite, "
+"{radio_status} reads radio status including whether the station is a "
+"favorite, and {now_playing} says what is playing."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_controls/help.rs
@@ -48825,6 +48877,27 @@ msgstr ""
 
 #: crates/freight-fate/src/states/main_menu/touch_gestures.rs
 msgid ""
+"How far the phone tilts from level before it steers at all. A bigger number "
+"lets the phone shake or drift more without steering. Flick up or down to "
+"change it."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu/touch_gestures.rs
+msgid ""
+"How far the phone tilts from level before it steers at all. A bigger number "
+"lets the phone shake or drift more without steering. D-pad Right or Left "
+"changes it."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu/touch_gestures.rs
+msgid ""
+"How far the phone tilts from level before it steers at all. A bigger number "
+"lets the phone shake or drift more without steering. Right or Left arrow "
+"changes it."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu/touch_gestures.rs
+msgid ""
 "How far the phone tilts for full steering. A smaller number steers harder. "
 "Flick up or down to change it."
 msgstr ""
@@ -48864,6 +48937,11 @@ msgstr ""
 #. placeholders: {touch_tilt_full}
 #: crates/freight-fate/src/states/main_menu/touch_gestures.rs
 msgid "Tilt for full steering: {touch_tilt_full} degrees"
+msgstr ""
+
+#. placeholders: {touch_tilt_dead}
+#: crates/freight-fate/src/states/main_menu/touch_gestures.rs
+msgid "Tilt dead zone: {touch_tilt_dead} degrees"
 msgstr ""
 
 #. placeholders: {touch_deep_swipe_points}
@@ -50836,20 +50914,6 @@ msgid ""
 "raises it, Page Down or apostrophe lowers it."
 msgstr ""
 
-#. placeholders: {control_radio_favorite}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/main_menu_help.rs
-msgid "{control_radio_favorite} saves or removes a favorite."
-msgstr ""
-
-#. placeholders: {control_radio_favorite}, {control_radio_status}, {control_radio_now_playing}
-#: crates/freight-fate/src/states/main_menu_help.rs crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
-"{control_radio_favorite} saves or removes a favorite. "
-"{control_radio_status} reads station, reception, volume, and streamer-safe "
-"status. {control_radio_now_playing} reads available song information."
-msgstr ""
-
 #. placeholders: {control_radio_now_playing}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/main_menu_help.rs
@@ -50860,8 +50924,29 @@ msgstr ""
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/main_menu_help.rs
 msgid ""
-"{control_radio_status} reads station, reception, volume, and streamer-safe "
-"status."
+"{control_radio_status} reads station, favorite status, reception, volume, "
+"and streamer-safe status."
+msgstr ""
+
+#. placeholders: {key_radio_favorite}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help.rs
+msgid "{key_radio_favorite} saves a favorite."
+msgstr ""
+
+#. placeholders: {key_radio_favorite}, {key_radio_remove_favorite}, {control_radio_status}, {control_radio_now_playing}
+#: crates/freight-fate/src/states/main_menu_help.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"{key_radio_favorite} saves a favorite. {key_radio_remove_favorite} removes "
+"it. {control_radio_status} reads station, favorite status, reception, "
+"volume, and streamer-safe status. {control_radio_now_playing} reads "
+"available song information."
+msgstr ""
+
+#. placeholders: {key_radio_remove_favorite}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help.rs
+msgid "{key_radio_remove_favorite} removes it."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_help.rs
@@ -51563,9 +51648,9 @@ msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_help_phone.rs
 msgid ""
-"Radio status reads station, reception, volume, and streamer-safe status. "
-"What the radio is playing reads available song information. Both are under "
-"Radio and CB."
+"Save or remove a favorite under Radio and CB. Radio status reads station, "
+"favorite status, reception, volume, and streamer-safe status. What the "
+"radio is playing reads available song information."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_help_phone.rs
@@ -51964,6 +52049,12 @@ msgstr ""
 msgid ""
 "With Tilt steering on under Touch gestures, tilting the phone steers too. "
 "With lane keeping on full, a tilt changes one lane."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"If small movements of the phone steer, raise Tilt dead zone or Tilt for "
+"full steering under Touch gestures, so the phone has to tilt further."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_help_phone.rs
@@ -54015,6 +54106,27 @@ msgid ""
 "Type with the on-screen keyboard, then double tap. Flick left or right to "
 "review the letters, flick up or down with three fingers to jump to the "
 "start or end, and flick down with two fingers to cancel."
+msgstr ""
+
+#: crates/freight-fate/src/states/text_entry.rs
+msgid ""
+"Type with the on-screen keyboard. In the text field, choose Characters in "
+"the VoiceOver rotor, then flick up or down to move the cursor. Use Delete "
+"to remove the character before the cursor, Return to confirm, or a "
+"two-finger scrub to cancel."
+msgstr ""
+
+#: crates/freight-fate/src/states/text_entry.rs
+msgid ""
+"Type with your keyboard. Use the left and right arrow keys to review "
+"letters, Return to confirm, or Escape to cancel."
+msgstr ""
+
+#: crates/freight-fate/src/states/text_entry.rs
+msgid ""
+"In the text field, choose Characters in the VoiceOver rotor, then flick up "
+"or down to move the cursor. Use Return to confirm, or a two-finger scrub to "
+"cancel."
 msgstr ""
 
 #: crates/freight-fate/src/states/text_entry.rs

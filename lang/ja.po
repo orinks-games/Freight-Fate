@@ -2224,6 +2224,9 @@ msgstr ""
 msgid "background"
 msgstr ""
 
+msgid "ending"
+msgstr ""
+
 #. placeholders: {path}
 msgid "Not a Freight Fate sound pack: {path}"
 msgstr "Freight Fateのサウンドパックではありません：{path}"
@@ -12279,10 +12282,16 @@ msgstr "お気に入り"
 msgid "on"
 msgstr "オン"
 
-msgid "streamer-safe"
+msgid "Favorite"
+msgstr "お気に入りです"
+
+msgid "Not a favorite"
+msgstr "お気に入りではありません"
+
+msgid "Streamer-safe"
 msgstr "配信向け"
 
-msgid "streamer-safe off"
+msgid "Streamer-safe off"
 msgstr "配信向けオフ"
 
 #. placeholders: {state}
@@ -12290,13 +12299,13 @@ msgstr "配信向けオフ"
 msgid "Radio {state}."
 msgstr "ラジオ{state}。"
 
-#. placeholders: {state}, {display_name}, {format}, {signal_label}, {round_py_int}, {safety}, {source}
+#. placeholders: {state}, {display_name}, {format}, {signal_label}, {round_py_int}, {safety}, {source}, {favorite}
 msgid ""
 "Radio {state}. {display_name}, {format}. {signal_label}. Volume "
-"{round_py_int} percent. {safety}. Source: {source}."
+"{round_py_int} percent. {safety}. Source: {source}. {favorite}."
 msgstr ""
 "ラジオ{state}。{display_name}、{format}。{signal_label}。音量{round_py_int}パーセント。{saf"
-"ety}。出典：{source}。"
+"ety}。出典：{source}。{favorite}。"
 
 #. placeholders: {source}
 #. one sentence of a longer line
@@ -12382,6 +12391,14 @@ msgstr "{display_name}は放送していません。このセッションの間�
 
 msgid "The safety fallback is always on the dial."
 msgstr "安全用の予備局はいつでも選べます。"
+
+#. placeholders: {name}
+msgid "{name} is already a favorite."
+msgstr ""
+
+#. placeholders: {name}
+msgid "{name} is not a favorite."
+msgstr ""
 
 #. placeholders: {display_name}
 msgid "Removed {display_name} from favorites."
@@ -18511,6 +18528,9 @@ msgstr "ラジオのオンとオフ"
 msgid "Save the station as a favorite"
 msgstr "放送局をお気に入りに保存"
 
+msgid "Remove the station from favorites"
+msgstr ""
+
 msgid "Tune to the next radio station"
 msgstr "次のラジオ局に合わせる"
 
@@ -19922,11 +19942,11 @@ msgstr "選べる項目がありません。"
 msgid "{position} of {count}."
 msgstr "{count} 件中 {position} 件目。"
 
-msgid "Repeat this line."
-msgstr "この行を繰り返します。"
-
 msgid "Return to the previous menu."
 msgstr "前のメニューに戻ります。"
+
+msgid "Repeat this line."
+msgstr "この行を繰り返します。"
 
 msgid ""
 "Up and Down read a line at a time, Enter repeats it, Escape goes back."
@@ -21223,6 +21243,13 @@ msgstr ""
 
 msgid "job"
 msgstr "依頼"
+
+msgid "Choose Back or use a two-finger scrub to return to the terminal."
+msgstr "「Back」を選ぶか、2本指でZを描くとターミナルに戻ります。"
+
+msgid ""
+"Quit to main menu saves your career and returns you to the title screen."
+msgstr "「メインメニューに戻る」を選ぶと、キャリアが保存され、タイトル画面に戻ります。"
 
 #. placeholders: {city_name}
 msgid "You are in {city_name}."
@@ -25301,12 +25328,26 @@ msgid ""
 msgstr "Shift と選局キーでラジオ音量を 10 パーセントずつ変えます。ラジオがオンでもオフでも使えます。"
 
 #. placeholders: {favorite}
-msgid "{favorite} saves the station as a favorite or removes it."
-msgstr "{favorite} で局をお気に入りに保存、または解除します。"
+#. one sentence of a longer line
+msgid "{favorite} saves the station as a favorite."
+msgstr ""
+
+#. placeholders: {favorite}, {remove_favorite}
+msgid ""
+"{favorite} saves the station as a favorite. {remove_favorite} removes it "
+"from favorites."
+msgstr ""
+
+#. placeholders: {remove_favorite}
+#. one sentence of a longer line
+msgid "{remove_favorite} removes it from favorites."
+msgstr ""
 
 #. placeholders: {radio_status}
-msgid "{radio_status} speaks station, volume, and streamer-safe status."
-msgstr "{radio_status} は局、音量、配信セーフの状態を読み上げます。"
+msgid ""
+"{radio_status} speaks station, favorite status, volume, and streamer-safe "
+"status."
+msgstr ""
 
 #. placeholders: {now_playing}
 msgid "{now_playing} speaks the song when the station sends it."
@@ -25708,11 +25749,10 @@ msgstr "{category_prev} または {category_next} でラジオのカテゴリー
 
 #. placeholders: {radio}, {favorite}, {radio_status}, {now_playing}
 msgid ""
-"{radio} turns the radio on or off, {favorite} saves a favorite, "
-"{radio_status} reads radio status, and {now_playing} says what is playing."
+"{radio} turns the radio on or off, {favorite} saves or removes a favorite, "
+"{radio_status} reads radio status including whether the station is a "
+"favorite, and {now_playing} says what is playing."
 msgstr ""
-"{radio} でラジオのオンとオフ、{favorite} でお気に入りの保存、{radio_status} "
-"でラジオの状態、{now_playing} で再生中の曲を読み上げます。"
 
 msgid "Start pauses and unpauses."
 msgstr "Start でポーズと再開。"
@@ -39889,6 +39929,24 @@ msgstr ""
 "ます。スワイプとフリックでも操舵できます。右か左の矢印キーで切り替えます。"
 
 msgid ""
+"How far the phone tilts from level before it steers at all. A bigger number "
+"lets the phone shake or drift more without steering. Flick up or down to "
+"change it."
+msgstr ""
+
+msgid ""
+"How far the phone tilts from level before it steers at all. A bigger number "
+"lets the phone shake or drift more without steering. D-pad Right or Left "
+"changes it."
+msgstr ""
+
+msgid ""
+"How far the phone tilts from level before it steers at all. A bigger number "
+"lets the phone shake or drift more without steering. Right or Left arrow "
+"changes it."
+msgstr ""
+
+msgid ""
 "How far the phone tilts for full steering. A smaller number steers harder. "
 "Flick up or down to change it."
 msgstr "いっぱいまで操舵するのに、スマートフォンをどれだけ傾けるかです。数字が小さいほど強く曲がります。上か下にフリックで変えます。"
@@ -39921,6 +39979,10 @@ msgstr "傾き操舵：オフ"
 #. placeholders: {touch_tilt_full}
 msgid "Tilt for full steering: {touch_tilt_full} degrees"
 msgstr "いっぱいまで操舵する傾き：{touch_tilt_full}度"
+
+#. placeholders: {touch_tilt_dead}
+msgid "Tilt dead zone: {touch_tilt_dead} degrees"
+msgstr ""
 
 #. placeholders: {touch_deep_swipe_points}
 msgid "Deep swipe starts at: {touch_deep_swipe_points}"
@@ -41743,20 +41805,6 @@ msgid ""
 msgstr ""
 "Shift を押しながらだと、音量を10パーセントずつ変えます。Page Up かセミコロンで上げ、Page Down かアポストロフィーで下げます。"
 
-#. placeholders: {control_radio_favorite}
-#. one sentence of a longer line
-msgid "{control_radio_favorite} saves or removes a favorite."
-msgstr "{control_radio_favorite}でお気に入りに保存するか、外します。"
-
-#. placeholders: {control_radio_favorite}, {control_radio_status}, {control_radio_now_playing}
-msgid ""
-"{control_radio_favorite} saves or removes a favorite. "
-"{control_radio_status} reads station, reception, volume, and streamer-safe "
-"status. {control_radio_now_playing} reads available song information."
-msgstr ""
-"{control_radio_favorite}でお気に入りに保存するか、外します。{control_radio_status}で、局、受信状態、音量、"
-"配信向けモードの状態を読み上げます。{control_radio_now_playing}で、分かる範囲の曲の情報を読み上げます。"
-
 #. placeholders: {control_radio_now_playing}
 #. one sentence of a longer line
 msgid "{control_radio_now_playing} reads available song information."
@@ -41765,9 +41813,27 @@ msgstr "{control_radio_now_playing}で、分かる範囲の曲の情報を読み
 #. placeholders: {control_radio_status}
 #. one sentence of a longer line
 msgid ""
-"{control_radio_status} reads station, reception, volume, and streamer-safe "
-"status."
-msgstr "{control_radio_status}で、局、受信状態、音量、配信向けモードの状態を読み上げます。"
+"{control_radio_status} reads station, favorite status, reception, volume, "
+"and streamer-safe status."
+msgstr ""
+
+#. placeholders: {key_radio_favorite}
+#. one sentence of a longer line
+msgid "{key_radio_favorite} saves a favorite."
+msgstr ""
+
+#. placeholders: {key_radio_favorite}, {key_radio_remove_favorite}, {control_radio_status}, {control_radio_now_playing}
+msgid ""
+"{key_radio_favorite} saves a favorite. {key_radio_remove_favorite} removes "
+"it. {control_radio_status} reads station, favorite status, reception, "
+"volume, and streamer-safe status. {control_radio_now_playing} reads "
+"available song information."
+msgstr ""
+
+#. placeholders: {key_radio_remove_favorite}
+#. one sentence of a longer line
+msgid "{key_radio_remove_favorite} removes it."
+msgstr ""
 
 msgid ""
 "Radio status lists receivable stations. Use the Radio app to choose or "
@@ -42470,12 +42536,10 @@ msgstr ""
 "、Freight Fateの局、お気に入り、放送局やウェブの局があります。"
 
 msgid ""
-"Radio status reads station, reception, volume, and streamer-safe status. "
-"What the radio is playing reads available song information. Both are under "
-"Radio and CB."
+"Save or remove a favorite under Radio and CB. Radio status reads station, "
+"favorite status, reception, volume, and streamer-safe status. What the "
+"radio is playing reads available song information."
 msgstr ""
-"「ラジオの状態」で、局、受信状態、音量、配信向けモードの状態を読み上げます。「ラジオで流れている曲」で、わかる範囲の曲の情報を読み上げます。どちらも「ラ"
-"ジオと無線」にあります。"
 
 msgid ""
 "Original uses the licensed menu and Roadhouse tracks. Synthesized plays "
@@ -42844,6 +42908,11 @@ msgid ""
 "With Tilt steering on under Touch gestures, tilting the phone steers too. "
 "With lane keeping on full, a tilt changes one lane."
 msgstr "タッチジェスチャーで傾き操舵がオンなら、スマートフォンを傾けても操舵できます。レーンキープがフルのときは、傾けると1車線変わります。"
+
+msgid ""
+"If small movements of the phone steer, raise Tilt dead zone or Tilt for "
+"full steering under Touch gestures, so the phone has to tilt further."
+msgstr ""
 
 msgid ""
 "With lane keeping off and curve assistance off, swipe and hold toward a "
@@ -44659,6 +44728,24 @@ msgid ""
 msgstr ""
 "画面のキーボードで入力してから、ダブルタップします。左か右にフリックして文字を確認し、3本指で上か下にフリックすると最初か最後に移動し、2本指で下にフリ"
 "ックすると取り消します。"
+
+msgid ""
+"Type with the on-screen keyboard. In the text field, choose Characters in "
+"the VoiceOver rotor, then flick up or down to move the cursor. Use Delete "
+"to remove the character before the cursor, Return to confirm, or a "
+"two-finger scrub to cancel."
+msgstr ""
+
+msgid ""
+"Type with your keyboard. Use the left and right arrow keys to review "
+"letters, Return to confirm, or Escape to cancel."
+msgstr ""
+
+msgid ""
+"In the text field, choose Characters in the VoiceOver rotor, then flick up "
+"or down to move the cursor. Use Return to confirm, or a two-finger scrub to "
+"cancel."
+msgstr ""
 
 msgid "Text"
 msgstr "テキスト"

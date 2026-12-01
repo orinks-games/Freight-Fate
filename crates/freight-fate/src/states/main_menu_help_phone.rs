@@ -63,9 +63,9 @@ pub(super) static PHONE_LINES: &[(&str, Option<&str>, Option<&str>)] = &[
         None,
     ),
     (
-        "{{radio_favorite}} saves or removes a favorite. {{radio_status}} reads station, reception, volume, and streamer-safe status. {{radio_now_playing}} reads available song information.",
-        Some("{{radio_favorite}} saves or removes a favorite. {{radio_status}} reads station, reception, volume, and streamer-safe status. {{radio_now_playing}} reads available song information."),
-        Some("Radio status reads station, reception, volume, and streamer-safe status. What the radio is playing reads available song information. Both are under Radio and CB."),
+        "{{key:radio_favorite}} saves a favorite. {{key:radio_remove_favorite}} removes it. {{radio_status}} reads station, favorite status, reception, volume, and streamer-safe status. {{radio_now_playing}} reads available song information.",
+        Some("{{key:radio_favorite}} saves a favorite. {{key:radio_remove_favorite}} removes it. {{radio_status}} reads station, favorite status, reception, volume, and streamer-safe status. {{radio_now_playing}} reads available song information."),
+        Some("Save or remove a favorite under Radio and CB. Radio status reads station, favorite status, reception, volume, and streamer-safe status. What the radio is playing reads available song information."),
     ),
     (
         "Put M3U, M3U8, or PLS playlists in the Playlists folder inside your saves folder. Radio status gives the folder location and reloads the playlists when opened. Entries can be audio files, network paths, or stream addresses.",
@@ -216,6 +216,7 @@ pub(super) static TOUCH_PAGES: &[(&str, &str, &[&str])] = &[
             "Partial follows bends with gentle drift. Off leaves steering to you unless curve assistance is enabled. Swipe left or right and hold to steer.",
             "With partial or off, hold the swipe across the lane line to change lanes. A flick changes one lane with any lane keeping.",
             "With Tilt steering on under Touch gestures, tilting the phone steers too. With lane keeping on full, a tilt changes one lane.",
+            "If small movements of the phone steer, raise Tilt dead zone or Tilt for full steering under Touch gestures, so the phone has to tilt further.",
             "With the default steering guide, steer toward the side the engine sound moves to. Road noise tells you position: sound to the right means the truck sits right of center.",
             "With lane keeping off and curve assistance off, swipe and hold toward a called bend to follow the road. Lifting straightens the truck with the road.",
             "Hold one finger still for half a second to straighten the wheel. Your position within the lane remains yours to correct.",

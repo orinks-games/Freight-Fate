@@ -2,11 +2,15 @@
 //! opt-in "on duty" heartbeat to orinks.net.
 //!
 //! This module is the *only* place that knows about the Orinks presence API.
-//! Gameplay code reports the same broad [`PresenceState`] snapshots it
-//! already builds for Discord Rich Presence; this service posts the latest one
-//! to the live drivers board while the player is hauling, and clears it when
-//! they stop. The board then shows lines like "Road Star -- Driving: Chicago to
-//! Dallas -- steel coils, 45% there".
+//! Gameplay code reports the same broad [`PresenceState`] lines it already
+//! builds for Discord Rich Presence, tagged with what kind of screen sent them
+//! ([`OnlineReport`]). The duty machine in [`ff_core::online_duty`] decides
+//! whether the player is on the live drivers board: from the start of a drive
+//! until they quit to the main menu, close the game, or nothing happens for
+//! half an hour, with pauses, pickup docks and the terminal between loads
+//! all counting as on duty. This service posts what the machine says the
+//! board should show. The board then shows lines like "Road Star -- Driving:
+//! Chicago to Dallas -- steel coils, 45% there".
 //!
 //! Everything here is best-effort and non-fatal by design, mirroring
 //! `discord_presence`: if the player is offline, the site is down, or the
@@ -24,17 +28,14 @@
 //! tell which release a post came from -- moderation and bug triage data,
 //! never shown publicly.
 
-use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::{Arc, Mutex};
-use std::thread::{self, JoinHandle};
-use std::time::Duration;
+use std::sync::Arc;
 
 use serde_json::{json, Value};
 
+#[cfg(doc)]
 use crate::discord_presence::PresenceState;
-use crate::net::{self, wait_seconds, Event, Headers, NetError, SharedTransport, Tier, Transport};
+use crate::net::{self, Headers, NetError, SharedTransport, Tier, Transport};
 use crate::updater::{self, BuildInfo};
-use ff_core::sim::real_traffic::{wall_clock, Clock};
 
 /// The package version this build reports from source (`freight_fate.__version__`).
 pub const PACKAGE_VERSION: &str = env!("CARGO_PKG_VERSION");
@@ -76,33 +77,24 @@ pub const HEARTBEAT_INTERVAL_S: f64 = 150.0;
 // the update sooner than the next heartbeat -- but never more often than this.
 pub const MIN_CHANGE_INTERVAL_S: f64 = 15.0;
 
-// A None snapshot must persist this long before the sign-off is sent. The
-// hauling states report through brief sub-menus unevenly, and this grace
-// stops a two-second detour (a status screen, a confirmation prompt) from
-// bouncing the driver off and back onto the public board.
-pub const OFF_DUTY_GRACE_S: f64 = 20.0;
+// The duty machine's windows, defined beside it in ff-core: the grace after
+// the screens stop reporting, the half hour without a sign of life (the truck
+// covering ground, or the drive's line changing) or paused or at the terminal
+// that takes a driver off, and the minute a pause must last before the board
+// shows it. The server hides idle rows on the same half-hour clock
+// (PRESENCE_IDLE_MS in orinks-net's freightFate.ts), and a beat that carries
+// `alive` keeps a rolling driver's row inside it.
+pub use ff_core::online_duty::{IDLE_SIGNOFF_S, OFF_DUTY_GRACE_S, PAUSE_HOLD_S};
 
-// A truck parked on the road with the game left running reports the identical
-// snapshot for hours, and would squat the live board indefinitely while its
-// heartbeats run up the site's largest database cost. After this long without
-// any snapshot change the service signs off and goes quiet; any change --
-// rolling again, a new leg, pulling into a stop -- re-lists the driver within
-// MIN_CHANGE_INTERVAL_S. While actually driving the snapshot ticks every five
-// percent of route progress (deadheads included), which even the longest haul
-// clears in well under this window. The server hides idle rows on the same
-// clock (PRESENCE_IDLE_MS in orinks-net's freightFate.ts) so older builds
-// that never stop beating age off the board too.
-pub const IDLE_SIGNOFF_S: f64 = 30.0 * 60.0;
-
-// The pause menu's on-duty activity. A pause is not the end of a shift, so a
+// The paused board line's activity. A pause is not the end of a shift, so a
 // paused player stays on the drivers list (and nobody's duty watch calls them
-// off duty for a bathroom break) -- but a paused game has nothing new to say,
-// so the service posts this snapshot once and then sends no heartbeats at
-// all. The server holds a row that said this for the idle window instead of
-// the heartbeat one (PAUSED_ACTIVITY in orinks-net's freightFate.ts; keep the
-// two strings equal), so after IDLE_SIGNOFF_S the pause ages off like a
-// parked truck, with the one idle sign-off this service sends anyway.
-// Resuming is a change like any other and re-lists the driver in seconds.
+// off duty for a bathroom break). A pause shorter than PAUSE_HOLD_S tells the
+// board nothing; a longer one posts this once, with the drive's own detail,
+// and then sends no heartbeats at all. The server holds a row that said this
+// for the idle window instead of the heartbeat one (PAUSED_ACTIVITY in
+// orinks-net's freightFate.ts; keep the two strings equal), so after
+// IDLE_SIGNOFF_S the pause ages off with one sign-off. Resuming re-lists the
+// driver in seconds.
 pub const PAUSED_ACTIVITY: &str = "Paused";
 
 // The drivers-board detail ends with what the cab radio is playing, opened by
@@ -113,8 +105,6 @@ pub const PAUSED_ACTIVITY: &str = "Paused";
 // strips the same clause before dating a change (RADIO_CLAUSE in orinks-net's
 // freightFate.ts; keep the two strings equal).
 pub const RADIO_CLAUSE: &str = "listening to ";
-
-const WORKER_TICK_S: f64 = HEARTBEAT_INTERVAL_S;
 
 /// Overrides the Orinks site root, for development, tests and the staging
 /// agent session.
@@ -472,469 +462,7 @@ pub(crate) fn py_str(value: &Value) -> String {
     }
 }
 
-// -- presence service ---------------------------------------------------------
+mod service;
 
-/// Everything [`OnlinePresence::new`] takes; `Default` is the disabled,
-/// identity-less, real-network, threaded service the app builds.
-pub struct OnlinePresenceOptions {
-    pub enabled: bool,
-    pub identity: Option<OnlineIdentity>,
-    pub heartbeat_s: f64,
-    pub min_change_s: f64,
-    pub off_duty_grace_s: f64,
-    pub idle_signoff_s: f64,
-    pub clock: Clock,
-    pub transport: SharedTransport,
-    pub threaded: bool,
-}
-
-impl Default for OnlinePresenceOptions {
-    fn default() -> Self {
-        Self {
-            enabled: false,
-            identity: None,
-            heartbeat_s: HEARTBEAT_INTERVAL_S,
-            min_change_s: MIN_CHANGE_INTERVAL_S,
-            off_duty_grace_s: OFF_DUTY_GRACE_S,
-            idle_signoff_s: IDLE_SIGNOFF_S,
-            clock: wall_clock(),
-            transport: default_transport(),
-            threaded: true,
-        }
-    }
-}
-
-#[derive(Default)]
-struct PresenceState2 {
-    desired: Option<PresenceState>,
-    last_sent: Option<PresenceState>,
-    last_send_t: Option<f64>,
-    on_board: bool,
-    none_since: Option<f64>,
-    desired_changed_t: Option<f64>,
-    // The last post failed and nothing has changed since. Its retry waits for
-    // the heartbeat: a refused driver or an unreachable site used to be asked
-    // again on every change window (or, for a sign-off, every worker wake).
-    failed: bool,
-}
-
-struct Inner {
-    identity: Mutex<Option<OnlineIdentity>>,
-    enabled: AtomicBool,
-    heartbeat: f64,
-    min_change: f64,
-    off_duty_grace: f64,
-    idle_signoff: f64,
-    clock: Clock,
-    transport: SharedTransport,
-    threaded: bool,
-    state: Mutex<PresenceState2>,
-    wake: Event,
-    stop: Event,
-    thread: Mutex<Option<JoinHandle<()>>>,
-    started: AtomicBool,
-}
-
-/// Best-effort heartbeat sender for the live drivers board.
-///
-/// Gameplay calls [`update`](Self::update) with the active state's on-duty
-/// [`PresenceState`] (or `None` when the player is not hauling); it returns
-/// immediately. A worker thread owns all HTTP: it posts a heartbeat every
-/// [`HEARTBEAT_INTERVAL_S`], pushes activity changes sooner (throttled), and
-/// posts one empty-activity request to leave the board when the player goes
-/// off duty. [`shutdown`](Self::shutdown) sends that sign-off too.
-///
-/// The worker is optional (`threaded: false`) so tests can drive the exact
-/// same schedule/send logic synchronously with an injected clock and
-/// transport.
-#[derive(Clone)]
-pub struct OnlinePresence {
-    inner: Arc<Inner>,
-}
-
-impl OnlinePresence {
-    pub fn new(options: OnlinePresenceOptions) -> Self {
-        let enabled = options.enabled && options.identity.is_some();
-        Self {
-            inner: Arc::new(Inner {
-                identity: Mutex::new(options.identity),
-                enabled: AtomicBool::new(enabled),
-                heartbeat: options.heartbeat_s.max(1.0),
-                min_change: options.min_change_s.max(0.0),
-                off_duty_grace: options.off_duty_grace_s.max(0.0),
-                idle_signoff: options.idle_signoff_s.max(1.0),
-                clock: options.clock,
-                transport: options.transport,
-                threaded: options.threaded,
-                state: Mutex::new(PresenceState2::default()),
-                wake: Event::new(),
-                stop: Event::new(),
-                thread: Mutex::new(None),
-                started: AtomicBool::new(false),
-            }),
-        }
-    }
-
-    // -- public API -----------------------------------------------------------
-
-    pub fn enabled(&self) -> bool {
-        self.inner.enabled.load(Ordering::SeqCst)
-    }
-
-    /// Adopt freshly confirmed credentials (from the setup flow).
-    pub fn set_identity(&self, identity: Option<OnlineIdentity>) {
-        let none = identity.is_none();
-        *self.inner.identity.lock().unwrap() = identity;
-        if none {
-            self.set_enabled(false);
-        }
-    }
-
-    /// Begin the worker after app initialisation. Safe when disabled.
-    pub fn start(&self) {
-        if !self.enabled() || self.inner.started.load(Ordering::SeqCst) {
-            return;
-        }
-        self.inner.started.store(true, Ordering::SeqCst);
-        self.inner.stop.clear();
-        if self.inner.threaded {
-            let inner = Arc::clone(&self.inner);
-            let handle = thread::Builder::new()
-                .name("online-presence".to_string())
-                .spawn(move || inner.run())
-                .ok();
-            *self.inner.thread.lock().unwrap() = handle;
-        } else {
-            self.inner.pump();
-        }
-    }
-
-    /// Report the latest on-duty snapshot; `None` means off duty.
-    pub fn update(&self, state: Option<PresenceState>) {
-        if !self.enabled() {
-            return;
-        }
-        {
-            let mut st = self.inner.state.lock().unwrap();
-            if state == st.desired {
-                return;
-            }
-            // Any genuine change restarts the idle clock; the dedupe above
-            // means a parked truck re-reporting the same snapshot does not,
-            // and neither does the radio moving on to its next song.
-            if drive_key(state.as_ref()) != drive_key(st.desired.as_ref()) {
-                st.desired_changed_t = Some((self.inner.clock)());
-            }
-            st.desired = state;
-            st.failed = false;
-        }
-        if self.inner.threaded {
-            self.inner.wake.set();
-        } else {
-            self.inner.pump();
-        }
-    }
-
-    /// Toggle at runtime (from the settings menu).
-    pub fn set_enabled(&self, enabled: bool) {
-        let enabled = enabled && self.inner.identity.lock().unwrap().is_some();
-        if enabled == self.enabled() {
-            return;
-        }
-        self.inner.enabled.store(enabled, Ordering::SeqCst);
-        if enabled {
-            {
-                // Throwing the switch is proof the player is here, so the
-                // idle clock starts over rather than keeping them off.
-                let mut st = self.inner.state.lock().unwrap();
-                st.last_sent = None;
-                st.last_send_t = None;
-                st.desired_changed_t = Some((self.inner.clock)());
-            }
-            self.start();
-        } else {
-            self.inner.stop_worker();
-            self.inner.sign_off(0.0); // fire and forget; never stalls the menu
-        }
-    }
-
-    /// Leave the board and stop the worker. Never raises.
-    pub fn shutdown(&self) {
-        self.inner.stop_worker();
-        self.inner.sign_off(2.0);
-    }
-
-    /// Send at most one request: a change, a heartbeat, or a sign-off.
-    /// Public so tests can drive the synchronous service step by step.
-    pub fn pump(&self) {
-        self.inner.pump();
-    }
-}
-
-impl Inner {
-    fn enabled(&self) -> bool {
-        self.enabled.load(Ordering::SeqCst)
-    }
-
-    fn stop_worker(&self) {
-        self.stop.set();
-        self.wake.set();
-        let handle = self.thread.lock().unwrap().take();
-        if let Some(handle) = handle {
-            join_with_timeout(handle, Duration::from_secs(2));
-        }
-        self.started.store(false, Ordering::SeqCst);
-        self.stop.clear();
-    }
-
-    fn run(&self) {
-        while !self.stop.is_set() {
-            self.pump();
-            wait_seconds(&self.wake, self.worker_wait());
-            self.wake.clear();
-        }
-    }
-
-    /// Seconds until the next pump: the rest of the off-duty grace when a
-    /// sign-off is brewing, soon for a pending change (once the change
-    /// throttle allows it), otherwise the next scheduled heartbeat.
-    fn worker_wait(&self) -> f64 {
-        let now = (self.clock)();
-        let st = self.state.lock().unwrap();
-        let pending = st.desired != st.last_sent;
-        if st.desired.is_none() {
-            let Some(none_since) = st.none_since else {
-                return WORKER_TICK_S;
-            };
-            if !st.on_board {
-                return WORKER_TICK_S;
-            }
-            let until_grace = self.off_duty_grace - (now - none_since);
-            let until_retry = match (st.failed, st.last_send_t) {
-                (true, Some(t)) => self.heartbeat - (now - t),
-                _ => 0.0,
-            };
-            return until_grace.max(until_retry).max(0.05);
-        }
-        // Idle and already signed off: nothing to send until a change, and a
-        // new song is not one. (Idle but still on the board falls through, so
-        // the sign-off -- or a failed sign-off's retry -- runs on the
-        // heartbeat cadence like any post.)
-        if !st.on_board && idle_for(&st, now) >= self.idle_signoff {
-            return WORKER_TICK_S;
-        }
-        // Paused and listed as such: nothing to send until the idle sign-off.
-        // Once that is due it falls through too, so a failed one waits out the
-        // heartbeat instead of being posted again on every 50 ms wake.
-        if !pending
-            && st.on_board
-            && idle_for(&st, now) < self.idle_signoff
-            && st
-                .desired
-                .as_ref()
-                .is_some_and(|d| d.activity == PAUSED_ACTIVITY)
-        {
-            return (self.idle_signoff - idle_for(&st, now)).max(0.05);
-        }
-        let Some(last_send_t) = st.last_send_t else {
-            return WORKER_TICK_S;
-        };
-        let until_heartbeat = self.heartbeat - (now - last_send_t);
-        if pending && !st.failed {
-            let until_change = self.min_change - (now - last_send_t);
-            return until_heartbeat.min(until_change).max(0.05);
-        }
-        until_heartbeat.max(0.05)
-    }
-
-    fn pump(&self) {
-        if self.stop.is_set() || !self.enabled() || self.identity.lock().unwrap().is_none() {
-            return;
-        }
-        let now = (self.clock)();
-        let (desired, last_sent, on_board, none_since, last_send_t, idle, failed) = {
-            let st = self.state.lock().unwrap();
-            (
-                st.desired.clone(),
-                st.last_sent.clone(),
-                st.on_board,
-                st.none_since,
-                st.last_send_t,
-                idle_for(&st, now),
-                st.failed,
-            )
-        };
-        let since_send = last_send_t.map(|t| now - t);
-
-        let Some(desired) = desired else {
-            // Off duty: after a short grace (so a transient sub-menu does not
-            // bounce the driver off the board), one sign-off request.
-            if !on_board {
-                return;
-            }
-            let none_since = match none_since {
-                Some(t) => t,
-                None => {
-                    self.state.lock().unwrap().none_since = Some(now);
-                    now
-                }
-            };
-            if now - none_since < self.off_duty_grace {
-                return;
-            }
-            if failed && since_send.is_some_and(|s| s < self.heartbeat) {
-                return;
-            }
-            let ok = self.post("", "");
-            let mut st = self.state.lock().unwrap();
-            if ok {
-                st.on_board = false;
-                st.last_sent = None;
-            }
-            st.failed = !ok;
-            st.last_send_t = Some(now);
-            return;
-        };
-
-        self.state.lock().unwrap().none_since = None;
-        let changed = Some(&desired) != last_sent.as_ref();
-        if idle >= self.idle_signoff {
-            // The same drive for this long means a parked truck and an absent
-            // player: leave the board and stop heartbeating, whatever the
-            // radio has moved on to since. Any real change restarts the idle
-            // clock, so the next one re-lists the driver.
-            if on_board {
-                if failed && since_send.is_some_and(|s| s < self.heartbeat) {
-                    return;
-                }
-                let ok = self.post("", "");
-                let mut st = self.state.lock().unwrap();
-                if ok {
-                    st.on_board = false;
-                }
-                st.failed = !ok;
-                st.last_send_t = Some(now);
-            }
-            return;
-        }
-        let due = if changed && !failed && since_send.is_none_or(|s| s >= self.min_change) {
-            true // send the change now
-        } else if desired.activity == PAUSED_ACTIVITY && !failed {
-            // A paused game has said its one word; the server holds a paused
-            // row for the idle window without beats, and the idle sign-off
-            // above is the next thing it hears.
-            false
-        } else {
-            // steady-state heartbeat keeps the TTL alive
-            since_send.is_none_or(|s| s >= self.heartbeat)
-        };
-        if !due {
-            return; // nothing due yet
-        }
-
-        let ok = self.post(&desired.activity, &desired.detail);
-        let mut st = self.state.lock().unwrap();
-        if ok {
-            st.on_board = true;
-            st.last_sent = Some(desired);
-        }
-        st.failed = !ok;
-        // Count failures as attempts too, so an unreachable site is retried on
-        // the heartbeat schedule instead of every worker wake-up.
-        st.last_send_t = Some(now);
-    }
-
-    fn post(&self, activity: &str, detail: &str) -> bool {
-        let identity = match self.identity.lock().unwrap().clone() {
-            Some(id) => id,
-            None => return false,
-        };
-        let reply = self.transport.call(
-            &presence_api_url("presence"),
-            Some(&json!({
-                "driverId": identity.driver_id,
-                "activity": activity,
-                "detail": detail,
-            })),
-            &identity.auth_headers(),
-            None,
-        );
-        match reply {
-            Ok(reply) => truthy(reply.get("ok")),
-            Err(e) => {
-                log::debug!("Online presence post failed: {e}");
-                false
-            }
-        }
-    }
-
-    /// Best-effort empty-activity post so the board drops us promptly.
-    ///
-    /// Called from the game loop (settings toggle) and from shutdown, so the
-    /// post runs on its own short-lived thread: a slow or unreachable site
-    /// must never freeze the game. The board's TTL cleans up anyway if the
-    /// post is lost. Synchronous mode keeps tests deterministic.
-    fn sign_off(self: &Arc<Self>, wait_s: f64) {
-        {
-            let mut st = self.state.lock().unwrap();
-            if !st.on_board {
-                return;
-            }
-            st.on_board = false;
-            st.last_sent = None;
-        }
-        if !self.threaded {
-            self.post("", "");
-            return;
-        }
-        let inner = Arc::clone(self);
-        let done = Arc::new(Event::new());
-        let flag = Arc::clone(&done);
-        let _ = thread::Builder::new()
-            .name("online-sign-off".to_string())
-            .spawn(move || {
-                inner.post("", "");
-                flag.set();
-            });
-        if wait_s > 0.0 {
-            wait_seconds(&done, wait_s);
-        }
-    }
-}
-
-/// The part of a snapshot that says what the truck is doing: everything but
-/// the radio clause, which changes with every song on its own.
-fn drive_key(state: Option<&PresenceState>) -> Option<(&str, &str)> {
-    state.map(|s| (s.activity.as_str(), without_radio(&s.detail)))
-}
-
-/// `detail` with the trailing radio clause (see [`RADIO_CLAUSE`]) removed.
-pub fn without_radio(detail: &str) -> &str {
-    if detail.starts_with(RADIO_CLAUSE) {
-        return "";
-    }
-    match detail.find(&format!(", {RADIO_CLAUSE}")) {
-        Some(i) => &detail[..i],
-        None => detail,
-    }
-}
-
-/// Seconds the desired snapshot's drive has gone unchanged.
-fn idle_for(st: &PresenceState2, now: f64) -> f64 {
-    match st.desired_changed_t {
-        Some(t) => now - t,
-        None => 0.0,
-    }
-}
-
-/// `thread.join(timeout=...)`: wait for the worker, but never hang the game
-/// on it. A thread that outlives the wait is detached.
-pub(crate) fn join_with_timeout(handle: JoinHandle<()>, timeout: Duration) {
-    let deadline = std::time::Instant::now() + timeout;
-    while !handle.is_finished() && std::time::Instant::now() < deadline {
-        thread::sleep(Duration::from_millis(5));
-    }
-    if handle.is_finished() {
-        let _ = handle.join();
-    }
-}
+pub(crate) use service::join_with_timeout;
+pub use service::{without_radio, DutyStatus, OnlinePresence, OnlinePresenceOptions, OnlineReport};

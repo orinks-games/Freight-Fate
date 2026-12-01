@@ -536,6 +536,25 @@ impl PlayerInputFrame<'_> {
         }
     }
 
+    /// The drivers-board duty state and its clocks (`ff_core::online_duty`),
+    /// for the agent server's `status`.
+    pub fn duty_state(&self) -> String {
+        self.app.ctx.services.online.duty_status().line()
+    }
+
+    /// The agent server's `duty_clocks`: set the duty clocks, and the DUTY
+    /// line they leave.
+    pub fn set_duty_clocks(
+        &mut self,
+        quiet_s: Option<f64>,
+        paused_s: Option<f64>,
+        terminal_s: Option<f64>,
+    ) -> String {
+        let online = &self.app.ctx.services.online;
+        online.set_duty_clocks(quiet_s, paused_s, terminal_s);
+        online.duty_status().line()
+    }
+
     pub fn cloud_resume_state(&self) -> ff_core::cloud_resume::CheckState {
         self.app.ctx.cloud_saves_service().resume_state()
     }
@@ -1954,6 +1973,16 @@ impl App {
             },
             None => Vec::new(),
         };
+        #[cfg(target_os = "ios")]
+        if let Some((text, cursor)) = self
+            .shell
+            .as_mut()
+            .and_then(SdlShell::take_native_field_edit)
+        {
+            if let Some(state) = self.ctx.state() {
+                state.borrow_mut().apply_ios_field_edit(&text, cursor);
+            }
+        }
         // The pad's own presses, not the queued ones (the agent server and
         // tests press the game's buttons, which are already the roles).
         events = self
@@ -2002,11 +2031,21 @@ impl App {
         let Some(shell) = self.shell.as_mut() else {
             return;
         };
-        let open = self.ctx.state().is_some_and(|state| {
-            state
-                .try_borrow()
-                .is_ok_and(|state| state.captures_text_input())
-        });
+        let state = self.ctx.state();
+        let state = state.as_ref().and_then(|state| state.try_borrow().ok());
+        let open = state
+            .as_ref()
+            .is_some_and(|state| state.captures_text_input());
+        #[cfg(target_os = "ios")]
+        let open = {
+            let field = if open && sdl_shell::voice_over_running() {
+                state.as_ref().and_then(|state| state.ios_field())
+            } else {
+                None
+            };
+            let native = shell.set_native_field(field, |label| self.ctx.tr(label));
+            open && !native
+        };
         shell.set_text_field(open);
         let practice = self.touch_mode() == crate::touch::TouchMode::Practice;
         let shared = self.ctx.settings.touch_shared_recogniser;
