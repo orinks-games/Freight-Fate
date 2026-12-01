@@ -441,6 +441,7 @@ from the words, and synonyms cost them a re-read.
 | What the carrier owes for freight it damaged | freight claim | damages, cargo insurance, write-off | `CargoSettlement.claim_value` |
 | The receiver refusing a load outright | the receiver refused the load | bounced, returned, kicked back | `CARGO_OUTCOME_REJECTED` |
 | The Mexican city a southbound load is finally bound for, spoken on the load card and at the yard; never a place the truck drives | consignee; "for consignee Saltillo, Coahuila" | destination (that is the yard's US city), receiver (that is the yard), customer | `border_yards.json` `consignees` |
+| The filing that lets a driver on their own authority haul loads that leave the country | Canadian authority (US-based driver); US authority (Canadian-based driver) | cross-border authority, border permit, customs license, bond (that is the in-bond guarantee) | `models::border_authority::BorderAuthority`, `Profile::lane_authority` |
 | The papers a load crossing once is filed under, checked at its one booth | eManifest; "checks the eManifest filed for this load" | customs papers, declaration, paperwork | `BoothPapers::Ordinary`, `states/driving_border.rs` |
 | The guarantee that lets a home load (lower 48 to Alaska) ride through the other country without entering its commerce | bond; "the bond is closed" | customs bond (on its own), surety, T&E | `sim::bond::BondState` |
 | A load riding through the other country under that guarantee | in bond; "Cleared in bond." | in transit (on its own), sealed, bonded load | `BondState::InBond` |

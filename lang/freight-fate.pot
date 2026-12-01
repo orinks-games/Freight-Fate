@@ -8845,6 +8845,39 @@ msgstr ""
 msgid "Co-driver"
 msgstr ""
 
+#: crates/ff-core/src/models/border_authority.rs crates/ff-core/src/models/exchange.rs crates/freight-fate/src/online_activation.rs
+msgid "pending"
+msgstr ""
+
+#: crates/ff-core/src/models/border_authority.rs crates/ff-core/src/sim/road_texture.rs crates/freight-fate/src/app/key_probe.rs
+msgid "held"
+msgstr ""
+
+#: crates/ff-core/src/models/border_authority.rs
+msgid "US authority"
+msgstr ""
+
+#: crates/ff-core/src/models/border_authority.rs
+msgid "Canadian authority"
+msgstr ""
+
+#: crates/ff-core/src/models/border_authority.rs crates/freight-fate/src/states/driving_border.rs
+msgid "the United States"
+msgstr ""
+
+#: crates/ff-core/src/models/border_authority.rs crates/freight-fate/src/states/city_business/carrier_move.rs crates/freight-fate/src/states/driving_border.rs
+msgid "Canada"
+msgstr ""
+
+#: crates/ff-core/src/models/border_authority.rs
+msgid ""
+"US authority approved. Dispatch now lists loads into the United States."
+msgstr ""
+
+#: crates/ff-core/src/models/border_authority.rs
+msgid "Canadian authority approved. Dispatch now lists loads into Canada."
+msgstr ""
+
 #. placeholders: {label}, {grouped}
 #: crates/ff-core/src/models/business.rs crates/ff-core/src/models/settlement.rs
 msgid "{label} {grouped} dollars"
@@ -12440,10 +12473,6 @@ msgstr ""
 msgid "contract"
 msgstr ""
 
-#: crates/ff-core/src/models/exchange.rs crates/freight-fate/src/online_activation.rs
-msgid "pending"
-msgstr ""
-
 #: crates/ff-core/src/models/exchange.rs
 msgid "completed"
 msgstr ""
@@ -13280,6 +13309,22 @@ msgstr ""
 #. placeholders: {city}
 #: crates/ff-core/src/models/profile.rs
 msgid "your terminal in {city}"
+msgstr ""
+
+#. placeholders: {grouped}
+#: crates/ff-core/src/models/profile/border_authority.rs
+msgid "Have {grouped} dollars for the application."
+msgstr ""
+
+#. placeholders: {clears_text}
+#: crates/ff-core/src/models/profile/border_authority.rs
+msgid "Your CDL is suspended until {clears_text}."
+msgstr ""
+
+#. placeholders: {record_review_clears_text}
+#: crates/ff-core/src/models/profile/border_authority.rs
+msgid ""
+"Your record holds the application back until {record_review_clears_text}."
 msgstr ""
 
 #: crates/ff-core/src/models/profile/carryover.rs crates/ff-core/src/models/profile/serialize.rs crates/ff-core/src/models/profile.rs
@@ -18113,10 +18158,6 @@ msgstr ""
 msgid "invented"
 msgstr ""
 
-#: crates/ff-core/src/sim/road_texture.rs crates/freight-fate/src/app/key_probe.rs
-msgid "held"
-msgstr ""
-
 #: crates/ff-core/src/sim/road_texture/song.rs
 msgid "derived from build year"
 msgstr ""
@@ -22018,9 +22059,16 @@ msgstr ""
 msgid "You take the wheel {start_mi} miles up the road."
 msgstr ""
 
-#. placeholders: {key}, {buy_in_paid}
+#. placeholders: {max}
 #: crates/freight-fate/src/app.rs
-msgid "business_stage {key}; buy_in_paid {buy_in_paid}"
+msgid "pending, ready in {max} hours"
+msgstr ""
+
+#. placeholders: {key}, {buy_in_paid}, {border}, {base_country}
+#: crates/freight-fate/src/app.rs
+msgid ""
+"business_stage {key}; buy_in_paid {buy_in_paid}; border_authority {border}; "
+"base {base_country}"
 msgstr ""
 
 #. placeholders: {map_or}, {key}, {restart_remaining_min}, {key2}
@@ -26854,6 +26902,33 @@ msgstr ""
 msgid "Press Enter again to do it."
 msgstr ""
 
+#. placeholders: {carrier}, {grouped}
+#: crates/freight-fate/src/states/city_business.rs
+msgid ""
+"Going back to company driving hands every tractor and trailer you own back "
+"to {carrier} for {grouped} dollars, and puts you in a carrier tractor on "
+"company wages. Your US authority ends with it. Press Enter again to do it."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city_business.rs
+msgid "Your US authority ends with it."
+msgstr ""
+
+#. placeholders: {carrier}, {grouped}
+#: crates/freight-fate/src/states/city_business.rs
+msgid ""
+"Going back to company driving hands every tractor and trailer you own back "
+"to {carrier} for {grouped} dollars, and puts you in a carrier tractor on "
+"company wages. Your Canadian authority ends with it. Press Enter again to "
+"do it."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city_business.rs
+msgid "Your Canadian authority ends with it."
+msgstr ""
+
 #: crates/freight-fate/src/states/city_business.rs
 msgid "Not available yet."
 msgstr ""
@@ -26942,12 +27017,13 @@ msgstr ""
 msgid "Dispatch now lists direct freight."
 msgstr ""
 
-#. placeholders: {grouped}, {grouped2}
+#. placeholders: {cost}, {left}
 #: crates/freight-fate/src/states/city_business.rs
 msgid ""
-"Own authority active. Startup cost {grouped} dollars. You have {grouped2} "
-"dollars left. Dispatch now lists direct freight. Settlement includes "
-"insurance, compliance, trailer, truck and billing fees."
+"Own authority active. Startup cost {cost} dollars. You have {left} dollars "
+"left. Dispatch now lists direct freight. Settlement includes insurance, "
+"compliance, trailer, truck and billing fees. US authority is a separate "
+"application on this screen."
 msgstr ""
 
 #. one sentence of a longer line
@@ -26956,10 +27032,29 @@ msgid ""
 "Settlement includes insurance, compliance, trailer, truck and billing fees."
 msgstr ""
 
-#. placeholders: {grouped}
+#. placeholders: {cost}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/city_business.rs
-msgid "Startup cost {grouped} dollars."
+msgid "Startup cost {cost} dollars."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city_business.rs
+msgid "US authority is a separate application on this screen."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city_business.rs
+msgid "Canadian authority is a separate application on this screen."
+msgstr ""
+
+#. placeholders: {cost}, {left}
+#: crates/freight-fate/src/states/city_business.rs
+msgid ""
+"Own authority active. Startup cost {cost} dollars. You have {left} dollars "
+"left. Dispatch now lists direct freight. Settlement includes insurance, "
+"compliance, trailer, truck and billing fees. Canadian authority is a "
+"separate application on this screen."
 msgstr ""
 
 #. one sentence of a longer line
@@ -27416,6 +27511,167 @@ msgstr ""
 msgid "Return to the terminal menu."
 msgstr ""
 
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "US authority: active"
+msgstr ""
+
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "Canadian authority: active"
+msgstr ""
+
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid ""
+"Dispatch lists loads into the United States, and through it to other "
+"provinces."
+msgstr ""
+
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "Dispatch lists loads into Canada, and through Canada to Alaska."
+msgstr ""
+
+#. placeholders: {day}
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "US authority: applied, approval expected {day}"
+msgstr ""
+
+#. placeholders: {day}
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "Canadian authority: applied, approval expected {day}"
+msgstr ""
+
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "Loads into the United States open when the approval comes through."
+msgstr ""
+
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "Loads into Canada open when the approval comes through."
+msgstr ""
+
+#. placeholders: {fee}
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "Apply for US authority: {fee} dollars"
+msgstr ""
+
+#. placeholders: {fee}
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "Apply for Canadian authority: {fee} dollars"
+msgstr ""
+
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid ""
+"Opens loads into the United States, and through it to other provinces. "
+"Approval takes about 10 days."
+msgstr ""
+
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid ""
+"Opens loads into Canada, and through Canada to Alaska. Approval takes about "
+"10 days."
+msgstr ""
+
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "US authority locked"
+msgstr ""
+
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "Canadian authority locked"
+msgstr ""
+
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "What the application still needs."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "US authority locked."
+msgstr ""
+
+#. placeholders: {reasons}
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "US authority locked. {reasons}"
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "Canadian authority locked."
+msgstr ""
+
+#. placeholders: {reasons}
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "Canadian authority locked. {reasons}"
+msgstr ""
+
+#. placeholders: {fee}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "Applied for US authority: {fee} dollars."
+msgstr ""
+
+#. placeholders: {fee}, {left}
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid ""
+"Applied for US authority: {fee} dollars. You have {left} dollars left. "
+"Approval takes about 10 days and comes through while you drive."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "Approval takes about 10 days and comes through while you drive."
+msgstr ""
+
+#. placeholders: {left}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "You have {left} dollars left."
+msgstr ""
+
+#. placeholders: {fee}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "Applied for Canadian authority: {fee} dollars."
+msgstr ""
+
+#. placeholders: {fee}, {left}
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid ""
+"Applied for Canadian authority: {fee} dollars. You have {left} dollars "
+"left. Approval takes about 10 days and comes through while you drive."
+msgstr ""
+
+#. placeholders: {day}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "Approval expected {day}."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "US authority applied for."
+msgstr ""
+
+#. placeholders: {day}
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "US authority applied for. Approval expected {day}."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "Canadian authority applied for."
+msgstr ""
+
+#. placeholders: {day}
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "Canadian authority applied for. Approval expected {day}."
+msgstr ""
+
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "US authority active."
+msgstr ""
+
+#: crates/freight-fate/src/states/city_business/border_authority.rs
+msgid "Canadian authority active."
+msgstr ""
+
 #: crates/freight-fate/src/states/city_business/buy_in.rs
 msgid "Owner-operator buy-in"
 msgstr ""
@@ -27612,10 +27868,6 @@ msgstr ""
 
 #: crates/freight-fate/src/states/city_business/carrier_move.rs
 msgid "United States"
-msgstr ""
-
-#: crates/freight-fate/src/states/city_business/carrier_move.rs crates/freight-fate/src/states/driving_border.rs
-msgid "Canada"
 msgstr ""
 
 #. placeholders: {offer}, {country}
@@ -30574,10 +30826,6 @@ msgstr ""
 msgid ""
 "{booth}, {agency}. The officer asks for your passport and checks the "
 "in-transit manifest for this load."
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_border.rs
-msgid "the United States"
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_border.rs

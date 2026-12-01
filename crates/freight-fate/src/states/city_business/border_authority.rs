@@ -12,7 +12,7 @@ use crate::states::base::{Menu, MenuItem};
 use crate::states::city::{profile, profile_mut};
 
 /// Whether the driver is based in Canada and so hears "US authority".
-fn canadian(p: &Profile) -> bool {
+pub(super) fn canadian(p: &Profile) -> bool {
     p.base_country() == "CA"
 }
 
@@ -20,23 +20,10 @@ fn fee() -> String {
     fmt_grouped(BORDER_AUTHORITY_FEE, 0)
 }
 
-/// The sentence the activation line ends with.
-pub(super) fn activation_sentence(p: &Profile) -> &'static str {
-    if canadian(p) {
-        "US authority is a separate application on this screen."
-    } else {
-        "Canadian authority is a separate application on this screen."
-    }
-}
-
-/// The sentence the first "Go back to company driving" press adds when an
-/// application is pending or held; empty otherwise.
-pub(super) fn return_sentence(p: &Profile) -> &'static str {
-    match (p.border_authority, canadian(p)) {
-        (BorderAuthority::NotHeld, _) => "",
-        (_, true) => "Your US authority ends with it.",
-        (_, false) => "Your Canadian authority ends with it.",
-    }
+/// Whether going back to company driving ends an application or an
+/// authority (`Some(canadian)`), or there is none to end (`None`).
+pub(super) fn ends_on_return(p: &Profile) -> Option<bool> {
+    (p.border_authority != BorderAuthority::NotHeld).then(|| canadian(p))
 }
 
 impl BusinessStatusState {

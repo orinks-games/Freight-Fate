@@ -5386,6 +5386,21 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       carrier without authority loses those and nothing else (688 US
       destinations for Northstar, 663 for Great Lakes Training, Ecorse River
       Cartage and Kittatinny Crossroads).
+- [x] Independent owner-operators apply for Canadian authority (US
+      authority for a Canadian-based driver) in Business status
+      (`models::border_authority`, director brief 2026-12-01). Own authority
+      is domestic until then: 2,500 dollars, about 10 game days, a CDL not
+      suspended and a record under the carrier review floor. Before this an
+      independent kept their last carrier's authority: one who left Great
+      Lakes Training could never cross, one who left Northstar crossed free.
+      Careers already at own authority keep their lanes (held on load).
+- [ ] (Found along the way) Realistic hiring phase 3 (the safety audit) must
+      end Canadian authority when own authority is revoked, and naming the
+      company must move base country onto the company's own record (today
+      it is read off the last carrier key).
+- [ ] (Found along the way) Canadian authority is one filing for every
+      province; real carriers register province by province (Ontario's CVOR
+      is one), and there is no renewal or loss over a later bad record.
 - [x] Every Alaska site that ships, authored or stand-in, ships inside
       Alaska (director ruling, 2026-11-25), DERIVED from the site's kind;
       exceptions are the Kenai, Seward and Valdez seafood plants (ASSUMED:

@@ -147,21 +147,25 @@ impl BusinessStatusState {
             self.return_armed = true;
             let carrier = ff_core::models::career::carrier_name_of(profile(ctx));
             let buy_back = company_return_buy_back(profile(ctx));
-            let ends = border_authority::return_sentence(profile(ctx));
-            let line = if ends.is_empty() {
-                format!(
+            let grouped = fmt_grouped(buy_back, 0);
+            // Whole lines, so each is translated.
+            let line = match border_authority::ends_on_return(profile(ctx)) {
+                None => format!(
                     "Going back to company driving hands every tractor and trailer you own back \
-                     to {carrier} for {} dollars, and puts you in a carrier tractor on company \
-                     wages. Press Enter again to do it.",
-                    fmt_grouped(buy_back, 0)
-                )
-            } else {
-                format!(
+                     to {carrier} for {grouped} dollars, and puts you in a carrier tractor on \
+                     company wages. Press Enter again to do it."
+                ),
+                Some(true) => format!(
                     "Going back to company driving hands every tractor and trailer you own back \
-                     to {carrier} for {} dollars, and puts you in a carrier tractor on company \
-                     wages. {ends} Press Enter again to do it.",
-                    fmt_grouped(buy_back, 0)
-                )
+                     to {carrier} for {grouped} dollars, and puts you in a carrier tractor on \
+                     company wages. Your US authority ends with it. Press Enter again to do it."
+                ),
+                Some(false) => format!(
+                    "Going back to company driving hands every tractor and trailer you own back \
+                     to {carrier} for {grouped} dollars, and puts you in a carrier tractor on \
+                     company wages. Your Canadian authority ends with it. Press Enter again to \
+                     do it."
+                ),
             };
             ctx.say(&line);
             self.refresh(ctx, true);
@@ -277,16 +281,27 @@ impl BusinessStatusState {
         };
         save_business_change(ctx);
         ctx.audio.play("ui/cash");
-        ctx.say(&format!(
-            "Own authority active. Startup cost \
-             {} dollars. You have \
-             {} dollars left. Dispatch now lists direct freight. \
-             Settlement includes insurance, compliance, trailer, truck and \
-             billing fees. {}",
+        let (cost, left) = (
             fmt_grouped(AUTHORITY_ACTIVATION_COST, 0),
             fmt_grouped(money, 0),
-            border_authority::activation_sentence(profile(ctx))
-        ));
+        );
+        // Whole lines, so each is translated.
+        let line = if border_authority::canadian(profile(ctx)) {
+            format!(
+                "Own authority active. Startup cost {cost} dollars. You have {left} dollars \
+                 left. Dispatch now lists direct freight. Settlement includes insurance, \
+                 compliance, trailer, truck and billing fees. US authority is a separate \
+                 application on this screen."
+            )
+        } else {
+            format!(
+                "Own authority active. Startup cost {cost} dollars. You have {left} dollars \
+                 left. Dispatch now lists direct freight. Settlement includes insurance, \
+                 compliance, trailer, truck and billing fees. Canadian authority is a separate \
+                 application on this screen."
+            )
+        };
+        ctx.say(&line);
         ctx.award_achievement("authority_active");
         self.refresh(ctx, true);
     }
