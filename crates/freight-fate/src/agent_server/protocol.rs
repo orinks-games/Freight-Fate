@@ -126,6 +126,7 @@ fn scenario_properties() -> Value {
         properties[key] = json!({"type": "number"});
     }
     properties["rap_pack"] = json!({"type": "string", "description": "a local radio-rap.pak to install as the rap station's pack (only the pinned file counts), or none for no pack and an unanswered choice; nothing is downloaded"});
+    properties["trailer_programs"] = json!({"type": "array", "items": {"type": "string"}, "description": "trailer program keys the career runs (dry_van, reefer, flatbed, ...), replacing what it held"});
     properties["carrier"] = json!({"type": "string", "description": "a carriers.json key (prairie_link, northstar, ...): the career drives for it, or is leased to it as an owner-operator; the home terminal is re-derived, the truck stays"});
     properties["home_city"] = json!({"type": "string", "description": "the driver's home city; empty string for a blank home, as on a 1.9 save"});
     properties["first_delivery_city"] = json!({"type": "string", "description": "the city the first delivery loaded in, as a 1.9 save records it; empty string clears the record"});
@@ -498,7 +499,8 @@ fn tools_list() -> Value {
              and first_delivery_city (empty for blank), copied_from_1_9 (true runs the \
              1.9 copy's carry-over on the staged career), carryover (native, settled or \
              carrier_choice_due, set directly), owned_trucks (truck keys owned, the \
-             first driven, with fresh wear and a full tank), endorsements (a list of \
+             first driven, with fresh wear and a full tank), trailer_programs (trailer \
+             program keys run, replacing what was held), endorsements (a list of \
              credential keys bought outright, replacing what was held), hour (local \
              clock 0 to 24, moved forward to), fuel_pct, damage_pct, tire_wear_pct and \
              brake_wear_pct (0 to 100, what a roadside inspection reads), chains (true \

@@ -99,6 +99,8 @@ pub struct Scenario {
     /// Tractors the career owns, replacing what it held; the first is the
     /// one driven. Wear and fuel are fresh. `buy_in_paid` is left alone.
     pub owned_trucks: Option<Vec<String>>,
+    /// Trailer program keys the career runs, replacing what it held.
+    pub trailer_programs: Option<Vec<String>>,
     /// A `carriers.json` key the career drives for (or, as an
     /// owner-operator, is leased to). The truck stays where it is.
     pub carrier: Option<String>,
@@ -542,9 +544,31 @@ impl Scenario {
             }
             Some(_) => return Err("owned_trucks must be a list of truck keys".to_string()),
         };
+        let trailer_programs = match args.get("trailer_programs") {
+            None | Some(Value::Null) => None,
+            Some(Value::Array(items)) => {
+                let mut keys = Vec::new();
+                for item in items {
+                    let key = item
+                        .as_str()
+                        .ok_or("trailer_programs must be a list of trailer keys")?;
+                    if ff_core::models::trailers::trailer_type(key).is_none() {
+                        return Err(format!("unknown trailer program {key}"));
+                    }
+                    keys.push(key.to_string());
+                }
+                Some(keys)
+            }
+            Some(_) => return Err("trailer_programs must be a list of trailer keys".to_string()),
+        };
         let carrier = text(args, "carrier")?;
         if let Some(key) = &carrier {
-            if ff_core::models::carriers::carrier(key).is_none() {
+            // A carrier, or a start option's key (an owner-operator start
+            // has no carrier record of its own).
+            let start = ff_core::models::start_options::all_start_options()
+                .into_iter()
+                .any(|option| option.key == *key);
+            if ff_core::models::carriers::carrier(key).is_none() && !start {
                 return Err(format!("no carrier with the key {key}"));
             }
         }
@@ -601,6 +625,7 @@ impl Scenario {
             reputation: number(args, "reputation")?,
             business,
             owned_trucks,
+            trailer_programs,
             endorsements,
             hour,
             fuel_pct: number(args, "fuel_pct")?,
@@ -801,6 +826,10 @@ pub fn apply(ctx: &mut GameContext, scenario: &Scenario) -> Result<Vec<String>, 
             p.set_business_stage(stage);
             notes.push(format!("Business stage {}.", stage.key()));
         }
+        if let Some(programs) = &scenario.trailer_programs {
+            p.trailer_programs = programs.clone();
+            notes.push(format!("Trailer programs {}.", programs.join(", ")));
+        }
         if let Some(trucks) = &scenario.owned_trucks {
             p.owned_trucks = trucks.clone();
             for key in trucks {
@@ -818,8 +847,15 @@ pub fn apply(ctx: &mut GameContext, scenario: &Scenario) -> Result<Vec<String>, 
             });
         }
         if let Some(key) = &scenario.carrier {
+            // A start option's key takes the name that start gives.
             let name = ff_core::models::carriers::carrier(key)
                 .map(|c| c.name.clone())
+                .or_else(|| {
+                    ff_core::models::start_options::all_start_options()
+                        .into_iter()
+                        .find(|option| option.key == *key)
+                        .map(|option| option.carrier_name.to_string())
+                })
                 .unwrap_or_default();
             p.change_carrier(key, &name);
             notes.push(format!("Carrier {name}."));
