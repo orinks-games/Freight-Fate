@@ -15,7 +15,7 @@ use ff_core::models::jobs::{Job, CARGO_CATALOG};
 use ff_core::models::profile::Profile;
 use ff_core::radio::{
     dial_group, RadioPlaybackBackend, RadioStation, PERSONAL_PLAYLIST_SOURCE_TYPE,
-    TERRESTRIAL_GROUP,
+    SAFE_ROUTE_PLAYLIST, TERRESTRIAL_GROUP,
 };
 use ff_core::radio_content::content_duration_s;
 
@@ -1035,12 +1035,60 @@ fn test_driving_out_of_a_stations_range_says_so_and_retunes_the_cab() {
     app.clear_speech();
 
     // Past the contour.
+    let tracks_before = tape.tracks().len();
     d.trip.position_mi = 120.0;
     radio_frame(&mut d, &mut app);
 
-    // With no terrestrial station left in range the landing is The Eagle,
-    // the audible fallback (Orinks, 2026-11-30), and the line, the cab and
-    // the drivers board all name it.
+    // The announced landing is the Roadhouse, receivable everywhere. The
+    // Eagle is only ever where the dial's silent resolution lands, which is
+    // exactly what the drivers board used to read out.
+    let on_air = d.radio.tuned_station();
+    assert_eq!(on_air.id, SAFE_ROUTE_PLAYLIST);
+    let said = app.event_lines();
+    assert!(
+        said.iter()
+            .any(|line| line.contains("Mile High 91.5 faded out of range. Falling back to FFR")),
+        "{said:?}"
+    );
+    assert!(
+        tape.tracks().len() > tracks_before,
+        "the cab retunes to what the dial says"
+    );
+    let presence = d
+        .online_presence_state(&app.ctx)
+        .expect("a drivers-board line");
+    assert!(
+        presence
+            .detail
+            .contains("listening to FFR, Freight Fate Roadhouse"),
+        "{}",
+        presence.detail
+    );
+}
+
+#[test]
+fn test_without_the_roadhouse_pack_a_fade_with_nothing_local_lands_on_the_eagle() {
+    // Orinks, 2026-11-30: with no pack, a lost station goes to internet
+    // radio. The same fade as above, with the Roadhouse off the dial.
+    let mut app = TestApp::new();
+    app.ctx.settings.radio_streamer_safe = false;
+    let mut d = a_denver_drive(&mut app, 916);
+    let tape = MusicAudio::install(&mut app);
+    d.radio.roadhouse_absent = true;
+    d.trip.truck.start_engine();
+    d.update_audio(&mut app.ctx, 0.0);
+    let mut catalog = d.radio.catalog.clone();
+    catalog.retain(|station| dial_group(station) != TERRESTRIAL_GROUP);
+    catalog.push(a_ranged_stream("kmhf-denver"));
+    d.radio.set_catalog(catalog);
+    tune(&mut d, &mut app, "kmhf-denver");
+    radio_frame(&mut d, &mut app);
+    assert!(!d.roadhouse_on_dial());
+    app.clear_speech();
+
+    d.trip.position_mi = 120.0;
+    radio_frame(&mut d, &mut app);
+
     let on_air = d.radio.tuned_station();
     assert_eq!(on_air.id, ff_core::radio::AUDIBLE_FALLBACK_STATION_ID);
     let eagle = on_air.display_name();
@@ -1051,14 +1099,6 @@ fn test_driving_out_of_a_stations_range_says_so_and_retunes_the_cab() {
         tape.last_stream().as_deref(),
         Some(on_air.stream_url.as_str()),
         "the cab retunes to what the dial says"
-    );
-    let presence = d
-        .online_presence_state(&app.ctx)
-        .expect("a drivers-board line");
-    assert!(
-        presence.detail.contains(&format!("listening to {eagle}")),
-        "{}",
-        presence.detail
     );
 }
 

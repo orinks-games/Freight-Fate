@@ -842,6 +842,9 @@ impl AgentPolicy {
                 text.push_str(&format!("\nINPUT: {}.", input.input_state()));
                 text.push_str(&format!("\nNEWSPAPER: {}.", input.newspaper_state()));
                 text.push_str(&format!("\nRADIO PACKS: {}.", input.radio_packs_state()));
+                if let Some(landing) = input.radio_landing_state() {
+                    text.push_str(&format!("\nRADIO LANDING: {landing}."));
+                }
                 text.push_str(&format!("\nBUSINESS: {}.", input.business_state()));
                 text.push_str(&format!("\nHOURS: {}.", input.hours_state()));
                 text.push_str(&format!("\nFERRY: {}.", input.ferry_state()));

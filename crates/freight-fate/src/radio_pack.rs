@@ -24,8 +24,9 @@
 //!   `FREIGHT_FATE_RADIO_RAP_URL` names another URL for The Sticky, and
 //!   `FREIGHT_FATE_RADIO_PACK_URL_BASE` a folder every pack is fetched from
 //!   by its published file name, for a test server; the pinned digest
-//!   still decides. `FREIGHT_FATE_RADIO_PACK_PINS` names a JSON file of test
-//!   pins (`{"country": {"url", "sha256", "bytes"}}`) that make those packs
+//!   still decides. In builds with the agent server (never a player's),
+//!   `FREIGHT_FATE_RADIO_PACK_PINS` names a JSON file of test pins
+//!   (`{"country": {"url", "sha256", "bytes"}}`) that make those packs
 //!   downloads, so a list of several can be driven before the cut.
 //! - **Shutdown** signals every worker, then waits at most
 //!   [`SHUTDOWN_WAIT`] for all of them; nothing joins in `Drop`.
@@ -43,9 +44,7 @@ use std::time::Duration;
 
 use ff_core::assets_pack::PackSlot;
 use ff_core::radio_packs::install::{Choice, Effect, Event, Failure, Line, PackState, Packs};
-use ff_core::radio_packs::{
-    digest_record_path, installed_path, packs_dir, set_source_override, RadioPack, Source,
-};
+use ff_core::radio_packs::{digest_record_path, installed_path, packs_dir, RadioPack, Source};
 
 pub use text::{
     download_all_value, line_text, megabytes_of, row_help, row_state, station_format, station_name,
@@ -120,7 +119,10 @@ impl Pin {
     }
 }
 
-/// Read [`PINS_ENV`]: the test pins, each making its pack a download.
+/// Read [`PINS_ENV`]: the test pins, each making its pack a download. Only
+/// in builds with the agent server; a player build downloads what the
+/// table pins and nothing else.
+#[cfg(feature = "agent-server")]
 pub fn test_pins_from_env() -> HashMap<RadioPack, Pin> {
     let Some(path) = std::env::var_os(PINS_ENV) else {
         return HashMap::new();
@@ -165,10 +167,16 @@ pub struct RadioPackOptions {
 
 impl Default for RadioPackOptions {
     fn default() -> Self {
-        let test_pins = test_pins_from_env();
-        for pack in test_pins.keys() {
-            set_source_override(*pack, Some(true));
-        }
+        #[cfg(feature = "agent-server")]
+        let test_pins = {
+            let pins = test_pins_from_env();
+            for pack in pins.keys() {
+                ff_core::radio_packs::set_source_override(*pack, Some(true));
+            }
+            pins
+        };
+        #[cfg(not(feature = "agent-server"))]
+        let test_pins = HashMap::new();
         Self {
             data_dir: None,
             pins: RadioPack::ALL

@@ -5,7 +5,7 @@
 //! the dial only while its pack is installed, the way a build without
 //! Channel 3000's pack leaves that station out; the Radio app and
 //! favorites playback follow the dial. The Roadhouse is the exception:
-//! without its pack it stays where Synthesized music or streamer mode
+//! without its pack it stays where Synthesized music or streamer-safe mode
 //! wants it and plays synthesized music, and its Night Line leaves with
 //! the pack. A pack added or removed mid-drive puts its stations on or
 //! takes them off at once. While tuned, a song whose clip is not in the
@@ -108,6 +108,14 @@ pub(crate) fn fit_cue(
 }
 
 impl DrivingState {
+    /// Whether the Roadhouse is on the dial: always with its pack, and
+    /// without it only where it plays synthesized music.
+    pub fn roadhouse_on_dial(&self) -> bool {
+        self.radio
+            .station_by_id(SAFE_ROUTE_PLAYLIST)
+            .is_some_and(|station| self.radio.roadhouse_on_dial(station))
+    }
+
     /// [`first_readable`] over this station's playlist.
     pub(crate) fn first_readable_track(
         &self,

@@ -3,6 +3,7 @@
 //!
 //! The `RadioState` half of `freight_fate/radio.py`.
 
+use super::landing::LandingEvent;
 use std::collections::{HashMap, HashSet};
 use std::path::Path;
 
@@ -86,9 +87,9 @@ pub struct RadioState {
     sweep_anchor: Option<(f64, f64)>,
     /// The Roadhouse's station pack is not installed: see `fallback.rs`.
     pub roadhouse_absent: bool,
-    /// A terrestrial station the radio landed on would not open, so later
-    /// landings go to The Eagle rather than down the band.
-    pub fallback_terrestrial_failed: bool,
+    /// Whether the player or the radio chose the station playing: see
+    /// `landing.rs`.
+    pub landing: super::landing::Landing,
 }
 
 /// How far the truck moves before a dial sweep's order is rebuilt.
@@ -116,7 +117,7 @@ impl RadioState {
             sweep_order: Vec::new(),
             sweep_anchor: None,
             roadhouse_absent: false,
-            fallback_terrestrial_failed: false,
+            landing: super::landing::Landing::Tuned,
         }
     }
 
@@ -552,6 +553,18 @@ impl RadioState {
 
     pub fn current_station(&mut self) -> RadioStation {
         let station = self.tuned_station();
+        if station.id != self.station_id && !self.landing.landed() {
+            // The tuned station is gone and the dial resolved to a landing,
+            // unless it only handed over to a site of the same station.
+            let sibling = self
+                .station_by_id(&self.station_id)
+                .is_some_and(|before| station_identity(before) == station_identity(&station));
+            if !sibling {
+                self.landing = self.landing.next(LandingEvent::RadioLanded {
+                    terrestrial: dial_group(&station) == TERRESTRIAL_GROUP,
+                });
+            }
+        }
         // The write-back: a sibling handover or a fallback re-points the
         // dial, and on the ordinary path this assigns the id it already
         // holds. That is the whole reason this call needs `&mut self`.
@@ -733,6 +746,7 @@ impl RadioState {
         let len = receptions.len() as i64;
         let reception = &receptions[(index + direction).rem_euclid(len) as usize];
         self.station_id = reception.station.id.clone();
+        self.landing = self.landing.next(LandingEvent::PlayerTuned);
         let prefix = format!("Tuned to {}.", reception.station.display_name());
         self.play(backend, &prefix)
     }
@@ -836,12 +850,38 @@ impl RadioState {
             .find(|r| self.group(&r.station) == target)
             .expect("the target group came from these receptions");
         self.station_id = reception.station.id.clone();
+        self.landing = self.landing.next(LandingEvent::PlayerTuned);
         let label = dial_category_name(target);
         let prefix = format!("{label}. Tuned to {}.", reception.station.display_name());
         self.play(backend, &prefix)
     }
 
+    /// The player picks a station (the Radio app, a favorite).
     pub fn select_station(
+        &mut self,
+        station_id: &str,
+        backend: Option<&mut dyn RadioPlaybackBackend>,
+    ) -> RadioAction {
+        self.landing = self.landing.next(LandingEvent::PlayerTuned);
+        self.move_dial(station_id, backend)
+    }
+
+    /// The radio lands on a station of its own accord: a signal lost, a
+    /// setting that took the station off the dial. A new landing tries
+    /// terrestrial radio again, wherever an earlier one failed.
+    pub fn land_on(
+        &mut self,
+        station_id: &str,
+        backend: Option<&mut dyn RadioPlaybackBackend>,
+    ) -> RadioAction {
+        let terrestrial = self
+            .station_by_id(station_id)
+            .is_some_and(|s| dial_group(s) == TERRESTRIAL_GROUP);
+        self.landing = self.landing.next(LandingEvent::RadioLanded { terrestrial });
+        self.move_dial(station_id, backend)
+    }
+
+    fn move_dial(
         &mut self,
         station_id: &str,
         backend: Option<&mut dyn RadioPlaybackBackend>,
@@ -937,8 +977,10 @@ impl RadioState {
                 .refusal_note(&original.station)
                 .unwrap_or_else(|| Self::refusal_clause(&original.station));
             // A landing that will not open goes to the next landing, not
-            // down its band (see `fallback.rs`).
-            let was_landing = self.fallback_station().id == original.station.id;
+            // down its band; a station the player tuned hands over on its
+            // band (see `landing.rs`).
+            let was_landing = self.landing.landed();
+            self.landing = self.landing.next(LandingEvent::Refused);
             self.mark_unplayable(&original.station.id.clone());
             let replacement = if was_landing {
                 self.fallback_reception()
@@ -1012,7 +1054,6 @@ impl RadioState {
     /// would just find a sibling site pointed at the same dead URL and try
     /// it again.
     pub fn mark_unplayable(&mut self, station_id: &str) {
-        self.note_refusal(station_id);
         self.unplayable_ids.insert(station_id.to_string());
         let Some(station) = self.station_by_id(station_id) else {
             return;

@@ -115,14 +115,16 @@ impl DrivingState {
             // station the truck can hear from here takes the dial, and the
             // in-house playlist is only where it lands when nothing is on
             // the air (Brandon, 2026-09-17).
+            // With the Roadhouse off the dial (no pack), nothing on the air
+            // lands where any lost station does (Orinks, 2026-11-30).
             let next = self.radio.strongest_terrestrial(&before);
-            let landing = next.as_ref().map_or_else(
-                || self.radio.fallback_station().id,
-                |r| r.station.id.clone(),
-            );
-            let action = self.with_radio_backend(ctx, |radio, backend| {
-                radio.select_station(&landing, Some(backend))
-            });
+            let landing = match &next {
+                Some(r) => r.station.id.clone(),
+                None if self.roadhouse_on_dial() => SAFE_ROUTE_PLAYLIST.to_string(),
+                None => self.radio.new_landing_station().id,
+            };
+            let action = self
+                .with_radio_backend(ctx, |radio, backend| radio.land_on(&landing, Some(backend)));
             // The dead station's fringe must die with it: without this the
             // cached signal keeps the hiss bed and pickets crackling over
             // the fallback -- and its picket duck holding the volume down --
@@ -998,7 +1000,7 @@ impl DrivingState {
         }
         let powered = self.radio.enabled && self.trip.truck.engine_on;
         // Where any lost station lands: the Roadhouse under either setting,
-        // and the nearest terrestrial station or The Eagle when the
+        // and the strongest terrestrial station in range or The Eagle when the
         // Roadhouse itself left (no pack, and neither setting on).
         let landing = self.radio.fallback_station().id;
         let action = self.with_radio_backend(ctx, |radio, backend| {

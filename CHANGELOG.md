@@ -110,7 +110,7 @@
 
 ### Changed
 
-- **A lost station now goes to the nearest terrestrial station.** In streamer mode it goes to synthesized Roadhouse music, which used to be silence.
+- **A lost station now goes to the strongest terrestrial station in range.** In streamer-safe mode it goes to the Roadhouse instead of silence.
 - **Approach distances to many Canadian pickups and deliveries now come from the mapped site.** The rest keep the city's standard approach.
 - **Many Canadian freight sites now have real streets from the exit to the gate.** With Facility streets on, you hear each turn and limit.
 - **Company drivers can change carriers between loads from Business status, including when moving to the US or Canada.** (#893)

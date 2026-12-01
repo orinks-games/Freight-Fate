@@ -10,6 +10,7 @@
 use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 
+use super::landing::Landing;
 use super::playlists::py_path_string;
 use super::*;
 
@@ -1254,7 +1255,7 @@ fn test_the_safety_fallback_cannot_be_favorited() {
     assert!(radio.favorite_ids.is_empty());
 }
 
-/// Losing a station lands on the nearest terrestrial station, The Eagle
+/// Losing a station lands on the strongest terrestrial station in range, The Eagle
 /// where there is none, and never on silence (owner, 2026-08-31 and
 /// 2026-11-30); streamer-safe mode lands on the Roadhouse.
 #[test]
@@ -2663,7 +2664,7 @@ fn test_a_terrestrial_landing_that_will_not_open_goes_to_the_eagle() {
     let mut backend = RecordingBackend::failing(&[landing.id.as_str()]);
     let action = radio.play(Some(&mut backend), "");
     assert_eq!(action.station.id, AUDIBLE_FALLBACK_STATION_ID);
-    assert!(radio.fallback_terrestrial_failed);
+    assert_eq!(radio.landing, Landing::LandedPastTerrestrial);
     assert_eq!(radio.fallback_station().id, AUDIBLE_FALLBACK_STATION_ID);
 }
 
@@ -2679,9 +2680,44 @@ fn test_a_tuned_terrestrial_station_that_will_not_open_still_hands_over() {
         .find(|r| dial_group(&r.station) == TERRESTRIAL_GROUP && r.station.id != landing.id)
         .expect("Dallas has two terrestrial stations")
         .station;
-    radio.station_id = other.id.clone();
+    radio.select_station(&other.id, None);
     let mut backend = RecordingBackend::failing(&[other.id.as_str()]);
     let action = radio.play(Some(&mut backend), "");
     assert_eq!(dial_group(&action.station), TERRESTRIAL_GROUP);
-    assert!(!radio.fallback_terrestrial_failed);
+    assert_eq!(radio.landing, Landing::Tuned);
+}
+
+/// The strongest local station, tuned by hand, is the player's choice: when
+/// it will not open it hands over on its band like any other, even though a
+/// landing would pick it too.
+#[test]
+fn test_a_hand_tuned_strongest_station_that_will_not_open_hands_over_on_its_band() {
+    let mut radio = dallas_radio();
+    let strongest = radio.fallback_station();
+    assert_eq!(dial_group(&strongest), TERRESTRIAL_GROUP);
+    radio.select_station(&strongest.id, None);
+    let mut backend = RecordingBackend::failing(&[strongest.id.as_str()]);
+    let action = radio.play(Some(&mut backend), "");
+    assert_ne!(action.station.id, strongest.id);
+    assert_eq!(dial_group(&action.station), TERRESTRIAL_GROUP);
+    assert_ne!(action.station.id, AUDIBLE_FALLBACK_STATION_ID);
+    assert_eq!(radio.landing, Landing::Tuned);
+}
+
+/// A terrestrial refusal belongs to its landing: the next landing, in the
+/// next city, tries terrestrial radio again.
+#[test]
+fn test_a_refusal_in_one_city_does_not_skip_terrestrial_at_the_next_landing() {
+    let mut radio = dallas_radio().with_station_id("nonexistent-station");
+    let landing = radio.fallback_station();
+    let mut backend = RecordingBackend::failing(&[landing.id.as_str()]);
+    radio.play(Some(&mut backend), "");
+    assert_eq!(radio.landing, Landing::LandedPastTerrestrial);
+    // On to Oklahoma City, where the next station fades out.
+    radio.update_position(Some((35.4676, -97.5164)), None);
+    let next = radio.new_landing_station();
+    assert_eq!(dial_group(&next), TERRESTRIAL_GROUP, "{}", next.id);
+    radio.land_on(&next.id.clone(), None);
+    assert_eq!(radio.landing, Landing::Landed { terrestrial: true });
+    assert_eq!(radio.fallback_station().id, next.id);
 }

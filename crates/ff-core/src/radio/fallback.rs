@@ -11,7 +11,8 @@
 //! 3. Otherwise the strongest terrestrial station the truck receives
 //!    cleanly here, or The Eagle when there is none.
 //! 4. A terrestrial landing whose stream will not open goes to The Eagle,
-//!    never on down a list: each failed open is seconds of silence.
+//!    never on down a list: each failed open is seconds of silence. Which
+//!    stations are landings is `landing.rs`.
 //! 5. An Eagle that will not open goes to the Roadhouse.
 //! 6. The silent satellite only when even the Roadhouse is gone.
 //!
@@ -72,7 +73,19 @@ impl RadioState {
             .map(|(s, _)| s.clone())
     }
 
+    /// Where the radio lands now: during a landing whose terrestrial
+    /// station refused, past terrestrial radio.
     pub fn fallback_station(&self) -> RadioStation {
+        self.landing_station(self.landing.past_terrestrial())
+    }
+
+    /// Where a new landing starts, wherever an earlier one failed: a new
+    /// place tries terrestrial radio again.
+    pub fn new_landing_station(&self) -> RadioStation {
+        self.landing_station(false)
+    }
+
+    fn landing_station(&self, past_terrestrial: bool) -> RadioStation {
         if let Some(station) = self.synth_fallback() {
             return station;
         }
@@ -81,7 +94,7 @@ impl RadioState {
                 return station;
             }
         } else {
-            if !self.fallback_terrestrial_failed {
+            if !past_terrestrial {
                 if let Some(station) = self.fallback_terrestrial() {
                     return station;
                 }
@@ -131,17 +144,6 @@ impl RadioState {
             reason: "fallback".to_string(),
             fallback: true,
             streamed: false,
-        }
-    }
-
-    /// Note a station that refused to play before it leaves the dial: a
-    /// terrestrial landing that failed sends later landings to The Eagle.
-    pub(super) fn note_refusal(&mut self, station_id: &str) {
-        if self
-            .fallback_terrestrial()
-            .is_some_and(|station| station.id == station_id)
-        {
-            self.fallback_terrestrial_failed = true;
         }
     }
 }

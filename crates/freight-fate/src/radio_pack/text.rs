@@ -1,5 +1,5 @@
 //! What the station packs say: the spoken results, and the Settings rows'
-//! values. The wording is Orinks's (Brief 1, 2026-11-30).
+//! values. The wording is fixed by Brief 1 (2026-11-30).
 
 use ff_core::radio_packs::install::{Install, Line, PackState};
 use ff_core::radio_packs::{megabytes, RadioPack};

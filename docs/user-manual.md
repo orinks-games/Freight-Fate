@@ -1211,7 +1211,7 @@ On a controller, the right stick runs the radio. Push it right or left to tune, 
 
 Hold Control with a tuning key to move between route music, Freight Fate stations, your playlists, favorites, terrestrial stations, AFN, satellite, international, fallback, web radio, and other stations. This saves you from moving through the whole dial one station at a time. Open the [Radio app](#radio-app) if you already know the name or want to browse your favorites.
 
-The Radio app lists the stations you can receive and lets you search, tune, and manage favorites. Regional stations fade as you leave their range. A favorite does not fade: once its signal thins, the radio plays the station's stream instead, and the signal reads as streaming. When a signal is lost, the radio goes to the strongest clear terrestrial station, or to The Eagle when none is in range. In streamer-safe mode, or with Synthesized music, it goes to the Roadhouse. A failed stream leaves the dial for that session. Roadhouse and Night Line are available across the map.
+The Radio app lists the stations you can receive and lets you search, tune, and manage favorites. Regional stations fade as you leave their range. A favorite does not fade: once its signal thins, the radio plays the station's stream instead, and the signal reads as streaming. When a station is lost, the radio goes to the strongest clear terrestrial station. With none in range, a station that faded out goes to the Roadhouse, and any other lost station goes to The Eagle. In streamer-safe mode, or with Synthesized music, it goes to the Roadhouse. A failed stream leaves the dial for that session. Roadhouse and Night Line are available across the map.
 
 ### Choosing music for your drive
 

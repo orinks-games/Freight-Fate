@@ -7756,11 +7756,11 @@ a carrier slice (owner, 2026-10-26).
       nothing.
 - [x] A downloaded pack's stations are off the dial without it, and come
       and go mid-drive as the pack does. Without its pack the Roadhouse
-      stays on the dial only with Synthesized music or streamer mode, and
+      stays on the dial only with Synthesized music or streamer-safe mode, and
       plays synthesized music; the Night Line leaves with the pack.
 - [x] A lost station goes to the strongest receivable terrestrial
       station, then The Eagle, then the synthesized Roadhouse; Synthesized
-      music and streamer mode go to the Roadhouse. A terrestrial landing
+      music and streamer-safe mode go to the Roadhouse. A terrestrial landing
       that will not open goes straight to The Eagle.
 - [x] The agent server's `status` reports every pack, and `scenario`
       stages any pack installed, absent or from a file (`radio_packs`).

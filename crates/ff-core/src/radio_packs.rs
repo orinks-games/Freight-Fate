@@ -300,17 +300,10 @@ pub fn pack_for_key(key: &str) -> Option<RadioPack> {
     KEY_HOMES.get(key).copied()
 }
 
-/// Open Road, the game's theme, stays in `music.pak` with the menu music
-/// although the Roadhouse's day pool plays it too.
-const KEPT_DRIVE_TRACKS: &[&str] = &["open_road"];
-
 /// The keys the menus play: they stay in `music.pak` whatever station
 /// pool they also sit in.
 fn kept_in_game() -> HashSet<String> {
     use crate::music::*;
-    let kept_drive = DAY_DRIVE_TRACKS
-        .iter()
-        .filter(|track| KEPT_DRIVE_TRACKS.contains(&track.key.as_str()));
     MENU_TRACKS
         .iter()
         .chain(MENU_ROTATION_TRACKS.iter())
@@ -319,7 +312,6 @@ fn kept_in_game() -> HashSet<String> {
         .chain(MENU_NIGHT_ROTATION_TRACKS.iter())
         .chain(MENU_LATE_CAREER_ROTATION_TRACKS.iter())
         .chain(std::iter::once(&*SLEEPER_BERTH_TRACK))
-        .chain(kept_drive)
         .map(|track| track.key.clone())
         .chain(
             crate::radio_content::ad_spots()

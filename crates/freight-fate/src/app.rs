@@ -419,6 +419,12 @@ impl PlayerInputFrame<'_> {
         self.app.ctx.services.radio_packs.status()
     }
 
+    /// The drive's radio landing: "tuned", "landed terrestrial", "landed"
+    /// or "landed past terrestrial".
+    pub fn radio_landing_state(&self) -> Option<&'static str> {
+        self.app.radio_landing()
+    }
+
     /// The driver newspaper's state: "no_issue" or "holding issue N".
     pub fn newspaper_state(&self) -> String {
         self.app.ctx.services.newspaper.status()
@@ -1211,6 +1217,17 @@ impl App {
     /// again, so a human can take the wheel alongside an agent.
     pub fn allow_operator_keys(&mut self) {
         self.operator_keys_ignored = false;
+    }
+
+    /// Who chose the station the drive's radio plays (`radio::landing`),
+    /// or `None` with no drive on screen.
+    pub fn radio_landing(&self) -> Option<&'static str> {
+        let state = self.state()?;
+        let state = state.borrow();
+        let drive = state
+            .as_any()
+            .downcast_ref::<crate::states::driving::DrivingState>()?;
+        Some(drive.radio.landing.status())
     }
 
     pub fn driving_observation(&self) -> Option<DrivingObservation> {

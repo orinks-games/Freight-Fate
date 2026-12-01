@@ -127,7 +127,7 @@ fn every_clip_has_one_home_and_the_counts_match_the_measured_split() {
     let count = |home: &str| homes.get(home).map_or(0, Vec::len);
     // measured-split.md, from the published music-9782a9ba.pak.
     let measured = [
-        ("roadhouse", 73),
+        ("roadhouse", 74),
         ("country", 79),
         ("classic-rock", 80),
         ("blues", 51),
@@ -136,7 +136,7 @@ fn every_clip_has_one_home_and_the_counts_match_the_measured_split() {
         ("gospel", 19),
         ("tejano", 19),
         ("synthwave", 23),
-        ("game", 53),
+        ("game", 52),
     ];
     for (home, want) in measured {
         assert_eq!(count(home), want, "{home}: {:?}", homes.get(home));
@@ -161,7 +161,8 @@ fn what_the_menus_play_and_every_ad_stay_in_the_game() {
     {
         assert_eq!(pack_for_key(&track.key), None, "{}", track.key);
     }
-    assert_eq!(pack_for_key("open_road"), None);
+    // The Roadhouse plays the game's theme; no menu does.
+    assert_eq!(pack_for_key("open_road"), Some(RadioPack::Roadhouse));
 }
 
 #[test]
