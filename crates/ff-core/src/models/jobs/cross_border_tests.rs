@@ -510,13 +510,14 @@ fn in_alaska(city: &str) -> bool {
 }
 
 /// The road from Seattle to Alaska runs through Canada, so a carrier
-/// without the authority never posts it, and one with it does.
+/// without the authority never posts it, and one with it does. A load it
+/// does post to Alaska rides the Bellingham ferry.
 #[test]
 fn alaska_by_road_needs_canadian_authority() {
     let to_alaska = |carrier: &str| -> usize {
         (0..150)
             .flat_map(|seed| board_at("seattle_wa_us", seed, 20, carrier))
-            .filter(|job| in_alaska(&job.destination))
+            .filter(|job| in_alaska(&job.destination) && job.ferry.is_none())
             .count()
     };
     assert_eq!(to_alaska("great_lakes_training"), 0);
