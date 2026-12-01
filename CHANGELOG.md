@@ -39,6 +39,8 @@
 - **The map now reaches Thompson, Baie-Comeau, Sept-Îles and Chibougamau,** on Manitoba's Highway 6 and Quebec's northern routes.
 - **The map now reaches New Brunswick, Nova Scotia and Prince Edward Island,** through Houlton and Calais, with the Cobequid Pass and Confederation Bridge tolls.
 - **Big bridges are on the map by name.** You hear the bridge under the wheels for its whole length, and its name as you drive onto it.
+- **Loads now leave Alaska from Anchorage, Fairbanks and Haines.** Seafood plants and Alaska West Express ship to Canada and the lower 48, and Haines has a board.
+- **Chatanika Freight Lines now sends its drivers out of Alaska as their level rises.** Away from Alaska, its board offers only loads home.
 - **You can now start a career in Canada,** with thirteen Canadian carriers and a home region row for each province group.
 - **A Canadian owner-operator start leases you to Longspur Transport.** It is offered in the ten provinces.
 - **Canadian carriers' boards carry about as many loads into the United States as Canadian trucking does.** A national's board still crosses far more often than a regional's.

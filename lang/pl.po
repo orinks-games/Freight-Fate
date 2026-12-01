@@ -12644,14 +12644,39 @@ msgstr "jego region macierzysty"
 msgid "{name}: {tier} company driver"
 msgstr "{name}: kierowca etatowy, {tier}"
 
-#. placeholders: {max}, {area}
-msgid "Loads of up to {max} miles in {area}."
-msgstr "Ładunki do {max} {max:mili|mil|mil}. Obszar: {area}."
+#. placeholders: {max}, {area}, {state}
+msgid ""
+"Loads of up to {max} miles in {area}. Longer runs leave {state} by road as "
+"your level rises."
+msgstr ""
+
+#. placeholders: {state}
+#. one sentence of a longer line
+msgid "Longer runs leave {state} by road as your level rises."
+msgstr ""
 
 #. placeholders: {tier}, {area}
 #. one sentence of a longer line
 msgid "A {tier} company-driver start in {area}."
 msgstr "Start jako kierowca etatowy, {tier}. Obszar: {area}."
+
+#. placeholders: {tier}, {area}, {max}, {state}, {equipment}
+msgid ""
+"A {tier} company-driver start in {area}. Dispatch offers loads of up to "
+"{max} miles, and longer runs out of {state} and back as your level rises. "
+"{equipment}"
+msgstr ""
+
+#. placeholders: {max}, {state}
+#. one sentence of a longer line
+msgid ""
+"Dispatch offers loads of up to {max} miles, and longer runs out of {state} "
+"and back as your level rises."
+msgstr ""
+
+#. placeholders: {max}, {area}
+msgid "Loads of up to {max} miles in {area}."
+msgstr "Ładunki do {max} {max:mili|mil|mil}. Obszar: {area}."
 
 #. placeholders: {tier}, {area}, {max}, {equipment}
 msgid ""

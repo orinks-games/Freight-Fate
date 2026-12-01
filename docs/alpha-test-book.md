@@ -379,16 +379,21 @@ Anchorage.
 
 Listen for: loads to the TOTE, Matson and Alaska Marine Lines terminals at
 Tacoma and Seattle; a rare load to Alaska by road, always steel, lumber,
-machinery, building materials, food or refrigerated freight. In Anchorage,
-Fairbanks, Deadhorse, Homer and the Mat-Su towns, every load stays in Alaska;
-Kenai, Seward and Valdez boards also offer seafood (food or refrigerated) to
-Canada and the lower 48, and Skagway offers loads to Whitehorse. On the road to Alaska: "checks the
+machinery, building materials, food or refrigerated freight. In Deadhorse,
+Homer and the Mat-Su towns, every load stays in Alaska; Anchorage, Kenai,
+Seward, Valdez and Haines boards also offer seafood (food or refrigerated) to
+Canada and the lower 48, Anchorage and Fairbanks offer machinery, steel and
+building materials from Alaska West Express, and Skagway and Haines offer
+loads to Whitehorse. A Chatanika Freight Lines driver at level 12 is offered
+loads out from Anchorage and Fairbanks, and in Whitehorse or Tacoma only
+loads back to Alaska; a Knik Arm Cartage board never leaves Alaska. On the road to Alaska: "checks the
 in-transit manifest and bond for this load" and "Cleared in bond. Welcome
 to Canada." going into Canada, then "Cleared. The bond is closed. Welcome to
 the United States." at the Alcan port.
 
 Pass when: Great Lakes never offers Alaska by road; no general, retail or
-placarded load runs between Alaska and the lower 48; a save made in the
+placarded load runs between Alaska and the lower 48; a Chatanika board away
+from Alaska is never empty and holds only loads to Alaska; a save made in the
 Yukon resumes with the bond lines at the Alcan port.
 
 ### 4.7 A town that ships nothing

@@ -5487,7 +5487,7 @@ msgstr ""
 msgid "lon"
 msgstr ""
 
-#: crates/ff-core/src/data/border_yards.rs crates/ff-core/src/models/jobs/board.rs crates/ff-core/src/models/jobs/relay.rs
+#: crates/ff-core/src/data/border_yards.rs crates/ff-core/src/models/jobs/board/lanes.rs crates/ff-core/src/models/jobs/board.rs crates/ff-core/src/models/jobs/relay.rs
 msgid "ships"
 msgstr ""
 
@@ -14180,15 +14180,44 @@ msgstr ""
 msgid "{name}: {tier} company driver"
 msgstr ""
 
-#. placeholders: {max}, {area}
+#. placeholders: {max}, {area}, {state}
 #: crates/ff-core/src/models/start_options.rs
-msgid "Loads of up to {max} miles in {area}."
+msgid ""
+"Loads of up to {max} miles in {area}. Longer runs leave {state} by road as "
+"your level rises."
+msgstr ""
+
+#. placeholders: {state}
+#. one sentence of a longer line
+#: crates/ff-core/src/models/start_options.rs
+msgid "Longer runs leave {state} by road as your level rises."
 msgstr ""
 
 #. placeholders: {tier}, {area}
 #. one sentence of a longer line
 #: crates/ff-core/src/models/start_options.rs
 msgid "A {tier} company-driver start in {area}."
+msgstr ""
+
+#. placeholders: {tier}, {area}, {max}, {state}, {equipment}
+#: crates/ff-core/src/models/start_options.rs
+msgid ""
+"A {tier} company-driver start in {area}. Dispatch offers loads of up to "
+"{max} miles, and longer runs out of {state} and back as your level rises. "
+"{equipment}"
+msgstr ""
+
+#. placeholders: {max}, {state}
+#. one sentence of a longer line
+#: crates/ff-core/src/models/start_options.rs
+msgid ""
+"Dispatch offers loads of up to {max} miles, and longer runs out of {state} "
+"and back as your level rises."
+msgstr ""
+
+#. placeholders: {max}, {area}
+#: crates/ff-core/src/models/start_options.rs
+msgid "Loads of up to {max} miles in {area}."
 msgstr ""
 
 #. placeholders: {tier}, {area}, {max}, {equipment}
