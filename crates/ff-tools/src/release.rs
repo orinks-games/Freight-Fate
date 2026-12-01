@@ -109,11 +109,10 @@ const LICENSED_SOUND_TREE: &str = "sounds-licensed";
 /// Build-only leftovers in the Cargo profile directory that carry a native
 /// suffix on some platforms but are not runtime libraries.
 const CARGO_NON_RUNTIME_SUFFIXES: &[&str] = &["pdb", "d", "rlib", "lib", "exp"];
-/// The big packs every release carries. They rarely change between builds,
+/// The big pack every release carries. It rarely changes between builds,
 /// so the in-game updater usually keeps the player's own (it compares every
 /// file against the release's signed file index; see `release/updates.rs`).
-pub const UPDATE_SKIPPED_PACKS: &[&str] =
-    &["freight_fate/music.pak", "freight_fate/channel3000.pak"];
+pub const UPDATE_SKIPPED_PACKS: &[&str] = &["freight_fate/music.pak"];
 
 /// Where the checkout keeps its build output.
 pub fn dist_dir() -> PathBuf {
@@ -326,8 +325,9 @@ fn stage_release_docs(root: &Path) -> Result<()> {
 }
 
 /// The packs copied from `assets/` into a build beside `sounds.pak`. No
-/// radio station pack is one of them: the game downloads those.
-const STAGED_PACKS: [&str; 2] = ["music.pak", "channel3000.pak"];
+/// radio station pack is one of them, Channel 3000's included: the game
+/// downloads those.
+const STAGED_PACKS: [&str; 1] = ["music.pak"];
 
 /// Stage the approved packs and keep the credits readable.
 fn stage_sound_pack(root: &Path) -> Result<()> {
@@ -561,7 +561,7 @@ fn stage_rust_build(
 ) -> Result<PathBuf> {
     let repo = util::repo_root();
     let assets = repo.join(SOURCE_ASSETS);
-    for pack in ["sounds.pak", "music.pak", "channel3000.pak"] {
+    for pack in ["sounds.pak", "music.pak"] {
         require_real_pack(&assets.join(pack))?;
     }
     let plan = plan_rust_layout(profile_dir, &repo, platform, baked_data)?;
@@ -795,7 +795,6 @@ fn verify_rust_payload(build: &Path, platform: &str, pack_lister: &Path) -> Resu
         root.join("SOUND_CREDITS.md"),
         root.join("freight_fate").join("sounds.pak"),
         root.join("freight_fate").join("music.pak"),
-        root.join("freight_fate").join("channel3000.pak"),
         root.join("freight_fate")
             .join(LOOSE_SOUND_TREE)
             .join("CREDITS.md"),
@@ -956,9 +955,8 @@ fn build_rust(
     if macos_non_launch_verify && platform != "darwin" {
         return Err("macOS non-launch verification requires macOS".into());
     }
-    // Restore the verified music and Channel 3000 packs before Cargo runs.
+    // Restore the verified music pack before Cargo runs.
     packs::ensure_music_pack(None)?;
-    packs::ensure_channel3000_pack(None)?;
     // The station packs are not shipped: the game downloads them. A build
     // fails while one is not published with its pinned size.
     station_packs::require_published()?;

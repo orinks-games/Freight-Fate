@@ -3,6 +3,8 @@
 Every Freight Fate radio station plays from a station pack the player
 downloads into `<data dir>/packs/`; none ships inside the game. A pack holds
 one format's stations, because the stations of a format share their songs.
+Channel 3000 (87.7) is the eleventh pack, `channel3000.pak`, under the name
+it shipped with when it came beside the game.
 The table of packs, their stations and their pins is
 `crates/ff-core/src/radio_packs.rs`, and the pins are mirrored for the
 release tooling in `crates/ff-tools/src/release/station_packs.rs`, held
@@ -48,7 +50,9 @@ writes the same as `pins.json`.
 | `radio-synthwave-e0948eed.pak` | 23 | 18,427,884 |
 
 The Sticky's pack, `radio-rap.pak`, was built on its own from its clips; see
-`assets/radio-rap/README.md`.
+`assets/radio-rap/README.md`. Channel 3000's, `channel3000-a8343d91.pak`
+(114,351,763 bytes), is the pack that shipped inside the game until 2.0,
+byte for byte, with its clips under `c3k/`; the cut never touches it.
 
 ## Publishing
 
@@ -68,13 +72,15 @@ the same change.
 
 - `cargo tools verify-radio-packs` downloads every pinned station pack,
   checks its SHA-256, and checks that it holds every clip the game routes
-  to it and nothing else. The nightly tests run it.
+  to it and nothing else (for Channel 3000, every clip its manifest,
+  `data/channel3000.json`, names). The nightly tests run it.
 - A release build asks for the first byte of each pinned pack and fails
   unless the answer gives its pinned size (`cargo tools verify-radio-packs
   --published` makes the same check). It never trusts a HEAD answer for the
-  size: here.now leaves the size off one some of the time. It stages only `music.pak` and
-  `channel3000.pak`, and fails if a station pack is in the build or the
-  staged `music.pak` holds a clip that moved to a station pack.
+  size: here.now leaves the size off one some of the time. It stages only
+  `music.pak`, and fails if a station pack (Channel 3000's included) is in
+  the build, the staged `music.pak` holds a clip that moved to a station
+  pack, or `sounds.pak` or `music.pak` holds a `c3k/` clip.
 - `cargo tools fetch-radio-packs` downloads every pinned pack into
   `assets/` (checked by digest, skipped when already right). A game run
   from a source checkout plays a pack found there at its pinned size, as

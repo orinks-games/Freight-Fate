@@ -19,16 +19,6 @@ use crate::util::{self, Result};
 const DEFAULT_MUSIC_URL: &str = "https://crisp-crystal-9a9y.here.now/music-cb6ed704.pak";
 const DEFAULT_MUSIC_SHA256: &str =
     "cb6ed704fc1cca3a51d9e0bc2cd36105fbc8828e299bb7dbcec15ed2b5b3784d";
-/// Channel 3000's clips, packed from the owner's local clips folder. Its own
-/// pack rather than more of music.pak, which the game reads whole into
-/// memory; the game opens this one only when the radio is first tuned to
-/// 87.7. Each rebuild is published under a new name beside the old one, so a
-/// branch still pinned to an older pack keeps building; a rebuild moves both
-/// lines.
-const DEFAULT_CHANNEL3000_URL: &str =
-    "https://crisp-crystal-9a9y.here.now/channel3000-a8343d91.pak";
-const DEFAULT_CHANNEL3000_SHA256: &str =
-    "a8343d916fdd31083a46497dd393865cbc78f4045faa9c6ef42f817f684dd179";
 /// The rap station's pack. The game downloads it into the player's data
 /// folder, so it is never in the release archive; it is one of
 /// [`super::station_packs::STATION_PACKS`]. A mirror of the pin in
@@ -176,17 +166,6 @@ pub fn ensure_music_pack(path: Option<&Path>) -> Result<()> {
     )?;
     let path = path.map_or_else(|| assets().join("music.pak"), Path::to_path_buf);
     ensure_pinned_pack(&path, &url, &sha, "Music-pack")
-}
-
-/// Download and verify Channel 3000's pack when it is not already present.
-pub fn ensure_channel3000_pack(path: Option<&Path>) -> Result<()> {
-    let (url, sha) = pinned_config(
-        "FREIGHT_FATE_CHANNEL3000",
-        DEFAULT_CHANNEL3000_URL,
-        DEFAULT_CHANNEL3000_SHA256,
-    )?;
-    let path = path.map_or_else(|| assets().join("channel3000.pak"), Path::to_path_buf);
-    ensure_pinned_pack(&path, &url, &sha, "Channel 3000 pack")
 }
 
 /// The names a pack holds. A light build of the tooling (no `world`
@@ -374,11 +353,27 @@ pub fn verify_sound_packs(build: &Path, lister: &Path) -> Result<()> {
         return Err("Packaged music pack contains no music files".into());
     }
     check_music_pack_names(&music, &music_homes(lister)?)?;
-    if !pack_names(lister, &package.join("channel3000.pak"))?
-        .iter()
-        .any(|n| n.starts_with("c3k/"))
-    {
-        return Err("Packaged Channel 3000 pack contains no clips".into());
+    refuse_channel3000(&package, &names, &music)
+}
+
+/// Channel 3000 is a station pack the game downloads: a build carries
+/// neither its pack nor any of its `c3k/` clips in another pack.
+fn refuse_channel3000(package: &Path, sounds: &[String], music: &[String]) -> Result<()> {
+    let file = package.join("channel3000.pak");
+    if file.exists() {
+        return Err(format!(
+            "The build carries {}; Channel 3000 is a station pack download and must not ship",
+            file.display()
+        ));
+    }
+    for (pack, names) in [("sound", sounds), ("music", music)] {
+        let stray = names.iter().filter(|n| n.starts_with("c3k/")).count();
+        if stray > 0 {
+            return Err(format!(
+                "Packaged {pack} pack carries {stray} Channel 3000 clip(s); they belong in \
+                 its station pack only"
+            ));
+        }
     }
     Ok(())
 }
@@ -491,14 +486,6 @@ mod tests {
             Some(&|n| n.starts_with("music/")),
         )
         .unwrap();
-        ff_core::assets_pack::write_pack(
-            &src,
-            &pkg.join("channel3000.pak"),
-            None,
-            Some(&|n| n.starts_with("c3k/")),
-        )
-        .unwrap();
-
         let err = verify_sound_packs(&build, Path::new("ff-pack-names")).unwrap_err();
         assert!(
             err.contains("engine_stereo/idle.wav"),
@@ -519,5 +506,25 @@ mod tests {
         )
         .unwrap();
         verify_sound_packs(&build, Path::new("ff-pack-names")).unwrap();
+
+        // Channel 3000 is a download: its pack in the build is refused.
+        let c3k = pkg.join("channel3000.pak");
+        ff_core::assets_pack::write_pack(&src, &c3k, None, Some(&|n| n.starts_with("c3k/")))
+            .unwrap();
+        let err = verify_sound_packs(&build, Path::new("ff-pack-names")).unwrap_err();
+        assert!(err.contains("must not ship"), "{err}");
+        std::fs::remove_file(&c3k).unwrap();
+
+        // And so is a c3k clip that strayed into the sounds pack.
+        ff_core::assets_pack::write_pack_with_base(
+            Some(&pkg.join("sounds.pak")),
+            &src,
+            &pkg.join("sounds.pak"),
+            Some(&overlay),
+            Some(&|n| !n.starts_with("music/")),
+        )
+        .unwrap();
+        let err = verify_sound_packs(&build, Path::new("ff-pack-names")).unwrap_err();
+        assert!(err.contains("Channel 3000 clip"), "{err}");
     }
 }

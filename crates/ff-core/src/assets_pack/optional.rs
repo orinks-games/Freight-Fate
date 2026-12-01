@@ -1,9 +1,8 @@
 //! A pack the player can add or remove while the game runs.
 //!
-//! Channel 3000's [`LazyPack`](super::LazyPack) settles once: a file missing
-//! at the first lookup stays missing until the game restarts. A radio
-//! station pack (`crate::radio_packs`) is a download that can arrive
-//! mid-session and can be removed from Settings, so each gets a slot instead: [`PackSlot::point`]
+//! A radio station pack (`crate::radio_packs`) is a download that can
+//! arrive mid-session and can be removed from Settings, so each gets a
+//! slot: [`PackSlot::point`]
 //! names the file (it is opened on the next lookup), and [`PackSlot::clear`]
 //! drops it. Clearing closes the file once any read in flight finishes,
 //! which is what lets Windows delete it.
@@ -47,14 +46,15 @@ impl PackSlot {
         }
     }
 
-    /// The slot of a radio station pack. The Sticky's answers for `rap/`;
-    /// the others for the `music/` names [`crate::radio_packs::pack_for_key`]
-    /// gives them.
+    /// The slot of a radio station pack. The Sticky's answers for `rap/`,
+    /// Channel 3000's for `c3k/`; the others for the `music/` names
+    /// [`crate::radio_packs::pack_for_key`] gives them.
     pub fn for_pack(pack: crate::radio_packs::RadioPack) -> Self {
-        let prefix = if pack == crate::radio_packs::RadioPack::Rap {
-            crate::radio_rap::CLIP_KEY_PREFIX
-        } else {
-            "music/"
+        use crate::radio_packs::RadioPack;
+        let prefix = match pack {
+            RadioPack::Rap => crate::radio_rap::CLIP_KEY_PREFIX,
+            RadioPack::Channel3000 => crate::channel3000::CLIP_KEY_PREFIX,
+            _ => "music/",
         };
         Self {
             pack: Some(pack),
@@ -143,7 +143,7 @@ impl PackSlot {
 
     /// Whether the pack holds a clip for `key` under any of the extensions
     /// a clip ships as (`<key>.opus`, `.ogg`...), with `folder` (`music/`,
-    /// `rap/` or empty) in front when the key does not carry it.
+    /// `rap/`, `c3k/` or empty) in front when the key does not carry it.
     pub fn has_key(&self, folder: &str, key: &str) -> bool {
         let Some(pack) = self.pack() else {
             return false;

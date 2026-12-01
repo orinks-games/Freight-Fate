@@ -7867,7 +7867,12 @@ a carrier slice (owner, 2026-10-26).
       digests and clips nightly, and a source checkout plays packs fetched
       into `assets/` (`fetch-radio-packs`). A player updating from an older
       alpha downloads the whole archive once, for the new `music.pak`.
-- [ ] (Found along the way) Channel 3000 as a download in the same list.
+- [x] (Found along the way) Channel 3000 as a download in the same list:
+      the eleventh station pack, `channel3000.pak` (114 MB), last in
+      Settings, Audio, Radio stations. 87.7 is on the dial only while the
+      pack is installed, and builds no longer carry it. A copy an older
+      build left beside the game is moved into the packs folder when it
+      matches the pin.
 - [ ] (Found along the way) Resume a cut-off download instead of starting
       it again.
 

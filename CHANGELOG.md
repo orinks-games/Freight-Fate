@@ -115,6 +115,7 @@
 ### Changed
 
 - **Every Freight Fate radio station is now its own download.** Add them in Settings, Audio, Radio stations, one at a time or all at once.
+- **Channel 3000 is now a download in Settings, Audio, Radio stations.** The game download is about 114 megabytes smaller.
 - **A lost station now goes to the strongest terrestrial station in range.** In streamer-safe mode it goes to the Roadhouse instead of silence.
 - **Approach distances to many Canadian pickups and deliveries now come from the mapped site.** The rest keep the city's standard approach.
 - **Many Canadian freight sites now have real streets from the exit to the gate.** With Facility streets on, you hear each turn and limit.
@@ -175,6 +176,7 @@
 ### Fixed
 
 - **The engine runs smoother at low speed.** The tick while pulling away and the repeat heard while coasting on streets are gone.
+- **Driving into heavy traffic plays the slowing sound once.** It used to play twice when the brake lights ahead were called at the same moment.
 - **Independent owner-operators are no longer held to their last carrier's routes.** Dispatch lists loads as far as your level allows.
 - **Changing the Speech voice or quitting no longer crashes on Windows with SAPI voices, third-party voices included.**
 - **Loading at a pickup no longer takes you off duty.**

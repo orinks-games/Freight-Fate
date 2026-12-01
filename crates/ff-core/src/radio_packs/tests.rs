@@ -11,12 +11,42 @@ fn the_table_is_in_enum_order_with_its_own_names() {
         assert_eq!(pack.index(), i);
         assert_eq!(PACKS[i].pack, *pack);
         assert_eq!(RadioPack::from_slug(pack.slug()), Some(*pack));
-        assert!(pack.file().starts_with("radio-") && pack.file().ends_with(".pak"));
+        assert!(pack.file().ends_with(".pak"));
+        if *pack != RadioPack::Channel3000 {
+            assert!(pack.file().starts_with("radio-"), "{pack:?}");
+        }
         assert_eq!(pack.slot().radio_pack(), Some(*pack));
     }
     let files: HashSet<&str> = PACKS.iter().map(|row| row.file).collect();
     assert_eq!(files.len(), PACKS.len());
+    assert_eq!(PACKS.len(), 11);
     assert_eq!(RadioPack::Rap.file(), crate::radio_rap::RAP_PACK_NAME);
+    // Channel 3000 comes last, under the name it shipped with beside the game.
+    assert_eq!(RadioPack::ALL.last(), Some(&RadioPack::Channel3000));
+    assert_eq!(
+        RadioPack::Channel3000.file(),
+        crate::channel3000::CHANNEL_3000_PACK_NAME
+    );
+    assert_eq!(RadioPack::Channel3000.slug(), "channel3000");
+    assert_eq!(RadioPack::Channel3000.spoken(), "Channel 3000");
+    assert_eq!(RadioPack::Channel3000.slot().prefix(), "c3k/");
+}
+
+#[test]
+fn channel_3000_is_pinned_to_the_published_pack() {
+    let Source::Download(pin) = RadioPack::Channel3000.source() else {
+        panic!("Channel 3000 is a download");
+    };
+    assert_eq!(
+        pin.url,
+        "https://crisp-crystal-9a9y.here.now/channel3000-a8343d91.pak"
+    );
+    assert_eq!(
+        pin.sha256,
+        "a8343d916fdd31083a46497dd393865cbc78f4045faa9c6ef42f817f684dd179"
+    );
+    assert_eq!(pin.bytes, 114_351_763);
+    assert_eq!(megabytes(pin.bytes), 114);
 }
 
 #[test]
@@ -46,18 +76,28 @@ fn every_pack_is_a_download_published_under_its_own_name() {
 }
 
 #[test]
-fn every_catalog_playlist_but_channel_3000_has_a_pack() {
+fn every_catalog_playlist_has_a_pack() {
     for station in crate::radio::default_radio_catalog() {
         if station.source_type != "built_in" && station.source_type != "regional" {
             continue;
         }
-        let pack = pack_for_station(station);
-        if station.playlist == "channel3000" {
-            assert_eq!(pack, None);
-        } else {
-            assert!(pack.is_some(), "{} has no pack", station.id);
-        }
+        assert!(
+            pack_for_station(station).is_some(),
+            "{} has no pack",
+            station.id
+        );
     }
+    assert_eq!(
+        pack_for_playlist("channel3000"),
+        Some(RadioPack::Channel3000)
+    );
+    assert_eq!(
+        stations_of(RadioPack::Channel3000)
+            .iter()
+            .map(|s| s.id.as_str())
+            .collect::<Vec<_>>(),
+        vec![crate::channel3000::CHANNEL_3000_ID]
+    );
     assert_eq!(pack_for_playlist("night"), Some(RadioPack::Roadhouse));
     assert_eq!(pack_for_playlist("route"), Some(RadioPack::Roadhouse));
     assert_eq!(pack_for_playlist("nonsense"), None);
@@ -91,6 +131,10 @@ fn choices_round_trip_and_leave_the_sticky_to_its_own_setting() {
         ]
     );
     assert_eq!(format_choices(&parsed), "country=yes;blues=no");
+    // Channel 3000's choice is saved in the list under its slug.
+    let c3k = parse_choices("channel3000=yes");
+    assert_eq!(c3k, vec![(RadioPack::Channel3000, Choice::Yes)]);
+    assert_eq!(format_choices(&c3k), "channel3000=yes");
     assert_eq!(
         format_choices(&[
             (RadioPack::Blues, Choice::No),
@@ -117,6 +161,7 @@ fn homes() -> BTreeMap<String, Vec<String>> {
         .map(|track| track.key.clone())
         .filter(|key| key.starts_with(crate::radio_rap::CLIP_KEY_PREFIX));
     keys.extend(rap);
+    keys.extend(keys_of(RadioPack::Channel3000));
     keys.sort();
     keys.dedup();
     let mut out: BTreeMap<String, Vec<String>> = BTreeMap::new();
@@ -149,6 +194,9 @@ fn every_clip_has_one_home_and_the_counts_match_the_measured_split() {
     }
     // The Sticky: 34 songs, 8 host breaks, 7 IDs.
     assert_eq!(count("rap"), 49);
+    // Channel 3000: every clip its manifest names, under c3k/.
+    let manifest = crate::channel3000::default_manifest().expect("the manifest loads");
+    assert_eq!(count("channel3000"), manifest.clips.len());
     for pack in RadioPack::ALL {
         assert_eq!(keys_of(pack).len(), count(pack.slug()), "{pack:?}");
     }
@@ -189,7 +237,7 @@ fn a_song_a_host_and_an_id_go_with_their_station() {
         Some(RadioPack::Blues)
     );
     assert_eq!(pack_for_key("rap/anything"), Some(RadioPack::Rap));
-    assert_eq!(pack_for_key("c3k/anything"), None);
+    assert_eq!(pack_for_key("c3k/anything"), Some(RadioPack::Channel3000));
     assert_eq!(pack_for_key("nonsense"), None);
 }
 
