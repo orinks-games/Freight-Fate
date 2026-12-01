@@ -33,6 +33,7 @@ fn target(id: &str) -> ApproachTarget {
         local_approach_miles: 4.5,
         local_approach_road: "Eastern Avenue".into(),
         endpoint_source_ref: "way/1".into(),
+        left_across_a_line: None,
     }
 }
 
@@ -209,6 +210,7 @@ fn fresh(id: &str, row: Value, attempted: bool) -> FreshRow {
         id: id.into(),
         row,
         attempted,
+        left_across_a_line: None,
     }
 }
 
@@ -275,6 +277,31 @@ fn truck_banned_demotes() {
     // A chain lost with no reason refuses the write; this one has a reason.
     assert!(shared_turn_level_guard(&old, &merged, 0).is_err());
     assert!(shared_turn_level_guard(&old, &merged, summary.dropped_on_purpose()).is_ok());
+}
+
+#[test]
+fn a_chain_to_a_site_left_across_a_line_is_dropped() {
+    // Ottawa's dry warehouse, 2026-12-01: its endpoint moved off a Gatineau
+    // site, the new one could not be routed, and the Gatineau streets stayed.
+    let named = |turn_level: bool, endpoint: &str, reason: &str| {
+        let mut row = stub("a", turn_level, reason);
+        row.as_object_mut()
+            .unwrap()
+            .insert("endpoint_name", endpoint.into());
+        row
+    };
+    let old = rows(vec![("a", named(true, "Postes Canada Distribution", ""))]);
+    let failed = named(false, "Canada Post - Ottawa Distribution Centre", "x");
+    let mut f = [fresh("a", failed.clone(), true)];
+    // An ordinary replaced endpoint keeps its stale chain.
+    let (merged, summary) = merge_existing(&old, &f, &everything, "2026-12-01", &batch());
+    assert!(merged.get("a").unwrap().get("stale_endpoint").is_some());
+    assert_eq!(summary.refused, 0);
+    // One replaced for lying across a line does not.
+    f[0].left_across_a_line = Some("Postes Canada Distribution".into());
+    let (merged, summary) = merge_existing(&old, &f, &everything, "2026-12-01", &batch());
+    assert_eq!(merged.get("a"), Some(&failed));
+    assert_eq!(summary.refused, 1);
 }
 
 #[test]

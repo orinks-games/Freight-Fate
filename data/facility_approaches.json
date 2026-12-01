@@ -824183,20 +824183,12 @@
       "yard_hint": false
     },
     "ottawa-on-ca:dry_warehouse:ottawa-dry-warehouse": {
-      "approach_road": "Rue Saint-\u00c9tienne",
+      "approach_road": "a service road",
       "city": "ottawa_on_ca",
       "dock_hint": false,
-      "driveway": {
-        "at_mi": 2.21,
-        "kind": "service_road",
-        "lat": 45.452825,
-        "lon": -75.7346861,
-        "node": 11635857007,
-        "source": "derived from OpenStreetMap road class: the first node of the chain's final run of highway=service or access=private ways; no property line is mapped"
-      },
-      "endpoint_name": "Postes Canada Distribution",
+      "endpoint_name": "Canada Post - Ottawa Distribution Centre",
       "endpoint_source_backed": true,
-      "estimated": false,
+      "estimated": true,
       "exit_chains": [],
       "exit_chains_failed": [
         {
@@ -824219,158 +824211,29 @@
       "facility_id": "ottawa-on-ca:dry_warehouse:ottawa-dry-warehouse",
       "facility_name": "Ottawa Dry Warehouse",
       "facility_type": "dry_warehouse",
-      "fallback": false,
-      "fallback_reason": "",
-      "final_hint": "Route reaches the sourced facility vicinity; final gate, yard, dock, and driveway are not source-backed.",
+      "fallback": true,
+      "fallback_reason": "The roads at the sourced endpoint do not join the city context over public surface roads, nor over a private road of the facility's own; a motorway, water, a closed road or a gate on a public road lies between.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
       "gate_hint": false,
-      "nearest_road_context": true,
+      "nearest_road_context": false,
       "representative_fallback": false,
-      "road_snapped": true,
-      "route_failure": "",
+      "road_snapped": false,
+      "route_failure": "disconnected",
       "segments": [
         {
-          "controls": [
-            {
-              "at_mi": 0.16,
-              "kind": "stop"
-            }
-          ],
-          "cue": "Start on Rue Saint-\u00c9tienne.",
-          "limit_mph": 25.0,
-          "limit_source": "read",
-          "miles": 0.25,
-          "road": "Rue Saint-\u00c9tienne",
+          "cue": "Use a service road for the facility approach.",
+          "miles": 2.1,
+          "road": "a service road",
           "speed_mph": 25.0,
           "turn_deg": 0.0
-        },
-        {
-          "controls": [
-            {
-              "at_mi": 0.0,
-              "kind": "stop"
-            },
-            {
-              "at_mi": 0.21,
-              "kind": "signal"
-            },
-            {
-              "at_mi": 0.22,
-              "kind": "signal"
-            },
-            {
-              "at_mi": 0.32,
-              "kind": "signal"
-            }
-          ],
-          "cue": "Turn right onto Rue Saint-R\u00e9dempteur.",
-          "limit_mph": 30.0,
-          "limit_source": "read",
-          "miles": 0.53,
-          "road": "Rue Saint-R\u00e9dempteur",
-          "speed_mph": 30.0,
-          "turn_deg": 90.8
-        },
-        {
-          "controls": [],
-          "cue": "Continue onto Boulevard Montclair.",
-          "limit_mph": 30.0,
-          "limit_source": "read",
-          "miles": 0.12,
-          "road": "Boulevard Montclair",
-          "speed_mph": 30.0,
-          "turn_deg": 0.0
-        },
-        {
-          "controls": [],
-          "cue": "Turn right onto a service road.",
-          "limit_basis": "town",
-          "limit_mph": 31.07,
-          "limit_source": "statutory",
-          "miles": 0.05,
-          "road": "a service road",
-          "speed_mph": 15.0,
-          "turn_deg": 90.7
-        },
-        {
-          "controls": [
-            {
-              "at_mi": 0.08,
-              "kind": "signal"
-            }
-          ],
-          "cue": "Turn left onto Boulevard Montclair.",
-          "limit_mph": 30.0,
-          "limit_source": "read",
-          "miles": 0.11,
-          "road": "Boulevard Montclair",
-          "speed_mph": 30.0,
-          "turn_deg": 92.2
-        },
-        {
-          "controls": [
-            {
-              "at_mi": 0.0,
-              "kind": "give_way"
-            },
-            {
-              "at_mi": 0.57,
-              "kind": "signal"
-            }
-          ],
-          "cue": "Turn right onto Boulevard de la Carri\u00e8re.",
-          "limit_mph": 30.0,
-          "limit_source": "read",
-          "miles": 0.79,
-          "road": "Boulevard de la Carri\u00e8re",
-          "speed_mph": 30.0,
-          "turn_deg": 93.3
-        },
-        {
-          "controls": [
-            {
-              "at_mi": 0.0,
-              "kind": "signal"
-            }
-          ],
-          "cue": "Turn left onto Rue d'Edmonton.",
-          "limit_mph": 30.0,
-          "limit_source": "read",
-          "miles": 0.36,
-          "road": "Rue d'Edmonton",
-          "speed_mph": 30.0,
-          "turn_deg": 110.5
-        },
-        {
-          "controls": [],
-          "cue": "Turn right onto a service road.",
-          "limit_mph": 15.0,
-          "limit_source": "assumed",
-          "miles": 0.05,
-          "road": "a service road",
-          "speed_mph": 15.0,
-          "turn_deg": 91.2
         }
       ],
-      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for ottawa_on_ca, Ontario; matched to dry_warehouse by freight or warehouse words in the name (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-11-29.",
-      "source_type": "osm_local_road_graph",
-      "stale_endpoint": {
-        "accessed": "2026-12-01",
-        "endpoint_now": "Canada Post - Ottawa Distribution Centre",
-        "leads_to": "Postes Canada Distribution",
-        "rebuild_failed": "The roads at the sourced endpoint do not join the city context over public surface roads, nor over a private road of the facility's own; a motorway, water, a closed road or a gate on a public road lies between."
-      },
+      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for ottawa_on_ca, Ontario; matched to dry_warehouse by freight or warehouse words in the name (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-12-01.",
+      "source_type": "facility_approach_fallback",
       "state": "Ontario",
-      "street_counts": {
-        "ambiguous": 0,
-        "conflicts": 0,
-        "controlled": 18,
-        "crosses_town_line": 0,
-        "intersections": 43,
-        "street_edges": 341
-      },
       "target_type": "facility",
-      "total_miles": 2.26,
-      "turn_level": true,
+      "total_miles": 2.1,
+      "turn_level": false,
       "yard_hint": false
     },
     "ottawa-on-ca:grocery_retail_dc:ottawa-grocery-distribution-center": {
@@ -1239001,51 +1238864,51 @@
     }
   },
   "coverage": {
-    "corners": 13092,
+    "corners": 13086,
     "corners_angle_assumed": 2441,
-    "corners_angle_read": 10651,
-    "corners_angle_read_ratio": 0.8136,
+    "corners_angle_read": 10645,
+    "corners_angle_read_ratio": 0.8135,
     "endpoint_screen_refused": 348,
     "facilities": 5511,
     "gate_yard_dock_hints": 0,
-    "nearest_road_fallback": 470,
+    "nearest_road_fallback": 471,
     "representative_fallback": 2188,
-    "road_snapped": 2853,
+    "road_snapped": 2852,
     "source_backed_endpoints": 3323,
-    "stale_chain_kept": 42,
+    "stale_chain_kept": 41,
     "streets": {
       "default_chains": {
-        "chains": 2784,
+        "chains": 2783,
         "chains_matched_to_osm": 277,
         "chains_unmeasured": 394,
         "controls_by_kind": {
           "all_way_stop": 340,
-          "give_way": 67,
-          "signal": 14155,
-          "stop": 661
+          "give_way": 66,
+          "signal": 14149,
+          "stop": 659
         },
-        "driveways": 1458,
+        "driveways": 1457,
         "fill_miles_by_basis": {
-          "assumed_past_driveway": 252.37,
+          "assumed_past_driveway": 252.32,
           "assumed_rural": 17.34,
           "assumed_town": 560.34,
           "statutory_rural": 476.69,
-          "statutory_town": 2429.5
+          "statutory_town": 2429.45
         },
-        "intersections": 86138,
-        "intersections_with_control": 20865,
+        "intersections": 86095,
+        "intersections_with_control": 20847,
         "limit_miles": {
-          "assumed": 830.05,
-          "read": 3319.21,
-          "statutory": 2906.19
+          "assumed": 830.0,
+          "read": 3317.05,
+          "statutory": 2906.14
         },
         "limit_mph_miles": {
           "10.0": 3.45,
-          "15.0": 266.02,
+          "15.0": 265.97,
           "20.0": 180.42,
-          "25.0": 1680.59,
-          "30.0": 1913.7,
-          "31.07": 217.18,
+          "25.0": 1680.34,
+          "30.0": 1911.79,
+          "31.07": 217.13,
           "35.0": 1052.27,
           "40.0": 330.42,
           "45.0": 540.44,
@@ -1239058,13 +1238921,13 @@
           "70.0": 28.35,
           "75.0": 8.69
         },
-        "limit_read_ratio": 0.4704,
+        "limit_read_ratio": 0.4703,
         "screen_ambiguous_stop_on_intersection_node": 372,
         "screen_read_limit_not_multiple_of_5": 0,
         "screen_signal_and_sign_at_one_intersection": 36,
         "segments_crossing_town_line": 513,
-        "turns": 11127,
-        "turns_with_control": 2850,
+        "turns": 11121,
+        "turns_with_control": 2847,
         "unmeasured_why": {
           "no_path_with_these_streets": 270,
           "stale_endpoint": 41,
@@ -1239134,23 +1238997,22 @@
         "unmeasured_why": {}
       }
     },
-    "turn_level": 2784
+    "turn_level": 2783
   },
   "generated": {
     "accessed": "2026-06-27",
     "canada": {
       "accessed": "2026-12-01",
-      "attempted": 6,
+      "attempted": 1,
       "extract_date": "2026-11-27",
-      "facilities": 6,
+      "facilities": 1,
       "family": "Facility street chains and labelled fallbacks, one row per facility with an endpoint row and a local approach row",
       "provinces": [
-        "Ontario",
-        "Quebec"
+        "Ontario"
       ],
       "skipped_no_input_rows": 0,
       "town_boundary": "Statistics Canada 2021 Census Population Centres (digital boundary file lpc_000a21a_e) as the stand-in for a built-up district",
-      "turn_level": 2
+      "turn_level": 0
     },
     "family": "OpenStreetMap local Geofabrik extracts plus checked-in facility endpoints",
     "gate_policy": "No gate, yard, dock, driveway, or private entrance is claimed unless future source data explicitly proves it.",
@@ -1239159,16 +1239021,13 @@
       "accessed": "2026-12-01",
       "added": 0,
       "batch_states": [
-        "Ontario",
-        "Quebec"
+        "Ontario"
       ],
-      "chain_dropped_endpoint_refused": 3,
+      "chain_dropped_endpoint_refused": 1,
       "kept": 0,
-      "kept_turn_level": 1,
-      "new_geometry": 2,
-      "rebuilt_to_new_endpoint": 1,
-      "refreshed": 0,
-      "stale_chain_kept": 1
+      "kept_turn_level": 0,
+      "new_geometry": 0,
+      "refreshed": 0
     },
     "regeocode_far_pins": {
       "accessed": "2026-09-16",

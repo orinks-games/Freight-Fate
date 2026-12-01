@@ -5,7 +5,10 @@
 use ff_core::pyfmt::round_py_n;
 
 use super::common::{clean_text, haversine_mi, Target};
-use super::screen::{HIGH_CONFIDENCE_TYPES, NAME_MATCHED_TYPES, SCREEN_REFUSAL_PREFIX};
+use super::screen::{
+    BORDER_REFUSAL, HIGH_CONFIDENCE_TYPES, NAME_MATCHED_TYPES, SCREEN_REFUSAL_PREFIX,
+    STATE_LINE_REFUSAL,
+};
 use crate::pyjson::{Object, Value};
 use crate::pyobj;
 
@@ -55,6 +58,9 @@ pub struct ApproachTarget {
     pub local_approach_road: String,
     /// `node/123` or `way/456`: the OSM object the endpoint sweep matched.
     pub endpoint_source_ref: String,
+    /// The endpoint the re-sweep replaced because it lay across a national
+    /// border or was another city's site across a provincial or state line.
+    pub left_across_a_line: Option<String>,
 }
 
 /// Why a path search came back empty. `code` is the machine-readable half
@@ -199,6 +205,15 @@ pub fn build_targets(
             local_approach_miles: num(b, "approach_miles"),
             local_approach_road: text(b, "road"),
             endpoint_source_ref: text(a, "source_ref"),
+            left_across_a_line: a
+                .get("replaced")
+                .filter(|r| {
+                    let why = r.get("reason").and_then(Value::as_str).unwrap_or("");
+                    why == BORDER_REFUSAL || why == STATE_LINE_REFUSAL
+                })
+                .and_then(|r| r.get("endpoint_name"))
+                .and_then(Value::as_str)
+                .map(str::to_string),
         });
     }
     (out, skipped)

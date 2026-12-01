@@ -280,6 +280,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
             id: t.facility_id.clone(),
             row,
             attempted: outcome != RouteOutcome::NotAttempted,
+            left_across_a_line: t.left_across_a_line.clone(),
         });
     }
     let mut batch = Object::new();
