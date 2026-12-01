@@ -1,9 +1,9 @@
 //! A pack the player can add or remove while the game runs.
 //!
 //! Channel 3000's [`LazyPack`](super::LazyPack) settles once: a file missing
-//! at the first lookup stays missing until the game restarts. The rap
-//! station's pack is a download that can arrive mid-session and can be
-//! removed from Settings, so it gets a slot instead: [`PackSlot::point`]
+//! at the first lookup stays missing until the game restarts. A radio
+//! station pack (`crate::radio_packs`) is a download that can arrive
+//! mid-session and can be removed from Settings, so each gets a slot instead: [`PackSlot::point`]
 //! names the file (it is opened on the next lookup), and [`PackSlot::clear`]
 //! drops it. Clearing closes the file once any read in flight finishes,
 //! which is what lets Windows delete it.
@@ -28,9 +28,11 @@ enum SlotState {
     Unreadable,
 }
 
-/// One optional pack, routed by its key prefix.
+/// One optional pack: a radio station pack, or a test's pack routed by a
+/// key prefix.
 pub struct PackSlot {
     prefix: &'static str,
+    pack: Option<crate::radio_packs::RadioPack>,
     state: Mutex<SlotState>,
     opens: AtomicUsize,
 }
@@ -39,14 +41,35 @@ impl PackSlot {
     pub fn new(prefix: &'static str) -> Self {
         Self {
             prefix,
+            pack: None,
             state: Mutex::new(SlotState::Empty),
             opens: AtomicUsize::new(0),
+        }
+    }
+
+    /// The slot of a radio station pack. The Sticky's answers for `rap/`;
+    /// the others for the `music/` names [`crate::radio_packs::pack_for_key`]
+    /// gives them.
+    pub fn for_pack(pack: crate::radio_packs::RadioPack) -> Self {
+        let prefix = if pack == crate::radio_packs::RadioPack::Rap {
+            crate::radio_rap::CLIP_KEY_PREFIX
+        } else {
+            "music/"
+        };
+        Self {
+            pack: Some(pack),
+            ..Self::new(prefix)
         }
     }
 
     /// The key prefix this slot answers for, such as `rap/`.
     pub fn prefix(&self) -> &'static str {
         self.prefix
+    }
+
+    /// The station pack this slot holds, if it is one.
+    pub fn radio_pack(&self) -> Option<crate::radio_packs::RadioPack> {
+        self.pack
     }
 
     pub fn routes(&self, name: &str) -> bool {
@@ -118,6 +141,23 @@ impl PackSlot {
         self.pack().is_some_and(|pack| pack.has(name))
     }
 
+    /// Whether the pack holds a clip for `key` under any of the extensions
+    /// a clip ships as (`<key>.opus`, `.ogg`...), with `folder` (`music/`,
+    /// `rap/` or empty) in front when the key does not carry it.
+    pub fn has_key(&self, folder: &str, key: &str) -> bool {
+        let Some(pack) = self.pack() else {
+            return false;
+        };
+        let stem = if key.starts_with(folder) {
+            key.to_string()
+        } else {
+            format!("{folder}{key}")
+        };
+        CLIP_EXTENSIONS
+            .iter()
+            .any(|ext| pack.has(&format!("{stem}.{ext}")))
+    }
+
     /// One clip's bytes. The read runs outside the slot's lock, so a clear
     /// never waits on the disk.
     pub fn read(&self, name: &str) -> Option<Vec<u8>> {
@@ -130,48 +170,22 @@ impl PackSlot {
     }
 }
 
+/// The extensions a radio clip ships as, in the order a lookup tries them.
+pub const CLIP_EXTENSIONS: [&str; 5] = ["opus", "ogg", "wav", "mp3", "flac"];
+
 /// The rap station's slot, which every default pack view routes `rap/` to.
 pub static RAP_PACK_SLOT: Lazy<Arc<PackSlot>> =
-    Lazy::new(|| Arc::new(PackSlot::new(crate::radio_rap::CLIP_KEY_PREFIX)));
-
-/// One pack the game reads beside `sounds.pak`: its file name, the key
-/// prefix it serves, its pin, and whether the player may go without it.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct PackSpec {
-    /// The file name, in the packs folder for an optional pack.
-    pub name: &'static str,
-    /// Every key the pack serves starts with this, and no other pack's do.
-    pub prefix: &'static str,
-    /// Where the published copy is.
-    pub url: &'static str,
-    /// The SHA-256 every download and installed copy is checked against.
-    pub sha256: &'static str,
-    /// Its size in bytes: a download stops here.
-    pub bytes: u64,
-    /// Downloaded on the player's word into their data folder, never shipped
-    /// in a release archive.
-    pub optional: bool,
-}
-
-/// The optional packs. A new one is a row here, a [`PackSlot`] routed by its
-/// prefix, and a manifest; today there is The Sticky's.
-pub const OPTIONAL_PACKS: &[PackSpec] = &[crate::radio_rap::PACK];
+    Lazy::new(|| crate::radio_packs::RadioPack::Rap.slot());
 
 #[cfg(test)]
 mod tests {
     #[test]
-    fn optional_packs_have_their_own_names_and_prefixes() {
-        use super::OPTIONAL_PACKS;
-        for (i, a) in OPTIONAL_PACKS.iter().enumerate() {
-            assert!(a.optional);
-            assert!(a.prefix.ends_with('/'), "{}", a.prefix);
-            assert!(!["music/", "c3k/"].contains(&a.prefix), "{}", a.prefix);
-            for b in &OPTIONAL_PACKS[i + 1..] {
-                assert_ne!(a.name, b.name);
-                assert!(!a.prefix.starts_with(b.prefix) && !b.prefix.starts_with(a.prefix));
-            }
-        }
-        assert!(super::RAP_PACK_SLOT.routes(&format!("{}x.opus", OPTIONAL_PACKS[0].prefix)));
+    fn the_rap_slot_routes_rap_names() {
+        assert!(super::RAP_PACK_SLOT.routes("rap/x.opus"));
+        assert_eq!(
+            super::RAP_PACK_SLOT.radio_pack(),
+            Some(crate::radio_packs::RadioPack::Rap)
+        );
     }
 
     use super::super::{write_pack, CombinedPack, SoundPack};
@@ -236,5 +250,63 @@ mod tests {
         let combined = CombinedPack::new(Some(Arc::new(SoundPack::open(&path).unwrap())), None)
             .with_optional(Arc::new(PackSlot::new("rap/")));
         assert!(combined.read("rap/song.opus").is_none());
+    }
+
+    // -- a station pack cut from music.pak ------------------------------
+
+    const BLUES_SONG: &str = "music/radio_blues_catfish_county.opus";
+
+    fn music_pack(tmp: &Path, name: &str, clip: &[u8]) -> PathBuf {
+        let src = tmp.join(format!("{name}_src"));
+        std::fs::create_dir_all(src.join("music")).unwrap();
+        std::fs::write(src.join(BLUES_SONG), clip).unwrap();
+        std::fs::write(src.join("music").join("menu_theme.opus"), b"menu").unwrap();
+        write_pack(&src, &tmp.join(name), None, None).unwrap()
+    }
+
+    fn blues_downloads(pack: crate::radio_packs::RadioPack) -> bool {
+        pack == crate::radio_packs::RadioPack::Blues
+    }
+
+    fn nothing_downloads(_: crate::radio_packs::RadioPack) -> bool {
+        false
+    }
+
+    #[test]
+    fn a_download_packs_music_names_go_to_its_slot_and_never_to_music_pak() {
+        use crate::radio_packs::RadioPack;
+        let tmp = tempfile::tempdir().unwrap();
+        let music =
+            Arc::new(SoundPack::open(&music_pack(tmp.path(), "music.pak", b"old")).unwrap());
+        let blues_file = music_pack(tmp.path(), "radio-blues.pak", b"pack");
+        let slot = Arc::new(PackSlot::for_pack(RadioPack::Blues));
+        let country = Arc::new(PackSlot::for_pack(RadioPack::Country));
+        let combined = CombinedPack::new(None, Some(Arc::clone(&music)))
+            .with_optional(Arc::clone(&country))
+            .with_optional(Arc::clone(&slot))
+            .with_download_rule(blues_downloads);
+        // The pack is a download and not installed: absent, not music.pak's.
+        assert!(combined.read(BLUES_SONG).is_none());
+        assert!(!combined.has(BLUES_SONG));
+        slot.point(&blues_file);
+        assert_eq!(combined.read(BLUES_SONG).unwrap(), b"pack");
+        assert!(slot.has_key("music/", "radio_blues_catfish_county"));
+        assert!(!country.is_open(), "another pack's slot is never opened");
+        // A clip kept in the game still comes from music.pak.
+        assert_eq!(combined.read("music/menu_theme.opus").unwrap(), b"menu");
+        // While the pack is part of music.pak, music.pak answers.
+        let in_music = CombinedPack::new(None, Some(music))
+            .with_optional(Arc::clone(&slot))
+            .with_download_rule(nothing_downloads);
+        assert_eq!(in_music.read(BLUES_SONG).unwrap(), b"old");
+    }
+
+    #[test]
+    fn a_download_packs_names_never_reach_the_sounds_pack() {
+        let tmp = tempfile::tempdir().unwrap();
+        let path = music_pack(tmp.path(), "sounds.pak", b"stray");
+        let combined = CombinedPack::new(Some(Arc::new(SoundPack::open(&path).unwrap())), None)
+            .with_download_rule(blues_downloads);
+        assert!(combined.read(BLUES_SONG).is_none());
     }
 }
