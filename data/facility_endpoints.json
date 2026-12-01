@@ -39,7 +39,7 @@
       },
       "cross_dock": {
         "fallback": 102,
-        "screen_passed": 388,
+        "screen_passed": 387,
         "source_backed": 522,
         "total": 624
       },
@@ -93,7 +93,7 @@
       },
       "intermodal_ramp": {
         "fallback": 78,
-        "screen_passed": 137,
+        "screen_passed": 136,
         "source_backed": 202,
         "total": 280
       },
@@ -153,7 +153,7 @@
       },
       "steel_industrial": {
         "fallback": 28,
-        "screen_passed": 65,
+        "screen_passed": 64,
         "source_backed": 98,
         "total": 126
       },
@@ -188,9 +188,9 @@
     "nearest_road_context": 0,
     "screen": {
       "not_screened": 0,
-      "passed": 2501,
-      "refused": 826,
-      "trade_assumed": 215
+      "passed": 2498,
+      "refused": 829,
+      "trade_assumed": 216
     },
     "source_backed": 3327,
     "turn_level_geometry": 0
@@ -45950,11 +45950,11 @@
       "yard_hint": false
     },
     "gatineau-qc-ca:company_yard:gatineau-company-yard": {
-      "approach_miles": 5.1,
+      "approach_miles": 3.1,
       "approach_road": "local facility access road",
       "city": "gatineau_qc_ca",
       "dock_hint": false,
-      "endpoint_name": "Canada Post - Ottawa Distribution Centre",
+      "endpoint_name": "Kruger Products",
       "endpoint_screen": "passed",
       "facility_id": "gatineau-qc-ca:company_yard:gatineau-company-yard",
       "facility_name": "Gatineau Company Yard",
@@ -45962,14 +45962,19 @@
       "fallback": false,
       "fallback_reason": "",
       "gate_hint": false,
-      "lat": 45.413081,
-      "lon": -75.656593,
-      "mapping": "freight or warehouse words in the name",
-      "match_kind": "read",
+      "lat": 45.427238,
+      "lon": -75.708935,
+      "mapping": "freight site by tag with a business name; trade assumed",
+      "match_kind": "assumed",
       "nearest_road_context": false,
+      "replaced": {
+        "accessed": "2026-12-01",
+        "endpoint_name": "Canada Post - Ottawa Distribution Centre",
+        "reason": "The sourced endpoint lies across the provincial or state line from its city, nearer a city on the other side."
+      },
       "source_backed": true,
-      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for gatineau_qc_ca, Quebec; matched to company_yard by freight or warehouse words in the name (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-11-29.",
-      "source_ref": "way/68709938",
+      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for gatineau_qc_ca, Quebec; matched to company_yard by freight site by tag with a business name; trade assumed (trade assumed); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-12-01.",
+      "source_ref": "way/68588683",
       "source_type": "osm_facility_endpoint",
       "state": "Quebec",
       "turn_level_geometry": false,
@@ -45981,7 +45986,8 @@
       "city": "gatineau_qc_ca",
       "dock_hint": false,
       "endpoint_name": "Metro Warehouse",
-      "endpoint_screen": "passed",
+      "endpoint_screen": "refused",
+      "endpoint_screen_reason": "The sourced endpoint lies across the provincial or state line from its city, nearer a city on the other side.",
       "facility_id": "gatineau-qc-ca:cross_dock:gatineau-cross-dock",
       "facility_name": "Gatineau Cross-Dock",
       "facility_type": "cross_dock",
@@ -46057,7 +46063,8 @@
       "city": "gatineau_qc_ca",
       "dock_hint": false,
       "endpoint_name": "CN Walkley Yard",
-      "endpoint_screen": "passed",
+      "endpoint_screen": "refused",
+      "endpoint_screen_reason": "The sourced endpoint lies across the provincial or state line from its city, nearer a city on the other side.",
       "facility_id": "gatineau-qc-ca:intermodal_ramp:gatineau-intermodal-ramp",
       "facility_name": "Gatineau Intermodal Ramp",
       "facility_type": "intermodal_ramp",
@@ -46109,11 +46116,11 @@
       "yard_hint": false
     },
     "gatineau-qc-ca:manufacturing_plant:gatineau-manufacturing-plant": {
-      "approach_miles": 6.2,
+      "approach_miles": 4.3,
       "approach_road": "local facility access road",
       "city": "gatineau_qc_ca",
       "dock_hint": false,
-      "endpoint_name": "Canadian Photonics Fabrication Centre",
+      "endpoint_name": "La Soyarie",
       "endpoint_screen": "passed",
       "facility_id": "gatineau-qc-ca:manufacturing_plant:gatineau-manufacturing-plant",
       "facility_name": "Gatineau Manufacturing Plant",
@@ -46121,14 +46128,19 @@
       "fallback": false,
       "fallback_reason": "",
       "gate_hint": false,
-      "lat": 45.442156,
-      "lon": -75.61829,
-      "mapping": "man_made=works tag; manufacturing words in the name",
+      "lat": 45.494989,
+      "lon": -75.608936,
+      "mapping": "man_made=works tag",
       "match_kind": "read",
       "nearest_road_context": false,
+      "replaced": {
+        "accessed": "2026-12-01",
+        "endpoint_name": "Canadian Photonics Fabrication Centre",
+        "reason": "The sourced endpoint lies across the provincial or state line from its city, nearer a city on the other side."
+      },
       "source_backed": true,
-      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for gatineau_qc_ca, Quebec; matched to manufacturing_plant by man_made=works tag; manufacturing words in the name (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-11-29.",
-      "source_ref": "node/5581689593",
+      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for gatineau_qc_ca, Quebec; matched to manufacturing_plant by man_made=works tag (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-12-01.",
+      "source_ref": "way/243585231",
       "source_type": "osm_facility_endpoint",
       "state": "Quebec",
       "turn_level_geometry": false,
@@ -46140,7 +46152,8 @@
       "city": "gatineau_qc_ca",
       "dock_hint": false,
       "endpoint_name": "Aluminum Renovators",
-      "endpoint_screen": "passed",
+      "endpoint_screen": "refused",
+      "endpoint_screen_reason": "The sourced endpoint lies across the provincial or state line from its city, nearer a city on the other side.",
       "facility_id": "gatineau-qc-ca:steel_industrial:gatineau-steel-and-industrial-works",
       "facility_name": "Gatineau Steel and Industrial Works",
       "facility_type": "steel_industrial",
@@ -94428,11 +94441,11 @@
       "yard_hint": false
     },
     "ottawa-on-ca:dry_warehouse:ottawa-dry-warehouse": {
-      "approach_miles": 2.9,
+      "approach_miles": 3.0,
       "approach_road": "local facility access road",
       "city": "ottawa_on_ca",
       "dock_hint": false,
-      "endpoint_name": "Postes Canada Distribution",
+      "endpoint_name": "Canada Post - Ottawa Distribution Centre",
       "endpoint_screen": "passed",
       "facility_id": "ottawa-on-ca:dry_warehouse:ottawa-dry-warehouse",
       "facility_name": "Ottawa Dry Warehouse",
@@ -94440,14 +94453,19 @@
       "fallback": false,
       "fallback_reason": "",
       "gate_hint": false,
-      "lat": 45.453118,
-      "lon": -75.734271,
+      "lat": 45.413081,
+      "lon": -75.656593,
       "mapping": "freight or warehouse words in the name",
       "match_kind": "read",
       "nearest_road_context": false,
+      "replaced": {
+        "accessed": "2026-12-01",
+        "endpoint_name": "Postes Canada Distribution",
+        "reason": "The sourced endpoint lies across the provincial or state line from its city, nearer a city on the other side."
+      },
       "source_backed": true,
-      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for ottawa_on_ca, Ontario; matched to dry_warehouse by freight or warehouse words in the name (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-11-29.",
-      "source_ref": "way/68853672",
+      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for ottawa_on_ca, Ontario; matched to dry_warehouse by freight or warehouse words in the name (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-12-01.",
+      "source_ref": "way/68709938",
       "source_type": "osm_facility_endpoint",
       "state": "Ontario",
       "turn_level_geometry": false,
@@ -145403,10 +145421,9 @@
       "accessed": "2026-12-01",
       "last_batch": {
         "fallback_unfilled": 791,
-        "filled_fallback": 12,
-        "kept_passing": 434,
-        "refused_unreplaced": 1,
-        "replaced": 2,
+        "kept_passing": 442,
+        "refused_unreplaced": 4,
+        "replaced": 3,
         "states": [
           "Alberta",
           "British Columbia",
@@ -145419,7 +145436,8 @@
           "Quebec",
           "Saskatchewan",
           "Yukon"
-        ]
+        ],
+        "trade_assumed": 1
       },
       "matcher": "matcher::match_roles gated by screen::screen_endpoint",
       "radius_mi": 6.4,
