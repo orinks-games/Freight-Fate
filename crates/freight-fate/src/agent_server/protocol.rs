@@ -351,7 +351,14 @@ fn tools_list() -> Value {
              voice bound now, or main voice when events share it). An INPUT line \
              ends it: phone (whether this run plays as a phone), device (keyboard, \
              controller or touch: the input prompts name), last_used, and keyboard \
-             and controller (connected or none).",
+             and controller (connected or none). A DUTY line follows: the \
+             drivers-board duty state (off, on, pause_held, paused, at_terminal, \
+             leaving or away; it moves whether or not online presence is on) and \
+             its clocks in seconds: quiet (since the last sign of life, the truck \
+             covering ground or the drive's line changing; 30 minutes of it is away), \
+             paused (since the pause menu opened; one minute is paused) and \
+             at_terminal (since the terminal after a drive; 30 minutes is away). \
+             duty_clocks sets them.",
             json!({}),
             &[],
         ),
@@ -492,6 +499,24 @@ fn tools_list() -> Value {
                 "kind": {"type": "string", "description": "a condition, or free"},
             }),
             &["kind"],
+        ),
+        tool(
+            "duty_clocks",
+            "Set the drivers-board duty clocks where the player stands, without \
+             restaging anything (scenario reopens the terminal, which ends a drive): \
+             quiet_s (seconds since the last sign of life), paused_s (seconds since the \
+             pause menu opened) and terminal_s (seconds at the terminal), each \
+             optional. The state moves on the next frame as the clock would have \
+             moved it, so quiet_s 1790 with the truck parked reads away ten seconds \
+             later. Replies with the DUTY line status shows; with no fields it only \
+             reads it, and unlike status it presses no keys, so it reads safely over \
+             the pause menu or the terminal.",
+            json!({
+                "quiet_s": {"type": "number"},
+                "paused_s": {"type": "number"},
+                "terminal_s": {"type": "number"},
+            }),
+            &[],
         ),
         tool(
             "nod",
@@ -986,6 +1011,14 @@ pub fn build_command(name: &str, args: &Map<String, Value>) -> Result<Command, S
             _ => Err("hazard needs name: the hazard's spoken name".to_string()),
         },
         "nod" => Ok(Command::Nod),
+        "duty_clocks" => {
+            let seconds = |key: &str| args.get(key).and_then(Value::as_f64);
+            Ok(Command::DutyClocks {
+                quiet_s: seconds("quiet_s"),
+                paused_s: seconds("paused_s"),
+                terminal_s: seconds("terminal_s"),
+            })
+        }
         "weather" => match args.get("kind").and_then(Value::as_str) {
             Some(kind) => {
                 crate::playtest::scenario::parse_weather(kind).map(|kind| Command::Weather { kind })

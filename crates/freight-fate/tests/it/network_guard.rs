@@ -24,7 +24,9 @@ use ff_core::sim::real_weather::RealWeatherProvider;
 use freight_fate::app::testing::TestApp;
 use freight_fate::discord_presence::PresenceState;
 use freight_fate::net::{self, Tier, UreqTransport};
-use freight_fate::online_presence::{self, OnlineIdentity, OnlinePresence, OnlinePresenceOptions};
+use freight_fate::online_presence::{
+    self, OnlineIdentity, OnlinePresence, OnlinePresenceOptions, OnlineReport,
+};
 
 /// An address nothing is listening on, so that even a build with the guard
 /// taken out could only ever reach a closed port on this machine. Port 1 is
@@ -146,10 +148,13 @@ fn test_the_app_presence_service_cannot_post_to_the_live_site() {
 
     // `pump` is the synchronous step the worker thread runs in a loop.
     let outcome = catch_unwind(AssertUnwindSafe(|| {
-        app.ctx.services.online.update(Some(PresenceState {
-            activity: "Driving".to_string(),
-            detail: "Chicago to Indianapolis".to_string(),
-        }));
+        app.ctx
+            .services
+            .online
+            .update(Some(OnlineReport::hauling(PresenceState {
+                activity: "Driving".to_string(),
+                detail: "Chicago to Indianapolis".to_string(),
+            })));
         app.ctx.services.online.pump();
     }));
 
@@ -176,10 +181,10 @@ fn test_the_default_service_options_carry_the_live_transport() {
         ..Default::default()
     });
     let outcome = catch_unwind(AssertUnwindSafe(|| {
-        presence.update(Some(PresenceState {
+        presence.update(Some(OnlineReport::hauling(PresenceState {
             activity: "Driving".to_string(),
             detail: "guard".to_string(),
-        }));
+        })));
     }));
     assert!(outcome.is_err(), "the live transport was not the default");
     assert!(

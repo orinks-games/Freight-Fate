@@ -357,7 +357,7 @@ impl State for SchoolDrivingState {
         self.drive.presence(ctx)
     }
 
-    fn online_presence(&self, ctx: &GameContext) -> Option<PresenceState> {
+    fn online_presence(&self, ctx: &GameContext) -> Option<crate::online_presence::OnlineReport> {
         self.drive.online_presence(ctx)
     }
 
