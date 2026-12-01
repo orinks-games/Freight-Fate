@@ -214,6 +214,10 @@ pub struct RoadOptions {
     /// road. The world's own seeded posts stay; this one is added so a
     /// live check can meet a unit on purpose instead of by lottery.
     pub unit: Option<(String, f64)>,
+    /// The receiver's city for a load booked across the water from the
+    /// staged drive's end, which must be a ferry port (`start_at`'s
+    /// `ferry_to`). The drive is then the road to the terminal.
+    pub ferry_to: Option<String>,
 }
 
 impl Default for RoadOptions {
@@ -256,6 +260,7 @@ impl Default for RoadOptions {
             hour: None,
             log: None,
             unit: None,
+            ferry_to: None,
             sandbox: true,
         }
     }

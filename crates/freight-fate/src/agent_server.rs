@@ -845,6 +845,9 @@ impl AgentPolicy {
                 text.push_str(&format!("\nBUSINESS: {}.", input.business_state()));
                 text.push_str(&format!("\nHOURS: {}.", input.hours_state()));
                 text.push_str(&format!("\nFERRY: {}.", input.ferry_state()));
+                if let Some(load) = input.ferry_load_state() {
+                    text.push_str(&format!("\nFERRY LOAD: {load}."));
+                }
                 text.push_str(&format!("\nCARRYOVER: {}.", input.carryover_state()));
             }
             let _ = waiting.reply.send(Ok(text));

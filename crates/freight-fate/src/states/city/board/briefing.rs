@@ -31,13 +31,10 @@ pub(super) fn hours_lines(ctx: &GameContext, job: &Job) -> Vec<String> {
         clock.drive(pickup_h * 60.0);
     }
     clock.on_duty(PICKUP_CHECK_IN_MIN + PICKUP_LOADING_MIN);
-    let route = ctx
-        .world
-        .supported_route(&job.origin, &job.destination, None)
-        .ok()
-        .flatten();
+    // A load booked on a ferry: the drive to the port, the part on the clock.
+    let route = super::first_drive_route(ctx.world, job);
     let plan = plan_hos(
-        job.distance_mi,
+        super::first_drive_mi(job),
         route.as_ref(),
         Some(ctx.world),
         Some(&clock),

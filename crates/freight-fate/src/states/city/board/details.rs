@@ -26,6 +26,9 @@ fn describe_reposition(ctx: &GameContext, total: usize, job: &Job, index: Option
         Some(i) => format!("Job {i} of {total}: "),
         None => String::new(),
     };
+    if job.ferry.is_some() {
+        return format!("{prefix}Reposition to {} by ferry.", job.spoken_destination());
+    }
     format!(
         "{prefix}Reposition, empty, to {}, {}. Pays {} dollars.",
         job.spoken_destination(),
@@ -44,7 +47,11 @@ pub fn describe_job(ctx: &GameContext, total: usize, job: &Job, index: Option<us
     let note = trailer_note(p, job);
     let weight = load_weight_margin(ctx.world, &ctx.settings, p, job);
     let preview = market_preview(&business);
-    let distance = ctx.settings.distance_text(job.distance_mi, false);
+    let mut distance = ctx.settings.distance_text(job.distance_mi, false);
+    // A ferry load's miles are the driven ones; the crossing is named.
+    if let Some(town) = crate::states::city::ferry::load_port_town(ctx, job) {
+        distance = format!("{distance} and the ferry from {town}");
+    }
     // A load dispatch relayed from a nearby city: the empty drive to the
     // pickup comes first, and the board line says how far.
     let here = ctx.world.resolve_city_key(&p.current_city);
@@ -85,6 +92,8 @@ pub struct JobDetailState {
     board: SharedState,
     pub job: Job,
     job_index: usize,
+    /// The booked sailing, for a load that rides the ferry.
+    ferry_line: Option<String>,
 }
 
 impl JobDetailState {
@@ -97,7 +106,14 @@ impl JobDetailState {
             board,
             job,
             job_index,
+            ferry_line: None,
         }
+    }
+
+    /// The booking line a ferry load's details read after its distance.
+    pub fn with_ferry_line(mut self, line: Option<String>) -> Self {
+        self.ferry_line = line;
+        self
     }
 
     fn accept(&mut self, ctx: &mut GameContext) {
@@ -141,6 +157,9 @@ impl JobDetailState {
             format!("Origin: {}.", job.origin_facility_text()),
             format!("Destination: {destination_text}."),
             format!("Distance: {}.", s.distance_text(job.distance_mi, false)),
+        ];
+        lines.extend(self.ferry_line.clone());
+        lines.extend([
             format!(
                 "{}: {} dollars.",
                 pay_label(&p.business_status),
@@ -156,7 +175,7 @@ impl JobDetailState {
                 fmt_f(job.deadline_game_h, 0),
                 appointment_text(p.game_hours, loaded_departure_h + job.deadline_game_h, zone)
             ),
-        ];
+        ]);
         let urgency = job.urgency.details_line();
         if !urgency.is_empty() {
             lines.push(urgency.to_string());
@@ -176,7 +195,7 @@ impl JobDetailState {
         }
         let weight = load_weight_margin(ctx.world, &ctx.settings, p, job);
         if !weight.is_empty() {
-            lines.insert(4, weight);
+            lines.insert(4 + usize::from(self.ferry_line.is_some()), weight);
         }
         if let Some(material) = job.hazmat {
             lines.insert(1, format!("Material: {}.", material.card_text()));

@@ -30,6 +30,7 @@
 - **The map now reaches Alaska,** from Tok and Fairbanks to Deadhorse, Anchorage, the Kenai Peninsula and Valdez, with real freight sites and highways.
 - **Owner-operators can ride the Alaska Marine Highway ferry.** Choose Ferry sailings at the terminal in Bellingham, Haines, Skagway, Whittier or Valdez.
 - **Some loads between Alaska and the lower 48 now ride the Bellingham ferry.** You drive to the terminal, check in and board; the board names the port.
+- **A company driver stuck in Haines or Skagway with no load is sent to Bellingham by ferry.** The carrier pays the fare.
 - **Skagway and Haines cross into the Yukon,** and Whittier is reached through the Anton Anderson Memorial Tunnel, with its one-lane gate and toll.
 - **Alaska's spring weight limits now apply.** From April to mid-June, offers on thawing highways carry lighter loads and name the road.
 - **The map now follows the Alaska Highway from Blaine through Prince George and Dawson Creek to Whitehorse,** on the real roads, bends and towns.

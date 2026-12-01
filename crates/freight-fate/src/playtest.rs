@@ -32,6 +32,7 @@ pub mod breaker;
 pub mod harness;
 pub mod menu;
 pub mod observer;
+pub mod ferry_stage;
 pub mod road;
 pub mod sandbox;
 pub mod scenario;

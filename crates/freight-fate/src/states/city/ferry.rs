@@ -3,10 +3,12 @@
 //! The passage itself is `ff_core::sim::ferry`.
 
 use ff_core::data::ferries::{ferries, FerryData, FerryRoute};
+use ff_core::models::business::is_owner_operator;
+use ff_core::models::jobs::Job;
 use ff_core::models::solvency::money_text;
 use ff_core::pyfmt::fmt_grouped;
 use ff_core::sim::ferry::{
-    apply_passage, day_and_time_text, fare_for, next_sailing, port_zone, span_text,
+    apply_passage, apply_passage_paid_by, day_and_time_text, fare_for, FarePayer, next_sailing, port_zone, span_text,
     truck_length_ft, FerryClock, FerryEvent, FerryMenuEvent, FerryMenuPage, FerryPassage,
     PassageOutcome, Sailing,
 };
@@ -55,7 +57,7 @@ pub struct FerrySailingsState {
 
 /// The calendar the player hears, as the timetable reads it: the dispatch
 /// calendar, and the real date when live weather drives it.
-fn ferry_clock(ctx: &mut GameContext) -> FerryClock {
+pub(crate) fn ferry_clock(ctx: &mut GameContext) -> FerryClock {
     let game = profile(ctx).game_hours;
     let live = ctx.real_weather_provider().is_some() && ctx.settings.live_weather_controls_calendar;
     FerryClock {
@@ -106,11 +108,22 @@ fn offers(ctx: &mut GameContext) -> Vec<Offer> {
 
 /// The spoken sail and arrive moments for a sailing.
 fn sail_and_arrive(ctx: &mut GameContext, sailing: &Sailing) -> (String, String) {
+    let now = profile(ctx).game_hours;
+    sail_and_arrive_at(ctx, sailing, now)
+}
+
+/// [`sail_and_arrive`] from a career hour other than the parked clock: a
+/// drive's own moment, the career clock plus the drive so far.
+pub(crate) fn sail_and_arrive_at(
+    ctx: &mut GameContext,
+    sailing: &Sailing,
+    now_h: f64,
+) -> (String, String) {
     let Some(data) = ferries() else {
         return (String::new(), String::new());
     };
     let clock = ferry_clock(ctx);
-    let now = profile(ctx).game_hours + clock.shift_h;
+    let now = now_h + clock.shift_h;
     let from_zone = port_zone(ctx.world, data, &sailing.from);
     let to_zone = port_zone(ctx.world, data, &sailing.to);
     (
@@ -218,7 +231,7 @@ impl FerrySailingsState {
 
 /// `Docked in {city}, {state}. {day}, {time}. {span} off duty.`, then the
 /// cycle line, the time zone and the hours rules when they changed.
-fn arrival_line(
+pub(crate) fn arrival_line(
     ctx: &mut GameContext,
     outcome: &PassageOutcome,
     clock: FerryClock,
@@ -227,7 +240,12 @@ fn arrival_line(
 ) -> String {
     let world = ctx.world;
     let city = world.spoken_city(&outcome.to_city, Some(true));
-    let zone = crate::states::city::city_local_zone(ctx);
+    // The far port's zone: under a load the career is still on the road,
+    // so the city it is parked in is not where the ship docked.
+    let zone = world
+        .city(&outcome.to_city)
+        .map(|city| ff_core::sim::timezones::city_zone(city))
+        .unwrap_or_else(|_| crate::states::city::city_local_zone(ctx));
     // The day as the rest of the game names it: the same clock the
     // sailing was read on, so it agrees with the confirm page.
     let weekday = ff_core::sim::ferry::day_text(clock, docked_cal, docked_cal, zone);
@@ -326,3 +344,114 @@ impl Menu for FerrySailingsState {
 }
 
 impl_state_for_menu!(FerrySailingsState);
+
+// -- a load that rides the ferry -----------------------------------------------------
+
+/// The port town a ferry load sails from, as the board line names it.
+pub(crate) fn load_port_town(ctx: &GameContext, job: &Job) -> Option<String> {
+    let ferry = job.ferry.as_ref().filter(|_| job.ferry_ahead())?;
+    Some(ctx.world.spoken_city(&ferry.depart_city, None))
+}
+
+/// The job detail's booking line, with the fare for a driver who pays it.
+pub(crate) fn load_booking_line(ctx: &mut GameContext, job: &Job) -> Option<String> {
+    let ferry = job.ferry.as_ref().filter(|_| job.ferry_ahead())?;
+    let sailing = ferry.sailing()?.clone();
+    let data = ferries()?;
+    let clock = ferry_clock(ctx);
+    let now = profile(ctx).game_hours + clock.shift_h;
+    let zone = port_zone(ctx.world, data, &sailing.from);
+    let sails = day_and_time_text(clock, sailing.departs_h + clock.shift_h, now, zone);
+    let check_in = clock_text(to_local(sailing.check_in_by_h + clock.shift_h, zone));
+    let town = ctx.world.spoken_city(&ferry.depart_city, None);
+    let mut line = format!("Booked on the ferry from {town}: sails {sails}, check in by {check_in}.");
+    if is_owner_operator(&profile(ctx).business_status) {
+        line.push_str(&format!(
+            " The fare is {} dollars.",
+            fmt_grouped(ferry.fare_usd, 0)
+        ));
+    }
+    Some(line)
+}
+
+/// Where dispatch sends a ferry load, said where the route is said:
+/// `Dispatch routed you to {city} by the ferry from {port town}.`
+pub(crate) fn ferry_route_lead(ctx: &GameContext, job: &Job) -> Option<String> {
+    let ferry = job.ferry.as_ref()?;
+    let receiver = ctx.world.spoken_city(job.receiver_city(), Some(true));
+    let town = ctx.world.spoken_city(&ferry.depart_city, None);
+    Some(format!(
+        "Dispatch routed you to {receiver} by the ferry from {town}. "
+    ))
+}
+
+/// The help on a reposition by ferry: who pays, the sailing, the arrival
+/// and the time off duty.
+pub(crate) fn reposition_help(ctx: &mut GameContext, job: &Job) -> Option<String> {
+    let sailing = job.ferry.as_ref()?.sailing()?.clone();
+    let now = profile(ctx).game_hours;
+    let (sails, arrives) = sail_and_arrive_at(ctx, &sailing, now);
+    let span = (sailing.arrives_h - now) * 60.0;
+    Some(format!(
+        "Dispatch has no load for you here. The carrier pays your ferry to {}. Sails {sails}. \
+         You arrive {arrives}. {} off duty.",
+        job.spoken_destination(),
+        span_text(span)
+    ))
+}
+
+/// Accept a reposition by ferry: board the booked sailing, the carrier
+/// paying, and speak the docking line. A sailing gone by since the board
+/// was drawn is rebooked on the next one, and the new sailing is said.
+/// Returns false when the job stays on the board.
+pub(crate) fn board_reposition(ctx: &mut GameContext, job: &mut Job) -> bool {
+    let Some(data) = ferries() else {
+        return false;
+    };
+    let clock = ferry_clock(ctx);
+    let now = profile(ctx).game_hours;
+    let world = ctx.world;
+    let Some(ferry) = job.ferry.as_mut() else {
+        return false;
+    };
+    let Some(sailing) = ferry.sailing().cloned() else {
+        return false;
+    };
+    if now > sailing.check_in_by_h + 1e-9 {
+        if ferry.rebook_from(world, data, now, clock).is_none() {
+            return false;
+        }
+        let Some(next) = ferry.sailing().cloned() else {
+            return false;
+        };
+        let (sails, _) = sail_and_arrive_at(ctx, &next, now);
+        ctx.say(&format!("Sails {sails}."));
+        return false;
+    }
+    let landed = FerryPassage::Booked(sailing.clone())
+        .next(FerryEvent::ReachDock(now))
+        .and_then(|s| s.next(FerryEvent::Sail))
+        .and_then(|s| s.next(FerryEvent::Dock));
+    let Some(FerryPassage::Landed(sailing)) = landed else {
+        return false;
+    };
+    ferry.passage = FerryPassage::Landed(sailing.clone());
+    let fare = ferry.fare_usd;
+    let mode = ctx.settings.hos_mode.clone();
+    let docked_cal = sailing.arrives_h + clock.shift_h;
+    let Some(outcome) = apply_passage_paid_by(
+        profile_mut(ctx),
+        world,
+        data,
+        &sailing,
+        fare,
+        FarePayer::NotFromCash,
+    ) else {
+        return false;
+    };
+    ctx.save_profile();
+    ctx.audio.play("ui/notify");
+    let line = arrival_line(ctx, &outcome, clock, docked_cal, &mode);
+    ctx.say(&line);
+    true
+}

@@ -772,10 +772,50 @@ impl PickupFacilityState {
         }
     }
 
+    fn start_ferry_leg(&mut self, ctx: &mut GameContext, route: Route, lead: String) {
+        start_loaded_drive(
+            ctx,
+            self.job.clone(),
+            route,
+            LoadedDriveOptions {
+                air_brake: Some(self.truck.air_brake_snapshot()),
+                engine_on: self.truck.engine_on,
+                speed_control_armed: self.speed_control_armed,
+                speed_control_target_mph: self.speed_control_target_mph,
+                trailer_refused: self.trailer_refused,
+                lead,
+                team: self.team_departure,
+            },
+        );
+    }
+
     pub fn depart_for_destination(&mut self, ctx: &mut GameContext) {
         if !self.loaded {
             ctx.say("Load the cargo before departing.");
             return;
+        }
+        // A load that rides the ferry drives to the departure terminal
+        // first; the receiver waits in the booking until the crossing.
+        if self.job.ferry_ahead() {
+            if let Some(data) = ff_core::data::ferries::ferries() {
+                self.job = self.job.to_port_leg(ctx.world, data);
+            }
+            let world = ctx.world;
+            if world.resolve_city_key(&self.job.origin) == world.resolve_city_key(&self.job.destination)
+            {
+                // The shipper is in the port town: the street to the
+                // terminal is the whole drive.
+                if let Ok(route) = world.facility_approach_route_with(
+                    &self.job.origin,
+                    &self.job.origin_location,
+                    false,
+                ) {
+                    let lead = crate::states::city::ferry::ferry_route_lead(ctx, &self.job)
+                        .unwrap_or_default();
+                    self.start_ferry_leg(ctx, route, lead);
+                    return;
+                }
+            }
         }
         let load = self.job.crossing_load();
         let open = ctx
@@ -950,10 +990,13 @@ impl PickupFacilityState {
             }
             // The city only: the At the wheel line right after names the
             // facility (owner, 2026-11-04: only the essentials).
-            lead.push_str(&format!(
-                "Dispatch routed you to {}. ",
-                self.job.spoken_destination()
-            ));
+            match crate::states::city::ferry::ferry_route_lead(ctx, &self.job) {
+                Some(line) => lead.push_str(&line),
+                None => lead.push_str(&format!(
+                    "Dispatch routed you to {}. ",
+                    self.job.spoken_destination()
+                )),
+            }
             if rerated {
                 lead.push_str(&format!(
                     "The load now pays for {}, {} dollars. ",
@@ -983,6 +1026,10 @@ impl PickupFacilityState {
         // note leads the route choice.
         if let Some(note) = reroute_note.as_deref() {
             dispatch_note = format!("{note} {dispatch_note}").trim_end().to_string();
+        }
+        // The routes run to the departure terminal; the crossing is named.
+        if let Some(line) = crate::states::city::ferry::ferry_route_lead(ctx, &self.job) {
+            dispatch_note = format!("{line}{dispatch_note}").trim_end().to_string();
         }
         let notes: Vec<String> = routing
             .order

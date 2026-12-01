@@ -913,6 +913,7 @@ fn road_options(args: &[String]) -> road::RoadOptions {
         log: flag_value(args, "--log"),
         sandbox: !has(args, "--no-sandbox"),
         unit: None,
+        ferry_to: None,
     };
     if has(args, "--no-cruise") {
         opts.cruise = 0.0;

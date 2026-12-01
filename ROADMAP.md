@@ -5528,10 +5528,26 @@ branch. The older Phase A/B plan checklists are not a live completion list.
 - [ ] **Cabins.** A cabin aboard changes nothing; the span stays off duty
       (FMCSA guidance on 395.2, question 12).
 - [ ] **A driven ramp.** Boarding and coming off the ship are not driven.
-- [ ] **Loads that ride a ferry (Brief C)**, company drivers included. The
-      operator takes no trailer over 48 feet, no vehicle over 70 feet on the
-      Bellingham ships or 60 feet on the Aurora and the day boats, and no
-      truck over 70,000 pounds gross, so a 53-foot trailer cannot board.
+- [x] **Loads that ride a ferry (Brief C)**, company drivers included. A
+      load goes by ferry only when the road is closed to the carrier or over
+      its mileage cap: one trailer of 48 feet or less, under 70,000 pounds
+      gross, never placarded, on the Bellingham ships (the loaded truck is
+      69 feet; the day boats and the Aurora take 60). The drive ends at the
+      terminal, the truck checks in or is rebooked, boards, and drives on
+      from the far port. A stranded company driver in Haines or Skagway is
+      repositioned by ferry. `docs/ferry-design.md` has the rules.
+- [ ] (Found along the way) **No building-supply receiver in Haines or
+      Skagway.** Only the grocery stores could be sourced (Howser's IGA,
+      Fairway Skagway); the Haines hardware store's page names no address,
+      so it was left out, and flatbed freight to those towns has no dock.
+- [ ] (Found along the way) **Ferry loads leave only on the Bellingham
+      ships.** The day boats and the Aurora are 60 feet, under the loaded
+      truck's 69, so the Haines-Skagway and Whittier-Valdez crossings carry
+      no freight.
+- [ ] (Found along the way) **An owner-operator's Canadian authority is
+      their last carrier's.** Going independent keeps the old carrier key,
+      so an owner-operator who left a carrier without authority cannot run
+      through Canada; needs an owner's ruling.
 - [ ] **Ferry-only towns (Brief D):** Juneau, Ketchikan, Kodiak, Cordova.
 - [ ] **Newfoundland ferry** (Marine Atlantic, North Sydney to Port aux
       Basques).

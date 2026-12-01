@@ -57,7 +57,9 @@ use ff_core::models::business::experience_pay;
 /// truck can actually hold.
 pub fn settlement_hours(driving: &DrivingState) -> f64 {
     let driven_hours = driving.trip.game_minutes / 60.0;
-    let minimum_hours = driving.job.credited_mi() / DELIVERY_SETTLEMENT_MAX_AVERAGE_MPH;
+    // After a ferry crossing the drive's own road is the road from the far
+    // port; the hours before it were spent before this drive began.
+    let minimum_hours = driving.job.settlement_mi() / DELIVERY_SETTLEMENT_MAX_AVERAGE_MPH;
     driven_hours.max(minimum_hours)
 }
 

@@ -29,10 +29,7 @@ pub(super) fn chain_reminder_before_accepting(ctx: &mut GameContext, job: &Job) 
             return None;
         }
     }
-    let route = ctx
-        .world
-        .supported_route(&job.origin, &job.destination, None)
-        .ok()??;
+    let route = super::first_drive_route(ctx.world, job)?;
     // The sky here is never the offline forecast: that draw is unseeded
     // until the drive starts, so it would name a law the road won't post.
     let trip = Trip::new(

@@ -111,11 +111,84 @@ fare.
   <https://laws-lois.justice.gc.ca/eng/regulations/SOR-2005-313/FullText.html>.
   No route here touches Canada; a Canadian crossing applies it.
 
-## What Brief C adds
+## Loads that ride a ferry (Brief C)
 
-Loads that ride a ferry, company drivers included: the truck drives to the
-terminal between `Booked` and `Waiting` and the career saves there, so the
-passage state becomes a save field (regenerate
-`profile_integrity_invariants.json`). The operator's limits apply then: no
-trailer over 48 feet, no vehicle over 70 feet on the Bellingham ships or 60
-feet on the Aurora and the day boats, 70,000 pounds gross on the ramps.
+A ferry load is one job whose delivery is two drives with a passage between
+them. The ferry edge is not a leg: nothing is added to the road graph, no
+route holds a crossing, and every saved trip still rebuilds from its city
+list.
+
+### The route rule
+
+`ff_core::models::jobs::ferry_lane` derives the ferry lanes for an origin
+from `data/ferries.json`: the road to a port, one crossing, the road from the
+far port. A route counts only when one end is Bellingham and one of its
+sailing patterns carries a truck at its loaded length
+(`route_carries_loads`). Driven miles are the two road parts; the crossing
+counts none. The lane law reads the road parts, since no crossing touches a
+Canadian port.
+
+`lane_mode` is the dispatch rule, one function with a test table: the road
+when the road is permitted for the carrier and inside the level's mileage
+cap, else the ferry when the ferry lane is permitted and its driven miles
+are inside the cap, else the load is not posted. A load that can go by road
+never goes by ferry.
+
+Which freight rides is the road freight list for loads between Alaska and
+the lower 48 (flatbed freight, food and refrigerated freight), on one
+trailer, never placarded (`cargo_rides_ferry`). Haines and Skagway gained a
+sourced grocery receiver each so that food has somewhere to go; a town with
+no sourced store for a cargo gets none.
+
+### Limits, with their source
+
+- Trailer at most 48 feet, gross at most 70,000 pounds, 70 feet overall on
+  the Columbia and Kennicott, 60 feet on the Aurora, LeConte and Hubbard:
+  the AMHS policies page and its Vessel and Vehicle Weight Restrictions
+  sheet, read, one vehicle limit per sailing pattern in `ferries.json`.
+- Loaded overall length 69 feet: AASHTO Green Book 2018, Table 2-4a, the
+  WB-62 design vehicle with a 48-foot trailer, read. Under 70, so a loaded
+  truck fits the Bellingham ships and not the day boats.
+
+### The booking and the deadline
+
+The board books each ferry load on the first sailing the truck can make: the
+pickup, check-in and loading, then the road to the port at the deadline
+estimate's pace (`FerryLoad::to_port_h`, rests included). The deadline is the
+booked sailing's docking time plus the road after it, slack in
+(`after_road_h`). A cached board is rebooked when it opens, so an offer never
+names a sailing that has gone by.
+
+The first drive ends at the terminal; its destination is the terminal's
+name and the receiver waits in `FerryLoad::final_stop`. Arrival checks in
+(`check_in`): on time, the booking becomes `Waiting`; past the cutoff, the
+truck is rebooked on the next sailing it can make and the deadline moves
+with it. Boarding runs the passage through the shared core
+(`apply_load_passage`), restores the final stop, takes the first drive's
+hours and the span off the deadline, and starts the second drive at the far
+terminal. Which drive is running is read off the passage: `Booked`,
+`Missed` or `Waiting` is the road to the port, `Landed` the road from it.
+The passage state is saved inside the job in `active_trip`, so a quit at
+the terminal resumes there on the same sailing.
+
+### The money
+
+The shipper pays the fare inside the load's pay: the offer is priced on the
+driven miles, with the fare for the loaded truck added. A company driver's
+pay is the share of the pay without the fare, and the carrier buys the
+ticket. An owner-operator buys the ticket at the window from cash; short of
+cash, the fare rides the load's toll ledger and comes out of the settlement,
+the way a toll booth the truck cannot turn back from is paid. Odometer, fuel,
+wear and pay miles count driven miles only.
+
+### The ferry relay
+
+A company driver whose board has nothing they can take, with no relay and no
+town by road (`fallback_reposition`), gets the reposition the carrier makes
+anywhere else: the truck goes empty to the nearest town with a load for it,
+here across the water (`relay::ferry_reposition`). It is derived from the
+ferry data, never from town names: a route from here that carries a loaded
+truck, to a far town that passes the same load check. The carrier pays the
+fare; the driver's pay follows the assigned-reposition rule, which pays empty
+miles driven, and none are driven. Accepting boards at once on the next
+sailing, through the same shared core, with the carrier as payer.
