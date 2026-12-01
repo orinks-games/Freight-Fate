@@ -534,6 +534,8 @@ impl PlayerInputFrame<'_> {
             ),
             None => "no_career".to_string(),
         }
+    }
+
     /// The drivers-board duty state and its clocks (`ff_core::online_duty`),
     /// for the agent server's `status`.
     pub fn duty_state(&self) -> String {
