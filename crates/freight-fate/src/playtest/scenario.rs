@@ -112,6 +112,10 @@ pub struct Scenario {
     pub copied_from_1_9: bool,
     /// The carry-over state, set directly, last.
     pub carryover: Option<ff_core::models::carryover::Carryover>,
+    /// An independent's Canadian (or US) authority: not_held, held, or
+    /// pending with `border_authority_ready_in_h` hours left. A scenario
+    /// that puts the career at own authority without it stages not_held.
+    pub border_authority: Option<ff_core::models::border_authority::BorderAuthority>,
     /// Credential keys bought outright, replacing what the career held.
     pub endorsements: Option<Vec<String>>,
     /// Local clock, 0 to 24, moved forward to.
@@ -551,7 +555,28 @@ impl Scenario {
                 )?,
             ),
         };
+        let border_authority = match text(args, "border_authority")? {
+            None => None,
+            Some(key) => {
+                let ready_in = number(args, "border_authority_ready_in_h")?.unwrap_or(240.0);
+                if ready_in < 0.0 {
+                    return Err("border_authority_ready_in_h must be zero or more".to_string());
+                }
+                // The approval hour is placed from the career clock once the
+                // rest of the scenario has moved it (see `apply`).
+                Some(
+                    ff_core::models::border_authority::BorderAuthority::from_key(
+                        &key.to_lowercase(),
+                        ready_in,
+                    )
+                    .ok_or_else(|| {
+                        format!("border_authority must be not_held, pending or held, not {key}")
+                    })?,
+                )
+            }
+        };
         Ok(Scenario {
+            border_authority,
             carrier,
             home_city: text_or_blank(args, "home_city")?,
             first_delivery_city: text_or_blank(args, "first_delivery_city")?,
@@ -1003,6 +1028,28 @@ pub fn apply(ctx: &mut GameContext, scenario: &Scenario) -> Result<Vec<String>, 
     }
     if let Some(hour) = scenario.hour {
         notes.extend(apply_clock(ctx, hour));
+    }
+    // After the clock, so a pending approval counts from the hour staged.
+    if let Some(p) = ctx.profile.as_mut() {
+        use ff_core::models::border_authority::BorderAuthority;
+        let staged = match scenario.border_authority {
+            Some(BorderAuthority::Pending {
+                ready_at_h: ready_in,
+            }) => Some(BorderAuthority::Pending {
+                ready_at_h: p.game_hours + ready_in,
+            }),
+            Some(state) => Some(state),
+            // A scenario that puts the career at own authority starts it
+            // with no authority to leave the country.
+            None if scenario.business.is_some() => Some(BorderAuthority::NotHeld),
+            None => None,
+        };
+        if let Some(state) = staged {
+            // Staged, not played into: the scenario sets the state directly.
+            p.border_authority = state;
+            p.dispatch_board_cache = None;
+            notes.push(format!("Border authority {}.", state.key()));
+        }
     }
     // After the clock: a jump past ten hours rests the driver, and the
     // fatigue asked for must be the one the scenario ends with.

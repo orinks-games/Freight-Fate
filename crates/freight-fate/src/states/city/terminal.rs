@@ -203,8 +203,11 @@ impl CityMenuState {
             return;
         }
         let p = profile(ctx);
-        let mut cands =
-            ff_core::models::jobs::reachable_cities_for(ctx.world, &p.current_city, &p.carrier_key);
+        let mut cands = ff_core::models::jobs::reachable_cities_with(
+            ctx.world,
+            &p.current_city,
+            p.lane_authority(),
+        );
         cands.sort_by(|a, b| a.1.partial_cmp(&b.1).unwrap_or(std::cmp::Ordering::Equal));
         let mut nearby: Vec<String> = cands
             .iter()
@@ -530,7 +533,8 @@ impl CityMenuState {
         let (activated, reminders) = {
             let p = profile_mut(ctx);
             let now = p.game_hours;
-            let activated = p.career.activate_pending(now, false);
+            let mut activated = p.career.activate_pending(now, false);
+            activated.extend(p.approve_border_authority_if_due(false));
             let reminders = p.career.take_unacknowledged_grants();
             if !activated.is_empty() {
                 p.dispatch_board_cache = None;

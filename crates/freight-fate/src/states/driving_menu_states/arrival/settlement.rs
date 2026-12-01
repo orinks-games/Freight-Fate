@@ -86,7 +86,8 @@ impl ArrivalState {
             let cleared = {
                 let p = profile_mut_of(ctx);
                 let now = p.game_hours;
-                let lines = p.career.activate_pending(now, true);
+                let mut lines = p.career.activate_pending(now, true);
+                lines.extend(p.approve_border_authority_if_due(true));
                 if !lines.is_empty() {
                     p.dispatch_board_cache = None;
                 }
@@ -616,7 +617,8 @@ impl ArrivalState {
             let cleared = {
                 let p = profile_mut_of(ctx);
                 let now = p.game_hours;
-                let lines = p.career.activate_pending(now, true);
+                let mut lines = p.career.activate_pending(now, true);
+                lines.extend(p.approve_border_authority_if_due(true));
                 if !lines.is_empty() {
                     p.dispatch_board_cache = None;
                 }

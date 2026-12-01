@@ -367,8 +367,12 @@ impl Career {
     pub fn take_unacknowledged_grants(&mut self) -> Vec<String> {
         let keys = std::mem::take(&mut self.unacknowledged_grants);
         keys.iter()
-            .filter_map(|key| credential(key))
-            .map(|cred| format!("Reminder: you hold a new {}.", cred.gate_label))
+            .filter_map(|key| {
+                crate::models::border_authority::approval_line_for_grant_key(key).or_else(|| {
+                    credential(key)
+                        .map(|cred| format!("Reminder: you hold a new {}.", cred.gate_label))
+                })
+            })
             .collect()
     }
 

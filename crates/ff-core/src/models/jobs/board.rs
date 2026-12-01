@@ -14,7 +14,7 @@ use crate::data::world_models::{City, CrossingLoad, Location, Route};
 use crate::models::business_constants::DIRECT_FREIGHT_PAY_MULT;
 use crate::models::carriers::carrier;
 use crate::models::co_driver::{load_seed, team_load_drawn, TEAM_LOAD_PAY_MULT};
-use crate::models::jobs::cross_border;
+use crate::models::jobs::cross_border::{self, LaneAuthority};
 use crate::models::jobs::{
     cargo_type, dispatch_deadline_hours, market_tag_cargo_bonus, minimum_pay_for_level, plan_hos,
     CargoType, Job, LoadUrgency, SeasonalWeightLimit, CANADIAN_BORDER_WEIGHT,
@@ -104,15 +104,25 @@ pub fn reachable_cities(world: &World, city: &str) -> Vec<Candidate> {
     board.candidates(&city)
 }
 
-/// The reachable cities on lanes this carrier may run (a start with no
-/// carrier record runs on its own authority, as a US carrier).
+/// The reachable cities on lanes this carrier may run (a key with no
+/// carrier record runs as a US carrier).
 pub fn reachable_cities_for(world: &World, city: &str, carrier_key: &str) -> Vec<Candidate> {
-    let board = JobBoard::new(world, Some(0), None);
+    reachable_cities_with(world, city, LaneAuthority::for_carrier(carrier_key))
+}
+
+/// The reachable cities on lanes this authority may run: what a driver's
+/// own profile answers (`Profile::lane_authority`).
+pub fn reachable_cities_with(
+    world: &World,
+    city: &str,
+    authority: LaneAuthority,
+) -> Vec<Candidate> {
+    let board = JobBoard::new(world, Some(0), None).with_lane_authority(Some(authority));
     let city = world.resolve_city_key(city);
     board
         .candidates(&city)
         .into_iter()
-        .filter(|c| board.carrier_may_haul(carrier_key, &city, &c.0))
+        .filter(|c| board.carrier_may_haul("", &city, &c.0))
         .collect()
 }
 
@@ -132,6 +142,9 @@ pub struct OfferOptions<'a> {
     /// away from cities behind the truck; without it (the default, and
     /// every board built for a relay) the spread is what it always was.
     pub came_from: Option<&'a str>,
+    /// The driver's own answer to the lane law (`Profile::lane_authority`).
+    /// `None` asks the carrier key, as a start picker or probe does.
+    pub lane_authority: Option<LaneAuthority>,
 }
 
 impl<'a> OfferOptions<'a> {
@@ -186,6 +199,8 @@ pub struct JobBoard<'w> {
     pub standard_only: bool,
     /// `CANADIAN_BORDER_WEIGHT`, unless a calibration run sets another.
     border_weight: f64,
+    /// The driver's answer to the lane law; `None` asks the carrier key.
+    lane_authority: Option<LaneAuthority>,
     rng: PyRandom,
 }
 
@@ -198,6 +213,7 @@ impl<'w> JobBoard<'w> {
             calendar_hours: None,
             standard_only: false,
             border_weight: CANADIAN_BORDER_WEIGHT,
+            lane_authority: None,
             rng: match seed {
                 Some(seed) => PyRandom::new_from_i64(seed),
                 None => PyRandom::new_unseeded(),
@@ -216,6 +232,20 @@ impl<'w> JobBoard<'w> {
     pub fn with_border_weight(mut self, weight: f64) -> Self {
         self.border_weight = weight;
         self
+    }
+
+    /// A board that asks the driver's own answer to the lane law instead of
+    /// the carrier key's (`None` leaves it asking the key).
+    pub fn with_lane_authority(mut self, authority: Option<LaneAuthority>) -> Self {
+        self.lane_authority = authority;
+        self
+    }
+
+    /// The lane law's answer for this board: the driver's own when one was
+    /// given, else the carrier key's.
+    pub(crate) fn authority_for(&self, carrier_key: &str) -> LaneAuthority {
+        self.lane_authority
+            .unwrap_or_else(|| LaneAuthority::for_carrier(carrier_key))
     }
 
     pub fn with_calendar_hours(mut self, hours: f64) -> Self {
@@ -259,6 +289,9 @@ impl<'w> JobBoard<'w> {
         let count = opts.count_or_default();
         let level = opts.level_or_default();
         let carrier_key = opts.carrier();
+        if opts.lane_authority.is_some() {
+            self.lane_authority = opts.lane_authority;
+        }
         let mut jobs: Vec<Job> = Vec::new();
         let city = self.world.resolve_city_key(city);
         let Ok(city_obj) = self.world.city(&city) else {
@@ -486,6 +519,9 @@ impl<'w> JobBoard<'w> {
     ) -> Option<Job> {
         let level = opts.level_or_default();
         let carrier_key = opts.carrier();
+        if opts.lane_authority.is_some() {
+            self.lane_authority = opts.lane_authority;
+        }
         let city = self.world.resolve_city_key(city);
         let destination = self.world.resolve_city_key(destination);
         let city_obj = self.world.city(&city).ok()?;
@@ -1041,7 +1077,7 @@ impl<'w> JobBoard<'w> {
         // The lane law, for every way a load reaches here: a lane this
         // carrier may not haul, or freight that does not fit it, is no job.
         let lane = self.lane(carrier_key, origin, destination);
-        if !cross_border::lane_permitted(lane, cross_border::carrier_runs_to_canada(carrier_key))
+        if !self.authority_for(carrier_key).permits(lane)
             || !lane.is_some_and(|kind| {
                 cross_border::cargo_fits_lane(
                     kind,

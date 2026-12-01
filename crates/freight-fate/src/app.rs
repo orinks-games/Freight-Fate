@@ -424,15 +424,27 @@ impl PlayerInputFrame<'_> {
         self.app.ctx.services.newspaper.status()
     }
 
-    /// The ownership ladder as `status` reports it: the stage key and what
-    /// the buy-in paid, or "no_career" before a career is loaded.
+    /// The ownership ladder as `status` reports it: the stage key, what
+    /// the buy-in paid, the independent's authority to leave the country and
+    /// the base country, or "no_career" before a career is loaded.
     pub fn business_state(&self) -> String {
+        use ff_core::models::border_authority::BorderAuthority;
         match self.app.ctx.profile.as_ref() {
-            Some(p) => format!(
-                "business_stage {}; buy_in_paid {:.0}",
-                p.business_stage().key(),
-                p.buy_in_paid
-            ),
+            Some(p) => {
+                let border = match p.border_authority {
+                    BorderAuthority::Pending { ready_at_h } => format!(
+                        "pending, ready in {:.0} hours",
+                        (ready_at_h - p.game_hours).max(0.0)
+                    ),
+                    state => state.key().to_string(),
+                };
+                format!(
+                    "business_stage {}; buy_in_paid {:.0}; border_authority {border}; base {}",
+                    p.business_stage().key(),
+                    p.buy_in_paid,
+                    p.base_country()
+                )
+            }
             None => "no_career".to_string(),
         }
     }

@@ -29,6 +29,7 @@ use crate::meaningful_play::MeaningfulPlayReason;
 use crate::states::base::{default_enter, Label, Menu, MenuCore, MenuItem};
 use crate::states::city::{city_local_zone, profile, profile_mut, py_capitalize};
 
+mod border_authority;
 mod buy_in;
 mod carrier_move;
 mod equipment;
@@ -146,12 +147,23 @@ impl BusinessStatusState {
             self.return_armed = true;
             let carrier = ff_core::models::career::carrier_name_of(profile(ctx));
             let buy_back = company_return_buy_back(profile(ctx));
-            ctx.say(&format!(
-                "Going back to company driving hands every tractor and trailer you own back \
-                 to {carrier} for {} dollars, and puts you in a carrier tractor on company \
-                 wages. Press Enter again to do it.",
-                fmt_grouped(buy_back, 0)
-            ));
+            let ends = border_authority::return_sentence(profile(ctx));
+            let line = if ends.is_empty() {
+                format!(
+                    "Going back to company driving hands every tractor and trailer you own back \
+                     to {carrier} for {} dollars, and puts you in a carrier tractor on company \
+                     wages. Press Enter again to do it.",
+                    fmt_grouped(buy_back, 0)
+                )
+            } else {
+                format!(
+                    "Going back to company driving hands every tractor and trailer you own back \
+                     to {carrier} for {} dollars, and puts you in a carrier tractor on company \
+                     wages. {ends} Press Enter again to do it.",
+                    fmt_grouped(buy_back, 0)
+                )
+            };
+            ctx.say(&line);
             self.refresh(ctx, true);
             return;
         }
@@ -270,9 +282,10 @@ impl BusinessStatusState {
              {} dollars. You have \
              {} dollars left. Dispatch now lists direct freight. \
              Settlement includes insurance, compliance, trailer, truck and \
-             billing fees.",
+             billing fees. {}",
             fmt_grouped(AUTHORITY_ACTIVATION_COST, 0),
-            fmt_grouped(money, 0)
+            fmt_grouped(money, 0),
+            border_authority::activation_sentence(profile(ctx))
         ));
         ctx.award_achievement("authority_active");
         self.refresh(ctx, true);
@@ -385,6 +398,7 @@ impl Menu for BusinessStatusState {
                              insurance, compliance and billing fees.",
                     ),
                 );
+                items.push(Self::border_authority_item(p));
             } else if has_authority_readiness(p) {
                 items.push(
                     MenuItem::new("Authority prep reserve: set", |s: &mut Self, ctx| {

@@ -154,34 +154,68 @@ pub fn lane_permitted(kind: Option<LaneKind>, authority: bool) -> bool {
     }
 }
 
-/// The base country of a carrier key; `Us` for a start with no record.
+/// The carrier record a key answers to: the carrier itself, or for a
+/// leased owner-operator start (which has no record of its own) its
+/// lessor, found the way the hiring carrier is, by name.
+fn carrier_record(carrier_key: &str) -> Option<&'static crate::models::carriers::Carrier> {
+    carrier(carrier_key).or_else(|| {
+        crate::models::start_options::all_start_options()
+            .into_iter()
+            .find(|option| option.key == carrier_key)
+            .and_then(crate::models::start_options::hiring_carrier_for_option)
+    })
+}
+
+/// The base country of a carrier key; `Us` for a key with no record.
 ///
 /// A leased owner-operator start has no carrier record of its own: its base
-/// is its lessor's, found the way the hiring carrier is, by name.
+/// is its lessor's.
 pub fn carrier_base(carrier_key: &str) -> CarrierBase {
     #[cfg(test)]
     if let Some((base, _)) = fixture::carrier(carrier_key) {
         return base;
     }
-    carrier(carrier_key)
-        .or_else(|| {
-            crate::models::start_options::all_start_options()
-                .into_iter()
-                .find(|option| option.key == carrier_key)
-                .and_then(crate::models::start_options::hiring_carrier_for_option)
-        })
-        .map_or(CarrierBase::Us, |c| c.base)
+    carrier_record(carrier_key).map_or(CarrierBase::Us, |c| c.base)
 }
 
-/// Whether this carrier books loads across the border. A carrier in
-/// `carriers.json` says so itself (`cross_border`); a start with no carrier
-/// record is a driver on their own authority, who may.
+/// Whether this carrier books loads across the border: `cross_border` on
+/// the carrier, or on a leased start's lessor. A key with no record at all
+/// may. A driver on their own authority does not ask this: their profile
+/// answers ([`LaneAuthority`], `Profile::lane_authority`).
 pub fn carrier_runs_to_canada(carrier_key: &str) -> bool {
     #[cfg(test)]
     if let Some((_, authority)) = fixture::carrier(carrier_key) {
         return authority;
     }
-    carrier(carrier_key).is_none_or(|c| c.cross_border)
+    carrier_record(carrier_key).is_none_or(|c| c.cross_border)
+}
+
+/// The lane law's two questions answered once: which country the driver
+/// is based in, and whether they may haul a load that leaves it.
+///
+/// A carrier key answers for a company driver and a leased owner-operator
+/// ([`LaneAuthority::for_carrier`]); a driver on their own authority is
+/// answered by their profile (`Profile::lane_authority`), so every caller
+/// with a profile passes the profile's answer.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct LaneAuthority {
+    pub base: CarrierBase,
+    pub crosses: bool,
+}
+
+impl LaneAuthority {
+    /// What the carrier key answers.
+    pub fn for_carrier(carrier_key: &str) -> Self {
+        LaneAuthority {
+            base: carrier_base(carrier_key),
+            crosses: carrier_runs_to_canada(carrier_key),
+        }
+    }
+
+    /// Whether a load on this lane may be booked.
+    pub fn permits(self, kind: Option<LaneKind>) -> bool {
+        lane_permitted(kind, self.crosses)
+    }
 }
 
 /// The lane for this carrier between two countries.

@@ -34,7 +34,8 @@ mod urgency;
 mod urgency_tests;
 
 pub use board::{
-    reachable_cities, reachable_cities_for, turn_angle_deg, Candidate, JobBoard, OfferOptions,
+    reachable_cities, reachable_cities_for, reachable_cities_with, turn_angle_deg, Candidate,
+    JobBoard, OfferOptions,
 };
 pub use deadline::{
     curve_ceilings, departure_deadline_hours, dispatch_deadline_hours, fair_active_deadline,
