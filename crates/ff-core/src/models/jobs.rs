@@ -555,7 +555,10 @@ impl Job {
     /// window earns the full flat bonus, with no extra reward for racing in
     /// far ahead of the appointment. `on_time_bonus` defaults to 0.15.
     pub fn payout(&self, hours_taken: f64, damage_pct: f64, on_time_bonus: f64) -> f64 {
-        let mut pay = self.pay;
+        // A ferry fare in the pay passes through to the ship: no bonus,
+        // late cut or damage cut applies to it.
+        let fare = self.ferry_fare_usd();
+        let mut pay = (self.pay - fare).max(0.0);
         if hours_taken <= self.deadline_game_h {
             pay *= 1.0 + on_time_bonus;
         } else {
@@ -567,7 +570,7 @@ impl Job {
         } else {
             pay *= (1.0 - damage_pct / 200.0).max(0.7);
         }
-        round_py_n(pay, 2)
+        round_py_n(pay + fare, 2)
     }
 
     /// `job.payout(hours_taken, damage_pct)` with the default on-time bonus.
