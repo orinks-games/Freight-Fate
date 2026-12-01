@@ -34,7 +34,7 @@ impl RadioState {
 
     /// Whether the Roadhouse belongs on the dial: always with its pack, and
     /// without it only where it plays synthesized music.
-    pub(super) fn roadhouse_on_dial(&self, station: &RadioStation) -> bool {
+    pub fn roadhouse_on_dial(&self, station: &RadioStation) -> bool {
         station.id != SAFE_ROUTE_PLAYLIST
             || !self.roadhouse_absent
             || self.synth_music

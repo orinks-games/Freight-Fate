@@ -208,6 +208,10 @@ pub struct Scenario {
     /// as the pack (it must be the pinned one to count), `Some(None)`
     /// leaves the pack out and the choice unanswered. No network either way.
     pub rap_pack: Option<Option<String>>,
+    /// Station packs by slug: `installed`, `absent`, or a local file to
+    /// install. `absent` also works on a pack still inside `music.pak`: the
+    /// dial and the fallback then treat it as missing. No network.
+    pub radio_packs: Vec<(ff_core::radio_packs::RadioPack, String)>,
 }
 
 /// A `date` field: "MM-DD", such as "05-01".
@@ -434,6 +438,22 @@ impl Scenario {
                 }
             }
         };
+        let radio_packs = match args.get("radio_packs") {
+            None | Some(Value::Null) => Vec::new(),
+            Some(Value::Object(map)) => {
+                let mut packs = Vec::new();
+                for (slug, value) in map {
+                    let pack = ff_core::radio_packs::RadioPack::from_slug(slug)
+                        .ok_or_else(|| format!("radio_packs: no pack called {slug}"))?;
+                    let value = value
+                        .as_str()
+                        .ok_or_else(|| format!("radio_packs.{slug} must be a string"))?;
+                    packs.push((pack, value.to_string()));
+                }
+                packs
+            }
+            Some(_) => return Err("radio_packs must be an object of slug to state".to_string()),
+        };
         let settings = match args.get("settings") {
             None | Some(Value::Null) => Map::new(),
             Some(Value::Object(map)) => map.clone(),
@@ -636,6 +656,7 @@ impl Scenario {
                 "none" => None,
                 _ => Some(value),
             }),
+            radio_packs,
         })
     }
 
@@ -1122,17 +1143,25 @@ pub fn apply(ctx: &mut GameContext, scenario: &Scenario) -> Result<Vec<String>, 
             }
         }
     }
+    let mut packs: Vec<(ff_core::radio_packs::RadioPack, String)> = Vec::new();
     if let Some(pack) = &scenario.rap_pack {
-        let file = pack.as_deref().map(std::path::Path::new);
-        ctx.services
-            .rap_pack
-            .stage(file)
-            .map_err(|e| format!("could not stage the rap pack: {e}"))?;
-        ctx.services.rap_pack.poll();
-        if let Some(choice) = ctx.services.rap_pack.take_choice_change() {
-            ctx.settings.radio_rap_pack = choice.as_setting().to_string();
+        let value = pack.clone().unwrap_or_else(|| "absent".to_string());
+        packs.push((ff_core::radio_packs::RadioPack::Rap, value));
+    }
+    packs.extend(scenario.radio_packs.iter().cloned());
+    if !packs.is_empty() {
+        let service = ctx.services.radio_packs.clone();
+        for (pack, value) in &packs {
+            let staged = match value.as_str() {
+                "absent" | "none" => service.stage(*pack, None),
+                "installed" => service.stage_installed(*pack),
+                path => service.stage(*pack, Some(std::path::Path::new(path))),
+            };
+            staged.map_err(|e| format!("could not stage the {} pack: {e}", pack.slug()))?;
         }
-        notes.push(format!("Rap pack: {}.", ctx.services.rap_pack.status()));
+        service.poll();
+        service.save_choices(&mut ctx.settings);
+        notes.push(format!("Radio packs: {}.", service.status()));
     }
     ctx.save_profile();
     Ok(notes)

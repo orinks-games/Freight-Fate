@@ -1,64 +1,73 @@
-//! The rap station's optional pack on the game side: the startup check, the
-//! download, and mounting or deleting the file.
+//! The radio station packs on the game side: the startup check, the
+//! downloads, and mounting, swapping or deleting the files.
 //!
-//! The rules are `ff_core::radio_rap::install`: [`RapPack::next`] moves the
-//! state and hands back effects, and this module carries them out. The
-//! game loop calls [`RapPackService::poll`] each frame, which applies what
-//! the workers sent and returns the one line to speak, if any; the loop
-//! saves the choice to settings when it changed.
+//! The rules are `ff_core::radio_packs::install`: [`Packs::next`] moves
+//! every pack's state and hands back effects, and this module carries them
+//! out. The game loop calls [`RadioPackService::poll_lines`] each frame,
+//! which applies what the workers sent and returns the lines to speak; the
+//! loop saves changed choices to settings.
 //!
-//! - **Where**: `<data dir>/packs/radio-rap.pak`, with its checked digest in
-//!   `radio-rap.pak.sha256` beside it. Nothing is written beside the game.
+//! - **Which packs**: those whose source is a download. A pack still inside
+//!   `music.pak` has no worker and counts as installed, unless a scenario
+//!   made it absent for a test drive.
+//! - **Where**: `<data dir>/packs/<file>`, with its checked digest in
+//!   `<file>.sha256` beside it. Nothing is written beside the game.
 //! - **The download** runs on its own thread: a temporary file in the packs
 //!   folder, a SHA-256 taken while the bytes stream in, a stop at the
-//!   pinned size, and a rename over the pack only once the digest is the
-//!   pin's. A failed, cut-off or wrong download leaves nothing behind and
-//!   never touches an installed copy. Progress reaches the loop through a
-//!   bounded channel, and a full channel drops a progress report, never a
-//!   result.
+//!   pinned size, and a rename only once the digest is the pin's. A failed,
+//!   cut-off or wrong download leaves nothing behind and never touches an
+//!   installed copy. An update waits beside the mounted copy until the loop
+//!   swaps it in. One download runs at a time.
 //! - **The network**: every request checks `net::require_real_network`, and
 //!   a URL on a `.invalid` host (where the agent and playtest sandboxes
-//!   point it) fails as unreachable without being sent.
-//!   `FREIGHT_FATE_RADIO_RAP_URL` names another URL, for a test server; the
-//!   pinned digest still decides.
-//! - **Shutdown** signals the worker, then waits at most
-//!   [`SHUTDOWN_WAIT`]; nothing joins in `Drop`.
+//!   point them) fails as unreachable without being sent.
+//!   `FREIGHT_FATE_RADIO_RAP_URL` names another URL for The Sticky, and
+//!   `FREIGHT_FATE_RADIO_PACK_URL_BASE` a folder every pack is fetched from
+//!   by its published file name, for a test server; the pinned digest
+//!   still decides. `FREIGHT_FATE_RADIO_PACK_PINS` names a JSON file of test
+//!   pins (`{"country": {"url", "sha256", "bytes"}}`) that make those packs
+//!   downloads, so a list of several can be driven before the cut.
+//! - **Shutdown** signals every worker, then waits at most
+//!   [`SHUTDOWN_WAIT`] for all of them; nothing joins in `Drop`.
 
-use std::io::{Read, Write};
+mod text;
+mod worker;
+
+use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::mpsc::{sync_channel, Receiver, SyncSender, TrySendError};
+use std::sync::mpsc::{sync_channel, Receiver, SyncSender};
 use std::sync::{Arc, Mutex};
 use std::thread::{self, JoinHandle};
 use std::time::Duration;
 
-use ff_core::assets_pack::{PackSlot, RAP_PACK_SLOT};
-use ff_core::radio_rap::install::{
-    Choice, DiskCheck, Effect, Event, Failure, Install, Line, RapPack,
+use ff_core::assets_pack::PackSlot;
+use ff_core::radio_packs::install::{Choice, Effect, Event, Failure, Line, PackState, Packs};
+use ff_core::radio_packs::{
+    digest_record_path, installed_path, packs_dir, set_source_override, RadioPack, Source,
 };
-use ff_core::radio_rap::{
-    digest_record_path, installed_pack_path, packs_dir, pending_delete_path, PACK_BYTES,
-    PACK_SHA256, PACK_URL,
-};
-use sha2::{Digest, Sha256};
 
-/// How long quitting waits for a download or a hash in flight.
+pub use text::{
+    download_all_value, line_text, megabytes_of, row_help, row_state, station_format, station_name,
+};
+pub use worker::http_fetch;
+use worker::{delete_pack, disk_check, swap_in_update, Job, WorkerCtx};
+
+/// How long quitting waits for the downloads and hashes in flight.
 pub const SHUTDOWN_WAIT: Duration = Duration::from_secs(2);
 
-/// Where the pack is fetched from: the pin, or a test server named in the
-/// environment.
+/// Where The Sticky's pack is fetched from: the pin, or a test server.
 pub const URL_ENV: &str = "FREIGHT_FATE_RADIO_RAP_URL";
+/// A folder every pack is fetched from, by its published file name.
+pub const URL_BASE_ENV: &str = "FREIGHT_FATE_RADIO_PACK_URL_BASE";
+/// A JSON file of test pins that make packs downloads.
+pub const PINS_ENV: &str = "FREIGHT_FATE_RADIO_PACK_PINS";
 
 /// Progress reports the channel holds before it drops one.
 const PROGRESS_SLOTS: usize = 8;
-/// Bytes between progress reports.
-const PROGRESS_STEP: u64 = 512 * 1024;
 
 /// What a worker tells the loop.
-#[derive(Debug)]
-enum Message {
-    Event(Event),
-}
+type Message = (RadioPack, Event);
 
 /// Stream `url` into `sink` a chunk at a time, stopping when `cancel` is
 /// set. The real one is [`http_fetch`]; tests pass their own.
@@ -66,9 +75,8 @@ pub type Fetch = Arc<
     dyn Fn(&str, &mut dyn FnMut(&[u8]) -> bool, &AtomicBool) -> Result<(), Failure> + Send + Sync,
 >;
 
-/// The pin a download is checked against. The game uses the shipped one;
-/// tests use a small pack of their own.
-#[derive(Debug, Clone)]
+/// The pin a download is checked against.
+#[derive(Debug, Clone, PartialEq, Eq, serde::Deserialize)]
 pub struct Pin {
     pub url: String,
     pub sha256: String,
@@ -76,149 +84,295 @@ pub struct Pin {
 }
 
 impl Pin {
-    /// The shipped pin, with the URL from [`URL_ENV`] when it is set.
-    pub fn shipped() -> Self {
-        Self {
-            url: std::env::var(URL_ENV)
+    /// The pin for `pack`: the table's, or a test pin from [`PINS_ENV`],
+    /// with its URL moved by [`URL_ENV`] or [`URL_BASE_ENV`] when set.
+    /// `None` for a pack inside `music.pak`.
+    pub fn shipped(pack: RadioPack, test_pins: &HashMap<RadioPack, Pin>) -> Option<Self> {
+        let mut pin = match (test_pins.get(&pack), pack.source()) {
+            (Some(pin), _) => pin.clone(),
+            (None, Source::Download(pin)) => Self {
+                url: pin.url.to_string(),
+                sha256: pin.sha256.to_string(),
+                bytes: pin.bytes,
+            },
+            (None, Source::InMusicPack) => return None,
+        };
+        let env = |name: &str| {
+            std::env::var(name)
                 .ok()
-                .filter(|u| !u.trim().is_empty())
-                .unwrap_or_else(|| PACK_URL.to_string()),
-            sha256: PACK_SHA256.to_string(),
-            bytes: PACK_BYTES,
+                .map(|v| v.trim().to_string())
+                .filter(|v| !v.is_empty())
+        };
+        if let Some(url) = env(URL_ENV).filter(|_| pack == RadioPack::Rap) {
+            pin.url = url;
+        } else if let Some(base) = env(URL_BASE_ENV) {
+            let file = pin.url.rsplit('/').next().unwrap_or(pack.file()).to_string();
+            pin.url = format!("{}/{file}", base.trim_end_matches('/'));
         }
+        Some(pin)
     }
 }
 
-pub struct RapPackOptions {
-    /// The player's data folder; `None` until [`RapPackService::start`]
-    /// asks for the real one.
+/// Read [`PINS_ENV`]: the test pins, each making its pack a download.
+pub fn test_pins_from_env() -> HashMap<RadioPack, Pin> {
+    let Some(path) = std::env::var_os(PINS_ENV) else {
+        return HashMap::new();
+    };
+    let text = match std::fs::read_to_string(&path) {
+        Ok(text) => text,
+        Err(err) => {
+            log::warn!("Station pack test pins unreadable: {err}");
+            return HashMap::new();
+        }
+    };
+    let pins: HashMap<String, Pin> = match serde_json::from_str(&text) {
+        Ok(pins) => pins,
+        Err(err) => {
+            log::warn!("Station pack test pins are not valid: {err}");
+            return HashMap::new();
+        }
+    };
+    pins.into_iter()
+        .filter_map(|(slug, pin)| Some((RadioPack::from_slug(&slug)?, pin)))
+        .collect()
+}
+
+/// A line to speak, and the pack it is about.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Spoken {
+    pub pack: RadioPack,
+    pub line: Line,
+}
+
+pub struct RadioPackOptions {
+    /// The player's data folder; `None` until the service first needs it.
     pub data_dir: Option<PathBuf>,
-    pub pin: Pin,
+    /// The download packs and their pins, in table order.
+    pub pins: Vec<(RadioPack, Pin)>,
     pub fetch: Fetch,
     /// False runs the hash and the download on the calling thread (tests).
     pub threaded: bool,
-    /// The pack slot the audio reads `rap/` from. Tests use their own.
-    pub slot: Arc<PackSlot>,
+    /// The slot the audio reads each pack from. Tests use their own.
+    pub slots: Vec<(RadioPack, Arc<PackSlot>)>,
 }
 
-impl Default for RapPackOptions {
+impl Default for RadioPackOptions {
     fn default() -> Self {
+        let test_pins = test_pins_from_env();
+        for pack in test_pins.keys() {
+            set_source_override(*pack, Some(true));
+        }
         Self {
             data_dir: None,
-            pin: Pin::shipped(),
+            pins: RadioPack::ALL
+                .iter()
+                .filter_map(|pack| Some((*pack, Pin::shipped(*pack, &test_pins)?)))
+                .collect(),
             fetch: Arc::new(http_fetch),
             threaded: true,
-            slot: Arc::clone(&RAP_PACK_SLOT),
+            slots: RadioPack::ALL.iter().map(|p| (*p, p.slot())).collect(),
         }
     }
 }
 
-struct Inner {
-    data_dir: Mutex<Option<PathBuf>>,
+/// One download pack's worker side.
+struct Runtime {
+    pack: RadioPack,
     pin: Pin,
+    slot: Arc<PackSlot>,
+    cancel: Mutex<Arc<AtomicBool>>,
+    worker: Mutex<Option<JoinHandle<()>>>,
+}
+
+pub(crate) struct Inner {
+    data_dir: Mutex<Option<PathBuf>>,
     fetch: Fetch,
     threaded: bool,
-    slot: Arc<PackSlot>,
-    state: Mutex<RapPack>,
-    /// The choice changed and settings should save it.
-    choice_dirty: AtomicBool,
+    runtimes: Vec<Runtime>,
+    packs: Mutex<Packs>,
+    /// Packs whose choice changed and settings should save.
+    choice_dirty: Mutex<HashSet<RadioPack>>,
+    /// Packs a scenario made absent although they are inside `music.pak`.
+    absent: Mutex<HashSet<RadioPack>>,
     tx: SyncSender<Message>,
     rx: Mutex<Receiver<Message>>,
     /// Results go through here when the channel is full: never dropped.
-    overflow: Mutex<Vec<Event>>,
+    overflow: Mutex<Vec<Message>>,
     /// Lines waiting for the drive to end.
-    held: Mutex<Vec<Line>>,
-    cancel: Mutex<Arc<AtomicBool>>,
-    worker: Mutex<Option<JoinHandle<()>>>,
+    held: Mutex<Vec<Spoken>>,
     stopping: AtomicBool,
 }
 
-/// The rap pack's state and its workers. Cheap to clone.
+/// Every station pack's state and workers. Cheap to clone.
 #[derive(Clone)]
-pub struct RapPackService {
+pub struct RadioPackService {
     inner: Arc<Inner>,
 }
 
-impl Default for RapPackService {
+impl Default for RadioPackService {
     fn default() -> Self {
-        Self::new(RapPackOptions::default())
+        Self::new(RadioPackOptions::default())
     }
 }
 
-impl RapPackService {
-    pub fn new(options: RapPackOptions) -> Self {
+impl RadioPackService {
+    pub fn new(options: RadioPackOptions) -> Self {
         let (tx, rx) = sync_channel(PROGRESS_SLOTS);
+        let slot_of = |pack: RadioPack| {
+            options
+                .slots
+                .iter()
+                .find(|(p, _)| *p == pack)
+                .map(|(_, slot)| Arc::clone(slot))
+                .unwrap_or_else(|| pack.slot())
+        };
+        let runtimes = options
+            .pins
+            .into_iter()
+            .map(|(pack, pin)| Runtime {
+                pack,
+                pin,
+                slot: slot_of(pack),
+                cancel: Mutex::new(Arc::new(AtomicBool::new(false))),
+                worker: Mutex::new(None),
+            })
+            .collect();
         Self {
             inner: Arc::new(Inner {
                 data_dir: Mutex::new(options.data_dir),
-                pin: options.pin,
                 fetch: options.fetch,
                 threaded: options.threaded,
-                slot: options.slot,
-                state: Mutex::new(RapPack::default()),
-                choice_dirty: AtomicBool::new(false),
+                runtimes,
+                packs: Mutex::new(Packs::default()),
+                choice_dirty: Mutex::new(HashSet::new()),
+                absent: Mutex::new(HashSet::new()),
                 tx,
                 rx: Mutex::new(rx),
                 overflow: Mutex::new(Vec::new()),
                 held: Mutex::new(Vec::new()),
-                cancel: Mutex::new(Arc::new(AtomicBool::new(false))),
-                worker: Mutex::new(None),
                 stopping: AtomicBool::new(false),
             }),
         }
     }
 
-    /// The state now.
-    pub fn state(&self) -> RapPack {
-        *lock(&self.inner.state)
+    fn runtime(&self, pack: RadioPack) -> Option<&Runtime> {
+        self.inner.runtimes.iter().find(|r| r.pack == pack)
     }
 
-    /// Whether the station can go on the dial.
-    pub fn installed(&self) -> bool {
-        self.state().installed()
+    /// The packs the player adds or removes, in table order: the rows of
+    /// Settings, Audio, Radio stations.
+    pub fn download_packs(&self) -> Vec<RadioPack> {
+        self.inner.runtimes.iter().map(|r| r.pack).collect()
     }
 
-    /// For the agent server's `status`.
+    /// Whether `pack` is a download (it has a row in the list).
+    pub fn is_download(&self, pack: RadioPack) -> bool {
+        self.runtime(pack).is_some()
+    }
+
+    /// One pack's state now.
+    pub fn state(&self, pack: RadioPack) -> PackState {
+        lock(&self.inner.packs).get(pack)
+    }
+
+    /// Whether `pack`'s stations can go on the dial: a download that is
+    /// installed, or a pack inside `music.pak`, unless a scenario made it
+    /// absent.
+    pub fn installed(&self, pack: RadioPack) -> bool {
+        if lock(&self.inner.absent).contains(&pack) {
+            return false;
+        }
+        match self.runtime(pack) {
+            Some(_) => self.state(pack).installed(),
+            None => true,
+        }
+    }
+
+    /// For the agent server's `status`: every pack, `slug: choice=..
+    /// install=..`. A pack inside `music.pak` reads `in music pack`, or
+    /// `absent` when a scenario took it away.
     pub fn status(&self) -> String {
-        self.state().status()
+        let packs = lock(&self.inner.packs).clone();
+        let absent = lock(&self.inner.absent).clone();
+        RadioPack::ALL
+            .iter()
+            .map(|pack| {
+                let state = if absent.contains(pack) {
+                    "absent".to_string()
+                } else if self.is_download(*pack) {
+                    packs.get(*pack).status()
+                } else {
+                    "in music pack".to_string()
+                };
+                format!("{}: {state}", pack.slug())
+            })
+            .collect::<Vec<_>>()
+            .join("; ")
     }
 
-    /// The pin's size, for the screens.
-    pub fn pack_bytes(&self) -> u64 {
-        self.inner.pin.bytes
+    /// A pack's pinned size, for the screens; 0 for one with no download.
+    pub fn pack_bytes(&self, pack: RadioPack) -> u64 {
+        self.runtime(pack).map_or(0, |r| r.pin.bytes)
     }
 
-    /// Read the saved choice, look in the packs folder, and act on what is
+    /// Read the saved choices, look in the packs folder, and act on what is
     /// there: mount a checked copy, hash one with no record (off the loop),
-    /// or start the download when the choice is yes and the copy is missing
-    /// or not the pin's. Call once, at launch.
-    pub fn start(&self, choice: Choice) {
+    /// keep an older copy playing while its update downloads, or start the
+    /// download when the choice is yes and the copy is missing. Call once,
+    /// at launch.
+    pub fn start(&self, choices: &[(RadioPack, Choice)]) {
         let data_dir = self.data_dir();
-        *lock(&self.inner.state) = RapPack::with_choice(choice);
-        let check = disk_check(&data_dir, &self.inner.pin, &self.inner.slot);
-        log::info!("Rap pack at launch: {check:?}, choice {choice:?}");
-        self.apply(Event::Startup(check));
+        for runtime in &self.inner.runtimes {
+            let choice = choices
+                .iter()
+                .find(|(p, _)| *p == runtime.pack)
+                .map_or(Choice::Undecided, |(_, c)| *c);
+            lock(&self.inner.packs).reset(runtime.pack, PackState::with_choice(choice));
+            let check = disk_check(&data_dir, runtime.pack, &runtime.pin, &runtime.slot);
+            log::info!(
+                "Station pack {} at launch: {check:?}, choice {choice:?}",
+                runtime.pack.slug()
+            );
+            self.apply(runtime.pack, Event::Startup(check));
+        }
     }
 
-    /// The update offer was answered.
+    /// [`RadioPackService::start`] with the choices saved in `settings`.
+    pub fn start_from(&self, settings: &ff_core::settings::Settings) {
+        self.start(&saved_choices(settings));
+    }
+
+    /// The Sticky's update offer was answered.
     pub fn offer_answered(&self, yes: bool) {
-        self.apply(Event::OfferAnswered(yes));
+        self.apply(RadioPack::Rap, Event::OfferAnswered(yes));
     }
 
-    /// The Settings row: add the pack (start its download).
-    pub fn add(&self) {
-        self.apply(Event::Add);
+    /// The Settings row: add the pack (start its download, or queue it).
+    pub fn add(&self, pack: RadioPack) {
+        self.apply(pack, Event::Add { batch: false });
     }
 
-    /// The Settings row: remove the pack, or stop its download.
-    pub fn remove(&self) {
-        self.apply(Event::Remove);
+    /// The Settings row: remove the pack, or stop or unqueue its download.
+    pub fn remove(&self, pack: RadioPack) {
+        self.apply(pack, Event::Remove);
+    }
+
+    /// Download all: every download pack with nothing installed, queued or
+    /// downloading, one at a time.
+    pub fn add_all(&self) {
+        let packs = self.download_packs();
+        let effects = {
+            let mut state = lock(&self.inner.packs);
+            state.add_all(&packs, &|p| self.pack_bytes(p))
+        };
+        let lines = self.carry_out(effects);
+        lock(&self.inner.held).extend(lines);
     }
 
     /// Apply what the workers sent, and return the lines to speak now. A
     /// line that arrives while `speak_now` is false (a drive is on) is held
     /// and returned by the first poll after it.
-    pub fn poll_lines(&self, speak_now: bool) -> Vec<Line> {
+    pub fn poll_lines(&self, speak_now: bool) -> Vec<Spoken> {
         let lines = self.poll();
         let mut held = lock(&self.inner.held);
         held.extend(lines);
@@ -230,64 +384,131 @@ impl RapPackService {
     }
 
     /// Apply what the workers sent. Returns the lines to speak.
-    pub fn poll(&self) -> Vec<Line> {
-        let mut events: Vec<Event> = std::mem::take(&mut *lock(&self.inner.overflow));
+    pub fn poll(&self) -> Vec<Spoken> {
+        let mut messages: Vec<Message> = std::mem::take(&mut *lock(&self.inner.overflow));
         {
             let rx = lock(&self.inner.rx);
-            while let Ok(Message::Event(event)) = rx.try_recv() {
-                events.push(event);
+            while let Ok(message) = rx.try_recv() {
+                messages.push(message);
             }
         }
-        events
+        messages
             .into_iter()
-            .flat_map(|event| self.apply(event))
+            .flat_map(|(pack, event)| self.apply(pack, event))
             .collect()
     }
 
-    /// The choice, once, after it changed: the loop saves it to settings.
-    pub fn take_choice_change(&self) -> Option<Choice> {
-        self.inner
-            .choice_dirty
-            .swap(false, Ordering::SeqCst)
-            .then(|| self.state().choice)
+    /// The packs whose choice changed, once each: the loop saves them.
+    pub fn take_choice_changes(&self) -> Vec<(RadioPack, Choice)> {
+        let dirty: Vec<RadioPack> = lock(&self.inner.choice_dirty).drain().collect();
+        let mut out: Vec<(RadioPack, Choice)> = dirty
+            .into_iter()
+            .map(|pack| (pack, self.state(pack).choice))
+            .collect();
+        out.sort_by_key(|(pack, _)| *pack);
+        out
     }
 
-    /// Stop: cancel a download or hash in flight and wait for it at most
-    /// [`SHUTDOWN_WAIT`]. Idempotent.
+    /// Write changed choices into `settings`; true when anything changed.
+    pub fn save_choices(&self, settings: &mut ff_core::settings::Settings) -> bool {
+        let changes = self.take_choice_changes();
+        if changes.is_empty() {
+            return false;
+        }
+        let mut others = ff_core::radio_packs::parse_choices(&settings.radio_pack_choices);
+        for (pack, choice) in changes {
+            if pack == RadioPack::Rap {
+                settings.radio_rap_pack = choice.as_setting().to_string();
+            } else {
+                others.retain(|(p, _)| *p != pack);
+                others.push((pack, choice));
+            }
+        }
+        settings.radio_pack_choices = ff_core::radio_packs::format_choices(&others);
+        true
+    }
+
+    /// Stop: cancel every download or hash in flight and wait for them at
+    /// most [`SHUTDOWN_WAIT`] in all. Idempotent.
     pub fn shutdown(&self) {
         self.inner.stopping.store(true, Ordering::SeqCst);
-        lock(&self.inner.cancel).store(true, Ordering::SeqCst);
-        let handle = lock(&self.inner.worker).take();
-        if let Some(handle) = handle {
-            crate::online_presence::join_with_timeout(handle, SHUTDOWN_WAIT);
+        for runtime in &self.inner.runtimes {
+            lock(&runtime.cancel).store(true, Ordering::SeqCst);
+        }
+        let deadline = std::time::Instant::now() + SHUTDOWN_WAIT;
+        for runtime in &self.inner.runtimes {
+            let handle = lock(&runtime.worker).take();
+            if let Some(handle) = handle {
+                let left = deadline.saturating_duration_since(std::time::Instant::now());
+                crate::online_presence::join_with_timeout(handle, left);
+                log::info!("Station pack {} worker stopped", runtime.pack.slug());
+            }
         }
     }
 
-    /// Stage the pack for the agent server and tests, with no network:
-    /// `Some(file)` copies `file` in as the installed pack and runs the
-    /// startup check on it; `None` takes the pack away.
-    pub fn stage(&self, file: Option<&Path>) -> std::io::Result<()> {
+    /// Stage a pack for the agent server and tests, with no network.
+    /// A download pack: `Some(file)` copies `file` in as the installed pack
+    /// and runs the startup check on it; `None` takes the pack away and
+    /// leaves its choice unanswered. A pack inside `music.pak`: `None` makes
+    /// it absent for the dial, `Some` brings it back.
+    pub fn stage(&self, pack: RadioPack, file: Option<&Path>) -> std::io::Result<()> {
+        let Some(runtime) = self.runtime(pack) else {
+            self.set_absent(pack, file.is_none());
+            return Ok(());
+        };
+        lock(&self.inner.absent).remove(&pack);
         let data_dir = self.data_dir();
         match file {
             Some(file) => {
-                self.inner.slot.clear();
+                runtime.slot.clear();
                 std::fs::create_dir_all(packs_dir(&data_dir))?;
-                std::fs::copy(file, installed_pack_path(&data_dir))?;
-                let _ = std::fs::remove_file(digest_record_path(&data_dir));
-                let choice = self.state().choice;
-                self.start(if choice == Choice::No {
-                    Choice::Undecided
-                } else {
-                    choice
-                });
+                std::fs::copy(file, installed_path(&data_dir, pack))?;
+                let _ = std::fs::remove_file(digest_record_path(&data_dir, pack));
+                let choice = match self.state(pack).choice {
+                    Choice::No => Choice::Undecided,
+                    choice => choice,
+                };
+                lock(&self.inner.packs).reset(pack, PackState::with_choice(choice));
+                let check = disk_check(&data_dir, pack, &runtime.pin, &runtime.slot);
+                self.apply(pack, Event::Startup(check));
             }
             None => {
-                self.remove();
-                *lock(&self.inner.state) = RapPack::with_choice(Choice::Undecided);
-                self.inner.choice_dirty.store(true, Ordering::SeqCst);
+                self.remove(pack);
+                lock(&self.inner.packs).reset(pack, PackState::with_choice(Choice::Undecided));
+                lock(&self.inner.choice_dirty).insert(pack);
             }
         }
         Ok(())
+    }
+
+    /// Stage a pack as installed: a download pack's is its pinned file in
+    /// the packs folder already, a `music.pak` pack's is simply present.
+    pub fn stage_installed(&self, pack: RadioPack) -> std::io::Result<()> {
+        if self.runtime(pack).is_none() {
+            self.set_absent(pack, false);
+            return Ok(());
+        }
+        let path = installed_path(&self.data_dir(), pack);
+        if !path.exists() {
+            return Err(std::io::Error::new(
+                std::io::ErrorKind::NotFound,
+                format!("no {} in the packs folder", pack.file()),
+            ));
+        }
+        let copy = path.with_extension("staged");
+        std::fs::copy(&path, &copy)?;
+        let result = self.stage(pack, Some(&copy));
+        let _ = std::fs::remove_file(&copy);
+        result
+    }
+
+    fn set_absent(&self, pack: RadioPack, absent: bool) {
+        let mut set = lock(&self.inner.absent);
+        if absent {
+            set.insert(pack);
+        } else {
+            set.remove(&pack);
+        }
     }
 
     fn data_dir(&self) -> PathBuf {
@@ -297,358 +518,114 @@ impl RapPackService {
     }
 
     /// Move the state and carry out the effects. Returns lines to speak.
-    fn apply(&self, event: Event) -> Vec<Line> {
+    fn apply(&self, pack: RadioPack, event: Event) -> Vec<Spoken> {
+        if self.runtime(pack).is_none() {
+            return Vec::new();
+        }
         let effects = {
-            let mut state = lock(&self.inner.state);
-            let (next, effects) = state.next(event, self.inner.pin.bytes);
-            if next != *state {
-                log::info!("Rap pack: {} -> {}", state.status(), next.status());
+            let mut packs = lock(&self.inner.packs);
+            let before = packs.get(pack);
+            let effects = packs.next(pack, event, &|p| self.pack_bytes(p));
+            let after = packs.get(pack);
+            if before != after {
+                log::info!(
+                    "Station pack {}: {} -> {}",
+                    pack.slug(),
+                    before.status(),
+                    after.status()
+                );
             }
-            *state = next;
             effects
         };
+        self.carry_out(effects)
+    }
+
+    fn carry_out(&self, effects: Vec<(RadioPack, Effect)>) -> Vec<Spoken> {
         let mut lines = Vec::new();
-        for effect in effects {
+        for (pack, effect) in effects {
+            let Some(runtime) = self.runtime(pack) else {
+                continue;
+            };
             match effect {
-                Effect::SaveChoice => self.inner.choice_dirty.store(true, Ordering::SeqCst),
-                Effect::Hash => self.spawn(Job::Hash),
-                Effect::Download => self.spawn(Job::Download),
-                Effect::Cancel => {
-                    lock(&self.inner.cancel).store(true, Ordering::SeqCst);
+                Effect::SaveChoice => {
+                    lock(&self.inner.choice_dirty).insert(pack);
                 }
-                Effect::Mount => self
-                    .inner
-                    .slot
-                    .point(&installed_pack_path(&self.data_dir())),
-                Effect::Unmount => self.inner.slot.clear(),
-                Effect::Delete => delete_pack(&self.data_dir(), &self.inner.slot),
+                Effect::Hash => self.spawn(runtime, Job::Hash),
+                Effect::Download => self.spawn(runtime, Job::Download),
+                Effect::Update => self.spawn(runtime, Job::Update),
+                Effect::Cancel => lock(&runtime.cancel).store(true, Ordering::SeqCst),
+                Effect::Mount => runtime.slot.point(&installed_path(&self.data_dir(), pack)),
+                Effect::Unmount => runtime.slot.clear(),
+                Effect::Swap => {
+                    swap_in_update(&self.data_dir(), pack, &runtime.pin);
+                }
+                Effect::Delete => delete_pack(&self.data_dir(), pack, &runtime.slot),
                 Effect::RecordDigest => {
-                    let data_dir = self.data_dir();
-                    if let Err(err) =
-                        std::fs::write(digest_record_path(&data_dir), &self.inner.pin.sha256)
-                    {
-                        log::warn!("Could not record the rap pack's digest: {err}");
+                    let path = digest_record_path(&self.data_dir(), pack);
+                    if let Err(err) = std::fs::write(path, &runtime.pin.sha256) {
+                        log::warn!("Could not record the {} pack's digest: {err}", pack.slug());
                     }
                 }
-                Effect::Announce(line) => lines.push(line),
+                Effect::Announce(line) => lines.push(Spoken { pack, line }),
             }
         }
         lines
     }
 
-    fn spawn(&self, job: Job) {
+    fn spawn(&self, runtime: &Runtime, job: Job) {
         if self.inner.stopping.load(Ordering::SeqCst) {
             return;
         }
         // A new job gets a new cancel flag; an old worker still winding
         // down keeps its own, already set.
         let cancel = Arc::new(AtomicBool::new(false));
-        *lock(&self.inner.cancel) = Arc::clone(&cancel);
+        *lock(&runtime.cancel) = Arc::clone(&cancel);
         let ctx = WorkerCtx {
+            pack: runtime.pack,
             data_dir: self.data_dir(),
-            pin: self.inner.pin.clone(),
+            pin: runtime.pin.clone(),
             fetch: Arc::clone(&self.inner.fetch),
             tx: self.inner.tx.clone(),
             inner: Arc::clone(&self.inner),
+            slot: Arc::clone(&runtime.slot),
             cancel,
         };
         if !self.inner.threaded {
+            // Run now, but deliver the result through the channel so the
+            // state is never moved from inside its own transition.
             ctx.run(job);
             return;
         }
         let spawned = thread::Builder::new()
-            .name("rap-pack".into())
+            .name(format!("station-pack-{}", runtime.pack.slug()))
             .spawn(move || ctx.run(job));
         match spawned {
             Ok(handle) => {
                 // A previous worker is cancelled or finished by now: its
                 // handle is let go without a join.
-                *lock(&self.inner.worker) = Some(handle);
+                *lock(&runtime.worker) = Some(handle);
             }
             Err(err) => {
-                log::warn!("Rap pack worker failed to start: {err}");
-                self.apply(Event::Failed(Failure::Disk));
+                log::warn!("Station pack {} worker failed to start: {err}", runtime.pack.slug());
+                let _ = self.inner.tx.try_send((runtime.pack, Event::Failed(Failure::Disk)));
             }
         }
     }
 }
 
-fn lock<T>(m: &Mutex<T>) -> std::sync::MutexGuard<'_, T> {
+/// Every pack's saved choice: The Sticky's from `radio_rap_pack`, the rest
+/// from `radio_pack_choices`.
+pub fn saved_choices(settings: &ff_core::settings::Settings) -> Vec<(RadioPack, Choice)> {
+    let mut choices = ff_core::radio_packs::parse_choices(&settings.radio_pack_choices);
+    choices.push((
+        RadioPack::Rap,
+        Choice::from_setting(&settings.radio_rap_pack),
+    ));
+    choices
+}
+
+pub(crate) fn lock<T>(m: &Mutex<T>) -> std::sync::MutexGuard<'_, T> {
     m.lock().unwrap_or_else(|e| e.into_inner())
-}
-
-#[derive(Debug, Clone, Copy)]
-enum Job {
-    Hash,
-    Download,
-}
-
-struct WorkerCtx {
-    data_dir: PathBuf,
-    pin: Pin,
-    fetch: Fetch,
-    tx: SyncSender<Message>,
-    inner: Arc<Inner>,
-    cancel: Arc<AtomicBool>,
-}
-
-impl WorkerCtx {
-    fn run(&self, job: Job) {
-        let result = match job {
-            Job::Hash => Some(Event::Hashed(
-                file_sha256(&installed_pack_path(&self.data_dir)).as_deref()
-                    == Some(self.pin.sha256.as_str()),
-            )),
-            Job::Download => self.download(),
-        };
-        if let Some(event) = result {
-            if !self.cancel.load(Ordering::SeqCst) {
-                self.send(event);
-            }
-        }
-    }
-
-    /// A result never drops: a full channel puts it in the overflow list.
-    fn send(&self, event: Event) {
-        if let Err(TrySendError::Full(Message::Event(event))) =
-            self.tx.try_send(Message::Event(event))
-        {
-            lock(&self.inner.overflow).push(event);
-        }
-    }
-
-    fn progress(&self, done: u64) {
-        // Progress may drop when the loop is behind; the next one carries on.
-        let _ = self.tx.try_send(Message::Event(Event::Progress {
-            done,
-            total: self.pin.bytes,
-        }));
-    }
-
-    /// One download. `None` when cancelled.
-    fn download(&self) -> Option<Event> {
-        let dir = packs_dir(&self.data_dir);
-        if let Err(err) = std::fs::create_dir_all(&dir) {
-            log::warn!("Rap pack: cannot make {}: {err}", dir.display());
-            return Some(Event::Failed(Failure::Disk));
-        }
-        let mut temp = match tempfile::Builder::new()
-            .prefix("radio-rap.pak.")
-            .suffix(".download")
-            .tempfile_in(&dir)
-        {
-            Ok(temp) => temp,
-            Err(err) => {
-                log::warn!("Rap pack: cannot write in {}: {err}", dir.display());
-                return Some(Event::Failed(Failure::Disk));
-            }
-        };
-        let mut hasher = Sha256::new();
-        let mut done: u64 = 0;
-        let mut reported: u64 = 0;
-        let mut overrun = false;
-        let mut disk_error = false;
-        let limit = self.pin.bytes;
-        let mut sink = |chunk: &[u8]| -> bool {
-            if done + chunk.len() as u64 > limit {
-                overrun = true;
-                return false;
-            }
-            if temp.write_all(chunk).is_err() {
-                disk_error = true;
-                return false;
-            }
-            hasher.update(chunk);
-            done += chunk.len() as u64;
-            if done - reported >= PROGRESS_STEP {
-                reported = done;
-                self.progress(done);
-            }
-            true
-        };
-        log::info!("Rap pack download from {}", self.pin.url);
-        let fetched = (self.fetch)(&self.pin.url, &mut sink, &self.cancel);
-        if self.cancel.load(Ordering::SeqCst) {
-            log::info!("Rap pack download cancelled at {done} bytes");
-            return None; // the temporary file goes with `temp`
-        }
-        if disk_error {
-            return Some(Event::Failed(Failure::Disk));
-        }
-        if overrun {
-            log::warn!("Rap pack download ran past the pinned {limit} bytes");
-            return Some(Event::Failed(Failure::Digest));
-        }
-        if let Err(why) = fetched {
-            log::warn!("Rap pack download failed at {done} bytes: {why:?}");
-            return Some(Event::Failed(why));
-        }
-        let digest = hex::encode(hasher.finalize());
-        if done != limit || digest != self.pin.sha256 {
-            log::warn!("Rap pack download is not the pinned pack: {done} bytes, SHA-256 {digest}");
-            return Some(Event::Failed(Failure::Digest));
-        }
-        if temp.as_file().sync_all().is_err() {
-            return Some(Event::Failed(Failure::Disk));
-        }
-        let target = installed_pack_path(&self.data_dir);
-        self.inner.slot.clear();
-        if let Err(err) = temp.persist(&target) {
-            log::warn!("Rap pack: cannot put the download in place: {}", err.error);
-            return Some(Event::Failed(Failure::Disk));
-        }
-        let _ = std::fs::write(digest_record_path(&self.data_dir), &self.pin.sha256);
-        let _ = std::fs::remove_file(pending_delete_path(&self.data_dir));
-        log::info!("Rap pack installed: {done} bytes, SHA-256 {digest}");
-        Some(Event::Verified)
-    }
-}
-
-/// What the packs folder holds, without reading the pack itself unless
-/// there is no record. A pack left from a failed delete goes first.
-fn disk_check(data_dir: &Path, pin: &Pin, slot: &PackSlot) -> DiskCheck {
-    if pending_delete_path(data_dir).exists() {
-        delete_pack(data_dir, slot);
-    }
-    let path = installed_pack_path(data_dir);
-    let Ok(meta) = std::fs::metadata(&path) else {
-        return DiskCheck::Missing;
-    };
-    if meta.len() != pin.bytes {
-        return DiskCheck::Stale;
-    }
-    match std::fs::read_to_string(digest_record_path(data_dir)) {
-        Ok(record) if record.trim() == pin.sha256 => DiskCheck::Valid,
-        Ok(_) => DiskCheck::Stale,
-        Err(_) => DiskCheck::Unrecorded,
-    }
-}
-
-/// Delete the pack and its record. The slot is cleared first so the file
-/// is closed; if the delete still fails, a marker makes the next start
-/// try again.
-fn delete_pack(data_dir: &Path, slot: &PackSlot) {
-    slot.clear();
-    let _ = std::fs::remove_file(digest_record_path(data_dir));
-    let path = installed_pack_path(data_dir);
-    match std::fs::remove_file(&path) {
-        Ok(()) => {
-            let _ = std::fs::remove_file(pending_delete_path(data_dir));
-            log::info!("Rap pack deleted");
-        }
-        Err(err) if err.kind() == std::io::ErrorKind::NotFound => {
-            let _ = std::fs::remove_file(pending_delete_path(data_dir));
-        }
-        Err(err) => {
-            log::warn!("Rap pack could not be deleted now ({err}); the next start deletes it");
-            let _ = std::fs::write(pending_delete_path(data_dir), b"");
-        }
-    }
-}
-
-fn file_sha256(path: &Path) -> Option<String> {
-    let mut file = std::fs::File::open(path).ok()?;
-    let mut hasher = Sha256::new();
-    let mut buf = vec![0u8; 1 << 20];
-    loop {
-        let n = file.read(&mut buf).ok()?;
-        if n == 0 {
-            break;
-        }
-        hasher.update(&buf[..n]);
-    }
-    Some(hex::encode(hasher.finalize()))
-}
-
-/// The real fetch: one GET through the download client, streamed.
-pub fn http_fetch(
-    url: &str,
-    sink: &mut dyn FnMut(&[u8]) -> bool,
-    cancel: &AtomicBool,
-) -> Result<(), Failure> {
-    if crate::net::names_reserved_offline_host(url) {
-        log::info!("Rap pack: {url} is an offline address; nothing sent");
-        return Err(Failure::Network);
-    }
-    crate::net::require_real_network("GET", url);
-    let response = crate::net::download_agent()
-        .get(url)
-        .header("User-Agent", "Freight-Fate")
-        .call()
-        .map_err(|err| {
-            log::warn!("Rap pack request failed: {err}");
-            Failure::Network
-        })?;
-    let status = response.status().as_u16();
-    if !(200..300).contains(&status) {
-        log::warn!("Rap pack request answered HTTP {status}");
-        return Err(Failure::Network);
-    }
-    let mut reader = response.into_body().into_reader();
-    let mut buf = vec![0u8; 64 * 1024];
-    loop {
-        if cancel.load(Ordering::SeqCst) {
-            return Ok(());
-        }
-        let n = reader.read(&mut buf).map_err(|err| {
-            log::warn!("Rap pack connection dropped: {err}");
-            Failure::Network
-        })?;
-        if n == 0 {
-            return Ok(());
-        }
-        if !sink(&buf[..n]) {
-            return Ok(());
-        }
-    }
-}
-
-/// The station's name, from the catalog row.
-pub fn station_name() -> String {
-    ff_core::radio::default_radio_catalog()
-        .iter()
-        .find(|s| s.id == ff_core::radio_rap::RAP_STATION_ID)
-        .map(|s| s.name.clone())
-        .unwrap_or_else(|| "The rap station".to_string())
-}
-
-/// The station's format from the catalog row, capitalized: "Hip-hop, rap
-/// and R&B".
-pub fn station_format() -> String {
-    let format = ff_core::radio::default_radio_catalog()
-        .iter()
-        .find(|s| s.id == ff_core::radio_rap::RAP_STATION_ID)
-        .map(|s| s.format.clone())
-        .unwrap_or_default();
-    let mut chars = format.chars();
-    match chars.next() {
-        Some(first) => first.to_uppercase().chain(chars).collect(),
-        None => String::new(),
-    }
-}
-
-/// What [`Line`] says.
-pub fn line_text(line: Line) -> String {
-    match line {
-        Line::Installed => format!("{} downloaded.", station_name()),
-        Line::Failed => format!(
-            "{} could not download. Try again from Settings, Audio.",
-            station_name()
-        ),
-    }
-}
-
-/// The settings row's state word.
-pub fn row_state(pack: &RapPack) -> String {
-    match pack.install {
-        Install::Installed => "installed".to_string(),
-        Install::Downloading { .. } => {
-            format!("downloading, {} percent", pack.percent().unwrap_or(0))
-        }
-        Install::Checking => "checking".to_string(),
-        Install::Failed(_) => "download failed".to_string(),
-        Install::NotInstalled => "not installed".to_string(),
-    }
 }
 
 #[cfg(test)]

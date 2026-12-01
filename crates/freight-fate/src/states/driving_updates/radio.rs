@@ -58,6 +58,7 @@ impl DrivingState {
             self.advance_radio_airtime(dt);
             return;
         }
+        self.sync_station_packs(ctx);
         self.apply_radio_voicing(ctx);
         self.advance_radio_airtime(dt);
         self.sync_radio_power(ctx); // a rest-menu shutdown kills the radio too
@@ -117,7 +118,7 @@ impl DrivingState {
             let next = self.radio.strongest_terrestrial(&before);
             let landing = next
                 .as_ref()
-                .map_or(SAFE_ROUTE_PLAYLIST.to_string(), |r| r.station.id.clone());
+                .map_or_else(|| self.radio.fallback_station().id, |r| r.station.id.clone());
             let action = self.with_radio_backend(ctx, |radio, backend| {
                 radio.select_station(&landing, Some(backend))
             });
@@ -375,12 +376,12 @@ impl DrivingState {
         self.radio_playing_key.clear();
         self.synth_music_applied = Some(self.roadhouse_synth_state(ctx));
         let mut cue = self.station_cue(ctx, station, &self.radio_playlist);
-        let readable = &super::radio_rap::rap_clip_readable;
-        if super::radio_rap::leaves_the_dial(&station.id, &self.radio_playlist, readable) {
-            self.take_rap_station_off_dial();
+        let readable = &super::radio_packs::clip_readable;
+        if super::radio_packs::leaves_the_dial(station, &self.radio_playlist, readable) {
+            self.take_station_off_dial();
             return;
         }
-        if Self::is_rap_station(station) {
+        if super::radio_packs::download_pack_of(station).is_some() {
             self.fit_cue_to_readable(&mut cue, readable);
         }
         let key = if cue.in_break() {
@@ -486,7 +487,7 @@ impl DrivingState {
         if !self.radio_break_queue.is_empty() {
             self.radio_break_pos += 1;
             if self.radio_break_pos < self.radio_break_queue.len()
-                && super::radio_rap::rap_clip_readable(
+                && super::radio_packs::clip_readable(
                     &self.radio_break_queue[self.radio_break_pos],
                 )
             {
@@ -513,7 +514,7 @@ impl DrivingState {
                 self.radio_break_count,
             );
             self.radio_tracks_since_break = 0;
-            if !queue.is_empty() && super::radio_rap::rap_clip_readable(&queue[0]) {
+            if !queue.is_empty() && super::radio_packs::clip_readable(&queue[0]) {
                 let first = queue[0].clone();
                 self.radio_break_queue = queue;
                 self.radio_break_pos = 0;
@@ -535,13 +536,18 @@ impl DrivingState {
     }
 
     fn play_station_track_segue(&mut self, ctx: &mut GameContext, outgoing_key: &str) {
-        let readable = &super::radio_rap::rap_clip_readable;
-        if super::radio_rap::leaves_the_dial(&self.radio_station_id, &self.radio_playlist, readable)
-        {
-            self.take_rap_station_off_dial();
-            return;
+        let readable = &super::radio_packs::clip_readable;
+        let tuned = self.radio.station_by_id(&self.radio_station_id).cloned();
+        if let Some(station) = &tuned {
+            if super::radio_packs::leaves_the_dial(station, &self.radio_playlist, readable) {
+                self.take_station_off_dial();
+                return;
+            }
         }
-        if self.radio_station_id == ff_core::radio_rap::RAP_STATION_ID {
+        if tuned
+            .as_ref()
+            .is_some_and(|s| super::radio_packs::download_pack_of(s).is_some())
+        {
             if let Some(index) = self.first_readable_track(self.radio_track_index, readable) {
                 self.radio_track_index = index;
             }
@@ -957,7 +963,10 @@ impl DrivingState {
         if !station.supported {
             return false;
         }
-        if self.radio.unplayable_ids.contains(&station.id) || !self.radio.synth_allows(station) {
+        if self.radio.unplayable_ids.contains(&station.id)
+            || !self.radio.synth_allows(station)
+            || !self.radio.roadhouse_on_dial(station)
+        {
             return false;
         }
         if !station.real_stream && station.source_type != PERSONAL_PLAYLIST_SOURCE_TYPE {
@@ -989,19 +998,25 @@ impl DrivingState {
             return;
         }
         let powered = self.radio.enabled && self.trip.truck.engine_on;
+        // Where any lost station lands: the Roadhouse under either setting,
+        // and the nearest terrestrial station or The Eagle when the
+        // Roadhouse itself left (no pack, and neither setting on).
+        let landing = self.radio.fallback_station().id;
         let action = self.with_radio_backend(ctx, |radio, backend| {
-            radio.select_station(
-                SAFE_ROUTE_PLAYLIST,
-                if powered { Some(backend) } else { None },
-            )
+            radio.select_station(&landing, if powered { Some(backend) } else { None })
         });
         self.write_radio_settings(ctx);
-        if powered {
-            let reason = if self.radio.streamer_safe {
-                "streamer-safe mode is on"
-            } else {
-                "Music source is Synthesized"
-            };
+        let reason = if self.radio.streamer_safe {
+            Some("streamer-safe mode is on")
+        } else if self.radio.synth_music {
+            Some("Music source is Synthesized")
+        } else {
+            // The Roadhouse without its pack, the moment Music source went
+            // back to Original: the player has just made that change, so
+            // the cab retunes without a line.
+            None
+        };
+        if let (true, Some(reason)) = (powered, reason) {
             ctx.say_event_with(
                 format!(
                     "{} left the dial, {reason}. Tuned to {}.",

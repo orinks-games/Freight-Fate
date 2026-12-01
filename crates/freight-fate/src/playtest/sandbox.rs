@@ -246,30 +246,42 @@ pub fn prepare(sandbox: &Path, reset: bool, careers: bool, source: &Path) -> std
         seed_careers(sandbox, source);
     }
     point_online_at(OFFLINE_URL);
-    point_rap_pack_offline();
+    point_radio_packs_offline();
     std::env::set_var(DATA_DIR_ENV, sandbox);
     Ok(())
 }
 
-/// The rap station's pack downloads from the offline address too, unless
-/// the operator named a test server on this machine
-/// (`FREIGHT_FATE_RADIO_RAP_URL=http://127.0.0.1:<port>/...`): a sandbox
-/// never fetches the published pack.
-fn point_rap_pack_offline() {
-    let local = std::env::var(crate::radio_pack::URL_ENV)
-        .ok()
-        .and_then(|url| url::Url::parse(&url).ok())
-        .is_some_and(|url| {
-            matches!(
-                url.host_str(),
-                Some("127.0.0.1") | Some("localhost") | Some("[::1]")
-            )
-        });
-    if !local {
-        std::env::set_var(
-            crate::radio_pack::URL_ENV,
-            format!("{OFFLINE_URL}/radio-rap.pak"),
-        );
+/// The station packs download from the offline address too, unless the
+/// operator named a test server on this machine
+/// (`FREIGHT_FATE_RADIO_RAP_URL` or `FREIGHT_FATE_RADIO_PACK_URL_BASE` at
+/// `http://127.0.0.1:<port>/...`): a sandbox never fetches a published
+/// pack.
+fn point_radio_packs_offline() {
+    let local = |name: &str| {
+        std::env::var(name)
+            .ok()
+            .and_then(|url| url::Url::parse(&url).ok())
+            .is_some_and(|url| {
+                matches!(
+                    url.host_str(),
+                    Some("127.0.0.1") | Some("localhost") | Some("[::1]")
+                )
+            })
+    };
+    let base_is_local = local(crate::radio_pack::URL_BASE_ENV);
+    if !local(crate::radio_pack::URL_ENV) {
+        if base_is_local {
+            // The Sticky comes from the local folder like the rest.
+            std::env::remove_var(crate::radio_pack::URL_ENV);
+        } else {
+            std::env::set_var(
+                crate::radio_pack::URL_ENV,
+                format!("{OFFLINE_URL}/radio-rap.pak"),
+            );
+        }
+    }
+    if !base_is_local {
+        std::env::set_var(crate::radio_pack::URL_BASE_ENV, OFFLINE_URL);
     }
 }
 
@@ -290,7 +302,7 @@ pub fn prepare_staging(dir: &Path, reset: bool, source: &Path) -> Result<(), Str
     }
     std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
     point_online_at(STAGING_URL);
-    point_rap_pack_offline();
+    point_radio_packs_offline();
     if !dir.join("settings.json").exists() {
         seed_settings(dir, source);
     }

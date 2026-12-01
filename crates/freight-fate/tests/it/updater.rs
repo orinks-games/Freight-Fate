@@ -668,7 +668,11 @@ fn the_rap_station_is_asked_about_once_inside_the_update() {
         assert_eq!(app.ctx.stack_len(), 1, "the download screen follows");
         assert!(!rap_pack_offer_due(&app.ctx), "not asked twice");
         assert_eq!(
-            app.ctx.services.rap_pack.state().install,
+            app.ctx
+                .services
+                .radio_packs
+                .state(ff_core::radio_packs::RadioPack::Rap)
+                .install,
             ff_core::radio_rap::install::Install::NotInstalled,
             "the download waits for the restart"
         );
