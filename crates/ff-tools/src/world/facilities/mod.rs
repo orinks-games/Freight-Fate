@@ -15,6 +15,9 @@ pub mod clip;
 pub mod common;
 pub mod endpoints;
 pub mod endpoints_record;
+pub mod endpoints_resweep;
+#[cfg(test)]
+mod endpoints_resweep_tests;
 #[cfg(test)]
 mod endpoints_tests;
 pub mod local_approaches;
