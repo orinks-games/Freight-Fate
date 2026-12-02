@@ -8,8 +8,8 @@ use ff_core::data::regions::REGIONS;
 use ff_core::models::carrier_fleet::{fleet_tier_for_level, FLEET_TIERS};
 use ff_core::models::co_driver;
 use ff_core::sim::season::{
-    date_text, is_friday_the_thirteenth, is_truck_driver_appreciation_week, player_calendar_hours,
-    season,
+    calendar_date, date_text, is_friday_the_thirteenth, is_truck_driver_appreciation_week,
+    player_calendar_hours, season,
 };
 use ff_core::sim::vehicle::{combination_tare_kg, max_legal_cargo_tons, TruckSpecs};
 use serde_json::Value;
@@ -488,7 +488,9 @@ pub(crate) fn award_arrival_achievements(
         player_calendar_hours(p.game_hours, Some(p.calendar_game_hours()), live)
     };
     let career_season = season(calendar_hours);
-    if career_season == "winter" {
+    // Made It Through December: winter on the far side of December. Any
+    // winter delivery used to earn it, so it fired on December 1.
+    if matches!(calendar_date(calendar_hours).month(), 1 | 2) {
         push(&mut ids, "winter_delivery");
     }
     if add_unique_stat(profile_mut_of(ctx), "seasons_delivered", career_season) >= 4 {

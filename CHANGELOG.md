@@ -27,6 +27,7 @@
 
 ### Fixed
 
+- **The Made It Through December achievement now waits for December to end.** A delivery in January or February earns it.
 - **Loading at a pickup no longer takes you off duty.**
 - **Driving in real time no longer takes you off duty every half hour.** You stay on the drivers list for as long as the truck is moving.
 - **Leaving the app at the wheel now shows you as paused on the drivers list.** You used to go off duty a few minutes into a call.
