@@ -218,6 +218,13 @@ pub fn timezone_crossing_message(event: &TripEvent, terse: bool) -> String {
     event.text().to_string()
 }
 
+/// The earcon for traffic coming down in speed ahead.
+pub const TRAFFIC_SLOWING_SOUND: &str = "events/traffic_slowing";
+/// After the traffic-slowing earcon plays, how long (real seconds) another
+/// route event in the same moment stays without it: a jam's entry and the
+/// brake lights inside it arrive in the same tick.
+pub const TRAFFIC_SLOWING_REPEAT_S: f64 = 1.5;
+
 /// `_route_event_sound`: the earcon a route event plays, if any.
 pub fn route_event_sound(event: &TripEvent) -> Option<&'static str> {
     match event.kind {

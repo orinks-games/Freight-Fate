@@ -19,7 +19,7 @@
 
 - **Sleeping through a co-driver's shift now plays the Sleeper Berth track.** It loops until you wake.
 - **The driver resting in the berth now changes hours rules at the border too.** Berth time counts toward the 34-hour restart, or 36 hours in Canada.
-- **The Sticky 89.9, a rap station hosted by Tasha V, is an optional download.** Add or remove it in Settings, Audio, Radio stations.
+- **The Sticky 89.9, a rap station hosted by Tasha V, is a new optional download.**
 - **Canadian radio stations are on the dial.** Stations come in near their real transmitters across Canada, and Suggest a station takes a province.
 - **Live weather now covers Canada.** Canadian roads get current conditions and weather alerts from Environment and Climate Change Canada.
 - **Canadian live weather reads the real weather stations.** The Weather app names the station and adds wind, gusts, visibility and a forecast.
@@ -103,10 +103,9 @@
 - **Page Up and Page Down now move ten options at a time in every menu.**
 - **Tires hum on steel grate bridge decks.** The pitch rises and falls with your speed.
 - **Alt+Left and Alt+Right check your left or right mirror.** You hear whether that lane is clear while traffic audio focuses on that side.
-- **Turbocharged tractors now spool under load and release pressure on shifts.** Heavy-spec trucks whistle loudest; trainer day cabs and city shuttles stay quiet.
+- **Turbocharged tractors now spool under load and release pressure on shifts, from real Mack recordings.** Rolling the driver window down makes the turbo louder, as an open window does in American Truck Simulator.
 - **The Freight Fate Roadhouse now has a Coast to Coast station ID.**
 - **The Freight Fate Roadhouse now airs hiring ads for fifteen carriers.** Country, rock, gospel, Tejano, blues and jazz stations carry them too.
-- **The turbo is louder with the driver window down.**
 - **The rear axle whines at road speed.** Its pitch follows your speed in any gear, and it is loudest pulling on the highway.
 - **On iPhone and iPad, VoiceOver can read the current text in an open field without submitting it.**
 - **Tilt steering has a Tilt dead zone setting, and Tilt for full steering now reaches 60 degrees.** Raising either keeps small phone movements from steering.
@@ -114,13 +113,9 @@
 
 ### Changed
 
-- **Every Freight Fate radio station is now its own download.** Add them in Settings, Audio, Radio stations, one at a time or all at once.
-- **Channel 3000 is now a download in Settings, Audio, Radio stations.** The game download is about 114 megabytes smaller.
+- **Every Freight Fate radio station, Channel 3000 included, is now its own download in Settings, Audio, Radio stations.** Add them one at a time or all at once; the game download is about 114 megabytes smaller.
 - **A lost station now goes to the strongest terrestrial station in range.** In streamer-safe mode it goes to the Roadhouse instead of silence.
-- **Approach distances to many Canadian pickups and deliveries now come from the mapped site.** The rest keep the city's standard approach.
-- **Many Canadian freight sites now have real streets from the exit to the gate.** With Facility streets on, you hear each turn and limit.
-- **Ten more Canadian mills, smelters and terminals have real streets to the gate,** the Horne smelter in Rouyn-Noranda and Resolute's Gatineau mill among them.
-- **Gatineau and Ottawa freight sites now stay on their own side of the river.** A Gatineau delivery no longer ends on Ottawa streets.
+- **Many Canadian freight sites, Quebec's mills and smelters among them, now have real streets from the exit to the gate, and approach distances from the mapped site.** With Facility streets on, you hear each turn and limit.
 - **Company drivers can change carriers between loads from Business status, including when moving to the US or Canada.** (#893)
 - **All assists now brakes to a stop at the customs booth.** At lower assist levels the stop is still yours.
 - **The Weather app names the weather station.** A live report also gives wind, gusts and visibility when the station measures them.
@@ -128,21 +123,15 @@
 - **On a load that stays in Canada, the rest menu offers the 8-hour Canadian night.** A load headed into the United States still sleeps 10 hours, so you cross with fresh hours.
 - **In Canada with the United States ahead, the hours readout also gives your US hours.** The board's rest warning for a load into the United States reads them too.
 - **The career start rows now speak in the units of the home city you are picking,** kilometers for a Canadian city on Automatic.
-- **Gearshifts, the turbo's pressure release, and the engine brake now use real vehicle recordings instead of synthesized sounds.** Saved classic engine-brake settings migrate to recorded playback.
-- **The main engine and startup now use approved stereo cab recordings in installed builds.**
-- **The engine plays Mack cab recordings taken about every 100 RPM, so most of the range no longer sounds sped up or slowed down.** Pulling and coasting sound different.
-- **Automatic trucks now shift the low gears near 1,800 RPM instead of holding the engine at its limit.** On level ground they skip gears pulling away, even fully loaded.
-- **The turbo spool and pressure release are now real Mack recordings.**
-- **Engine shutdown now uses a matching Mack cab recording.**
+- **The engine, startup and shutdown are now Mack cab recordings in stereo, taken about every 100 RPM.** Pulling and coasting sound different, as in American Truck Simulator, and low speeds run smoothly.
+- **Automatic trucks now shift the low gears near 1,800 RPM and skip gears pulling away on level ground, as a Mack mDRIVE does.** Gearshifts and the engine brake are real truck recordings.
 - **Bridge crossings now play a concrete deck bed, recorded steel-grate hum, and clearer water ambience.** Highway seams now use recorded bumps.
-
 - **Slick roads, high crosswinds, and tight ramps now trigger ABS, wheelspin, trailer sway, and off-tracking.** Automatic shifts also hold lower gears longer on downgrades.
 - **The owner-operator buy-in now buys a tractor you choose, at its dealer price.** Tractors you already own stay yours.
 - **The heavy hauler costs 78,000 dollars.** One you already own is not affected.
 - **Truck dealer rows give each tractor's miles per gallon.**
 - **Traffic glides smoothly between lanes, passes on two-lane highways, yields to your turn signal, and launches in waves from red lights.**
 - **Freeway traffic, passing vehicles and ramp cross traffic now use real recordings.** Vehicles driving alongside hold a steady exterior sound by lane.
-- **The recorded truck engine has stereo cab sound and follows rev changes more closely.** Gear changes use clacks recorded inside the cab.
 - **The GPS no longer calls out low bridges and weight limits.** Your route already clears every one of them.
 - **The player manual has been rewritten in a clearer, more conversational style and covers 2.0,** including Alaska and Canada, the border, units, carriers and the hours rules in each place.
 - **Exit, stop, fuel and road report calls no longer end in "ahead".** "Signal set for exit 323, 5 miles."
@@ -177,6 +166,7 @@
 
 ### Fixed
 
+- **Driving into heavy traffic plays the slowing sound once.** It used to play twice when the brake lights ahead were called at the same moment.
 - **Independent owner-operators are no longer held to their last carrier's routes.** Dispatch lists loads as far as your level allows.
 - **Changing the Speech voice or quitting no longer crashes on Windows with SAPI voices, third-party voices included.**
 - **Loading at a pickup no longer takes you off duty.**
