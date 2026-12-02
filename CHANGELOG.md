@@ -166,6 +166,7 @@
 
 ### Fixed
 
+- **The Made It Through December achievement now waits for December to end.** A delivery in January or February earns it.
 - **Driving into heavy traffic plays the slowing sound once.** It used to play twice when the brake lights ahead were called at the same moment.
 - **Independent owner-operators are no longer held to their last carrier's routes.** Dispatch lists loads as far as your level allows.
 - **Changing the Speech voice or quitting no longer crashes on Windows with SAPI voices, third-party voices included.**
