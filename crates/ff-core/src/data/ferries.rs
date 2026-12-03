@@ -236,6 +236,9 @@ pub struct SailingPattern {
     pub vehicle_limit: VehicleLimit,
     #[serde(flatten)]
     pub source: Provenance,
+    /// The dates and time above, read once (see [`ParseOnce`]).
+    #[serde(skip)]
+    parsed: ParseOnce<ParsedPattern>,
 }
 
 fn one() -> u32 {
@@ -248,6 +251,57 @@ pub struct NoSailing {
     pub to: String,
     #[serde(flatten)]
     pub source: Provenance,
+    #[serde(skip)]
+    parsed: ParseOnce<(Option<NaiveDate>, Option<NaiveDate>)>,
+}
+
+impl NoSailing {
+    /// The break's first and last dates, `None` for one that does not read.
+    fn dates(&self) -> (Option<NaiveDate>, Option<NaiveDate>) {
+        *self.parsed.get_or_init(|| (ymd(&self.from), ymd(&self.to)))
+    }
+}
+
+/// A value worked out from a record's text the first time it is asked for
+/// and kept: a timetable is asked about every day of two years when it
+/// loads, and about every sailing again on each dispatch board, and reading
+/// the same date strings each time made the first board in a session take
+/// over a second. It holds nothing of its own, so two records with the same
+/// text are equal whether or not either has been read yet.
+#[derive(Debug, Clone)]
+struct ParseOnce<T>(OnceCell<T>);
+
+impl<T> Default for ParseOnce<T> {
+    fn default() -> Self {
+        ParseOnce(OnceCell::new())
+    }
+}
+
+impl<T> ParseOnce<T> {
+    fn get_or_init(&self, f: impl FnOnce() -> T) -> &T {
+        self.0.get_or_init(f)
+    }
+}
+
+impl<T> PartialEq for ParseOnce<T> {
+    fn eq(&self, _: &Self) -> bool {
+        true
+    }
+}
+
+/// A sailing pattern's dates and departure time, as read from its text.
+#[derive(Debug, Clone)]
+struct ParsedPattern {
+    from: Option<NaiveDate>,
+    to: Option<NaiveDate>,
+    anchor: Option<NaiveDate>,
+    departs_minute: Option<u32>,
+    weekdays: Vec<Weekday>,
+}
+
+/// A `YYYY-MM-DD` date, `None` when it does not read as one.
+fn ymd(text: &str) -> Option<NaiveDate> {
+    NaiveDate::parse_from_str(text, "%Y-%m-%d").ok()
 }
 
 fn bad(message: String) -> DataError {
@@ -264,10 +318,21 @@ fn weekday(name: &str) -> Option<Weekday> {
 }
 
 impl SailingPattern {
+    fn parsed(&self) -> &ParsedPattern {
+        self.parsed.get_or_init(|| ParsedPattern {
+            from: ymd(&self.valid_from),
+            to: ymd(&self.valid_to),
+            anchor: ymd(&self.anchor),
+            departs_minute: NaiveTime::parse_from_str(&self.departs, "%H:%M")
+                .ok()
+                .map(|time| time.hour_minutes()),
+            weekdays: self.weekdays.iter().filter_map(|w| weekday(w)).collect(),
+        })
+    }
+
     /// The departure time as minutes after local midnight.
     pub fn departs_minute(&self) -> Option<u32> {
-        let time = NaiveTime::parse_from_str(&self.departs, "%H:%M").ok()?;
-        Some(time.hour_minutes())
+        self.parsed().departs_minute
     }
 
     /// Whether this pattern sails on `day`, read as the operator's date
@@ -276,27 +341,20 @@ impl SailingPattern {
     /// from its anchor.
     pub fn sails_on(&self, day: CalendarDay) -> bool {
         let day = day.operator_date();
-        let (Ok(from), Ok(to)) = (
-            NaiveDate::parse_from_str(&self.valid_from, "%Y-%m-%d"),
-            NaiveDate::parse_from_str(&self.valid_to, "%Y-%m-%d"),
-        ) else {
+        let parsed = self.parsed();
+        let (Some(from), Some(to)) = (parsed.from, parsed.to) else {
             return false;
         };
         if day < from || day > to {
             return false;
         }
-        if !self
-            .weekdays
-            .iter()
-            .filter_map(|w| weekday(w))
-            .any(|w| w == day.weekday())
-        {
+        if !parsed.weekdays.contains(&day.weekday()) {
             return false;
         }
         if self.every_weeks <= 1 {
             return true;
         }
-        let Ok(anchor) = NaiveDate::parse_from_str(&self.anchor, "%Y-%m-%d") else {
+        let Some(anchor) = parsed.anchor else {
             return false;
         };
         let weeks = (day - anchor).num_days().div_euclid(7);
@@ -329,15 +387,9 @@ impl FerryRoute {
     /// Whether the operator has cancelled every sailing on `day`.
     pub fn cancelled_on(&self, day: CalendarDay) -> bool {
         let day = day.operator_date();
-        self.no_sailing.iter().any(|gap| {
-            matches!(
-                (
-                    NaiveDate::parse_from_str(&gap.from, "%Y-%m-%d"),
-                    NaiveDate::parse_from_str(&gap.to, "%Y-%m-%d"),
-                ),
-                (Ok(from), Ok(to)) if from <= day && day <= to
-            )
-        })
+        self.no_sailing
+            .iter()
+            .any(|gap| matches!(gap.dates(), (Some(from), Some(to)) if from <= day && day <= to))
     }
 
     /// The departures on a day, earliest first.
