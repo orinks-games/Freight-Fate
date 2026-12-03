@@ -243,8 +243,10 @@ impl TruckState {
             let lower_gear = tr.gear - 1;
             let lower_gear_rpm = self.coupled_rpm(Some(lower_gear));
             if lower_gear_rpm <= self.specs.max_rpm * 0.95 {
-                let traction_cap =
-                    self.drive_traction_limit() * self.drive_traction_state.traction_factor();
+                let traction_cap = self.drive_traction_limit()
+                    * self
+                        .drive_traction_state
+                        .traction_factor_tuned(self.physics_tuning());
                 let lower_gear_force = (self.torque_at(lower_gear_rpm)
                     * self.throttle
                     * self.health_factor()

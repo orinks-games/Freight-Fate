@@ -12,6 +12,7 @@
 
 use std::f64::consts::PI;
 
+use crate::settings::DrivingPhysicsMode;
 use crate::sim::livestock::LivestockLoad;
 use crate::sim::surge::LiquidLoad;
 use crate::sim::transmission::Transmission;
@@ -24,10 +25,12 @@ mod doubles;
 mod forces;
 mod hotel;
 mod mass;
+pub mod physics_tuning;
 mod roll;
 mod shifting;
 pub mod traction;
 mod updates;
+pub use physics_tuning::{PhysicsTuning, CHILL_TUNING, REALISTIC_TUNING};
 pub use updates::chain_wear_pct_per_mile;
 
 pub use traction::{
@@ -742,6 +745,10 @@ pub struct TruckState {
     pub trailer_sway_deg: f64,
     /// Explicit single-trailer stability state (`Steady`, `Swaying`, `OffTracking`).
     pub trailer_sway_state: TrailerSwayState,
+    /// Physics tuning mode (`Chill` vs `Realistic`). Not persisted here; synced
+    /// from `Settings` by the driving layer (`TruckState::default` stays
+    /// `Realistic` so pure vehicle-physics tests keep pinned baselines).
+    pub physics_mode: DrivingPhysicsMode,
 }
 
 impl Default for TruckState {
@@ -830,7 +837,13 @@ impl TruckState {
             drive_traction_state: DriveTractionState::Grip,
             trailer_sway_deg: 0.0,
             trailer_sway_state: TrailerSwayState::Steady,
+            physics_mode: DrivingPhysicsMode::Realistic,
         }
+    }
+
+    /// Active physics tuning table for this truck.
+    pub const fn physics_tuning(&self) -> &'static PhysicsTuning {
+        physics_tuning::tuning_for(self.physics_mode)
     }
 
     pub fn abs_active(&self) -> bool {
@@ -865,12 +878,15 @@ impl TruckState {
         let offtrack_clip = self.trailer_attached
             && !doubles
             && single_trailer_offtrack_clipping(curvature_per_ft, lane_offset, speed_mph);
-        self.trailer_sway_state = self.trailer_sway_state.next(TrailerSwayEvent {
-            trailer_attached: self.trailer_attached,
-            doubles_hooked: doubles,
-            sway_deg: self.trailer_sway_deg,
-            offtrack_clip,
-        });
+        self.trailer_sway_state = self.trailer_sway_state.next_tuned(
+            TrailerSwayEvent {
+                trailer_attached: self.trailer_attached,
+                doubles_hooked: doubles,
+                sway_deg: self.trailer_sway_deg,
+                offtrack_clip,
+            },
+            self.physics_tuning(),
+        );
         self.trailer_sway_state
     }
 

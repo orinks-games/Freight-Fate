@@ -7,14 +7,13 @@ use crate::sim::transmission::NEUTRAL;
 
 use super::{
     AbsEvent, DriveTractionEvent, TruckState, AMBIENT_C, BRAKE_COOL_BASE_PER_S,
-    BRAKE_COOL_SPEED_PER_S, BRAKE_WEAR_HOT_MULT, BRAKE_WEAR_PCT_PER_MJ, CARGO_BRAKE_PCT_PER_G_S,
-    CARGO_CORNER_PCT_PER_G_S, CARGO_HARD_BRAKE_G, CHAIN_BARE_GRACE_MI, CHAIN_OVERSPEED_MPH,
+    BRAKE_COOL_SPEED_PER_S, BRAKE_WEAR_PCT_PER_MJ, CHAIN_BARE_GRACE_MI, CHAIN_OVERSPEED_MPH,
     CHAIN_SNAP_DAMAGE_PCT, CHAIN_WEAR_BARE_MULT, CHAIN_WEAR_OVERSPEED_MULT,
     CHAIN_WEAR_PCT_PER_MILE, CRUISE_MPG, ENGINE_MOTORING_DRAG_FRACTION,
     ENGINE_ROTATING_INERTIA_KG_M2, ENGINE_WEAR_FUEL_PENALTY, ENGINE_WEAR_LUG_PCT_PER_S,
     ENGINE_WEAR_OVER_REV_PCT_PER_S, ENGINE_WEAR_PCT_PER_H_FULL_LOAD, ENGINE_WEAR_PCT_PER_H_IDLE, G,
     LUG_RPM_FRACTION, LUG_THROTTLE, MAX_REVERSE_MPS, OVER_REV_RPM_MULT, ROAD_OVERSPEED_RPM_MULT,
-    ROLL_WARN_SHARE, RUNAWAY_DAMAGE_PCT_PER_S, RUNAWAY_SPEED_MPH, SHIFT_SYNC_BRAKE_FRACTION,
+    RUNAWAY_DAMAGE_PCT_PER_S, RUNAWAY_SPEED_MPH, SHIFT_SYNC_BRAKE_FRACTION,
     SHIFT_SYNC_FUEL_FRACTION, TIRE_WEAR_BRAKING_PCT, TIRE_WEAR_PCT_PER_MILE, TIRE_WINTER,
     WINTER_TREAD_WEAR_MULT,
 };
@@ -26,23 +25,30 @@ impl TruckState {
         self.transmission.update(dt);
         self.update_air_system(dt);
 
+        let tuning = self.physics_tuning();
         let grip = self.effective_grip();
         let (brake_demand, brake_grip_limit) = self.service_brake_demand_and_grip_limit();
-        self.abs_state = self.abs_state.next(AbsEvent {
-            braking_demand_n: brake_demand,
-            grip_limit_n: brake_grip_limit,
-            effective_grip: grip,
-            speed_mph: self.speed_mph(),
-            dt,
-        });
+        self.abs_state = self.abs_state.next_tuned(
+            AbsEvent {
+                braking_demand_n: brake_demand,
+                grip_limit_n: brake_grip_limit,
+                effective_grip: grip,
+                speed_mph: self.speed_mph(),
+                dt,
+            },
+            tuning,
+        );
         let drive_demand = self.drive_force_demand();
         let drive_limit = self.drive_traction_limit();
-        self.drive_traction_state = self.drive_traction_state.next(DriveTractionEvent {
-            drive_demand_n: drive_demand,
-            traction_limit_n: drive_limit,
-            effective_grip: grip,
-            throttle: self.throttle,
-        });
+        self.drive_traction_state = self.drive_traction_state.next_tuned(
+            DriveTractionEvent {
+                drive_demand_n: drive_demand,
+                traction_limit_n: drive_limit,
+                effective_grip: grip,
+                throttle: self.throttle,
+            },
+            tuning,
+        );
 
         // Four terms, not three. A liquid load pushes forward exactly when the
         // brakes are trying to stop -- it belongs here as its own force and not
@@ -388,7 +394,8 @@ impl TruckState {
         // (force times speed) soaks into the drums' thermal mass. Heavier
         // loads brake with more force and so heat faster; faded shoes grip
         // less and heat less, which is what keeps the model stable.
-        let heating = self.service_brake_force() * speed / s.brake_thermal_mass_j_per_c;
+        let heating = self.service_brake_force() * speed * self.physics_tuning().brake_heat_mult
+            / s.brake_thermal_mass_j_per_c;
         let cool_frac = BRAKE_COOL_BASE_PER_S + BRAKE_COOL_SPEED_PER_S * speed.sqrt();
         let cooling = (self.brake_temp_c - AMBIENT_C) * cool_frac;
         self.brake_temp_c = (self.brake_temp_c + (heating - cooling) * dt).max(AMBIENT_C);
@@ -429,9 +436,15 @@ impl TruckState {
         } else {
             self.chain_bare_mi = 0.0;
         }
+        let t = self.physics_tuning();
         if self.chains_on && speed > 0.01 {
             self.chain_wear_pct = (self.chain_wear_pct
-                + chain_wear_pct_per_mile(self.chain_bare_mi, self.speed_mph()) * speed * sim_dt
+                + chain_wear_pct_per_mile_tuned(
+                    self.chain_bare_mi,
+                    self.speed_mph(),
+                    t.chain_bare_wear_mult,
+                ) * speed
+                    * sim_dt
                     / 1609.344)
                 .min(100.0);
             if self.chain_wear_pct >= 100.0 {
@@ -449,7 +462,7 @@ impl TruckState {
         if service_force > 0.0 && speed > 0.01 {
             let mut brake = service_force * speed * sim_dt / 1.0e6 * BRAKE_WEAR_PCT_PER_MJ;
             if self.brake_temp_c >= self.brake_fade_onset_c() {
-                brake *= BRAKE_WEAR_HOT_MULT;
+                brake *= t.brake_wear_hot_mult;
             }
             self.brake_wear_pct = (self.brake_wear_pct + brake).min(100.0);
         }
@@ -461,7 +474,11 @@ impl TruckState {
         // threshold the truck has gone.
         if self.speed_mph() > RUNAWAY_SPEED_MPH {
             let over = (self.speed_mph() - RUNAWAY_SPEED_MPH) / 10.0;
-            self.add_damage_from(RUNAWAY_DAMAGE_PCT_PER_S * over * dt, true, "a runaway");
+            self.add_damage_from(
+                RUNAWAY_DAMAGE_PCT_PER_S * over * t.runaway_damage_mult * dt,
+                true,
+                "a runaway",
+            );
         }
 
         if self.engine_on {
@@ -474,14 +491,14 @@ impl TruckState {
             // Abuse penalties charge per real second of the behavior, like
             // the damage accrual the over-rev term replaces.
             if self.rpm > s.max_rpm * OVER_REV_RPM_MULT {
-                engine += ENGINE_WEAR_OVER_REV_PCT_PER_S * dt;
+                engine += ENGINE_WEAR_OVER_REV_PCT_PER_S * t.over_rev_wear_mult * dt;
             }
             let lugging = !self.transmission.in_neutral()
                 && self.throttle > LUG_THROTTLE
                 && speed > 0.5
                 && self.rpm < s.peak_torque_rpm * LUG_RPM_FRACTION;
             if lugging {
-                engine += ENGINE_WEAR_LUG_PCT_PER_S * dt;
+                engine += ENGINE_WEAR_LUG_PCT_PER_S * t.lug_wear_mult * dt;
             }
             self.engine_wear_pct = (self.engine_wear_pct + engine).min(100.0);
         }
@@ -489,33 +506,36 @@ impl TruckState {
 
     /// Freight moves when the truck does something abrupt.
     ///
-    /// Two forces, both already in the sim, and the securement standard sets
-    /// both thresholds. Braking throws the load forward against restraint
-    /// rated to hold it through 0.8 g, which is more than the brakes can
-    /// produce -- so an ordinary hard stop, however loud, costs the freight
-    /// nothing, and what does cost is the emergency application, a grade
-    /// adding its own g to the stop, or hitting something. Cornering throws
-    /// it sideways against restraint rated for only 0.5 g, in a truck that
-    /// starts lifting a wheel before that, which is why a bend is the
-    /// manoeuvre that actually moves freight.
+    /// Two forces, both already in the sim. In Realistic the securement
+    /// standard sets both thresholds. Braking throws the load forward against
+    /// restraint rated to hold it through 0.8 g, which is more than the brakes
+    /// can produce -- so an ordinary hard stop, however loud, costs the
+    /// freight nothing, and what does cost is the emergency application, a
+    /// grade adding its own g to the stop, or hitting something. Cornering
+    /// throws it sideways against restraint rated for only 0.5 g, in a truck
+    /// that starts lifting a wheel before that, which is why a bend is the
+    /// manoeuvre that actually moves freight. Chill raises both thresholds and
+    /// lowers both rates ([`PhysicsTuning`](super::PhysicsTuning)).
     pub(crate) fn update_cargo(&mut self, dt: f64, decel_g: f64) {
         if !self.trailer_attached || self.cargo_kg <= 0.0 {
             return;
         }
+        let t = self.physics_tuning();
         let mut rate = 0.0;
-        let over_brake = decel_g - CARGO_HARD_BRAKE_G;
+        let over_brake = decel_g - t.cargo_hard_brake_g;
         if over_brake > 0.0 && self.speed_mph() > 5.0 {
-            rate += over_brake * CARGO_BRAKE_PCT_PER_G_S;
+            rate += over_brake * t.cargo_brake_pct_per_g_s;
         }
         // From the roll model's warning share of this load's threshold, as
         // it stands this moment: a tank's wave running past its steady place
         // brings the line down with the threshold (the surge tier).
-        let over_corner = self.roll_lateral_g() - ROLL_WARN_SHARE * self.live_roll_threshold_g();
+        let over_corner =
+            self.roll_lateral_g() - t.cargo_corner_warn_share * self.live_roll_threshold_g();
         if over_corner > 0.0 {
-            rate += over_corner * CARGO_CORNER_PCT_PER_G_S;
+            rate += over_corner * t.cargo_corner_pct_per_g_s;
         }
         if rate > 0.0 {
-            self.add_cargo_damage(rate * self.cargo_fragility * dt);
+            self.add_cargo_damage(rate * t.effective_cargo_fragility(self.cargo_fragility) * dt);
         }
     }
 }
@@ -525,9 +545,14 @@ impl TruckState {
 /// times the overspeed rate over `CHAIN_OVERSPEED_MPH`. `bare_mi` is 0 on
 /// snow or ice.
 pub fn chain_wear_pct_per_mile(bare_mi: f64, mph: f64) -> f64 {
+    chain_wear_pct_per_mile_tuned(bare_mi, mph, 1.0)
+}
+
+/// [`chain_wear_pct_per_mile`] scaled by `bare_wear_mult` (used by Chill mode).
+pub fn chain_wear_pct_per_mile_tuned(bare_mi: f64, mph: f64, bare_wear_mult: f64) -> f64 {
     let mut rate = CHAIN_WEAR_PCT_PER_MILE;
     if bare_mi > CHAIN_BARE_GRACE_MI {
-        rate *= CHAIN_WEAR_BARE_MULT;
+        rate *= (CHAIN_WEAR_BARE_MULT * bare_wear_mult).max(1.0);
     }
     if mph > CHAIN_OVERSPEED_MPH {
         rate *= CHAIN_WEAR_OVERSPEED_MULT;

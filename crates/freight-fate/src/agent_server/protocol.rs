@@ -161,6 +161,11 @@ fn scenario_properties() -> Value {
         "type": "string",
         "enum": ["off", "active", "dropped_out_snow"]
     });
+    properties["driving_physics"] = json!({
+        "type": "string",
+        "enum": ["chill", "realistic"],
+        "description": "override Settings driving_physics (chill default, realistic strict sim)"
+    });
     properties
 }
 
@@ -610,7 +615,8 @@ fn tools_list() -> Value {
              severe fatigue to count one down: the reaction window opens on the next \
              rolling frame with its warning, and steering or braking inside it catches \
              it, exactly as a counted nod. A miss counts toward the forced stop. \
-             Errors when not at the wheel or while the co-driver drives.",
+             Errors when not at the wheel, while the co-driver drives, or under Chill \
+             driving physics, which has no nod-offs.",
             json!({}),
             &[],
         ),

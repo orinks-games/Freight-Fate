@@ -29,7 +29,7 @@ use ff_core::data::curves::{
 use ff_core::models::cargo_condition::{cargo_condition_text, CARGO_REJECT_PCT};
 use ff_core::models::enforcement::RECORD_CRASH;
 use ff_core::sim::trip_models::ExitRampLayout;
-use ff_core::sim::vehicle::{BrakeApplication, G, MPS_TO_MPH, ROLL_WARN_SHARE};
+use ff_core::sim::vehicle::{BrakeApplication, G, MPS_TO_MPH};
 use ff_core::speech_pacing::SpeechCategory;
 
 use crate::app::{GameContext, SayEvent};
@@ -128,7 +128,8 @@ impl DrivingState {
     /// "shall be a multiple of 5 mph" (MUTCD 11th ed. 2C.59, read). Floored at
     /// 5: a bend no plaque holds is still called with the slowest number.
     fn load_holds_mph(&self, posted: i64, radius_ft: f64, bank: f64) -> i64 {
-        let takes = ROLL_WARN_SHARE * self.trip.truck.planning_roll_threshold_g();
+        let takes = self.trip.truck.physics_tuning().cargo_corner_warn_share
+            * self.trip.truck.planning_roll_threshold_g();
         let asks = |mph: i64| (mph * mph) as f64 / (15.0 * radius_ft.max(1.0)) - bank.max(0.0);
         if asks(posted) <= takes + 1e-9 {
             return posted;

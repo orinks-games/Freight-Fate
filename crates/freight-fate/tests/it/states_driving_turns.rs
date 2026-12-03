@@ -13,7 +13,7 @@ use ff_core::data::world::get_world;
 use ff_core::data::world_models::{CorridorDetail, Landmark, Leg, Route, RouteCheckpoint};
 use ff_core::models::jobs::{Job, CARGO_CATALOG};
 use ff_core::models::profile::Profile;
-use ff_core::settings::Settings;
+use ff_core::settings::{DrivingPhysicsMode, Settings};
 use ff_core::sim::alertness::Nod;
 use ff_core::sim::trip::{Trip, TripOptions};
 use ff_core::sim::trip_models::TripEventKind;
@@ -2506,7 +2506,8 @@ fn worst_offset_at_the_advisory(lane_keeping: &str) -> (f64, Vec<String>) {
 #[test]
 fn test_the_cab_never_speaks_an_advisory_the_load_cannot_hold() {
     // A 141 ft bend on a banked road, posted 30 because the bake rounded 27.6
-    // up: at 30 it asks a full trailer 0.37 g of its 0.35. The cab speaks the
+    // up: at 30 it asks a full trailer 0.37 g of its 0.35 in Realistic, while
+    // Chill (0.50 g) holds 30 mph cleanly. In Realistic the cab speaks the
     // load's own number there, in the 5 mph steps a plaque comes in; an empty
     // trailer is told the sign.
     let mut app = TestApp::new();
@@ -2515,6 +2516,8 @@ fn test_the_cab_never_speaks_an_advisory_the_load_cannot_hold() {
     d.trip.truck.trailer_attached = true;
     d.trip.truck.cargo_kg = ff_core::sim::vehicle::REFERENCE_CARGO_KG;
     d.trip.truck.liquid = None;
+    assert_eq!(d.spoken_advisory_mph(&bend), 30);
+    d.trip.truck.physics_mode = DrivingPhysicsMode::Realistic;
     assert_eq!(d.spoken_advisory_mph(&bend), 25);
     d.trip.truck.cargo_kg = 0.0;
     assert_eq!(d.spoken_advisory_mph(&bend), 30);

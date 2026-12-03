@@ -10,10 +10,10 @@ use serde_json::{Map, Value};
 use super::{
     data_dir, lane_keeping_from_legacy, lane_keeping_to_legacy, Settings, ACC_GAP_CHOICES,
     ACC_GAP_DEFAULT, BACKUP_ANNOUNCEMENT_MODES, DESCENT_SPEED_CONTROL_MODES, DRIVING_ASSIST_FIELDS,
-    DRIVING_ASSIST_PRESETS, LANE_CUE_LOUDNESS_MODES, LANE_KEEPING_FALLBACK, LANE_KEEPING_MODES,
-    LANE_KEEPING_RENAME_NOTICES, PACE_RETIRED_NOTICES, PEDAL_LATCH_MODES, PLACE_CALLOUT_MODES,
-    PROFILE_SHARING_CONSENT_VERSION, RETIRED_TIME_SCALE, SETTINGS_VERSION, TIME_SCALE_FALLBACK,
-    UPDATE_CHANNELS,
+    DRIVING_ASSIST_PRESETS, DRIVING_PHYSICS_MODES, LANE_CUE_LOUDNESS_MODES, LANE_KEEPING_FALLBACK,
+    LANE_KEEPING_MODES, LANE_KEEPING_RENAME_NOTICES, PACE_RETIRED_NOTICES, PEDAL_LATCH_MODES,
+    PLACE_CALLOUT_MODES, PROFILE_SHARING_CONSENT_VERSION, RETIRED_TIME_SCALE, SETTINGS_VERSION,
+    TIME_SCALE_FALLBACK, UPDATE_CHANNELS,
 };
 use crate::pyfmt::py_str_float;
 use crate::sim::hos::HOS_MODES;
@@ -429,6 +429,9 @@ impl Settings {
         // below. debug_off stays valid as an internal dev/test bypass only.
         if !HOS_MODES.contains(&s.hos_mode.as_str()) {
             s.hos_mode = "realistic".to_string();
+        }
+        if !DRIVING_PHYSICS_MODES.contains(&s.driving_physics.as_str()) {
+            s.driving_physics = "chill".to_string();
         }
         // Realistic pacing is no longer offered. A save that chose it lands
         // on standard rather than keeping a value the row cannot show, and

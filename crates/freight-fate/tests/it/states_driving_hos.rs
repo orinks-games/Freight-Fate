@@ -617,6 +617,15 @@ fn test_hos_violation_speech_interrupts_but_threshold_warning_does_not() {
 #[test]
 fn test_severe_fatigue_drift_warning_is_urgent() {
     let mut harness = a_drive("Drowsy");
+    // The drift line belongs to Realistic: Chill has no nod-offs to drift.
+    harness
+        .app
+        .ctx
+        .settings
+        .set_physics_mode(ff_core::settings::DrivingPhysicsMode::Realistic);
+    harness.with_drive(|d, _| {
+        d.truck_mut().physics_mode = ff_core::settings::DrivingPhysicsMode::Realistic
+    });
     harness.app.ctx.profile.as_mut().expect("a career").fatigue = hos::FATIGUE_SEVERE;
     harness.with_drive(|d, _| d.truck_mut().velocity_mps = 20.0);
     harness.clear_speech();

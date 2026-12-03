@@ -12595,6 +12595,9 @@ msgstr "パーセント"
 msgid "Description"
 msgstr "説明"
 
+msgid "chill"
+msgstr ""
+
 msgid "wilderness"
 msgstr "原野"
 
@@ -17985,6 +17988,10 @@ msgstr "これから用意する運転は、{sky}で進みます。"
 
 msgid "the co-driver has the wheel"
 msgstr "相棒の運転手がハンドルを握っています"
+
+msgid ""
+"Chill driving physics has no nod-offs; stage with driving_physics realistic"
+msgstr ""
 
 #. placeholders: {position_mi}, {misses}
 msgid ""
@@ -36663,6 +36670,9 @@ msgstr ""
 msgid "buff"
 msgstr "ボーナス"
 
+msgid "Severely drowsy. Pull over and rest soon."
+msgstr ""
+
 msgid "Getting drowsy."
 msgstr "眠くなってきました。"
 
@@ -38397,6 +38407,9 @@ msgstr "{g}倍"
 msgid "off (developer)"
 msgstr "オフ（開発者用）"
 
+msgid "Chill"
+msgstr ""
+
 msgid "percentage only"
 msgstr "パーセントのみ"
 
@@ -38932,6 +38945,15 @@ msgstr ""
 "いています。標準は、現実の1分で約20分の普通の厳しさです。リアルタイムは標準の厳しさのまま、時計を現実の速さで進め、コンピューターの日付と時刻に合わせ"
 "ます。切り替えても、運転時間規制の時間や配送の残り時間は変わりません。運転中にポーズメニューからも切り替えられます。変更は、次にトラックが止まったときか"
 "ら始まります。"
+
+#. placeholders: {driving_physics_label}
+msgid "Driving physics: {driving_physics_label}"
+msgstr ""
+
+msgid ""
+"Chill lets the truck and its freight take harder bends, stops and slick "
+"roads, and severe fatigue only warns you. Realistic is the full simulation."
+msgstr ""
 
 #. placeholders: {hos_label}
 msgid "Hours of service: {hos_label}"

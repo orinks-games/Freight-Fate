@@ -27,6 +27,7 @@ use ff_core::models::enforcement::{FATIGUE_EVENT_REPUTATION_HIT, SUSPENSION_LIFE
 use ff_core::models::home_base::IMPOUND_LOT_FACILITY;
 use ff_core::models::jobs::{Job, CARGO_CATALOG};
 use ff_core::models::profile::Profile;
+use ff_core::settings::DrivingPhysicsMode;
 use ff_core::sim::alertness::{Nod, NodState};
 use ff_core::sim::weather::WeatherKind;
 
@@ -1224,6 +1225,9 @@ fn test_toggling_the_jake_cannot_farm_warnings_forever() {
 #[test]
 fn test_the_fatigue_out_of_service_actually_holds_the_truck() {
     let mut app = TestApp::new();
+    app.ctx
+        .settings
+        .set_physics_mode(DrivingPhysicsMode::Realistic);
     let mut drive = a_drive(&mut app, "Jerry");
     drive.trip.truck.velocity_mps = 27.0;
     drive.trip.truck.throttle = 1.0;

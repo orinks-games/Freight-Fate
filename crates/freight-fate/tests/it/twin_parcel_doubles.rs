@@ -374,8 +374,11 @@ fn a_keyboard_lane_change_on_loaded_pups_does_not_whip() {
 #[test]
 fn an_evasive_swerve_on_loaded_pups_still_whips_and_says_so() {
     // Full lock one way, then the other: the swerve that really swings a
-    // rear pup. It whips, the freight shifts, and one line covers it.
+    // rear pup in Realistic. It whips, the freight shifts, and one line covers it.
     let mut app = TestApp::new();
+    app.ctx
+        .settings
+        .set_physics_mode(ff_core::settings::DrivingPhysicsMode::Realistic);
     app.ctx.settings.lane_keeping = "off".to_string();
     let mut d = drive(&mut app, "parcel_doubles", "Buffalo", "Rochester", 10.0);
     let (damage, whips) = steer_through(
@@ -392,6 +395,9 @@ fn an_evasive_swerve_on_loaded_pups_still_whips_and_says_so() {
     // The same swerve empty still whips, and the line claims no freight.
     drop(app);
     let mut app = TestApp::new();
+    app.ctx
+        .settings
+        .set_physics_mode(ff_core::settings::DrivingPhysicsMode::Realistic);
     app.ctx.settings.lane_keeping = "off".to_string();
     let mut d = drive(&mut app, "parcel_doubles", "Buffalo", "Rochester", 10.0);
     d.trip.truck.cargo_kg = 0.0;
@@ -473,13 +479,26 @@ fn a_steer_held_while_accelerating_through_forty_does_not_whip_under_partial() {
 
 #[test]
 fn with_lane_keeping_off_a_single_held_lane_change_still_whips() {
-    // No steering assist: the swing is the driver's to manage.
+    // No steering assist in Realistic: the swing is the driver's to manage.
     let mut app = TestApp::new();
+    app.ctx
+        .settings
+        .set_physics_mode(ff_core::settings::DrivingPhysicsMode::Realistic);
     app.ctx.settings.lane_keeping = "off".to_string();
     let mut d = drive(&mut app, "parcel_doubles", "Buffalo", "Rochester", 10.0);
     let (damage, whips) = steer_through(&mut app, &mut d, &[(Some(Key::Left), 1.5)]);
     assert!(damage > 0.0);
     assert_eq!(whips, vec![REAR_TRAILER_WHIP_TEXT.to_string()]);
+}
+
+#[test]
+fn chill_doubles_forgive_single_held_lane_change_with_zero_damage() {
+    let mut app = TestApp::new();
+    app.ctx.settings.lane_keeping = "off".to_string();
+    let mut d = drive(&mut app, "parcel_doubles", "Buffalo", "Rochester", 10.0);
+    let (damage, whips) = steer_through(&mut app, &mut d, &[(Some(Key::Left), 1.5)]);
+    assert_eq!(damage, 0.0);
+    assert!(whips.is_empty(), "{whips:?}");
 }
 
 #[test]

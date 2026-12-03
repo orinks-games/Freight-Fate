@@ -246,6 +246,7 @@ fn gameplay_subcategory_rows(category: &str) -> &'static [&'static str] {
         ],
         "difficulty" => &[
             "Driving mode",
+            "Driving physics",
             "Hours of service",
             "Hours of service planning hints",
             "Back",
@@ -1277,6 +1278,32 @@ fn test_a_row_notice_is_heard_when_that_row_is_the_one_you_land_on() {
         .main_lines()
         .iter()
         .any(|line| line.contains("used to offer Realistic")));
+}
+
+#[test]
+fn test_driving_physics_defaults_to_chill_and_cycles() {
+    let mut app = TestApp::new();
+    assert_eq!(
+        app.ctx.settings.physics_mode(),
+        ff_core::settings::DrivingPhysicsMode::Chill
+    );
+    open_settings_category(&mut app, "Difficulty and hours of service");
+    key(&mut app, Key::Down);
+    assert_eq!(current_label::<Cat>(&app), "Driving physics: Chill");
+
+    key(&mut app, Key::Right);
+    assert_eq!(
+        app.ctx.settings.physics_mode(),
+        ff_core::settings::DrivingPhysicsMode::Realistic
+    );
+    assert_eq!(current_label::<Cat>(&app), "Driving physics: Realistic");
+
+    key(&mut app, Key::Left);
+    assert_eq!(
+        app.ctx.settings.physics_mode(),
+        ff_core::settings::DrivingPhysicsMode::Chill
+    );
+    assert_eq!(current_label::<Cat>(&app), "Driving physics: Chill");
 }
 
 /// The Controller row says which controller the game is listening to, so a

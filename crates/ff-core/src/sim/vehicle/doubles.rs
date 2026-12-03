@@ -12,19 +12,14 @@
 //!   more than a single box;
 //! - **reverse**: a set of doubles is not backed.
 
-use super::roll::ROLL_WARN_SHARE;
-use super::{
-    TruckState, CARGO_CORNER_PCT_PER_G_S, KG_PER_LB, LEGAL_GVW_KG, REFERENCE_CARGO_KG,
-    TRAILER_TARE_KG,
-};
-use crate::data::corners::TRUCK_ROLLOVER_G;
+use super::{TruckState, KG_PER_LB, LEGAL_GVW_KG, REFERENCE_CARGO_KG, TRAILER_TARE_KG};
 use crate::data::lcv_turnpikes::{cargo_requires_lcv_turnpike, filter_lcv_turnpike_routes};
 use crate::data::world::World;
 use crate::data::world_models::Route;
 use crate::models::doubles::{
     doubles_trailer_for_cargo, legacy_trip_legal_gvw_lb, legal_gvw_lb_for_route,
     rearward_amplification, sway_reference_gross_lb, trailer_set_extra_tare_kg, trailer_units,
-    DOUBLES_NO_REVERSE_TEXT, LIGHT_SET_SWAY_MAX, REAR_TRAILER_FREIGHT_SHARE,
+    DOUBLES_NO_REVERSE_TEXT, REAR_TRAILER_FREIGHT_SHARE,
 };
 use crate::pyfmt::fmt_grouped;
 use crate::sim::lane::RearSteerLimit;
@@ -212,7 +207,7 @@ impl TruckState {
             return 1.0;
         }
         (self.trailer_set.sway_reference_kg / self.gross_mass_kg().max(1.0))
-            .clamp(1.0, LIGHT_SET_SWAY_MAX)
+            .clamp(1.0, self.physics_tuning().doubles_wind_mult_cap)
     }
 
     /// The rear trailer's lateral acceleration, g: the tractor's quick-steer
@@ -235,7 +230,8 @@ impl TruckState {
     /// loaded one -- empty pups blow over and whip MORE easily -- so a light
     /// load must never raise this.
     pub fn rear_trailer_whip_threshold_g(&self) -> f64 {
-        ROLL_WARN_SHARE * self.roll_threshold_g().min(TRUCK_ROLLOVER_G)
+        let t = self.physics_tuning();
+        t.cargo_corner_warn_share * self.roll_threshold_g().min(t.roll_threshold_full_g)
     }
 
     /// How far past [`Self::rear_trailer_whip_threshold_g`] the rear trailer
@@ -284,11 +280,13 @@ impl TruckState {
             return false;
         }
         if self.cargo_kg > 0.0 {
+            let t = self.physics_tuning();
             self.add_cargo_damage(
                 excess
-                    * CARGO_CORNER_PCT_PER_G_S
+                    * t.cargo_corner_pct_per_g_s
+                    * t.rear_whip_mult
                     * REAR_TRAILER_FREIGHT_SHARE
-                    * self.cargo_fragility
+                    * t.effective_cargo_fragility(self.cargo_fragility)
                     * dt,
             );
         }
@@ -364,7 +362,8 @@ mod tests {
     use super::super::{TruckSpecs, KG_PER_TON, REVERSE_ENGAGE_MAX_MPH};
     use super::*;
     use crate::models::doubles::{
-        PUP_TRAILER_TARE_LB, SINGLE_AXLE_DOLLY_TARE_LB, TURNPIKE_DOUBLE_EXTRA_OVER_SINGLE_LB,
+        LIGHT_SET_SWAY_MAX, PUP_TRAILER_TARE_LB, SINGLE_AXLE_DOLLY_TARE_LB,
+        TURNPIKE_DOUBLE_EXTRA_OVER_SINGLE_LB,
     };
     use crate::sim::transmission::REVERSE;
 

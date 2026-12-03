@@ -5,9 +5,10 @@
 use ff_core::l10n;
 use ff_core::pyfmt::{py_str_float, round_py_n};
 use ff_core::settings::{
-    acc_gap_seconds, ScoreDisplay, Settings, SpeedAssistMode, SteeringAssistMode, ACC_GAP_CHOICES,
-    ACC_GAP_DEFAULT, BACKUP_ANNOUNCEMENT_MODES, DRIVING_ASSIST_FIELDS, DRIVING_ASSIST_PRESETS,
-    LANE_KEEPING_MODES, PLACE_CALLOUT_MODES, TIME_SCALES,
+    acc_gap_seconds, DrivingPhysicsMode, ScoreDisplay, Settings, SpeedAssistMode,
+    SteeringAssistMode, ACC_GAP_CHOICES, ACC_GAP_DEFAULT, BACKUP_ANNOUNCEMENT_MODES,
+    DRIVING_ASSIST_FIELDS, DRIVING_ASSIST_PRESETS, LANE_KEEPING_MODES, PLACE_CALLOUT_MODES,
+    TIME_SCALES,
 };
 use ff_core::sim::hos::clock_text;
 use ff_core::sim::season::{date_text, real_clock_game_hours};
@@ -121,6 +122,13 @@ pub(super) fn hos_label(s: &Settings) -> &'static str {
         "relaxed" => "relaxed",
         "debug_off" => "off (developer)",
         _ => "realistic",
+    }
+}
+
+pub(super) fn driving_physics_label(s: &Settings) -> &'static str {
+    match s.physics_mode() {
+        DrivingPhysicsMode::Chill => "Chill",
+        DrivingPhysicsMode::Realistic => "Realistic",
     }
 }
 
@@ -406,6 +414,13 @@ impl SettingsCategoryState {
         let modes = ["realistic", "relaxed"];
         let i = cycle_index(&modes, &ctx.settings.hos_mode, d, 0);
         ctx.settings.hos_mode = modes[i].to_string();
+        self.announce(ctx);
+    }
+
+    pub(super) fn cycle_driving_physics(&mut self, ctx: &mut GameContext, d: i64) {
+        let next = ctx.settings.physics_mode().next(d);
+        ctx.settings.set_physics_mode(next);
+        save_settings(&ctx.settings);
         self.announce(ctx);
     }
 

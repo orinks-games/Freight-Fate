@@ -378,6 +378,7 @@ pub struct DrivingObservation {
     pub predictive_cruise: ff_core::sim::predictive_cruise::PredictiveCruiseState,
     pub assisted_lane_change: ff_core::sim::lane_change_assist::AssistedLaneChange,
     pub lane_keep_availability: ff_core::sim::lane_keep_status::LaneKeepAvailability,
+    pub driving_physics: ff_core::settings::DrivingPhysicsMode,
 }
 
 /// What the engine is doing, for the agent server's readout.
@@ -863,6 +864,12 @@ impl PlayerInputFrame<'_> {
             .ok_or_else(|| "not at the wheel (a menu or stop screen is up)".to_string())?;
         if drive.co_driver_driving() {
             return Err("the co-driver has the wheel".to_string());
+        }
+        if drive.trip.truck.physics_mode.is_chill() {
+            return Err(
+                "Chill driving physics has no nod-offs; stage with driving_physics realistic"
+                    .to_string(),
+            );
         }
         drive.nod_staged = true;
         Ok(format!(
@@ -1479,6 +1486,7 @@ impl App {
             predictive_cruise: drive.predictive_cruise,
             assisted_lane_change: drive.assisted_lane_change,
             lane_keep_availability: drive.lane_keep_availability,
+            driving_physics: drive.trip.truck.physics_mode,
         })
     }
 

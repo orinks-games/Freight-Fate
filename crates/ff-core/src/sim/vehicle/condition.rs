@@ -157,6 +157,9 @@ impl TruckState {
         self.velocity_mps *= (1.0 - severity).max(0.2);
         self.add_damage_from(severity * 18.0, preventable, "a collision");
         // Whatever hit the tractor went through the freight as well.
-        self.add_cargo_damage(severity * CARGO_COLLISION_PCT * self.cargo_fragility);
+        let fragility = self
+            .physics_tuning()
+            .effective_cargo_fragility(self.cargo_fragility);
+        self.add_cargo_damage(severity * CARGO_COLLISION_PCT * fragility);
     }
 }

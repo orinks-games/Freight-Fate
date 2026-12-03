@@ -15655,6 +15655,10 @@ msgid "Description"
 msgstr ""
 
 #: crates/ff-core/src/settings.rs
+msgid "chill"
+msgstr ""
+
+#: crates/ff-core/src/settings.rs
 msgid "wilderness"
 msgstr ""
 
@@ -22430,6 +22434,11 @@ msgstr ""
 
 #: crates/freight-fate/src/app.rs
 msgid "the co-driver has the wheel"
+msgstr ""
+
+#: crates/freight-fate/src/app.rs
+msgid ""
+"Chill driving physics has no nod-offs; stage with driving_physics realistic"
 msgstr ""
 
 #. placeholders: {position_mi}, {misses}
@@ -45121,6 +45130,10 @@ msgid "buff"
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_updates/fatigue.rs
+msgid "Severely drowsy. Pull over and rest soon."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_updates/fatigue.rs
 msgid "Getting drowsy."
 msgstr ""
 
@@ -47222,6 +47235,10 @@ msgid "off (developer)"
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu/settings_actions.rs
+msgid "Chill"
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu/settings_actions.rs
 msgid "percentage only"
 msgstr ""
 
@@ -47815,6 +47832,17 @@ msgid ""
 "computer's date and time. Switching never changes your hours of service or "
 "the time left on a delivery. You can also switch from the pause menu during "
 "a drive. The change starts when the truck next stops."
+msgstr ""
+
+#. placeholders: {driving_physics_label}
+#: crates/freight-fate/src/states/main_menu/settings_items.rs
+msgid "Driving physics: {driving_physics_label}"
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu/settings_items.rs
+msgid ""
+"Chill lets the truck and its freight take harder bends, stops and slick "
+"roads, and severe fatigue only warns you. Realistic is the full simulation."
 msgstr ""
 
 #. placeholders: {hos_label}
