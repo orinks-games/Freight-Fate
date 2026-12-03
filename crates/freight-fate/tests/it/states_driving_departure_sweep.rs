@@ -646,11 +646,19 @@ fn origins() -> Vec<Destination> {
     chain
 }
 
-/// The number the merge line quotes, or None when it was never spoken.
+/// The speed the merge line quotes, in miles per hour, or None when it was
+/// never spoken. A departure in Canada hears it in kilometers per hour (the
+/// Alcoa smelter at Baie-Comeau was the first to reach the line, 2026-12-01,
+/// and "64" read as miles failed a truck doing 40).
 fn lane_ending_mph(heard: &[String]) -> Option<f64> {
     let line = heard.iter().find(|line| line.contains("Lane ending at"))?;
     let tail = line.split("Lane ending at ").nth(1)?;
-    tail.split_whitespace().next()?.parse::<f64>().ok()
+    let mut words = tail.split_whitespace();
+    let said = words.next()?.parse::<f64>().ok()?;
+    let metric = words
+        .next()
+        .is_some_and(|unit| unit.starts_with("kilometer"));
+    Some(if metric { said / 1.609_344 } else { said })
 }
 
 #[test]

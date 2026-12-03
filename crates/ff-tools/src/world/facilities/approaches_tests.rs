@@ -33,6 +33,7 @@ fn target(id: &str) -> ApproachTarget {
         local_approach_miles: 4.5,
         local_approach_road: "Eastern Avenue".into(),
         endpoint_source_ref: "way/1".into(),
+        left_across_a_line: None,
     }
 }
 
@@ -209,6 +210,7 @@ fn fresh(id: &str, row: Value, attempted: bool) -> FreshRow {
         id: id.into(),
         row,
         attempted,
+        left_across_a_line: None,
     }
 }
 
@@ -272,7 +274,56 @@ fn truck_banned_demotes() {
             .and_then(Value::as_i64),
         Some(1)
     );
-    assert!(shared_turn_level_guard(&old, &merged).is_err());
+    // A chain lost with no reason refuses the write; this one has a reason.
+    assert!(shared_turn_level_guard(&old, &merged, 0).is_err());
+    assert!(shared_turn_level_guard(&old, &merged, summary.dropped_on_purpose()).is_ok());
+}
+
+#[test]
+fn a_chain_to_a_site_left_across_a_line_is_dropped() {
+    // Ottawa's dry warehouse, 2026-12-01: its endpoint moved off a Gatineau
+    // site, the new one could not be routed, and the Gatineau streets stayed.
+    let named = |turn_level: bool, endpoint: &str, reason: &str| {
+        let mut row = stub("a", turn_level, reason);
+        row.as_object_mut()
+            .unwrap()
+            .insert("endpoint_name", endpoint.into());
+        row
+    };
+    let old = rows(vec![("a", named(true, "Postes Canada Distribution", ""))]);
+    let failed = named(false, "Canada Post - Ottawa Distribution Centre", "x");
+    let mut f = [fresh("a", failed.clone(), true)];
+    // An ordinary replaced endpoint keeps its stale chain.
+    let (merged, summary) = merge_existing(&old, &f, &everything, "2026-12-01", &batch());
+    assert!(merged.get("a").unwrap().get("stale_endpoint").is_some());
+    assert_eq!(summary.refused, 0);
+    // One replaced for lying across a line does not.
+    f[0].left_across_a_line = Some("Postes Canada Distribution".into());
+    let (merged, summary) = merge_existing(&old, &f, &everything, "2026-12-01", &batch());
+    assert_eq!(merged.get("a"), Some(&failed));
+    assert_eq!(summary.refused, 1);
+}
+
+#[test]
+fn a_refused_endpoint_drops_its_chain() {
+    let old = rows(vec![("a", stub("a", true, ""))]);
+    let mut refused = stub("a", false, "x");
+    refused.as_object_mut().unwrap().insert(
+        "route_failure",
+        format!("{SCREEN_REFUSAL_PREFIX}It is another city's yard.").into(),
+    );
+    let f = [fresh("a", refused.clone(), true)];
+    let (merged, summary) = merge_existing(&old, &f, &everything, "2026-12-01", &batch());
+    assert_eq!(merged.get("a"), Some(&refused));
+    assert_eq!((summary.refused, summary.demoted), (1, 0));
+    let value = summary.to_value("2026-12-01", &["Quebec".to_string()]);
+    assert_eq!(
+        value
+            .get("chain_dropped_endpoint_refused")
+            .and_then(Value::as_i64),
+        Some(1)
+    );
+    assert!(shared_turn_level_guard(&old, &merged, summary.dropped_on_purpose()).is_ok());
 }
 
 #[test]
@@ -433,12 +484,12 @@ fn write_guard_refuses_lost_turn_level() {
         ("b", stub("b", false, "x")),
     ]);
     let healthy = rows(vec![("a", stub("a", true, "")), ("b", stub("b", true, ""))]);
-    assert!(shared_turn_level_guard(&old, &healthy).is_ok());
+    assert!(shared_turn_level_guard(&old, &healthy, 0).is_ok());
     let lost = rows(vec![
         ("a", stub("a", false, "x")),
         ("b", stub("b", false, "x")),
     ]);
-    assert!(shared_turn_level_guard(&old, &lost)
+    assert!(shared_turn_level_guard(&old, &lost, 0)
         .unwrap_err()
         .contains("lost its turn-level chain"));
 }

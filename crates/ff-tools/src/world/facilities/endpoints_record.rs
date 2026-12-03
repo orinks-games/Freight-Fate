@@ -14,13 +14,19 @@ pub fn approach_miles(start: (f64, f64), end: (f64, f64)) -> f64 {
     round_py_n((straight * 1.25).clamp(2.1, 35.0), 1)
 }
 
-/// A facility matched to a real object.
-pub fn sourced_record(target: &Target, cand: &Candidate, accessed: &str) -> Object {
+/// A facility matched to a real object. `replaced` names the endpoint a
+/// re-sweep refused to make room for this one.
+pub fn sourced_record(
+    target: &Target,
+    cand: &Candidate,
+    accessed: &str,
+    replaced: Option<Object>,
+) -> Object {
     let (mapping, kind) = match cand.matches.iter().find(|m| m.0 == target.facility_type) {
         Some((_, _, reason, kind)) => (reason.as_str(), *kind),
         None => (cand.mapping.as_str(), "read"),
     };
-    pyobj! {
+    let mut record = pyobj! {
         "facility_id" => target.facility_id.as_str(),
         "city" => target.city.as_str(),
         "state" => target.state.as_str(),
@@ -52,7 +58,11 @@ pub fn sourced_record(target: &Target, cand: &Candidate, accessed: &str) -> Obje
              yards, and docks are not claimed by this layer; accessed {accessed}.",
             target.city, target.state, target.facility_type
         ),
+    };
+    if let Some(replaced) = replaced {
+        record.insert("replaced", Value::Object(replaced));
     }
+    record
 }
 
 /// A facility with no object within reach: a labelled stand-in.

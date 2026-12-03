@@ -1,5 +1,7 @@
 //! Tests for `facility-endpoints`: matching, the border test and the rows.
 
+use std::collections::HashSet;
+
 use super::common::{Target, EARTH_RADIUS_MI};
 use super::endpoints::{assign, candidate_from_tags, city_rows, crosses_border, Candidate};
 use super::endpoints_record::{approach_miles, endpoint_coverage};
@@ -158,12 +160,47 @@ fn most_constrained_target_picks_first() {
     let yard = target("a:yard", "company_yard", 41.0, -87.0, (41.0, -87.0));
     let store = target("b:cold", "cold_storage", 41.0, -87.0, (41.0, -87.0));
     let cands = vec![dry, cold];
-    let picks = assign(&[yard, store], &cands, 6.4);
+    let picks = assign(&[yard, store], &cands, &HashSet::new(), 6.4);
     let pick = |id: &str| picks.iter().find(|(k, _)| k == id).unwrap().1;
     let (a, b) = (pick("a:yard"), pick("b:cold"));
     assert!(a.is_some() && b.is_some(), "{picks:?}");
     assert_ne!(a, b);
     assert_eq!(cands[b.unwrap()].name, "Arctic Cold Storage");
+}
+
+#[test]
+fn a_reserved_object_is_not_assigned() {
+    let only = cand("Plain Logistics Warehouse", "logistics", 41.0005, -87.0, 7);
+    let one = target("a:one", "warehouse", 41.0, -87.0, (41.0, -87.0));
+    let two = target("b:two", "warehouse", 41.0, -87.0, (41.0, -87.0));
+    let cands = vec![only];
+    let kept: HashSet<String> = ["way/7".to_string()].into();
+    let picks = assign(&[one.clone(), two.clone()], &cands, &kept, 6.4);
+    assert!(picks.iter().all(|(_, pick)| pick.is_none()), "{picks:?}");
+    let picks = assign(&[one, two], &cands, &HashSet::new(), 6.4);
+    assert_eq!(picks.iter().filter(|(_, p)| *p == Some(0)).count(), 1);
+}
+
+#[test]
+fn an_unmatched_line_is_tab_separated() {
+    let t = tags(&[
+        ("building", "warehouse"),
+        ("name", "Entrepôt Tremblay"),
+        ("note", "rear\tgate"),
+    ]);
+    let wanted = ["dry_warehouse".to_string(), "warehouse".to_string()];
+    assert_eq!(
+        super::endpoints::unmatched_line(
+            "Quebec",
+            "fixture_qc_ca",
+            "way/9",
+            "Entrepôt Tremblay",
+            &t,
+            &wanted
+        ),
+        "Quebec\tfixture_qc_ca\tway/9\tEntrepôt Tremblay\t\
+         building=warehouse;name=Entrepôt Tremblay;note=rear gate\tdry_warehouse;warehouse"
+    );
 }
 
 #[test]

@@ -115,7 +115,7 @@
 
 - **Every Freight Fate radio station, Channel 3000 included, is now its own download in Settings, Audio, Radio stations.** Add them one at a time or all at once; the game download is about 114 megabytes smaller.
 - **A lost station now goes to the strongest terrestrial station in range.** In streamer-safe mode it goes to the Roadhouse instead of silence.
-- **Many Canadian freight sites now have real streets from the exit to the gate, and approach distances from the mapped site.** With Facility streets on, you hear each turn and limit.
+- **Many Canadian freight sites, Quebec's mills and smelters among them, now have real streets from the exit to the gate, and approach distances from the mapped site.** With Facility streets on, you hear each turn and limit.
 - **Company drivers can change carriers between loads from Business status, including when moving to the US or Canada.** (#893)
 - **All assists now brakes to a stop at the customs booth.** At lower assist levels the stop is still yours.
 - **The Weather app names the weather station.** A live report also gives wind, gusts and visibility when the station measures them.

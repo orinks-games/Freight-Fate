@@ -3,6 +3,7 @@
 
 use std::collections::{BTreeSet, HashMap};
 
+use super::screen::SCREEN_REFUSAL_PREFIX;
 use crate::pyjson::{Object, Value};
 use crate::pyobj;
 use crate::util::Result;
@@ -13,6 +14,9 @@ pub struct FreshRow {
     pub id: String,
     pub row: Value,
     pub attempted: bool,
+    /// The endpoint the re-sweep replaced for lying across a border or a
+    /// provincial or state line (`ApproachTarget::left_across_a_line`).
+    pub left_across_a_line: Option<String>,
 }
 
 /// What a merge did, for the `generated.merge` block.
@@ -26,6 +30,16 @@ pub struct MergeSummary {
     pub rebuilt: i64,
     pub stale: i64,
     pub demoted: i64,
+    /// Chains dropped because the endpoint they led to is now refused, or
+    /// was replaced for lying across a border or a state line.
+    pub refused: i64,
+}
+
+impl MergeSummary {
+    /// The chains this merge took away on purpose, each for a stated fact.
+    pub fn dropped_on_purpose(&self) -> usize {
+        usize::try_from(self.demoted + self.refused).unwrap_or(0)
+    }
 }
 
 impl MergeSummary {
@@ -47,6 +61,9 @@ impl MergeSummary {
         }
         if self.demoted > 0 {
             o.insert("chain_dropped_truck_banned", self.demoted.into());
+        }
+        if self.refused > 0 {
+            o.insert("chain_dropped_endpoint_refused", self.refused.into());
         }
         Value::Object(o)
     }
@@ -90,12 +107,20 @@ fn with_fields(old: &Value, fields: Vec<(&str, Value)>) -> Value {
 /// 3. the old row was turn level and the fresh failure is `truck_banned`:
 ///    the fresh row is taken (the one case where a chain is taken away: a
 ///    way signed against trucks is a fact about the road);
-/// 4. the old row was turn level otherwise: kept (with a `stale_endpoint`
+/// 4. the old row was turn level and the endpoint is now refused by the
+///    freight-site screen: the fresh row is taken. The chain led to a site
+///    that is not this facility's (a passenger rail yard, another city's
+///    yard), so keeping it keeps the untrue streets. The same when the old
+///    chain leads to an endpoint the re-sweep replaced for lying across a
+///    border or a provincial or state line, whatever became of the re-route:
+///    a stale chain is kept elsewhere because it still ends in the right
+///    town, and this one does not;
+/// 5. the old row was turn level otherwise: kept (with a `stale_endpoint`
 ///    note when its endpoint was replaced and the new one was tried and not
 ///    reached), taking only this run's exit chains;
-/// 5. attempted, or a chainless row whose sourced endpoint was replaced
+/// 6. attempted, or a chainless row whose sourced endpoint was replaced
 ///    inside the batch's provinces: the fresh row is taken;
-/// 6. otherwise the old row is kept.
+/// 7. otherwise the old row is kept.
 ///
 /// `chain_match` (recovering street detail of legacy chains) is not ported:
 /// Canada has no legacy chains.
@@ -126,6 +151,12 @@ pub fn merge_existing(
             record.clone()
         } else if is_turn_level(old_row) && text(record, "route_failure") == "truck_banned" {
             summary.demoted += 1;
+            record.clone()
+        } else if is_turn_level(old_row)
+            && (text(record, "route_failure").starts_with(SCREEN_REFUSAL_PREFIX)
+                || f.left_across_a_line.as_deref() == Some(text(old_row, "endpoint_name")))
+        {
+            summary.refused += 1;
             record.clone()
         } else if is_turn_level(old_row) {
             let mut row = old_row.clone();
@@ -194,10 +225,12 @@ pub fn shared_turn_level(old: &Object, merged: &Object) -> (usize, usize) {
     (before, after)
 }
 
-/// Refuses a write in which a facility both files know lost its chain.
-pub fn shared_turn_level_guard(old: &Object, merged: &Object) -> Result<()> {
+/// Refuses a write in which a facility both files know lost its chain, past
+/// the `on_purpose` chains the merge dropped for a stated fact (a way signed
+/// against trucks, an endpoint the screen now refuses).
+pub fn shared_turn_level_guard(old: &Object, merged: &Object, on_purpose: usize) -> Result<()> {
     let (before, after) = shared_turn_level(old, merged);
-    if after < before {
+    if after + on_purpose < before {
         return Err(format!(
             "refusing to write: a facility lost its turn-level chain in the merge \
              ({before} before, {after} after)"

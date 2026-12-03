@@ -6,23 +6,32 @@
 //! A facility then takes the best-ranked unused candidate within the radius of
 //! its pin. The radius (6.4 miles) is the city bound the 8-mile approach band
 //! implies once the 1.25 detour factor is applied. A candidate is dropped
-//! when the straight line from its city crosses a national border way.
+//! when the straight line from its city crosses a national border way, or
+//! when it is another city's site (`another_citys_site`).
 //!
 //! cargo tools facility-endpoints --pbf FILE --country CA [--province ON;QC]
 //!     [--radius-mi 6.4] [--accessed YYYY-MM-DD] [--write]
 //!
-//! A dry run by default. A run owns the cities it selects: their rows are
-//! rebuilt, every other row is kept untouched, and the coverage is recomputed
-//! over the whole merged file.
+//! A dry run by default. A run owns the cities it selects and re-sweeps them
+//! (`endpoints_resweep`): a kept endpoint that still passes stays, a failing
+//! one is replaced or labelled refused, a fallback takes a candidate when
+//! there is one. `--rebuild` assigns every facility afresh instead. Every
+//! other row is kept untouched, and the coverage is recomputed over the whole
+//! merged file. `--unmatched-report FILE` lists the named site objects in
+//! reach of a city with an unfilled fallback that the matcher read no trade
+//! from: the evidence for a new word in the matcher's tables.
 
 use std::collections::{BTreeMap, BTreeSet, HashSet};
 use std::path::{Path, PathBuf};
 
 use ff_core::data::world::World;
 
-use super::clip::{border_segments, read_clip, way_centroid, BBox};
+use super::clip::{
+    border_segments, boundary_segments, read_clip, read_object_tags, way_centroid, BBox,
+};
 use super::common::{self, clean_text, haversine_mi, merge_rows, Selection, Target};
 use super::endpoints_record::{endpoint_coverage, fallback_record, sourced_record};
+use super::endpoints_resweep::{resweep_block, resweep_city, CityInput, Summary};
 use super::matcher::match_roles;
 use super::screen::{TagList, TARGET_FACILITY_TYPES};
 use crate::cli::{Args, Spec};
@@ -34,7 +43,8 @@ use crate::world::osm::pbf::extract_date;
 
 const USAGE: &str = "usage: facility-endpoints --pbf FILE --country CA [--province ON;QC] \
                      [--radius-mi 6.4] [--accessed YYYY-MM-DD] [--extract-date YYYY-MM-DD] \
-                     [--only ID;ID] [--output FILE] [--write]";
+                     [--only ID;ID] [--output FILE] [--rebuild] [--unmatched-report FILE] \
+                     [--write]";
 
 /// The city bound `regeocode_far_facility_pins` has enforced since 2026-09-16.
 pub const DEFAULT_RADIUS_MI: f64 = 6.4;
@@ -162,10 +172,32 @@ pub fn crosses_border(anchor: (f64, f64), obj: (f64, f64), segs: &[[(f64, f64); 
     })
 }
 
+/// Whether an object is another city's site: across a provincial or state
+/// line from its own city AND nearer one of the cities on the far side
+/// (`rivals`, the map cities of other provinces or states). Both, because
+/// each alone is wrong somewhere: the line runs down the main street of
+/// Lloydminster, and Sarnia's refineries are nearer Port Huron's centre than
+/// Sarnia's. Driven 2026-12-01: a load for the Gatineau intermodal ramp
+/// crossed into Quebec, was sent back over downtown Ottawa streets and was
+/// told it had arrived in Gatineau, at CN Walkley Yard in Ottawa.
+pub fn another_citys_site(
+    anchor: (f64, f64),
+    obj: (f64, f64),
+    state_line: &[[(f64, f64); 2]],
+    rivals: &[(f64, f64)],
+) -> bool {
+    let own = haversine_mi(anchor.0, anchor.1, obj.0, obj.1);
+    rivals
+        .iter()
+        .any(|r| haversine_mi(r.0, r.1, obj.0, obj.1) < own)
+        && crosses_border(anchor, obj, state_line)
+}
+
 fn open_candidates(
     target: &Target,
     cands: &[Candidate],
     used: &HashSet<usize>,
+    reserved: &HashSet<String>,
     radius_mi: f64,
 ) -> Vec<usize> {
     if !TARGET_FACILITY_TYPES.contains(&target.facility_type.as_str()) {
@@ -176,6 +208,7 @@ fn open_candidates(
             let c = &cands[*i];
             c.roles.contains(&target.facility_type)
                 && !used.contains(i)
+                && !reserved.contains(&c.source_ref)
                 && haversine_mi(target.lat, target.lon, c.lat, c.lon) <= radius_mi
         })
         .collect()
@@ -183,10 +216,12 @@ fn open_candidates(
 
 /// One candidate per target, the most constrained target choosing first
 /// (fewest open candidates, then facility id). A candidate serves one
-/// facility. The answer is in facility id order.
+/// facility, and one whose object is in `reserved` (a kept row stands on it)
+/// serves none. The answer is in facility id order.
 pub fn assign(
     city_targets: &[Target],
     cands: &[Candidate],
+    reserved: &HashSet<String>,
     radius_mi: f64,
 ) -> Vec<(String, Option<usize>)> {
     let mut used: HashSet<usize> = HashSet::new();
@@ -198,12 +233,17 @@ pub fn assign(
     while !waiting.is_empty() {
         let mut keyed: Vec<(usize, &Target)> = waiting
             .iter()
-            .map(|t| (open_candidates(t, cands, &used, radius_mi).len(), *t))
+            .map(|t| {
+                (
+                    open_candidates(t, cands, &used, reserved, radius_mi).len(),
+                    *t,
+                )
+            })
             .collect();
         keyed.sort_by(|a, b| (a.0, &a.1.facility_id).cmp(&(b.0, &b.1.facility_id)));
         let target = keyed[0].1;
         waiting = keyed[1..].iter().map(|k| k.1).collect();
-        let mut open = open_candidates(target, cands, &used, radius_mi);
+        let mut open = open_candidates(target, cands, &used, reserved, radius_mi);
         // Rank (-tier, distance, name); the sort is stable, so ties keep
         // the order the candidates were found in.
         open.sort_by(|&a, &b| {
@@ -231,6 +271,15 @@ fn general(x: f64) -> String {
     }
 }
 
+/// Why a facility stands on a fallback: nothing matched within the radius.
+pub fn no_endpoint_reason(radius_mi: f64, extract: &str) -> String {
+    format!(
+        "No high-confidence source-backed OSM facility endpoint found within {} miles in \
+         {extract}.",
+        general(radius_mi)
+    )
+}
+
 /// The rows of one city: a sourced record per assigned facility and a
 /// labelled fallback for the rest, in facility id order. Candidates whose
 /// line from the city crosses `border` are dropped first.
@@ -251,20 +300,13 @@ pub fn city_rows(
         .filter(|c| !crosses_border(anchor, (c.lat, c.lon), border))
         .collect();
     let mut out = Vec::new();
-    for (id, pick) in assign(targets, &cands, radius_mi) {
+    for (id, pick) in assign(targets, &cands, &HashSet::new(), radius_mi) {
         let Some(target) = targets.iter().find(|t| t.facility_id == id) else {
             continue;
         };
         let row = match pick {
-            Some(i) => sourced_record(target, &cands[i], accessed),
-            None => fallback_record(
-                target,
-                &format!(
-                    "No high-confidence source-backed OSM facility endpoint found within {} \
-                     miles in {extract}.",
-                    general(radius_mi)
-                ),
-            ),
+            Some(i) => sourced_record(target, &cands[i], accessed, None),
+            None => fallback_record(target, &no_endpoint_reason(radius_mi, extract)),
         };
         out.push((id, Value::Object(row)));
     }
@@ -274,15 +316,28 @@ pub fn city_rows(
 /// `(source_ref, lat, lon, tags)` of a named site object.
 type SiteObject<'a> = (String, f64, f64, &'a Vec<(String, String)>);
 
+/// `(source_ref, name, tags)` of a named site object the matcher read no
+/// trade from.
+type Unmatched = (String, String, Vec<(String, String)>);
+
 /// One city the run reads around.
 struct CityBucket {
     anchor: (f64, f64),
     reach: f64,
     targets: Vec<Target>,
     cands: Vec<Candidate>,
+    /// The national border segments near the city.
+    border: Vec<[(f64, f64); 2]>,
+    /// The provincial or state line segments near the city.
+    state_line: Vec<[(f64, f64); 2]>,
+    /// The map cities of other provinces or states of this country in reach.
+    rivals: Vec<(f64, f64)>,
+    /// `(source_ref, name, tags)` of the named site objects in reach that
+    /// the matcher read no trade from; filled only for the report.
+    unmatched: Vec<Unmatched>,
 }
 
-fn buckets_for(targets: Vec<Target>, radius_mi: f64) -> Vec<CityBucket> {
+fn buckets_for(targets: Vec<Target>, radius_mi: f64, world: &World) -> Vec<CityBucket> {
     let mut by_city: BTreeMap<String, Vec<Target>> = BTreeMap::new();
     for t in targets {
         by_city.entry(t.city.clone()).or_default().push(t);
@@ -297,19 +352,36 @@ fn buckets_for(targets: Vec<Target>, radius_mi: f64) -> Vec<CityBucket> {
                 .iter()
                 .map(|t| haversine_mi(anchor.0, anchor.1, t.lat, t.lon))
                 .fold(0.0, f64::max);
+            let reach = radius_mi + far;
+            let rivals = world
+                .cities
+                .values()
+                .filter(|c| c.country == targets[0].country && c.state != targets[0].state)
+                .filter(|c| haversine_mi(anchor.0, anchor.1, c.lat, c.lon) <= 2.0 * reach)
+                .map(|c| (c.lat, c.lon))
+                .collect();
             CityBucket {
                 anchor,
-                reach: radius_mi + far,
+                reach,
                 targets,
                 cands: Vec::new(),
+                state_line: Vec::new(),
+                rivals,
+                border: Vec::new(),
+                unmatched: Vec::new(),
             }
         })
         .collect()
 }
 
 /// Read the extract once and file every candidate under the cities it is in
-/// reach of, minus those across the national border.
-fn collect_candidates(pbfs: &[PathBuf], buckets: &mut [CityBucket]) -> Result<()> {
+/// reach of, minus those across the national border. `keep_unmatched` also
+/// files the objects the matcher read no trade from.
+fn collect_candidates(
+    pbfs: &[PathBuf],
+    buckets: &mut [CityBucket],
+    keep_unmatched: bool,
+) -> Result<()> {
     let boxes: Vec<BBox> = buckets
         .iter()
         .map(|b| BBox::around(b.anchor.0, b.anchor.1, b.reach))
@@ -328,6 +400,32 @@ fn collect_candidates(pbfs: &[PathBuf], buckets: &mut [CityBucket]) -> Result<()
         .collect();
     let border = border_segments(pbfs, &near)?;
     eprintln!("{} national border segments near the cities", border.len());
+    // Only a city with a rival across the line needs the line read.
+    let contested: Vec<(f64, f64, f64)> = buckets
+        .iter()
+        .filter(|b| !b.rivals.is_empty())
+        .map(|b| (b.anchor.0, b.anchor.1, b.reach * 1.5))
+        .collect();
+    let state_lines = if contested.is_empty() {
+        Vec::new()
+    } else {
+        boundary_segments(pbfs, &contested, "4")?
+    };
+    eprintln!(
+        "{} provincial or state line segments near {} cities with a city across the line",
+        state_lines.len(),
+        contested.len()
+    );
+    for b in buckets.iter_mut().filter(|b| !b.rivals.is_empty()) {
+        b.state_line = state_lines
+            .iter()
+            .filter(|s| {
+                s.iter()
+                    .any(|p| haversine_mi(p.0, p.1, b.anchor.0, b.anchor.1) <= b.reach * 1.5)
+            })
+            .copied()
+            .collect();
+    }
 
     let mut objects: Vec<SiteObject> = Vec::new();
     let mut node_ids: Vec<&i64> = clip.node_tags.keys().collect();
@@ -367,16 +465,97 @@ fn collect_candidates(pbfs: &[PathBuf], buckets: &mut [CityBucket]) -> Result<()
         if near.is_empty() {
             continue;
         }
-        let Some(cand) = candidate_from_tags(tags, lat, lon, &source_ref) else {
+        let cand = candidate_from_tags(tags, lat, lon, &source_ref);
+        if cand.is_none() && !keep_unmatched {
             continue;
-        };
+        }
         for i in near {
-            if !crosses_border(buckets[i].anchor, (lat, lon), &city_border[i]) {
-                buckets[i].cands.push(cand.clone());
+            let b = &buckets[i];
+            if crosses_border(b.anchor, (lat, lon), &city_border[i])
+                || another_citys_site(b.anchor, (lat, lon), &b.state_line, &b.rivals)
+            {
+                continue;
+            }
+            match &cand {
+                Some(cand) => buckets[i].cands.push(cand.clone()),
+                None => {
+                    let name = object_name(tags);
+                    if !name.is_empty() {
+                        buckets[i]
+                            .unmatched
+                            .push((source_ref.clone(), name, tags.clone()));
+                    }
+                }
             }
         }
     }
+    for (bucket, border) in buckets.iter_mut().zip(city_border) {
+        bucket.border = border;
+    }
     Ok(())
+}
+
+/// One line of the unmatched report: province, city, object, name, tags and
+/// the facility types the city still has on a fallback, tab separated.
+pub fn unmatched_line(
+    province: &str,
+    city: &str,
+    source_ref: &str,
+    name: &str,
+    tags: &TagList,
+    wanted: &[String],
+) -> String {
+    let flat = |s: &str| s.replace(['\t', '\n', '\r'], " ");
+    let tags = tags
+        .iter()
+        .map(|(k, v)| format!("{}={}", flat(k), flat(v)))
+        .collect::<Vec<_>>()
+        .join(";");
+    [
+        province,
+        city,
+        source_ref,
+        &flat(name),
+        &tags,
+        &wanted.join(";"),
+    ]
+    .join("\t")
+}
+
+/// The report for every city that still has a fallback in `rows`, sorted by
+/// province, city and name.
+fn unmatched_report(buckets: &[CityBucket], rows: &[(String, Value)]) -> String {
+    let fallback: HashSet<&str> = rows
+        .iter()
+        .filter(|(_, r)| {
+            r.get("fallback") == Some(&Value::Bool(true))
+                && r.get("estimated") != Some(&Value::Bool(true))
+        })
+        .map(|(id, _)| id.as_str())
+        .collect();
+    let mut lines: Vec<(String, String, String, String)> = Vec::new();
+    for b in buckets {
+        let wanted: BTreeSet<String> = b
+            .targets
+            .iter()
+            .filter(|t| fallback.contains(t.facility_id.as_str()))
+            .map(|t| t.facility_type.clone())
+            .collect();
+        let (Some(first), false) = (b.targets.first(), wanted.is_empty()) else {
+            continue;
+        };
+        let wanted: Vec<String> = wanted.into_iter().collect();
+        for (source_ref, name, tags) in &b.unmatched {
+            lines.push((
+                first.state.clone(),
+                first.city.clone(),
+                name.clone(),
+                unmatched_line(&first.state, &first.city, source_ref, name, tags, &wanted),
+            ));
+        }
+    }
+    lines.sort();
+    lines.into_iter().map(|l| l.3 + "\n").collect()
 }
 
 pub(super) fn split_list(values: &[String]) -> Vec<String> {
@@ -437,8 +616,9 @@ pub fn main(argv: &[String]) -> Result<i32> {
                 "extract-date",
                 "only",
                 "output",
+                "unmatched-report",
             ],
-            flags: &["write"],
+            flags: &["write", "rebuild"],
         },
     )
     .map_err(|e| format!("{e}\n{USAGE}"))?;
@@ -472,34 +652,20 @@ pub fn main(argv: &[String]) -> Result<i32> {
         return Err("no facilities selected".into());
     }
     let provinces: BTreeSet<String> = targets.iter().map(|t| t.state.clone()).collect();
-    let mut buckets = buckets_for(targets, radius_mi);
+    let mut buckets = buckets_for(targets, radius_mi, &world);
     eprintln!(
         "{} facilities in {} cities of {}",
         buckets.iter().map(|b| b.targets.len()).sum::<usize>(),
         buckets.len(),
         provinces.iter().cloned().collect::<Vec<_>>().join(", ")
     );
-    collect_candidates(&pbfs, &mut buckets)?;
+    let report = args.path("unmatched-report");
+    collect_candidates(&pbfs, &mut buckets, report.is_some())?;
 
     let extract_name = pbfs[0]
         .file_name()
         .map(|n| n.to_string_lossy().into_owned())
         .unwrap_or_default();
-    let mut fresh: Vec<(String, Value)> = Vec::new();
-    for b in &mut buckets {
-        // The candidates were border-screened as they were filed.
-        fresh.extend(city_rows(
-            &b.targets,
-            std::mem::take(&mut b.cands),
-            &[],
-            radius_mi,
-            &accessed,
-            &extract_name,
-        ));
-    }
-    let batch = Object(fresh.clone());
-    let batch_coverage = endpoint_coverage(&batch);
-
     let mut payload = if output.is_file() {
         match pyjson::load_path(&output)? {
             Value::Object(o) => o,
@@ -513,6 +679,69 @@ pub fn main(argv: &[String]) -> Result<i32> {
         .and_then(Value::as_object)
         .cloned()
         .unwrap_or_default();
+
+    let rebuild = args.flag("rebuild");
+    let mut summary = Summary::new();
+    let mut by_type: BTreeMap<String, Summary> = BTreeMap::new();
+    let mut fresh: Vec<(String, Value)> = Vec::new();
+    if rebuild {
+        for b in &mut buckets {
+            // The candidates were border-screened as they were filed.
+            fresh.extend(city_rows(
+                &b.targets,
+                std::mem::take(&mut b.cands),
+                &[],
+                radius_mi,
+                &accessed,
+                &extract_name,
+            ));
+        }
+    } else {
+        let row_of = |t: &Target| existing.get(&t.facility_id).and_then(Value::as_object);
+        let refs: Vec<String> = buckets
+            .iter()
+            .flat_map(|b| &b.targets)
+            .filter_map(|t| row_of(t)?.get("source_ref")?.as_str())
+            .filter(|r| !r.is_empty())
+            .map(str::to_string)
+            .collect();
+        eprintln!(
+            "re-reading the {} objects the kept rows stand on",
+            refs.len()
+        );
+        let object_tags = read_object_tags(&pbfs, &refs)?;
+        for b in &buckets {
+            let kept: BTreeMap<String, Object> = b
+                .targets
+                .iter()
+                .filter_map(|t| Some((t.facility_id.clone(), row_of(t)?.clone())))
+                .collect();
+            fresh.extend(resweep_city(
+                &CityInput {
+                    targets: &b.targets,
+                    existing: &kept,
+                    cands: &b.cands,
+                    object_tags: &object_tags,
+                    border: &b.border,
+                    state_line: &b.state_line,
+                    rivals: &b.rivals,
+                    radius_mi,
+                    accessed: &accessed,
+                    extract: &extract_name,
+                },
+                &mut summary,
+                &mut by_type,
+            ));
+        }
+    }
+    if let Some(path) = &report {
+        let text = unmatched_report(&buckets, &fresh);
+        std::fs::write(path, &text).map_err(|e| format!("{}: {e}", path.display()))?;
+        println!("Wrote {} ({} lines)", path.display(), text.lines().count());
+    }
+    let batch = Object(fresh.clone());
+    let batch_coverage = endpoint_coverage(&batch);
+
     let rebuilt: HashSet<String> = fresh.iter().map(|(k, _)| k.clone()).collect();
     let merged = merge_rows(&existing, fresh, |key, row| {
         let city = row.get("city").and_then(Value::as_str).unwrap_or("");
@@ -551,6 +780,16 @@ pub fn main(argv: &[String]) -> Result<i32> {
             "fallback" => count("fallback"),
         }),
     );
+    if !rebuild {
+        let block = resweep_block(
+            generated.get("resweep").and_then(Value::as_object),
+            &provinces,
+            &summary,
+            radius_mi,
+            &accessed,
+        );
+        generated.insert("resweep", Value::Object(block));
+    }
 
     let mut sources: Vec<Value> = payload
         .get("sources")
@@ -579,6 +818,35 @@ pub fn main(argv: &[String]) -> Result<i32> {
         show(&batch_coverage)
     );
     println!("Whole file after the merge:\n{}", show(&coverage));
+    if !rebuild {
+        println!("Re-sweep, this run: {summary:?}");
+        for (kind, counts) in &by_type {
+            println!("  {kind:30} {counts:?}");
+        }
+        // Every row the run changed its mind about, to be read by eye.
+        for (id, row) in batch
+            .iter()
+            .filter(|(id, row)| existing.get(id) != Some(row))
+        {
+            let text = |key: &str| row.get(key).and_then(Value::as_str).unwrap_or("");
+            if let Some(old) = row.get("replaced") {
+                println!(
+                    "  replaced {id}: {} -> {} ({})",
+                    old.get("endpoint_name")
+                        .and_then(Value::as_str)
+                        .unwrap_or(""),
+                    text("endpoint_name"),
+                    old.get("reason").and_then(Value::as_str).unwrap_or("")
+                );
+            } else if text("endpoint_screen") == "refused" {
+                println!(
+                    "  refused {id}: {} ({})",
+                    text("endpoint_name"),
+                    text("endpoint_screen_reason")
+                );
+            }
+        }
+    }
     for (id, row) in batch
         .iter()
         .filter(|(_, r)| r.get("source_backed") == Some(&Value::Bool(true)))

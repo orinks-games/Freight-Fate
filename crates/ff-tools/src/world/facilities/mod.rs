@@ -15,6 +15,9 @@ pub mod clip;
 pub mod common;
 pub mod endpoints;
 pub mod endpoints_record;
+pub mod endpoints_resweep;
+#[cfg(test)]
+mod endpoints_resweep_tests;
 #[cfg(test)]
 mod endpoints_tests;
 pub mod local_approaches;
@@ -24,6 +27,8 @@ pub mod local_geometry;
 #[cfg(test)]
 mod local_geometry_tests;
 pub mod matcher;
+#[cfg(test)]
+mod matcher_canada_tests;
 pub mod matcher_tables;
 pub mod osm_router;
 // The chain build (the command's `OsmRouter`) is the first caller of the

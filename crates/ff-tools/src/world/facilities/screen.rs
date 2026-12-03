@@ -128,6 +128,8 @@ pub const NAME_MATCHED_TYPES: &[&str] = &[
 pub const SCREEN_REFUSAL_PREFIX: &str = "Sourced endpoint failed the freight-site screen: ";
 pub const BORDER_REFUSAL: &str =
     "The sourced endpoint lies across the national border from its city.";
+pub const STATE_LINE_REFUSAL: &str = "The sourced endpoint lies across the provincial or state \
+     line from its city, nearer a city on the other side.";
 pub const MATCHER_REFUSAL: &str =
     "The sourced endpoint no longer states this facility's trade under the matcher's rules.";
 
@@ -156,7 +158,10 @@ pub static TRADE_RULES: [TradeRule; 3] = [
         ],
         product_words: LazyLock::new(|| re(r"\b(steel|metal|iron|alumin(i)?um)\b")),
         name_words: LazyLock::new(|| {
-            re(r"\b(steel|metals?|foundry|iron ?works|alumin(i)?um|forge|forging)\b")
+            re(concat!(
+                r"\b(steel|metals?|foundry|iron ?works|alumin(i)?um|forge|forging|",
+                r"aciers?|aci[eé]rie|fonderie|aluminerie|m[eé]taux)\b"
+            ))
         }),
     },
     TradeRule {
