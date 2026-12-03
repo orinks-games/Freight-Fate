@@ -602,10 +602,8 @@ impl SettingsCategoryState {
                 row(
                     dyn_label(|s| format!("Driving physics: {}", driving_physics_label(s))),
                     adjust(|s, ctx, d| s.cycle_driving_physics(ctx, d)),
-                    "Chill widens curve, braking, and rollover margins, softens tanker surge, \
-                     trailer sway, snow wheelspin, brake fade, and cattle footing, and turns \
-                     severe-fatigue nod-offs into drowsy warnings. Realistic uses full \
-                     simulation physics.",
+                    "Chill lets the truck and its freight take harder bends, stops and slick \
+                     roads, and severe fatigue only warns you. Realistic is the full simulation.",
                 ),
                 row(
                     dyn_label(|s| format!("Hours of service: {}", hos_label(s))),

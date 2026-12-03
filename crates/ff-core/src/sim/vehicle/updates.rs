@@ -504,6 +504,18 @@ impl TruckState {
         }
     }
 
+    /// Freight moves when the truck does something abrupt.
+    ///
+    /// Two forces, both already in the sim. In Realistic the securement
+    /// standard sets both thresholds. Braking throws the load forward against
+    /// restraint rated to hold it through 0.8 g, which is more than the brakes
+    /// can produce -- so an ordinary hard stop, however loud, costs the
+    /// freight nothing, and what does cost is the emergency application, a
+    /// grade adding its own g to the stop, or hitting something. Cornering
+    /// throws it sideways against restraint rated for only 0.5 g, in a truck
+    /// that starts lifting a wheel before that, which is why a bend is the
+    /// manoeuvre that actually moves freight. Chill raises both thresholds and
+    /// lowers both rates ([`PhysicsTuning`](super::PhysicsTuning)).
     pub(crate) fn update_cargo(&mut self, dt: f64, decel_g: f64) {
         if !self.trailer_attached || self.cargo_kg <= 0.0 {
             return;

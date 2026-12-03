@@ -708,6 +708,45 @@ fn test_assist_releases_its_own_emergency_application() {
     assert!(harness.read_drive(|d| d.truck().emergency_brake));
 }
 
+#[test]
+fn test_chill_escalates_a_losing_stop_as_soon_as_realistic_does() {
+    // The emergency application is the last resort in both modes. Chill once
+    // held it back until 1.2 seconds were left, which turned a stop the
+    // escalation would have made into a collision.
+    for mode in [
+        ff_core::settings::DrivingPhysicsMode::Realistic,
+        ff_core::settings::DrivingPhysicsMode::Chill,
+    ] {
+        let mut harness = a_drive("Chill Escalation");
+        harness.app.ctx.settings.set_physics_mode(mode);
+        // Held at 67 mph with three seconds left: the measured stop is
+        // losing from the first frame, so the confirm window alone decides.
+        let mut escalated_with_s = None;
+        for _ in 0..90 {
+            harness.with_drive(move |drive, ctx| {
+                drive.truck_mut().physics_mode = mode;
+                if drive.hazard_deadline.is_none() {
+                    drive.hazard_deadline = Some(3.0);
+                }
+                drive.truck_mut().velocity_mps = 30.0;
+                drive.update_hazard(ctx, DT);
+            });
+            let (emergency, left) =
+                harness.read_drive(|d| (d.aeb_emergency, d.hazard_deadline.unwrap_or(0.0)));
+            if emergency {
+                escalated_with_s = Some(left);
+                break;
+            }
+        }
+        let left =
+            escalated_with_s.unwrap_or_else(|| panic!("{mode:?}: a losing stop never escalated"));
+        assert!(
+            left > 1.5,
+            "{mode:?}: escalated with only {left:.2} seconds left"
+        );
+    }
+}
+
 // -- which lane the hazard is in --------------------------------------------------------
 
 #[test]

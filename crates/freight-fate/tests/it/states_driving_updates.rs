@@ -447,6 +447,14 @@ fn test_chill_severe_fatigue_warns_without_microsleep_or_forced_stop() {
         "{:?}",
         app.event_lines()
     );
+    // Nothing drifts in Chill, so the severe band never says it does.
+    assert!(
+        !app.event_lines()
+            .iter()
+            .any(|line| line.contains("drifting")),
+        "{:?}",
+        app.event_lines()
+    );
 }
 
 /// `_FakePad`: enough of the manager for the microsleep reaction check.

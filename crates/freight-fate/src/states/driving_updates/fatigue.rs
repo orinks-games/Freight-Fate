@@ -289,10 +289,14 @@ impl DrivingState {
             BandCue::Severe => {
                 self.fatigue_cue_gm = 0.0;
                 ctx.audio.play_with("vehicle/rumble_strip", 0.8, 0.0);
-                ctx.say_event_with(
-                    "Dangerously drowsy and drifting out of your lane.",
-                    SayEvent::new().category(SpeechCategory::Safety),
-                );
+                // Chill has no nod-offs, so nothing drifts: the line says
+                // what the driver should do instead.
+                let line = if self.trip.truck.physics_mode.is_chill() {
+                    "Severely drowsy. Pull over and rest soon."
+                } else {
+                    "Dangerously drowsy and drifting out of your lane."
+                };
+                ctx.say_event_with(line, SayEvent::new().category(SpeechCategory::Safety));
             }
         }
     }

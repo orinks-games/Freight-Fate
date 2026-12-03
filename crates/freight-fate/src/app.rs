@@ -849,6 +849,12 @@ impl PlayerInputFrame<'_> {
         if drive.co_driver_driving() {
             return Err("the co-driver has the wheel".to_string());
         }
+        if drive.trip.truck.physics_mode.is_chill() {
+            return Err(
+                "Chill driving physics has no nod-offs; stage with driving_physics realistic"
+                    .to_string(),
+            );
+        }
         drive.nod_staged = true;
         Ok(format!(
             "Staged a nod at mile {:.2}, {} missed in a row so far; it opens on the next \
