@@ -161,6 +161,11 @@ fn scenario_properties() -> Value {
         "type": "string",
         "enum": ["off", "active", "dropped_out_snow"]
     });
+    properties["driving_physics"] = json!({
+        "type": "string",
+        "enum": ["chill", "realistic"],
+        "description": "override Settings driving_physics (chill default, realistic strict sim)"
+    });
     properties
 }
 

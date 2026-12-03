@@ -249,6 +249,14 @@ impl DrivingState {
                 self.fatigue_cue_gm = 0.0;
                 if fatigue >= hos::FATIGUE_SEVERE {
                     ctx.audio.play_with("vehicle/rumble_strip", 0.8, 0.0);
+                    if self.trip.truck.physics_mode.is_chill() {
+                        ctx.say_event_with(
+                            "Severely drowsy. Pull over and rest soon.",
+                            SayEvent::queued()
+                                .priority(EventPriority::Important)
+                                .category(SpeechCategory::Safety),
+                        );
+                    }
                 } else {
                     ctx.audio.play_with("driver/yawn", 0.8, 0.0);
                 }
@@ -305,6 +313,13 @@ impl DrivingState {
         moving: bool,
         fatigue: f64,
     ) {
+        if self.trip.truck.physics_mode.is_chill() {
+            self.nod_staged = false;
+            if self.nod.demands_driver() {
+                self.nod = NodState::default();
+            }
+            return;
+        }
         // A staged nod (the agent server, or a trip saved mid-nod) opens on
         // the first rolling frame, with its warning.
         if self.nod_staged && moving && self.hazard_deadline.is_none() {
@@ -380,6 +395,17 @@ impl DrivingState {
                     SayEvent::queued()
                         .priority(EventPriority::Important)
                         .category(SpeechCategory::Confirmation),
+                );
+            }
+            NodOutcome::DriftedOff | NodOutcome::ForcedStop
+                if self.trip.truck.physics_mode.is_chill() =>
+            {
+                ctx.audio.play_with("vehicle/rumble_strip", 0.8, 0.0);
+                ctx.say_event_with(
+                    "Severely drowsy. Pull over and rest soon.",
+                    SayEvent::queued()
+                        .priority(EventPriority::Important)
+                        .category(SpeechCategory::Safety),
                 );
             }
             NodOutcome::DriftedOff => self.microsleep_drift_off_road(ctx, false),

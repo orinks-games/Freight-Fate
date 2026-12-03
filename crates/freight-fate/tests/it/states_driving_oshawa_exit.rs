@@ -206,10 +206,19 @@ fn test_a_driver_who_never_brakes_is_warned_and_then_rolls() {
 
 #[test]
 fn test_a_truck_at_road_speed_hears_the_ramp_curve_warning_before_the_gore() {
-    // Held at 65 to the gore, the truck needs more road than the
+    // Held at 65 to the gore, the truck in Realistic needs more road than the
     // deceleration lane to come down to the curve: the warning comes on the
     // highway, and braking on it keeps the load.
-    let run = run(oshawa(0.0), true, Some(65.0));
+    let mut harness = oshawa(0.0);
+    harness
+        .app
+        .ctx
+        .settings
+        .set_physics_mode(ff_core::settings::DrivingPhysicsMode::Realistic);
+    harness.with_drive(|d, _| {
+        d.truck_mut().physics_mode = ff_core::settings::DrivingPhysicsMode::Realistic;
+    });
+    let run = run(harness, true, Some(65.0));
     let (speed, short_of_gore) = run.warned_at.expect("a curve warning");
     assert!(
         short_of_gore,

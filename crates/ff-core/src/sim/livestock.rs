@@ -49,6 +49,7 @@ pub use words::{
 
 use serde::{Deserialize, Serialize};
 
+use crate::settings::DrivingPhysicsMode;
 use crate::sim::trip_route_helpers::haversine_distance_mi;
 
 /// The cargo catalog key for live cattle.
@@ -89,6 +90,14 @@ pub const HEAT_PCT_PER_MIN: f64 = 0.03;
 /// falls on the cattle, not on a ticket: in thirteen years one possible
 /// violation went to prosecutors and nothing followed (GAO-26-108123).
 pub const OVER_LIMIT_PCT_PER_H: f64 = 1.5;
+
+// Chill-mode footing thresholds & softened rates: normal smooth or assisted
+// driving stays below these while keeping the 28-hour law and heat rules.
+pub const CHILL_FOOTING_FIRM_G: f64 = 0.35;
+pub const CHILL_FOOTING_SCRAMBLE_G: f64 = 0.65;
+pub const CHILL_SCRAMBLE_PCT_PER_S: f64 = 0.5;
+pub const CHILL_DOWN_CHANCE_BASE_PER_S: f64 = 0.015;
+pub const CHILL_DOWN_CHANCE_PER_EXCESS_G_S: f64 = 0.25;
 
 /// How the truck is moving, and where, for one step of the load.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -278,6 +287,16 @@ impl LivestockLoad {
     /// One step of the load: the clock, the circles, the heat and the
     /// footing, in that order, and what it cost.
     pub fn tick(&mut self, input: LivestockTick) -> LivestockStep {
+        self.tick_with_physics(input, DrivingPhysicsMode::Realistic)
+    }
+
+    /// [`Self::tick`] tuned for `mode` (`Chill` raises footing thresholds and
+    /// softens scrambling/down losses while keeping heat and the 28-hour law).
+    pub fn tick_with_physics(
+        &mut self,
+        input: LivestockTick,
+        mode: DrivingPhysicsMode,
+    ) -> LivestockStep {
         let mut step = LivestockStep::default();
         if !self.aboard() {
             return step;
@@ -341,19 +360,40 @@ impl LivestockLoad {
         }
 
         // Footing.
-        self.step_footing(&input, &mut step);
+        self.step_footing(&input, mode, &mut step);
         step
     }
 
-    fn step_footing(&mut self, input: &LivestockTick, step: &mut LivestockStep) {
+    fn step_footing(
+        &mut self,
+        input: &LivestockTick,
+        mode: DrivingPhysicsMode,
+        step: &mut LivestockStep,
+    ) {
+        let (firm_g, scramble_g, scramble_pct_s, down_base_s, down_excess_s) = match mode {
+            DrivingPhysicsMode::Chill => (
+                CHILL_FOOTING_FIRM_G,
+                CHILL_FOOTING_SCRAMBLE_G,
+                CHILL_SCRAMBLE_PCT_PER_S,
+                CHILL_DOWN_CHANCE_BASE_PER_S,
+                CHILL_DOWN_CHANCE_PER_EXCESS_G_S,
+            ),
+            DrivingPhysicsMode::Realistic => (
+                FOOTING_FIRM_G,
+                FOOTING_SCRAMBLE_G,
+                SCRAMBLE_PCT_PER_S,
+                DOWN_CHANCE_BASE_PER_S,
+                DOWN_CHANCE_PER_EXCESS_G_S,
+            ),
+        };
         let force = input.decel_g.max(input.lateral_g).max(0.0);
         let from = self.footing;
         let mut event = None;
-        if force >= FOOTING_SCRAMBLE_G {
+        if force >= scramble_g {
             event = Some(FootingEvent::Thrown);
         } else if self.footing == Footing::Scrambling {
             event = Some(FootingEvent::ForceEnded);
-        } else if force >= FOOTING_FIRM_G {
+        } else if force >= firm_g {
             event = Some(FootingEvent::FirmMove);
         } else if self.heat == Heat::HotStanding {
             event = Some(FootingEvent::HotStanding);
@@ -363,7 +403,7 @@ impl LivestockLoad {
         }
         match self.footing {
             Footing::Restless => {
-                if force < FOOTING_FIRM_G && self.heat != Heat::HotStanding {
+                if force < firm_g && self.heat != Heat::HotStanding {
                     self.calm_min += input.game_min.max(0.0);
                     if self.calm_min >= FOOTING_CALM_MIN {
                         self.footing = self.footing.next(FootingEvent::Calmed);
@@ -374,12 +414,10 @@ impl LivestockLoad {
             }
             Footing::Scrambling => {
                 self.calm_min = 0.0;
-                let excess = (force - FOOTING_SCRAMBLE_G).max(0.0);
+                let excess = (force - scramble_g).max(0.0);
                 let seconds = input.real_s.max(0.0);
-                step.condition_pct +=
-                    SCRAMBLE_PCT_PER_S * (1.0 + excess / FOOTING_SCRAMBLE_G) * seconds;
-                let chance =
-                    (DOWN_CHANCE_BASE_PER_S + DOWN_CHANCE_PER_EXCESS_G_S * excess) * seconds;
+                step.condition_pct += scramble_pct_s * (1.0 + excess / scramble_g) * seconds;
+                let chance = (down_base_s + down_excess_s * excess) * seconds;
                 if chance > 0.0 && self.draw() < chance {
                     self.footing = self.footing.next(FootingEvent::Fell);
                 }

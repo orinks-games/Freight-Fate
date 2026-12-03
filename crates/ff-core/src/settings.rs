@@ -37,6 +37,54 @@ impl From<ScoreDisplay> for Value {
     }
 }
 
+/// Persisted driving-physics modes: Chill (default) vs Realistic.
+pub const DRIVING_PHYSICS_MODES: [&str; 2] = ["chill", "realistic"];
+
+/// Explicit driving-physics mode controlling cargo shifting, rollover,
+/// tanker surge, trailer sway/whip, slick traction, wear, microsleeps, and
+/// cattle footing.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum DrivingPhysicsMode {
+    #[default]
+    Chill,
+    Realistic,
+}
+
+impl DrivingPhysicsMode {
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Chill => "chill",
+            Self::Realistic => "realistic",
+        }
+    }
+
+    pub fn from_tag(tag: &str) -> Option<Self> {
+        match tag {
+            "chill" => Some(Self::Chill),
+            "realistic" => Some(Self::Realistic),
+            _ => None,
+        }
+    }
+
+    /// Cycle through physics modes (`Chill <-> Realistic`).
+    pub const fn next(self, direction: i64) -> Self {
+        let _ = direction;
+        match self {
+            Self::Chill => Self::Realistic,
+            Self::Realistic => Self::Chill,
+        }
+    }
+
+    pub const fn is_chill(self) -> bool {
+        matches!(self, Self::Chill)
+    }
+
+    pub const fn is_realistic(self) -> bool {
+        matches!(self, Self::Realistic)
+    }
+}
+
 mod assists;
 mod migrate;
 pub mod paths;
@@ -818,6 +866,9 @@ settings_fields! {
     /// The message at start that says where the radio stations are was
     /// heard (`states::radio_packs_notice` in the game). Shown once.
     radio_packs_notice_seen: bool = false => bool_strict,
+    /// Driving physics tuning: "chill" (default, forgiving thresholds and
+    /// softened driving hazards) or "realistic" (full strict simulation).
+    driving_physics: String = "chill" => str_checked,
 }
 
 impl Settings {
@@ -867,6 +918,16 @@ impl Settings {
     /// Whether the lane work -- and the exit -- belongs to the driver.
     pub fn lane_is_manual(&self) -> bool {
         !self.lane_is_automated()
+    }
+
+    /// Effective driving physics mode (`Chill` on unrecognized values).
+    pub fn physics_mode(&self) -> DrivingPhysicsMode {
+        DrivingPhysicsMode::from_tag(&self.driving_physics).unwrap_or(DrivingPhysicsMode::Chill)
+    }
+
+    /// Persist a driving physics mode on settings.
+    pub fn set_physics_mode(&mut self, mode: DrivingPhysicsMode) {
+        self.driving_physics = mode.as_str().to_string();
     }
 
     /// Whether something supplies the wheel a bend asks for, so the truck

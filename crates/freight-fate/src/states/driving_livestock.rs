@@ -82,10 +82,11 @@ impl DrivingState {
             lat,
             lon,
         };
+        let physics_mode = self.trip.truck.physics_mode;
         let Some(load) = self.trip.truck.livestock.as_mut() else {
             return;
         };
-        let step = load.tick(tick);
+        let step = load.tick_with_physics(tick, physics_mode);
         if step.condition_pct > 0.0 {
             self.trip.truck.add_cargo_damage(step.condition_pct);
         }
@@ -101,10 +102,14 @@ impl DrivingState {
         }
         let (lat, lon) = self.trip.latlon_at(None);
         let temp_f = self.trip.truck.ambient_temp_c * 9.0 / 5.0 + 32.0;
+        let physics_mode = self.trip.truck.physics_mode;
         let Some(load) = self.trip.truck.livestock.as_mut() else {
             return;
         };
-        let step = load.tick(LivestockTick::parked(minutes, temp_f, lat, lon));
+        let step = load.tick_with_physics(
+            LivestockTick::parked(minutes, temp_f, lat, lon),
+            physics_mode,
+        );
         if step.condition_pct > 0.0 {
             self.trip.truck.add_cargo_damage(step.condition_pct);
         }

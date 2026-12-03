@@ -113,6 +113,7 @@
 
 ### Changed
 
+- **Driving physics now defaults to Chill, with wider curve, braking, and load-shift margins.** Switch back to Realistic anytime under Difficulty and hours of service.
 - **Every Freight Fate radio station, Channel 3000 included, is now its own download in Settings, Audio, Radio stations.** Add them one at a time or all at once; the game download is about 114 megabytes smaller.
 - **A lost station now goes to the strongest terrestrial station in range.** In streamer-safe mode it goes to the Roadhouse instead of silence.
 - **Many Canadian freight sites now have real streets from the exit to the gate, and approach distances from the mapped site.** With Facility streets on, you hear each turn and limit.

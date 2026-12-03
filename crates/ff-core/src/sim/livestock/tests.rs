@@ -214,3 +214,29 @@ fn a_load_survives_a_save_round_trip() {
     let back: LivestockLoad = serde_json::from_value(json).expect("deserialises");
     assert_eq!(back, load);
 }
+
+#[test]
+fn chill_mode_keeps_cattle_calm_on_normal_stops_while_keeping_limit() {
+    let mut chill = load();
+    // 0.30 g stop scrambles in Realistic, stays Settled in Chill.
+    let step = chill.tick_with_physics(moving(1.0, 0.30, 0.0), DrivingPhysicsMode::Chill);
+    assert_eq!(chill.footing, Footing::Settled);
+    assert_eq!(step.condition_pct, 0.0);
+
+    // 0.45 g makes them Restless in Chill without condition loss.
+    let step = chill.tick_with_physics(moving(1.0, 0.45, 0.0), DrivingPhysicsMode::Chill);
+    assert_eq!(chill.footing, Footing::Restless);
+    assert_eq!(step.condition_pct, 0.0);
+
+    // 0.70 g throws them at Chill's softened scramble rate.
+    let step = chill.tick_with_physics(moving(1.0, 0.70, 0.0), DrivingPhysicsMode::Chill);
+    assert_eq!(chill.footing, Footing::Scrambling);
+    assert!(step.condition_pct > 0.0 && step.condition_pct < SCRAMBLE_PCT_PER_S);
+
+    // The 28-hour limit still applies in Chill.
+    let mut over_tick = moving(0.0, 0.0, 0.0);
+    over_tick.game_min = LIMIT_HOURS * 60.0 + 10.0;
+    let step = chill.tick_with_physics(over_tick, DrivingPhysicsMode::Chill);
+    assert_eq!(chill.phase, LoadPhase::OverLimit);
+    assert!(step.condition_pct > 0.0);
+}

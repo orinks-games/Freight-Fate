@@ -18,8 +18,8 @@ use ff_core::units::UnitsMode;
 use super::settings::{Adjust, SettingsCategoryState};
 use super::settings_actions::{
     acc_gap_label, assist_preset_label, backup_announcements_label, cue_loudness_label,
-    descent_level_label, hos_label, lane_keeping_label, language_label, output_label, pace_label,
-    score_display_label, update_channel,
+    descent_level_label, driving_physics_label, hos_label, lane_keeping_label, language_label,
+    output_label, pace_label, score_display_label, update_channel,
 };
 use super::speech_voices::{
     event_voice_help, event_voice_label, main_voice_label, speech_voice_label,
@@ -477,6 +477,7 @@ impl SettingsCategoryState {
                 .collect(),
             "difficulty" => vec![
                 adjust(|s, ctx, d| s.cycle_pace(ctx, d)),
+                adjust(|s, ctx, d| s.cycle_driving_physics(ctx, d)),
                 adjust(|s, ctx, d| s.cycle_hos(ctx, d)),
                 adjust(|s, ctx, d| s.toggle_hos_planning_hints(ctx, d)),
             ],
@@ -597,6 +598,14 @@ impl SettingsCategoryState {
                      left on a delivery. You can also switch from the pause \
                      menu during a drive. The change starts when the truck next stops."
                     },
+                ),
+                row(
+                    dyn_label(|s| format!("Driving physics: {}", driving_physics_label(s))),
+                    adjust(|s, ctx, d| s.cycle_driving_physics(ctx, d)),
+                    "Chill widens curve, braking, and rollover margins, softens tanker surge, \
+                     trailer sway, snow wheelspin, brake fade, and cattle footing, and turns \
+                     severe-fatigue nod-offs into drowsy warnings. Realistic uses full \
+                     simulation physics.",
                 ),
                 row(
                     dyn_label(|s| format!("Hours of service: {}", hos_label(s))),

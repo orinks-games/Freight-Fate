@@ -144,6 +144,7 @@ impl DrivingState {
         self.trip.hazard_scale =
             hos::hazard_scale(&ctx.settings.hos_mode) * tuning.hazard_frequency;
         self.trip.traffic_manager.hazard_scale = self.trip.hazard_scale;
+        self.trip.truck.physics_mode = ctx.settings.physics_mode();
         self.sync_radio_settings(ctx);
         // A new leg is a fresh road, so a once-per-leg tip earns one more
         // telling (Disposition.FIRST_OCCURRENCE).

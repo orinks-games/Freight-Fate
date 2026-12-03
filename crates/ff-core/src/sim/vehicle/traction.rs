@@ -3,6 +3,8 @@
 
 use std::f64::consts::PI;
 
+use super::physics_tuning::{PhysicsTuning, REALISTIC_TUNING};
+
 /// Minimum road speed (mph) at which ABS cycles brake pressure.
 pub const ABS_MIN_SPEED_MPH: f64 = 5.0;
 /// Effective grip below which hard braking can trigger ABS modulation.
@@ -44,7 +46,7 @@ const HALF_LANE_FT: f64 = 6.0;
 /// Crosswind sway angle (degrees) at which single-trailer sway warning engages.
 pub const TRAILER_SWAY_WARN_DEG: f64 = 3.0;
 /// Hysteresis threshold (degrees) below which sway clears back to steady.
-const TRAILER_SWAY_CLEAR_DEG: f64 = 2.0;
+pub const TRAILER_SWAY_CLEAR_DEG: f64 = 2.0;
 /// Maximum modeled single-trailer sway angle (degrees).
 const TRAILER_SWAY_MAX_DEG: f64 = 8.0;
 
@@ -68,8 +70,12 @@ pub struct AbsEvent {
 
 impl AbsState {
     pub fn next(&self, event: AbsEvent) -> Self {
+        self.next_tuned(event, &REALISTIC_TUNING)
+    }
+
+    pub fn next_tuned(&self, event: AbsEvent, tuning: &PhysicsTuning) -> Self {
         let should_modulate = event.speed_mph >= ABS_MIN_SPEED_MPH
-            && event.effective_grip < ABS_GRIP_CEILING
+            && event.effective_grip < tuning.abs_grip_ceiling
             && event.grip_limit_n > 0.0
             && event.braking_demand_n > event.grip_limit_n * ABS_SLIP_RATIO;
         if !should_modulate {
@@ -124,8 +130,12 @@ pub struct DriveTractionEvent {
 
 impl DriveTractionState {
     pub fn next(&self, event: DriveTractionEvent) -> Self {
-        if event.throttle <= WHEELSPIN_MIN_THROTTLE
-            || event.effective_grip >= WHEELSPIN_GRIP_CEILING
+        self.next_tuned(event, &REALISTIC_TUNING)
+    }
+
+    pub fn next_tuned(&self, event: DriveTractionEvent, tuning: &PhysicsTuning) -> Self {
+        if event.throttle <= tuning.wheelspin_min_throttle
+            || event.effective_grip >= tuning.wheelspin_grip_ceiling
             || event.traction_limit_n <= 0.0
         {
             return Self::Grip;
@@ -149,9 +159,13 @@ impl DriveTractionState {
     }
 
     pub const fn traction_factor(&self) -> f64 {
+        self.traction_factor_tuned(&REALISTIC_TUNING)
+    }
+
+    pub const fn traction_factor_tuned(&self, tuning: &PhysicsTuning) -> f64 {
         match self {
             Self::Grip => 1.0,
-            Self::Spinning => WHEELSPIN_KINETIC_FACTOR,
+            Self::Spinning => tuning.wheelspin_kinetic_factor,
         }
     }
 
@@ -185,6 +199,10 @@ pub struct TrailerSwayEvent {
 
 impl TrailerSwayState {
     pub fn next(&self, event: TrailerSwayEvent) -> Self {
+        self.next_tuned(event, &REALISTIC_TUNING)
+    }
+
+    pub fn next_tuned(&self, event: TrailerSwayEvent, tuning: &PhysicsTuning) -> Self {
         if !event.trailer_attached || event.doubles_hooked {
             return Self::Steady;
         }
@@ -192,9 +210,9 @@ impl TrailerSwayState {
             return Self::OffTracking;
         }
         let sway_threshold = if matches!(self, Self::Swaying) {
-            TRAILER_SWAY_CLEAR_DEG
+            tuning.trailer_sway_clear_deg
         } else {
-            TRAILER_SWAY_WARN_DEG
+            tuning.trailer_sway_warn_deg
         };
         if event.sway_deg >= sway_threshold {
             Self::Swaying

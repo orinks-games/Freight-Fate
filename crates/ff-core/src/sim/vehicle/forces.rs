@@ -3,7 +3,6 @@
 
 use super::traction::{
     ASSIST_BRAKE_PEDAL_CAP, ASSIST_TRACTION_MARGIN, ASSIST_TRACTION_RECOVER_MARGIN,
-    WHEELSPIN_GRIP_CEILING,
 };
 use super::{
     BrakeApplication, TruckState, AIR_DENSITY, DRIVE_AXLE_LOAD_FRACTION, EMERGENCY_BRAKE_MULT, G,
@@ -58,7 +57,10 @@ impl TruckState {
         } else {
             1.0
         };
-        let cap = self.drive_traction_limit() * self.drive_traction_state.traction_factor();
+        let cap = self.drive_traction_limit()
+            * self
+                .drive_traction_state
+                .traction_factor_tuned(self.physics_tuning());
         direction * force.min(cap)
     }
 
@@ -237,7 +239,7 @@ impl TruckState {
     /// `ASSIST_TRACTION_RECOVER_MARGIN` while spinning so wheels a driver
     /// spun hook back up. 1.0 where the road gives no wheelspin.
     pub fn assist_throttle_cap(&self) -> f64 {
-        if self.effective_grip() >= WHEELSPIN_GRIP_CEILING {
+        if self.effective_grip() >= self.physics_tuning().wheelspin_grip_ceiling {
             return 1.0;
         }
         let full = self.full_throttle_drive_force();
@@ -291,7 +293,7 @@ impl TruckState {
     pub fn surge_force_n(&self) -> f64 {
         match &self.liquid {
             Some(liquid) if self.trailer_attached && self.cargo_kg > 0.0 => {
-                liquid.force_n(self.cargo_kg)
+                liquid.force_n(self.cargo_kg) * self.physics_tuning().surge_force_mult
             }
             _ => 0.0,
         }
@@ -323,7 +325,8 @@ impl TruckState {
     pub fn surge_decel_penalty_mps2(&self) -> f64 {
         match &self.liquid {
             Some(liquid) if self.trailer_attached && self.cargo_kg > 0.0 => {
-                liquid.peak_force_n(self.cargo_kg) / self.gross_mass_kg().max(1.0)
+                (liquid.peak_force_n(self.cargo_kg) * self.physics_tuning().surge_force_mult)
+                    / self.gross_mass_kg().max(1.0)
             }
             _ => 0.0,
         }

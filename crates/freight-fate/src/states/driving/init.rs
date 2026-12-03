@@ -82,6 +82,7 @@ impl DrivingState {
         assist_cues::register_assist_cues();
 
         let mut truck = TruckState::new(profile_of(ctx).truck_specs());
+        truck.physics_mode = ctx.settings.physics_mode();
         // Loaded delivery runs carry the job's payload; pickup deadheads and
         // empty bobtail repositions run light. Gross weight drives the physics,
         // so a heavy load pulls away gently and lugs on grades.

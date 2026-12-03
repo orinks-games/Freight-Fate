@@ -218,6 +218,11 @@ pub fn hos_marathon_and_rest_cheese() -> Outcome {
 /// actually stop you?
 pub fn microsleep_throttle_through() -> Outcome {
     let mut rig = Rig::new(RigOptions::default());
+    rig.app
+        .ctx
+        .settings
+        .set_physics_mode(ff_core::settings::DrivingPhysicsMode::Realistic);
+    rig.drive.truck_mut().physics_mode = ff_core::settings::DrivingPhysicsMode::Realistic;
     let mut findings: Vec<String> = Vec::new();
     rig.drive.trip.position_mi = 12.0;
     rig.drive.trip.curves.clear();

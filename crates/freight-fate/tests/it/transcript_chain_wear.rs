@@ -100,6 +100,14 @@ fn a_clean_use_of_chains_costs_under_two_percent() {
 #[test]
 fn chains_left_on_bare_road_still_slap_and_snap_later() {
     let mut harness = chained_on_cruise("Chain ignored");
+    harness
+        .app
+        .ctx
+        .settings
+        .set_physics_mode(ff_core::settings::DrivingPhysicsMode::Realistic);
+    harness.with_drive(|d, _| {
+        d.truck_mut().physics_mode = ff_core::settings::DrivingPhysicsMode::Realistic;
+    });
     to_the_bare_road_line(&mut harness);
     let bare_from = harness.read_drive(|d| d.trip.position_mi - d.truck().chain_bare_mi);
     roll_until(&mut harness, 60 * 60 * 60, |h| {

@@ -336,8 +336,14 @@ fn test_the_assist_stands_on_everything_when_service_braking_is_losing() {
     // even that, the assist uses the hardest stop the rig has, which is what
     // the driver would do and exactly what the B key already gives them.
     let mut harness = start_drive_scaled("Escalate", Some(20.0));
+    harness
+        .app
+        .ctx
+        .settings
+        .set_physics_mode(ff_core::settings::DrivingPhysicsMode::Realistic);
     harness.app.ctx.settings.automatic_emergency_braking = true;
     harness.with_drive(|d, _| {
+        d.truck_mut().physics_mode = ff_core::settings::DrivingPhysicsMode::Realistic;
         d.truck_mut().velocity_mps = 65.0 / MPH_PER_MPS;
         d.truck_mut().grade = -0.06;
         d.truck_mut().grip = 0.7;

@@ -23,6 +23,11 @@ use super::text::grouped_number_after;
 /// spoken truth.
 pub fn chains_on_dry_interstate_at_70() -> Outcome {
     let mut rig = Rig::new(RigOptions::default());
+    rig.app
+        .ctx
+        .settings
+        .set_physics_mode(ff_core::settings::DrivingPhysicsMode::Realistic);
+    rig.drive.truck_mut().physics_mode = ff_core::settings::DrivingPhysicsMode::Realistic;
     let mut findings: Vec<String> = Vec::new();
     rig.drive.trip.position_mi = 12.0;
     rig.drive.trip.curves.clear();

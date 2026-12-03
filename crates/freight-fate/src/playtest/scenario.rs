@@ -468,11 +468,20 @@ impl Scenario {
             }
             Some(_) => return Err("radio_packs must be an object of slug to state".to_string()),
         };
-        let settings = match args.get("settings") {
+        let mut settings = match args.get("settings") {
             None | Some(Value::Null) => Map::new(),
             Some(Value::Object(map)) => map.clone(),
             Some(_) => return Err("settings must be an object of name to value".to_string()),
         };
+        if let Some(mode) = text(args, "driving_physics")? {
+            let tag = mode.to_lowercase();
+            if ff_core::settings::DrivingPhysicsMode::from_tag(&tag).is_none() {
+                return Err(format!(
+                    "driving_physics must be chill or realistic, not {mode}"
+                ));
+            }
+            settings.insert("driving_physics".to_string(), Value::String(tag));
+        }
         let hour = number(args, "hour")?;
         if let Some(hour) = hour {
             if !(0.0..24.0).contains(&hour) {

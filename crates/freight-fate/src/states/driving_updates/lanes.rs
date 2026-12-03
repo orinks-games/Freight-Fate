@@ -117,13 +117,22 @@ impl DrivingState {
         // finding, 2026-09-19).
         let mut over_mph: f64 = 0.0;
         if ctx.settings.curve_speed_assist {
+            let chill = self.trip.truck.physics_mode.is_chill();
             match active.as_ref().filter(|c| !c.connector) {
                 Some(bend) => {
-                    let margin = if self.curve_assist_active { 2.0 } else { 5.0 };
-                    curve_assisting =
-                        self.trip.truck.speed_mph() > bend.advisory_mph as f64 + margin;
-                    excess_now =
-                        Some(0.0f64.max(self.trip.truck.speed_mph() - bend.advisory_mph as f64));
+                    if chill {
+                        let hold = self.curve_hold_mph(ctx, bend);
+                        let margin = if self.curve_assist_active { 0.0 } else { 1.0 };
+                        curve_assisting = self.trip.truck.speed_mph() > hold + margin;
+                        excess_now = Some(0.0f64.max(self.trip.truck.speed_mph() - hold));
+                    } else {
+                        let margin = if self.curve_assist_active { 2.0 } else { 5.0 };
+                        curve_assisting =
+                            self.trip.truck.speed_mph() > bend.advisory_mph as f64 + margin;
+                        excess_now = Some(
+                            0.0f64.max(self.trip.truck.speed_mph() - bend.advisory_mph as f64),
+                        );
+                    }
                     over_mph = excess_now.unwrap_or(0.0);
                 }
                 None => {
@@ -137,7 +146,7 @@ impl DrivingState {
                         let radius_ft = 1.0 / curve.abs();
                         let mut heuristic = advisory_with_bank_mph(radius_ft, RAMP_MAX_MPH) as f64;
                         if self.curve_assist_active {
-                            heuristic -= 3.0;
+                            heuristic -= if chill { 1.5 } else { 3.0 };
                         }
                         curve_assisting = self.trip.truck.speed_mph() > heuristic;
                         over_mph = 0.0f64.max(self.trip.truck.speed_mph() - heuristic);

@@ -6,6 +6,7 @@
 use ff_core::data::world::get_world;
 use ff_core::models::jobs::{Job, CARGO_CATALOG};
 use ff_core::models::profile::Profile;
+use ff_core::settings::DrivingPhysicsMode;
 use ff_core::sim::livestock::{Exemption, Footing, LimitMark, LoadPhase};
 use ff_core::sim::weather::WeatherKind;
 use freight_fate::app::testing::TestApp;
@@ -99,6 +100,9 @@ fn hours_do_not_count_inside_the_circle_and_the_break_never_comes_due() {
 #[test]
 fn a_hard_stop_throws_the_cattle_and_says_so_without_the_recordings() {
     let mut app = TestApp::new();
+    app.ctx
+        .settings
+        .set_physics_mode(DrivingPhysicsMode::Realistic);
     let mut d = a_cattle_drive(&mut app);
     d.trip.truck.velocity_mps = 50.0 / 2.23694;
     // A panic stop: well past the scramble line, held for a second.
@@ -117,6 +121,37 @@ fn a_hard_stop_throws_the_cattle_and_says_so_without_the_recordings() {
     assert!(
         spoken.contains("Cattle losing their footing."),
         "spoken: {spoken}"
+    );
+}
+
+#[test]
+fn chill_mode_keeps_cattle_calm_on_normal_hard_stop_while_extreme_stop_scrambles() {
+    let mut app = TestApp::new();
+    let mut d = a_cattle_drive(&mut app);
+    assert_eq!(d.trip.truck.physics_mode, DrivingPhysicsMode::Chill);
+    d.trip.truck.velocity_mps = 50.0 / 2.23694;
+    d.trip.truck.last_decel_g = 0.45;
+    for _ in 0..60 {
+        d.update_livestock(&mut app.ctx, DT);
+    }
+    let load = d.livestock().unwrap();
+    assert!(
+        matches!(load.footing, Footing::Settled | Footing::Restless),
+        "chill footing at 0.45 g: {:?}",
+        load.footing
+    );
+    assert_eq!(d.trip.truck.cargo_damage_pct, 0.0);
+
+    // Extreme braking still scrambles livestock even in Chill.
+    d.trip.truck.last_decel_g = 0.85;
+    for _ in 0..120 {
+        d.update_livestock(&mut app.ctx, DT);
+    }
+    let load = d.livestock().unwrap();
+    assert!(
+        matches!(load.footing, Footing::Scrambling | Footing::OneDown),
+        "chill extreme stop footing: {:?}",
+        load.footing
     );
 }
 

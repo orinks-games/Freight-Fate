@@ -826,7 +826,10 @@ impl DrivingState {
             // And the emergency application stays a genuine last resort, judged
             // on the deceleration the truck is actually making rather than on
             // the one a full application ought to deliver.
-            if self.service_braking_is_losing(dt) && !self.hazard_animal {
+            if self.service_braking_is_losing(dt)
+                && !self.hazard_animal
+                && (self.trip.truck.physics_mode.is_realistic() || deadline <= 1.2)
+            {
                 self.aeb_emergency = true;
             }
             self.apply_hazard_brake();
