@@ -12157,7 +12157,7 @@ msgstr ""
 msgid "nine"
 msgstr ""
 
-#: crates/ff-core/src/models/enforcement.rs crates/ff-core/src/radio_packs/install.rs
+#: crates/ff-core/src/models/enforcement.rs crates/ff-core/src/radio_packs/install.rs crates/freight-fate/src/app.rs
 msgid "no"
 msgstr ""
 
@@ -15547,7 +15547,7 @@ msgstr ""
 msgid "{join} and {last}."
 msgstr ""
 
-#: crates/ff-core/src/radio_packs/install.rs
+#: crates/ff-core/src/radio_packs/install.rs crates/freight-fate/src/app.rs
 msgid "yes"
 msgstr ""
 
@@ -22333,11 +22333,11 @@ msgstr ""
 msgid "job {i}"
 msgstr ""
 
-#. placeholders: {mode_key}, {offer}, {reason}, {key}
+#. placeholders: {mode_key}, {offer}, {reason}, {key}, {away}
 #: crates/freight-fate/src/app.rs
 msgid ""
 "; board_mode {mode_key}; board_offer {offer}; board_reason {reason}; "
-"board_gate {key}"
+"board_gate {key}; board_away {away}"
 msgstr ""
 
 #. placeholders: {phone}, {key}, {key2}, {else}, {else2}
@@ -25536,6 +25536,11 @@ msgstr ""
 #. placeholders: {label}
 #: crates/freight-fate/src/states/city/board.rs
 msgid "Recommended dispatch, most room on the deadline: {label}"
+msgstr ""
+
+#. placeholders: {state}, {label}
+#: crates/freight-fate/src/states/city/board.rs
+msgid "Recommended dispatch, a load out of {state}: {label}"
 msgstr ""
 
 #. placeholders: {label}

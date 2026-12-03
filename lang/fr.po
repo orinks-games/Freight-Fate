@@ -19860,13 +19860,11 @@ msgstr ""
 msgid "job {i}"
 msgstr "mission {i}"
 
-#. placeholders: {mode_key}, {offer}, {reason}, {key}
+#. placeholders: {mode_key}, {offer}, {reason}, {key}, {away}
 msgid ""
 "; board_mode {mode_key}; board_offer {offer}; board_reason {reason}; "
-"board_gate {key}"
+"board_gate {key}; board_away {away}"
 msgstr ""
-"; board_mode {mode_key}; board_offer {offer}; board_reason {reason}; "
-"board_gate {key}"
 
 #. placeholders: {phone}, {key}, {key2}, {else}, {else2}
 msgid ""
@@ -22749,6 +22747,10 @@ msgstr "Mission recommandée, meilleur net pour les heures : {label}"
 #. placeholders: {label}
 msgid "Recommended dispatch, most room on the deadline: {label}"
 msgstr "Mission recommandée, le plus de marge sur le délai : {label}"
+
+#. placeholders: {state}, {label}
+msgid "Recommended dispatch, a load out of {state}: {label}"
+msgstr ""
 
 #. placeholders: {label}
 msgid "Recommended dispatch: {label}"
@@ -52492,6 +52494,13 @@ msgstr "{count} centimètres"
 
 msgid "{count} centimeter"
 msgstr "{count} centimètre"
+
+#~ msgid ""
+#~ "; board_mode {mode_key}; board_offer {offer}; board_reason {reason}; "
+#~ "board_gate {key}"
+#~ msgstr ""
+#~ "; board_mode {mode_key}; board_offer {offer}; board_reason {reason}; "
+#~ "board_gate {key}"
 
 #~ msgid "Startup cost {grouped} dollars."
 #~ msgstr "Coût de lancement {grouped} dollars."

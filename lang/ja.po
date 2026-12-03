@@ -17898,13 +17898,11 @@ msgstr ""
 msgid "job {i}"
 msgstr "仕事 {i}"
 
-#. placeholders: {mode_key}, {offer}, {reason}, {key}
+#. placeholders: {mode_key}, {offer}, {reason}, {key}, {away}
 msgid ""
 "; board_mode {mode_key}; board_offer {offer}; board_reason {reason}; "
-"board_gate {key}"
+"board_gate {key}; board_away {away}"
 msgstr ""
-"; board_mode {mode_key}; board_offer {offer}; board_reason {reason}; "
-"board_gate {key}"
 
 #. placeholders: {phone}, {key}, {key2}, {else}, {else2}
 msgid ""
@@ -20537,6 +20535,10 @@ msgstr "おすすめの配車、時間あたりの純利益が最も高い：{la
 #. placeholders: {label}
 msgid "Recommended dispatch, most room on the deadline: {label}"
 msgstr "おすすめの配車、期限に最も余裕がある：{label}"
+
+#. placeholders: {state}, {label}
+msgid "Recommended dispatch, a load out of {state}: {label}"
+msgstr ""
 
 #. placeholders: {label}
 msgid "Recommended dispatch: {label}"
@@ -46894,6 +46896,13 @@ msgstr "{count}センチメートル"
 
 msgid "{count} centimeter"
 msgstr "{count}センチメートル"
+
+#~ msgid ""
+#~ "; board_mode {mode_key}; board_offer {offer}; board_reason {reason}; "
+#~ "board_gate {key}"
+#~ msgstr ""
+#~ "; board_mode {mode_key}; board_offer {offer}; board_reason {reason}; "
+#~ "board_gate {key}"
 
 #~ msgid "Startup cost {grouped} dollars."
 #~ msgstr "立ち上げ費用は{grouped}ドルです。"

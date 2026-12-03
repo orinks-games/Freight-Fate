@@ -290,6 +290,9 @@ pub struct JobBoardState {
     /// [`JobBoardState::advance`].
     board: DispatchBoard,
     session_declined: HashSet<usize>,
+    /// The truck stood away from its carrier's roads when dispatch last
+    /// planned the board (`ff_core::models::carrier_home`).
+    away: bool,
 }
 
 impl JobBoardState {
@@ -302,6 +305,7 @@ impl JobBoardState {
             board: DispatchBoard::default(),
             session_declined: HashSet::new(),
             reposition_help: None,
+            away: false,
         };
         state.plan(ctx);
         if state.assigned_mode() {
@@ -340,10 +344,17 @@ impl JobBoardState {
             Vec::new()
         };
         let recommendation = recommend(&facts, goal);
+        self.away = fit::truck_away(ctx);
         self.advance(BoardEvent::Planned {
             assigned,
             recommendation,
         });
+    }
+
+    /// Whether the truck stood away from its carrier's roads when dispatch
+    /// last planned this board, for the agent server's `status`.
+    pub fn truck_away(&self) -> bool {
+        self.away
     }
 
     /// The board's state, for the agent server's `status`.
@@ -573,6 +584,10 @@ impl JobBoardState {
                 FitReason::MostDeadlineRoom => {
                     format!("Recommended dispatch, most room on the deadline: {label}")
                 }
+                FitReason::LoadBack => {
+                    let state = self.here_state(ctx);
+                    format!("Recommended dispatch, a load out of {state}: {label}")
+                }
                 FitReason::Plain => format!("Recommended dispatch: {label}"),
                 FitReason::Training => match fit::training_label(profile(ctx)) {
                     Some(recommendation) => {
@@ -583,6 +598,16 @@ impl JobBoardState {
             },
             _ => label,
         }
+    }
+
+    /// The spoken name of the state the truck stands in ("Alaska").
+    fn here_state(&self, ctx: &GameContext) -> String {
+        let world = ctx.world;
+        let here = world.resolve_city_key(&profile(ctx).current_city);
+        world
+            .cities
+            .get(&here)
+            .map_or_else(String::new, |c| c.state.clone())
     }
 
     /// The row the cursor opens on: the recommended load, when its row
