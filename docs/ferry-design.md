@@ -132,8 +132,10 @@ carry none. Driven miles are the two road parts; the crossing counts none.
 The lane law reads the road parts, since no crossing touches a Canadian port.
 
 A lane joins any two US towns (Brief D). With a road between them, the lane
-is built only when its driven miles are fewer than the road's, so a ship
-never stands in for a road it would make longer; where no road joins them,
+is built only when its driven miles are fewer than the road's
+(`ferry_saves_road`, a row of `lane_mode`'s table), so a ship never stands
+in for a road it would make longer: Haines to Skagway by way of Bellingham
+is never posted. Where no road joins them,
 because one end is a town with no road (Juneau, Ketchikan), the lane is the
 only way. Of the lanes that qualify, the fewest driven miles wins, the
 shorter crossing breaking a tie. A Canadian town is never an end of a
@@ -176,6 +178,15 @@ Haines and Skagway gained a sourced grocery receiver each so that food has
 somewhere to go; a town with no sourced store for a cargo gets none. The
 mileage caps do not bend for a town with no road: the sea miles count against
 a run band as anywhere else (ruling 5).
+
+A load home ends where a road reaches (Brief D, ruling 1). Away from its
+highway home state a carrier posts only loads home, and a run out ends only
+where a load home waits; a home-state town no road reaches counts for
+neither (`lane_cap_mi`, `run_out_has_load_home`). Nothing leaves Juneau or
+Ketchikan for the road system, so a load there would not bring the driver
+home. Chatanika's lower-48 board keeps its road loads home, and the
+national carriers haul Southeast Alaska's freight. Inside the home state
+nothing changes.
 
 ### Limits, with their source
 

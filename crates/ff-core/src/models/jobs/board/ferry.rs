@@ -15,6 +15,7 @@ use crate::data::world::World;
 use crate::data::world_models::{Location, Route};
 use crate::models::business_constants::DIRECT_FREIGHT_PAY_MULT;
 use crate::models::jobs::cross_border;
+use crate::models::jobs::ferry_lane;
 use crate::models::jobs::ferry_lane::{
     book, cargo_rides_ferry, cargo_type_rides_ferry, ferry_option, lane_mode, route_carries_loads,
     FerryLane, FerryLoad, LaneMode, LaneOption,
@@ -149,8 +150,8 @@ impl<'w> JobBoard<'w> {
                 };
                 // The ferry is the way the freight goes only where it saves
                 // road: a lane that drives past the destination to sail back
-                // is never built.
-                if road_mi(&destination).is_some_and(|road| lane.driven_mi() >= road) {
+                // is never built (`lane_mode` asks the same).
+                if !ferry_lane::ferry_saves_road(road_mi(&destination), lane.driven_mi()) {
                     continue;
                 }
                 let key = (lane.driven_mi(), crossing);

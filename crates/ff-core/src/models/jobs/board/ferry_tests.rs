@@ -425,3 +425,24 @@ fn an_independent_at_anchorage_gets_the_ferry_lanes_their_authority_allows() {
         );
     }
 }
+
+#[test]
+fn a_load_home_never_ends_in_a_town_no_road_reaches() {
+    // Brief D, ruling 1: away from home, a highway carrier posts only loads
+    // home, and a load to Juneau or Ketchikan would not bring the driver
+    // home (nothing leaves them for the road system).
+    let world = get_world();
+    for city in ["seattle_wa_us", "tacoma_wa_us", "bellingham_wa_us"] {
+        for level in [1, 5, 12, 20] {
+            for seed in 0..20 {
+                for job in board(city, seed, level, "chatanika_freight") {
+                    let to = world.resolve_city_key(&job.destination);
+                    assert!(
+                        !ferry_only(world, &to),
+                        "{city} L{level} seed {seed}: load home to {to}"
+                    );
+                }
+            }
+        }
+    }
+}

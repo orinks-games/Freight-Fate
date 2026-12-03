@@ -16,7 +16,7 @@ type Row = (
 fn the_dispatch_rule_table() {
     use LaneMode::*;
     // (road, ferry, cap, expected)
-    let rows: [Row; 10] = [
+    let rows: [Row; 13] = [
         // 1. The road, open and inside the cap, wins whatever the ferry.
         (road(true, 500.0), road(true, 100.0), Some(850.0), Road),
         (road(true, 850.0), None, Some(850.0), Road),
@@ -42,6 +42,23 @@ fn the_dispatch_rule_table() {
         (None, None, Some(3000.0), NotPosted),
         // A carrier that posts nothing on the lane.
         (road(true, 100.0), road(true, 10.0), None, NotPosted),
+        // 3. The ferry only where it drives fewer miles than the road, so a
+        // lane that drives past the town to sail back (Haines to Skagway by
+        // way of Bellingham) is never posted, even where the carrier may
+        // not run the road.
+        (
+            road(false, 360.0),
+            road(true, 360.0),
+            Some(3000.0),
+            NotPosted,
+        ),
+        (
+            road(false, 360.0),
+            road(true, 900.0),
+            Some(3000.0),
+            NotPosted,
+        ),
+        (road(false, 360.0), road(true, 359.0), Some(3000.0), Ferry),
     ];
     for (i, (r, f, cap, expected)) in rows.into_iter().enumerate() {
         assert_eq!(lane_mode(r, f, cap), expected, "row {i}");

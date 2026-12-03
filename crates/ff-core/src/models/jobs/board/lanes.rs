@@ -31,6 +31,18 @@ impl<'w> JobBoard<'w> {
         let Some(carrier) = self.carrier_record(carrier_key) else {
             return Some(level_cap);
         };
+        // A load home ends where a road reaches (Brief D, ruling 1): from
+        // outside a highway carrier's home state, a home-state town no road
+        // reaches is never a load home, since nothing there leads the
+        // driver on home.
+        if let Some(home) = carrier.highway_home_state.as_deref() {
+            if !self.in_state(origin, home)
+                && self.in_state(destination, home)
+                && super::ferry::ferry_only(self.world, destination)
+            {
+                return None;
+            }
+        }
         let end = |key: &str| {
             let (country, state_code) = self
                 .world
@@ -101,6 +113,11 @@ impl<'w> JobBoard<'w> {
         if !in_home(origin) || in_home(destination) {
             return true;
         }
+        // A home-state town no road reaches does not count as home: no load
+        // home ends there (`lane_cap_mi`), so no run out leaves from it.
+        if super::ferry::ferry_only(self.world, origin) {
+            return false;
+        }
         let Some(town) = self.world.cities.get(destination) else {
             return false;
         };
@@ -129,6 +146,14 @@ impl<'w> JobBoard<'w> {
                     && cross_border::cargo_type_fits_lane(kind, sea, cargo)
                     && self.city_receives(origin, cargo)
             })
+    }
+
+    /// Whether `key` is a United States town in the state `state`.
+    fn in_state(&self, key: &str, state: &str) -> bool {
+        self.world
+            .cities
+            .get(key)
+            .is_some_and(|c| c.country == "US" && c.state_code.eq_ignore_ascii_case(state))
     }
 
     fn country_of(&self, key: &str) -> &str {

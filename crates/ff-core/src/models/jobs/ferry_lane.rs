@@ -67,8 +67,17 @@ pub struct LaneOption {
     pub miles: f64,
 }
 
+/// Whether a ferry lane saves road: with a road between the two towns, only
+/// when the lane drives fewer miles than the road (Brief D). A lane that
+/// drives past the destination to sail back (Haines to Skagway by way of
+/// Bellingham) is never the way. With no road, the ferry is the only way.
+pub fn ferry_saves_road(road_mi: Option<f64>, ferry_driven_mi: f64) -> bool {
+    road_mi.is_none_or(|road| ferry_driven_mi < road)
+}
+
 /// The dispatch rule: road when the road is open and inside `cap`, else the
-/// ferry when it is open and its driven miles are inside `cap`.
+/// ferry when it is open, saves road (`ferry_saves_road`) and its driven
+/// miles are inside `cap`.
 pub fn lane_mode(
     road: Option<LaneOption>,
     ferry: Option<LaneOption>,
@@ -78,9 +87,10 @@ pub fn lane_mode(
         return LaneMode::NotPosted;
     };
     let fits = |option: Option<LaneOption>| option.is_some_and(|o| o.permitted && o.miles <= cap);
+    let saves = ferry.is_some_and(|f| ferry_saves_road(road.map(|r| r.miles), f.miles));
     if fits(road) {
         LaneMode::Road
-    } else if fits(ferry) {
+    } else if saves && fits(ferry) {
         LaneMode::Ferry
     } else {
         LaneMode::NotPosted
