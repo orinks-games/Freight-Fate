@@ -640,6 +640,17 @@ impl DrivingState {
                             drive.replace_with_arrival_state_at(ctx, hours);
                             return;
                         }
+                        // A load that rides the ferry pulls into the
+                        // terminal's lanes, not a dock.
+                        if drive.job.ferry_ahead() {
+                            drive.set_status("Parked at the ferry terminal.");
+                            let state =
+                                crate::states::driving_menu_states::FerryTerminalState::open(
+                                    ctx, handle, drive,
+                                );
+                            replace_drive_with(ctx, state);
+                            return;
+                        }
                         drive.set_status("Parked at destination. Dock and deliver.");
                         // `FacilityArrivalState(self.ctx, self)`: the drive
                         // it covers is the one that pulled in, not whatever

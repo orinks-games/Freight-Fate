@@ -855,6 +855,9 @@ impl AgentPolicy {
                 text.push_str(&format!("\nBUSINESS: {}.", input.business_state()));
                 text.push_str(&format!("\nHOURS: {}.", input.hours_state()));
                 text.push_str(&format!("\nFERRY: {}.", input.ferry_state()));
+                if let Some(load) = input.ferry_load_state() {
+                    text.push_str(&format!("\nFERRY LOAD: {load}."));
+                }
                 text.push_str(&format!("\nCARRYOVER: {}.", input.carryover_state()));
                 text.push_str(&format!("\nDUTY: {}.", input.duty_state()));
             }
@@ -1069,19 +1072,22 @@ impl AgentPolicy {
                     // On the dispatch board the readout keys are menu keys
                     // (Space accepts, letters jump), so nothing is pressed
                     // and the STATE line is the whole answer.
-                    let keys: &[(Key, Option<char>)] = if input.dispatch_board_state().is_some() {
-                        &[]
-                    } else {
-                        &[
-                            (Key::Space, None),
-                            (Key::S, Some('s')),
-                            (Key::G, Some('g')),
-                            (Key::U, Some('u')),
-                            (Key::R, Some('r')),
-                            (Key::C, Some('c')),
-                            (Key::F, Some('f')),
-                        ]
-                    };
+                    // Any other menu takes them as menu keys too: at the
+                    // ferry terminal Space boarded the ship.
+                    let keys: &[(Key, Option<char>)] =
+                        if input.dispatch_board_state().is_some() || input.menu_rows().is_some() {
+                            &[]
+                        } else {
+                            &[
+                                (Key::Space, None),
+                                (Key::S, Some('s')),
+                                (Key::G, Some('g')),
+                                (Key::U, Some('u')),
+                                (Key::R, Some('r')),
+                                (Key::C, Some('c')),
+                                (Key::F, Some('f')),
+                            ]
+                        };
                     for &(key, text) in keys {
                         self.tap(key, text, Mods::NONE);
                     }

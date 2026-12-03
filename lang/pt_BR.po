@@ -5247,6 +5247,19 @@ msgstr ""
 msgid "tractor lengths must be positive"
 msgstr ""
 
+msgid "the trailer limit"
+msgstr ""
+
+msgid "the gross limit"
+msgstr ""
+
+msgid "the loaded length"
+msgstr ""
+
+#. placeholders: {name}
+msgid "{name} must be positive"
+msgstr ""
+
 #. placeholders: {from}, {to}
 msgid "route {from} to {to}"
 msgstr ""
@@ -5285,6 +5298,14 @@ msgstr ""
 
 #. placeholders: {context}, {departs}
 msgid "{context} has an invalid departure time {departs}"
+msgstr ""
+
+#. placeholders: {context}
+msgid "{context} vehicle limit"
+msgstr ""
+
+#. placeholders: {context}
+msgid "{context} needs a vehicle limit read from the operator"
 msgstr ""
 
 #. placeholders: {context}
@@ -11368,6 +11389,9 @@ msgstr "dupla"
 msgid "urgency"
 msgstr "urgência"
 
+msgid "ferry"
+msgstr ""
+
 #. placeholders: {unwrap_or_else}
 msgid "{unwrap_or_else} freight market"
 msgstr "mercado de fretes de {unwrap_or_else}"
@@ -12130,6 +12154,12 @@ msgstr ""
 msgid "Safety record: targeted. Expect to be pulled in at every open scale."
 msgstr ""
 "Ficha de segurança: marcada. Conte com ser chamado em toda balança aberta."
+
+msgid "ferry fare"
+msgstr ""
+
+msgid "the crossing, settled with the load"
+msgstr ""
 
 msgid "carrier-authorized unloading service"
 msgstr "serviço de descarga autorizado pela transportadora"
@@ -19708,6 +19738,17 @@ msgstr "serviços online"
 msgid "volumes and voice"
 msgstr "volumes e voz"
 
+#. placeholders: {check_in_by_h}, {departs_h}, {arrives_h}
+msgid ""
+"check_in_by {check_in_by_h} h, departs {departs_h} h, arrives {arrives_h} h"
+msgstr ""
+
+#. placeholders: {key}, {from}, {to}, {sailing}, {fare_usd}, {bobtail}
+msgid ""
+"passage {key}; {from} to {to}; sailing {sailing}; fare {fare_usd} dollars; "
+"reposition {bobtail}"
+msgstr ""
+
 msgid "Lane keeping is on full. Flick left or right to change lanes."
 msgstr ""
 "A manutenção de faixa está completa. Deslize rápido para a esquerda ou para "
@@ -22089,18 +22130,18 @@ msgstr "count"
 msgid "trust"
 msgstr "trust"
 
+msgid "key"
+msgstr "key"
+
+msgid "jobs"
+msgstr "jobs"
+
 msgid ""
 "You have no carrier, so there is no dispatch board. Choose Apply to a "
 "carrier at the terminal to take a seat."
 msgstr ""
 "Você não tem transportadora, então não há quadro de fretes. Escolha "
 "Candidatar-se a uma transportadora no terminal para conseguir um lugar."
-
-msgid "key"
-msgstr "key"
-
-msgid "jobs"
-msgstr "jobs"
 
 msgid "dispatch-warm"
 msgstr "dispatch-warm"
@@ -22293,6 +22334,10 @@ msgstr ""
 
 msgid "Back to terminal"
 msgstr "Voltar ao terminal"
+
+#. placeholders: {destination}
+msgid "a reposition to {destination} by ferry, no cargo"
+msgstr ""
 
 #. placeholders: {destination}, {distance_text}
 msgid "a reposition to {destination}, {distance_text}, no cargo"
@@ -22618,6 +22663,10 @@ msgstr ""
 msgid "Job {i} of {total}: "
 msgstr "Frete {i} de {total}: "
 
+#. placeholders: {prefix}, {destination}
+msgid "{prefix}Reposition to {destination} by ferry."
+msgstr ""
+
 #. placeholders: {grouped}
 #. one sentence of a longer line
 msgid "Pays {grouped} dollars."
@@ -22635,6 +22684,14 @@ msgid ""
 msgstr ""
 "{prefix}Reposicionamento vazio para {destination}, {distance_text}. Paga "
 "{grouped} dólares."
+
+#. placeholders: {town}
+msgid "By the ferry from {town}"
+msgstr ""
+
+#. placeholders: {distance}, {town}
+msgid "{distance} and the ferry from {town}"
+msgstr ""
 
 msgid "a drive"
 msgstr "uma viagem"
@@ -23179,21 +23236,33 @@ msgid " Cycle clock reset."
 msgstr " Relógio do ciclo zerado."
 
 #. placeholders: {grouped}
+msgid ""
+" You have {grouped} dollars. The rest of the fare goes on what you owe."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "The rest of the fare goes on what you owe."
+msgstr ""
+
+msgid " The fare goes on what you owe."
+msgstr ""
+
+#. placeholders: {grouped}
 msgid "Board for {grouped} dollars"
 msgstr ""
 
-#. placeholders: {sails}
-#. one sentence of a longer line
-msgid "Sails {sails}."
-msgstr ""
-
-#. placeholders: {sails}, {arrives}, {span_text}
-msgid "Sails {sails}. You arrive {arrives}. {span_text} off duty."
+#. placeholders: {sails}, {arrives}, {span_text}, {owed}
+msgid "Sails {sails}. You arrive {arrives}. {span_text} off duty.{owed}"
 msgstr ""
 
 #. placeholders: {arrives}
 #. one sentence of a longer line
 msgid "You arrive {arrives}."
+msgstr ""
+
+#. placeholders: {span_text}, {owed}
+#. one sentence of a longer line
+msgid "{span_text} off duty.{owed}"
 msgstr ""
 
 #. placeholders: {city}, {sails}, {arrives}, {grouped}
@@ -23207,6 +23276,38 @@ msgstr ""
 #. placeholders: {span_text}
 #. one sentence of a longer line
 msgid "{span_text} aboard."
+msgstr ""
+
+#. placeholders: {town}, {sails}, {check_in}
+msgid ""
+"Booked on the ferry from {town}: sails {sails}, check in by {check_in}."
+msgstr ""
+
+#. placeholders: {grouped}
+msgid " The fare, {grouped} dollars, comes out of this load's pay."
+msgstr ""
+
+#. placeholders: {receiver}, {town}
+msgid "Dispatch routed you to {receiver} by the ferry from {town}. "
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Dispatch has no load for you here."
+msgstr ""
+
+#. placeholders: {destination}, {sails}, {arrives}, {span_text}
+msgid ""
+"Dispatch has no load for you here. The carrier pays your ferry to "
+"{destination}. Sails {sails}. You arrive {arrives}. {span_text} off duty."
+msgstr ""
+
+#. placeholders: {destination}
+#. one sentence of a longer line
+msgid "The carrier pays your ferry to {destination}."
+msgstr ""
+
+#. placeholders: {sails}
+msgid "Sails {sails}."
 msgstr ""
 
 msgid "job"
@@ -31299,6 +31400,9 @@ msgstr "Entrando em {facility}."
 msgid "Pulling into the destination facility."
 msgstr "Entrando na instalação de destino."
 
+msgid "Parked at the ferry terminal."
+msgstr ""
+
 msgid "Parked at destination. Dock and deliver."
 msgstr "Estacionado no destino. Encoste na doca e entregue."
 
@@ -34530,6 +34634,48 @@ msgstr "{finish} para concluir."
 msgid "Stopping required before delivery settlement."
 msgstr "É preciso parar antes do acerto da entrega."
 
+#. placeholders: {city}
+#. one sentence of a longer line
+msgid "Checked in for the ferry to {city}."
+msgstr ""
+
+#. placeholders: {city}, {sails}
+msgid "Checked in for the ferry to {city}. Sails {sails}."
+msgstr ""
+
+#. placeholders: {sails}
+#. one sentence of a longer line
+msgid "Rebooked for {sails}."
+msgstr ""
+
+#. placeholders: {city}, {sailed}
+#. one sentence of a longer line
+msgid "The ferry to {city} sailed {sailed}."
+msgstr ""
+
+#. placeholders: {city}, {sailed}, {sails}
+msgid "The ferry to {city} sailed {sailed}. Rebooked for {sails}."
+msgstr ""
+
+msgid "Board the ferry"
+msgstr ""
+
+#. placeholders: {sails}, {arrives}, {span_text}, {fare}
+msgid "Sails {sails}. You arrive {arrives}. {span_text} off duty.{fare}"
+msgstr ""
+
+#. placeholders: {span_text}, {fare}
+#. one sentence of a longer line
+msgid "{span_text} off duty.{fare}"
+msgstr ""
+
+msgid "Saves the drive at this stop."
+msgstr "Salva a direção nesta parada."
+
+#. placeholders: {name}
+msgid "Saved at {name}."
+msgstr "Salvo em {name}."
+
 msgid "Route"
 msgstr "Rota"
 
@@ -36170,10 +36316,6 @@ msgid ""
 msgstr ""
 "Abasteceu {volume_text} por {grouped} dólares. Você tem {grouped2} dólares. "
 "O abastecimento levou {f} minutos. {margin}. {loyalty_text}"
-
-#. placeholders: {name}
-msgid "Saved at {name}."
-msgstr "Salvo em {name}."
 
 msgid "Shut the engine off before you fuel."
 msgstr "Desligue o motor antes de abastecer."
@@ -37853,9 +37995,6 @@ msgstr ""
 "Quinze minutos fora de serviço. O café alivia um pouco a fadiga, mas o "
 "efeito passa em duas horas, e outro café antes disso não ajuda mais. Não "
 "cumpre a regra da pausa de 30 minutos."
-
-msgid "Saves the drive at this stop."
-msgstr "Salva a direção nesta parada."
 
 #. one sentence of a longer line
 msgid "Break requirement reset."
@@ -40846,6 +40985,10 @@ msgstr "carregado para"
 
 msgid "picking up for"
 msgstr "coletando para"
+
+#. placeholders: {facility}
+msgid "at {facility}"
+msgstr ""
 
 #. placeholders: {facility}
 msgid "on the road to {facility}"

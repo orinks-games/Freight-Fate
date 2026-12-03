@@ -9196,6 +9196,22 @@
             "fuel_bulk"
           ],
           "source_note": "Read: OpenStreetMap way 280302361 (building=industrial, name Petro Marine Services) beside the waterfront tank farm (storage tank ways 280302366 to 280302369), OpenStreetMap planet file of 2026-11-16; Petro Marine Services lists its Skagway Plant and Marina at 10 Terminal Road (https://petromarineservices.com/plants-marinas, read 2026-11-22). Roles derived: bulk fuel comes in by sea and leaves by truck."
+        },
+        {
+          "name": "Fairway Skagway",
+          "type": "retail_distribution",
+          "lat": 59.45559,
+          "lon": -135.31845,
+          "ships": [],
+          "receives": [
+            "food",
+            "refrigerated"
+          ],
+          "cargo": [
+            "food",
+            "refrigerated"
+          ],
+          "source_note": "Fairway, 377 State Street, Skagway AK 99840, run by the Alaska Commercial Company since 2021. READ: the company's store page https://alaskacommercial.com/stores/skagway/ (name and address, read 2026-12-01). Position: READ, the centroid of OSM way 175945227 (shop=supermarket, name Alaska Commercial Company, addr:street State Street), OpenStreetMap API read 2026-12-01. ASSUMED: it takes groceries and chilled loads by truck off the ferry and the barge; no source says how its freight arrives. Receive-only (no outbound ship role)."
         }
       ]
     },
@@ -9241,6 +9257,22 @@
             "general"
           ],
           "source_note": "Haines Packing Company, production at 5 Mile Mud Bay Road, Haines AK 99827. READ: the company page https://www.hainespacking.com/about (a seafood processor in Haines, stores in Haines and Whitehorse, read 2026-11-30); Chilkat Valley News 2016-07-14 (https://www.chilkatvalleynews.com/2016/07/14/cannery-canning-again-on-eve-of-centennial/) puts the Haines Packing plant at Letnikof Cove; Edible Alaska 2025-05-22 on its Whitehorse store. Position: READ OSM way 233001316, the pier at Letnikof Cove (OSM names neither the pier nor the plant). DERIVED: its fish reaches Whitehorse by the Haines Highway, the only road out of Haines. Not ships_in_state: the hinterland of Haines is the Yukon (2026-11-25 ruling)."
+        },
+        {
+          "name": "Howser's IGA Haines",
+          "type": "retail_distribution",
+          "lat": 59.23483,
+          "lon": -135.44611,
+          "ships": [],
+          "receives": [
+            "food",
+            "refrigerated"
+          ],
+          "cargo": [
+            "food",
+            "refrigerated"
+          ],
+          "source_note": "Howser's IGA, the Haines grocery on Main Street. READ: the Haines Convention and Visitors Bureau guides list it, \"Howser's IGA: groceries, produce, dairy, meats, household items\" (Shopping in Haines, https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/hainesak/Shopping_In_Haines_8acf288f-5719-4c7c-a66c-95770a377fc7.pdf) and \"Howsers IGA ... (907) 766-2040\" (Haines Business Hours, https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/hainesak/Haines_Business_Hours_v6_3_24_e501ae33-d1f4-47e2-a9cf-c981260c0eb7.pdf), both read 2026-12-01; no page of the store's own was found. Position: READ, the centroid of OSM way 711548281 (shop=supermarket, name Howsers Iga Supermarket, addr:street Main Street), OpenStreetMap API read 2026-12-01. ASSUMED: it takes groceries and chilled loads by truck off the ferry and the barge; no source says how its freight arrives. Receive-only (no outbound ship role)."
         }
       ]
     },

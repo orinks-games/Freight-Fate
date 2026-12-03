@@ -892,6 +892,9 @@ pub fn build_business_settlement(
         };
     }
 
+    // A ferry fare in the pay is the carrier's, which pays the ship: the
+    // driver's wages are figured on the pay without it.
+    let gross_pay = (gross_pay - job.ferry_fare_usd()).max(0.0);
     let raw = company_driver_pay(
         job,
         gross_pay,

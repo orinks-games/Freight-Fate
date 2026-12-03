@@ -495,12 +495,12 @@ impl PlayerInputFrame<'_> {
             shift_h: p.player_calendar_hours() - p.game_hours,
             live_now: p.live_calendar.then(|| chrono::Local::now().naive_local()),
         };
-        let length = truck_length_ft(data, &p.active_truck_key(), None);
+        let length = truck_length_ft(data, &p.active_truck_key(), false);
         let rows: Vec<String> = routes
             .iter()
             .map(|route| {
                 let zone = port_zone(world, data, &route.from);
-                let sailing = next_sailing(route, zone, p.game_hours, clock);
+                let sailing = next_sailing(route, zone, p.game_hours, clock, length);
                 let fare = fare_for(route, length).unwrap_or(0.0);
                 match sailing {
                     Some(s) => format!(
@@ -562,6 +562,12 @@ impl PlayerInputFrame<'_> {
 
     pub fn driving_observation(&self) -> Option<DrivingObservation> {
         self.app.driving_observation()
+    }
+
+    /// The crossing of the load under way, for `status`: at the wheel on
+    /// the road to the port or from it, or parked at the terminal.
+    pub fn ferry_load_state(&self) -> Option<String> {
+        self.app.ferry_load_state()
     }
 
     /// How a touch gesture is read on the screen on top.
@@ -771,9 +777,19 @@ impl PlayerInputFrame<'_> {
     ) -> Result<String, String> {
         use crate::playtest::road;
         let description = hit.describe();
-        let (driving, start_mi) = road::build_driving(&mut self.app.ctx, hit, opts);
+        let (mut driving, start_mi) = road::build_driving(&mut self.app.ctx, hit, opts);
+        let mut handoff = staged_road_handoff(&description, start_mi);
+        if let Some(receiver) = &opts.ferry_to {
+            let booked = crate::playtest::ferry_stage::stage_ferry_load(
+                &mut self.app.ctx,
+                &mut driving,
+                receiver,
+                opts.ferry_late,
+            )?;
+            handoff = format!("{handoff} {booked}");
+        }
         self.app.push_state(driving);
-        Ok(staged_road_handoff(&description, start_mi))
+        Ok(handoff)
     }
 
     /// Put the sandbox career in the situation asked for and reopen the
@@ -1264,6 +1280,38 @@ impl App {
     /// again, so a human can take the wheel alongside an agent.
     pub fn allow_operator_keys(&mut self) {
         self.operator_keys_ignored = false;
+    }
+
+    pub fn ferry_load_state(&self) -> Option<String> {
+        use crate::states::driving::DrivingState;
+        use crate::states::driving_menu_states::ferry_terminal::FerryTerminalState;
+        let state = self.state()?;
+        let state = state.borrow();
+        let any = state.as_any();
+        let line = |d: &DrivingState| -> Option<String> {
+            let ferry = d.job.ferry.as_ref()?;
+            let sailing = ferry.sailing().map_or("none".to_string(), |s| {
+                format!(
+                    "check_in_by {:.2} h, departs {:.2} h, arrives {:.2} h",
+                    s.check_in_by_h, s.departs_h, s.arrives_h
+                )
+            });
+            Some(format!(
+                "passage {}; {} to {}; sailing {sailing}; fare {:.0} dollars; reposition {}",
+                ferry.passage.key(),
+                ferry.from,
+                ferry.to,
+                ferry.fare_usd,
+                d.job.bobtail
+            ))
+        };
+        if let Some(drive) = any.downcast_ref::<DrivingState>() {
+            return line(drive);
+        }
+        any.downcast_ref::<FerryTerminalState>()?
+            .drive()
+            .read(|d| line(d))
+            .flatten()
     }
 
     /// Who chose the station the drive's radio plays (`radio::landing`),

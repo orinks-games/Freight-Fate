@@ -4651,6 +4651,19 @@ msgstr ""
 msgid "tractor lengths must be positive"
 msgstr ""
 
+msgid "the trailer limit"
+msgstr ""
+
+msgid "the gross limit"
+msgstr ""
+
+msgid "the loaded length"
+msgstr ""
+
+#. placeholders: {name}
+msgid "{name} must be positive"
+msgstr ""
+
 #. placeholders: {from}, {to}
 msgid "route {from} to {to}"
 msgstr ""
@@ -4689,6 +4702,14 @@ msgstr ""
 
 #. placeholders: {context}, {departs}
 msgid "{context} has an invalid departure time {departs}"
+msgstr ""
+
+#. placeholders: {context}
+msgid "{context} vehicle limit"
+msgstr ""
+
+#. placeholders: {context}
+msgid "{context} needs a vehicle limit read from the operator"
 msgstr ""
 
 #. placeholders: {context}
@@ -10188,6 +10209,9 @@ msgstr "チーム"
 msgid "urgency"
 msgstr "緊急度"
 
+msgid "ferry"
+msgstr ""
+
 #. placeholders: {unwrap_or_else}
 msgid "{unwrap_or_else} freight market"
 msgstr "{unwrap_or_else}の貨物市場"
@@ -10910,6 +10934,12 @@ msgstr "安全評価：要注意。開いている計量所では、たいてい
 
 msgid "Safety record: targeted. Expect to be pulled in at every open scale."
 msgstr "安全評価：重点監視。開いている計量所では、毎回呼び止められると思ってください。"
+
+msgid "ferry fare"
+msgstr ""
+
+msgid "the crossing, settled with the load"
+msgstr ""
 
 msgid "carrier-authorized unloading service"
 msgstr "運送会社が認めた荷降ろしサービス"
@@ -18018,6 +18048,17 @@ msgstr "オンラインサービス"
 msgid "volumes and voice"
 msgstr "音量と声"
 
+#. placeholders: {check_in_by_h}, {departs_h}, {arrives_h}
+msgid ""
+"check_in_by {check_in_by_h} h, departs {departs_h} h, arrives {arrives_h} h"
+msgstr ""
+
+#. placeholders: {key}, {from}, {to}, {sailing}, {fare_usd}, {bobtail}
+msgid ""
+"passage {key}; {from} to {to}; sailing {sailing}; fare {fare_usd} dollars; "
+"reposition {bobtail}"
+msgstr ""
+
 msgid "Lane keeping is on full. Flick left or right to change lanes."
 msgstr "レーンキープはフルです。左右にフリックすると車線を変えます。"
 
@@ -20251,16 +20292,16 @@ msgstr "count"
 msgid "trust"
 msgstr "trust"
 
-msgid ""
-"You have no carrier, so there is no dispatch board. Choose Apply to a "
-"carrier at the terminal to take a seat."
-msgstr "運送会社がないので、配車ボードはありません。ターミナルで「運送会社に応募」を選ぶと、席につけます。"
-
 msgid "key"
 msgstr "key"
 
 msgid "jobs"
 msgstr "jobs"
+
+msgid ""
+"You have no carrier, so there is no dispatch board. Choose Apply to a "
+"carrier at the terminal to take a seat."
+msgstr "運送会社がないので、配車ボードはありません。ターミナルで「運送会社に応募」を選ぶと、席につけます。"
 
 msgid "dispatch-warm"
 msgstr "dispatch-warm"
@@ -20428,6 +20469,10 @@ msgstr "配車係が今日掲示したほかの積荷です。{assignment_ends}�
 
 msgid "Back to terminal"
 msgstr "ターミナルに戻る"
+
+#. placeholders: {destination}
+msgid "a reposition to {destination} by ferry, no cargo"
+msgstr ""
 
 #. placeholders: {destination}, {distance_text}
 msgid "a reposition to {destination}, {distance_text}, no cargo"
@@ -20714,6 +20759,10 @@ msgstr ""
 msgid "Job {i} of {total}: "
 msgstr "{total}件中{i}件目の依頼： "
 
+#. placeholders: {prefix}, {destination}
+msgid "{prefix}Reposition to {destination} by ferry."
+msgstr ""
+
 #. placeholders: {grouped}
 #. one sentence of a longer line
 msgid "Pays {grouped} dollars."
@@ -20729,6 +20778,14 @@ msgid ""
 "{prefix}Reposition, empty, to {destination}, {distance_text}. Pays "
 "{grouped} dollars."
 msgstr "{prefix}{destination}への空荷回送、{distance_text}。報酬は{grouped}ドル。"
+
+#. placeholders: {town}
+msgid "By the ferry from {town}"
+msgstr ""
+
+#. placeholders: {distance}, {town}
+msgid "{distance} and the ferry from {town}"
+msgstr ""
 
 msgid "a drive"
 msgstr "運転"
@@ -21231,21 +21288,33 @@ msgid " Cycle clock reset."
 msgstr " サイクルの時計をリセットしました。"
 
 #. placeholders: {grouped}
+msgid ""
+" You have {grouped} dollars. The rest of the fare goes on what you owe."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "The rest of the fare goes on what you owe."
+msgstr ""
+
+msgid " The fare goes on what you owe."
+msgstr ""
+
+#. placeholders: {grouped}
 msgid "Board for {grouped} dollars"
 msgstr ""
 
-#. placeholders: {sails}
-#. one sentence of a longer line
-msgid "Sails {sails}."
-msgstr ""
-
-#. placeholders: {sails}, {arrives}, {span_text}
-msgid "Sails {sails}. You arrive {arrives}. {span_text} off duty."
+#. placeholders: {sails}, {arrives}, {span_text}, {owed}
+msgid "Sails {sails}. You arrive {arrives}. {span_text} off duty.{owed}"
 msgstr ""
 
 #. placeholders: {arrives}
 #. one sentence of a longer line
 msgid "You arrive {arrives}."
+msgstr ""
+
+#. placeholders: {span_text}, {owed}
+#. one sentence of a longer line
+msgid "{span_text} off duty.{owed}"
 msgstr ""
 
 #. placeholders: {city}, {sails}, {arrives}, {grouped}
@@ -21259,6 +21328,38 @@ msgstr ""
 #. placeholders: {span_text}
 #. one sentence of a longer line
 msgid "{span_text} aboard."
+msgstr ""
+
+#. placeholders: {town}, {sails}, {check_in}
+msgid ""
+"Booked on the ferry from {town}: sails {sails}, check in by {check_in}."
+msgstr ""
+
+#. placeholders: {grouped}
+msgid " The fare, {grouped} dollars, comes out of this load's pay."
+msgstr ""
+
+#. placeholders: {receiver}, {town}
+msgid "Dispatch routed you to {receiver} by the ferry from {town}. "
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Dispatch has no load for you here."
+msgstr ""
+
+#. placeholders: {destination}, {sails}, {arrives}, {span_text}
+msgid ""
+"Dispatch has no load for you here. The carrier pays your ferry to "
+"{destination}. Sails {sails}. You arrive {arrives}. {span_text} off duty."
+msgstr ""
+
+#. placeholders: {destination}
+#. one sentence of a longer line
+msgid "The carrier pays your ferry to {destination}."
+msgstr ""
+
+#. placeholders: {sails}
+msgid "Sails {sails}."
 msgstr ""
 
 msgid "job"
@@ -28606,6 +28707,9 @@ msgstr "{facility}に入ります。"
 msgid "Pulling into the destination facility."
 msgstr "目的地の施設に入ります。"
 
+msgid "Parked at the ferry terminal."
+msgstr ""
+
 msgid "Parked at destination. Dock and deliver."
 msgstr "目的地に駐車しました。荷降ろし場に着けて配達してください。"
 
@@ -31660,6 +31764,48 @@ msgstr "{finish}で完了します。"
 msgid "Stopping required before delivery settlement."
 msgstr "配達の精算の前に停車が必要です。"
 
+#. placeholders: {city}
+#. one sentence of a longer line
+msgid "Checked in for the ferry to {city}."
+msgstr ""
+
+#. placeholders: {city}, {sails}
+msgid "Checked in for the ferry to {city}. Sails {sails}."
+msgstr ""
+
+#. placeholders: {sails}
+#. one sentence of a longer line
+msgid "Rebooked for {sails}."
+msgstr ""
+
+#. placeholders: {city}, {sailed}
+#. one sentence of a longer line
+msgid "The ferry to {city} sailed {sailed}."
+msgstr ""
+
+#. placeholders: {city}, {sailed}, {sails}
+msgid "The ferry to {city} sailed {sailed}. Rebooked for {sails}."
+msgstr ""
+
+msgid "Board the ferry"
+msgstr ""
+
+#. placeholders: {sails}, {arrives}, {span_text}, {fare}
+msgid "Sails {sails}. You arrive {arrives}. {span_text} off duty.{fare}"
+msgstr ""
+
+#. placeholders: {span_text}, {fare}
+#. one sentence of a longer line
+msgid "{span_text} off duty.{fare}"
+msgstr ""
+
+msgid "Saves the drive at this stop."
+msgstr "この停車地で運転を保存します。"
+
+#. placeholders: {name}
+msgid "Saved at {name}."
+msgstr "{name}で保存しました。"
+
 msgid "Route"
 msgstr "ルート"
 
@@ -33135,10 +33281,6 @@ msgid ""
 msgstr ""
 "{volume_text}を{grouped}ドルで給油しました。所持金は{grouped2}ドルです。給油にかかった時間は{f}分。{margin}。"
 "{loyalty_text}"
-
-#. placeholders: {name}
-msgid "Saved at {name}."
-msgstr "{name}で保存しました。"
 
 msgid "Shut the engine off before you fuel."
 msgstr "給油の前にエンジンを切ってください。"
@@ -34661,9 +34803,6 @@ msgid ""
 msgstr ""
 "15分の勤務外の時間です。コーヒーで疲労が少し和らぎますが、効き目は2時間で切れ、それまでに2杯目を飲んでも効果はありません。30分の休憩の規則は満たし"
 "ません。"
-
-msgid "Saves the drive at this stop."
-msgstr "この停車地で運転を保存します。"
 
 #. one sentence of a longer line
 msgid "Break requirement reset."
@@ -37354,6 +37493,10 @@ msgstr "積み込み済み"
 
 msgid "picking up for"
 msgstr "積み込みに向かう先"
+
+#. placeholders: {facility}
+msgid "at {facility}"
+msgstr ""
 
 #. placeholders: {facility}
 msgid "on the road to {facility}"

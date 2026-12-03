@@ -22,6 +22,7 @@ pub mod cross_border;
 #[cfg(test)]
 mod cross_border_tests;
 mod deadline;
+pub mod ferry_lane;
 pub mod hazmat;
 pub mod hos_stops;
 #[cfg(test)]
@@ -187,6 +188,8 @@ pub struct Job {
     /// How fast the shipper needs it: a hot load pays more on a tight
     /// deadline, a flexible delivery less on a wide one.
     pub urgency: LoadUrgency,
+    /// A load that rides a ferry: its crossing, fare and passage.
+    pub ferry: Option<ferry_lane::FerryLoad>,
 }
 
 /// Seasonal weight restriction recorded when a job is dispatched.
@@ -281,6 +284,7 @@ impl Job {
             team: false,
             hazmat: hazmat::default_commodity(cargo.key),
             urgency: LoadUrgency::Standard,
+            ferry: None,
         }
     }
 
@@ -554,7 +558,10 @@ impl Job {
     /// window earns the full flat bonus, with no extra reward for racing in
     /// far ahead of the appointment. `on_time_bonus` defaults to 0.15.
     pub fn payout(&self, hours_taken: f64, damage_pct: f64, on_time_bonus: f64) -> f64 {
-        let mut pay = self.pay;
+        // A ferry fare in the pay passes through to the ship: no bonus,
+        // late cut or damage cut applies to it.
+        let fare = self.ferry_fare_usd();
+        let mut pay = (self.pay - fare).max(0.0);
         if hours_taken <= self.deadline_game_h {
             pay *= 1.0 + on_time_bonus;
         } else {
@@ -566,7 +573,7 @@ impl Job {
         } else {
             pay *= (1.0 - damage_pct / 200.0).max(0.7);
         }
-        round_py_n(pay, 2)
+        round_py_n(pay + fare, 2)
     }
 
     /// `job.payout(hours_taken, damage_pct)` with the default on-time bonus.
@@ -675,6 +682,11 @@ pub fn job_payload(job: &Job) -> Map<String, Value> {
             if job.dispatched_mi > 0.0 {
                 map.insert("dispatched_mi".into(), json!(job.dispatched_mi));
             }
+            if let Some(ferry) = &job.ferry {
+                if let Ok(value) = serde_json::to_value(ferry) {
+                    map.insert("ferry".into(), value);
+                }
+            }
             map
         }
         _ => unreachable!("json! object"),
@@ -769,6 +781,9 @@ pub fn job_from_payload(data: &Map<String, Value>) -> Option<Job> {
         job.hazmat = Some(material);
     }
     job.urgency = LoadUrgency::from_key(data.get("urgency").and_then(Value::as_str).unwrap_or(""));
+    job.ferry = data
+        .get("ferry")
+        .and_then(|v| serde_json::from_value(v.clone()).ok());
     Some(job)
 }
 

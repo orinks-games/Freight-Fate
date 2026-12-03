@@ -47,6 +47,7 @@ bookmarks usable.
 
 ## 1.9 in flight (ships from `dev` and `main`)
 
+- [x] (Found along the way) A scenario's `market_seed` set the seed but kept the multipliers a fresh career drew from an unseeded one, so one board script paid differently on each run of one build (360 and 392 dollars for the same Haines load). A scenario now builds the market from its seed. Fixed 2026-12-01.
 - [x] (Found along the way) Drivers stay on duty through pauses, the pickup dock, the terminal between loads and real-time hauls (2026-11-29); see [November 29](#november-29-duty-status-as-a-state-machine-found-along-the-way).
 - [x] (Found along the way) On Android no typed letter reached a text field, so a new career could only be named Driver (Pixel 10 Pro, 2026-11-30). SDL's Android Java sends a typed character's press and release before its `TextInput`, and the pump paired text only with a press immediately before it. Android now takes the iOS soft-keyboard pairing (`translate_events_with`). Fixed 2026-11-30.
 - [ ] (Found along the way) Typing on Android with TalkBack suspended: the name field raises Gboard, which a blind player cannot use without TalkBack, and the touch help says to type on it. Needs a design from the owner (an in-game talking keyboard with explore by touch and lift to type, a gesture letter picker, or asking the player to resume TalkBack to type).
@@ -5636,10 +5637,37 @@ branch. The older Phase A/B plan checklists are not a live completion list.
 - [ ] **Cabins.** A cabin aboard changes nothing; the span stays off duty
       (FMCSA guidance on 395.2, question 12).
 - [ ] **A driven ramp.** Boarding and coming off the ship are not driven.
-- [ ] **Loads that ride a ferry (Brief C)**, company drivers included. The
-      operator takes no trailer over 48 feet, no vehicle over 70 feet on the
-      Bellingham ships or 60 feet on the Aurora and the day boats, and no
-      truck over 70,000 pounds gross, so a 53-foot trailer cannot board.
+- [x] **Loads that ride a ferry (Brief C)**, company drivers included. A
+      load goes by ferry only when the road is closed to the carrier or over
+      its mileage cap: one trailer of 48 feet or less, under 70,000 pounds
+      gross, never placarded, on the Bellingham ships (the loaded truck is
+      69 feet; the day boats and the Aurora take 60). The drive ends at the
+      terminal, the truck checks in or is rebooked, boards, and drives on
+      from the far port. A stranded company driver in Haines or Skagway is
+      repositioned by ferry. `docs/ferry-design.md` has the rules.
+- [ ] (Found along the way) **No building-supply receiver in Haines or
+      Skagway.** Only the grocery stores could be sourced (Howser's IGA,
+      Fairway Skagway); the Haines hardware store's page names no address,
+      so it was left out, and flatbed freight to those towns has no dock.
+- [ ] (Found along the way) **Ferry loads leave only on the Bellingham
+      ships.** The day boats and the Aurora are 60 feet, under the loaded
+      truck's 69, so the Haines-Skagway and Whittier-Valdez crossings carry
+      no freight.
+- [x] (Found along the way) **An owner-operator stuck in a port town.**
+      Leased to a carrier without Canadian authority, in Skagway with an
+      empty board, no road for the bobtail row and less cash than the fare,
+      nothing caught them. Fixed by the director's ruling 3: they may board
+      for a town with a load, and the fare goes on what they owe.
+- [x] (Found along the way) **An owner-operator's Canadian authority was
+      their last carrier's.** Answered by the authority application (PR
+      917) and the independent's own board (PR 919): a leased owner-operator
+      runs under the carrier they are leased to, an independent under their
+      own authority. Ferry lanes, the ferry relay and ruling 3 ask the same
+      authority (2026-12-01). An independent without Canadian authority in
+      Skagway meets an empty board and no town by road, so ruling 3 lets
+      them board for Bellingham on what they owe. With it, Whitehorse is 110
+      miles by road and the ruling does not apply. In Anchorage, without it
+      no load leaves Alaska, since the road to Haines crosses the Yukon.
 - [ ] **Ferry-only towns (Brief D):** Juneau, Ketchikan, Kodiak, Cordova.
 - [ ] **Newfoundland ferry** (Marine Atlantic, North Sydney to Port aux
       Basques).

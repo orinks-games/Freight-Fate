@@ -40,6 +40,7 @@
 //! The exact wording of both rules, with links, is in `docs/ferry-design.md`.
 
 use chrono::{Datelike, NaiveDateTime, Weekday};
+use serde::{Deserialize, Serialize};
 
 use crate::data::ferries::{CalendarDay, FerryData, FerryRoute};
 use crate::data::world::World;
@@ -54,7 +55,7 @@ use crate::sim::tunnel::wait_text;
 pub const FERRY_DUTY_NOTE: &str = "ferry crossing";
 
 /// One sailing a driver can board, on the career clock (`game_hours`).
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Sailing {
     /// Port codes, as `ferries.json` names them.
     pub from: String,
@@ -73,7 +74,10 @@ impl Sailing {
 
 /// Where a ferry passage stands. `None` is the usual state; a passage from
 /// the terminal walks Booked, Waiting, Aboard and Landed inside one confirm.
-#[derive(Debug, Clone, PartialEq, Default)]
+/// A load that rides a ferry carries it in its save: Booked on the road to
+/// the port, Waiting at the terminal, Landed on the road from the far port.
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[serde(tag = "state", content = "sailing", rename_all = "snake_case")]
 pub enum FerryPassage {
     /// No ferry in play.
     #[default]
@@ -209,13 +213,15 @@ impl FerryClock {
     }
 }
 
-/// The next sailing of `route` that a truck at the port at career hour
-/// `now_h` can still check in for, read on the calendar the player hears.
+/// The next sailing of `route` that a truck `length_ft` long, at the port at
+/// career hour `now_h`, can still check in for, read on the calendar the
+/// player hears. A sailing whose ship takes nothing that long is passed by.
 pub fn next_sailing(
     route: &FerryRoute,
     from_zone: TimeZone,
     now_h: f64,
     clock: FerryClock,
+    length_ft: f64,
 ) -> Option<Sailing> {
     let now_cal = now_h + clock.shift_h;
     let local_now = to_local(now_cal, from_zone);
@@ -227,6 +233,9 @@ pub fn next_sailing(
         let day_local = day_start + f64::from(day) * 24.0;
         let day_cal = day_local - from_zone.offset_h;
         for departure in route.departures_on(clock.day(day_cal + 12.0, from_zone)) {
+            if departure.pattern.vehicle_limit.max_length_ft + 1e-9 < length_ft {
+                continue;
+            }
             let departs_cal = day_cal + f64::from(departure.departs_minute) / 60.0;
             if departs_cal - check_in_h + 1e-9 < now_cal {
                 continue;
@@ -252,15 +261,20 @@ pub fn port_zone(world: &World, data: &FerryData, code: &str) -> TimeZone {
         .unwrap_or(EASTERN)
 }
 
-/// The overall length the fare is charged on: the tractor by its cab, and
-/// the trailer when one is hooked (`trailer_ft`).
-pub fn truck_length_ft(data: &FerryData, truck_key: &str, trailer_ft: Option<f64>) -> f64 {
+/// The overall length the fare is charged on and the ship must take: the
+/// tractor by its cab when it runs alone, and a published tractor with a
+/// 48-foot semitrailer when it is under a load (`LoadLimits::loaded_length_ft`).
+/// Tractor and trailer lengths are never added end to end: they overlap over
+/// the fifth wheel.
+pub fn truck_length_ft(data: &FerryData, truck_key: &str, loaded: bool) -> f64 {
+    if loaded {
+        return data.load_limits.loaded_length_ft.value;
+    }
     let lengths = &data.tractor_length_ft;
-    let tractor = match truck_model(truck_key) {
+    match truck_model(truck_key) {
         Some(model) if model.cab == CAB_DAY => lengths.day_cab,
         _ => lengths.sleeper,
-    };
-    tractor + trailer_ft.unwrap_or(0.0)
+    }
 }
 
 /// The fare for the truck as it stands, whole dollars.
@@ -347,17 +361,30 @@ pub struct PassageOutcome {
     pub to_city: String,
 }
 
-/// Move a career across on `sailing`: cash less the fare, the clock to the
-/// docking time, the wait and the crossing off duty on the logbook, fatigue
-/// rested as a sleep of that length, the market and calendar advanced, the
-/// career at the far terminal under that port's hours rules, and the board
-/// cache cleared. `None` when the sailing names a port the data lacks.
-pub fn apply_passage(
+/// Who pays a fare when the ship sails.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum FarePayer {
+    /// Taken from the driver's cash now: an owner-operator at the terminal.
+    Driver,
+    /// Not the driver's cash: a company driver's carrier pays it, or it is
+    /// settled with the load (an owner-operator short of cash under a load,
+    /// as a toll is). The caller books it where it belongs.
+    NotFromCash,
+}
+
+/// The work every passage shares, whatever the truck carries: the fare when
+/// the driver pays it, the clock to the docking time, the wait and the
+/// crossing off duty on the logbook, fatigue rested as a sleep of that
+/// length, the market and calendar advanced, and the far port's hours rules.
+/// Where the career is parked, and the board, are the callers' business.
+fn cross(
     profile: &mut Profile,
     world: &World,
     data: &FerryData,
     sailing: &Sailing,
     fare_usd: f64,
+    payer: FarePayer,
+    place: &str,
 ) -> Option<PassageOutcome> {
     let from = data.port(&sailing.from)?;
     let to = data.port(&sailing.to)?;
@@ -366,11 +393,12 @@ pub fn apply_passage(
     let start = profile.game_hours;
     let end = sailing.arrives_h.max(start);
     let span_min = (end - start) * 60.0;
-    profile.spend(fare_usd);
-    let place = profile.parked_at(world).name;
+    if payer == FarePayer::Driver {
+        profile.spend(fare_usd);
+    }
     profile
         .duty_log
-        .record("off_duty", start, end, &place, FERRY_DUTY_NOTE);
+        .record("off_duty", start, end, place, FERRY_DUTY_NOTE);
     profile.game_hours = end;
     let cycle_before = profile.hos.cycle_used_min();
     profile.hos.off_duty(span_min);
@@ -379,9 +407,6 @@ pub fn apply_passage(
     profile.repay_stimulant_loan(end);
     let day = profile.market_day();
     profile.market.advance_to(day);
-    profile.current_city = to.city.clone();
-    profile.parked_facility = to.terminal.clone();
-    profile.dispatch_board_cache = None;
     let state = world
         .city(&to.city)
         .map(|c| c.state.clone())
@@ -397,6 +422,55 @@ pub fn apply_passage(
         from_city: from.city.clone(),
         to_city: to.city.clone(),
     })
+}
+
+/// Move a career across on `sailing` from the terminal, with no load: the
+/// passage ([`cross`], the driver paying), then the career parked at the far
+/// terminal and the board cache cleared. `None` when the sailing names a
+/// port the data lacks.
+pub fn apply_passage(
+    profile: &mut Profile,
+    world: &World,
+    data: &FerryData,
+    sailing: &Sailing,
+    fare_usd: f64,
+) -> Option<PassageOutcome> {
+    apply_passage_paid_by(profile, world, data, sailing, fare_usd, FarePayer::Driver)
+}
+
+/// [`apply_passage`] with `payer` saying whose cash the fare comes from: the
+/// carrier's, for a company driver dispatch sends home on the ship from a
+/// port town with no road out for that carrier.
+pub fn apply_passage_paid_by(
+    profile: &mut Profile,
+    world: &World,
+    data: &FerryData,
+    sailing: &Sailing,
+    fare_usd: f64,
+    payer: FarePayer,
+) -> Option<PassageOutcome> {
+    let place = profile.parked_at(world).name;
+    let outcome = cross(profile, world, data, sailing, fare_usd, payer, &place)?;
+    let to = data.port(&sailing.to)?;
+    profile.current_city = to.city.clone();
+    profile.parked_facility = to.terminal.clone();
+    profile.dispatch_board_cache = None;
+    Some(outcome)
+}
+
+/// Move a career across on `sailing` under a load: the same passage, with
+/// `payer` saying whose cash the fare comes from. The drive, the job and the
+/// board are left alone; the game starts the drive from the far terminal.
+pub fn apply_load_passage(
+    profile: &mut Profile,
+    world: &World,
+    data: &FerryData,
+    sailing: &Sailing,
+    fare_usd: f64,
+    payer: FarePayer,
+) -> Option<PassageOutcome> {
+    let place = data.port(&sailing.from)?.terminal.clone();
+    cross(profile, world, data, sailing, fare_usd, payer, &place)
 }
 
 #[cfg(test)]

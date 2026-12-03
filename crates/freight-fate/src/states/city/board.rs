@@ -6,6 +6,7 @@ use std::collections::HashSet;
 
 use serde_json::Value;
 
+use ff_core::data::ferries::ferries;
 use ff_core::models::business::{
     build_business_settlement, has_weigh_station_transponder, is_owner_operator,
     BusinessSettlement, SettlementTerms, INDEPENDENT_AUTHORITY,
@@ -21,7 +22,7 @@ use ff_core::models::profile::Profile;
 use ff_core::models::trailers::{
     compatible_with_programs, owned_trailer_for_cargo, required_program_text,
 };
-use ff_core::pyfmt::fmt_grouped;
+use ff_core::pyfmt::{fmt_grouped, round_py_n};
 use ff_core::sim::hos::limits;
 
 use crate::app::{GameContext, Say, SharedState};
@@ -77,12 +78,19 @@ fn assignment_ends(p: &Profile) -> String {
 fn settlement_for(p: &Profile, job: &Job, with_reputation: bool) -> BusinessSettlement {
     let owned: Vec<String> = p.visible_owned_trailers();
     let owned_refs: Vec<&str> = owned.iter().map(String::as_str).collect();
+    // An owner-operator buys the ferry ticket at the terminal, so the
+    // board's take-home counts the fare.
+    let fare = if is_owner_operator(&p.business_status) {
+        job.ferry_fare_usd()
+    } else {
+        0.0
+    };
     build_business_settlement(
         &p.business_status,
         job,
         job.pay,
         true,
-        0.0,
+        fare,
         &SettlementTerms {
             carrier_key: Some(&p.carrier_key),
             owned_trailers: &owned_refs,
@@ -194,6 +202,59 @@ pub fn trailer_note(p: &Profile, job: &Job) -> String {
     )
 }
 
+/// Book each ferry load on the sailing the truck can make from this board:
+/// the drive to the shipper, check-in and loading first, then the road to
+/// the port at the estimate's pace. The deadline follows the booking.
+/// The road the first drive of this load runs: to the departure port for a
+/// load booked on a ferry, else to the receiver. `None` when the drive is
+/// the town's own streets, or there is no road.
+pub(crate) fn first_drive_route(
+    world: &ff_core::data::world::World,
+    job: &Job,
+) -> Option<ff_core::data::world_models::Route> {
+    let to = job
+        .ferry
+        .as_ref()
+        .filter(|f| !f.crossed())
+        .map_or(job.destination.as_str(), |f| f.depart_city.as_str());
+    if world.resolve_city_key(&job.origin) == world.resolve_city_key(to) {
+        return None;
+    }
+    world.supported_route(&job.origin, to, None).ok().flatten()
+}
+
+/// The miles of that first drive.
+pub(crate) fn first_drive_mi(job: &Job) -> f64 {
+    job.ferry
+        .as_ref()
+        .filter(|f| !f.crossed())
+        .map_or(job.distance_mi, |f| f.to_port_mi)
+}
+
+pub(crate) fn rebook_ferry_loads(ctx: &mut GameContext, jobs: &mut [Job]) {
+    let Some(data) = ferries() else {
+        return;
+    };
+    let clock = super::ferry::ferry_clock(ctx);
+    let now = profile(ctx).game_hours;
+    for job in jobs.iter_mut().filter(|job| job.ferry_ahead()) {
+        // A reposition by ferry leaves from here, with nothing to load.
+        let loaded_departure_h = if job.bobtail {
+            0.0
+        } else {
+            pickup_drive_hours(ctx, job) + (PICKUP_CHECK_IN_MIN + PICKUP_LOADING_MIN) / 60.0
+        };
+        let world = ctx.world;
+        if let Some(deadline) = job
+            .ferry
+            .as_mut()
+            .and_then(|f| f.rebook_from(world, data, now + loaded_departure_h, clock))
+        {
+            job.deadline_game_h = round_py_n(deadline, 1);
+        }
+    }
+}
+
 /// What the listed amounts on the board mean for this business status:
 /// the help on a job's pay line (F1 on it in the job details).
 pub(super) fn pay_basis_note(status: &str) -> &'static str {
@@ -223,6 +284,8 @@ fn market_preview(business: &BusinessSettlement) -> String {
 pub struct JobBoardState {
     menu: MenuCore<Self>,
     pub jobs: Vec<Job>,
+    /// The help on a reposition by ferry, read with the board's clock.
+    reposition_help: Option<String>,
     /// Mode, accept gate and recommendation: moved only through
     /// [`JobBoardState::advance`].
     board: DispatchBoard,
@@ -238,6 +301,7 @@ impl JobBoardState {
             jobs,
             board: DispatchBoard::default(),
             session_declined: HashSet::new(),
+            reposition_help: None,
         };
         state.plan(ctx);
         if state.assigned_mode() {
@@ -335,12 +399,16 @@ impl JobBoardState {
         let queue = self.board.assigned_queue().to_vec();
         let index = queue[0];
         let job = &self.jobs[index];
-        let assignment_help = if job.bobtail {
+        let assignment_help = if let Some(help) = self.ferry_help(job) {
+            help
+        } else if job.bobtail {
             "Dispatch is sending you empty, with no pickup. After you accept, Route \
              planning lists rest, fuel, tolls and weather."
+                .to_string()
         } else {
             "Dispatch assigned this load. Accepting starts the empty drive to the pickup. \
              After pickup, Route planning lists rest, fuel, tolls and weather."
+                .to_string()
         };
         let mut items = vec![MenuItem::new(
             format!("Assigned load: {}", self.describe(ctx, job, None)),
@@ -389,7 +457,12 @@ impl JobBoardState {
             .iter()
             .map(|&i| &self.jobs[i])
             .map(|job| {
-                if job.bobtail {
+                if job.bobtail && job.ferry.is_some() {
+                    format!(
+                        "a reposition to {} by ferry, no cargo",
+                        job.spoken_destination()
+                    )
+                } else if job.bobtail {
                     format!(
                         "a reposition to {}, \
                          {}, no cargo",
@@ -554,8 +627,8 @@ impl JobBoardState {
         let hos = &profile(ctx).hos;
         let mode = &ctx.settings.hos_mode;
         let enters_us = matches!(
-            ctx.world.supported_route(&job.origin, &job.destination, None),
-            Ok(Some(route)) if !cross_border::route_stays_in_canada(&route)
+            first_drive_route(ctx.world, job),
+            Some(route) if !cross_border::route_stays_in_canada(&route)
         );
         if hos.rules.is_canadian() && enters_us {
             if let Some(us) = hos.us_hours_readout(mode) {
@@ -576,10 +649,7 @@ impl JobBoardState {
         let Some((drive_limit, duty_limit, _break_after)) = limits(&ctx.settings.hos_mode) else {
             return false;
         };
-        let Ok(Some(route)) = ctx
-            .world
-            .supported_route(&job.origin, &job.destination, None)
-        else {
+        let Some(route) = first_drive_route(ctx.world, job) else {
             return false;
         };
         // Pickup check-in and loading are on-duty work before the first route
@@ -846,6 +916,10 @@ impl JobBoardState {
     /// phase entirely, the same city-to-city drive BobtailDestState._start
     /// builds for a self-serve bobtail.
     fn accept_reposition(&mut self, ctx: &mut GameContext, index: usize) {
+        if self.jobs[index].ferry.is_some() {
+            self.accept_ferry_reposition(ctx, index);
+            return;
+        }
         let job = self.jobs[index].clone();
         let route = ctx
             .world
@@ -879,6 +953,42 @@ impl JobBoardState {
                 LaunchAnnouncement::Line(line),
             ),
         );
+    }
+}
+
+impl JobBoardState {
+    /// The help on a reposition by ferry; None for any other row.
+    fn ferry_help(&self, job: &Job) -> Option<String> {
+        (job.bobtail && job.ferry.is_some())
+            .then(|| self.reposition_help.clone())
+            .flatten()
+    }
+
+    /// Read the help a reposition by ferry carries, on the board's clock.
+    pub(crate) fn read_reposition_help(&mut self, ctx: &mut GameContext) {
+        self.reposition_help = self
+            .jobs
+            .iter()
+            .find(|job| job.bobtail && job.ferry.is_some())
+            .cloned()
+            .and_then(|job| super::ferry::reposition_help(ctx, &job));
+    }
+
+    /// A reposition by ferry boards straight from the board: the docking
+    /// line, then the terminal in the far town. A sailing gone by is
+    /// rebooked and the row stays.
+    fn accept_ferry_reposition(&mut self, ctx: &mut GameContext, index: usize) {
+        let mut job = self.jobs[index].clone();
+        let boarded = super::ferry::board_reposition(ctx, &mut job);
+        if !boarded {
+            self.jobs[index] = job;
+            self.read_reposition_help(ctx);
+            self.refresh(ctx, true);
+            return;
+        }
+        ctx.mark_meaningful_play(MeaningfulPlayReason::JobAccepted);
+        ctx.pop_state_with(true, false);
+        ctx.replace_state(crate::states::city::CityMenuState::new(ctx, true));
     }
 }
 
@@ -936,7 +1046,9 @@ impl Menu for JobBoardState {
             if !locked.is_empty() {
                 label = label.replacen("Job ", "Locked job ", 1);
             }
-            let help_text = if job.bobtail {
+            let help_text = if let Some(help) = self.ferry_help(job) {
+                help
+            } else if job.bobtail {
                 format!(
                     "Dispatch is sending you empty to {}. After you \
                      accept, Route planning lists rest, fuel, tolls \
@@ -968,7 +1080,14 @@ impl Menu for JobBoardState {
                 if let Some(index) = self.focused_job() {
                     let board: SharedState = ctx.state().expect("the board is the active state");
                     let job = self.jobs[index].clone();
-                    ctx.push_state(JobDetailState::new(board, job, index));
+                    // A reposition by ferry has no miles or pay to detail:
+                    // F1 reads the sailing, the arrival and who pays.
+                    if let Some(help) = self.ferry_help(&job) {
+                        ctx.say(&help);
+                        return;
+                    }
+                    let ferry = super::ferry::load_booking_line(ctx, &job);
+                    ctx.push_state(JobDetailState::new(board, job, index).with_ferry_line(ferry));
                     return;
                 }
             }

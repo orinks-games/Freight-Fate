@@ -46,6 +46,31 @@ impl<'w> JobBoard<'w> {
         carrier.lane_cap_mi(level_cap, end(origin), end(destination))
     }
 
+    /// The carrier's run band ceiling where it caps this lane, `None` where
+    /// the level alone does (`Carrier::lane_band_max_mi`), and always `None`
+    /// for a driver on their own authority, who has no run band.
+    pub(crate) fn lane_band_max_mi(
+        &self,
+        carrier_key: &str,
+        origin: &str,
+        destination: &str,
+    ) -> Option<f64> {
+        let carrier = self.carrier_record(carrier_key)?;
+        let end = |key: &str| {
+            let (country, state_code) = self
+                .world
+                .cities
+                .get(key)
+                .map(|c| (c.country.as_str(), c.state_code.as_str()))
+                .unwrap_or(("US", ""));
+            LaneEnd {
+                country,
+                state_code,
+            }
+        };
+        carrier.lane_band_max_mi(end(origin), end(destination))
+    }
+
     /// Whether this carrier may send a load from `origin` to `destination`
     /// as far as its highway home state goes: always, unless the load is a
     /// run out of that state to a town whose sites ship nothing, at this

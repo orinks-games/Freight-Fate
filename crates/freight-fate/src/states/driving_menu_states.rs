@@ -29,6 +29,7 @@ mod badges;
 mod commands;
 mod drive_ref;
 mod facility_arrival;
+pub mod ferry_terminal;
 mod status;
 mod stop_purpose;
 
@@ -37,6 +38,7 @@ pub use arrival::{settlement_hours, ArrivalState};
 pub use commands::{command_group_label, command_list_rows, CommandListRow, DrivingCommandsState};
 pub use drive_ref::{keep_rows, push_over_drive, replace_drive_with, DriveRef};
 pub use facility_arrival::FacilityArrivalState;
+pub use ferry_terminal::FerryTerminalState;
 pub use status::{DrivingStatusScreenState, DrivingStatusState};
 pub use stop_purpose::StopPurposeState;
 

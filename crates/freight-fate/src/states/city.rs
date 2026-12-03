@@ -51,7 +51,7 @@ mod board;
 mod choose_carrier;
 mod close_out;
 mod extras;
-mod ferry;
+pub(crate) mod ferry;
 mod held_load;
 mod terminal;
 mod truck_status;
@@ -406,23 +406,10 @@ fn py_repr_sorted_items(key: &Value) -> String {
 /// Open the dispatch board: restore the cached board when it is still
 /// current, else build a fresh one and cache it. Pushes the board and
 /// returns its jobs.
-pub fn open_freight_market(ctx: &mut GameContext) -> Vec<Job> {
-    if profile(ctx).is_unassigned_company_driver() {
-        // No carrier, no dispatcher: say so instead of an empty board.
-        ctx.audio.play("ui/error");
-        ctx.say(
-            "You have no carrier, so there is no dispatch board. Choose Apply to a carrier \
-             at the terminal to take a seat.",
-        );
-        return Vec::new();
-    }
-    // An application that came due since the terminal last looked is
-    // approved before the board is drawn, so the board and the line agree.
-    if let Some(line) = profile_mut(ctx).approve_border_authority_if_due(false) {
-        ctx.save_profile();
-        ctx.audio.play("ui/notify");
-        ctx.say_with(line, Say::queued());
-    }
+/// The dispatch board's jobs as the driver would open them: the cached
+/// board when it is still current, else a fresh one, cached. The second
+/// value is the playtest lever's note, when a lever forced a load.
+pub(crate) fn dispatch_board_jobs(ctx: &mut GameContext) -> (Vec<Job>, String) {
     let world = ctx.world;
     let (key, cache, hos) = {
         let p = profile_mut(ctx);
@@ -439,8 +426,13 @@ pub fn open_freight_market(ctx: &mut GameContext) -> Vec<Job> {
     if let Some(seed) = seed {
         ctx.dispatch_board_seed = Some(seed.wrapping_add(1));
     }
-    let mut board =
-        JobBoard::new(world, seed, Some(&hos)).with_calendar_hours(dispatch_calendar_hours(ctx));
+    // Ferry loads are booked on the sailing the driver hears at the
+    // terminal: the timetable read on the same calendar.
+    let ferry_clock = crate::states::city::ferry::ferry_clock(ctx);
+    let now_h = profile(ctx).game_hours;
+    let mut board = JobBoard::new(world, seed, Some(&hos))
+        .with_calendar_hours(dispatch_calendar_hours(ctx))
+        .with_ferry_clock(now_h, ferry_clock);
     let mut lever_note = String::new();
     let mut jobs: Option<Vec<Job>> = None;
     if let Some(cache) = cache.as_ref().and_then(Value::as_object) {
@@ -540,7 +532,32 @@ pub fn open_freight_market(ctx: &mut GameContext) -> Vec<Job> {
             fresh
         }
     };
-    ctx.push_state(JobBoardState::new(ctx, jobs.clone()));
+    let mut jobs = jobs;
+    board::rebook_ferry_loads(ctx, &mut jobs);
+    (jobs, lever_note)
+}
+
+pub fn open_freight_market(ctx: &mut GameContext) -> Vec<Job> {
+    if profile(ctx).is_unassigned_company_driver() {
+        // No carrier, no dispatcher: say so instead of an empty board.
+        ctx.audio.play("ui/error");
+        ctx.say(
+            "You have no carrier, so there is no dispatch board. Choose Apply to a carrier \
+             at the terminal to take a seat.",
+        );
+        return Vec::new();
+    }
+    // An application that came due since the terminal last looked is
+    // approved before the board is drawn, so the board and the line agree.
+    if let Some(line) = profile_mut(ctx).approve_border_authority_if_due(false) {
+        ctx.save_profile();
+        ctx.audio.play("ui/notify");
+        ctx.say_with(line, Say::queued());
+    }
+    let (jobs, lever_note) = dispatch_board_jobs(ctx);
+    let mut board_state = JobBoardState::new(ctx, jobs.clone());
+    board_state.read_reposition_help(ctx);
+    ctx.push_state(board_state);
     if !lever_note.is_empty() {
         // Queued behind the board announcement, which interrupts.
         ctx.say_with(lever_note, Say::queued());
@@ -595,6 +612,14 @@ pub(crate) fn warm_dispatch_board(world: &'static World, city: &str) {
 /// Seeded off the board's own cache key so the same board relays the same
 /// load every time it is reopened, exactly like the rest of the cached
 /// offers -- see dispatch_cache_key.
+/// The seed a relay's candidate boards draw from: the dispatch board's own
+/// cache key, so the towns it tests are the towns the board would.
+pub(crate) fn relay_seed(p: &Profile) -> i64 {
+    i64::from(crc32(
+        py_repr_sorted_items(&dispatch_cache_key(p)).as_bytes(),
+    ))
+}
+
 pub fn relay_load_for_board(ctx: &GameContext, key: &Value, local: &[Job]) -> Option<Job> {
     let p = profile(ctx);
     let status = if p.business_status.is_empty() {
@@ -632,6 +657,11 @@ pub fn relay_load_for_board(ctx: &GameContext, key: &Value, local: &[Job]) -> Op
     relay_load(world, &request, local, &nearby)
         .map(|relay| relay.job)
         .or_else(|| stranded.then(|| fallback_reposition(world, &request, &nearby))?)
+        .or_else(|| {
+            let data = ff_core::data::ferries::ferries()?;
+            stranded
+                .then(|| ff_core::models::jobs::relay::ferry_reposition(world, &request, data))?
+        })
 }
 
 /// FREIGHT_FATE_FORCE_DEST playtest lever: guarantee one load to the
@@ -770,6 +800,58 @@ pub struct DrivingLaunch {
     /// Set only by `start_loaded_drive`.
     pub resume: Option<LoadedDepartureResume>,
     pub announcement: LaunchAnnouncement,
+    /// The drive to the port, carried onto the drive from the far port.
+    pub ferry_carry: Option<FerryCarry>,
+}
+
+/// What a ferry load's drive to the port hands the drive from the far
+/// port: the truck as it was parked, and the load's running ledger (tolls,
+/// tickets, the wear it started with), so the settlement reads the whole
+/// load and not only the road after the crossing.
+pub struct FerryCarry {
+    pub truck: ff_core::sim::vehicle::TruckState,
+    pub tolls: Vec<ff_core::sim::trip_models::TollCharge>,
+    pub speeding_tickets: i64,
+    pub ticket_fines_paid: f64,
+    pub jake_zone_fines: i64,
+    pub jake_fines_paid: f64,
+    pub start_damage: f64,
+    pub start_tire_wear: f64,
+    pub start_brake_wear: f64,
+    pub start_engine_wear: f64,
+    pub drove_automatic: bool,
+}
+
+impl FerryCarry {
+    pub fn from_drive(d: &DrivingState) -> Self {
+        FerryCarry {
+            truck: d.trip.truck.clone(),
+            tolls: d.trip.toll_charges.clone(),
+            speeding_tickets: d.speeding_tickets,
+            ticket_fines_paid: d.ticket_fines_paid,
+            jake_zone_fines: d.jake_zone_fines,
+            jake_fines_paid: d.jake_fines_paid,
+            start_damage: d.start_damage,
+            start_tire_wear: d.start_tire_wear,
+            start_brake_wear: d.start_brake_wear,
+            start_engine_wear: d.start_engine_wear,
+            drove_automatic: d.drove_automatic,
+        }
+    }
+
+    fn apply(self, d: &mut DrivingState) {
+        d.trip.truck = self.truck;
+        d.trip.toll_charges = self.tolls;
+        d.speeding_tickets = self.speeding_tickets;
+        d.ticket_fines_paid = self.ticket_fines_paid;
+        d.jake_zone_fines = self.jake_zone_fines;
+        d.jake_fines_paid = self.jake_fines_paid;
+        d.start_damage = self.start_damage;
+        d.start_tire_wear = self.start_tire_wear;
+        d.start_brake_wear = self.start_brake_wear;
+        d.start_engine_wear = self.start_engine_wear;
+        d.drove_automatic = self.drove_automatic;
+    }
 }
 
 impl DrivingLaunch {
@@ -787,6 +869,7 @@ impl DrivingLaunch {
             start_hour: None,
             resume: None,
             announcement,
+            ferry_carry: None,
         }
     }
 }
@@ -832,13 +915,17 @@ pub fn launch_driving(ctx: &mut GameContext, launch: DrivingLaunch) {
         start_hour,
         resume,
         announcement,
+        ferry_carry,
     } = launch;
     // The board may have been cached before this shift's hours were spent,
     // and the pickup or deadhead can consume a duty window after acceptance.
     // Reconcile the deadline once, at the loaded departure, against the route
     // and legal hours the driver actually has. Resuming a snapshot does not
     // pass through this function, so a save cannot grant a fresh deadline.
-    let deadline_note = if phase == DRIVE_PHASE_DELIVERY {
+    // The drive from the far port keeps the deadline the booking set: the
+    // crossing and the road to it are already spent.
+    let crossed = job.ferry.as_ref().is_some_and(|f| f.crossed());
+    let deadline_note = if phase == DRIVE_PHASE_DELIVERY && !crossed {
         let clock = limits(&ctx.settings.hos_mode)
             .is_some()
             .then(|| &profile(ctx).hos);
@@ -874,6 +961,9 @@ pub fn launch_driving(ctx: &mut GameContext, launch: DrivingLaunch) {
     // what the summary reads before handing the route over.
     let route_for_line = route.clone();
     let mut driving = DrivingState::new(ctx, job, route, trip_seed, phase, start_hour);
+    if let Some(carry) = ferry_carry {
+        carry.apply(&mut driving);
+    }
     // The co-driver the dock offered rides in the sleeper for the whole
     // load, even when the player leaves at the wheel. Judged again on the
     // road, a full night's rest made the rest of the load one shift and

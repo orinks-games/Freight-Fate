@@ -1006,10 +1006,14 @@ impl ArrivalState {
         ));
         lines.extend(bonus_lines);
         lines.push(format!("Route: {}.", cities.join(" to ")));
-        lines.push(format!(
-            "Distance credited: {}.",
-            ctx.settings.distance_text(job.credited_mi(), false)
-        ));
+        // A ferry load with a port at both ends drove under a mile: no row
+        // says 0 miles.
+        if job.ferry.is_none() || job.credited_mi() >= 1.0 {
+            lines.push(format!(
+                "Distance credited: {}.",
+                ctx.settings.distance_text(job.credited_mi(), false)
+            ));
+        }
         lines.extend(condition_lines);
         lines.extend(career_lines);
         self.summary_lines = lines;

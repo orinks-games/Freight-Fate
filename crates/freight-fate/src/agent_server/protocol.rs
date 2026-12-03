@@ -346,7 +346,8 @@ fn tools_list() -> Value {
             "status",
             "The wheel's readouts in one call -- speed, speed limit, grade, what is \
              coming up, route status, the clock, fuel -- pressed as a player would \
-             and returned together with anything else heard meanwhile. Also reports \
+             and returned together with anything else heard meanwhile; with a menu \
+             on screen nothing is pressed. Also reports \
              CLOUD RESUME: Off, Idle, Checking, Cancelling, Done with counts, or Failed. At the wheel \
              it ends with one STATE line, not spoken: alertness (the fatigue band: \
              rested, worn, drowsy or severe), nod (awake, nodding or recovering, \
@@ -400,7 +401,11 @@ fn tools_list() -> Value {
              saved) and home_terminal_city. An HOURS line gives cycle_left (cycle \
              minutes left, or unenforced), restart_offer (none, fresh or finish: the \
              restart row on offer) and restart_rest_left (off-duty minutes the cycle \
-             restart still needs) and hos_rules (the rules the driver's logbook is under). An INPUT line \
+             restart still needs) and hos_rules (the rules the driver's logbook is under). Under a \
+             load or reposition that rides a ferry, a FERRY LOAD line gives the passage \
+             (booked, waiting, aboard, landed), the port codes, the sailing's check-in, \
+             departure and docking in career hours, the fare and whether it is a \
+             reposition. An INPUT line \
              ends it: phone (whether this run plays as a phone), device (keyboard, \
              controller or touch: the input prompts name), last_used, and keyboard \
              and controller (connected or none). A DUTY line follows: the \
@@ -483,6 +488,8 @@ fn tools_list() -> Value {
                 "feature": {"type": "string"},
                 "origin": {"type": "string", "description": "search one corridor from this city (fast and thorough)"},
                 "destination": {"type": "string", "description": "with origin: the corridor's far end"},
+                "ferry_to": {"type": "string", "description": "book the load across the water to this receiver city; the drive's destination must be a ferry port (bellingham_wa_us), and it ends at the terminal under the load"},
+                "ferry_late": {"type": "boolean", "description": "with ferry_to: book the sailing whose check-in has just closed, so the truck reaches the terminal late"},
                 "seed": {"type": "integer", "description": "default 7"},
                 "pick": {"type": "integer", "description": "1-based match index, default 1"},
                 "unit": {"type": "string", "description": "plant a staffed enforcement unit ahead of the start: one of median_crossover, roving_patrol, work_zone_post, scale_apron_post, fixed_scale, urban_unit, cmv_unit, chain_control"},
@@ -1110,6 +1117,14 @@ pub fn build_command(name: &str, args: &Map<String, Value>) -> Result<Command, S
             if let Some(cattle) = args.get("cattle") {
                 opts.cattle = Some(cattle_stage(cattle)?);
             }
+            opts.ferry_to = args
+                .get("ferry_to")
+                .and_then(Value::as_str)
+                .map(|city| city.trim().to_string());
+            opts.ferry_late = args
+                .get("ferry_late")
+                .and_then(Value::as_bool)
+                .unwrap_or(false);
             let weather = args
                 .get("weather")
                 .and_then(Value::as_str)

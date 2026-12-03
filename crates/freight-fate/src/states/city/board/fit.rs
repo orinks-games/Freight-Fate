@@ -91,6 +91,26 @@ fn trip_hours(ctx: &GameContext, job: &Job) -> (f64, f64) {
     } else {
         PICKUP_CHECK_IN_MIN + PICKUP_LOADING_MIN
     };
+    // A load booked on a ferry is delivered when the booked sailing docks
+    // and the road from the far port is driven: the wait for the sailing
+    // and the crossing are hours of the trip, though no miles.
+    if let Some(ferry) = job.ferry.as_ref().filter(|f| !f.crossed()) {
+        if let Some(sailing) = ferry.sailing() {
+            let leaves_h = profile(ctx).game_hours + pickup_h + work_min / 60.0;
+            let after_route = (ferry.from_port_mi > 0.0)
+                .then(|| {
+                    world
+                        .supported_route(&ferry.arrive_city, job.receiver_city(), None)
+                        .ok()
+                        .flatten()
+                })
+                .flatten();
+            let after_h =
+                plan_hos(ferry.from_port_mi, after_route.as_ref(), Some(world), None).total_h();
+            let loaded_h = (sailing.arrives_h - leaves_h).max(0.0) + after_h;
+            return (pickup_h + work_min / 60.0 + loaded_h, loaded_h);
+        }
+    }
     let loaded_h = if limits(&ctx.settings.hos_mode).is_none() {
         route_drive_hours(route.as_ref(), 0.0, Some(world))
     } else if job.team {

@@ -33,7 +33,7 @@ pub use rest_stop::{walk_around_minutes, RestFocus, RestStopState};
 pub use roadside::{
     EnforcementStopState, FelonyStopState, LicencePulledState, RoadsideExit, TrafficStopState,
 };
-pub use short_stay::ShortStay;
+pub use short_stay::{ShortStay, SAVE_ROW};
 pub use shoulder::ShoulderSleepConfirmationState;
 
 use ff_core::models::enforcement;

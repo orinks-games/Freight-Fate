@@ -38,7 +38,7 @@ fn sailing(from: &str, to: &str, now: f64) -> Sailing {
 
 fn sailing_on(from: &str, to: &str, now: f64, clock: FerryClock) -> Sailing {
     let zone = port_zone(get_world(), data(), from);
-    next_sailing(route(from, to), zone, now, clock).expect("a sailing")
+    next_sailing(route(from, to), zone, now, clock, 26.0).expect("a sailing")
 }
 
 fn local(h: f64, zone: TimeZone) -> (NaiveDate, f64) {
@@ -266,15 +266,18 @@ fn the_year_end_wraps_into_the_same_timetable() {
 }
 
 #[test]
-fn the_fare_follows_the_cab_and_any_trailer() {
+fn the_fare_follows_the_cab_or_the_published_loaded_length() {
     let data = data();
-    let day = truck_length_ft(data, "box_day_cab_starter", None);
+    let day = truck_length_ft(data, "box_day_cab_starter", false);
     let lengths = &data.tractor_length_ft;
-    let sleeper = truck_length_ft(data, "no_such_truck", None);
+    let sleeper = truck_length_ft(data, "no_such_truck", false);
     assert_eq!(sleeper, lengths.sleeper);
     assert!(day == lengths.day_cab || day == lengths.sleeper);
-    let with_trailer = truck_length_ft(data, "no_such_truck", Some(48.0));
-    assert_eq!(with_trailer, lengths.sleeper + 48.0);
+    // Under a load the truck is the published tractor with a 48-foot
+    // semitrailer, never the two lengths added end to end.
+    let with_trailer = truck_length_ft(data, "no_such_truck", true);
+    assert_eq!(with_trailer, 69.0);
+    assert!(with_trailer < lengths.sleeper + 48.0);
     let r = route("BEL", "HNS");
     assert!(fare_for(r, with_trailer).unwrap() > fare_for(r, sleeper).unwrap());
 }
