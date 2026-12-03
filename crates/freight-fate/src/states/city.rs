@@ -496,7 +496,7 @@ pub(crate) fn dispatch_board_jobs(ctx: &mut GameContext) -> (Vec<Job>, String) {
                     },
                 )
             };
-            let relay = relay_load_for_board(ctx, &key, &fresh);
+            let relay = relay_load_for_board(ctx, &key, &fresh, (now_h, ferry_clock));
             if let Some(relay) = relay {
                 if !fresh.is_empty() {
                     // Replaces a slot rather than adding one: the board still shows
@@ -620,7 +620,12 @@ pub(crate) fn relay_seed(p: &Profile) -> i64 {
     ))
 }
 
-pub fn relay_load_for_board(ctx: &GameContext, key: &Value, local: &[Job]) -> Option<Job> {
+pub fn relay_load_for_board(
+    ctx: &GameContext,
+    key: &Value,
+    local: &[Job],
+    when: (f64, ff_core::sim::ferry::FerryClock),
+) -> Option<Job> {
     let p = profile(ctx);
     let status = if p.business_status.is_empty() {
         COMPANY_DRIVER
@@ -660,7 +665,7 @@ pub fn relay_load_for_board(ctx: &GameContext, key: &Value, local: &[Job]) -> Op
         .or_else(|| {
             let data = ff_core::data::ferries::ferries()?;
             stranded
-                .then(|| ff_core::models::jobs::relay::ferry_reposition(world, &request, data))?
+                .then(|| ff_core::models::jobs::relay::ferry_reposition(world, &request, data, when))?
         })
 }
 

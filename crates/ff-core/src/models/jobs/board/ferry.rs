@@ -23,6 +23,7 @@ use crate::models::jobs::{
     LoadUrgency, SeasonalWeightLimit, DEADLINE_DISPATCH_SLACK_RANGE, HOOKUP_FEE,
     MIN_JOB_DISTANCE_MI,
 };
+use crate::models::jobs::cross_border;
 use crate::models::market::Market;
 use crate::pyfmt::round_py_n;
 use crate::sim::ferry::{fare_for, FerryClock, FerryPassage};
@@ -36,12 +37,9 @@ const KG_PER_LB: f64 = 0.453_592_37;
 type FerryCache = HashMap<usize, HashMap<String, Arc<HashMap<String, FerryLane>>>>;
 static FERRY_CACHE: Lazy<Mutex<FerryCache>> = Lazy::new(|| Mutex::new(HashMap::new()));
 
-/// Whether a city is in Alaska.
-fn in_alaska(world: &World, key: &str) -> bool {
-    world
-        .cities
-        .get(key)
-        .is_some_and(|c| c.country == "US" && c.state_code == "AK")
+/// Whether no road reaches a city (`FerryData::ferry_only`).
+pub(crate) fn ferry_only(world: &World, key: &str) -> bool {
+    ferries().is_some_and(|data| data.ferry_only(world, key))
 }
 
 impl<'w> JobBoard<'w> {
@@ -65,9 +63,11 @@ impl<'w> JobBoard<'w> {
             .unwrap_or((self.calendar_hours.unwrap_or(0.0), FerryClock::CAREER))
     }
 
-    /// The best way with one crossing from `origin` to every city it
-    /// reaches, from the shared cache: for each destination, the lane with
-    /// the fewest driven miles. Only lanes joining Alaska and the lower 48.
+    /// The best way with one crossing from `origin` to every United States
+    /// city it reaches, from the shared cache: for each destination, the
+    /// lane with the fewest driven miles, the shortest crossing breaking a
+    /// tie. A lane is offered only where it drives fewer miles than the road
+    /// between the two, or no road joins them.
     pub(crate) fn ferry_lanes(&self, origin: &str) -> Arc<HashMap<String, FerryLane>> {
         let world_id = self.world as *const World as usize;
         if let Some(cached) = FERRY_CACHE
@@ -89,7 +89,7 @@ impl<'w> JobBoard<'w> {
     }
 
     fn compute_ferry_lanes(&self, data: &FerryData, origin: &str) -> HashMap<String, FerryLane> {
-        let mut best: HashMap<String, FerryLane> = HashMap::new();
+        let mut best: HashMap<String, (FerryLane, u32)> = HashMap::new();
         let us = |key: &str| {
             self.world
                 .cities
@@ -97,17 +97,26 @@ impl<'w> JobBoard<'w> {
                 .is_some_and(|c| c.country == "US")
         };
         if !us(origin) {
-            return best;
+            return HashMap::new();
         }
+        let loaded = data.load_limits.loaded_length_ft.value;
         let origin_set = self.candidate_set(origin);
+        let road_mi = |destination: &str| {
+            origin_set
+                .all
+                .iter()
+                .find(|c| c.0 == destination)
+                .map(|c| c.1)
+        };
         for route in data.routes.iter().filter(|r| route_carries_loads(data, r)) {
             let (Some(depart), Some(arrive)) = (data.port(&route.from), data.port(&route.to))
             else {
                 continue;
             };
-            // The crossing goes from the origin's side of the water to the
-            // other.
-            if in_alaska(self.world, &depart.city) != in_alaska(self.world, origin) {
+            let Some(crossing) = FerryData::shortest_crossing_minutes(route, loaded) else {
+                continue;
+            };
+            if arrive.city == origin {
                 continue;
             }
             let (to_port_mi, through_to) = if depart.city == origin {
@@ -126,10 +135,7 @@ impl<'w> JobBoard<'w> {
                     .map(|c| (c.0.clone(), c.1, arrive_set.through.contains(&c.0))),
             );
             for (destination, from_port_mi, through_from) in far_side {
-                if destination == origin
-                    || !us(&destination)
-                    || in_alaska(self.world, &destination) == in_alaska(self.world, origin)
-                {
+                if destination == origin || destination == depart.city || !us(&destination) {
                     continue;
                 }
                 let lane = FerryLane {
@@ -141,15 +147,23 @@ impl<'w> JobBoard<'w> {
                     from_port_mi,
                     through: through_to || through_from,
                 };
+                // The ferry is the way the freight goes only where it saves
+                // road: a lane that drives past the destination to sail back
+                // is never built.
+                if road_mi(&destination).is_some_and(|road| lane.driven_mi() >= road) {
+                    continue;
+                }
+                let key = (lane.driven_mi(), crossing);
                 match best.get(&destination) {
-                    Some(existing) if existing.driven_mi() <= lane.driven_mi() => {}
+                    Some((existing, existing_crossing))
+                        if (existing.driven_mi(), *existing_crossing) <= key => {}
                     _ => {
-                        best.insert(destination, lane);
+                        best.insert(destination, (lane, crossing));
                     }
                 }
             }
         }
-        best
+        best.into_iter().map(|(k, (lane, _))| (k, lane)).collect()
     }
 
     /// The ferry lane dispatch sends this load on, or `None` when it goes by
@@ -216,6 +230,18 @@ impl<'w> JobBoard<'w> {
         out
     }
 
+    /// The sea test a ferry load's freight meets: freight to or from a town
+    /// no road reaches is the road freight list on every lane, in state or
+    /// out, as freight between Alaska and the lower 48 is; the barge carries
+    /// the rest.
+    pub(crate) fn ferry_sea(&self, origin: &str, destination: &str) -> cross_border::LaneSea {
+        if ferry_only(self.world, origin) || ferry_only(self.world, destination) {
+            cross_border::LaneSea::Sails
+        } else {
+            self.lane_sea(origin, destination)
+        }
+    }
+
     /// Whether this cargo may ride the ferry lane for this carrier, before
     /// its material is drawn.
     pub(crate) fn cargo_fits_ferry(
@@ -228,7 +254,7 @@ impl<'w> JobBoard<'w> {
     ) -> bool {
         lane.lane_kind(self.authority_for(carrier_key))
             .is_some_and(|kind| {
-                cargo_type_rides_ferry(kind, self.lane_sea(origin, destination), cargo)
+                cargo_type_rides_ferry(kind, self.ferry_sea(origin, destination), cargo)
             })
     }
 
@@ -267,7 +293,7 @@ impl<'w> JobBoard<'w> {
         if !lane.permitted(self.authority_for(carrier_key))
             || !cargo_rides_ferry(
                 kind,
-                self.lane_sea(origin, destination),
+                self.ferry_sea(origin, destination),
                 cargo,
                 material.is_some(),
             )

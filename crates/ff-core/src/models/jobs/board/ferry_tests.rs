@@ -283,7 +283,7 @@ fn a_ferry_reposition_goes_to_the_far_port_on_a_ship_that_carries_a_loaded_truck
         seed: 3,
         lane_authority: None,
     };
-    let job = ferry_reposition(world, &request("skagway_ak_us"), data)
+    let job = ferry_reposition(world, &request("skagway_ak_us"), data, (0.0, FerryClock::CAREER))
         .expect("Skagway has a ship to Bellingham");
     let ferry = job.ferry.as_ref().unwrap();
     assert!(job.bobtail && job.assigned);
@@ -295,8 +295,8 @@ fn a_ferry_reposition_goes_to_the_far_port_on_a_ship_that_carries_a_loaded_truck
     assert!(ferry.fare_usd > 0.0);
     // The Whittier-Valdez boat is too short for a loaded truck, and a town
     // with no port has no ferry at all.
-    assert!(ferry_reposition(world, &request("whittier_ak_us"), data).is_none());
-    assert!(ferry_reposition(world, &request("anchorage_ak_us"), data).is_none());
+    assert!(ferry_reposition(world, &request("whittier_ak_us"), data, (0.0, FerryClock::CAREER)).is_none());
+    assert!(ferry_reposition(world, &request("anchorage_ak_us"), data, (0.0, FerryClock::CAREER)).is_none());
 }
 
 #[test]

@@ -202,10 +202,15 @@ impl Carrier {
     /// the ten provinces for a Canadian one), nearest terminal
     /// within `hiring_radius_mi` for regional and local carriers (same
     /// country as that terminal). `None` means the carrier does not hire
-    /// there.
+    /// there, as none does in a town no road reaches.
     pub fn hiring_terminal_city(&self, world: &World, city_key: &str) -> Option<String> {
         let key = world.resolve_city_key(city_key);
         let origin = world.cities.get(&key)?;
+        // No carrier hires in a town no road reaches (Juneau, Ketchikan):
+        // nobody's yard is there, and a truck leaves only by ship.
+        if crate::data::ferries::ferries().is_some_and(|data| data.ferry_only(world, &key)) {
+            return None;
+        }
         if self.is_national() {
             if !in_national_hiring_area(origin, self.home_country()) {
                 return None;

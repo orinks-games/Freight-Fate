@@ -511,7 +511,12 @@ impl PlayerInputFrame<'_> {
                 }
             })
             .collect();
-        format!("state none; {}", rows.join("; "))
+        let road = if data.ferry_only(world, &p.current_city) {
+            "no road reaches this town"
+        } else {
+            "a road reaches this town"
+        };
+        format!("state none; {road}; {}", rows.join("; "))
     }
 
     /// The carry-over as `status` reports it: the state key, the carrier

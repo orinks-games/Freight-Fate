@@ -394,6 +394,25 @@ impl FerryData {
         self.routes.iter().filter(|r| r.from == port.code).collect()
     }
 
+    /// Whether no road reaches a map city: it is a ferry port and no leg
+    /// touches it (Juneau, Ketchikan). Derived from the data alone; the one
+    /// place the game asks it.
+    pub fn ferry_only(&self, world: &super::world::World, city: &str) -> bool {
+        let key = world.resolve_city_key(city);
+        self.port_in(&key).is_some() && world.neighbors(&key).is_empty()
+    }
+
+    /// The shortest crossing, in minutes, any pattern on this route makes
+    /// with a truck of `length_ft`; `None` when no pattern takes it.
+    pub fn shortest_crossing_minutes(route: &FerryRoute, length_ft: f64) -> Option<u32> {
+        route
+            .sailings
+            .iter()
+            .filter(|p| p.vehicle_limit.max_length_ft + 1e-9 >= length_ft)
+            .map(|p| p.crossing_minutes)
+            .min()
+    }
+
     /// Whether a terminal name belongs to the port in `city`.
     pub fn is_terminal(&self, city: &str, name: &str) -> bool {
         self.port_in(city).is_some_and(|p| p.terminal == name)

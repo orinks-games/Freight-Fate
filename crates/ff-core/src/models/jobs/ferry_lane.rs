@@ -8,12 +8,12 @@
 //!
 //! # Which loads ride (the operator's limits, `ferries.json`)
 //!
-//! - Only routes with one end at Bellingham, and only sailings whose ship
-//!   takes the loaded length (`LoadLimits::loaded_length_ft`, the published
-//!   overall length of a tractor with a 48-foot semitrailer). The day boats
-//!   and the Aurora take 60 feet, so a loaded truck rides none of them; the
-//!   big ships call Haines to Skagway but not back, so that pair is left out
-//!   with them.
+//! - Only routes where a ship takes the loaded length both ways
+//!   (`LoadLimits::loaded_length_ft`, the published overall length of a
+//!   tractor with a 48-foot semitrailer), and only those sailings. The day
+//!   boats and the Aurora take 60 feet, so a loaded truck rides none of them;
+//!   the big ships call Haines to Skagway but not back, so that pair is left
+//!   out with them ([`route_carries_loads`]).
 //! - One trailer: no doubles or turnpike sets, no heavy-haul permit load, no
 //!   live cattle (the 28-hour limit cannot cover a three-day crossing), no
 //!   placarded material (the operator carries none of it).
@@ -30,11 +30,15 @@
 //!    parts and their driven miles are inside the cap: by ferry.
 //! 3. Never two crossings.
 //!
-//! A ferry lane joins Alaska and the lower 48: both ends in the United
-//! States, one in Alaska. The ship calls at no Canadian port, so the lane
-//! law reads the road parts only: Washington to Haines stays home, Anchorage
-//! to Haines and on south is home transit, as on the highway. The freight is
-//! the road freight list between Alaska and the lower 48.
+//! A ferry lane joins any two United States towns it reaches, Canadian towns
+//! staying out: the lower 48 and Alaska, two Alaska towns across the water,
+//! and the towns no road reaches (`FerryData::ferry_only`). It is built only
+//! where it drives fewer miles than the road, or no road joins the two. The
+//! ship calls at no Canadian port, so the lane law reads the road parts
+//! only: Washington to Haines stays home, Anchorage to Haines and on south is
+//! home transit, as on the highway. The freight is the road freight list
+//! between Alaska and the lower 48, and on every lane to or from a town no
+//! road reaches.
 
 use serde::{Deserialize, Serialize};
 
@@ -149,16 +153,23 @@ impl FerryLane {
     }
 }
 
-/// Whether a route carries loads: one end at Bellingham, and a sailing
-/// whose ship takes a truck under a load.
+/// Whether a route carries loads: one of its sailing patterns takes a truck
+/// at its loaded length, and so does one on the route back. Read from the
+/// data alone: the Bellingham ship's ports join each other, while Haines to
+/// Skagway carries none (the big ship calls northbound only; the way back is
+/// a 60-foot day boat), nor does Whittier to Valdez.
 pub fn route_carries_loads(data: &FerryData, route: &FerryRoute) -> bool {
-    let loaded = data.load_limits.loaded_length_ft.value;
-    let bellingham = data.port("BEL").map(|p| p.code.as_str());
-    (Some(route.from.as_str()) == bellingham || Some(route.to.as_str()) == bellingham)
-        && route
-            .sailings
+    let takes_loaded = |r: &FerryRoute| {
+        let loaded = data.load_limits.loaded_length_ft.value;
+        r.sailings
             .iter()
             .any(|p| p.vehicle_limit.max_length_ft + 1e-9 >= loaded)
+    };
+    takes_loaded(route)
+        && data
+            .routes
+            .iter()
+            .any(|back| back.from == route.to && back.to == route.from && takes_loaded(back))
 }
 
 /// Whether this freight may ride a ferry on this lane: it fits the lane as

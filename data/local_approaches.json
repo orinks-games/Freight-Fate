@@ -147939,10 +147939,170 @@
         "Use a service road for the local approach.",
         "Final gate or dock path is not turn-level sourced yet."
       ]
+    },
+    "facility:juneau-ak-us:travel_center:safeway-fuel-station-juneau": {
+      "approach_miles": 4.5,
+      "city": "juneau_ak_us",
+      "distance_to_road_mi": 0.03,
+      "estimated": false,
+      "fallback": false,
+      "fallback_reason": "",
+      "lat": 58.37137,
+      "lon": -134.59689,
+      "name": "Safeway Fuel Station Juneau",
+      "road": "Glacier Highway",
+      "role": "travel_center",
+      "source_note": "DERIVED: 4.5 miles by road from the Alaska Marine Highway terminal at Auke Bay (OSM way 409578915, Alaska State Ferry Terminal), the shortest path over the OpenStreetMap ways (Glacier Highway 4.1, Egan Drive, Riverside Drive, Vintage Boulevard), OpenStreetMap API read 2026-12-03. No road joins the town to any other, so every drive to this site starts at the terminal.",
+      "source_type": "osm_nearest_road",
+      "target_type": "facility",
+      "turn_segments": [
+        "Use Glacier Highway from the ferry terminal.",
+        "Final gate or dock path is not turn-level sourced yet."
+      ]
+    },
+    "facility:juneau-ak-us:retail_distribution:safeway-juneau": {
+      "approach_miles": 4.5,
+      "city": "juneau_ak_us",
+      "distance_to_road_mi": 0.03,
+      "estimated": false,
+      "fallback": false,
+      "fallback_reason": "",
+      "lat": 58.37108,
+      "lon": -134.59477,
+      "name": "Safeway Juneau",
+      "road": "Glacier Highway",
+      "role": "retail_distribution",
+      "source_note": "DERIVED: 4.5 miles by road from the Alaska Marine Highway terminal at Auke Bay (OSM way 409578915, Alaska State Ferry Terminal), the shortest path over the OpenStreetMap ways (Glacier Highway 4.1, Egan Drive, Riverside Drive), OpenStreetMap API read 2026-12-03. No road joins the town to any other, so every drive to this site starts at the terminal.",
+      "source_type": "osm_nearest_road",
+      "target_type": "facility",
+      "turn_segments": [
+        "Use Glacier Highway from the ferry terminal.",
+        "Final gate or dock path is not turn-level sourced yet."
+      ]
+    },
+    "facility:juneau-ak-us:retail_distribution:fred-meyer-juneau": {
+      "approach_miles": 6.1,
+      "city": "juneau_ak_us",
+      "distance_to_road_mi": 0.03,
+      "estimated": false,
+      "fallback": false,
+      "fallback_reason": "",
+      "lat": 58.35926,
+      "lon": -134.56216,
+      "name": "Fred Meyer Juneau",
+      "road": "Glacier Highway",
+      "role": "retail_distribution",
+      "source_note": "DERIVED: 6.1 miles by road from the Alaska Marine Highway terminal at Auke Bay (OSM way 409578915, Alaska State Ferry Terminal), the shortest path over the OpenStreetMap ways (Glacier Highway 4.1, Egan Drive 1.6, Old Dairy Road), OpenStreetMap API read 2026-12-03. No road joins the town to any other, so every drive to this site starts at the terminal.",
+      "source_type": "osm_nearest_road",
+      "target_type": "facility",
+      "turn_segments": [
+        "Use Glacier Highway from the ferry terminal.",
+        "Final gate or dock path is not turn-level sourced yet."
+      ]
+    },
+    "facility:juneau-ak-us:food_processor:alaska-glacier-seafoods-juneau": {
+      "approach_miles": 0.3,
+      "city": "juneau_ak_us",
+      "distance_to_road_mi": 0.03,
+      "estimated": false,
+      "fallback": false,
+      "fallback_reason": "",
+      "lat": 58.38197,
+      "lon": -134.69038,
+      "name": "Alaska Glacier Seafoods Juneau",
+      "road": "Glacier Highway",
+      "role": "food_processor",
+      "source_note": "DERIVED: 0.3 miles by road from the Alaska Marine Highway terminal at Auke Bay (OSM way 409578915, Alaska State Ferry Terminal), the shortest path over the OpenStreetMap ways (Glacier Highway 0.2 and the terminal and plant driveways), OpenStreetMap API read 2026-12-03. No road joins the town to any other, so every drive to this site starts at the terminal.",
+      "source_type": "osm_nearest_road",
+      "target_type": "facility",
+      "turn_segments": [
+        "Use Glacier Highway from the ferry terminal.",
+        "Final gate or dock path is not turn-level sourced yet."
+      ]
+    },
+    "facility:ketchikan-ak-us:travel_center:safeway-fuel-station-ketchikan": {
+      "approach_miles": 1.0,
+      "city": "ketchikan_ak_us",
+      "distance_to_road_mi": 0.03,
+      "estimated": false,
+      "fallback": false,
+      "fallback_reason": "",
+      "lat": 55.34904,
+      "lon": -131.67516,
+      "name": "Safeway Fuel Station Ketchikan",
+      "road": "Tongass Avenue",
+      "role": "travel_center",
+      "source_note": "DERIVED: 1.0 miles by road from the Ketchikan ferry terminal (OSM way 435392012, Alaska Marine Highway Ketchikan Ferry Terminal, 3501 Tongass Avenue), the shortest path over the OpenStreetMap ways (Tongass Avenue 0.7, Harbor Parking Road), OpenStreetMap API read 2026-12-03. No road joins the town to any other, so every drive to this site starts at the terminal.",
+      "source_type": "osm_nearest_road",
+      "target_type": "facility",
+      "turn_segments": [
+        "Use Tongass Avenue from the ferry terminal.",
+        "Final gate or dock path is not turn-level sourced yet."
+      ]
+    },
+    "facility:ketchikan-ak-us:retail_distribution:safeway-ketchikan": {
+      "approach_miles": 1.0,
+      "city": "ketchikan_ak_us",
+      "distance_to_road_mi": 0.03,
+      "estimated": false,
+      "fallback": false,
+      "fallback_reason": "",
+      "lat": 55.3485,
+      "lon": -131.67355,
+      "name": "Safeway Ketchikan",
+      "road": "Tongass Avenue",
+      "role": "retail_distribution",
+      "source_note": "DERIVED: 1.0 miles by road from the Ketchikan ferry terminal (OSM way 435392012, Alaska Marine Highway Ketchikan Ferry Terminal, 3501 Tongass Avenue), the shortest path over the OpenStreetMap ways (Tongass Avenue 0.7, Harbor Parking Road), OpenStreetMap API read 2026-12-03. No road joins the town to any other, so every drive to this site starts at the terminal.",
+      "source_type": "osm_nearest_road",
+      "target_type": "facility",
+      "turn_segments": [
+        "Use Tongass Avenue from the ferry terminal.",
+        "Final gate or dock path is not turn-level sourced yet."
+      ]
+    },
+    "facility:ketchikan-ak-us:food_processor:silver-bay-seafoods-ketchikan": {
+      "approach_miles": 2.8,
+      "city": "ketchikan_ak_us",
+      "distance_to_road_mi": 0.03,
+      "estimated": false,
+      "fallback": false,
+      "fallback_reason": "",
+      "lat": 55.33774,
+      "lon": -131.63619,
+      "name": "Silver Bay Seafoods Ketchikan",
+      "road": "Tongass Avenue",
+      "role": "food_processor",
+      "source_note": "DERIVED: 2.8 miles by road from the Ketchikan ferry terminal (OSM way 435392012, Alaska Marine Highway Ketchikan Ferry Terminal, 3501 Tongass Avenue), the shortest path over the OpenStreetMap ways (Tongass Avenue 1.6, Water Street, Front Street, Mission Street, Bawden Street, Mill Street, Stedman Street), OpenStreetMap API read 2026-12-03. No road joins the town to any other, so every drive to this site starts at the terminal.",
+      "source_type": "osm_nearest_road",
+      "target_type": "facility",
+      "turn_segments": [
+        "Use Tongass Avenue from the ferry terminal.",
+        "Final gate or dock path is not turn-level sourced yet."
+      ]
+    },
+    "facility:ketchikan-ak-us:construction_materials_yard:madison-lumber-and-hardware": {
+      "approach_miles": 1.0,
+      "city": "ketchikan_ak_us",
+      "distance_to_road_mi": 0.03,
+      "estimated": false,
+      "fallback": false,
+      "fallback_reason": "",
+      "lat": 55.34982,
+      "lon": -131.67728,
+      "name": "Madison Lumber and Hardware",
+      "road": "Tongass Avenue",
+      "role": "construction_materials_yard",
+      "source_note": "DERIVED: 1.0 miles by road from the Ketchikan ferry terminal (OSM way 435392012, Alaska Marine Highway Ketchikan Ferry Terminal, 3501 Tongass Avenue), the shortest path over the OpenStreetMap ways (Tongass Avenue 0.7, Harbor Parking Road), OpenStreetMap API read 2026-12-03. No road joins the town to any other, so every drive to this site starts at the terminal.",
+      "source_type": "osm_nearest_road",
+      "target_type": "facility",
+      "turn_segments": [
+        "Use Tongass Avenue from the ferry terminal.",
+        "Final gate or dock path is not turn-level sourced yet."
+      ]
     }
   },
   "coverage": {
-    "approaches": 7397,
+    "approaches": 7405,
     "by_type": {
       "city_service": {
         "estimated": 695,
@@ -147954,15 +148114,15 @@
       "facility": {
         "estimated": 5129,
         "fallback": 5129,
-        "named_road": 397,
-        "osm_road": 399,
-        "total": 5528
+        "named_road": 405,
+        "osm_road": 407,
+        "total": 5536
       }
     },
     "estimated": 5824,
     "fallback": 5824,
-    "named_road": 1571,
-    "osm_road": 1573
+    "named_road": 1579,
+    "osm_road": 1581
   },
   "generated": {
     "accessed": "2026-06-27",
