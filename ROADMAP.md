@@ -5683,6 +5683,13 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       takes 60 feet against the loaded truck's 69 and is in overhaul from
       October 2026 to March 2027 (the operator's Vessel and Vehicle Weight
       Restrictions sheet, June 2025). Neither can carry the game's truck.
+- [ ] (Found along the way) **A national carrier's driver who reaches
+      Alaska's road system at a low level can circle it for 20 loads.**
+      Northstar at level 5, dispatch's first pick each time, 100 walks of
+      up to 20 loads (2026-12-03): before Juneau and Ketchikan, 52 walks
+      from Haines and 53 from Anchorage never reached the lower 48; with
+      them, 40 and 50. The walks circle Fairbanks, Nenana, Anchorage and
+      Valdez. Not changed by the ferry towns; dispatch's order is untouched.
 - [ ] (Found along the way) **Sitka, Wrangell and Petersburg** are on the
       same Bellingham ship as Juneau and Ketchikan and are the next towns to
       add the same way.
