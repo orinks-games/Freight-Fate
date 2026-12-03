@@ -17656,8 +17656,14 @@ msgstr ""
 msgid "{from} to {to} no sailing"
 msgstr ""
 
-#. placeholders: {join}
-msgid "state none; {join}"
+msgid "no road reaches this town"
+msgstr ""
+
+msgid "a road reaches this town"
+msgstr ""
+
+#. placeholders: {road}, {join}
+msgid "state none; {road}; {join}"
 msgstr ""
 
 #. placeholders: {key}, {carrier_key}, {home_city}, {home_terminal_city}
@@ -20460,6 +20466,33 @@ msgid ""
 "current hours."
 msgstr "搭档司机：可在发货方装卸台或暂停菜单中安排，按你当前的工时计算。"
 
+#. placeholders: {hours}
+msgid ""
+"To the ferry: about {hours} driving hours, with the co-driver taking turns "
+"instead of 10-hour sleeps."
+msgstr ""
+
+#. placeholders: {hours}
+msgid "To the ferry: about {hours} driving hours."
+msgstr ""
+
+#. placeholders: {hours}
+msgid "To the ferry: about {hours} driving hours, with a 30-minute break."
+msgstr ""
+
+#. placeholders: {hours}
+msgid "To the ferry: about {hours} driving hours, with a 10-hour sleep."
+msgstr ""
+
+#. placeholders: {hours}, {sleeps}
+msgid ""
+"To the ferry: about {hours} driving hours, with {sleeps} 10-hour sleeps."
+msgstr ""
+
+#. placeholders: {hours}
+msgid "After the ferry: about {hours} driving hours."
+msgstr ""
+
 #. placeholders: {percent}, {range}
 msgid "Fuel: {percent} percent, about {range} of range, short of this trip."
 msgstr "燃油：{percent}%，续航约{range}，不够跑完这趟。"
@@ -23219,9 +23252,9 @@ msgstr ""
 msgid " Carrier toll estimate {grouped} dollars."
 msgstr " 承运商估计过路费{grouped}美元。"
 
-#. placeholders: {distance_text}, {join}, {toll_text}
-msgid "Loaded trip is {distance_text} via {join}.{toll_text}"
-msgstr "载货行程{distance_text}，途经{join}。{toll_text}"
+#. placeholders: {distance}, {join}, {toll_text}
+msgid "Loaded trip is {distance} via {join}.{toll_text}"
+msgstr ""
 
 msgid "Pickup facility"
 msgstr "提货厂区"
@@ -30621,6 +30654,22 @@ msgstr "把结算信息复制为纯文本。"
 #. placeholders: {name}
 msgid "Continue to {name}"
 msgstr "继续前往{name}"
+
+#. placeholders: {before}, {arrive}
+msgid "Route: {before}, then the ferry to {arrive}."
+msgstr ""
+
+#. placeholders: {depart}, {arrive}
+msgid "Route: the ferry from {depart} to {arrive}."
+msgstr ""
+
+#. placeholders: {depart}, {arrive}, {after}
+msgid "Route: the ferry from {depart} to {arrive}, then {after}."
+msgstr ""
+
+#. placeholders: {before}, {arrive}, {after}
+msgid "Route: {before}, the ferry to {arrive}, then {after}."
+msgstr ""
 
 msgid "Repositioned"
 msgstr "调车完成"
@@ -46002,6 +46051,9 @@ msgstr "{count}厘米"
 
 msgid "{count} centimeter"
 msgstr "{count}厘米"
+
+#~ msgid "Loaded trip is {distance_text} via {join}.{toll_text}"
+#~ msgstr "载货行程{distance_text}，途经{join}。{toll_text}"
 
 #~ msgid "Startup cost {grouped} dollars."
 #~ msgstr "启动费用{grouped}美元。"

@@ -19629,8 +19629,14 @@ msgstr ""
 msgid "{from} to {to} no sailing"
 msgstr ""
 
-#. placeholders: {join}
-msgid "state none; {join}"
+msgid "no road reaches this town"
+msgstr ""
+
+msgid "a road reaches this town"
+msgstr ""
+
+#. placeholders: {road}, {join}
+msgid "state none; {road}; {join}"
 msgstr ""
 
 #. placeholders: {key}, {carrier_key}, {home_city}, {home_terminal_city}
@@ -22695,6 +22701,33 @@ msgid ""
 msgstr ""
 "Secondo autista: proposto alla banchina del mittente o dal menu di pausa, "
 "sulle tue ore attuali."
+
+#. placeholders: {hours}
+msgid ""
+"To the ferry: about {hours} driving hours, with the co-driver taking turns "
+"instead of 10-hour sleeps."
+msgstr ""
+
+#. placeholders: {hours}
+msgid "To the ferry: about {hours} driving hours."
+msgstr ""
+
+#. placeholders: {hours}
+msgid "To the ferry: about {hours} driving hours, with a 30-minute break."
+msgstr ""
+
+#. placeholders: {hours}
+msgid "To the ferry: about {hours} driving hours, with a 10-hour sleep."
+msgstr ""
+
+#. placeholders: {hours}, {sleeps}
+msgid ""
+"To the ferry: about {hours} driving hours, with {sleeps} 10-hour sleeps."
+msgstr ""
+
+#. placeholders: {hours}
+msgid "After the ferry: about {hours} driving hours."
+msgstr ""
 
 #. placeholders: {percent}, {range}
 msgid "Fuel: {percent} percent, about {range} of range, short of this trip."
@@ -25771,10 +25804,9 @@ msgstr ""
 msgid " Carrier toll estimate {grouped} dollars."
 msgstr " Stima dei pedaggi della ditta {grouped} dollari."
 
-#. placeholders: {distance_text}, {join}, {toll_text}
-msgid "Loaded trip is {distance_text} via {join}.{toll_text}"
+#. placeholders: {distance}, {join}, {toll_text}
+msgid "Loaded trip is {distance} via {join}.{toll_text}"
 msgstr ""
-"Il viaggio carico è di {distance_text} passando per {join}.{toll_text}"
 
 msgid "Pickup facility"
 msgstr "Struttura di carico"
@@ -33934,6 +33966,22 @@ msgstr "Copia le righe del compenso come testo semplice."
 #. placeholders: {name}
 msgid "Continue to {name}"
 msgstr "Prosegui verso {name}"
+
+#. placeholders: {before}, {arrive}
+msgid "Route: {before}, then the ferry to {arrive}."
+msgstr ""
+
+#. placeholders: {depart}, {arrive}
+msgid "Route: the ferry from {depart} to {arrive}."
+msgstr ""
+
+#. placeholders: {depart}, {arrive}, {after}
+msgid "Route: the ferry from {depart} to {arrive}, then {after}."
+msgstr ""
+
+#. placeholders: {before}, {arrive}, {after}
+msgid "Route: {before}, the ferry to {arrive}, then {after}."
+msgstr ""
 
 msgid "Repositioned"
 msgstr "Trasferimento completato"
@@ -51865,6 +51913,10 @@ msgstr "{count} centimetri"
 
 msgid "{count} centimeter"
 msgstr "{count} centimetro"
+
+#~ msgid "Loaded trip is {distance_text} via {join}.{toll_text}"
+#~ msgstr ""
+#~ "Il viaggio carico è di {distance_text} passando per {join}.{toll_text}"
 
 #~ msgid "Startup cost {grouped} dollars."
 #~ msgstr "Costo di avvio {grouped} dollari."

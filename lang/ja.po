@@ -17872,8 +17872,14 @@ msgstr ""
 msgid "{from} to {to} no sailing"
 msgstr ""
 
-#. placeholders: {join}
-msgid "state none; {join}"
+msgid "no road reaches this town"
+msgstr ""
+
+msgid "a road reaches this town"
+msgstr ""
+
+#. placeholders: {road}, {join}
+msgid "state none; {road}; {join}"
 msgstr ""
 
 #. placeholders: {key}, {carrier_key}, {home_city}, {home_terminal_city}
@@ -20700,6 +20706,33 @@ msgid ""
 "current hours."
 msgstr "相棒の運転手：荷主のドックか一時停止メニューで、今の勤務時間のまま提案されます。"
 
+#. placeholders: {hours}
+msgid ""
+"To the ferry: about {hours} driving hours, with the co-driver taking turns "
+"instead of 10-hour sleeps."
+msgstr ""
+
+#. placeholders: {hours}
+msgid "To the ferry: about {hours} driving hours."
+msgstr ""
+
+#. placeholders: {hours}
+msgid "To the ferry: about {hours} driving hours, with a 30-minute break."
+msgstr ""
+
+#. placeholders: {hours}
+msgid "To the ferry: about {hours} driving hours, with a 10-hour sleep."
+msgstr ""
+
+#. placeholders: {hours}, {sleeps}
+msgid ""
+"To the ferry: about {hours} driving hours, with {sleeps} 10-hour sleeps."
+msgstr ""
+
+#. placeholders: {hours}
+msgid "After the ferry: about {hours} driving hours."
+msgstr ""
+
 #. placeholders: {percent}, {range}
 msgid "Fuel: {percent} percent, about {range} of range, short of this trip."
 msgstr "燃料：{percent}パーセント、航続距離は約{range}で、この運行には足りません。"
@@ -23494,9 +23527,9 @@ msgstr ""
 msgid " Carrier toll estimate {grouped} dollars."
 msgstr " 運送会社の通行料の見込みは{grouped}ドルです。"
 
-#. placeholders: {distance_text}, {join}, {toll_text}
-msgid "Loaded trip is {distance_text} via {join}.{toll_text}"
-msgstr "積荷を載せた運行は{join}経由で{distance_text}です。{toll_text}"
+#. placeholders: {distance}, {join}, {toll_text}
+msgid "Loaded trip is {distance} via {join}.{toll_text}"
+msgstr ""
 
 msgid "Pickup facility"
 msgstr "積み込み施設"
@@ -30971,6 +31004,22 @@ msgstr "精算の行をプレーンテキストでコピーします。"
 #. placeholders: {name}
 msgid "Continue to {name}"
 msgstr "{name}へ進む"
+
+#. placeholders: {before}, {arrive}
+msgid "Route: {before}, then the ferry to {arrive}."
+msgstr ""
+
+#. placeholders: {depart}, {arrive}
+msgid "Route: the ferry from {depart} to {arrive}."
+msgstr ""
+
+#. placeholders: {depart}, {arrive}, {after}
+msgid "Route: the ferry from {depart} to {arrive}, then {after}."
+msgstr ""
+
+#. placeholders: {before}, {arrive}, {after}
+msgid "Route: {before}, the ferry to {arrive}, then {after}."
+msgstr ""
 
 msgid "Repositioned"
 msgstr "回送完了"
@@ -46823,6 +46872,9 @@ msgstr "{count}センチメートル"
 
 msgid "{count} centimeter"
 msgstr "{count}センチメートル"
+
+#~ msgid "Loaded trip is {distance_text} via {join}.{toll_text}"
+#~ msgstr "積荷を載せた運行は{join}経由で{distance_text}です。{toll_text}"
 
 #~ msgid "Startup cost {grouped} dollars."
 #~ msgstr "立ち上げ費用は{grouped}ドルです。"
