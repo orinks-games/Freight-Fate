@@ -292,7 +292,7 @@ fn other_apps_audio_is_an_iphone_row_that_flips_both_ways() {
         current_label::<SettingsCategoryState>(&app),
         "Other apps' audio: pauses"
     );
-    key(&mut app, Key::Enter);
+    key(&mut app, Key::Return);
     assert!(app.ctx.settings.other_apps_audio);
     assert!(current_help::<SettingsCategoryState>(&app).contains("podcast"));
 }
