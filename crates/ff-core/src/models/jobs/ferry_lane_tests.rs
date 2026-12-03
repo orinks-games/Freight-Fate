@@ -107,3 +107,59 @@ fn the_fare_passes_through_the_payout_untouched() {
     job.ferry = None;
     assert!((job.payout(100.0, 0.0, 0.15) - 4900.0 * 1.15).abs() < 0.01);
 }
+
+#[test]
+fn which_routes_carry_loads_is_read_from_the_data() {
+    let data = crate::data::ferries::ferries().expect("ferries.json loads");
+    let carries = |from: &str, to: &str| {
+        let route = data
+            .routes
+            .iter()
+            .find(|r| r.from == from && r.to == to)
+            .unwrap_or_else(|| panic!("route {from} to {to}"));
+        route_carries_loads(data, route)
+    };
+    // (from, to, carries a loaded truck both ways)
+    let rows = [
+        ("BEL", "KTN", true),
+        ("KTN", "BEL", true),
+        ("BEL", "JNU", true),
+        ("JNU", "BEL", true),
+        ("KTN", "JNU", true),
+        ("JNU", "KTN", true),
+        ("BEL", "HNS", true),
+        ("SGY", "BEL", true),
+        ("KTN", "HNS", true),
+        ("SGY", "KTN", true),
+        // The Bellingham ship also runs Juneau to Haines and Skagway; the
+        // day boats on those routes are too short, the ship is not.
+        ("JNU", "HNS", true),
+        ("SGY", "JNU", true),
+        // Day boats only: 60 feet against the loaded 69.
+        ("HNS", "SGY", false),
+        ("SGY", "HNS", false),
+        ("WTR", "VDZ", false),
+        ("VDZ", "WTR", false),
+    ];
+    for (from, to, expected) in rows {
+        assert_eq!(carries(from, to), expected, "{from} to {to}");
+    }
+}
+
+#[test]
+fn juneau_and_ketchikan_are_the_towns_no_road_reaches() {
+    let world = crate::data::world::get_world();
+    let data = crate::data::ferries::ferries().expect("ferries.json loads");
+    for city in ["juneau_ak_us", "ketchikan_ak_us"] {
+        assert!(data.ferry_only(world, city), "{city}");
+    }
+    for city in [
+        "haines_ak_us",
+        "skagway_ak_us",
+        "bellingham_wa_us",
+        "whittier_ak_us",
+        "anchorage_ak_us",
+    ] {
+        assert!(!data.ferry_only(world, city), "{city}");
+    }
+}

@@ -664,8 +664,9 @@ pub fn relay_load_for_board(
         .or_else(|| stranded.then(|| fallback_reposition(world, &request, &nearby))?)
         .or_else(|| {
             let data = ff_core::data::ferries::ferries()?;
-            stranded
-                .then(|| ff_core::models::jobs::relay::ferry_reposition(world, &request, data, when))?
+            stranded.then(|| {
+                ff_core::models::jobs::relay::ferry_reposition(world, &request, data, when)
+            })?
         })
 }
 

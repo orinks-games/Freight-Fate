@@ -65,6 +65,12 @@ pub fn in_alaska(ctx: &GameContext) -> bool {
         .is_ok_and(|city| hos::HosRules::for_jurisdiction(&city.state) == hos::HosRules::Alaska)
 }
 
+/// Whether no road reaches the town the driver is in (Juneau, Ketchikan):
+/// rows that drive out of town have nothing behind them there.
+pub fn no_road_here(ctx: &GameContext) -> bool {
+    ferries().is_some_and(|data| data.ferry_only(ctx.world, &profile(ctx).current_city))
+}
+
 /// Whether the terminal shows the row: the city has a ferry port that
 /// sails somewhere. The caller decides who may board.
 pub fn has_sailings(ctx: &GameContext) -> bool {

@@ -283,20 +283,52 @@ fn a_ferry_reposition_goes_to_the_far_port_on_a_ship_that_carries_a_loaded_truck
         seed: 3,
         lane_authority: None,
     };
-    let job = ferry_reposition(world, &request("skagway_ak_us"), data, (0.0, FerryClock::CAREER))
-        .expect("Skagway has a ship to Bellingham");
+    // The shortest crossing that carries a loaded truck to a town with a
+    // load wins: from Skagway that is Juneau on the Bellingham ship, not
+    // Bellingham itself.
+    let job = ferry_reposition(
+        world,
+        &request("skagway_ak_us"),
+        data,
+        (0.0, FerryClock::CAREER),
+    )
+    .expect("Skagway has a ship that carries a loaded truck");
     let ferry = job.ferry.as_ref().unwrap();
     assert!(job.bobtail && job.assigned);
+    assert_eq!(world.resolve_city_key(&ferry.arrive_city), "juneau_ak_us");
+    // Juneau has no road. Its shorter crossings go to Haines and Skagway,
+    // where this carrier has no load at level 5 (Brief C's stranded rows),
+    // so the ship goes on to Ketchikan.
+    let job = ferry_reposition(
+        world,
+        &request("juneau_ak_us"),
+        data,
+        (0.0, FerryClock::CAREER),
+    )
+    .expect("Juneau has a ship out");
+    let ferry = job.ferry.as_ref().unwrap();
     assert_eq!(
         world.resolve_city_key(&ferry.arrive_city),
-        "bellingham_wa_us"
+        "ketchikan_ak_us"
     );
     assert_eq!((ferry.to_port_mi, ferry.from_port_mi), (0.0, 0.0));
     assert!(ferry.fare_usd > 0.0);
     // The Whittier-Valdez boat is too short for a loaded truck, and a town
     // with no port has no ferry at all.
-    assert!(ferry_reposition(world, &request("whittier_ak_us"), data, (0.0, FerryClock::CAREER)).is_none());
-    assert!(ferry_reposition(world, &request("anchorage_ak_us"), data, (0.0, FerryClock::CAREER)).is_none());
+    assert!(ferry_reposition(
+        world,
+        &request("whittier_ak_us"),
+        data,
+        (0.0, FerryClock::CAREER)
+    )
+    .is_none());
+    assert!(ferry_reposition(
+        world,
+        &request("anchorage_ak_us"),
+        data,
+        (0.0, FerryClock::CAREER)
+    )
+    .is_none());
 }
 
 #[test]

@@ -775,6 +775,25 @@ mod tests {
     use crate::models::enforcement::LAST_CHANCE_CARRIER_KEY;
 
     #[test]
+    fn no_carrier_hires_in_a_town_no_road_reaches() {
+        let world = crate::data::world::get_world();
+        for city in ["juneau_ak_us", "ketchikan_ak_us"] {
+            let hiring: Vec<&str> = carrier_catalog()
+                .values()
+                .filter(|c| c.hires_in(world, city))
+                .map(|c| c.key.as_str())
+                .collect();
+            assert!(hiring.is_empty(), "{city} hired by {hiring:?}");
+            assert!(
+                !is_offerable_home_city(world, city),
+                "{city} offered as a home"
+            );
+        }
+        // A port town a road reaches still hires.
+        assert!(is_offerable_home_city(world, "bellingham_wa_us"));
+    }
+
+    #[test]
     fn test_carriers_json_loads_and_retiers() {
         let catalog = carrier_catalog();
         assert_eq!(catalog.len(), 69);

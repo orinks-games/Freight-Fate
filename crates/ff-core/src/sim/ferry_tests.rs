@@ -128,7 +128,7 @@ fn the_menu_page_moves_between_list_and_confirm() {
 fn the_file_loads_and_every_port_is_a_map_city() {
     let data = data();
     assert_eq!(data.operator, "Alaska Marine Highway");
-    assert_eq!(data.routes.len(), 8);
+    assert_eq!(data.routes.len(), 22);
     let world = get_world();
     data.validate_cities(|key| world.cities.contains_key(key))
         .expect("ports are map cities");

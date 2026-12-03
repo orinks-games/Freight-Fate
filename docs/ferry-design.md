@@ -122,11 +122,27 @@ list.
 
 `ff_core::models::jobs::ferry_lane` derives the ferry lanes for an origin
 from `data/ferries.json`: the road to a port, one crossing, the road from the
-far port. A route counts only when one end is Bellingham and one of its
-sailing patterns carries a truck at its loaded length
-(`route_carries_loads`). Driven miles are the two road parts; the crossing
-counts none. The lane law reads the road parts, since no crossing touches a
-Canadian port.
+far port. A route counts only when one of its sailing patterns carries a
+truck at its loaded length and the route back does too
+(`route_carries_loads`); the data decides, never a port name. Today that is
+every Bellingham ship route between Bellingham, Ketchikan, Juneau, Haines and
+Skagway, both ways. The day boats (Haines and Skagway, Juneau to Haines and
+Skagway, Whittier and Valdez) take 60 feet, under the loaded 69, so they
+carry none. Driven miles are the two road parts; the crossing counts none.
+The lane law reads the road parts, since no crossing touches a Canadian port.
+
+A lane joins any two US towns (Brief D). With a road between them, the lane
+is built only when its driven miles are fewer than the road's, so a ship
+never stands in for a road it would make longer; where no road joins them,
+because one end is a town with no road (Juneau, Ketchikan), the lane is the
+only way. Of the lanes that qualify, the fewest driven miles wins, the
+shorter crossing breaking a tie. A Canadian town is never an end of a
+lane; the Whitehorse to Juneau run through Skagway is left for later
+(ROADMAP).
+
+"A town with no road" is derived in one place,
+`FerryData::ferry_only`: a ferry port whose town has no road neighbours. The
+board, the terminal rows and the agent server's `ferry_state` all ask it.
 
 `lane_mode` is the dispatch rule, one function with a test table: the road
 when the road is permitted for the carrier and inside the level's mileage
@@ -153,9 +169,13 @@ ferry relay and ruling 3 ask the same authority.
 
 Which freight rides is the road freight list for loads between Alaska and
 the lower 48 (flatbed freight, food and refrigerated freight), on one
-trailer, never placarded (`cargo_rides_ferry`). Haines and Skagway gained a
-sourced grocery receiver each so that food has somewhere to go; a town with
-no sourced store for a cargo gets none.
+trailer, never placarded (`cargo_rides_ferry`). Every lane to or from a
+town with no road counts as Alaska to the lower 48 for this list, Ketchikan
+included, so Juneau and Ketchikan take and send the same freight as Haines.
+Haines and Skagway gained a sourced grocery receiver each so that food has
+somewhere to go; a town with no sourced store for a cargo gets none. The
+mileage caps do not bend for a town with no road: the sea miles count against
+a run band as anywhere else (ruling 5).
 
 ### Limits, with their source
 
@@ -210,7 +230,25 @@ town by road (`fallback_reposition`), gets the reposition the carrier makes
 anywhere else: the truck goes empty to the nearest town with a load for it,
 here across the water (`relay::ferry_reposition`). It is derived from the
 ferry data, never from town names: a route from here that carries a loaded
-truck, to a far town that passes the same load check. The carrier pays the
+truck, to a far town that passes the same load check. Where several routes
+qualify (Juneau and Ketchikan have up to four), the shortest crossing wins
+and the soonest sailing breaks a tie (Brief D). The carrier pays the
 fare; the driver's pay follows the assigned-reposition rule, which pays empty
 miles driven, and none are driven. Accepting boards at once on the next
 sailing, through the same shared core, with the carrier as payer.
+
+### Towns with no road (Brief D)
+
+Juneau and Ketchikan are on the map with no road leg. Each is a city record
+with its sourced sites (diesel, a grocery receiver, a seafood shipper, and in
+Ketchikan a building-materials yard), and each site's approach starts at the
+ferry terminal: a plain approach record in `local_approaches.json` whose
+miles are measured along the OpenStreetMap roads from the terminal and
+labelled derived. Facility streets are not built for them, since that tool
+routes Canadian towns only (ROADMAP).
+
+No carrier hires in a town with no road (`carriers::hiring_terminal_city`),
+so neither is a home terminal, a new career's start, or a carrier move
+opening. A company driver there still gets dispatch's assignment below level
+8 and, with nothing to take, the ferry relay. The terminal hides "Drive to a
+nearby city without a trailer" there, since no road leads anywhere.

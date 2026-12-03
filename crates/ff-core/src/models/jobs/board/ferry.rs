@@ -14,6 +14,7 @@ use crate::data::seasonal_weight::{seasonal_gvw_cap_kg, strictest_on_route};
 use crate::data::world::World;
 use crate::data::world_models::{Location, Route};
 use crate::models::business_constants::DIRECT_FREIGHT_PAY_MULT;
+use crate::models::jobs::cross_border;
 use crate::models::jobs::ferry_lane::{
     book, cargo_rides_ferry, cargo_type_rides_ferry, ferry_option, lane_mode, route_carries_loads,
     FerryLane, FerryLoad, LaneMode, LaneOption,
@@ -23,7 +24,6 @@ use crate::models::jobs::{
     LoadUrgency, SeasonalWeightLimit, DEADLINE_DISPATCH_SLACK_RANGE, HOOKUP_FEE,
     MIN_JOB_DISTANCE_MI,
 };
-use crate::models::jobs::cross_border;
 use crate::models::market::Market;
 use crate::pyfmt::round_py_n;
 use crate::sim::ferry::{fare_for, FerryClock, FerryPassage};
