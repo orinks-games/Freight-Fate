@@ -626,10 +626,14 @@ bookmarks usable.
       (spread 16.1 dB down to 4.2 dB; 23 peaky speech segments stop short at
       the ceiling), and four sound-effect outliers raised to their peers
       (`docs/audio-levels.md`). Slider defaults unchanged.
-- [ ] (Found along the way) Shift-sound bank variants 09, 11 and 15 (manual
+- [x] (Found along the way) Shift-sound bank variants 09, 11 and 15 (manual
       and automatic) sit 5 to 11 dB under their siblings by momentary
       loudness, with peaks too close to full scale for static gain. Needs a
-      peak limiter or replacement takes.
+      peak limiter or replacement takes. Fixed 2026-12-03 in the Career 2.0
+      `sounds.pak` mastering pass (`sound-test/audio_polish_2_0.py`): soft-knee
+      limited and LUFS-matched all 15 `shift_auto` cuts and `gear_shift`
+      (-24.5 LUFS) and `shift_manual_01..13` (-25.0 LUFS), and replaced the
+      rev-contaminated `shift_manual_14` and `15` cuts from clean siblings.
 - [x] Street corners, from a player report (bscross32, 2026-10-13): every
       corner is now called at its window with its advise speed, also when
       the truck is already under it, and terse keeps the number. The turn

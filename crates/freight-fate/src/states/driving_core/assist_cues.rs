@@ -22,32 +22,30 @@ pub const KEEPER_LOCK_KEY: &str = "assist/keeper_lock";
 pub const CURVE_SERVO_KEY: &str = "assist/curve_servo";
 pub const LANE_KEEP_DROPOUT_KEY: &str = "assist/lane_keep_dropout";
 
-const SAMPLE_RATE: u32 = 22_050;
-const EDGE_S: f64 = 0.008;
-
-fn envelope(index: usize, total: usize, edge: usize) -> f64 {
-    if edge == 0 || total == 0 {
-        return 1.0;
-    }
-    if index < edge {
-        return 0.5 - 0.5 * (PI * index as f64 / edge as f64).cos();
-    }
-    if index + edge >= total {
-        return 0.5 - 0.5 * (PI * (total - 1 - index) as f64 / edge as f64).cos();
-    }
-    1.0
-}
+const SAMPLE_RATE: u32 = 44_100;
+const ATTACK_S: f64 = 0.005;
+const TAIL_RELEASE_S: f64 = 0.035;
+const TAIL_CUT_S: f64 = 0.012;
 
 fn synth_sequence(notes: &[(f64, f64)], gap_s: f64, peak_scale: f64) -> Vec<u8> {
     let mut samples: Vec<i16> = Vec::new();
     let gap_n = (gap_s * SAMPLE_RATE as f64) as usize;
-    let edge_n = (EDGE_S * SAMPLE_RATE as f64) as usize;
-    let peak = peak_scale * 32767.0;
+    let peak = peak_scale * 0.85 * 32767.0;
     for (idx, &(freq, dur_s)) in notes.iter().enumerate() {
-        let tone_n = (dur_s * SAMPLE_RATE as f64) as usize;
-        let step = 2.0 * PI * freq / SAMPLE_RATE as f64;
+        let tone_n = ((dur_s + TAIL_RELEASE_S) * SAMPLE_RATE as f64) as usize;
+        let decay_tau = (dur_s * 0.72).max(0.01);
         for i in 0..tone_n {
-            let value = (peak * envelope(i, tone_n, edge_n) * (step * i as f64).sin()) as i16;
+            let t = i as f64 / SAMPLE_RATE as f64;
+            let attack = (t / ATTACK_S).min(1.0);
+            let decay = (-t / decay_tau).exp();
+            let tail_cut = ((tone_n - 1 - i) as f64 / (TAIL_CUT_S * SAMPLE_RATE as f64)).min(1.0);
+            let env = attack * decay * tail_cut;
+            let w = 2.0 * PI * freq * t;
+            // Fundamental plus fast-decaying 2nd and 3rd harmonics for a warm cab ADAS chime.
+            let tone = w.sin()
+                + 0.18 * (-t / 0.025).exp() * (2.0 * w).sin()
+                + 0.05 * (-t / 0.015).exp() * (3.0 * w).sin();
+            let value = (peak * env * tone).round().clamp(-32768.0, 32767.0) as i16;
             samples.push(value);
             samples.push(value);
         }

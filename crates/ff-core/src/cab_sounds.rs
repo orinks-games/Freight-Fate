@@ -43,25 +43,32 @@ fn one_pole(cutoff_hz: f64) -> f64 {
     1.0 - (-2.0 * PI * cutoff_hz / RATE as f64).exp()
 }
 
-/// Band-limited noise around `low_hz..high_hz`, filtered as a circle so
-/// the buffer loops with no seam.
-fn looped_noise(frames: usize, seed: u64, low_hz: f64, high_hz: f64) -> Vec<f64> {
+/// Band-limited deterministic noise around `low_hz..high_hz`; `passes = 2`
+/// settles the filter around the boundary so loops wrap seamlessly.
+fn band_noise(frames: usize, seed: u64, low_hz: f64, high_hz: f64, passes: usize) -> Vec<f64> {
     let mut noise = Noise(seed);
     let white: Vec<f64> = (0..frames).map(|_| noise.next()).collect();
     let (a_lo, a_hi) = (one_pole(high_hz), one_pole(low_hz));
     let (mut lp1, mut lp2, mut floor) = (0.0, 0.0, 0.0);
     let mut out = vec![0.0; frames];
-    for pass in 0..2 {
+    let keep_pass = passes.saturating_sub(1);
+    for pass in 0..passes {
         for (i, x) in white.iter().enumerate() {
             lp1 += a_lo * (x - lp1);
             lp2 += a_lo * (lp1 - lp2);
             floor += a_hi * (lp2 - floor);
-            if pass == 1 {
+            if pass == keep_pass {
                 out[i] = lp2 - floor;
             }
         }
     }
     out
+}
+
+/// Band-limited noise around `low_hz..high_hz`, filtered as a circle so
+/// the buffer loops with no seam.
+fn looped_noise(frames: usize, seed: u64, low_hz: f64, high_hz: f64) -> Vec<f64> {
+    band_noise(frames, seed, low_hz, high_hz, 2)
 }
 
 /// Scale to an RMS level in dBFS and write a centred stereo WAV.
@@ -105,42 +112,49 @@ pub fn fan_wav() -> Vec<u8> {
     to_wav(&mono, -24.0)
 }
 
-/// The window motor: a whining hum for the glass's travel, ending in a
-/// soft stop as the glass seats.
+/// The window motor: a smooth DC-motor commutator hum with glass-channel
+/// friction during travel, ending in a soft rubber-seal stop.
 pub fn window_motor_wav() -> Vec<u8> {
     let run = (crate::sim::cab::GLASS_TRAVEL_S * RATE as f64) as usize;
     let stop = RATE as usize / 8;
-    let mut noise = Noise(0x5eed_0004);
+    let slide = band_noise(run, 0x5eed_0004, 350.0, 1800.0, 1);
+    let seat_noise = band_noise(stop, 0x5eed_0006, 20.0, 320.0, 1);
     let mut mono = Vec::with_capacity(run + stop);
-    for i in 0..run {
+    let mut phase = 0.0;
+    for (i, &slide_sample) in slide.iter().enumerate() {
         let t = i as f64 / RATE as f64;
-        let fade_in = (t / 0.05).min(1.0);
-        let fade_out = ((run - i) as f64 / (0.08 * RATE as f64)).min(1.0);
-        // The motor slows a little as the glass loads it near the end.
-        let hz = 170.0 - 15.0 * t / crate::sim::cab::GLASS_TRAVEL_S;
-        let phase = 2.0 * PI * hz * t;
-        let whine = phase.sin() + 0.5 * (2.0 * phase).sin() + 0.25 * (3.0 * phase).sin();
-        let flutter = 0.85 + 0.15 * (2.0 * PI * 9.0 * t).sin();
-        mono.push((whine * flutter + 0.2 * noise.next()) * fade_in * fade_out);
+        let fade_in = (t / 0.06).min(1.0);
+        let fade_out = ((run - i) as f64 / (0.09 * RATE as f64)).min(1.0);
+        // The motor slows slightly as the glass loads it near the end.
+        let hz = 215.0 - 18.0 * t / crate::sim::cab::GLASS_TRAVEL_S;
+        phase += 2.0 * PI * hz / RATE as f64;
+        let motor = (0.45 * phase.sin() + 0.22 * (2.0 * phase).sin() + 0.14 * (4.5 * phase).sin())
+            * (0.92 + 0.08 * (2.0 * PI * 7.5 * t).sin());
+        mono.push((motor + 1.5 * slide_sample) * fade_in * fade_out);
     }
-    for i in 0..stop {
+    for (i, &thump_noise) in seat_noise.iter().enumerate() {
         let t = i as f64 / RATE as f64;
-        let decay = (-t / 0.02).exp();
-        mono.push((0.8 * (2.0 * PI * 90.0 * t).sin() + 0.4 * noise.next()) * decay);
+        let thump = 0.75 * (2.0 * PI * 72.0 * t).sin() * (-t / 0.022).exp();
+        mono.push(thump + 1.6 * thump_noise * (-t / 0.018).exp());
     }
-    to_wav(&mono, -26.0)
+    to_wav(&mono, -24.0)
 }
 
-/// The compressor clutch engaging: one short metallic click.
+/// The compressor clutch engaging: a crisp damped electromagnetic clack.
 pub fn ac_clutch_wav() -> Vec<u8> {
     let frames = RATE as usize / 12;
-    let mut noise = Noise(0x5eed_0005);
-    let mono: Vec<f64> = (0..frames)
-        .map(|i| {
+    let impulse = band_noise(frames, 0x5eed_0005, 80.0, 2800.0, 1);
+    let mono: Vec<f64> = impulse
+        .iter()
+        .enumerate()
+        .map(|(i, &noise_sample)| {
             let t = i as f64 / RATE as f64;
-            let decay = (-t / 0.008).exp();
-            let ring = (-t / 0.03).exp() * 0.3 * (2.0 * PI * 2300.0 * t).sin();
-            noise.next() * decay + ring
+            let attack = (t / 0.001).min(1.0);
+            let click = 1.4 * noise_sample * (-t / 0.005).exp();
+            let clack = 0.5 * (2.0 * PI * 135.0 * t).sin() * (-t / 0.018).exp()
+                + 0.7 * (2.0 * PI * 360.0 * t).sin() * (-t / 0.009).exp()
+                + 0.4 * (2.0 * PI * 820.0 * t).sin() * (-t / 0.007).exp();
+            (click + clack) * attack
         })
         .collect();
     to_wav(&mono, -24.0)
