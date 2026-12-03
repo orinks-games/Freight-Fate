@@ -119,7 +119,12 @@ title):
 - `[skip desktop]`: an iPhone-only change. No desktop snapshot is built.
 - `[skip ios]`: a desktop-only change. No TestFlight build is made.
 
-A push builds everything as soon as one of its commits lacks the tag. The
+A push builds everything as soon as one of its commits lacks the tag.
+
+The TestFlight build also skips itself when a push changes nothing the app is
+built from, such as documentation, tests or the Android app (see
+`docs/ios/testflight.md`). Put `[build ios]` in a commit message or the pull
+request title to build anyway. The
 desktop snapshot ships Windows, macOS and Linux together, so there is no tag
 for skipping one of them.
 
