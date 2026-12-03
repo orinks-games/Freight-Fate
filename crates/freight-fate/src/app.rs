@@ -1723,6 +1723,14 @@ impl App {
             let native = shell.set_native_field(field, |label| self.ctx.tr(label));
             open && !native
         };
+        // With TalkBack suspended and no keyboard plugged in, the game's own
+        // talking keyboard types instead of the system's silent one.
+        #[cfg(target_os = "android")]
+        let open = {
+            let talking = open && crate::states::text_entry::talking_keyboard_wanted(&self.ctx);
+            shell.set_talking_keyboard(talking);
+            open && !talking
+        };
         shell.set_text_field(open);
         let practice = self.touch_mode() == crate::touch::TouchMode::Practice;
         let shared = self.ctx.settings.touch_shared_recogniser;

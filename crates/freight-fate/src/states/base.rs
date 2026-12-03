@@ -99,6 +99,11 @@ pub enum InputEvent {
     /// A touch gesture on iPhone or iPad. The state takes it with
     /// [`State::handle_gesture`], or the app presses the key it stands for.
     Gesture(Gesture),
+    /// A raw finger over the talking keyboard
+    /// ([`ff_core::touch::keyboard`]), its position in fractions of the
+    /// screen from the top left. Only a text field gets these, and only on
+    /// a phone whose screen reader is suspended.
+    Finger(ff_core::touch::FingerEvent),
     /// A phone app leaving or coming back, or its sound taken or lost
     /// (`ff_core::app_lifecycle`). The app takes it; no state sees it.
     App(ff_core::app_lifecycle::AppEvent),

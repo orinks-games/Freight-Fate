@@ -8,6 +8,7 @@
 //! gesture does where it lands. Nothing here touches a platform, so every
 //! rule is tested on the desktop.
 
+pub mod keyboard;
 pub mod recognizer;
 
 /// A gesture a touch screen recognized: the native surface on iPhone and

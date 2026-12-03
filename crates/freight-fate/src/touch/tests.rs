@@ -83,13 +83,13 @@ fn every_gesture_has_a_route_on_every_screen() {
         (
             Gesture::TwoFingerSwipeLeft,
             R::Screen(Some(Key::Comma)),
-            R::Nothing,
+            R::Screen(None),
             R::Screen(Some(Key::Comma)),
         ),
         (
             Gesture::TwoFingerSwipeRight,
             R::Screen(Some(Key::Period)),
-            R::Nothing,
+            R::Screen(None),
             R::Screen(Some(Key::Period)),
         ),
         (

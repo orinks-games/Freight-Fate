@@ -166,12 +166,12 @@ pub fn route(mode: TouchMode, gesture: Gesture) -> Route {
         G::HoldEnded => Route::Lift,
         _ if mode == TouchMode::Menu => menu_route(gesture),
         G::Increment | G::Decrement if mode == TouchMode::Field => Route::Nothing,
-        // A tap, a magic tap and the message flicks would type a comma, a
-        // space or a period into the name.
-        G::Tap | G::MagicTap | G::TwoFingerSwipeLeft | G::TwoFingerSwipeRight
-            if mode == TouchMode::Field =>
-        {
-            Route::Nothing
+        // A tap and a magic tap would type a comma or a space into the name.
+        G::Tap | G::MagicTap if mode == TouchMode::Field => Route::Nothing,
+        // So would the message flicks; the field takes them to review the
+        // letters while the talking keyboard has the one-finger flicks.
+        G::TwoFingerSwipeLeft | G::TwoFingerSwipeRight if mode == TouchMode::Field => {
+            Route::Screen(None)
         }
         G::TwoFingerTap if wheel => Route::Key(Key::LCtrl),
         G::TwoFingerTap => Route::StopSpeech,
