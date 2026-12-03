@@ -5,9 +5,12 @@
 # * Every push to dev builds and uploads, for the Internal group only. It
 #   runs next to the desktop snapshot (build-career-1.9.yml), so the phone
 #   build keeps up with the other platforms. A push build never goes to the
-#   external Friends group. Pushes that touch only files the app does not
-#   ship (the roadmap, agent notes, other workflows) are skipped, and so is
-#   a push whose every commit says "[skip ios]" (a desktop-only change).
+#   external Friends group. A push builds only when it changes something the
+#   phone app is built from: iOS code, shared game code, data, sounds,
+#   translations or the build setup (.github/scripts/ios-needs-build.sh has
+#   the full rule). A push whose every commit says "[skip ios]" is skipped
+#   (a desktop-only change), and a commit that says "[build ios]" forces a
+#   build whatever it changed.
 # * A manual dispatch, for a verification run, a build of another branch, or
 #   a build for Friends:
 #
@@ -65,20 +68,6 @@ permissions:
 on:
   push:
     branches: [dev]
-    # Skip a push whose every file stays out of the app. CHANGELOG.md and
-    # docs/ are bundled (the in-game changelog and manual), so they count.
-    paths:
-      - "**"
-      - "!ROADMAP.md"
-      - "!AGENTS.md"
-      - "!CLAUDE.md"
-      - "!CONTRIBUTING.md"
-      - "!RUTH-CATALOG.md"
-      - "!.claude/**"
-      - "!.githooks/**"
-      - "!.github/**"
-      - ".github/workflows/ios-testflight.yml"
-      - ".github/scripts/**"
   workflow_dispatch:
     inputs:
       build_number:
@@ -110,10 +99,12 @@ on:
 
 jobs:
   decide:
-    # A push whose every commit says "[skip ios]" builds nothing; see
-    # .github/scripts/skip-tag.sh for what counts as every commit. A
-    # dispatch builds unless it is a Friends upload without a usable What to
-    # Test note, which fails here in seconds instead of after the Mac build.
+    # A push builds nothing when every commit says "[skip ios]" (see
+    # .github/scripts/skip-tag.sh for what counts as every commit), or when
+    # no changed file can change the phone app and no commit says
+    # "[build ios]" (see .github/scripts/ios-needs-build.sh). A dispatch
+    # builds unless it is a Friends upload without a usable What to Test
+    # note, which fails here in seconds instead of after the Mac build.
     name: Decide whether to build
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -122,8 +113,9 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          # A push walks its commits for the skip tag; a dispatch needs only
-          # the note check.
+          # A push walks its commits for the tags and lists the files they
+          # change, which needs commits and trees but no file contents; a
+          # dispatch needs only the note check.
           fetch-depth: ${{ github.event_name != 'push' && 1 || 0 }}
           filter: blob:none
           sparse-checkout: .github/scripts
@@ -140,12 +132,19 @@ jobs:
         env:
           BEFORE: ${{ github.event.before }}
         run: |
-          if [ "$GITHUB_EVENT_NAME" = "push" ] \
-              && .github/scripts/skip-tag.sh "[skip ios]" "$BEFORE" "$GITHUB_SHA"; then
+          if [ "$GITHUB_EVENT_NAME" != "push" ]; then
+            echo "build=true" >> "$GITHUB_OUTPUT"
+          elif .github/scripts/skip-tag.sh "[skip ios]" "$BEFORE" "$GITHUB_SHA"; then
             echo "build=false" >> "$GITHUB_OUTPUT"
             echo "### Skipped: every commit in this push says [skip ios]" >> "$GITHUB_STEP_SUMMARY"
-          else
+          elif reason="$(.github/scripts/ios-needs-build.sh "$BEFORE" "$GITHUB_SHA")"; then
+            echo "$reason"
             echo "build=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "$reason"
+            echo "build=false" >> "$GITHUB_OUTPUT"
+            echo "### Skipped: nothing in this push changes the iOS app" >> "$GITHUB_STEP_SUMMARY"
+            echo "Add [build ios] to a commit message, or dispatch this workflow, to build anyway." >> "$GITHUB_STEP_SUMMARY"
           fi
 
   testflight:
