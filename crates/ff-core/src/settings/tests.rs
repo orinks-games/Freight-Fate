@@ -104,12 +104,13 @@ fn the_struct_carries_the_persisted_fields_in_python_order() {
     // main_backend (2026-11-17), cloud_resume, and left_bumper_layer
     // (2026-11-18), the two tilt fields, outside_volume,
     // road_surface_volume and touch_shared_recogniser (2026-11-22), and
-    // touch_tilt_dead_degrees (2026-11-24).
-    assert_eq!(Settings::FIELD_NAMES.len(), 111);
+    // touch_tilt_dead_degrees (2026-11-24), and other_apps_audio
+    // (2026-12-03).
+    assert_eq!(Settings::FIELD_NAMES.len(), 112);
     assert_eq!(Settings::FIELD_NAMES[0], "online_services");
     assert_eq!(Settings::FIELD_NAMES[86], "settings_layout_notice_from");
     let pairs = Settings::default().ordered_values();
-    assert_eq!(pairs.len(), 111);
+    assert_eq!(pairs.len(), 112);
     for ((name, _), field) in pairs.iter().zip(Settings::FIELD_NAMES) {
         assert_eq!(name, field);
     }
@@ -171,14 +172,14 @@ fn the_defaults_match_the_python_dataclass() {
         "driving_hints": true, "crash_report_offer": true, "left_bumper_layer": false,
         "touch_tilt_steering": false, "touch_tilt_full_degrees": 30.0,
         "touch_tilt_dead_degrees": 4.0,
-        "touch_shared_recogniser": false
+        "touch_shared_recogniser": false, "other_apps_audio": true
     }"#,
     )
     .unwrap();
     let Value::Object(expected) = expected else {
         unreachable!()
     };
-    assert_eq!(expected.len(), 111);
+    assert_eq!(expected.len(), 112);
     for (name, value) in s.ordered_values() {
         assert_eq!(Some(&value), expected.get(name), "{name}");
     }
@@ -262,7 +263,7 @@ fn the_file_text_is_what_json_dump_wrote() {
          \"touch_rotate_degrees\": 30.0,\n  \"touch_parking_brake_mph\": 1.0,\n  \
          \"steering_guide_inverted\": false,\n  \"assist_preset_chosen\": false,\n  \"facility_streets\": true,\n  \"language\": \"auto\",\n  \
          \"visual_display\": true,\n  \"achievement_sort\": \"earned\",\n  \"driving_hints\": true,\n  \
-         \"crash_report_offer\": true,\n  \"left_bumper_layer\": false,\n  \"touch_tilt_steering\": false,\n  \"touch_tilt_full_degrees\": 30.0,\n  \"touch_tilt_dead_degrees\": 4.0,\n  \"touch_shared_recogniser\": false,\n  \"steering_assist\": \"off\"\n}"
+         \"crash_report_offer\": true,\n  \"left_bumper_layer\": false,\n  \"touch_tilt_steering\": false,\n  \"touch_tilt_full_degrees\": 30.0,\n  \"touch_tilt_dead_degrees\": 4.0,\n  \"touch_shared_recogniser\": false,\n  \"other_apps_audio\": true,\n  \"steering_assist\": \"off\"\n}"
     ));
     assert!(text.contains("\n  \"time_scale\": 10.0,\n"));
     assert!(text.contains("\n  \"radio_volume\": 0.25,\n"));
