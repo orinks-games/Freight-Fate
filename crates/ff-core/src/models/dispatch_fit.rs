@@ -12,6 +12,10 @@
 //! steered to the load with the most room on its deadline, and everyone
 //! else to the best take-home for the hours.
 //!
+//! A truck away from its carrier's roads (`carrier_home`) is steered back:
+//! a load back goes ahead in the assignment order and is the recommended
+//! row whenever the board holds one, under every goal.
+//!
 //! Headless: the game measures each load into a [`LoadFacts`] (routes,
 //! settlement, clock) and this module only compares numbers. Design:
 //! `docs/dispatch-realism-design.md`, section "Posted order and a
@@ -66,6 +70,10 @@ pub struct LoadFacts {
     pub relay: bool,
     /// Its destination is the playtest lever's forced one.
     pub forced: bool,
+    /// The truck is away from its carrier's roads and this load ends on
+    /// them ([`crate::models::carrier_home::is_load_back`]). Always false
+    /// when the truck is not away.
+    pub load_back: bool,
 }
 
 /// What dispatch is planning for.
@@ -90,6 +98,9 @@ pub enum FitReason {
     BestPayForHours,
     BestNetForHours,
     MostDeadlineRoom,
+    /// The truck is away from its carrier's roads and this load takes it
+    /// back: the best-scoring load back on the board.
+    LoadBack,
     /// The lane rule moved the pick off the board's top score, so no
     /// superlative is true of it.
     Plain,
@@ -103,6 +114,7 @@ impl FitReason {
             FitReason::BestPayForHours => "best_pay_for_hours",
             FitReason::BestNetForHours => "best_net_for_hours",
             FitReason::MostDeadlineRoom => "most_deadline_room",
+            FitReason::LoadBack => "load_back",
             FitReason::Plain => "plain",
         }
     }
@@ -163,8 +175,22 @@ fn ranked(facts: &[LoadFacts], goal: DispatchGoal) -> Vec<(f64, usize)> {
 /// run, either way; every unlocked load when every lane is recent. Outside
 /// training, a board with one unlocked load, or a best that leads the
 /// runner-up by less than [`CLEAR_LEAD`], recommends nothing.
+///
+/// A truck away from its carrier's roads is steered back first: when some
+/// unlocked loads are loads back and some are not, the recommendation is
+/// the best-scoring load back, lane or lead aside, with
+/// [`FitReason::LoadBack`]. A lone unlocked load is still no pick, and when
+/// every unlocked load is a load back there is nothing to steer.
 pub fn recommend(facts: &[LoadFacts], goal: DispatchGoal) -> Option<Recommendation> {
     let all = ranked(facts, goal);
+    let backs = all.iter().filter(|(_, i)| facts[*i].load_back).count();
+    if all.len() >= 2 && backs > 0 && backs < all.len() {
+        let &(_, index) = all.iter().find(|(_, i)| facts[*i].load_back)?;
+        return Some(Recommendation {
+            index,
+            reason: FitReason::LoadBack,
+        });
+    }
     let fresh: Vec<(f64, usize)> = all
         .iter()
         .copied()
@@ -198,8 +224,10 @@ pub fn recommend(facts: &[LoadFacts], goal: DispatchGoal) -> Option<Recommendati
 /// Score order, then stable partitions, each moving its loads ahead of the
 /// rest without reordering either side: loads not yet declined before
 /// declined ones (a refused load comes back only after the fresh ones run
-/// out), lanes not just run before recent ones (fresh loads only), then to
-/// the front the relayed load, the held load unless declined, and the
+/// out), loads back before the rest (fresh loads only, and a load back is
+/// never held behind for its lane: the straight return is the way home),
+/// lanes not just run before recent ones, then to the front the relayed
+/// load, the held load unless declined, and the
 /// playtest lever's forced destination, in that order so the last wins.
 pub fn assignment_order(
     facts: &[LoadFacts],
@@ -210,8 +238,11 @@ pub fn assignment_order(
     let ordered: Vec<usize> = ranked(facts, goal).into_iter().map(|c| c.1).collect();
     let (fresh, reoffered): (Vec<usize>, Vec<usize>) =
         ordered.iter().partition(|i| !declined.contains(i));
-    let (mut queue, recent): (Vec<usize>, Vec<usize>) =
-        fresh.iter().partition(|i| !facts[**i].recent_lane);
+    let (mut queue, rest): (Vec<usize>, Vec<usize>) =
+        fresh.iter().partition(|i| facts[**i].load_back);
+    let (not_recent, recent): (Vec<usize>, Vec<usize>) =
+        rest.iter().partition(|i| !facts[**i].recent_lane);
+    queue.extend(not_recent);
     queue.extend(recent);
     queue.extend(reoffered);
     let to_front = |queue: &mut Vec<usize>, pos: Option<usize>| {
