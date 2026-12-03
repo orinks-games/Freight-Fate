@@ -71,6 +71,7 @@ impl GestureKeys for Gesture {
             | Gesture::HoldEnded
             | Gesture::EmergencyBrakeHoldBegan
             | Gesture::HornHoldBegan
+            | Gesture::ThreeFingerHoldBegan
             | Gesture::HoldLeftBegan
             | Gesture::HoldRightBegan
             | Gesture::StillHoldBegan

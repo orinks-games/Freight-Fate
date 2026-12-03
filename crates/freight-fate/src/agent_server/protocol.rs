@@ -196,8 +196,9 @@ fn tools_list() -> Value {
              dispatch the touch screen uses, then reply with what was heard. Names: tap, \
              double_tap, flick_up/down/left/right, two_finger_tap, two_finger_double_tap, \
              two_finger_scrub, two_finger_flick_up/down/left/right, two_finger_hold, \
-             two_finger_turn_right/left, three_finger_tap, three_finger_flick_up/down/\
-             left/right, gas_hold, brake_hold, steer_left_hold, steer_right_hold, \
+             two_finger_turn_right/left, three_finger_tap, three_finger_hold, \
+             three_finger_flick_up/down/left/right, gas_hold, brake_hold, \
+             steer_left_hold, steer_right_hold, \
              deep_swipe, still_hold, lift, gas_hold_tap, gas_hold_double_tap, \
              gas_hold_flick_up/down/left/right, the same six for brake_hold_, \
              second_finger_steer_left/right, second_finger_lift, and keyboard_disconnected \

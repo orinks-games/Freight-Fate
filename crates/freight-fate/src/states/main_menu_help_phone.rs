@@ -50,12 +50,12 @@ pub(super) static PHONE_LINES: &[(&str, Option<&str>, Option<&str>)] = &[
     (
         "With the engine running, {{radio}} switches the radio on or off. Page Down or apostrophe tunes forward. Page Up or semicolon tunes backward.",
         Some("With the engine running, {{radio}} switches the radio on or off. Page Down or apostrophe tunes forward. Page Up or semicolon tunes backward."),
-        Some("The radio plays while the engine runs. A three-finger flick right tunes forward, and a three-finger flick left tunes backward."),
+        Some("The radio plays while the engine runs. {{do:radio}} to switch it on or off. A three-finger flick right tunes forward, and a three-finger flick left tunes backward."),
     ),
     (
         "Hold Control with a tune key to jump between categories, including route music, Freight Fate stations, your playlists, favorites, and broadcast or web stations.",
         Some("Hold Control with a tune key to jump between categories, including route music, Freight Fate stations, favorites, and broadcast or web stations."),
-        Some("Radio and CB on the three-finger tap list turns the radio on or off, saves favorites, and changes the radio volume and category. Categories include route music, Freight Fate stations, favorites, and broadcast or web stations."),
+        Some("Radio and CB on the three-finger tap list saves favorites and changes the radio volume and category. Categories include route music, Freight Fate stations, favorites, and broadcast or web stations."),
     ),
     (
         "Hold Shift to change volume in ten percent steps: Page Up or semicolon raises it, Page Down or apostrophe lowers it.",
@@ -105,7 +105,7 @@ pub(super) static PHONE_LINES: &[(&str, Option<&str>, Option<&str>)] = &[
     (
         "How do I change stations or play my own music? With the engine running, {{radio}} switches the radio on, and Page Up or Page Down tunes. Put playlist files in the Playlists folder inside your saves folder. Radio status gives its location.",
         Some("How do I change stations? With the engine running, {{radio}} switches the radio on, and Page Up or Page Down tunes."),
-        Some("How do I change stations? With the engine running, a three-finger flick right or left tunes. Radio on or off is under Radio and CB on the three-finger tap list."),
+        Some("How do I change stations? With the engine running, a three-finger flick right or left tunes. {{do:radio}} to switch the radio on or off."),
     ),
     (
         "Can I play in braille only? Set Output to braille only under Settings, Speech. It needs NVDA or JAWS.",
@@ -204,7 +204,7 @@ pub(super) static TOUCH_PAGES: &[(&str, &str, &[&str])] = &[
             "Under Truck, Fuel reads fuel and range.",
             "Under Hours and clock, Clock reads the clock, deadline, and nearest hours limit. Time at the wheel adds time on duty. What ends this shift adds reachable legal rest.",
             "Tap with two fingers to stop the driving event voice. Flick down with two fingers to pause. Flick up with two fingers for the wheel's help.",
-            "Flick left or right with two fingers to review messages. Flick left or right with three fingers to tune the radio.",
+            "Flick left or right with two fingers to review messages. Flick left or right with three fingers to tune the radio. {{do:radio}} to switch it on or off.",
             "Most gestures can be moved under Settings, Gameplay, Controls, then Touch gestures. These pages follow your assignments.",
         ],
     ),
@@ -346,7 +346,7 @@ pub(super) static TOUCH_PAGES: &[(&str, &str, &[&str])] = &[
             "I missed my exit. What now? Keep driving and follow the turnaround guidance. {{do:route}} for the distance left.",
             "The truck will not move. What should I check? Fuel, the engine, air pressure, and the parking brake. Damage, worn parts, or a suspended CDL can also stop you.",
             "How do I know when a hill ends? Grade, under Road and stops on the list, reads the grade under the wheels and the next one worth planning for.",
-            "How do I change stations? With the engine running, a three-finger flick right or left tunes. Radio on or off is under Radio and CB on the list.",
+            "How do I change stations? With the engine running, a three-finger flick right or left tunes. {{do:radio}} to switch the radio on or off.",
             "Can I hear a weather warning again? With live weather on, the Weather app under Driver apps lists active alerts. A two-finger flick left also steps back through recent messages.",
             "Can I steer myself? Yes. Choose the Realistic preset, or set lane keeping to off, under Settings, Gameplay, Driving assistance.",
         ],

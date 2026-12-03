@@ -4,9 +4,9 @@ use super::*;
 /// every gesture the agent server names has a name that reads back.
 #[test]
 fn codes_and_names_read_back() {
-    let gestures: Vec<Gesture> = (0..=49).filter_map(Gesture::from_code).collect();
+    let gestures: Vec<Gesture> = (0..=50).filter_map(Gesture::from_code).collect();
     // 13 was retired.
-    assert_eq!(gestures.len(), 49);
+    assert_eq!(gestures.len(), 50);
     for name in Gesture::names() {
         let gesture = Gesture::from_name(name).expect("a named gesture");
         assert_eq!(gesture.name(), name);
@@ -27,6 +27,7 @@ fn the_haptics_follow_the_iphone_table() {
         (G::HoldLeftBegan, Some(Haptic::Bump)),
         (G::StillHoldBegan, Some(Haptic::Bump)),
         (G::HornHoldBegan, Some(Haptic::Bump)),
+        (G::ThreeFingerHoldBegan, Some(Haptic::Bump)),
         (G::SecondSteerEnded, Some(Haptic::Bump)),
         (G::HoldEnded, Some(Haptic::Bump)),
         (G::DeepSwipeDownBegan, Some(Haptic::Warning)),

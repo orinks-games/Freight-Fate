@@ -105,6 +105,7 @@ Other driving gestures:
 | Two-finger double tap (magic tap) | Pause |
 | Three-finger flick up | Route and location |
 | Three-finger flick down | Road ahead |
+| Three-finger hold | Radio on or off |
 
 The tap, flick up and down, second-finger and multi-finger slots can be moved
 to any other command in Settings, Gameplay, Controls, Touch gestures, the way

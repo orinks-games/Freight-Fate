@@ -304,6 +304,41 @@ fn a_three_finger_tap_is_immediate() {
 }
 
 #[test]
+fn three_fingers_held_still_are_one_hold() {
+    let mut s = Script::new();
+    s.down(1, 200.0, 300.0)
+        .down(2, 300.0, 300.0)
+        .down(3, 400.0, 300.0)
+        .wait(0.3);
+    assert_eq!(s.take(), vec![], "not yet a hold, and never the horn");
+    s.wait(0.1);
+    assert_eq!(s.take(), vec![ThreeFingerHoldBegan]);
+    s.wait(1.0);
+    assert_eq!(s.take(), vec![], "one press however long it is held");
+    s.up(1, 200.0, 300.0)
+        .up(2, 300.0, 300.0)
+        .up(3, 400.0, 300.0)
+        .wait(0.5);
+    assert_eq!(
+        s.take(),
+        vec![],
+        "the lift is neither a tap nor a hold ending"
+    );
+}
+
+#[test]
+fn a_third_finger_starts_the_hold_over() {
+    // Two fingers for most of the hold time, then a third: the horn never
+    // sounds, and the three-finger hold times from the third finger.
+    let mut s = Script::new();
+    s.down(1, 200.0, 300.0).down(2, 300.0, 300.0).wait(0.25);
+    s.down(3, 400.0, 300.0).wait(0.3);
+    assert_eq!(s.take(), vec![]);
+    s.wait(0.1);
+    assert_eq!(s.take(), vec![ThreeFingerHoldBegan]);
+}
+
+#[test]
 fn two_finger_flicks_up_and_down_arrive_mid_stroke() {
     let mut s = Script::new();
     s.down(1, 200.0, 300.0).down(2, 300.0, 300.0).drag(

@@ -77,6 +77,7 @@ enum {
     FF_ROTATE_LEFT = 47,
     FF_KEYBOARD_CONNECTED = 48,
     FF_KEYBOARD_DISCONNECTED = 49,
+    FF_THREE_FINGER_HOLD_BEGAN = 50, // fires once; its lift sends nothing
     // A hold's furthest travel along its direction, in whole points, as
     // FF_TRAVEL_BASE plus the points (at most FF_TRAVEL_MAX). Sent as the
     // finger lifts, only while ff_report_travel is on (Practice gestures).
@@ -146,6 +147,7 @@ static int ff_haptic_kind(int32_t code) {
     case FF_HOLD_RIGHT_BEGAN:
     case FF_STILL_HOLD_BEGAN:
     case FF_HORN_HOLD_BEGAN:
+    case FF_THREE_FINGER_HOLD_BEGAN:
     case FF_SECOND_STEER_LEFT_BEGAN:
     case FF_SECOND_STEER_RIGHT_BEGAN:
     case FF_SECOND_STEER_ENDED:
@@ -752,6 +754,7 @@ const char *ff_touch_take_field_edit(size_t *len, size_t *cursor) {
 
 @implementation FFTouchView {
     UILongPressGestureRecognizer *_twoHold;
+    UILongPressGestureRecognizer *_threeHold;
     UIRotationGestureRecognizer *_rotation;
     FFTextField *_field;
     BOOL _rotationFired;
@@ -817,7 +820,11 @@ const char *ff_touch_take_field_edit(size_t *len, size_t *cursor) {
 }
 
 - (void)installRecognizers {
-    [self tapWithTouches:3 taps:1 code:FF_THREE_FINGER_TAP];
+    // Three fingers held still are one press. The tap waits for the hold to
+    // fail, which it does as soon as the fingers lift early or move.
+    _threeHold = [self addHoldWithTouches:3 code:FF_THREE_FINGER_HOLD_BEGAN];
+    UITapGestureRecognizer *threeTap = [self tapWithTouches:3 taps:1 code:FF_THREE_FINGER_TAP];
+    [threeTap requireGestureRecognizerToFail:_threeHold];
     UITapGestureRecognizer *twoDouble = [self tapWithTouches:2 taps:2 code:FF_MAGIC_TAP];
     UITapGestureRecognizer *twoSingle = [self tapWithTouches:2 taps:1 code:FF_TWO_FINGER_TAP];
     [twoSingle requireGestureRecognizerToFail:twoDouble];
@@ -885,6 +892,17 @@ const char *ff_touch_take_field_edit(size_t *len, size_t *cursor) {
 
 - (void)held:(UILongPressGestureRecognizer *)hold {
     int32_t code = [[hold valueForKey:@"ffCode"] intValue];
+    if (hold == _threeHold) {
+        // A press, not a held control: nothing to let go of at the lift.
+        // A third finger on a sounding horn stays the horn, as the shared
+        // recognizer has it.
+        BOOL horn = _twoHold.state == UIGestureRecognizerStateBegan ||
+                    _twoHold.state == UIGestureRecognizerStateChanged;
+        if (hold.state == UIGestureRecognizerStateBegan && !horn) {
+            ff_emit(code);
+        }
+        return;
+    }
     if (hold.state == UIGestureRecognizerStateBegan) {
         if (hold == _twoHold) {
             _hornCancelled = NO;

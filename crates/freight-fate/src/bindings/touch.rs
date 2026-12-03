@@ -122,6 +122,12 @@ const SLOTS: &[(Gesture, &str, &str, TouchCommand)] = &[
         run(Action::Upcoming),
     ),
     (
+        Gesture::ThreeFingerHoldBegan,
+        "three_finger_hold",
+        "Three-finger hold",
+        run(Action::Radio),
+    ),
+    (
         Gesture::UpperHoldTap,
         "top_hold_tap",
         "Gas hold, tap with a second finger",
@@ -247,6 +253,7 @@ pub fn touch_gesture_noun(gesture: Gesture) -> Option<String> {
         Gesture::MagicTap => plain("a two-finger double tap"),
         Gesture::ThreeFingerSwipeUp => plain("a three-finger flick up"),
         Gesture::ThreeFingerSwipeDown => plain("a three-finger flick down"),
+        Gesture::ThreeFingerHoldBegan => plain("a three-finger hold"),
         Gesture::UpperHoldTap => held("gas", "tap"),
         Gesture::UpperHoldDoubleTap => held("gas", "double tap"),
         Gesture::UpperHoldSwipeUp => held("gas", "flick up"),
@@ -273,6 +280,7 @@ pub fn touch_gesture_instruction(gesture: Gesture) -> Option<&'static str> {
         Gesture::MagicTap => "Double tap with two fingers",
         Gesture::ThreeFingerSwipeUp => "Flick up with three fingers",
         Gesture::ThreeFingerSwipeDown => "Flick down with three fingers",
+        Gesture::ThreeFingerHoldBegan => "Hold three fingers on the screen",
         Gesture::UpperHoldTap => "Hold gas and tap with a second finger",
         Gesture::UpperHoldDoubleTap => "Hold gas and double tap with a second finger",
         Gesture::UpperHoldSwipeUp => "Hold gas and flick up with a second finger",
