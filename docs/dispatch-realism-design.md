@@ -303,6 +303,103 @@ Sources for this section:
 - ASSUMED: a Canadian carrier may run a Canadian load through the United
   States in bond. No page read says either way.
 
+## Dispatch steers a truck back to its carrier's roads (2026-12-03)
+
+No national carrier has a terminal in Alaska, and dispatch's order did not
+know that. A Northstar driver at level 5 who took dispatch's first pick
+every time never reached the lower 48 in 20 loads on about half of the
+walks from Anchorage, Fairbanks, Haines and Skagway. The walks circled
+Fairbanks, Nenana, Anchorage and Valdez. The owner chose to have dispatch
+steer such a driver out. The rule adds no loads; it only changes which
+load dispatch offers first.
+
+### The rule as built
+
+A carrier's home states are derived from the road map
+(`models::carrier_home`). Take the graph of legs whose two ends are in the
+carrier's base country. Every city in a connected part of that graph that
+holds one of the carrier's terminals is home, and so is each terminal's own
+state. The result is kept per world and carrier. A driver on their own
+authority has no carrier, so the rule never applies to them.
+
+On today's map the United States graph has one part of 664 cities in the
+48 states and DC, one of 22 cities in Alaska, and five towns no road joins
+(Haines, Skagway, Juneau, Ketchikan and Hyder). Canada is one part. So
+every lower 48 carrier's home is the 48 states and DC. Chatanika's and Knik
+Arm's home is Alaska alone, and a Canadian carrier's home is all of Canada.
+
+A truck is away when it stands in its carrier's base country, in a state
+that is not home. Today that is a lower 48 carrier's truck in Alaska, and
+an Alaska carrier's truck in the lower 48. A unit test walks every carrier
+and city and checks that nothing else is away. A truck in the other
+country is not away: the lane law already decides that board.
+
+For a truck that is away, a load back is one whose receiver is in a home
+state. `LoadFacts::load_back` carries it into `dispatch_fit`:
+
+- The assignment order (levels 1 to 7) puts loads back ahead of the other
+  loads not yet declined, in score order. A load back is not held behind
+  for being on a recent lane. Declined loads stay last, so declining a load
+  back brings up the next load. The relayed load, the held load and the
+  playtest lever stay in front.
+- The recommendation (level 8 and up, and leased owner-operators) is the
+  best-scoring unlocked load back, under every goal, with the reason
+  `load_back`: "Recommended dispatch, a load out of Alaska". The 5 percent
+  lead rule does not apply. A board with one unlocked load still recommends
+  nothing. When every unlocked load is a load back, there is nothing to
+  steer, and the usual recommendation stands.
+
+Not changed: which loads the board posts, their weights, the return-lane
+gate, pay, the ferry relay's choice of crossing, and every board where the
+truck is not away. Chatanika in the lower 48 is away, but its board there
+posts only loads home, so every load is a load back and nothing moves.
+
+### Measured (2026-12-03)
+
+Walks of up to 20 loads, 100 per row, dispatch's first pick every time.
+Each cell gives the walks that reached the lower 48, before and after.
+
+| Driver | From | Before | After |
+|---|---|---|---|
+| Northstar, level 3 | Anchorage | 6 | 18 |
+| Northstar, level 3 | Fairbanks | 5 | 18 |
+| Northstar, level 3 | Haines | 27 | 88 |
+| Northstar, level 3 | Skagway | 15 | 47 |
+| Northstar, level 3 | Juneau | 74 | 97 |
+| Northstar, level 3 | Ketchikan | 84 | 99 |
+| Northstar, level 5 | Anchorage | 53 | 89 |
+| Northstar, level 5 | Fairbanks | 52 | 94 |
+| Northstar, level 5 | Haines | 54 | 98 |
+| Northstar, level 5 | Skagway | 56 | 95 |
+| Northstar, level 5 | Juneau | 76 | 100 |
+| Northstar, level 5 | Ketchikan | 82 | 100 |
+| Northstar, level 7 | Anchorage | 73 | 100 |
+| Northstar, level 7 | Fairbanks | 63 | 98 |
+| Northstar, level 7 | Haines | 68 | 98 |
+| Northstar, level 7 | Skagway | 58 | 94 |
+| Northstar, level 7 | Juneau | 83 | 100 |
+| Northstar, level 7 | Ketchikan | 91 | 100 |
+| Great Lakes Training, level 5 | Haines, Skagway, Juneau, Ketchikan | 100 each | 100 each |
+
+The walks that still never leave are short of loads back, not of order. At
+level 3 out of Anchorage and Fairbanks, a load back was on 18 boards of
+about 1,850, and dispatch took it every time. At level 5 and 7 the walks
+that never leave are 0 to 11 in 100.
+
+On the free board (Northstar, 200 boards each at levels 8, 12 and 20), the
+recommended row is now a load back on every board that holds an unlocked
+one beside other loads: 44 to 82 boards in Anchorage and Fairbanks, and 118
+to 179 in Haines. Before, it was 0 to 19.
+
+The assignment order and the recommendation are identical, before and
+after, on 200 boards each for Chatanika in Anchorage, Fairbanks and Haines
+(levels 5 and 12), and for Northstar, Great Lakes Training, Chehalis and
+Chatanika in Seattle, Tacoma, Bellingham, Chicago and Dallas (levels 5 and
+12). The only away boards among those were Chatanika's in the lower 48.
+
+The probe, rows and report are in the project files under
+`alaska-way-out/brief-e-*`.
+
 ## Sources
 
 - [PCS Software, Truck backhaul optimization](https://pcssoft.com/blog/truck-backhaul-optimization/):

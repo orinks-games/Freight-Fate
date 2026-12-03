@@ -5686,13 +5686,19 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       takes 60 feet against the loaded truck's 69 and is in overhaul from
       October 2026 to March 2027 (the operator's Vessel and Vehicle Weight
       Restrictions sheet, June 2025). Neither can carry the game's truck.
-- [ ] (Found along the way) **A national carrier's driver who reaches
-      Alaska's road system at a low level can circle it for 20 loads.**
-      Northstar at level 5, dispatch's first pick each time, 100 walks of
-      up to 20 loads (2026-12-03): before Juneau and Ketchikan, 52 walks
-      from Haines and 53 from Anchorage never reached the lower 48; with
-      them, 40 and 50. The walks circle Fairbanks, Nenana, Anchorage and
-      Valdez. Not changed by the ferry towns; dispatch's order is untouched.
+- [x] (Found along the way) **Dispatch steers a truck out of Alaska when
+      its carrier has no terminal there (owner's choice, 2026-12-03).** A
+      truck outside its carrier's home states (derived from the road map)
+      gets a load back first in the assignment order and as the
+      recommended row ("a load out of Alaska"). Northstar at level 5, 100
+      walks of up to 20 loads: from Anchorage 89 reach the lower 48
+      (53 before), from Haines 98 (54). `docs/dispatch-realism-design.md`
+      has the rule and the numbers.
+- [ ] (Found along the way) **At level 3, Anchorage and Fairbanks rarely
+      post a load out.** With dispatch steering, 82 of 100 walks from each
+      still never leave in 20 loads: a load back was on 18 boards of about
+      1,850. Nothing is added to move it; the director rules on what comes
+      next.
 - [ ] (Found along the way) **Sitka, Wrangell and Petersburg** are on the
       same Bellingham ship as Juneau and Ketchikan and are the next towns to
       add the same way.
