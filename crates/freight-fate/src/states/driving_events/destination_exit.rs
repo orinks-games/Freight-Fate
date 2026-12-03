@@ -57,13 +57,7 @@ impl DrivingState {
     /// mile before the end sat at the terminal on a one-mile approach, and
     /// every miss looped back onto it (Ketchikan agent drive, 2026-12-03).
     pub fn off_the_highway_from_the_start(&mut self, ctx: &GameContext) -> bool {
-        if self.phase != DRIVE_PHASE_DELIVERY
-            || self.departure_chain
-            || !self
-                .trip
-                .facility_approach_start_mi()
-                .is_some_and(|mi| mi <= 1e-9)
-        {
+        if self.phase != DRIVE_PHASE_DELIVERY || !self.all_town_streets() {
             return false;
         }
         if !self.destination_exit_taken {
@@ -71,6 +65,16 @@ impl DrivingState {
             self.post_gate_zone(ctx);
         }
         true
+    }
+
+    /// Whether the drive is the receiver's approach from end to end, with
+    /// no highway under any of it.
+    pub fn all_town_streets(&self) -> bool {
+        !self.departure_chain
+            && self
+                .trip
+                .facility_approach_start_mi()
+                .is_some_and(|mi| mi <= 1e-9)
     }
 
     /// Whether the route carries a labeled destination exit anywhere, past

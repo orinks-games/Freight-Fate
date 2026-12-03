@@ -111,7 +111,9 @@ impl DrivingState {
             self.say_local_status(ctx, &target, None, None);
             return;
         }
-        if self.destination_exit_taken {
+        // A drive that is all town streets never left a highway: the
+        // facility approach readout below answers it.
+        if self.destination_exit_taken && !self.all_town_streets() {
             let mut target = self.approach_facility_text(ctx);
             if self.ramp_continues_to_destination_streets(ctx)
                 && self.surface_chain_route(ctx).is_some()
