@@ -494,3 +494,20 @@ fn a_ship_that_docks_in_the_receivers_town_leaves_no_exit_to_miss() {
         assert!(d.trip.gate_zone().is_some());
     });
 }
+
+#[test]
+fn a_drive_on_the_receivers_town_streets_resumes_from_a_save() {
+    let mut app = TestApp::new();
+    career(&mut app, "Ferry", "anchorage_ak_us");
+    let drive = staged_ferry_drive(&mut app, "ketchikan_ak_us", false);
+    terminal_over(&mut app, drive);
+    select::<FerryTerminalState>(&mut app, "Board the ferry");
+    app.ctx.run_deferred();
+    let (snapshot, miles) = with_state_mut::<DrivingState, _>(&mut app, |d, ctx| {
+        (d.snapshot(ctx), d.trip.total_miles())
+    });
+    let resumed = DrivingState::from_snapshot(&mut app.ctx, &snapshot)
+        .expect("a town-street delivery resumes");
+    assert_eq!(resumed.job.destination, "ketchikan_ak_us");
+    assert!((resumed.trip.total_miles() - miles).abs() < 1e-6);
+}
