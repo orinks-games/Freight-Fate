@@ -262,7 +262,11 @@ qualify (Juneau and Ketchikan have up to four), the shortest crossing wins
 and the soonest sailing breaks a tie (Brief D). The carrier pays the
 fare; the driver's pay follows the assigned-reposition rule, which pays empty
 miles driven, and none are driven. Accepting boards at once on the next
-sailing, through the same shared core, with the carrier as payer.
+sailing, through the same shared core, with the carrier as payer. The truck
+crosses with no trailer, so it is booked at the tractor's length
+(`FerryLoad::empty`) on the first boat that takes it, a day boat included:
+Skagway to Juneau leaves the same afternoon instead of waiting for the
+Bellingham ship.
 
 ### Towns with no road (Brief D)
 
