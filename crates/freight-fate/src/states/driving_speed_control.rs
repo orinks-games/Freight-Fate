@@ -175,7 +175,7 @@ impl DrivingState {
         self.clear_stop_pause();
         self.speed_control_target_mph = None;
         self.speed_control_floor_said = false;
-        self.bridge_resume_said_mph = None;
+        self.bridge_resume_said = None;
         // A curve pause dies with the session it was holding open: a manual
         // K, the driver's own emergency brake, or any other disarm during the
         // bend must not leave a resume mile behind to re-engage a session
@@ -492,11 +492,37 @@ impl DrivingState {
             // "Cruise resuming, 45." a few seconds later (R1 review drive,
             // Chicago to Gary, 2026-11-22). The handoff stays quiet when it
             // lands on this same number.
-            let target = round_py(self.speed_control_target_mph.unwrap_or(limit))
+            //
+            // The number is the one cruise will hold under the posting here,
+            // as the handoff names it. Pulling away from a customs booth into
+            // a 30 km/h zone with cruise set at 72, the bridge said "Cruise
+            // resuming, 72." and the handoff "Cruise resuming, 38 for the 30
+            // limit." moments later (owner: say it once, 2026-12-03).
+            let set = round_py(self.speed_control_target_mph.unwrap_or(limit))
                 .clamp(CRUISE_MIN_MPH, CRUISE_MAX_MPH);
-            self.bridge_resume_said_mph = Some(target);
+            // The posting is read the way the handoff reads it, so a lower
+            // limit just past the booth counts too.
+            let (posted, cap_reason) = self.acc_posted_limit_ahead(ctx);
+            let restricted = cap_reason.as_deref().is_some_and(is_highway_zone_reason);
+            let cap = if restricted {
+                posted
+            } else {
+                posted + ACC_LIMIT_OFFSET_MPH
+            };
+            let (target, exit_note) = if cap < set {
+                (cap, self.limit_cap_note(ctx, cap_reason.as_deref(), posted))
+            } else {
+                (set, String::new())
+            };
+            self.bridge_resume_said = Some((round_py(target), exit_note.clone()));
+            let speed_value = ctx.settings.speed_value(target);
+            let line = if exit_note.is_empty() {
+                format!("Cruise resuming, {speed_value}.")
+            } else {
+                format!("Cruise resuming, {speed_value}{exit_note}.")
+            };
             ctx.say_event_with(
-                format!("Cruise resuming, {}.", ctx.settings.speed_value(target)),
+                line,
                 SayEvent::queued()
                     .priority(EventPriority::Important)
                     .category(SpeechCategory::Confirmation),

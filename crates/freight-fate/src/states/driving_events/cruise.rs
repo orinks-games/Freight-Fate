@@ -98,6 +98,32 @@ impl DrivingState {
         self.engage_cruise_with_transition(ctx, target_mph, Some("Acceleration lane"));
     }
 
+    /// Why cruise holds a posted cap below its set speed, as the resume
+    /// line says it: " through the construction zone", " for the 30 limit".
+    pub(crate) fn limit_cap_note(
+        &mut self,
+        ctx: &GameContext,
+        reason: Option<&str>,
+        posted: f64,
+    ) -> String {
+        match reason {
+            Some("construction" | "construction merge") => {
+                " through the construction zone".to_string()
+            }
+            Some("heavy traffic") => " through the heavy traffic".to_string(),
+            // Which limit, and whether it is in force yet: "for the lower
+            // limit" in a 70 read as cruise ignoring the road (owner,
+            // 2026-10-25).
+            // "ahead" is kept on purpose: it is the only word saying the
+            // limit is not in force yet, the exception the no-ahead rule
+            // allows (director, R1 follow-up, 2026-11-22).
+            _ if posted < self.trip.speed_limit_at(self.trip.position_mi).0 => {
+                format!(" for the {} limit ahead", ctx.settings.speed_value(posted))
+            }
+            _ => format!(" for the {} limit", ctx.settings.speed_value(posted)),
+        }
+    }
+
     fn engage_cruise_with_transition(
         &mut self,
         ctx: &mut GameContext,
@@ -195,22 +221,7 @@ impl DrivingState {
                 self.trip.note_limit_preannounced(cap_mph);
             }
             effective_mph = cap_mph;
-            exit_note = match limit_reason.as_deref() {
-                Some("construction" | "construction merge") => {
-                    " through the construction zone".to_string()
-                }
-                Some("heavy traffic") => " through the heavy traffic".to_string(),
-                // Which limit, and whether it is in force yet: "for the lower
-                // limit" in a 70 read as cruise ignoring the road (owner,
-                // 2026-10-25).
-                // "ahead" is kept on purpose: it is the only word saying the
-                // limit is not in force yet, the exception the no-ahead rule
-                // allows (director, R1 follow-up, 2026-11-22).
-                _ if posted < self.trip.speed_limit_at(self.trip.position_mi).0 => {
-                    format!(" for the {} limit ahead", ctx.settings.speed_value(posted))
-                }
-                _ => format!(" for the {} limit", ctx.settings.speed_value(posted)),
-            };
+            exit_note = self.limit_cap_note(ctx, limit_reason.as_deref(), posted);
         } else if self.acc_limit_hold.is_none() && self.construction_slowdown.is_none() {
             // Nothing ahead is being slowed for: the next drop is news.
             self.acc_limit_cap_said = None;
@@ -239,11 +250,16 @@ impl DrivingState {
             },
             ctx.settings.speed_text(effective_mph)
         );
-        // The open-road bridge already said this resume and its number.
-        let bridge_said = self.bridge_resume_said_mph.take();
+        // The open-road bridge already said this resume, its number and why.
+        let bridge_said = self.bridge_resume_said.take();
         let already_said = transition_label == Some("Open road")
-            && exit_note.is_empty()
-            && bridge_said.is_some_and(|said| (said - round_py(effective_mph)).abs() < 0.5);
+            && bridge_said.is_some_and(|(said, note)| {
+                // "for the 30 limit ahead" said at the bridge is the same
+                // news as "for the 30 limit" once the truck is in it.
+                let same_reason = note == exit_note
+                    || (note.starts_with(" for the ") && exit_note.starts_with(" for the "));
+                (said - round_py(effective_mph)).abs() < 0.5 && same_reason
+            });
         if already_said {
             return;
         }
