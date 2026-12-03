@@ -88,6 +88,8 @@ pub fn stage_ferry_load(
         to_port_h: left_mi / 50.0,
         passage: FerryPassage::None,
         final_stop: None,
+        empty: false,
+        to_port_cities: Vec::new(),
     };
     let now = driving.absolute_game_hour(ctx, None);
     let clock = ferry_clock(ctx);

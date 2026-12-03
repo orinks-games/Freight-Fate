@@ -12,13 +12,15 @@
 //! Everything here is deterministic from the board's own seed, so the same
 //! board relays the same load every time it is reopened.
 
-use crate::data::ferries::FerryData;
+use crate::data::ferries::{FerryData, FerryRoute};
 use crate::data::world::World;
 use crate::models::market::Market;
 use crate::models::start_options::pay_plan_for_key;
 use crate::music::crc32;
 use crate::pyfmt::round_py_n;
-use crate::sim::ferry::{fare_for, truck_length_ft, FerryPassage};
+use crate::sim::ferry::{
+    fare_for, next_sailing, port_zone, truck_length_ft, FerryClock, FerryPassage,
+};
 
 use super::board::{reachable_cities, Candidate, JobBoard, OfferOptions};
 use super::cargo_type;
@@ -362,30 +364,46 @@ fn has_load(world: &World, request: &RelayRequest<'_>, city: &str) -> bool {
 
 /// [`fallback_reposition`] across the water: when no town by road has a
 /// load for the driver and their city is a ferry port, the carrier sends
-/// the truck empty on the ship to the far port, when that town's board has
-/// a load for them. Only routes whose ships take a loaded truck count
-/// (`ferry_lane::route_carries_loads`), read from `data/ferries.json`. The
-/// carrier pays the fare; the driver drives no miles, so the assigned
-/// reposition pays nothing. The sailing is booked where the board knows the
-/// clock (`FerryLoad::rebook_from`).
+/// the truck empty on the ship to a far port whose board has a load for
+/// them. Only routes whose ships take a loaded truck count
+/// (`ferry_lane::route_carries_loads`), read from `data/ferries.json`. With
+/// more than one, the shortest crossing wins and the soonest sailing (at
+/// `when`, career hours and the calendar the timetable is read on) breaks a
+/// tie. The carrier pays the fare; the driver drives no miles, so the
+/// assigned reposition pays nothing. The sailing is booked where the board
+/// knows the clock (`FerryLoad::rebook_from`).
 pub fn ferry_reposition(
     world: &World,
     request: &RelayRequest<'_>,
     data: &FerryData,
+    when: (f64, FerryClock),
 ) -> Option<Job> {
     let here = world.resolve_city_key(request.here);
-    for route in data.routes_from(&here) {
-        if !super::ferry_lane::route_carries_loads(data, route) {
-            continue;
-        }
+    let loaded = data.load_limits.loaded_length_ft.value;
+    // The truck crosses empty, so the soonest sailing is the first that
+    // takes the tractor alone.
+    let empty_ft = truck_length_ft(data, "", false);
+    let mut choices: Vec<(u32, f64, &FerryRoute)> = data
+        .routes_from(&here)
+        .into_iter()
+        .filter(|route| super::ferry_lane::route_carries_loads(data, route))
+        .filter_map(|route| {
+            let crossing = FerryData::shortest_crossing_minutes(route, loaded)?;
+            let zone = port_zone(world, data, &route.from);
+            let soonest = next_sailing(route, zone, when.0, when.1, empty_ft)
+                .map_or(f64::INFINITY, |s| s.departs_h);
+            Some((crossing, soonest, route))
+        })
+        .collect();
+    choices.sort_by(|a, b| a.0.cmp(&b.0).then(a.1.total_cmp(&b.1)));
+    for (_, _, route) in choices {
         let (Some(from), Some(to)) = (data.port(&route.from), data.port(&route.to)) else {
             continue;
         };
         if to.city == here || !has_load(world, request, &to.city) {
             continue;
         }
-        let length = truck_length_ft(data, "", false);
-        let fare = fare_for(route, length).unwrap_or(0.0);
+        let fare = fare_for(route, empty_ft).unwrap_or(0.0);
         let mut job = Job::new(
             cargo_type("general").expect("general freight is on the catalog"),
             0.0,
@@ -415,6 +433,8 @@ pub fn ferry_reposition(
             to_port_h: 0.0,
             passage: FerryPassage::None,
             final_stop: None,
+            empty: true,
+            to_port_cities: Vec::new(),
         });
         return Some(job);
     }

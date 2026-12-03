@@ -48,6 +48,24 @@
       "access_date": "2026-11-30",
       "kind": "read",
       "note": "520 Ferry Way West."
+    },
+    {
+      "code": "JNU",
+      "city": "juneau_ak_us",
+      "terminal": "Auke Bay Ferry Terminal",
+      "source_url": "https://dot.alaska.gov/amhs/comm/juneau.shtml",
+      "access_date": "2026-12-03",
+      "kind": "read",
+      "note": "'Juneau Port & Terminal Information (JNU)', 'Glacier Hwy At Auke Bay', '13 miles from town'. The page gives no name beyond its heading; its map link is to the 'Auke Bay Ferry Terminal'. Berths take 35 tons (the operator's weight sheet)."
+    },
+    {
+      "code": "KTN",
+      "city": "ketchikan_ak_us",
+      "terminal": "Ketchikan Ferry Terminal",
+      "source_url": "https://dot.alaska.gov/amhs/comm/ketchikan.shtml",
+      "access_date": "2026-12-03",
+      "kind": "read",
+      "note": "'Ketchikan Port & Terminal Information (KTN)', '3501 Tongass Avenue', '2 miles from town'. The page gives no other name, so the terminal is named as Haines's is."
     }
   ],
   "tractor_length_ft": {
@@ -288,15 +306,15 @@
           "weekdays": [
             "Monday"
           ],
-          "departs": "17:00",
-          "crossing_minutes": 5160,
+          "departs": "17:45",
+          "crossing_minutes": 5115,
           "vessel": "M/V Kennicott",
           "every_weeks": 2,
           "anchor": "2025-12-29",
           "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2025-2026.pdf",
           "access_date": "2026-11-30",
           "kind": "derived",
-          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way); the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. Southbound after a direct week, by way of Sitka. Alternate weeks: the season graph's 'Wk 1 & 3' page, headed 22 December 2025, runs northbound by way of Sitka, so the ship that left Bellingham on Friday 19 December 2025 and every second Friday after it goes by Sitka; the other Fridays go direct.",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way); the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. Southbound after a direct week, by way of Sitka. Alternate weeks: the season graph's 'Wk 1 & 3' page, headed 22 December 2025, runs northbound by way of Sitka, so the ship that left Bellingham on Friday 19 December 2025 and every second Friday after it goes by Sitka; the other Fridays go direct. Departure re-read 2026-12-03 from the 2025-26 winter, 2026 summer and 2026-27 winter graphs: the Columbia and Kennicott leave Haines at the same pixel each time, 2 hours 58 minutes after Skagway (14:45), so 17:45, not the 17:00 first read; the arrival at Bellingham is unchanged.",
           "vehicle_limit": {
             "max_length_ft": 70,
             "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
@@ -334,15 +352,15 @@
           "weekdays": [
             "Monday"
           ],
-          "departs": "17:00",
-          "crossing_minutes": 5160,
+          "departs": "17:45",
+          "crossing_minutes": 5115,
           "vessel": "M/V Kennicott and M/V Columbia",
           "every_weeks": 2,
           "anchor": "2026-05-11",
           "source_url": "https://dot.alaska.gov/amhs/doc/summer-considerations-2026.pdf",
           "access_date": "2026-11-30",
           "kind": "derived",
-          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way); the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. Southbound after a direct week, by way of Sitka. Alternate weeks: the 'Week 1 & 3' graph is dated 11 to 17 May 2026 and reaches Skagway direct on Monday 11 May, so the ship that left Bellingham on Friday 8 May and every second Friday after it goes direct; the others go by Sitka.",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way); the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. Southbound after a direct week, by way of Sitka. Alternate weeks: the 'Week 1 & 3' graph is dated 11 to 17 May 2026 and reaches Skagway direct on Monday 11 May, so the ship that left Bellingham on Friday 8 May and every second Friday after it goes direct; the others go by Sitka. Departure re-read 2026-12-03 from the 2025-26 winter, 2026 summer and 2026-27 winter graphs: the Columbia and Kennicott leave Haines at the same pixel each time, 2 hours 58 minutes after Skagway (14:45), so 17:45, not the 17:00 first read; the arrival at Bellingham is unchanged.",
           "vehicle_limit": {
             "max_length_ft": 70,
             "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
@@ -380,15 +398,15 @@
           "weekdays": [
             "Monday"
           ],
-          "departs": "17:00",
-          "crossing_minutes": 5160,
+          "departs": "17:45",
+          "crossing_minutes": 5115,
           "vessel": "M/V Columbia to 24 November, M/V Kennicott from 2 December",
           "every_weeks": 2,
           "anchor": "2026-05-11",
           "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
           "access_date": "2026-11-30",
           "kind": "derived",
-          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way); the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. Southbound after a direct week, by way of Sitka. Alternate weeks: the 2026-27 graphs carry placeholder 2025 dates, so which Friday goes direct is not stated. The summer's alternation is assumed to carry on.",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way); the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. Southbound after a direct week, by way of Sitka. Alternate weeks: the 2026-27 graphs carry placeholder 2025 dates, so which Friday goes direct is not stated. The summer's alternation is assumed to carry on. Departure re-read 2026-12-03 from the 2025-26 winter, 2026 summer and 2026-27 winter graphs: the Columbia and Kennicott leave Haines at the same pixel each time, 2 hours 58 minutes after Skagway (14:45), so 17:45, not the 17:00 first read; the arrival at Bellingham is unchanged.",
           "vehicle_limit": {
             "max_length_ft": 70,
             "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
@@ -1443,6 +1461,2954 @@
         }
       ],
       "gap_note": "M/V Aurora is in overhaul from 1 October 2025 to 14 January 2026 and from 1 October 2026 to 5 March 2027, so no ship crosses between Whittier and Valdez on those dates."
+    },
+    {
+      "from": "BEL",
+      "to": "KTN",
+      "check_in_minutes": 180,
+      "check_in": {
+        "source_url": "https://dot.alaska.gov/amhs/policies.shtml",
+        "access_date": "2026-11-30",
+        "kind": "read",
+        "note": "'3 hours: Bellingham to Alaska'."
+      },
+      "fare": {
+        "driver_usd": 230,
+        "bands": [
+          {
+            "up_to_ft": 10,
+            "usd": 340
+          }
+        ],
+        "per_foot_over_usd": 34,
+        "source_url": "https://dot.alaska.gov/amhs/fares.shtml",
+        "access_date": "2026-12-03",
+        "kind": "assumed",
+        "note": "No fare can be read: the operator prices sailings only in its booking tool, with prices that rise as space sells, and commercial vehicles are priced by its Commercial Services Desk. Scaled from the game's Bellingham to Haines fare (400 dollars for the driver, 600 dollars to 10 feet, 60 a foot over) by this crossing's share of the Bellingham to Haines sailing hours on the direct week: Bellingham to Ketchikan 38 hours of 66.5, a share of 0.571, rounded to 10 dollars and to the dollar a foot. The same fare both ways. A sleeper tractor comes to about 1,114 dollars; replace it with a booked price."
+      },
+      "sailings": [
+        {
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-04-30",
+          "weekdays": [
+            "Friday"
+          ],
+          "departs": "18:00",
+          "crossing_minutes": 2280,
+          "vessel": "M/V Kennicott",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2025-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Every week.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-05-01",
+          "valid_to": "2026-09-30",
+          "weekdays": [
+            "Friday"
+          ],
+          "departs": "18:00",
+          "crossing_minutes": 2280,
+          "vessel": "M/V Kennicott and M/V Columbia",
+          "source_url": "https://dot.alaska.gov/amhs/doc/summer-considerations-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Every week.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-10-01",
+          "valid_to": "2026-12-31",
+          "weekdays": [
+            "Friday"
+          ],
+          "departs": "18:00",
+          "crossing_minutes": 2280,
+          "vessel": "M/V Columbia to 24 November, M/V Kennicott from 2 December",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Every week.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        }
+      ],
+      "no_sailing": [
+        {
+          "from": "2026-11-25",
+          "to": "2026-12-01",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "read",
+          "note": "M/V Columbia serves the Friday Bellingham route to 24 November and M/V Kennicott from 2 December, so no ship sails from Bellingham between them."
+        }
+      ]
+    },
+    {
+      "from": "KTN",
+      "to": "BEL",
+      "check_in_minutes": 120,
+      "check_in": {
+        "source_url": "https://dot.alaska.gov/amhs/policies.shtml",
+        "access_date": "2026-11-30",
+        "kind": "read",
+        "note": "'2 hours: Juneau, Haines, Ketchikan, Sitka, Homer, Kodiak'."
+      },
+      "fare": {
+        "driver_usd": 230,
+        "bands": [
+          {
+            "up_to_ft": 10,
+            "usd": 340
+          }
+        ],
+        "per_foot_over_usd": 34,
+        "source_url": "https://dot.alaska.gov/amhs/fares.shtml",
+        "access_date": "2026-12-03",
+        "kind": "assumed",
+        "note": "No fare can be read: the operator prices sailings only in its booking tool, with prices that rise as space sells, and commercial vehicles are priced by its Commercial Services Desk. Scaled from the game's Bellingham to Haines fare (400 dollars for the driver, 600 dollars to 10 feet, 60 a foot over) by this crossing's share of the Bellingham to Haines sailing hours on the direct week: Bellingham to Ketchikan 38 hours of 66.5, a share of 0.571, rounded to 10 dollars and to the dollar a foot. The same fare both ways. A sleeper tractor comes to about 1,114 dollars; replace it with a booked price."
+      },
+      "sailings": [
+        {
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-04-30",
+          "weekdays": [
+            "Wednesday"
+          ],
+          "departs": "15:00",
+          "crossing_minutes": 2400,
+          "vessel": "M/V Kennicott",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2025-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Every week.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-05-01",
+          "valid_to": "2026-09-30",
+          "weekdays": [
+            "Wednesday"
+          ],
+          "departs": "15:00",
+          "crossing_minutes": 2400,
+          "vessel": "M/V Kennicott and M/V Columbia",
+          "source_url": "https://dot.alaska.gov/amhs/doc/summer-considerations-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Every week.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-10-01",
+          "valid_to": "2026-12-31",
+          "weekdays": [
+            "Wednesday"
+          ],
+          "departs": "15:00",
+          "crossing_minutes": 2400,
+          "vessel": "M/V Columbia to 24 November, M/V Kennicott from 2 December",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Every week.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        }
+      ],
+      "no_sailing": [
+        {
+          "from": "2026-11-23",
+          "to": "2026-12-02",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "M/V Columbia leaves the Bellingham route on 24 November and no ship left Bellingham on 27 November, so no ship calls at Ketchikan southbound on 25 November or 2 December."
+        }
+      ]
+    },
+    {
+      "from": "BEL",
+      "to": "JNU",
+      "check_in_minutes": 180,
+      "check_in": {
+        "source_url": "https://dot.alaska.gov/amhs/policies.shtml",
+        "access_date": "2026-11-30",
+        "kind": "read",
+        "note": "'3 hours: Bellingham to Alaska'."
+      },
+      "fare": {
+        "driver_usd": 360,
+        "bands": [
+          {
+            "up_to_ft": 10,
+            "usd": 540
+          }
+        ],
+        "per_foot_over_usd": 54,
+        "source_url": "https://dot.alaska.gov/amhs/fares.shtml",
+        "access_date": "2026-12-03",
+        "kind": "assumed",
+        "note": "No fare can be read: the operator prices sailings only in its booking tool, with prices that rise as space sells, and commercial vehicles are priced by its Commercial Services Desk. Scaled from the game's Bellingham to Haines fare (400 dollars for the driver, 600 dollars to 10 feet, 60 a foot over) by this crossing's share of the Bellingham to Haines sailing hours on the direct week: Bellingham to Juneau 59.5 hours of 66.5, a share of 0.895, rounded to 10 dollars and to the dollar a foot. The same fare both ways. A sleeper tractor comes to about 1,764 dollars; replace it with a booked price."
+      },
+      "sailings": [
+        {
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-04-30",
+          "weekdays": [
+            "Friday"
+          ],
+          "departs": "18:00",
+          "crossing_minutes": 3570,
+          "vessel": "M/V Kennicott",
+          "every_weeks": 2,
+          "anchor": "2025-12-26",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2025-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Direct week. Alternate weeks: the season graph's 'Wk 1 & 3' page, headed 22 December 2025, runs northbound by way of Sitka, so the ship that left Bellingham on Friday 19 December 2025 and every second Friday after it goes by Sitka; the other Fridays go direct.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-04-30",
+          "weekdays": [
+            "Friday"
+          ],
+          "departs": "18:00",
+          "crossing_minutes": 4470,
+          "vessel": "M/V Kennicott",
+          "every_weeks": 2,
+          "anchor": "2025-12-19",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2025-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. By way of Sitka. Alternate weeks: the season graph's 'Wk 1 & 3' page, headed 22 December 2025, runs northbound by way of Sitka, so the ship that left Bellingham on Friday 19 December 2025 and every second Friday after it goes by Sitka; the other Fridays go direct.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-05-01",
+          "valid_to": "2026-09-30",
+          "weekdays": [
+            "Friday"
+          ],
+          "departs": "18:00",
+          "crossing_minutes": 3570,
+          "vessel": "M/V Kennicott and M/V Columbia",
+          "every_weeks": 2,
+          "anchor": "2026-05-08",
+          "source_url": "https://dot.alaska.gov/amhs/doc/summer-considerations-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Direct week. Alternate weeks: the 'Week 1 & 3' graph is dated 11 to 17 May 2026 and reaches Skagway direct on Monday 11 May, so the ship that left Bellingham on Friday 8 May and every second Friday after it goes direct; the others go by Sitka.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-05-01",
+          "valid_to": "2026-09-30",
+          "weekdays": [
+            "Friday"
+          ],
+          "departs": "18:00",
+          "crossing_minutes": 4470,
+          "vessel": "M/V Kennicott and M/V Columbia",
+          "every_weeks": 2,
+          "anchor": "2026-05-15",
+          "source_url": "https://dot.alaska.gov/amhs/doc/summer-considerations-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. By way of Sitka. Alternate weeks: the 'Week 1 & 3' graph is dated 11 to 17 May 2026 and reaches Skagway direct on Monday 11 May, so the ship that left Bellingham on Friday 8 May and every second Friday after it goes direct; the others go by Sitka.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-10-01",
+          "valid_to": "2026-12-31",
+          "weekdays": [
+            "Friday"
+          ],
+          "departs": "18:00",
+          "crossing_minutes": 3570,
+          "vessel": "M/V Columbia to 24 November, M/V Kennicott from 2 December",
+          "every_weeks": 2,
+          "anchor": "2026-05-08",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Direct week. Alternate weeks: the 2026-27 graphs carry placeholder 2025 dates, so which Friday goes direct is not stated. The summer's alternation is assumed to carry on.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-10-01",
+          "valid_to": "2026-12-31",
+          "weekdays": [
+            "Friday"
+          ],
+          "departs": "18:00",
+          "crossing_minutes": 4470,
+          "vessel": "M/V Columbia to 24 November, M/V Kennicott from 2 December",
+          "every_weeks": 2,
+          "anchor": "2026-05-15",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. By way of Sitka. Alternate weeks: the 2026-27 graphs carry placeholder 2025 dates, so which Friday goes direct is not stated. The summer's alternation is assumed to carry on.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        }
+      ],
+      "no_sailing": [
+        {
+          "from": "2026-11-25",
+          "to": "2026-12-01",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "read",
+          "note": "M/V Columbia serves the Friday Bellingham route to 24 November and M/V Kennicott from 2 December, so no ship sails from Bellingham between them."
+        }
+      ]
+    },
+    {
+      "from": "JNU",
+      "to": "BEL",
+      "check_in_minutes": 120,
+      "check_in": {
+        "source_url": "https://dot.alaska.gov/amhs/policies.shtml",
+        "access_date": "2026-11-30",
+        "kind": "read",
+        "note": "'2 hours: Juneau, Haines, Ketchikan, Sitka, Homer, Kodiak'."
+      },
+      "fare": {
+        "driver_usd": 360,
+        "bands": [
+          {
+            "up_to_ft": 10,
+            "usd": 540
+          }
+        ],
+        "per_foot_over_usd": 54,
+        "source_url": "https://dot.alaska.gov/amhs/fares.shtml",
+        "access_date": "2026-12-03",
+        "kind": "assumed",
+        "note": "No fare can be read: the operator prices sailings only in its booking tool, with prices that rise as space sells, and commercial vehicles are priced by its Commercial Services Desk. Scaled from the game's Bellingham to Haines fare (400 dollars for the driver, 600 dollars to 10 feet, 60 a foot over) by this crossing's share of the Bellingham to Haines sailing hours on the direct week: Bellingham to Juneau 59.5 hours of 66.5, a share of 0.895, rounded to 10 dollars and to the dollar a foot. The same fare both ways. A sleeper tractor comes to about 1,764 dollars; replace it with a booked price."
+      },
+      "sailings": [
+        {
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-04-30",
+          "weekdays": [
+            "Tuesday"
+          ],
+          "departs": "03:00",
+          "crossing_minutes": 4560,
+          "vessel": "M/V Kennicott",
+          "every_weeks": 2,
+          "anchor": "2025-12-30",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2025-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Southbound after a direct week, by way of Sitka. Alternate weeks: the season graph's 'Wk 1 & 3' page, headed 22 December 2025, runs northbound by way of Sitka, so the ship that left Bellingham on Friday 19 December 2025 and every second Friday after it goes by Sitka; the other Fridays go direct.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-04-30",
+          "weekdays": [
+            "Tuesday"
+          ],
+          "departs": "18:15",
+          "crossing_minutes": 3645,
+          "vessel": "M/V Kennicott",
+          "every_weeks": 2,
+          "anchor": "2025-12-23",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2025-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Southbound after a week by way of Sitka, direct. Alternate weeks: the season graph's 'Wk 1 & 3' page, headed 22 December 2025, runs northbound by way of Sitka, so the ship that left Bellingham on Friday 19 December 2025 and every second Friday after it goes by Sitka; the other Fridays go direct.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-05-01",
+          "valid_to": "2026-09-30",
+          "weekdays": [
+            "Tuesday"
+          ],
+          "departs": "03:00",
+          "crossing_minutes": 4560,
+          "vessel": "M/V Kennicott and M/V Columbia",
+          "every_weeks": 2,
+          "anchor": "2026-05-12",
+          "source_url": "https://dot.alaska.gov/amhs/doc/summer-considerations-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Southbound after a direct week, by way of Sitka. Alternate weeks: the 'Week 1 & 3' graph is dated 11 to 17 May 2026 and reaches Skagway direct on Monday 11 May, so the ship that left Bellingham on Friday 8 May and every second Friday after it goes direct; the others go by Sitka.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-05-01",
+          "valid_to": "2026-09-30",
+          "weekdays": [
+            "Tuesday"
+          ],
+          "departs": "18:15",
+          "crossing_minutes": 3645,
+          "vessel": "M/V Kennicott and M/V Columbia",
+          "every_weeks": 2,
+          "anchor": "2026-05-19",
+          "source_url": "https://dot.alaska.gov/amhs/doc/summer-considerations-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Southbound after a week by way of Sitka, direct. Alternate weeks: the 'Week 1 & 3' graph is dated 11 to 17 May 2026 and reaches Skagway direct on Monday 11 May, so the ship that left Bellingham on Friday 8 May and every second Friday after it goes direct; the others go by Sitka.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-10-01",
+          "valid_to": "2026-12-31",
+          "weekdays": [
+            "Tuesday"
+          ],
+          "departs": "03:00",
+          "crossing_minutes": 4560,
+          "vessel": "M/V Columbia to 24 November, M/V Kennicott from 2 December",
+          "every_weeks": 2,
+          "anchor": "2026-05-12",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Southbound after a direct week, by way of Sitka. Alternate weeks: the 2026-27 graphs carry placeholder 2025 dates, so which Friday goes direct is not stated. The summer's alternation is assumed to carry on.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-10-01",
+          "valid_to": "2026-12-31",
+          "weekdays": [
+            "Tuesday"
+          ],
+          "departs": "18:15",
+          "crossing_minutes": 3645,
+          "vessel": "M/V Columbia to 24 November, M/V Kennicott from 2 December",
+          "every_weeks": 2,
+          "anchor": "2026-05-19",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Southbound after a week by way of Sitka, direct. Alternate weeks: the 2026-27 graphs carry placeholder 2025 dates, so which Friday goes direct is not stated. The summer's alternation is assumed to carry on.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        }
+      ],
+      "no_sailing": [
+        {
+          "from": "2026-11-23",
+          "to": "2026-12-01",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "M/V Columbia leaves the Bellingham route on 24 November, so the ship in Lynn Canal on 23 and 24 November does not return to Bellingham; M/V Kennicott's first sailing leaves Bellingham on 4 December."
+        }
+      ]
+    },
+    {
+      "from": "KTN",
+      "to": "JNU",
+      "check_in_minutes": 120,
+      "check_in": {
+        "source_url": "https://dot.alaska.gov/amhs/policies.shtml",
+        "access_date": "2026-11-30",
+        "kind": "read",
+        "note": "'2 hours: Juneau, Haines, Ketchikan, Sitka, Homer, Kodiak'."
+      },
+      "fare": {
+        "driver_usd": 110,
+        "bands": [
+          {
+            "up_to_ft": 10,
+            "usd": 170
+          }
+        ],
+        "per_foot_over_usd": 17,
+        "source_url": "https://dot.alaska.gov/amhs/fares.shtml",
+        "access_date": "2026-12-03",
+        "kind": "assumed",
+        "note": "No fare can be read: the operator prices sailings only in its booking tool, with prices that rise as space sells, and commercial vehicles are priced by its Commercial Services Desk. Scaled from the game's Bellingham to Haines fare (400 dollars for the driver, 600 dollars to 10 feet, 60 a foot over) by this crossing's share of the Bellingham to Haines sailing hours on the direct week: Ketchikan to Juneau 18.75 hours of 66.5, a share of 0.282, rounded to 10 dollars and to the dollar a foot. The same fare both ways. A sleeper tractor comes to about 552 dollars; replace it with a booked price."
+      },
+      "sailings": [
+        {
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-04-30",
+          "weekdays": [
+            "Sunday"
+          ],
+          "departs": "09:45",
+          "crossing_minutes": 1125,
+          "vessel": "M/V Kennicott",
+          "every_weeks": 2,
+          "anchor": "2025-12-28",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2025-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Direct week. Alternate weeks: the season graph's 'Wk 1 & 3' page, headed 22 December 2025, runs northbound by way of Sitka, so the ship that left Bellingham on Friday 19 December 2025 and every second Friday after it goes by Sitka; the other Fridays go direct.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-04-30",
+          "weekdays": [
+            "Sunday"
+          ],
+          "departs": "09:45",
+          "crossing_minutes": 2025,
+          "vessel": "M/V Kennicott",
+          "every_weeks": 2,
+          "anchor": "2025-12-21",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2025-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. By way of Sitka. Alternate weeks: the season graph's 'Wk 1 & 3' page, headed 22 December 2025, runs northbound by way of Sitka, so the ship that left Bellingham on Friday 19 December 2025 and every second Friday after it goes by Sitka; the other Fridays go direct.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-05-01",
+          "valid_to": "2026-09-30",
+          "weekdays": [
+            "Sunday"
+          ],
+          "departs": "09:45",
+          "crossing_minutes": 1125,
+          "vessel": "M/V Kennicott and M/V Columbia",
+          "every_weeks": 2,
+          "anchor": "2026-05-10",
+          "source_url": "https://dot.alaska.gov/amhs/doc/summer-considerations-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Direct week. Alternate weeks: the 'Week 1 & 3' graph is dated 11 to 17 May 2026 and reaches Skagway direct on Monday 11 May, so the ship that left Bellingham on Friday 8 May and every second Friday after it goes direct; the others go by Sitka.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-05-01",
+          "valid_to": "2026-09-30",
+          "weekdays": [
+            "Sunday"
+          ],
+          "departs": "09:45",
+          "crossing_minutes": 2025,
+          "vessel": "M/V Kennicott and M/V Columbia",
+          "every_weeks": 2,
+          "anchor": "2026-05-17",
+          "source_url": "https://dot.alaska.gov/amhs/doc/summer-considerations-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. By way of Sitka. Alternate weeks: the 'Week 1 & 3' graph is dated 11 to 17 May 2026 and reaches Skagway direct on Monday 11 May, so the ship that left Bellingham on Friday 8 May and every second Friday after it goes direct; the others go by Sitka.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-10-01",
+          "valid_to": "2026-12-31",
+          "weekdays": [
+            "Sunday"
+          ],
+          "departs": "09:45",
+          "crossing_minutes": 1125,
+          "vessel": "M/V Columbia to 24 November, M/V Kennicott from 2 December",
+          "every_weeks": 2,
+          "anchor": "2026-05-10",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Direct week. Alternate weeks: the 2026-27 graphs carry placeholder 2025 dates, so which Friday goes direct is not stated. The summer's alternation is assumed to carry on.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-10-01",
+          "valid_to": "2026-12-31",
+          "weekdays": [
+            "Sunday"
+          ],
+          "departs": "09:45",
+          "crossing_minutes": 2025,
+          "vessel": "M/V Columbia to 24 November, M/V Kennicott from 2 December",
+          "every_weeks": 2,
+          "anchor": "2026-05-17",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. By way of Sitka. Alternate weeks: the 2026-27 graphs carry placeholder 2025 dates, so which Friday goes direct is not stated. The summer's alternation is assumed to carry on.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        }
+      ],
+      "no_sailing": [
+        {
+          "from": "2026-11-25",
+          "to": "2026-12-01",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "No ship leaves Bellingham on Friday 27 November (M/V Columbia leaves the route on 24 November, M/V Kennicott joins it on 2 December), so none calls here northbound in the week after."
+        }
+      ]
+    },
+    {
+      "from": "JNU",
+      "to": "KTN",
+      "check_in_minutes": 120,
+      "check_in": {
+        "source_url": "https://dot.alaska.gov/amhs/policies.shtml",
+        "access_date": "2026-11-30",
+        "kind": "read",
+        "note": "'2 hours: Juneau, Haines, Ketchikan, Sitka, Homer, Kodiak'."
+      },
+      "fare": {
+        "driver_usd": 110,
+        "bands": [
+          {
+            "up_to_ft": 10,
+            "usd": 170
+          }
+        ],
+        "per_foot_over_usd": 17,
+        "source_url": "https://dot.alaska.gov/amhs/fares.shtml",
+        "access_date": "2026-12-03",
+        "kind": "assumed",
+        "note": "No fare can be read: the operator prices sailings only in its booking tool, with prices that rise as space sells, and commercial vehicles are priced by its Commercial Services Desk. Scaled from the game's Bellingham to Haines fare (400 dollars for the driver, 600 dollars to 10 feet, 60 a foot over) by this crossing's share of the Bellingham to Haines sailing hours on the direct week: Ketchikan to Juneau 18.75 hours of 66.5, a share of 0.282, rounded to 10 dollars and to the dollar a foot. The same fare both ways. A sleeper tractor comes to about 552 dollars; replace it with a booked price."
+      },
+      "sailings": [
+        {
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-04-30",
+          "weekdays": [
+            "Tuesday"
+          ],
+          "departs": "03:00",
+          "crossing_minutes": 2040,
+          "vessel": "M/V Kennicott",
+          "every_weeks": 2,
+          "anchor": "2025-12-30",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2025-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Southbound after a direct week, by way of Sitka. Alternate weeks: the season graph's 'Wk 1 & 3' page, headed 22 December 2025, runs northbound by way of Sitka, so the ship that left Bellingham on Friday 19 December 2025 and every second Friday after it goes by Sitka; the other Fridays go direct.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-04-30",
+          "weekdays": [
+            "Tuesday"
+          ],
+          "departs": "18:15",
+          "crossing_minutes": 1125,
+          "vessel": "M/V Kennicott",
+          "every_weeks": 2,
+          "anchor": "2025-12-23",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2025-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Southbound after a week by way of Sitka, direct. Alternate weeks: the season graph's 'Wk 1 & 3' page, headed 22 December 2025, runs northbound by way of Sitka, so the ship that left Bellingham on Friday 19 December 2025 and every second Friday after it goes by Sitka; the other Fridays go direct.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-05-01",
+          "valid_to": "2026-09-30",
+          "weekdays": [
+            "Tuesday"
+          ],
+          "departs": "03:00",
+          "crossing_minutes": 2040,
+          "vessel": "M/V Kennicott and M/V Columbia",
+          "every_weeks": 2,
+          "anchor": "2026-05-12",
+          "source_url": "https://dot.alaska.gov/amhs/doc/summer-considerations-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Southbound after a direct week, by way of Sitka. Alternate weeks: the 'Week 1 & 3' graph is dated 11 to 17 May 2026 and reaches Skagway direct on Monday 11 May, so the ship that left Bellingham on Friday 8 May and every second Friday after it goes direct; the others go by Sitka.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-05-01",
+          "valid_to": "2026-09-30",
+          "weekdays": [
+            "Tuesday"
+          ],
+          "departs": "18:15",
+          "crossing_minutes": 1125,
+          "vessel": "M/V Kennicott and M/V Columbia",
+          "every_weeks": 2,
+          "anchor": "2026-05-19",
+          "source_url": "https://dot.alaska.gov/amhs/doc/summer-considerations-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Southbound after a week by way of Sitka, direct. Alternate weeks: the 'Week 1 & 3' graph is dated 11 to 17 May 2026 and reaches Skagway direct on Monday 11 May, so the ship that left Bellingham on Friday 8 May and every second Friday after it goes direct; the others go by Sitka.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-10-01",
+          "valid_to": "2026-12-31",
+          "weekdays": [
+            "Tuesday"
+          ],
+          "departs": "03:00",
+          "crossing_minutes": 2040,
+          "vessel": "M/V Columbia to 24 November, M/V Kennicott from 2 December",
+          "every_weeks": 2,
+          "anchor": "2026-05-12",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Southbound after a direct week, by way of Sitka. Alternate weeks: the 2026-27 graphs carry placeholder 2025 dates, so which Friday goes direct is not stated. The summer's alternation is assumed to carry on.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-10-01",
+          "valid_to": "2026-12-31",
+          "weekdays": [
+            "Tuesday"
+          ],
+          "departs": "18:15",
+          "crossing_minutes": 1125,
+          "vessel": "M/V Columbia to 24 November, M/V Kennicott from 2 December",
+          "every_weeks": 2,
+          "anchor": "2026-05-19",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Southbound after a week by way of Sitka, direct. Alternate weeks: the 2026-27 graphs carry placeholder 2025 dates, so which Friday goes direct is not stated. The summer's alternation is assumed to carry on.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        }
+      ],
+      "no_sailing": [
+        {
+          "from": "2026-11-23",
+          "to": "2026-12-01",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "M/V Columbia leaves the Bellingham route on 24 November, so the ship in Lynn Canal on 23 and 24 November does not return to Bellingham; M/V Kennicott's first sailing leaves Bellingham on 4 December."
+        }
+      ]
+    },
+    {
+      "from": "JNU",
+      "to": "HNS",
+      "check_in_minutes": 120,
+      "check_in": {
+        "source_url": "https://dot.alaska.gov/amhs/policies.shtml",
+        "access_date": "2026-11-30",
+        "kind": "read",
+        "note": "'2 hours: Juneau, Haines, Ketchikan, Sitka, Homer, Kodiak'."
+      },
+      "fare": {
+        "driver_usd": 30,
+        "bands": [
+          {
+            "up_to_ft": 10,
+            "usd": 40
+          }
+        ],
+        "per_foot_over_usd": 4,
+        "source_url": "https://dot.alaska.gov/amhs/fares.shtml",
+        "access_date": "2026-12-03",
+        "kind": "assumed",
+        "note": "No fare can be read: the operator prices sailings only in its booking tool, with prices that rise as space sells, and commercial vehicles are priced by its Commercial Services Desk. Scaled from the game's Bellingham to Haines fare (400 dollars for the driver, 600 dollars to 10 feet, 60 a foot over) by this crossing's share of the Bellingham to Haines sailing hours on the direct week: Juneau to Haines 4.5 hours of 66.5, a share of 0.068, rounded to 10 dollars and to the dollar a foot. The same fare both ways. A sleeper tractor comes to about 134 dollars; replace it with a booked price."
+      },
+      "sailings": [
+        {
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-04-30",
+          "weekdays": [
+            "Friday",
+            "Sunday"
+          ],
+          "departs": "07:00",
+          "crossing_minutes": 285,
+          "vessel": "M/V Hubbard",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2025-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the day boat's in-port boxes, rounded to the quarter hour. M/V Hubbard day boat between Juneau, Haines and Skagway, Fridays and Sundays every week.",
+          "vehicle_limit": {
+            "max_length_ft": 60,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): LeConte and Hubbard, 60-foot combination."
+          }
+        },
+        {
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-04-30",
+          "weekdays": [
+            "Wednesday"
+          ],
+          "departs": "07:00",
+          "crossing_minutes": 285,
+          "vessel": "M/V Hubbard",
+          "every_weeks": 2,
+          "anchor": "2025-12-24",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2025-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the day boat's in-port boxes, rounded to the quarter hour. M/V Hubbard day boat, Wednesdays in the graph's 'Wk 1 & 3', the same weeks as the Haines and Skagway day-boat records.",
+          "vehicle_limit": {
+            "max_length_ft": 60,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): LeConte and Hubbard, 60-foot combination."
+          }
+        },
+        {
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-04-30",
+          "weekdays": [
+            "Tuesday"
+          ],
+          "departs": "07:00",
+          "crossing_minutes": 285,
+          "vessel": "M/V Hubbard",
+          "every_weeks": 2,
+          "anchor": "2025-12-30",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2025-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the day boat's in-port boxes, rounded to the quarter hour. M/V Hubbard day boat, Tuesdays in the graph's 'Wk 2 & 4', the same weeks as the Haines and Skagway day-boat records.",
+          "vehicle_limit": {
+            "max_length_ft": 60,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): LeConte and Hubbard, 60-foot combination."
+          }
+        },
+        {
+          "valid_from": "2026-05-01",
+          "valid_to": "2026-09-30",
+          "weekdays": [
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ],
+          "departs": "07:00",
+          "crossing_minutes": 285,
+          "vessel": "M/V Hubbard",
+          "source_url": "https://dot.alaska.gov/amhs/doc/summer-considerations-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the day boat's in-port boxes, rounded to the quarter hour. M/V Hubbard day boat between Juneau, Haines and Skagway, Tuesday to Sunday every week.",
+          "vehicle_limit": {
+            "max_length_ft": 60,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): LeConte and Hubbard, 60-foot combination."
+          }
+        },
+        {
+          "valid_from": "2026-10-01",
+          "valid_to": "2026-12-31",
+          "weekdays": [
+            "Friday",
+            "Sunday"
+          ],
+          "departs": "07:00",
+          "crossing_minutes": 285,
+          "vessel": "M/V LeConte",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the day boat's in-port boxes, rounded to the quarter hour. M/V LeConte day boat between Juneau, Haines and Skagway, Fridays and Sundays every week.",
+          "vehicle_limit": {
+            "max_length_ft": 60,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): LeConte and Hubbard, 60-foot combination."
+          }
+        },
+        {
+          "valid_from": "2026-10-01",
+          "valid_to": "2026-12-31",
+          "weekdays": [
+            "Wednesday"
+          ],
+          "departs": "07:00",
+          "crossing_minutes": 285,
+          "vessel": "M/V LeConte",
+          "every_weeks": 2,
+          "anchor": "2026-10-07",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the day boat's in-port boxes, rounded to the quarter hour. M/V LeConte day boat, Wednesdays in alternate weeks, the same weeks as the Haines and Skagway day-boat records.",
+          "vehicle_limit": {
+            "max_length_ft": 60,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): LeConte and Hubbard, 60-foot combination."
+          }
+        },
+        {
+          "valid_from": "2026-10-01",
+          "valid_to": "2026-12-31",
+          "weekdays": [
+            "Tuesday"
+          ],
+          "departs": "07:00",
+          "crossing_minutes": 285,
+          "vessel": "M/V LeConte",
+          "every_weeks": 2,
+          "anchor": "2026-10-13",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the day boat's in-port boxes, rounded to the quarter hour. M/V LeConte day boat, Tuesdays in alternate weeks, the same weeks as the Haines and Skagway day-boat records.",
+          "vehicle_limit": {
+            "max_length_ft": 60,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): LeConte and Hubbard, 60-foot combination."
+          }
+        },
+        {
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-04-30",
+          "weekdays": [
+            "Monday"
+          ],
+          "departs": "07:15",
+          "crossing_minutes": 270,
+          "vessel": "M/V Kennicott",
+          "every_weeks": 2,
+          "anchor": "2025-12-29",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2025-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Direct week. Alternate weeks: the season graph's 'Wk 1 & 3' page, headed 22 December 2025, runs northbound by way of Sitka, so the ship that left Bellingham on Friday 19 December 2025 and every second Friday after it goes by Sitka; the other Fridays go direct.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-04-30",
+          "weekdays": [
+            "Monday"
+          ],
+          "departs": "22:15",
+          "crossing_minutes": 270,
+          "vessel": "M/V Kennicott",
+          "every_weeks": 2,
+          "anchor": "2025-12-22",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2025-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. By way of Sitka. Alternate weeks: the season graph's 'Wk 1 & 3' page, headed 22 December 2025, runs northbound by way of Sitka, so the ship that left Bellingham on Friday 19 December 2025 and every second Friday after it goes by Sitka; the other Fridays go direct.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-05-01",
+          "valid_to": "2026-09-30",
+          "weekdays": [
+            "Monday"
+          ],
+          "departs": "07:15",
+          "crossing_minutes": 270,
+          "vessel": "M/V Kennicott and M/V Columbia",
+          "every_weeks": 2,
+          "anchor": "2026-05-11",
+          "source_url": "https://dot.alaska.gov/amhs/doc/summer-considerations-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Direct week. Alternate weeks: the 'Week 1 & 3' graph is dated 11 to 17 May 2026 and reaches Skagway direct on Monday 11 May, so the ship that left Bellingham on Friday 8 May and every second Friday after it goes direct; the others go by Sitka.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-05-01",
+          "valid_to": "2026-09-30",
+          "weekdays": [
+            "Monday"
+          ],
+          "departs": "22:15",
+          "crossing_minutes": 270,
+          "vessel": "M/V Kennicott and M/V Columbia",
+          "every_weeks": 2,
+          "anchor": "2026-05-18",
+          "source_url": "https://dot.alaska.gov/amhs/doc/summer-considerations-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. By way of Sitka. Alternate weeks: the 'Week 1 & 3' graph is dated 11 to 17 May 2026 and reaches Skagway direct on Monday 11 May, so the ship that left Bellingham on Friday 8 May and every second Friday after it goes direct; the others go by Sitka.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-10-01",
+          "valid_to": "2026-12-31",
+          "weekdays": [
+            "Monday"
+          ],
+          "departs": "07:15",
+          "crossing_minutes": 270,
+          "vessel": "M/V Columbia to 24 November, M/V Kennicott from 2 December",
+          "every_weeks": 2,
+          "anchor": "2026-05-11",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Direct week. Alternate weeks: the 2026-27 graphs carry placeholder 2025 dates, so which Friday goes direct is not stated. The summer's alternation is assumed to carry on.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-10-01",
+          "valid_to": "2026-12-31",
+          "weekdays": [
+            "Monday"
+          ],
+          "departs": "22:15",
+          "crossing_minutes": 270,
+          "vessel": "M/V Columbia to 24 November, M/V Kennicott from 2 December",
+          "every_weeks": 2,
+          "anchor": "2026-05-18",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. By way of Sitka. Alternate weeks: the 2026-27 graphs carry placeholder 2025 dates, so which Friday goes direct is not stated. The summer's alternation is assumed to carry on.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        }
+      ],
+      "no_sailing": [
+        {
+          "from": "2026-11-25",
+          "to": "2026-12-01",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "No ship leaves Bellingham on Friday 27 November (M/V Columbia leaves the route on 24 November, M/V Kennicott joins it on 2 December), so none calls here northbound in the week after."
+        }
+      ]
+    },
+    {
+      "from": "HNS",
+      "to": "JNU",
+      "check_in_minutes": 120,
+      "check_in": {
+        "source_url": "https://dot.alaska.gov/amhs/policies.shtml",
+        "access_date": "2026-11-30",
+        "kind": "read",
+        "note": "'2 hours: ... Haines' and '1.5 hours: Skagway'."
+      },
+      "fare": {
+        "driver_usd": 30,
+        "bands": [
+          {
+            "up_to_ft": 10,
+            "usd": 40
+          }
+        ],
+        "per_foot_over_usd": 4,
+        "source_url": "https://dot.alaska.gov/amhs/fares.shtml",
+        "access_date": "2026-12-03",
+        "kind": "assumed",
+        "note": "No fare can be read: the operator prices sailings only in its booking tool, with prices that rise as space sells, and commercial vehicles are priced by its Commercial Services Desk. Scaled from the game's Bellingham to Haines fare (400 dollars for the driver, 600 dollars to 10 feet, 60 a foot over) by this crossing's share of the Bellingham to Haines sailing hours on the direct week: Juneau to Haines 4.5 hours of 66.5, a share of 0.068, rounded to 10 dollars and to the dollar a foot. The same fare both ways. A sleeper tractor comes to about 134 dollars; replace it with a booked price."
+      },
+      "sailings": [
+        {
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-04-30",
+          "weekdays": [
+            "Friday",
+            "Sunday"
+          ],
+          "departs": "16:00",
+          "crossing_minutes": 285,
+          "vessel": "M/V Hubbard",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2025-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the day boat's in-port boxes, rounded to the quarter hour. M/V Hubbard day boat between Juneau, Haines and Skagway, Fridays and Sundays every week.",
+          "vehicle_limit": {
+            "max_length_ft": 60,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): LeConte and Hubbard, 60-foot combination."
+          }
+        },
+        {
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-04-30",
+          "weekdays": [
+            "Wednesday"
+          ],
+          "departs": "16:00",
+          "crossing_minutes": 285,
+          "vessel": "M/V Hubbard",
+          "every_weeks": 2,
+          "anchor": "2025-12-24",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2025-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the day boat's in-port boxes, rounded to the quarter hour. M/V Hubbard day boat, Wednesdays in the graph's 'Wk 1 & 3', the same weeks as the Haines and Skagway day-boat records.",
+          "vehicle_limit": {
+            "max_length_ft": 60,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): LeConte and Hubbard, 60-foot combination."
+          }
+        },
+        {
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-04-30",
+          "weekdays": [
+            "Tuesday"
+          ],
+          "departs": "16:00",
+          "crossing_minutes": 285,
+          "vessel": "M/V Hubbard",
+          "every_weeks": 2,
+          "anchor": "2025-12-30",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2025-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the day boat's in-port boxes, rounded to the quarter hour. M/V Hubbard day boat, Tuesdays in the graph's 'Wk 2 & 4', the same weeks as the Haines and Skagway day-boat records.",
+          "vehicle_limit": {
+            "max_length_ft": 60,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): LeConte and Hubbard, 60-foot combination."
+          }
+        },
+        {
+          "valid_from": "2026-05-01",
+          "valid_to": "2026-09-30",
+          "weekdays": [
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ],
+          "departs": "16:45",
+          "crossing_minutes": 285,
+          "vessel": "M/V Hubbard",
+          "source_url": "https://dot.alaska.gov/amhs/doc/summer-considerations-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the day boat's in-port boxes, rounded to the quarter hour. M/V Hubbard day boat between Juneau, Haines and Skagway, Tuesday to Sunday every week.",
+          "vehicle_limit": {
+            "max_length_ft": 60,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): LeConte and Hubbard, 60-foot combination."
+          }
+        },
+        {
+          "valid_from": "2026-10-01",
+          "valid_to": "2026-12-31",
+          "weekdays": [
+            "Friday",
+            "Sunday"
+          ],
+          "departs": "16:00",
+          "crossing_minutes": 285,
+          "vessel": "M/V LeConte",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the day boat's in-port boxes, rounded to the quarter hour. M/V LeConte day boat between Juneau, Haines and Skagway, Fridays and Sundays every week.",
+          "vehicle_limit": {
+            "max_length_ft": 60,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): LeConte and Hubbard, 60-foot combination."
+          }
+        },
+        {
+          "valid_from": "2026-10-01",
+          "valid_to": "2026-12-31",
+          "weekdays": [
+            "Wednesday"
+          ],
+          "departs": "16:00",
+          "crossing_minutes": 285,
+          "vessel": "M/V LeConte",
+          "every_weeks": 2,
+          "anchor": "2026-10-07",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the day boat's in-port boxes, rounded to the quarter hour. M/V LeConte day boat, Wednesdays in alternate weeks, the same weeks as the Haines and Skagway day-boat records.",
+          "vehicle_limit": {
+            "max_length_ft": 60,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): LeConte and Hubbard, 60-foot combination."
+          }
+        },
+        {
+          "valid_from": "2026-10-01",
+          "valid_to": "2026-12-31",
+          "weekdays": [
+            "Tuesday"
+          ],
+          "departs": "16:00",
+          "crossing_minutes": 285,
+          "vessel": "M/V LeConte",
+          "every_weeks": 2,
+          "anchor": "2026-10-13",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the day boat's in-port boxes, rounded to the quarter hour. M/V LeConte day boat, Tuesdays in alternate weeks, the same weeks as the Haines and Skagway day-boat records.",
+          "vehicle_limit": {
+            "max_length_ft": 60,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): LeConte and Hubbard, 60-foot combination."
+          }
+        },
+        {
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-04-30",
+          "weekdays": [
+            "Monday"
+          ],
+          "departs": "17:45",
+          "crossing_minutes": 270,
+          "vessel": "M/V Kennicott",
+          "every_weeks": 2,
+          "anchor": "2025-12-29",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2025-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Southbound after a direct week, by way of Sitka. Alternate weeks: the season graph's 'Wk 1 & 3' page, headed 22 December 2025, runs northbound by way of Sitka, so the ship that left Bellingham on Friday 19 December 2025 and every second Friday after it goes by Sitka; the other Fridays go direct.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-04-30",
+          "weekdays": [
+            "Tuesday"
+          ],
+          "departs": "08:45",
+          "crossing_minutes": 270,
+          "vessel": "M/V Kennicott",
+          "every_weeks": 2,
+          "anchor": "2025-12-23",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2025-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Southbound after a week by way of Sitka, direct. Alternate weeks: the season graph's 'Wk 1 & 3' page, headed 22 December 2025, runs northbound by way of Sitka, so the ship that left Bellingham on Friday 19 December 2025 and every second Friday after it goes by Sitka; the other Fridays go direct.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-05-01",
+          "valid_to": "2026-09-30",
+          "weekdays": [
+            "Monday"
+          ],
+          "departs": "17:45",
+          "crossing_minutes": 270,
+          "vessel": "M/V Kennicott and M/V Columbia",
+          "every_weeks": 2,
+          "anchor": "2026-05-11",
+          "source_url": "https://dot.alaska.gov/amhs/doc/summer-considerations-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Southbound after a direct week, by way of Sitka. Alternate weeks: the 'Week 1 & 3' graph is dated 11 to 17 May 2026 and reaches Skagway direct on Monday 11 May, so the ship that left Bellingham on Friday 8 May and every second Friday after it goes direct; the others go by Sitka.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-05-01",
+          "valid_to": "2026-09-30",
+          "weekdays": [
+            "Tuesday"
+          ],
+          "departs": "08:45",
+          "crossing_minutes": 270,
+          "vessel": "M/V Kennicott and M/V Columbia",
+          "every_weeks": 2,
+          "anchor": "2026-05-19",
+          "source_url": "https://dot.alaska.gov/amhs/doc/summer-considerations-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Southbound after a week by way of Sitka, direct. Alternate weeks: the 'Week 1 & 3' graph is dated 11 to 17 May 2026 and reaches Skagway direct on Monday 11 May, so the ship that left Bellingham on Friday 8 May and every second Friday after it goes direct; the others go by Sitka.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-10-01",
+          "valid_to": "2026-12-31",
+          "weekdays": [
+            "Monday"
+          ],
+          "departs": "17:45",
+          "crossing_minutes": 270,
+          "vessel": "M/V Columbia to 24 November, M/V Kennicott from 2 December",
+          "every_weeks": 2,
+          "anchor": "2026-05-11",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Southbound after a direct week, by way of Sitka. Alternate weeks: the 2026-27 graphs carry placeholder 2025 dates, so which Friday goes direct is not stated. The summer's alternation is assumed to carry on.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-10-01",
+          "valid_to": "2026-12-31",
+          "weekdays": [
+            "Tuesday"
+          ],
+          "departs": "08:45",
+          "crossing_minutes": 270,
+          "vessel": "M/V Columbia to 24 November, M/V Kennicott from 2 December",
+          "every_weeks": 2,
+          "anchor": "2026-05-19",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Southbound after a week by way of Sitka, direct. Alternate weeks: the 2026-27 graphs carry placeholder 2025 dates, so which Friday goes direct is not stated. The summer's alternation is assumed to carry on.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        }
+      ],
+      "no_sailing": [
+        {
+          "from": "2026-11-23",
+          "to": "2026-12-01",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "M/V Columbia leaves the Bellingham route on 24 November, so the ship in Lynn Canal on 23 and 24 November does not return to Bellingham; M/V Kennicott's first sailing leaves Bellingham on 4 December."
+        }
+      ]
+    },
+    {
+      "from": "JNU",
+      "to": "SGY",
+      "check_in_minutes": 120,
+      "check_in": {
+        "source_url": "https://dot.alaska.gov/amhs/policies.shtml",
+        "access_date": "2026-11-30",
+        "kind": "read",
+        "note": "'2 hours: Juneau, Haines, Ketchikan, Sitka, Homer, Kodiak'."
+      },
+      "fare": {
+        "driver_usd": 40,
+        "bands": [
+          {
+            "up_to_ft": 10,
+            "usd": 60
+          }
+        ],
+        "per_foot_over_usd": 6,
+        "source_url": "https://dot.alaska.gov/amhs/fares.shtml",
+        "access_date": "2026-12-03",
+        "kind": "assumed",
+        "note": "No fare can be read: the operator prices sailings only in its booking tool, with prices that rise as space sells, and commercial vehicles are priced by its Commercial Services Desk. Scaled from the game's Bellingham to Haines fare (400 dollars for the driver, 600 dollars to 10 feet, 60 a foot over) by this crossing's share of the Bellingham to Haines sailing hours on the direct week: Juneau to Skagway 6.5 hours of 66.5, a share of 0.098, rounded to 10 dollars and to the dollar a foot. The same fare both ways. A sleeper tractor comes to about 196 dollars; replace it with a booked price."
+      },
+      "sailings": [
+        {
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-04-30",
+          "weekdays": [
+            "Friday",
+            "Sunday"
+          ],
+          "departs": "07:00",
+          "crossing_minutes": 390,
+          "vessel": "M/V Hubbard",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2025-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the day boat's in-port boxes, rounded to the quarter hour. M/V Hubbard day boat between Juneau, Haines and Skagway, Fridays and Sundays every week.",
+          "vehicle_limit": {
+            "max_length_ft": 60,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): LeConte and Hubbard, 60-foot combination."
+          }
+        },
+        {
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-04-30",
+          "weekdays": [
+            "Wednesday"
+          ],
+          "departs": "07:00",
+          "crossing_minutes": 390,
+          "vessel": "M/V Hubbard",
+          "every_weeks": 2,
+          "anchor": "2025-12-24",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2025-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the day boat's in-port boxes, rounded to the quarter hour. M/V Hubbard day boat, Wednesdays in the graph's 'Wk 1 & 3', the same weeks as the Haines and Skagway day-boat records.",
+          "vehicle_limit": {
+            "max_length_ft": 60,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): LeConte and Hubbard, 60-foot combination."
+          }
+        },
+        {
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-04-30",
+          "weekdays": [
+            "Tuesday"
+          ],
+          "departs": "07:00",
+          "crossing_minutes": 390,
+          "vessel": "M/V Hubbard",
+          "every_weeks": 2,
+          "anchor": "2025-12-30",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2025-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the day boat's in-port boxes, rounded to the quarter hour. M/V Hubbard day boat, Tuesdays in the graph's 'Wk 2 & 4', the same weeks as the Haines and Skagway day-boat records.",
+          "vehicle_limit": {
+            "max_length_ft": 60,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): LeConte and Hubbard, 60-foot combination."
+          }
+        },
+        {
+          "valid_from": "2026-05-01",
+          "valid_to": "2026-09-30",
+          "weekdays": [
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ],
+          "departs": "07:00",
+          "crossing_minutes": 405,
+          "vessel": "M/V Hubbard",
+          "source_url": "https://dot.alaska.gov/amhs/doc/summer-considerations-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the day boat's in-port boxes, rounded to the quarter hour. M/V Hubbard day boat between Juneau, Haines and Skagway, Tuesday to Sunday every week.",
+          "vehicle_limit": {
+            "max_length_ft": 60,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): LeConte and Hubbard, 60-foot combination."
+          }
+        },
+        {
+          "valid_from": "2026-10-01",
+          "valid_to": "2026-12-31",
+          "weekdays": [
+            "Friday",
+            "Sunday"
+          ],
+          "departs": "07:00",
+          "crossing_minutes": 390,
+          "vessel": "M/V LeConte",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the day boat's in-port boxes, rounded to the quarter hour. M/V LeConte day boat between Juneau, Haines and Skagway, Fridays and Sundays every week.",
+          "vehicle_limit": {
+            "max_length_ft": 60,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): LeConte and Hubbard, 60-foot combination."
+          }
+        },
+        {
+          "valid_from": "2026-10-01",
+          "valid_to": "2026-12-31",
+          "weekdays": [
+            "Wednesday"
+          ],
+          "departs": "07:00",
+          "crossing_minutes": 390,
+          "vessel": "M/V LeConte",
+          "every_weeks": 2,
+          "anchor": "2026-10-07",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the day boat's in-port boxes, rounded to the quarter hour. M/V LeConte day boat, Wednesdays in alternate weeks, the same weeks as the Haines and Skagway day-boat records.",
+          "vehicle_limit": {
+            "max_length_ft": 60,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): LeConte and Hubbard, 60-foot combination."
+          }
+        },
+        {
+          "valid_from": "2026-10-01",
+          "valid_to": "2026-12-31",
+          "weekdays": [
+            "Tuesday"
+          ],
+          "departs": "07:00",
+          "crossing_minutes": 390,
+          "vessel": "M/V LeConte",
+          "every_weeks": 2,
+          "anchor": "2026-10-13",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the day boat's in-port boxes, rounded to the quarter hour. M/V LeConte day boat, Tuesdays in alternate weeks, the same weeks as the Haines and Skagway day-boat records.",
+          "vehicle_limit": {
+            "max_length_ft": 60,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): LeConte and Hubbard, 60-foot combination."
+          }
+        },
+        {
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-04-30",
+          "weekdays": [
+            "Monday"
+          ],
+          "departs": "07:15",
+          "crossing_minutes": 390,
+          "vessel": "M/V Kennicott",
+          "every_weeks": 2,
+          "anchor": "2025-12-29",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2025-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Direct week. Alternate weeks: the season graph's 'Wk 1 & 3' page, headed 22 December 2025, runs northbound by way of Sitka, so the ship that left Bellingham on Friday 19 December 2025 and every second Friday after it goes by Sitka; the other Fridays go direct.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-04-30",
+          "weekdays": [
+            "Monday"
+          ],
+          "departs": "22:15",
+          "crossing_minutes": 390,
+          "vessel": "M/V Kennicott",
+          "every_weeks": 2,
+          "anchor": "2025-12-22",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2025-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. By way of Sitka. Alternate weeks: the season graph's 'Wk 1 & 3' page, headed 22 December 2025, runs northbound by way of Sitka, so the ship that left Bellingham on Friday 19 December 2025 and every second Friday after it goes by Sitka; the other Fridays go direct.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-05-01",
+          "valid_to": "2026-09-30",
+          "weekdays": [
+            "Monday"
+          ],
+          "departs": "07:15",
+          "crossing_minutes": 390,
+          "vessel": "M/V Kennicott and M/V Columbia",
+          "every_weeks": 2,
+          "anchor": "2026-05-11",
+          "source_url": "https://dot.alaska.gov/amhs/doc/summer-considerations-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Direct week. Alternate weeks: the 'Week 1 & 3' graph is dated 11 to 17 May 2026 and reaches Skagway direct on Monday 11 May, so the ship that left Bellingham on Friday 8 May and every second Friday after it goes direct; the others go by Sitka.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-05-01",
+          "valid_to": "2026-09-30",
+          "weekdays": [
+            "Monday"
+          ],
+          "departs": "22:15",
+          "crossing_minutes": 390,
+          "vessel": "M/V Kennicott and M/V Columbia",
+          "every_weeks": 2,
+          "anchor": "2026-05-18",
+          "source_url": "https://dot.alaska.gov/amhs/doc/summer-considerations-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. By way of Sitka. Alternate weeks: the 'Week 1 & 3' graph is dated 11 to 17 May 2026 and reaches Skagway direct on Monday 11 May, so the ship that left Bellingham on Friday 8 May and every second Friday after it goes direct; the others go by Sitka.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-10-01",
+          "valid_to": "2026-12-31",
+          "weekdays": [
+            "Monday"
+          ],
+          "departs": "07:15",
+          "crossing_minutes": 390,
+          "vessel": "M/V Columbia to 24 November, M/V Kennicott from 2 December",
+          "every_weeks": 2,
+          "anchor": "2026-05-11",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Direct week. Alternate weeks: the 2026-27 graphs carry placeholder 2025 dates, so which Friday goes direct is not stated. The summer's alternation is assumed to carry on.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-10-01",
+          "valid_to": "2026-12-31",
+          "weekdays": [
+            "Monday"
+          ],
+          "departs": "22:15",
+          "crossing_minutes": 390,
+          "vessel": "M/V Columbia to 24 November, M/V Kennicott from 2 December",
+          "every_weeks": 2,
+          "anchor": "2026-05-18",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. By way of Sitka. Alternate weeks: the 2026-27 graphs carry placeholder 2025 dates, so which Friday goes direct is not stated. The summer's alternation is assumed to carry on.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        }
+      ],
+      "no_sailing": [
+        {
+          "from": "2026-11-25",
+          "to": "2026-12-01",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "No ship leaves Bellingham on Friday 27 November (M/V Columbia leaves the route on 24 November, M/V Kennicott joins it on 2 December), so none calls here northbound in the week after."
+        }
+      ]
+    },
+    {
+      "from": "SGY",
+      "to": "JNU",
+      "check_in_minutes": 90,
+      "check_in": {
+        "source_url": "https://dot.alaska.gov/amhs/policies.shtml",
+        "access_date": "2026-11-30",
+        "kind": "read",
+        "note": "'2 hours: ... Haines' and '1.5 hours: Skagway'."
+      },
+      "fare": {
+        "driver_usd": 40,
+        "bands": [
+          {
+            "up_to_ft": 10,
+            "usd": 60
+          }
+        ],
+        "per_foot_over_usd": 6,
+        "source_url": "https://dot.alaska.gov/amhs/fares.shtml",
+        "access_date": "2026-12-03",
+        "kind": "assumed",
+        "note": "No fare can be read: the operator prices sailings only in its booking tool, with prices that rise as space sells, and commercial vehicles are priced by its Commercial Services Desk. Scaled from the game's Bellingham to Haines fare (400 dollars for the driver, 600 dollars to 10 feet, 60 a foot over) by this crossing's share of the Bellingham to Haines sailing hours on the direct week: Juneau to Skagway 6.5 hours of 66.5, a share of 0.098, rounded to 10 dollars and to the dollar a foot. The same fare both ways. A sleeper tractor comes to about 196 dollars; replace it with a booked price."
+      },
+      "sailings": [
+        {
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-04-30",
+          "weekdays": [
+            "Friday",
+            "Sunday"
+          ],
+          "departs": "14:15",
+          "crossing_minutes": 390,
+          "vessel": "M/V Hubbard",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2025-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the day boat's in-port boxes, rounded to the quarter hour. M/V Hubbard day boat between Juneau, Haines and Skagway, Fridays and Sundays every week.",
+          "vehicle_limit": {
+            "max_length_ft": 60,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): LeConte and Hubbard, 60-foot combination."
+          }
+        },
+        {
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-04-30",
+          "weekdays": [
+            "Wednesday"
+          ],
+          "departs": "14:15",
+          "crossing_minutes": 390,
+          "vessel": "M/V Hubbard",
+          "every_weeks": 2,
+          "anchor": "2025-12-24",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2025-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the day boat's in-port boxes, rounded to the quarter hour. M/V Hubbard day boat, Wednesdays in the graph's 'Wk 1 & 3', the same weeks as the Haines and Skagway day-boat records.",
+          "vehicle_limit": {
+            "max_length_ft": 60,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): LeConte and Hubbard, 60-foot combination."
+          }
+        },
+        {
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-04-30",
+          "weekdays": [
+            "Tuesday"
+          ],
+          "departs": "14:15",
+          "crossing_minutes": 390,
+          "vessel": "M/V Hubbard",
+          "every_weeks": 2,
+          "anchor": "2025-12-30",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2025-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the day boat's in-port boxes, rounded to the quarter hour. M/V Hubbard day boat, Tuesdays in the graph's 'Wk 2 & 4', the same weeks as the Haines and Skagway day-boat records.",
+          "vehicle_limit": {
+            "max_length_ft": 60,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): LeConte and Hubbard, 60-foot combination."
+          }
+        },
+        {
+          "valid_from": "2026-05-01",
+          "valid_to": "2026-09-30",
+          "weekdays": [
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ],
+          "departs": "14:45",
+          "crossing_minutes": 405,
+          "vessel": "M/V Hubbard",
+          "source_url": "https://dot.alaska.gov/amhs/doc/summer-considerations-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the day boat's in-port boxes, rounded to the quarter hour. M/V Hubbard day boat between Juneau, Haines and Skagway, Tuesday to Sunday every week.",
+          "vehicle_limit": {
+            "max_length_ft": 60,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): LeConte and Hubbard, 60-foot combination."
+          }
+        },
+        {
+          "valid_from": "2026-10-01",
+          "valid_to": "2026-12-31",
+          "weekdays": [
+            "Friday",
+            "Sunday"
+          ],
+          "departs": "14:15",
+          "crossing_minutes": 390,
+          "vessel": "M/V LeConte",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the day boat's in-port boxes, rounded to the quarter hour. M/V LeConte day boat between Juneau, Haines and Skagway, Fridays and Sundays every week.",
+          "vehicle_limit": {
+            "max_length_ft": 60,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): LeConte and Hubbard, 60-foot combination."
+          }
+        },
+        {
+          "valid_from": "2026-10-01",
+          "valid_to": "2026-12-31",
+          "weekdays": [
+            "Wednesday"
+          ],
+          "departs": "14:15",
+          "crossing_minutes": 390,
+          "vessel": "M/V LeConte",
+          "every_weeks": 2,
+          "anchor": "2026-10-07",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the day boat's in-port boxes, rounded to the quarter hour. M/V LeConte day boat, Wednesdays in alternate weeks, the same weeks as the Haines and Skagway day-boat records.",
+          "vehicle_limit": {
+            "max_length_ft": 60,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): LeConte and Hubbard, 60-foot combination."
+          }
+        },
+        {
+          "valid_from": "2026-10-01",
+          "valid_to": "2026-12-31",
+          "weekdays": [
+            "Tuesday"
+          ],
+          "departs": "14:15",
+          "crossing_minutes": 390,
+          "vessel": "M/V LeConte",
+          "every_weeks": 2,
+          "anchor": "2026-10-13",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the day boat's in-port boxes, rounded to the quarter hour. M/V LeConte day boat, Tuesdays in alternate weeks, the same weeks as the Haines and Skagway day-boat records.",
+          "vehicle_limit": {
+            "max_length_ft": 60,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): LeConte and Hubbard, 60-foot combination."
+          }
+        },
+        {
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-04-30",
+          "weekdays": [
+            "Monday"
+          ],
+          "departs": "14:45",
+          "crossing_minutes": 450,
+          "vessel": "M/V Kennicott",
+          "every_weeks": 2,
+          "anchor": "2025-12-29",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2025-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Southbound after a direct week, by way of Sitka. Alternate weeks: the season graph's 'Wk 1 & 3' page, headed 22 December 2025, runs northbound by way of Sitka, so the ship that left Bellingham on Friday 19 December 2025 and every second Friday after it goes by Sitka; the other Fridays go direct.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-04-30",
+          "weekdays": [
+            "Tuesday"
+          ],
+          "departs": "05:45",
+          "crossing_minutes": 450,
+          "vessel": "M/V Kennicott",
+          "every_weeks": 2,
+          "anchor": "2025-12-23",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2025-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Southbound after a week by way of Sitka, direct. Alternate weeks: the season graph's 'Wk 1 & 3' page, headed 22 December 2025, runs northbound by way of Sitka, so the ship that left Bellingham on Friday 19 December 2025 and every second Friday after it goes by Sitka; the other Fridays go direct.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-05-01",
+          "valid_to": "2026-09-30",
+          "weekdays": [
+            "Monday"
+          ],
+          "departs": "14:45",
+          "crossing_minutes": 450,
+          "vessel": "M/V Kennicott and M/V Columbia",
+          "every_weeks": 2,
+          "anchor": "2026-05-11",
+          "source_url": "https://dot.alaska.gov/amhs/doc/summer-considerations-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Southbound after a direct week, by way of Sitka. Alternate weeks: the 'Week 1 & 3' graph is dated 11 to 17 May 2026 and reaches Skagway direct on Monday 11 May, so the ship that left Bellingham on Friday 8 May and every second Friday after it goes direct; the others go by Sitka.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-05-01",
+          "valid_to": "2026-09-30",
+          "weekdays": [
+            "Tuesday"
+          ],
+          "departs": "05:45",
+          "crossing_minutes": 450,
+          "vessel": "M/V Kennicott and M/V Columbia",
+          "every_weeks": 2,
+          "anchor": "2026-05-19",
+          "source_url": "https://dot.alaska.gov/amhs/doc/summer-considerations-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Southbound after a week by way of Sitka, direct. Alternate weeks: the 'Week 1 & 3' graph is dated 11 to 17 May 2026 and reaches Skagway direct on Monday 11 May, so the ship that left Bellingham on Friday 8 May and every second Friday after it goes direct; the others go by Sitka.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-10-01",
+          "valid_to": "2026-12-31",
+          "weekdays": [
+            "Monday"
+          ],
+          "departs": "14:45",
+          "crossing_minutes": 450,
+          "vessel": "M/V Columbia to 24 November, M/V Kennicott from 2 December",
+          "every_weeks": 2,
+          "anchor": "2026-05-11",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Southbound after a direct week, by way of Sitka. Alternate weeks: the 2026-27 graphs carry placeholder 2025 dates, so which Friday goes direct is not stated. The summer's alternation is assumed to carry on.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-10-01",
+          "valid_to": "2026-12-31",
+          "weekdays": [
+            "Tuesday"
+          ],
+          "departs": "05:45",
+          "crossing_minutes": 450,
+          "vessel": "M/V Columbia to 24 November, M/V Kennicott from 2 December",
+          "every_weeks": 2,
+          "anchor": "2026-05-19",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Southbound after a week by way of Sitka, direct. Alternate weeks: the 2026-27 graphs carry placeholder 2025 dates, so which Friday goes direct is not stated. The summer's alternation is assumed to carry on.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        }
+      ],
+      "no_sailing": [
+        {
+          "from": "2026-11-23",
+          "to": "2026-12-01",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "M/V Columbia leaves the Bellingham route on 24 November, so the ship in Lynn Canal on 23 and 24 November does not return to Bellingham; M/V Kennicott's first sailing leaves Bellingham on 4 December."
+        }
+      ]
+    },
+    {
+      "from": "KTN",
+      "to": "HNS",
+      "check_in_minutes": 120,
+      "check_in": {
+        "source_url": "https://dot.alaska.gov/amhs/policies.shtml",
+        "access_date": "2026-11-30",
+        "kind": "read",
+        "note": "'2 hours: Juneau, Haines, Ketchikan, Sitka, Homer, Kodiak'."
+      },
+      "fare": {
+        "driver_usd": 160,
+        "bands": [
+          {
+            "up_to_ft": 10,
+            "usd": 230
+          }
+        ],
+        "per_foot_over_usd": 23,
+        "source_url": "https://dot.alaska.gov/amhs/fares.shtml",
+        "access_date": "2026-12-03",
+        "kind": "assumed",
+        "note": "No fare can be read: the operator prices sailings only in its booking tool, with prices that rise as space sells, and commercial vehicles are priced by its Commercial Services Desk. Scaled from the game's Bellingham to Haines fare (400 dollars for the driver, 600 dollars to 10 feet, 60 a foot over) by this crossing's share of the Bellingham to Haines sailing hours on the direct week: Ketchikan to Haines 26 hours of 66.5, a share of 0.391, rounded to 10 dollars and to the dollar a foot. The same fare both ways. A sleeper tractor comes to about 758 dollars; replace it with a booked price."
+      },
+      "sailings": [
+        {
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-04-30",
+          "weekdays": [
+            "Sunday"
+          ],
+          "departs": "09:45",
+          "crossing_minutes": 1560,
+          "vessel": "M/V Kennicott",
+          "every_weeks": 2,
+          "anchor": "2025-12-28",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2025-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Direct week. Alternate weeks: the season graph's 'Wk 1 & 3' page, headed 22 December 2025, runs northbound by way of Sitka, so the ship that left Bellingham on Friday 19 December 2025 and every second Friday after it goes by Sitka; the other Fridays go direct.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-04-30",
+          "weekdays": [
+            "Sunday"
+          ],
+          "departs": "09:45",
+          "crossing_minutes": 2460,
+          "vessel": "M/V Kennicott",
+          "every_weeks": 2,
+          "anchor": "2025-12-21",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2025-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. By way of Sitka. Alternate weeks: the season graph's 'Wk 1 & 3' page, headed 22 December 2025, runs northbound by way of Sitka, so the ship that left Bellingham on Friday 19 December 2025 and every second Friday after it goes by Sitka; the other Fridays go direct.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-05-01",
+          "valid_to": "2026-09-30",
+          "weekdays": [
+            "Sunday"
+          ],
+          "departs": "09:45",
+          "crossing_minutes": 1560,
+          "vessel": "M/V Kennicott and M/V Columbia",
+          "every_weeks": 2,
+          "anchor": "2026-05-10",
+          "source_url": "https://dot.alaska.gov/amhs/doc/summer-considerations-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Direct week. Alternate weeks: the 'Week 1 & 3' graph is dated 11 to 17 May 2026 and reaches Skagway direct on Monday 11 May, so the ship that left Bellingham on Friday 8 May and every second Friday after it goes direct; the others go by Sitka.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-05-01",
+          "valid_to": "2026-09-30",
+          "weekdays": [
+            "Sunday"
+          ],
+          "departs": "09:45",
+          "crossing_minutes": 2460,
+          "vessel": "M/V Kennicott and M/V Columbia",
+          "every_weeks": 2,
+          "anchor": "2026-05-17",
+          "source_url": "https://dot.alaska.gov/amhs/doc/summer-considerations-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. By way of Sitka. Alternate weeks: the 'Week 1 & 3' graph is dated 11 to 17 May 2026 and reaches Skagway direct on Monday 11 May, so the ship that left Bellingham on Friday 8 May and every second Friday after it goes direct; the others go by Sitka.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-10-01",
+          "valid_to": "2026-12-31",
+          "weekdays": [
+            "Sunday"
+          ],
+          "departs": "09:45",
+          "crossing_minutes": 1560,
+          "vessel": "M/V Columbia to 24 November, M/V Kennicott from 2 December",
+          "every_weeks": 2,
+          "anchor": "2026-05-10",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Direct week. Alternate weeks: the 2026-27 graphs carry placeholder 2025 dates, so which Friday goes direct is not stated. The summer's alternation is assumed to carry on.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-10-01",
+          "valid_to": "2026-12-31",
+          "weekdays": [
+            "Sunday"
+          ],
+          "departs": "09:45",
+          "crossing_minutes": 2460,
+          "vessel": "M/V Columbia to 24 November, M/V Kennicott from 2 December",
+          "every_weeks": 2,
+          "anchor": "2026-05-17",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. By way of Sitka. Alternate weeks: the 2026-27 graphs carry placeholder 2025 dates, so which Friday goes direct is not stated. The summer's alternation is assumed to carry on.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        }
+      ],
+      "no_sailing": [
+        {
+          "from": "2026-11-25",
+          "to": "2026-12-01",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "No ship leaves Bellingham on Friday 27 November (M/V Columbia leaves the route on 24 November, M/V Kennicott joins it on 2 December), so none calls here northbound in the week after."
+        }
+      ]
+    },
+    {
+      "from": "HNS",
+      "to": "KTN",
+      "check_in_minutes": 120,
+      "check_in": {
+        "source_url": "https://dot.alaska.gov/amhs/policies.shtml",
+        "access_date": "2026-11-30",
+        "kind": "read",
+        "note": "'2 hours: ... Haines' and '1.5 hours: Skagway'."
+      },
+      "fare": {
+        "driver_usd": 160,
+        "bands": [
+          {
+            "up_to_ft": 10,
+            "usd": 230
+          }
+        ],
+        "per_foot_over_usd": 23,
+        "source_url": "https://dot.alaska.gov/amhs/fares.shtml",
+        "access_date": "2026-12-03",
+        "kind": "assumed",
+        "note": "No fare can be read: the operator prices sailings only in its booking tool, with prices that rise as space sells, and commercial vehicles are priced by its Commercial Services Desk. Scaled from the game's Bellingham to Haines fare (400 dollars for the driver, 600 dollars to 10 feet, 60 a foot over) by this crossing's share of the Bellingham to Haines sailing hours on the direct week: Ketchikan to Haines 26 hours of 66.5, a share of 0.391, rounded to 10 dollars and to the dollar a foot. The same fare both ways. A sleeper tractor comes to about 758 dollars; replace it with a booked price."
+      },
+      "sailings": [
+        {
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-04-30",
+          "weekdays": [
+            "Monday"
+          ],
+          "departs": "17:45",
+          "crossing_minutes": 2595,
+          "vessel": "M/V Kennicott",
+          "every_weeks": 2,
+          "anchor": "2025-12-29",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2025-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Southbound after a direct week, by way of Sitka. Alternate weeks: the season graph's 'Wk 1 & 3' page, headed 22 December 2025, runs northbound by way of Sitka, so the ship that left Bellingham on Friday 19 December 2025 and every second Friday after it goes by Sitka; the other Fridays go direct.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-04-30",
+          "weekdays": [
+            "Tuesday"
+          ],
+          "departs": "08:45",
+          "crossing_minutes": 1695,
+          "vessel": "M/V Kennicott",
+          "every_weeks": 2,
+          "anchor": "2025-12-23",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2025-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Southbound after a week by way of Sitka, direct. Alternate weeks: the season graph's 'Wk 1 & 3' page, headed 22 December 2025, runs northbound by way of Sitka, so the ship that left Bellingham on Friday 19 December 2025 and every second Friday after it goes by Sitka; the other Fridays go direct.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-05-01",
+          "valid_to": "2026-09-30",
+          "weekdays": [
+            "Monday"
+          ],
+          "departs": "17:45",
+          "crossing_minutes": 2595,
+          "vessel": "M/V Kennicott and M/V Columbia",
+          "every_weeks": 2,
+          "anchor": "2026-05-11",
+          "source_url": "https://dot.alaska.gov/amhs/doc/summer-considerations-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Southbound after a direct week, by way of Sitka. Alternate weeks: the 'Week 1 & 3' graph is dated 11 to 17 May 2026 and reaches Skagway direct on Monday 11 May, so the ship that left Bellingham on Friday 8 May and every second Friday after it goes direct; the others go by Sitka.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-05-01",
+          "valid_to": "2026-09-30",
+          "weekdays": [
+            "Tuesday"
+          ],
+          "departs": "08:45",
+          "crossing_minutes": 1695,
+          "vessel": "M/V Kennicott and M/V Columbia",
+          "every_weeks": 2,
+          "anchor": "2026-05-19",
+          "source_url": "https://dot.alaska.gov/amhs/doc/summer-considerations-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Southbound after a week by way of Sitka, direct. Alternate weeks: the 'Week 1 & 3' graph is dated 11 to 17 May 2026 and reaches Skagway direct on Monday 11 May, so the ship that left Bellingham on Friday 8 May and every second Friday after it goes direct; the others go by Sitka.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-10-01",
+          "valid_to": "2026-12-31",
+          "weekdays": [
+            "Monday"
+          ],
+          "departs": "17:45",
+          "crossing_minutes": 2595,
+          "vessel": "M/V Columbia to 24 November, M/V Kennicott from 2 December",
+          "every_weeks": 2,
+          "anchor": "2026-05-11",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Southbound after a direct week, by way of Sitka. Alternate weeks: the 2026-27 graphs carry placeholder 2025 dates, so which Friday goes direct is not stated. The summer's alternation is assumed to carry on.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-10-01",
+          "valid_to": "2026-12-31",
+          "weekdays": [
+            "Tuesday"
+          ],
+          "departs": "08:45",
+          "crossing_minutes": 1695,
+          "vessel": "M/V Columbia to 24 November, M/V Kennicott from 2 December",
+          "every_weeks": 2,
+          "anchor": "2026-05-19",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Southbound after a week by way of Sitka, direct. Alternate weeks: the 2026-27 graphs carry placeholder 2025 dates, so which Friday goes direct is not stated. The summer's alternation is assumed to carry on.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        }
+      ],
+      "no_sailing": [
+        {
+          "from": "2026-11-23",
+          "to": "2026-12-01",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "M/V Columbia leaves the Bellingham route on 24 November, so the ship in Lynn Canal on 23 and 24 November does not return to Bellingham; M/V Kennicott's first sailing leaves Bellingham on 4 December."
+        }
+      ]
+    },
+    {
+      "from": "KTN",
+      "to": "SGY",
+      "check_in_minutes": 120,
+      "check_in": {
+        "source_url": "https://dot.alaska.gov/amhs/policies.shtml",
+        "access_date": "2026-11-30",
+        "kind": "read",
+        "note": "'2 hours: Juneau, Haines, Ketchikan, Sitka, Homer, Kodiak'."
+      },
+      "fare": {
+        "driver_usd": 170,
+        "bands": [
+          {
+            "up_to_ft": 10,
+            "usd": 250
+          }
+        ],
+        "per_foot_over_usd": 25,
+        "source_url": "https://dot.alaska.gov/amhs/fares.shtml",
+        "access_date": "2026-12-03",
+        "kind": "assumed",
+        "note": "No fare can be read: the operator prices sailings only in its booking tool, with prices that rise as space sells, and commercial vehicles are priced by its Commercial Services Desk. Scaled from the game's Bellingham to Haines fare (400 dollars for the driver, 600 dollars to 10 feet, 60 a foot over) by this crossing's share of the Bellingham to Haines sailing hours on the direct week: Ketchikan to Skagway 28 hours of 66.5, a share of 0.421, rounded to 10 dollars and to the dollar a foot. The same fare both ways. A sleeper tractor comes to about 820 dollars; replace it with a booked price."
+      },
+      "sailings": [
+        {
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-04-30",
+          "weekdays": [
+            "Sunday"
+          ],
+          "departs": "09:45",
+          "crossing_minutes": 1680,
+          "vessel": "M/V Kennicott",
+          "every_weeks": 2,
+          "anchor": "2025-12-28",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2025-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Direct week. Alternate weeks: the season graph's 'Wk 1 & 3' page, headed 22 December 2025, runs northbound by way of Sitka, so the ship that left Bellingham on Friday 19 December 2025 and every second Friday after it goes by Sitka; the other Fridays go direct.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-04-30",
+          "weekdays": [
+            "Sunday"
+          ],
+          "departs": "09:45",
+          "crossing_minutes": 2580,
+          "vessel": "M/V Kennicott",
+          "every_weeks": 2,
+          "anchor": "2025-12-21",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2025-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. By way of Sitka. Alternate weeks: the season graph's 'Wk 1 & 3' page, headed 22 December 2025, runs northbound by way of Sitka, so the ship that left Bellingham on Friday 19 December 2025 and every second Friday after it goes by Sitka; the other Fridays go direct.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-05-01",
+          "valid_to": "2026-09-30",
+          "weekdays": [
+            "Sunday"
+          ],
+          "departs": "09:45",
+          "crossing_minutes": 1680,
+          "vessel": "M/V Kennicott and M/V Columbia",
+          "every_weeks": 2,
+          "anchor": "2026-05-10",
+          "source_url": "https://dot.alaska.gov/amhs/doc/summer-considerations-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Direct week. Alternate weeks: the 'Week 1 & 3' graph is dated 11 to 17 May 2026 and reaches Skagway direct on Monday 11 May, so the ship that left Bellingham on Friday 8 May and every second Friday after it goes direct; the others go by Sitka.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-05-01",
+          "valid_to": "2026-09-30",
+          "weekdays": [
+            "Sunday"
+          ],
+          "departs": "09:45",
+          "crossing_minutes": 2580,
+          "vessel": "M/V Kennicott and M/V Columbia",
+          "every_weeks": 2,
+          "anchor": "2026-05-17",
+          "source_url": "https://dot.alaska.gov/amhs/doc/summer-considerations-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. By way of Sitka. Alternate weeks: the 'Week 1 & 3' graph is dated 11 to 17 May 2026 and reaches Skagway direct on Monday 11 May, so the ship that left Bellingham on Friday 8 May and every second Friday after it goes direct; the others go by Sitka.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-10-01",
+          "valid_to": "2026-12-31",
+          "weekdays": [
+            "Sunday"
+          ],
+          "departs": "09:45",
+          "crossing_minutes": 1680,
+          "vessel": "M/V Columbia to 24 November, M/V Kennicott from 2 December",
+          "every_weeks": 2,
+          "anchor": "2026-05-10",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Direct week. Alternate weeks: the 2026-27 graphs carry placeholder 2025 dates, so which Friday goes direct is not stated. The summer's alternation is assumed to carry on.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-10-01",
+          "valid_to": "2026-12-31",
+          "weekdays": [
+            "Sunday"
+          ],
+          "departs": "09:45",
+          "crossing_minutes": 2580,
+          "vessel": "M/V Columbia to 24 November, M/V Kennicott from 2 December",
+          "every_weeks": 2,
+          "anchor": "2026-05-17",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. By way of Sitka. Alternate weeks: the 2026-27 graphs carry placeholder 2025 dates, so which Friday goes direct is not stated. The summer's alternation is assumed to carry on.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        }
+      ],
+      "no_sailing": [
+        {
+          "from": "2026-11-25",
+          "to": "2026-12-01",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "No ship leaves Bellingham on Friday 27 November (M/V Columbia leaves the route on 24 November, M/V Kennicott joins it on 2 December), so none calls here northbound in the week after."
+        }
+      ]
+    },
+    {
+      "from": "SGY",
+      "to": "KTN",
+      "check_in_minutes": 90,
+      "check_in": {
+        "source_url": "https://dot.alaska.gov/amhs/policies.shtml",
+        "access_date": "2026-11-30",
+        "kind": "read",
+        "note": "'2 hours: ... Haines' and '1.5 hours: Skagway'."
+      },
+      "fare": {
+        "driver_usd": 170,
+        "bands": [
+          {
+            "up_to_ft": 10,
+            "usd": 250
+          }
+        ],
+        "per_foot_over_usd": 25,
+        "source_url": "https://dot.alaska.gov/amhs/fares.shtml",
+        "access_date": "2026-12-03",
+        "kind": "assumed",
+        "note": "No fare can be read: the operator prices sailings only in its booking tool, with prices that rise as space sells, and commercial vehicles are priced by its Commercial Services Desk. Scaled from the game's Bellingham to Haines fare (400 dollars for the driver, 600 dollars to 10 feet, 60 a foot over) by this crossing's share of the Bellingham to Haines sailing hours on the direct week: Ketchikan to Skagway 28 hours of 66.5, a share of 0.421, rounded to 10 dollars and to the dollar a foot. The same fare both ways. A sleeper tractor comes to about 820 dollars; replace it with a booked price."
+      },
+      "sailings": [
+        {
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-04-30",
+          "weekdays": [
+            "Monday"
+          ],
+          "departs": "14:45",
+          "crossing_minutes": 2775,
+          "vessel": "M/V Kennicott",
+          "every_weeks": 2,
+          "anchor": "2025-12-29",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2025-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Southbound after a direct week, by way of Sitka. Alternate weeks: the season graph's 'Wk 1 & 3' page, headed 22 December 2025, runs northbound by way of Sitka, so the ship that left Bellingham on Friday 19 December 2025 and every second Friday after it goes by Sitka; the other Fridays go direct.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-04-30",
+          "weekdays": [
+            "Tuesday"
+          ],
+          "departs": "05:45",
+          "crossing_minutes": 1875,
+          "vessel": "M/V Kennicott",
+          "every_weeks": 2,
+          "anchor": "2025-12-23",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2025-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Southbound after a week by way of Sitka, direct. Alternate weeks: the season graph's 'Wk 1 & 3' page, headed 22 December 2025, runs northbound by way of Sitka, so the ship that left Bellingham on Friday 19 December 2025 and every second Friday after it goes by Sitka; the other Fridays go direct.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-05-01",
+          "valid_to": "2026-09-30",
+          "weekdays": [
+            "Monday"
+          ],
+          "departs": "14:45",
+          "crossing_minutes": 2775,
+          "vessel": "M/V Kennicott and M/V Columbia",
+          "every_weeks": 2,
+          "anchor": "2026-05-11",
+          "source_url": "https://dot.alaska.gov/amhs/doc/summer-considerations-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Southbound after a direct week, by way of Sitka. Alternate weeks: the 'Week 1 & 3' graph is dated 11 to 17 May 2026 and reaches Skagway direct on Monday 11 May, so the ship that left Bellingham on Friday 8 May and every second Friday after it goes direct; the others go by Sitka.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-05-01",
+          "valid_to": "2026-09-30",
+          "weekdays": [
+            "Tuesday"
+          ],
+          "departs": "05:45",
+          "crossing_minutes": 1875,
+          "vessel": "M/V Kennicott and M/V Columbia",
+          "every_weeks": 2,
+          "anchor": "2026-05-19",
+          "source_url": "https://dot.alaska.gov/amhs/doc/summer-considerations-2026.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Southbound after a week by way of Sitka, direct. Alternate weeks: the 'Week 1 & 3' graph is dated 11 to 17 May 2026 and reaches Skagway direct on Monday 11 May, so the ship that left Bellingham on Friday 8 May and every second Friday after it goes direct; the others go by Sitka.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-10-01",
+          "valid_to": "2026-12-31",
+          "weekdays": [
+            "Monday"
+          ],
+          "departs": "14:45",
+          "crossing_minutes": 2775,
+          "vessel": "M/V Columbia to 24 November, M/V Kennicott from 2 December",
+          "every_weeks": 2,
+          "anchor": "2026-05-11",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Southbound after a direct week, by way of Sitka. Alternate weeks: the 2026-27 graphs carry placeholder 2025 dates, so which Friday goes direct is not stated. The summer's alternation is assumed to carry on.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        },
+        {
+          "valid_from": "2026-10-01",
+          "valid_to": "2026-12-31",
+          "weekdays": [
+            "Tuesday"
+          ],
+          "departs": "05:45",
+          "crossing_minutes": 1875,
+          "vessel": "M/V Columbia to 24 November, M/V Kennicott from 2 December",
+          "every_weeks": 2,
+          "anchor": "2026-05-19",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "Read by eye from the operator's schedule graph for the season (about half an hour either way): the edges of the ship's in-port boxes, measured on the page, rounded to the quarter hour; the crossing is the arrival less the departure, with Bellingham on Pacific time an hour ahead of Alaska time. The three seasons' graphs put these calls within half an hour of each other. Southbound after a week by way of Sitka, direct. Alternate weeks: the 2026-27 graphs carry placeholder 2025 dates, so which Friday goes direct is not stated. The summer's alternation is assumed to carry on.",
+          "vehicle_limit": {
+            "max_length_ft": 70,
+            "source_url": "https://dot.alaska.gov/amhs/doc/AMHS%20Vessel_Vehicle%20Weight%20Restrictions.pdf",
+            "access_date": "2026-11-30",
+            "kind": "read",
+            "note": "The operator's vessel table (June 2025): Columbia 70 feet; Kennicott 70 feet with standard ramps, 50 with the loading elevator."
+          }
+        }
+      ],
+      "no_sailing": [
+        {
+          "from": "2026-11-23",
+          "to": "2026-12-01",
+          "source_url": "https://dot.alaska.gov/amhs/doc/winter_considerations_2026-2027.pdf",
+          "access_date": "2026-12-03",
+          "kind": "derived",
+          "note": "M/V Columbia leaves the Bellingham route on 24 November, so the ship in Lynn Canal on 23 and 24 November does not return to Bellingham; M/V Kennicott's first sailing leaves Bellingham on 4 December."
+        }
+      ]
     }
   ]
 }

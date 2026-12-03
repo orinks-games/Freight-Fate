@@ -31,6 +31,18 @@ impl<'w> JobBoard<'w> {
         let Some(carrier) = self.carrier_record(carrier_key) else {
             return Some(level_cap);
         };
+        // A load home ends where a road reaches (Brief D, ruling 1): from
+        // outside a highway carrier's home state, a home-state town no road
+        // reaches is never a load home, since nothing there leads the
+        // driver on home.
+        if let Some(home) = carrier.highway_home_state.as_deref() {
+            if !self.in_state(origin, home)
+                && self.in_state(destination, home)
+                && super::ferry::ferry_only(self.world, destination)
+            {
+                return None;
+            }
+        }
         let end = |key: &str| {
             let (country, state_code) = self
                 .world
@@ -118,7 +130,10 @@ impl<'w> JobBoard<'w> {
         // The way back to the town the load left from is in reach at this
         // level (the same road), so a load home there means one is on the
         // board.
-        let sea = self.lane_sea(destination, origin);
+        // A load home ends where a road reaches (Brief D, ruling 1): from a
+        // home-state town no road reaches, at the home-state road towns its
+        // own ship calls at (Haines and Skagway from Juneau).
+        let homes = self.load_home_ends(origin, state);
         town.locations
             .iter()
             .filter(|loc| loc.min_level <= level)
@@ -126,9 +141,45 @@ impl<'w> JobBoard<'w> {
             .filter_map(crate::models::jobs::cargo_type)
             .any(|cargo| {
                 cargo.missing_credentials(held).is_empty()
-                    && cross_border::cargo_type_fits_lane(kind, sea, cargo)
-                    && self.city_receives(origin, cargo)
+                    && homes.iter().any(|home| {
+                        let sea = self.lane_sea(destination, home);
+                        cross_border::cargo_type_fits_lane(kind, sea, cargo)
+                            && self.city_receives(home, cargo)
+                    })
             })
+    }
+
+    /// Where a load home to `origin` ends: `origin` itself, or for a town no
+    /// road reaches, the home-state road towns a ship that carries loads
+    /// sails to from it.
+    fn load_home_ends(&self, origin: &str, state: &str) -> Vec<String> {
+        if !super::ferry::ferry_only(self.world, origin) {
+            return vec![origin.to_string()];
+        }
+        let Some(data) = crate::data::ferries::ferries() else {
+            return Vec::new();
+        };
+        let mut ends: Vec<String> = data
+            .routes_from(origin)
+            .into_iter()
+            .filter(|r| crate::models::jobs::ferry_lane::route_carries_loads(data, r))
+            .filter_map(|r| {
+                data.port(&r.to)
+                    .map(|p| self.world.resolve_city_key(&p.city))
+            })
+            .filter(|k| self.in_state(k, state) && !super::ferry::ferry_only(self.world, k))
+            .collect();
+        ends.sort();
+        ends.dedup();
+        ends
+    }
+
+    /// Whether `key` is a United States town in the state `state`.
+    fn in_state(&self, key: &str, state: &str) -> bool {
+        self.world
+            .cities
+            .get(key)
+            .is_some_and(|c| c.country == "US" && c.state_code.eq_ignore_ascii_case(state))
     }
 
     fn country_of(&self, key: &str) -> &str {

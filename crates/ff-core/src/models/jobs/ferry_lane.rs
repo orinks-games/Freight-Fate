@@ -8,12 +8,12 @@
 //!
 //! # Which loads ride (the operator's limits, `ferries.json`)
 //!
-//! - Only routes with one end at Bellingham, and only sailings whose ship
-//!   takes the loaded length (`LoadLimits::loaded_length_ft`, the published
-//!   overall length of a tractor with a 48-foot semitrailer). The day boats
-//!   and the Aurora take 60 feet, so a loaded truck rides none of them; the
-//!   big ships call Haines to Skagway but not back, so that pair is left out
-//!   with them.
+//! - Only routes where a ship takes the loaded length both ways
+//!   (`LoadLimits::loaded_length_ft`, the published overall length of a
+//!   tractor with a 48-foot semitrailer), and only those sailings. The day
+//!   boats and the Aurora take 60 feet, so a loaded truck rides none of them;
+//!   the big ships call Haines to Skagway but not back, so that pair is left
+//!   out with them ([`route_carries_loads`]).
 //! - One trailer: no doubles or turnpike sets, no heavy-haul permit load, no
 //!   live cattle (the 28-hour limit cannot cover a three-day crossing), no
 //!   placarded material (the operator carries none of it).
@@ -30,11 +30,15 @@
 //!    parts and their driven miles are inside the cap: by ferry.
 //! 3. Never two crossings.
 //!
-//! A ferry lane joins Alaska and the lower 48: both ends in the United
-//! States, one in Alaska. The ship calls at no Canadian port, so the lane
-//! law reads the road parts only: Washington to Haines stays home, Anchorage
-//! to Haines and on south is home transit, as on the highway. The freight is
-//! the road freight list between Alaska and the lower 48.
+//! A ferry lane joins any two United States towns it reaches, Canadian towns
+//! staying out: the lower 48 and Alaska, two Alaska towns across the water,
+//! and the towns no road reaches (`FerryData::ferry_only`). It is built only
+//! where it drives fewer miles than the road, or no road joins the two. The
+//! ship calls at no Canadian port, so the lane law reads the road parts
+//! only: Washington to Haines stays home, Anchorage to Haines and on south is
+//! home transit, as on the highway. The freight is the road freight list
+//! between Alaska and the lower 48, and on every lane to or from a town no
+//! road reaches.
 
 use serde::{Deserialize, Serialize};
 
@@ -63,8 +67,17 @@ pub struct LaneOption {
     pub miles: f64,
 }
 
+/// Whether a ferry lane saves road: with a road between the two towns, only
+/// when the lane drives fewer miles than the road (Brief D). A lane that
+/// drives past the destination to sail back (Haines to Skagway by way of
+/// Bellingham) is never the way. With no road, the ferry is the only way.
+pub fn ferry_saves_road(road_mi: Option<f64>, ferry_driven_mi: f64) -> bool {
+    road_mi.is_none_or(|road| ferry_driven_mi < road)
+}
+
 /// The dispatch rule: road when the road is open and inside `cap`, else the
-/// ferry when it is open and its driven miles are inside `cap`.
+/// ferry when it is open, saves road (`ferry_saves_road`) and its driven
+/// miles are inside `cap`.
 pub fn lane_mode(
     road: Option<LaneOption>,
     ferry: Option<LaneOption>,
@@ -74,9 +87,10 @@ pub fn lane_mode(
         return LaneMode::NotPosted;
     };
     let fits = |option: Option<LaneOption>| option.is_some_and(|o| o.permitted && o.miles <= cap);
+    let saves = ferry.is_some_and(|f| ferry_saves_road(road.map(|r| r.miles), f.miles));
     if fits(road) {
         LaneMode::Road
-    } else if fits(ferry) {
+    } else if saves && fits(ferry) {
         LaneMode::Ferry
     } else {
         LaneMode::NotPosted
@@ -149,16 +163,23 @@ impl FerryLane {
     }
 }
 
-/// Whether a route carries loads: one end at Bellingham, and a sailing
-/// whose ship takes a truck under a load.
+/// Whether a route carries loads: one of its sailing patterns takes a truck
+/// at its loaded length, and so does one on the route back. Read from the
+/// data alone: the Bellingham ship's ports join each other, while Haines to
+/// Skagway carries none (the big ship calls northbound only; the way back is
+/// a 60-foot day boat), nor does Whittier to Valdez.
 pub fn route_carries_loads(data: &FerryData, route: &FerryRoute) -> bool {
-    let loaded = data.load_limits.loaded_length_ft.value;
-    let bellingham = data.port("BEL").map(|p| p.code.as_str());
-    (Some(route.from.as_str()) == bellingham || Some(route.to.as_str()) == bellingham)
-        && route
-            .sailings
+    let takes_loaded = |r: &FerryRoute| {
+        let loaded = data.load_limits.loaded_length_ft.value;
+        r.sailings
             .iter()
             .any(|p| p.vehicle_limit.max_length_ft + 1e-9 >= loaded)
+    };
+    takes_loaded(route)
+        && data
+            .routes
+            .iter()
+            .any(|back| back.from == route.to && back.to == route.from && takes_loaded(back))
 }
 
 /// Whether this freight may ride a ferry on this lane: it fits the lane as
@@ -238,6 +259,14 @@ pub struct FerryLoad {
     /// Set while the drive to the port runs with the terminal as its end.
     #[serde(default)]
     pub final_stop: Option<FinalStop>,
+    /// The truck crosses empty (a ferry reposition): it is booked at the
+    /// tractor's length, so a day boat too short for a loaded truck takes it.
+    #[serde(default)]
+    pub empty: bool,
+    /// The towns the drive to the port ran through, carried across the
+    /// crossing so the settlement can name the whole route.
+    #[serde(default)]
+    pub to_port_cities: Vec<String>,
 }
 
 impl FerryLoad {
@@ -283,6 +312,16 @@ pub enum CheckIn {
 }
 
 impl FerryLoad {
+    /// The length the sailing must take: the loaded truck, or the tractor
+    /// alone for an empty crossing.
+    pub fn booking_length_ft(&self, data: &FerryData) -> f64 {
+        if self.empty {
+            crate::sim::ferry::truck_length_ft(data, "", false)
+        } else {
+            data.load_limits.loaded_length_ft.value
+        }
+    }
+
     /// The truck reaches the departure terminal at career hour `at_h`:
     /// Waiting on the booked sailing, or, past its cutoff, Missed and then
     /// rebooked on the next sailing the loaded truck can check in for. The
@@ -310,7 +349,7 @@ impl FerryLoad {
                     .iter()
                     .find(|r| r.from == self.from && r.to == self.to)?;
                 let zone = port_zone(world, data, &self.from);
-                let length = data.load_limits.loaded_length_ft.value;
+                let length = self.booking_length_ft(data);
                 let booked = next_sailing(route, zone, at_h, clock, length)?;
                 let rebooked = FerryPassage::Missed(missed.clone())
                     .next(FerryEvent::Rebook(booked.clone()))?
@@ -340,7 +379,7 @@ pub fn book(
         .iter()
         .find(|r| r.from == load.from && r.to == load.to)?;
     let zone = port_zone(world, data, &load.from);
-    let length = data.load_limits.loaded_length_ft.value;
+    let length = load.booking_length_ft(data);
     let sailing = next_sailing(route, zone, depart_h + to_port_h, clock, length)?;
     let deadline = (sailing.arrives_h - depart_h).max(0.0) + load.after_road_h;
     Some((sailing, deadline))

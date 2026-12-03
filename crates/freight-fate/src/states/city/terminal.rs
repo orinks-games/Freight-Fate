@@ -1036,13 +1036,17 @@ impl Menu for CityMenuState {
                 "Drive empty to a nearby city for its dispatch board. Costs fuel and hours of \
                  service, no load, no pay."
             };
-            items.push(
-                MenuItem::new(
-                    "Drive to a nearby city without a trailer",
-                    |s: &mut Self, ctx| s.bobtail(ctx),
-                )
-                .help(bobtail_help),
-            );
+            // No road leaves a town only the ferry reaches, so the row
+            // would lead nowhere there.
+            if !crate::states::city::ferry::no_road_here(ctx) {
+                items.push(
+                    MenuItem::new(
+                        "Drive to a nearby city without a trailer",
+                        |s: &mut Self, ctx| s.bobtail(ctx),
+                    )
+                    .help(bobtail_help),
+                );
+            }
             // The same owner-operator test as the bobtail (the director's
             // decision of 2026-11-30, following the owner's 2026-08-20
             // bobtail ruling): the truck is the driver's to put on a ship.

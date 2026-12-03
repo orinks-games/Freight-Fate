@@ -59,7 +59,13 @@ pub(super) fn hours_lines(ctx: &GameContext, job: &Job) -> Vec<String> {
         (1, _) => format!("Trip hours: about {hours} driving hours, with a 10-hour sleep."),
         _ => format!("Trip hours: about {hours} driving hours, with {sleeps} 10-hour sleeps."),
     };
-    let mut lines = vec![trip];
+    let mut lines = match job.ferry.as_ref().filter(|_| job.ferry_ahead()) {
+        // A ferry load says its two drives apart (Brief D, ruling 2): the
+        // trip line planned only the drive to the port, and read 0.0 from
+        // a town where the shipper stands by the terminal.
+        Some(ferry) => ferry_hours_lines(ctx, job, ferry, &hours, sleeps, plan.breaks),
+        None => vec![trip],
+    };
     lines.extend(night);
     lines.push(p.hos.drive_time_summary(mode, false));
     // Where the co-driver is offered, before the rows turn up there: the
@@ -71,6 +77,48 @@ pub(super) fn hours_lines(ctx: &GameContext, job: &Job) -> Vec<String> {
             "Co-driver: offered at the shipper's dock or from the pause menu, on your current hours."
                 .to_string(),
         );
+    }
+    lines
+}
+
+/// "To the ferry: about 0.5 driving hours." with the trip line's endings,
+/// then "After the ferry: about 33.2 driving hours." planned on a rested
+/// clock with no ending, since the driver plans that part when they land.
+/// A part under a tenth of an hour has no line.
+fn ferry_hours_lines(
+    ctx: &GameContext,
+    job: &Job,
+    ferry: &ff_core::models::jobs::ferry_lane::FerryLoad,
+    hours: &str,
+    sleeps: i64,
+    breaks: i64,
+) -> Vec<String> {
+    let mut lines = Vec::new();
+    if hours != "0.0" {
+        lines.push(match (sleeps, breaks) {
+            (1.., _) if job.team => format!(
+                "To the ferry: about {hours} driving hours, with the co-driver taking turns \
+                 instead of 10-hour sleeps."
+            ),
+            (0, 0) => format!("To the ferry: about {hours} driving hours."),
+            (0, _) => format!("To the ferry: about {hours} driving hours, with a 30-minute break."),
+            (1, _) => format!("To the ferry: about {hours} driving hours, with a 10-hour sleep."),
+            _ => {
+                format!("To the ferry: about {hours} driving hours, with {sleeps} 10-hour sleeps.")
+            }
+        });
+    }
+    if ferry.from_port_mi > 0.0 {
+        let route = ctx
+            .world
+            .supported_route(&ferry.arrive_city, &job.destination, None)
+            .ok()
+            .flatten();
+        let after = plan_hos(ferry.from_port_mi, route.as_ref(), Some(ctx.world), None);
+        let hours = fmt_f(after.drive_h, 1);
+        if hours != "0.0" {
+            lines.push(format!("After the ferry: about {hours} driving hours."));
+        }
     }
     lines
 }
@@ -153,4 +201,86 @@ pub(crate) fn departure_briefing(ctx: &GameContext, route: &Route, team: bool) -
     let drive_h = plan_hos(route.miles(), Some(route), Some(ctx.world), None).drive_h;
     parts.extend(night_line(ctx, drive_h));
     parts.join(" ")
+}
+
+#[cfg(test)]
+mod ferry_tests {
+    use super::*;
+    use crate::app::testing::TestApp;
+    use ff_core::models::jobs::cargo_type;
+    use ff_core::models::jobs::ferry_lane::FerryLoad;
+    use ff_core::models::profile::Profile;
+    use ff_core::sim::ferry::{FerryPassage, Sailing};
+
+    fn ferry_load(origin: &str, depart: &str, arrive: &str, to_port_mi: f64) -> Job {
+        let mut job = Job::new(
+            cargo_type("food").expect("food"),
+            12.0,
+            origin,
+            "x",
+            "seattle_wa_us",
+            to_port_mi + 90.0,
+            900.0,
+            200.0,
+        );
+        job.ferry = Some(FerryLoad {
+            from: String::new(),
+            to: String::new(),
+            depart_city: depart.to_string(),
+            arrive_city: arrive.to_string(),
+            to_port_mi,
+            from_port_mi: 90.0,
+            fare_usd: 0.0,
+            after_road_h: 0.0,
+            to_port_h: 0.0,
+            passage: FerryPassage::Booked(Sailing {
+                from: String::new(),
+                to: String::new(),
+                check_in_by_h: 0.0,
+                departs_h: 0.0,
+                arrives_h: 0.0,
+            }),
+            final_stop: None,
+            empty: false,
+            to_port_cities: Vec::new(),
+        });
+        job
+    }
+
+    #[test]
+    fn a_ferry_load_says_its_two_drives_apart() {
+        let mut app = TestApp::new();
+        app.ctx.profile = Some(Profile::named_in("Ferry Hours", "anchorage_ak_us"));
+        let lines = hours_lines(
+            &app.ctx,
+            &ferry_load("anchorage_ak_us", "haines_ak_us", "bellingham_wa_us", 775.0),
+        );
+        assert!(
+            !lines.iter().any(|l| l.starts_with("Trip hours:")),
+            "{lines:?}"
+        );
+        assert!(
+            lines[0].starts_with("To the ferry: about ")
+                && lines[0].ends_with(" driving hours, with a 10-hour sleep."),
+            "{lines:?}"
+        );
+        assert!(
+            lines[1].starts_with("After the ferry: about ")
+                && lines[1].ends_with(" driving hours."),
+            "{lines:?}"
+        );
+
+        // From a shipper beside the terminal the drive to the port is under
+        // a tenth of an hour, and has no line.
+        app.ctx.profile = Some(Profile::named_in("Ferry Hours", "juneau_ak_us"));
+        let lines = hours_lines(
+            &app.ctx,
+            &ferry_load("juneau_ak_us", "juneau_ak_us", "bellingham_wa_us", 0.0),
+        );
+        assert!(
+            !lines.iter().any(|l| l.starts_with("To the ferry:")),
+            "{lines:?}"
+        );
+        assert!(lines[0].starts_with("After the ferry: about "), "{lines:?}");
+    }
 }

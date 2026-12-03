@@ -16,7 +16,7 @@ type Row = (
 fn the_dispatch_rule_table() {
     use LaneMode::*;
     // (road, ferry, cap, expected)
-    let rows: [Row; 10] = [
+    let rows: [Row; 13] = [
         // 1. The road, open and inside the cap, wins whatever the ferry.
         (road(true, 500.0), road(true, 100.0), Some(850.0), Road),
         (road(true, 850.0), None, Some(850.0), Road),
@@ -42,6 +42,23 @@ fn the_dispatch_rule_table() {
         (None, None, Some(3000.0), NotPosted),
         // A carrier that posts nothing on the lane.
         (road(true, 100.0), road(true, 10.0), None, NotPosted),
+        // 3. The ferry only where it drives fewer miles than the road, so a
+        // lane that drives past the town to sail back (Haines to Skagway by
+        // way of Bellingham) is never posted, even where the carrier may
+        // not run the road.
+        (
+            road(false, 360.0),
+            road(true, 360.0),
+            Some(3000.0),
+            NotPosted,
+        ),
+        (
+            road(false, 360.0),
+            road(true, 900.0),
+            Some(3000.0),
+            NotPosted,
+        ),
+        (road(false, 360.0), road(true, 359.0), Some(3000.0), Ferry),
     ];
     for (i, (r, f, cap, expected)) in rows.into_iter().enumerate() {
         assert_eq!(lane_mode(r, f, cap), expected, "row {i}");
@@ -98,6 +115,8 @@ fn the_fare_passes_through_the_payout_untouched() {
         to_port_h: 0.0,
         passage: FerryPassage::None,
         final_stop: None,
+        empty: false,
+        to_port_cities: Vec::new(),
     });
     // On time: the bonus is on the freight's pay, not the ship's ticket.
     assert!((job.payout(100.0, 0.0, 0.15) - (360.0 * 1.15 + 4540.0)).abs() < 0.01);
@@ -106,4 +125,60 @@ fn the_fare_passes_through_the_payout_untouched() {
     // A load that does not ride is paid as it always was.
     job.ferry = None;
     assert!((job.payout(100.0, 0.0, 0.15) - 4900.0 * 1.15).abs() < 0.01);
+}
+
+#[test]
+fn which_routes_carry_loads_is_read_from_the_data() {
+    let data = crate::data::ferries::ferries().expect("ferries.json loads");
+    let carries = |from: &str, to: &str| {
+        let route = data
+            .routes
+            .iter()
+            .find(|r| r.from == from && r.to == to)
+            .unwrap_or_else(|| panic!("route {from} to {to}"));
+        route_carries_loads(data, route)
+    };
+    // (from, to, carries a loaded truck both ways)
+    let rows = [
+        ("BEL", "KTN", true),
+        ("KTN", "BEL", true),
+        ("BEL", "JNU", true),
+        ("JNU", "BEL", true),
+        ("KTN", "JNU", true),
+        ("JNU", "KTN", true),
+        ("BEL", "HNS", true),
+        ("SGY", "BEL", true),
+        ("KTN", "HNS", true),
+        ("SGY", "KTN", true),
+        // The Bellingham ship also runs Juneau to Haines and Skagway; the
+        // day boats on those routes are too short, the ship is not.
+        ("JNU", "HNS", true),
+        ("SGY", "JNU", true),
+        // Day boats only: 60 feet against the loaded 69.
+        ("HNS", "SGY", false),
+        ("SGY", "HNS", false),
+        ("WTR", "VDZ", false),
+        ("VDZ", "WTR", false),
+    ];
+    for (from, to, expected) in rows {
+        assert_eq!(carries(from, to), expected, "{from} to {to}");
+    }
+}
+
+#[test]
+fn juneau_and_ketchikan_are_the_towns_no_road_reaches() {
+    let world = crate::data::world::get_world();
+    let data = crate::data::ferries::ferries().expect("ferries.json loads");
+    for city in ["juneau_ak_us", "ketchikan_ak_us"] {
+        assert!(data.ferry_only(world, city), "{city}");
+    }
+    for city in [
+        "haines_ak_us",
+        "skagway_ak_us",
+        "bellingham_wa_us",
+        "whittier_ak_us",
+        "anchorage_ak_us",
+    ] {
+        assert!(!data.ferry_only(world, city), "{city}");
+    }
 }

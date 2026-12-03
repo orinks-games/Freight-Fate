@@ -9708,7 +9708,7 @@
           "receives": [
             "general"
           ],
-          "source_note": "Haines Packing Company, production at 5 Mile Mud Bay Road, Haines AK 99827. READ: the company page https://www.hainespacking.com/about (a seafood processor in Haines, stores in Haines and Whitehorse, read 2026-11-30); Chilkat Valley News 2016-07-14 (https://www.chilkatvalleynews.com/2016/07/14/cannery-canning-again-on-eve-of-centennial/) puts the Haines Packing plant at Letnikof Cove; Edible Alaska 2025-05-22 on its Whitehorse store. Position: READ OSM way 233001316, the pier at Letnikof Cove (OSM names neither the pier nor the plant). DERIVED: its fish reaches Whitehorse by the Haines Highway, the only road out of Haines. Not ships_in_state: the hinterland of Haines is the Yukon (2026-11-25 ruling)."
+          "source_note": "Haines Packing Company, production at 5 Mile Mud Bay Road, Haines AK 99827. READ: the company page https://www.hainespacking.com/about (a seafood processor in Haines, stores in Haines and Whitehorse, read 2026-11-30); Chilkat Valley News 2016-07-14 (https://www.chilkatvalleynews.com/2016/07/14/cannery-canning-again-on-eve-of-centennial/) puts the Haines Packing plant at Letnikof Cove; Edible Alaska 2025-05-22 on its Whitehorse store. Position: READ OSM way 233001316, the pier at Letnikof Cove (OSM names neither the pier nor the plant). DERIVED: its fish reaches Whitehorse by the Haines Highway, the only road out of Haines. Not ships_in_state: the hinterland of Haines is the Yukon (2026-11-25 ruling). ASSUMED: its fish also reaches the Juneau and Ketchikan stores by the Bellingham ship (2026-12-03); no source says it ships there."
         },
         {
           "name": "Howser's IGA Haines",
@@ -9725,6 +9725,134 @@
             "refrigerated"
           ],
           "source_note": "Howser's IGA, the Haines grocery on Main Street. READ: the Haines Convention and Visitors Bureau guides list it, \"Howser's IGA: groceries, produce, dairy, meats, household items\" (Shopping in Haines, https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/hainesak/Shopping_In_Haines_8acf288f-5719-4c7c-a66c-95770a377fc7.pdf) and \"Howsers IGA ... (907) 766-2040\" (Haines Business Hours, https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/hainesak/Haines_Business_Hours_v6_3_24_e501ae33-d1f4-47e2-a9cf-c981260c0eb7.pdf), both read 2026-12-01; no page of the store's own was found. Position: READ, the centroid of OSM way 711548281 (shop=supermarket, name Howsers Iga Supermarket, addr:street Main Street), OpenStreetMap API read 2026-12-01. ASSUMED: it takes groceries and chilled loads by truck off the ferry and the barge; no source says how its freight arrives. Receive-only (no outbound ship role)."
+        }
+      ]
+    },
+    "juneau_ak_us": {
+      "spoken_city": "Juneau",
+      "state": "AK",
+      "country": "US",
+      "region": "pacific_northwest",
+      "lat": 58.3019613,
+      "lon": -134.4196751,
+      "source_note": "Place name and coordinates read from the OpenStreetMap place node 150918835 for Juneau (place=city, GNIS 1404263), OpenStreetMap API read 2026-12-03; region pacific_northwest. No road reaches Juneau: the Alaska Marine Highway calls at Auke Bay, 13 miles from town (https://dot.alaska.gov/amhs/comm/juneau.shtml, read 2026-12-03). The town is joined to the map by the ferry alone and has no leg.",
+      "locations": [
+        {
+          "name": "Safeway Fuel Station Juneau",
+          "type": "travel_center",
+          "lat": 58.37137,
+          "lon": -134.59689,
+          "source_note": "Read: the station's page https://local.fuel.safeway.com/safeway/ak/juneau/3037-vintage-blvd.html lists Diesel among its fuel services (read 2026-12-03). Position: READ, the centroid of OSM way 132188812 (amenity=fuel, brand Safeway, 3033 Vintage Boulevard), OpenStreetMap API read 2026-12-03. Diesel is read; truck parking and tractor-trailer access are not claimed."
+        },
+        {
+          "name": "Safeway Juneau",
+          "type": "retail_distribution",
+          "lat": 58.37108,
+          "lon": -134.59477,
+          "ships": [],
+          "receives": [
+            "food",
+            "refrigerated"
+          ],
+          "cargo": [
+            "food",
+            "refrigerated"
+          ],
+          "source_note": "Safeway, 3033 Vintage Boulevard, Juneau. READ: the store page https://local.safeway.com/safeway/ak/juneau/3033-vintage-blvd.html (grocery, near Vintage Boulevard and Riverside Drive, read 2026-12-03). Position: READ, the centroid of OSM way 132188813 (shop=supermarket, brand Safeway, 3033 Vintage Boulevard), OpenStreetMap API read 2026-12-03. ASSUMED: it takes groceries and chilled loads by truck off the ferry and the barge; no source says how its freight arrives. Receive-only."
+        },
+        {
+          "name": "Fred Meyer Juneau",
+          "type": "retail_distribution",
+          "lat": 58.35926,
+          "lon": -134.56216,
+          "ships": [],
+          "receives": [
+            "food",
+            "refrigerated"
+          ],
+          "cargo": [
+            "food",
+            "refrigerated"
+          ],
+          "source_note": "Fred Meyer, 8181 Glacier Highway, Juneau. READ: OSM way 336469524 (shop=supermarket, brand Fred Meyer, 8181 Glacier Highway, website https://www.fredmeyer.com/stores/grocery/ak/juneau/juneau/701/00158), OpenStreetMap API read 2026-12-03; position the way's centroid. ASSUMED: it takes groceries and chilled loads by truck off the ferry and the barge. Receive-only."
+        },
+        {
+          "name": "Alaska Glacier Seafoods Juneau",
+          "type": "food_processor",
+          "lat": 58.38197,
+          "lon": -134.69038,
+          "ships": [
+            "refrigerated",
+            "food"
+          ],
+          "receives": [
+            "general"
+          ],
+          "source_note": "Alaska Glacier Seafoods, 13555 Glacier Highway, Juneau. READ: AIDEA's account of the plant (https://aidea.org/Programs/Loan-Participation/Success-Stories/Alaska-Glacier-Seafoods-Juneau: 'a processing plant that is owned and operated by the Erickson Family in Juneau', 'a waterfront processing plant', product in 'container vans being shipped around the world'), the ADF&G 2026 map of Southeast shore-based processors (registered at Juneau), and the street address from its MapQuest listing, all read 2026-12-03. Position: READ, the centroid of OSM way 641884556 (building, name Alaska Glacier Seafoods), OpenStreetMap API read 2026-12-03. DERIVED: its product leaves Juneau by ship, so it ships out of state; not ships_in_state."
+        }
+      ]
+    },
+    "ketchikan_ak_us": {
+      "spoken_city": "Ketchikan",
+      "state": "AK",
+      "country": "US",
+      "region": "pacific_northwest",
+      "lat": 55.3430696,
+      "lon": -131.6466819,
+      "source_note": "Place name and coordinates read from the OpenStreetMap place node 150917043 for Ketchikan (place=town, GNIS 1423039), OpenStreetMap API read 2026-12-03; region pacific_northwest. No road reaches Ketchikan: the Alaska Marine Highway terminal is at 3501 Tongass Avenue, 2 miles from town (https://dot.alaska.gov/amhs/comm/ketchikan.shtml, read 2026-12-03). The town is joined to the map by the ferry alone and has no leg.",
+      "locations": [
+        {
+          "name": "Safeway Fuel Station Ketchikan",
+          "type": "travel_center",
+          "lat": 55.34904,
+          "lon": -131.67516,
+          "source_note": "Read: the station's page https://local.fuel.safeway.com/safeway/ak/ketchikan/2465-tongass-ave.html, 'Safeway Fuel Station Tongass Ave', 2465 Tongass Ave, lists Diesel among its fuel services (read 2026-12-03). Position: READ, the centroid of OSM way 132190458 (amenity=fuel, brand Safeway), OpenStreetMap API read 2026-12-03. Diesel is read; truck parking and tractor-trailer access are not claimed."
+        },
+        {
+          "name": "Safeway Ketchikan",
+          "type": "retail_distribution",
+          "lat": 55.3485,
+          "lon": -131.67355,
+          "ships": [],
+          "receives": [
+            "food",
+            "refrigerated"
+          ],
+          "cargo": [
+            "food",
+            "refrigerated"
+          ],
+          "source_note": "Safeway, 2417 Tongass Avenue, Ketchikan. READ: the store page https://local.safeway.com/safeway/ak/ketchikan/2417-tongass-ave.html (grocery, read 2026-12-03). Position: READ, the centroid of OSM way 132190459 (shop=supermarket, brand Safeway, 2417 Tongass Avenue), OpenStreetMap API read 2026-12-03. ASSUMED: it takes groceries and chilled loads by truck off the ferry and the barge. Receive-only."
+        },
+        {
+          "name": "Silver Bay Seafoods Ketchikan",
+          "type": "food_processor",
+          "lat": 55.33774,
+          "lon": -131.63619,
+          "ships": [
+            "refrigerated",
+            "food"
+          ],
+          "receives": [
+            "general"
+          ],
+          "source_note": "Silver Bay Seafoods' Ketchikan plant, bought from Trident Seafoods. READ: Trident's release of 24 April 2024 (https://tridentseafoods.com/about-us/news/silver-bay-seafoods-finalizes-acquisition-of-tridents-ketchikan-plant: 'officially closed Silver Bay Seafoods' acquisition of Trident's Ketchikan processing facility'), KRBD 2024-04-25 ('entirely dedicated to processing salmon'), and the ADF&G 2026 map of Southeast shore-based processors (Silver Bay Seafoods registered at Ketchikan), all read 2026-12-03. Position: READ, the centroid of OSM way 180970103, the plant's pier, still named Trident Seafoods in OSM, on Stedman Street, OpenStreetMap API read 2026-12-03. DERIVED: its frozen salmon leaves Ketchikan by ship; not ships_in_state."
+        },
+        {
+          "name": "Madison Lumber and Hardware",
+          "type": "construction_materials_yard",
+          "lat": 55.34982,
+          "lon": -131.67728,
+          "ships": [],
+          "receives": [
+            "construction",
+            "lumber_paper"
+          ],
+          "cargo": [
+            "construction",
+            "lumber_paper"
+          ],
+          "source_note": "Madison Lumber & Hardware, Inc., 2557 Tongass Avenue, Ketchikan. READ: its contact page https://www.madisonlumber.com/contact (the address) and home page ('the premier building material dealer in southeast Alaska'), read 2026-12-03. Position: READ, the centroid of OSM way 893659452 (shop=hardware, 2557 Tongass Avenue), OpenStreetMap API read 2026-12-03. Receives building materials and lumber; ships nothing."
         }
       ]
     },

@@ -5652,8 +5652,10 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       so it was left out, and flatbed freight to those towns has no dock.
 - [ ] (Found along the way) **Ferry loads leave only on the Bellingham
       ships.** The day boats and the Aurora are 60 feet, under the loaded
-      truck's 69, so the Haines-Skagway and Whittier-Valdez crossings carry
-      no freight.
+      truck's 69, so no load rides a day boat between Haines and Skagway,
+      Juneau and Haines or Juneau and Skagway, or the Whittier-Valdez
+      ferry. The Bellingham ship's own calls between those towns carry
+      loads.
 - [x] (Found along the way) **An owner-operator stuck in a port town.**
       Leased to a carrier without Canadian authority, in Skagway with an
       empty board, no road for the bobtail row and less cash than the fare,
@@ -5669,7 +5671,43 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       them board for Bellingham on what they owe. With it, Whitehorse is 110
       miles by road and the ruling does not apply. In Anchorage, without it
       no load leaves Alaska, since the road to Haines crosses the Yukon.
-- [ ] **Ferry-only towns (Brief D):** Juneau, Ketchikan, Kodiak, Cordova.
+- [x] **Ferry-only towns (Brief D): Juneau and Ketchikan.** Both are on the
+      map with no road. The Bellingham ship calls at each (Ketchikan on
+      Sunday, Juneau on Monday northbound), day boats run Juneau to Haines
+      and Skagway, and a load can ride any Bellingham ship route that takes
+      the loaded truck both ways. Each town has sourced diesel, a grocery
+      receiver and a seafood shipper; Ketchikan also has a building-supply
+      yard. No carrier hires there, and a company driver with nothing to
+      take is sent on the shortest crossing to a town with a load.
+      `docs/ferry-design.md` has the rules.
+- [ ] (Found along the way) **Kodiak and Cordova stay off the map (owner's
+      decision, 2026-12-03).** Kodiak's ship, the Tustumena, loads by vehicle
+      elevator and takes 40 feet and 60,000 pounds; Cordova's, the Aurora,
+      takes 60 feet against the loaded truck's 69 and is in overhaul from
+      October 2026 to March 2027 (the operator's Vessel and Vehicle Weight
+      Restrictions sheet, June 2025). Neither can carry the game's truck.
+- [ ] (Found along the way) **A national carrier's driver who reaches
+      Alaska's road system at a low level can circle it for 20 loads.**
+      Northstar at level 5, dispatch's first pick each time, 100 walks of
+      up to 20 loads (2026-12-03): before Juneau and Ketchikan, 52 walks
+      from Haines and 53 from Anchorage never reached the lower 48; with
+      them, 40 and 50. The walks circle Fairbanks, Nenana, Anchorage and
+      Valdez. Not changed by the ferry towns; dispatch's order is untouched.
+- [ ] (Found along the way) **Sitka, Wrangell and Petersburg** are on the
+      same Bellingham ship as Juneau and Ketchikan and are the next towns to
+      add the same way.
+- [ ] (Found along the way) **Whitehorse to Juneau through Skagway.** A
+      real run (road to Skagway, ship to Juneau), but ferry lanes join only
+      US towns, so a Canadian town is never an end of one.
+- [ ] (Found along the way) **Facility streets for Juneau and Ketchikan.**
+      `cargo tools facility-approaches` routes Canadian towns only, so their
+      sites have a plain approach from the ferry terminal: the miles measured
+      along the OpenStreetMap roads, labelled derived, with the real road
+      name. The street chains wait on the US run of that tool (see the
+      60-city bullet above).
+- [ ] (Found along the way) **No building-supply receiver in Juneau.** The
+      hardware store pages tried gave no street address, so flatbed freight
+      into Juneau has no dock.
 - [ ] **Newfoundland ferry** (Marine Atlantic, North Sydney to Port aux
       Basques).
 - [ ] **Vancouver Island and Quebec ferries.**

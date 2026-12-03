@@ -101,10 +101,45 @@ fn test_world_loads() {
     assert!(world.legs.len() >= 80);
 }
 
+/// Every city a road reaches: all but the towns only a ferry reaches
+/// (Juneau, Ketchikan), which have no leg by design.
+fn road_city_names(world: &ff_core::data::world::World) -> Vec<String> {
+    let ferries = ff_core::data::ferries::ferries().expect("ferries.json loads");
+    world
+        .city_names()
+        .into_iter()
+        .filter(|c| !ferries.ferry_only(world, c))
+        .collect()
+}
+
+#[test]
+fn test_only_the_ferry_towns_have_no_road() {
+    let world = world();
+    let ferries = ff_core::data::ferries::ferries().expect("ferries.json loads");
+    let mut no_road: Vec<String> = world
+        .city_names()
+        .into_iter()
+        .filter(|c| ferries.ferry_only(world, c))
+        .collect();
+    no_road.sort();
+    assert_eq!(no_road, ["juneau_ak_us", "ketchikan_ak_us"]);
+    // Their freight is the sites read for them: no stamped warehouse or
+    // grocery centre stands beside them.
+    for key in &no_road {
+        let stamped: Vec<&str> = world.cities[key.as_str()]
+            .locations
+            .iter()
+            .filter(|loc| loc.template)
+            .map(|loc| loc.name.as_str())
+            .collect();
+        assert!(stamped.is_empty(), "{key}: {stamped:?}");
+    }
+}
+
 #[test]
 fn test_every_city_reachable_from_everywhere() {
     let world = world();
-    let names = world.city_names();
+    let names = road_city_names(world);
     let start = &names[0];
     for city in &names[1..] {
         let route = world
@@ -3044,7 +3079,7 @@ fn test_famous_corridors_have_real_terrain() {
 #[test]
 fn test_dijkstra_connects_every_city_pair() {
     let world = world();
-    let names = world.city_names();
+    let names = road_city_names(world);
     let mut seen: HashSet<String> = HashSet::from([names[0].clone()]);
     let mut stack = vec![names[0].clone()];
     while let Some(city) = stack.pop() {

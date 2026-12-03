@@ -420,7 +420,40 @@ impl DrivingState {
             }
         } else {
             let cities = strings(data, "route_cities");
-            rebuild(&cities)?
+            if cities.windows(2).all(|pair| pair[0] == pair[1]) {
+                // A delivery that is one town's streets: a ferry load's
+                // drive from a shipper in the port town to the terminal, or
+                // from the terminal to a receiver in the town the ship
+                // docked in. No corridor joins a town to itself, so the
+                // approach is rebuilt the way the drive built it.
+                let field = |key: &str| {
+                    job_payload_data
+                        .get(key)
+                        .and_then(Value::as_str)
+                        .unwrap_or_default()
+                };
+                if field("destination_type")
+                    == ff_core::models::jobs::ferry_lane::FERRY_TERMINAL_TYPE
+                {
+                    ctx.world
+                        .facility_approach_route_with(
+                            field("origin"),
+                            field("origin_location"),
+                            false,
+                        )
+                        .ok()?
+                } else {
+                    ctx.world
+                        .facility_approach_route_with(
+                            field("destination"),
+                            field("destination_location"),
+                            facility_streets,
+                        )
+                        .ok()?
+                }
+            } else {
+                rebuild(&cities)?
+            }
         };
         // Pre-slug saves store display names; canonicalize before any
         // world lookup so an old trip resumes instead of being dropped.

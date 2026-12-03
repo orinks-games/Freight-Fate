@@ -66,6 +66,7 @@ pub fn settlement_hours(driving: &DrivingState) -> f64 {
 const ARRIVAL_INTRO_HELP: &str =
     "Up and down review the summary. Enter repeats the line. Escape continues.";
 
+mod ferry_route;
 mod settlement;
 
 pub struct ArrivalState {

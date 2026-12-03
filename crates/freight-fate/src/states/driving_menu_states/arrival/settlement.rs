@@ -1005,7 +1005,10 @@ impl ArrivalState {
             fmt_grouped(profile_of(ctx).money(), 0)
         ));
         lines.extend(bonus_lines);
-        lines.push(format!("Route: {}.", cities.join(" to ")));
+        lines.push(
+            super::ferry_route::ferry_route_line(ctx.world, &job, &cities)
+                .unwrap_or_else(|| format!("Route: {}.", cities.join(" to "))),
+        );
         // A ferry load with a port at both ends drove under a mile: no row
         // says 0 miles.
         if job.ferry.is_none() || job.credited_mi() >= 1.0 {

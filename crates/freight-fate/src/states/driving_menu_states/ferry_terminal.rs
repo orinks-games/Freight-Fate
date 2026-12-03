@@ -223,6 +223,7 @@ impl FerryTerminalState {
             job.restore_final_stop();
             if let Some(f) = job.ferry.as_mut() {
                 f.passage = landed;
+                f.to_port_cities = d.route.cities.clone();
             }
             // The deadline stays where the booking put it: what is left
             // after the road to the port and the crossing.

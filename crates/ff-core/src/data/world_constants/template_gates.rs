@@ -410,6 +410,10 @@ pub const CURATED_COMPLETE_MARKET_CITY_KEYS: &[&str] = &[
     "seward_ak_us",
     "skagway_ak_us",
     "valdez_ak_us",
+    // Juneau and Ketchikan carry their fuel stop, stores and seafood plants
+    // (Brief D, 2026-12-03), and Ketchikan its lumber yard; no stamped site.
+    "juneau_ak_us",
+    "ketchikan_ak_us",
     "surrey_bc_ca",
     "prince_george_bc_ca",
     "dawson_creek_bc_ca",

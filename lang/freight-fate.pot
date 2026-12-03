@@ -12736,11 +12736,11 @@ msgstr ""
 msgid "Requires {required_program_text} trailer program."
 msgstr ""
 
-#: crates/ff-core/src/models/jobs.rs crates/freight-fate/src/states/main_menu.rs
+#: crates/ff-core/src/models/jobs.rs crates/freight-fate/src/states/driving/snapshot.rs crates/freight-fate/src/states/main_menu.rs
 msgid "origin"
 msgstr ""
 
-#: crates/ff-core/src/models/jobs.rs
+#: crates/ff-core/src/models/jobs.rs crates/freight-fate/src/states/driving/snapshot.rs
 msgid "destination"
 msgstr ""
 
@@ -22304,9 +22304,17 @@ msgstr ""
 msgid "{from} to {to} no sailing"
 msgstr ""
 
-#. placeholders: {join}
 #: crates/freight-fate/src/app.rs
-msgid "state none; {join}"
+msgid "no road reaches this town"
+msgstr ""
+
+#: crates/freight-fate/src/app.rs
+msgid "a road reaches this town"
+msgstr ""
+
+#. placeholders: {road}, {join}
+#: crates/freight-fate/src/app.rs
+msgid "state none; {road}; {join}"
 msgstr ""
 
 #. placeholders: {key}, {carrier_key}, {home_city}, {home_terminal_city}
@@ -25740,6 +25748,39 @@ msgstr ""
 msgid ""
 "Co-driver: offered at the shipper's dock or from the pause menu, on your "
 "current hours."
+msgstr ""
+
+#. placeholders: {hours}
+#: crates/freight-fate/src/states/city/board/briefing.rs
+msgid ""
+"To the ferry: about {hours} driving hours, with the co-driver taking turns "
+"instead of 10-hour sleeps."
+msgstr ""
+
+#. placeholders: {hours}
+#: crates/freight-fate/src/states/city/board/briefing.rs
+msgid "To the ferry: about {hours} driving hours."
+msgstr ""
+
+#. placeholders: {hours}
+#: crates/freight-fate/src/states/city/board/briefing.rs
+msgid "To the ferry: about {hours} driving hours, with a 30-minute break."
+msgstr ""
+
+#. placeholders: {hours}
+#: crates/freight-fate/src/states/city/board/briefing.rs
+msgid "To the ferry: about {hours} driving hours, with a 10-hour sleep."
+msgstr ""
+
+#. placeholders: {hours}, {sleeps}
+#: crates/freight-fate/src/states/city/board/briefing.rs
+msgid ""
+"To the ferry: about {hours} driving hours, with {sleeps} 10-hour sleeps."
+msgstr ""
+
+#. placeholders: {hours}
+#: crates/freight-fate/src/states/city/board/briefing.rs
+msgid "After the ferry: about {hours} driving hours."
 msgstr ""
 
 #. placeholders: {percent}, {range}
@@ -38296,6 +38337,26 @@ msgstr ""
 #. placeholders: {name}
 #: crates/freight-fate/src/states/driving_menu_states/arrival.rs
 msgid "Continue to {name}"
+msgstr ""
+
+#. placeholders: {before}, {arrive}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/ferry_route.rs
+msgid "Route: {before}, then the ferry to {arrive}."
+msgstr ""
+
+#. placeholders: {depart}, {arrive}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/ferry_route.rs
+msgid "Route: the ferry from {depart} to {arrive}."
+msgstr ""
+
+#. placeholders: {depart}, {arrive}, {after}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/ferry_route.rs
+msgid "Route: the ferry from {depart} to {arrive}, then {after}."
+msgstr ""
+
+#. placeholders: {before}, {arrive}, {after}
+#: crates/freight-fate/src/states/driving_menu_states/arrival/ferry_route.rs
+msgid "Route: {before}, the ferry to {arrive}, then {after}."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs

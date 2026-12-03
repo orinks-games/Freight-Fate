@@ -17659,8 +17659,14 @@ msgstr ""
 msgid "{from} to {to} no sailing"
 msgstr ""
 
-#. placeholders: {join}
-msgid "state none; {join}"
+msgid "no road reaches this town"
+msgstr ""
+
+msgid "a road reaches this town"
+msgstr ""
+
+#. placeholders: {road}, {join}
+msgid "state none; {road}; {join}"
 msgstr ""
 
 #. placeholders: {key}, {carrier_key}, {home_city}, {home_terminal_city}
@@ -20466,6 +20472,33 @@ msgid ""
 "Co-driver: offered at the shipper's dock or from the pause menu, on your "
 "current hours."
 msgstr "搭档司机：可在发货方装卸台或暂停菜单中安排，按你当前的工时计算。"
+
+#. placeholders: {hours}
+msgid ""
+"To the ferry: about {hours} driving hours, with the co-driver taking turns "
+"instead of 10-hour sleeps."
+msgstr ""
+
+#. placeholders: {hours}
+msgid "To the ferry: about {hours} driving hours."
+msgstr ""
+
+#. placeholders: {hours}
+msgid "To the ferry: about {hours} driving hours, with a 30-minute break."
+msgstr ""
+
+#. placeholders: {hours}
+msgid "To the ferry: about {hours} driving hours, with a 10-hour sleep."
+msgstr ""
+
+#. placeholders: {hours}, {sleeps}
+msgid ""
+"To the ferry: about {hours} driving hours, with {sleeps} 10-hour sleeps."
+msgstr ""
+
+#. placeholders: {hours}
+msgid "After the ferry: about {hours} driving hours."
+msgstr ""
 
 #. placeholders: {percent}, {range}
 msgid "Fuel: {percent} percent, about {range} of range, short of this trip."
@@ -30628,6 +30661,22 @@ msgstr "把结算信息复制为纯文本。"
 #. placeholders: {name}
 msgid "Continue to {name}"
 msgstr "继续前往{name}"
+
+#. placeholders: {before}, {arrive}
+msgid "Route: {before}, then the ferry to {arrive}."
+msgstr ""
+
+#. placeholders: {depart}, {arrive}
+msgid "Route: the ferry from {depart} to {arrive}."
+msgstr ""
+
+#. placeholders: {depart}, {arrive}, {after}
+msgid "Route: the ferry from {depart} to {arrive}, then {after}."
+msgstr ""
+
+#. placeholders: {before}, {arrive}, {after}
+msgid "Route: {before}, the ferry to {arrive}, then {after}."
+msgstr ""
 
 msgid "Repositioned"
 msgstr "调车完成"

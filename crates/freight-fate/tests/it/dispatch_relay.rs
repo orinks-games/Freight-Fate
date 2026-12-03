@@ -32,7 +32,12 @@ fn relayed_load(app: &mut TestApp, city: &str) -> Option<Job> {
     p.career.deliveries = 1;
     p.market = Market::with_seed(MARKET_SEED);
     let key = dispatch_cache_key(profile(app));
-    relay_load_for_board(&app.ctx, &key, &[])
+    relay_load_for_board(
+        &app.ctx,
+        &key,
+        &[],
+        (0.0, ff_core::sim::ferry::FerryClock::CAREER),
+    )
 }
 
 #[test]
