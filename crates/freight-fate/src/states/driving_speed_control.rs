@@ -509,17 +509,20 @@ impl DrivingState {
             } else {
                 posted + ACC_LIMIT_OFFSET_MPH
             };
-            let (target, note) = if cap < set {
+            let (target, exit_note) = if cap < set {
                 (cap, self.limit_cap_note(ctx, cap_reason.as_deref(), posted))
             } else {
                 (set, String::new())
             };
-            self.bridge_resume_said = Some((round_py(target), note.clone()));
+            self.bridge_resume_said = Some((round_py(target), exit_note.clone()));
+            let speed_value = ctx.settings.speed_value(target);
+            let line = if exit_note.is_empty() {
+                format!("Cruise resuming, {speed_value}.")
+            } else {
+                format!("Cruise resuming, {speed_value}{exit_note}.")
+            };
             ctx.say_event_with(
-                format!(
-                    "Cruise resuming, {}{note}.",
-                    ctx.settings.speed_value(target)
-                ),
+                line,
                 SayEvent::queued()
                     .priority(EventPriority::Important)
                     .category(SpeechCategory::Confirmation),

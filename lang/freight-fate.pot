@@ -35955,15 +35955,6 @@ msgid "Acceleration lane"
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_events/cruise.rs
-msgid " for the exit"
-msgstr ""
-
-#. placeholders: {speed_value}
-#: crates/freight-fate/src/states/driving_events/cruise.rs
-msgid " for the {speed_value} limit"
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_events/cruise.rs
 msgid " through the construction zone"
 msgstr ""
 
@@ -35974,6 +35965,15 @@ msgstr ""
 #. placeholders: {speed_value}
 #: crates/freight-fate/src/states/driving_events/cruise.rs
 msgid " for the {speed_value} limit ahead"
+msgstr ""
+
+#. placeholders: {speed_value}
+#: crates/freight-fate/src/states/driving_events/cruise.rs
+msgid " for the {speed_value} limit"
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_events/cruise.rs
+msgid " for the exit"
 msgstr ""
 
 #. placeholders: {value}
@@ -35991,7 +35991,7 @@ msgid "resuming"
 msgstr ""
 
 #. placeholders: {speed_value}, {exit_note}
-#: crates/freight-fate/src/states/driving_events/cruise.rs
+#: crates/freight-fate/src/states/driving_events/cruise.rs crates/freight-fate/src/states/driving_speed_control.rs
 msgid "Cruise resuming, {speed_value}{exit_note}."
 msgstr ""
 
