@@ -17,7 +17,7 @@ use super::{Achievement, AchievementCategory};
 /// sha256 over every category and achievement field, as the generator
 /// computed it from the Python catalog (see `catalog_digest` in the
 /// tests for the exact framing).
-pub const CATALOG_DIGEST: &str = "43645ccf1a410134883052dadf5a43bd3449dadb4eea013d838cb5e6332dc3f2";
+pub const CATALOG_DIGEST: &str = "12c6f8f0edd34f5ee9340bd855c1454bf7d05cd763301f1c97dbd2540117f156";
 
 /// What a locked, hidden achievement speaks in place of its real name and
 /// description. Keeps a hidden badge's surprise -- the joke, the calendar
@@ -938,7 +938,7 @@ pub static ACHIEVEMENTS: [Achievement; 217] = [
     Achievement {
         id: "winter_delivery",
         name: "Made It Through December",
-        description: "A load delivered in the dead of winter.",
+        description: "A load delivered in January or February.",
         category: "weather_seasons",
         inspiration: "Merle Haggard - If We Make It Through December",
         hidden: false,
