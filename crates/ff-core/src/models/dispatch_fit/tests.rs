@@ -211,3 +211,136 @@ fn a_lone_load_is_not_a_recommendation() {
         Some(0)
     );
 }
+
+fn back(take_home: f64, trip_h: f64) -> LoadFacts {
+    LoadFacts {
+        load_back: true,
+        ..load(take_home, trip_h)
+    }
+}
+
+#[test]
+fn a_load_back_is_assigned_ahead_of_a_better_paying_load() {
+    // Scores: 0 -> 100, 1 -> 50 (back), 2 -> 80, 3 -> 40 (back) an hour.
+    let board = [
+        load(1000.0, 10.0),
+        back(500.0, 10.0),
+        load(800.0, 10.0),
+        back(400.0, 10.0),
+    ];
+    let none = HashSet::new();
+    for goal in [EARN, DispatchGoal::RepairStanding] {
+        assert_eq!(&assignment_order(&board, goal, &none, None)[..2], [1, 3]);
+    }
+    assert_eq!(
+        assignment_order(&board, EARN, &none, None),
+        [1, 3, 0, 2],
+        "loads back in score order, then the rest"
+    );
+    // Not held behind for its lane: the straight return is the way home.
+    let mut recent = board.clone();
+    recent[1].recent_lane = true;
+    recent[0].recent_lane = true;
+    assert_eq!(assignment_order(&recent, EARN, &none, None), [1, 3, 2, 0]);
+    // Declined, it goes last, and the next load back comes up.
+    assert_eq!(
+        assignment_order(&board, EARN, &[1].into(), None),
+        [3, 0, 2, 1]
+    );
+    assert_eq!(
+        assignment_order(&board, EARN, &[1, 3].into(), None),
+        [0, 2, 1, 3]
+    );
+    // Behind nothing but the relayed, the held and the forced load.
+    let mut pinned = board.clone();
+    pinned[2].relay = true;
+    assert_eq!(assignment_order(&pinned, EARN, &none, None), [2, 1, 3, 0]);
+    assert_eq!(
+        assignment_order(&pinned, EARN, &none, Some(0)),
+        [0, 2, 1, 3]
+    );
+    pinned[2].relay = false;
+    pinned[0].forced = true;
+    assert_eq!(assignment_order(&pinned, EARN, &none, None), [0, 1, 3, 2]);
+    // A locked load back is never assigned.
+    let mut locked = board.clone();
+    locked[1].locked = true;
+    assert_eq!(assignment_order(&locked, EARN, &none, None), [3, 0, 2]);
+}
+
+#[test]
+fn a_load_back_is_assigned_first_in_training_too() {
+    let mut a = load(0.0, 1.0);
+    a.training_score = 1.0;
+    let mut b = back(0.0, 1.0);
+    b.training_score = 50.0;
+    let goal = DispatchGoal::Training(TrainingStage::TrainerReminders);
+    assert_eq!(
+        assignment_order(&[a, b], goal, &HashSet::new(), None),
+        [1, 0]
+    );
+}
+
+#[test]
+fn the_recommendation_is_the_best_load_back() {
+    let board = [
+        load(1000.0, 10.0),
+        back(500.0, 10.0),
+        load(800.0, 10.0),
+        back(600.0, 10.0),
+    ];
+    let goals = [
+        EARN,
+        DispatchGoal::Earn { after_costs: true },
+        DispatchGoal::RepairStanding,
+        DispatchGoal::Training(TrainingStage::TrainerReminders),
+    ];
+    for goal in goals {
+        let expected = if goal == DispatchGoal::RepairStanding {
+            // Equal deadline room for equal hours: board order breaks it.
+            1
+        } else if matches!(goal, DispatchGoal::Training(_)) {
+            // Equal training scores: board order too.
+            1
+        } else {
+            3
+        };
+        assert_eq!(
+            recommend(&board, goal),
+            Some(Recommendation {
+                index: expected,
+                reason: FitReason::LoadBack
+            }),
+            "{goal:?}"
+        );
+    }
+    // No 5 percent lead, no lane rule.
+    let mut close = [load(1000.0, 10.0), back(990.0, 10.0), back(985.0, 10.0)];
+    close[1].recent_lane = true;
+    assert_eq!(recommend(&close, EARN).map(|r| r.index), Some(1));
+    // A locked load back is not recommended.
+    let mut locked = board.clone();
+    locked[1].locked = true;
+    locked[3].locked = true;
+    assert_eq!(
+        recommend(&locked, EARN).map(|r| r.reason),
+        Some(FitReason::BestPayForHours)
+    );
+}
+
+#[test]
+fn a_board_of_only_loads_back_recommends_as_usual() {
+    let board = [back(1000.0, 10.0), back(500.0, 10.0)];
+    assert_eq!(
+        recommend(&board, EARN),
+        Some(Recommendation {
+            index: 0,
+            reason: FitReason::BestPayForHours
+        })
+    );
+    // A lone load back is no pick.
+    assert_eq!(recommend(&[back(1000.0, 10.0)], EARN), None);
+    let mut locked = load(900.0, 5.0);
+    locked.locked = true;
+    assert_eq!(recommend(&[back(1000.0, 10.0), locked], EARN), None);
+}

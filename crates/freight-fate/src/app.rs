@@ -593,14 +593,15 @@ impl PlayerInputFrame<'_> {
     }
 
     /// The dispatch board's state for `status`, when the board is on top:
-    /// `; board_mode ...; board_offer ...; board_reason ...; board_gate ...`.
+    /// `; board_mode ...; board_offer ...; board_reason ...; board_gate ...;
+    /// board_away ...`.
     pub fn dispatch_board_state(&self) -> Option<String> {
         let state = self.app.state()?;
         let state = state.borrow();
-        let board = state
+        let job_board = state
             .as_any()
-            .downcast_ref::<crate::states::city::JobBoardState>()?
-            .dispatch_board();
+            .downcast_ref::<crate::states::city::JobBoardState>()?;
+        let board = job_board.dispatch_board();
         let offer = board
             .offer()
             .map_or("none".to_string(), |i| format!("job {}", i + 1));
@@ -610,8 +611,9 @@ impl PlayerInputFrame<'_> {
                 board.recommendation.map_or("none", |r| r.reason.key())
             }
         };
+        let away = if job_board.truck_away() { "yes" } else { "no" };
         Some(format!(
-            "; board_mode {}; board_offer {offer}; board_reason {reason}; board_gate {}",
+            "; board_mode {}; board_offer {offer}; board_reason {reason}; board_gate {}; board_away {away}",
             board.mode_key(),
             board.gate.key()
         ))

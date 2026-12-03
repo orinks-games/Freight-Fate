@@ -19186,13 +19186,11 @@ msgstr ""
 msgid "job {i}"
 msgstr "iş {i}"
 
-#. placeholders: {mode_key}, {offer}, {reason}, {key}
+#. placeholders: {mode_key}, {offer}, {reason}, {key}, {away}
 msgid ""
 "; board_mode {mode_key}; board_offer {offer}; board_reason {reason}; "
-"board_gate {key}"
+"board_gate {key}; board_away {away}"
 msgstr ""
-"; board_mode {mode_key}; board_offer {offer}; board_reason {reason}; "
-"board_gate {key}"
 
 #. placeholders: {phone}, {key}, {key2}, {else}, {else2}
 msgid ""
@@ -21974,6 +21972,10 @@ msgstr "Önerilen iş, saatine göre en iyi net kazanç: {label}"
 #. placeholders: {label}
 msgid "Recommended dispatch, most room on the deadline: {label}"
 msgstr "Önerilen iş, teslim süresinde en fazla pay: {label}"
+
+#. placeholders: {state}, {label}
+msgid "Recommended dispatch, a load out of {state}: {label}"
+msgstr ""
 
 #. placeholders: {label}
 msgid "Recommended dispatch: {label}"
@@ -50786,6 +50788,13 @@ msgstr "{count} santimetre"
 
 msgid "{count} centimeter"
 msgstr "{count} santimetre"
+
+#~ msgid ""
+#~ "; board_mode {mode_key}; board_offer {offer}; board_reason {reason}; "
+#~ "board_gate {key}"
+#~ msgstr ""
+#~ "; board_mode {mode_key}; board_offer {offer}; board_reason {reason}; "
+#~ "board_gate {key}"
 
 #~ msgid "Startup cost {grouped} dollars."
 #~ msgstr "Başlangıç maliyeti {grouped} dolar."

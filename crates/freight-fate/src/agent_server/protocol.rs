@@ -390,8 +390,10 @@ fn tools_list() -> Value {
              board_mode (assigned or browse), board_offer (the row dispatch \
              assigned or recommends, or none), board_reason (assigned, none, \
              training, best_pay_for_hours, best_net_for_hours, \
-             most_deadline_room or plain) and board_gate (clear, or hours_heard \
-             or chains_heard with the row whose warning was heard); there it presses \
+             most_deadline_room, load_back or plain), board_gate (clear, or \
+             hours_heard or chains_heard with the row whose warning was heard) \
+             and board_away (yes when the truck stands outside its carrier's \
+             home states, in its base country); there it presses \
              no keys, since they are menu keys. A SPEECH line follows it \
              everywhere: main_backend (the saved Main voice choice, automatic \
              when none), main (the voice bound now) and event (the event \

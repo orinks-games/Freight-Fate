@@ -7,6 +7,7 @@ use ff_core::models::career_training::{
     company_training_stage, is_company_training_profile, training_guidance,
     training_recommendation_score, TrainingStage,
 };
+use ff_core::models::carrier_home::{is_load_back, truck_is_away};
 use ff_core::models::dispatch_fit::{dispatch_goal, DispatchGoal, LoadFacts};
 use ff_core::models::dispatch_policy::{dispatch_policy, SENIOR_LOAD_CHOICE_LEVEL};
 use ff_core::models::jobs::{
@@ -46,11 +47,22 @@ pub(super) fn training_label(p: &Profile) -> Option<String> {
     None
 }
 
+/// Whether the truck stands away from its carrier's roads
+/// (`ff_core::models::carrier_home`). Never under its own authority.
+pub(super) fn truck_away(ctx: &GameContext) -> bool {
+    let p = profile(ctx);
+    p.hiring_carrier()
+        .is_some_and(|c| truck_is_away(ctx.world, c, &p.current_city))
+}
+
 /// Every load on the board, measured on the driver's current clock.
 pub(super) fn load_facts(ctx: &GameContext, jobs: &[Job]) -> Vec<LoadFacts> {
     let p = profile(ctx);
     let world = ctx.world;
     let here = world.resolve_city_key(&p.current_city);
+    let away_carrier = p
+        .hiring_carrier()
+        .filter(|c| truck_is_away(world, c, &here));
     let forced = forced_dispatch_destination();
     let forced = (!forced.is_empty()).then(|| world.resolve_city_key(&forced));
     jobs.iter()
@@ -67,6 +79,8 @@ pub(super) fn load_facts(ctx: &GameContext, jobs: &[Job]) -> Vec<LoadFacts> {
                 forced: forced
                     .as_ref()
                     .is_some_and(|key| &world.resolve_city_key(&job.destination) == key),
+                load_back: away_carrier
+                    .is_some_and(|c| is_load_back(world, c, &here, job.receiver_city())),
             }
         })
         .collect()

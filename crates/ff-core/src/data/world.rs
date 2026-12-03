@@ -100,6 +100,9 @@ pub struct World {
     service_city_keys: HashMap<String, String>,
     adjacency: HashMap<String, Vec<Arc<Leg>>>,
     supported_route_cache: Mutex<HashMap<(String, String), Option<Route>>>,
+    /// Each carrier's home states, derived once per world
+    /// (`models::carrier_home::home_states`), by carrier key.
+    home_states_memo: Mutex<HashMap<String, Arc<crate::models::carrier_home::HomeStates>>>,
     /// Where the loose runtime data files live (`city_services.json`, ...).
     data_dir: PathBuf,
     // The nationwide local-driving data (city services, facility endpoints
@@ -335,6 +338,7 @@ impl World {
             service_city_keys,
             adjacency,
             supported_route_cache: Mutex::new(HashMap::new()),
+            home_states_memo: Mutex::new(HashMap::new()),
             data_dir,
             city_service_data_cache: OnceCell::new(),
             facility_approaches_cache: OnceCell::new(),
@@ -469,6 +473,7 @@ impl World {
             service_city_keys,
             adjacency,
             supported_route_cache: Mutex::new(HashMap::new()),
+            home_states_memo: Mutex::new(HashMap::new()),
             data_dir,
             city_service_data_cache: OnceCell::new(),
             facility_approaches_cache: OnceCell::new(),
@@ -692,6 +697,23 @@ impl World {
 
     /// The legs touching a city (empty for an unknown city, where Python
     /// raised `KeyError`).
+    /// A carrier's home states, derived by `derive` the first time this
+    /// world is asked for `carrier_key` and kept for every later board.
+    pub fn memo_home_states(
+        &self,
+        carrier_key: &str,
+        derive: impl FnOnce() -> crate::models::carrier_home::HomeStates,
+    ) -> Arc<crate::models::carrier_home::HomeStates> {
+        if let Some(home) = self.home_states_memo.lock().get(carrier_key) {
+            return Arc::clone(home);
+        }
+        let home = Arc::new(derive());
+        self.home_states_memo
+            .lock()
+            .insert(carrier_key.to_string(), Arc::clone(&home));
+        home
+    }
+
     pub fn neighbors(&self, city: &str) -> &[Arc<Leg>] {
         self.adjacency
             .get(&self.resolve_city_key(city))
