@@ -180,13 +180,29 @@ mileage caps do not bend for a town with no road: the sea miles count against
 a run band as anywhere else (ruling 5).
 
 A load home ends where a road reaches (Brief D, ruling 1). Away from its
-highway home state a carrier posts only loads home, and a run out ends only
-where a load home waits; a home-state town no road reaches counts for
-neither (`lane_cap_mi`, `run_out_has_load_home`). Nothing leaves Juneau or
-Ketchikan for the road system, so a load there would not bring the driver
-home. Chatanika's lower-48 board keeps its road loads home, and the
-national carriers haul Southeast Alaska's freight. Inside the home state
-nothing changes.
+highway home state a carrier posts only loads home, and a load home never
+ends in a home-state town no road reaches (`lane_cap_mi`): the two towns
+took 45 to 78 of every 100 loads on Chatanika's lower-48 board, a board
+that exists to bring the driver home. Where a run out asks whether a load
+home waits (`run_out_has_load_home`), a run out from Juneau or Ketchikan
+counts a load home to the home-state road towns its ship calls at (Haines
+and Skagway), not to the town itself. Inside the home state nothing
+changes: Chatanika hauls to Juneau and Ketchikan from Haines and Skagway as
+in-state loads.
+
+The in-state freight rule (`ships_in_state`, the 2026-11-25 ruling) treats
+a lane to a town no road reaches like any other in-state lane: a marked
+site's spread is the in-state candidates, and Juneau and Ketchikan are
+candidates wherever a ferry lane reaches them. In practice no marked site
+ships there, because the marked sites (the Port of Alaska, the Seward dock
+and yard, the Kenai and Valdez terminals) ship container and general
+freight, which is not on the ferry's freight list. Of the Haines and
+Skagway sites, only Haines Packing Company ships to the two towns (food and
+refrigerated, to the Safeway and Fred Meyer stores); Alaska Marine Lines
+in Haines and Skagway ships general freight and Petro Marine fuel, neither
+of which rides. Haines's road hinterland is the Yukon, so that fish
+reaching Juneau's and Ketchikan's stores by sea is assumed, and the site's
+source note says so.
 
 ### Limits, with their source
 
