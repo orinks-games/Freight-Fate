@@ -320,7 +320,11 @@ impl DrivingState {
     }
 
     fn stop_for_border(&mut self, ctx: &mut GameContext) {
-        self.pause_speed_control(ctx, false);
+        // A booth is a stop on the way, not an arrival: nothing departs from
+        // it, so the arrival kind of pause was never lifted and cruise stayed
+        // off for the rest of the trip (player report, 2026-12-03). Paused
+        // the transit way, it comes back once the truck rolls on cleared.
+        self.pause_speed_control(ctx, true);
         self.trip.truck.velocity_mps = 0.0;
         self.trip.truck.throttle = 0.0;
         self.trip.truck.brake = 1.0;

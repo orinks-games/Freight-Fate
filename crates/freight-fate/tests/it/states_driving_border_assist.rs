@@ -121,3 +121,45 @@ fn a_lower_assist_level_leaves_the_booth_stop_to_the_driver() {
     assert!(ran, "the truck should roll through on Balanced: {said}");
     assert!(!harness.state_is::<BorderClearanceState>());
 }
+
+/// Cleared at the booth, the truck that came in on cruise drives on with
+/// it: the booth's pause lifts once the truck rolls again. It used to be
+/// held like a delivery gate's, which nothing ever lifts on the road, so
+/// cruise stayed off for the rest of the trip (player report, 2026-12-03).
+#[test]
+fn cruise_comes_back_after_customs_clears_the_truck() {
+    let (mut harness, _booth) = approach_beaver_creek("all", 1.2);
+    drive_until_the_booth(&mut harness, 20_000);
+    harness.expect_state::<BorderClearanceState>("All assists stopping at Beaver Creek");
+    harness.select_menu_item("Answer the officer's questions and hand over your documents");
+    harness.expect_state::<DrivingState>("cleared at Beaver Creek");
+    assert!(harness.read_drive(|d| d.speed_control_armed && d.cruise_mph.is_none()));
+
+    // Off the parking brake and on the throttle, as the driver pulls away.
+    harness.with_drive(|d, ctx| d.toggle_parking_brake(ctx));
+    for _ in 0..60 * 120 {
+        harness.advance_frame_clock();
+        harness.with_drive(|d, ctx| {
+            d.trip.truck.throttle = 1.0;
+            d.trip.truck.brake = 0.0;
+            d.update_frame(ctx, 1.0 / 60.0);
+        });
+        if harness.read_drive(|d| d.trip.truck.speed_mph() >= 30.0) {
+            break;
+        }
+    }
+    let mut resumed = false;
+    for _ in 0..60 * 10 {
+        harness.advance_frame_clock();
+        harness.with_drive(|d, ctx| {
+            d.trip.truck.throttle = 0.0;
+            d.update_frame(ctx, 1.0 / 60.0);
+        });
+        if harness.read_drive(|d| d.cruise_mph.is_some() || d.keeper_mph.is_some()) {
+            resumed = true;
+            break;
+        }
+    }
+    let said = harness.transcript_text();
+    assert!(resumed, "cruise stayed off past the booth: {said}");
+}
