@@ -273,9 +273,9 @@ fn a_ferry_reposition_goes_to_the_far_port_on_a_ship_that_carries_a_loaded_truck
     use crate::models::jobs::relay::{ferry_reposition, RelayRequest};
     let world = get_world();
     let data = ferries().unwrap();
-    let request = |here| RelayRequest {
+    let request = |here, endorsements: &'static [&'static str]| RelayRequest {
         here,
-        endorsements: &[],
+        endorsements,
         level: 5,
         market: None,
         carrier_key: Some("great_lakes_training"),
@@ -285,10 +285,11 @@ fn a_ferry_reposition_goes_to_the_far_port_on_a_ship_that_carries_a_loaded_truck
     };
     // The shortest crossing that carries a loaded truck to a town with a
     // load wins: from Skagway that is Juneau on the Bellingham ship, not
-    // Bellingham itself.
+    // Bellingham itself. Juneau's freight at level 5 is mostly seafood, so
+    // the driver holds the refrigerated certificate.
     let job = ferry_reposition(
         world,
-        &request("skagway_ak_us"),
+        &request("skagway_ak_us", &["refrigerated"]),
         data,
         (0.0, FerryClock::CAREER),
     )
@@ -296,12 +297,24 @@ fn a_ferry_reposition_goes_to_the_far_port_on_a_ship_that_carries_a_loaded_truck
     let ferry = job.ferry.as_ref().unwrap();
     assert!(job.bobtail && job.assigned);
     assert_eq!(world.resolve_city_key(&ferry.arrive_city), "juneau_ak_us");
-    // Juneau has no road. Its shorter crossings go to Haines and Skagway,
-    // where this carrier has no load at level 5 (Brief C's stranded rows),
-    // so the ship goes on to Ketchikan.
+    // Juneau has no road. Its shortest crossing that leads to a load is
+    // Haines, with the fish, for a driver with the certificate. Without it
+    // no port town in Alaska has a load for this carrier at level 5 (Brief
+    // C's stranded rows), so the ship goes on to Bellingham.
     let job = ferry_reposition(
         world,
-        &request("juneau_ak_us"),
+        &request("juneau_ak_us", &["refrigerated"]),
+        data,
+        (0.0, FerryClock::CAREER),
+    )
+    .expect("Juneau has a ship out");
+    assert_eq!(
+        world.resolve_city_key(&job.ferry.as_ref().unwrap().arrive_city),
+        "haines_ak_us"
+    );
+    let job = ferry_reposition(
+        world,
+        &request("juneau_ak_us", &[]),
         data,
         (0.0, FerryClock::CAREER),
     )
@@ -309,7 +322,7 @@ fn a_ferry_reposition_goes_to_the_far_port_on_a_ship_that_carries_a_loaded_truck
     let ferry = job.ferry.as_ref().unwrap();
     assert_eq!(
         world.resolve_city_key(&ferry.arrive_city),
-        "ketchikan_ak_us"
+        "bellingham_wa_us"
     );
     assert_eq!((ferry.to_port_mi, ferry.from_port_mi), (0.0, 0.0));
     assert!(ferry.fare_usd > 0.0);
@@ -317,14 +330,14 @@ fn a_ferry_reposition_goes_to_the_far_port_on_a_ship_that_carries_a_loaded_truck
     // with no port has no ferry at all.
     assert!(ferry_reposition(
         world,
-        &request("whittier_ak_us"),
+        &request("whittier_ak_us", &[]),
         data,
         (0.0, FerryClock::CAREER)
     )
     .is_none());
     assert!(ferry_reposition(
         world,
-        &request("anchorage_ak_us"),
+        &request("anchorage_ak_us", &[]),
         data,
         (0.0, FerryClock::CAREER)
     )
@@ -450,14 +463,15 @@ fn a_load_home_never_ends_in_a_town_no_road_reaches() {
 #[test]
 fn an_empty_crossing_is_booked_on_the_first_boat_that_takes_the_tractor() {
     // A reposition crosses with no trailer, so the Skagway day boat to
-    // Juneau (60 feet, too short for a loaded truck) takes it.
+    // Juneau (60 feet, too short for a loaded truck) takes it. The driver
+    // holds the refrigerated certificate, which Juneau's seafood needs.
     use crate::models::jobs::ferry_lane::book;
     use crate::models::jobs::relay::{ferry_reposition, RelayRequest};
     let world = get_world();
     let data = ferries().unwrap();
     let request = RelayRequest {
         here: "skagway_ak_us",
-        endorsements: &[],
+        endorsements: &["refrigerated"],
         level: 5,
         market: None,
         carrier_key: Some("great_lakes_training"),
