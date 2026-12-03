@@ -511,3 +511,16 @@ fn a_drive_on_the_receivers_town_streets_resumes_from_a_save() {
     assert_eq!(resumed.job.destination, "ketchikan_ak_us");
     assert!((resumed.trip.total_miles() - miles).abs() < 1e-6);
 }
+
+#[test]
+fn a_shipper_beside_the_terminal_is_a_quarter_mile_not_zero() {
+    let app = TestApp::new();
+    let route = app
+        .ctx
+        .world
+        .facility_approach_route_with("juneau_ak_us", "Alaska Glacier Seafoods Juneau", false)
+        .expect("the plant's approach from the terminal");
+    let line =
+        freight_fate::states::city_pickup::route_departure_summary(&route, &app.ctx.settings);
+    assert_eq!(line, "Loaded trip is a quarter mile via Glacier Highway.");
+}
