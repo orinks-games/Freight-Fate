@@ -10,6 +10,10 @@
 //   opens its device, so the game plays with the ring/silent switch on
 //   silent. cpal 0.18 sets no category (iOS's default, SoloAmbient, follows
 //   the switch) but does stop and resume its own stream on an interruption.
+//   With the Other apps' audio setting on (the default) the category mixes
+//   with others, so music or a podcast from another app keeps playing under
+//   the game; off, starting the game stops it. The setting can change while
+//   the game runs (`ff_lifecycle_set_mix`).
 // - An interruption (a call, an alarm, Siri) and a lost output (headphones
 //   out, a Bluetooth device gone) are queued for the game loop as event
 //   codes, in the order of `AppEvent::ALL`.
@@ -86,16 +90,34 @@ int32_t ff_lifecycle_wake_audio(void) {
     return 1;
 }
 
-void ff_lifecycle_install(void (*terminating)(void)) {
+// Playback, mixed with other apps' sound or not, then started.
+static void ff_lifecycle_apply_category(int32_t mix) {
     AVAudioSession *session = AVAudioSession.sharedInstance;
+    AVAudioSessionCategoryOptions options =
+        mix ? AVAudioSessionCategoryOptionMixWithOthers : 0;
     NSError *error = nil;
-    if (![session setCategory:AVAudioSessionCategoryPlayback error:&error]) {
+    if (![session setCategory:AVAudioSessionCategoryPlayback
+                  withOptions:options
+                        error:&error]) {
         NSLog(@"Freight Fate: the sound session category was refused: %@", error);
     }
     error = nil;
     if (![session setActive:YES error:&error]) {
         NSLog(@"Freight Fate: the sound session would not start: %@", error);
     }
+}
+
+void ff_lifecycle_set_mix(int32_t mix) {
+    if (NSThread.isMainThread) {
+        ff_lifecycle_apply_category(mix);
+    } else {
+        dispatch_async(dispatch_get_main_queue(), ^{ ff_lifecycle_apply_category(mix); });
+    }
+}
+
+void ff_lifecycle_install(void (*terminating)(void), int32_t mix) {
+    AVAudioSession *session = AVAudioSession.sharedInstance;
+    ff_lifecycle_apply_category(mix);
 
     NSNotificationCenter *center = NSNotificationCenter.defaultCenter;
     NSOperationQueue *main = NSOperationQueue.mainQueue;

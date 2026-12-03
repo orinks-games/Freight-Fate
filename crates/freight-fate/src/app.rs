@@ -49,7 +49,7 @@ mod crash_log;
 pub mod held_keys;
 pub mod key_probe;
 pub mod language;
-mod lifecycle;
+pub(crate) mod lifecycle;
 pub mod logging;
 pub mod loop_watch;
 pub mod sdl_shell;
@@ -2022,9 +2022,10 @@ pub fn main_with(options: CliOptions) -> i32 {
     // ends any other way is offered as a report next time.
     crate::problem_reports::begin_session(&ff_core::settings::data_dir());
     // Before the audio engine opens: the sound session plays through the
-    // silent switch, and its interruptions reach the loop.
+    // silent switch, mixes with other apps' sound if the player wants it,
+    // and its interruptions reach the loop.
     #[cfg(target_os = "ios")]
-    lifecycle::native::install();
+    lifecycle::native::install(ff_core::settings::Settings::load().other_apps_audio);
     let code = run_game(&options);
     crate::problem_reports::end_session();
     guard.release();
