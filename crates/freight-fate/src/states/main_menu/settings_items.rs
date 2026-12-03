@@ -536,6 +536,10 @@ impl SettingsCategoryState {
                     adjust(|s, ctx, d| s.toggle_duck_for_speech(ctx, d)),
                     adjust(|s, ctx, d| s.volume(ctx, "ui_volume", 0.1 * d as f64)),
                 ]);
+                // Only iOS stops another app's sound to play its own.
+                if crate::device::iphone() {
+                    actions.push(adjust(|s, ctx, d| s.toggle_other_apps_audio(ctx, d)));
+                }
                 actions
             }
             "updates" => {
@@ -966,8 +970,24 @@ impl SettingsCategoryState {
                 adjust(|s, ctx, d| s.volume(ctx, "ui_volume", 0.1 * d as f64)),
                 "Menu movement, selection, warning, and cash sounds.",
             ),
-            back_row(),
         ]);
+        // Only iOS stops another app's sound to play its own.
+        if crate::device::iphone() {
+            rows.push(row(
+                dyn_label(|s| {
+                    let value = if s.other_apps_audio {
+                        "keeps playing"
+                    } else {
+                        "pauses"
+                    };
+                    format!("Other apps' audio: {value}")
+                }),
+                adjust(|s, ctx, d| s.toggle_other_apps_audio(ctx, d)),
+                "Keeps playing lets music or a podcast from another app play \
+                 along with the game. Pauses stops it when the game starts.",
+            ));
+        }
+        rows.push(back_row());
         rows
     }
 }

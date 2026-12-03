@@ -164,7 +164,8 @@ fn parked(mut snapshot: Value) -> Value {
 #[cfg(target_os = "ios")]
 pub(crate) mod native {
     extern "C" {
-        fn ff_lifecycle_install(terminating: extern "C" fn());
+        fn ff_lifecycle_install(terminating: extern "C" fn(), mix: i32);
+        fn ff_lifecycle_set_mix(mix: i32);
         fn ff_lifecycle_next() -> i32;
         fn ff_lifecycle_background_saved();
         fn ff_lifecycle_wake_audio() -> i32;
@@ -176,12 +177,20 @@ pub(crate) mod native {
         crate::problem_reports::end_session();
     }
 
-    /// Set the sound session to play through the silent switch, and watch
-    /// for interruptions and lost outputs. Before the audio engine opens.
-    pub(crate) fn install() {
+    /// Set the sound session to play through the silent switch, mixed with
+    /// other apps' sound when `mix` is set, and watch for interruptions and
+    /// lost outputs. Before the audio engine opens.
+    pub(crate) fn install(mix: bool) {
         // SAFETY: called once on the main thread before the game loop; UIKit
         // keeps the function pointer for the life of the app.
-        unsafe { ff_lifecycle_install(terminating) };
+        unsafe { ff_lifecycle_install(terminating, i32::from(mix)) };
+    }
+
+    /// Mix with other apps' sound, or stop it, from now on.
+    pub(super) fn set_mix(mix: bool) {
+        // SAFETY: a plain integer; the bridge moves the work to the main
+        // thread and logs its own failure.
+        unsafe { ff_lifecycle_set_mix(i32::from(mix)) };
     }
 
     /// The next queued sound-session event.
@@ -219,4 +228,16 @@ pub(crate) mod native {
 mod native {
     pub(super) fn background_saved() {}
     pub(super) fn wake_audio() {}
+    pub(super) fn set_mix(_mix: bool) {}
+}
+
+/// Apply the Other apps' audio setting: on, another app's music or podcast
+/// keeps playing under the game; off, the game stops it. Only iOS has a
+/// sound session to change; elsewhere this does nothing.
+pub(crate) fn share_sound_with_other_apps(on: bool) {
+    log::info!(
+        "app lifecycle: other apps' audio {}",
+        if on { "mixes" } else { "stops" }
+    );
+    native::set_mix(on);
 }

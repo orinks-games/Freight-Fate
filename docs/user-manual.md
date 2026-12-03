@@ -1043,6 +1043,7 @@ If one sound is stepping on another, dial back that single slider instead of tur
 | Shuffle personal playlists | Plays tracks in your playlists in a fresh random order each time through. Off by default. |
 | Lower game sounds during speech | Off by default. When on, engine, weather, outside sounds, and radio duck to half volume while the road voice speaks, then come back up. |
 | Menu and UI sounds volume | Menu movement, selection, warning, and cash sounds. |
+| Other apps' audio | iPhone and iPad only. **Keeps playing** (default) lets music or a podcast from another app play along with the game. **Pauses** stops it when the game starts. Applies immediately. |
 
 ### Speech settings
 

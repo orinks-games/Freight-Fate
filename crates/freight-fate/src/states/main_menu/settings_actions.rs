@@ -527,6 +527,13 @@ impl SettingsCategoryState {
         self.announce(ctx);
     }
 
+    pub(super) fn toggle_other_apps_audio(&mut self, ctx: &mut GameContext, _d: i64) {
+        ctx.settings.other_apps_audio = !ctx.settings.other_apps_audio;
+        save_settings(&ctx.settings);
+        crate::app::lifecycle::share_sound_with_other_apps(ctx.settings.other_apps_audio);
+        self.announce(ctx);
+    }
+
     pub(super) fn toggle_menu_accelerator_keys(&mut self, ctx: &mut GameContext, _d: i64) {
         ctx.settings.menu_accelerator_keys = !ctx.settings.menu_accelerator_keys;
         self.announce(ctx);
