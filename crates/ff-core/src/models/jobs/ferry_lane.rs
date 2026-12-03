@@ -259,6 +259,10 @@ pub struct FerryLoad {
     /// Set while the drive to the port runs with the terminal as its end.
     #[serde(default)]
     pub final_stop: Option<FinalStop>,
+    /// The truck crosses empty (a ferry reposition): it is booked at the
+    /// tractor's length, so a day boat too short for a loaded truck takes it.
+    #[serde(default)]
+    pub empty: bool,
 }
 
 impl FerryLoad {
@@ -304,6 +308,16 @@ pub enum CheckIn {
 }
 
 impl FerryLoad {
+    /// The length the sailing must take: the loaded truck, or the tractor
+    /// alone for an empty crossing.
+    pub fn booking_length_ft(&self, data: &FerryData) -> f64 {
+        if self.empty {
+            crate::sim::ferry::truck_length_ft(data, "", false)
+        } else {
+            data.load_limits.loaded_length_ft.value
+        }
+    }
+
     /// The truck reaches the departure terminal at career hour `at_h`:
     /// Waiting on the booked sailing, or, past its cutoff, Missed and then
     /// rebooked on the next sailing the loaded truck can check in for. The
@@ -331,7 +345,7 @@ impl FerryLoad {
                     .iter()
                     .find(|r| r.from == self.from && r.to == self.to)?;
                 let zone = port_zone(world, data, &self.from);
-                let length = data.load_limits.loaded_length_ft.value;
+                let length = self.booking_length_ft(data);
                 let booked = next_sailing(route, zone, at_h, clock, length)?;
                 let rebooked = FerryPassage::Missed(missed.clone())
                     .next(FerryEvent::Rebook(booked.clone()))?
@@ -361,7 +375,7 @@ pub fn book(
         .iter()
         .find(|r| r.from == load.from && r.to == load.to)?;
     let zone = port_zone(world, data, &load.from);
-    let length = data.load_limits.loaded_length_ft.value;
+    let length = load.booking_length_ft(data);
     let sailing = next_sailing(route, zone, depart_h + to_port_h, clock, length)?;
     let deadline = (sailing.arrives_h - depart_h).max(0.0) + load.after_road_h;
     Some((sailing, deadline))

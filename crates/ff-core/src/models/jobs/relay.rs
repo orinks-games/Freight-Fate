@@ -380,6 +380,9 @@ pub fn ferry_reposition(
 ) -> Option<Job> {
     let here = world.resolve_city_key(request.here);
     let loaded = data.load_limits.loaded_length_ft.value;
+    // The truck crosses empty, so the soonest sailing is the first that
+    // takes the tractor alone.
+    let empty_ft = truck_length_ft(data, "", false);
     let mut choices: Vec<(u32, f64, &FerryRoute)> = data
         .routes_from(&here)
         .into_iter()
@@ -387,7 +390,7 @@ pub fn ferry_reposition(
         .filter_map(|route| {
             let crossing = FerryData::shortest_crossing_minutes(route, loaded)?;
             let zone = port_zone(world, data, &route.from);
-            let soonest = next_sailing(route, zone, when.0, when.1, loaded)
+            let soonest = next_sailing(route, zone, when.0, when.1, empty_ft)
                 .map_or(f64::INFINITY, |s| s.departs_h);
             Some((crossing, soonest, route))
         })
@@ -400,8 +403,7 @@ pub fn ferry_reposition(
         if to.city == here || !has_load(world, request, &to.city) {
             continue;
         }
-        let length = truck_length_ft(data, "", false);
-        let fare = fare_for(route, length).unwrap_or(0.0);
+        let fare = fare_for(route, empty_ft).unwrap_or(0.0);
         let mut job = Job::new(
             cargo_type("general").expect("general freight is on the catalog"),
             0.0,
@@ -431,6 +433,7 @@ pub fn ferry_reposition(
             to_port_h: 0.0,
             passage: FerryPassage::None,
             final_stop: None,
+            empty: true,
         });
         return Some(job);
     }

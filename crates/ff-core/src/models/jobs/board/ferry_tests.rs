@@ -446,3 +446,39 @@ fn a_load_home_never_ends_in_a_town_no_road_reaches() {
         }
     }
 }
+
+#[test]
+fn an_empty_crossing_is_booked_on_the_first_boat_that_takes_the_tractor() {
+    // A reposition crosses with no trailer, so the Skagway day boat to
+    // Juneau (60 feet, too short for a loaded truck) takes it.
+    use crate::models::jobs::ferry_lane::book;
+    use crate::models::jobs::relay::{ferry_reposition, RelayRequest};
+    let world = get_world();
+    let data = ferries().unwrap();
+    let request = RelayRequest {
+        here: "skagway_ak_us",
+        endorsements: &[],
+        level: 5,
+        market: None,
+        carrier_key: Some("great_lakes_training"),
+        direct_freight: false,
+        seed: 3,
+        lane_authority: None,
+    };
+    let job = ferry_reposition(world, &request, data, (0.0, FerryClock::CAREER)).unwrap();
+    let load = job.ferry.as_ref().unwrap();
+    assert!(load.empty);
+    let mut loaded = load.clone();
+    loaded.empty = false;
+    // Over a week of departures, the empty truck never waits longer, and on
+    // some days it leaves earlier on the day boat.
+    let mut earlier = 0;
+    for h in (0..168).step_by(6) {
+        let h = f64::from(h);
+        let (empty, _) = book(world, data, load, h, 0.0, FerryClock::CAREER).unwrap();
+        let (full, _) = book(world, data, &loaded, h, 0.0, FerryClock::CAREER).unwrap();
+        assert!(empty.departs_h <= full.departs_h, "hour {h}");
+        earlier += usize::from(empty.departs_h < full.departs_h);
+    }
+    assert!(earlier > 0);
+}

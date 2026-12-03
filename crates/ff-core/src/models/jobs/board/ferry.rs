@@ -404,6 +404,7 @@ impl<'w> JobBoard<'w> {
             to_port_h,
             passage: FerryPassage::None,
             final_stop: None,
+            empty: false,
         };
         let (now_h, clock) = self.ferry_now();
         let (sailing, deadline) = book(self.world, data, &load, now_h, to_port_h, clock)?;
