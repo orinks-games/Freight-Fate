@@ -123,6 +123,17 @@ fn test_only_the_ferry_towns_have_no_road() {
         .collect();
     no_road.sort();
     assert_eq!(no_road, ["juneau_ak_us", "ketchikan_ak_us"]);
+    // Their freight is the sites read for them: no stamped warehouse or
+    // grocery centre stands beside them.
+    for key in &no_road {
+        let stamped: Vec<&str> = world.cities[key.as_str()]
+            .locations
+            .iter()
+            .filter(|loc| loc.template)
+            .map(|loc| loc.name.as_str())
+            .collect();
+        assert!(stamped.is_empty(), "{key}: {stamped:?}");
+    }
 }
 
 #[test]
