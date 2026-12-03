@@ -1280,7 +1280,14 @@ fn find_relay(
         let key = dispatch_cache_key(&p);
         // A town with no load anywhere near gets the carrier's reposition
         // instead; this search wants a relayed load.
-        if let Some(job) = relay_load_for_board(&app.ctx, &key, local).filter(|j| !j.bobtail) {
+        if let Some(job) = relay_load_for_board(
+            &app.ctx,
+            &key,
+            local,
+            (0.0, ff_core::sim::ferry::FerryClock::CAREER),
+        )
+        .filter(|j| !j.bobtail)
+        {
             return Some((p, job));
         }
     }
@@ -1389,7 +1396,13 @@ fn test_a_new_hires_first_dispatch_is_never_a_relay() {
         let key = dispatch_cache_key(&p);
         app.ctx.profile = Some(p);
         assert!(
-            relay_load_for_board(&app.ctx, &key, &[]).is_none(),
+            relay_load_for_board(
+                &app.ctx,
+                &key,
+                &[],
+                (0.0, ff_core::sim::ferry::FerryClock::CAREER)
+            )
+            .is_none(),
             "seed {i}: a first dispatch relayed a load"
         );
     }
