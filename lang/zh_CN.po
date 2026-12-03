@@ -23252,9 +23252,9 @@ msgstr ""
 msgid " Carrier toll estimate {grouped} dollars."
 msgstr " 承运商估计过路费{grouped}美元。"
 
-#. placeholders: {distance}, {join}, {toll_text}
-msgid "Loaded trip is {distance} via {join}.{toll_text}"
-msgstr ""
+#. placeholders: {distance_text}, {join}, {toll_text}
+msgid "Loaded trip is {distance_text} via {join}.{toll_text}"
+msgstr "载货行程{distance_text}，途经{join}。{toll_text}"
 
 msgid "Pickup facility"
 msgstr "提货厂区"
@@ -46051,9 +46051,6 @@ msgstr "{count}厘米"
 
 msgid "{count} centimeter"
 msgstr "{count}厘米"
-
-#~ msgid "Loaded trip is {distance_text} via {join}.{toll_text}"
-#~ msgstr "载货行程{distance_text}，途经{join}。{toll_text}"
 
 #~ msgid "Startup cost {grouped} dollars."
 #~ msgstr "启动费用{grouped}美元。"

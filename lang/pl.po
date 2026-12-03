@@ -25706,9 +25706,9 @@ msgstr ""
 " Szacunek opłat drogowych przewoźnika: {grouped} "
 "{grouped:dolar|dolary|dolarów}."
 
-#. placeholders: {distance}, {join}, {toll_text}
-msgid "Loaded trip is {distance} via {join}.{toll_text}"
-msgstr ""
+#. placeholders: {distance_text}, {join}, {toll_text}
+msgid "Loaded trip is {distance_text} via {join}.{toll_text}"
+msgstr "Kurs z ładunkiem: {distance_text} przez {join}.{toll_text}"
 
 msgid "Pickup facility"
 msgstr "Zakład odbioru"
@@ -51824,9 +51824,6 @@ msgstr "{count} {count:centymetr|centymetry|centymetrów}"
 
 msgid "{count} centimeter"
 msgstr "{count} {count:centymetr|centymetry|centymetrów}"
-
-#~ msgid "Loaded trip is {distance_text} via {join}.{toll_text}"
-#~ msgstr "Kurs z ładunkiem: {distance_text} przez {join}.{toll_text}"
 
 #~ msgid "Startup cost {grouped} dollars."
 #~ msgstr "Koszt startu {grouped} {grouped:dolar|dolary|dolarów}."

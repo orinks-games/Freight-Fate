@@ -25718,9 +25718,9 @@ msgstr ""
 msgid " Carrier toll estimate {grouped} dollars."
 msgstr " Estimativa de pedágio da transportadora: {grouped} dólares."
 
-#. placeholders: {distance}, {join}, {toll_text}
-msgid "Loaded trip is {distance} via {join}.{toll_text}"
-msgstr ""
+#. placeholders: {distance_text}, {join}, {toll_text}
+msgid "Loaded trip is {distance_text} via {join}.{toll_text}"
+msgstr "A viagem carregada tem {distance_text} por {join}.{toll_text}"
 
 msgid "Pickup facility"
 msgstr "Instalação de coleta"
@@ -51706,9 +51706,6 @@ msgstr "{count} centímetros"
 
 msgid "{count} centimeter"
 msgstr "{count} centímetro"
-
-#~ msgid "Loaded trip is {distance_text} via {join}.{toll_text}"
-#~ msgstr "A viagem carregada tem {distance_text} por {join}.{toll_text}"
 
 #~ msgid "Startup cost {grouped} dollars."
 #~ msgstr "Custo inicial de {grouped} dólares."

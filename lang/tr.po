@@ -25200,9 +25200,9 @@ msgstr ""
 msgid " Carrier toll estimate {grouped} dollars."
 msgstr " Taşıyıcı firmanın otoyol ücreti tahmini {grouped} dolar."
 
-#. placeholders: {distance}, {join}, {toll_text}
-msgid "Loaded trip is {distance} via {join}.{toll_text}"
-msgstr ""
+#. placeholders: {distance_text}, {join}, {toll_text}
+msgid "Loaded trip is {distance_text} via {join}.{toll_text}"
+msgstr "Yüklü sefer {distance_text}, güzergâh: {join}.{toll_text}"
 
 msgid "Pickup facility"
 msgstr "Yükleme tesisi"
@@ -50764,9 +50764,6 @@ msgstr "{count} santimetre"
 
 msgid "{count} centimeter"
 msgstr "{count} santimetre"
-
-#~ msgid "Loaded trip is {distance_text} via {join}.{toll_text}"
-#~ msgstr "Yüklü sefer {distance_text}, güzergâh: {join}.{toll_text}"
 
 #~ msgid "Startup cost {grouped} dollars."
 #~ msgstr "Başlangıç maliyeti {grouped} dolar."

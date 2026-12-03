@@ -23527,9 +23527,9 @@ msgstr ""
 msgid " Carrier toll estimate {grouped} dollars."
 msgstr " 運送会社の通行料の見込みは{grouped}ドルです。"
 
-#. placeholders: {distance}, {join}, {toll_text}
-msgid "Loaded trip is {distance} via {join}.{toll_text}"
-msgstr ""
+#. placeholders: {distance_text}, {join}, {toll_text}
+msgid "Loaded trip is {distance_text} via {join}.{toll_text}"
+msgstr "積荷を載せた運行は{join}経由で{distance_text}です。{toll_text}"
 
 msgid "Pickup facility"
 msgstr "積み込み施設"
@@ -46872,9 +46872,6 @@ msgstr "{count}センチメートル"
 
 msgid "{count} centimeter"
 msgstr "{count}センチメートル"
-
-#~ msgid "Loaded trip is {distance_text} via {join}.{toll_text}"
-#~ msgstr "積荷を載せた運行は{join}経由で{distance_text}です。{toll_text}"
 
 #~ msgid "Startup cost {grouped} dollars."
 #~ msgstr "立ち上げ費用は{grouped}ドルです。"

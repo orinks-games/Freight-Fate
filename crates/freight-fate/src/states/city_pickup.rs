@@ -211,7 +211,7 @@ pub fn route_departure_summary(route: &Route, settings: &Settings) -> String {
     };
     // Under a mile (a ferry town's shipper beside the terminal) the whole
     // number read "0 miles".
-    let distance = if route.miles() < 1.0 {
+    let distance_text = if route.miles() < 1.0 {
         settings.short_distance_text(route.miles())
     } else {
         settings.distance_text(route.miles(), false)
@@ -219,7 +219,7 @@ pub fn route_departure_summary(route: &Route, settings: &Settings) -> String {
     format!(
         "Loaded trip is {} \
          via {}.{toll_text}",
-        distance,
+        distance_text,
         route.highways().join(", then ")
     )
 }

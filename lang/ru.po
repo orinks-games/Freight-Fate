@@ -25712,9 +25712,9 @@ msgstr ""
 " Ожидаемая плата за проезд для перевозчика: {grouped} "
 "{grouped:доллар|доллара|долларов}."
 
-#. placeholders: {distance}, {join}, {toll_text}
-msgid "Loaded trip is {distance} via {join}.{toll_text}"
-msgstr ""
+#. placeholders: {distance_text}, {join}, {toll_text}
+msgid "Loaded trip is {distance_text} via {join}.{toll_text}"
+msgstr "Поездка с грузом: {distance_text} через {join}.{toll_text}"
 
 msgid "Pickup facility"
 msgstr "Место погрузки"
@@ -51959,9 +51959,6 @@ msgstr "{count} {count:сантиметр|сантиметра|сантимет�
 
 msgid "{count} centimeter"
 msgstr "{count} {count:сантиметр|сантиметра|сантиметров}"
-
-#~ msgid "Loaded trip is {distance_text} via {join}.{toll_text}"
-#~ msgstr "Поездка с грузом: {distance_text} через {join}.{toll_text}"
 
 #~ msgid "Startup cost {grouped} dollars."
 #~ msgstr "Стартовые расходы {grouped} {grouped:доллар|доллара|долларов}."

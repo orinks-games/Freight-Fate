@@ -25733,9 +25733,9 @@ msgstr ""
 msgid " Carrier toll estimate {grouped} dollars."
 msgstr " Phí cầu đường ước tính của hãng: {grouped} đô la."
 
-#. placeholders: {distance}, {join}, {toll_text}
-msgid "Loaded trip is {distance} via {join}.{toll_text}"
-msgstr ""
+#. placeholders: {distance_text}, {join}, {toll_text}
+msgid "Loaded trip is {distance_text} via {join}.{toll_text}"
+msgstr "Chuyến chở hàng dài {distance_text} qua {join}.{toll_text}"
 
 msgid "Pickup facility"
 msgstr "Cơ sở nhận hàng"
@@ -51471,9 +51471,6 @@ msgstr "{count} xen-ti-mét"
 
 msgid "{count} centimeter"
 msgstr "{count} xen-ti-mét"
-
-#~ msgid "Loaded trip is {distance_text} via {join}.{toll_text}"
-#~ msgstr "Chuyến chở hàng dài {distance_text} qua {join}.{toll_text}"
 
 #~ msgid "Startup cost {grouped} dollars."
 #~ msgstr "Chi phí khởi nghiệp {grouped} đô la."
