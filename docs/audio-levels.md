@@ -81,3 +81,36 @@ loudness: as rendered, over 90 percent of a car's energy sat under 500 Hz with
 the engine, which masked it. The bed was re-made steady
 (`sound-test/highway_bed.py`) and stays at -22 LUFS.
 
+## Career 2.0 sound pack mastering pass (2026-12-03)
+
+Measured and remastered all 209 non-engine-ladder files in `assets/sounds.pak`
+(plus `engine_stereo/shutdown.wav`) using `sound-test/audio_polish_2_0.py`,
+while keeping the 23 Mack 427 ladder loops, 10 band loops, and `start.wav`
+byte-identical:
+
+- **Ceiling, DC, and phase fixes**: Brought all 27 clipping files under a
+  -1.5 dBTP ceiling (up to -2.2 dBTP pre-Vorbis), removed DC offsets across
+  7 files (`edge_clip`, `edge_strip`, `transverse_strips`, `hazard_warning`,
+  `radio_imaging_impact`, `road_joint`, `lane_line_cross`, `rumble_strip`),
+  corrected the -0.94 stereo phase inversion in `poi/rest_stop_night.ogg`,
+  centered 25+ skewed stereo beds/cues, and resampled `poi/facility_gate.ogg`
+  from 192 kHz to 44.1 kHz.
+- **Speech headroom and harshness**: Low-passed or de-harshed shrill alerts
+  and air cues (`inspection_warning`, `hazard_warning`, `ramp_light_red`,
+  `tire_screech`, `brake_squeal`, `low_air_buzzer`, `air_dryer_purge`,
+  `air_pressurize`, `brake_hiss_bed`, `fm_hiss_loop`, `static_burst`,
+  `picket_01..06`), trimmed over-hot cues (`lane_drift`, `lane_centered`,
+  `spike_strip`, `scale_green/red`, `ui/warning`, `radio/imaging/*`), and
+  layered low-end chassis impact weight into `vehicle/collision.ogg`.
+- **Shift, seam, weather, ambient, and traffic balance**: Soft-limited and
+  LUFS-matched `shift_auto_01..15` (`gear_shift.ogg`) within 0.3 dB and
+  `shift_manual_01..15` within 0.6 dB (replacing engine-rev contaminated
+  `shift_manual_14/15` from clean siblings in the same CC0 bank), matched
+  `seam_steer`/`seam_drive` outliers, lifted `rain_light`, `snow_wind`,
+  `birds_day_sealed`, and `ui/tick`, centered and leveled `menu_*` ambiences,
+  converted stereo pass-bys (`turn_left/right/ahead`, `bus_pass/cross`,
+  `tractor_pass/cross`) to mono with pass-by contours on tractor cues, smoothed
+  `motorcycle_loop`/`_2` pumping and seams, and warmed `engine_stereo/shutdown.wav`
+  to match the Mack idle loop.
+
+

@@ -39,13 +39,13 @@ current idle, start, and shutdown cues.
 | Sound | File | Description |
 | --- | --- | --- |
 | Truck idle, interior | `engine_classic/idle.ogg` | In-cab idle loop, shared by Darren Duff; ships in-repo as the classic engine sound (was `engine/idle.ogg` until the rebuilt engine landed 2026-07-27) |
-| Truck start, interior | `engine/start.ogg` | In-cab engine-start cue, shared by Darren Duff |
-| Truck shutdown, interior | `engine/shutdown.ogg` | In-cab shutdown cue, shared by Darren Duff |
-| Truck horn, interior | `vehicle/horn.ogg` | In-cab horn cue (trimmed from Take 2), shared by Darren Duff |
-| Gear shift, interior & banks (automatic and manual) | `vehicle/gear_shift.ogg`, `vehicle/shift_auto_01.ogg` to `_15`, `vehicle/shift_manual_01.ogg` to `_15` | Real in-cab mechanical shift cuts from CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/) Freesound recordings: "Ford 115 T350 - Gearstickwav" by Sadiquecat (https://freesound.org/people/Sadiquecat/sounds/819019/) and "busshift.wav" by Mihacappy (https://freesound.org/people/Mihacappy/sounds/803768/), level-matched (replacing the earlier synthesized shift cues) |
-| Parking brake release, interior | `vehicle/brake_release.ogg` | In-cab air-brake cue, shared by Darren Duff |
-| Parking brake set, interior | `vehicle/brake_set.ogg` | In-cab brake-set cue, shared by Darren Duff |
-| Driver yawn | `driver/yawn.ogg` | Drowsiness yawn cue, shared by Darren Duff |
+| Truck start, interior | `engine/start.ogg` | In-cab engine-start cue, shared by Darren Duff (flagged for future licensed/CC0 replacement; centered and DC-cleaned 2026-12-03) |
+| Truck shutdown, interior | `engine/shutdown.ogg` | In-cab shutdown cue, shared by Darren Duff (flagged for future licensed/CC0 replacement; centered and lifted +3 dB 2026-12-03) |
+| Truck horn, interior | `vehicle/horn.ogg` | In-cab horn cue (trimmed from Take 2), shared by Darren Duff (flagged for future licensed/CC0 replacement; M/S tightened and lifted +2.5 dB 2026-12-03 with exact 44,100 Hz loop frames preserved) |
+| Gear shift, interior & banks (automatic and manual) | `vehicle/gear_shift.ogg`, `vehicle/shift_auto_01.ogg` to `_15`, `vehicle/shift_manual_01.ogg` to `_15` | Real in-cab mechanical shift cuts from CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/) Freesound recordings: "Ford 115 T350 - Gearstickwav" by Sadiquecat (https://freesound.org/people/Sadiquecat/sounds/819019/) and "busshift.wav" by Mihacappy (https://freesound.org/people/Mihacappy/sounds/803768/), soft-limited and LUFS-matched on 2026-12-03 (`shift_manual_14` and `_15` rebuilt from clean siblings `shift_manual_03` and `_06` in the same bank to remove bus-engine rev bleed) |
+| Parking brake release, interior | `vehicle/brake_release.ogg` | In-cab air-brake cue, shared by Darren Duff (flagged for future licensed/CC0 replacement; phase-aligned and de-harshed 2026-12-03) |
+| Parking brake set, interior | `vehicle/brake_set.ogg` | In-cab brake-set cue, shared by Darren Duff (flagged for future licensed/CC0 replacement; centered and de-harshed 2026-12-03) |
+| Driver yawn | `driver/yawn.ogg` | Drowsiness yawn cue, shared by Darren Duff (flagged for future licensed/CC0 replacement; centered and M/S tightened 2026-12-03) |
 | Air dryer purge | `vehicle/air_dryer_purge.ogg` | ElevenLabs-generated compressor cut-out purge, played when air pressure is ready |
 | Low air buzzer | `vehicle/low_air_buzzer.ogg` | ElevenLabs-generated low-air-pressure / spring-brake warning buzzer |
 | Highway road bed | `vehicle/road.ogg` | ElevenLabs-generated in-cab road ambience; raised 6 dB on 2026-10-08 and spectrally smoothed on 2026-11-26 to remove rhythmic pulsing |
@@ -319,5 +319,6 @@ represented.
 | Radio ad reads (18 fictional ads: travel centers, a diner, tire and truck-wash shops, insurance, boots, headsets, and more) | `music/ad_*.opus` | ElevenLabs TTS ad reads for the shared radio ad rotation, 2026-08-14 station-identity batch |
 | Carrier hiring ads for fifteen 2.0 carriers | `music/ad_northstar_freight_hiring.opus`, `music/ad_prairie_link_hiring.opus`, `music/ad_summit_value_hiring.opus`, `music/ad_great_lakes_training_hiring.opus`, `music/ad_winterset_refrigerated_hiring.opus`, `music/ad_double_springs_hiring.opus`, `music/ad_open_hearth_hiring.opus`, `music/ad_longspur_hiring.opus`, `music/ad_great_shield_hiring.opus`, `music/ad_chehalis_freight_hiring.opus`, `music/ad_tehachapi_hiring.opus`, `music/ad_lone_mesa_hiring.opus`, `music/ad_androscoggin_hiring.opus`, `music/ad_chatanika_freight_hiring.opus`, `music/ad_olentangy_valley_hiring.opus` | ElevenLabs `eleven_v4` reads (Hale, Beth, Rachelle, Laurel, A. Michael Smith, Noah, Ivan Smith, Chad, Jerry B., Coach Dave, Piper) mixed over Eleven Music v2.5 instrumental beds, written for Freight Fate |
 | Radio imaging beds | `radio/imaging/radio_imaging_impact.ogg`, `radio_imaging_riser.ogg`, `radio_imaging_shimmer.ogg`, `radio_imaging_stinger.ogg`, `radio_imaging_whoosh_long.ogg`, `radio_imaging_whoosh_short.ogg` | ElevenLabs Sound Effects API beds, mixed under the spoken station legal IDs by the in-repo imaging chain, 2026-08-14 station-identity batch |
-| Radio static burst | `radio/static_burst.ogg` | Procedurally generated band-limited noise (tools/generate_radio.py) |
+| Radio static burst | `radio/static_burst.ogg` | Procedurally generated band-limited noise (tools/generate_radio.py), 6.2 kHz cab bandwidth roll-off applied 2026-12-03 |
 | Overspeed dash chime | `vehicle/overspeed_chime.ogg` | Procedurally synthesized two-partial bell strike (deterministic numpy/soundfile recipe, 2026-07-14) |
+| UI tick | `ui/tick.ogg` | Original synthesized 32 ms wooden keypress tick (`sound-test/audio_polish_2_0.py`, 2026-12-03) |
