@@ -263,6 +263,14 @@ fn winter_delivery_is_a_delivery_in_winter() {
     date_earns("winter_delivery", "March 25", "January 15");
 }
 
+/// Made It Through December: a December delivery is still in it, so the
+/// first load after the month turns is the one that earns it.
+#[test]
+fn winter_delivery_waits_for_december_to_end() {
+    date_earns("winter_delivery", "December 2", "January 1");
+    date_earns("winter_delivery", "December 31", "February 28");
+}
+
 #[test]
 fn april_first_is_april_first_on_the_career_calendar() {
     date_earns("april_first", "March 31", "April 1");
