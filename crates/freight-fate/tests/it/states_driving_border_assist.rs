@@ -160,6 +160,13 @@ fn cruise_comes_back_after_customs_clears_the_truck() {
             break;
         }
     }
+    // Run on until cruise holds the road, then count the resume lines: one,
+    // not the bridge's and the handoff's both (owner, 2026-12-03).
+    for _ in 0..60 * 20 {
+        harness.advance_frame_clock();
+        harness.with_drive(|d, ctx| d.update_frame(ctx, 1.0 / 60.0));
+    }
     let said = harness.transcript_text();
     assert!(resumed, "cruise stayed off past the booth: {said}");
+    assert_eq!(said.matches("Cruise resuming").count(), 1, "{said}");
 }
