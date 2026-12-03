@@ -20,6 +20,9 @@ impl DrivingState {
             // the on-ramp merge, not the delivery exit.
             return None;
         }
+        if self.off_the_highway_from_the_start(ctx) {
+            return None;
+        }
         let details = self.destination_exit_details(ctx, false);
         let (at_mi, exit_label) = match details {
             // The estimate is for a route with no labeled exit at all. On one
@@ -45,6 +48,29 @@ impl DrivingState {
         stop.actions = vec!["deliver".to_string()];
         stop.exit_label = exit_label;
         Some(stop)
+    }
+
+    /// Whether the whole delivery is the receiver's own streets (a ferry
+    /// that docked in the receiver's town), marking the destination exit
+    /// taken the first time it is asked. There is no highway and no exit:
+    /// the truck is off the highway from the first foot. A synthetic exit a
+    /// mile before the end sat at the terminal on a one-mile approach, and
+    /// every miss looped back onto it (Ketchikan agent drive, 2026-12-03).
+    pub fn off_the_highway_from_the_start(&mut self, ctx: &GameContext) -> bool {
+        if self.phase != DRIVE_PHASE_DELIVERY
+            || self.departure_chain
+            || !self
+                .trip
+                .facility_approach_start_mi()
+                .is_some_and(|mi| mi <= 1e-9)
+        {
+            return false;
+        }
+        if !self.destination_exit_taken {
+            self.destination_exit_taken = true;
+            self.post_gate_zone(ctx);
+        }
+        true
     }
 
     /// Whether the route carries a labeled destination exit anywhere, past

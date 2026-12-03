@@ -842,7 +842,7 @@ impl DrivingState {
             } else if self.ramp_mi.is_some() {
                 // The ramp watch owns the arrival, so a trip that finishes
                 // under the truck here is not the gate (Python `return`).
-            } else if !self.destination_exit_taken {
+            } else if !self.destination_exit_taken && !self.off_the_highway_from_the_start(ctx) {
                 self.handle_missed_destination_exit(ctx);
             } else {
                 self.update_arrival_gate(ctx, dt);

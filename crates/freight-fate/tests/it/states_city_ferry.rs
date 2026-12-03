@@ -92,14 +92,20 @@ fn haines_lists_its_sailings_and_boards_for_bellingham() {
     select::<CityMenuState>(&mut app, "Ferry sailings");
     assert!(is::<FerrySailingsState>(&app));
     let rows = labels_and_help::<FerrySailingsState>(&app);
-    assert_eq!(rows.len(), 3, "{rows:?}");
-    assert_eq!(rows[2], ("Back to terminal".to_string(), String::new()));
-    // Nearest sailing first: the day boat to Skagway before the Bellingham ship.
+    assert_eq!(rows.len(), 5, "{rows:?}");
+    assert_eq!(rows[4], ("Back to terminal".to_string(), String::new()));
+    // Nearest sailing first: the day boats to Skagway and Juneau, then the
+    // Bellingham ship's calls at Ketchikan and Bellingham.
     assert!(
         rows[0].0.starts_with("Skagway, Alaska: sails Friday"),
         "{rows:?}"
     );
-    let bel = &rows[1];
+    assert!(rows[1].0.starts_with("Juneau, Alaska: sails "), "{rows:?}");
+    assert!(
+        rows[2].0.starts_with("Ketchikan, Alaska: sails "),
+        "{rows:?}"
+    );
+    let bel = &rows[3];
     assert!(
         bel.0.starts_with("Bellingham, Washington: sails ") && bel.0.ends_with(" dollars"),
         "{bel:?}"
@@ -116,7 +122,7 @@ fn haines_lists_its_sailings_and_boards_for_bellingham() {
     assert!(confirm[0].1.ends_with(" off duty."), "{confirm:?}");
     assert_eq!(confirm[1].0, "Back");
     key(&mut app, Key::Escape);
-    assert_eq!(labels::<FerrySailingsState>(&app).len(), 3);
+    assert_eq!(labels::<FerrySailingsState>(&app).len(), 5);
 
     let start = profile(&app).game_hours;
     select::<FerrySailingsState>(&mut app, "Bellingham");
@@ -469,4 +475,22 @@ fn an_owner_operator_with_no_way_out_boards_on_what_they_owe() {
         assert_eq!(p.current_city, "bellingham_wa_us");
         assert_eq!(p.money(), cash - fare);
     }
+}
+
+#[test]
+fn a_ship_that_docks_in_the_receivers_town_leaves_no_exit_to_miss() {
+    // Haines to Ketchikan: the Ketchikan receiver is a mile of town street
+    // from the terminal, with no highway and no exit on the way.
+    let mut app = TestApp::new();
+    career(&mut app, "Ferry", "anchorage_ak_us");
+    let drive = staged_ferry_drive(&mut app, "ketchikan_ak_us", false);
+    terminal_over(&mut app, drive);
+    select::<FerryTerminalState>(&mut app, "Board the ferry");
+    app.ctx.run_deferred();
+    with_state_mut::<DrivingState, _>(&mut app, |d, ctx| {
+        assert_eq!(d.job.destination, "ketchikan_ak_us");
+        assert!(d.destination_exit_stop(ctx).is_none());
+        assert!(d.destination_exit_taken);
+        assert!(d.trip.gate_zone().is_some());
+    });
 }
