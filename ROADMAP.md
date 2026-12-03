@@ -5651,8 +5651,10 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       so it was left out, and flatbed freight to those towns has no dock.
 - [ ] (Found along the way) **Ferry loads leave only on the Bellingham
       ships.** The day boats and the Aurora are 60 feet, under the loaded
-      truck's 69, so the Haines-Skagway, Juneau-Haines, Juneau-Skagway and
-      Whittier-Valdez crossings carry no freight.
+      truck's 69, so no load rides a day boat between Haines and Skagway,
+      Juneau and Haines or Juneau and Skagway, or the Whittier-Valdez
+      ferry. The Bellingham ship's own calls between those towns carry
+      loads.
 - [x] (Found along the way) **An owner-operator stuck in a port town.**
       Leased to a carrier without Canadian authority, in Skagway with an
       empty board, no road for the bobtail row and less cash than the fare,
