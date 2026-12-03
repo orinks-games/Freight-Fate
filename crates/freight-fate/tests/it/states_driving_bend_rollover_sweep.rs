@@ -21,6 +21,9 @@
 //! - **Daring**: no speed assists (lane keeping full, so the road is steered),
 //!   a full trailer, and a driver who takes each bend 10 mph over its sign.
 //!
+//! The sweep runs once under each driving physics mode, Chill (the default)
+//! and Realistic, and judges each against its own warning share.
+//!
 //! Every setup but Daring owes: no rollover, no freight moved by a bend (a
 //! frame where the bend asks past the warning share; the driver's own
 //! braking is reported but is the driver's), no trip off the pavement, no
@@ -37,6 +40,7 @@
 //! second or with `BEND_SWEEP_EVERY=1` every frame. All need `--nocapture`.
 
 use ff_core::data::curves::RouteCurve;
+use ff_core::settings::DrivingPhysicsMode;
 use ff_core::sim::lane::OFF_ROAD;
 use ff_core::sim::surge::LiquidLoad;
 use ff_core::sim::vehicle::{REFERENCE_CARGO_KG, ROLL_WARN_SHARE};
@@ -57,8 +61,9 @@ const TOO_FAST: &str = ", too fast. Slow to";
 /// The unassisted drivers' steady service application.
 const DRIVER_BRAKE: f64 = 0.35;
 /// The most of its rollover threshold any bend may ask of the truck in a
-/// setup that is not trying to roll it: the warning share (0.857) plus the
-/// frame or two the load needs to be slowed, well short of 1.0.
+/// setup that is not trying to roll it: the warning share (0.857 in
+/// Realistic) plus the frame or two the load needs to be slowed, well short
+/// of 1.0. Chill's higher warning share moves the ceiling up by the same gap.
 const SHARE_CEILING: f64 = 0.90;
 /// A bend asking past the warning share has to follow a "too fast" heard
 /// within this many seconds, or the driver was never told.
@@ -233,12 +238,15 @@ struct Run {
     silent_over_warn: f64,
     bends: usize,
     heard: Vec<String>,
+    /// The driving physics' warning share: a bend asking past it moves freight.
+    warn_share: f64,
 }
 
-fn start(stretch: &Stretch, setup: Setup, load: Load) -> PlaytestHarness {
+fn start(stretch: &Stretch, setup: Setup, load: Load, mode: DrivingPhysicsMode) -> PlaytestHarness {
     let mut harness = PlaytestHarness::new();
     {
         let s = &mut harness.app.ctx.settings;
+        s.set_physics_mode(mode);
         s.automatic_transmission = true;
         match setup {
             Setup::CurveAssist | Setup::Cruise => {}
@@ -379,8 +387,8 @@ fn last_slow_to(heard: &[String]) -> Option<f64> {
     })
 }
 
-fn drive(stretch: &Stretch, setup: Setup, load: Load) -> Run {
-    let mut harness = start(stretch, setup, load);
+fn drive(stretch: &Stretch, setup: Setup, load: Load, mode: DrivingPhysicsMode) -> Run {
+    let mut harness = start(stretch, setup, load, mode);
     let end_mi = stretch.from_mi + STRETCH_MI;
     let mut run = Run {
         bends: harness.read_drive(|d| {
@@ -392,6 +400,7 @@ fn drive(stretch: &Stretch, setup: Setup, load: Load) -> Run {
         }),
         min_psi: f64::MAX,
         low_air_psi: harness.read_drive(|d| d.truck().specs.air_low_warning_psi),
+        warn_share: mode_warn_share(mode),
         ..Run::default()
     };
     let mut last_pedal = 0.0;
@@ -599,7 +608,7 @@ fn drive(stretch: &Stretch, setup: Setup, load: Load) -> Run {
         run.max_share = run.max_share.max(share);
         // Freight moved on a frame the bend was asking past the warning share
         // is the bend's doing; otherwise it is the brakes'.
-        if cargo > run.cargo_pct && (run.rolled || share > ROLL_WARN_SHARE) {
+        if cargo > run.cargo_pct && (run.rolled || share > run.warn_share) {
             run.bend_cargo_pct += cargo - run.cargo_pct;
         }
         run.cargo_pct = run.cargo_pct.max(cargo);
@@ -609,7 +618,7 @@ fn drive(stretch: &Stretch, setup: Setup, load: Load) -> Run {
             warnings_seen = warned;
             last_warned_at = clock;
         }
-        if share > ROLL_WARN_SHARE && clock - last_warned_at > WARNED_WITHIN_S {
+        if share > run.warn_share && clock - last_warned_at > WARNED_WITHIN_S {
             run.silent_over_warn = run.silent_over_warn.max(share);
         }
         let warned_now = warned > 0;
@@ -686,7 +695,7 @@ fn faults(setup: Setup, run: &Run) -> Vec<String> {
             if run.off_road {
                 faults.push("left the pavement".to_string());
             }
-            if run.max_share > SHARE_CEILING {
+            if run.max_share > SHARE_CEILING - ROLL_WARN_SHARE + run.warn_share {
                 faults.push(format!(
                     "a bend asked {:.3} of the threshold",
                     run.max_share
@@ -727,6 +736,24 @@ fn faults(setup: Setup, run: &Run) -> Vec<String> {
     ignore = "sweep: every assist setup and load over twelve bendy roads"
 )]
 fn test_the_assists_hold_every_mapped_bend_without_rolling_the_truck() {
+    sweep(DrivingPhysicsMode::Chill);
+}
+
+#[test]
+#[cfg_attr(
+    not(feature = "slow-tests"),
+    ignore = "sweep: every assist setup and load over twelve bendy roads"
+)]
+fn test_the_assists_hold_every_mapped_bend_without_rolling_the_truck_in_realistic() {
+    sweep(DrivingPhysicsMode::Realistic);
+}
+
+fn mode_warn_share(mode: DrivingPhysicsMode) -> f64 {
+    ff_core::sim::vehicle::physics_tuning::tuning_for(mode).cargo_corner_warn_share
+}
+
+/// Every stretch, setup and load under one driving physics mode.
+fn sweep(mode: DrivingPhysicsMode) {
     let only = std::env::var("BEND_SWEEP_ONLY").ok();
     let dump = std::env::var("BEND_SWEEP_DUMP").is_ok();
     let mut failures = Vec::new();
@@ -747,7 +774,7 @@ fn test_the_assists_hold_every_mapped_bend_without_rolling_the_truck() {
             .collect();
         cases.push((Setup::Daring, Load::Full));
         for (setup, load) in cases {
-            let run = drive(stretch, setup, load);
+            let run = drive(stretch, setup, load, mode);
             let found = faults(setup, &run);
             control_rolls += usize::from(setup == Setup::Daring && run.rolled);
             let row = format!(

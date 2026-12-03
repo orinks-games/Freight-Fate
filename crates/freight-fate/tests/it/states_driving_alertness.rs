@@ -89,10 +89,41 @@ fn a_small_lift_does_not_replay_getting_drowsy() {
 #[test]
 fn a_jump_to_severe_speaks_only_the_severe_line() {
     let mut harness = a_drive("Severe Jump");
+    harness
+        .app
+        .ctx
+        .settings
+        .set_physics_mode(ff_core::settings::DrivingPhysicsMode::Realistic);
+    harness.with_drive(|d, _| {
+        d.truck_mut().physics_mode = ff_core::settings::DrivingPhysicsMode::Realistic
+    });
     at_fatigue(&mut harness, 85.0);
     at_fatigue(&mut harness, 85.0);
     let said = harness.app.event_lines();
     assert_eq!(count(&said, "Dangerously drowsy"), 1, "{said:?}");
+    assert_eq!(count(&said, "Getting drowsy."), 0, "{said:?}");
+}
+
+#[test]
+fn a_jump_to_severe_in_chill_says_to_rest_and_nothing_about_drifting() {
+    let mut harness = a_drive("Severe Jump Chill");
+    harness
+        .app
+        .ctx
+        .settings
+        .set_physics_mode(ff_core::settings::DrivingPhysicsMode::Chill);
+    harness.with_drive(|d, _| {
+        d.truck_mut().physics_mode = ff_core::settings::DrivingPhysicsMode::Chill
+    });
+    at_fatigue(&mut harness, 85.0);
+    at_fatigue(&mut harness, 85.0);
+    let said = harness.app.event_lines();
+    assert_eq!(
+        count(&said, "Severely drowsy. Pull over and rest soon."),
+        1,
+        "{said:?}"
+    );
+    assert_eq!(count(&said, "drifting"), 0, "{said:?}");
     assert_eq!(count(&said, "Getting drowsy."), 0, "{said:?}");
 }
 
