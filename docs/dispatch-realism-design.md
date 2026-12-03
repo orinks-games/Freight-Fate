@@ -384,7 +384,10 @@ Each cell gives the walks that reached the lower 48, before and after.
 The walks that still never leave are short of loads back, not of order. At
 level 3 out of Anchorage and Fairbanks, a load back was on 18 boards of
 about 1,850, and dispatch took it every time. At level 5 and 7 the walks
-that never leave are 0 to 11 in 100.
+that never leave are 0 to 11 in 100. Level 3 is left as it is (director's
+ruling): its runs do not reach the lower 48 from Anchorage or Fairbanks,
+and working a driver toward a port over several loads belongs to the
+dispatcher that plans ahead.
 
 On the free board (Northstar, 200 boards each at levels 8, 12 and 20), the
 recommended row is now a load back on every board that holds an unlocked

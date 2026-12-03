@@ -5697,8 +5697,11 @@ branch. The older Phase A/B plan checklists are not a live completion list.
 - [ ] (Found along the way) **At level 3, Anchorage and Fairbanks rarely
       post a load out.** With dispatch steering, 82 of 100 walks from each
       still never leave in 20 loads: a load back was on 18 boards of about
-      1,850. Nothing is added to move it; the director rules on what comes
-      next.
+      1,850. Left as it is (director's ruling, 2026-12-03): a national's
+      level 3 driver reaches those towns only after landing in Haines or
+      Skagway on a rare ferry load, and from Haines 88 walks in 100 leave.
+      Working a driver toward a port over several loads belongs to the
+      dispatcher that plans ahead.
 - [ ] (Found along the way) **Sitka, Wrangell and Petersburg** are on the
       same Bellingham ship as Juneau and Ketchikan and are the next towns to
       add the same way.
