@@ -16451,6 +16451,9 @@ msgstr "Üç parmakla yukarı kısa kaydırma"
 msgid "Three-finger flick down"
 msgstr "Üç parmakla aşağı kısa kaydırma"
 
+msgid "Three-finger hold"
+msgstr ""
+
 msgid "Gas hold, tap with a second finger"
 msgstr "Gaza basılıyken ikinci parmakla dokunma"
 
@@ -16509,6 +16512,9 @@ msgstr "üç parmakla yukarı kısa kaydırma"
 msgid "a three-finger flick down"
 msgstr "üç parmakla aşağı kısa kaydırma"
 
+msgid "a three-finger hold"
+msgstr ""
+
 msgid "double tap"
 msgstr "çift dokunma"
 
@@ -16532,6 +16538,9 @@ msgstr "Üç parmakla yukarı kısa kaydırın"
 
 msgid "Flick down with three fingers"
 msgstr "Üç parmakla aşağı kısa kaydırın"
+
+msgid "Hold three fingers on the screen"
+msgstr ""
 
 msgid "Hold gas and tap with a second finger"
 msgstr "Gazı basılı tutarken ikinci parmakla dokunun"
@@ -40507,12 +40516,27 @@ msgid ""
 "phone steers too, and with lane keeping on full a tilt changes one lane."
 msgstr ""
 
+#. one sentence of a longer line
 msgid ""
-"The radio plays while the engine runs. A three-finger flick right tunes "
-"forward, and a three-finger flick left tunes backward."
+"A three-finger flick right tunes forward, and a three-finger flick left "
+"tunes backward."
 msgstr ""
-"Radyo motor çalışırken çalar. Üç parmakla sağa kısa kaydırmak ileri, üç "
-"parmakla sola kısa kaydırmak geri istasyon arar."
+
+#. one sentence of a longer line
+msgid "The radio plays while the engine runs."
+msgstr ""
+
+#. placeholders: {do_radio}
+msgid ""
+"The radio plays while the engine runs. {do_radio} to switch it on or off. A "
+"three-finger flick right tunes forward, and a three-finger flick left tunes "
+"backward."
+msgstr ""
+
+#. placeholders: {do_radio}
+#. one sentence of a longer line
+msgid "{do_radio} to switch it on or off."
+msgstr ""
 
 msgid ""
 "Hold Control with a tune key to jump between categories, including route "
@@ -40523,15 +40547,10 @@ msgstr ""
 "da web istasyonları bunlara dahildir."
 
 msgid ""
-"Radio and CB on the three-finger tap list turns the radio on or off, saves "
-"favorites, and changes the radio volume and category. Categories include "
-"route music, Freight Fate stations, favorites, and broadcast or web "
-"stations."
+"Radio and CB on the three-finger tap list saves favorites and changes the "
+"radio volume and category. Categories include route music, Freight Fate "
+"stations, favorites, and broadcast or web stations."
 msgstr ""
-"Üç parmakla dokunma listesindeki Radyo ve telsiz, radyoyu açıp kapatır, "
-"favorileri kaydeder, radyonun ses düzeyini ve kategorisini değiştirir. "
-"Kategoriler arasında rota müziği, Freight Fate istasyonları, favoriler ve "
-"yayın ya da web istasyonları vardır."
 
 msgid ""
 "Save or remove a favorite under Radio and CB. Radio status reads station, "
@@ -40571,14 +40590,20 @@ msgstr ""
 "İstasyonu nasıl değiştiririm? Motor çalışırken {control_radio} radyoyu "
 "açar, Page Up ya da Page Down istasyon arar."
 
+#. placeholders: {do_radio}
 msgid ""
 "How do I change stations? With the engine running, a three-finger flick "
-"right or left tunes. Radio on or off is under Radio and CB on the "
-"three-finger tap list."
+"right or left tunes. {do_radio} to switch the radio on or off."
 msgstr ""
-"İstasyonu nasıl değiştiririm? Motor çalışırken üç parmakla sağa ya da sola "
-"kısa kaydırmak istasyon arar. Radyoyu açıp kapatmak, üç parmakla dokunma "
-"listesinde Radyo ve telsiz altındadır."
+
+#. one sentence of a longer line
+msgid "With the engine running, a three-finger flick right or left tunes."
+msgstr ""
+
+#. placeholders: {do_radio}
+#. one sentence of a longer line
+msgid "{do_radio} to switch the radio on or off."
+msgstr ""
 
 msgid ""
 "Controllers work alongside the screen. Button names use the Xbox layout. "
@@ -40852,9 +40877,19 @@ msgid ""
 "fingers to pause. Flick up with two fingers for the wheel's help."
 msgstr ""
 
+#. one sentence of a longer line
+msgid "Flick left or right with three fingers to tune the radio."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Flick left or right with two fingers to review messages."
+msgstr ""
+
+#. placeholders: {do_radio}
 msgid ""
 "Flick left or right with two fingers to review messages. Flick left or "
-"right with three fingers to tune the radio."
+"right with three fingers to tune the radio. {do_radio} to switch it on or "
+"off."
 msgstr ""
 
 msgid ""
@@ -41073,11 +41108,6 @@ msgstr ""
 msgid ""
 "How do I know when a hill ends? Grade, under Road and stops on the list, "
 "reads the grade under the wheels and the next one worth planning for."
-msgstr ""
-
-msgid ""
-"How do I change stations? With the engine running, a three-finger flick "
-"right or left tunes. Radio on or off is under Radio and CB on the list."
 msgstr ""
 
 msgid ""
@@ -44562,6 +44592,33 @@ msgstr ""
 "İkinci bir düğme katmanı için sol omuz tuşunu basılı tutun. {pad_engine} "
 "motoru kontrol eder, {pad_fuel} yakıtı okur ve {pad_speed_limit} hız "
 "sınırını okur."
+
+#~ msgid ""
+#~ "The radio plays while the engine runs. A three-finger flick right tunes "
+#~ "forward, and a three-finger flick left tunes backward."
+#~ msgstr ""
+#~ "Radyo motor çalışırken çalar. Üç parmakla sağa kısa kaydırmak ileri, üç "
+#~ "parmakla sola kısa kaydırmak geri istasyon arar."
+
+#~ msgid ""
+#~ "Radio and CB on the three-finger tap list turns the radio on or off, saves "
+#~ "favorites, and changes the radio volume and category. Categories include "
+#~ "route music, Freight Fate stations, favorites, and broadcast or web "
+#~ "stations."
+#~ msgstr ""
+#~ "Üç parmakla dokunma listesindeki Radyo ve telsiz, radyoyu açıp kapatır, "
+#~ "favorileri kaydeder, radyonun ses düzeyini ve kategorisini değiştirir. "
+#~ "Kategoriler arasında rota müziği, Freight Fate istasyonları, favoriler ve "
+#~ "yayın ya da web istasyonları vardır."
+
+#~ msgid ""
+#~ "How do I change stations? With the engine running, a three-finger flick "
+#~ "right or left tunes. Radio on or off is under Radio and CB on the "
+#~ "three-finger tap list."
+#~ msgstr ""
+#~ "İstasyonu nasıl değiştiririm? Motor çalışırken üç parmakla sağa ya da sola "
+#~ "kısa kaydırmak istasyon arar. Radyoyu açıp kapatmak, üç parmakla dokunma "
+#~ "listesinde Radyo ve telsiz altındadır."
 
 #~ msgid "{control_radio_favorite} saves or removes a favorite."
 #~ msgstr "{control_radio_favorite} bir favoriyi kaydeder ya da kaldırır."

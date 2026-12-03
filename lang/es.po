@@ -16923,6 +16923,9 @@ msgstr "Desliza rápido hacia arriba con tres dedos"
 msgid "Three-finger flick down"
 msgstr "Desliza rápido hacia abajo con tres dedos"
 
+msgid "Three-finger hold"
+msgstr ""
+
 msgid "Gas hold, tap with a second finger"
 msgstr "Mantener acelerador, tocar con un segundo dedo"
 
@@ -16982,6 +16985,9 @@ msgstr "un deslizamiento rápido hacia arriba con tres dedos"
 msgid "a three-finger flick down"
 msgstr "un deslizamiento rápido hacia abajo con tres dedos"
 
+msgid "a three-finger hold"
+msgstr ""
+
 msgid "double tap"
 msgstr "doble toque"
 
@@ -17005,6 +17011,9 @@ msgstr "Desliza rápido hacia arriba con tres dedos"
 
 msgid "Flick down with three fingers"
 msgstr "Desliza rápido hacia abajo con tres dedos"
+
+msgid "Hold three fingers on the screen"
+msgstr ""
 
 msgid "Hold gas and tap with a second finger"
 msgstr "Mantén pulsado el acelerador y toca con un segundo dedo"
@@ -41603,13 +41612,27 @@ msgid ""
 "phone steers too, and with lane keeping on full a tilt changes one lane."
 msgstr ""
 
+#. one sentence of a longer line
 msgid ""
-"The radio plays while the engine runs. A three-finger flick right tunes "
-"forward, and a three-finger flick left tunes backward."
+"A three-finger flick right tunes forward, and a three-finger flick left "
+"tunes backward."
 msgstr ""
-"La radio suena mientras el motor está en marcha. Deslizar rápido a la "
-"derecha con tres dedos sintoniza hacia delante, y a la izquierda, hacia "
-"atrás."
+
+#. one sentence of a longer line
+msgid "The radio plays while the engine runs."
+msgstr ""
+
+#. placeholders: {do_radio}
+msgid ""
+"The radio plays while the engine runs. {do_radio} to switch it on or off. A "
+"three-finger flick right tunes forward, and a three-finger flick left tunes "
+"backward."
+msgstr ""
+
+#. placeholders: {do_radio}
+#. one sentence of a longer line
+msgid "{do_radio} to switch it on or off."
+msgstr ""
 
 msgid ""
 "Hold Control with a tune key to jump between categories, including route "
@@ -41620,15 +41643,10 @@ msgstr ""
 "emisoras de radio o web."
 
 msgid ""
-"Radio and CB on the three-finger tap list turns the radio on or off, saves "
-"favorites, and changes the radio volume and category. Categories include "
-"route music, Freight Fate stations, favorites, and broadcast or web "
-"stations."
+"Radio and CB on the three-finger tap list saves favorites and changes the "
+"radio volume and category. Categories include route music, Freight Fate "
+"stations, favorites, and broadcast or web stations."
 msgstr ""
-"Radio y banda ciudadana, en la lista del toque con tres dedos, enciende o "
-"apaga la radio, guarda favoritas y cambia el volumen y la categoría de la "
-"radio. Las categorías incluyen la música de la ruta, las emisoras de "
-"Freight Fate, las favoritas y las emisoras de radio o web."
 
 msgid ""
 "Save or remove a favorite under Radio and CB. Radio status reads station, "
@@ -41672,14 +41690,20 @@ msgstr ""
 "¿Cómo cambio de emisora? Con el motor en marcha, {control_radio} enciende "
 "la radio, y Page Up o Page Down sintonizan."
 
+#. placeholders: {do_radio}
 msgid ""
 "How do I change stations? With the engine running, a three-finger flick "
-"right or left tunes. Radio on or off is under Radio and CB on the "
-"three-finger tap list."
+"right or left tunes. {do_radio} to switch the radio on or off."
 msgstr ""
-"¿Cómo cambio de emisora? Con el motor en marcha, deslizar rápido con tres "
-"dedos a la derecha o a la izquierda sintoniza. Encender o apagar la radio "
-"está en Radio y banda ciudadana, en la lista del toque con tres dedos."
+
+#. one sentence of a longer line
+msgid "With the engine running, a three-finger flick right or left tunes."
+msgstr ""
+
+#. placeholders: {do_radio}
+#. one sentence of a longer line
+msgid "{do_radio} to switch the radio on or off."
+msgstr ""
 
 msgid ""
 "Controllers work alongside the screen. Button names use the Xbox layout. "
@@ -41953,9 +41977,19 @@ msgid ""
 "fingers to pause. Flick up with two fingers for the wheel's help."
 msgstr ""
 
+#. one sentence of a longer line
+msgid "Flick left or right with three fingers to tune the radio."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Flick left or right with two fingers to review messages."
+msgstr ""
+
+#. placeholders: {do_radio}
 msgid ""
 "Flick left or right with two fingers to review messages. Flick left or "
-"right with three fingers to tune the radio."
+"right with three fingers to tune the radio. {do_radio} to switch it on or "
+"off."
 msgstr ""
 
 msgid ""
@@ -42174,11 +42208,6 @@ msgstr ""
 msgid ""
 "How do I know when a hill ends? Grade, under Road and stops on the list, "
 "reads the grade under the wheels and the next one worth planning for."
-msgstr ""
-
-msgid ""
-"How do I change stations? With the engine running, a three-finger flick "
-"right or left tunes. Radio on or off is under Radio and CB on the list."
 msgstr ""
 
 msgid ""
@@ -45726,6 +45755,34 @@ msgstr ""
 "Mantén el botón superior izquierdo para una segunda capa de botones. "
 "{pad_engine} controla el motor, {pad_fuel} lee el combustible y "
 "{pad_speed_limit} lee el límite."
+
+#~ msgid ""
+#~ "The radio plays while the engine runs. A three-finger flick right tunes "
+#~ "forward, and a three-finger flick left tunes backward."
+#~ msgstr ""
+#~ "La radio suena mientras el motor está en marcha. Deslizar rápido a la "
+#~ "derecha con tres dedos sintoniza hacia delante, y a la izquierda, hacia "
+#~ "atrás."
+
+#~ msgid ""
+#~ "Radio and CB on the three-finger tap list turns the radio on or off, saves "
+#~ "favorites, and changes the radio volume and category. Categories include "
+#~ "route music, Freight Fate stations, favorites, and broadcast or web "
+#~ "stations."
+#~ msgstr ""
+#~ "Radio y banda ciudadana, en la lista del toque con tres dedos, enciende o "
+#~ "apaga la radio, guarda favoritas y cambia el volumen y la categoría de la "
+#~ "radio. Las categorías incluyen la música de la ruta, las emisoras de "
+#~ "Freight Fate, las favoritas y las emisoras de radio o web."
+
+#~ msgid ""
+#~ "How do I change stations? With the engine running, a three-finger flick "
+#~ "right or left tunes. Radio on or off is under Radio and CB on the "
+#~ "three-finger tap list."
+#~ msgstr ""
+#~ "¿Cómo cambio de emisora? Con el motor en marcha, deslizar rápido con tres "
+#~ "dedos a la derecha o a la izquierda sintoniza. Encender o apagar la radio "
+#~ "está en Radio y banda ciudadana, en la lista del toque con tres dedos."
 
 #~ msgid "{control_radio_favorite} saves or removes a favorite."
 #~ msgstr "{control_radio_favorite} guarda o quita una favorita."

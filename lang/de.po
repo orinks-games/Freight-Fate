@@ -16927,6 +16927,9 @@ msgstr "Mit drei Fingern nach oben wischen"
 msgid "Three-finger flick down"
 msgstr "Mit drei Fingern nach unten wischen"
 
+msgid "Three-finger hold"
+msgstr ""
+
 msgid "Gas hold, tap with a second finger"
 msgstr "Gas halten, mit einem zweiten Finger tippen"
 
@@ -16985,6 +16988,9 @@ msgstr "ein Wischen mit drei Fingern nach oben"
 msgid "a three-finger flick down"
 msgstr "ein Wischen mit drei Fingern nach unten"
 
+msgid "a three-finger hold"
+msgstr ""
+
 msgid "double tap"
 msgstr "doppeltes Tippen"
 
@@ -17008,6 +17014,9 @@ msgstr "Wische mit drei Fingern nach oben"
 
 msgid "Flick down with three fingers"
 msgstr "Wische mit drei Fingern nach unten"
+
+msgid "Hold three fingers on the screen"
+msgstr ""
 
 msgid "Hold gas and tap with a second finger"
 msgstr "Halte Gas und tippe mit einem zweiten Finger"
@@ -41609,13 +41618,27 @@ msgid ""
 "phone steers too, and with lane keeping on full a tilt changes one lane."
 msgstr ""
 
+#. one sentence of a longer line
 msgid ""
-"The radio plays while the engine runs. A three-finger flick right tunes "
-"forward, and a three-finger flick left tunes backward."
+"A three-finger flick right tunes forward, and a three-finger flick left "
+"tunes backward."
 msgstr ""
-"Das Radio spielt, solange der Motor läuft. Mit drei Fingern nach rechts "
-"wischen stellt den nächsten Sender ein, mit drei Fingern nach links den "
-"vorherigen."
+
+#. one sentence of a longer line
+msgid "The radio plays while the engine runs."
+msgstr ""
+
+#. placeholders: {do_radio}
+msgid ""
+"The radio plays while the engine runs. {do_radio} to switch it on or off. A "
+"three-finger flick right tunes forward, and a three-finger flick left tunes "
+"backward."
+msgstr ""
+
+#. placeholders: {do_radio}
+#. one sentence of a longer line
+msgid "{do_radio} to switch it on or off."
+msgstr ""
 
 msgid ""
 "Hold Control with a tune key to jump between categories, including route "
@@ -41626,15 +41649,10 @@ msgstr ""
 "oder Internetsender."
 
 msgid ""
-"Radio and CB on the three-finger tap list turns the radio on or off, saves "
-"favorites, and changes the radio volume and category. Categories include "
-"route music, Freight Fate stations, favorites, and broadcast or web "
-"stations."
+"Radio and CB on the three-finger tap list saves favorites and changes the "
+"radio volume and category. Categories include route music, Freight Fate "
+"stations, favorites, and broadcast or web stations."
 msgstr ""
-"Radio und CB-Funk in der Liste für Tippen mit drei Fingern schaltet das "
-"Radio ein oder aus, speichert Favoriten und ändert Lautstärke und Kategorie "
-"des Radios. Zu den Kategorien gehören Musik zur Route, Sender von Freight "
-"Fate, Favoriten und Rundfunk- oder Internetsender."
 
 msgid ""
 "Save or remove a favorite under Radio and CB. Radio status reads station, "
@@ -41675,14 +41693,20 @@ msgstr ""
 "Wie wechsle ich den Sender? Bei laufendem Motor schaltet {control_radio} "
 "das Radio ein, und Page Up oder Page Down stellen Sender ein."
 
+#. placeholders: {do_radio}
 msgid ""
 "How do I change stations? With the engine running, a three-finger flick "
-"right or left tunes. Radio on or off is under Radio and CB on the "
-"three-finger tap list."
+"right or left tunes. {do_radio} to switch the radio on or off."
 msgstr ""
-"Wie wechsle ich den Sender? Bei laufendem Motor stellt Wischen mit drei "
-"Fingern nach rechts oder links Sender ein. Radio ein oder aus steht unter "
-"Radio und CB-Funk in der Liste für Tippen mit drei Fingern."
+
+#. one sentence of a longer line
+msgid "With the engine running, a three-finger flick right or left tunes."
+msgstr ""
+
+#. placeholders: {do_radio}
+#. one sentence of a longer line
+msgid "{do_radio} to switch the radio on or off."
+msgstr ""
 
 msgid ""
 "Controllers work alongside the screen. Button names use the Xbox layout. "
@@ -41956,9 +41980,19 @@ msgid ""
 "fingers to pause. Flick up with two fingers for the wheel's help."
 msgstr ""
 
+#. one sentence of a longer line
+msgid "Flick left or right with three fingers to tune the radio."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Flick left or right with two fingers to review messages."
+msgstr ""
+
+#. placeholders: {do_radio}
 msgid ""
 "Flick left or right with two fingers to review messages. Flick left or "
-"right with three fingers to tune the radio."
+"right with three fingers to tune the radio. {do_radio} to switch it on or "
+"off."
 msgstr ""
 
 msgid ""
@@ -42177,11 +42211,6 @@ msgstr ""
 msgid ""
 "How do I know when a hill ends? Grade, under Road and stops on the list, "
 "reads the grade under the wheels and the next one worth planning for."
-msgstr ""
-
-msgid ""
-"How do I change stations? With the engine running, a three-finger flick "
-"right or left tunes. Radio on or off is under Radio and CB on the list."
 msgstr ""
 
 msgid ""
@@ -45724,6 +45753,34 @@ msgstr ""
 "Halte den left bumper für eine zweite Ebene von Tasten. {pad_engine} "
 "steuert den Motor, {pad_fuel} liest den Kraftstoff vor und "
 "{pad_speed_limit} das Limit."
+
+#~ msgid ""
+#~ "The radio plays while the engine runs. A three-finger flick right tunes "
+#~ "forward, and a three-finger flick left tunes backward."
+#~ msgstr ""
+#~ "Das Radio spielt, solange der Motor läuft. Mit drei Fingern nach rechts "
+#~ "wischen stellt den nächsten Sender ein, mit drei Fingern nach links den "
+#~ "vorherigen."
+
+#~ msgid ""
+#~ "Radio and CB on the three-finger tap list turns the radio on or off, saves "
+#~ "favorites, and changes the radio volume and category. Categories include "
+#~ "route music, Freight Fate stations, favorites, and broadcast or web "
+#~ "stations."
+#~ msgstr ""
+#~ "Radio und CB-Funk in der Liste für Tippen mit drei Fingern schaltet das "
+#~ "Radio ein oder aus, speichert Favoriten und ändert Lautstärke und Kategorie "
+#~ "des Radios. Zu den Kategorien gehören Musik zur Route, Sender von Freight "
+#~ "Fate, Favoriten und Rundfunk- oder Internetsender."
+
+#~ msgid ""
+#~ "How do I change stations? With the engine running, a three-finger flick "
+#~ "right or left tunes. Radio on or off is under Radio and CB on the "
+#~ "three-finger tap list."
+#~ msgstr ""
+#~ "Wie wechsle ich den Sender? Bei laufendem Motor stellt Wischen mit drei "
+#~ "Fingern nach rechts oder links Sender ein. Radio ein oder aus steht unter "
+#~ "Radio und CB-Funk in der Liste für Tippen mit drei Fingern."
 
 #~ msgid "{control_radio_favorite} saves or removes a favorite."
 #~ msgstr "{control_radio_favorite} speichert oder entfernt einen Favoriten."

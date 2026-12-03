@@ -123,6 +123,12 @@ fn every_gesture_has_a_route_on_every_screen() {
             R::Screen(Some(Key::F2)),
         ),
         (
+            Gesture::ThreeFingerHoldBegan,
+            R::Screen(None),
+            R::Screen(None),
+            R::Screen(None),
+        ),
+        (
             Gesture::HoldUpperBegan,
             R::Screen(Some(Key::Right)),
             R::HoldKey(Key::Up),
@@ -361,12 +367,12 @@ fn every_gesture_has_an_agent_name() {
 
 #[test]
 fn every_native_code_round_trips_and_unknown_codes_are_ignored() {
-    for code in (0..50).filter(|code| *code != 13) {
+    for code in (0..51).filter(|code| *code != 13) {
         assert!(Gesture::from_code(code).is_some(), "code {code}");
     }
     // 13 was the three-finger double tap, retired with the keyboard toggle.
     assert_eq!(Gesture::from_code(13), None);
-    assert_eq!(Gesture::from_code(50), None);
+    assert_eq!(Gesture::from_code(51), None);
     assert_eq!(Gesture::from_code(-1), None);
 }
 

@@ -16921,6 +16921,9 @@ msgstr "Vuốt ba ngón lên"
 msgid "Three-finger flick down"
 msgstr "Vuốt ba ngón xuống"
 
+msgid "Three-finger hold"
+msgstr ""
+
 msgid "Gas hold, tap with a second finger"
 msgstr "Giữ ga, chạm bằng ngón thứ hai"
 
@@ -16979,6 +16982,9 @@ msgstr "vuốt ba ngón lên"
 msgid "a three-finger flick down"
 msgstr "vuốt ba ngón xuống"
 
+msgid "a three-finger hold"
+msgstr ""
+
 msgid "double tap"
 msgstr "chạm đúp"
 
@@ -17002,6 +17008,9 @@ msgstr "Vuốt nhanh ba ngón lên"
 
 msgid "Flick down with three fingers"
 msgstr "Vuốt nhanh ba ngón xuống"
+
+msgid "Hold three fingers on the screen"
+msgstr ""
 
 msgid "Hold gas and tap with a second finger"
 msgstr "Giữ ga và chạm bằng ngón thứ hai"
@@ -41224,12 +41233,27 @@ msgid ""
 "phone steers too, and with lane keeping on full a tilt changes one lane."
 msgstr ""
 
+#. one sentence of a longer line
 msgid ""
-"The radio plays while the engine runs. A three-finger flick right tunes "
-"forward, and a three-finger flick left tunes backward."
+"A three-finger flick right tunes forward, and a three-finger flick left "
+"tunes backward."
 msgstr ""
-"Đài phát khi động cơ đang nổ máy. Vuốt nhanh ba ngón sang phải để dò tới, "
-"vuốt nhanh ba ngón sang trái để dò lui."
+
+#. one sentence of a longer line
+msgid "The radio plays while the engine runs."
+msgstr ""
+
+#. placeholders: {do_radio}
+msgid ""
+"The radio plays while the engine runs. {do_radio} to switch it on or off. A "
+"three-finger flick right tunes forward, and a three-finger flick left tunes "
+"backward."
+msgstr ""
+
+#. placeholders: {do_radio}
+#. one sentence of a longer line
+msgid "{do_radio} to switch it on or off."
+msgstr ""
 
 msgid ""
 "Hold Control with a tune key to jump between categories, including route "
@@ -41240,15 +41264,10 @@ msgstr ""
 "tuyến."
 
 msgid ""
-"Radio and CB on the three-finger tap list turns the radio on or off, saves "
-"favorites, and changes the radio volume and category. Categories include "
-"route music, Freight Fate stations, favorites, and broadcast or web "
-"stations."
+"Radio and CB on the three-finger tap list saves favorites and changes the "
+"radio volume and category. Categories include route music, Freight Fate "
+"stations, favorites, and broadcast or web stations."
 msgstr ""
-"Mục Đài phát thanh và CB trong danh sách chạm ba ngón dùng để bật hoặc tắt "
-"đài, lưu mục yêu thích, đổi âm lượng và nhóm đài. Các nhóm gồm nhạc theo "
-"tuyến, các đài Freight Fate, mục yêu thích và các đài phát sóng hoặc trực "
-"tuyến."
 
 msgid ""
 "Save or remove a favorite under Radio and CB. Radio status reads station, "
@@ -41288,14 +41307,20 @@ msgstr ""
 "Làm sao để đổi đài? Khi động cơ đang nổ máy, {control_radio} bật radio, còn "
 "Page Up hoặc Page Down dùng để dò đài."
 
+#. placeholders: {do_radio}
 msgid ""
 "How do I change stations? With the engine running, a three-finger flick "
-"right or left tunes. Radio on or off is under Radio and CB on the "
-"three-finger tap list."
+"right or left tunes. {do_radio} to switch the radio on or off."
 msgstr ""
-"Làm sao để đổi đài? Khi động cơ đang nổ máy, vuốt nhanh ba ngón sang phải "
-"hoặc sang trái để dò đài. Bật hoặc tắt đài nằm trong mục Đài phát thanh và "
-"CB ở danh sách chạm ba ngón."
+
+#. one sentence of a longer line
+msgid "With the engine running, a three-finger flick right or left tunes."
+msgstr ""
+
+#. placeholders: {do_radio}
+#. one sentence of a longer line
+msgid "{do_radio} to switch the radio on or off."
+msgstr ""
 
 msgid ""
 "Controllers work alongside the screen. Button names use the Xbox layout. "
@@ -41569,9 +41594,19 @@ msgid ""
 "fingers to pause. Flick up with two fingers for the wheel's help."
 msgstr ""
 
+#. one sentence of a longer line
+msgid "Flick left or right with three fingers to tune the radio."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Flick left or right with two fingers to review messages."
+msgstr ""
+
+#. placeholders: {do_radio}
 msgid ""
 "Flick left or right with two fingers to review messages. Flick left or "
-"right with three fingers to tune the radio."
+"right with three fingers to tune the radio. {do_radio} to switch it on or "
+"off."
 msgstr ""
 
 msgid ""
@@ -41790,11 +41825,6 @@ msgstr ""
 msgid ""
 "How do I know when a hill ends? Grade, under Road and stops on the list, "
 "reads the grade under the wheels and the next one worth planning for."
-msgstr ""
-
-msgid ""
-"How do I change stations? With the engine running, a three-finger flick "
-"right or left tunes. Radio on or off is under Radio and CB on the list."
 msgstr ""
 
 msgid ""
@@ -45271,6 +45301,33 @@ msgid ""
 msgstr ""
 "Giữ nút vai trái để mở lớp nút thứ hai. {pad_engine} bật tắt động cơ, "
 "{pad_fuel} đọc nhiên liệu và {pad_speed_limit} đọc tốc độ giới hạn."
+
+#~ msgid ""
+#~ "The radio plays while the engine runs. A three-finger flick right tunes "
+#~ "forward, and a three-finger flick left tunes backward."
+#~ msgstr ""
+#~ "Đài phát khi động cơ đang nổ máy. Vuốt nhanh ba ngón sang phải để dò tới, "
+#~ "vuốt nhanh ba ngón sang trái để dò lui."
+
+#~ msgid ""
+#~ "Radio and CB on the three-finger tap list turns the radio on or off, saves "
+#~ "favorites, and changes the radio volume and category. Categories include "
+#~ "route music, Freight Fate stations, favorites, and broadcast or web "
+#~ "stations."
+#~ msgstr ""
+#~ "Mục Đài phát thanh và CB trong danh sách chạm ba ngón dùng để bật hoặc tắt "
+#~ "đài, lưu mục yêu thích, đổi âm lượng và nhóm đài. Các nhóm gồm nhạc theo "
+#~ "tuyến, các đài Freight Fate, mục yêu thích và các đài phát sóng hoặc trực "
+#~ "tuyến."
+
+#~ msgid ""
+#~ "How do I change stations? With the engine running, a three-finger flick "
+#~ "right or left tunes. Radio on or off is under Radio and CB on the "
+#~ "three-finger tap list."
+#~ msgstr ""
+#~ "Làm sao để đổi đài? Khi động cơ đang nổ máy, vuốt nhanh ba ngón sang phải "
+#~ "hoặc sang trái để dò đài. Bật hoặc tắt đài nằm trong mục Đài phát thanh và "
+#~ "CB ở danh sách chạm ba ngón."
 
 #~ msgid "{control_radio_favorite} saves or removes a favorite."
 #~ msgstr "{control_radio_favorite} lưu hoặc bỏ khỏi danh sách yêu thích."

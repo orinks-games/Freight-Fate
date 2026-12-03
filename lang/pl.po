@@ -16739,6 +16739,9 @@ msgstr "Przesunięcie trzema palcami w górę"
 msgid "Three-finger flick down"
 msgstr "Przesunięcie trzema palcami w dół"
 
+msgid "Three-finger hold"
+msgstr ""
+
 msgid "Gas hold, tap with a second finger"
 msgstr "Trzymając gaz, stuknij drugim palcem"
 
@@ -16797,6 +16800,9 @@ msgstr "przesunięcie trzema palcami w górę"
 msgid "a three-finger flick down"
 msgstr "przesunięcie trzema palcami w dół"
 
+msgid "a three-finger hold"
+msgstr ""
+
 msgid "double tap"
 msgstr "dwukrotne stuknięcie"
 
@@ -16820,6 +16826,9 @@ msgstr "Przesuń trzema palcami w górę"
 
 msgid "Flick down with three fingers"
 msgstr "Przesuń trzema palcami w dół"
+
+msgid "Hold three fingers on the screen"
+msgstr ""
 
 msgid "Hold gas and tap with a second finger"
 msgstr "Przytrzymaj gaz i stuknij drugim palcem"
@@ -41427,12 +41436,27 @@ msgid ""
 "phone steers too, and with lane keeping on full a tilt changes one lane."
 msgstr ""
 
+#. one sentence of a longer line
 msgid ""
-"The radio plays while the engine runs. A three-finger flick right tunes "
-"forward, and a three-finger flick left tunes backward."
+"A three-finger flick right tunes forward, and a three-finger flick left "
+"tunes backward."
 msgstr ""
-"Radio gra, gdy pracuje silnik. Przesunięcie trzema palcami w prawo stroi do "
-"przodu, a trzema palcami w lewo do tyłu."
+
+#. one sentence of a longer line
+msgid "The radio plays while the engine runs."
+msgstr ""
+
+#. placeholders: {do_radio}
+msgid ""
+"The radio plays while the engine runs. {do_radio} to switch it on or off. A "
+"three-finger flick right tunes forward, and a three-finger flick left tunes "
+"backward."
+msgstr ""
+
+#. placeholders: {do_radio}
+#. one sentence of a longer line
+msgid "{do_radio} to switch it on or off."
+msgstr ""
 
 msgid ""
 "Hold Control with a tune key to jump between categories, including route "
@@ -41443,15 +41467,10 @@ msgstr ""
 "stacje radiowe lub internetowe."
 
 msgid ""
-"Radio and CB on the three-finger tap list turns the radio on or off, saves "
-"favorites, and changes the radio volume and category. Categories include "
-"route music, Freight Fate stations, favorites, and broadcast or web "
-"stations."
+"Radio and CB on the three-finger tap list saves favorites and changes the "
+"radio volume and category. Categories include route music, Freight Fate "
+"stations, favorites, and broadcast or web stations."
 msgstr ""
-"Radio i CB na liście stuknięcia trzema palcami włącza lub wyłącza radio, "
-"zapisuje ulubione oraz zmienia głośność i kategorię radia. Kategorie to "
-"między innymi muzyka trasy, stacje Freight Fate, ulubione oraz stacje "
-"radiowe lub internetowe."
 
 msgid ""
 "Save or remove a favorite under Radio and CB. Radio status reads station, "
@@ -41491,14 +41510,20 @@ msgstr ""
 "Jak zmienić stację? Przy pracującym silniku {control_radio} włącza radio, a "
 "Page Up lub Page Down stroi."
 
+#. placeholders: {do_radio}
 msgid ""
 "How do I change stations? With the engine running, a three-finger flick "
-"right or left tunes. Radio on or off is under Radio and CB on the "
-"three-finger tap list."
+"right or left tunes. {do_radio} to switch the radio on or off."
 msgstr ""
-"Jak zmienić stację? Przy pracującym silniku przesunięcie trzema palcami w "
-"prawo lub w lewo stroi. Włączanie i wyłączanie radia jest w Radio i CB na "
-"liście stuknięcia trzema palcami."
+
+#. one sentence of a longer line
+msgid "With the engine running, a three-finger flick right or left tunes."
+msgstr ""
+
+#. placeholders: {do_radio}
+#. one sentence of a longer line
+msgid "{do_radio} to switch the radio on or off."
+msgstr ""
 
 msgid ""
 "Controllers work alongside the screen. Button names use the Xbox layout. "
@@ -41772,9 +41797,19 @@ msgid ""
 "fingers to pause. Flick up with two fingers for the wheel's help."
 msgstr ""
 
+#. one sentence of a longer line
+msgid "Flick left or right with three fingers to tune the radio."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Flick left or right with two fingers to review messages."
+msgstr ""
+
+#. placeholders: {do_radio}
 msgid ""
 "Flick left or right with two fingers to review messages. Flick left or "
-"right with three fingers to tune the radio."
+"right with three fingers to tune the radio. {do_radio} to switch it on or "
+"off."
 msgstr ""
 
 msgid ""
@@ -41993,11 +42028,6 @@ msgstr ""
 msgid ""
 "How do I know when a hill ends? Grade, under Road and stops on the list, "
 "reads the grade under the wheels and the next one worth planning for."
-msgstr ""
-
-msgid ""
-"How do I change stations? With the engine running, a three-finger flick "
-"right or left tunes. Radio on or off is under Radio and CB on the list."
 msgstr ""
 
 msgid ""
@@ -45508,6 +45538,33 @@ msgstr ""
 "Przytrzymaj left bumper, aby użyć drugiej warstwy przycisków. {pad_engine} "
 "steruje silnikiem, {pad_fuel} podaje paliwo, a {pad_speed_limit} "
 "ograniczenie prędkości."
+
+#~ msgid ""
+#~ "The radio plays while the engine runs. A three-finger flick right tunes "
+#~ "forward, and a three-finger flick left tunes backward."
+#~ msgstr ""
+#~ "Radio gra, gdy pracuje silnik. Przesunięcie trzema palcami w prawo stroi do "
+#~ "przodu, a trzema palcami w lewo do tyłu."
+
+#~ msgid ""
+#~ "Radio and CB on the three-finger tap list turns the radio on or off, saves "
+#~ "favorites, and changes the radio volume and category. Categories include "
+#~ "route music, Freight Fate stations, favorites, and broadcast or web "
+#~ "stations."
+#~ msgstr ""
+#~ "Radio i CB na liście stuknięcia trzema palcami włącza lub wyłącza radio, "
+#~ "zapisuje ulubione oraz zmienia głośność i kategorię radia. Kategorie to "
+#~ "między innymi muzyka trasy, stacje Freight Fate, ulubione oraz stacje "
+#~ "radiowe lub internetowe."
+
+#~ msgid ""
+#~ "How do I change stations? With the engine running, a three-finger flick "
+#~ "right or left tunes. Radio on or off is under Radio and CB on the "
+#~ "three-finger tap list."
+#~ msgstr ""
+#~ "Jak zmienić stację? Przy pracującym silniku przesunięcie trzema palcami w "
+#~ "prawo lub w lewo stroi. Włączanie i wyłączanie radia jest w Radio i CB na "
+#~ "liście stuknięcia trzema palcami."
 
 #~ msgid "{control_radio_favorite} saves or removes a favorite."
 #~ msgstr "{control_radio_favorite} zapisuje lub usuwa ulubioną stację."

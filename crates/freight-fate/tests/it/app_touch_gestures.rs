@@ -339,6 +339,7 @@ fn single_gestures_run_their_default_commands() {
     for (gesture, action) in [
         (Gesture::Tap, Action::Speed),
         (Gesture::ThreeFingerSwipeUp, Action::Route),
+        (Gesture::ThreeFingerHoldBegan, Action::Radio),
     ] {
         let (expected, _) = by_key("Touch Single Key", |h| rolling(h, 30.0), action, |_| ());
         let mut harness = a_drive("Touch Single");

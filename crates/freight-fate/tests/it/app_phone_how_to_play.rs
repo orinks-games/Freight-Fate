@@ -90,6 +90,8 @@ fn the_touch_pages_name_the_plain_gesture() {
         "Flick up with three fingers for how far along you are",
         "With cruise on, flick up or flick down to move the cruise speed to the next multiple of five.",
         "Keep driving and follow the turnaround guidance. Flick up with three fingers for the distance left.",
+        "Hold three fingers on the screen to switch the radio on or off.",
+        "The radio plays while the engine runs. Hold three fingers on the screen to switch it on or off.",
     ] {
         assert!(text.contains(line), "missing: {line}");
     }

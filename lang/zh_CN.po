@@ -15095,6 +15095,9 @@ msgstr "三指向上轻扫"
 msgid "Three-finger flick down"
 msgstr "三指向下轻扫"
 
+msgid "Three-finger hold"
+msgstr ""
+
 msgid "Gas hold, tap with a second finger"
 msgstr "按住油门，另一根手指轻点"
 
@@ -15153,6 +15156,9 @@ msgstr "三指向上轻扫"
 msgid "a three-finger flick down"
 msgstr "三指向下轻扫"
 
+msgid "a three-finger hold"
+msgstr ""
+
 msgid "double tap"
 msgstr "双击"
 
@@ -15176,6 +15182,9 @@ msgstr "三指向上轻扫"
 
 msgid "Flick down with three fingers"
 msgstr "三指向下轻扫"
+
+msgid "Hold three fingers on the screen"
+msgstr ""
 
 msgid "Hold gas and tap with a second finger"
 msgstr "按住油门，用另一根手指轻点"
@@ -36744,10 +36753,27 @@ msgid ""
 "phone steers too, and with lane keeping on full a tilt changes one lane."
 msgstr ""
 
+#. one sentence of a longer line
 msgid ""
-"The radio plays while the engine runs. A three-finger flick right tunes "
-"forward, and a three-finger flick left tunes backward."
-msgstr "发动机运转时收音机会播放。三指向右轻扫向前调台，三指向左轻扫向后调台。"
+"A three-finger flick right tunes forward, and a three-finger flick left "
+"tunes backward."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "The radio plays while the engine runs."
+msgstr ""
+
+#. placeholders: {do_radio}
+msgid ""
+"The radio plays while the engine runs. {do_radio} to switch it on or off. A "
+"three-finger flick right tunes forward, and a three-finger flick left tunes "
+"backward."
+msgstr ""
+
+#. placeholders: {do_radio}
+#. one sentence of a longer line
+msgid "{do_radio} to switch it on or off."
+msgstr ""
 
 msgid ""
 "Hold Control with a tune key to jump between categories, including route "
@@ -36755,13 +36781,10 @@ msgid ""
 msgstr "按住Control加调台键可以在类别之间跳转，包括路线音乐、Freight Fate电台、收藏，以及广播或网络电台。"
 
 msgid ""
-"Radio and CB on the three-finger tap list turns the radio on or off, saves "
-"favorites, and changes the radio volume and category. Categories include "
-"route music, Freight Fate stations, favorites, and broadcast or web "
-"stations."
+"Radio and CB on the three-finger tap list saves favorites and changes the "
+"radio volume and category. Categories include route music, Freight Fate "
+"stations, favorites, and broadcast or web stations."
 msgstr ""
-"三指轻点列表里的“收音机与CB电台”可以开关收音机、保存收藏、调整收音机音量和类别。类别包括路线音乐、Freight "
-"Fate电台、收藏，以及广播或网络电台。"
 
 msgid ""
 "Save or remove a favorite under Radio and CB. Radio status reads station, "
@@ -36797,11 +36820,20 @@ msgid ""
 "the radio on, and Page Up or Page Down tunes."
 msgstr "怎么换电台？发动机运转时，{control_radio}打开收音机，Page Up或Page Down调台。"
 
+#. placeholders: {do_radio}
 msgid ""
 "How do I change stations? With the engine running, a three-finger flick "
-"right or left tunes. Radio on or off is under Radio and CB on the "
-"three-finger tap list."
-msgstr "怎么换电台？发动机运转时，三指向右或向左轻扫调台。开关收音机在三指轻点列表的“收音机与CB电台”里。"
+"right or left tunes. {do_radio} to switch the radio on or off."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "With the engine running, a three-finger flick right or left tunes."
+msgstr ""
+
+#. placeholders: {do_radio}
+#. one sentence of a longer line
+msgid "{do_radio} to switch the radio on or off."
+msgstr ""
 
 msgid ""
 "Controllers work alongside the screen. Button names use the Xbox layout. "
@@ -37073,9 +37105,19 @@ msgid ""
 "fingers to pause. Flick up with two fingers for the wheel's help."
 msgstr ""
 
+#. one sentence of a longer line
+msgid "Flick left or right with three fingers to tune the radio."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Flick left or right with two fingers to review messages."
+msgstr ""
+
+#. placeholders: {do_radio}
 msgid ""
 "Flick left or right with two fingers to review messages. Flick left or "
-"right with three fingers to tune the radio."
+"right with three fingers to tune the radio. {do_radio} to switch it on or "
+"off."
 msgstr ""
 
 msgid ""
@@ -37292,11 +37334,6 @@ msgstr ""
 msgid ""
 "How do I know when a hill ends? Grade, under Road and stops on the list, "
 "reads the grade under the wheels and the next one worth planning for."
-msgstr ""
-
-msgid ""
-"How do I change stations? With the engine running, a three-finger flick "
-"right or left tunes. Radio on or off is under Radio and CB on the list."
 msgstr ""
 
 msgid ""
@@ -40482,6 +40519,26 @@ msgid ""
 "the engine, {pad_fuel} reads fuel, and {pad_speed_limit} reads the limit."
 msgstr ""
 "按住左肩键使用第二层按键。{pad_engine}控制发动机，{pad_fuel}读出燃油，{pad_speed_limit}读出限速。"
+
+#~ msgid ""
+#~ "The radio plays while the engine runs. A three-finger flick right tunes "
+#~ "forward, and a three-finger flick left tunes backward."
+#~ msgstr "发动机运转时收音机会播放。三指向右轻扫向前调台，三指向左轻扫向后调台。"
+
+#~ msgid ""
+#~ "Radio and CB on the three-finger tap list turns the radio on or off, saves "
+#~ "favorites, and changes the radio volume and category. Categories include "
+#~ "route music, Freight Fate stations, favorites, and broadcast or web "
+#~ "stations."
+#~ msgstr ""
+#~ "三指轻点列表里的“收音机与CB电台”可以开关收音机、保存收藏、调整收音机音量和类别。类别包括路线音乐、Freight "
+#~ "Fate电台、收藏，以及广播或网络电台。"
+
+#~ msgid ""
+#~ "How do I change stations? With the engine running, a three-finger flick "
+#~ "right or left tunes. Radio on or off is under Radio and CB on the "
+#~ "three-finger tap list."
+#~ msgstr "怎么换电台？发动机运转时，三指向右或向左轻扫调台。开关收音机在三指轻点列表的“收音机与CB电台”里。"
 
 #~ msgid "{control_radio_favorite} saves or removes a favorite."
 #~ msgstr "{control_radio_favorite}保存或移除收藏。"

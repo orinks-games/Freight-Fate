@@ -15302,6 +15302,9 @@ msgstr "3本指で上にフリック"
 msgid "Three-finger flick down"
 msgstr "3本指で下にフリック"
 
+msgid "Three-finger hold"
+msgstr ""
+
 msgid "Gas hold, tap with a second finger"
 msgstr "アクセルを押さえたまま、2本目の指でタップ"
 
@@ -15360,6 +15363,9 @@ msgstr "3本指で上にフリック"
 msgid "a three-finger flick down"
 msgstr "3本指で下にフリック"
 
+msgid "a three-finger hold"
+msgstr ""
+
 msgid "double tap"
 msgstr "ダブルタップ"
 
@@ -15383,6 +15389,9 @@ msgstr "3本指で上にフリック"
 
 msgid "Flick down with three fingers"
 msgstr "3本指で下にフリック"
+
+msgid "Hold three fingers on the screen"
+msgstr ""
 
 msgid "Hold gas and tap with a second finger"
 msgstr "アクセルを押さえたまま、2本目の指でタップ"
@@ -37371,10 +37380,27 @@ msgid ""
 "phone steers too, and with lane keeping on full a tilt changes one lane."
 msgstr ""
 
+#. one sentence of a longer line
 msgid ""
-"The radio plays while the engine runs. A three-finger flick right tunes "
-"forward, and a three-finger flick left tunes backward."
-msgstr "ラジオはエンジンがかかっている間に流れます。3本指で右にフリックすると先の局へ、3本指で左にフリックすると前の局へ選局します。"
+"A three-finger flick right tunes forward, and a three-finger flick left "
+"tunes backward."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "The radio plays while the engine runs."
+msgstr ""
+
+#. placeholders: {do_radio}
+msgid ""
+"The radio plays while the engine runs. {do_radio} to switch it on or off. A "
+"three-finger flick right tunes forward, and a three-finger flick left tunes "
+"backward."
+msgstr ""
+
+#. placeholders: {do_radio}
+#. one sentence of a longer line
+msgid "{do_radio} to switch it on or off."
+msgstr ""
 
 msgid ""
 "Hold Control with a tune key to jump between categories, including route "
@@ -37384,13 +37410,10 @@ msgstr ""
 "Fateの局、お気に入り、放送局やウェブの局などです。"
 
 msgid ""
-"Radio and CB on the three-finger tap list turns the radio on or off, saves "
-"favorites, and changes the radio volume and category. Categories include "
-"route music, Freight Fate stations, favorites, and broadcast or web "
-"stations."
+"Radio and CB on the three-finger tap list saves favorites and changes the "
+"radio volume and category. Categories include route music, Freight Fate "
+"stations, favorites, and broadcast or web stations."
 msgstr ""
-"3本指タップの一覧にある「ラジオと無線」で、ラジオのオンとオフ、お気に入りの保存、ラジオの音量とカテゴリーの変更ができます。カテゴリーには、ルートの音楽"
-"、Freight Fateの局、お気に入り、放送局やウェブの局があります。"
 
 msgid ""
 "Save or remove a favorite under Radio and CB. Radio status reads station, "
@@ -37428,13 +37451,20 @@ msgstr ""
 "局を変えるにはどうすればいいですか？エンジンがかかっているとき、{control_radio}でラジオをオンにし、Page Up か Page "
 "Down で選局します。"
 
+#. placeholders: {do_radio}
 msgid ""
 "How do I change stations? With the engine running, a three-finger flick "
-"right or left tunes. Radio on or off is under Radio and CB on the "
-"three-finger tap list."
+"right or left tunes. {do_radio} to switch the radio on or off."
 msgstr ""
-"局を変えるにはどうすればいいですか？エンジンがかかっているとき、3本指で右か左にフリックすると選局します。ラジオのオンとオフは、3本指タップの一覧の「ラ"
-"ジオと無線」にあります。"
+
+#. one sentence of a longer line
+msgid "With the engine running, a three-finger flick right or left tunes."
+msgstr ""
+
+#. placeholders: {do_radio}
+#. one sentence of a longer line
+msgid "{do_radio} to switch the radio on or off."
+msgstr ""
 
 msgid ""
 "Controllers work alongside the screen. Button names use the Xbox layout. "
@@ -37706,9 +37736,19 @@ msgid ""
 "fingers to pause. Flick up with two fingers for the wheel's help."
 msgstr ""
 
+#. one sentence of a longer line
+msgid "Flick left or right with three fingers to tune the radio."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Flick left or right with two fingers to review messages."
+msgstr ""
+
+#. placeholders: {do_radio}
 msgid ""
 "Flick left or right with two fingers to review messages. Flick left or "
-"right with three fingers to tune the radio."
+"right with three fingers to tune the radio. {do_radio} to switch it on or "
+"off."
 msgstr ""
 
 msgid ""
@@ -37925,11 +37965,6 @@ msgstr ""
 msgid ""
 "How do I know when a hill ends? Grade, under Road and stops on the list, "
 "reads the grade under the wheels and the next one worth planning for."
-msgstr ""
-
-msgid ""
-"How do I change stations? With the engine running, a three-finger flick "
-"right or left tunes. Radio on or off is under Radio and CB on the list."
 msgstr ""
 
 msgid ""
@@ -41185,6 +41220,28 @@ msgid ""
 msgstr ""
 "左バンパーを押したままにすると、ボタンの2段目を使えます。{pad_engine}でエンジンを操作し、{pad_fuel}で燃料を、{pad_speed"
 "_limit}で制限速度を読み上げます。"
+
+#~ msgid ""
+#~ "The radio plays while the engine runs. A three-finger flick right tunes "
+#~ "forward, and a three-finger flick left tunes backward."
+#~ msgstr "ラジオはエンジンがかかっている間に流れます。3本指で右にフリックすると先の局へ、3本指で左にフリックすると前の局へ選局します。"
+
+#~ msgid ""
+#~ "Radio and CB on the three-finger tap list turns the radio on or off, saves "
+#~ "favorites, and changes the radio volume and category. Categories include "
+#~ "route music, Freight Fate stations, favorites, and broadcast or web "
+#~ "stations."
+#~ msgstr ""
+#~ "3本指タップの一覧にある「ラジオと無線」で、ラジオのオンとオフ、お気に入りの保存、ラジオの音量とカテゴリーの変更ができます。カテゴリーには、ルートの音楽"
+#~ "、Freight Fateの局、お気に入り、放送局やウェブの局があります。"
+
+#~ msgid ""
+#~ "How do I change stations? With the engine running, a three-finger flick "
+#~ "right or left tunes. Radio on or off is under Radio and CB on the "
+#~ "three-finger tap list."
+#~ msgstr ""
+#~ "局を変えるにはどうすればいいですか？エンジンがかかっているとき、3本指で右か左にフリックすると選局します。ラジオのオンとオフは、3本指タップの一覧の「ラ"
+#~ "ジオと無線」にあります。"
 
 #~ msgid "{control_radio_favorite} saves or removes a favorite."
 #~ msgstr "{control_radio_favorite}でお気に入りに保存するか、外します。"

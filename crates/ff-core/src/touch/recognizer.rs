@@ -6,8 +6,8 @@
 //! rule for rule, so both phones meet the same gestures: the core rule (a
 //! flick is one step, a swipe and hold is continuous), the deep swipe, the
 //! still hold, the second finger while a pedal is held, the two- and
-//! three-finger taps and flicks, the two-finger scrub, the horn hold and the
-//! key turn. The thresholds are the iOS ones and the same settings tune
+//! three-finger taps, flicks and hold, the two-finger scrub, the horn hold
+//! and the key turn. The thresholds are the iOS ones and the same settings tune
 //! them. Where the two differed, the iPhone's behaviour was kept
 //! (`docs/ios/README.md`).
 //!
@@ -971,6 +971,18 @@ impl Recognizer {
                 self.flush_pending_tap();
                 self.emit(Gesture::HornHoldBegan);
                 Phase::Multi(multi)
+            }
+            // Three fingers held still: one press, and the rest of the
+            // sequence is spent, so the lift is neither a tap nor a flick.
+            Phase::Multi(multi)
+                if multi.fingers == 3
+                    && !multi.flicked
+                    && multi.hold_still
+                    && t - multi.settled >= HOLD_S =>
+            {
+                self.flush_pending_tap();
+                self.emit(Gesture::ThreeFingerHoldBegan);
+                Phase::Spent
             }
             other => other,
         };
