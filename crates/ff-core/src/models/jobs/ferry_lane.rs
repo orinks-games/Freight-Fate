@@ -263,6 +263,10 @@ pub struct FerryLoad {
     /// tractor's length, so a day boat too short for a loaded truck takes it.
     #[serde(default)]
     pub empty: bool,
+    /// The towns the drive to the port ran through, carried across the
+    /// crossing so the settlement can name the whole route.
+    #[serde(default)]
+    pub to_port_cities: Vec<String>,
 }
 
 impl FerryLoad {

@@ -116,6 +116,7 @@ fn the_fare_passes_through_the_payout_untouched() {
         passage: FerryPassage::None,
         final_stop: None,
         empty: false,
+        to_port_cities: Vec::new(),
     });
     // On time: the bonus is on the freight's pay, not the ship's ticket.
     assert!((job.payout(100.0, 0.0, 0.15) - (360.0 * 1.15 + 4540.0)).abs() < 0.01);

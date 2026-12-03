@@ -434,6 +434,7 @@ pub fn ferry_reposition(
             passage: FerryPassage::None,
             final_stop: None,
             empty: true,
+            to_port_cities: Vec::new(),
         });
         return Some(job);
     }

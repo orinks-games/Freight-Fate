@@ -264,9 +264,22 @@ fare; the driver's pay follows the assigned-reposition rule, which pays empty
 miles driven, and none are driven. Accepting boards at once on the next
 sailing, through the same shared core, with the carrier as payer. The truck
 crosses with no trailer, so it is booked at the tractor's length
-(`FerryLoad::empty`) on the first boat that takes it, a day boat included:
-Skagway to Juneau leaves the same afternoon instead of waiting for the
-Bellingham ship.
+(`FerryLoad::empty`): the route must still be one that carries loads, and
+the sailing is the first that takes the tractor, a day boat included
+(Skagway to Juneau leaves the same afternoon instead of waiting for the
+Bellingham ship).
+
+### What a ferry load says (Brief D, ruling 2)
+
+Job details say the two drives apart, in place of the trip line: "To the
+ferry: about {hours} driving hours." with the trip line's endings (break,
+one sleep, several sleeps, the co-driver for a team load), then "After the
+ferry: about {hours} driving hours.", planned on a rested clock with no
+ending. A part under a tenth of an hour has no line. Dispatch's fit is
+unchanged. The settlement's route names the crossing: the road to the port,
+"the ferry to" the far port town, then the road after it without that town.
+The first drive's towns ride across in `FerryLoad::to_port_cities`, so a
+save and Continue speak the same line.
 
 ### Towns with no road (Brief D)
 
