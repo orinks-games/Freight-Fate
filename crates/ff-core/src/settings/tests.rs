@@ -104,9 +104,9 @@ fn the_struct_carries_the_persisted_fields_in_python_order() {
     // main_backend (2026-11-17), cloud_resume, and left_bumper_layer
     // (2026-11-18), the two tilt fields, outside_volume,
     // road_surface_volume and touch_shared_recogniser (2026-11-22), and
-    // touch_tilt_dead_degrees (2026-11-24), and other_apps_audio
-    // (2026-12-03).
-    assert_eq!(Settings::FIELD_NAMES.len(), 112);
+    // touch_tilt_dead_degrees (2026-11-24), other_apps_audio
+    // (2026-12-03), and touch_menu_bindings (2026-12-04).
+    assert_eq!(Settings::FIELD_NAMES.len(), 113);
     assert_eq!(Settings::FIELD_NAMES[0], "online_services");
     assert_eq!(Settings::FIELD_NAMES[86], "settings_layout_notice_from");
     let pairs = Settings::default().ordered_values();
@@ -162,7 +162,7 @@ fn the_defaults_match_the_python_dataclass() {
         "profile_sharing_pending_off": false, "cloud_saves": false, "cloud_resume": false,
         "controller_enabled": true, "menu_accelerator_keys": false, "haptics_enabled": true, "online_offer_seen": false,
         "settings_version": 3, "settings_layout_notice_from": -1,
-        "key_bindings": "", "pad_bindings": "", "touch_bindings": "",
+        "key_bindings": "", "pad_bindings": "", "touch_bindings": "", "touch_menu_bindings": "",
         "touch_haptics": true, "touch_practice_offered": false,
         "touch_flick_points": 30.0, "touch_flick_ms": 150.0, "touch_deep_swipe_factor": 3.0,
         "touch_still_hold_ms": 500.0, "touch_rotate_degrees": 30.0, "touch_parking_brake_mph": 1.0,
@@ -257,7 +257,7 @@ fn the_file_text_is_what_json_dump_wrote() {
     let text = s.to_file_text();
     assert!(text.starts_with("{\n  \"online_services\": true,\n  \"imperial_units\": true,\n"));
     assert!(text.ends_with(
-        "  \"pad_bindings\": \"\",\n  \"touch_bindings\": \"\",\n  \"touch_haptics\": true,\n  \"touch_practice_offered\": false,\n  \
+        "  \"pad_bindings\": \"\",\n  \"touch_bindings\": \"\",\n  \"touch_menu_bindings\": \"\",\n  \"touch_haptics\": true,\n  \"touch_practice_offered\": false,\n  \
          \"touch_flick_points\": 30.0,\n  \"touch_flick_ms\": 150.0,\n  \
          \"touch_deep_swipe_factor\": 3.0,\n  \"touch_still_hold_ms\": 500.0,\n  \
          \"touch_rotate_degrees\": 30.0,\n  \"touch_parking_brake_mph\": 1.0,\n  \

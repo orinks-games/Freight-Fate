@@ -1288,6 +1288,37 @@ impl App {
             Route::Lift => {
                 self.state_takes_gesture(gesture);
             }
+            Route::Menu(row) => {
+                let command = self
+                    .ctx
+                    .bindings
+                    .menu_command(row)
+                    .unwrap_or(crate::bindings::MenuCommand::Nothing);
+                self.run_menu_command(command);
+            }
+        }
+    }
+
+    /// Run a menu command a gesture ran: Stop speech stops it, the screen
+    /// answers what it takes (Read it again, Resume from pause), and a
+    /// command it leaves goes to it as its key, the way a keyboard player
+    /// presses it.
+    fn run_menu_command(&mut self, command: crate::bindings::MenuCommand) {
+        if command == crate::bindings::MenuCommand::StopSpeech {
+            self.ctx.stop_speech();
+            return;
+        }
+        if let Some(state) = self.ctx.state() {
+            let taken = state
+                .borrow_mut()
+                .handle_menu_command(&mut self.ctx, command);
+            self.ctx.run_deferred();
+            if taken {
+                return;
+            }
+        }
+        if let Some(key) = command.key() {
+            self.press_touch_keys(crate::touch::key_press(key));
         }
     }
 

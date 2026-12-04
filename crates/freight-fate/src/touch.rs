@@ -12,9 +12,10 @@
 //! the command the player's touch bindings give it
 //! ([`crate::bindings::KeyBindings::resolve`]), and a hold keeps a held
 //! control (gas, brake, steering) pressed until it lifts
-//! ([`ff_core::touch_holds`]); menus move the way VoiceOver does, and every
-//! other screen, or a gesture with no binding, gets the key a keyboard
-//! player would press. Nothing here touches UIKit, so the whole mapping is
+//! ([`ff_core::touch_holds`]); a menu runs the menu command on the gesture
+//! ([`crate::bindings::KeyBindings::menu_command`]), by default moving the
+//! way VoiceOver does; and every other screen, or a gesture with no
+//! binding, gets the key a keyboard player would press. Nothing here touches UIKit, so the whole mapping is
 //! tested on every platform.
 
 pub mod fingers;
@@ -136,6 +137,8 @@ pub enum Route {
     /// Every finger lifted and no hold had anything pressed: tell the
     /// screen. (A lift that let go of a held control ends there.)
     Lift,
+    /// Run the menu command the player has on this gesture's menu row.
+    Menu(Gesture),
 }
 
 /// The one place a gesture's meaning is chosen, by the screen's mode.
@@ -180,24 +183,21 @@ pub fn route(mode: TouchMode, gesture: Gesture) -> Route {
     }
 }
 
-/// A menu, the way VoiceOver moves: flick right and left step through the
-/// rows, flick up and down change the value on the row. A swipe and hold,
-/// and the deep swipe, are the flick in their direction, pressed once.
-/// VoiceOver's own swipes on the adjustable element (with direct touch off)
-/// stay on Up and Down, since they are then the only way through a list.
-/// Tap reads the focused row again and the two-finger double tap pauses, so
-/// both go to the screen and press nothing it does not take.
+/// A menu, the way VoiceOver moves by default: flick right and left step
+/// through the rows, flick up and down change the value on the row. Every
+/// gesture with a menu row runs the menu command the player has on it
+/// ([`crate::bindings::MenuCommand`]); a swipe and hold, and the deep
+/// swipe, run what the flick in their direction runs, once. What has no row
+/// stays fixed: VoiceOver's own swipes on the adjustable element (with
+/// direct touch off) stay on Up and Down, since they are then the only way
+/// through a list, its double tap chooses, and the scrub goes back.
 fn menu_route(gesture: Gesture) -> Route {
     use Gesture as G;
+    let row = crate::bindings::menu_follows(gesture);
+    if crate::bindings::menu_row(row).is_some() {
+        return Route::Menu(row);
+    }
     match gesture {
-        G::SwipeRight | G::HoldRightBegan | G::SecondSteerRightBegan => {
-            Route::Screen(Some(Key::Down))
-        }
-        G::SwipeLeft | G::HoldLeftBegan | G::SecondSteerLeftBegan => Route::Screen(Some(Key::Up)),
-        G::SwipeUp | G::HoldUpperBegan => Route::Screen(Some(Key::Right)),
-        G::SwipeDown | G::HoldLowerBegan | G::DeepSwipeDownBegan => Route::Screen(Some(Key::Left)),
-        G::Tap | G::MagicTap => Route::Screen(None),
-        G::TwoFingerTap => Route::StopSpeech,
         G::StillHoldBegan | G::HornHoldBegan | G::EmergencyBrakeHoldBegan => Route::Nothing,
         other => Route::Screen(other.key()),
     }

@@ -13,10 +13,10 @@ use std::sync::{Arc, Mutex};
 use ff_core::pyfmt::fmt_f;
 use ff_core::settings::Settings;
 
+use crate::bindings::MenuCommand;
 use crate::app::{version, GameContext, Say};
 use crate::impl_state_for_menu;
 use crate::states::base::{InputEvent, Key, Menu, MenuCore, MenuItem, State};
-use crate::touch::Gesture;
 use crate::updater::{self, DownloadError, Install, Phase, Staged, UpdateInfo};
 
 /// Background release check; poll [`UpdateChecker::is_done`] from the main
@@ -343,9 +343,9 @@ impl State for WhatsNewState {
         self.enter(ctx);
     }
 
-    /// A tap reads the current line again.
-    fn handle_gesture(&mut self, ctx: &mut GameContext, gesture: Gesture) -> bool {
-        if gesture != Gesture::Tap {
+    /// Read it again reads the current line again.
+    fn handle_menu_command(&mut self, ctx: &mut GameContext, command: MenuCommand) -> bool {
+        if command != MenuCommand::ReadAgain {
             return false;
         }
         if let Some(line) = usize::try_from(self.line)

@@ -1,11 +1,11 @@
 //! The spoken manual: `HELP_PAGES` and the page-by-page, line-by-line
 //! [`HelpState`] reader (port of `freight_fate/states/main_menu_help.py`).
 
+use crate::bindings::MenuCommand;
 use crate::app::GameContext;
 use crate::bindings::Action;
 use crate::states::base::{InputEvent, Key, State};
 use crate::states::main_menu::ShortcutDevice;
-use crate::touch::Gesture;
 
 use super::main_menu_help_moved::{render_touch, touch_line};
 use super::main_menu_help_phone::{touch_page, PHONE_LINES};
@@ -576,9 +576,9 @@ impl State for HelpState {
         }
     }
 
-    /// A tap reads the current line again.
-    fn handle_gesture(&mut self, ctx: &mut GameContext, gesture: Gesture) -> bool {
-        if gesture != Gesture::Tap {
+    /// Read it again reads the current line again.
+    fn handle_menu_command(&mut self, ctx: &mut GameContext, command: MenuCommand) -> bool {
+        if command != MenuCommand::ReadAgain {
             return false;
         }
         let (_, lines) = help_page(ctx, self.page);

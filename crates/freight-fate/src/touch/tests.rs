@@ -310,9 +310,23 @@ fn every_gesture_has_a_route_on_every_screen() {
             );
         }
     }
+    // The menu column is the fixed match menus had before their gestures
+    // could move: with the default layout, a menu row's command does what
+    // that match did.
+    let defaults = crate::bindings::KeyBindings::default();
+    let as_before = |route: Route| match route {
+        R::Menu(gesture) => match defaults.menu_command(gesture) {
+            Some(crate::bindings::MenuCommand::StopSpeech) => R::StopSpeech,
+            Some(command) => R::Screen(command.key()),
+            None => panic!("{gesture:?} routed to a menu row it does not have"),
+        },
+        other => other,
+    };
     for (gesture, menu, field, wheel) in table {
         for (mode, expected) in [(M::Menu, menu), (M::Field, field), (M::Wheel, wheel)] {
-            assert_eq!(route(mode, *gesture), *expected, "{gesture:?} in {mode:?}");
+            let got = route(mode, *gesture);
+            let got = if mode == M::Menu { as_before(got) } else { got };
+            assert_eq!(got, *expected, "{gesture:?} in {mode:?}");
         }
         let practice = route(M::Practice, *gesture);
         let keyboard = matches!(

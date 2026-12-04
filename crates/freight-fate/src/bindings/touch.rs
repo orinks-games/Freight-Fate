@@ -24,9 +24,14 @@ use super::{entries, Action, KeyBindings};
 use crate::touch::Gesture;
 use ff_core::touch_holds::HeldControl;
 
+mod menu;
 mod table;
 mod words;
 
+pub use menu::{
+    menu_follows, menu_row, MenuCommand, MenuRow, MenuSet, MENU_GROUPS, MENU_ROWS, MUST_KEEP,
+};
+pub(super) use menu::{parse_menu, saved_menu};
 pub use table::{Carry, Practice, TouchGroup, TouchLayer, TouchRow};
 pub use words::{PairWords, TouchForm};
 
@@ -615,9 +620,11 @@ impl KeyBindings {
         touch_rows().any(|row| self.runs(row, command))
     }
 
-    /// Every row back to its default: the whole saved layout is cleared.
+    /// Every row back to its default, at the wheel and in menus: the whole
+    /// saved layout is cleared.
     pub fn reset_touch(&mut self) {
         self.touch.clear();
+        self.touch_menu.clear();
     }
 
     /// The moved rows as the settings file stores them, for the agent
