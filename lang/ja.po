@@ -14466,6 +14466,9 @@ msgstr "アクセル"
 msgid "spent"
 msgstr ""
 
+msgid "straighten"
+msgstr "straighten"
+
 msgid "menu"
 msgstr "menu"
 
@@ -14672,9 +14675,6 @@ msgstr "オンラインサービス"
 
 msgid "volumes and voice"
 msgstr "音量と声"
-
-msgid "Lane keeping is on full. Flick left or right to change lanes."
-msgstr "レーンキープはフルです。左右にフリックすると車線を変えます。"
 
 msgid "Controller connected."
 msgstr "コントローラーが接続されました。"
@@ -15031,9 +15031,6 @@ msgstr "左にハンドルを切る"
 msgid "Steer right"
 msgstr "右にハンドルを切る"
 
-msgid "straighten"
-msgstr "straighten"
-
 msgid "Straighten up"
 msgstr "まっすぐに戻す"
 
@@ -15309,27 +15306,6 @@ msgstr "なし"
 msgid "a second-finger {motion} while holding {pedal}"
 msgstr "{pedal}を押さえたまま、2本目の指で{motion}"
 
-msgid "Swipe up and hold"
-msgstr "上にスワイプして長押し"
-
-msgid "a swipe up and hold"
-msgstr "上にスワイプして長押し"
-
-msgid "Swipe down and hold"
-msgstr "下にスワイプして長押し"
-
-msgid "Swipe down deep and hold"
-msgstr "下に深くスワイプして長押し"
-
-msgid "Hold two fingers"
-msgstr "2本指で長押し"
-
-msgid "Hold one finger still for half a second"
-msgstr ""
-
-msgid "a still hold for half a second"
-msgstr "動かさずに半秒長押し"
-
 msgid "Tap with three fingers, then double tap"
 msgstr "3本指でタップしてから、ダブルタップ"
 
@@ -15412,6 +15388,60 @@ msgstr "右にフリック"
 msgid "Change lanes right"
 msgstr "右に車線変更"
 
+msgid "Swipe up and hold"
+msgstr "上にスワイプして長押し"
+
+msgid "a swipe up and hold"
+msgstr "上にスワイプして長押し"
+
+msgid "Swipe up and hold: gas. Lift to coast."
+msgstr "上にスワイプして長押し：アクセル。指を離すと惰性で走ります。"
+
+msgid "Swipe down and hold"
+msgstr "下にスワイプして長押し"
+
+msgid "Swipe down and hold: brake."
+msgstr "下にスワイプして長押し：ブレーキ。"
+
+msgid "Swipe left and hold"
+msgstr ""
+
+msgid "a swipe left and hold"
+msgstr ""
+
+msgid "Swipe left and hold: steer left."
+msgstr "左にスワイプして長押し：左へ操舵。"
+
+msgid "Swipe right and hold"
+msgstr ""
+
+msgid "a swipe right and hold"
+msgstr ""
+
+msgid "Swipe right and hold: steer right."
+msgstr "右にスワイプして長押し：右へ操舵。"
+
+msgid "Deep swipe down"
+msgstr ""
+
+msgid "Swipe down deep and hold"
+msgstr "下に深くスワイプして長押し"
+
+msgid "Deep swipe down: emergency brake, or the parking brake when stopped."
+msgstr "下に深くスワイプ：非常ブレーキ、停止中は駐車ブレーキ。"
+
+msgid "Hold still"
+msgstr ""
+
+msgid "Hold one finger still for half a second"
+msgstr ""
+
+msgid "a still hold for half a second"
+msgstr "動かさずに半秒長押し"
+
+msgid "Hold still: straighten the wheel."
+msgstr "動かさずに長押し：ハンドルをまっすぐにします。"
+
 msgid "Two-finger tap"
 msgstr "2本指でタップ"
 
@@ -15459,6 +15489,15 @@ msgstr ""
 
 msgid "a two-finger flick right"
 msgstr ""
+
+msgid "Two-finger hold"
+msgstr ""
+
+msgid "Hold two fingers"
+msgstr "2本指で長押し"
+
+msgid "Two-finger hold: horn."
+msgstr "2本指で長押し：クラクション。"
 
 msgid "Two-finger turn right"
 msgstr ""
@@ -22107,6 +22146,9 @@ msgstr "エア{air_pressure_psi} psi、{pressure}、{brake}、{compressor}"
 
 msgid "Parking brake set."
 msgstr "駐車ブレーキをかけました。"
+
+msgid "Lane keeping is on full. Flick left or right to change lanes."
+msgstr "レーンキープはフルです。左右にフリックすると車線を変えます。"
 
 msgid "Engine already running."
 msgstr "エンジンはもうかかっています。"
@@ -34963,9 +35005,26 @@ msgid ""
 "down with two fingers to keep the one it has."
 msgstr ""
 
+#. one sentence of a longer line
+msgid "Put it on another gesture first."
+msgstr ""
+
+#. placeholders: {label}
+#. one sentence of a longer line
+msgid "{label} needs a gesture."
+msgstr ""
+
+#. placeholders: {label}
+msgid "{label} needs a gesture. Put it on another gesture first."
+msgstr ""
+
 #. placeholders: {gesture_name}, {label}
 msgid "{gesture_name} now runs {label}."
 msgstr "{gesture_name}で{label}を実行するようになりました。"
+
+#. placeholders: {gesture_name}, {label}
+msgid " {gesture_name} now runs {label}."
+msgstr ""
 
 #. placeholders: {label}
 msgid " {label} has no gesture now."
@@ -35164,35 +35223,8 @@ msgstr "長さ{points}。深いスワイプは{touch_deep_swipe_points}から始
 msgid "The deep swipe starts at {touch_deep_swipe_points}."
 msgstr "深いスワイプは{touch_deep_swipe_points}から始まります。"
 
-msgid "Swipe up and hold: gas. Lift to coast."
-msgstr "上にスワイプして長押し：アクセル。指を離すと惰性で走ります。"
-
-msgid "Swipe down and hold: brake."
-msgstr "下にスワイプして長押し：ブレーキ。"
-
-msgid "Swipe left and hold: steer left."
-msgstr "左にスワイプして長押し：左へ操舵。"
-
-msgid "Swipe right and hold: steer right."
-msgstr "右にスワイプして長押し：右へ操舵。"
-
-msgid "Deep swipe down: emergency brake, or the parking brake when stopped."
-msgstr "下に深くスワイプ：非常ブレーキ、停止中は駐車ブレーキ。"
-
-msgid "Hold still: straighten the wheel."
-msgstr "動かさずに長押し：ハンドルをまっすぐにします。"
-
 msgid "Emergency brake."
 msgstr "非常ブレーキ。"
-
-msgid "Two-finger hold: horn."
-msgstr "2本指で長押し：クラクション。"
-
-msgid "Second finger, hold left: steer left."
-msgstr "2本目の指で左を長押し：左へ操舵。"
-
-msgid "Second finger, hold right: steer right."
-msgstr "2本目の指で右を長押し：右へ操舵。"
 
 msgid "Practice touch gestures?"
 msgstr "タッチジェスチャーを練習しますか？"
@@ -35220,6 +35252,20 @@ msgstr "上にスワイプ"
 
 msgid "Swipe down"
 msgstr "下にスワイプ"
+
+#. placeholders: {label}
+msgid "Second finger, hold left: {label}."
+msgstr ""
+
+#. placeholders: {label}
+msgid "Second finger, hold right: {label}."
+msgstr ""
+
+msgid "Second finger, hold left: steer left."
+msgstr "2本目の指で左を長押し：左へ操舵。"
+
+msgid "Second finger, hold right: steer right."
+msgstr "2本目の指で右を長押し：右へ操舵。"
 
 msgid "Move up"
 msgstr "上に移動"

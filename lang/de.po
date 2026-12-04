@@ -16053,6 +16053,9 @@ msgstr "Gas"
 msgid "spent"
 msgstr ""
 
+msgid "straighten"
+msgstr "straighten"
+
 msgid "menu"
 msgstr "menu"
 
@@ -16278,11 +16281,6 @@ msgstr "Onlinedienste"
 
 msgid "volumes and voice"
 msgstr "Lautstärken und Stimme"
-
-msgid "Lane keeping is on full. Flick left or right to change lanes."
-msgstr ""
-"Die Spurhaltung steht auf voll. Wisch nach links oder rechts, um die Spur "
-"zu wechseln."
 
 msgid "Controller connected."
 msgstr "Controller verbunden."
@@ -16655,9 +16653,6 @@ msgstr "Nach links lenken"
 msgid "Steer right"
 msgstr "Nach rechts lenken"
 
-msgid "straighten"
-msgstr "straighten"
-
 msgid "Straighten up"
 msgstr "Geradeaus richten"
 
@@ -16934,27 +16929,6 @@ msgstr "Nichts"
 msgid "a second-finger {motion} while holding {pedal}"
 msgstr "{motion} mit einem zweiten Finger, während du {pedal} hältst"
 
-msgid "Swipe up and hold"
-msgstr "Wische nach oben und halte"
-
-msgid "a swipe up and hold"
-msgstr "ein Wischen nach oben und Halten"
-
-msgid "Swipe down and hold"
-msgstr "Wische nach unten und halte"
-
-msgid "Swipe down deep and hold"
-msgstr "Wische tief nach unten und halte"
-
-msgid "Hold two fingers"
-msgstr "Halte zwei Finger gedrückt"
-
-msgid "Hold one finger still for half a second"
-msgstr ""
-
-msgid "a still hold for half a second"
-msgstr "ein ruhiges Halten für eine halbe Sekunde"
-
 msgid "Tap with three fingers, then double tap"
 msgstr "Tippe mit drei Fingern, dann doppelt"
 
@@ -17037,6 +17011,61 @@ msgstr "ein Wischen nach rechts"
 msgid "Change lanes right"
 msgstr "Spur nach rechts wechseln"
 
+msgid "Swipe up and hold"
+msgstr "Wische nach oben und halte"
+
+msgid "a swipe up and hold"
+msgstr "ein Wischen nach oben und Halten"
+
+msgid "Swipe up and hold: gas. Lift to coast."
+msgstr "Nach oben wischen und halten: Gas. Loslassen zum Rollen."
+
+msgid "Swipe down and hold"
+msgstr "Wische nach unten und halte"
+
+msgid "Swipe down and hold: brake."
+msgstr "Nach unten wischen und halten: Bremse."
+
+msgid "Swipe left and hold"
+msgstr ""
+
+msgid "a swipe left and hold"
+msgstr ""
+
+msgid "Swipe left and hold: steer left."
+msgstr "Nach links wischen und halten: nach links lenken."
+
+msgid "Swipe right and hold"
+msgstr ""
+
+msgid "a swipe right and hold"
+msgstr ""
+
+msgid "Swipe right and hold: steer right."
+msgstr "Nach rechts wischen und halten: nach rechts lenken."
+
+msgid "Deep swipe down"
+msgstr ""
+
+msgid "Swipe down deep and hold"
+msgstr "Wische tief nach unten und halte"
+
+msgid "Deep swipe down: emergency brake, or the parking brake when stopped."
+msgstr ""
+"Tief nach unten wischen: Notbremse, oder im Stand die Feststellbremse."
+
+msgid "Hold still"
+msgstr ""
+
+msgid "Hold one finger still for half a second"
+msgstr ""
+
+msgid "a still hold for half a second"
+msgstr "ein ruhiges Halten für eine halbe Sekunde"
+
+msgid "Hold still: straighten the wheel."
+msgstr "Still halten: Lenkrad gerade stellen."
+
 msgid "Two-finger tap"
 msgstr "Mit zwei Fingern tippen"
 
@@ -17084,6 +17113,15 @@ msgstr ""
 
 msgid "a two-finger flick right"
 msgstr ""
+
+msgid "Two-finger hold"
+msgstr ""
+
+msgid "Hold two fingers"
+msgstr "Halte zwei Finger gedrückt"
+
+msgid "Two-finger hold: horn."
+msgstr "Mit zwei Fingern halten: Hupe."
 
 msgid "Two-finger turn right"
 msgstr ""
@@ -24486,6 +24524,11 @@ msgstr "Luftdruck {air_pressure_psi} psi, {pressure}, {brake}, {compressor}"
 
 msgid "Parking brake set."
 msgstr "Feststellbremse angezogen."
+
+msgid "Lane keeping is on full. Flick left or right to change lanes."
+msgstr ""
+"Die Spurhaltung steht auf voll. Wisch nach links oder rechts, um die Spur "
+"zu wechseln."
 
 msgid "Engine already running."
 msgstr "Motor läuft schon."
@@ -38729,9 +38772,26 @@ msgid ""
 "down with two fingers to keep the one it has."
 msgstr ""
 
+#. one sentence of a longer line
+msgid "Put it on another gesture first."
+msgstr ""
+
+#. placeholders: {label}
+#. one sentence of a longer line
+msgid "{label} needs a gesture."
+msgstr ""
+
+#. placeholders: {label}
+msgid "{label} needs a gesture. Put it on another gesture first."
+msgstr ""
+
 #. placeholders: {gesture_name}, {label}
 msgid "{gesture_name} now runs {label}."
 msgstr "{gesture_name} führt jetzt {label} aus."
+
+#. placeholders: {gesture_name}, {label}
+msgid " {gesture_name} now runs {label}."
+msgstr ""
 
 #. placeholders: {label}
 msgid " {label} has no gesture now."
@@ -38938,36 +38998,8 @@ msgstr ""
 msgid "The deep swipe starts at {touch_deep_swipe_points}."
 msgstr "Tiefes Wischen beginnt bei {touch_deep_swipe_points}."
 
-msgid "Swipe up and hold: gas. Lift to coast."
-msgstr "Nach oben wischen und halten: Gas. Loslassen zum Rollen."
-
-msgid "Swipe down and hold: brake."
-msgstr "Nach unten wischen und halten: Bremse."
-
-msgid "Swipe left and hold: steer left."
-msgstr "Nach links wischen und halten: nach links lenken."
-
-msgid "Swipe right and hold: steer right."
-msgstr "Nach rechts wischen und halten: nach rechts lenken."
-
-msgid "Deep swipe down: emergency brake, or the parking brake when stopped."
-msgstr ""
-"Tief nach unten wischen: Notbremse, oder im Stand die Feststellbremse."
-
-msgid "Hold still: straighten the wheel."
-msgstr "Still halten: Lenkrad gerade stellen."
-
 msgid "Emergency brake."
 msgstr "Notbremse."
-
-msgid "Two-finger hold: horn."
-msgstr "Mit zwei Fingern halten: Hupe."
-
-msgid "Second finger, hold left: steer left."
-msgstr "Zweiter Finger, links halten: nach links lenken."
-
-msgid "Second finger, hold right: steer right."
-msgstr "Zweiter Finger, rechts halten: nach rechts lenken."
 
 msgid "Practice touch gestures?"
 msgstr "Touch-Gesten üben?"
@@ -38996,6 +39028,20 @@ msgstr "Nach oben wischen"
 
 msgid "Swipe down"
 msgstr "Nach unten wischen"
+
+#. placeholders: {label}
+msgid "Second finger, hold left: {label}."
+msgstr ""
+
+#. placeholders: {label}
+msgid "Second finger, hold right: {label}."
+msgstr ""
+
+msgid "Second finger, hold left: steer left."
+msgstr "Zweiter Finger, links halten: nach links lenken."
+
+msgid "Second finger, hold right: steer right."
+msgstr "Zweiter Finger, rechts halten: nach rechts lenken."
 
 msgid "Move up"
 msgstr "Nach oben"

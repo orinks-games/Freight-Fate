@@ -14269,6 +14269,9 @@ msgstr "油门"
 msgid "spent"
 msgstr ""
 
+msgid "straighten"
+msgstr "回正"
+
 msgid "menu"
 msgstr "menu"
 
@@ -14470,9 +14473,6 @@ msgstr "在线服务"
 
 msgid "volumes and voice"
 msgstr "音量和语音"
-
-msgid "Lane keeping is on full. Flick left or right to change lanes."
-msgstr "车道保持为完全。向左或向右轻扫来换道。"
 
 msgid "Controller connected."
 msgstr "手柄已连接。"
@@ -14824,9 +14824,6 @@ msgstr "向左转向"
 msgid "Steer right"
 msgstr "向右转向"
 
-msgid "straighten"
-msgstr "回正"
-
 msgid "Straighten up"
 msgstr "回正方向"
 
@@ -15102,27 +15099,6 @@ msgstr "无"
 msgid "a second-finger {motion} while holding {pedal}"
 msgstr "按住{pedal}时另一根手指{motion}"
 
-msgid "Swipe up and hold"
-msgstr "向上滑动并按住"
-
-msgid "a swipe up and hold"
-msgstr "上滑并按住"
-
-msgid "Swipe down and hold"
-msgstr "向下滑动并按住"
-
-msgid "Swipe down deep and hold"
-msgstr "向下长滑并按住"
-
-msgid "Hold two fingers"
-msgstr "双指按住"
-
-msgid "Hold one finger still for half a second"
-msgstr ""
-
-msgid "a still hold for half a second"
-msgstr "静止按住半秒"
-
 msgid "Tap with three fingers, then double tap"
 msgstr "三指轻点，然后双击"
 
@@ -15205,6 +15181,60 @@ msgstr "向右轻扫"
 msgid "Change lanes right"
 msgstr "向右变道"
 
+msgid "Swipe up and hold"
+msgstr "向上滑动并按住"
+
+msgid "a swipe up and hold"
+msgstr "上滑并按住"
+
+msgid "Swipe up and hold: gas. Lift to coast."
+msgstr "向上滑动并按住：油门。抬起手指就滑行。"
+
+msgid "Swipe down and hold"
+msgstr "向下滑动并按住"
+
+msgid "Swipe down and hold: brake."
+msgstr "向下滑动并按住：刹车。"
+
+msgid "Swipe left and hold"
+msgstr ""
+
+msgid "a swipe left and hold"
+msgstr ""
+
+msgid "Swipe left and hold: steer left."
+msgstr "向左滑动并按住：向左转向。"
+
+msgid "Swipe right and hold"
+msgstr ""
+
+msgid "a swipe right and hold"
+msgstr ""
+
+msgid "Swipe right and hold: steer right."
+msgstr "向右滑动并按住：向右转向。"
+
+msgid "Deep swipe down"
+msgstr ""
+
+msgid "Swipe down deep and hold"
+msgstr "向下长滑并按住"
+
+msgid "Deep swipe down: emergency brake, or the parking brake when stopped."
+msgstr "向下深滑：紧急制动，停车时则是驻车制动。"
+
+msgid "Hold still"
+msgstr ""
+
+msgid "Hold one finger still for half a second"
+msgstr ""
+
+msgid "a still hold for half a second"
+msgstr "静止按住半秒"
+
+msgid "Hold still: straighten the wheel."
+msgstr "按住不动：回正方向盘。"
+
 msgid "Two-finger tap"
 msgstr "双指轻点"
 
@@ -15252,6 +15282,15 @@ msgstr ""
 
 msgid "a two-finger flick right"
 msgstr ""
+
+msgid "Two-finger hold"
+msgstr ""
+
+msgid "Hold two fingers"
+msgstr "双指按住"
+
+msgid "Two-finger hold: horn."
+msgstr "双指按住：喇叭。"
 
 msgid "Two-finger turn right"
 msgstr ""
@@ -21824,6 +21863,9 @@ msgstr "气压{air_pressure_psi} psi，{pressure}，{brake}，{compressor}"
 
 msgid "Parking brake set."
 msgstr "驻车制动已拉上。"
+
+msgid "Lane keeping is on full. Flick left or right to change lanes."
+msgstr "车道保持为完全。向左或向右轻扫来换道。"
 
 msgid "Engine already running."
 msgstr "发动机已经在运转了。"
@@ -34498,9 +34540,26 @@ msgid ""
 "down with two fingers to keep the one it has."
 msgstr ""
 
+#. one sentence of a longer line
+msgid "Put it on another gesture first."
+msgstr ""
+
+#. placeholders: {label}
+#. one sentence of a longer line
+msgid "{label} needs a gesture."
+msgstr ""
+
+#. placeholders: {label}
+msgid "{label} needs a gesture. Put it on another gesture first."
+msgstr ""
+
 #. placeholders: {gesture_name}, {label}
 msgid "{gesture_name} now runs {label}."
 msgstr "{gesture_name}现在执行{label}。"
+
+#. placeholders: {gesture_name}, {label}
+msgid " {gesture_name} now runs {label}."
+msgstr ""
 
 #. placeholders: {label}
 msgid " {label} has no gesture now."
@@ -34693,35 +34752,8 @@ msgstr "长度{points}。长滑从{touch_deep_swipe_points}开始。"
 msgid "The deep swipe starts at {touch_deep_swipe_points}."
 msgstr "长滑从{touch_deep_swipe_points}开始。"
 
-msgid "Swipe up and hold: gas. Lift to coast."
-msgstr "向上滑动并按住：油门。抬起手指就滑行。"
-
-msgid "Swipe down and hold: brake."
-msgstr "向下滑动并按住：刹车。"
-
-msgid "Swipe left and hold: steer left."
-msgstr "向左滑动并按住：向左转向。"
-
-msgid "Swipe right and hold: steer right."
-msgstr "向右滑动并按住：向右转向。"
-
-msgid "Deep swipe down: emergency brake, or the parking brake when stopped."
-msgstr "向下深滑：紧急制动，停车时则是驻车制动。"
-
-msgid "Hold still: straighten the wheel."
-msgstr "按住不动：回正方向盘。"
-
 msgid "Emergency brake."
 msgstr "紧急制动。"
-
-msgid "Two-finger hold: horn."
-msgstr "双指按住：喇叭。"
-
-msgid "Second finger, hold left: steer left."
-msgstr "第二根手指，按住左侧：向左转向。"
-
-msgid "Second finger, hold right: steer right."
-msgstr "第二根手指，按住右侧：向右转向。"
 
 msgid "Practice touch gestures?"
 msgstr "要练习触摸手势吗？"
@@ -34748,6 +34780,20 @@ msgstr "向上滑动"
 
 msgid "Swipe down"
 msgstr "向下滑动"
+
+#. placeholders: {label}
+msgid "Second finger, hold left: {label}."
+msgstr ""
+
+#. placeholders: {label}
+msgid "Second finger, hold right: {label}."
+msgstr ""
+
+msgid "Second finger, hold left: steer left."
+msgstr "第二根手指，按住左侧：向左转向。"
+
+msgid "Second finger, hold right: steer right."
+msgstr "第二根手指，按住右侧：向右转向。"
 
 msgid "Move up"
 msgstr "上移"

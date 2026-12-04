@@ -7305,27 +7305,27 @@ msgstr ""
 msgid "a swipe up"
 msgstr ""
 
-#: crates/ff-core/src/input_hints.rs crates/freight-fate/src/bindings.rs crates/freight-fate/src/states/driving_controls/vehicle.rs crates/freight-fate/src/states/driving_core/tutorial.rs
+#: crates/ff-core/src/input_hints.rs crates/ff-core/src/touch_holds.rs crates/freight-fate/src/bindings.rs crates/freight-fate/src/states/driving_controls/vehicle.rs
 msgid "accelerate"
 msgstr ""
 
-#: crates/ff-core/src/input_hints.rs crates/freight-fate/src/bindings/touch.rs
+#: crates/ff-core/src/input_hints.rs crates/freight-fate/src/bindings/touch/table.rs
 msgid "a swipe down and hold"
 msgstr ""
 
-#: crates/ff-core/src/input_hints.rs crates/ff-core/src/touch/recognizer.rs crates/freight-fate/src/bindings/touch.rs crates/freight-fate/src/bindings.rs
+#: crates/ff-core/src/input_hints.rs crates/ff-core/src/touch/recognizer.rs crates/ff-core/src/touch_holds.rs crates/freight-fate/src/bindings/touch.rs
 msgid "brake"
 msgstr ""
 
-#: crates/ff-core/src/input_hints.rs crates/freight-fate/src/bindings/touch.rs
+#: crates/ff-core/src/input_hints.rs crates/freight-fate/src/bindings/touch/table.rs
 msgid "a deep swipe down"
 msgstr ""
 
-#: crates/ff-core/src/input_hints.rs crates/freight-fate/src/bindings/touch.rs
+#: crates/ff-core/src/input_hints.rs crates/freight-fate/src/bindings/touch/table.rs
 msgid "a two-finger hold"
 msgstr ""
 
-#: crates/ff-core/src/input_hints.rs crates/ff-core/src/touch/recognizer.rs crates/freight-fate/src/bindings.rs
+#: crates/ff-core/src/input_hints.rs crates/ff-core/src/touch/recognizer.rs crates/ff-core/src/touch_holds.rs crates/freight-fate/src/bindings.rs
 msgid "horn"
 msgstr ""
 
@@ -10396,7 +10396,7 @@ msgstr ""
 msgid "fifth"
 msgstr ""
 
-#: crates/ff-core/src/models/enforcement.rs crates/ff-core/src/speech_pacing.rs crates/freight-fate/src/states/driving_team.rs
+#: crates/ff-core/src/models/enforcement.rs crates/ff-core/src/speech_pacing.rs crates/ff-core/src/touch_holds.rs crates/freight-fate/src/states/driving_team.rs
 msgid "first"
 msgstr ""
 
@@ -10404,7 +10404,7 @@ msgstr ""
 msgid "fourth"
 msgstr ""
 
-#: crates/ff-core/src/models/enforcement.rs
+#: crates/ff-core/src/models/enforcement.rs crates/ff-core/src/touch_holds.rs
 msgid "second"
 msgstr ""
 
@@ -18083,6 +18083,10 @@ msgstr ""
 msgid "spent"
 msgstr ""
 
+#: crates/ff-core/src/touch_holds.rs crates/freight-fate/src/bindings.rs
+msgid "straighten"
+msgstr ""
+
 #: crates/ff-core/src/touch_mode.rs crates/freight-fate/src/states/city/terminal.rs crates/freight-fate/src/states/city_pickup.rs crates/freight-fate/src/states/driving_menu_states/facility_arrival.rs
 msgid "menu"
 msgstr ""
@@ -18328,10 +18332,6 @@ msgstr ""
 
 #: crates/freight-fate/src/app.rs
 msgid "volumes and voice"
-msgstr ""
-
-#: crates/freight-fate/src/app.rs
-msgid "Lane keeping is on full. Flick left or right to change lanes."
 msgstr ""
 
 #: crates/freight-fate/src/app.rs
@@ -18772,10 +18772,6 @@ msgid "Steer right"
 msgstr ""
 
 #: crates/freight-fate/src/bindings.rs
-msgid "straighten"
-msgstr ""
-
-#: crates/freight-fate/src/bindings.rs
 msgid "Straighten up"
 msgstr ""
 
@@ -19142,34 +19138,6 @@ msgid "a second-finger {motion} while holding {pedal}"
 msgstr ""
 
 #: crates/freight-fate/src/bindings/touch.rs
-msgid "Swipe up and hold"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "a swipe up and hold"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "Swipe down and hold"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "Swipe down deep and hold"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "Hold two fingers"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "Hold one finger still for half a second"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "a still hold for half a second"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
 msgid "Tap with three fingers, then double tap"
 msgstr ""
 
@@ -19278,6 +19246,78 @@ msgid "Change lanes right"
 msgstr ""
 
 #: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Swipe up and hold"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "a swipe up and hold"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Swipe up and hold: gas. Lift to coast."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Swipe down and hold"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Swipe down and hold: brake."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Swipe left and hold"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "a swipe left and hold"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Swipe left and hold: steer left."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Swipe right and hold"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "a swipe right and hold"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Swipe right and hold: steer right."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Deep swipe down"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Swipe down deep and hold"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Deep swipe down: emergency brake, or the parking brake when stopped."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Hold still"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Hold one finger still for half a second"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "a still hold for half a second"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Hold still: straighten the wheel."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
 msgid "Two-finger tap"
 msgstr ""
 
@@ -19339,6 +19379,18 @@ msgstr ""
 
 #: crates/freight-fate/src/bindings/touch/table.rs
 msgid "a two-finger flick right"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Two-finger hold"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Hold two fingers"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Two-finger hold: horn."
 msgstr ""
 
 #: crates/freight-fate/src/bindings/touch/table.rs
@@ -27407,6 +27459,10 @@ msgstr ""
 
 #: crates/freight-fate/src/states/driving_controls/touch.rs crates/freight-fate/src/states/driving_controls/vehicle.rs crates/freight-fate/src/states/driving_rest_states.rs crates/freight-fate/src/states/driving_updates/air.rs
 msgid "Parking brake set."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_controls/touch.rs
+msgid "Lane keeping is on full. Flick left or right to change lanes."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_controls/touch.rs
@@ -42856,9 +42912,30 @@ msgid ""
 "down with two fingers to keep the one it has."
 msgstr ""
 
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu/touch_gesture_groups.rs
+msgid "Put it on another gesture first."
+msgstr ""
+
+#. placeholders: {label}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu/touch_gesture_groups.rs
+msgid "{label} needs a gesture."
+msgstr ""
+
+#. placeholders: {label}
+#: crates/freight-fate/src/states/main_menu/touch_gesture_groups.rs
+msgid "{label} needs a gesture. Put it on another gesture first."
+msgstr ""
+
 #. placeholders: {gesture_name}, {label}
 #: crates/freight-fate/src/states/main_menu/touch_gesture_groups.rs
 msgid "{gesture_name} now runs {label}."
+msgstr ""
+
+#. placeholders: {gesture_name}, {label}
+#: crates/freight-fate/src/states/main_menu/touch_gesture_groups.rs
+msgid " {gesture_name} now runs {label}."
 msgstr ""
 
 #. placeholders: {label}
@@ -43096,43 +43173,7 @@ msgid "The deep swipe starts at {touch_deep_swipe_points}."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu/touch_practice.rs
-msgid "Swipe up and hold: gas. Lift to coast."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/touch_practice.rs
-msgid "Swipe down and hold: brake."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/touch_practice.rs
-msgid "Swipe left and hold: steer left."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/touch_practice.rs
-msgid "Swipe right and hold: steer right."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/touch_practice.rs
-msgid "Deep swipe down: emergency brake, or the parking brake when stopped."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/touch_practice.rs
-msgid "Hold still: straighten the wheel."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/touch_practice.rs
 msgid "Emergency brake."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/touch_practice.rs
-msgid "Two-finger hold: horn."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/touch_practice.rs
-msgid "Second finger, hold left: steer left."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/touch_practice.rs
-msgid "Second finger, hold right: steer right."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu/touch_practice.rs
@@ -43166,6 +43207,24 @@ msgstr ""
 
 #: crates/freight-fate/src/states/main_menu/touch_practice.rs
 msgid "Swipe down"
+msgstr ""
+
+#. placeholders: {label}
+#: crates/freight-fate/src/states/main_menu/touch_practice.rs
+msgid "Second finger, hold left: {label}."
+msgstr ""
+
+#. placeholders: {label}
+#: crates/freight-fate/src/states/main_menu/touch_practice.rs
+msgid "Second finger, hold right: {label}."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu/touch_practice.rs
+msgid "Second finger, hold left: steer left."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu/touch_practice.rs
+msgid "Second finger, hold right: steer right."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu/touch_practice.rs

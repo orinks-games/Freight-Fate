@@ -56,6 +56,7 @@ mod app_talking_keyboard;
 mod app_tilt_steering;
 mod app_touch_clutch;
 mod app_touch_gestures;
+mod app_touch_holds;
 mod app_touch_menus;
 mod app_touch_practice;
 mod app_touch_prompts;

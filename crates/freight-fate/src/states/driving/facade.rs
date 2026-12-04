@@ -102,6 +102,14 @@ impl State for DrivingState {
         self.handle_touch_gesture(ctx, gesture)
     }
 
+    fn touch_controls_released(
+        &mut self,
+        ctx: &mut GameContext,
+        released: &[ff_core::touch_holds::HeldControl],
+    ) {
+        self.touch_controls_let_go(ctx, released);
+    }
+
     fn handle_controller(&mut self, ctx: &mut GameContext, event: &InputEvent) {
         self.handle_controller_event(ctx, event);
     }

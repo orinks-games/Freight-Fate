@@ -54,7 +54,10 @@ impl App {
 
     fn apply_app_action(&mut self, action: AppAction) {
         match action {
-            AppAction::ReleaseControls => self.ctx.input.clear(),
+            AppAction::ReleaseControls => {
+                self.ctx.input.clear();
+                self.release_touch_holds(ff_core::touch_holds::HoldEvent::TakenAway);
+            }
             AppAction::PauseDrive => {
                 if let Some(state) = self.ctx.state() {
                     state.borrow_mut().on_app_leaving(&mut self.ctx);

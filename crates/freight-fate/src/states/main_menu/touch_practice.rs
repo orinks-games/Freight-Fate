@@ -145,18 +145,11 @@ impl GesturePractice {
 
     fn say_gesture(&self, ctx: &mut GameContext, gesture: Gesture) {
         let text = match gesture {
-            Gesture::HoldUpperBegan => "Swipe up and hold: gas. Lift to coast.".to_string(),
-            Gesture::HoldLowerBegan => "Swipe down and hold: brake.".to_string(),
-            Gesture::HoldLeftBegan => "Swipe left and hold: steer left.".to_string(),
-            Gesture::HoldRightBegan => "Swipe right and hold: steer right.".to_string(),
-            Gesture::DeepSwipeDownBegan => {
-                "Deep swipe down: emergency brake, or the parking brake when stopped.".to_string()
-            }
-            Gesture::StillHoldBegan => "Hold still: straighten the wheel.".to_string(),
             Gesture::EmergencyBrakeHoldBegan => "Emergency brake.".to_string(),
-            Gesture::HornHoldBegan => "Two-finger hold: horn.".to_string(),
-            Gesture::SecondSteerLeftBegan => "Second finger, hold left: steer left.".to_string(),
-            Gesture::SecondSteerRightBegan => "Second finger, hold right: steer right.".to_string(),
+            // A second finger's hold runs what the same hold runs alone.
+            Gesture::SecondSteerLeftBegan | Gesture::SecondSteerRightBegan => {
+                second_finger_line(ctx, gesture)
+            }
             Gesture::HoldEnded
             | Gesture::SecondSteerEnded
             | Gesture::KeyboardConnected
@@ -240,11 +233,27 @@ fn fixed_name(gesture: Gesture) -> &'static str {
 
 fn fixed_binding(ctx: &GameContext, gesture: Gesture) -> String {
     match gesture {
-        Gesture::HoldUpperBegan => ctx.control_name(Action::Accelerate),
-        Gesture::HoldLowerBegan => ctx.control_name(Action::Brake),
         Gesture::EmergencyBrakeHoldBegan => ctx.control_name(Action::EmergencyBrake),
-        Gesture::HornHoldBegan => ctx.control_name(Action::Horn),
         other => fixed_command(other).to_string(),
+    }
+}
+
+/// A second finger's swipe and hold: today's words while the one-finger
+/// hold it follows is at its default, else the command that hold runs.
+fn second_finger_line(ctx: &GameContext, gesture: Gesture) -> String {
+    let left = gesture == Gesture::SecondSteerLeftBegan;
+    let follows = crate::bindings::touch_follows(gesture);
+    let command = ctx.bindings.touch_command(follows);
+    let default = touch_row(follows).map(|row| row.default);
+    match (left, command) {
+        (true, Some(c)) if Some(c) != default => {
+            format!("Second finger, hold left: {}.", c.label())
+        }
+        (false, Some(c)) if Some(c) != default => {
+            format!("Second finger, hold right: {}.", c.label())
+        }
+        (true, _) => "Second finger, hold left: steer left.".to_string(),
+        (false, _) => "Second finger, hold right: steer right.".to_string(),
     }
 }
 

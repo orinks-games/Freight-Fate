@@ -16052,6 +16052,9 @@ msgstr "acelerador"
 msgid "spent"
 msgstr ""
 
+msgid "straighten"
+msgstr "straighten"
+
 msgid "menu"
 msgstr "menu"
 
@@ -16278,11 +16281,6 @@ msgstr "servicios en línea"
 
 msgid "volumes and voice"
 msgstr "volúmenes y voz"
-
-msgid "Lane keeping is on full. Flick left or right to change lanes."
-msgstr ""
-"El mantenimiento de carril está en completo. Desliza a la izquierda o a la "
-"derecha para cambiar de carril."
 
 msgid "Controller connected."
 msgstr "Mando conectado."
@@ -16652,9 +16650,6 @@ msgstr "Girar a la izquierda"
 msgid "Steer right"
 msgstr "Girar a la derecha"
 
-msgid "straighten"
-msgstr "straighten"
-
 msgid "Straighten up"
 msgstr "Enderezar"
 
@@ -16931,28 +16926,6 @@ msgid "a second-finger {motion} while holding {pedal}"
 msgstr ""
 "un {motion} con un segundo dedo mientras mantienes pulsado el {pedal}"
 
-msgid "Swipe up and hold"
-msgstr "Desliza hacia arriba y mantén el dedo en la pantalla"
-
-msgid "a swipe up and hold"
-msgstr "un deslizamiento hacia arriba manteniendo"
-
-msgid "Swipe down and hold"
-msgstr "Desliza hacia abajo y mantén el dedo en la pantalla"
-
-msgid "Swipe down deep and hold"
-msgstr ""
-"Desliza hacia abajo con un movimiento largo y mantén el dedo en la pantalla"
-
-msgid "Hold two fingers"
-msgstr "Mantén dos dedos en la pantalla"
-
-msgid "Hold one finger still for half a second"
-msgstr ""
-
-msgid "a still hold for half a second"
-msgstr "mantener quieto medio segundo"
-
 msgid "Tap with three fingers, then double tap"
 msgstr "Toca con tres dedos y luego toca dos veces"
 
@@ -17035,6 +17008,65 @@ msgstr "un deslizamiento a la derecha"
 msgid "Change lanes right"
 msgstr "Cambiar al carril derecho"
 
+msgid "Swipe up and hold"
+msgstr "Desliza hacia arriba y mantén el dedo en la pantalla"
+
+msgid "a swipe up and hold"
+msgstr "un deslizamiento hacia arriba manteniendo"
+
+msgid "Swipe up and hold: gas. Lift to coast."
+msgstr ""
+"Desliza hacia arriba y mantén: acelerador. Levanta el dedo para ir por "
+"inercia."
+
+msgid "Swipe down and hold"
+msgstr "Desliza hacia abajo y mantén el dedo en la pantalla"
+
+msgid "Swipe down and hold: brake."
+msgstr "Desliza hacia abajo y mantén: freno."
+
+msgid "Swipe left and hold"
+msgstr ""
+
+msgid "a swipe left and hold"
+msgstr ""
+
+msgid "Swipe left and hold: steer left."
+msgstr "Desliza a la izquierda y mantén: girar a la izquierda."
+
+msgid "Swipe right and hold"
+msgstr ""
+
+msgid "a swipe right and hold"
+msgstr ""
+
+msgid "Swipe right and hold: steer right."
+msgstr "Desliza a la derecha y mantén: girar a la derecha."
+
+msgid "Deep swipe down"
+msgstr ""
+
+msgid "Swipe down deep and hold"
+msgstr ""
+"Desliza hacia abajo con un movimiento largo y mantén el dedo en la pantalla"
+
+msgid "Deep swipe down: emergency brake, or the parking brake when stopped."
+msgstr ""
+"Deslizar a fondo hacia abajo: freno de emergencia, o el freno de "
+"estacionamiento si estás parado."
+
+msgid "Hold still"
+msgstr ""
+
+msgid "Hold one finger still for half a second"
+msgstr ""
+
+msgid "a still hold for half a second"
+msgstr "mantener quieto medio segundo"
+
+msgid "Hold still: straighten the wheel."
+msgstr "Mantener quieto: enderezar el volante."
+
 msgid "Two-finger tap"
 msgstr "Toque con dos dedos"
 
@@ -17082,6 +17114,15 @@ msgstr ""
 
 msgid "a two-finger flick right"
 msgstr ""
+
+msgid "Two-finger hold"
+msgstr ""
+
+msgid "Hold two fingers"
+msgstr "Mantén dos dedos en la pantalla"
+
+msgid "Two-finger hold: horn."
+msgstr "Mantener con dos dedos: bocina."
 
 msgid "Two-finger turn right"
 msgstr ""
@@ -24477,6 +24518,11 @@ msgstr "aire {air_pressure_psi} psi, {pressure}, {brake}, {compressor}"
 
 msgid "Parking brake set."
 msgstr "Freno de estacionamiento puesto."
+
+msgid "Lane keeping is on full. Flick left or right to change lanes."
+msgstr ""
+"El mantenimiento de carril está en completo. Desliza a la izquierda o a la "
+"derecha para cambiar de carril."
 
 msgid "Engine already running."
 msgstr "El motor ya está en marcha."
@@ -38715,9 +38761,26 @@ msgid ""
 "down with two fingers to keep the one it has."
 msgstr ""
 
+#. one sentence of a longer line
+msgid "Put it on another gesture first."
+msgstr ""
+
+#. placeholders: {label}
+#. one sentence of a longer line
+msgid "{label} needs a gesture."
+msgstr ""
+
+#. placeholders: {label}
+msgid "{label} needs a gesture. Put it on another gesture first."
+msgstr ""
+
 #. placeholders: {gesture_name}, {label}
 msgid "{gesture_name} now runs {label}."
 msgstr "{gesture_name} ahora ejecuta {label}."
+
+#. placeholders: {gesture_name}, {label}
+msgid " {gesture_name} now runs {label}."
+msgstr ""
 
 #. placeholders: {label}
 msgid " {label} has no gesture now."
@@ -38927,39 +38990,8 @@ msgstr ""
 msgid "The deep swipe starts at {touch_deep_swipe_points}."
 msgstr "El deslizamiento largo empieza en {touch_deep_swipe_points}."
 
-msgid "Swipe up and hold: gas. Lift to coast."
-msgstr ""
-"Desliza hacia arriba y mantén: acelerador. Levanta el dedo para ir por "
-"inercia."
-
-msgid "Swipe down and hold: brake."
-msgstr "Desliza hacia abajo y mantén: freno."
-
-msgid "Swipe left and hold: steer left."
-msgstr "Desliza a la izquierda y mantén: girar a la izquierda."
-
-msgid "Swipe right and hold: steer right."
-msgstr "Desliza a la derecha y mantén: girar a la derecha."
-
-msgid "Deep swipe down: emergency brake, or the parking brake when stopped."
-msgstr ""
-"Deslizar a fondo hacia abajo: freno de emergencia, o el freno de "
-"estacionamiento si estás parado."
-
-msgid "Hold still: straighten the wheel."
-msgstr "Mantener quieto: enderezar el volante."
-
 msgid "Emergency brake."
 msgstr "Freno de emergencia."
-
-msgid "Two-finger hold: horn."
-msgstr "Mantener con dos dedos: bocina."
-
-msgid "Second finger, hold left: steer left."
-msgstr "Segundo dedo, mantener a la izquierda: girar a la izquierda."
-
-msgid "Second finger, hold right: steer right."
-msgstr "Segundo dedo, mantener a la derecha: girar a la derecha."
 
 msgid "Practice touch gestures?"
 msgstr "¿Practicar los gestos táctiles?"
@@ -38988,6 +39020,20 @@ msgstr "Deslizar arriba"
 
 msgid "Swipe down"
 msgstr "Deslizar abajo"
+
+#. placeholders: {label}
+msgid "Second finger, hold left: {label}."
+msgstr ""
+
+#. placeholders: {label}
+msgid "Second finger, hold right: {label}."
+msgstr ""
+
+msgid "Second finger, hold left: steer left."
+msgstr "Segundo dedo, mantener a la izquierda: girar a la izquierda."
+
+msgid "Second finger, hold right: steer right."
+msgstr "Segundo dedo, mantener a la derecha: girar a la derecha."
 
 msgid "Move up"
 msgstr "Subir"

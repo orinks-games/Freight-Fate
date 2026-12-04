@@ -4,9 +4,8 @@
 //! Every gesture goes through the same [`TouchInput`] translator
 //! `ios/ff_touch.m` feeds and lands in `App::dispatch_gesture` as a queued
 //! player input, so a hold begins and ends exactly as a finger's does: the
-//! translator keeps the pedal key down until a `lift`, and the app holds a
-//! bound chord (the emergency brake, the horn, straighten) until the same
-//! lift. A hold sent with `seconds` is lifted by the loop, like `pedal`.
+//! control a hold runs stays pressed until a `lift`. A hold sent with
+//! `seconds` is lifted by the loop, like `pedal`.
 //!
 //! [`TouchInput`]: crate::touch::TouchInput
 
@@ -103,12 +102,9 @@ impl AgentPolicy {
         }
     }
 
-    /// Each frame: keep a held touch key down through focus changes, and
-    /// lift a timed hold when its time is up.
+    /// Each frame: lift a timed hold when its time is up. A touch hold is
+    /// not a key, so a focus change never lets go of it.
     pub(super) fn advance_touch(&mut self, input: &mut PlayerInputFrame<'_>, dt: f64) {
-        if let Some(key) = self.touch.held() {
-            input.assert_held(key);
-        }
         if let Some((lift, remaining, length)) = self.gesture_lift.take() {
             let remaining = remaining - dt;
             if remaining > 0.0 {
@@ -129,7 +125,6 @@ impl AgentPolicy {
         self.gesture_lift = None;
         let mut events = Vec::new();
         self.touch.release_into(&mut events);
-        events.extend(self.touch.handle(Gesture::HoldEnded).events);
         for event in events {
             input.queue_player_input(event);
         }

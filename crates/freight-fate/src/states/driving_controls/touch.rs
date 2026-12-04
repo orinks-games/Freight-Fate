@@ -3,15 +3,20 @@
 //! one step: Steer left on a flick is one lane, Raise the cruise target one
 //! cruise step, Start the engine one start. "Take an exit, pull over or
 //! confirm arrival" answers whatever the road is asking for ([`RoadOffer`]).
+//! A hold keeps a held control pressed until the fingers lift, or runs a
+//! one-time command once as it begins; the rules a control brings by touch
+//! (gas releases the parking brake, and so on) go with the control, on
+//! whatever hold runs it.
 
 use crate::app::{GameContext, SayEvent};
-use crate::bindings::{Action, TouchCommand, TouchLayer};
+use crate::bindings::{touch_follows, Action, TouchCommand, TouchLayer};
 use crate::states::base::{InputEvent, Key, Mods};
 use crate::states::driving::DrivingState;
 use crate::states::driving_updates::live;
 use crate::touch::{Gesture, RoadOffer};
 use ff_core::sim::touch_clutch::TouchClutchEvent;
 use ff_core::speech_pacing::SpeechCategory;
+use ff_core::touch_holds::{Deep, HeldControl, HoldEvent, HoldStep};
 use ff_core::touch_mode::RoadFacts;
 
 /// At or under this, the truck has come to rest for the stop's touch line.
@@ -31,42 +36,111 @@ impl DrivingState {
     }
 
     fn run_touch_gesture(&mut self, ctx: &mut GameContext, gesture: Gesture) -> bool {
-        if self.co_driver_driving()
-            && matches!(
-                gesture,
-                Gesture::HoldUpperBegan | Gesture::DeepSwipeDownBegan
-            )
-        {
+        if let Some(finger) = HoldFinger::of(gesture) {
+            self.begin_touch_hold(ctx, gesture, finger);
             return true;
-        }
-        match gesture {
-            // Gas releases the parking brake, then drives.
-            Gesture::HoldUpperBegan => {
-                if self.trip.truck.parking_brake {
-                    self.toggle_parking_brake(ctx);
-                }
-                return false;
-            }
-            // Moving, the deep swipe is the emergency brake the app holds;
-            // stopped, it sets the parking brake.
-            Gesture::DeepSwipeDownBegan => {
-                if self.trip.truck.speed_mph() >= ctx.settings.touch_parking_brake_mph {
-                    return false;
-                }
-                if self.trip.truck.parking_brake {
-                    ctx.say("Parking brake set.");
-                } else {
-                    self.toggle_parking_brake(ctx);
-                }
-                return true;
-            }
-            _ => {}
         }
         let Some(command) = ctx.bindings.resolve(TouchLayer::Driving, gesture) else {
             return false;
         };
         self.run_touch_command(ctx, command);
         true
+    }
+
+    /// A hold began: work out what it runs, then move the holds.
+    fn begin_touch_hold(&mut self, ctx: &mut GameContext, gesture: Gesture, finger: HoldFinger) {
+        // The old touch surface's emergency brake hold has no row: it is
+        // the emergency brake.
+        let command = if gesture == Gesture::EmergencyBrakeHoldBegan {
+            Some(TouchCommand::Action(Action::EmergencyBrake))
+        } else {
+            ctx.bindings
+                .resolve(TouchLayer::Driving, touch_follows(gesture))
+        };
+        let run = if gesture == Gesture::EmergencyBrakeHoldBegan && !self.co_driver_driving() {
+            // As it always did: the emergency brake, stopped or not.
+            HoldRun::Press(HeldControl::EmergencyBrake)
+        } else {
+            self.hold_run(ctx, command.unwrap_or(TouchCommand::Nothing))
+        };
+        let control = match run {
+            HoldRun::Press(control) => Some(control),
+            _ => None,
+        };
+        let event = match finger {
+            HoldFinger::First => HoldEvent::Began(control),
+            HoldFinger::Second => HoldEvent::SecondBegan(control),
+            HoldFinger::Deep => HoldEvent::Deepened(match run {
+                HoldRun::Press(control) => Deep::Control(control),
+                HoldRun::Once(_) | HoldRun::Empty => Deep::Once,
+                HoldRun::Nothing => Deep::Nothing,
+            }),
+        };
+        let step = ctx.touch_hold(event);
+        self.answer_touch_holds(ctx, &step);
+        if let HoldRun::Once(command) = run {
+            self.run_touch_command(ctx, command);
+        }
+    }
+
+    /// What a hold running `command` does as it begins. The rules a held
+    /// control brings by touch are answered here, on whatever hold runs it.
+    fn hold_run(&mut self, ctx: &mut GameContext, command: TouchCommand) -> HoldRun {
+        if command == TouchCommand::Nothing {
+            return HoldRun::Nothing;
+        }
+        let Some(control) = command.held_control() else {
+            return HoldRun::Once(command);
+        };
+        // The co-driver's truck ignores the held controls, as it ignores
+        // the keys.
+        if self.co_driver_driving() {
+            return HoldRun::Empty;
+        }
+        match control {
+            // Gas releases the parking brake, then drives.
+            HeldControl::Accelerate if self.trip.truck.parking_brake => {
+                self.toggle_parking_brake(ctx);
+            }
+            // Stopped, the emergency brake sets the parking brake and holds
+            // nothing.
+            HeldControl::EmergencyBrake
+                if self.trip.truck.speed_mph() < ctx.settings.touch_parking_brake_mph =>
+            {
+                if self.trip.truck.parking_brake {
+                    ctx.say("Parking brake set.");
+                } else {
+                    self.toggle_parking_brake(ctx);
+                }
+                return HoldRun::Empty;
+            }
+            // Full lane keeping leaves the lanes to the flicks alone.
+            HeldControl::SteerLeft | HeldControl::SteerRight
+                if ctx.settings.lane_is_automated() =>
+            {
+                ctx.say("Lane keeping is on full. Flick left or right to change lanes.");
+                return HoldRun::Empty;
+            }
+            _ => {}
+        }
+        HoldRun::Press(control)
+    }
+
+    /// What the holds pressed and let go of that is not read each frame:
+    /// the horn sounds while held.
+    fn answer_touch_holds(&mut self, ctx: &mut GameContext, step: &HoldStep) {
+        self.touch_controls_let_go(ctx, &step.released);
+        if step.pressed.contains(&HeldControl::Horn) {
+            self.run_key_action(ctx, Action::Horn);
+        }
+    }
+
+    /// Touch holds let go of `released`: the horn stops.
+    pub fn touch_controls_let_go(&mut self, ctx: &mut GameContext, released: &[HeldControl]) {
+        if released.contains(&HeldControl::Horn) && !ctx.control_held(Action::Horn) {
+            ctx.audio.horn_stop();
+            self.trip.truck.horn_on = false;
+        }
     }
 
     /// One touch command, whatever gesture it arrived on.
@@ -260,6 +334,45 @@ impl DrivingState {
         };
         ctx.say_event_with(text, SayEvent::new().category(SpeechCategory::Safety));
     }
+}
+
+/// Which finger's hold a gesture begins.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum HoldFinger {
+    First,
+    /// The deep swipe, which grows out of the swipe down and hold.
+    Deep,
+    Second,
+}
+
+impl HoldFinger {
+    fn of(gesture: Gesture) -> Option<HoldFinger> {
+        Some(match gesture {
+            Gesture::HoldUpperBegan
+            | Gesture::HoldLowerBegan
+            | Gesture::HoldLeftBegan
+            | Gesture::HoldRightBegan
+            | Gesture::StillHoldBegan
+            | Gesture::HornHoldBegan => HoldFinger::First,
+            Gesture::DeepSwipeDownBegan | Gesture::EmergencyBrakeHoldBegan => HoldFinger::Deep,
+            Gesture::SecondSteerLeftBegan | Gesture::SecondSteerRightBegan => HoldFinger::Second,
+            _ => return None,
+        })
+    }
+}
+
+/// What a hold does as it begins.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum HoldRun {
+    /// Keep this control pressed until the fingers lift.
+    Press(HeldControl),
+    /// Run this command once; nothing is pressed.
+    Once(TouchCommand),
+    /// A held control answered at once (the parking brake when stopped,
+    /// full lane keeping, the co-driver's truck); nothing is pressed.
+    Empty,
+    /// The hold runs Nothing.
+    Nothing,
 }
 
 /// The instruction the touch neutral line carries, retired after three

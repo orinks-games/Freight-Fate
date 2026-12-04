@@ -1,29 +1,12 @@
 //! The gesture translator, the route table and the agent names.
 use super::*;
 
-fn hold_events_output(gesture: Gesture) -> TouchOutput {
-    TouchOutput {
-        events: gesture.hold_events(),
-    }
-}
-
-fn pressed(out: &TouchOutput) -> Vec<Key> {
-    out.events
-        .iter()
-        .filter_map(|event| match event {
-            InputEvent::KeyDown { key, .. } => Some(*key),
-            _ => None,
-        })
-        .collect()
-}
-
 /// Every gesture on every kind of screen, written out: a new gesture or
 /// a new mode fails here until its row says what it does.
 #[test]
 fn every_gesture_has_a_route_on_every_screen() {
     use Route as R;
     use TouchMode as M;
-    let e = Action::EmergencyBrake;
     // (gesture, menu, field, wheel). Practice names every gesture.
     let table: &[(Gesture, Route, Route, Route)] = &[
         (Gesture::Tap, R::Screen(None), R::Nothing, R::Screen(None)),
@@ -126,14 +109,14 @@ fn every_gesture_has_a_route_on_every_screen() {
         (
             Gesture::HoldUpperBegan,
             R::Screen(Some(Key::Right)),
-            R::HoldKey(Key::Up),
-            R::DriveThenHoldKey(Key::Up),
+            R::Key(Key::Up),
+            R::Screen(None),
         ),
         (
             Gesture::HoldLowerBegan,
             R::Screen(Some(Key::Left)),
-            R::HoldKey(Key::Down),
-            R::HoldKey(Key::Down),
+            R::Key(Key::Down),
+            R::Screen(None),
         ),
         (Gesture::HoldEnded, R::Lift, R::Lift, R::Lift),
         (
@@ -242,55 +225,55 @@ fn every_gesture_has_a_route_on_every_screen() {
             Gesture::EmergencyBrakeHoldBegan,
             R::Nothing,
             R::Nothing,
-            R::BoundHold(e),
+            R::Screen(None),
         ),
         (
             Gesture::HornHoldBegan,
             R::Nothing,
             R::Nothing,
-            R::BoundHold(Action::Horn),
+            R::Screen(None),
         ),
         (
             Gesture::HoldLeftBegan,
             R::Screen(Some(Key::Up)),
-            R::HoldKey(Key::Left),
-            R::Steer(Key::Left),
+            R::Key(Key::Left),
+            R::Screen(None),
         ),
         (
             Gesture::HoldRightBegan,
             R::Screen(Some(Key::Down)),
-            R::HoldKey(Key::Right),
-            R::Steer(Key::Right),
+            R::Key(Key::Right),
+            R::Screen(None),
         ),
         (
             Gesture::DeepSwipeDownBegan,
             R::Screen(Some(Key::Left)),
             R::Screen(Some(Key::Down)),
-            R::DriveThenBoundHold(e),
+            R::Screen(None),
         ),
         (
             Gesture::StillHoldBegan,
             R::Nothing,
             R::Nothing,
-            R::BoundHold(Action::Straighten),
+            R::Screen(None),
         ),
         (
             Gesture::SecondSteerLeftBegan,
             R::Screen(Some(Key::Up)),
-            R::HoldKey(Key::Left),
-            R::Steer(Key::Left),
+            R::Key(Key::Left),
+            R::Screen(None),
         ),
         (
             Gesture::SecondSteerRightBegan,
             R::Screen(Some(Key::Down)),
-            R::HoldKey(Key::Right),
-            R::Steer(Key::Right),
+            R::Key(Key::Right),
+            R::Screen(None),
         ),
         (
             Gesture::SecondSteerEnded,
-            R::Screen(None),
-            R::Screen(None),
-            R::Screen(None),
+            R::Nothing,
+            R::Nothing,
+            R::Nothing,
         ),
         (
             Gesture::RotateRight,
@@ -405,7 +388,7 @@ fn discrete_gestures_reach_the_state_as_gestures() {
             vec![InputEvent::Gesture(gesture)]
         );
     }
-    assert_eq!(touch.held(), None);
+    assert!(!touch.down());
 }
 
 #[test]
@@ -470,142 +453,47 @@ fn review_gestures_carry_the_typed_character() {
 }
 
 #[test]
-fn holds_keep_the_pedal_down_until_the_finger_lifts() {
+fn every_hold_goes_out_as_itself_and_the_translator_remembers_it_is_down() {
     let mut touch = TouchInput::new();
-    let out = touch.handle(Gesture::HoldUpperBegan);
-    assert_eq!(
-        out.events,
-        vec![InputEvent::Gesture(Gesture::HoldUpperBegan)]
-    );
-    assert_eq!(
-        pressed(&hold_events_output(Gesture::HoldUpperBegan)),
-        vec![Key::Up]
-    );
-    assert_eq!(touch.held(), Some(Key::Up));
-
-    let out = touch.handle(Gesture::HoldEnded);
-    assert_eq!(
-        out.events,
-        vec![InputEvent::KeyUp {
-            key: Key::Up,
-            mods: Mods::NONE,
-        }]
-    );
-    assert_eq!(touch.held(), None);
-}
-
-#[test]
-fn emergency_brake_and_horn_holds_are_left_for_live_bindings() {
     for gesture in [
-        Gesture::EmergencyBrakeHoldBegan,
-        Gesture::HornHoldBegan,
+        Gesture::HoldUpperBegan,
+        Gesture::HoldLowerBegan,
+        Gesture::HoldLeftBegan,
+        Gesture::HoldRightBegan,
+        Gesture::DeepSwipeDownBegan,
         Gesture::StillHoldBegan,
+        Gesture::HornHoldBegan,
+        Gesture::EmergencyBrakeHoldBegan,
+        Gesture::SecondSteerLeftBegan,
+        Gesture::SecondSteerRightBegan,
+        Gesture::SecondSteerEnded,
     ] {
-        let mut touch = TouchInput::new();
-        assert_eq!(gesture.held_key(), None);
         assert_eq!(
             touch.handle(gesture).events,
-            vec![InputEvent::Gesture(gesture)]
+            vec![InputEvent::Gesture(gesture)],
+            "{gesture:?}"
         );
-        assert_eq!(touch.held(), None);
-        assert_eq!(
-            touch.handle(Gesture::HoldEnded).events,
-            vec![InputEvent::Gesture(Gesture::HoldEnded)]
-        );
+        assert!(touch.down(), "{gesture:?}");
     }
-}
-
-#[test]
-fn a_new_hold_releases_the_old_one_first() {
-    let mut touch = TouchInput::new();
-    touch.handle(Gesture::HoldUpperBegan);
-    let out = touch.handle(Gesture::HoldLowerBegan);
-    assert_eq!(
-        out.events,
-        vec![
-            InputEvent::KeyUp {
-                key: Key::Up,
-                mods: Mods::NONE,
-            },
-            InputEvent::Gesture(Gesture::HoldLowerBegan),
-        ]
-    );
-    assert_eq!(touch.held(), Some(Key::Down));
-}
-
-#[test]
-fn a_lift_without_a_pedal_reaches_the_live_binding_handler() {
-    let mut touch = TouchInput::new();
     assert_eq!(
         touch.handle(Gesture::HoldEnded).events,
         vec![InputEvent::Gesture(Gesture::HoldEnded)]
     );
+    assert!(!touch.down());
 }
 
 #[test]
-fn steering_holds_keep_the_wheel_key_down_until_the_finger_lifts() {
+fn the_touches_taken_away_end_a_hold_once() {
     let mut touch = TouchInput::new();
-    touch.handle(Gesture::HoldLeftBegan);
-    assert_eq!(touch.held(), Some(Key::Left));
-    assert!(Gesture::HoldLeftBegan.steers());
-    assert_eq!(
-        touch.handle(Gesture::HoldEnded).events,
-        vec![InputEvent::KeyUp {
-            key: Key::Left,
-            mods: Mods::NONE,
-        }]
-    );
-}
-
-#[test]
-fn a_second_finger_steers_under_the_held_pedal() {
-    let mut touch = TouchInput::new();
+    let mut events = Vec::new();
+    touch.release_into(&mut events);
+    assert!(events.is_empty(), "nothing was down");
     touch.handle(Gesture::HoldUpperBegan);
-    assert_eq!(
-        touch.handle(Gesture::SecondSteerRightBegan).events,
-        vec![InputEvent::Gesture(Gesture::SecondSteerRightBegan)]
-    );
-    assert_eq!(
-        touch.handle(Gesture::SecondSteerEnded).events,
-        vec![InputEvent::KeyUp {
-            key: Key::Right,
-            mods: Mods::NONE,
-        }]
-    );
-    assert_eq!(touch.held(), Some(Key::Up));
-    touch.handle(Gesture::SecondSteerLeftBegan);
-    assert_eq!(
-        touch.handle(Gesture::HoldEnded).events,
-        vec![
-            InputEvent::KeyUp {
-                key: Key::Left,
-                mods: Mods::NONE,
-            },
-            InputEvent::KeyUp {
-                key: Key::Up,
-                mods: Mods::NONE,
-            },
-        ]
-    );
-}
-
-#[test]
-fn a_deep_swipe_lets_the_brake_key_go_first() {
-    let mut touch = TouchInput::new();
-    touch.handle(Gesture::HoldLowerBegan);
-    assert_eq!(
-        touch.handle(Gesture::DeepSwipeDownBegan).events,
-        vec![
-            InputEvent::KeyUp {
-                key: Key::Down,
-                mods: Mods::NONE,
-            },
-            InputEvent::Gesture(Gesture::DeepSwipeDownBegan),
-        ]
-    );
-    assert_eq!(touch.held(), None);
-    assert_eq!(
-        touch.handle(Gesture::HoldEnded).events,
-        vec![InputEvent::Gesture(Gesture::HoldEnded)]
-    );
+    touch.release_into(&mut events);
+    assert_eq!(events, vec![InputEvent::Gesture(Gesture::HoldEnded)]);
+    touch.release_into(&mut events);
+    assert_eq!(events.len(), 1);
+    // The three-finger hold has no lift, so it never counts as down.
+    touch.handle(Gesture::ThreeFingerHoldBegan);
+    assert!(!touch.down());
 }

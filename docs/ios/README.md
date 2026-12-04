@@ -109,9 +109,18 @@ Other driving gestures:
 
 The tables give the defaults. Every gesture in them can be given another
 command in Settings, Gameplay, Controls, Touch gestures, Driving gestures, the
-way keyboard keys and controller buttons can. The exceptions are the holds:
-gas, brake, steering, the deep swipe, hold still and the two-finger hold. The
-two-finger scrub cannot be moved either. It always pauses. By default a
+way keyboard keys and controller buttons can. The two-finger scrub is the one
+exception. It always pauses.
+
+A hold can run a held control (Accelerate, Brake, Steer left, Steer right,
+Emergency brake, Straighten up, Horn) until you lift, or a one-time command,
+which runs once as the hold begins. Accelerate and Brake always keep a hold.
+Putting one of them where the other is swaps the two holds. A change that
+would leave one with no hold is refused. A second finger's swipe left or right
+and hold runs what the same one-finger swipe and hold runs. The deep swipe
+grows out of the swipe down and hold, so with Nothing on the deep swipe the
+swipe down's command carries on. The three-finger hold runs a one-time command
+only. By default a
 two-finger flick down also pauses, a two-finger flick up is help, two-finger
 flicks left and right review messages, and three-finger flicks left and right
 tune the radio. Everything
