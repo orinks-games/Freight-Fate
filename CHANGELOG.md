@@ -118,7 +118,7 @@
 
 ### Changed
 
-- **The driver window, fan, A/C clutch, wipers, rain on the windshield, and frost and fog cues now use recorded sound effects.**
+- **The driver window, fan, A/C clutch, wipers, rain on the windshield, and frost and fog cues now have full sound effects.**
 - **Driving physics now starts on Chill: bends, hard stops and slick roads cost less, and severe fatigue only warns.** Choose Realistic under Difficulty and hours of service.
 - **Dispatch steers a truck out of Alaska when its carrier has no terminal there.** A load that leaves the state is offered first.
 - **Every Freight Fate radio station, Channel 3000 included, is now its own download in Settings, Audio, Radio stations.** Add them one at a time or all at once; the game download is about 114 megabytes smaller.
