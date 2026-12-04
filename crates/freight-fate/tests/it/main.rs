@@ -74,6 +74,7 @@ mod badge_moments_runs;
 mod badge_moments_stops;
 mod badge_moments_terminal;
 mod bench_drive;
+mod board_open_timing;
 mod browser_guard;
 mod carrier_carryover;
 mod cloud_backup_review;

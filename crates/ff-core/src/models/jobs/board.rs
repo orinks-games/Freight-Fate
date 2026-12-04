@@ -896,6 +896,9 @@ impl<'w> JobBoard<'w> {
         };
         let origin_country = country_of(city);
         if cross_border::CarrierBase::from_code(origin_country).is_some() {
+            // One search out to every city instead of one per city: the
+            // routes are the same, and the loop below finds each cached.
+            self.world.warm_supported_routes_from(city);
             for dest in self.world.city_names() {
                 if dest == city {
                     continue;

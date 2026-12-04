@@ -6,8 +6,8 @@
 //! already-used legs penalized, giving genuinely different alternatives
 //! (fastest vs. detour).
 
-use std::cmp::{Ordering, Reverse};
-use std::collections::{BinaryHeap, HashMap, HashSet};
+use std::cmp::Ordering;
+use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
@@ -43,10 +43,12 @@ use super::world_parsing::{
 };
 
 mod builders;
+mod search;
 use builders::{
     build_city_aliases, build_legacy_facility_ids, build_service_city_keys, city_identity,
     py_float_or, validate_city_locations,
 };
+pub use search::route_searches_run;
 
 /// The leg a hop from `a` to `b` drives, among those `allowed`: the main
 /// road's record for this direction, else its other-direction record, else
@@ -872,106 +874,6 @@ impl World {
                 .get(key.as_str())
                 .is_some_and(|c| c.country == country)
         })
-    }
-
-    /// The Dijkstra behind [`Self::shortest_route`], for resolved keys of
-    /// known cities; `within` keeps the search on legs inside one country.
-    fn search(
-        &self,
-        start: &str,
-        end: &str,
-        penalties: Option<&Penalties>,
-        require_metadata: bool,
-        within: Option<&str>,
-    ) -> Option<Route> {
-        let (start, end) = (start.to_string(), end.to_string());
-        let has_penalties = penalties.is_some_and(|p| !p.is_empty());
-        let mut dist: HashMap<String, f64> = HashMap::new();
-        dist.insert(start.clone(), 0.0);
-        let mut prev: HashMap<String, (String, Arc<Leg>)> = HashMap::new();
-        let mut heap: BinaryHeap<Reverse<(OrdF64, String)>> = BinaryHeap::new();
-        heap.push(Reverse((OrdF64(0.0), start.clone())));
-        let mut visited: HashSet<String> = HashSet::new();
-        while let Some(Reverse((OrdF64(d), city))) = heap.pop() {
-            if !visited.insert(city.clone()) {
-                continue;
-            }
-            if city == end {
-                break;
-            }
-            let Some(legs) = self.adjacency.get(&city) else {
-                continue;
-            };
-            for leg in legs {
-                if require_metadata && !self.leg_metadata_complete(leg) {
-                    continue;
-                }
-                if within.is_some_and(|country| !self.leg_within(leg, country)) {
-                    continue;
-                }
-                let nxt = leg.other(&city);
-                // A leg's reverse record is the same road the other way; a
-                // detour leg is a different road, so it neither hides nor is
-                // hidden by the leg it bypasses.
-                let has_forward_leg = leg.detour_for.is_empty()
-                    && legs.iter().any(|candidate| {
-                        candidate.detour_for.is_empty()
-                            && candidate.a.as_str() == city
-                            && candidate.b.as_str() == nxt
-                            && (!require_metadata || self.leg_metadata_complete(candidate))
-                    });
-                if leg.a.as_str() != city && has_forward_leg {
-                    continue;
-                }
-                let mut cost = if has_penalties {
-                    leg.miles
-                        * penalties
-                            .and_then(|p| p.get(&leg.id))
-                            .copied()
-                            .unwrap_or(1.0)
-                } else {
-                    leg.miles
-                };
-                if !leg.detour_for.is_empty() {
-                    cost += DETOUR_TIE_BREAK_MILES;
-                }
-                if !leg.truck_advisory.is_empty() {
-                    // Strong avoidance, never refusal. Calibrated against the
-                    // decision real carriers make at Red Mountain Pass: they
-                    // accept the ~1.7x-distance detour through Cortez and
-                    // Moab rather than run a warned pass, so the multiplier
-                    // only has to clear that ratio for the detour to win
-                    // wherever one exists; 2.5 clears it with margin. A pair
-                    // of towns whose ONLY road is the warned one still
-                    // routes -- the advisory is a warning, not a wall.
-                    cost *= TRUCK_ADVISORY_COST_MULT;
-                }
-                let nd = d + cost;
-                if nd < dist.get(nxt).copied().unwrap_or(f64::INFINITY) {
-                    dist.insert(nxt.to_string(), nd);
-                    prev.insert(nxt.to_string(), (city.clone(), Arc::clone(leg)));
-                    heap.push(Reverse((OrdF64(nd), nxt.to_string())));
-                }
-            }
-        }
-        if !prev.contains_key(&end) && start != end {
-            return None;
-        }
-        let mut cities = vec![end.clone()];
-        let mut legs: Vec<Arc<Leg>> = Vec::new();
-        let mut cur = end;
-        while cur != start {
-            let (parent, leg) = prev
-                .get(&cur)
-                .expect("every visited city has a parent")
-                .clone();
-            legs.push(leg);
-            cities.push(parent.clone());
-            cur = parent;
-        }
-        cities.reverse();
-        legs.reverse();
-        Some(Route::new(cities, legs))
     }
 
     /// A saved trip's city keys, resolved, with any hop the map retired

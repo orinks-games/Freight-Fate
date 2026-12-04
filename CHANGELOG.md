@@ -165,6 +165,7 @@
 
 - **Sound effects, weather beds, and cab alerts now sit evenly without clipping.** Gearshifts stay level, and assist and cab cues sound cleaner.
 - **Menu music and internal radio stations now crossfade smoothly between tracks.** Dead silence between songs is gone, and DJ breaks, jingles, and ads enter cleanly.
+- **The dispatch board opens at once in a new city.** It used to take two to three seconds the first time in each city.
 
 ### Removed
 

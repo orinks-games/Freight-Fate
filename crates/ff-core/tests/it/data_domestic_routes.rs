@@ -97,3 +97,38 @@ fn the_new_alaska_cities_stay_in_alaska_unless_only_the_yukon_connects_them() {
         );
     }
 }
+
+/// The leg ids of a route, the whole of what makes two routes the same road.
+fn leg_ids(route: Option<&Route>) -> Option<Vec<usize>> {
+    route.map(|r| r.legs.iter().map(|leg| leg.id).collect())
+}
+
+/// A board's one search out to every city keeps the route each single
+/// search finds: the same road to a same-country town, the fallback across
+/// the border where no domestic road exists, and none where nothing reaches.
+#[test]
+fn the_search_out_to_every_city_finds_each_single_search_route() {
+    let world = world();
+    for origin in ["anchorage_ak_us", "toronto_on_ca", "bellingham_wa_us"] {
+        let all: std::collections::HashMap<String, Option<Route>> =
+            world.supported_routes_from(origin).into_iter().collect();
+        assert_eq!(all.len() + 1, world.cities.len(), "{origin}");
+        // Every seventh town, and every town in Alaska and the Yukon, where
+        // the domestic search falls back across the border.
+        let sample = world
+            .city_names()
+            .into_iter()
+            .enumerate()
+            .filter(|(i, key)| i % 7 == 0 || key.ends_with("_ak_us") || key.ends_with("_yt_ca"))
+            .map(|(_, key)| key)
+            .filter(|key| key != origin);
+        for end in sample {
+            let single = world.shortest_route(origin, &end, None, true).unwrap();
+            assert_eq!(
+                leg_ids(all[&end].as_ref()),
+                leg_ids(single.as_ref()),
+                "{origin} to {end}"
+            );
+        }
+    }
+}
