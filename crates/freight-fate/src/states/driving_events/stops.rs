@@ -7,6 +7,7 @@ use ff_core::sim::trip_models::RoadStop;
 use ff_core::speech_pacing::SpeechCategory;
 
 use crate::app::{GameContext, Say};
+use crate::bindings::{Action, TouchCommand, TouchForm};
 use crate::states::base::TimedMessageState;
 use crate::states::driving::{DrivingState, StopVisit};
 use crate::states::driving_core::*;
@@ -40,9 +41,24 @@ impl DrivingState {
         let exit_hint = ctx.control_hint("take_exit");
         if self.pull_over.is_some() {
             self.set_status("Rest-stop planning unavailable during a police stop.");
-            let message = if self.driving_hints(ctx) && ctx.touch_hints() {
-                "Resolve the police stop first. Double tap to signal the trooper stop.".to_string()
-            } else if self.driving_hints(ctx) {
+            let touch = (self.driving_hints(ctx) && ctx.touch_hints())
+                .then(|| {
+                    ctx.touch_action_line(
+                        Action::TakeExit,
+                        TouchForm::Opening,
+                        "Resolve the police stop first. Double tap to signal the trooper stop.",
+                        |touch_signal| {
+                            format!(
+                                "Resolve the police stop first. {touch_signal} to signal the \
+                                 trooper stop."
+                            )
+                        },
+                    )
+                })
+                .flatten();
+            let message = if let Some(touch) = touch {
+                touch
+            } else if self.driving_hints(ctx) && !ctx.touch_hints() {
                 format!(
                     "Resolve the police stop first. Press {exit_hint} to signal the trooper stop."
                 )
@@ -78,9 +94,27 @@ impl DrivingState {
                 .as_ref()
                 .expect("checked above")
                 .spoken_name();
-            let message = if self.driving_hints(ctx) && ctx.touch_hints() {
-                format!("On the ramp for {name}. Stop at the scale, then double tap to check in.")
-            } else if self.driving_hints(ctx) {
+            let touch = (self.driving_hints(ctx) && ctx.touch_hints())
+                .then(|| {
+                    ctx.touch_line(
+                        TouchCommand::AnswerRoad,
+                        TouchForm::Mid,
+                        &format!(
+                            "On the ramp for {name}. Stop at the scale, then double tap to check \
+                             in."
+                        ),
+                        |check_in| {
+                            format!(
+                                "On the ramp for {name}. Stop at the scale, then {check_in} to \
+                                 check in."
+                            )
+                        },
+                    )
+                })
+                .flatten();
+            let message = if let Some(touch) = touch {
+                touch
+            } else if self.driving_hints(ctx) && !ctx.touch_hints() {
                 format!(
                     "On the ramp for {name}. Stop at the scale, then press {rest_hint} to check \
                      in."

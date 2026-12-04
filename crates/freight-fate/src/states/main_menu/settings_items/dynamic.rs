@@ -68,7 +68,7 @@ impl SettingsCategoryState {
             adjust(|s, ctx, d| s.cycle_assist_preset(ctx, d)),
             "Realistic turns on every assist except facility stopping assistance, sets descent speed control to Light, and leaves lane keeping off. Balanced adds partial lane keeping, Standard descent speed control, and facility stopping assistance. All assists turns on every assist, sets descent speed control to Strong, and sets lane keeping to full: the truck holds the lane, a tap changes lanes, and your destination exit is taken for you. Changing one assist makes this Custom. You still choose routes and handle yards and docks. Presets never change pacing, hours rules, transmission, weather, or hazards.",
         )
-        .touch_help(touch_help::ASSIST_PRESET)];
+        .touch_help(Label::dynamic(|_s, ctx| touch_help::assist_preset(ctx)))];
         for (field, label, help_text) in DRIVING_ASSIST_SPECS {
             let row = row(
                 dyn_label(move |s| format!("{label}: {}", assist_value_text(s, field))),
@@ -103,7 +103,7 @@ impl SettingsCategoryState {
                         .replace("{lean}", &steering_lean_text(s))
                 },
             ),
-            |ctx| touch_help::lane_keeping(&steering_lean_text(&ctx.settings)),
+            |ctx| touch_help::lane_keeping(ctx, &steering_lean_text(&ctx.settings)),
         ));
         items.push(row(
             dyn_label(|s| format!("Following gap: {}", acc_gap_label(s))),

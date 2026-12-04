@@ -87,11 +87,30 @@ impl DrivingState {
                 "Set the parking brake to dock.".to_string()
             }
         } else if ctx.touch_hints() {
-            if pickup {
-                "Swipe down deep to set the parking brake and check in.".to_string()
+            let (default, bare) = if pickup {
+                (
+                    "Swipe down deep to set the parking brake and check in.",
+                    "Set the parking brake to check in.",
+                )
             } else {
-                "Swipe down deep to set the parking brake and dock.".to_string()
-            }
+                (
+                    "Swipe down deep to set the parking brake and dock.",
+                    "Set the parking brake to dock.",
+                )
+            };
+            ctx.touch_action_line(
+                crate::bindings::Action::EmergencyBrake,
+                crate::bindings::TouchForm::Opening,
+                default,
+                |gesture| {
+                    if pickup {
+                        format!("{gesture} to set the parking brake and check in.")
+                    } else {
+                        format!("{gesture} to set the parking brake and dock.")
+                    }
+                },
+            )
+            .unwrap_or_else(|| bare.to_string())
         } else {
             let key = ctx.control_hint("parking_brake");
             if pickup {

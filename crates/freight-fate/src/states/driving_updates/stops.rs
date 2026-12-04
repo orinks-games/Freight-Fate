@@ -146,9 +146,23 @@ impl DrivingState {
             format!("Final warning. Slow down now or you are running from the police. {cost}")
         } else if self.pull_over_signaled {
             "Signaled, but still moving with lights behind you. Stop on the shoulder.".to_string()
-        } else if self.driving_hints(ctx) && ctx.touch_hints() {
-            "Failure-to-stop warning. Double tap to signal, then stop on the shoulder.".to_string()
-        } else if self.driving_hints(ctx) {
+        } else if let Some(touch) = (self.driving_hints(ctx) && ctx.touch_hints())
+            .then(|| {
+                ctx.touch_action_line(
+                    crate::bindings::Action::TakeExit, crate::bindings::TouchForm::Opening,
+                    "Failure-to-stop warning. Double tap to signal, then stop on the shoulder.",
+                    |touch_signal| {
+                        format!(
+                            "Failure-to-stop warning. {touch_signal} to signal, then stop on the \
+                             shoulder."
+                        )
+                    },
+                )
+            })
+            .flatten()
+        {
+            touch
+        } else if self.driving_hints(ctx) && !ctx.touch_hints() {
             format!(
                 "Failure-to-stop warning. Signal with {} and stop on the shoulder.",
                 ctx.control_hint("take_exit")

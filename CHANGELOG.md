@@ -10,6 +10,7 @@
 - **On a phone or tablet, a three-finger hold while driving switches the radio on or off.** Touch gestures settings can move it.
 - **On a phone or tablet, every tap, flick and turn at the wheel can run another command.** Settings lists them under Driving gestures.
 - **On a phone or tablet, the holds at the wheel can run other commands too.** Gas and brake can swap holds, but always keep one.
+- **On a phone or tablet, spoken prompts and How to play name the gesture you chose for each command.**
 
 - **Tilt steering has a Tilt dead zone setting, and Tilt for full steering now reaches 60 degrees.** Raising either keeps small phone movements from steering.
 - **Settings, Audio now has Outside sounds volume and Road surface volume.** Birds, insects, rivers, seams and bridge joints no longer share a volume with weather or gameplay cues.

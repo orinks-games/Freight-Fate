@@ -10,6 +10,7 @@ use ff_core::sim::trip_models::{RoadStop, Zone};
 use ff_core::speech_pacing::SpeechCategory;
 
 use crate::app::{GameContext, SayEvent};
+use crate::bindings::{Action, TouchCommand, TouchForm};
 use crate::discord_presence::{driving_presence, PresenceState};
 use crate::online_presence::RADIO_CLAUSE;
 use crate::states::base::TimedMessageState;
@@ -191,12 +192,8 @@ impl DrivingState {
         );
         let restart = format!("Press {engine} to restart the engine.");
         let message = self.without_key_hint(ctx, message, &restart);
-        let message = self.with_touch_sentence(
-            ctx,
-            message,
-            &restart,
-            "Turn two fingers right to restart the engine.",
-        );
+        let touch = self.touch_restart_sentence(ctx);
+        let message = self.with_touch_sentence(ctx, message, &restart, &touch);
         ctx.say_event_with(message, opts);
     }
 
@@ -255,7 +252,13 @@ impl DrivingState {
             } else if !self.driving_hints(ctx) {
                 "Destination exit ahead again. Signal for it.".to_string()
             } else if ctx.touch_hints() {
-                "Destination exit ahead again. Double tap to signal.".to_string()
+                ctx.touch_action_line(
+                    Action::TakeExit,
+                    TouchForm::Opening,
+                    "Destination exit ahead again. Double tap to signal.",
+                    |touch_signal| format!("Destination exit ahead again. {touch_signal} to signal."),
+                )
+                .unwrap_or_else(|| "Destination exit ahead again. Signal for it.".to_string())
             } else {
                 format!(
                     "Destination exit ahead again. Press {} to signal.",
@@ -273,9 +276,22 @@ impl DrivingState {
         } else if !self.driving_hints(ctx) {
             "You turned around, and the destination exit is ahead again. Signal for it.".to_string()
         } else if ctx.touch_hints() {
-            "You turned around, and the destination exit is ahead again. Double tap to signal \
-             for it."
-                .to_string()
+            ctx.touch_action_line(
+                Action::TakeExit,
+                TouchForm::Opening,
+                "You turned around, and the destination exit is ahead again. Double tap to \
+                 signal for it.",
+                |touch_signal| {
+                    format!(
+                        "You turned around, and the destination exit is ahead again. \
+                         {touch_signal} to signal for it."
+                    )
+                },
+            )
+            .unwrap_or_else(|| {
+                "You turned around, and the destination exit is ahead again. Signal for it."
+                    .to_string()
+            })
         } else {
             format!(
                 "You turned around, and the destination exit is ahead again. Press {} to signal \
@@ -355,9 +371,19 @@ impl DrivingState {
             self.refresh_live_facts();
             let mut opts = SayEvent::new().valid(|| !live::arrival_menu_open());
             opts.category = Some(SpeechCategory::Navigation);
-            let message = if self.driving_hints(ctx) && ctx.touch_hints() {
-                "Holding at the entrance. Double tap to continue.".to_string()
-            } else if self.driving_hints(ctx) {
+            let touch = (self.driving_hints(ctx) && ctx.touch_hints())
+                .then(|| {
+                    ctx.touch_line(
+                        TouchCommand::AnswerRoad,
+                        TouchForm::Opening,
+                        "Holding at the entrance. Double tap to continue.",
+                        |gesture| format!("Holding at the entrance. {gesture} to continue."),
+                    )
+                })
+                .flatten();
+            let message = if let Some(touch) = touch {
+                touch
+            } else if self.driving_hints(ctx) && !ctx.touch_hints() {
                 format!(
                     "Holding at the entrance. Press {} to continue.",
                     ctx.control_hint("confirm")

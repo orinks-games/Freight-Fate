@@ -9,6 +9,7 @@ use ff_core::sim::weather::WeatherKind;
 use ff_core::spoken_advice::{instruction_retired, note_demonstrated};
 
 use crate::app::{GameContext, Say};
+use crate::bindings::{Action, TouchCommand, TouchForm};
 use crate::states::driving_core::*;
 
 use super::DrivingState;
@@ -85,10 +86,30 @@ impl DrivingState {
         touch: &str,
     ) -> String {
         if ctx.touch_hints() && message.contains(keyboard) {
+            if touch.is_empty() {
+                // No gesture reaches the command: the line keeps what it
+                // says and drops the instruction, as it does with hints off.
+                return self.without_key_hint(ctx, message.clone(), keyboard)
+                    .replacen(keyboard, "", 1)
+                    .trim_end()
+                    .to_string();
+            }
             message.replacen(keyboard, touch, 1)
         } else {
             message
         }
+    }
+
+    /// "Turn two fingers right to restart the engine.", on the gesture that
+    /// starts the engine now; empty when none does.
+    pub fn touch_restart_sentence(&self, ctx: &GameContext) -> String {
+        ctx.touch_line(
+            TouchCommand::StartEngine,
+            TouchForm::Opening,
+            "Turn two fingers right to restart the engine.",
+            |gesture| format!("{gesture} to restart the engine."),
+        )
+        .unwrap_or_default()
     }
 
     /// `_instruction_retired(action)` (research doc R7). Always retired with
@@ -122,7 +143,11 @@ impl DrivingState {
         self.trip.exit_hint = if self.instruction_retired(ctx, "take_exit") {
             String::new()
         } else if ctx.touch_hints() {
-            ff_core::speech_text::TOUCH_EXIT_HINT.to_string()
+            // The gesture that answers the road now; none leaves the hint
+            // out, as a retired one does.
+            ctx.touch_instruction(Action::TakeExit)
+                .map(|gesture| ff_core::speech_text::touch_exit_hint(&gesture))
+                .unwrap_or_default()
         } else {
             ctx.control_hint("take_exit")
         };
@@ -141,7 +166,14 @@ impl DrivingState {
             return "Engine off.".to_string();
         }
         if ctx.touch_hints() {
-            return "Turn two fingers right to start the engine.".to_string();
+            return ctx
+                .touch_line(
+                    TouchCommand::StartEngine,
+                    TouchForm::Opening,
+                    "Turn two fingers right to start the engine.",
+                    |gesture| format!("{gesture} to start the engine."),
+                )
+                .unwrap_or_else(|| "Engine off.".to_string());
         }
         format!("Press {} to start the engine.", ctx.control_hint("engine"))
     }
@@ -158,9 +190,12 @@ impl DrivingState {
             return "Cruise paused. ".to_string();
         }
         if ctx.touch_hints() {
-            let touch_instruction =
-                ctx.touch_instruction_while_pedal(crate::bindings::Action::Cruise);
-            return format!("Cruise paused. {touch_instruction} to cancel it. ");
+            return match ctx.touch_instruction_while_pedal(crate::bindings::Action::Cruise) {
+                Some(touch_instruction) => {
+                    format!("Cruise paused. {touch_instruction} to cancel it. ")
+                }
+                None => "Cruise paused. ".to_string(),
+            };
         }
         let control_hint = ff_core::speech_text::sentence_start(&ctx.control_hint("cruise_set"));
         format!("Cruise paused. {control_hint} cancels it. ")
@@ -173,8 +208,16 @@ impl DrivingState {
             return String::new();
         }
         if ctx.touch_hints() {
-            return "At air ready, swipe up and hold to release the parking brake and drive."
-                .to_string();
+            return ctx
+                .touch_action_line(
+                    Action::Accelerate,
+                    TouchForm::Mid,
+                    "At air ready, swipe up and hold to release the parking brake and drive.",
+                    |gesture| {
+                        format!("At air ready, {gesture} to release the parking brake and drive.")
+                    },
+                )
+                .unwrap_or_default();
         }
         format!(
             "At air ready, {} releases the parking brake.",

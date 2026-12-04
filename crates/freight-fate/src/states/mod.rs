@@ -46,6 +46,7 @@ pub mod logbook;
 pub mod main_menu;
 pub mod main_menu_career;
 pub mod main_menu_help;
+mod main_menu_help_moved;
 mod main_menu_help_phone;
 pub mod newspaper;
 pub mod online_hub;

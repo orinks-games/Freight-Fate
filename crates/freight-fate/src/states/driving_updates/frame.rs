@@ -8,7 +8,7 @@ use crate::speech::EventPriority;
 
 use crate::app::{GameContext, SayEvent, TRANSCRIPT_TARGET};
 use crate::audio::CH_BRAKE;
-use crate::bindings::Action;
+use crate::bindings::{Action, TouchCommand, TouchForm};
 use crate::states::base::Key;
 use crate::states::driving::DrivingState;
 use crate::states::driving_core::*;
@@ -587,16 +587,38 @@ impl DrivingState {
                             .to_string()
                     }
                 } else if (tr.automatic || tr.in_neutral()) && touch {
-                    "Engine stalled. Turn two fingers right to restart.".to_string()
+                    ctx.touch_line(
+                        TouchCommand::StartEngine,
+                        TouchForm::Opening,
+                        "Engine stalled. Turn two fingers right to restart.",
+                        |gesture| format!("Engine stalled. {gesture} to restart."),
+                    )
+                    .unwrap_or_else(|| "Engine stalled.".to_string())
                 } else if tr.automatic || tr.in_neutral() {
                     format!(
                         "Engine stalled. Press {} to restart.",
                         ctx.control_hint("engine")
                     )
                 } else if touch {
-                    "Engine stalled. Turn two fingers right to restart, then hold a pedal and \
-                     flick up with a second finger for first gear."
-                        .to_string()
+                    let commands = [TouchCommand::StartEngine, TouchCommand::Action(Action::ShiftUp)];
+                    if ctx.bindings.touch_at_default(&commands) {
+                        "Engine stalled. Turn two fingers right to restart, then hold a pedal and \
+                         flick up with a second finger for first gear."
+                            .to_string()
+                    } else {
+                        let engine = ctx.bindings.touch_words(TouchCommand::StartEngine, TouchForm::Opening);
+                        let gear = ctx.touch_instruction_mid(Action::ShiftUp);
+                        match (engine, gear) {
+                            (Some(engine), Some(gear)) => format!(
+                                "Engine stalled. {engine} to restart, then {gear} for first gear."
+                            ),
+                            (Some(engine), None) => format!("Engine stalled. {engine} to restart."),
+                            (None, Some(gear)) => {
+                                format!("Engine stalled. Restart, then {gear} for first gear.")
+                            }
+                            (None, None) => "Engine stalled.".to_string(),
+                        }
+                    }
                 } else if pad {
                     format!(
                         "Engine stalled. Hold {}, press {} to restart, and shift down to first \

@@ -404,16 +404,39 @@ pub fn terse_parking_label(certainty: &str) -> Option<&'static str> {
         .map(|(_, label)| *label)
 }
 
-/// The take-exit hint on touch. Double tap is fixed to the exit at the
-/// wheel, so a touch prompt is its own sentence ("Double tap to signal."),
-/// never "Press a double tap", and the keyboard and controller sentences
-/// keep their wording and translations.
+/// The take-exit hint on touch with the default layout. A touch prompt is
+/// its own sentence ("Double tap to signal."), never "Press a double tap",
+/// and the keyboard and controller sentences keep their wording and
+/// translations.
 pub const TOUCH_EXIT_HINT: &str = "a double tap";
+
+/// What opens a touch exit hint for a gesture the player moved: the
+/// gesture's instruction follows it ("Flick up with three fingers").
+/// No key or button name starts this way.
+pub const TOUCH_EXIT_MARK: &str = "touch: ";
+
+/// The take-exit hint on touch, from the instruction of the gesture that
+/// answers the road now: [`TOUCH_EXIT_HINT`] for the default double tap,
+/// else the instruction after [`TOUCH_EXIT_MARK`].
+pub fn touch_exit_hint(instruction: &str) -> String {
+    if instruction == "Double tap" {
+        TOUCH_EXIT_HINT.to_string()
+    } else {
+        format!("{TOUCH_EXIT_MARK}{instruction}")
+    }
+}
+
+/// The moved gesture's instruction a touch exit hint carries.
+fn moved_touch_exit(exit_hint: &str) -> Option<&str> {
+    exit_hint.strip_prefix(TOUCH_EXIT_MARK)
+}
 
 /// "Press X to signal for the exit.", or the touch sentence.
 pub fn signal_for_the_exit_sentence(exit_hint: &str) -> String {
     if exit_hint == TOUCH_EXIT_HINT {
         "Double tap to signal for the exit.".to_string()
+    } else if let Some(gesture) = moved_touch_exit(exit_hint) {
+        format!("{gesture} to signal for the exit.")
     } else {
         format!("Press {exit_hint} to signal for the exit.")
     }
@@ -434,6 +457,8 @@ pub fn sentence_start(text: &str) -> String {
 pub fn signal_sentence(exit_hint: &str) -> String {
     if exit_hint == TOUCH_EXIT_HINT {
         "Double tap to signal.".to_string()
+    } else if let Some(gesture) = moved_touch_exit(exit_hint) {
+        format!("{gesture} to signal.")
     } else {
         format!("Press {exit_hint} to signal.")
     }
@@ -557,6 +582,8 @@ pub fn stop_callout(parts: &StopCalloutParts<'_>) -> SpokenMessage {
     if !planned_prefix.is_empty() && !exit_hint.is_empty() {
         terse = if exit_hint == TOUCH_EXIT_HINT {
             format!("{terse} Double tap to signal.")
+        } else if let Some(gesture) = moved_touch_exit(exit_hint) {
+            format!("{terse} {gesture} to signal.")
         } else {
             format!("{terse} Press {exit_hint} to signal.")
         };
@@ -843,6 +870,27 @@ mod tests {
         assert_eq!(sentence_start("the Up arrow"), "The Up arrow");
         assert_eq!(sentence_start("P"), "P");
         assert_eq!(sentence_start(""), "");
+    }
+
+    /// A moved touch gesture fills the exit sentences in place of "Double
+    /// tap"; the default keeps its literal.
+    #[test]
+    fn test_a_moved_touch_exit_names_its_gesture() {
+        assert_eq!(touch_exit_hint("Double tap"), TOUCH_EXIT_HINT);
+        assert_eq!(
+            signal_for_the_exit_sentence(TOUCH_EXIT_HINT),
+            "Double tap to signal for the exit."
+        );
+        let moved = touch_exit_hint("Flick up with three fingers");
+        assert_eq!(
+            signal_for_the_exit_sentence(&moved),
+            "Flick up with three fingers to signal for the exit."
+        );
+        assert_eq!(
+            signal_sentence(&moved),
+            "Flick up with three fingers to signal."
+        );
+        assert_eq!(signal_sentence("X"), "Press X to signal.");
     }
 
     #[test]

@@ -244,17 +244,43 @@ impl DrivingState {
         }
         // On touch, gas releases the parking brake and drives.
         if ctx.touch_hints() {
+            use crate::bindings::TouchForm;
             if !self.trip.truck.parking_brake {
-                return "Air ready. Swipe up and hold to drive.".to_string();
+                return ctx
+                    .touch_action_line(
+                        Action::Accelerate,
+                        TouchForm::Opening,
+                        "Air ready. Swipe up and hold to drive.",
+                        |gas| format!("Air ready. {gas} to drive."),
+                    )
+                    .unwrap_or_else(|| self.air_readout());
             }
             if self.trip.truck.air_ready() {
-                return "Air ready. Swipe up and hold to release the parking brake and drive."
-                    .to_string();
+                return ctx
+                    .touch_action_line(
+                        Action::Accelerate,
+                        TouchForm::Opening,
+                        "Air ready. Swipe up and hold to release the parking brake and drive.",
+                        |gas| format!("Air ready. {gas} to release the parking brake and drive."),
+                    )
+                    .unwrap_or_else(|| self.air_readout());
             }
-            return format!(
-                "Air {psi:.0} psi. At 100 psi, swipe up and hold to release the parking brake \
-                 and drive."
-            );
+            return ctx
+                .touch_action_line(
+                    Action::Accelerate,
+                    TouchForm::Mid,
+                    &format!(
+                        "Air {psi:.0} psi. At 100 psi, swipe up and hold to release the parking \
+                         brake and drive."
+                    ),
+                    |gas| {
+                        format!(
+                            "Air {psi:.0} psi. At 100 psi, {gas} to release the parking brake \
+                             and drive."
+                        )
+                    },
+                )
+                .unwrap_or_else(|| self.air_readout());
         }
         let brake_hint = ctx.control_hint("parking_brake");
         if self.trip.truck.parking_brake {

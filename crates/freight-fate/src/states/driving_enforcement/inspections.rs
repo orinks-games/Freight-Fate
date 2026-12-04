@@ -278,11 +278,24 @@ impl DrivingState {
             "Routine roadside inspection, Level 3: license, medical card, logbook and the \
              load's paperwork.{blitz}"
         );
-        let lights = if self.driving_hints(ctx) && ctx.touch_hints() {
-            "Lights behind you for a routine inspection. Double tap to signal, then stop on the \
-             shoulder."
-                .to_string()
-        } else if self.driving_hints(ctx) {
+        let touch = (self.driving_hints(ctx) && ctx.touch_hints())
+            .then(|| {
+                ctx.touch_action_line(
+                    crate::bindings::Action::TakeExit, crate::bindings::TouchForm::Opening,
+                    "Lights behind you for a routine inspection. Double tap to signal, then stop \
+                     on the shoulder.",
+                    |touch_signal| {
+                        format!(
+                            "Lights behind you for a routine inspection. {touch_signal} to \
+                             signal, then stop on the shoulder."
+                        )
+                    },
+                )
+            })
+            .flatten();
+        let lights = if let Some(touch) = touch {
+            touch
+        } else if self.driving_hints(ctx) && !ctx.touch_hints() {
             format!(
                 "Lights behind you for a routine inspection. Signal with {} and stop on the \
                  shoulder.",
