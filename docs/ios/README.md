@@ -107,15 +107,18 @@ Other driving gestures:
 | Three-finger flick down | Road ahead |
 | Three-finger hold | Radio on or off |
 
-The tap, flick up and down, second-finger and multi-finger slots can be moved
-to any other command in Settings, Gameplay, Controls, Touch gestures, the way
-keyboard keys and controller buttons can. A two-finger flick down or scrub
-pauses, a two-finger flick up is help, two-finger flicks left and right review
-messages, and three-finger flicks left and right tune the radio. Everything
+The tables give the defaults. Every gesture in them can be given another
+command in Settings, Gameplay, Controls, Touch gestures, Driving gestures, the
+way keyboard keys and controller buttons can. The exceptions are the holds:
+gas, brake, steering, the deep swipe, hold still and the two-finger hold. The
+two-finger scrub cannot be moved either. It always pauses. By default a
+two-finger flick down also pauses, a two-finger flick up is help, two-finger
+flicks left and right review messages, and three-finger flicks left and right
+tune the radio. Everything
 else is on the driving command list: a three-finger tap opens it, flick to a
 command, and double tap runs it. The Status menu is its first row, so a three-finger tap
 and then a double tap opens it. The pause menu's second row, Driving commands,
-opens the same list, and the Touch gestures screen can put it on any slot as
+opens the same list, and Driving gestures can put it on any gesture as
 "Driving command list". A command chosen from the list resumes the drive and
 runs. The game opts out of iOS's three-finger editing gestures (undo, redo and
 the shortcut bar, iOS 13 and later) so they do not take the tap. The list is

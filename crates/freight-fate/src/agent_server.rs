@@ -733,6 +733,11 @@ impl AgentPolicy {
                     )),
                 }
                 text.push_str(&format!("\nTILT: {}.", input.tilt_status()));
+                let moved = input.bindings().touch_saved();
+                text.push_str(&format!(
+                    "\nTOUCH BINDINGS: {}.",
+                    if moved.is_empty() { "defaults" } else { &moved }
+                ));
                 let (choice, main, event) = input.speech_state();
                 text.push_str(&format!(
                     "\nCLOUD RESUME: {:?}.",

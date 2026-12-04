@@ -8,6 +8,7 @@
 
 - **On iPhone and iPad, VoiceOver can read the current text in an open field without submitting it.**
 - **On a phone or tablet, a three-finger hold while driving switches the radio on or off.** Touch gestures settings can move it.
+- **On a phone or tablet, every tap, flick and turn at the wheel can run another command.** Settings lists them under Driving gestures.
 
 - **Tilt steering has a Tilt dead zone setting, and Tilt for full steering now reaches 60 degrees.** Raising either keeps small phone movements from steering.
 - **Settings, Audio now has Outside sounds volume and Road surface volume.** Birds, insects, rivers, seams and bridge joints no longer share a volume with weather or gameplay cues.
@@ -37,6 +38,7 @@
 - **Leaving the app at the wheel now shows you as paused on the drivers list.** You used to go off duty a few minutes into a call.
 - **On Android, letters typed on a keyboard now reach the driver name and other text fields.** Each letter is spoken as you type it.
 - **On Android, the Back gesture goes back in the game instead of leaving it,** the same as a two-finger scrub.
+- **On a phone or tablet, a gesture given a radio tuning, volume or category command now works.**
 - **Radio status says whether the station is a favorite.** O only saves it; Shift+O removes it. (#897)
 - **Saving a radio favorite keeps your place on the dial.** (#825)
 - **Call dispatch has a Back option to hang up.** (#823)

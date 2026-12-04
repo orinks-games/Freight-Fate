@@ -67,15 +67,10 @@ impl Fixed {
         match self {
             Fixed::CruiseUp => ctx.bindings.touch_gesture_for(Action::CruiseUp),
             Fixed::CruiseDown => ctx.bindings.touch_gesture_for(Action::CruiseDown),
-            Fixed::NextStation => Some("a three-finger flick right".to_string()),
-            Fixed::PreviousStation => Some("a three-finger flick left".to_string()),
-            Fixed::Help => Some("a two-finger flick up".to_string()),
-            Fixed::SetTiltLevel => crate::bindings::touch_slots()
-                .find(|gesture| {
-                    ctx.bindings.touch_command(*gesture)
-                        == Some(crate::bindings::TouchCommand::SetTiltLevel)
-                })
-                .and_then(crate::bindings::touch_gesture_noun),
+            Fixed::NextStation => ctx.bindings.touch_gesture_for(Action::RadioTuneNext),
+            Fixed::PreviousStation => ctx.bindings.touch_gesture_for(Action::RadioTunePrev),
+            Fixed::Help => ctx.bindings.touch_command_noun(TouchCommand::Help),
+            Fixed::SetTiltLevel => ctx.bindings.touch_command_noun(TouchCommand::SetTiltLevel),
         }
     }
 
@@ -402,10 +397,11 @@ impl DrivingCommandsState {
                 // gives it one, so its help says what it does instead.
                 const TILT_LEVEL_HELP: &str =
                     "Tilt steering treats the way you hold the phone now as level.";
-                let touch = fixed.touch_noun(ctx).map_or_else(
-                    || TILT_LEVEL_HELP.to_string(),
-                    |noun| format!("At the wheel: {noun}."),
-                );
+                let touch = match fixed.touch_noun(ctx) {
+                    Some(noun) => format!("At the wheel: {noun}."),
+                    None if fixed == Fixed::SetTiltLevel => TILT_LEVEL_HELP.to_string(),
+                    None => String::new(),
+                };
                 MenuItem::new(fixed.label(), move |s: &mut Self, ctx: &mut GameContext| {
                     s.run_on_drive(ctx, |drive, ctx| fixed.run(drive, ctx));
                 })

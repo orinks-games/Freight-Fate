@@ -62,9 +62,7 @@ impl DrivingState {
         let minus = matches!(key, Key::Minus | Key::KpMinus) || text == Some('-');
 
         if matches!(key, Key::LCtrl | Key::RCtrl) {
-            ctx.stop_event_speech();
-            self.warnings_stopped_by_player(ctx);
-            self.set_status("Event voice stopped.");
+            self.stop_event_voice(ctx);
             return;
         }
         if key == Key::Escape {
@@ -143,6 +141,14 @@ impl DrivingState {
         } else if key == Key::F1 {
             self.speak_driving_help(ctx);
         }
+    }
+
+    /// Control at the wheel, and "Stop speech" by touch: the driving voice
+    /// stops, and so do the warnings it was repeating.
+    pub(crate) fn stop_event_voice(&mut self, ctx: &mut GameContext) {
+        ctx.stop_event_speech();
+        self.warnings_stopped_by_player(ctx);
+        self.set_status("Event voice stopped.");
     }
 
     /// One keyboard action, whatever key it arrived on.
@@ -284,12 +290,14 @@ impl DrivingState {
             Action::Radio => self.toggle_radio(ctx),
             Action::RadioFavorite => self.set_radio_favorite(ctx, true),
             Action::RadioRemoveFavorite => self.set_radio_favorite(ctx, false),
-            Action::RadioTuneNext
-            | Action::RadioTunePrev
-            | Action::RadioVolumeUp
-            | Action::RadioVolumeDown
-            | Action::RadioCategoryNext
-            | Action::RadioCategoryPrev => {}
+            // No key has these by default; a touch gesture or a key the
+            // player chose does.
+            Action::RadioTuneNext => self.tune_radio(ctx, 1),
+            Action::RadioTunePrev => self.tune_radio(ctx, -1),
+            Action::RadioVolumeUp => self.adjust_radio_volume(ctx, 1),
+            Action::RadioVolumeDown => self.adjust_radio_volume(ctx, -1),
+            Action::RadioCategoryNext => self.jump_radio_category(ctx, 1),
+            Action::RadioCategoryPrev => self.jump_radio_category(ctx, -1),
             Action::RadioNowPlaying => self.speak_radio_now_playing(ctx),
             Action::RadioStatus => self.speak_radio_status(ctx),
             Action::Accelerate | Action::Brake | Action::EmergencyBrake | Action::Straighten => {}

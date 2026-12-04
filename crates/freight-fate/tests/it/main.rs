@@ -60,6 +60,7 @@ mod app_touch_menus;
 mod app_touch_practice;
 mod app_touch_prompts;
 mod app_touch_wheel;
+mod app_touch_wheel_rows;
 mod audio_backends;
 mod audio_hearken;
 mod audio_loops;
