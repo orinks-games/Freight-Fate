@@ -7,7 +7,7 @@ use ff_core::sim::weather::WeatherKind;
 
 use freight_fate::bindings::Action;
 use freight_fate::playtest::harness::{PlaytestHarness, StartDelivery};
-use freight_fate::states::base::{InputEvent, Key};
+use freight_fate::states::base::InputEvent;
 use freight_fate::states::driving::DrivingState;
 use freight_fate::states::driving_core::{DRIVE_PHASE_DELIVERY, PULL_OVER_LIGHTS};
 use freight_fate::states::driving_menu_states::{DrivingCommandsState, DrivingStatusState};
