@@ -3,7 +3,7 @@
 //! gesture here.
 
 use crate::app::{GameContext, Say};
-use crate::bindings::{touch_row, Action};
+use crate::bindings::{touch_row, Action, Practice};
 use crate::impl_state_for_menu;
 use crate::states::base::{Menu, MenuCore, MenuItem};
 use crate::touch::Gesture;
@@ -165,7 +165,10 @@ impl GesturePractice {
             other => match (touch_row(other), ctx.bindings.touch_command(other)) {
                 // At its default, a row that was fixed keeps its own words.
                 (Some(row), Some(command)) => match row.practice {
-                    Some(line) if command == row.default => line.to_string(),
+                    Some(Practice::Line(line)) if command == row.default => line.to_string(),
+                    Some(Practice::Does(words)) if command == row.default => {
+                        format!("{}: {}.", row.name, words)
+                    }
                     _ => format!("{}: {}.", row.name, command.label()),
                 },
                 _ => format!("{}: {}.", fixed_name(other), fixed_binding(ctx, other)),

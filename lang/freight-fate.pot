@@ -7329,11 +7329,11 @@ msgstr ""
 msgid "horn"
 msgstr ""
 
-#: crates/ff-core/src/input_hints.rs crates/freight-fate/src/bindings/touch.rs
+#: crates/ff-core/src/input_hints.rs crates/freight-fate/src/bindings/touch/table.rs
 msgid "a two-finger turn to the right"
 msgstr ""
 
-#: crates/ff-core/src/input_hints.rs crates/ff-core/src/speech_text.rs crates/freight-fate/src/bindings/touch.rs
+#: crates/ff-core/src/input_hints.rs crates/ff-core/src/speech_text.rs crates/freight-fate/src/bindings/touch/table.rs
 msgid "a double tap"
 msgstr ""
 
@@ -7341,23 +7341,23 @@ msgstr ""
 msgid "confirm"
 msgstr ""
 
-#: crates/ff-core/src/input_hints.rs
+#: crates/ff-core/src/input_hints.rs crates/freight-fate/src/bindings/touch/table.rs
 msgid "a two-finger tap"
 msgstr ""
 
-#: crates/ff-core/src/input_hints.rs
+#: crates/ff-core/src/input_hints.rs crates/freight-fate/src/bindings/touch/table.rs
 msgid "a two-finger flick down"
 msgstr ""
 
-#: crates/ff-core/src/input_hints.rs crates/freight-fate/src/bindings/touch.rs crates/freight-fate/src/states/main_menu/touch_practice.rs
+#: crates/ff-core/src/input_hints.rs crates/freight-fate/src/bindings/touch.rs
 msgid "pause"
 msgstr ""
 
-#: crates/ff-core/src/input_hints.rs crates/freight-fate/src/states/driving_menu_states/commands.rs
+#: crates/ff-core/src/input_hints.rs crates/freight-fate/src/bindings/touch/table.rs
 msgid "a two-finger flick up"
 msgstr ""
 
-#: crates/ff-core/src/input_hints.rs crates/freight-fate/src/states/driving_controls/help.rs crates/freight-fate/src/states/driving_core/tutorial.rs crates/freight-fate/src/states/main_menu/input_practice.rs
+#: crates/ff-core/src/input_hints.rs crates/freight-fate/src/bindings/touch.rs crates/freight-fate/src/states/driving_controls/help.rs crates/freight-fate/src/states/driving_core/tutorial.rs
 msgid "help"
 msgstr ""
 
@@ -18059,7 +18059,7 @@ msgstr ""
 msgid " ahead"
 msgstr ""
 
-#: crates/ff-core/src/touch.rs crates/freight-fate/src/bindings/touch.rs
+#: crates/ff-core/src/touch.rs crates/freight-fate/src/bindings/touch/table.rs
 msgid "tap"
 msgstr ""
 
@@ -19096,8 +19096,36 @@ msgstr ""
 msgid "Pause"
 msgstr ""
 
-#: crates/freight-fate/src/bindings/touch.rs crates/freight-fate/src/states/main_menu/touch_practice.rs
+#: crates/freight-fate/src/bindings/touch.rs
 msgid "Driving command list"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch.rs crates/freight-fate/src/states/main_menu/touch_practice.rs
+msgid "Take an exit, pull over or confirm arrival"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch.rs
+msgid "Stop speech"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch.rs crates/freight-fate/src/states/driving_menu_states/commands.rs
+msgid "Driving help"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch.rs
+msgid "Previous message"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch.rs
+msgid "Next message"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch.rs crates/freight-fate/src/states/driving_core/constants.rs
+msgid "Start the engine"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch.rs
+msgid "Stop the engine"
 msgstr ""
 
 #: crates/freight-fate/src/bindings/touch.rs crates/freight-fate/src/states/driving_menu_states/commands.rs
@@ -19108,201 +19136,9 @@ msgstr ""
 msgid "Nothing"
 msgstr ""
 
-#: crates/freight-fate/src/bindings/touch.rs crates/freight-fate/src/states/main_menu/touch_practice.rs
-msgid "Tap"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs crates/freight-fate/src/states/main_menu/touch_practice.rs
-msgid "Flick up"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs crates/freight-fate/src/states/main_menu/touch_practice.rs
-msgid "Flick down"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs crates/freight-fate/src/states/main_menu/touch_practice.rs
-msgid "Two-finger double tap"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs crates/freight-fate/src/states/main_menu/touch_practice.rs
-msgid "Three-finger flick up"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs crates/freight-fate/src/states/main_menu/touch_practice.rs
-msgid "Three-finger flick down"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "Three-finger hold"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "Gas hold, tap with a second finger"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "Gas hold, double tap with a second finger"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "Gas hold, flick up with a second finger"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "Gas hold, flick down with a second finger"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "Gas hold, flick left with a second finger"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "Gas hold, flick right with a second finger"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "Brake hold, tap with a second finger"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "Brake hold, double tap with a second finger"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "Brake hold, flick up with a second finger"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "Brake hold, flick down with a second finger"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "Brake hold, flick left with a second finger"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "Brake hold, flick right with a second finger"
-msgstr ""
-
 #. placeholders: {motion}, {pedal}
 #: crates/freight-fate/src/bindings/touch.rs
 msgid "a second-finger {motion} while holding {pedal}"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "a tap"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "a flick up"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "a flick down"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "a two-finger double tap"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "a three-finger flick up"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "a three-finger flick down"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "a three-finger hold"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "double tap"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "flick up"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "flick down"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "flick left"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "flick right"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "Double tap with two fingers"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "Flick up with three fingers"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "Flick down with three fingers"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "Hold three fingers on the screen"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "Hold gas and tap with a second finger"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "Hold gas and double tap with a second finger"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "Hold gas and flick up with a second finger"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "Hold gas and flick down with a second finger"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "Hold gas and flick left with a second finger"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "Hold gas and flick right with a second finger"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "Hold the brake and tap with a second finger"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "Hold the brake and double tap with a second finger"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "Hold the brake and flick up with a second finger"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "Hold the brake and flick down with a second finger"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "Hold the brake and flick left with a second finger"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "Hold the brake and flick right with a second finger"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "Turn two fingers right"
 msgstr ""
 
 #: crates/freight-fate/src/bindings/touch.rs
@@ -19325,22 +19161,6 @@ msgstr ""
 msgid "Hold two fingers"
 msgstr ""
 
-#: crates/freight-fate/src/bindings/touch.rs crates/freight-fate/src/states/main_menu/touch_practice.rs
-msgid "Flick left"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "a flick left"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs crates/freight-fate/src/states/main_menu/touch_practice.rs
-msgid "Flick right"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "a flick right"
-msgstr ""
-
 #: crates/freight-fate/src/bindings/touch.rs
 msgid "Hold one finger still for half a second"
 msgstr ""
@@ -19349,16 +19169,22 @@ msgstr ""
 msgid "a still hold for half a second"
 msgstr ""
 
-#: crates/freight-fate/src/bindings/touch.rs crates/freight-fate/src/states/main_menu/touch_practice.rs
-msgid "Double tap"
-msgstr ""
-
 #: crates/freight-fate/src/bindings/touch.rs
 msgid "Tap with three fingers, then double tap"
 msgstr ""
 
+#. placeholders: {instruction}
+#: crates/freight-fate/src/bindings/touch.rs
+msgid "{instruction}, then double tap"
+msgstr ""
+
 #: crates/freight-fate/src/bindings/touch.rs
 msgid "a three-finger tap then a double tap"
+msgstr ""
+
+#. placeholders: {row_noun}
+#: crates/freight-fate/src/bindings/touch.rs
+msgid "{row_noun} then a double tap"
 msgstr ""
 
 #. placeholders: {label}
@@ -19369,6 +19195,402 @@ msgstr ""
 #. placeholders: {touch_noun}, {touch_noun2}
 #: crates/freight-fate/src/bindings/touch.rs
 msgid "{touch_noun} and {touch_noun2}"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch.rs
+msgid "a two-finger scrub"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch.rs
+msgid "Driving help from the three-finger tap list"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "One finger"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Two fingers"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Three fingers"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Second finger while holding gas"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Second finger while holding brake"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Tap"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "a tap"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs crates/freight-fate/src/states/main_menu/touch_practice.rs
+msgid "Double tap"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs crates/freight-fate/src/states/driving_speed_control.rs
+msgid "Flick up"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "a flick up"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Flick down"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "a flick down"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Flick left"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "a flick left"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Change lanes left"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Flick right"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "a flick right"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Change lanes right"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Two-finger tap"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Tap with two fingers"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Two-finger double tap"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Double tap with two fingers"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "a two-finger double tap"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Two-finger flick up"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Flick up with two fingers"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Help"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Two-finger flick down"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Flick down with two fingers"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Two-finger flick left"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Flick left with two fingers"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "a two-finger flick left"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Two-finger flick right"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Flick right with two fingers"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "a two-finger flick right"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Two-finger turn right"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Turn two fingers right"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Two-finger turn right: start the engine."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Two-finger turn left"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Turn two fingers left"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "a two-finger turn to the left"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Two-finger turn left: stop the engine when the truck is stopped."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Three-finger tap"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Tap with three fingers"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "a three-finger tap"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Three-finger flick up"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Flick up with three fingers"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "a three-finger flick up"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Three-finger flick down"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Flick down with three fingers"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "a three-finger flick down"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Three-finger flick left"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Flick left with three fingers"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "a three-finger flick left"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs crates/freight-fate/src/states/driving_menu_states/commands.rs
+msgid "Previous radio station"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Three-finger flick right"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Flick right with three fingers"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "a three-finger flick right"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs crates/freight-fate/src/states/driving_menu_states/commands.rs
+msgid "Next radio station"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Three-finger hold"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Hold three fingers on the screen"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "a three-finger hold"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Gas hold, tap with a second finger"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Hold gas and tap with a second finger"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "a second-finger tap while holding gas"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Gas hold, double tap with a second finger"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Hold gas and double tap with a second finger"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "a second-finger double tap while holding gas"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Gas hold, flick up with a second finger"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Hold gas and flick up with a second finger"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "a second-finger flick up while holding gas"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Gas hold, flick down with a second finger"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Hold gas and flick down with a second finger"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "a second-finger flick down while holding gas"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Gas hold, flick left with a second finger"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Hold gas and flick left with a second finger"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "a second-finger flick left while holding gas"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Gas hold, flick right with a second finger"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Hold gas and flick right with a second finger"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "a second-finger flick right while holding gas"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Brake hold, tap with a second finger"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Hold the brake and tap with a second finger"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "a second-finger tap while holding brake"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Brake hold, double tap with a second finger"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Hold the brake and double tap with a second finger"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "a second-finger double tap while holding brake"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Brake hold, flick up with a second finger"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Hold the brake and flick up with a second finger"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "a second-finger flick up while holding brake"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Brake hold, flick down with a second finger"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Hold the brake and flick down with a second finger"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "a second-finger flick down while holding brake"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Brake hold, flick left with a second finger"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Hold the brake and flick left with a second finger"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "a second-finger flick left while holding brake"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Brake hold, flick right with a second finger"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "Hold the brake and flick right with a second finger"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/table.rs
+msgid "a second-finger flick right while holding brake"
 msgstr ""
 
 #. placeholders: {e}
@@ -27513,10 +27735,6 @@ msgid "Shut down the engine"
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_core/constants.rs
-msgid "Start the engine"
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_core/constants.rs
 msgid "save point"
 msgstr ""
 
@@ -32982,18 +33200,6 @@ msgstr ""
 msgid "Lower the cruise target"
 msgstr ""
 
-#: crates/freight-fate/src/states/driving_menu_states/commands.rs crates/freight-fate/src/states/main_menu/touch_practice.rs
-msgid "Next radio station"
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_menu_states/commands.rs crates/freight-fate/src/states/main_menu/touch_practice.rs
-msgid "Previous radio station"
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_menu_states/commands.rs
-msgid "Driving help"
-msgstr ""
-
 #: crates/freight-fate/src/states/driving_menu_states/commands.rs
 msgid "Plus"
 msgstr ""
@@ -33008,14 +33214,6 @@ msgstr ""
 
 #: crates/freight-fate/src/states/driving_menu_states/commands.rs
 msgid "Page Up"
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_menu_states/commands.rs
-msgid "a three-finger flick right"
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_menu_states/commands.rs
-msgid "a three-finger flick left"
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_menu_states/commands.rs
@@ -42624,18 +42822,48 @@ msgid ""
 "those in the screen reader."
 msgstr ""
 
-#: crates/freight-fate/src/states/main_menu/touch_gestures.rs
+#: crates/freight-fate/src/states/main_menu/touch_gesture_groups.rs
 msgid ""
 "Move up and down to pick a gesture, then confirm it to choose the command "
 "it runs while driving. Go back to leave."
 msgstr ""
 
-#: crates/freight-fate/src/states/main_menu/touch_gestures.rs
+#: crates/freight-fate/src/states/main_menu/touch_gesture_groups.rs
 msgid "Double tap a gesture to choose the command it runs while driving."
 msgstr ""
 
-#: crates/freight-fate/src/states/main_menu/touch_gestures.rs crates/freight-fate/src/states/main_menu/touch_practice.rs
+#: crates/freight-fate/src/states/main_menu/touch_gesture_groups.rs crates/freight-fate/src/states/main_menu/touch_practice.rs
 msgid "Gesture"
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu/touch_gesture_groups.rs crates/freight-fate/src/states/main_menu/touch_gestures.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid "Driving gestures"
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu/touch_gesture_groups.rs
+msgid "Back."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu/touch_gesture_groups.rs
+msgid ""
+"Up and Down pick a command or a group, and Enter opens a group. Enter on a "
+"command puts it on the gesture. Escape keeps the one it has."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu/touch_gesture_groups.rs
+msgid ""
+"Double tap a command to put it on the gesture, or a group to open it. Flick "
+"down with two fingers to keep the one it has."
+msgstr ""
+
+#. placeholders: {gesture_name}, {label}
+#: crates/freight-fate/src/states/main_menu/touch_gesture_groups.rs
+msgid "{gesture_name} now runs {label}."
+msgstr ""
+
+#. placeholders: {label}
+#: crates/freight-fate/src/states/main_menu/touch_gesture_groups.rs
+msgid " {label} has no gesture now."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu/touch_gestures.rs
@@ -42749,6 +42977,12 @@ msgstr ""
 msgid "Tilt dead zone: {touch_tilt_dead} degrees"
 msgstr ""
 
+#: crates/freight-fate/src/states/main_menu/touch_gestures.rs
+msgid ""
+"Choose the command each gesture runs while driving. The two-finger scrub "
+"always pauses, and cannot be moved."
+msgstr ""
+
 #. placeholders: {touch_deep_swipe_points}
 #: crates/freight-fate/src/states/main_menu/touch_gestures.rs
 msgid "Deep swipe starts at: {touch_deep_swipe_points}"
@@ -42788,23 +43022,6 @@ msgstr ""
 #: crates/freight-fate/src/states/main_menu/touch_gestures.rs
 msgid ""
 "A trial. Every gesture should work as before. Turn it off if one does not."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/touch_gestures.rs
-msgid ""
-"Up and Down pick a command or a group, and Enter opens a group. Enter on a "
-"command puts it on the gesture. Escape keeps the one it has."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/touch_gestures.rs
-msgid ""
-"Double tap a command to put it on the gesture, or a group to open it. Flick "
-"down with two fingers to keep the one it has."
-msgstr ""
-
-#. placeholders: {gesture_name}, {label}
-#: crates/freight-fate/src/states/main_menu/touch_gestures.rs
-msgid "{gesture_name} now runs {label}."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu/touch_practice.rs
@@ -42911,14 +43128,6 @@ msgid "Two-finger hold: horn."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu/touch_practice.rs
-msgid "Two-finger turn right: start the engine."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/touch_practice.rs
-msgid "Two-finger turn left: stop the engine when the truck is stopped."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/touch_practice.rs
 msgid "Second finger, hold left: steer left."
 msgstr ""
 
@@ -42960,67 +43169,11 @@ msgid "Swipe down"
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu/touch_practice.rs
-msgid "Two-finger tap"
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/touch_practice.rs
-msgid "Two-finger flick up"
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/touch_practice.rs
-msgid "Two-finger flick left"
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/touch_practice.rs
-msgid "Two-finger flick right"
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/touch_practice.rs
-msgid "Three-finger tap"
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/touch_practice.rs
-msgid "Three-finger flick left"
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/touch_practice.rs
-msgid "Three-finger flick right"
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/touch_practice.rs
-msgid "Take an exit, pull over or confirm arrival"
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/touch_practice.rs
-msgid "Stop speech"
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/touch_practice.rs
-msgid "Change lanes left"
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/touch_practice.rs
-msgid "Change lanes right"
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/touch_practice.rs
 msgid "Move up"
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu/touch_practice.rs
 msgid "Move down"
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/touch_practice.rs
-msgid "Help"
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/touch_practice.rs
-msgid "Previous message"
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/touch_practice.rs
-msgid "Next message"
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu/touch_practice.rs
@@ -45707,10 +45860,6 @@ msgid ""
 "Hot brakes lose stopping power. Safe speed, under Speed and cruise on the "
 "list, gives a safe speed for the load, grade, weather, and bend. Strong "
 "engine braking can break traction on ice."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid "Driving gestures"
 msgstr ""
 
 #. placeholders: {do_speed}
@@ -50024,4 +50173,27 @@ msgstr ""
 msgid ""
 "Hold the left bumper for a second layer of buttons. {pad_engine} controls "
 "the engine, {pad_fuel} reads fuel, and {pad_speed_limit} reads the limit."
+msgstr ""
+
+#. What a second finger does while a pedal is held, as the second-finger
+#. gesture's name fills it into "a second-finger {motion} while holding
+#. {pedal}".
+#: lang/extra.pot
+msgid "double tap"
+msgstr ""
+
+#: lang/extra.pot
+msgid "flick up"
+msgstr ""
+
+#: lang/extra.pot
+msgid "flick down"
+msgstr ""
+
+#: lang/extra.pot
+msgid "flick left"
+msgstr ""
+
+#: lang/extra.pot
+msgid "flick right"
 msgstr ""

@@ -17,7 +17,7 @@ use crate::touch::Gesture;
 
 mod table;
 
-pub use table::{Carry, TouchGroup, TouchLayer, TouchRow};
+pub use table::{Carry, Practice, TouchGroup, TouchLayer, TouchRow};
 
 /// What a driving gesture does.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -165,7 +165,19 @@ pub(super) fn saved_touch(moved: &HashMap<Gesture, TouchCommand>) -> String {
 /// A row's gesture as a noun, to follow a verb in a spoken prompt ("press a
 /// two-finger tap"); `None` for a fixed one.
 pub fn touch_gesture_noun(gesture: Gesture) -> Option<String> {
-    touch_row(gesture).map(|row| row.noun.to_string())
+    touch_row(gesture).map(row_noun)
+}
+
+/// A row's noun. A second-finger row's is built from the template its
+/// translations are made for; it reads the same as the row's `noun`.
+fn row_noun(row: &TouchRow) -> String {
+    let pedal = match row.group {
+        TouchGroup::SecondFingerGas => "gas",
+        TouchGroup::SecondFingerBrake => "brake",
+        _ => return row.noun.to_string(),
+    };
+    let motion = row.short.to_lowercase();
+    format!("a second-finger {motion} while holding {pedal}")
 }
 
 /// Whether a row's gesture needs a pedal held.
@@ -212,14 +224,21 @@ impl Way {
     fn instruction(self) -> String {
         match self {
             Way::Row(row) => row.instruction.to_string(),
+            // The default keeps its own words, so its translations match.
+            Way::ListFirst(row) if row.gesture == Gesture::ThreeFingerTap => {
+                "Tap with three fingers, then double tap".to_string()
+            }
             Way::ListFirst(row) => format!("{}, then double tap", row.instruction),
         }
     }
 
     fn noun(self) -> String {
         match self {
-            Way::Row(row) => row.noun.to_string(),
-            Way::ListFirst(row) => format!("{} then a double tap", row.noun),
+            Way::Row(row) => row_noun(row),
+            Way::ListFirst(row) if row.gesture == Gesture::ThreeFingerTap => {
+                "a three-finger tap then a double tap".to_string()
+            }
+            Way::ListFirst(row) => format!("{} then a double tap", row_noun(row)),
         }
     }
 }
@@ -354,8 +373,7 @@ impl KeyBindings {
         if let TouchCommand::Action(action) = command {
             return self.touch_gesture_for(action);
         }
-        self.row_for(&[command], Reach::Plain)
-            .map(|row| row.noun.to_string())
+        self.row_for(&[command], Reach::Plain).map(row_noun)
     }
 
     /// The touch phrase for a `control_hint` action id; `None` leaves the

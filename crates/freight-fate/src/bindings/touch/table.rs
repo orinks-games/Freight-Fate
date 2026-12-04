@@ -98,7 +98,7 @@ pub struct TouchRow {
     pub was_fixed: bool,
     /// What Practice gestures says for the row at its default, where that
     /// is worded its own way rather than "Name: Command.".
-    pub practice: Option<&'static str>,
+    pub practice: Option<Practice>,
 }
 
 impl TouchRow {
@@ -142,10 +142,20 @@ impl TouchRow {
         self
     }
 
-    const fn practice(mut self, line: &'static str) -> Self {
-        self.practice = Some(line);
+    const fn practice(mut self, words: Practice) -> Self {
+        self.practice = Some(words);
         self
     }
+}
+
+/// Practice's own words for a row at its default. The words are kept as
+/// they were while the gesture was fixed, so their translations still match.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Practice {
+    /// The whole line.
+    Line(&'static str),
+    /// The command, read as "Name: Command.".
+    Does(&'static str),
 }
 
 const fn run(action: Action) -> TouchCommand {
@@ -204,7 +214,7 @@ pub const ROWS: &[TouchRow] = &[
         run(Action::SteerLeft),
     )
     .was_fixed()
-    .practice("Flick left: Change lanes left."),
+    .practice(Practice::Does("Change lanes left")),
     TouchRow::step(
         Gesture::SwipeRight,
         "swipe_right",
@@ -215,7 +225,7 @@ pub const ROWS: &[TouchRow] = &[
         run(Action::SteerRight),
     )
     .was_fixed()
-    .practice("Flick right: Change lanes right."),
+    .practice(Practice::Does("Change lanes right")),
     // Two fingers.
     TouchRow::step(
         Gesture::TwoFingerTap,
@@ -246,7 +256,7 @@ pub const ROWS: &[TouchRow] = &[
         TouchCommand::Help,
     )
     .was_fixed()
-    .practice("Two-finger flick up: Help."),
+    .practice(Practice::Does("Help")),
     TouchRow::step(
         Gesture::TwoFingerSwipeDown,
         "two_finger_swipe_down",
@@ -287,7 +297,7 @@ pub const ROWS: &[TouchRow] = &[
         TouchCommand::StartEngine,
     )
     .was_fixed()
-    .practice("Two-finger turn right: start the engine."),
+    .practice(Practice::Line("Two-finger turn right: start the engine.")),
     TouchRow::step(
         Gesture::RotateLeft,
         "two_finger_turn_left",
@@ -298,7 +308,9 @@ pub const ROWS: &[TouchRow] = &[
         TouchCommand::StopEngine,
     )
     .was_fixed()
-    .practice("Two-finger turn left: stop the engine when the truck is stopped."),
+    .practice(Practice::Line(
+        "Two-finger turn left: stop the engine when the truck is stopped.",
+    )),
     // Three fingers.
     TouchRow::step(
         Gesture::ThreeFingerTap,
@@ -338,7 +350,7 @@ pub const ROWS: &[TouchRow] = &[
         run(Action::RadioTunePrev),
     )
     .was_fixed()
-    .practice("Three-finger flick left: Previous radio station."),
+    .practice(Practice::Does("Previous radio station")),
     TouchRow::step(
         Gesture::ThreeFingerSwipeRight,
         "three_finger_swipe_right",
@@ -349,7 +361,7 @@ pub const ROWS: &[TouchRow] = &[
         run(Action::RadioTuneNext),
     )
     .was_fixed()
-    .practice("Three-finger flick right: Next radio station."),
+    .practice(Practice::Does("Next radio station")),
     TouchRow::step(
         Gesture::ThreeFingerHoldBegan,
         "three_finger_hold",
