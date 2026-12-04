@@ -457,10 +457,7 @@ fn the_touch_gestures_screen_moves_a_gesture_and_saves_it() {
         assert!(harness.state_is::<GestureGroupState>());
         let labels = harness.menu_labels();
         let wanted = wanted.replace("Radio on or off", Action::Radio.label());
-        assert!(
-            labels.iter().any(|l| *l == wanted),
-            "{wanted:?} not in {labels:#?}"
-        );
+        assert!(labels.contains(&wanted), "{wanted:?} not in {labels:#?}");
         harness.select_menu_item("Back");
         assert!(harness.state_is::<DrivingGesturesState>());
     }
