@@ -57,6 +57,7 @@ mod app_tilt_steering;
 mod app_touch_clutch;
 mod app_touch_gestures;
 mod app_touch_holds;
+mod app_touch_menu_layer;
 mod app_touch_menus;
 mod app_touch_moved_lines;
 mod app_touch_practice;

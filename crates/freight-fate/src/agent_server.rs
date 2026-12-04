@@ -737,6 +737,11 @@ impl AgentPolicy {
                     "\nTOUCH BINDINGS: {}.",
                     if moved.is_empty() { "defaults" } else { &moved }
                 ));
+                let moved = input.bindings().menu_saved();
+                text.push_str(&format!(
+                    "\nTOUCH MENU BINDINGS: {}.",
+                    if moved.is_empty() { "defaults" } else { &moved }
+                ));
                 text.push_str(&format!(
                     "\nTOUCH HOLDS: {}.",
                     input.touch_holds().describe()

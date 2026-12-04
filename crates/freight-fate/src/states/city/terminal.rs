@@ -361,7 +361,8 @@ impl CityMenuState {
             self.confirm_sleep_rested = true;
             ctx.audio.play("ui/warning");
             if ctx.touch_hints() {
-                ctx.say("Already rested. Double tap again to sleep anyway.");
+                let line = "Already rested. Double tap again to sleep anyway.";
+                ctx.say(&ctx.bindings.menu_line(line));
             } else {
                 ctx.say("Already rested. Enter again to sleep anyway.");
             }

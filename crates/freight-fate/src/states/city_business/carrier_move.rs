@@ -10,6 +10,7 @@ use ff_core::models::carrier_move::{
 use ff_core::models::start_options::CareerStartOption;
 
 use super::{save_business_change, BusinessStatusState};
+use crate::bindings::{MenuCommand, TouchForm};
 use crate::app::GameContext;
 use crate::states::base::{Label, Menu, MenuItem};
 use crate::states::city::{profile, profile_mut};
@@ -37,10 +38,16 @@ impl BusinessStatusState {
                 MenuItem::new(
                     Label::dynamic(move |s: &Self, ctx| {
                         if s.move_armed == Some(key) && ctx.touch_hints() {
-                            format!(
-                                "Move to {}: double tap again to confirm",
-                                option.carrier_name
-                            )
+                            match ctx.bindings.menu_moved(MenuCommand::Choose, TouchForm::Mid) {
+                                None => format!(
+                                    "Move to {}: double tap again to confirm",
+                                    option.carrier_name
+                                ),
+                                Some(choose) => format!(
+                                    "Move to {}: {choose} again to confirm",
+                                    option.carrier_name
+                                ),
+                            }
                         } else if s.move_armed == Some(key) {
                             format!(
                                 "Move to {}: press Enter again to confirm",
@@ -62,10 +69,17 @@ impl BusinessStatusState {
         if self.move_armed != Some(option.key) {
             self.move_armed = Some(option.key);
             if ctx.touch_hints() {
-                ctx.say(&format!(
-                    "{}. {} Double tap again to move.",
-                    option.carrier_name, option.menu_summary
-                ));
+                let line = match ctx.bindings.menu_moved(MenuCommand::Choose, TouchForm::Opening) {
+                    None => format!(
+                        "{}. {} Double tap again to move.",
+                        option.carrier_name, option.menu_summary
+                    ),
+                    Some(choose) => format!(
+                        "{}. {} {choose} again to move.",
+                        option.carrier_name, option.menu_summary
+                    ),
+                };
+                ctx.say(&line);
             } else {
                 ctx.say(&format!(
                     "{}. {} Press Enter again to move.",

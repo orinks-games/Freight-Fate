@@ -20,6 +20,7 @@ use ff_core::radio::{
 };
 
 use crate::app::{GameContext, Say};
+use crate::bindings::{MenuCommand, TouchForm};
 use crate::states::base::{Key, Menu, MenuCore, MenuItem};
 use crate::states::driving::DrivingState;
 use crate::states::driving_menu_states::DriveRef;
@@ -597,7 +598,19 @@ impl Menu for RadioStationListState {
             // the noun for the number has the number beside it.
             let count = self.hit_count();
             let page = self.page_text();
+            let next_page = ctx
+                .bindings
+                .menu_moved(MenuCommand::TenForward, TouchForm::Opening);
             ctx.say(&match (self.kind == "browse", ctx.touch_hints()) {
+                (browse, true) if next_page.is_some() => {
+                    let what = if browse { "stations" } else { "matches" };
+                    match next_page.as_deref() {
+                        Some("") | None => format!("{title}. {count} {what}. {page}"),
+                        Some(words) => {
+                            format!("{title}. {count} {what}. {page} {words} for the next page.")
+                        }
+                    }
+                }
                 (true, false) => {
                     format!("{title}. {count} stations. {page} PageDown for the next page.")
                 }

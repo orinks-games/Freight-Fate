@@ -32,6 +32,7 @@ use ff_core::sim::trip_traffic::TrafficProvider;
 use ff_core::sim::vehicle::TruckState;
 use ff_core::sim::weather::WeatherSystem;
 
+use crate::bindings::{MenuCommand, TouchForm};
 use crate::app::GameContext;
 use crate::audio::facility_ambient_key;
 use crate::discord_presence::PresenceState;
@@ -1391,10 +1392,19 @@ impl Menu for RouteSelectState {
             items.push(
                 MenuItem::new(label, move |s: &mut Self, ctx| s.start(ctx, i))
                     .help(format!("Via {}. W for weather.", vias.join(", ")))
-                    .touch_help(format!(
-                        "Via {}. Tap with three fingers for weather.",
-                        vias.join(", ")
-                    )),
+                    .touch_help(
+                        match ctx
+                            .bindings
+                            .menu_moved(MenuCommand::ScreenSummary, TouchForm::Opening)
+                        {
+                            None => format!(
+                                "Via {}. Tap with three fingers for weather.",
+                                vias.join(", ")
+                            ),
+                            Some(words) if words.is_empty() => format!("Via {}.", vias.join(", ")),
+                            Some(words) => format!("Via {}. {words} for weather.", vias.join(", ")),
+                        },
+                    ),
             );
         }
         let back_label = self.opts.back_label.clone();

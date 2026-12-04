@@ -16,6 +16,7 @@ use ff_core::lane_guide_tone::register_lane_guide_tone;
 use ff_core::sound_catalog::demo::{DemoAudio, SoundDemo};
 use ff_core::sound_catalog::{SoundCategory, SoundEntry, CATALOG};
 
+use crate::bindings::{MenuCommand, TouchForm};
 use crate::app::{GameContext, Say};
 use crate::audio::{asset_length_s, Audio};
 use crate::impl_state_for_menu;
@@ -156,10 +157,21 @@ impl LearnSoundCategoryState {
             self.demo.can_play(&audio, entry)
         };
         if !playable && ctx.touch_hints() {
-            ctx.say(&format!(
-                "{} is not in this copy of the game. A flick up with two fingers still explains it.",
-                entry.name
-            ));
+            let line = match ctx.bindings.menu_moved(MenuCommand::Help, TouchForm::Noun) {
+                None => format!(
+                    "{} is not in this copy of the game. A flick up with two fingers still explains it.",
+                    entry.name
+                ),
+                Some(help) if help.is_empty() => {
+                    format!("{} is not in this copy of the game.", entry.name)
+                }
+                Some(help) => format!(
+                    "{} is not in this copy of the game. {} still explains it.",
+                    entry.name,
+                    ff_core::speech_text::sentence_start(&help)
+                ),
+            };
+            ctx.say(&line);
             return;
         }
         if !playable {

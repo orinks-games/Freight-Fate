@@ -341,26 +341,40 @@ enum Way {
 
 impl Way {
     fn instruction(self, b: &KeyBindings) -> String {
+        let choose = || {
+            b.menu_words(MenuCommand::Choose, TouchForm::Mid)
+                .unwrap_or_else(|| "double tap".to_string())
+        };
         match self {
             Way::Row(row) => b.row_instruction(row).into_owned(),
             // The default keeps its own words, so its translations match.
-            Way::ListFirst(row) if row.gesture == Gesture::ThreeFingerTap => {
+            Way::ListFirst(row)
+                if row.gesture == Gesture::ThreeFingerTap
+                    && b.menu_at_default(MenuCommand::Choose) =>
+            {
                 "Tap with three fingers, then double tap".to_string()
             }
             Way::ListFirst(row) => {
                 let instruction = b.row_instruction(row);
-                format!("{instruction}, then double tap")
+                format!("{instruction}, then {}", choose())
             }
         }
     }
 
     fn noun(self, b: &KeyBindings) -> String {
+        let choose = || {
+            b.menu_words(MenuCommand::Choose, TouchForm::Noun)
+                .unwrap_or_else(|| "a double tap".to_string())
+        };
         match self {
             Way::Row(row) => b.row_noun(row),
-            Way::ListFirst(row) if row.gesture == Gesture::ThreeFingerTap => {
+            Way::ListFirst(row)
+                if row.gesture == Gesture::ThreeFingerTap
+                    && b.menu_at_default(MenuCommand::Choose) =>
+            {
                 "a three-finger tap then a double tap".to_string()
             }
-            Way::ListFirst(row) => format!("{} then a double tap", b.row_noun(row)),
+            Way::ListFirst(row) => format!("{} then {}", b.row_noun(row), choose()),
         }
     }
 }
@@ -530,6 +544,9 @@ impl KeyBindings {
                 self.touch_noun(Action::ShiftDown)
             ),
             "gear_first" => self.touch_noun(Action::ShiftUp),
+            // A menu's choice: the table's "a double tap" while Choose is
+            // there, else the gesture that runs it.
+            "confirm" => return self.menu_moved(MenuCommand::Choose, TouchForm::Noun),
             // The scrub always pauses, whatever the rows hold.
             "pause" => self
                 .touch_command_noun(TouchCommand::Pause)
