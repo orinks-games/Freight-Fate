@@ -594,7 +594,8 @@ impl KeyBindings {
     /// Put `command` on `gesture`. Several gestures may run one command.
     /// Accelerate and Brake always keep a hold: a change that would leave
     /// the gesture's command on none hands it to the first hold, in screen
-    /// order, that ran `command` (a swap), or is refused.
+    /// order, that ran `command` (a swap), or is refused. Nothing never
+    /// swaps.
     pub fn set_touch_command(&mut self, gesture: Gesture, command: TouchCommand) -> TouchSet {
         let Some(row) = touch_row(gesture) else {
             return TouchSet::Refused { stranded: command };
@@ -610,8 +611,13 @@ impl KeyBindings {
         let Some(stranded) = stranded else {
             return TouchSet::Set;
         };
+        // Nothing never swaps: the player asked for no command, not for
+        // the stranded one on some hold that ran nothing.
         let other = touch_rows().find(|other| {
-            other.gesture != gesture && other.carry.holds() && self.runs(other, command)
+            command != TouchCommand::Nothing
+                && other.gesture != gesture
+                && other.carry.holds()
+                && self.runs(other, command)
         });
         match other {
             Some(other) => {

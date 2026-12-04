@@ -294,6 +294,13 @@ fn the_menu_gestures_screen_swaps_refuses_saves_and_resets() {
     harness.select_menu_item("Two-finger flick down: Go back");
     harness.select_menu_item("Nothing");
     assert!(said(&harness, "Two-finger flick down now runs Nothing."));
+    // Stop speech is missed like any other command.
+    harness.select_menu_item("Two-finger tap: Stop speech");
+    harness.select_menu_item("Nothing");
+    assert!(said(
+        &harness,
+        "Two-finger tap now runs Nothing. Stop speech has no gesture now."
+    ));
 
     harness.select_menu_item("Back");
     harness.select_menu_item("Back");

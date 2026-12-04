@@ -764,3 +764,22 @@ fn a_second_finger_follows_the_one_finger_hold() {
     );
     assert_eq!(touch_follows(Gesture::Tap), Gesture::Tap);
 }
+
+#[test]
+fn nothing_never_swaps_accelerate_or_brake() {
+    for gesture in [Gesture::HoldUpperBegan, Gesture::HoldLowerBegan] {
+        let mut b = KeyBindings::default();
+        // A hold that runs Nothing is there to swap with, and still is not.
+        assert_eq!(
+            b.set_touch_command(Gesture::StillHoldBegan, TouchCommand::Nothing),
+            TouchSet::Set
+        );
+        let stranded = b.touch_command(gesture).unwrap();
+        let before = b.clone();
+        assert_eq!(
+            b.set_touch_command(gesture, TouchCommand::Nothing),
+            TouchSet::Refused { stranded }
+        );
+        assert_eq!(b, before);
+    }
+}

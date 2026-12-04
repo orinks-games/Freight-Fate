@@ -252,3 +252,33 @@ fn the_reset_clears_both_layers() {
     b.reset_touch();
     assert!(b.is_default());
 }
+
+#[test]
+fn nothing_never_swaps_a_command_that_must_keep_a_gesture() {
+    // The two-finger turns and the three-finger hold run Nothing by
+    // default, yet Nothing on Choose's only gesture is refused, not a swap.
+    for (gesture, stranded) in [
+        (Gesture::SwipeRight, MenuCommand::NextOption),
+        (Gesture::SwipeLeft, MenuCommand::PreviousOption),
+        (Gesture::DoubleTap, MenuCommand::Choose),
+    ] {
+        let mut b = KeyBindings::default();
+        let before = b.clone();
+        assert_eq!(
+            b.set_menu_command(gesture, MenuCommand::Nothing),
+            MenuSet::Refused { stranded }
+        );
+        assert_eq!(b, before, "a refusal changes nothing");
+    }
+}
+
+#[test]
+fn only_nothing_and_go_back_are_never_missed() {
+    for command in MenuCommand::ALL {
+        assert_eq!(
+            command.never_missed(),
+            matches!(command, MenuCommand::Nothing | MenuCommand::Back),
+            "{command:?}"
+        );
+    }
+}

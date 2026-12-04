@@ -147,13 +147,10 @@ impl MenuCommand {
         })
     }
 
-    /// Whether leaving the command on no gesture goes without saying: the
-    /// scrub always goes back, and the rest are never missed.
+    /// Whether leaving the command on no gesture goes without saying:
+    /// Nothing is never missed, and the scrub always goes back.
     pub fn never_missed(self) -> bool {
-        matches!(
-            self,
-            MenuCommand::Nothing | MenuCommand::Back | MenuCommand::StopSpeech
-        )
+        matches!(self, MenuCommand::Nothing | MenuCommand::Back)
     }
 }
 
@@ -367,9 +364,15 @@ impl KeyBindings {
         else {
             return MenuSet::Set;
         };
-        let other = MENU_ROWS
-            .iter()
-            .find(|other| other.gesture != gesture && self.menu_row_runs(other, command));
+        // Nothing never swaps: the player asked for no command, not for
+        // the stranded one on some gesture that ran nothing.
+        let other = (command != MenuCommand::Nothing)
+            .then(|| {
+                MENU_ROWS
+                    .iter()
+                    .find(|other| other.gesture != gesture && self.menu_row_runs(other, command))
+            })
+            .flatten();
         match other {
             Some(other) => {
                 self.put_menu(other, stranded);
