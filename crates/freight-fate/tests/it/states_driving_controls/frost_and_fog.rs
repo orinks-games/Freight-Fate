@@ -136,7 +136,7 @@ fn test_cold_start_frosted_in_fairbanks_january_and_heat_clears_by_fan_speed() {
     d.cab.fan = FanSpeed::High;
     app.clear_speech();
     audio.borrow_mut().played.clear();
-    for _ in 0..24 {
+    for _ in 0..32 {
         d.update_cab_audio(&mut app.ctx, 0.5);
     }
     assert_eq!(d.cab.windshield_glass(), Glass::Clear);
@@ -443,7 +443,7 @@ fn test_auto_climate_clears_and_prevents_frost_silently_and_no_fatigue_or_lane_k
     d.trip.truck.start_engine();
     app.clear_speech();
 
-    for _ in 0..24 {
+    for _ in 0..32 {
         d.update_cab_audio(&mut app.ctx, 0.5);
     }
     assert_eq!(d.cab.mode, ClimateMode::Heat);

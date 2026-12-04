@@ -574,10 +574,28 @@ fn heat_clears_frost_by_fan_speed_requires_engine_and_relapses_when_window_opens
         2.0,
     );
     assert!(high.frost_level() < low.frost_level());
+    // Heavy cold-start frost clears gradually rather than almost instantly on High.
+    high.step(
+        input(
+            WeatherKind::Clear,
+            20.0,
+            Some(-20.0),
+            true,
+            FanSpeed::High,
+            ClimateMode::Heat,
+            false,
+        ),
+        3.0,
+    );
+    assert_ne!(
+        high.glass(),
+        Glass::Clear,
+        "deep cold-start frost should not clear within 5s on High"
+    );
 
     // Finish clearing -> emits GlassCue::Clear once.
     let mut cues = Vec::new();
-    for _ in 0..10 {
+    for _ in 0..12 {
         if let Some(cue) = high
             .step(
                 input(
@@ -629,7 +647,7 @@ fn heat_clears_frost_by_fan_speed_requires_engine_and_relapses_when_window_opens
 
     // Closing the window lets Heat clear it back to GlassCue::Clear.
     cues.clear();
-    for _ in 0..10 {
+    for _ in 0..14 {
         if let Some(cue) = high
             .step(
                 input(

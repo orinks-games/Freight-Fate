@@ -95,6 +95,25 @@ not distributed in this repository.
 | Cab engine, idle to governed speed, on and off the throttle | `engine_stereo/idle.wav`, `low`, `mid`, `midhigh`, `high`, `high_pull`, and the `_coast` loops | Splice "Large Vehicles" pack: in-cab recordings of a 1997 Mack 427 (`SemiTruck_S08IN.858`, `.859`), each loop time-warped to one steady RPM and cut to whole engine cycles |
 | Turbo spool and release | `vehicle/turbo_spool.wav`, `vehicle/turbo_blowoff.wav` | Same pack: the under-hood rush and release of a Mack (`SemiTruckStart_BWU.103`) shaped toward the cab, with the in-cab compressor whistle of a Mack E7-460 (`SemiTruckMac_S08IN.888`) |
 
+## Cab Sounds
+
+In-cab window, climate, wiper, rain-on-glass, and frost/fog cues calibrated under -20 dBFS RMS (`assets/sounds/cab/*.ogg`).
+
+| Sound | File | Source |
+| --- | --- | --- |
+| Driver power window motor | `cab/window_motor.ogg` | "car_window_close.wav" by AndrewAlexander (https://freesound.org/people/AndrewAlexander/sounds/369060/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/); trimmed and crossfaded to 2.14s (matching `GLASS_TRAVEL_S`) and calibrated to -23.0 dBFS RMS |
+| Open-window highway wind rush | `cab/wind.ogg` | ElevenLabs Sound Effects v3 (`eleven_text_to_sound_v3`); seamless equal-power loop (4.4s) calibrated to -22.0 dBFS RMS |
+| Cab blower fan | `cab/fan.ogg` | ElevenLabs Sound Effects v3 (`eleven_text_to_sound_v3`); seamless equal-power loop (4.4s) calibrated to -24.0 dBFS RMS |
+| A/C compressor clutch engagement | `cab/ac_clutch.ogg` | "12 Volt Solenoid Clicks" by shdwtek (https://freesound.org/people/shdwtek/sounds/679204/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/); single 0.18s solenoid click, band-limited 80 Hz-7.5 kHz with 2.4 kHz presence boost and calibrated to -20.4 dBFS RMS |
+| Wet windshield wiper swipe | `cab/wiper_swipe.ogg` | ElevenLabs Sound Effects v3 (`eleven_text_to_sound_v3`); trimmed to 0.54s, high-passed at 80 Hz with 1.8 kHz presence boost and calibrated to -21.1 dBFS RMS |
+| Dry windshield wiper squeak | `cab/wiper_squeak.ogg` | "car windshield wipers spray water squeaky.wav" by RutgerMuller (https://freesound.org/people/RutgerMuller/sounds/50905/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/); single 0.54s dry squeak pass sliced from the clip and calibrated to -22.0 dBFS RMS |
+| Light rain on windshield | `cab/rain_glass_light.ogg` | "Interior - Car - State Street - Pendleton, Indiana - During Rain" by thestoryshop (https://freesound.org/people/thestoryshop/sounds/251491/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/); seamless 4.5s loop, high-passed at 180 Hz and calibrated to -26.0 dBFS RMS |
+| Moderate rain on windshield | `cab/rain_glass_medium.ogg` | "Rain on car roof interior / Regen auf Autodach" by Borgory (https://freesound.org/people/Borgory/sounds/650774/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/); seamless 4.5s loop, high-passed at 100 Hz and calibrated to -23.5 dBFS RMS |
+| Heavy rain on windshield | `cab/rain_glass_heavy.ogg` | "Inside a car in the rain" by derjuli (https://freesound.org/people/derjuli/sounds/448125/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/); seamless 4.5s loop, high-passed at 80 Hz and calibrated to -21.5 dBFS RMS |
+| Windshield frost onset cue | `cab/frost_cue.ogg` | "Ice crackles under pressure" by Wigglesworth (https://freesound.org/people/Wigglesworth/sounds/838106/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 0.60s crystalline crackle slice, high-passed at 200 Hz and calibrated to -22.5 dBFS RMS |
+| Windshield interior fog onset cue | `cab/fog_cue.ogg` | ElevenLabs Sound Effects v3 (`eleven_text_to_sound_v3`); 0.72s soft non-vocal condensation swell, high-passed at 220 Hz with 3 kHz treble boost and calibrated to -20.7 dBFS RMS |
+| Windshield clear cue | `cab/glass_clear.ogg` | ElevenLabs Sound Effects v3 (`eleven_text_to_sound_v3`); 0.65s defroster air whoosh with rising two-note chime, high-passed at 120 Hz and calibrated to -21.0 dBFS RMS |
+
 ## Weather
 
 | Sound | File | Description |

@@ -91,6 +91,20 @@ pub fn asset_path(key: &str, extensions: &[&str]) -> Option<PathBuf> {
     asset_path_in(&asset_roots(), key, extensions)
 }
 
+/// Whether `key` exists in the shipped pack or loose sound roots (ignoring any
+/// runtime-synthesized fallback in the generated-sound registry).
+pub fn has_shipped_asset(key: &str, extensions: &[&str]) -> bool {
+    let pack = assets_pack::open_default();
+    if let Some(pack) = pack.as_deref() {
+        for ext in extensions {
+            if pack.has(&format!("{key}.{ext}")) {
+                return true;
+            }
+        }
+    }
+    asset_path(key, extensions).is_some()
+}
+
 /// Stereo is a complete, calibrated ring of WAV cuts. Check membership
 /// before opening tracks so a partial overlay never starts.
 pub(super) fn stereo_engine_available() -> bool {

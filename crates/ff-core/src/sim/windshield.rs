@@ -111,11 +111,13 @@ pub const FROST_CAP_MILD: f64 = 0.75;
 pub const FROST_CAP_DEEP_COLD: f64 = 0.95;
 
 /// ASSUMED: frost clearing rates per real second with `Heat` and window up.
-pub const FROST_CLEAR_LOW_PER_S: f64 = 0.06;
+/// Tuned so a heavy `-18.7 °C` cold-start (`0.95`) on `High` takes ~11s to clear
+/// the glass (`~15s` to zero) rather than clearing nearly instantaneously.
+pub const FROST_CLEAR_LOW_PER_S: f64 = 0.022;
 /// ASSUMED: medium-fan heat frost clearing rate per real second.
-pub const FROST_CLEAR_MEDIUM_PER_S: f64 = 0.11;
+pub const FROST_CLEAR_MEDIUM_PER_S: f64 = 0.040;
 /// ASSUMED: high-fan heat frost clearing rate per real second.
-pub const FROST_CLEAR_HIGH_PER_S: f64 = 0.18;
+pub const FROST_CLEAR_HIGH_PER_S: f64 = 0.065;
 /// ASSUMED: passive frost melt rate per real second once outside warms `>= 0 °C`.
 pub const FROST_THAW_PER_S: f64 = 0.03;
 

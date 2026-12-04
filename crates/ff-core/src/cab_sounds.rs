@@ -329,21 +329,37 @@ pub fn glass_clear_wav() -> Vec<u8> {
 
 static REGISTERED: std::sync::Once = std::sync::Once::new();
 
+type CabSoundEntry = (&'static str, fn() -> Vec<u8>);
+
+const CAB_SOUND_ENTRIES: &[CabSoundEntry] = &[
+    (WINDOW_MOTOR_KEY, window_motor_wav),
+    (WIND_RUSH_KEY, wind_rush_wav),
+    (FAN_KEY, fan_wav),
+    (AC_CLUTCH_KEY, ac_clutch_wav),
+    (WIPER_SWIPE_KEY, wiper_swipe_wav),
+    (WIPER_SQUEAK_KEY, wiper_squeak_wav),
+    (RAIN_GLASS_LIGHT_KEY, rain_glass_light_wav),
+    (RAIN_GLASS_MEDIUM_KEY, rain_glass_medium_wav),
+    (RAIN_GLASS_HEAVY_KEY, rain_glass_heavy_wav),
+    (FROST_CUE_KEY, frost_cue_wav),
+    (FOG_CUE_KEY, fog_cue_wav),
+    (GLASS_CLEAR_KEY, glass_clear_wav),
+];
+
+/// Publish synthesized cab placeholders only for keys where no shipped asset
+/// exists (`!is_shipped(key)`), leaving shipped `.ogg`/`.wav` assets unshadowed.
+pub fn register_missing_cab_sounds(mut is_shipped: impl FnMut(&str) -> bool) {
+    for &(key, make_wav) in CAB_SOUND_ENTRIES {
+        if !is_shipped(key) && crate::assets_pack::generated_sound(key).is_none() {
+            register_generated_sound(key, make_wav(), "wav");
+        }
+    }
+}
+
 /// Publish the cab sounds under their ordinary keys. Idempotent.
 pub fn register_cab_sounds() {
     REGISTERED.call_once(|| {
-        register_generated_sound(WINDOW_MOTOR_KEY, window_motor_wav(), "wav");
-        register_generated_sound(WIND_RUSH_KEY, wind_rush_wav(), "wav");
-        register_generated_sound(FAN_KEY, fan_wav(), "wav");
-        register_generated_sound(AC_CLUTCH_KEY, ac_clutch_wav(), "wav");
-        register_generated_sound(WIPER_SWIPE_KEY, wiper_swipe_wav(), "wav");
-        register_generated_sound(WIPER_SQUEAK_KEY, wiper_squeak_wav(), "wav");
-        register_generated_sound(RAIN_GLASS_LIGHT_KEY, rain_glass_light_wav(), "wav");
-        register_generated_sound(RAIN_GLASS_MEDIUM_KEY, rain_glass_medium_wav(), "wav");
-        register_generated_sound(RAIN_GLASS_HEAVY_KEY, rain_glass_heavy_wav(), "wav");
-        register_generated_sound(FROST_CUE_KEY, frost_cue_wav(), "wav");
-        register_generated_sound(FOG_CUE_KEY, fog_cue_wav(), "wav");
-        register_generated_sound(GLASS_CLEAR_KEY, glass_clear_wav(), "wav");
+        register_missing_cab_sounds(|_| false);
     });
 }
 
