@@ -184,7 +184,7 @@ fn test_driver_window_down_below_freezing_relapses_frost_even_with_heat_running(
     d.handle_key_event(&mut app.ctx, &key(Key::Z));
     assert_eq!(last(&app), "Driver window down.");
     for _ in 0..20 {
-        d.update_cab_audio(&mut app.ctx, 0.5);
+        d.update_cab_audio(&mut app.ctx, 8.0);
     }
     assert_eq!(d.cab.windshield_issue(), GlassIssue::Frosting);
     assert_ne!(d.cab.windshield_glass(), Glass::Clear);
@@ -255,8 +255,8 @@ fn test_cold_wet_weather_fogs_interior_cleared_by_heat_or_ac_and_keeps_outside_f
 
     app.clear_speech();
     for _ in 0..24 {
-        d.update_cab_audio(&mut app.ctx, 0.5);
-        clock.advance(0.5);
+        d.update_cab_audio(&mut app.ctx, 10.0);
+        clock.advance(10.0);
     }
     assert_eq!(d.cab.windshield_issue(), GlassIssue::Fogging);
     assert_ne!(d.cab.windshield_glass(), Glass::Clear);
@@ -323,8 +323,8 @@ fn test_cold_wet_weather_fogs_interior_cleared_by_heat_or_ac_and_keeps_outside_f
     d.trip.weather.current = WeatherKind::Rain;
     d.cab.fan = FanSpeed::Off;
     for _ in 0..24 {
-        d.update_cab_audio(&mut app.ctx, 0.5);
-        clock.advance(0.5);
+        d.update_cab_audio(&mut app.ctx, 10.0);
+        clock.advance(10.0);
     }
     assert_eq!(d.cab.windshield_issue(), GlassIssue::Fogging);
     d.cab.mode = ClimateMode::Heat;
@@ -358,7 +358,7 @@ fn test_frost_and_fog_verbosity_contract_speaks_standard_and_sound_only_on_quiet
         audio.borrow_mut().played.clear();
 
         for _ in 0..16 {
-            d.update_cab_audio(&mut app.ctx, 0.5);
+            d.update_cab_audio(&mut app.ctx, 10.0);
         }
         assert!(
             audio.borrow().played.iter().any(|(k, ..)| k == FROST_CUE_KEY),
@@ -408,7 +408,7 @@ fn test_frost_and_fog_verbosity_contract_speaks_standard_and_sound_only_on_quiet
         app.clear_speech();
         audio.borrow_mut().played.clear();
         for _ in 0..24 {
-            fog_drive.update_cab_audio(&mut app.ctx, 0.5);
+            fog_drive.update_cab_audio(&mut app.ctx, 10.0);
         }
         assert!(
             audio.borrow().played.iter().any(|(k, ..)| k == FOG_CUE_KEY),

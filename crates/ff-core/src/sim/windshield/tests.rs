@@ -459,7 +459,7 @@ fn frost_builds_below_freezing_faster_and_thicker_below_zero_f_and_resists_ac() 
                 ClimateMode::AirConditioning,
                 false,
             ),
-            1.0,
+            15.0,
         );
         if let Some(cue) = step.cue {
             cues.push(cue);
@@ -516,7 +516,7 @@ fn frost_builds_below_freezing_faster_and_thicker_below_zero_f_and_resists_ac() 
                 ClimateMode::Heat,
                 false,
             ),
-            1.0,
+            15.0,
         );
     }
     assert!((deep.frost_level() - FROST_CAP_DEEP_COLD).abs() < 1e-9);
@@ -635,7 +635,7 @@ fn heat_clears_frost_by_fan_speed_requires_engine_and_relapses_when_window_opens
                     ClimateMode::Heat,
                     true,
                 ),
-                1.0,
+                12.0,
             )
             .cue
         {
@@ -696,7 +696,7 @@ fn interior_fog_builds_in_cold_wet_weather_and_clears_with_heat_or_ac() {
                     ClimateMode::Heat,
                     false,
                 ),
-                1.0,
+                20.0,
             )
             .cue
         {

@@ -94,14 +94,18 @@ pub const FOG_BELOW_C: f64 = 10.0;
 
 /// ASSUMED: frost accumulation rate per real second just below freezing (`0 °C`),
 /// slightly faster than [`FOG_BUILD_PER_S`] so sub-freezing precipitation registers
-/// as frost without chattering fog-then-frost.
-pub const FROST_BUILD_FREEZING_PER_S: f64 = 0.038;
-/// ASSUMED: frost accumulation rate per real second approaching `0 °F` (`-17.8 °C`).
-pub const FROST_BUILD_ZERO_F_PER_S: f64 = 0.055;
+/// as frost without chattering fog-then-frost. Unheated glass takes minutes, not
+/// seconds, to frost over (owner decision 2026-12-04, PR 947 review): about two and
+/// a half minutes to [`Glass::Hazy`] and five to [`Glass::Blocked`] at this rate.
+pub const FROST_BUILD_FREEZING_PER_S: f64 = 0.0020;
+/// ASSUMED: frost accumulation rate per real second approaching `0 °F` (`-17.8 °C`):
+/// about two minutes to [`Glass::Hazy`].
+pub const FROST_BUILD_ZERO_F_PER_S: f64 = 0.0025;
 /// ASSUMED: accelerated frost accumulation rate per real second below `0 °F`.
-pub const FROST_BUILD_DEEP_COLD_PER_S: f64 = 0.080;
-/// ASSUMED: extreme-cold frost accumulation ceiling at `-37.8 °C` and colder.
-pub const FROST_BUILD_EXTREME_PER_S: f64 = 0.105;
+pub const FROST_BUILD_DEEP_COLD_PER_S: f64 = 0.0030;
+/// ASSUMED: extreme-cold frost accumulation ceiling at `-37.8 °C` and colder: about
+/// seventy-five seconds to [`Glass::Hazy`].
+pub const FROST_BUILD_EXTREME_PER_S: f64 = 0.0040;
 
 /// ASSUMED: maximum frost buildup between `-17.8 °C` and `0.0 °C` (`0.75`, leaving
 /// `0.25` combined clarity -> [`Glass::Blocked`]).
@@ -122,8 +126,10 @@ pub const FROST_CLEAR_HIGH_PER_S: f64 = 0.065;
 pub const FROST_THAW_PER_S: f64 = 0.03;
 
 /// ASSUMED: interior fog accumulation rate per real second below [`FOG_BELOW_C`]
-/// in wet weather when the fan is off.
-pub const FOG_BUILD_PER_S: f64 = 0.035;
+/// in wet weather when the fan is off. Every drive starts with the fan off, so this
+/// is slow enough to leave minutes to reach for it (owner decision 2026-12-04, PR 947
+/// review): about two and three-quarter minutes to [`Glass::Hazy`].
+pub const FOG_BUILD_PER_S: f64 = 0.0018;
 /// ASSUMED: maximum interior fog buildup (`0.85`, leaving `0.15` clarity -> [`Glass::Blocked`]).
 pub const FOG_CAP: f64 = 0.85;
 
