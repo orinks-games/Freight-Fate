@@ -24,7 +24,9 @@ iOS 17 and later): once VoiceOver focus lands on it (it does at launch), your
 gestures go straight to the game. VoiceOver's own standard actions are also
 answered.
 
-In menus, and the readers and prompts outside the drive:
+In menus, and the readers and prompts outside the drive, these are the
+defaults. Each gesture runs a menu command, and Settings, Gameplay, Controls,
+Touch gestures, Menu gestures puts another command on it:
 
 | Gesture | Does | Key |
 |---|---|---|
@@ -42,6 +44,27 @@ In menus, and the readers and prompts outside the drive:
 | Three-finger flick up / down | Top / bottom of the list | Home / End |
 | Three-finger flick left / right | Ten rows back / forward, or the previous / next page where a list has pages | Page Up / Page Down |
 | Three-finger tap | What the screen can tell you: the job board's market summary, the weather along a route on the route picker, a download's progress | Tab |
+
+The menu commands are Next option, Previous option, Next value, Previous
+value, Choose, Read it again, Stop speech, Resume from pause, Help, Go back,
+Previous message, Next message, First option, Last option, Ten options back,
+Ten options forward, Screen summary and Nothing. Several gestures may run one
+command. Next option, Previous option and Choose always keep a gesture. A
+change that would take the last gesture from one of them swaps it onto the
+gesture that ran the chosen command, or is refused when no gesture did. A
+saved layout without one gets that command's default gesture back on load.
+Reset every touch gesture to its default resets the menu gestures too.
+
+Some gestures stay fixed in menus. The two-finger scrub always goes back.
+VoiceOver's own double tap, and its swipes up and down with direct touch off,
+keep choosing and moving. A swipe and hold, the deep swipe and a second
+finger's swipe and hold run what the flick in their direction runs, once.
+Hold still and the two-finger hold do nothing. Name fields and Practice
+gestures keep their own gestures. Practice gestures leaves on two of the
+gesture that runs Go back, or two scrubs.
+
+Menu help, How to play and the menu prompts name the gestures the player's
+layout has. With the default layout they read as the table above.
 
 In a name field the flicks keep the keys they had: flick left and right
 review the letters, flick up and down are Up and Down, a three-finger tap

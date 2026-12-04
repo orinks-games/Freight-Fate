@@ -341,9 +341,10 @@ enum Way {
 
 impl Way {
     fn instruction(self, b: &KeyBindings) -> String {
+        // Choose always has a gesture in menus.
         let choose = || {
             b.menu_words(MenuCommand::Choose, TouchForm::Mid)
-                .unwrap_or_else(|| "double tap".to_string())
+                .unwrap_or_default()
         };
         match self {
             Way::Row(row) => b.row_instruction(row).into_owned(),
@@ -353,6 +354,10 @@ impl Way {
                     && b.menu_at_default(MenuCommand::Choose) =>
             {
                 "Tap with three fingers, then double tap".to_string()
+            }
+            Way::ListFirst(row) if b.menu_at_default(MenuCommand::Choose) => {
+                let instruction = b.row_instruction(row);
+                format!("{instruction}, then double tap")
             }
             Way::ListFirst(row) => {
                 let instruction = b.row_instruction(row);
@@ -364,7 +369,7 @@ impl Way {
     fn noun(self, b: &KeyBindings) -> String {
         let choose = || {
             b.menu_words(MenuCommand::Choose, TouchForm::Noun)
-                .unwrap_or_else(|| "a double tap".to_string())
+                .unwrap_or_default()
         };
         match self {
             Way::Row(row) => b.row_noun(row),
@@ -373,6 +378,9 @@ impl Way {
                     && b.menu_at_default(MenuCommand::Choose) =>
             {
                 "a three-finger tap then a double tap".to_string()
+            }
+            Way::ListFirst(row) if b.menu_at_default(MenuCommand::Choose) => {
+                format!("{} then a double tap", b.row_noun(row))
             }
             Way::ListFirst(row) => format!("{} then {}", b.row_noun(row), choose()),
         }
