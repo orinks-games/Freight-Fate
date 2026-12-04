@@ -132,7 +132,10 @@ fn the_double_tap_with_nothing_asked_is_the_exit_key() {
         Action::TakeExit.default_chords()[0].key,
         Gesture::DoubleTap,
     );
-    assert!(by_key.iter().any(|l| l.starts_with("Signal set")), "{by_key:?}");
+    assert!(
+        by_key.iter().any(|l| l.starts_with("Signal set")),
+        "{by_key:?}"
+    );
     assert_eq!(ramp_cut(&by_gesture), ramp_cut(&by_key));
 }
 
@@ -198,7 +201,11 @@ fn raise_the_cruise_target_on_a_tap_turns_cruise_on() {
     moved(&mut harness, "tap=cruise_down");
     touch(&mut harness, Gesture::Tap);
     assert!(!on(&mut harness));
-    assert!(harness.transcript().is_empty(), "{:?}", harness.transcript());
+    assert!(
+        harness.transcript().is_empty(),
+        "{:?}",
+        harness.transcript()
+    );
 }
 
 #[test]
@@ -208,7 +215,11 @@ fn stop_the_engine_on_a_flick_waits_for_the_truck_to_stop() {
     moved(&mut harness, "three_finger_swipe_left=stop_engine");
     touch(&mut harness, Gesture::ThreeFingerSwipeLeft);
     assert!(harness.with_drive(|drive, _| drive.trip.truck.engine_on));
-    assert!(harness.transcript().is_empty(), "{:?}", harness.transcript());
+    assert!(
+        harness.transcript().is_empty(),
+        "{:?}",
+        harness.transcript()
+    );
 
     rolling(&mut harness, 0.0);
     touch(&mut harness, Gesture::ThreeFingerSwipeLeft);
@@ -231,9 +242,16 @@ fn a_moved_road_answer_runs_from_its_new_gesture() {
     harness.app.ctx.say("First line.");
     harness.app.ctx.say("Second line.");
     harness.clear_speech();
-    moved(&mut harness, "double_tap=none;three_finger_swipe_up=answer_road");
+    moved(
+        &mut harness,
+        "double_tap=none;three_finger_swipe_up=answer_road",
+    );
     touch(&mut harness, Gesture::DoubleTap);
-    assert!(harness.transcript().is_empty(), "{:?}", harness.transcript());
+    assert!(
+        harness.transcript().is_empty(),
+        "{:?}",
+        harness.transcript()
+    );
     touch(&mut harness, Gesture::ThreeFingerSwipeUp);
     assert_eq!(ramp_cut(&harness.transcript()), ramp_cut(&by_key));
     assert!(harness.state_is::<DrivingState>());
@@ -266,7 +284,10 @@ fn practice_names_a_moved_gesture_with_its_new_command() {
         harness.transcript(),
         vec!["Two-finger turn right: start the engine."]
     );
-    moved(&mut harness, "two_finger_turn_right=fuel;two_finger_swipe_up=none");
+    moved(
+        &mut harness,
+        "two_finger_turn_right=fuel;two_finger_swipe_up=none",
+    );
     harness.clear_speech();
     harness.app.dispatch_gesture(Gesture::RotateRight);
     harness.app.dispatch_gesture(Gesture::TwoFingerSwipeUp);

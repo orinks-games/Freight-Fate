@@ -95,9 +95,9 @@ impl DrivingState {
                 TouchCommand::Action(action) => {
                     !crate::states::driving_controls::keys::co_driver_leaves_to_player(action)
                 }
-                TouchCommand::AnswerRoad
-                | TouchCommand::StartEngine
-                | TouchCommand::StopEngine => true,
+                TouchCommand::AnswerRoad | TouchCommand::StartEngine | TouchCommand::StopEngine => {
+                    true
+                }
                 _ => false,
             };
             if theirs {

@@ -709,11 +709,12 @@ pub fn apply(ctx: &mut GameContext, scenario: &Scenario) -> Result<Vec<String>, 
     }
     // A moved key, button or gesture takes effect at once, as it does when
     // the player moves one in Settings.
-    if scenario
-        .settings
-        .keys()
-        .any(|name| matches!(name.as_str(), "key_bindings" | "pad_bindings" | "touch_bindings"))
-    {
+    if scenario.settings.keys().any(|name| {
+        matches!(
+            name.as_str(),
+            "key_bindings" | "pad_bindings" | "touch_bindings"
+        )
+    }) {
         ctx.apply_bindings();
     }
     if let Some(paper) = &scenario.newspaper {

@@ -26,12 +26,7 @@ fn every_gesture_has_a_route_on_every_screen() {
     let e = Action::EmergencyBrake;
     // (gesture, menu, field, wheel). Practice names every gesture.
     let table: &[(Gesture, Route, Route, Route)] = &[
-        (
-            Gesture::Tap,
-            R::Screen(None),
-            R::Nothing,
-            R::Screen(None),
-        ),
+        (Gesture::Tap, R::Screen(None), R::Nothing, R::Screen(None)),
         (
             Gesture::DoubleTap,
             R::Screen(Some(Key::Return)),

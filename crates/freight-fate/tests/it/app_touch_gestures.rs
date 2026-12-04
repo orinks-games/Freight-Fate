@@ -467,7 +467,10 @@ fn the_touch_gestures_screen_moves_a_gesture_and_saves_it() {
     harness.select_menu_item("One finger");
     let labels = harness.menu_labels();
     assert!(!labels.iter().any(|l| l.starts_with("Swipe left")));
-    assert!(labels.iter().any(|l| l == "Flick left: Steer left"), "{labels:#?}");
+    assert!(
+        labels.iter().any(|l| l == "Flick left: Steer left"),
+        "{labels:#?}"
+    );
 
     harness.select_menu_item("Tap: Speed");
     assert!(harness.state_is::<TouchCommandPickerState>());
@@ -516,15 +519,12 @@ fn the_touch_gestures_screen_moves_a_gesture_and_saves_it() {
         harness.app.ctx.bindings.touch_command(Gesture::Tap),
         Some(TouchCommand::Action(Action::Fuel))
     );
-    assert!(harness
-        .transcript()
-        .iter()
-        .any(|l| l
-            == &format!(
-                "Tap now runs {}. {} has no gesture now.",
-                Action::Fuel.label(),
-                Action::Speed.label()
-            )));
+    assert!(harness.transcript().iter().any(|l| l
+        == &format!(
+            "Tap now runs {}. {} has no gesture now.",
+            Action::Fuel.label(),
+            Action::Speed.label()
+        )));
 
     harness.select_menu_item("Back");
     harness.select_menu_item("Back");
@@ -830,7 +830,9 @@ fn right(harness: &mut PlaytestHarness) {
 #[test]
 fn back_from_a_picker_group_returns_to_its_row() {
     let mut harness = PlaytestHarness::new();
-    harness.app.push_state(GestureGroupState::new(TouchGroup::OneFinger));
+    harness
+        .app
+        .push_state(GestureGroupState::new(TouchGroup::OneFinger));
     harness.select_menu_item("Tap: Speed");
     assert!(harness.state_is::<TouchCommandPickerState>());
     harness.select_menu_item("Truck");

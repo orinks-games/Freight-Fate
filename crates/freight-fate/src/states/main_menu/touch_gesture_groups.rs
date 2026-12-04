@@ -8,7 +8,9 @@
 use crate::app::GameContext;
 use crate::bindings::{touch_gesture_name, touch_rows, TouchCommand, TouchGroup};
 use crate::impl_state_for_menu;
-use crate::states::base::{default_announce_entry, default_go_back, Label, Menu, MenuCore, MenuItem};
+use crate::states::base::{
+    default_announce_entry, default_go_back, Label, Menu, MenuCore, MenuItem,
+};
 use crate::states::driving_menu_states::{command_list_rows, CommandListRow};
 use crate::touch::Gesture;
 
@@ -64,9 +66,12 @@ impl Menu for DrivingGesturesState {
             .into_iter()
             .filter(|group| touch_rows().any(|row| row.group == *group))
             .map(|group| {
-                MenuItem::new(group.label(), move |_s: &mut Self, ctx: &mut GameContext| {
-                    ctx.push_state(GestureGroupState::new(group));
-                })
+                MenuItem::new(
+                    group.label(),
+                    move |_s: &mut Self, ctx: &mut GameContext| {
+                        ctx.push_state(GestureGroupState::new(group));
+                    },
+                )
             })
             .collect();
         items.push(MenuItem::new("Back", |s: &mut Self, ctx| s.go_back(ctx)));
@@ -234,7 +239,11 @@ impl TouchCommandPickerState {
         save_settings(&ctx.settings);
         ctx.audio.play("ui/menu_select");
         ctx.pop_state();
-        let mut line = format!("{} now runs {}.", gesture_name(self.gesture), command.label());
+        let mut line = format!(
+            "{} now runs {}.",
+            gesture_name(self.gesture),
+            command.label()
+        );
         if displaced(ctx, old, command) {
             line.push_str(&format!(" {} has no gesture now.", old.label()));
         }

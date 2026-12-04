@@ -51,7 +51,11 @@ fn the_plain_gesture_is_named_first() {
         (Action::CruiseUp, "Flick up", "a flick up"),
         (Action::CruiseDown, "Flick down", "a flick down"),
     ] {
-        assert_eq!(b.touch_instruction(action).as_deref(), Some(instruction), "{action:?}");
+        assert_eq!(
+            b.touch_instruction(action).as_deref(),
+            Some(instruction),
+            "{action:?}"
+        );
         assert_eq!(
             b.touch_gesture_for(action).as_deref(),
             Some(noun),
@@ -69,7 +73,8 @@ fn the_plain_gesture_is_named_first() {
         Some("Hold gas and tap with a second finger")
     );
     assert_eq!(
-        b.touch_instruction_while_pedal(Action::SteerLeft).as_deref(),
+        b.touch_instruction_while_pedal(Action::SteerLeft)
+            .as_deref(),
         Some("Hold gas and flick left with a second finger")
     );
     // A command only the list has is named by its row, everywhere.
@@ -96,7 +101,10 @@ fn the_plain_gesture_is_named_first() {
         b.touch_instruction(Action::Cruise).as_deref(),
         Some("Hold gas and tap with a second finger")
     );
-    assert_eq!(b.touch_instruction(Action::Fuel).as_deref(), Some("Flick up"));
+    assert_eq!(
+        b.touch_instruction(Action::Fuel).as_deref(),
+        Some("Flick up")
+    );
     // A one-finger slot comes before a second-finger one.
     b.set_touch_command(Gesture::Tap, run(Action::Cruise));
     assert_eq!(b.touch_instruction(Action::Cruise).as_deref(), Some("Tap"));
@@ -181,8 +189,7 @@ fn moved_gestures_round_trip_through_settings() {
 #[test]
 fn held_controls_and_garbage_are_ignored_on_load() {
     let settings = Settings {
-        touch_bindings: "tap=accelerate;swipe_up=teleport;wiggle=fuel;;two_finger_tap=fuel"
-            .into(),
+        touch_bindings: "tap=accelerate;swipe_up=teleport;wiggle=fuel;;two_finger_tap=fuel".into(),
         ..Settings::default()
     };
     let b = KeyBindings::from_settings(&settings);
@@ -335,7 +342,11 @@ fn the_new_commands_save_and_load_by_their_ids() {
             "Previous message",
         ),
         (TouchCommand::NextMessage, "next_message", "Next message"),
-        (TouchCommand::StartEngine, "start_engine", "Start the engine"),
+        (
+            TouchCommand::StartEngine,
+            "start_engine",
+            "Start the engine",
+        ),
         (TouchCommand::StopEngine, "stop_engine", "Stop the engine"),
     ] {
         assert_eq!(command.saved(), id);
@@ -386,7 +397,10 @@ fn a_moved_pause_names_the_gesture_left() {
 #[test]
 fn a_moved_road_answer_names_its_new_gesture() {
     let mut b = KeyBindings::default();
-    assert_eq!(b.touch_instruction(Action::TakeExit).as_deref(), Some("Double tap"));
+    assert_eq!(
+        b.touch_instruction(Action::TakeExit).as_deref(),
+        Some("Double tap")
+    );
     b.set_touch_command(Gesture::DoubleTap, run(Action::Speed));
     b.set_touch_command(Gesture::ThreeFingerSwipeUp, TouchCommand::AnswerRoad);
     assert_eq!(
@@ -484,7 +498,10 @@ fn every_row_has_its_words() {
         assert!(!row.name.is_empty() && !row.short.is_empty());
         assert!(row.noun.starts_with("a "), "{:?}", row.gesture);
         assert!(
-            row.instruction.chars().next().is_some_and(char::is_uppercase),
+            row.instruction
+                .chars()
+                .next()
+                .is_some_and(char::is_uppercase),
             "{:?}",
             row.gesture
         );

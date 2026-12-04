@@ -282,9 +282,12 @@ impl Menu for TouchGesturesState {
             );
         }
         items.push(
-            MenuItem::new("Driving gestures", |_s: &mut Self, ctx: &mut GameContext| {
-                ctx.push_state(DrivingGesturesState::new());
-            })
+            MenuItem::new(
+                "Driving gestures",
+                |_s: &mut Self, ctx: &mut GameContext| {
+                    ctx.push_state(DrivingGesturesState::new());
+                },
+            )
             .help(
                 "Choose the command each gesture runs while driving. The two-finger scrub \
                  always pauses, and cannot be moved.",
@@ -388,4 +391,3 @@ impl Menu for TouchGesturesState {
 }
 
 impl_state_for_menu!(TouchGesturesState);
-
