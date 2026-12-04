@@ -394,3 +394,6 @@ impl KeyBindings {
         saved_menu(&self.touch_menu)
     }
 }
+
+#[cfg(test)]
+mod tests;

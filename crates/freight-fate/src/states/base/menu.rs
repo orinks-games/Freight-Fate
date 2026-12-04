@@ -149,7 +149,11 @@ impl<S: 'static> MenuItem<S> {
     /// iPad player can connect a keyboard mid-session.
     pub fn help_text(&self, state: &S, ctx: &GameContext) -> String {
         match &self.touch_help {
-            Some(touch) if ctx.touch_hints() => touch.text(state, ctx),
+            // A touch line names the gestures the player's menu layout has.
+            Some(touch) if ctx.touch_hints() => {
+                let text = touch.text(state, ctx);
+                ctx.bindings.menu_line(&text).into_owned()
+            }
             _ => self.help.text(state, ctx),
         }
     }
@@ -234,10 +238,8 @@ impl<S> MenuCore<S> {
     /// The intro help for the device in use, picked as it is spoken.
     pub fn intro(&self, ctx: &GameContext) -> String {
         if ctx.touch_hints() {
-            return self
-                .touch_help
-                .clone()
-                .unwrap_or_else(|| TOUCH_INTRO_HELP.to_string());
+            let help = self.touch_help.as_deref().unwrap_or(TOUCH_INTRO_HELP);
+            return ctx.bindings.menu_line(help).into_owned();
         }
         self.intro_help.clone()
     }

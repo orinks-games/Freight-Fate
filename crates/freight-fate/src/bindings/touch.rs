@@ -25,6 +25,7 @@ use crate::touch::Gesture;
 use ff_core::touch_holds::HeldControl;
 
 mod menu;
+mod menu_lines;
 mod table;
 mod words;
 

@@ -68,7 +68,7 @@ enum Pedal {
 }
 
 /// A sentence-opening instruction for the middle of a sentence.
-fn lower_first(text: &str) -> String {
+pub(super) fn lower_first(text: &str) -> String {
     let mut chars = text.chars();
     match chars.next() {
         Some(first) => first.to_lowercase().chain(chars).collect(),
