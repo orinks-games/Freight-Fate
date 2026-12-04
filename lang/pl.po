@@ -15871,6 +15871,9 @@ msgstr "gaz"
 msgid "spent"
 msgstr ""
 
+msgid "straighten"
+msgstr "wyprostuj"
+
 msgid "menu"
 msgstr "menu"
 
@@ -16090,10 +16093,6 @@ msgstr "usługi online"
 
 msgid "volumes and voice"
 msgstr "głośność i głos"
-
-msgid "Lane keeping is on full. Flick left or right to change lanes."
-msgstr ""
-"Utrzymanie pasa: pełne. Muśnij w lewo lub w prawo, żeby zmienić pas."
 
 msgid "Controller connected."
 msgstr "Kontroler podłączony."
@@ -16468,9 +16467,6 @@ msgstr "Skręć w lewo"
 msgid "Steer right"
 msgstr "Skręć w prawo"
 
-msgid "straighten"
-msgstr "wyprostuj"
-
 msgid "Straighten up"
 msgstr "Wyprostuj"
 
@@ -16746,27 +16742,6 @@ msgstr "Nic"
 msgid "a second-finger {motion} while holding {pedal}"
 msgstr "{motion} drugim palcem, trzymając {pedal}"
 
-msgid "Swipe up and hold"
-msgstr "Przesuń w górę i przytrzymaj"
-
-msgid "a swipe up and hold"
-msgstr "przesunięcie w górę i przytrzymanie"
-
-msgid "Swipe down and hold"
-msgstr "Przesuń w dół i przytrzymaj"
-
-msgid "Swipe down deep and hold"
-msgstr "Przesuń daleko w dół i przytrzymaj"
-
-msgid "Hold two fingers"
-msgstr "Przytrzymaj dwa palce"
-
-msgid "Hold one finger still for half a second"
-msgstr ""
-
-msgid "a still hold for half a second"
-msgstr "nieruchome przytrzymanie przez pół sekundy"
-
 msgid "Tap with three fingers, then double tap"
 msgstr "Stuknij trzema palcami, a potem stuknij dwukrotnie"
 
@@ -16849,6 +16824,62 @@ msgstr "muśnięcie w prawo"
 msgid "Change lanes right"
 msgstr "Zmień pas w prawo"
 
+msgid "Swipe up and hold"
+msgstr "Przesuń w górę i przytrzymaj"
+
+msgid "a swipe up and hold"
+msgstr "przesunięcie w górę i przytrzymanie"
+
+msgid "Swipe up and hold: gas. Lift to coast."
+msgstr "Przesuń w górę i przytrzymaj: gaz. Puść, żeby jechać siłą rozpędu."
+
+msgid "Swipe down and hold"
+msgstr "Przesuń w dół i przytrzymaj"
+
+msgid "Swipe down and hold: brake."
+msgstr "Przesuń w dół i przytrzymaj: hamulec."
+
+msgid "Swipe left and hold"
+msgstr ""
+
+msgid "a swipe left and hold"
+msgstr ""
+
+msgid "Swipe left and hold: steer left."
+msgstr "Przesuń w lewo i przytrzymaj: skręt w lewo."
+
+msgid "Swipe right and hold"
+msgstr ""
+
+msgid "a swipe right and hold"
+msgstr ""
+
+msgid "Swipe right and hold: steer right."
+msgstr "Przesuń w prawo i przytrzymaj: skręt w prawo."
+
+msgid "Deep swipe down"
+msgstr ""
+
+msgid "Swipe down deep and hold"
+msgstr "Przesuń daleko w dół i przytrzymaj"
+
+msgid "Deep swipe down: emergency brake, or the parking brake when stopped."
+msgstr ""
+"Głębokie przesunięcie w dół: hamulec awaryjny, a na postoju hamulec "
+"postojowy."
+
+msgid "Hold still"
+msgstr ""
+
+msgid "Hold one finger still for half a second"
+msgstr ""
+
+msgid "a still hold for half a second"
+msgstr "nieruchome przytrzymanie przez pół sekundy"
+
+msgid "Hold still: straighten the wheel."
+msgstr "Przytrzymaj nieruchomo: wyprostuj koła."
+
 msgid "Two-finger tap"
 msgstr "Stuknięcie dwoma palcami"
 
@@ -16896,6 +16927,15 @@ msgstr ""
 
 msgid "a two-finger flick right"
 msgstr ""
+
+msgid "Two-finger hold"
+msgstr ""
+
+msgid "Hold two fingers"
+msgstr "Przytrzymaj dwa palce"
+
+msgid "Two-finger hold: horn."
+msgstr "Przytrzymanie dwoma palcami: klakson."
 
 msgid "Two-finger turn right"
 msgstr ""
@@ -24324,6 +24364,10 @@ msgstr "powietrze {air_pressure_psi} psi, {pressure}, {brake}, {compressor}"
 
 msgid "Parking brake set."
 msgstr "Hamulec postojowy zaciągnięty."
+
+msgid "Lane keeping is on full. Flick left or right to change lanes."
+msgstr ""
+"Utrzymanie pasa: pełne. Muśnij w lewo lub w prawo, żeby zmienić pas."
 
 msgid "Engine already running."
 msgstr "Silnik już pracuje."
@@ -38578,9 +38622,26 @@ msgid ""
 "down with two fingers to keep the one it has."
 msgstr ""
 
+#. one sentence of a longer line
+msgid "Put it on another gesture first."
+msgstr ""
+
+#. placeholders: {label}
+#. one sentence of a longer line
+msgid "{label} needs a gesture."
+msgstr ""
+
+#. placeholders: {label}
+msgid "{label} needs a gesture. Put it on another gesture first."
+msgstr ""
+
 #. placeholders: {gesture_name}, {label}
 msgid "{gesture_name} now runs {label}."
 msgstr "{gesture_name} uruchamia teraz: {label}."
+
+#. placeholders: {gesture_name}, {label}
+msgid " {gesture_name} now runs {label}."
+msgstr ""
 
 #. placeholders: {label}
 msgid " {label} has no gesture now."
@@ -38786,37 +38847,8 @@ msgstr ""
 msgid "The deep swipe starts at {touch_deep_swipe_points}."
 msgstr "Dalekie przesunięcie zaczyna się od {touch_deep_swipe_points}."
 
-msgid "Swipe up and hold: gas. Lift to coast."
-msgstr "Przesuń w górę i przytrzymaj: gaz. Puść, żeby jechać siłą rozpędu."
-
-msgid "Swipe down and hold: brake."
-msgstr "Przesuń w dół i przytrzymaj: hamulec."
-
-msgid "Swipe left and hold: steer left."
-msgstr "Przesuń w lewo i przytrzymaj: skręt w lewo."
-
-msgid "Swipe right and hold: steer right."
-msgstr "Przesuń w prawo i przytrzymaj: skręt w prawo."
-
-msgid "Deep swipe down: emergency brake, or the parking brake when stopped."
-msgstr ""
-"Głębokie przesunięcie w dół: hamulec awaryjny, a na postoju hamulec "
-"postojowy."
-
-msgid "Hold still: straighten the wheel."
-msgstr "Przytrzymaj nieruchomo: wyprostuj koła."
-
 msgid "Emergency brake."
 msgstr "Hamulec awaryjny."
-
-msgid "Two-finger hold: horn."
-msgstr "Przytrzymanie dwoma palcami: klakson."
-
-msgid "Second finger, hold left: steer left."
-msgstr "Drugi palec, przytrzymaj po lewej: skręt w lewo."
-
-msgid "Second finger, hold right: steer right."
-msgstr "Drugi palec, przytrzymaj po prawej: skręt w prawo."
 
 msgid "Practice touch gestures?"
 msgstr "Poćwiczyć gesty dotykowe?"
@@ -38845,6 +38877,20 @@ msgstr "Przesunięcie w górę"
 
 msgid "Swipe down"
 msgstr "Przesunięcie w dół"
+
+#. placeholders: {label}
+msgid "Second finger, hold left: {label}."
+msgstr ""
+
+#. placeholders: {label}
+msgid "Second finger, hold right: {label}."
+msgstr ""
+
+msgid "Second finger, hold left: steer left."
+msgstr "Drugi palec, przytrzymaj po lewej: skręt w lewo."
+
+msgid "Second finger, hold right: steer right."
+msgstr "Drugi palec, przytrzymaj po prawej: skręt w prawo."
 
 msgid "Move up"
 msgstr "W górę"

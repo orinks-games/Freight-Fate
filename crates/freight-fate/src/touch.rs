@@ -6,15 +6,16 @@
 //! element), or, with New gesture reading on and always on Android, from
 //! [`ff_core::touch::recognizer`] over raw fingers ([`fingers`]);
 //! [`TouchInput`] turns them into [`InputEvent`]s. A flick is one
-//! step, a swipe and hold is continuous: a stroke held in a direction is a
-//! held key (gas, brake, steering) until it lifts. Every other gesture
-//! arrives as [`InputEvent::Gesture`], and [`route`] says what the app does
-//! with it on the kind of screen on top ([`TouchMode`]): at the wheel the
-//! drive runs the command the player's touch bindings give it
-//! ([`crate::bindings::KeyBindings::resolve`]), menus move
-//! the way VoiceOver does, and every other screen, or a gesture with no
-//! binding, gets the key a keyboard player would press. Nothing here touches
-//! UIKit, so the whole mapping is tested on every platform.
+//! step, a swipe and hold is continuous. Every gesture arrives as
+//! [`InputEvent::Gesture`], and [`route`] says what the app does with it on
+//! the kind of screen on top ([`TouchMode`]): at the wheel the drive runs
+//! the command the player's touch bindings give it
+//! ([`crate::bindings::KeyBindings::resolve`]), and a hold keeps a held
+//! control (gas, brake, steering) pressed until it lifts
+//! ([`ff_core::touch_holds`]); menus move the way VoiceOver does, and every
+//! other screen, or a gesture with no binding, gets the key a keyboard
+//! player would press. Nothing here touches UIKit, so the whole mapping is
+//! tested on every platform.
 
 pub mod fingers;
 
@@ -23,7 +24,6 @@ pub mod recognizer {
     pub use ff_core::touch::recognizer::*;
 }
 
-use crate::bindings::Action;
 use crate::states::base::{InputEvent, Key, Mods};
 pub use ff_core::touch::{
     FingerEvent, FingerKind, Gesture, Haptic, MAX_TRAVEL_POINTS, TRAVEL_CODE_BASE,
@@ -35,7 +35,6 @@ pub use ff_core::touch_mode::{RoadOffer, TouchMode};
 pub trait GestureKeys: Copy {
     fn key(self) -> Option<Key>;
     fn held_key(self) -> Option<Key>;
-    fn hold_events(self) -> Vec<InputEvent>;
     fn key_events(self) -> Vec<InputEvent>;
 }
 
@@ -99,7 +98,8 @@ impl GestureKeys for Gesture {
         })
     }
 
-    /// The fixed key a hold keeps down: the pedals and the wheel.
+    /// The arrow a swipe and hold stands for off the wheel, where a text
+    /// field gets it as one press.
     fn held_key(self) -> Option<Key> {
         match self {
             Gesture::HoldUpperBegan => Some(Key::Up),
@@ -108,11 +108,6 @@ impl GestureKeys for Gesture {
             Gesture::HoldRightBegan | Gesture::SecondSteerRightBegan => Some(Key::Right),
             _ => None,
         }
-    }
-
-    /// The press that starts [`Self::held_key`].
-    fn hold_events(self) -> Vec<InputEvent> {
-        self.held_key().map(key_down).into_iter().collect()
     }
 
     /// The press and release of [`Self::key`], for a screen that did not
@@ -138,21 +133,8 @@ pub enum Route {
     /// The screen answers the gesture if it wants to; otherwise press this
     /// key, or do nothing.
     Screen(Option<Key>),
-    /// Hold this key until the finger lifts.
-    HoldKey(Key),
-    /// Steer with this key until the finger lifts, unless full lane keeping
-    /// leaves the lanes to the flicks.
-    Steer(Key),
-    /// The drive answers first (gas releases a set parking brake), then the
-    /// key is held.
-    DriveThenHoldKey(Key),
-    /// The drive answers first (a deep swipe at a stop is the parking
-    /// brake); if it lets the gesture through, the action's bound chord is
-    /// held.
-    DriveThenBoundHold(Action),
-    /// Hold the chord the player has this action on until the finger lifts.
-    BoundHold(Action),
-    /// A finger lifted: let go of a bound hold, or tell the screen.
+    /// Every finger lifted and no hold had anything pressed: tell the
+    /// screen. (A lift that let go of a held control ends there.)
     Lift,
 }
 
@@ -166,6 +148,8 @@ pub fn route(mode: TouchMode, gesture: Gesture) -> Route {
         // Only practice reads a swipe's length.
         G::Travel(_) => Route::Nothing,
         G::HoldEnded => Route::Lift,
+        // A second finger's lift only ever lets go of a hold.
+        G::SecondSteerEnded => Route::Nothing,
         _ if mode == TouchMode::Menu => menu_route(gesture),
         G::Increment | G::Decrement if mode == TouchMode::Field => Route::Nothing,
         // A tap and a magic tap would type a comma or a space into the name.
@@ -176,19 +160,21 @@ pub fn route(mode: TouchMode, gesture: Gesture) -> Route {
             Route::Screen(None)
         }
         // At the wheel a gesture with a driving row goes to the drive, which
-        // runs the command the player has on it.
+        // runs the command the player has on it, and so does a hold that
+        // follows a row (a second finger's swipe and hold) or stands for
+        // one (the old emergency brake hold).
         g if wheel && crate::bindings::touch_row(g).is_some() => Route::Screen(None),
+        G::SecondSteerLeftBegan | G::SecondSteerRightBegan | G::EmergencyBrakeHoldBegan
+            if wheel =>
+        {
+            Route::Screen(None)
+        }
         G::TwoFingerTap => Route::StopSpeech,
-        G::HoldUpperBegan if wheel => Route::DriveThenHoldKey(Key::Up),
-        G::DeepSwipeDownBegan if wheel => Route::DriveThenBoundHold(Action::EmergencyBrake),
-        G::StillHoldBegan if wheel => Route::BoundHold(Action::Straighten),
-        G::HornHoldBegan if wheel => Route::BoundHold(Action::Horn),
-        G::EmergencyBrakeHoldBegan if wheel => Route::BoundHold(Action::EmergencyBrake),
         G::StillHoldBegan | G::HornHoldBegan | G::EmergencyBrakeHoldBegan => Route::Nothing,
         G::ThreeFingerTap if mode != TouchMode::Menu => Route::Screen(Some(Key::F2)),
-        held if held.steers() && wheel => Route::Steer(held.held_key().unwrap_or(Key::Left)),
+        // In a text field a swipe and hold is its arrow, pressed once.
         held => match held.held_key() {
-            Some(key) => Route::HoldKey(key),
+            Some(key) => Route::Key(key),
             None => Route::Screen(held.key()),
         },
     }
@@ -223,12 +209,13 @@ pub struct TouchOutput {
     pub events: Vec<InputEvent>,
 }
 
-/// The gesture translator, holding the key the first finger holds and the
-/// one a second finger steers with.
+/// The gesture translator. Every gesture goes out as itself; what a hold
+/// presses is the app's ([`ff_core::touch_holds`]), since only the app
+/// knows the player's bindings. The translator remembers only whether a
+/// hold is down, so the touches being taken away can end it.
 #[derive(Debug, Default)]
 pub struct TouchInput {
-    held: Option<Key>,
-    second: Option<Key>,
+    down: bool,
 }
 
 impl TouchInput {
@@ -236,76 +223,46 @@ impl TouchInput {
         Self::default()
     }
 
-    /// The key a held finger is keeping down, if any.
-    pub fn held(&self) -> Option<Key> {
-        self.held
+    /// Whether a hold began and has not lifted.
+    pub fn down(&self) -> bool {
+        self.down
     }
 
     pub fn handle(&mut self, gesture: Gesture) -> TouchOutput {
-        let mut out = TouchOutput::default();
         match gesture {
-            // Gas, brake and steering are held keys, so the latching brake
-            // and the reverse press-and-hold work exactly as they do on a
-            // keyboard. The hold goes out as its gesture, and the app
-            // presses the key, so the press is known to be the screen's.
-            Gesture::HoldUpperBegan
+            Gesture::HoldEnded => self.down = false,
+            g if lifts(g) => self.down = true,
+            _ => {}
+        }
+        TouchOutput {
+            events: vec![InputEvent::Gesture(gesture)],
+        }
+    }
+
+    /// End a hold that is down, as when the app leaves the foreground: the
+    /// app hears every finger lift.
+    pub fn release_into(&mut self, events: &mut Vec<InputEvent>) {
+        if std::mem::take(&mut self.down) {
+            events.push(InputEvent::Gesture(Gesture::HoldEnded));
+        }
+    }
+}
+
+/// Whether the touch surface ends `gesture` with a lift.
+pub fn lifts(gesture: Gesture) -> bool {
+    matches!(
+        gesture,
+        Gesture::HoldUpperBegan
             | Gesture::HoldLowerBegan
             | Gesture::HoldLeftBegan
-            | Gesture::HoldRightBegan => {
-                self.release_into(&mut out.events);
-                out.events.push(InputEvent::Gesture(gesture));
-                self.held = gesture.held_key();
-            }
-            Gesture::SecondSteerLeftBegan | Gesture::SecondSteerRightBegan => {
-                self.release_second_into(&mut out.events);
-                out.events.push(InputEvent::Gesture(gesture));
-                self.second = gesture.held_key();
-            }
-            Gesture::SecondSteerEnded => self.release_second_into(&mut out.events),
-            // A deep swipe grows out of the brake hold: the brake key lets
-            // go, and the app holds what the deep swipe means here.
-            Gesture::DeepSwipeDownBegan => {
-                self.release_into(&mut out.events);
-                out.events.push(InputEvent::Gesture(gesture));
-            }
-            // These holds use the player's current keyboard binding.  The
-            // application resolves and holds that chord, because this small
-            // platform-neutral translator deliberately does not own bindings.
-            Gesture::EmergencyBrakeHoldBegan | Gesture::HornHoldBegan | Gesture::StillHoldBegan => {
-                out.events.push(InputEvent::Gesture(gesture));
-            }
-            Gesture::HoldEnded => {
-                self.release_second_into(&mut out.events);
-                if self.held.is_some() {
-                    self.release_into(&mut out.events);
-                } else {
-                    out.events.push(InputEvent::Gesture(gesture));
-                }
-            }
-            other => out.events.push(InputEvent::Gesture(other)),
-        }
-        out
-    }
-
-    /// Let go of a held key, as when the app leaves the foreground.
-    pub fn release_into(&mut self, events: &mut Vec<InputEvent>) {
-        self.release_second_into(events);
-        if let Some(key) = self.held.take() {
-            events.push(InputEvent::KeyUp {
-                key,
-                mods: Mods::NONE,
-            });
-        }
-    }
-
-    fn release_second_into(&mut self, events: &mut Vec<InputEvent>) {
-        if let Some(key) = self.second.take() {
-            events.push(InputEvent::KeyUp {
-                key,
-                mods: Mods::NONE,
-            });
-        }
-    }
+            | Gesture::HoldRightBegan
+            | Gesture::DeepSwipeDownBegan
+            | Gesture::StillHoldBegan
+            | Gesture::HornHoldBegan
+            | Gesture::EmergencyBrakeHoldBegan
+            | Gesture::SecondSteerLeftBegan
+            | Gesture::SecondSteerRightBegan
+    )
 }
 
 /// A key pressed and let go, as a gesture that stands for one.

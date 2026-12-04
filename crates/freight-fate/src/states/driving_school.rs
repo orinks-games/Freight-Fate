@@ -333,6 +333,14 @@ impl State for SchoolDrivingState {
         self.drive.handle_gesture(ctx, gesture)
     }
 
+    fn touch_controls_released(
+        &mut self,
+        ctx: &mut GameContext,
+        released: &[ff_core::touch_holds::HeldControl],
+    ) {
+        self.drive.touch_controls_released(ctx, released);
+    }
+
     fn handle_controller(&mut self, ctx: &mut GameContext, event: &InputEvent) {
         self.drive.handle_controller(ctx, event);
     }

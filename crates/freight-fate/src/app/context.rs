@@ -198,6 +198,9 @@ pub struct GameContext {
     pub clipboard: Box<dyn Clipboard>,
     pub services: Services,
     pub input: HeldKeys,
+    /// What the touch holds keep pressed (gas, brake, steering and the
+    /// rest), read beside the keys by [`GameContext::control_held`].
+    pub touch_holds: ff_core::touch_holds::TouchHolds,
     /// `App.running`.
     pub running: bool,
 
@@ -330,6 +333,7 @@ impl GameContext {
             clipboard: parts.clipboard,
             services: parts.services,
             input: HeldKeys::default(),
+            touch_holds: Default::default(),
             running: false,
             speech_ducked: false,
             speech_requested: false,

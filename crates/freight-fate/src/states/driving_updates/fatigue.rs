@@ -274,10 +274,10 @@ impl DrivingState {
         let reacted = !crawling && {
             let pad_reacted = ctx.controller.active()
                 && (ctx.controller.steering().abs() > 0.0 || ctx.controller.brake() > 0.05);
-            ctx.bindings.pressed(&ctx.input, Action::SteerLeft)
-                || ctx.bindings.pressed(&ctx.input, Action::SteerRight)
-                || ctx.bindings.pressed(&ctx.input, Action::Brake)
-                || ctx.bindings.pressed(&ctx.input, Action::EmergencyBrake)
+            ctx.control_held(Action::SteerLeft)
+                || ctx.control_held(Action::SteerRight)
+                || ctx.control_held(Action::Brake)
+                || ctx.control_held(Action::EmergencyBrake)
                 || pad_reacted
         };
         let outcome = if reacted {

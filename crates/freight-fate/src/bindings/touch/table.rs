@@ -31,9 +31,20 @@ pub enum TouchLayer {
 pub enum Carry {
     /// A tap, a flick or a turn: it runs a command once.
     Step,
-    /// The fingers stay down. A hold can also run a command once, as it
-    /// begins.
+    /// The fingers stay down: it runs a held control until they lift, or a
+    /// command once as it begins.
     Hold,
+    /// The fingers stay down, but the touch surface sends no lift for it
+    /// (the three-finger hold), so it runs a command once and never holds a
+    /// control.
+    HoldWithoutLift,
+}
+
+impl Carry {
+    /// Whether the gesture can keep a held control pressed.
+    pub fn holds(self) -> bool {
+        self == Carry::Hold
+    }
 }
 
 /// A group of the Driving gestures screen, by the fingers involved.
@@ -132,6 +143,11 @@ impl TouchRow {
         self
     }
 
+    const fn hold_without_lift(mut self) -> Self {
+        self.carry = Carry::HoldWithoutLift;
+        self
+    }
+
     const fn short(mut self, short: &'static str) -> Self {
         self.short = short;
         self
@@ -226,6 +242,80 @@ pub const ROWS: &[TouchRow] = &[
     )
     .was_fixed()
     .practice(Practice::Does("Change lanes right")),
+    TouchRow::step(
+        Gesture::HoldUpperBegan,
+        "swipe_up_hold",
+        "Swipe up and hold",
+        "Swipe up and hold",
+        "a swipe up and hold",
+        OneFinger,
+        run(Action::Accelerate),
+    )
+    .hold()
+    .was_fixed()
+    .practice(Practice::Line("Swipe up and hold: gas. Lift to coast.")),
+    TouchRow::step(
+        Gesture::HoldLowerBegan,
+        "swipe_down_hold",
+        "Swipe down and hold",
+        "Swipe down and hold",
+        "a swipe down and hold",
+        OneFinger,
+        run(Action::Brake),
+    )
+    .hold()
+    .was_fixed()
+    .practice(Practice::Line("Swipe down and hold: brake.")),
+    TouchRow::step(
+        Gesture::HoldLeftBegan,
+        "swipe_left_hold",
+        "Swipe left and hold",
+        "Swipe left and hold",
+        "a swipe left and hold",
+        OneFinger,
+        run(Action::SteerLeft),
+    )
+    .hold()
+    .was_fixed()
+    .practice(Practice::Line("Swipe left and hold: steer left.")),
+    TouchRow::step(
+        Gesture::HoldRightBegan,
+        "swipe_right_hold",
+        "Swipe right and hold",
+        "Swipe right and hold",
+        "a swipe right and hold",
+        OneFinger,
+        run(Action::SteerRight),
+    )
+    .hold()
+    .was_fixed()
+    .practice(Practice::Line("Swipe right and hold: steer right.")),
+    TouchRow::step(
+        Gesture::DeepSwipeDownBegan,
+        "deep_swipe_down",
+        "Deep swipe down",
+        "Swipe down deep and hold",
+        "a deep swipe down",
+        OneFinger,
+        run(Action::EmergencyBrake),
+    )
+    .hold()
+    .was_fixed()
+    .practice(Practice::Line(
+        "Deep swipe down: emergency brake, or the parking brake when stopped.",
+    )),
+    TouchRow::step(
+        Gesture::StillHoldBegan,
+        "still_hold",
+        "Hold still",
+        "Hold one finger still for half a second",
+        "a still hold for half a second",
+        OneFinger,
+        run(Action::Straighten),
+    )
+    .hold()
+    .was_fixed()
+    .practice(Practice::Line("Hold still: straighten the wheel.")),
     // Two fingers.
     TouchRow::step(
         Gesture::TwoFingerTap,
@@ -287,6 +377,18 @@ pub const ROWS: &[TouchRow] = &[
         TouchCommand::NextMessage,
     )
     .was_fixed(),
+    TouchRow::step(
+        Gesture::HornHoldBegan,
+        "two_finger_hold",
+        "Two-finger hold",
+        "Hold two fingers",
+        "a two-finger hold",
+        TwoFingers,
+        run(Action::Horn),
+    )
+    .hold()
+    .was_fixed()
+    .practice(Practice::Line("Two-finger hold: horn.")),
     TouchRow::step(
         Gesture::RotateRight,
         "two_finger_turn_right",
@@ -371,7 +473,7 @@ pub const ROWS: &[TouchRow] = &[
         ThreeFingers,
         run(Action::Radio),
     )
-    .hold(),
+    .hold_without_lift(),
     // A second finger while the first holds gas.
     TouchRow::step(
         Gesture::UpperHoldTap,
@@ -517,16 +619,10 @@ pub const FIXED: &[(Gesture, &str)] = &[
     ),
 ];
 
-/// Holds that get their rows in the next step of the work.
-#[cfg(test)]
-pub const HOLDS_LATER: &[Gesture] = &[
-    Gesture::HoldUpperBegan,
-    Gesture::HoldLowerBegan,
-    Gesture::HoldLeftBegan,
-    Gesture::HoldRightBegan,
-    Gesture::DeepSwipeDownBegan,
-    Gesture::StillHoldBegan,
-    Gesture::HornHoldBegan,
-    Gesture::SecondSteerLeftBegan,
-    Gesture::SecondSteerRightBegan,
+/// Gestures that run what another row runs, so they get no row of their
+/// own: a second finger's swipe and hold does what the same swipe and hold
+/// does alone.
+pub const FOLLOWS: &[(Gesture, Gesture)] = &[
+    (Gesture::SecondSteerLeftBegan, Gesture::HoldLeftBegan),
+    (Gesture::SecondSteerRightBegan, Gesture::HoldRightBegan),
 ];

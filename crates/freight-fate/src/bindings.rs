@@ -42,8 +42,9 @@ pub use hearken::bindings::{
     key_saved_name, key_spoken_name, pad_button_short_name, parse_key_name, Chord, PadChord,
 };
 pub use touch::{
-    touch_gesture_name, touch_gesture_noun, touch_row, touch_rows, touch_second_finger,
-    touch_slots, Carry, Practice, TouchCommand, TouchGroup, TouchLayer, TouchRow,
+    control_action, held_control, touch_follows, touch_gesture_name, touch_gesture_noun, touch_row,
+    touch_rows, touch_second_finger, touch_slots, Carry, Practice, TouchCommand, TouchGroup,
+    TouchLayer, TouchRow, TouchSet,
 };
 
 /// One discrete driving control a player can move to another key or button.

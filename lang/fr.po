@@ -16199,6 +16199,9 @@ msgstr "l'accélérateur"
 msgid "spent"
 msgstr ""
 
+msgid "straighten"
+msgstr "straighten"
+
 msgid "menu"
 msgstr "menu"
 
@@ -16432,11 +16435,6 @@ msgstr "services en ligne"
 
 msgid "volumes and voice"
 msgstr "volumes et voix"
-
-msgid "Lane keeping is on full. Flick left or right to change lanes."
-msgstr ""
-"Le maintien de voie est sur complet. Donnez un coup vers la gauche ou la "
-"droite pour changer de voie."
 
 msgid "Controller connected."
 msgstr "Manette connectée."
@@ -16812,9 +16810,6 @@ msgstr "Tourner à gauche"
 msgid "Steer right"
 msgstr "Tourner à droite"
 
-msgid "straighten"
-msgstr "straighten"
-
 msgid "Straighten up"
 msgstr "Redresser"
 
@@ -17092,27 +17087,6 @@ msgstr "Rien"
 msgid "a second-finger {motion} while holding {pedal}"
 msgstr "un {motion} avec un deuxième doigt en maintenant {pedal}"
 
-msgid "Swipe up and hold"
-msgstr "Balayez vers le haut et maintenez"
-
-msgid "a swipe up and hold"
-msgstr "un balayage vers le haut maintenu"
-
-msgid "Swipe down and hold"
-msgstr "Balayez vers le bas et maintenez"
-
-msgid "Swipe down deep and hold"
-msgstr "Long balayage vers le bas maintenu"
-
-msgid "Hold two fingers"
-msgstr "Maintenez deux doigts"
-
-msgid "Hold one finger still for half a second"
-msgstr ""
-
-msgid "a still hold for half a second"
-msgstr "un maintien immobile d'une demi-seconde"
-
 msgid "Tap with three fingers, then double tap"
 msgstr "Touchez avec trois doigts, puis touchez deux fois"
 
@@ -17195,6 +17169,64 @@ msgstr "un coup vers la droite"
 msgid "Change lanes right"
 msgstr "Changer de voie à droite"
 
+msgid "Swipe up and hold"
+msgstr "Balayez vers le haut et maintenez"
+
+msgid "a swipe up and hold"
+msgstr "un balayage vers le haut maintenu"
+
+msgid "Swipe up and hold: gas. Lift to coast."
+msgstr ""
+"Balayage vers le haut maintenu : accélérateur. Levez le doigt pour rouler "
+"en roue libre."
+
+msgid "Swipe down and hold"
+msgstr "Balayez vers le bas et maintenez"
+
+msgid "Swipe down and hold: brake."
+msgstr "Balayage vers le bas maintenu : frein."
+
+msgid "Swipe left and hold"
+msgstr ""
+
+msgid "a swipe left and hold"
+msgstr ""
+
+msgid "Swipe left and hold: steer left."
+msgstr "Balayage vers la gauche maintenu : tourner à gauche."
+
+msgid "Swipe right and hold"
+msgstr ""
+
+msgid "a swipe right and hold"
+msgstr ""
+
+msgid "Swipe right and hold: steer right."
+msgstr "Balayage vers la droite maintenu : tourner à droite."
+
+msgid "Deep swipe down"
+msgstr ""
+
+msgid "Swipe down deep and hold"
+msgstr "Long balayage vers le bas maintenu"
+
+msgid "Deep swipe down: emergency brake, or the parking brake when stopped."
+msgstr ""
+"Long balayage vers le bas : frein d'urgence, ou frein de stationnement à "
+"l'arrêt."
+
+msgid "Hold still"
+msgstr ""
+
+msgid "Hold one finger still for half a second"
+msgstr ""
+
+msgid "a still hold for half a second"
+msgstr "un maintien immobile d'une demi-seconde"
+
+msgid "Hold still: straighten the wheel."
+msgstr "Maintien immobile : redresser le volant."
+
 msgid "Two-finger tap"
 msgstr "Toucher à deux doigts"
 
@@ -17242,6 +17274,15 @@ msgstr ""
 
 msgid "a two-finger flick right"
 msgstr ""
+
+msgid "Two-finger hold"
+msgstr ""
+
+msgid "Hold two fingers"
+msgstr "Maintenez deux doigts"
+
+msgid "Two-finger hold: horn."
+msgstr "Maintien à deux doigts : klaxon."
 
 msgid "Two-finger turn right"
 msgstr ""
@@ -24709,6 +24750,11 @@ msgstr "air à {air_pressure_psi} psi, {pressure}, {brake}, {compressor}"
 
 msgid "Parking brake set."
 msgstr "Frein de stationnement serré."
+
+msgid "Lane keeping is on full. Flick left or right to change lanes."
+msgstr ""
+"Le maintien de voie est sur complet. Donnez un coup vers la gauche ou la "
+"droite pour changer de voie."
 
 msgid "Engine already running."
 msgstr "Moteur déjà en marche."
@@ -39027,9 +39073,26 @@ msgid ""
 "down with two fingers to keep the one it has."
 msgstr ""
 
+#. one sentence of a longer line
+msgid "Put it on another gesture first."
+msgstr ""
+
+#. placeholders: {label}
+#. one sentence of a longer line
+msgid "{label} needs a gesture."
+msgstr ""
+
+#. placeholders: {label}
+msgid "{label} needs a gesture. Put it on another gesture first."
+msgstr ""
+
 #. placeholders: {gesture_name}, {label}
 msgid "{gesture_name} now runs {label}."
 msgstr "{gesture_name} déclenche maintenant {label}."
+
+#. placeholders: {gesture_name}, {label}
+msgid " {gesture_name} now runs {label}."
+msgstr ""
 
 #. placeholders: {label}
 msgid " {label} has no gesture now."
@@ -39238,39 +39301,8 @@ msgstr ""
 msgid "The deep swipe starts at {touch_deep_swipe_points}."
 msgstr "Le long balayage commence à {touch_deep_swipe_points}."
 
-msgid "Swipe up and hold: gas. Lift to coast."
-msgstr ""
-"Balayage vers le haut maintenu : accélérateur. Levez le doigt pour rouler "
-"en roue libre."
-
-msgid "Swipe down and hold: brake."
-msgstr "Balayage vers le bas maintenu : frein."
-
-msgid "Swipe left and hold: steer left."
-msgstr "Balayage vers la gauche maintenu : tourner à gauche."
-
-msgid "Swipe right and hold: steer right."
-msgstr "Balayage vers la droite maintenu : tourner à droite."
-
-msgid "Deep swipe down: emergency brake, or the parking brake when stopped."
-msgstr ""
-"Long balayage vers le bas : frein d'urgence, ou frein de stationnement à "
-"l'arrêt."
-
-msgid "Hold still: straighten the wheel."
-msgstr "Maintien immobile : redresser le volant."
-
 msgid "Emergency brake."
 msgstr "Frein d'urgence."
-
-msgid "Two-finger hold: horn."
-msgstr "Maintien à deux doigts : klaxon."
-
-msgid "Second finger, hold left: steer left."
-msgstr "Deuxième doigt, maintien à gauche : tourner à gauche."
-
-msgid "Second finger, hold right: steer right."
-msgstr "Deuxième doigt, maintien à droite : tourner à droite."
 
 msgid "Practice touch gestures?"
 msgstr "S'entraîner aux gestes tactiles ?"
@@ -39302,6 +39334,20 @@ msgstr "Balayage vers le haut"
 
 msgid "Swipe down"
 msgstr "Balayage vers le bas"
+
+#. placeholders: {label}
+msgid "Second finger, hold left: {label}."
+msgstr ""
+
+#. placeholders: {label}
+msgid "Second finger, hold right: {label}."
+msgstr ""
+
+msgid "Second finger, hold left: steer left."
+msgstr "Deuxième doigt, maintien à gauche : tourner à gauche."
+
+msgid "Second finger, hold right: steer right."
+msgstr "Deuxième doigt, maintien à droite : tourner à droite."
 
 msgid "Move up"
 msgstr "Monter"

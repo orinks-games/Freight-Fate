@@ -15830,6 +15830,9 @@ msgstr "газ"
 msgid "spent"
 msgstr ""
 
+msgid "straighten"
+msgstr "straighten"
+
 msgid "menu"
 msgstr "menu"
 
@@ -16052,10 +16055,6 @@ msgstr "онлайн-службы"
 
 msgid "volumes and voice"
 msgstr "громкость и голос"
-
-msgid "Lane keeping is on full. Flick left or right to change lanes."
-msgstr ""
-"Удержание полосы полное. Смахните влево или вправо, чтобы сменить полосу."
 
 msgid "Controller connected."
 msgstr "Геймпад подключён."
@@ -16433,9 +16432,6 @@ msgstr "Руль влево"
 msgid "Steer right"
 msgstr "Руль вправо"
 
-msgid "straighten"
-msgstr "straighten"
-
 msgid "Straighten up"
 msgstr "Выровнять руль"
 
@@ -16711,27 +16707,6 @@ msgstr "Ничего"
 msgid "a second-finger {motion} while holding {pedal}"
 msgstr "{motion} вторым пальцем при удержании педали: {pedal}"
 
-msgid "Swipe up and hold"
-msgstr "Проведите вверх и удерживайте"
-
-msgid "a swipe up and hold"
-msgstr "смахивание вверх с удержанием"
-
-msgid "Swipe down and hold"
-msgstr "Проведите вниз и удерживайте"
-
-msgid "Swipe down deep and hold"
-msgstr "Проведите глубоко вниз и удерживайте"
-
-msgid "Hold two fingers"
-msgstr "Удерживайте два пальца"
-
-msgid "Hold one finger still for half a second"
-msgstr ""
-
-msgid "a still hold for half a second"
-msgstr "неподвижное удержание полсекунды"
-
 msgid "Tap with three fingers, then double tap"
 msgstr "Коснитесь тремя пальцами, затем дважды"
 
@@ -16814,6 +16789,61 @@ msgstr "смахивание вправо"
 msgid "Change lanes right"
 msgstr "Перестроиться вправо"
 
+msgid "Swipe up and hold"
+msgstr "Проведите вверх и удерживайте"
+
+msgid "a swipe up and hold"
+msgstr "смахивание вверх с удержанием"
+
+msgid "Swipe up and hold: gas. Lift to coast."
+msgstr "Провести вверх и держать: газ. Отпустите, чтобы катиться накатом."
+
+msgid "Swipe down and hold"
+msgstr "Проведите вниз и удерживайте"
+
+msgid "Swipe down and hold: brake."
+msgstr "Провести вниз и держать: тормоз."
+
+msgid "Swipe left and hold"
+msgstr ""
+
+msgid "a swipe left and hold"
+msgstr ""
+
+msgid "Swipe left and hold: steer left."
+msgstr "Провести влево и держать: руль влево."
+
+msgid "Swipe right and hold"
+msgstr ""
+
+msgid "a swipe right and hold"
+msgstr ""
+
+msgid "Swipe right and hold: steer right."
+msgstr "Провести вправо и держать: руль вправо."
+
+msgid "Deep swipe down"
+msgstr ""
+
+msgid "Swipe down deep and hold"
+msgstr "Проведите глубоко вниз и удерживайте"
+
+msgid "Deep swipe down: emergency brake, or the parking brake when stopped."
+msgstr ""
+"Глубокое движение вниз: экстренный тормоз или стояночный тормоз на месте."
+
+msgid "Hold still"
+msgstr ""
+
+msgid "Hold one finger still for half a second"
+msgstr ""
+
+msgid "a still hold for half a second"
+msgstr "неподвижное удержание полсекунды"
+
+msgid "Hold still: straighten the wheel."
+msgstr "Держать неподвижно: выровнять руль."
+
 msgid "Two-finger tap"
 msgstr "Касание двумя пальцами"
 
@@ -16861,6 +16891,15 @@ msgstr ""
 
 msgid "a two-finger flick right"
 msgstr ""
+
+msgid "Two-finger hold"
+msgstr ""
+
+msgid "Hold two fingers"
+msgstr "Удерживайте два пальца"
+
+msgid "Two-finger hold: horn."
+msgstr "Удержание двумя пальцами: гудок."
 
 msgid "Two-finger turn right"
 msgstr ""
@@ -24361,6 +24400,10 @@ msgstr ""
 
 msgid "Parking brake set."
 msgstr "Стояночный тормоз включён."
+
+msgid "Lane keeping is on full. Flick left or right to change lanes."
+msgstr ""
+"Удержание полосы полное. Смахните влево или вправо, чтобы сменить полосу."
 
 msgid "Engine already running."
 msgstr "Двигатель уже работает."
@@ -38706,9 +38749,26 @@ msgid ""
 "down with two fingers to keep the one it has."
 msgstr ""
 
+#. one sentence of a longer line
+msgid "Put it on another gesture first."
+msgstr ""
+
+#. placeholders: {label}
+#. one sentence of a longer line
+msgid "{label} needs a gesture."
+msgstr ""
+
+#. placeholders: {label}
+msgid "{label} needs a gesture. Put it on another gesture first."
+msgstr ""
+
 #. placeholders: {gesture_name}, {label}
 msgid "{gesture_name} now runs {label}."
 msgstr "{gesture_name} теперь выполняет: {label}."
+
+#. placeholders: {gesture_name}, {label}
+msgid " {gesture_name} now runs {label}."
+msgstr ""
 
 #. placeholders: {label}
 msgid " {label} has no gesture now."
@@ -38913,36 +38973,8 @@ msgstr ""
 msgid "The deep swipe starts at {touch_deep_swipe_points}."
 msgstr "Глубокий свайп начинается с {touch_deep_swipe_points}."
 
-msgid "Swipe up and hold: gas. Lift to coast."
-msgstr "Провести вверх и держать: газ. Отпустите, чтобы катиться накатом."
-
-msgid "Swipe down and hold: brake."
-msgstr "Провести вниз и держать: тормоз."
-
-msgid "Swipe left and hold: steer left."
-msgstr "Провести влево и держать: руль влево."
-
-msgid "Swipe right and hold: steer right."
-msgstr "Провести вправо и держать: руль вправо."
-
-msgid "Deep swipe down: emergency brake, or the parking brake when stopped."
-msgstr ""
-"Глубокое движение вниз: экстренный тормоз или стояночный тормоз на месте."
-
-msgid "Hold still: straighten the wheel."
-msgstr "Держать неподвижно: выровнять руль."
-
 msgid "Emergency brake."
 msgstr "Экстренный тормоз."
-
-msgid "Two-finger hold: horn."
-msgstr "Удержание двумя пальцами: гудок."
-
-msgid "Second finger, hold left: steer left."
-msgstr "Второй палец, удержание слева: руль влево."
-
-msgid "Second finger, hold right: steer right."
-msgstr "Второй палец, удержание справа: руль вправо."
 
 msgid "Practice touch gestures?"
 msgstr "Потренироваться с жестами касания?"
@@ -38971,6 +39003,20 @@ msgstr "Провести вверх"
 
 msgid "Swipe down"
 msgstr "Провести вниз"
+
+#. placeholders: {label}
+msgid "Second finger, hold left: {label}."
+msgstr ""
+
+#. placeholders: {label}
+msgid "Second finger, hold right: {label}."
+msgstr ""
+
+msgid "Second finger, hold left: steer left."
+msgstr "Второй палец, удержание слева: руль влево."
+
+msgid "Second finger, hold right: steer right."
+msgstr "Второй палец, удержание справа: руль вправо."
 
 msgid "Move up"
 msgstr "Вверх"

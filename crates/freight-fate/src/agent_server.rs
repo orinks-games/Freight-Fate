@@ -449,8 +449,7 @@ pub struct AgentPolicy {
     timed_hold: Option<(Key, f64)>,
     /// A `cruise` call in progress across frames.
     cruise_plan: Option<CruisePlan>,
-    /// The touch screen's translator, holding whatever a gesture hold keeps
-    /// down, the way `ios/ff_touch.m` feeds it.
+    /// The touch screen's translator, the way `ios/ff_touch.m` feeds it.
     touch: crate::touch::TouchInput,
     /// A timed `gesture` hold: what lifts it, the real seconds left, and
     /// the length it reports as it lifts.
@@ -737,6 +736,10 @@ impl AgentPolicy {
                 text.push_str(&format!(
                     "\nTOUCH BINDINGS: {}.",
                     if moved.is_empty() { "defaults" } else { &moved }
+                ));
+                text.push_str(&format!(
+                    "\nTOUCH HOLDS: {}.",
+                    input.touch_holds().describe()
                 ));
                 let (choice, main, event) = input.speech_state();
                 text.push_str(&format!(

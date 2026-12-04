@@ -6,13 +6,17 @@
 //! table, so a gesture with a row is listed and one without is not.
 
 use crate::app::GameContext;
-use crate::bindings::{touch_gesture_name, touch_rows, TouchCommand, TouchGroup};
+use crate::bindings::{
+    control_action, touch_gesture_name, touch_row, touch_rows, Carry, TouchCommand, TouchGroup,
+    TouchSet,
+};
 use crate::impl_state_for_menu;
 use crate::states::base::{
     default_announce_entry, default_go_back, Label, Menu, MenuCore, MenuItem,
 };
 use crate::states::driving_menu_states::{command_list_rows, CommandListRow};
 use crate::touch::Gesture;
+use ff_core::touch_holds::HeldControl;
 
 use super::settings::save_settings;
 
@@ -155,13 +159,21 @@ enum PickerRow {
     Group(&'static str, Vec<TouchCommand>),
 }
 
-/// The picker's top list: Nothing, then the driving command list's own
-/// commands and groups in its order, then the commands it does not list
-/// (pause, the list itself, steering), in [`TouchCommand::all`] order.
-fn picker_rows() -> Vec<PickerRow> {
+/// The picker's top list: Nothing, then on a hold the seven held controls,
+/// then the driving command list's own commands and groups in its order,
+/// then the commands it does not list (pause, the list itself, steering),
+/// in [`TouchCommand::all`] order.
+fn picker_rows(carry: Carry) -> Vec<PickerRow> {
     let runnable: Vec<TouchCommand> = TouchCommand::all().collect();
     let mut placed: Vec<TouchCommand> = vec![TouchCommand::Nothing];
     let mut rows = vec![PickerRow::Command(TouchCommand::Nothing)];
+    if carry.holds() {
+        for control in HeldControl::ALL {
+            let command = TouchCommand::Action(control_action(control));
+            placed.push(command);
+            rows.push(PickerRow::Command(command));
+        }
+    }
     for row in command_list_rows() {
         match row {
             CommandListRow::Command(command) => {
@@ -219,7 +231,7 @@ impl TouchCommandPickerState {
             gesture,
             group: None,
         };
-        state.menu.index = picker_rows()
+        state.menu.index = picker_rows(state.carry())
             .iter()
             .position(|row| match row {
                 PickerRow::Command(command) => *command == current,
@@ -229,12 +241,25 @@ impl TouchCommandPickerState {
         state
     }
 
+    /// What the gesture's row can carry.
+    fn carry(&self) -> Carry {
+        touch_row(self.gesture).map_or(Carry::Step, |row| row.carry)
+    }
+
     fn choose(&mut self, ctx: &mut GameContext, command: TouchCommand) {
         let old = ctx
             .bindings
             .touch_command(self.gesture)
             .unwrap_or(TouchCommand::Nothing);
-        ctx.bindings.set_touch_command(self.gesture, command);
+        let outcome = ctx.bindings.set_touch_command(self.gesture, command);
+        // A refusal leaves everything as it was, the picker open on the row.
+        if let TouchSet::Refused { stranded } = outcome {
+            ctx.say(&format!(
+                "{} needs a gesture. Put it on another gesture first.",
+                stranded.label()
+            ));
+            return;
+        }
         ctx.bindings.store(&mut ctx.settings);
         save_settings(&ctx.settings);
         ctx.audio.play("ui/menu_select");
@@ -244,7 +269,13 @@ impl TouchCommandPickerState {
             gesture_name(self.gesture),
             command.label()
         );
-        if displaced(ctx, old, command) {
+        if let TouchSet::Swapped { other, stranded } = outcome {
+            line.push_str(&format!(
+                " {} now runs {}.",
+                gesture_name(other),
+                stranded.label()
+            ));
+        } else if displaced(ctx, old, command) {
             line.push_str(&format!(" {} has no gesture now.", old.label()));
         }
         ctx.say(&line);
@@ -254,7 +285,8 @@ impl TouchCommandPickerState {
     /// on the row `index`.
     fn show(&mut self, ctx: &mut GameContext, group: Option<usize>, index: usize) {
         self.group = group;
-        self.menu.title = match group.and_then(|row| picker_rows().into_iter().nth(row)) {
+        self.menu.title = match group.and_then(|row| picker_rows(self.carry()).into_iter().nth(row))
+        {
             Some(PickerRow::Group(label, _)) => label.to_string(),
             _ => gesture_name(self.gesture).to_string(),
         };
@@ -280,7 +312,7 @@ impl Menu for TouchCommandPickerState {
     }
 
     fn build_items(&mut self, ctx: &mut GameContext) -> Vec<MenuItem<Self>> {
-        let rows = picker_rows();
+        let rows = picker_rows(self.carry());
         let gesture = self.gesture;
         if let Some(PickerRow::Group(_, commands)) = self.group.and_then(|row| rows.get(row)) {
             return commands.iter().copied().map(Self::command_item).collect();

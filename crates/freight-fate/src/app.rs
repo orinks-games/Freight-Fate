@@ -36,7 +36,6 @@ use crate::states::main_menu::{
     opens_input_practice, opens_input_practice_pad, ConfirmQuitState, InputPracticeState,
 };
 use crate::touch::Gesture;
-use crate::touch::GestureKeys;
 
 mod ambient;
 #[cfg(target_os = "android")]
@@ -57,6 +56,7 @@ pub mod speech_delivery;
 pub mod synth_music;
 pub mod testing;
 pub mod tilt;
+mod touch_holds;
 #[cfg(any(windows, test))]
 mod win_keys;
 
@@ -216,9 +216,6 @@ pub struct App {
     world_held: bool,
     /// The key probe, while one is running (see `app::key_probe`).
     key_probe: Option<KeyProbe>,
-    /// A two- or three-finger touch hold resolved through the live keyboard
-    /// bindings. Pedal holds live in `TouchInput`; these actions can be rebound.
-    touch_bound_hold: Option<crate::bindings::Chord>,
     /// The co-driver's place on the screens over the drive.
     co_driver: co_driver::CoDriverHands,
     /// The watch that logs a frame part holding the loop (see
@@ -471,6 +468,11 @@ impl PlayerInputFrame<'_> {
 
     pub fn bindings(&self) -> &crate::bindings::KeyBindings {
         &self.app.ctx.bindings
+    }
+
+    /// What the touch holds are pressing, for the agent server's `status`.
+    pub fn touch_holds(&self) -> ff_core::touch_holds::TouchHolds {
+        self.app.ctx.touch_holds
     }
 
     pub fn queue_player_input(&mut self, event: InputEvent) {
@@ -932,7 +934,6 @@ impl App {
             operator_keys_ignored: false,
             world_held: false,
             key_probe: None,
-            touch_bound_hold: None,
             co_driver: co_driver::CoDriverHands::default(),
             loop_watch: None,
             app_lifecycle: Default::default(),
@@ -1263,6 +1264,13 @@ impl App {
             return;
         }
         self.ctx.controller.note_touch();
+        // A lift lets go of what the holds pressed, over any screen; only
+        // a lift that let go of nothing goes on to the screen.
+        if let Some(event) = Self::lift_event(gesture) {
+            if self.release_touch_holds(event) {
+                return;
+            }
+        }
         match route {
             Route::Keyboard | Route::Nothing => {}
             Route::Practice => {
@@ -1277,37 +1285,8 @@ impl App {
                     }
                 }
             }
-            Route::HoldKey(_) => self.press_touch_keys(gesture.hold_events()),
-            // Full lane keeping leaves the lanes to the flicks alone.
-            Route::Steer(_) if self.ctx.settings.lane_is_automated() => {
-                self.ctx
-                    .say("Lane keeping is on full. Flick left or right to change lanes.");
-            }
-            Route::Steer(_) => self.press_touch_keys(gesture.hold_events()),
-            // Gas may release the parking brake first: the drive answers
-            // before the key goes down.
-            Route::DriveThenHoldKey(_) => {
-                if !self.state_takes_gesture(gesture) {
-                    self.press_touch_keys(gesture.hold_events());
-                }
-            }
-            // A deep swipe at a stop is the parking brake; moving, it holds
-            // the emergency brake.
-            Route::DriveThenBoundHold(action) => {
-                if !self.state_takes_gesture(gesture) {
-                    self.hold_touch_binding(action);
-                }
-            }
-            Route::BoundHold(action) => self.hold_touch_binding(action),
             Route::Lift => {
-                if let Some(chord) = self.touch_bound_hold.take() {
-                    self.handle_event(&InputEvent::KeyUp {
-                        key: chord.key,
-                        mods: chord.mods,
-                    });
-                } else {
-                    self.state_takes_gesture(gesture);
-                }
+                self.state_takes_gesture(gesture);
             }
         }
     }
@@ -1329,26 +1308,6 @@ impl App {
         let taken = state.borrow_mut().handle_gesture(&mut self.ctx, gesture);
         self.ctx.run_deferred();
         taken
-    }
-
-    /// Hold the chord the player has `action` on, letting go of any other
-    /// bound hold first, until the finger lifts.
-    fn hold_touch_binding(&mut self, action: crate::bindings::Action) {
-        if let Some(previous) = self.touch_bound_hold.take() {
-            self.handle_event(&InputEvent::KeyUp {
-                key: previous.key,
-                mods: previous.mods,
-            });
-        }
-        if let Some(chord) = self.ctx.bindings.chords(action).into_iter().next() {
-            self.touch_bound_hold = Some(chord);
-            self.handle_event(&InputEvent::KeyDown {
-                key: chord.key,
-                mods: chord.mods,
-                text: None,
-                repeat: false,
-            });
-        }
     }
 
     /// Key events a gesture stands for, marked as the screen's.

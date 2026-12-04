@@ -254,6 +254,16 @@ pub trait State: AsAny {
         false
     }
 
+    /// Touch holds let go of these controls (the fingers lifted, or the app
+    /// left). Gas, brake and steering are read each frame and need nothing
+    /// here; the drive stops the horn.
+    fn touch_controls_released(
+        &mut self,
+        _ctx: &mut GameContext,
+        _released: &[ff_core::touch_holds::HeldControl],
+    ) {
+    }
+
     /// Controller buttons a plain keyboard-driven state understands,
     /// translated into the key events it already handles. This keeps simple
     /// screens (update prompts, name entry, the help reader) usable from a

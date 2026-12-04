@@ -208,8 +208,12 @@ fn tools_list() -> Value {
              grows out of a brake hold, so send brake_hold first, then deep_swipe. \
              At the wheel a gesture runs the command Settings, Touch gestures, Driving \
              gestures has on it; scenario settings touch_bindings moves them \
-             (id=command;id=command). status reports the touch mode, the moved \
-             gestures and, at the wheel, what the road's answer would do. \
+             (id=command;id=command). A hold keeps its held control (gas, brake, \
+             steering, emergency brake, straighten, horn) pressed until the lift, or \
+             runs a one-time command once as it begins; a second finger's steer hold \
+             runs what the same one-finger hold runs. status reports the touch mode, \
+             the moved gestures, what the holds are pressing and, at the wheel, what \
+             the road's answer would do. \
              length (points) on a timed one-finger hold, a deep_swipe or a lift sends \
              how far the finger travelled as it lifts, which Practice gestures reads.",
             json!({

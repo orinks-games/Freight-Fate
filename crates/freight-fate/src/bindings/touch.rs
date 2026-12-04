@@ -3,17 +3,26 @@
 //! A gesture here is a row of [`table::ROWS`] holding one command, the way a
 //! pad button holds one action, so a direct gesture replaces the trip
 //! through the command list. [`KeyBindings::resolve`] is the one place a
-//! gesture becomes a command. The gestures that have no row keep their
-//! meaning at the wheel: the pedal and steering holds, the deep swipe, hold
-//! still, the two-finger hold and the scrub (the table's `FIXED` and
-//! `HOLDS_LATER` lists). The settings file stores only the rows the
-//! player changed (`tap=fuel;magic_tap=none`); an entry for a gesture that
-//! has no row is ignored on load.
+//! gesture becomes a command. A hold row can also keep a held control
+//! pressed (gas, brake, steering, the emergency brake, straighten, the
+//! horn) until the fingers lift; [`ff_core::touch_holds`] keeps track of
+//! what is pressed. The gestures that have no row keep their meaning at the
+//! wheel: the scrub, and a second finger's swipe and hold, which runs what
+//! the same swipe and hold runs alone (the table's `FIXED` and `FOLLOWS`
+//! lists). The settings file stores only the rows the player changed
+//! (`tap=fuel;magic_tap=none`); an entry for a gesture that has no row is
+//! ignored on load.
+//!
+//! Accelerate and Brake always keep a hold: a change that would leave one
+//! on no hold swaps with the hold that ran the chosen command, or is
+//! refused ([`TouchSet`]), and a saved layout without one gets its default
+//! row back on load.
 
 use std::collections::HashMap;
 
 use super::{entries, Action, KeyBindings};
 use crate::touch::Gesture;
+use ff_core::touch_holds::HeldControl;
 
 mod table;
 
@@ -90,13 +99,32 @@ impl TouchCommand {
         }
     }
 
-    fn parse(text: &str) -> Option<TouchCommand> {
+    /// The command a saved id names, if a gesture that carries `carry`
+    /// can run it.
+    fn parse(text: &str, carry: Carry) -> Option<TouchCommand> {
         if let Some((command, _)) = Self::OWN.iter().find(|(_, id)| *id == text) {
             return Some(*command);
         }
         Action::from_id(text)
-            .filter(|action| step_runs(*action))
             .map(TouchCommand::Action)
+            .filter(|command| command.runs_on(carry))
+    }
+
+    /// Whether a gesture that carries `carry` can run this command: a held
+    /// control only on a hold that lifts, everything else anywhere.
+    pub fn runs_on(self, carry: Carry) -> bool {
+        match self {
+            TouchCommand::Action(action) => step_runs(action) || (carry.holds() && action.held()),
+            _ => true,
+        }
+    }
+
+    /// The held control this command keeps pressed on a hold.
+    pub fn held_control(self) -> Option<HeldControl> {
+        match self {
+            TouchCommand::Action(action) => held_control(action),
+            _ => None,
+        }
     }
 
     /// Every command a gesture can run, in the order the picker reads them.
@@ -114,6 +142,65 @@ impl TouchCommand {
 /// which on a step is one lane.
 fn step_runs(action: Action) -> bool {
     !action.held() || matches!(action, Action::SteerLeft | Action::SteerRight)
+}
+
+/// The held control `action` is, if it is one.
+pub fn held_control(action: Action) -> Option<HeldControl> {
+    Some(match action {
+        Action::Accelerate => HeldControl::Accelerate,
+        Action::Brake => HeldControl::Brake,
+        Action::SteerLeft => HeldControl::SteerLeft,
+        Action::SteerRight => HeldControl::SteerRight,
+        Action::EmergencyBrake => HeldControl::EmergencyBrake,
+        Action::Straighten => HeldControl::Straighten,
+        Action::Horn => HeldControl::Horn,
+        _ => return None,
+    })
+}
+
+/// The action a held control is.
+pub fn control_action(control: HeldControl) -> Action {
+    match control {
+        HeldControl::Accelerate => Action::Accelerate,
+        HeldControl::Brake => Action::Brake,
+        HeldControl::SteerLeft => Action::SteerLeft,
+        HeldControl::SteerRight => Action::SteerRight,
+        HeldControl::EmergencyBrake => Action::EmergencyBrake,
+        HeldControl::Straighten => Action::Straighten,
+        HeldControl::Horn => Action::Horn,
+    }
+}
+
+/// The commands that must always keep a hold.
+const MUST_HOLD: [TouchCommand; 2] = [
+    TouchCommand::Action(Action::Accelerate),
+    TouchCommand::Action(Action::Brake),
+];
+
+/// What [`KeyBindings::set_touch_command`] did.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum TouchSet {
+    /// The command went on the gesture.
+    Set,
+    /// The command went on the gesture, and `other`, which ran it, took
+    /// `stranded`, the command the gesture ran before, so that one keeps a
+    /// hold.
+    Swapped {
+        other: Gesture,
+        stranded: TouchCommand,
+    },
+    /// Nothing changed: `stranded` would have been left on no hold, and no
+    /// hold that ran the chosen command could take it.
+    Refused { stranded: TouchCommand },
+}
+
+/// The gesture whose row a gesture with no row of its own follows: a second
+/// finger's swipe and hold runs what the same swipe and hold runs alone.
+pub fn touch_follows(gesture: Gesture) -> Gesture {
+    table::FOLLOWS
+        .iter()
+        .find(|(follower, _)| *follower == gesture)
+        .map_or(gesture, |(_, row)| *row)
 }
 
 /// The driving rows, in screen order.
@@ -140,15 +227,47 @@ pub fn touch_gesture_name(gesture: Gesture) -> Option<&'static str> {
 
 /// The moved rows a saved `touch_bindings` string describes; unreadable
 /// entries are ignored.
+/// A layout that leaves Accelerate or Brake on no hold gets that control's
+/// default row back.
 pub(super) fn parse_touch(text: &str) -> HashMap<Gesture, TouchCommand> {
     let mut out = HashMap::new();
     for (id, value) in entries(text) {
-        let gesture = touch_rows().find(|row| row.id == id).map(|row| row.gesture);
-        if let (Some(gesture), Some(command)) = (gesture, TouchCommand::parse(value)) {
-            out.insert(gesture, command);
+        let Some(row) = touch_rows().find(|row| row.id == id) else {
+            continue;
+        };
+        if let Some(command) = TouchCommand::parse(value, row.carry) {
+            out.insert(row.gesture, command);
         }
     }
+    repair_must_hold(&mut out);
     out
+}
+
+/// Give a command that must keep a hold its default row back, for each one
+/// a layout leaves on none. Restoring one row can strand the other, so it
+/// runs until nothing changes.
+fn repair_must_hold(moved: &mut HashMap<Gesture, TouchCommand>) {
+    let runs = |moved: &HashMap<Gesture, TouchCommand>, command: TouchCommand| {
+        touch_rows()
+            .filter(|row| row.carry.holds())
+            .any(|row| moved.get(&row.gesture).copied().unwrap_or(row.default) == command)
+    };
+    loop {
+        let Some(command) = MUST_HOLD.into_iter().find(|c| !runs(moved, *c)) else {
+            return;
+        };
+        let Some(row) = touch_rows().find(|row| row.default == command) else {
+            return;
+        };
+        if moved.remove(&row.gesture).is_none() {
+            return;
+        }
+        log::warn!(
+            "touch bindings: {} had no hold, so {} runs it again",
+            command.label(),
+            row.name
+        );
+    }
 }
 
 pub(super) fn saved_touch(moved: &HashMap<Gesture, TouchCommand>) -> String {
@@ -194,22 +313,6 @@ enum Reach {
     Plain,
     /// A pedal is held, so a second-finger row comes before the rest.
     PedalHeld,
-}
-
-/// The fixed hold for a held `action`, as `(instruction, noun)`. The holds
-/// get rows of their own in a later step.
-fn fixed_hold(action: Action) -> Option<(&'static str, &'static str)> {
-    Some(match action {
-        Action::Accelerate => ("Swipe up and hold", "a swipe up and hold"),
-        Action::Brake => ("Swipe down and hold", "a swipe down and hold"),
-        Action::EmergencyBrake => ("Swipe down deep and hold", "a deep swipe down"),
-        Action::Horn => ("Hold two fingers", "a two-finger hold"),
-        Action::Straighten => (
-            "Hold one finger still for half a second",
-            "a still hold for half a second",
-        ),
-        _ => return None,
-    })
 }
 
 /// How a touch player reaches a command: a row's gesture, or a row then a
@@ -319,8 +422,23 @@ impl KeyBindings {
         None
     }
 
+    /// The hold row that keeps held `action` pressed: its default row while
+    /// that still runs it, else the first in screen order. Steering is left
+    /// to the rows' own order, where its flicks come first.
+    fn hold_row(&self, action: Action) -> Option<&'static TouchRow> {
+        if !action.held() || matches!(action, Action::SteerLeft | Action::SteerRight) {
+            return None;
+        }
+        let command = TouchCommand::Action(action);
+        let holds = || touch_rows().filter(|row| row.carry.holds());
+        holds()
+            .filter(|row| row.default == command)
+            .chain(holds())
+            .find(|row| self.runs(row, command))
+    }
+
     fn instruction_in(&self, action: Action, reach: Reach) -> Option<String> {
-        let fixed = fixed_hold(action).map(|(instruction, _)| instruction.to_string());
+        let fixed = self.hold_row(action).map(|row| row.instruction.to_string());
         let row = || self.way_to(action, reach).map(Way::instruction);
         match reach {
             Reach::Plain => fixed.or_else(row),
@@ -329,7 +447,7 @@ impl KeyBindings {
     }
 
     fn noun_in(&self, action: Action, reach: Reach) -> Option<String> {
-        let fixed = fixed_hold(action).map(|(_, noun)| noun.to_string());
+        let fixed = self.hold_row(action).map(row_noun);
         let row = || self.way_to(action, reach).map(Way::noun);
         match reach {
             Reach::Plain => fixed.or_else(row),
@@ -405,15 +523,53 @@ impl KeyBindings {
     }
 
     /// Put `command` on `gesture`. Several gestures may run one command.
-    pub fn set_touch_command(&mut self, gesture: Gesture, command: TouchCommand) {
+    /// Accelerate and Brake always keep a hold: a change that would leave
+    /// the gesture's command on none hands it to the first hold, in screen
+    /// order, that ran `command` (a swap), or is refused.
+    pub fn set_touch_command(&mut self, gesture: Gesture, command: TouchCommand) -> TouchSet {
         let Some(row) = touch_row(gesture) else {
-            return;
+            return TouchSet::Refused { stranded: command };
         };
-        if row.default == command {
-            self.touch.remove(&gesture);
-        } else {
-            self.touch.insert(gesture, command);
+        if !command.runs_on(row.carry) {
+            return TouchSet::Refused { stranded: command };
         }
+        let old = self.touch_command(gesture).unwrap_or(TouchCommand::Nothing);
+        self.put_touch(row, command);
+        let stranded = MUST_HOLD
+            .into_iter()
+            .find(|c| *c == old && !self.hold_runs(*c));
+        let Some(stranded) = stranded else {
+            return TouchSet::Set;
+        };
+        let other = touch_rows().find(|other| {
+            other.gesture != gesture && other.carry.holds() && self.runs(other, command)
+        });
+        match other {
+            Some(other) => {
+                self.put_touch(other, stranded);
+                TouchSet::Swapped {
+                    other: other.gesture,
+                    stranded,
+                }
+            }
+            None => {
+                self.put_touch(row, old);
+                TouchSet::Refused { stranded }
+            }
+        }
+    }
+
+    fn put_touch(&mut self, row: &TouchRow, command: TouchCommand) {
+        if row.default == command {
+            self.touch.remove(&row.gesture);
+        } else {
+            self.touch.insert(row.gesture, command);
+        }
+    }
+
+    /// Whether a hold runs `command`.
+    fn hold_runs(&self, command: TouchCommand) -> bool {
+        touch_rows().any(|row| row.carry.holds() && self.runs(row, command))
     }
 
     /// Whether any driving gesture runs `command`.
