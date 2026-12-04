@@ -3,7 +3,7 @@
 //! gesture here.
 
 use crate::app::{GameContext, Say};
-use crate::bindings::{touch_gesture_name, Action};
+use crate::bindings::{touch_row, Action};
 use crate::impl_state_for_menu;
 use crate::states::base::{Menu, MenuCore, MenuItem};
 use crate::touch::Gesture;
@@ -155,10 +155,6 @@ impl GesturePractice {
             Gesture::StillHoldBegan => "Hold still: straighten the wheel.".to_string(),
             Gesture::EmergencyBrakeHoldBegan => "Emergency brake.".to_string(),
             Gesture::HornHoldBegan => "Two-finger hold: horn.".to_string(),
-            Gesture::RotateRight => "Two-finger turn right: start the engine.".to_string(),
-            Gesture::RotateLeft => {
-                "Two-finger turn left: stop the engine when the truck is stopped.".to_string()
-            }
             Gesture::SecondSteerLeftBegan => "Second finger, hold left: steer left.".to_string(),
             Gesture::SecondSteerRightBegan => "Second finger, hold right: steer right.".to_string(),
             Gesture::HoldEnded
@@ -166,13 +162,13 @@ impl GesturePractice {
             | Gesture::KeyboardConnected
             | Gesture::KeyboardDisconnected
             | Gesture::Travel(_) => return,
-            other => match ctx.bindings.touch_command(other) {
-                Some(command) => format!(
-                    "{}: {}.",
-                    touch_gesture_name(other).unwrap_or("Gesture"),
-                    command.label()
-                ),
-                None => format!("{}: {}.", fixed_name(other), fixed_binding(ctx, other)),
+            other => match (touch_row(other), ctx.bindings.touch_command(other)) {
+                // At its default, a row that was fixed keeps its own words.
+                (Some(row), Some(command)) => match row.practice {
+                    Some(line) if command == row.default => line.to_string(),
+                    _ => format!("{}: {}.", row.name, command.label()),
+                },
+                _ => format!("{}: {}.", fixed_name(other), fixed_binding(ctx, other)),
             },
         };
         ctx.say(&text);
@@ -229,26 +225,12 @@ impl Menu for TouchPracticeOfferState {
 
 impl_state_for_menu!(TouchPracticeOfferState);
 
+/// A gesture with no driving row, by name.
 fn fixed_name(gesture: Gesture) -> &'static str {
     match gesture {
-        Gesture::Tap => "Tap",
-        Gesture::DoubleTap | Gesture::Activate => "Double tap",
-        Gesture::SwipeUp => "Flick up",
-        Gesture::SwipeDown => "Flick down",
+        Gesture::Activate => "Double tap",
         Gesture::Increment => "Swipe up",
         Gesture::Decrement => "Swipe down",
-        Gesture::SwipeLeft => "Flick left",
-        Gesture::SwipeRight => "Flick right",
-        Gesture::TwoFingerTap => "Two-finger tap",
-        Gesture::MagicTap => "Two-finger double tap",
-        Gesture::TwoFingerSwipeUp => "Two-finger flick up",
-        Gesture::TwoFingerSwipeLeft => "Two-finger flick left",
-        Gesture::TwoFingerSwipeRight => "Two-finger flick right",
-        Gesture::ThreeFingerTap => "Three-finger tap",
-        Gesture::ThreeFingerSwipeUp => "Three-finger flick up",
-        Gesture::ThreeFingerSwipeDown => "Three-finger flick down",
-        Gesture::ThreeFingerSwipeLeft => "Three-finger flick left",
-        Gesture::ThreeFingerSwipeRight => "Three-finger flick right",
         _ => "Gesture",
     }
 }
@@ -259,26 +241,18 @@ fn fixed_binding(ctx: &GameContext, gesture: Gesture) -> String {
         Gesture::HoldLowerBegan => ctx.control_name(Action::Brake),
         Gesture::EmergencyBrakeHoldBegan => ctx.control_name(Action::EmergencyBrake),
         Gesture::HornHoldBegan => ctx.control_name(Action::Horn),
-        Gesture::MagicTap => "pause".to_string(),
         other => fixed_command(other).to_string(),
     }
 }
 
-/// What a gesture that cannot be moved does, in the touch help's words.
+/// What a gesture with no driving row does, in the touch help's words.
+/// VoiceOver's own double tap answers the road the way the road's command
+/// does by default.
 fn fixed_command(gesture: Gesture) -> &'static str {
     match gesture {
-        Gesture::DoubleTap | Gesture::Activate => "Take an exit, pull over or confirm arrival",
-        Gesture::TwoFingerTap => "Stop speech",
-        Gesture::SwipeLeft => "Change lanes left",
-        Gesture::SwipeRight => "Change lanes right",
+        Gesture::Activate => "Take an exit, pull over or confirm arrival",
         Gesture::Increment => "Move up",
         Gesture::Decrement => "Move down",
-        Gesture::TwoFingerSwipeUp => "Help",
-        Gesture::TwoFingerSwipeLeft => "Previous message",
-        Gesture::TwoFingerSwipeRight => "Next message",
-        Gesture::ThreeFingerSwipeLeft => "Previous radio station",
-        Gesture::ThreeFingerSwipeRight => "Next radio station",
-        Gesture::ThreeFingerTap => "Driving command list",
         _ => "No command",
     }
 }

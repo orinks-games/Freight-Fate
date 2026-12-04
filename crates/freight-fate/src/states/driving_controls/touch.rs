@@ -1,11 +1,12 @@
-//! Touch gestures at the wheel: a slot gesture runs the command the player's
-//! touch bindings give it, with no menu in between. A flick is one step: a
-//! side flick is one lane, an up or down flick one cruise step, a key turn
-//! one engine start or stop. A double tap answers whatever the road is
-//! asking for ([`RoadOffer`]).
+//! Touch gestures at the wheel: a gesture with a row in the touch bindings
+//! runs the command the player gives it, with no menu in between. A step is
+//! one step: Steer left on a flick is one lane, Raise the cruise target one
+//! cruise step, Start the engine one start. "Take an exit, pull over or
+//! confirm arrival" answers whatever the road is asking for ([`RoadOffer`]).
 
 use crate::app::{GameContext, SayEvent};
-use crate::bindings::{Action, TouchCommand};
+use crate::bindings::{Action, TouchCommand, TouchLayer};
+use crate::states::base::{InputEvent, Key, Mods};
 use crate::states::driving::DrivingState;
 use crate::states::driving_updates::live;
 use crate::touch::{Gesture, RoadOffer};
@@ -17,7 +18,7 @@ use ff_core::touch_mode::RoadFacts;
 const STOP_LINE_STANDSTILL_MPH: f64 = 0.05;
 
 impl DrivingState {
-    /// `true` when `gesture` is a driving slot and ran (or deliberately did
+    /// `true` when `gesture` has a driving row and ran (or deliberately did
     /// nothing); a fixed gesture is left to the key it stands for.
     ///
     /// Same contract as a key: a gesture is a request, so its answer may cut
@@ -33,12 +34,7 @@ impl DrivingState {
         if self.co_driver_driving()
             && matches!(
                 gesture,
-                Gesture::HoldUpperBegan
-                    | Gesture::DeepSwipeDownBegan
-                    | Gesture::RotateRight
-                    | Gesture::RotateLeft
-                    | Gesture::SwipeLeft
-                    | Gesture::SwipeRight
+                Gesture::HoldUpperBegan | Gesture::DeepSwipeDownBegan
             )
         {
             return true;
@@ -64,80 +60,48 @@ impl DrivingState {
                 }
                 return true;
             }
-            Gesture::RotateRight | Gesture::RotateLeft => {
-                let start = gesture == Gesture::RotateRight;
-                // The engine stops only with the truck stopped. Moving, the
-                // turn is most likely fingers that slipped on a horn hold.
-                if !start
-                    && self.trip.truck.engine_on
-                    && self.trip.truck.speed_mph() >= ctx.settings.touch_parking_brake_mph
-                {
-                    return true;
-                }
-                if self.trip.truck.engine_on == start {
-                    ctx.say(if start {
-                        "Engine already running."
-                    } else {
-                        "Engine already off."
-                    });
-                } else {
-                    self.touch_toggle_engine(ctx);
-                }
-                return true;
-            }
-            Gesture::SwipeLeft => {
-                self.tap_lane_change(ctx, 1);
-                return true;
-            }
-            Gesture::SwipeRight => {
-                self.tap_lane_change(ctx, -1);
-                return true;
-            }
-            Gesture::DoubleTap => {
-                match self.road_offer(ctx) {
-                    // The co-driver's truck: the exits and the gate are
-                    // theirs, as the exit key is.
-                    _ if self.co_driver_driving() => {}
-                    RoadOffer::Arrival => self.confirm_facility_arrival(ctx),
-                    RoadOffer::Stop => {
-                        live::set_stop_offer_open(false);
-                        self.run_key_action(ctx, Action::Rest);
-                        self.note_instruction_demonstrated(ctx, "rest");
-                    }
-                    RoadOffer::Exit | RoadOffer::PullOver | RoadOffer::None => {
-                        self.run_key_action(ctx, Action::TakeExit)
-                    }
-                }
-                return true;
-            }
             _ => {}
         }
-        let Some(command) = ctx.bindings.touch_command(gesture) else {
+        let Some(command) = ctx.bindings.resolve(TouchLayer::Driving, gesture) else {
             return false;
         };
-        // With speed control off, flick up turns it on (at the remembered
-        // speed, else this one) and flick down does nothing: a brake swipe
-        // that lifts early reads as a flick down, and must not set cruise.
+        self.run_touch_command(ctx, command);
+        true
+    }
+
+    /// One touch command, whatever gesture it arrived on.
+    fn run_touch_command(&mut self, ctx: &mut GameContext, command: TouchCommand) {
+        // With speed control off, Raise the cruise target turns it on (at
+        // the remembered speed, else this one) and Lower does nothing: a
+        // brake swipe that lifts early reads as a flick down, and must not
+        // set cruise.
         let engaged =
             self.speed_control_armed || self.keeper_mph.is_some() || self.cruise_mph.is_some();
-        let command = match (gesture, command) {
-            (Gesture::SwipeUp, TouchCommand::Action(Action::CruiseUp)) if !engaged => {
+        let command = match command {
+            TouchCommand::Action(Action::CruiseUp) if !engaged => {
                 if self.resume_target_mph.is_some() {
                     TouchCommand::Action(Action::CruiseResume)
                 } else {
                     TouchCommand::Action(Action::Cruise)
                 }
             }
-            (Gesture::SwipeDown, TouchCommand::Action(Action::CruiseDown)) if !engaged => {
-                TouchCommand::Nothing
-            }
-            _ => command,
+            TouchCommand::Action(Action::CruiseDown) if !engaged => TouchCommand::Nothing,
+            other => other,
         };
-        if let TouchCommand::Action(action) = command {
-            if self.co_driver_driving()
-                && !crate::states::driving_controls::keys::co_driver_leaves_to_player(action)
-            {
-                return true;
+        // The co-driver's truck: the controls, the exits, the gate and the
+        // engine are theirs, as the keys are.
+        if self.co_driver_driving() {
+            let theirs = match command {
+                TouchCommand::Action(action) => {
+                    !crate::states::driving_controls::keys::co_driver_leaves_to_player(action)
+                }
+                TouchCommand::AnswerRoad
+                | TouchCommand::StartEngine
+                | TouchCommand::StopEngine => true,
+                _ => false,
+            };
+            if theirs {
+                return;
             }
         }
         match command {
@@ -145,7 +109,7 @@ impl DrivingState {
             // nothing and says nothing.
             TouchCommand::Action(Action::ShiftUp | Action::ShiftDown)
                 if self.trip.truck.transmission.automatic => {}
-            // A flick is one lane, whatever the lane keeping.
+            // A step is one lane, whatever the lane keeping.
             TouchCommand::Action(Action::SteerLeft) => self.tap_lane_change(ctx, 1),
             TouchCommand::Action(Action::SteerRight) => self.tap_lane_change(ctx, -1),
             TouchCommand::Action(action) => self.run_key_action(ctx, action),
@@ -155,10 +119,53 @@ impl DrivingState {
                 self.push_pause_menu(ctx);
             }
             TouchCommand::CommandList => self.push_driving_commands(ctx),
+            TouchCommand::AnswerRoad => self.answer_road(ctx),
+            TouchCommand::StopSpeech => self.stop_event_voice(ctx),
+            TouchCommand::Help => self.speak_driving_help(ctx),
+            TouchCommand::PreviousMessage => review_message(ctx, Key::Comma),
+            TouchCommand::NextMessage => review_message(ctx, Key::Period),
+            TouchCommand::StartEngine => self.touch_engine(ctx, true),
+            TouchCommand::StopEngine => self.touch_engine(ctx, false),
             TouchCommand::SetTiltLevel => self.set_tilt_level(ctx),
             TouchCommand::Nothing => {}
         }
-        true
+    }
+
+    /// "Take an exit, pull over or confirm arrival": whatever the road is
+    /// asking for ([`RoadOffer`]).
+    fn answer_road(&mut self, ctx: &mut GameContext) {
+        match self.road_offer(ctx) {
+            RoadOffer::Arrival => self.confirm_facility_arrival(ctx),
+            RoadOffer::Stop => {
+                live::set_stop_offer_open(false);
+                self.run_key_action(ctx, Action::Rest);
+                self.note_instruction_demonstrated(ctx, "rest");
+            }
+            RoadOffer::Exit | RoadOffer::PullOver | RoadOffer::None => {
+                self.run_key_action(ctx, Action::TakeExit)
+            }
+        }
+    }
+
+    /// "Start the engine" and "Stop the engine". The engine stops only with
+    /// the truck stopped: moving, a stop is most likely fingers that slipped
+    /// on a horn hold, and does nothing.
+    fn touch_engine(&mut self, ctx: &mut GameContext, start: bool) {
+        if !start
+            && self.trip.truck.engine_on
+            && self.trip.truck.speed_mph() >= ctx.settings.touch_parking_brake_mph
+        {
+            return;
+        }
+        if self.trip.truck.engine_on == start {
+            ctx.say(if start {
+                "Engine already running."
+            } else {
+                "Engine already off."
+            });
+        } else {
+            self.touch_toggle_engine(ctx);
+        }
     }
 
     /// What a double tap answers right now, read off the gate, a trooper's
@@ -268,4 +275,15 @@ impl DrivingState {
             ctx.tilt.request_level();
         }
     }
+}
+
+/// Step through the message log, as Comma and Period do on every screen.
+fn review_message(ctx: &mut GameContext, key: Key) {
+    let press = InputEvent::KeyDown {
+        key,
+        mods: Mods::NONE,
+        text: None,
+        repeat: false,
+    };
+    crate::states::base::handle_message_review(ctx, &press);
 }

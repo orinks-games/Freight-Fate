@@ -915,7 +915,7 @@ impl GameContext {
     /// Rest stop".
     pub fn touch_instruction(&self, action: crate::bindings::Action) -> String {
         if let Some(gesture) = self.bindings.touch_instruction(action) {
-            return gesture.to_string();
+            return gesture;
         }
         match crate::states::driving_menu_states::command_group_label(action) {
             Some(group) => format!(
@@ -930,7 +930,7 @@ impl GameContext {
     /// a second-finger slot is named before the plain gesture.
     pub fn touch_instruction_while_pedal(&self, action: crate::bindings::Action) -> String {
         match self.bindings.touch_instruction_while_pedal(action) {
-            Some(gesture) => gesture.to_string(),
+            Some(gesture) => gesture,
             None => self.touch_instruction(action),
         }
     }

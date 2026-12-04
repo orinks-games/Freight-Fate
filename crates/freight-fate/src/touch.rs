@@ -10,7 +10,8 @@
 //! held key (gas, brake, steering) until it lifts. Every other gesture
 //! arrives as [`InputEvent::Gesture`], and [`route`] says what the app does
 //! with it on the kind of screen on top ([`TouchMode`]): at the wheel the
-//! drive runs the command the player's touch bindings give it, menus move
+//! drive runs the command the player's touch bindings give it
+//! ([`crate::bindings::KeyBindings::resolve`]), menus move
 //! the way VoiceOver does, and every other screen, or a gesture with no
 //! binding, gets the key a keyboard player would press. Nothing here touches
 //! UIKit, so the whole mapping is tested on every platform.
@@ -174,7 +175,9 @@ pub fn route(mode: TouchMode, gesture: Gesture) -> Route {
         G::TwoFingerSwipeLeft | G::TwoFingerSwipeRight if mode == TouchMode::Field => {
             Route::Screen(None)
         }
-        G::TwoFingerTap if wheel => Route::Key(Key::LCtrl),
+        // At the wheel a gesture with a driving row goes to the drive, which
+        // runs the command the player has on it.
+        g if wheel && crate::bindings::touch_row(g).is_some() => Route::Screen(None),
         G::TwoFingerTap => Route::StopSpeech,
         G::HoldUpperBegan if wheel => Route::DriveThenHoldKey(Key::Up),
         G::DeepSwipeDownBegan if wheel => Route::DriveThenBoundHold(Action::EmergencyBrake),

@@ -335,8 +335,8 @@ fn two_finger_tap_stops_speech_at_the_wheel_and_in_menus() {
             .ctx
             .bindings
             .touch_command(Gesture::TwoFingerTap),
-        None,
-        "two-finger tap is not a slot any more"
+        Some(freight_fate::bindings::TouchCommand::StopSpeech),
+        "two-finger tap stops speech by default"
     );
     let before = harness.app.speech().stop_event_calls();
     harness.app.dispatch_gesture(Gesture::TwoFingerTap);

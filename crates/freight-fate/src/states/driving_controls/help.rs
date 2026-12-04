@@ -528,18 +528,18 @@ impl DrivingState {
              Hold two fingers for the horn. While holding a pedal, a second finger's flicks \
              and holds work the same way. ",
         );
-        for gesture in crate::bindings::touch_slots() {
-            let (Some(name), Some(command)) = (
-                crate::bindings::touch_gesture_name(gesture),
-                ctx.bindings.touch_command(gesture),
-            ) else {
+        for row in crate::bindings::touch_rows() {
+            let Some(command) = ctx.bindings.touch_command(row.gesture) else {
                 continue;
             };
+            let (gesture, name) = (row.gesture, row.name);
             use crate::bindings::{Action, TouchCommand};
-            // An automatic picks its own gears, and with lane keeping on
-            // full the flicks above are the lane control, so neither has
-            // its second-finger rows read here.
+            // A gesture the sentences above describe is listed only once
+            // it is moved. An automatic picks its own gears, and with lane
+            // keeping on full the flicks above are the lane control, so
+            // neither has its second-finger rows read here.
             let skip = match command {
+                _ if row.was_fixed && command == row.default => true,
                 TouchCommand::Nothing => true,
                 TouchCommand::Action(Action::ShiftUp | Action::ShiftDown) => {
                     self.trip.truck.transmission.automatic

@@ -206,7 +206,10 @@ fn tools_list() -> Value {
              hold stays down until \
              lift, or give seconds and the game lifts it, as pedal does. A deep swipe \
              grows out of a brake hold, so send brake_hold first, then deep_swipe. \
-             status reports the touch mode and, at the wheel, what a double tap answers. \
+             At the wheel a gesture runs the command Settings, Touch gestures, Driving \
+             gestures has on it; scenario settings touch_bindings moves them \
+             (id=command;id=command). status reports the touch mode, the moved \
+             gestures and, at the wheel, what the road's answer would do. \
              length (points) on a timed one-finger hold, a deep_swipe or a lift sends \
              how far the finger travelled as it lifts, which Practice gestures reads.",
             json!({
