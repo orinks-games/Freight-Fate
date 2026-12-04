@@ -288,7 +288,26 @@ impl KeyBindings {
     /// runs it, else the driving command list ("Tap with three fingers and
     /// open Road and stops for Rest stop"), else `None`, and the line
     /// leaves its instruction out, the way it reads with hints off.
+    ///
+    /// In a prompt (the Opening and Mid forms), the road's answer never
+    /// falls back to the command list: "open Road and stops for Signal for
+    /// the exit or a pull-over to signal" says its purpose twice. With no
+    /// gesture on it, the line drops its instruction instead.
     pub fn touch_words(&self, command: TouchCommand, form: TouchForm) -> Option<String> {
+        let road_answer = matches!(
+            command,
+            TouchCommand::AnswerRoad | TouchCommand::Action(Action::TakeExit)
+        );
+        if road_answer && form != TouchForm::Noun {
+            return self.gesture_words(command, form);
+        }
+        self.touch_words_anywhere(command, form)
+    }
+
+    /// The gesture for `command`, else the command list's row, in every
+    /// form. How to play uses it, so the manual still says where the
+    /// road's answer is when no gesture runs it.
+    pub fn touch_words_anywhere(&self, command: TouchCommand, form: TouchForm) -> Option<String> {
         self.gesture_words(command, form)
             .or_else(|| self.list_words(command, form))
     }

@@ -66,22 +66,21 @@ fn a_moved_gesture_fills_the_template() {
 #[test]
 fn a_command_with_no_gesture_names_the_list_or_nothing() {
     let mut b = KeyBindings::default();
-    b.set_touch_command(Gesture::DoubleTap, TouchCommand::Nothing);
-    let label = Action::TakeExit.label();
-    let group = crate::states::driving_menu_states::command_group_label(Action::TakeExit)
-        .expect("Take exit is on the list");
+    let label = Action::Rest.label();
+    let group = crate::states::driving_menu_states::command_group_label(Action::Rest)
+        .expect("Rest stop is on the list");
     assert_eq!(
-        exit_line(&b),
+        b.touch_words(run(Action::Rest), TouchForm::Opening),
         Some(format!(
-            "Tap with three fingers and open {group} for {label} to signal for the exit."
+            "Tap with three fingers and open {group} for {label}"
         ))
     );
     b.set_touch_command(Gesture::ThreeFingerTap, TouchCommand::Nothing);
     b.set_touch_command(Gesture::MagicTap, TouchCommand::CommandList);
     assert_eq!(
-        exit_line(&b),
+        b.touch_words(run(Action::Rest), TouchForm::Opening),
         Some(format!(
-            "Double tap with two fingers and open {group} for {label} to signal for the exit."
+            "Double tap with two fingers and open {group} for {label}"
         ))
     );
     assert_eq!(
@@ -89,9 +88,31 @@ fn a_command_with_no_gesture_names_the_list_or_nothing() {
         "Rest stop from the two-finger double tap list"
     );
     b.set_touch_command(Gesture::MagicTap, TouchCommand::Nothing);
-    assert_eq!(exit_line(&b), None);
+    assert_eq!(b.touch_words(run(Action::Rest), TouchForm::Opening), None);
     b.set_touch_command(Gesture::TwoFingerSwipeUp, TouchCommand::Nothing);
     assert_eq!(b.touch_words(TouchCommand::Help, TouchForm::Noun), None);
+}
+
+/// The road's answer on no gesture: a prompt drops its instruction rather
+/// than naming the list, while the noun (How to play) still says where it
+/// is.
+#[test]
+fn the_road_answer_on_no_gesture_drops_the_prompt_but_keeps_the_noun() {
+    let mut b = KeyBindings::default();
+    b.set_touch_command(Gesture::DoubleTap, TouchCommand::Nothing);
+    assert_eq!(exit_line(&b), None);
+    for command in [TouchCommand::AnswerRoad, run(Action::TakeExit)] {
+        assert_eq!(b.touch_words(command, TouchForm::Opening), None);
+        assert_eq!(b.touch_words(command, TouchForm::Mid), None);
+        assert!(b
+            .touch_words_anywhere(command, TouchForm::Opening)
+            .is_some());
+    }
+    let label = Action::TakeExit.label();
+    assert_eq!(
+        b.touch_words(run(Action::TakeExit), TouchForm::Noun),
+        Some(format!("{label} from the three-finger tap list"))
+    );
 }
 
 /// Stop speech on no gesture: its hint is left out, never "a two-finger

@@ -223,7 +223,7 @@ impl Token {
             PairWords::Missing => None,
         };
         let text = match self {
-            Token::Do(command) => b.touch_words(command, form)?,
+            Token::Do(command) => b.touch_words_anywhere(command, form)?,
             Token::Noun(command) => b.touch_words(command, TouchForm::Noun)?,
             Token::List => b.touch_list_name()?,
             Token::Lanes => pair(

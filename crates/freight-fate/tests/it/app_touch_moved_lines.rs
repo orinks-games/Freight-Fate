@@ -53,10 +53,13 @@ fn the_exit_hint_follows_the_road_answer() {
         ff_core::speech_text::signal_for_the_exit_sentence(&hint),
         "Flick up with three fingers to signal for the exit."
     );
-    // Nothing answers the road and no gesture opens the list: no hint.
-    let b = &mut harness.app.ctx.bindings;
-    b.set_touch_command(Gesture::ThreeFingerSwipeUp, TouchCommand::Nothing);
-    b.set_touch_command(Gesture::ThreeFingerTap, TouchCommand::Nothing);
+    // No gesture answers the road: no hint, and no command list detour,
+    // though the three-finger tap still opens the list.
+    harness
+        .app
+        .ctx
+        .bindings
+        .set_touch_command(Gesture::ThreeFingerSwipeUp, TouchCommand::Nothing);
     harness.with_drive(|drive, ctx| drive.refresh_exit_hint(ctx));
     assert_eq!(harness.read_drive(|drive| drive.trip.exit_hint.clone()), "");
 }
