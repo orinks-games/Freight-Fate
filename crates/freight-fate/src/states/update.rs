@@ -14,9 +14,9 @@ use ff_core::pyfmt::fmt_f;
 use ff_core::settings::Settings;
 
 use crate::app::{version, GameContext, Say};
+use crate::bindings::{MenuCommand, TouchForm};
 use crate::impl_state_for_menu;
 use crate::states::base::{InputEvent, Key, Menu, MenuCore, MenuItem, State};
-use crate::touch::Gesture;
 use crate::updater::{self, DownloadError, Install, Phase, Staged, UpdateInfo};
 
 /// Background release check; poll [`UpdateChecker::is_done`] from the main
@@ -322,12 +322,29 @@ impl WhatsNewState {
 impl State for WhatsNewState {
     fn enter(&mut self, ctx: &mut GameContext) {
         if ctx.touch_hints() {
-            ctx.say(&format!(
-                "What's new in {}. {} lines. Flick right or left to read line by line. Double \
-                 tap reads everything, and a flick down with two fingers goes back.",
-                self.info.title,
-                self.notes.len()
-            ));
+            let b = &ctx.bindings;
+            let moved = [MenuCommand::NextOption, MenuCommand::PreviousOption]
+                .into_iter()
+                .chain([MenuCommand::Choose, MenuCommand::Back])
+                .any(|command| !b.menu_at_default(command));
+            let line = if moved {
+                let template = format!(
+                    "What's new in {}. {} lines. {{{{mpair:next_option:previous_option|Flick right \
+                     or left to read line by line|for the next line|for the previous one}}}}. \
+                     {{{{m:choose}}}} reads everything, and {{{{ma:back}}}} goes back.",
+                    self.info.title,
+                    self.notes.len()
+                );
+                b.render_menu(&template).unwrap_or_default()
+            } else {
+                format!(
+                    "What's new in {}. {} lines. Flick right or left to read line by line. Double \
+                     tap reads everything, and a flick down with two fingers goes back.",
+                    self.info.title,
+                    self.notes.len()
+                )
+            };
+            ctx.say(&line);
             return;
         }
         ctx.say(&format!(
@@ -343,9 +360,9 @@ impl State for WhatsNewState {
         self.enter(ctx);
     }
 
-    /// A tap reads the current line again.
-    fn handle_gesture(&mut self, ctx: &mut GameContext, gesture: Gesture) -> bool {
-        if gesture != Gesture::Tap {
+    /// Read it again reads the current line again.
+    fn handle_menu_command(&mut self, ctx: &mut GameContext, command: MenuCommand) -> bool {
+        if command != MenuCommand::ReadAgain {
             return false;
         }
         if let Some(line) = usize::try_from(self.line)
@@ -817,11 +834,22 @@ impl State for UpdateDownloadState {
             .map(|mb| format!(", {mb}"))
             .unwrap_or_default();
         if ctx.touch_hints() {
-            ctx.say(&format!(
-                "Downloading {}{size}. The game restarts when the download \
-                 finishes. Flick down with two fingers to cancel.",
-                self.info.title
-            ));
+            let line = match ctx
+                .bindings
+                .menu_moved(MenuCommand::Back, TouchForm::Opening)
+            {
+                None => format!(
+                    "Downloading {}{size}. The game restarts when the download \
+                     finishes. Flick down with two fingers to cancel.",
+                    self.info.title
+                ),
+                Some(back) => format!(
+                    "Downloading {}{size}. The game restarts when the download \
+                     finishes. {back} to cancel.",
+                    self.info.title
+                ),
+            };
+            ctx.say(&line);
         } else {
             ctx.say(&format!(
                 "Downloading {}{size}. The game restarts when the download \

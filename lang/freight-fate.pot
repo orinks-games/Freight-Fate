@@ -7357,7 +7357,7 @@ msgstr ""
 msgid "a two-finger flick up"
 msgstr ""
 
-#: crates/ff-core/src/input_hints.rs crates/freight-fate/src/bindings/touch.rs crates/freight-fate/src/states/driving_controls/help.rs crates/freight-fate/src/states/driving_core/tutorial.rs
+#: crates/ff-core/src/input_hints.rs crates/freight-fate/src/bindings/touch/menu.rs crates/freight-fate/src/bindings/touch.rs crates/freight-fate/src/states/driving_controls/help.rs
 msgid "help"
 msgstr ""
 
@@ -19109,18 +19109,6 @@ msgstr ""
 msgid "Take an exit, pull over or confirm arrival"
 msgstr ""
 
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "Stop speech"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "Previous message"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "Next message"
-msgstr ""
-
 #: crates/freight-fate/src/bindings/touch.rs crates/freight-fate/src/states/driving_core/constants.rs
 msgid "Start the engine"
 msgstr ""
@@ -19134,16 +19122,17 @@ msgid "Set tilt level"
 msgstr ""
 
 #: crates/freight-fate/src/bindings/touch.rs
-msgid "Nothing"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
 msgid "Tap with three fingers, then double tap"
 msgstr ""
 
 #. placeholders: {instruction}
 #: crates/freight-fate/src/bindings/touch.rs
 msgid "{instruction}, then double tap"
+msgstr ""
+
+#. placeholders: {instruction}, {choose}
+#: crates/freight-fate/src/bindings/touch.rs
+msgid "{instruction}, then {choose}"
 msgstr ""
 
 #: crates/freight-fate/src/bindings/touch.rs
@@ -19155,13 +19144,834 @@ msgstr ""
 msgid "{row_noun} then a double tap"
 msgstr ""
 
+#. placeholders: {row_noun}, {choose}
+#: crates/freight-fate/src/bindings/touch.rs
+msgid "{row_noun} then {choose}"
+msgstr ""
+
 #. placeholders: {touch_noun}, {touch_noun2}
 #: crates/freight-fate/src/bindings/touch.rs
 msgid "{touch_noun} and {touch_noun2}"
 msgstr ""
 
-#: crates/freight-fate/src/bindings/touch.rs
+#: crates/freight-fate/src/bindings/touch/menu.rs
+msgid "Next option"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu.rs
+msgid "Previous option"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu.rs
+msgid "Next value"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu.rs
+msgid "Previous value"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu.rs
+msgid "Choose"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu.rs
+msgid "Read it again"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu.rs crates/freight-fate/src/bindings/touch.rs
+msgid "Stop speech"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu.rs
+msgid "Resume from pause"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu.rs crates/freight-fate/src/bindings/touch/table.rs
+msgid "Help"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu.rs
+msgid "Go back"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu.rs crates/freight-fate/src/bindings/touch.rs
+msgid "Previous message"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu.rs crates/freight-fate/src/bindings/touch.rs
+msgid "Next message"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu.rs
+msgid "First option"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu.rs
+msgid "Last option"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu.rs
+msgid "Ten options back"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu.rs
+msgid "Ten options forward"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu.rs
+msgid "Screen summary"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu.rs crates/freight-fate/src/bindings/touch.rs
+msgid "Nothing"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu.rs
+msgid "choose"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu.rs
+msgid "resume"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu.rs
+msgid "back"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/base/menu.rs
+msgid ""
+"Flick right or left to move and double tap to choose. Flick down with two "
+"fingers to go back."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid ""
+"{{mpair:next_option:previous_option|Flick right or left to move and|to move "
+"to the next option|to move to the previous one, and}} {{m:choose}} to "
+"choose. {{m:back}} to go back."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/base/menu.rs
+msgid ""
+"Flick right or left to read a line at a time, and double tap to repeat it. "
+"Flick down with two fingers to go back."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid ""
+"{{mpair:next_option:previous_option|Flick right or left to read a line at a "
+"time|for the next line|for the previous one}}, and {{m:choose}} to repeat "
+"it. {{m:back}} to go back."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/city/board/details.rs
+msgid ""
+"Flick right or left to review the lines, and flick up or down with three "
+"fingers to jump to the ends. Flick down with two fingers to return to the "
+"dispatch board."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid ""
+"{{mpair:next_option:previous_option|Flick right or left to review the "
+"lines|for the next line|for the previous one}}[[, and "
+"{{mpair:first_option:last_option|flick up or down with three fingers to "
+"jump to the ends|for the first line|for the last}}]]. {{m:back}} to return "
+"to the dispatch board."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/driving_stop_detail.rs
+msgid ""
+"Flick right or left to review each line, and flick up or down with three "
+"fingers to jump to the first and last. Flick down with two fingers to "
+"return to the map."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid ""
+"{{mpair:next_option:previous_option|Flick right or left to review each "
+"line|for the next line|for the previous one}}[[, and "
+"{{mpair:first_option:last_option|flick up or down with three fingers to "
+"jump to the first and last|for the first line|for the last}}]]. {{m:back}} "
+"to return to the map."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/city/board/details.rs crates/freight-fate/src/states/driving_stop_detail.rs
+msgid "Double tap repeats this line."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid "{{m:choose}} repeats this line."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/city/board.rs
+msgid ""
+"Double tap accepts. Flick up with two fingers for job details, and tap with "
+"three fingers for the market."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid ""
+"{{m:choose}} accepts.[[ {{m:help}} for job details]][[, and "
+"{{m:screen_summary}} for the market]]."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/city/board.rs
+msgid ""
+"Assigned load. Double tap accepts. Declining costs reputation and uses one "
+"of your declines, which refill at your next promotion. Flick up with two "
+"fingers for details."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid ""
+"Assigned load. {{m:choose}} accepts. Declining costs reputation and uses "
+"one of your declines, which refill at your next promotion.[[ {{m:help}} for "
+"details.]]"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/city/terminal.rs
+msgid "Already rested. Double tap again to sleep anyway."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid "Already rested. {{m:choose}} again to sleep anyway."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/driving_menu_states/status.rs
+msgid ""
+"Double tap opens details, distance, estimated arrival, and stop planning."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid ""
+"{{m:choose}} opens details, distance, estimated arrival, and stop planning."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/driving_menu_states/commands.rs
+msgid "Flick up or down to change it."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid ""
+"{{mpair:next_value:previous_value|Flick up or down to change it|for the "
+"next value|for the previous one}}."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/achievement_sort.rs
+msgid ""
+"Flick up or down to change the order of the categories and the achievements "
+"in each one."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid ""
+"{{mpair:next_value:previous_value|Flick up or down||}} to change the order "
+"of the categories and the achievements in each one."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/achievement_sort.rs
+msgid "Flick up or down to change the order of this category only."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid ""
+"{{mpair:next_value:previous_value|Flick up or down||}} to change the order "
+"of this category only."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/main_menu/settings_items/touch_help.rs
+msgid ""
+"Double tap to type a seed, a whole number. Flick up or down to roll a new "
+"one. Every synthesized piece changes with it."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid ""
+"{{m:choose}} to type a seed, a whole number.[[ "
+"{{mpair:next_value:previous_value|Flick up or down||}} to roll a new one.]] "
+"Every synthesized piece changes with it."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/main_menu/settings_items/touch_help.rs
+msgid ""
+"Extra callouts between directions: parks, rivers, mountain passes, museums "
+"and billboards. Flick up to turn all on, or down to turn all off. The "
+"switches below pick each kind. Safety and navigation are never affected. "
+"Town names are the Place callouts row below."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid ""
+"Extra callouts between directions: parks, rivers, mountain passes, museums "
+"and billboards.[[ {{mpair:next_value:previous_value|Flick up to turn all "
+"on, or down to turn all off|to turn all on|to turn all off}}.]] The "
+"switches below pick each kind. Safety and navigation are never affected. "
+"Town names are the Place callouts row below."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/main_menu/touch_gestures.rs
+msgid ""
+"How far a swipe down travels before it becomes the emergency brake, or the "
+"parking brake when stopped. Practice gestures reads the length of each "
+"swipe down. Flick up or down to change it."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid ""
+"How far a swipe down travels before it becomes the emergency brake, or the "
+"parking brake when stopped. Practice gestures reads the length of each "
+"swipe down.[[ {{mpair:next_value:previous_value|Flick up or down to change "
+"it|for the next value|for the previous one}}.]]"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/main_menu/touch_gestures.rs
+msgid ""
+"On, tilting the phone left or right steers, and the screen stops turning "
+"with the phone while you drive. With lane keeping on full, a tilt changes "
+"one lane. Swipes and flicks still steer. Flick up or down to change it."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid ""
+"On, tilting the phone left or right steers, and the screen stops turning "
+"with the phone while you drive. With lane keeping on full, a tilt changes "
+"one lane. Swipes and flicks still steer.[[ "
+"{{mpair:next_value:previous_value|Flick up or down to change it|for the "
+"next value|for the previous one}}.]]"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/main_menu/touch_gestures.rs
+msgid ""
+"How far the phone tilts from level before it steers at all. A bigger number "
+"lets the phone shake or drift more without steering. Flick up or down to "
+"change it."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid ""
+"How far the phone tilts from level before it steers at all. A bigger number "
+"lets the phone shake or drift more without steering.[[ "
+"{{mpair:next_value:previous_value|Flick up or down to change it|for the "
+"next value|for the previous one}}.]]"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/main_menu/touch_gestures.rs
+msgid ""
+"How far the phone tilts for full steering. A smaller number steers harder. "
+"Flick up or down to change it."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid ""
+"How far the phone tilts for full steering. A smaller number steers "
+"harder.[[ {{mpair:next_value:previous_value|Flick up or down to change "
+"it|for the next value|for the previous one}}.]]"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/main_menu/careers.rs
+msgid "Double tap offers to delete this save."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid "{{m:choose}} offers to delete this save."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/main_menu/careers.rs
+msgid ""
+"Double tap offers to delete this save. It still works in Freight Fate 1.8."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid ""
+"{{m:choose}} offers to delete this save. It still works in Freight Fate 1.8."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/driving_pause_states.rs
+msgid ""
+"How to play, opened at the driving gestures page. Flick up or down to "
+"change pages, and right or left to read lines."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid ""
+"How to play, opened at the driving gestures page.[[ "
+"{{mpair:next_value:previous_value|Flick up or down to change pages|for the "
+"next page|for the previous one}}]], and "
+"{{mpair:next_option:previous_option|right or left to read lines|for the "
+"next line|for the previous one}}."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/cloud_save_states.rs
+msgid "Double tap opens restore choices for this career."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid "{{m:choose}} opens restore choices for this career."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/online_hub.rs
+msgid ""
+"Every driver with a public profile, on duty or not, and when each was last "
+"on duty. Double tap a driver to read their profile. Viewing it shares "
+"nothing about you."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid ""
+"Every driver with a public profile, on duty or not, and when each was last "
+"on duty. {{m:choose}} a driver to read their profile. Viewing it shares "
+"nothing about you."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/main_menu_help.rs
+msgid ""
+"Flick right or left to read one line at a time. Flick up for the next page "
+"and down for the previous one. Double tap reads the whole page, and a flick "
+"down with two fingers goes back."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid ""
+"{{mpair:next_option:previous_option|Flick right or left to read one line at "
+"a time|for the next line|for the previous one}}.[[ "
+"{{mpair:next_value:previous_value|Flick up for the next page and down for "
+"the previous one|for the next page|for the previous one}}.]] {{m:choose}} "
+"reads the whole page, and {{ma:back}} goes back."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/main_menu/touch_gesture_groups.rs
+msgid "Double tap a gesture to choose the command it runs while driving."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid "{{m:choose}} a gesture to choose the command it runs while driving."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/main_menu/touch_gesture_groups.rs
+msgid ""
+"Double tap a command to put it on the gesture, or a group to open it. Flick "
+"down with two fingers to keep the one it has."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid ""
+"{{m:choose}} a command to put it on the gesture, or a group to open it. "
+"{{m:back}} to keep the one it has."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/main_menu/touch_menu_gestures.rs
+msgid "Double tap a gesture to choose the command it runs in menus."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid "{{m:choose}} a gesture to choose the command it runs in menus."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/main_menu/touch_menu_gestures.rs
+msgid ""
+"Double tap a command to put it on the gesture. Flick down with two fingers "
+"to keep the one it has."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid ""
+"{{m:choose}} a command to put it on the gesture. {{m:back}} to keep the one "
+"it has."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/driving_radio_app.rs
+msgid "Now playing on the tuned station. Double tap asks again."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid "Now playing on the tuned station. {{m:choose}} asks again."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/driving_radio_app.rs
+msgid "Double tap switches the radio on or off."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid "{{m:choose}} switches the radio on or off."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/driving_radio_app.rs
+msgid "What is on the dial. Double tap repeats it."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid "What is on the dial. {{m:choose}} repeats it."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/driving_radio_app.rs
+msgid "Your saved stations. Double tap one to tune it."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid "Your saved stations. {{m:choose}} one to tune it."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/driving_radio_app.rs
+msgid ""
+"Freight Fate stations, your playlists and favorites, and stations nearby. "
+"Double tap one to tune it."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid ""
+"Freight Fate stations, your playlists and favorites, and stations nearby. "
+"{{m:choose}} one to tune it."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/driving_radio_app.rs
+msgid ""
+"Freight Fate stations, your favorites, and stations nearby. Double tap one "
+"to tune it."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid ""
+"Freight Fate stations, your favorites, and stations nearby. {{m:choose}} "
+"one to tune it."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/driving_radio_app.rs
+msgid "Every station that comes in here. Double tap one to tune it."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid "Every station that comes in here. {{m:choose}} one to tune it."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/driving_radio_app.rs
+msgid "Double tap tunes this station."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid "{{m:choose}} tunes this station."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/driving_radio_app.rs
+msgid "Shows the next results. A three-finger flick right does the same."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid "Shows the next results.[[ {{ma:ten_forward}} does the same.]]"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/driving_radio_app.rs
+msgid "Shows the earlier results. A three-finger flick left does the same."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid "Shows the earlier results.[[ {{ma:ten_back}} does the same.]]"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/driving_radio_app.rs
+msgid "Double tap lists this category. Stations in range list first."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid "{{m:choose}} lists this category. Stations in range list first."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"Flick right or left to move to the next or previous option. Double tap "
+"chooses it. Tap reads it again."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid ""
+"{{mpair:next_option:previous_option|Flick right or left to move to the next "
+"or previous option|to move to the next option|to move to the previous "
+"one}}. {{m:choose}} chooses it.[[ {{m:read_again}} reads it again.]]"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"Flick down with two fingers to go back. Flick up or down with three fingers "
+"to jump to the first or last option."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid ""
+"{{m:back}} to go back.[[ {{mpair:first_option:last_option|Flick up or down "
+"with three fingers to jump to the first or last option|to jump to the first "
+"option|to jump to the last}}.]]"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"Flick left or right with three fingers to move ten options back or forward."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid ""
+"{{mpair:ten_back:ten_forward|Flick left or right with three fingers to move "
+"ten options back or forward|to move ten options back|to move ten options "
+"forward}}."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"On a setting, flick up for its next value and down for the previous one."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid ""
+"On a setting, {{mpair:next_value:previous_value|flick up for its next value "
+"and down for the previous one|for its next value|for the previous one}}."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid "Flick up with two fingers to hear what the selected option does."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid "{{m:help}} to hear what the selected option does."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"Flick left with two fingers to repeat the latest message, then step back. "
+"Flick right with two fingers to move forward."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid ""
+"[[{{m:previous_message}} to repeat the latest message, then step back.]][[ "
+"{{m:next_message}} to move forward.]]"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid "Tap with two fingers to stop speech."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid "{{m:stop_speech}} to stop speech."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"In How to play, flick right or left to read one line at a time. Flick up "
+"for the next page and down for the previous one. Double tap reads the whole "
+"page."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid ""
+"In How to play, {{mpair:next_option:previous_option|flick right or left to "
+"read one line at a time|for the next line|for the previous one}}.[[ "
+"{{mpair:next_value:previous_value|Flick up for the next page and down for "
+"the previous one|for the next page|for the previous one}}.]] {{m:choose}} "
+"reads the whole page."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"Flick up with three fingers for the first page, and down for the last."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid ""
+"{{mpair:first_option:last_option|Flick up with three fingers for the first "
+"page, and down for the last|for the first page|for the last}}."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"Practice gestures names each gesture without moving the truck. It is on the "
+"main and pause menus. Flick down with two fingers twice to leave."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid ""
+"Practice gestures names each gesture without moving the truck. It is on the "
+"main and pause menus. {{m:back}} twice to leave."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"Flick right or left to choose an app, and double tap to open it. Flick down "
+"with two fingers to return."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid ""
+"{{mpair:next_option:previous_option|Flick right or left to choose an "
+"app|for the next app|for the previous one}}, and {{m:choose}} to open it. "
+"{{m:back}} to return."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"In a report, flick right or left to move through the information, and "
+"double tap to repeat what you selected. Flick down with two fingers to "
+"return to Driver apps, then to driving status."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid ""
+"In a report, {{mpair:next_option:previous_option|flick right or left to "
+"move through the information|for the next line|for the previous one}}, and "
+"{{m:choose}} to repeat what you selected. {{m:back}} to return to Driver "
+"apps, then to driving status."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"Settings save as you change them. Flick right or left to choose a setting, "
+"then flick up for its next value or down for the previous one."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid ""
+"Settings save as you change them. {{mpair:next_option:previous_option|Flick "
+"right or left to choose a setting|for the next setting|for the previous "
+"one}}[[, then {{mpair:next_value:previous_value|flick up for its next value "
+"or down for the previous one|for its next value|for the previous one}}]]."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid "Flick up with two fingers on a setting to hear what it does."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid "{{m:help}} on a setting to hear what it does."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"Drivers on duty refreshes about once a minute. Double tap a driver for "
+"their public profile. Driver directory includes drivers who are not "
+"currently playing; Check again refreshes it."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid ""
+"Drivers on duty refreshes about once a minute. {{m:choose}} a driver for "
+"their public profile. Driver directory includes drivers who are not "
+"currently playing; Check again refreshes it."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"Why can I not accept a load? It may need a certificate, endorsement, or "
+"trailer you do not have. Flick up with two fingers on the load for its "
+"requirements, and Licenses and training offers the courses."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid ""
+"Why can I not accept a load? It may need a certificate, endorsement, or "
+"trailer you do not have.[[ {{m:help}} on the load for its requirements, "
+"and]] Licenses and training offers the courses."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"Jobs name cargo, weight, pay, deadline, facilities, and equipment "
+"requirements. Flick up with two fingers on a job for the details. Fuel adds "
+"weight, so check the weight before filling up on a load near the limit."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid ""
+"Jobs name cargo, weight, pay, deadline, facilities, and equipment "
+"requirements.[[ {{m:help}} on a job for the details.]] Fuel adds weight, so "
+"check the weight before filling up on a load near the limit."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"Facilities determine local cargo. Dispatch routes include stops for fuel "
+"and legal rest. Flick up with two fingers on a load for its requirements "
+"before you accept it."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid ""
+"Facilities determine local cargo. Dispatch routes include stops for fuel "
+"and legal rest.[[ {{m:help}} on a load for its requirements before you "
+"accept it.]]"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/main_menu_help_moved.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"Everything else is on the three-finger tap list. Tap with three fingers, "
+"flick to a command, and double tap to run it."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid ""
+"Everything else is on the three-finger tap list. Tap with three fingers, "
+"flick to a command, and {{m:choose}} to run it."
+msgstr ""
+
+#. placeholders: {control_list}
+#. one sentence of a longer line
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid "Everything else is on {control_list}."
+msgstr ""
+
+#. placeholders: {control_list}, {do_command_list}
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"Everything else is on {control_list}. {do_command_list}, flick to a "
+"command, and double tap to run it."
+msgstr ""
+
+#. placeholders: {do_command_list}
+#. one sentence of a longer line
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid "{do_command_list}, flick to a command, and double tap to run it."
+msgstr ""
+
+#. placeholders: {control_list}, {do_command_list}
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid ""
+"Everything else is on {control_list}. {do_command_list}, flick to a "
+"command, and {{m:choose}} to run it."
+msgstr ""
+
+#. placeholders: {do_command_list}
+#. one sentence of a longer line
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid "{do_command_list}, flick to a command, and {{m:choose}} to run it."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/main_menu_help_moved.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"Open driving status with a three-finger tap, then a double tap, and choose "
+"Driver apps."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid ""
+"Open driving status with a three-finger tap, then {{ma:choose}}, and choose "
+"Driver apps."
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid " or "
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid ", or "
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid "., and "
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/bindings/touch.rs
 msgid "a two-finger scrub"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/menu_lines.rs
+msgid "Scrub with two fingers"
 msgstr ""
 
 #: crates/freight-fate/src/bindings/touch/table.rs
@@ -19330,10 +20140,6 @@ msgstr ""
 
 #: crates/freight-fate/src/bindings/touch/table.rs
 msgid "Flick up with two fingers"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch/table.rs
-msgid "Help"
 msgstr ""
 
 #: crates/freight-fate/src/bindings/touch/table.rs
@@ -20805,16 +21611,6 @@ msgstr ""
 msgid "Left and Right change the order of this category only."
 msgstr ""
 
-#: crates/freight-fate/src/states/achievement_sort.rs
-msgid ""
-"Flick up or down to change the order of the categories and the achievements "
-"in each one."
-msgstr ""
-
-#: crates/freight-fate/src/states/achievement_sort.rs
-msgid "Flick up or down to change the order of this category only."
-msgstr ""
-
 #: crates/freight-fate/src/states/assist_picker.rs
 msgid "All assists: the truck steers. Recommended for your first drives."
 msgstr ""
@@ -20945,12 +21741,6 @@ msgid "Enter selects, Escape goes back. Control stops the current speech."
 msgstr ""
 
 #: crates/freight-fate/src/states/base/menu.rs
-msgid ""
-"Flick right or left to move and double tap to choose. Flick down with two "
-"fingers to go back."
-msgstr ""
-
-#: crates/freight-fate/src/states/base/menu.rs
 msgid "Menu"
 msgstr ""
 
@@ -20976,12 +21766,6 @@ msgstr ""
 #: crates/freight-fate/src/states/base/menu.rs
 msgid ""
 "Up and Down read a line at a time, Enter repeats it, Escape goes back."
-msgstr ""
-
-#: crates/freight-fate/src/states/base/menu.rs
-msgid ""
-"Flick right or left to read a line at a time, and double tap to repeat it. "
-"Flick down with two fingers to go back."
 msgstr ""
 
 #: crates/freight-fate/src/states/career_setback.rs
@@ -21381,19 +22165,6 @@ msgid ""
 "goes back."
 msgstr ""
 
-#: crates/freight-fate/src/states/city/board.rs
-msgid ""
-"Double tap accepts. Flick up with two fingers for job details, and tap with "
-"three fingers for the market."
-msgstr ""
-
-#: crates/freight-fate/src/states/city/board.rs
-msgid ""
-"Assigned load. Double tap accepts. Declining costs reputation and uses one "
-"of your declines, which refill at your next promotion. Flick up with two "
-"fingers for details."
-msgstr ""
-
 #. placeholders: {SENIOR_LOAD_CHOICE_LEVEL}
 #: crates/freight-fate/src/states/city/board.rs
 msgid "until level {SENIOR_LOAD_CHOICE_LEVEL}"
@@ -21638,6 +22409,19 @@ msgstr ""
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/city/board.rs
 msgid "{summary} Double tap again to accept."
+msgstr ""
+
+#. placeholders: {summary}, {choose}
+#: crates/freight-fate/src/states/city/board.rs
+msgid ""
+"Needs an extra rest on this shift's hours. {summary} {choose} again to "
+"accept."
+msgstr ""
+
+#. placeholders: {summary}, {choose}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city/board.rs
+msgid "{summary} {choose} again to accept."
 msgstr ""
 
 #. placeholders: {summary}
@@ -21895,13 +22679,6 @@ msgid ""
 msgstr ""
 
 #: crates/freight-fate/src/states/city/board/details.rs
-msgid ""
-"Flick right or left to review the lines, and flick up or down with three "
-"fingers to jump to the ends. Flick down with two fingers to return to the "
-"dispatch board."
-msgstr ""
-
-#: crates/freight-fate/src/states/city/board/details.rs
 msgid "Job details"
 msgstr ""
 
@@ -21998,10 +22775,6 @@ msgstr ""
 
 #: crates/freight-fate/src/states/city/board/details.rs crates/freight-fate/src/states/driving_stop_detail.rs
 msgid "Enter repeats this line."
-msgstr ""
-
-#: crates/freight-fate/src/states/city/board/details.rs crates/freight-fate/src/states/driving_stop_detail.rs
-msgid "Double tap repeats this line."
 msgstr ""
 
 #. placeholders: {locked}
@@ -22382,10 +23155,6 @@ msgstr ""
 #. placeholders: {f}, {join}
 #: crates/freight-fate/src/states/city/terminal.rs
 msgid "Walk-around done, {f} minutes. {join}"
-msgstr ""
-
-#: crates/freight-fate/src/states/city/terminal.rs
-msgid "Already rested. Double tap again to sleep anyway."
 msgstr ""
 
 #: crates/freight-fate/src/states/city/terminal.rs
@@ -23080,6 +23849,11 @@ msgstr ""
 msgid "Go back to company driving: double tap again to confirm"
 msgstr ""
 
+#. placeholders: {choose}
+#: crates/freight-fate/src/states/city_business.rs
+msgid "Go back to company driving: {choose} again to confirm"
+msgstr ""
+
 #: crates/freight-fate/src/states/city_business.rs
 msgid "Go back to company driving: press Enter again to confirm"
 msgstr ""
@@ -23668,6 +24442,11 @@ msgstr ""
 msgid "Return to the terminal menu."
 msgstr ""
 
+#. placeholders: {rest}, {choose}
+#: crates/freight-fate/src/states/city_business.rs
+msgid "{rest} {choose} books it."
+msgstr ""
+
 #: crates/freight-fate/src/states/city_business/carrier_move.rs
 msgid "Move to another carrier: locked"
 msgstr ""
@@ -23691,6 +24470,11 @@ msgstr ""
 msgid "Move to {carrier_name}: double tap again to confirm"
 msgstr ""
 
+#. placeholders: {carrier_name}, {choose}
+#: crates/freight-fate/src/states/city_business/carrier_move.rs
+msgid "Move to {carrier_name}: {choose} again to confirm"
+msgstr ""
+
 #. placeholders: {carrier_name}
 #: crates/freight-fate/src/states/city_business/carrier_move.rs
 msgid "Move to {carrier_name}: press Enter again to confirm"
@@ -23710,6 +24494,17 @@ msgstr ""
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/city_business/carrier_move.rs
 msgid "{menu_summary} Double tap again to move."
+msgstr ""
+
+#. placeholders: {carrier_name}, {menu_summary}, {choose}
+#: crates/freight-fate/src/states/city_business/carrier_move.rs
+msgid "{carrier_name}. {menu_summary} {choose} again to move."
+msgstr ""
+
+#. placeholders: {menu_summary}, {choose}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city_business/carrier_move.rs
+msgid "{menu_summary} {choose} again to move."
 msgstr ""
 
 #. placeholders: {carrier_name}, {menu_summary}
@@ -24883,12 +25678,6 @@ msgid "no major cities"
 msgstr ""
 
 #. placeholders: {join}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/city_pickup.rs
-msgid "Via {join}."
-msgstr ""
-
-#. placeholders: {join}
 #: crates/freight-fate/src/states/city_pickup.rs
 msgid "Via {join}. W for weather."
 msgstr ""
@@ -24906,6 +25695,22 @@ msgstr ""
 #. placeholders: {join}
 #: crates/freight-fate/src/states/city_pickup.rs
 msgid "Via {join}. Tap with three fingers for weather."
+msgstr ""
+
+#. placeholders: {join}
+#: crates/freight-fate/src/states/city_pickup.rs
+msgid "Via {join}."
+msgstr ""
+
+#. placeholders: {join}, {words}
+#: crates/freight-fate/src/states/city_pickup.rs
+msgid "Via {join}. {words} for weather."
+msgstr ""
+
+#. placeholders: {words}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city_pickup.rs
+msgid "{words} for weather."
 msgstr ""
 
 #. placeholders: {co_driver_name}
@@ -25074,10 +25879,6 @@ msgstr ""
 
 #: crates/freight-fate/src/states/cloud_save_states.rs
 msgid "Enter opens restore choices for this career."
-msgstr ""
-
-#: crates/freight-fate/src/states/cloud_save_states.rs
-msgid "Double tap opens restore choices for this career."
 msgstr ""
 
 #: crates/freight-fate/src/states/cloud_save_states.rs
@@ -33878,10 +34679,6 @@ msgstr ""
 msgid "Radio category: {name}"
 msgstr ""
 
-#: crates/freight-fate/src/states/driving_menu_states/commands.rs
-msgid "Flick up or down to change it."
-msgstr ""
-
 #: crates/freight-fate/src/states/driving_menu_states/commands.rs crates/freight-fate/src/states/driving_menu_states/status.rs crates/freight-fate/src/states/driving_menu_states/stop_purpose.rs
 msgid "Back to driving."
 msgstr ""
@@ -34260,11 +35057,6 @@ msgstr ""
 msgid "Enter opens details, distance, estimated arrival, and stop planning."
 msgstr ""
 
-#: crates/freight-fate/src/states/driving_menu_states/status.rs
-msgid ""
-"Double tap opens details, distance, estimated arrival, and stop planning."
-msgstr ""
-
 #. placeholders: {planned}
 #: crates/freight-fate/src/states/driving_menu_states/status.rs
 msgid "Cancel planned stop at {planned}"
@@ -34365,12 +35157,6 @@ msgstr ""
 msgid ""
 "How to play, opened at the driving keys page. Left and Right change pages, "
 "Up and Down read lines."
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_pause_states.rs
-msgid ""
-"How to play, opened at the driving gestures page. Flick up or down to "
-"change pages, and right or left to read lines."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_pause_states.rs crates/freight-fate/src/states/learn_sounds.rs crates/freight-fate/src/states/main_menu/home.rs
@@ -34934,10 +35720,6 @@ msgstr ""
 msgid "Now playing on the tuned station. Enter asks again."
 msgstr ""
 
-#: crates/freight-fate/src/states/driving_radio_app.rs
-msgid "Now playing on the tuned station. Double tap asks again."
-msgstr ""
-
 #. placeholders: {else}, {tuned}
 #: crates/freight-fate/src/states/driving_radio_app.rs
 msgid "Radio: {else}, tuned to {tuned}"
@@ -34948,15 +35730,7 @@ msgid "Enter switches the radio on or off."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_radio_app.rs
-msgid "Double tap switches the radio on or off."
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_radio_app.rs
 msgid "What is on the dial. Enter repeats it."
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_radio_app.rs
-msgid "What is on the dial. Double tap repeats it."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_radio_app.rs
@@ -34974,10 +35748,6 @@ msgstr ""
 
 #: crates/freight-fate/src/states/driving_radio_app.rs
 msgid "Your saved stations. Enter on one tunes it."
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_radio_app.rs
-msgid "Your saved stations. Double tap one to tune it."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_radio_app.rs
@@ -35011,18 +35781,6 @@ msgid ""
 "Enter on one tunes it."
 msgstr ""
 
-#: crates/freight-fate/src/states/driving_radio_app.rs
-msgid ""
-"Freight Fate stations, your playlists and favorites, and stations nearby. "
-"Double tap one to tune it."
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_radio_app.rs
-msgid ""
-"Freight Fate stations, your favorites, and stations nearby. Double tap one "
-"to tune it."
-msgstr ""
-
 #. placeholders: {in_range}
 #: crates/freight-fate/src/states/driving_radio_app.rs
 msgid "Stations in range: {in_range}"
@@ -35034,10 +35792,6 @@ msgstr ""
 
 #: crates/freight-fate/src/states/driving_radio_app.rs
 msgid "Every station that comes in here. Enter on one tunes it."
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_radio_app.rs
-msgid "Every station that comes in here. Double tap one to tune it."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_radio_app.rs crates/freight-fate/src/states/driving_radio_suggest.rs
@@ -35107,10 +35861,6 @@ msgstr ""
 msgid "Enter tunes this station."
 msgstr ""
 
-#: crates/freight-fate/src/states/driving_radio_app.rs
-msgid "Double tap tunes this station."
-msgstr ""
-
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_radio_app.rs
 msgid "Next page."
@@ -35126,19 +35876,11 @@ msgid "Shows the next results. PageDown does the same."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_radio_app.rs
-msgid "Shows the next results. A three-finger flick right does the same."
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_radio_app.rs
 msgid "Previous page"
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_radio_app.rs
 msgid "Shows the earlier results. PageUp does the same."
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_radio_app.rs
-msgid "Shows the earlier results. A three-finger flick left does the same."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_radio_app.rs
@@ -35155,6 +35897,25 @@ msgstr ""
 
 #: crates/freight-fate/src/states/driving_radio_app.rs crates/freight-fate/src/states/driving_radio_suggest.rs
 msgid "Go back."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_radio_app.rs
+msgid "matches"
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_radio_app.rs
+msgid "stations"
+msgstr ""
+
+#. placeholders: {page}, {words}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_radio_app.rs
+msgid "{page} {words} for the next page."
+msgstr ""
+
+#. placeholders: {title}, {count}, {what}, {page}, {words}
+#: crates/freight-fate/src/states/driving_radio_app.rs
+msgid "{title}. {count} {what}. {page} {words} for the next page."
 msgstr ""
 
 #. placeholders: {count}
@@ -35283,10 +36044,6 @@ msgstr ""
 
 #: crates/freight-fate/src/states/driving_radio_app.rs
 msgid "Enter lists this category. Stations in range list first."
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_radio_app.rs
-msgid "Double tap lists this category. Stations in range list first."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_radio_suggest.rs
@@ -37793,13 +38550,6 @@ msgstr ""
 msgid ""
 "Up and down arrows review each line. Home and End jump to the first and "
 "last. Enter repeats a line or activates a button. Escape returns to the map."
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_stop_detail.rs
-msgid ""
-"Flick right or left to review each line, and flick up or down with three "
-"fingers to jump to the first and last. Flick down with two fingers to "
-"return to the map."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_stop_detail.rs
@@ -40368,16 +41118,27 @@ msgid "A flick up with two fingers still explains it."
 msgstr ""
 
 #. placeholders: {name}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/learn_sounds.rs
-msgid "{name} is not in this copy of the game."
-msgstr ""
-
-#. placeholders: {name}
 #: crates/freight-fate/src/states/learn_sounds.rs
 msgid ""
 "{name} is not in this copy of the game. A flick up with two fingers still "
 "explains it."
+msgstr ""
+
+#. placeholders: {name}
+#: crates/freight-fate/src/states/learn_sounds.rs
+msgid "{name} is not in this copy of the game."
+msgstr ""
+
+#. placeholders: {name}, {sentence_start}
+#: crates/freight-fate/src/states/learn_sounds.rs
+msgid ""
+"{name} is not in this copy of the game. {sentence_start} still explains it."
+msgstr ""
+
+#. placeholders: {sentence_start}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/learn_sounds.rs
+msgid "{sentence_start} still explains it."
 msgstr ""
 
 #. one sentence of a longer line
@@ -40833,15 +41594,6 @@ msgstr ""
 #: crates/freight-fate/src/states/main_menu/careers.rs
 msgid ""
 "Enter offers to delete this save. It still works in Freight Fate 1.8."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/careers.rs
-msgid "Double tap offers to delete this save."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/careers.rs
-msgid ""
-"Double tap offers to delete this save. It still works in Freight Fate 1.8."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu/careers.rs
@@ -41398,6 +42150,11 @@ msgstr ""
 
 #: crates/freight-fate/src/states/main_menu/input_practice.rs
 msgid "Flick down with two fingers twice to leave."
+msgstr ""
+
+#. placeholders: {back}
+#: crates/freight-fate/src/states/main_menu/input_practice.rs
+msgid "{back} twice to leave."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu/input_practice.rs
@@ -43411,23 +44168,9 @@ msgstr ""
 
 #: crates/freight-fate/src/states/main_menu/settings_items/touch_help.rs
 msgid ""
-"Double tap to type a seed, a whole number. Flick up or down to roll a new "
-"one. Every synthesized piece changes with it."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/settings_items/touch_help.rs
-msgid ""
 "On, driving lines name the gesture for the next step, like Double tap to "
 "signal for the exit. Off, they leave the gesture out. Driving school always "
 "names it."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/settings_items/touch_help.rs
-msgid ""
-"Extra callouts between directions: parks, rivers, mountain passes, museums "
-"and billboards. Flick up to turn all on, or down to turn all off. The "
-"switches below pick each kind. Safety and navigation are never affected. "
-"Town names are the Place callouts row below."
 msgstr ""
 
 #. placeholders: {engine_label}
@@ -43644,11 +44387,7 @@ msgid ""
 "it runs while driving. Go back to leave."
 msgstr ""
 
-#: crates/freight-fate/src/states/main_menu/touch_gesture_groups.rs
-msgid "Double tap a gesture to choose the command it runs while driving."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/touch_gesture_groups.rs crates/freight-fate/src/states/main_menu/touch_practice.rs
+#: crates/freight-fate/src/states/main_menu/touch_gesture_groups.rs crates/freight-fate/src/states/main_menu/touch_menu_gestures.rs crates/freight-fate/src/states/main_menu/touch_practice.rs
 msgid "Gesture"
 msgstr ""
 
@@ -43656,7 +44395,7 @@ msgstr ""
 msgid "Driving gestures"
 msgstr ""
 
-#: crates/freight-fate/src/states/main_menu/touch_gesture_groups.rs
+#: crates/freight-fate/src/states/main_menu/touch_gesture_groups.rs crates/freight-fate/src/states/main_menu/touch_menu_gestures.rs
 msgid "Back."
 msgstr ""
 
@@ -43664,12 +44403,6 @@ msgstr ""
 msgid ""
 "Up and Down pick a command or a group, and Enter opens a group. Enter on a "
 "command puts it on the gesture. Escape keeps the one it has."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/touch_gesture_groups.rs
-msgid ""
-"Double tap a command to put it on the gesture, or a group to open it. Flick "
-"down with two fingers to keep the one it has."
 msgstr ""
 
 #. one sentence of a longer line
@@ -43684,30 +44417,23 @@ msgid "{label} needs a gesture."
 msgstr ""
 
 #. placeholders: {label}
-#: crates/freight-fate/src/states/main_menu/touch_gesture_groups.rs
+#: crates/freight-fate/src/states/main_menu/touch_gesture_groups.rs crates/freight-fate/src/states/main_menu/touch_menu_gestures.rs
 msgid "{label} needs a gesture. Put it on another gesture first."
 msgstr ""
 
 #. placeholders: {gesture_name}, {label}
-#: crates/freight-fate/src/states/main_menu/touch_gesture_groups.rs
+#: crates/freight-fate/src/states/main_menu/touch_gesture_groups.rs crates/freight-fate/src/states/main_menu/touch_menu_gestures.rs
 msgid "{gesture_name} now runs {label}."
 msgstr ""
 
 #. placeholders: {gesture_name}, {label}
-#: crates/freight-fate/src/states/main_menu/touch_gesture_groups.rs
+#: crates/freight-fate/src/states/main_menu/touch_gesture_groups.rs crates/freight-fate/src/states/main_menu/touch_menu_gestures.rs
 msgid " {gesture_name} now runs {label}."
 msgstr ""
 
 #. placeholders: {label}
-#: crates/freight-fate/src/states/main_menu/touch_gesture_groups.rs
+#: crates/freight-fate/src/states/main_menu/touch_gesture_groups.rs crates/freight-fate/src/states/main_menu/touch_menu_gestures.rs
 msgid " {label} has no gesture now."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/touch_gestures.rs
-msgid ""
-"How far a swipe down travels before it becomes the emergency brake, or the "
-"parking brake when stopped. Practice gestures reads the length of each "
-"swipe down. Flick up or down to change it."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu/touch_gestures.rs
@@ -43728,13 +44454,6 @@ msgstr ""
 msgid ""
 "On, tilting the phone left or right steers, and the screen stops turning "
 "with the phone while you drive. With lane keeping on full, a tilt changes "
-"one lane. Swipes and flicks still steer. Flick up or down to change it."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/touch_gestures.rs
-msgid ""
-"On, tilting the phone left or right steers, and the screen stops turning "
-"with the phone while you drive. With lane keeping on full, a tilt changes "
 "one lane. Swipes and flicks still steer. D-pad Right or Left changes it."
 msgstr ""
 
@@ -43743,13 +44462,6 @@ msgid ""
 "On, tilting the phone left or right steers, and the screen stops turning "
 "with the phone while you drive. With lane keeping on full, a tilt changes "
 "one lane. Swipes and flicks still steer. Right or Left arrow changes it."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/touch_gestures.rs
-msgid ""
-"How far the phone tilts from level before it steers at all. A bigger number "
-"lets the phone shake or drift more without steering. Flick up or down to "
-"change it."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu/touch_gestures.rs
@@ -43764,12 +44476,6 @@ msgid ""
 "How far the phone tilts from level before it steers at all. A bigger number "
 "lets the phone shake or drift more without steering. Right or Left arrow "
 "changes it."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/touch_gestures.rs
-msgid ""
-"How far the phone tilts for full steering. A smaller number steers harder. "
-"Flick up or down to change it."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu/touch_gestures.rs
@@ -43820,6 +44526,16 @@ msgid ""
 "always pauses, and cannot be moved."
 msgstr ""
 
+#: crates/freight-fate/src/states/main_menu/touch_gestures.rs crates/freight-fate/src/states/main_menu/touch_menu_gestures.rs
+msgid "Menu gestures"
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu/touch_gestures.rs
+msgid ""
+"Choose the command each gesture runs in menus. The two-finger scrub always "
+"goes back, and cannot be moved."
+msgstr ""
+
 #. placeholders: {touch_deep_swipe_points}
 #: crates/freight-fate/src/states/main_menu/touch_gestures.rs
 msgid "Deep swipe starts at: {touch_deep_swipe_points}"
@@ -43859,6 +44575,18 @@ msgstr ""
 #: crates/freight-fate/src/states/main_menu/touch_gestures.rs
 msgid ""
 "A trial. Every gesture should work as before. Turn it off if one does not."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu/touch_menu_gestures.rs
+msgid ""
+"Move up and down to pick a gesture, then confirm it to choose the command "
+"it runs in menus. Go back to leave."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu/touch_menu_gestures.rs
+msgid ""
+"Up and Down pick a command, and Enter puts it on the gesture. Escape keeps "
+"the one it has."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu/touch_practice.rs
@@ -46299,13 +47027,6 @@ msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_help.rs
 msgid ""
-"Flick right or left to read one line at a time. Flick up for the next page "
-"and down for the previous one. Double tap reads the whole page, and a flick "
-"down with two fingers goes back."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help.rs
-msgid ""
 "D-pad Left and Right change pages, Up and Down read one line at a time. A "
 "reads the whole page, Back stops speech, and B goes back."
 msgstr ""
@@ -46561,31 +47282,6 @@ msgstr ""
 #. placeholders: {do_take_exit}
 #: crates/freight-fate/src/states/main_menu_help_moved.rs
 msgid "{do_take_exit} to signal for an announced exit or cancel the signal."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_moved.rs crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
-"Everything else is on the three-finger tap list. Tap with three fingers, "
-"flick to a command, and double tap to run it."
-msgstr ""
-
-#. placeholders: {control_list}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/main_menu_help_moved.rs
-msgid "Everything else is on {control_list}."
-msgstr ""
-
-#. placeholders: {control_list}, {do_command_list}
-#: crates/freight-fate/src/states/main_menu_help_moved.rs
-msgid ""
-"Everything else is on {control_list}. {do_command_list}, flick to a "
-"command, and double tap to run it."
-msgstr ""
-
-#. placeholders: {do_command_list}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/main_menu_help_moved.rs
-msgid "{do_command_list}, flick to a command, and double tap to run it."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_help_moved.rs crates/freight-fate/src/states/main_menu_help_phone.rs
@@ -46962,12 +47658,6 @@ msgid ""
 "changes."
 msgstr ""
 
-#: crates/freight-fate/src/states/main_menu_help_moved.rs crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
-"Open driving status with a three-finger tap, then a double tap, and choose "
-"Driver apps."
-msgstr ""
-
 #: crates/freight-fate/src/states/main_menu_help_moved.rs
 msgid "Open driving status with {{a:status}}, and choose Driver apps."
 msgstr ""
@@ -47164,27 +47854,8 @@ msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_help_phone.rs
 msgid ""
-"Flick left or right with three fingers to move ten options back or forward."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
 "Settings changes driving assistance, sound, speech, and controls. Report a "
 "problem opens the report form in your browser, with your game log attached."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
-"Jobs name cargo, weight, pay, deadline, facilities, and equipment "
-"requirements. Flick up with two fingers on a job for the details. Fuel adds "
-"weight, so check the weight before filling up on a load near the limit."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
-"Facilities determine local cargo. Dispatch routes include stops for fuel "
-"and legal rest. Flick up with two fingers on a load for its requirements "
-"before you accept it."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_help_phone.rs
@@ -47251,55 +47922,6 @@ msgid ""
 "If the controller does nothing, check that Controller is enabled under "
 "Settings, Gameplay, Controls. The game uses the first controller it finds, "
 "so disconnect other controllers."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
-"Flick right or left to move to the next or previous option. Double tap "
-"chooses it. Tap reads it again."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
-"Flick down with two fingers to go back. Flick up or down with three fingers "
-"to jump to the first or last option."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
-"On a setting, flick up for its next value and down for the previous one."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid "Flick up with two fingers to hear what the selected option does."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
-"Flick left with two fingers to repeat the latest message, then step back. "
-"Flick right with two fingers to move forward."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid "Tap with two fingers to stop speech."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
-"In How to play, flick right or left to read one line at a time. Flick up "
-"for the next page and down for the previous one. Double tap reads the whole "
-"page."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
-"Flick up with three fingers for the first page, and down for the last."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
-"Practice gestures names each gesture without moving the truck. It is on the "
-"main and pause menus. Flick down with two fingers twice to leave."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_help_phone.rs
@@ -47533,31 +48155,8 @@ msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_help_phone.rs
 msgid ""
-"Flick right or left to choose an app, and double tap to open it. Flick down "
-"with two fingers to return."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
-"In a report, flick right or left to move through the information, and "
-"double tap to repeat what you selected. Flick down with two fingers to "
-"return to Driver apps, then to driving status."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
-"Settings save as you change them. Flick right or left to choose a setting, "
-"then flick up for its next value or down for the previous one."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
 "Gameplay holds driving assistance, difficulty and hours, world and traffic, "
 "and controls. Audio, Speech, and Problem reports have separate choices."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid "Flick up with two fingers on a setting to hear what it does."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_help_phone.rs
@@ -47578,20 +48177,6 @@ msgid ""
 "Driving speech chooses Standard, Quiet, or Urgent only announcements. "
 "Readouts still answer when asked. Place names and roadside chatter have "
 "separate controls."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
-"Drivers on duty refreshes about once a minute. Double tap a driver for "
-"their public profile. Driver directory includes drivers who are not "
-"currently playing; Check again refreshes it."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
-"Why can I not accept a load? It may need a certificate, endorsement, or "
-"trailer you do not have. Flick up with two fingers on the load for its "
-"requirements, and Licenses and training offers the courses."
 msgstr ""
 
 #. placeholders: {do_route}
@@ -47832,13 +48417,6 @@ msgid ""
 "Every driver with a public profile, on duty or not, and when each was last "
 "on duty. Enter on a driver reads their profile. Viewing it shares nothing "
 "about you."
-msgstr ""
-
-#: crates/freight-fate/src/states/online_hub.rs
-msgid ""
-"Every driver with a public profile, on duty or not, and when each was last "
-"on duty. Double tap a driver to read their profile. Viewing it shares "
-"nothing about you."
 msgstr ""
 
 #. placeholders: {on_off}
@@ -49691,6 +50269,39 @@ msgstr ""
 msgid "No change notes were provided."
 msgstr ""
 
+#. placeholders: {title}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/update.rs
+msgid "What's new in {title}."
+msgstr ""
+
+#. placeholders: {title}, {notes}
+#: crates/freight-fate/src/states/update.rs
+msgid ""
+"What's new in {title}. {notes} lines. "
+"{{mpair:next_option:previous_option|Flick right or left to read line by "
+"line|for the next line|for the previous one}}. {{m:choose}} reads "
+"everything, and {{ma:back}} goes back."
+msgstr ""
+
+#. placeholders: {notes}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/update.rs
+msgid "{notes} lines."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/update.rs
+msgid "{{m:choose}} reads everything, and {{ma:back}} goes back."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/update.rs
+msgid ""
+"{{mpair:next_option:previous_option|Flick right or left to read line by "
+"line|for the next line|for the previous one}}."
+msgstr ""
+
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/update.rs
 msgid ""
@@ -49702,24 +50313,12 @@ msgstr ""
 msgid "Flick right or left to read line by line."
 msgstr ""
 
-#. placeholders: {title}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/update.rs
-msgid "What's new in {title}."
-msgstr ""
-
 #. placeholders: {title}, {notes}
 #: crates/freight-fate/src/states/update.rs
 msgid ""
 "What's new in {title}. {notes} lines. Flick right or left to read line by "
 "line. Double tap reads everything, and a flick down with two fingers goes "
 "back."
-msgstr ""
-
-#. placeholders: {notes}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/update.rs
-msgid "{notes} lines."
 msgstr ""
 
 #. one sentence of a longer line
@@ -49857,6 +50456,19 @@ msgstr ""
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/update.rs
 msgid "The game restarts when the download finishes."
+msgstr ""
+
+#. placeholders: {title}, {size}, {back}
+#: crates/freight-fate/src/states/update.rs
+msgid ""
+"Downloading {title}{size}. The game restarts when the download finishes. "
+"{back} to cancel."
+msgstr ""
+
+#. placeholders: {back}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/update.rs
+msgid "{back} to cancel."
 msgstr ""
 
 #. placeholders: {title}, {size}
@@ -51299,10 +51911,6 @@ msgstr ""
 #: lang/extra.pot
 msgctxt "controller button"
 msgid "Back"
-msgstr ""
-
-#: lang/extra.pot
-msgid "back"
 msgstr ""
 
 #: lang/extra.pot

@@ -60,9 +60,13 @@ impl GesturePractice {
     }
 
     /// Names one gesture; true once the second back gesture in a row asks
-    /// to leave.
+    /// to leave. A back gesture is the scrub, or whichever gesture runs Go
+    /// back in menus (a two-finger flick down by default).
     pub(super) fn handle(&mut self, ctx: &mut GameContext, gesture: Gesture) -> bool {
-        if matches!(gesture, Gesture::Escape | Gesture::TwoFingerSwipeDown) {
+        // The scrub, or the gesture that goes back in menus.
+        let back = gesture == Gesture::Escape
+            || ctx.bindings.menu_command(gesture) == Some(crate::bindings::MenuCommand::Back);
+        if back {
             self.leave = self.leave.next(TouchLeaveEvent::Back);
             if self.leave == TouchLeave::Leave {
                 self.leave = TouchLeave::Idle;

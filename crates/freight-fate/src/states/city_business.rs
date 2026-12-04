@@ -25,6 +25,7 @@ use ff_core::sim::hos;
 use ff_core::sim::timezones::to_local;
 
 use crate::app::GameContext;
+use crate::bindings::{MenuCommand, TouchForm};
 use crate::impl_state_for_menu;
 use crate::meaningful_play::MeaningfulPlayReason;
 use crate::states::base::{Label, Menu, MenuCore, MenuItem};
@@ -373,7 +374,13 @@ impl Menu for BusinessStatusState {
                 MenuItem::new(
                     Label::dynamic(|s: &Self, ctx| {
                         if s.return_armed && ctx.touch_hints() {
-                            "Go back to company driving: double tap again to confirm".to_string()
+                            match ctx.bindings.menu_moved(MenuCommand::Choose, TouchForm::Mid) {
+                                None => "Go back to company driving: double tap again to confirm"
+                                    .to_string(),
+                                Some(choose) => {
+                                    format!("Go back to company driving: {choose} again to confirm")
+                                }
+                            }
                         } else if s.return_armed {
                             "Go back to company driving: press Enter again to confirm".to_string()
                         } else {
@@ -1304,7 +1311,9 @@ impl Menu for EndorsementCourseState {
                     move |s: &mut Self, ctx| s.buy(ctx, key),
                 )
                 .help(course_help_text(cred))
-                .touch_help(course_touch_help_text(cred)),
+                .touch_help(Label::dynamic(move |_s: &Self, ctx| {
+                    course_touch_line(ctx, course_touch_help_text(cred))
+                })),
             );
         }
         items.push(
@@ -1316,3 +1325,17 @@ impl Menu for EndorsementCourseState {
 }
 
 impl_state_for_menu!(EndorsementCourseState);
+
+/// A course's touch help, its booking gesture following the menu layout.
+fn course_touch_line(ctx: &GameContext, text: String) -> String {
+    let Some(choose) = ctx
+        .bindings
+        .menu_moved(MenuCommand::Choose, TouchForm::Opening)
+    else {
+        return text;
+    };
+    match text.strip_suffix(" Double tap books it.") {
+        Some(rest) => format!("{rest} {choose} books it."),
+        None => text,
+    }
+}

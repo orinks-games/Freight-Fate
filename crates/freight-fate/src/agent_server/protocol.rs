@@ -211,9 +211,13 @@ fn tools_list() -> Value {
              (id=command;id=command). A hold keeps its held control (gas, brake, \
              steering, emergency brake, straighten, horn) pressed until the lift, or \
              runs a one-time command once as it begins; a second finger's steer hold \
-             runs what the same one-finger hold runs. status reports the touch mode, \
-             the moved gestures, what the holds are pressing and, at the wheel, what \
-             the road's answer would do. \
+             runs what the same one-finger hold runs. In a menu a gesture runs the \
+             menu command Settings, Touch gestures, Menu gestures has on it; scenario \
+             settings touch_menu_bindings moves them (id=command, ids such as \
+             next_option, choose, read_again, back), and a swipe and hold runs what \
+             the flick in its direction runs. status reports the touch mode, the moved \
+             gestures at the wheel and in menus, what the holds are pressing and, at \
+             the wheel, what the road's answer would do. \
              length (points) on a timed one-finger hold, a deep_swipe or a lift sends \
              how far the finger travelled as it lifts, which Practice gestures reads.",
             json!({

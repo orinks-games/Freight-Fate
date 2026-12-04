@@ -24,9 +24,15 @@ use super::{entries, Action, KeyBindings};
 use crate::touch::Gesture;
 use ff_core::touch_holds::HeldControl;
 
+mod menu;
+mod menu_lines;
 mod table;
 mod words;
 
+pub use menu::{
+    menu_follows, menu_row, MenuCommand, MenuRow, MenuSet, MENU_GROUPS, MENU_ROWS, MUST_KEEP,
+};
+pub(super) use menu::{parse_menu, saved_menu};
 pub use table::{Carry, Practice, TouchGroup, TouchLayer, TouchRow};
 pub use words::{PairWords, TouchForm};
 
@@ -335,26 +341,48 @@ enum Way {
 
 impl Way {
     fn instruction(self, b: &KeyBindings) -> String {
+        // Choose always has a gesture in menus.
+        let choose = || {
+            b.menu_words(MenuCommand::Choose, TouchForm::Mid)
+                .unwrap_or_default()
+        };
         match self {
             Way::Row(row) => b.row_instruction(row).into_owned(),
             // The default keeps its own words, so its translations match.
-            Way::ListFirst(row) if row.gesture == Gesture::ThreeFingerTap => {
+            Way::ListFirst(row)
+                if row.gesture == Gesture::ThreeFingerTap
+                    && b.menu_at_default(MenuCommand::Choose) =>
+            {
                 "Tap with three fingers, then double tap".to_string()
+            }
+            Way::ListFirst(row) if b.menu_at_default(MenuCommand::Choose) => {
+                let instruction = b.row_instruction(row);
+                format!("{instruction}, then double tap")
             }
             Way::ListFirst(row) => {
                 let instruction = b.row_instruction(row);
-                format!("{instruction}, then double tap")
+                format!("{instruction}, then {}", choose())
             }
         }
     }
 
     fn noun(self, b: &KeyBindings) -> String {
+        let choose = || {
+            b.menu_words(MenuCommand::Choose, TouchForm::Noun)
+                .unwrap_or_default()
+        };
         match self {
             Way::Row(row) => b.row_noun(row),
-            Way::ListFirst(row) if row.gesture == Gesture::ThreeFingerTap => {
+            Way::ListFirst(row)
+                if row.gesture == Gesture::ThreeFingerTap
+                    && b.menu_at_default(MenuCommand::Choose) =>
+            {
                 "a three-finger tap then a double tap".to_string()
             }
-            Way::ListFirst(row) => format!("{} then a double tap", b.row_noun(row)),
+            Way::ListFirst(row) if b.menu_at_default(MenuCommand::Choose) => {
+                format!("{} then a double tap", b.row_noun(row))
+            }
+            Way::ListFirst(row) => format!("{} then {}", b.row_noun(row), choose()),
         }
     }
 }
@@ -524,6 +552,9 @@ impl KeyBindings {
                 self.touch_noun(Action::ShiftDown)
             ),
             "gear_first" => self.touch_noun(Action::ShiftUp),
+            // A menu's choice: the table's "a double tap" while Choose is
+            // there, else the gesture that runs it.
+            "confirm" => return self.menu_moved(MenuCommand::Choose, TouchForm::Noun),
             // The scrub always pauses, whatever the rows hold.
             "pause" => self
                 .touch_command_noun(TouchCommand::Pause)
@@ -563,7 +594,8 @@ impl KeyBindings {
     /// Put `command` on `gesture`. Several gestures may run one command.
     /// Accelerate and Brake always keep a hold: a change that would leave
     /// the gesture's command on none hands it to the first hold, in screen
-    /// order, that ran `command` (a swap), or is refused.
+    /// order, that ran `command` (a swap), or is refused. Nothing never
+    /// swaps.
     pub fn set_touch_command(&mut self, gesture: Gesture, command: TouchCommand) -> TouchSet {
         let Some(row) = touch_row(gesture) else {
             return TouchSet::Refused { stranded: command };
@@ -579,8 +611,13 @@ impl KeyBindings {
         let Some(stranded) = stranded else {
             return TouchSet::Set;
         };
+        // Nothing never swaps: the player asked for no command, not for
+        // the stranded one on some hold that ran nothing.
         let other = touch_rows().find(|other| {
-            other.gesture != gesture && other.carry.holds() && self.runs(other, command)
+            command != TouchCommand::Nothing
+                && other.gesture != gesture
+                && other.carry.holds()
+                && self.runs(other, command)
         });
         match other {
             Some(other) => {
@@ -615,9 +652,11 @@ impl KeyBindings {
         touch_rows().any(|row| self.runs(row, command))
     }
 
-    /// Every row back to its default: the whole saved layout is cleared.
+    /// Every row back to its default, at the wheel and in menus: the whole
+    /// saved layout is cleared.
     pub fn reset_touch(&mut self) {
         self.touch.clear();
+        self.touch_menu.clear();
     }
 
     /// The moved rows as the settings file stores them, for the agent

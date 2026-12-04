@@ -1,7 +1,9 @@
 //! Settings, Gameplay, Controls, Touch gestures (iPhone and iPad): tilt
 //! steering, the Driving gestures row that opens every driving gesture by
-//! the fingers it takes ([`super::touch_gesture_groups`]), the deep swipe's
-//! length, practice, haptics and the reset.
+//! the fingers it takes ([`super::touch_gesture_groups`]), the Menu
+//! gestures row that does the same for menus
+//! ([`super::touch_menu_gestures`]), the deep swipe's length, practice,
+//! haptics and the reset of both.
 
 use crate::app::GameContext;
 use crate::impl_state_for_menu;
@@ -9,6 +11,7 @@ use crate::states::base::{Key, Label, Menu, MenuCore, MenuItem};
 
 use super::settings::save_settings;
 use super::touch_gesture_groups::DrivingGesturesState;
+use super::touch_menu_gestures::MenuGesturesState;
 use super::InputPracticeState;
 
 /// The deep swipe row's help, in each input's own words.
@@ -291,6 +294,15 @@ impl Menu for TouchGesturesState {
             .help(
                 "Choose the command each gesture runs while driving. The two-finger scrub \
                  always pauses, and cannot be moved.",
+            ),
+        );
+        items.push(
+            MenuItem::new("Menu gestures", |_s: &mut Self, ctx: &mut GameContext| {
+                ctx.push_state(MenuGesturesState::new());
+            })
+            .help(
+                "Choose the command each gesture runs in menus. The two-finger scrub always \
+                 goes back, and cannot be moved.",
             ),
         );
         self.deep_swipe_row = items.len();

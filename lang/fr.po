@@ -17066,15 +17066,6 @@ msgid "Take an exit, pull over or confirm arrival"
 msgstr ""
 "Prendre une sortie, s'arrêter sur le bas-côté ou confirmer l'arrivée"
 
-msgid "Stop speech"
-msgstr "Couper la parole"
-
-msgid "Previous message"
-msgstr "Message précédent"
-
-msgid "Next message"
-msgstr "Message suivant"
-
 msgid "Start the engine"
 msgstr "Démarrer le moteur"
 
@@ -17084,14 +17075,15 @@ msgstr ""
 msgid "Set tilt level"
 msgstr ""
 
-msgid "Nothing"
-msgstr "Rien"
-
 msgid "Tap with three fingers, then double tap"
 msgstr "Touchez avec trois doigts, puis touchez deux fois"
 
 #. placeholders: {instruction}
 msgid "{instruction}, then double tap"
+msgstr ""
+
+#. placeholders: {instruction}, {choose}
+msgid "{instruction}, then {choose}"
 msgstr ""
 
 msgid "a three-finger tap then a double tap"
@@ -17101,11 +17093,733 @@ msgstr "un toucher à trois doigts puis un double toucher"
 msgid "{row_noun} then a double tap"
 msgstr ""
 
+#. placeholders: {row_noun}, {choose}
+msgid "{row_noun} then {choose}"
+msgstr ""
+
 #. placeholders: {touch_noun}, {touch_noun2}
 msgid "{touch_noun} and {touch_noun2}"
 msgstr "{touch_noun} et {touch_noun2}"
 
+msgid "Next option"
+msgstr ""
+
+msgid "Previous option"
+msgstr ""
+
+msgid "Next value"
+msgstr ""
+
+msgid "Previous value"
+msgstr ""
+
+msgid "Choose"
+msgstr ""
+
+msgid "Read it again"
+msgstr ""
+
+msgid "Stop speech"
+msgstr "Couper la parole"
+
+msgid "Resume from pause"
+msgstr ""
+
+msgid "Help"
+msgstr "Aide"
+
+msgid "Go back"
+msgstr ""
+
+msgid "Previous message"
+msgstr "Message précédent"
+
+msgid "Next message"
+msgstr "Message suivant"
+
+msgid "First option"
+msgstr ""
+
+msgid "Last option"
+msgstr ""
+
+msgid "Ten options back"
+msgstr ""
+
+msgid "Ten options forward"
+msgstr ""
+
+msgid "Screen summary"
+msgstr ""
+
+msgid "Nothing"
+msgstr "Rien"
+
+msgid "choose"
+msgstr ""
+
+msgid "resume"
+msgstr ""
+
+msgid "back"
+msgstr "back"
+
+msgid ""
+"Flick right or left to move and double tap to choose. Flick down with two "
+"fingers to go back."
+msgstr ""
+"Donnez un coup vers la droite ou la gauche pour vous déplacer et touchez "
+"deux fois pour choisir. Donnez un coup vers le bas avec deux doigts pour "
+"revenir."
+
+msgid ""
+"{{mpair:next_option:previous_option|Flick right or left to move and|to move "
+"to the next option|to move to the previous one, and}} {{m:choose}} to "
+"choose. {{m:back}} to go back."
+msgstr ""
+
+msgid ""
+"Flick right or left to read a line at a time, and double tap to repeat it. "
+"Flick down with two fingers to go back."
+msgstr ""
+"Donnez un coup vers la droite ou la gauche pour lire une ligne à la fois, "
+"et touchez deux fois pour la répéter. Donnez un coup vers le bas avec deux "
+"doigts pour revenir."
+
+msgid ""
+"{{mpair:next_option:previous_option|Flick right or left to read a line at a "
+"time|for the next line|for the previous one}}, and {{m:choose}} to repeat "
+"it. {{m:back}} to go back."
+msgstr ""
+
+msgid ""
+"Flick right or left to review the lines, and flick up or down with three "
+"fingers to jump to the ends. Flick down with two fingers to return to the "
+"dispatch board."
+msgstr ""
+"Donnez un coup vers la droite ou la gauche pour parcourir les lignes, et un "
+"coup vers le haut ou le bas avec trois doigts pour aller aux extrémités. "
+"Donnez un coup vers le bas avec deux doigts pour revenir au tableau des "
+"missions."
+
+msgid ""
+"{{mpair:next_option:previous_option|Flick right or left to review the "
+"lines|for the next line|for the previous one}}[[, and "
+"{{mpair:first_option:last_option|flick up or down with three fingers to "
+"jump to the ends|for the first line|for the last}}]]. {{m:back}} to return "
+"to the dispatch board."
+msgstr ""
+
+msgid ""
+"Flick right or left to review each line, and flick up or down with three "
+"fingers to jump to the first and last. Flick down with two fingers to "
+"return to the map."
+msgstr ""
+"Donnez un coup vers la droite ou la gauche pour parcourir chaque ligne, et "
+"un coup vers le haut ou le bas avec trois doigts pour aller à la première "
+"et à la dernière. Donnez un coup vers le bas avec deux doigts pour revenir "
+"à la carte."
+
+msgid ""
+"{{mpair:next_option:previous_option|Flick right or left to review each "
+"line|for the next line|for the previous one}}[[, and "
+"{{mpair:first_option:last_option|flick up or down with three fingers to "
+"jump to the first and last|for the first line|for the last}}]]. {{m:back}} "
+"to return to the map."
+msgstr ""
+
+msgid "Double tap repeats this line."
+msgstr "Touchez deux fois pour répéter cette ligne."
+
+msgid "{{m:choose}} repeats this line."
+msgstr ""
+
+msgid ""
+"Double tap accepts. Flick up with two fingers for job details, and tap with "
+"three fingers for the market."
+msgstr ""
+"Touchez deux fois pour accepter. Donnez un coup vers le haut avec deux "
+"doigts pour les détails de la mission, et touchez avec trois doigts pour le "
+"marché."
+
+msgid ""
+"{{m:choose}} accepts.[[ {{m:help}} for job details]][[, and "
+"{{m:screen_summary}} for the market]]."
+msgstr ""
+
+msgid ""
+"Assigned load. Double tap accepts. Declining costs reputation and uses one "
+"of your declines, which refill at your next promotion. Flick up with two "
+"fingers for details."
+msgstr ""
+"Chargement attribué. Touchez deux fois pour accepter. Refuser coûte de la "
+"réputation et utilise un de vos refus, qui se rechargent à votre prochaine "
+"promotion. Donnez un coup vers le haut avec deux doigts pour les détails."
+
+msgid ""
+"Assigned load. {{m:choose}} accepts. Declining costs reputation and uses "
+"one of your declines, which refill at your next promotion.[[ {{m:help}} for "
+"details.]]"
+msgstr ""
+
+msgid "Already rested. Double tap again to sleep anyway."
+msgstr "Déjà reposé. Touchez encore deux fois pour dormir quand même."
+
+msgid "Already rested. {{m:choose}} again to sleep anyway."
+msgstr ""
+
+msgid ""
+"Double tap opens details, distance, estimated arrival, and stop planning."
+msgstr ""
+"Touchez deux fois pour ouvrir les détails, la distance, l'arrivée estimée "
+"et la planification des arrêts."
+
+msgid ""
+"{{m:choose}} opens details, distance, estimated arrival, and stop planning."
+msgstr ""
+
+msgid "Flick up or down to change it."
+msgstr "Donnez un coup vers le haut ou le bas pour le changer."
+
+msgid ""
+"{{mpair:next_value:previous_value|Flick up or down to change it|for the "
+"next value|for the previous one}}."
+msgstr ""
+
+msgid ""
+"Flick up or down to change the order of the categories and the achievements "
+"in each one."
+msgstr ""
+"Donnez un coup vers le haut ou le bas pour changer l'ordre des catégories "
+"et des succès dans chacune d'elles."
+
+msgid ""
+"{{mpair:next_value:previous_value|Flick up or down||}} to change the order "
+"of the categories and the achievements in each one."
+msgstr ""
+
+msgid "Flick up or down to change the order of this category only."
+msgstr ""
+"Donnez un coup vers le haut ou le bas pour changer l'ordre de cette "
+"catégorie seulement."
+
+msgid ""
+"{{mpair:next_value:previous_value|Flick up or down||}} to change the order "
+"of this category only."
+msgstr ""
+
+msgid ""
+"Double tap to type a seed, a whole number. Flick up or down to roll a new "
+"one. Every synthesized piece changes with it."
+msgstr ""
+
+msgid ""
+"{{m:choose}} to type a seed, a whole number.[[ "
+"{{mpair:next_value:previous_value|Flick up or down||}} to roll a new one.]] "
+"Every synthesized piece changes with it."
+msgstr ""
+
+msgid ""
+"Extra callouts between directions: parks, rivers, mountain passes, museums "
+"and billboards. Flick up to turn all on, or down to turn all off. The "
+"switches below pick each kind. Safety and navigation are never affected. "
+"Town names are the Place callouts row below."
+msgstr ""
+
+msgid ""
+"Extra callouts between directions: parks, rivers, mountain passes, museums "
+"and billboards.[[ {{mpair:next_value:previous_value|Flick up to turn all "
+"on, or down to turn all off|to turn all on|to turn all off}}.]] The "
+"switches below pick each kind. Safety and navigation are never affected. "
+"Town names are the Place callouts row below."
+msgstr ""
+
+msgid ""
+"How far a swipe down travels before it becomes the emergency brake, or the "
+"parking brake when stopped. Practice gestures reads the length of each "
+"swipe down. Flick up or down to change it."
+msgstr ""
+"La longueur d'un balayage vers le bas avant qu'il devienne le frein "
+"d'urgence, ou le frein de stationnement à l'arrêt. S'entraîner aux gestes "
+"lit la longueur de chaque balayage vers le bas. Donnez un coup vers le haut "
+"ou le bas pour la changer."
+
+msgid ""
+"How far a swipe down travels before it becomes the emergency brake, or the "
+"parking brake when stopped. Practice gestures reads the length of each "
+"swipe down.[[ {{mpair:next_value:previous_value|Flick up or down to change "
+"it|for the next value|for the previous one}}.]]"
+msgstr ""
+
+msgid ""
+"On, tilting the phone left or right steers, and the screen stops turning "
+"with the phone while you drive. With lane keeping on full, a tilt changes "
+"one lane. Swipes and flicks still steer. Flick up or down to change it."
+msgstr ""
+
+msgid ""
+"On, tilting the phone left or right steers, and the screen stops turning "
+"with the phone while you drive. With lane keeping on full, a tilt changes "
+"one lane. Swipes and flicks still steer.[[ "
+"{{mpair:next_value:previous_value|Flick up or down to change it|for the "
+"next value|for the previous one}}.]]"
+msgstr ""
+
+msgid ""
+"How far the phone tilts from level before it steers at all. A bigger number "
+"lets the phone shake or drift more without steering. Flick up or down to "
+"change it."
+msgstr ""
+
+msgid ""
+"How far the phone tilts from level before it steers at all. A bigger number "
+"lets the phone shake or drift more without steering.[[ "
+"{{mpair:next_value:previous_value|Flick up or down to change it|for the "
+"next value|for the previous one}}.]]"
+msgstr ""
+
+msgid ""
+"How far the phone tilts for full steering. A smaller number steers harder. "
+"Flick up or down to change it."
+msgstr ""
+
+msgid ""
+"How far the phone tilts for full steering. A smaller number steers "
+"harder.[[ {{mpair:next_value:previous_value|Flick up or down to change "
+"it|for the next value|for the previous one}}.]]"
+msgstr ""
+
+msgid "Double tap offers to delete this save."
+msgstr ""
+
+msgid "{{m:choose}} offers to delete this save."
+msgstr ""
+
+msgid ""
+"Double tap offers to delete this save. It still works in Freight Fate 1.8."
+msgstr ""
+"Touchez deux fois pour proposer de supprimer cette sauvegarde. Elle "
+"fonctionne toujours dans Freight Fate 1.8."
+
+msgid ""
+"{{m:choose}} offers to delete this save. It still works in Freight Fate 1.8."
+msgstr ""
+
+msgid ""
+"How to play, opened at the driving gestures page. Flick up or down to "
+"change pages, and right or left to read lines."
+msgstr ""
+
+msgid ""
+"How to play, opened at the driving gestures page.[[ "
+"{{mpair:next_value:previous_value|Flick up or down to change pages|for the "
+"next page|for the previous one}}]], and "
+"{{mpair:next_option:previous_option|right or left to read lines|for the "
+"next line|for the previous one}}."
+msgstr ""
+
+msgid "Double tap opens restore choices for this career."
+msgstr ""
+"Touchez deux fois pour ouvrir les choix de restauration de cette carrière."
+
+msgid "{{m:choose}} opens restore choices for this career."
+msgstr ""
+
+msgid ""
+"Every driver with a public profile, on duty or not, and when each was last "
+"on duty. Double tap a driver to read their profile. Viewing it shares "
+"nothing about you."
+msgstr ""
+
+msgid ""
+"Every driver with a public profile, on duty or not, and when each was last "
+"on duty. {{m:choose}} a driver to read their profile. Viewing it shares "
+"nothing about you."
+msgstr ""
+
+msgid ""
+"Flick right or left to read one line at a time. Flick up for the next page "
+"and down for the previous one. Double tap reads the whole page, and a flick "
+"down with two fingers goes back."
+msgstr ""
+"Donnez un coup vers la droite ou la gauche pour lire une ligne à la fois. "
+"Un coup vers le haut pour la page suivante et vers le bas pour la "
+"précédente. Un double toucher lit toute la page, et un coup vers le bas "
+"avec deux doigts revient en arrière."
+
+msgid ""
+"{{mpair:next_option:previous_option|Flick right or left to read one line at "
+"a time|for the next line|for the previous one}}.[[ "
+"{{mpair:next_value:previous_value|Flick up for the next page and down for "
+"the previous one|for the next page|for the previous one}}.]] {{m:choose}} "
+"reads the whole page, and {{ma:back}} goes back."
+msgstr ""
+
+msgid "Double tap a gesture to choose the command it runs while driving."
+msgstr ""
+
+msgid "{{m:choose}} a gesture to choose the command it runs while driving."
+msgstr ""
+
+msgid ""
+"Double tap a command to put it on the gesture, or a group to open it. Flick "
+"down with two fingers to keep the one it has."
+msgstr ""
+
+msgid ""
+"{{m:choose}} a command to put it on the gesture, or a group to open it. "
+"{{m:back}} to keep the one it has."
+msgstr ""
+
+msgid "Double tap a gesture to choose the command it runs in menus."
+msgstr ""
+
+msgid "{{m:choose}} a gesture to choose the command it runs in menus."
+msgstr ""
+
+msgid ""
+"Double tap a command to put it on the gesture. Flick down with two fingers "
+"to keep the one it has."
+msgstr ""
+
+msgid ""
+"{{m:choose}} a command to put it on the gesture. {{m:back}} to keep the one "
+"it has."
+msgstr ""
+
+msgid "Now playing on the tuned station. Double tap asks again."
+msgstr ""
+"En cours de diffusion sur la station réglée. Touchez deux fois pour "
+"redemander."
+
+msgid "Now playing on the tuned station. {{m:choose}} asks again."
+msgstr ""
+
+msgid "Double tap switches the radio on or off."
+msgstr "Touchez deux fois pour allumer ou éteindre la radio."
+
+msgid "{{m:choose}} switches the radio on or off."
+msgstr ""
+
+msgid "What is on the dial. Double tap repeats it."
+msgstr "Ce qui passe sur le cadran. Touchez deux fois pour le répéter."
+
+msgid "What is on the dial. {{m:choose}} repeats it."
+msgstr ""
+
+msgid "Your saved stations. Double tap one to tune it."
+msgstr ""
+"Vos stations enregistrées. Touchez-en une deux fois pour la syntoniser."
+
+msgid "Your saved stations. {{m:choose}} one to tune it."
+msgstr ""
+
+msgid ""
+"Freight Fate stations, your playlists and favorites, and stations nearby. "
+"Double tap one to tune it."
+msgstr ""
+"Stations de Freight Fate, vos playlists et favoris, et stations proches. "
+"Touchez-en une deux fois pour la syntoniser."
+
+msgid ""
+"Freight Fate stations, your playlists and favorites, and stations nearby. "
+"{{m:choose}} one to tune it."
+msgstr ""
+
+msgid ""
+"Freight Fate stations, your favorites, and stations nearby. Double tap one "
+"to tune it."
+msgstr ""
+
+msgid ""
+"Freight Fate stations, your favorites, and stations nearby. {{m:choose}} "
+"one to tune it."
+msgstr ""
+
+msgid "Every station that comes in here. Double tap one to tune it."
+msgstr ""
+"Toutes les stations captées ici. Touchez-en une deux fois pour la "
+"syntoniser."
+
+msgid "Every station that comes in here. {{m:choose}} one to tune it."
+msgstr ""
+
+msgid "Double tap tunes this station."
+msgstr "Touchez deux fois pour syntoniser cette station."
+
+msgid "{{m:choose}} tunes this station."
+msgstr ""
+
+msgid "Shows the next results. A three-finger flick right does the same."
+msgstr ""
+"Affiche les résultats suivants. Un coup vers la droite avec trois doigts "
+"fait de même."
+
+msgid "Shows the next results.[[ {{ma:ten_forward}} does the same.]]"
+msgstr ""
+
+msgid "Shows the earlier results. A three-finger flick left does the same."
+msgstr ""
+"Affiche les résultats précédents. Un coup vers la gauche avec trois doigts "
+"fait de même."
+
+msgid "Shows the earlier results.[[ {{ma:ten_back}} does the same.]]"
+msgstr ""
+
+msgid "Double tap lists this category. Stations in range list first."
+msgstr ""
+"Touchez deux fois pour lister cette catégorie. Les stations à portée sont "
+"listées en premier."
+
+msgid "{{m:choose}} lists this category. Stations in range list first."
+msgstr ""
+
+msgid ""
+"Flick right or left to move to the next or previous option. Double tap "
+"chooses it. Tap reads it again."
+msgstr ""
+
+msgid ""
+"{{mpair:next_option:previous_option|Flick right or left to move to the next "
+"or previous option|to move to the next option|to move to the previous "
+"one}}. {{m:choose}} chooses it.[[ {{m:read_again}} reads it again.]]"
+msgstr ""
+
+msgid ""
+"Flick down with two fingers to go back. Flick up or down with three fingers "
+"to jump to the first or last option."
+msgstr ""
+
+msgid ""
+"{{m:back}} to go back.[[ {{mpair:first_option:last_option|Flick up or down "
+"with three fingers to jump to the first or last option|to jump to the first "
+"option|to jump to the last}}.]]"
+msgstr ""
+
+msgid ""
+"Flick left or right with three fingers to move ten options back or forward."
+msgstr ""
+
+msgid ""
+"{{mpair:ten_back:ten_forward|Flick left or right with three fingers to move "
+"ten options back or forward|to move ten options back|to move ten options "
+"forward}}."
+msgstr ""
+
+msgid ""
+"On a setting, flick up for its next value and down for the previous one."
+msgstr ""
+
+msgid ""
+"On a setting, {{mpair:next_value:previous_value|flick up for its next value "
+"and down for the previous one|for its next value|for the previous one}}."
+msgstr ""
+
+msgid "Flick up with two fingers to hear what the selected option does."
+msgstr ""
+
+msgid "{{m:help}} to hear what the selected option does."
+msgstr ""
+
+msgid ""
+"Flick left with two fingers to repeat the latest message, then step back. "
+"Flick right with two fingers to move forward."
+msgstr ""
+
+msgid ""
+"[[{{m:previous_message}} to repeat the latest message, then step back.]][[ "
+"{{m:next_message}} to move forward.]]"
+msgstr ""
+
+msgid "Tap with two fingers to stop speech."
+msgstr ""
+
+msgid "{{m:stop_speech}} to stop speech."
+msgstr ""
+
+msgid ""
+"In How to play, flick right or left to read one line at a time. Flick up "
+"for the next page and down for the previous one. Double tap reads the whole "
+"page."
+msgstr ""
+
+msgid ""
+"In How to play, {{mpair:next_option:previous_option|flick right or left to "
+"read one line at a time|for the next line|for the previous one}}.[[ "
+"{{mpair:next_value:previous_value|Flick up for the next page and down for "
+"the previous one|for the next page|for the previous one}}.]] {{m:choose}} "
+"reads the whole page."
+msgstr ""
+
+msgid ""
+"Flick up with three fingers for the first page, and down for the last."
+msgstr ""
+
+msgid ""
+"{{mpair:first_option:last_option|Flick up with three fingers for the first "
+"page, and down for the last|for the first page|for the last}}."
+msgstr ""
+
+msgid ""
+"Practice gestures names each gesture without moving the truck. It is on the "
+"main and pause menus. Flick down with two fingers twice to leave."
+msgstr ""
+
+msgid ""
+"Practice gestures names each gesture without moving the truck. It is on the "
+"main and pause menus. {{m:back}} twice to leave."
+msgstr ""
+
+msgid ""
+"Flick right or left to choose an app, and double tap to open it. Flick down "
+"with two fingers to return."
+msgstr ""
+
+msgid ""
+"{{mpair:next_option:previous_option|Flick right or left to choose an "
+"app|for the next app|for the previous one}}, and {{m:choose}} to open it. "
+"{{m:back}} to return."
+msgstr ""
+
+msgid ""
+"In a report, flick right or left to move through the information, and "
+"double tap to repeat what you selected. Flick down with two fingers to "
+"return to Driver apps, then to driving status."
+msgstr ""
+
+msgid ""
+"In a report, {{mpair:next_option:previous_option|flick right or left to "
+"move through the information|for the next line|for the previous one}}, and "
+"{{m:choose}} to repeat what you selected. {{m:back}} to return to Driver "
+"apps, then to driving status."
+msgstr ""
+
+msgid ""
+"Settings save as you change them. Flick right or left to choose a setting, "
+"then flick up for its next value or down for the previous one."
+msgstr ""
+
+msgid ""
+"Settings save as you change them. {{mpair:next_option:previous_option|Flick "
+"right or left to choose a setting|for the next setting|for the previous "
+"one}}[[, then {{mpair:next_value:previous_value|flick up for its next value "
+"or down for the previous one|for its next value|for the previous one}}]]."
+msgstr ""
+
+msgid "Flick up with two fingers on a setting to hear what it does."
+msgstr ""
+
+msgid "{{m:help}} on a setting to hear what it does."
+msgstr ""
+
+msgid ""
+"Drivers on duty refreshes about once a minute. Double tap a driver for "
+"their public profile. Driver directory includes drivers who are not "
+"currently playing; Check again refreshes it."
+msgstr ""
+
+msgid ""
+"Drivers on duty refreshes about once a minute. {{m:choose}} a driver for "
+"their public profile. Driver directory includes drivers who are not "
+"currently playing; Check again refreshes it."
+msgstr ""
+
+msgid ""
+"Why can I not accept a load? It may need a certificate, endorsement, or "
+"trailer you do not have. Flick up with two fingers on the load for its "
+"requirements, and Licenses and training offers the courses."
+msgstr ""
+
+msgid ""
+"Why can I not accept a load? It may need a certificate, endorsement, or "
+"trailer you do not have.[[ {{m:help}} on the load for its requirements, "
+"and]] Licenses and training offers the courses."
+msgstr ""
+
+msgid ""
+"Jobs name cargo, weight, pay, deadline, facilities, and equipment "
+"requirements. Flick up with two fingers on a job for the details. Fuel adds "
+"weight, so check the weight before filling up on a load near the limit."
+msgstr ""
+
+msgid ""
+"Jobs name cargo, weight, pay, deadline, facilities, and equipment "
+"requirements.[[ {{m:help}} on a job for the details.]] Fuel adds weight, so "
+"check the weight before filling up on a load near the limit."
+msgstr ""
+
+msgid ""
+"Facilities determine local cargo. Dispatch routes include stops for fuel "
+"and legal rest. Flick up with two fingers on a load for its requirements "
+"before you accept it."
+msgstr ""
+
+msgid ""
+"Facilities determine local cargo. Dispatch routes include stops for fuel "
+"and legal rest.[[ {{m:help}} on a load for its requirements before you "
+"accept it.]]"
+msgstr ""
+
+msgid ""
+"Everything else is on the three-finger tap list. Tap with three fingers, "
+"flick to a command, and double tap to run it."
+msgstr ""
+
+msgid ""
+"Everything else is on the three-finger tap list. Tap with three fingers, "
+"flick to a command, and {{m:choose}} to run it."
+msgstr ""
+
+#. placeholders: {control_list}
+#. one sentence of a longer line
+msgid "Everything else is on {control_list}."
+msgstr ""
+
+#. placeholders: {control_list}, {do_command_list}
+msgid ""
+"Everything else is on {control_list}. {do_command_list}, flick to a "
+"command, and double tap to run it."
+msgstr ""
+
+#. placeholders: {do_command_list}
+#. one sentence of a longer line
+msgid "{do_command_list}, flick to a command, and double tap to run it."
+msgstr ""
+
+#. placeholders: {control_list}, {do_command_list}
+msgid ""
+"Everything else is on {control_list}. {do_command_list}, flick to a "
+"command, and {{m:choose}} to run it."
+msgstr ""
+
+#. placeholders: {do_command_list}
+#. one sentence of a longer line
+msgid "{do_command_list}, flick to a command, and {{m:choose}} to run it."
+msgstr ""
+
+msgid ""
+"Open driving status with a three-finger tap, then a double tap, and choose "
+"Driver apps."
+msgstr ""
+
+msgid ""
+"Open driving status with a three-finger tap, then {{ma:choose}}, and choose "
+"Driver apps."
+msgstr ""
+
+msgid " or "
+msgstr ""
+
+msgid ", or "
+msgstr ""
+
+msgid "., and "
+msgstr ""
+
 msgid "a two-finger scrub"
+msgstr ""
+
+msgid "Scrub with two fingers"
 msgstr ""
 
 msgid "One finger"
@@ -17237,9 +17951,6 @@ msgstr "Coup vers le haut à deux doigts"
 
 msgid "Flick up with two fingers"
 msgstr ""
-
-msgid "Help"
-msgstr "Aide"
 
 msgid "Two-finger flick down"
 msgstr ""
@@ -18599,18 +19310,6 @@ msgstr ""
 msgid "Left and Right change the order of this category only."
 msgstr "Gauche et Droite changent l'ordre de cette catégorie seulement."
 
-msgid ""
-"Flick up or down to change the order of the categories and the achievements "
-"in each one."
-msgstr ""
-"Donnez un coup vers le haut ou le bas pour changer l'ordre des catégories "
-"et des succès dans chacune d'elles."
-
-msgid "Flick up or down to change the order of this category only."
-msgstr ""
-"Donnez un coup vers le haut ou le bas pour changer l'ordre de cette "
-"catégorie seulement."
-
 msgid "All assists: the truck steers. Recommended for your first drives."
 msgstr ""
 "Toutes les assistances : le camion dirige. Recommandé pour vos premières "
@@ -18736,14 +19435,6 @@ msgstr ""
 "Enter sélectionne, Escape revient en arrière. Control coupe la parole en "
 "cours."
 
-msgid ""
-"Flick right or left to move and double tap to choose. Flick down with two "
-"fingers to go back."
-msgstr ""
-"Donnez un coup vers la droite ou la gauche pour vous déplacer et touchez "
-"deux fois pour choisir. Donnez un coup vers le bas avec deux doigts pour "
-"revenir."
-
 # same as English
 msgid "Menu"
 msgstr "Menu"
@@ -18768,14 +19459,6 @@ msgid ""
 msgstr ""
 "Les flèches Up et Down lisent une ligne à la fois, Enter la répète, Escape "
 "revient en arrière."
-
-msgid ""
-"Flick right or left to read a line at a time, and double tap to repeat it. "
-"Flick down with two fingers to go back."
-msgstr ""
-"Donnez un coup vers la droite ou la gauche pour lire une ligne à la fois, "
-"et touchez deux fois pour la répéter. Donnez un coup vers le bas avec deux "
-"doigts pour revenir."
 
 msgid "Your carrier has ended your employment"
 msgstr "Votre transporteur a mis fin à votre emploi"
@@ -19124,23 +19807,6 @@ msgstr ""
 "utilise un de vos refus, qui se rechargent à votre prochaine promotion. F1 "
 "affiche les détails. Escape revient en arrière."
 
-msgid ""
-"Double tap accepts. Flick up with two fingers for job details, and tap with "
-"three fingers for the market."
-msgstr ""
-"Touchez deux fois pour accepter. Donnez un coup vers le haut avec deux "
-"doigts pour les détails de la mission, et touchez avec trois doigts pour le "
-"marché."
-
-msgid ""
-"Assigned load. Double tap accepts. Declining costs reputation and uses one "
-"of your declines, which refill at your next promotion. Flick up with two "
-"fingers for details."
-msgstr ""
-"Chargement attribué. Touchez deux fois pour accepter. Refuser coûte de la "
-"réputation et utilise un de vos refus, qui se rechargent à votre prochaine "
-"promotion. Donnez un coup vers le haut avec deux doigts pour les détails."
-
 #. placeholders: {SENIOR_LOAD_CHOICE_LEVEL}
 msgid "until level {SENIOR_LOAD_CHOICE_LEVEL}"
 msgstr "jusqu'au niveau {SENIOR_LOAD_CHOICE_LEVEL}"
@@ -19374,6 +20040,17 @@ msgstr ""
 #. one sentence of a longer line
 msgid "{summary} Double tap again to accept."
 msgstr "{summary} Touchez encore deux fois pour accepter."
+
+#. placeholders: {summary}, {choose}
+msgid ""
+"Needs an extra rest on this shift's hours. {summary} {choose} again to "
+"accept."
+msgstr ""
+
+#. placeholders: {summary}, {choose}
+#. one sentence of a longer line
+msgid "{summary} {choose} again to accept."
+msgstr ""
 
 #. placeholders: {summary}
 msgid ""
@@ -19635,16 +20312,6 @@ msgstr ""
 "extrémités. Enter répète une ligne, ou accepte sur Accepter cette mission. "
 "Escape revient au tableau des missions."
 
-msgid ""
-"Flick right or left to review the lines, and flick up or down with three "
-"fingers to jump to the ends. Flick down with two fingers to return to the "
-"dispatch board."
-msgstr ""
-"Donnez un coup vers la droite ou la gauche pour parcourir les lignes, et un "
-"coup vers le haut ou le bas avec trois doigts pour aller aux extrémités. "
-"Donnez un coup vers le bas avec deux doigts pour revenir au tableau des "
-"missions."
-
 msgid "Job details"
 msgstr "Détails de la mission"
 
@@ -19724,9 +20391,6 @@ msgstr "Détails de la mission. {current}"
 
 msgid "Enter repeats this line."
 msgstr "Enter répète cette ligne."
-
-msgid "Double tap repeats this line."
-msgstr "Touchez deux fois pour répéter cette ligne."
 
 #. placeholders: {locked}
 msgid "Cannot accept this dispatch: {locked}"
@@ -20065,9 +20729,6 @@ msgstr "Tour d'inspection terminé, {f} minutes."
 #. placeholders: {f}, {join}
 msgid "Walk-around done, {f} minutes. {join}"
 msgstr "Tour du véhicule terminé, {f} minutes. {join}"
-
-msgid "Already rested. Double tap again to sleep anyway."
-msgstr "Déjà reposé. Touchez encore deux fois pour dormir quand même."
 
 msgid "Already rested. Enter again to sleep anyway."
 msgstr "Déjà reposé. Enter de nouveau pour dormir quand même."
@@ -20709,6 +21370,10 @@ msgstr ""
 "Revenir au statut de chauffeur salarié : touchez encore deux fois pour "
 "confirmer"
 
+#. placeholders: {choose}
+msgid "Go back to company driving: {choose} again to confirm"
+msgstr ""
+
 msgid "Go back to company driving: press Enter again to confirm"
 msgstr ""
 "Revenir au statut de chauffeur salarié : appuyez de nouveau sur Enter pour "
@@ -21272,6 +21937,10 @@ msgstr ""
 msgid "Return to the terminal menu."
 msgstr "Revenir au menu du terminal."
 
+#. placeholders: {rest}, {choose}
+msgid "{rest} {choose} books it."
+msgstr ""
+
 msgid "Move to another carrier: locked"
 msgstr "Passer chez un autre transporteur : verrouillé"
 
@@ -21291,6 +21960,10 @@ msgid "Move to {carrier_name}: double tap again to confirm"
 msgstr ""
 "Passer chez {carrier_name} : touchez encore deux fois pour confirmer"
 
+#. placeholders: {carrier_name}, {choose}
+msgid "Move to {carrier_name}: {choose} again to confirm"
+msgstr ""
+
 #. placeholders: {carrier_name}
 msgid "Move to {carrier_name}: press Enter again to confirm"
 msgstr ""
@@ -21309,6 +21982,15 @@ msgstr ""
 #. one sentence of a longer line
 msgid "{menu_summary} Double tap again to move."
 msgstr "{menu_summary} Touchez encore deux fois pour changer."
+
+#. placeholders: {carrier_name}, {menu_summary}, {choose}
+msgid "{carrier_name}. {menu_summary} {choose} again to move."
+msgstr ""
+
+#. placeholders: {menu_summary}, {choose}
+#. one sentence of a longer line
+msgid "{menu_summary} {choose} again to move."
+msgstr ""
 
 #. placeholders: {carrier_name}, {menu_summary}
 msgid "{carrier_name}. {menu_summary} Press Enter again to move."
@@ -22358,11 +23040,6 @@ msgid "no major cities"
 msgstr "aucune grande ville"
 
 #. placeholders: {join}
-#. one sentence of a longer line
-msgid "Via {join}."
-msgstr "Par {join}."
-
-#. placeholders: {join}
 msgid "Via {join}. W for weather."
 msgstr "Par {join}. W pour la météo."
 
@@ -22377,6 +23054,19 @@ msgstr "Touchez avec trois doigts pour la météo."
 #. placeholders: {join}
 msgid "Via {join}. Tap with three fingers for weather."
 msgstr "Par {join}. Touchez avec trois doigts pour la météo."
+
+#. placeholders: {join}
+msgid "Via {join}."
+msgstr "Par {join}."
+
+#. placeholders: {join}, {words}
+msgid "Via {join}. {words} for weather."
+msgstr ""
+
+#. placeholders: {words}
+#. one sentence of a longer line
+msgid "{words} for weather."
+msgstr ""
 
 #. placeholders: {co_driver_name}
 msgid "Depart with {co_driver_name} driving, and ride along"
@@ -22534,10 +23224,6 @@ msgstr "Ouvrez cette carrière pour choisir quelle copie garder"
 
 msgid "Enter opens restore choices for this career."
 msgstr "Enter ouvre les choix de restauration pour cette carrière."
-
-msgid "Double tap opens restore choices for this career."
-msgstr ""
-"Touchez deux fois pour ouvrir les choix de restauration de cette carrière."
 
 msgid "Hear how cloud backup works"
 msgstr "Comprendre le fonctionnement de la sauvegarde cloud"
@@ -30419,9 +31105,6 @@ msgstr "Catégorie radio"
 msgid "Radio category: {name}"
 msgstr "Catégorie radio : {name}"
 
-msgid "Flick up or down to change it."
-msgstr "Donnez un coup vers le haut ou le bas pour le changer."
-
 msgid "Back to driving."
 msgstr "Retour à la conduite."
 
@@ -30750,12 +31433,6 @@ msgstr ""
 "Enter ouvre les détails, la distance, l'arrivée estimée et la planification "
 "de l'arrêt."
 
-msgid ""
-"Double tap opens details, distance, estimated arrival, and stop planning."
-msgstr ""
-"Touchez deux fois pour ouvrir les détails, la distance, l'arrivée estimée "
-"et la planification des arrêts."
-
 #. placeholders: {planned}
 msgid "Cancel planned stop at {planned}"
 msgstr "Annuler l'arrêt prévu à {planned}"
@@ -30840,11 +31517,6 @@ msgid ""
 msgstr ""
 "Comment jouer, ouvert à la page des touches de conduite. Gauche et Droite "
 "changent de page, Haut et Bas lisent les lignes."
-
-msgid ""
-"How to play, opened at the driving gestures page. Flick up or down to "
-"change pages, and right or left to read lines."
-msgstr ""
 
 msgid "Learn game sounds"
 msgstr "Apprendre les sons du jeu"
@@ -31375,11 +32047,6 @@ msgstr "Le moteur est coupé. La radio n'a pas de courant."
 msgid "Now playing on the tuned station. Enter asks again."
 msgstr "En cours de diffusion sur la station réglée. Enter redemande."
 
-msgid "Now playing on the tuned station. Double tap asks again."
-msgstr ""
-"En cours de diffusion sur la station réglée. Touchez deux fois pour "
-"redemander."
-
 #. placeholders: {else}, {tuned}
 msgid "Radio: {else}, tuned to {tuned}"
 msgstr "Radio : {else}, réglée sur {tuned}"
@@ -31387,14 +32054,8 @@ msgstr "Radio : {else}, réglée sur {tuned}"
 msgid "Enter switches the radio on or off."
 msgstr "Enter allume ou éteint la radio."
 
-msgid "Double tap switches the radio on or off."
-msgstr "Touchez deux fois pour allumer ou éteindre la radio."
-
 msgid "What is on the dial. Enter repeats it."
 msgstr "Ce qui passe sur le cadran. Enter le répète."
-
-msgid "What is on the dial. Double tap repeats it."
-msgstr "Ce qui passe sur le cadran. Touchez deux fois pour le répéter."
 
 msgid "Saves or removes the tuned station in favorites."
 msgstr "Ajoute ou retire la station réglée des favoris."
@@ -31408,10 +32069,6 @@ msgstr "favorites"
 
 msgid "Your saved stations. Enter on one tunes it."
 msgstr "Vos stations enregistrées. Enter sur l'une d'elles la règle."
-
-msgid "Your saved stations. Double tap one to tune it."
-msgstr ""
-"Vos stations enregistrées. Touchez-en une deux fois pour la syntoniser."
 
 msgid "Search stations"
 msgstr "Chercher des stations"
@@ -31444,18 +32101,6 @@ msgstr ""
 "Stations de Freight Fate, vos playlists et favoris, et stations proches. "
 "Enter sur l'une d'elles la règle."
 
-msgid ""
-"Freight Fate stations, your playlists and favorites, and stations nearby. "
-"Double tap one to tune it."
-msgstr ""
-"Stations de Freight Fate, vos playlists et favoris, et stations proches. "
-"Touchez-en une deux fois pour la syntoniser."
-
-msgid ""
-"Freight Fate stations, your favorites, and stations nearby. Double tap one "
-"to tune it."
-msgstr ""
-
 #. placeholders: {in_range}
 msgid "Stations in range: {in_range}"
 msgstr "Stations à portée : {in_range}"
@@ -31465,11 +32110,6 @@ msgstr "range"
 
 msgid "Every station that comes in here. Enter on one tunes it."
 msgstr "Toutes les stations captées ici. Enter sur l'une d'elles la règle."
-
-msgid "Every station that comes in here. Double tap one to tune it."
-msgstr ""
-"Toutes les stations captées ici. Touchez-en une deux fois pour la "
-"syntoniser."
 
 msgid "Suggest a station"
 msgstr "Proposer une station"
@@ -31525,9 +32165,6 @@ msgstr "{label}, à {distance_text}"
 msgid "Enter tunes this station."
 msgstr "Enter règle cette station."
 
-msgid "Double tap tunes this station."
-msgstr "Touchez deux fois pour syntoniser cette station."
-
 #. one sentence of a longer line
 msgid "Next page."
 msgstr "Page suivante."
@@ -31539,21 +32176,11 @@ msgstr "Page suivante. {next_page_preview}"
 msgid "Shows the next results. PageDown does the same."
 msgstr "Affiche les résultats suivants. PageDown fait de même."
 
-msgid "Shows the next results. A three-finger flick right does the same."
-msgstr ""
-"Affiche les résultats suivants. Un coup vers la droite avec trois doigts "
-"fait de même."
-
 msgid "Previous page"
 msgstr "Page précédente"
 
 msgid "Shows the earlier results. PageUp does the same."
 msgstr "Affiche les résultats précédents. PageUp fait de même."
-
-msgid "Shows the earlier results. A three-finger flick left does the same."
-msgstr ""
-"Affiche les résultats précédents. Un coup vers la gauche avec trois doigts "
-"fait de même."
 
 msgid "No stations here yet."
 msgstr "Pas encore de stations ici."
@@ -31568,6 +32195,22 @@ msgstr "Rien à régler dans cette liste."
 
 msgid "Go back."
 msgstr "Revenir en arrière."
+
+msgid "matches"
+msgstr "résultats"
+
+# same as English
+msgid "stations"
+msgstr "stations"
+
+#. placeholders: {page}, {words}
+#. one sentence of a longer line
+msgid "{page} {words} for the next page."
+msgstr ""
+
+#. placeholders: {title}, {count}, {what}, {page}, {words}
+msgid "{title}. {count} {what}. {page} {words} for the next page."
+msgstr ""
 
 # same as English
 #. placeholders: {count}
@@ -31686,11 +32329,6 @@ msgstr ""
 msgid "Enter lists this category. Stations in range list first."
 msgstr ""
 "Enter liste cette catégorie. Les stations à portée viennent en premier."
-
-msgid "Double tap lists this category. Stations in range list first."
-msgstr ""
-"Touchez deux fois pour lister cette catégorie. Les stations à portée sont "
-"listées en premier."
 
 msgid "Suggesting a station needs Online services on, in the Online menu."
 msgstr ""
@@ -34083,16 +34721,6 @@ msgstr ""
 "première et à la dernière. Enter répète une ligne ou active un bouton. "
 "Escape revient à la carte."
 
-msgid ""
-"Flick right or left to review each line, and flick up or down with three "
-"fingers to jump to the first and last. Flick down with two fingers to "
-"return to the map."
-msgstr ""
-"Donnez un coup vers la droite ou la gauche pour parcourir chaque ligne, et "
-"un coup vers le haut ou le bas avec trois doigts pour aller à la première "
-"et à la dernière. Donnez un coup vers le bas avec deux doigts pour revenir "
-"à la carte."
-
 msgid "Stop details"
 msgstr "Détails de l'arrêt"
 
@@ -36480,17 +37108,26 @@ msgid "A flick up with two fingers still explains it."
 msgstr "Un coup vers le haut à deux doigts l'explique quand même."
 
 #. placeholders: {name}
-#. one sentence of a longer line
-msgid "{name} is not in this copy of the game."
-msgstr "{name} n'est pas dans cette copie du jeu."
-
-#. placeholders: {name}
 msgid ""
 "{name} is not in this copy of the game. A flick up with two fingers still "
 "explains it."
 msgstr ""
 "{name} n'est pas dans cette copie du jeu. Un coup vers le haut à deux "
 "doigts l'explique quand même."
+
+#. placeholders: {name}
+msgid "{name} is not in this copy of the game."
+msgstr "{name} n'est pas dans cette copie du jeu."
+
+#. placeholders: {name}, {sentence_start}
+msgid ""
+"{name} is not in this copy of the game. {sentence_start} still explains it."
+msgstr ""
+
+#. placeholders: {sentence_start}
+#. one sentence of a longer line
+msgid "{sentence_start} still explains it."
+msgstr ""
 
 #. one sentence of a longer line
 msgid "F1 still explains it."
@@ -36906,15 +37543,6 @@ msgid ""
 msgstr ""
 "Enter propose de supprimer cette sauvegarde. Elle fonctionne toujours dans "
 "Freight Fate 1.8."
-
-msgid "Double tap offers to delete this save."
-msgstr ""
-
-msgid ""
-"Double tap offers to delete this save. It still works in Freight Fate 1.8."
-msgstr ""
-"Touchez deux fois pour proposer de supprimer cette sauvegarde. Elle "
-"fonctionne toujours dans Freight Fate 1.8."
 
 msgid "reset"
 msgstr "réinitialisation"
@@ -37418,6 +38046,10 @@ msgstr ""
 
 msgid "Flick down with two fingers twice to leave."
 msgstr "Donnez deux fois un coup vers le bas avec deux doigts pour sortir."
+
+#. placeholders: {back}
+msgid "{back} twice to leave."
+msgstr ""
 
 msgid "Escape twice within two seconds to leave."
 msgstr "Escape deux fois en moins de deux secondes pour quitter."
@@ -39440,21 +40072,9 @@ msgid ""
 msgstr ""
 
 msgid ""
-"Double tap to type a seed, a whole number. Flick up or down to roll a new "
-"one. Every synthesized piece changes with it."
-msgstr ""
-
-msgid ""
 "On, driving lines name the gesture for the next step, like Double tap to "
 "signal for the exit. Off, they leave the gesture out. Driving school always "
 "names it."
-msgstr ""
-
-msgid ""
-"Extra callouts between directions: parks, rivers, mountain passes, museums "
-"and billboards. Flick up to turn all on, or down to turn all off. The "
-"switches below pick each kind. Safety and navigation are never affected. "
-"Town names are the Place callouts row below."
 msgstr ""
 
 #. placeholders: {engine_label}
@@ -39675,9 +40295,6 @@ msgstr ""
 "pour choisir la commande qu'il déclenche en conduite. Revenez en arrière "
 "pour quitter."
 
-msgid "Double tap a gesture to choose the command it runs while driving."
-msgstr ""
-
 msgid "Gesture"
 msgstr "Geste"
 
@@ -39690,11 +40307,6 @@ msgstr ""
 msgid ""
 "Up and Down pick a command or a group, and Enter opens a group. Enter on a "
 "command puts it on the gesture. Escape keeps the one it has."
-msgstr ""
-
-msgid ""
-"Double tap a command to put it on the gesture, or a group to open it. Flick "
-"down with two fingers to keep the one it has."
 msgstr ""
 
 #. one sentence of a longer line
@@ -39725,16 +40337,6 @@ msgstr ""
 msgid ""
 "How far a swipe down travels before it becomes the emergency brake, or the "
 "parking brake when stopped. Practice gestures reads the length of each "
-"swipe down. Flick up or down to change it."
-msgstr ""
-"La longueur d'un balayage vers le bas avant qu'il devienne le frein "
-"d'urgence, ou le frein de stationnement à l'arrêt. S'entraîner aux gestes "
-"lit la longueur de chaque balayage vers le bas. Donnez un coup vers le haut "
-"ou le bas pour la changer."
-
-msgid ""
-"How far a swipe down travels before it becomes the emergency brake, or the "
-"parking brake when stopped. Practice gestures reads the length of each "
 "swipe down. D-pad Right or Left changes it."
 msgstr ""
 "La longueur d'un balayage vers le bas avant qu'il devienne le frein "
@@ -39755,12 +40357,6 @@ msgstr ""
 msgid ""
 "On, tilting the phone left or right steers, and the screen stops turning "
 "with the phone while you drive. With lane keeping on full, a tilt changes "
-"one lane. Swipes and flicks still steer. Flick up or down to change it."
-msgstr ""
-
-msgid ""
-"On, tilting the phone left or right steers, and the screen stops turning "
-"with the phone while you drive. With lane keeping on full, a tilt changes "
 "one lane. Swipes and flicks still steer. D-pad Right or Left changes it."
 msgstr ""
 
@@ -39768,12 +40364,6 @@ msgid ""
 "On, tilting the phone left or right steers, and the screen stops turning "
 "with the phone while you drive. With lane keeping on full, a tilt changes "
 "one lane. Swipes and flicks still steer. Right or Left arrow changes it."
-msgstr ""
-
-msgid ""
-"How far the phone tilts from level before it steers at all. A bigger number "
-"lets the phone shake or drift more without steering. Flick up or down to "
-"change it."
 msgstr ""
 
 msgid ""
@@ -39786,11 +40376,6 @@ msgid ""
 "How far the phone tilts from level before it steers at all. A bigger number "
 "lets the phone shake or drift more without steering. Right or Left arrow "
 "changes it."
-msgstr ""
-
-msgid ""
-"How far the phone tilts for full steering. A smaller number steers harder. "
-"Flick up or down to change it."
 msgstr ""
 
 msgid ""
@@ -39831,6 +40416,14 @@ msgid ""
 "always pauses, and cannot be moved."
 msgstr ""
 
+msgid "Menu gestures"
+msgstr ""
+
+msgid ""
+"Choose the command each gesture runs in menus. The two-finger scrub always "
+"goes back, and cannot be moved."
+msgstr ""
+
 #. placeholders: {touch_deep_swipe_points}
 msgid "Deep swipe starts at: {touch_deep_swipe_points}"
 msgstr "Le long balayage commence à : {touch_deep_swipe_points}"
@@ -39864,6 +40457,16 @@ msgstr ""
 
 msgid ""
 "A trial. Every gesture should work as before. Turn it off if one does not."
+msgstr ""
+
+msgid ""
+"Move up and down to pick a gesture, then confirm it to choose the command "
+"it runs in menus. Go back to leave."
+msgstr ""
+
+msgid ""
+"Up and Down pick a command, and Enter puts it on the gesture. Escape keeps "
+"the one it has."
 msgstr ""
 
 msgid "Leaving gesture practice."
@@ -42665,16 +43268,6 @@ msgid "Page {page} of {pages}: {title}."
 msgstr "Page {page} sur {pages} : {title}."
 
 msgid ""
-"Flick right or left to read one line at a time. Flick up for the next page "
-"and down for the previous one. Double tap reads the whole page, and a flick "
-"down with two fingers goes back."
-msgstr ""
-"Donnez un coup vers la droite ou la gauche pour lire une ligne à la fois. "
-"Un coup vers le haut pour la page suivante et vers le bas pour la "
-"précédente. Un double toucher lit toute la page, et un coup vers le bas "
-"avec deux doigts revient en arrière."
-
-msgid ""
 "D-pad Left and Right change pages, Up and Down read one line at a time. A "
 "reads the whole page, Back stops speech, and B goes back."
 msgstr ""
@@ -42895,27 +43488,6 @@ msgstr ""
 
 #. placeholders: {do_take_exit}
 msgid "{do_take_exit} to signal for an announced exit or cancel the signal."
-msgstr ""
-
-msgid ""
-"Everything else is on the three-finger tap list. Tap with three fingers, "
-"flick to a command, and double tap to run it."
-msgstr ""
-
-#. placeholders: {control_list}
-#. one sentence of a longer line
-msgid "Everything else is on {control_list}."
-msgstr ""
-
-#. placeholders: {control_list}, {do_command_list}
-msgid ""
-"Everything else is on {control_list}. {do_command_list}, flick to a "
-"command, and double tap to run it."
-msgstr ""
-
-#. placeholders: {do_command_list}
-#. one sentence of a longer line
-msgid "{do_command_list}, flick to a command, and double tap to run it."
 msgstr ""
 
 msgid ""
@@ -43236,11 +43808,6 @@ msgid ""
 "changes."
 msgstr ""
 
-msgid ""
-"Open driving status with a three-finger tap, then a double tap, and choose "
-"Driver apps."
-msgstr ""
-
 msgid "Open driving status with {{a:status}}, and choose Driver apps."
 msgstr ""
 
@@ -43408,24 +43975,8 @@ msgid "swipe left or right and hold to steer"
 msgstr ""
 
 msgid ""
-"Flick left or right with three fingers to move ten options back or forward."
-msgstr ""
-
-msgid ""
 "Settings changes driving assistance, sound, speech, and controls. Report a "
 "problem opens the report form in your browser, with your game log attached."
-msgstr ""
-
-msgid ""
-"Jobs name cargo, weight, pay, deadline, facilities, and equipment "
-"requirements. Flick up with two fingers on a job for the details. Fuel adds "
-"weight, so check the weight before filling up on a load near the limit."
-msgstr ""
-
-msgid ""
-"Facilities determine local cargo. Dispatch routes include stops for fuel "
-"and legal rest. Flick up with two fingers on a load for its requirements "
-"before you accept it."
 msgstr ""
 
 msgid ""
@@ -43492,46 +44043,6 @@ msgid ""
 "If the controller does nothing, check that Controller is enabled under "
 "Settings, Gameplay, Controls. The game uses the first controller it finds, "
 "so disconnect other controllers."
-msgstr ""
-
-msgid ""
-"Flick right or left to move to the next or previous option. Double tap "
-"chooses it. Tap reads it again."
-msgstr ""
-
-msgid ""
-"Flick down with two fingers to go back. Flick up or down with three fingers "
-"to jump to the first or last option."
-msgstr ""
-
-msgid ""
-"On a setting, flick up for its next value and down for the previous one."
-msgstr ""
-
-msgid "Flick up with two fingers to hear what the selected option does."
-msgstr ""
-
-msgid ""
-"Flick left with two fingers to repeat the latest message, then step back. "
-"Flick right with two fingers to move forward."
-msgstr ""
-
-msgid "Tap with two fingers to stop speech."
-msgstr ""
-
-msgid ""
-"In How to play, flick right or left to read one line at a time. Flick up "
-"for the next page and down for the previous one. Double tap reads the whole "
-"page."
-msgstr ""
-
-msgid ""
-"Flick up with three fingers for the first page, and down for the last."
-msgstr ""
-
-msgid ""
-"Practice gestures names each gesture without moving the truck. It is on the "
-"main and pause menus. Flick down with two fingers twice to leave."
 msgstr ""
 
 msgid ""
@@ -43732,27 +44243,8 @@ msgid ""
 msgstr ""
 
 msgid ""
-"Flick right or left to choose an app, and double tap to open it. Flick down "
-"with two fingers to return."
-msgstr ""
-
-msgid ""
-"In a report, flick right or left to move through the information, and "
-"double tap to repeat what you selected. Flick down with two fingers to "
-"return to Driver apps, then to driving status."
-msgstr ""
-
-msgid ""
-"Settings save as you change them. Flick right or left to choose a setting, "
-"then flick up for its next value or down for the previous one."
-msgstr ""
-
-msgid ""
 "Gameplay holds driving assistance, difficulty and hours, world and traffic, "
 "and controls. Audio, Speech, and Problem reports have separate choices."
-msgstr ""
-
-msgid "Flick up with two fingers on a setting to hear what it does."
 msgstr ""
 
 msgid ""
@@ -43770,18 +44262,6 @@ msgid ""
 "Driving speech chooses Standard, Quiet, or Urgent only announcements. "
 "Readouts still answer when asked. Place names and roadside chatter have "
 "separate controls."
-msgstr ""
-
-msgid ""
-"Drivers on duty refreshes about once a minute. Double tap a driver for "
-"their public profile. Driver directory includes drivers who are not "
-"currently playing; Check again refreshes it."
-msgstr ""
-
-msgid ""
-"Why can I not accept a load? It may need a certificate, endorsement, or "
-"trailer you do not have. Flick up with two fingers on the load for its "
-"requirements, and Licenses and training offers the courses."
 msgstr ""
 
 #. placeholders: {do_route}
@@ -44023,12 +44503,6 @@ msgstr ""
 "Tous les chauffeurs avec un profil public, en service ou non, et la "
 "dernière fois que chacun était en service. Enter sur un chauffeur lit son "
 "profil. Le consulter ne partage rien sur vous."
-
-msgid ""
-"Every driver with a public profile, on duty or not, and when each was last "
-"on duty. Double tap a driver to read their profile. Viewing it shares "
-"nothing about you."
-msgstr ""
 
 #. placeholders: {on_off}
 msgid "Say when drivers go on or off duty: {on_off}"
@@ -45773,6 +46247,34 @@ msgstr ""
 msgid "No change notes were provided."
 msgstr "Aucune note de version n'a été fournie."
 
+#. placeholders: {title}
+#. one sentence of a longer line
+msgid "What's new in {title}."
+msgstr "Nouveautés de {title}."
+
+#. placeholders: {title}, {notes}
+msgid ""
+"What's new in {title}. {notes} lines. "
+"{{mpair:next_option:previous_option|Flick right or left to read line by "
+"line|for the next line|for the previous one}}. {{m:choose}} reads "
+"everything, and {{ma:back}} goes back."
+msgstr ""
+
+#. placeholders: {notes}
+#. one sentence of a longer line
+msgid "{notes} lines."
+msgstr "{notes} lignes."
+
+#. one sentence of a longer line
+msgid "{{m:choose}} reads everything, and {{ma:back}} goes back."
+msgstr ""
+
+#. one sentence of a longer line
+msgid ""
+"{{mpair:next_option:previous_option|Flick right or left to read line by "
+"line|for the next line|for the previous one}}."
+msgstr ""
+
 #. one sentence of a longer line
 msgid ""
 "Double tap reads everything, and a flick down with two fingers goes back."
@@ -45785,11 +46287,6 @@ msgid "Flick right or left to read line by line."
 msgstr ""
 "Donnez un coup vers la droite ou la gauche pour lire ligne par ligne."
 
-#. placeholders: {title}
-#. one sentence of a longer line
-msgid "What's new in {title}."
-msgstr "Nouveautés de {title}."
-
 #. placeholders: {title}, {notes}
 msgid ""
 "What's new in {title}. {notes} lines. Flick right or left to read line by "
@@ -45799,11 +46296,6 @@ msgstr ""
 "Nouveautés de {title}. {notes} lignes. Donnez un coup vers la droite ou la "
 "gauche pour lire ligne par ligne. Un double toucher lit tout, et un coup "
 "vers le bas avec deux doigts revient en arrière."
-
-#. placeholders: {notes}
-#. one sentence of a longer line
-msgid "{notes} lines."
-msgstr "{notes} lignes."
 
 #. one sentence of a longer line
 msgid ""
@@ -45933,6 +46425,17 @@ msgstr "Donnez un coup vers le bas avec deux doigts pour annuler."
 #. one sentence of a longer line
 msgid "The game restarts when the download finishes."
 msgstr "Le jeu redémarre à la fin du téléchargement."
+
+#. placeholders: {title}, {size}, {back}
+msgid ""
+"Downloading {title}{size}. The game restarts when the download finishes. "
+"{back} to cancel."
+msgstr ""
+
+#. placeholders: {back}
+#. one sentence of a longer line
+msgid "{back} to cancel."
+msgstr ""
 
 #. placeholders: {title}, {size}
 msgid ""
@@ -47148,9 +47651,6 @@ msgstr "une touche sans nom"
 msgctxt "controller button"
 msgid "Back"
 msgstr "Back"
-
-msgid "back"
-msgstr "back"
 
 msgid "guide"
 msgstr "guide"
@@ -63246,12 +63746,6 @@ msgstr "coup vers la droite"
 #~ msgid "{title}. {hit_count} {else}. {page_text} PageDown for the next page."
 #~ msgstr ""
 #~ "{title}. {hit_count} {else}. {page_text} PageDown pour la page suivante."
-
-#~ msgid "stations"
-#~ msgstr "stations"
-
-#~ msgid "matches"
-#~ msgstr "résultats"
 
 #~ msgid "Reputation: {f} out of 100"
 #~ msgstr "Réputation : {f} sur 100"

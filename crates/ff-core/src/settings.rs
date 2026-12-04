@@ -716,6 +716,8 @@ settings_fields! {
     /// The same for the iPhone and iPad driving gestures
     /// (`tap=fuel;magic_tap=none`).
     touch_bindings: String = "" => str_plain,
+    /// The same for the gestures in menus (`tap=choose;double_tap=read_again`).
+    touch_menu_bindings: String = "" => str_plain,
     /// Touch feedback on iPhone and iPad gesture recognition.
     touch_haptics: bool = true => bool_strict,
     /// Whether the one-time iOS gesture-practice offer was made.

@@ -50,6 +50,7 @@ mod shortcuts;
 mod speech_voices;
 mod touch_gesture_groups;
 mod touch_gestures;
+mod touch_menu_gestures;
 mod touch_practice;
 
 pub use achievements::{
@@ -70,6 +71,7 @@ pub use settings::{
 pub use shortcuts::{ShortcutDevice, ShortcutsState};
 pub use touch_gesture_groups::{DrivingGesturesState, GestureGroupState, TouchCommandPickerState};
 pub use touch_gestures::TouchGesturesState;
+pub use touch_menu_gestures::{MenuCommandPickerState, MenuGestureGroupState, MenuGesturesState};
 pub use touch_practice::{TouchLeave, TouchLeaveEvent, TouchPracticeOfferState};
 
 pub use crate::states::main_menu_career::{

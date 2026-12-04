@@ -46,6 +46,9 @@ pub use touch::{
     touch_rows, touch_second_finger, touch_slots, Carry, PairWords, Practice, TouchCommand,
     TouchForm, TouchGroup, TouchLayer, TouchRow, TouchSet,
 };
+pub use touch::{
+    menu_follows, menu_row, MenuCommand, MenuRow, MenuSet, MENU_GROUPS, MENU_ROWS, MUST_KEEP,
+};
 
 /// One discrete driving control a player can move to another key or button.
 ///
@@ -762,6 +765,8 @@ pub type Rebind = hearken::bindings::Rebind<Action>;
 pub struct KeyBindings {
     inner: hearken::bindings::KeyBindings<Action>,
     touch: HashMap<Gesture, TouchCommand>,
+    /// The menu gestures the player moved ([`MenuCommand`]).
+    touch_menu: HashMap<Gesture, MenuCommand>,
 }
 
 impl KeyBindings {
@@ -776,6 +781,7 @@ impl KeyBindings {
             // Keeps a move only for a control the device has, as before.
             inner: hearken::bindings::KeyBindings::from_parts(keys, pad),
             touch: touch::parse_touch(&settings.touch_bindings),
+            touch_menu: touch::parse_menu(&settings.touch_menu_bindings),
         }
     }
 
@@ -794,16 +800,18 @@ impl KeyBindings {
         settings.key_bindings = keys.join(";");
         settings.pad_bindings = pad.join(";");
         settings.touch_bindings = touch::saved_touch(&self.touch);
+        settings.touch_menu_bindings = touch::saved_menu(&self.touch_menu);
     }
 
     /// True when nothing has been moved from its default.
     pub fn is_default(&self) -> bool {
-        self.inner.is_default() && self.touch.is_empty()
+        self.inner.is_default() && self.touch.is_empty() && self.touch_menu.is_empty()
     }
 
     pub fn reset(&mut self) {
         self.inner.reset();
         self.touch.clear();
+        self.touch_menu.clear();
     }
 
     pub fn reset_keys(&mut self) {

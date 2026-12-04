@@ -25,6 +25,7 @@ use ff_core::pyfmt::{fmt_f, fmt_grouped};
 use ff_core::sim::hos::limits;
 
 use crate::app::{GameContext, Say, SharedState};
+use crate::bindings::{MenuCommand, TouchForm};
 use crate::impl_state_for_menu;
 use crate::meaningful_play::MeaningfulPlayReason;
 use crate::states::base::{InputEvent, Key, Menu, MenuCore, MenuItem};
@@ -672,9 +673,15 @@ impl JobBoardState {
             ctx.audio.play("ui/warning");
             let summary = profile(ctx).hos.hours_summary(&ctx.settings.hos_mode);
             if ctx.touch_hints() {
-                ctx.say(&format!(
-                    "Needs an extra rest on this shift's hours. {summary} Double tap again to accept."
-                ));
+                let line = match ctx.bindings.menu_moved(MenuCommand::Choose, TouchForm::Opening) {
+                    None => format!(
+                        "Needs an extra rest on this shift's hours. {summary} Double tap again to accept."
+                    ),
+                    Some(choose) => format!(
+                        "Needs an extra rest on this shift's hours. {summary} {choose} again to accept."
+                    ),
+                };
+                ctx.say(&line);
             } else {
                 ctx.say(&format!(
                     "Needs an extra rest on this shift's hours. {summary} Enter again to accept."

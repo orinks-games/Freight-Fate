@@ -22,7 +22,8 @@ use crate::touch::Gesture;
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum TouchLayer {
     Driving,
-    /// No rows yet: menu gestures keep their fixed meaning for now.
+    /// Menus have rows and commands of their own ([`super::MenuRow`],
+    /// [`super::MenuCommand`]), so no row of this table is in this layer.
     Menus,
 }
 

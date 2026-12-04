@@ -712,7 +712,7 @@ pub fn apply(ctx: &mut GameContext, scenario: &Scenario) -> Result<Vec<String>, 
     if scenario.settings.keys().any(|name| {
         matches!(
             name.as_str(),
-            "key_bindings" | "pad_bindings" | "touch_bindings"
+            "key_bindings" | "pad_bindings" | "touch_bindings" | "touch_menu_bindings"
         )
     }) {
         ctx.apply_bindings();

@@ -5,7 +5,8 @@
 //! `settings_actions`.
 
 use crate::states::base::{
-    default_announce_entry, default_handle_controller, default_handle_event, default_handle_gesture,
+    default_announce_entry, default_handle_controller, default_handle_event,
+    default_handle_menu_command,
 };
 use crate::touch::Gesture;
 use std::rc::Rc;
@@ -13,6 +14,7 @@ use std::rc::Rc;
 use ff_core::settings::{lane_keeping_to_legacy, Settings};
 
 use crate::app::{active_log_path, GameContext, Say};
+use crate::bindings::MenuCommand;
 use crate::impl_state_for_menu;
 use crate::states::base::{InputEvent, Key, Menu, MenuCore, MenuItem};
 
@@ -575,9 +577,14 @@ impl Menu for SettingsCategoryState {
         default_handle_controller(self, ctx, event);
     }
 
-    fn handle_gesture(&mut self, ctx: &mut GameContext, gesture: Gesture) -> bool {
+    fn handle_gesture(&mut self, ctx: &mut GameContext, _gesture: Gesture) -> bool {
         self.step_rows_wait(ctx, RowsEvent::OtherInput);
-        default_handle_gesture(self, ctx, gesture)
+        false
+    }
+
+    fn handle_menu_command(&mut self, ctx: &mut GameContext, command: MenuCommand) -> bool {
+        self.step_rows_wait(ctx, RowsEvent::OtherInput);
+        default_handle_menu_command(self, ctx, command)
     }
 
     /// D-pad left/right on a controller maps to the same per-item adjust.

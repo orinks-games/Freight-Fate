@@ -39,8 +39,8 @@ mod menu;
 
 pub use menu::{
     default_announce_entry, default_enter, default_go_back, default_handle_controller,
-    default_handle_event, default_handle_gesture, DynamicLabel, Label, Menu, MenuAction, MenuCore,
-    MenuItem, SimpleMenuState, DEFAULT_INTRO_HELP, TOUCH_INTRO_HELP,
+    default_handle_event, default_handle_menu_command, DynamicLabel, Label, Menu, MenuAction,
+    MenuCore, MenuItem, SimpleMenuState, DEFAULT_INTRO_HELP, TOUCH_INTRO_HELP,
 };
 
 // -- spoken helpers ---------------------------------------------------------------
@@ -251,6 +251,17 @@ pub trait State: AsAny {
     /// A touch gesture this screen answers itself. `false` (every screen but
     /// the drive) has the app press the gesture's key instead.
     fn handle_gesture(&mut self, _ctx: &mut GameContext, _gesture: Gesture) -> bool {
+        false
+    }
+
+    /// A menu command a touch gesture ran on this screen, which the screen
+    /// answers itself (reading the row again, resuming from pause). `false`
+    /// has the app press the command's key, if it has one.
+    fn handle_menu_command(
+        &mut self,
+        _ctx: &mut GameContext,
+        _command: crate::bindings::MenuCommand,
+    ) -> bool {
         false
     }
 
@@ -686,9 +697,13 @@ impl State for TimedMessageState {
         }
     }
 
-    /// A tap reads the status again, as Enter does.
-    fn handle_gesture(&mut self, ctx: &mut GameContext, gesture: Gesture) -> bool {
-        if gesture != Gesture::Tap {
+    /// Read it again reads the status again, as Enter does.
+    fn handle_menu_command(
+        &mut self,
+        ctx: &mut GameContext,
+        command: crate::bindings::MenuCommand,
+    ) -> bool {
+        if command != crate::bindings::MenuCommand::ReadAgain {
             return false;
         }
         ctx.say(&self.status);
