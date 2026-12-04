@@ -1,5 +1,5 @@
 use super::*;
-use crate::bindings::touch_rows;
+use crate::bindings::{touch_row, touch_rows};
 
 fn run(action: Action) -> TouchCommand {
     TouchCommand::Action(action)
@@ -90,6 +90,7 @@ fn a_command_with_no_gesture_names_the_list_or_nothing() {
     );
     b.set_touch_command(Gesture::MagicTap, TouchCommand::Nothing);
     assert_eq!(exit_line(&b), None);
+    b.set_touch_command(Gesture::TwoFingerSwipeUp, TouchCommand::Nothing);
     assert_eq!(b.touch_words(TouchCommand::Help, TouchForm::Noun), None);
 }
 
@@ -197,10 +198,16 @@ fn moved_lane_flicks_are_named_one_by_one() {
                 .to_string()
         )
     );
+    // With the double tap back on Pause, a second finger's flick right
+    // while holding gas still changes lanes right.
     b.set_touch_command(Gesture::MagicTap, TouchCommand::Pause);
     assert_eq!(
         b.lane_change_words(TouchForm::Mid),
-        PairWords::Moved("tap with two fingers to change lanes left".to_string())
+        PairWords::Moved(
+            "tap with two fingers to change lanes left, or hold gas and flick right with a \
+             second finger to change lanes right"
+                .to_string()
+        )
     );
 }
 
@@ -238,9 +245,14 @@ fn a_moved_hold_never_says_hold_twice() {
     );
     b.set_touch_command(Gesture::HornHoldBegan, run(Action::EmergencyBrake));
     assert_eq!(
+        b.hint_touch_phrase("emergency_brake"),
+        None,
+        "its default hold still runs it, so the table's words stand"
+    );
+    b.set_touch_command(Gesture::DeepSwipeDownBegan, TouchCommand::Nothing);
+    assert_eq!(
         b.hint_touch_phrase("emergency_brake").as_deref(),
-        Some("a deep swipe down"),
-        "its default hold still runs it, and comes first"
+        Some("a two-finger hold")
     );
 }
 

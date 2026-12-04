@@ -473,9 +473,10 @@ fn the_fixed_hints_follow_the_table() {
         b.hint_touch_phrase("stop_event_voice").as_deref(),
         Some("a three-finger flick up")
     );
+    // The list moved to the two-finger double tap, and its name follows.
     assert_eq!(
         b.hint_touch_phrase("help").as_deref(),
-        Some("Driving help from the three-finger tap list")
+        Some("Driving help from the two-finger double tap list")
     );
     assert_eq!(
         b.hint_touch_phrase("status_menu").as_deref(),
