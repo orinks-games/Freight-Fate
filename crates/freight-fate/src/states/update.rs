@@ -13,8 +13,8 @@ use std::sync::{Arc, Mutex};
 use ff_core::pyfmt::fmt_f;
 use ff_core::settings::Settings;
 
-use crate::bindings::{MenuCommand, TouchForm};
 use crate::app::{version, GameContext, Say};
+use crate::bindings::{MenuCommand, TouchForm};
 use crate::impl_state_for_menu;
 use crate::states::base::{InputEvent, Key, Menu, MenuCore, MenuItem, State};
 use crate::updater::{self, DownloadError, Install, Phase, Staged, UpdateInfo};
@@ -834,7 +834,10 @@ impl State for UpdateDownloadState {
             .map(|mb| format!(", {mb}"))
             .unwrap_or_default();
         if ctx.touch_hints() {
-            let line = match ctx.bindings.menu_moved(MenuCommand::Back, TouchForm::Opening) {
+            let line = match ctx
+                .bindings
+                .menu_moved(MenuCommand::Back, TouchForm::Opening)
+            {
                 None => format!(
                     "Downloading {}{size}. The game restarts when the download \
                      finishes. Flick down with two fingers to cancel.",

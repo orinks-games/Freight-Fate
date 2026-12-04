@@ -24,8 +24,8 @@ use ff_core::sim::driving_modes::tuning_for_time_scale;
 use ff_core::sim::hos;
 use ff_core::sim::timezones::to_local;
 
-use crate::bindings::{MenuCommand, TouchForm};
 use crate::app::GameContext;
+use crate::bindings::{MenuCommand, TouchForm};
 use crate::impl_state_for_menu;
 use crate::meaningful_play::MeaningfulPlayReason;
 use crate::states::base::{Label, Menu, MenuCore, MenuItem};

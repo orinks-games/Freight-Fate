@@ -1,9 +1,9 @@
 //! The spoken manual: `HELP_PAGES` and the page-by-page, line-by-line
 //! [`HelpState`] reader (port of `freight_fate/states/main_menu_help.py`).
 
-use crate::bindings::MenuCommand;
 use crate::app::GameContext;
 use crate::bindings::Action;
+use crate::bindings::MenuCommand;
 use crate::states::base::{InputEvent, Key, State};
 use crate::states::main_menu::ShortcutDevice;
 

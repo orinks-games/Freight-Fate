@@ -10,8 +10,8 @@ use ff_core::models::carrier_move::{
 use ff_core::models::start_options::CareerStartOption;
 
 use super::{save_business_change, BusinessStatusState};
-use crate::bindings::{MenuCommand, TouchForm};
 use crate::app::GameContext;
+use crate::bindings::{MenuCommand, TouchForm};
 use crate::states::base::{Label, Menu, MenuItem};
 use crate::states::city::{profile, profile_mut};
 
@@ -69,7 +69,10 @@ impl BusinessStatusState {
         if self.move_armed != Some(option.key) {
             self.move_armed = Some(option.key);
             if ctx.touch_hints() {
-                let line = match ctx.bindings.menu_moved(MenuCommand::Choose, TouchForm::Opening) {
+                let line = match ctx
+                    .bindings
+                    .menu_moved(MenuCommand::Choose, TouchForm::Opening)
+                {
                     None => format!(
                         "{}. {} Double tap again to move.",
                         option.carrier_name, option.menu_summary

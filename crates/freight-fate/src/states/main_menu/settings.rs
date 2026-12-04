@@ -5,15 +5,16 @@
 //! `settings_actions`.
 
 use crate::states::base::{
-    default_announce_entry, default_handle_controller, default_handle_event, default_handle_menu_command,
+    default_announce_entry, default_handle_controller, default_handle_event,
+    default_handle_menu_command,
 };
 use crate::touch::Gesture;
 use std::rc::Rc;
 
 use ff_core::settings::{lane_keeping_to_legacy, Settings};
 
-use crate::bindings::MenuCommand;
 use crate::app::{active_log_path, GameContext, Say};
+use crate::bindings::MenuCommand;
 use crate::impl_state_for_menu;
 use crate::states::base::{InputEvent, Key, Menu, MenuCore, MenuItem};
 

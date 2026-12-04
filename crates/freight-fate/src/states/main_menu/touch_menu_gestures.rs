@@ -60,9 +60,12 @@ impl Menu for MenuGesturesState {
         let mut items: Vec<MenuItem<Self>> = MENU_GROUPS
             .into_iter()
             .map(|group| {
-                MenuItem::new(group.label(), move |_s: &mut Self, ctx: &mut GameContext| {
-                    ctx.push_state(MenuGestureGroupState::new(group));
-                })
+                MenuItem::new(
+                    group.label(),
+                    move |_s: &mut Self, ctx: &mut GameContext| {
+                        ctx.push_state(MenuGestureGroupState::new(group));
+                    },
+                )
             })
             .collect();
         items.push(MenuItem::new("Back", |s: &mut Self, ctx| s.go_back(ctx)));
@@ -242,4 +245,3 @@ impl Menu for MenuCommandPickerState {
 }
 
 impl_state_for_menu!(MenuCommandPickerState);
-

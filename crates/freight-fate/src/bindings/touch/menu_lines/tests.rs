@@ -13,10 +13,16 @@ fn every_template_reads_its_placeholders() {
                 assert!(!token.commands().is_empty());
             } else {
                 // Only How to play's own placeholders are left unread.
-                assert!(today.contains("{{"), "unreadable placeholder in: {template}");
+                assert!(
+                    today.contains("{{"),
+                    "unreadable placeholder in: {template}"
+                );
             }
         }
-        assert_eq!(template.matches("[[").count(), template.matches("]]").count());
+        assert_eq!(
+            template.matches("[[").count(),
+            template.matches("]]").count()
+        );
     }
 }
 
@@ -41,10 +47,7 @@ fn commands_that_may_lose_their_gesture_sit_in_a_part() {
             .collect();
         if commands.iter().any(|c| !always.contains(c)) {
             // A line about one such command alone may drop out whole.
-            assert!(
-                commands.iter().all(|c| !always.contains(c)),
-                "{template}"
-            );
+            assert!(commands.iter().all(|c| !always.contains(c)), "{template}");
         }
     }
 }
@@ -69,7 +72,11 @@ fn templates_read_as_today_at_the_default() {
         if reworded.iter().any(|start| today.starts_with(start)) {
             continue;
         }
-        assert_eq!(b.render_menu(template).as_deref(), Some(*today), "{template}");
+        assert_eq!(
+            b.render_menu(template).as_deref(),
+            Some(*today),
+            "{template}"
+        );
     }
 }
 

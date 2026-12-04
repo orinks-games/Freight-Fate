@@ -324,7 +324,12 @@ impl KeyBindings {
     /// with no menu row. The one place a menu gesture becomes a command.
     pub fn menu_command(&self, gesture: Gesture) -> Option<MenuCommand> {
         let row = menu_row(gesture)?;
-        Some(self.touch_menu.get(&gesture).copied().unwrap_or(row.default))
+        Some(
+            self.touch_menu
+                .get(&gesture)
+                .copied()
+                .unwrap_or(row.default),
+        )
     }
 
     fn menu_row_runs(&self, row: &MenuRow, command: MenuCommand) -> bool {

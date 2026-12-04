@@ -32,9 +32,9 @@ use ff_core::sim::trip_traffic::TrafficProvider;
 use ff_core::sim::vehicle::TruckState;
 use ff_core::sim::weather::WeatherSystem;
 
-use crate::bindings::{MenuCommand, TouchForm};
 use crate::app::GameContext;
 use crate::audio::facility_ambient_key;
+use crate::bindings::{MenuCommand, TouchForm};
 use crate::discord_presence::PresenceState;
 use crate::impl_state_for_menu;
 use crate::meaningful_play::MeaningfulPlayReason;

@@ -326,9 +326,10 @@ impl State for InputPracticeState {
         }
         // The core rule first: every gesture below is an example of it.
         let leave_line;
-        let moved_back = ctx
-            .bindings
-            .menu_moved(crate::bindings::MenuCommand::Back, crate::bindings::TouchForm::Opening);
+        let moved_back = ctx.bindings.menu_moved(
+            crate::bindings::MenuCommand::Back,
+            crate::bindings::TouchForm::Opening,
+        );
         let leave = if touch {
             match &moved_back {
                 None => "Flick down with two fingers twice to leave.",

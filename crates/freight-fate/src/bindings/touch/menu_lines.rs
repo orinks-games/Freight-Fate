@@ -342,17 +342,18 @@ impl<'a> Token<'a> {
                 if b.menu_at_default(first) && b.menu_at_default(second) {
                     today.to_string()
                 } else {
-                    let parts: Vec<String> = [(first, form, tails[0]), (second, TouchForm::Mid, tails[1])]
-                        .into_iter()
-                        .filter_map(|(command, form, tail)| {
-                            let words = b.menu_words(command, form)?;
-                            Some(if tail.is_empty() {
-                                words
-                            } else {
-                                format!("{words} {tail}")
+                    let parts: Vec<String> =
+                        [(first, form, tails[0]), (second, TouchForm::Mid, tails[1])]
+                            .into_iter()
+                            .filter_map(|(command, form, tail)| {
+                                let words = b.menu_words(command, form)?;
+                                Some(if tail.is_empty() {
+                                    words
+                                } else {
+                                    format!("{words} {tail}")
+                                })
                             })
-                        })
-                        .collect();
+                            .collect();
                     let joiner = if tails.iter().all(|tail| tail.is_empty()) {
                         " or "
                     } else {

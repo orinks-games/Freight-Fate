@@ -4,8 +4,8 @@
 use ff_core::pyfmt::{fmt_f, fmt_grouped};
 use ff_core::sim::hos::{duration_text, HosClock};
 
-use crate::bindings::MenuCommand;
 use crate::app::{GameContext, Say};
+use crate::bindings::MenuCommand;
 use crate::controller::{ControllerAction, ControllerButton};
 use crate::discord_presence::PresenceState;
 use crate::impl_state_for_menu;

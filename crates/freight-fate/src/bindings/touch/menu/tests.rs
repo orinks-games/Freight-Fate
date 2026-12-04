@@ -26,7 +26,10 @@ fn every_menu_row_borrows_a_driving_row_and_its_saved_id() {
 #[test]
 fn every_command_but_nothing_has_one_default_row() {
     for command in MenuCommand::ALL {
-        let rows = MENU_ROWS.iter().filter(|row| row.default == command).count();
+        let rows = MENU_ROWS
+            .iter()
+            .filter(|row| row.default == command)
+            .count();
         match command {
             MenuCommand::Nothing => assert_eq!(rows, 3),
             _ => assert_eq!(rows, 1, "{command:?}"),
@@ -82,9 +85,15 @@ fn the_defaults_are_the_table_in_the_brief() {
 fn a_swipe_and_hold_follows_the_flick_in_its_direction() {
     assert_eq!(menu_follows(Gesture::HoldUpperBegan), Gesture::SwipeUp);
     assert_eq!(menu_follows(Gesture::HoldLowerBegan), Gesture::SwipeDown);
-    assert_eq!(menu_follows(Gesture::DeepSwipeDownBegan), Gesture::SwipeDown);
+    assert_eq!(
+        menu_follows(Gesture::DeepSwipeDownBegan),
+        Gesture::SwipeDown
+    );
     assert_eq!(menu_follows(Gesture::HoldLeftBegan), Gesture::SwipeLeft);
-    assert_eq!(menu_follows(Gesture::SecondSteerLeftBegan), Gesture::SwipeLeft);
+    assert_eq!(
+        menu_follows(Gesture::SecondSteerLeftBegan),
+        Gesture::SwipeLeft
+    );
     assert_eq!(menu_follows(Gesture::HoldRightBegan), Gesture::SwipeRight);
     assert_eq!(
         menu_follows(Gesture::SecondSteerRightBegan),
@@ -101,7 +110,10 @@ fn a_moved_row_runs_its_new_command_and_saves_only_the_move() {
         MenuSet::Set
     );
     assert_eq!(b.menu_command(Gesture::Tap), Some(MenuCommand::Choose));
-    assert_eq!(b.menu_command(Gesture::DoubleTap), Some(MenuCommand::Choose));
+    assert_eq!(
+        b.menu_command(Gesture::DoubleTap),
+        Some(MenuCommand::Choose)
+    );
     assert!(!b.menu_runs(MenuCommand::ReadAgain));
     assert_eq!(b.menu_saved(), "tap=choose");
     // Back to its default, the entry goes.
@@ -167,7 +179,11 @@ fn each_command_that_must_keep_a_gesture_is_refused_with_nothing_to_swap() {
 #[test]
 fn a_saved_layout_without_a_command_that_must_keep_a_gesture_is_repaired() {
     for (saved, gesture, command) in [
-        ("swipe_right=help", Gesture::SwipeRight, MenuCommand::NextOption),
+        (
+            "swipe_right=help",
+            Gesture::SwipeRight,
+            MenuCommand::NextOption,
+        ),
         (
             "swipe_left=help",
             Gesture::SwipeLeft,

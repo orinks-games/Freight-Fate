@@ -16,9 +16,9 @@ use ff_core::lane_guide_tone::register_lane_guide_tone;
 use ff_core::sound_catalog::demo::{DemoAudio, SoundDemo};
 use ff_core::sound_catalog::{SoundCategory, SoundEntry, CATALOG};
 
-use crate::bindings::{MenuCommand, TouchForm};
 use crate::app::{GameContext, Say};
 use crate::audio::{asset_length_s, Audio};
+use crate::bindings::{MenuCommand, TouchForm};
 use crate::impl_state_for_menu;
 use crate::states::base::{Menu, MenuCore, MenuItem};
 use crate::states::driving_core::siren::register_enforcement_sounds;

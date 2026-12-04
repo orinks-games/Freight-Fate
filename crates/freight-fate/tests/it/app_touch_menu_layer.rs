@@ -66,7 +66,10 @@ fn a_moved_flick_moves_through_a_list_and_its_holds_follow_it() {
 fn choose_on_a_tap_chooses_and_the_old_double_tap_reads_again() {
     let mut app = on_touch();
     app.push_state(three_rows());
-    assert_eq!(set(&mut app, Gesture::Tap, MenuCommand::Choose), MenuSet::Set);
+    assert_eq!(
+        set(&mut app, Gesture::Tap, MenuCommand::Choose),
+        MenuSet::Set
+    );
     set(&mut app, Gesture::DoubleTap, MenuCommand::ReadAgain);
     app.dispatch_gesture(Gesture::SwipeRight);
     app.clear_speech();
@@ -95,7 +98,11 @@ fn read_it_again_on_another_gesture_reads_a_list_a_manual_and_a_status() {
     // A line in How to play.
     let mut app = on_touch();
     app.push_state(HelpState::new());
-    set(&mut app, Gesture::ThreeFingerHoldBegan, MenuCommand::ReadAgain);
+    set(
+        &mut app,
+        Gesture::ThreeFingerHoldBegan,
+        MenuCommand::ReadAgain,
+    );
     app.dispatch_gesture(Gesture::SwipeRight);
     let line = app.main_lines().last().cloned().unwrap_or_default();
     app.clear_speech();
@@ -105,7 +112,13 @@ fn read_it_again_on_another_gesture_reads_a_list_a_manual_and_a_status() {
 
     // The status of a timed message.
     let mut app = on_touch();
-    app.push_state(TimedMessageState::new("Wait", "Waiting.", "Still waiting.", 60.0, |_| {}));
+    app.push_state(TimedMessageState::new(
+        "Wait",
+        "Waiting.",
+        "Still waiting.",
+        60.0,
+        |_| {},
+    ));
     set(&mut app, Gesture::RotateLeft, MenuCommand::ReadAgain);
     app.clear_speech();
     app.dispatch_gesture(Gesture::RotateLeft);
@@ -135,7 +148,13 @@ fn with_every_row_it_may_lose_on_nothing_the_scrub_and_voiceover_still_work() {
     for command in freight_fate::bindings::MUST_KEEP {
         assert!(app.ctx.bindings.menu_runs(command), "{command:?}");
     }
-    app.push_state(TimedMessageState::new("Under", "Under.", "Under.", 60.0, |_| {}));
+    app.push_state(TimedMessageState::new(
+        "Under",
+        "Under.",
+        "Under.",
+        60.0,
+        |_| {},
+    ));
     app.push_state(three_rows());
     app.push_state(three_rows());
     // VoiceOver's swipes move, its double tap chooses nothing harmful,
@@ -228,7 +247,10 @@ fn the_menu_gestures_screen_swaps_refuses_saves_and_resets() {
         "Flick up: Next value",
         "Flick right: Next option",
     ] {
-        assert!(labels.iter().any(|l| l == wanted), "{wanted:?} in {labels:#?}");
+        assert!(
+            labels.iter().any(|l| l == wanted),
+            "{wanted:?} in {labels:#?}"
+        );
     }
 
     // A plain change, and the command it left.
@@ -239,7 +261,10 @@ fn the_menu_gestures_screen_swaps_refuses_saves_and_resets() {
     assert_eq!(picker.len(), 18);
     harness.select_menu_item("Choose");
     assert!(harness.state_is::<MenuGestureGroupState>());
-    assert!(said(&harness, "Tap now runs Choose. Read it again has no gesture now."));
+    assert!(said(
+        &harness,
+        "Tap now runs Choose. Read it again has no gesture now."
+    ));
     assert_eq!(harness.app.ctx.settings.touch_menu_bindings, "tap=choose");
 
     // A swap: Help on flick left, Previous option's only gesture.

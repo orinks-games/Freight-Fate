@@ -24,8 +24,8 @@ use ff_core::models::trailers::{
 use ff_core::pyfmt::{fmt_f, fmt_grouped};
 use ff_core::sim::hos::limits;
 
-use crate::bindings::{MenuCommand, TouchForm};
 use crate::app::{GameContext, Say, SharedState};
+use crate::bindings::{MenuCommand, TouchForm};
 use crate::impl_state_for_menu;
 use crate::meaningful_play::MeaningfulPlayReason;
 use crate::states::base::{InputEvent, Key, Menu, MenuCore, MenuItem};
