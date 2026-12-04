@@ -1,10 +1,21 @@
 // -- Windshield clarity and wipers (Alt+W, V, cues, auto_wipers, visuals) ----
 
+fn warm_clear_drive(app: &mut TestApp) -> DrivingState {
+    let mut d = a_drive(app);
+    // Pin a warm July afternoon (day 200, 3 PM) with clear glass so March 21
+    // dawn cold-start frost/fog does not mask exterior rain/wiper checks.
+    d.trip.weather.game_hours =
+        Some((200.0 - ff_core::sim::season::CAREER_START_DAY_OF_YEAR) * 24.0 + 15.0);
+    d.cab.set_windshield_clarity(1.0);
+    d.trip.windshield_clarity = 1.0;
+    d
+}
+
 #[test]
 fn test_alt_w_cycles_wipers_with_two_word_confirmations_and_respects_ignition() {
     let mut app = TestApp::new();
     let audio = app.record_audio();
-    let mut d = a_drive(&mut app);
+    let mut d = warm_clear_drive(&mut app);
     d.trip.truck.engine_on = false;
     d.trip.weather.current = WeatherKind::HeavyRain;
     app.clear_speech();
@@ -49,7 +60,7 @@ fn test_rain_snow_rain_on_glass_wet_swipe_and_dry_squeak() {
     let mut app = TestApp::new();
     app.ctx.settings.auto_wipers = false;
     let audio = app.record_audio();
-    let mut d = a_drive(&mut app);
+    let mut d = warm_clear_drive(&mut app);
     d.trip.truck.engine_on = true;
     d.trip.truck.velocity_mps = mph_to_mps(65.0);
     d.trip.weather.current = WeatherKind::HeavyRain;
@@ -132,7 +143,7 @@ fn test_weather_key_and_status_keep_outside_weather_truthful_and_speak_non_clear
     use ff_core::sim::cab::Glass;
 
     let mut app = TestApp::new();
-    let mut d = a_drive(&mut app);
+    let mut d = warm_clear_drive(&mut app);
     d.trip.weather.current = WeatherKind::HeavyRain;
 
     app.clear_speech();
@@ -275,7 +286,7 @@ fn test_auto_wipers_matches_rain_clears_residual_and_restores_across_co_driver_h
     app.ctx.settings.apply_driving_assistance_preset("all");
     assert!(app.ctx.settings.auto_wipers);
 
-    let mut d = a_drive(&mut app);
+    let mut d = warm_clear_drive(&mut app);
     d.trip.truck.engine_on = true;
     d.trip.truck.velocity_mps = mph_to_mps(65.0);
     d.trip.weather.current = WeatherKind::HeavyRain;
@@ -327,7 +338,7 @@ fn test_drive_view_captures_driver_visibility_and_windshield_hud_pills() {
     use freight_fate::visuals::scene_drive::DriveView;
 
     let mut app = TestApp::new();
-    let mut d = a_drive(&mut app);
+    let mut d = warm_clear_drive(&mut app);
     d.trip.weather.current = WeatherKind::Clear;
     d.cab.set_windshield_clarity(1.0);
     let clear_view = DriveView::capture(&d, &app.ctx);

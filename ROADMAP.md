@@ -8012,9 +8012,7 @@ design, each with the director's pick.
       restore it; a glass that is not clear blurs the lane sound and, if
       the owner agrees, shortens sight as fog does. A driving assistance
       row runs the wipers for a driver who wants help.
-- [ ] Step 3: frost, fog and the heat. The fan on heat clears and
-      prevents frost, the fan on heat or air clears fog; a truck parked
-      cold with the engine off starts frosted.
+- [x] Step 3: frost, fog and the heat. Frost below freezing (accelerated below 0 °F) and cold-wet interior fog below 10 °C lower clarity and speak onset/clear cues gated by driving speech verbosity; Heat (window up) clears frost, Heat or AC clears fog, wipers clear exterior wet only, parked cold starts begin frosted, and Automatic climate clears it on All assists.
 - [ ] Step 4: resting in the cold. A rest in the truck in hard cold or
       heat idles the engine and the fuel is charged, said once at waking.
       A winter package upgrade (block heater, bunk heater, heated glass)

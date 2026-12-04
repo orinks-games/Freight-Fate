@@ -20,6 +20,15 @@ impl DrivingState {
     pub fn step_cab_fan(&mut self, ctx: &mut GameContext) {
         let was_on = self.cab.compressor_on();
         let line = self.cab.step_fan();
+        if ctx.settings.auto_climate {
+            self.auto_climate_synced = Some(ff_core::sim::cab::recommended_climate(
+                self.trip.weather.temperature_c(),
+                self.trip.weather.current,
+                self.cab.windshield_frost(),
+                self.cab.windshield_fog(),
+            ));
+            self.auto_climate_engaged = false;
+        }
         self.click_compressor_if_engaged(ctx, was_on);
         ctx.say_with(line, Say::new().category(SpeechCategory::Confirmation));
     }
@@ -27,6 +36,15 @@ impl DrivingState {
     pub fn toggle_cab_climate(&mut self, ctx: &mut GameContext) {
         let was_on = self.cab.compressor_on();
         let line = self.cab.toggle_mode();
+        if ctx.settings.auto_climate {
+            self.auto_climate_synced = Some(ff_core::sim::cab::recommended_climate(
+                self.trip.weather.temperature_c(),
+                self.trip.weather.current,
+                self.cab.windshield_frost(),
+                self.cab.windshield_fog(),
+            ));
+            self.auto_climate_engaged = false;
+        }
         self.click_compressor_if_engaged(ctx, was_on);
         ctx.say_with(line, Say::new().category(SpeechCategory::Confirmation));
     }
@@ -37,7 +55,7 @@ impl DrivingState {
             let weather = self.trip.weather.current;
             let speed = self.trip.truck.velocity_mps;
             let needs_clear = ff_core::sim::cab::wetting_rate_per_s(weather, speed) == 0.0
-                && self.cab.windshield_clarity() < 1.0;
+                && self.cab.windshield_wet_clarity() < 1.0;
             self.auto_wipers_synced = Some((weather, needs_clear));
         }
         ctx.say_with(line, Say::new().category(SpeechCategory::Confirmation));

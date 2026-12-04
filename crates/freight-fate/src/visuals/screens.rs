@@ -152,6 +152,9 @@ pub fn showcase() -> DriveView {
             deadhead: false,
             wipers: ff_core::sim::cab::Wipers::Off,
             glass: ff_core::sim::cab::Glass::Clear,
+            glass_issue: ff_core::sim::cab::GlassIssue::Clear,
+            frost_level: 0.0,
+            fog_level: 0.0,
         },
     }
 }

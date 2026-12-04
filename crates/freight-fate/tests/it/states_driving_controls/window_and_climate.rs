@@ -81,7 +81,7 @@ fn test_shift_z_flips_heat_and_air_conditioning_and_the_clutch_clicks_in() {
     let audio = app.record_audio();
     let mut d = a_drive(&mut app);
     d.trip.truck.engine_on = true;
-    d.cab = ff_core::sim::cab::CabState::for_outside(Some(0.0));
+    d.cab = ff_core::sim::cab::CabState::for_outside(Some(0.0), false);
     d.handle_key_event(&mut app.ctx, &alt(Key::Z));
     app.clear_speech();
     audio.borrow_mut().played.clear();

@@ -314,10 +314,15 @@ pub struct DrivingObservation {
     pub co_driver_handback: Option<String>,
     /// The driver window's state machine.
     pub window: ff_core::sim::cab::Window,
-    /// Windshield wiper position, glass clarity band, and numeric clarity.
+    /// Windshield wiper position, blower fan/mode, glass band/issue, and clarity/frost/fog levels.
     pub wipers: ff_core::sim::cab::Wipers,
+    pub fan: ff_core::sim::cab::FanSpeed,
+    pub climate_mode: ff_core::sim::cab::ClimateMode,
     pub glass: ff_core::sim::cab::Glass,
+    pub glass_issue: ff_core::sim::cab::GlassIssue,
     pub clarity: f64,
+    pub frost_level: f64,
+    pub fog_level: f64,
     /// The live weather service the truck's position is on (None: no
     /// service answers there).
     pub weather_service: Option<ff_core::sim::weather_service::WeatherService>,
@@ -1434,8 +1439,13 @@ impl App {
                 .and_then(|team| team.last_handback.clone()),
             window: drive.cab.window(),
             wipers: drive.cab.wipers(),
+            fan: drive.cab.fan,
+            climate_mode: drive.cab.mode,
             glass: drive.cab.windshield_glass(),
+            glass_issue: drive.cab.windshield_issue(),
             clarity: drive.cab.windshield_clarity(),
+            frost_level: drive.cab.windshield_frost(),
+            fog_level: drive.cab.windshield_fog(),
             weather_service: drive.trip.weather.live_service(),
             weather_station: drive.trip.weather.live_report().map_or_else(
                 || "none".to_string(),

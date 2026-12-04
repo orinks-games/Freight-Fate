@@ -252,6 +252,9 @@ pub struct Hud {
     pub deadhead: bool,
     pub wipers: ff_core::sim::cab::Wipers,
     pub glass: ff_core::sim::cab::Glass,
+    pub glass_issue: ff_core::sim::cab::GlassIssue,
+    pub frost_level: f32,
+    pub fog_level: f32,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -389,6 +392,9 @@ impl DriveView {
             deadhead: d.phase == DRIVE_PHASE_PICKUP,
             wipers: d.cab.wipers(),
             glass: d.cab.windshield_glass(),
+            glass_issue: d.cab.windshield_issue(),
+            frost_level: d.cab.windshield_frost() as f32,
+            fog_level: d.cab.windshield_fog() as f32,
         };
         DriveView {
             position_ft: pos * FT_PER_MI,

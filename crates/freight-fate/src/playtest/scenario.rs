@@ -193,10 +193,16 @@ pub struct Scenario {
     /// The driver window every drive from here on starts with: `Some(true)`
     /// all the way down, `Some(false)` up.
     pub window_down: Option<bool>,
-    /// Starting windshield wipers, glass band, and clarity for every drive.
+    /// Starting windshield wipers, blower fan/mode, glass band/issue, clarity,
+    /// frost, and interior fog for every drive.
     pub wipers: Option<ff_core::sim::cab::Wipers>,
+    pub fan: Option<ff_core::sim::cab::FanSpeed>,
+    pub climate_mode: Option<ff_core::sim::cab::ClimateMode>,
     pub glass: Option<ff_core::sim::cab::Glass>,
     pub clarity: Option<f64>,
+    pub glass_issue: Option<ff_core::sim::cab::GlassIssue>,
+    pub frost: Option<f64>,
+    pub fog: Option<f64>,
     /// The road surface every drive from here on keeps: `Some(true)` jointed
     /// the whole way, `Some(false)` smooth.
     pub road_jointed: Option<bool>,
@@ -364,6 +370,24 @@ impl Scenario {
                 }
             },
         };
+        let fan = match text(args, "fan")?.as_deref() {
+            None => None,
+            Some(tag) => match ff_core::sim::cab::FanSpeed::from_tag(tag) {
+                Some(f) => Some(f),
+                None => {
+                    return Err(format!("fan must be off, low, medium or high, not {tag}"));
+                }
+            },
+        };
+        let climate_mode = match text(args, "climate_mode")?.as_deref() {
+            None => None,
+            Some(tag) => match ff_core::sim::cab::ClimateMode::from_tag(tag) {
+                Some(m) => Some(m),
+                None => {
+                    return Err(format!("climate_mode must be heat or ac, not {tag}"));
+                }
+            },
+        };
         let glass = match text(args, "glass")?.as_deref() {
             None => None,
             Some(tag) => match ff_core::sim::cab::Glass::from_tag(tag) {
@@ -375,6 +399,27 @@ impl Scenario {
             None => None,
             Some(c) if (0.0..=1.0).contains(&c) => Some(c),
             Some(c) => return Err(format!("clarity must be between 0 and 1, not {c}")),
+        };
+        let glass_issue = match text(args, "glass_issue")?.as_deref() {
+            None => None,
+            Some(tag) => match ff_core::sim::cab::GlassIssue::from_tag(tag) {
+                Some(issue) => Some(issue),
+                None => {
+                    return Err(format!(
+                        "glass_issue must be clear, wet, fogging or frosting, not {tag}"
+                    ));
+                }
+            },
+        };
+        let frost = match number(args, "frost")? {
+            None => None,
+            Some(v) if (0.0..=1.0).contains(&v) => Some(v),
+            Some(v) => return Err(format!("frost must be between 0 and 1, not {v}")),
+        };
+        let fog = match number(args, "fog")? {
+            None => None,
+            Some(v) if (0.0..=1.0).contains(&v) => Some(v),
+            Some(v) => return Err(format!("fog must be between 0 and 1, not {v}")),
         };
         let road_jointed = match text(args, "road_surface")?.as_deref() {
             None => None,
@@ -746,8 +791,13 @@ impl Scenario {
             settings,
             window_down,
             wipers,
+            fan,
+            climate_mode,
             glass,
             clarity,
+            glass_issue,
+            frost,
+            fog,
             road_jointed,
             tire_song,
             weather,
@@ -1225,10 +1275,23 @@ pub fn apply(ctx: &mut GameContext, scenario: &Scenario) -> Result<Vec<String>, 
         ctx.playtest_wipers = Some(wipers);
         notes.push(format!("Drives start with wipers {}.", wipers.name()));
     }
+    if let Some(fan) = scenario.fan {
+        ctx.playtest_fan = Some(fan);
+        notes.push(format!("Drives start with fan {}.", fan.name()));
+    }
+    if let Some(mode) = scenario.climate_mode {
+        ctx.playtest_climate_mode = Some(mode);
+        notes.push(format!("Drives start with climate mode {}.", mode.name()));
+    }
     if let Some(glass) = scenario.glass {
         ctx.playtest_glass = Some(glass);
         if scenario.clarity.is_none() {
             ctx.playtest_clarity = None;
+        }
+        if scenario.glass_issue.is_none() && scenario.frost.is_none() && scenario.fog.is_none() {
+            ctx.playtest_glass_issue = None;
+            ctx.playtest_frost = None;
+            ctx.playtest_fog = None;
         }
         notes.push(format!("Drives start with windshield {}.", glass.name()));
     }
@@ -1237,9 +1300,40 @@ pub fn apply(ctx: &mut GameContext, scenario: &Scenario) -> Result<Vec<String>, 
         if scenario.glass.is_none() {
             ctx.playtest_glass = None;
         }
+        if scenario.glass_issue.is_none() && scenario.frost.is_none() && scenario.fog.is_none() {
+            ctx.playtest_glass_issue = None;
+            ctx.playtest_frost = None;
+            ctx.playtest_fog = None;
+        }
         notes.push(format!(
             "Drives start with windshield clarity {clarity:.2}."
         ));
+    }
+    if scenario.glass_issue.is_some() || scenario.frost.is_some() || scenario.fog.is_some() {
+        if scenario.glass.is_none() {
+            ctx.playtest_glass = None;
+        }
+        if scenario.clarity.is_none() {
+            ctx.playtest_clarity = None;
+        }
+        if let Some(issue) = scenario.glass_issue {
+            ctx.playtest_glass_issue = Some(issue);
+            if scenario.frost.is_none() {
+                ctx.playtest_frost = None;
+            }
+            if scenario.fog.is_none() {
+                ctx.playtest_fog = None;
+            }
+            notes.push(format!("Drives start with glass issue {}.", issue.name()));
+        }
+        if let Some(frost) = scenario.frost {
+            ctx.playtest_frost = Some(frost);
+            notes.push(format!("Drives start with frost {frost:.2}."));
+        }
+        if let Some(fog) = scenario.fog {
+            ctx.playtest_fog = Some(fog);
+            notes.push(format!("Drives start with interior fog {fog:.2}."));
+        }
     }
     if let Some(song) = scenario.tire_song {
         ctx.playtest_tire_song = Some(song);
@@ -1430,9 +1524,16 @@ mod tests {
         assert!(bad(r#"{"assisted_lane_change": "swerving"}"#).contains("assisted_lane_change"));
         assert!(bad(r#"{"lane_keep_availability": "broken"}"#).contains("lane_keep_availability"));
         assert!(bad(r#"{"wipers": "turbo"}"#).contains("wipers"));
+        assert!(bad(r#"{"fan": "turbo"}"#).contains("fan"));
+        assert!(bad(r#"{"climate_mode": "defrost"}"#).contains("climate_mode"));
         assert!(bad(r#"{"glass": "frosted"}"#).contains("glass"));
         assert!(bad(r#"{"clarity": -0.1}"#).contains("clarity"));
         assert!(bad(r#"{"clarity": 1.1}"#).contains("clarity"));
+        assert!(bad(r#"{"glass_issue": "icy"}"#).contains("glass_issue"));
+        assert!(bad(r#"{"frost": -0.1}"#).contains("frost"));
+        assert!(bad(r#"{"frost": 1.1}"#).contains("frost"));
+        assert!(bad(r#"{"fog": -0.1}"#).contains("fog"));
+        assert!(bad(r#"{"fog": 1.1}"#).contains("fog"));
         let args: Map<String, Value> = serde_json::from_str(
             r#"{"abs": "modulating", "drive_traction": "spinning",
                 "trailer_sway": "off_tracking", "mirror_glance": "left",
@@ -1440,14 +1541,30 @@ mod tests {
                 "assisted_lane_change": "waiting_for_gap_left",
                 "lane_keep_availability": "dropped_out_snow",
                 "wipers": "high",
+                "fan": "medium",
+                "climate_mode": "heat",
                 "glass": "hazy",
-                "clarity": 0.42}"#,
+                "clarity": 0.42,
+                "glass_issue": "frosting",
+                "frost": 0.65,
+                "fog": 0.15}"#,
         )
         .unwrap();
         let staged = Scenario::from_json(&args).unwrap();
         assert_eq!(staged.wipers, Some(ff_core::sim::cab::Wipers::High));
+        assert_eq!(staged.fan, Some(ff_core::sim::cab::FanSpeed::Medium));
+        assert_eq!(
+            staged.climate_mode,
+            Some(ff_core::sim::cab::ClimateMode::Heat)
+        );
         assert_eq!(staged.glass, Some(ff_core::sim::cab::Glass::Hazy));
         assert_eq!(staged.clarity, Some(0.42));
+        assert_eq!(
+            staged.glass_issue,
+            Some(ff_core::sim::cab::GlassIssue::Frosting)
+        );
+        assert_eq!(staged.frost, Some(0.65));
+        assert_eq!(staged.fog, Some(0.15));
         assert_eq!(
             staged.predictive_cruise,
             Some(
