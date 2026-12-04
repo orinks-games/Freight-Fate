@@ -89,7 +89,8 @@ impl DrivingState {
             if touch.is_empty() {
                 // No gesture reaches the command: the line keeps what it
                 // says and drops the instruction, as it does with hints off.
-                return self.without_key_hint(ctx, message.clone(), keyboard)
+                return self
+                    .without_key_hint(ctx, message.clone(), keyboard)
                     .replacen(keyboard, "", 1)
                     .trim_end()
                     .to_string();

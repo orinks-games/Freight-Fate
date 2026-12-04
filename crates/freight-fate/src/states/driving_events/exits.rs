@@ -120,7 +120,9 @@ impl DrivingState {
                         TouchForm::Opening,
                         &format!("Signal stays {stays}. Double tap again to cancel the exit."),
                         |touch_signal| {
-                            format!("Signal stays {stays}. {touch_signal} again to cancel the exit.")
+                            format!(
+                                "Signal stays {stays}. {touch_signal} again to cancel the exit."
+                            )
                         },
                     )
                     .unwrap_or_else(|| format!("Signal stays {stays}."))

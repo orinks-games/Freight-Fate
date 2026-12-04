@@ -239,7 +239,11 @@ impl KeyBindings {
             let list = self.list_name()?;
             return Some(if row.gesture == Gesture::ThreeFingerTap {
                 // The default keeps its own words, so its translations match.
-                format!("{label} from the three-finger tap list")
+                if command == TouchCommand::Help {
+                    "Driving help from the three-finger tap list".to_string()
+                } else {
+                    format!("{label} from the three-finger tap list")
+                }
             } else {
                 format!("{label} from {list}")
             });
@@ -270,7 +274,9 @@ impl KeyBindings {
             (TouchCommand::Action(action), TouchForm::Noun) => self.touch_gesture_for(action)?,
             (TouchCommand::Action(action), _) => self.touch_instruction(action)?,
             (other, TouchForm::Noun) => self.row_noun(self.row_for_command(other)?),
-            (other, _) => self.row_instruction(self.row_for_command(other)?).into_owned(),
+            (other, _) => self
+                .row_instruction(self.row_for_command(other)?)
+                .into_owned(),
         };
         Some(match form {
             TouchForm::Mid => lower_first(&text),
@@ -311,7 +317,9 @@ impl KeyBindings {
         commands.iter().all(|command| {
             [TouchForm::Opening, TouchForm::Noun]
                 .into_iter()
-                .all(|form| self.touch_words(*command, form) == DEFAULTS.touch_words(*command, form))
+                .all(|form| {
+                    self.touch_words(*command, form) == DEFAULTS.touch_words(*command, form)
+                })
         })
     }
 

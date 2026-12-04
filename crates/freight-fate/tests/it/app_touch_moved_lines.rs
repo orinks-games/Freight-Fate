@@ -58,10 +58,7 @@ fn the_exit_hint_follows_the_road_answer() {
     b.set_touch_command(Gesture::ThreeFingerSwipeUp, TouchCommand::Nothing);
     b.set_touch_command(Gesture::ThreeFingerTap, TouchCommand::Nothing);
     harness.with_drive(|drive, ctx| drive.refresh_exit_hint(ctx));
-    assert_eq!(
-        harness.read_drive(|drive| drive.trip.exit_hint.clone()),
-        ""
-    );
+    assert_eq!(harness.read_drive(|drive| drive.trip.exit_hint.clone()), "");
 }
 
 #[test]
@@ -97,10 +94,11 @@ fn the_pull_over_line_keeps_double_tap_by_default() {
 #[test]
 fn gas_and_brake_swapped_name_the_swipe_down_for_gas() {
     let mut harness = a_drive("Swapped Pedals");
-    harness.app.ctx.bindings.set_touch_command(
-        Gesture::HoldUpperBegan,
-        TouchCommand::Action(Action::Brake),
-    );
+    harness
+        .app
+        .ctx
+        .bindings
+        .set_touch_command(Gesture::HoldUpperBegan, TouchCommand::Action(Action::Brake));
     let line = harness.with_drive(|drive, ctx| {
         drive.trip.truck.parking_brake = true;
         drive.air_start_instruction(ctx)
@@ -143,10 +141,11 @@ fn the_gate_brake_line_follows_the_emergency_brake() {
         Gesture::HornHoldBegan,
         TouchCommand::Action(Action::EmergencyBrake),
     );
-    harness.app.ctx.bindings.set_touch_command(
-        Gesture::DeepSwipeDownBegan,
-        TouchCommand::Nothing,
-    );
+    harness
+        .app
+        .ctx
+        .bindings
+        .set_touch_command(Gesture::DeepSwipeDownBegan, TouchCommand::Nothing);
     harness.with_drive(|drive, ctx| drive.say_gate_brake_line(ctx, true));
     assert!(
         said(&harness).contains("Hold two fingers to set the parking brake and check in."),
@@ -162,7 +161,10 @@ fn full_lane_keeping_names_the_moved_lane_gestures() {
     let b = &mut harness.app.ctx.bindings;
     b.set_touch_command(Gesture::SwipeLeft, TouchCommand::Nothing);
     b.set_touch_command(Gesture::SwipeRight, TouchCommand::Nothing);
-    b.set_touch_command(Gesture::TwoFingerTap, TouchCommand::Action(Action::SteerLeft));
+    b.set_touch_command(
+        Gesture::TwoFingerTap,
+        TouchCommand::Action(Action::SteerLeft),
+    );
     b.set_touch_command(Gesture::MagicTap, TouchCommand::Action(Action::SteerRight));
     harness.app.dispatch_gesture(Gesture::HoldLeftBegan);
     harness.app.dispatch_gesture(Gesture::HoldEnded);

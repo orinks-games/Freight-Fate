@@ -320,7 +320,9 @@ mod tests {
     use crate::touch::Gesture;
 
     fn touch_lines() -> Vec<&'static str> {
-        let pages = TOUCH_PAGES.iter().flat_map(|(_, _, lines)| lines.iter().copied());
+        let pages = TOUCH_PAGES
+            .iter()
+            .flat_map(|(_, _, lines)| lines.iter().copied());
         let phone = PHONE_LINES.iter().filter_map(|(_, _, touch)| *touch);
         pages.chain(phone).collect()
     }
@@ -386,10 +388,7 @@ mod tests {
         let mut b = KeyBindings::default();
         b.set_touch_command(Gesture::DoubleTap, TouchCommand::Nothing);
         b.set_touch_command(Gesture::ThreeFingerSwipeUp, TouchCommand::AnswerRoad);
-        b.set_touch_command(
-            Gesture::HoldUpperBegan,
-            TouchCommand::Action(Action::Brake),
-        );
+        b.set_touch_command(Gesture::HoldUpperBegan, TouchCommand::Action(Action::Brake));
         let line = "Swipe up and hold to accelerate. Lift to coast. Swipe down and hold to brake.";
         let template = touch_line(&b, line);
         assert_ne!(template, line);
@@ -400,7 +399,9 @@ mod tests {
         let line = "Double tap to signal for an announced exit or cancel the signal.";
         assert_eq!(
             render_touch(&b, touch_line(&b, line)).as_deref(),
-            Some("Flick up with three fingers to signal for an announced exit or cancel the signal.")
+            Some(
+                "Flick up with three fingers to signal for an announced exit or cancel the signal."
+            )
         );
         let line = "At an open scale, slow into its lane and double tap to signal. Stop on the \
                     scale, then double tap again to check in.";

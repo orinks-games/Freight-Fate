@@ -166,9 +166,7 @@ impl DrivingState {
                         crate::bindings::Action::Accelerate,
                         crate::bindings::TouchForm::Opening,
                         "Air ready. Swipe up and hold to release the parking brake and drive.",
-                        |gas| {
-                            format!("Air ready. {gas} to release the parking brake and drive.")
-                        },
+                        |gas| format!("Air ready. {gas} to release the parking brake and drive."),
                     )
                 })
                 .flatten();

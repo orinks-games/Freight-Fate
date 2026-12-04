@@ -144,7 +144,9 @@ impl Tutorial {
         if ctx.bindings.touch_at_default(&commands) {
             return default.to_string();
         }
-        let gas = ctx.touch_instruction_mid(Action::Accelerate).unwrap_or_default();
+        let gas = ctx
+            .touch_instruction_mid(Action::Accelerate)
+            .unwrap_or_default();
         let gear = ctx.touch_instruction_mid(Action::ShiftUp);
         moved(&gas, gear.as_deref())
     }
@@ -208,7 +210,9 @@ impl Tutorial {
                 Action::Accelerate,
                 TouchForm::Opening,
                 "Reminder: air is ready. Swipe up and hold to release the parking brake and drive.",
-                |gas| format!("Reminder: air is ready. {gas} to release the parking brake and drive."),
+                |gas| {
+                    format!("Reminder: air is ready. {gas} to release the parking brake and drive.")
+                },
             )
             .unwrap_or_default()
         } else if brake_set && air_ready {

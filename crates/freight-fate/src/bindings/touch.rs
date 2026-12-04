@@ -341,7 +341,10 @@ impl Way {
             Way::ListFirst(row) if row.gesture == Gesture::ThreeFingerTap => {
                 "Tap with three fingers, then double tap".to_string()
             }
-            Way::ListFirst(row) => format!("{}, then double tap", b.row_instruction(row)),
+            Way::ListFirst(row) => {
+                let instruction = b.row_instruction(row);
+                format!("{instruction}, then double tap")
+            }
         }
     }
 

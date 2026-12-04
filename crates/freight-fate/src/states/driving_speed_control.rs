@@ -196,7 +196,9 @@ impl DrivingState {
                         crate::bindings::TouchForm::Opening,
                         "No remembered cruise speed yet. Flick up to set one.",
                         |touch_instruction| {
-                            format!("No remembered cruise speed yet. {touch_instruction} to set one.")
+                            format!(
+                                "No remembered cruise speed yet. {touch_instruction} to set one."
+                            )
                         },
                     )
                     .unwrap_or_else(|| "No remembered cruise speed yet.".to_string());

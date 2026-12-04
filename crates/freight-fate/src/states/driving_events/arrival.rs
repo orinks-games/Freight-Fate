@@ -256,7 +256,9 @@ impl DrivingState {
                     Action::TakeExit,
                     TouchForm::Opening,
                     "Destination exit ahead again. Double tap to signal.",
-                    |touch_signal| format!("Destination exit ahead again. {touch_signal} to signal."),
+                    |touch_signal| {
+                        format!("Destination exit ahead again. {touch_signal} to signal.")
+                    },
                 )
                 .unwrap_or_else(|| "Destination exit ahead again. Signal for it.".to_string())
             } else {

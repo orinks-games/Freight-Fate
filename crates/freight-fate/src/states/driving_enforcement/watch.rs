@@ -561,7 +561,8 @@ impl DrivingState {
             let touch = (self.driving_hints(ctx) && ctx.touch_hints())
                 .then(|| {
                     ctx.touch_action_line(
-                        crate::bindings::Action::TakeExit, crate::bindings::TouchForm::Opening,
+                        crate::bindings::Action::TakeExit,
+                        crate::bindings::TouchForm::Opening,
                         &format!(
                             "Lights and siren behind you. A trooper on this {reason} saw {detail} \
                              and wants a look at the truck. Double tap to signal, then stop on \
@@ -608,7 +609,8 @@ impl DrivingState {
         let touch = (self.driving_hints(ctx) && ctx.touch_hints())
             .then(|| {
                 ctx.touch_action_line(
-                    crate::bindings::Action::TakeExit, crate::bindings::TouchForm::Opening,
+                    crate::bindings::Action::TakeExit,
+                    crate::bindings::TouchForm::Opening,
                     &format!(
                         "Lights and siren behind you. A trooper on this {reason} saw {what}. \
                          Double tap to signal, then stop on the shoulder."

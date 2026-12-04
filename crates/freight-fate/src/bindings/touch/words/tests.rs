@@ -283,12 +283,16 @@ fn no_helper_names_a_gesture_for_a_command_it_no_longer_runs() {
             || now == Some(TouchCommand::CommandList)
             || matches!(
                 (command, now),
-                (TouchCommand::Action(Action::TakeExit), Some(TouchCommand::AnswerRoad))
-                    | (TouchCommand::Action(Action::Engine), Some(TouchCommand::StartEngine))
-                    | (
-                        TouchCommand::Action(Action::Cruise),
-                        Some(TouchCommand::Action(Action::CruiseUp))
-                    )
+                (
+                    TouchCommand::Action(Action::TakeExit),
+                    Some(TouchCommand::AnswerRoad)
+                ) | (
+                    TouchCommand::Action(Action::Engine),
+                    Some(TouchCommand::StartEngine)
+                ) | (
+                    TouchCommand::Action(Action::Cruise),
+                    Some(TouchCommand::Action(Action::CruiseUp))
+                )
             )
     };
     for command in rows.iter().map(|row| row.default) {

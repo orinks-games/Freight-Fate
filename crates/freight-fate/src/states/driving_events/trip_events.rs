@@ -1527,7 +1527,8 @@ impl DrivingState {
             let touch = (self.driving_hints(ctx) && ctx.touch_hints())
                 .then(|| {
                     ctx.touch_action_line(
-                        crate::bindings::Action::TakeExit, crate::bindings::TouchForm::Opening,
+                        crate::bindings::Action::TakeExit,
+                        crate::bindings::TouchForm::Opening,
                         "Lights and siren behind you for a log check. Double tap to signal, then \
                          stop on the shoulder.",
                         |touch_signal| {

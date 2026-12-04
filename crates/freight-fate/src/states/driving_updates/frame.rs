@@ -600,13 +600,18 @@ impl DrivingState {
                         ctx.control_hint("engine")
                     )
                 } else if touch {
-                    let commands = [TouchCommand::StartEngine, TouchCommand::Action(Action::ShiftUp)];
+                    let commands = [
+                        TouchCommand::StartEngine,
+                        TouchCommand::Action(Action::ShiftUp),
+                    ];
                     if ctx.bindings.touch_at_default(&commands) {
                         "Engine stalled. Turn two fingers right to restart, then hold a pedal and \
                          flick up with a second finger for first gear."
                             .to_string()
                     } else {
-                        let engine = ctx.bindings.touch_words(TouchCommand::StartEngine, TouchForm::Opening);
+                        let engine = ctx
+                            .bindings
+                            .touch_words(TouchCommand::StartEngine, TouchForm::Opening);
                         let gear = ctx.touch_instruction_mid(Action::ShiftUp);
                         match (engine, gear) {
                             (Some(engine), Some(gear)) => format!(

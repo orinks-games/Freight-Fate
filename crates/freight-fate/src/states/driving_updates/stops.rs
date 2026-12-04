@@ -149,7 +149,8 @@ impl DrivingState {
         } else if let Some(touch) = (self.driving_hints(ctx) && ctx.touch_hints())
             .then(|| {
                 ctx.touch_action_line(
-                    crate::bindings::Action::TakeExit, crate::bindings::TouchForm::Opening,
+                    crate::bindings::Action::TakeExit,
+                    crate::bindings::TouchForm::Opening,
                     "Failure-to-stop warning. Double tap to signal, then stop on the shoulder.",
                     |touch_signal| {
                         format!(

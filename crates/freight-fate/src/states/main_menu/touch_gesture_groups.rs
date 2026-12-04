@@ -76,7 +76,9 @@ impl Menu for DrivingGesturesState {
             .filter(|group| touch_rows().any(|row| row.group == *group))
             .map(|group| {
                 MenuItem::new(
-                    Label::dynamic(move |_s: &Self, ctx| ctx.bindings.group_label(group).into_owned()),
+                    Label::dynamic(move |_s: &Self, ctx| {
+                        ctx.bindings.group_label(group).into_owned()
+                    }),
                     move |_s: &mut Self, ctx: &mut GameContext| {
                         ctx.push_state(GestureGroupState::new(group));
                     },

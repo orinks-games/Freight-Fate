@@ -205,7 +205,9 @@ impl SettingsCategoryState {
                     PairWords::Moved(lanes) => {
                         format!("Lane keeping full: the truck holds the lane, {lanes}.")
                     }
-                    PairWords::Missing => "Lane keeping full: the truck holds the lane.".to_string(),
+                    PairWords::Missing => {
+                        "Lane keeping full: the truck holds the lane.".to_string()
+                    }
                 }
             } else if ctx.settings.lane_is_automated() {
                 format!(
