@@ -314,6 +314,10 @@ pub struct DrivingObservation {
     pub co_driver_handback: Option<String>,
     /// The driver window's state machine.
     pub window: ff_core::sim::cab::Window,
+    /// Windshield wiper position, glass clarity band, and numeric clarity.
+    pub wipers: ff_core::sim::cab::Wipers,
+    pub glass: ff_core::sim::cab::Glass,
+    pub clarity: f64,
     /// The live weather service the truck's position is on (None: no
     /// service answers there).
     pub weather_service: Option<ff_core::sim::weather_service::WeatherService>,
@@ -1429,6 +1433,9 @@ impl App {
                 .as_ref()
                 .and_then(|team| team.last_handback.clone()),
             window: drive.cab.window(),
+            wipers: drive.cab.wipers(),
+            glass: drive.cab.windshield_glass(),
+            clarity: drive.cab.windshield_clarity(),
             weather_service: drive.trip.weather.live_service(),
             weather_station: drive.trip.weather.live_report().map_or_else(
                 || "none".to_string(),

@@ -407,7 +407,7 @@ fn fatigue_state_line(
     format!(
         "STATE: alertness {}; nod {} ({timer:.2} {unit}); nod_misses {}; lift_owed {lift}; \
          rest_call {rest_call}; runaway {}{gate}{arrival}{co_driver}; jake_zone {}; touch_mode {}; recognizer {recognizer}; road_offer {}; \
-         touch_clutch {}; lane {}; lane_push {}; window {}; outside {} ({}, {}); water {} (last river named: {}); bridge {}; road_surface {}, {}; \
+         touch_clutch {}; lane {}; lane_push {}; window {}; wipers {}; glass {} ({:.2}); outside {} ({}, {}); water {} (last river named: {}); bridge {}; road_surface {}, {}; \
          tire song {}; structure {}; chain_control {}; bond {}; full_night {}; chains {}; abs {}; drive_traction {}; trailer_sway {}; mirror_glance {}; \
          predictive_cruise {}; assisted_lane_change {}; lane_keep_availability {}; driving_physics {}; chain_worker {}; chain_stop {}; chain_wear {:.3} at {:.2} mph; \
          air {:.1} psi; brake {:.2}{}; jake {}; turbo {}; driveline {}; weather_service {}; weather_station {}; app {}.",
@@ -422,6 +422,9 @@ fn fatigue_state_line(
         o.lane,
         o.lane_push.key(),
         o.window.name(),
+        o.wipers.name(),
+        o.glass.name(),
+        o.clarity,
         o.outside.name(),
         o.outside_bed,
         o.outside_temperature_c

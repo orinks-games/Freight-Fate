@@ -493,6 +493,12 @@ impl Settings {
         }
         // (The assist bools and selected_stop_assist were type-checked in
         // the raw copy: a non-bool holds the class default.)
+        if let Some(raw) = data {
+            if !raw.contains_key("auto_wipers") {
+                let saved_preset = raw.get("driving_assistance_preset").and_then(Value::as_str);
+                s.auto_wipers = saved_preset == Some("all");
+            }
+        }
         if !DESCENT_SPEED_CONTROL_MODES.contains(&s.descent_speed_control.as_str()) {
             s.descent_speed_control = "realistic".to_string();
         }

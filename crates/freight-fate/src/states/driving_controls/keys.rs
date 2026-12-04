@@ -213,6 +213,7 @@ impl DrivingState {
             Action::DriverWindow => self.toggle_driver_window(ctx),
             Action::Fan => self.step_cab_fan(ctx),
             Action::Climate => self.toggle_cab_climate(ctx),
+            Action::Wipers => self.step_wipers(ctx),
             Action::Horn => {
                 ctx.audio.horn_start();
                 self.trip.truck.horn_on = true;
@@ -470,5 +471,6 @@ pub fn co_driver_leaves_to_player(action: Action) -> bool {
             | Action::Neutral
             | Action::Reverse
             | Action::TransmissionMode
+            | Action::Wipers
     )
 }

@@ -20981,6 +20981,66 @@ msgstr ""
 msgid "eccc"
 msgstr ""
 
+#: crates/ff-core/src/sim/windshield.rs
+msgid "Wipers off."
+msgstr ""
+
+#: crates/ff-core/src/sim/windshield.rs
+msgid "Wipers intermittent."
+msgstr ""
+
+#: crates/ff-core/src/sim/windshield.rs
+msgid "Wipers low."
+msgstr ""
+
+#: crates/ff-core/src/sim/windshield.rs
+msgid "Wipers high."
+msgstr ""
+
+#: crates/ff-core/src/sim/windshield.rs
+msgid "intermittent"
+msgstr ""
+
+#: crates/ff-core/src/sim/windshield.rs
+msgid "low"
+msgstr ""
+
+#: crates/ff-core/src/sim/windshield.rs
+msgid "high"
+msgstr ""
+
+#: crates/ff-core/src/sim/windshield.rs
+msgid "hazy"
+msgstr ""
+
+#: crates/ff-core/src/sim/windshield.rs
+msgid "blocked"
+msgstr ""
+
+#: crates/ff-core/src/sim/windshield.rs
+msgid "Windshield: hazy"
+msgstr ""
+
+#: crates/ff-core/src/sim/windshield.rs
+msgid "Windshield: blocked"
+msgstr ""
+
+#: crates/ff-core/src/sim/windshield.rs
+msgid "Windshield hazy."
+msgstr ""
+
+#: crates/ff-core/src/sim/windshield.rs
+msgid "Windshield blocked by rain."
+msgstr ""
+
+#: crates/ff-core/src/sim/windshield.rs
+msgid "Windshield blocked by snow."
+msgstr ""
+
+#: crates/ff-core/src/sim/windshield.rs
+msgid "Windshield blocked."
+msgstr ""
+
 #: crates/ff-core/src/sound_catalog.rs
 msgid "Lane and steering"
 msgstr ""
@@ -23012,6 +23072,14 @@ msgstr ""
 
 #: crates/freight-fate/src/bindings.rs
 msgid "Heat or air conditioning"
+msgstr ""
+
+#: crates/freight-fate/src/bindings.rs
+msgid "wipers"
+msgstr ""
+
+#: crates/freight-fate/src/bindings.rs
+msgid "Wipers"
 msgstr ""
 
 #: crates/freight-fate/src/bindings.rs
@@ -31880,6 +31948,11 @@ msgstr ""
 msgid ""
 "{window} lowers or raises the driver window, {fan} steps the fan, {climate} "
 "switches heat and air conditioning."
+msgstr ""
+
+#. placeholders: {wipers}
+#: crates/freight-fate/src/states/driving_controls/help.rs
+msgid "{wipers} wipers."
 msgstr ""
 
 #. placeholders: {engine_brake}
@@ -47569,6 +47642,16 @@ msgid ""
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu/settings_items.rs
+msgid "Automatic wipers"
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu/settings_items.rs
+msgid ""
+"Matches wiper speed to rain and snow and turns wipers off when dry. On in "
+"All assists, off in Balanced and Realistic."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu/settings_items.rs
 msgid "Latching brake"
 msgstr ""
 
@@ -54980,6 +55063,14 @@ msgstr ""
 msgid "ENGINE OFF"
 msgstr ""
 
+#: crates/freight-fate/src/visuals/hud.rs
+msgid "GLASS HAZY"
+msgstr ""
+
+#: crates/freight-fate/src/visuals/hud.rs
+msgid "GLASS BLOCKED"
+msgstr ""
+
 #. placeholders: {factor}
 #: crates/freight-fate/src/visuals/hud.rs
 msgid "CRUISE {factor}"
@@ -54993,6 +55084,18 @@ msgstr ""
 #. placeholders: {jake_stage}
 #: crates/freight-fate/src/visuals/hud.rs
 msgid "JAKE {jake_stage}"
+msgstr ""
+
+#: crates/freight-fate/src/visuals/hud.rs
+msgid "WIPERS INT"
+msgstr ""
+
+#: crates/freight-fate/src/visuals/hud.rs
+msgid "WIPERS LOW"
+msgstr ""
+
+#: crates/freight-fate/src/visuals/hud.rs
+msgid "WIPERS HIGH"
 msgstr ""
 
 #: crates/freight-fate/src/visuals/hud.rs

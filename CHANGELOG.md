@@ -17,6 +17,7 @@
 
 ### Added
 
+- **Rain and wet snow now cloud the windshield until you clear it with the wipers.** Toggle automatic wipers under Driving assistance.
 - **Sleeping through a co-driver's shift now plays the Sleeper Berth track.** It loops until you wake.
 - **The driver resting in the berth now changes hours rules at the border too.** Berth time counts toward the 34-hour restart, or 36 hours in Canada.
 - **The Sticky 89.9, a rap station hosted by Tasha V, is a new optional download.**

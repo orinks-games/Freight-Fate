@@ -12,9 +12,9 @@ use super::{
     asset_bytes, Audio, AudioBackend, AudioError, Buses, HearkenBackend, KeyProbe, NullBackend,
     RadioVoicing, SustainLoopSpec, VolumeUpdate, ALERT_HOLD_TIMEOUT_S, CH_AIR, CH_ALERT,
     CH_AMBIENT, CH_BRIDGE_DECK, CH_CAB_FAN, CH_CAB_WIND, CH_DIFF, CH_EDGE, CH_HORN, CH_JAKE,
-    CH_LANE_GUIDE, CH_OUTSIDE, CH_RADIO_FX, CH_ROAD, CH_ROAD_SONG, CH_SCALE, CH_SURGE,
-    CH_TRAFFIC_BED, CH_TRAFFIC_SOUNDS, CH_TURBO, CH_WEATHER, CH_WEATHER_B, CUE_HOLD_TIMEOUT_S,
-    HORN_LOOP, JAKE_BAND_PREFIX, JAKE_RECORDED_KEY, SFX_EXTENSIONS,
+    CH_LANE_GUIDE, CH_OUTSIDE, CH_RADIO_FX, CH_RAIN_GLASS, CH_ROAD, CH_ROAD_SONG, CH_SCALE,
+    CH_SURGE, CH_TRAFFIC_BED, CH_TRAFFIC_SOUNDS, CH_TURBO, CH_WEATHER, CH_WEATHER_B,
+    CUE_HOLD_TIMEOUT_S, HORN_LOOP, JAKE_BAND_PREFIX, JAKE_RECORDED_KEY, SFX_EXTENSIONS,
 };
 
 /// The level a bank multiplies each trigger by, so no two clunks land
@@ -629,9 +629,10 @@ impl Audio for AudioEngine {
             CH_TRAFFIC_SOUNDS[1],
             CH_TRAFFIC_SOUNDS[2],
             CH_TRAFFIC_BED,
-            // The cab's window rush and blower: set every frame at the wheel.
+            // The cab's window rush, blower, and rain-on-glass: set every frame at the wheel.
             CH_CAB_WIND,
             CH_CAB_FAN,
+            CH_RAIN_GLASS,
             // The outside beds, also set every frame at the wheel.
             CH_OUTSIDE[0],
             CH_OUTSIDE[1],

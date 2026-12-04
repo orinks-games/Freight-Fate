@@ -193,6 +193,9 @@ impl DrivingState {
                 lines.push(format!("HOS route: {context}"));
             }
         }
+        if let Some(windshield) = self.cab.windshield_status_line() {
+            lines.push(windshield.to_string());
+        }
         lines
     }
 

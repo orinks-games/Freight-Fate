@@ -163,6 +163,10 @@ pub struct GameContext {
     /// driver window all the way down (`Some(true)`) or up. `None` in the
     /// shipped game, where every drive starts with it up.
     pub playtest_window_down: Option<bool>,
+    /// The agent server's staged wipers, windshield glass band, and clarity for the next drive.
+    pub playtest_wipers: Option<ff_core::sim::cab::Wipers>,
+    pub playtest_glass: Option<ff_core::sim::cab::Glass>,
+    pub playtest_clarity: Option<f64>,
     /// A staged scenario's road surface for every drive it starts: jointed
     /// the whole way (`Some(true)`) or smooth. `None` in the shipped game,
     /// where stretches of each alternate.
@@ -334,6 +338,9 @@ impl GameContext {
             achievement_notice_timer: 0.0,
             playtest_sandbox: false,
             playtest_window_down: None,
+            playtest_wipers: None,
+            playtest_glass: None,
+            playtest_clarity: None,
             playtest_road_jointed: None,
             playtest_tire_song: None,
             playtest_weather: None,

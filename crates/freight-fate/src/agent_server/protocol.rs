@@ -125,6 +125,10 @@ fn scenario_properties() -> Value {
     ] {
         properties[key] = json!({"type": "number"});
     }
+    properties["wipers"] =
+        json!({"type": "string", "enum": ["off", "intermittent", "low", "high"]});
+    properties["glass"] = json!({"type": "string", "enum": ["clear", "hazy", "blocked"]});
+    properties["clarity"] = json!({"type": "number", "description": "starting windshield clarity from 0.0 (blocked) to 1.0 (clear)"});
     properties["radio_packs_notice"] = json!({"type": "boolean"});
     properties["radio_packs"] = json!({"type": "object", "description": "station packs by slug (roadhouse, country, classic-rock, blues, jazz, oldies, gospel, tejano, synthwave, rap, channel3000): \"installed\", \"absent\" (also for a pack still inside music.pak: the dial and the fallback treat it as missing), or a local pack file to install (only the pinned file counts); nothing is downloaded", "additionalProperties": {"type": "string"}});
     properties["rap_pack"] = json!({"type": "string", "description": "a local radio-rap.pak to install as the rap station's pack (only the pinned file counts), or none for no pack and an unanswered choice; nothing is downloaded"});
@@ -372,7 +376,8 @@ fn tools_list() -> Value {
              double tap answers: none, exit, pull_over or arrival) and touch_clutch \
              (out, shifting, or neutral once it has taken neutral for an engine \
              lugging in a tall gear: the clutch a touch shift works in a manual \
-             truck), chain_control (clear, level_1 or level_2: the chain law posted \
+             truck), wipers (off, intermittent, low or high), glass (clear, hazy or \
+             blocked, with clarity 0.00 to 1.00), chain_control (clear, level_1 or level_2: the chain law posted \
              at the truck, which follows snow or ice on the road), full_night \
              (ten_hours or eight_hours: the full night a rest stop offers, 8 hours \
              only under Canadian rules on a road that stays in Canada) and chains \
@@ -557,7 +562,9 @@ fn tools_list() -> Value {
              so the next board is shaped by where it came from), settings (an \
              object of setting name to value, for this \
              session), window (up or down: every drive from here on starts with \
-             the driver window there), road_surface (jointed or smooth: every \
+             the driver window there), wipers (off, intermittent, low or high), \
+             glass (clear, hazy or blocked), clarity (0.0 to 1.0 starting clarity), \
+             road_surface (jointed or smooth: every \
              drive from here on keeps that surface the whole way, over what the \
              pavement layer reads), tire_song (quiet or hum: every drive \
              from here on holds that song the whole way), abs (inactive or modulating), \

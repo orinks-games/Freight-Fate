@@ -3,11 +3,11 @@
 //!
 //! Pure ambience (see `ff_core::sim::cab`): nothing here is spoken.
 
-use ff_core::cab_sounds::{FAN_KEY, WIND_RUSH_KEY};
-use ff_core::sim::cab::CabState;
+use ff_core::cab_sounds::{FAN_KEY, WIND_RUSH_KEY, WIPER_SQUEAK_KEY, WIPER_SWIPE_KEY};
+use ff_core::sim::cab::{CabState, WiperPass, Wipers};
 
 use crate::app::GameContext;
-use crate::audio::{RadioVoicing, CH_CAB_FAN, CH_CAB_WIND};
+use crate::audio::{RadioVoicing, CH_CAB_FAN, CH_CAB_WIND, CH_RAIN_GLASS};
 use crate::states::driving::DrivingState;
 
 /// The driver sits on the left: the window rush leans that way.
@@ -22,6 +22,46 @@ impl DrivingState {
         self.apply_radio_voicing(ctx);
 
         let speed = self.trip.truck.velocity_mps;
+        if ctx.settings.auto_wipers {
+            let weather = self.trip.weather.current;
+            let needs_clear = ff_core::sim::cab::wetting_rate_per_s(weather, speed) == 0.0
+                && self.cab.windshield_clarity() < 1.0;
+            let sync_key = (weather, needs_clear);
+            if self.auto_wipers_synced != Some(sync_key) {
+                let desired = if needs_clear {
+                    Wipers::Low
+                } else {
+                    Wipers::recommended_for(weather)
+                };
+                self.cab.set_wipers(desired);
+                self.auto_wipers_synced = Some(sync_key);
+            }
+        } else {
+            self.auto_wipers_synced = None;
+        }
+
+        let windshield_step = self.cab.windshield.step(
+            self.trip.weather.current,
+            speed,
+            self.trip.truck.engine_on,
+            dt,
+        );
+        self.trip.windshield_clarity = self.cab.windshield_clarity();
+        if let Some(pass) = windshield_step.pass {
+            let key = match pass {
+                WiperPass::WetSwipe => WIPER_SWIPE_KEY,
+                WiperPass::DrySqueak => WIPER_SQUEAK_KEY,
+            };
+            ctx.audio.play_with(key, 0.55, 0.0);
+        }
+        match windshield_step.rain_glass {
+            Some((key, gain, rate)) => {
+                ctx.audio.start_loop_with(CH_RAIN_GLASS, key, gain, 400);
+                ctx.audio.set_loop_rate(CH_RAIN_GLASS, rate);
+            }
+            None => ctx.audio.stop_loop_with(CH_RAIN_GLASS, 400),
+        }
+
         let rush = self.cab.wind_rush_gain(speed);
         if rush < 0.01 {
             ctx.audio.stop_loop_with(CH_CAB_WIND, 300);

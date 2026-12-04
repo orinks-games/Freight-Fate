@@ -415,6 +415,7 @@ impl DrivingState {
         self.jake_cue_key = None;
         self.lane_guide_tone_on = false;
         self.lane_guide_pan_applied = 0.0;
+        self.lane_guide_volume_applied = 0.0;
     }
 
     /// `is_night(self.trip.local_hour)`: the drive's own day/night flag, for

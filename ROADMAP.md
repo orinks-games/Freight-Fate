@@ -8007,7 +8007,7 @@ design, each with the director's pick.
       row's -7.8 (Prince George). The Skeena valley is milder than the
       rest of the north-central interior; a row of its own if Terrace
       gets freight.
-- [ ] Step 2: the windshield and wipers. One clarity state; rain and wet
+- [x] Step 2: the windshield and wipers. One clarity state; rain and wet
       snow lower it, wipers (off, intermittent, low, high on one key)
       restore it; a glass that is not clear blurs the lane sound and, if
       the owner agrees, shortens sight as fog does. A driving assistance

@@ -1076,6 +1076,7 @@ pub struct DrivingState {
     // setting mid-drive cannot leave either one stuck off center.
     pub lane_guide_tone_on: bool,
     pub lane_guide_pan_applied: f64,
+    pub lane_guide_volume_applied: f64,
     /// The engine's lean through a turn: how much wheel the driver still owes.
     pub turn_guide: TurnGuide,
     /// Last pan written to the ENGINE for the steering guide.
@@ -1098,6 +1099,8 @@ pub struct DrivingState {
     pub lane_locator_timer: f64,
     /// The driver window and the climate controls: pure ambience, not saved.
     pub cab: ff_core::sim::cab::CabState,
+    /// Last `(weather, needs_clear)` synced by `auto_wipers` (`None` when off or unset).
+    pub auto_wipers_synced: Option<(ff_core::sim::weather::WeatherKind, bool)>,
     /// The beds outside the truck: birds, insects, a river under it.
     pub outside: crate::states::driving_updates::outside::OutsideAudio,
     /// Seams and bridge joints under the wheels.

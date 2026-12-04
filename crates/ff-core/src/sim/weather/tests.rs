@@ -1446,6 +1446,13 @@ fn test_visibility_shortens_hazard_reaction() {
     assert!((trip.visibility_reaction_factor() - 0.5).abs() < 1e-9);
     trip.weather.current = WeatherKind::Fog; // 0.3 mi -> floored
     assert!((trip.visibility_reaction_factor() - 0.4).abs() < 1e-9);
+    // Clouded windshield shortens Clear weather toward fog levels without touching raw weather.
+    trip.weather.current = WeatherKind::Clear;
+    trip.windshield_clarity = 1.0;
+    assert_eq!(trip.visibility_reaction_factor(), 1.0);
+    trip.windshield_clarity = 0.0;
+    assert!((trip.visibility_reaction_factor() - 0.4).abs() < 1e-9);
+    assert_eq!(trip.weather.effects().visibility_mi, 10.0);
 }
 
 #[test]

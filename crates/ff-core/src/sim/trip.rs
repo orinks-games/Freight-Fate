@@ -228,6 +228,8 @@ pub struct Trip {
     pub weather_source_status: &'static str,
     pub weather_location_refreshing: bool,
     pub weather_refresh_issue_announced: bool,
+    /// Driver's windshield clarity fraction `0.0..=1.0`, published by the cab.
+    pub windshield_clarity: f64,
     pub time_scale: f64,
     pub hazard_scale: f64,
     /// clock hour of day at departure
@@ -518,6 +520,7 @@ impl Trip {
             weather_source_status,
             weather_location_refreshing: false,
             weather_refresh_issue_announced: false,
+            windshield_clarity: 1.0,
             time_scale: opts.time_scale,
             hazard_scale,
             start_hour,

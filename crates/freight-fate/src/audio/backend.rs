@@ -9,8 +9,8 @@ use std::fmt;
 use ff_core::audio_loops::SustainLoopSpec;
 
 use super::{
-    AudioError, CH_BRIDGE_DECK, CH_DIFF, CH_ENGINE, CH_OUTSIDE, CH_ROAD_SONG, CH_SIREN, CH_TURBO,
-    CH_WEATHER, CH_WEATHER_B, ENGINE_RPM_IDLE,
+    AudioError, CH_BRIDGE_DECK, CH_DIFF, CH_ENGINE, CH_OUTSIDE, CH_RAIN_GLASS, CH_ROAD_SONG,
+    CH_SIREN, CH_TURBO, CH_WEATHER, CH_WEATHER_B, ENGINE_RPM_IDLE,
 };
 
 /// The mix bus a sound rides: one of the volume settings.
@@ -83,7 +83,7 @@ fn is_road_surface(key: &str) -> bool {
 pub fn loop_category(channel: u32) -> Category {
     if CH_ENGINE.contains(&channel) || channel == CH_TURBO || channel == CH_DIFF {
         Category::Engine
-    } else if channel == CH_WEATHER || channel == CH_WEATHER_B {
+    } else if channel == CH_WEATHER || channel == CH_WEATHER_B || channel == CH_RAIN_GLASS {
         Category::Weather
     } else if CH_OUTSIDE.contains(&channel) {
         Category::Outside
@@ -438,6 +438,7 @@ mod tests {
         assert_eq!(loop_category(CH_ENGINE[2]), Category::Engine);
         assert_eq!(loop_category(CH_WEATHER), Category::Weather);
         assert_eq!(loop_category(CH_WEATHER_B), Category::Weather);
+        assert_eq!(loop_category(CH_RAIN_GLASS), Category::Weather);
         assert_eq!(loop_category(CH_SIREN), Category::Siren);
         assert_eq!(loop_category(CH_JAKE), Category::Sfx);
         assert_eq!(loop_category(CH_ALERT), Category::Sfx);

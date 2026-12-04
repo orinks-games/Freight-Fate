@@ -1,4 +1,4 @@
-//! The driver window and climate keys: Z, Alt Z and Shift Z by default.
+//! The driver window, climate, and wiper keys: Z, Alt Z, Shift Z, and Alt W by default.
 //!
 //! Each press is confirmed in a word or two. Parked with the engine off the
 //! change is otherwise inaudible, and a toggle the player cannot hear land
@@ -28,6 +28,18 @@ impl DrivingState {
         let was_on = self.cab.compressor_on();
         let line = self.cab.toggle_mode();
         self.click_compressor_if_engaged(ctx, was_on);
+        ctx.say_with(line, Say::new().category(SpeechCategory::Confirmation));
+    }
+
+    pub fn step_wipers(&mut self, ctx: &mut GameContext) {
+        let line = self.cab.step_wipers();
+        if ctx.settings.auto_wipers {
+            let weather = self.trip.weather.current;
+            let speed = self.trip.truck.velocity_mps;
+            let needs_clear = ff_core::sim::cab::wetting_rate_per_s(weather, speed) == 0.0
+                && self.cab.windshield_clarity() < 1.0;
+            self.auto_wipers_synced = Some((weather, needs_clear));
+        }
         ctx.say_with(line, Say::new().category(SpeechCategory::Confirmation));
     }
 

@@ -95,6 +95,8 @@ pub const CH_BRIDGE_DECK: u32 = 32;
 pub const CH_TURBO: u32 = 33;
 /// The rear axle's whine, by driveshaft speed and how the gears are loaded.
 pub const CH_DIFF: u32 = 34;
+/// Rain pattering on the cab windshield (light, medium, or heavy).
+pub const CH_RAIN_GLASS: u32 = 35;
 pub const CH_OUTSIDE: [u32; 4] = [
     CH_NATURE_SEALED,
     CH_NATURE_OPEN,
@@ -109,7 +111,7 @@ pub const CH_OUTSIDE: [u32; 4] = [
 // stop bar's held tone mid-warning. Guidance a blind driver is steering by
 // must never be stealable: keep this one past the last named slot.
 pub const RESERVED: u32 = CH_SURGE + 1;
-pub const NUM_CHANNELS: u32 = 35;
+pub const NUM_CHANNELS: u32 = 36;
 // (CH_LANE_GUIDE landed at 20 after RESERVED was set to CH_SURGE + 1 = 20; the
 // reservation only ever mattered to the pygame mixer, so the value is kept as
 // the Python module had it.)
@@ -118,6 +120,7 @@ const _: () = assert!(CH_ROAD_SONG < NUM_CHANNELS);
 const _: () = assert!(CH_BRIDGE_DECK < NUM_CHANNELS);
 const _: () = assert!(CH_TURBO < NUM_CHANNELS);
 const _: () = assert!(CH_DIFF < NUM_CHANNELS);
+const _: () = assert!(CH_RAIN_GLASS < NUM_CHANNELS);
 
 /// A held alert tone is a dead man's switch. Its owner re-asserts it every
 /// frame through `hold_alert`, and it stops on its own the moment that stops
