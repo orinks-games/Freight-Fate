@@ -218,12 +218,15 @@ impl ParkingFullState {
             );
             let starts = format!("{control_hint} starts the engine.");
             let text = d.without_key_hint(ctx, text, &starts);
-            d.with_touch_sentence(
-                ctx,
-                text,
-                &starts,
-                "Turn two fingers right to start the engine.",
-            )
+            let touch = ctx
+                .touch_line(
+                    crate::bindings::TouchCommand::StartEngine,
+                    crate::bindings::TouchForm::Opening,
+                    "Turn two fingers right to start the engine.",
+                    |gesture| format!("{gesture} to start the engine."),
+                )
+                .unwrap_or_default();
+            d.with_touch_sentence(ctx, text, &starts, &touch)
         }) else {
             return;
         };

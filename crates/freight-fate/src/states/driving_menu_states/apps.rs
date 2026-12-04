@@ -297,10 +297,13 @@ impl DriverAppScreenState {
                     lines.push(format!("ELD route note: {context}"));
                 }
                 if ctx.touch_hints() {
-                    lines.push(
-                        "ELD commands: tap with three fingers and open Hours and clock."
-                            .to_string(),
+                    let list = ctx.touch_line(
+                        crate::bindings::TouchCommand::CommandList,
+                        crate::bindings::TouchForm::Mid,
+                        "ELD commands: tap with three fingers and open Hours and clock.",
+                        |list| format!("ELD commands: {list} and open Hours and clock."),
                     );
+                    lines.extend(list);
                 } else {
                     lines.push(format!(
                         "ELD keys: {} time at the wheel, {} when the break is due, \

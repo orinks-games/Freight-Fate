@@ -160,9 +160,9 @@ impl GesturePractice {
                 (Some(row), Some(command)) => match row.practice {
                     Some(Practice::Line(line)) if command == row.default => line.to_string(),
                     Some(Practice::Does(words)) if command == row.default => {
-                        format!("{}: {}.", row.name, words)
+                        format!("{}: {}.", ctx.bindings.row_name(row), words)
                     }
-                    _ => format!("{}: {}.", row.name, command.label()),
+                    _ => format!("{}: {}.", ctx.bindings.row_name(row), command.label()),
                 },
                 _ => format!("{}: {}.", fixed_name(other), fixed_binding(ctx, other)),
             },

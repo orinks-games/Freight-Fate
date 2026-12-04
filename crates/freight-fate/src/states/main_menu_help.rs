@@ -7,6 +7,7 @@ use crate::states::base::{InputEvent, Key, State};
 use crate::states::main_menu::ShortcutDevice;
 use crate::touch::Gesture;
 
+use super::main_menu_help_moved::{render_touch, touch_line};
 use super::main_menu_help_phone::{touch_page, PHONE_LINES};
 
 /// Control names in the page text are `{{id}}` placeholders (`{{engine}}`,
@@ -316,6 +317,15 @@ pub static HELP_PAGES: &[(&str, &[&str])] = &[
 /// player and device. A placeholder that names nothing the table knows is
 /// left as written, so a typo reads aloud in a test instead of vanishing.
 pub fn render_help_line(ctx: &GameContext, template: &str) -> String {
+    // A touch player hears the gestures their layout has; a line naming a
+    // command no gesture reaches is left out.
+    let touch;
+    let template = if ctx.touch_hints() {
+        touch = render_touch(&ctx.bindings, template).unwrap_or_default();
+        touch.as_str()
+    } else {
+        template
+    };
     // The page's own bumper words follow the Second layer bumper row before
     // any name is filled in; the swapped lines are in lang/extra.pot.
     let template = ctx.bumper_words(template);
@@ -337,16 +347,11 @@ pub fn render_help_line(ctx: &GameContext, template: &str) -> String {
         // command, as a verb ("Tap", "Flick up with three fingers").
         let instruction = token.starts_with("do:");
         let name = match Action::from_id(id) {
-            Some(action) if instruction && ctx.touch_hints() => {
-                // A sentence start takes the capital: the line's start, or
-                // after a full stop or question mark.
-                let opens = out.trim_end().is_empty() || out.trim_end().ends_with(['.', '?', '!']);
-                if opens {
-                    ctx.touch_instruction(action)
-                } else {
-                    ctx.touch_instruction_mid(action)
-                }
-            }
+            // Touch lines were filled in above; this is a desktop line's
+            // instruction read off a touch screen, named by the command.
+            Some(action) if instruction && ctx.touch_hints() => ctx
+                .touch_instruction(action)
+                .unwrap_or_else(|| action.label().to_string()),
             Some(action) => match device {
                 Some(ShortcutDevice::Controller) => ctx.pad_name(action),
                 Some(ShortcutDevice::Keyboard) => ctx.bindings.spoken(action),
@@ -402,7 +407,10 @@ fn page_lines(
     let touch = ctx.touch_hints();
     if touch {
         if let Some((_, touch_lines)) = touch_page(title) {
-            return touch_lines.to_vec();
+            return touch_lines
+                .iter()
+                .map(|line| touch_line(&ctx.bindings, line))
+                .collect();
         }
     }
     lines
@@ -411,7 +419,7 @@ fn page_lines(
             |line| match PHONE_LINES.iter().find(|(desktop, ..)| desktop == line) {
                 Some((_, keyboard, by_touch)) => {
                     if touch {
-                        *by_touch
+                        by_touch.map(|line| touch_line(&ctx.bindings, line))
                     } else {
                         *keyboard
                     }
@@ -440,6 +448,7 @@ pub fn help_page(ctx: &GameContext, page: usize) -> (&'static str, Vec<String>) 
         page_lines(ctx, title, lines)
             .into_iter()
             .map(|line| render_help_line(ctx, line))
+            .filter(|line| !line.is_empty())
             .collect(),
     )
 }

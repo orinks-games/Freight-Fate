@@ -340,10 +340,10 @@ impl DrivingState {
             };
         }
         if ctx.touch_hints() {
-            return format!(
-                "Set the jake. {}.",
-                ctx.touch_instruction(crate::bindings::Action::EngineBrake)
-            );
+            return match ctx.touch_instruction(crate::bindings::Action::EngineBrake) {
+                Some(touch_instruction) => format!("Set the jake. {touch_instruction}."),
+                None => "Set the jake.".to_string(),
+            };
         }
         format!("Set the jake with {}.", ctx.control_hint("engine_brake"))
     }

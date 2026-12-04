@@ -358,7 +358,14 @@ impl DrivingState {
             // The identical core line keeps the flow predictable by ear; a
             // repeat miss earns help, not scolding.
             if self.driving_hints(ctx) && ctx.touch_hints() {
-                message += " Swipe down and hold to brake well before the gate.";
+                message += &ctx
+                    .touch_action_line(
+                        crate::bindings::Action::Brake,
+                        crate::bindings::TouchForm::Opening,
+                        " Swipe down and hold to brake well before the gate.",
+                        |brake| format!(" {brake} to brake well before the gate."),
+                    )
+                    .unwrap_or_else(|| " Brake well before the gate.".to_string());
             } else if self.driving_hints(ctx) {
                 message += &format!(
                     " Brake with {} well before the gate.",

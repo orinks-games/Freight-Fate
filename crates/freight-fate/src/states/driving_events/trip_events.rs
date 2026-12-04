@@ -1524,11 +1524,25 @@ impl DrivingState {
             // was is the lights line's, and the scale's "wave you in" said
             // shoulder and weigh station in one breath (owner, 2026-11-04).
             let summary = format!("Out of service {oos_phrase}. Citation: {evidence_text}.");
-            let lights = if self.driving_hints(ctx) && ctx.touch_hints() {
-                "Lights and siren behind you for a log check. Double tap to signal, then stop on \
-                 the shoulder."
-                    .to_string()
-            } else if self.driving_hints(ctx) {
+            let touch = (self.driving_hints(ctx) && ctx.touch_hints())
+                .then(|| {
+                    ctx.touch_action_line(
+                        crate::bindings::Action::TakeExit,
+                        crate::bindings::TouchForm::Opening,
+                        "Lights and siren behind you for a log check. Double tap to signal, then \
+                         stop on the shoulder.",
+                        |touch_signal| {
+                            format!(
+                                "Lights and siren behind you for a log check. {touch_signal} to \
+                                 signal, then stop on the shoulder."
+                            )
+                        },
+                    )
+                })
+                .flatten();
+            let lights = if let Some(touch) = touch {
+                touch
+            } else if self.driving_hints(ctx) && !ctx.touch_hints() {
                 format!(
                     "Lights and siren behind you for a log check. Signal with {} and stop on \
                      the shoulder.",

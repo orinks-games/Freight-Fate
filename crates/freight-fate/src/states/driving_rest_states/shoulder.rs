@@ -160,9 +160,21 @@ impl Menu for ShoulderSleepConfirmationState {
         ctx.audio.play("ui/menu_back");
         ctx.pop_state();
         let message = if ctx.settings.driving_hints && ctx.touch_hints() {
-            "Shoulder sleep canceled. Back on the road. Parking brake set. Swipe up and hold to \
-             release it and drive."
-                .to_string()
+            ctx.touch_action_line(
+                crate::bindings::Action::Accelerate,
+                crate::bindings::TouchForm::Opening,
+                "Shoulder sleep canceled. Back on the road. Parking brake set. Swipe up and hold \
+                 to release it and drive.",
+                |gas| {
+                    format!(
+                        "Shoulder sleep canceled. Back on the road. Parking brake set. {gas} to \
+                         release it and drive."
+                    )
+                },
+            )
+            .unwrap_or_else(|| {
+                "Shoulder sleep canceled. Back on the road. Parking brake set.".to_string()
+            })
         } else if ctx.settings.driving_hints {
             let hint = ctx.control_hint("parking_brake");
             format!(

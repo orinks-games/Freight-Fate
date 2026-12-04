@@ -33,8 +33,13 @@ fn command_name(ctx: &GameContext, gesture: Gesture) -> &'static str {
         .label()
 }
 
-fn gesture_name(gesture: Gesture) -> &'static str {
-    touch_gesture_name(gesture).unwrap_or("Gesture")
+/// A gesture's name as the player's layout reads it: a second finger's
+/// follows what the first finger's hold runs.
+fn gesture_name(ctx: &GameContext, gesture: Gesture) -> String {
+    match touch_row(gesture) {
+        Some(row) => ctx.bindings.row_name(row).into_owned(),
+        None => touch_gesture_name(gesture).unwrap_or("Gesture").to_string(),
+    }
 }
 
 /// The groups of driving gestures.
@@ -71,7 +76,9 @@ impl Menu for DrivingGesturesState {
             .filter(|group| touch_rows().any(|row| row.group == *group))
             .map(|group| {
                 MenuItem::new(
-                    group.label(),
+                    Label::dynamic(move |_s: &Self, ctx| {
+                        ctx.bindings.group_label(group).into_owned()
+                    }),
                     move |_s: &mut Self, ctx: &mut GameContext| {
                         ctx.push_state(GestureGroupState::new(group));
                     },
@@ -111,7 +118,9 @@ impl Menu for GestureGroupState {
         &mut self.menu
     }
 
-    fn build_items(&mut self, _ctx: &mut GameContext) -> Vec<MenuItem<Self>> {
+    fn build_items(&mut self, ctx: &mut GameContext) -> Vec<MenuItem<Self>> {
+        // A second finger's group is named by what the first finger holds.
+        self.menu.title = ctx.bindings.group_label(self.group).into_owned();
         let mut items: Vec<MenuItem<Self>> = touch_rows()
             .filter(|row| row.group == self.group)
             .map(|row| {
@@ -219,7 +228,7 @@ pub struct TouchCommandPickerState {
 
 impl TouchCommandPickerState {
     pub fn new(ctx: &GameContext, gesture: Gesture) -> Self {
-        let menu = MenuCore::new(gesture_name(gesture))
+        let menu = MenuCore::new(&gesture_name(ctx, gesture))
             .with_intro_help(PICKER_HELP)
             .with_touch_help(PICKER_TOUCH_HELP);
         let current = ctx
@@ -266,13 +275,13 @@ impl TouchCommandPickerState {
         ctx.pop_state();
         let mut line = format!(
             "{} now runs {}.",
-            gesture_name(self.gesture),
+            gesture_name(ctx, self.gesture),
             command.label()
         );
         if let TouchSet::Swapped { other, stranded } = outcome {
             line.push_str(&format!(
                 " {} now runs {}.",
-                gesture_name(other),
+                gesture_name(ctx, other),
                 stranded.label()
             ));
         } else if displaced(ctx, old, command) {
@@ -288,7 +297,7 @@ impl TouchCommandPickerState {
         self.menu.title = match group.and_then(|row| picker_rows(self.carry()).into_iter().nth(row))
         {
             Some(PickerRow::Group(label, _)) => label.to_string(),
-            _ => gesture_name(self.gesture).to_string(),
+            _ => gesture_name(ctx, self.gesture),
         };
         self.refresh(ctx, false);
         self.menu.index = index.min(self.menu.items.len().saturating_sub(1));

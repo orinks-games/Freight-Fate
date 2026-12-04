@@ -190,16 +190,19 @@ impl DrivingState {
             // With cruise off, the gesture on Raise the cruise target sets it
             // at this speed; touch_instruction names that gesture first.
             if ctx.touch_hints() {
-                use crate::bindings::Action;
-                if ctx.touch_instruction(Action::Cruise) == "Flick up" {
-                    // The default keeps its own words, so its translations match.
-                    ctx.say("No remembered cruise speed yet. Flick up to set one.");
-                } else {
-                    ctx.say(&format!(
-                        "No remembered cruise speed yet. {} to set one.",
-                        ctx.touch_instruction(Action::Cruise)
-                    ));
-                }
+                let line = ctx
+                    .touch_action_line(
+                        crate::bindings::Action::Cruise,
+                        crate::bindings::TouchForm::Opening,
+                        "No remembered cruise speed yet. Flick up to set one.",
+                        |touch_instruction| {
+                            format!(
+                                "No remembered cruise speed yet. {touch_instruction} to set one."
+                            )
+                        },
+                    )
+                    .unwrap_or_else(|| "No remembered cruise speed yet.".to_string());
+                ctx.say(&line);
                 return;
             }
             let key = ff_core::speech_text::sentence_start(

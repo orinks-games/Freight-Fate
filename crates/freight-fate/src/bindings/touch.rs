@@ -25,8 +25,10 @@ use crate::touch::Gesture;
 use ff_core::touch_holds::HeldControl;
 
 mod table;
+mod words;
 
 pub use table::{Carry, Practice, TouchGroup, TouchLayer, TouchRow};
+pub use words::{PairWords, TouchForm};
 
 /// What a driving gesture does.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -88,6 +90,16 @@ impl TouchCommand {
         (TouchCommand::StopEngine, "stop_engine"),
         (TouchCommand::SetTiltLevel, "set_tilt_level"),
     ];
+
+    /// The command a How to play placeholder or a saved id names: one of
+    /// the commands that are not an [`Action`], else an action.
+    pub fn from_id(id: &str) -> Option<TouchCommand> {
+        Self::OWN
+            .iter()
+            .find(|(_, own)| *own == id)
+            .map(|(command, _)| *command)
+            .or_else(|| Action::from_id(id).map(TouchCommand::Action))
+    }
 
     fn saved(self) -> &'static str {
         match self {
@@ -284,19 +296,17 @@ pub(super) fn saved_touch(moved: &HashMap<Gesture, TouchCommand>) -> String {
 /// A row's gesture as a noun, to follow a verb in a spoken prompt ("press a
 /// two-finger tap"); `None` for a fixed one.
 pub fn touch_gesture_noun(gesture: Gesture) -> Option<String> {
-    touch_row(gesture).map(row_noun)
+    touch_row(gesture).map(|row| words_default().row_noun(row))
 }
 
-/// A row's noun. A second-finger row's is built from the template its
-/// translations are made for; it reads the same as the row's `noun`.
-fn row_noun(row: &TouchRow) -> String {
-    let pedal = match row.group {
-        TouchGroup::SecondFingerGas => "gas",
-        TouchGroup::SecondFingerBrake => "brake",
-        _ => return row.noun.to_string(),
-    };
-    let motion = row.short.to_lowercase();
-    format!("a second-finger {motion} while holding {pedal}")
+/// The default layout, for words that do not depend on the player's.
+fn words_default() -> KeyBindings {
+    KeyBindings::default()
+}
+
+/// The driving row for `gesture`, for the words module.
+fn row_for_gesture(gesture: Gesture) -> Option<&'static TouchRow> {
+    touch_row(gesture)
 }
 
 /// Whether a row's gesture needs a pedal held.
@@ -324,24 +334,27 @@ enum Way {
 }
 
 impl Way {
-    fn instruction(self) -> String {
+    fn instruction(self, b: &KeyBindings) -> String {
         match self {
-            Way::Row(row) => row.instruction.to_string(),
+            Way::Row(row) => b.row_instruction(row).into_owned(),
             // The default keeps its own words, so its translations match.
             Way::ListFirst(row) if row.gesture == Gesture::ThreeFingerTap => {
                 "Tap with three fingers, then double tap".to_string()
             }
-            Way::ListFirst(row) => format!("{}, then double tap", row.instruction),
+            Way::ListFirst(row) => {
+                let instruction = b.row_instruction(row);
+                format!("{instruction}, then double tap")
+            }
         }
     }
 
-    fn noun(self) -> String {
+    fn noun(self, b: &KeyBindings) -> String {
         match self {
-            Way::Row(row) => row_noun(row),
+            Way::Row(row) => b.row_noun(row),
             Way::ListFirst(row) if row.gesture == Gesture::ThreeFingerTap => {
                 "a three-finger tap then a double tap".to_string()
             }
-            Way::ListFirst(row) => format!("{} then a double tap", row_noun(row)),
+            Way::ListFirst(row) => format!("{} then a double tap", b.row_noun(row)),
         }
     }
 }
@@ -425,7 +438,7 @@ impl KeyBindings {
     /// The hold row that keeps held `action` pressed: its default row while
     /// that still runs it, else the first in screen order. Steering is left
     /// to the rows' own order, where its flicks come first.
-    fn hold_row(&self, action: Action) -> Option<&'static TouchRow> {
+    pub(super) fn hold_row(&self, action: Action) -> Option<&'static TouchRow> {
         if !action.held() || matches!(action, Action::SteerLeft | Action::SteerRight) {
             return None;
         }
@@ -438,8 +451,10 @@ impl KeyBindings {
     }
 
     fn instruction_in(&self, action: Action, reach: Reach) -> Option<String> {
-        let fixed = self.hold_row(action).map(|row| row.instruction.to_string());
-        let row = || self.way_to(action, reach).map(Way::instruction);
+        let fixed = self
+            .hold_row(action)
+            .map(|row| self.row_instruction(row).into_owned());
+        let row = || self.way_to(action, reach).map(|way| way.instruction(self));
         match reach {
             Reach::Plain => fixed.or_else(row),
             Reach::PedalHeld => row().or(fixed),
@@ -447,8 +462,8 @@ impl KeyBindings {
     }
 
     fn noun_in(&self, action: Action, reach: Reach) -> Option<String> {
-        let fixed = self.hold_row(action).map(row_noun);
-        let row = || self.way_to(action, reach).map(Way::noun);
+        let fixed = self.hold_row(action).map(|row| self.row_noun(row));
+        let row = || self.way_to(action, reach).map(|way| way.noun(self));
         match reach {
             Reach::Plain => fixed.or_else(row),
             Reach::PedalHeld => row().or(fixed),
@@ -474,8 +489,8 @@ impl KeyBindings {
     /// the gesture [`Self::touch_gesture_for`] names, else its row on the
     /// driving command list.
     pub fn touch_noun(&self, action: Action) -> String {
-        self.touch_gesture_for(action)
-            .unwrap_or_else(|| format!("{} from the three-finger tap list", action.label()))
+        self.touch_words(TouchCommand::Action(action), TouchForm::Noun)
+            .unwrap_or_else(|| action.label().to_string())
     }
 
     /// The gesture that runs `action` at the wheel, as a noun, in the same
@@ -491,7 +506,12 @@ impl KeyBindings {
         if let TouchCommand::Action(action) = command {
             return self.touch_gesture_for(action);
         }
-        self.row_for(&[command], Reach::Plain).map(row_noun)
+        self.row_for_command(command).map(|row| self.row_noun(row))
+    }
+
+    /// The row that names a touch command that is not an [`Action`].
+    fn row_for_command(&self, command: TouchCommand) -> Option<&'static TouchRow> {
+        self.row_for(&[command], Reach::Plain)
     }
 
     /// The touch phrase for a `control_hint` action id; `None` leaves the
@@ -509,13 +529,31 @@ impl KeyBindings {
                 .touch_command_noun(TouchCommand::Pause)
                 .unwrap_or_else(|| "a two-finger scrub".to_string()),
             "help" => self
-                .touch_command_noun(TouchCommand::Help)
-                .unwrap_or_else(|| "Driving help from the three-finger tap list".to_string()),
-            "stop_event_voice" => self.touch_command_noun(TouchCommand::StopSpeech)?,
+                .touch_words(TouchCommand::Help, TouchForm::Noun)
+                .unwrap_or_default(),
+            // With no gesture on it, a hint about stopping speech is left
+            // out rather than naming a gesture that does something else.
+            "stop_event_voice" => self
+                .touch_command_noun(TouchCommand::StopSpeech)
+                .unwrap_or_default(),
+            // "Hold {} to accelerate": the default keeps the table's "a
+            // swipe up".
+            "accelerate" => {
+                if self.hold_row(Action::Accelerate) == touch_row(Gesture::HoldUpperBegan) {
+                    return None;
+                }
+                self.held_noun(Action::Accelerate).unwrap_or_default()
+            }
             other => {
                 let action = super::hint_action(other)?;
                 if action.held() {
-                    return None;
+                    // A held control at its default hold keeps the table's
+                    // words; a moved one names its hold.
+                    return match self.hold_row(action) {
+                        Some(row) if row.default == TouchCommand::Action(action) => None,
+                        Some(row) => Some(self.row_noun(row)),
+                        None => Some(self.touch_noun(action)),
+                    };
                 }
                 self.touch_noun(action)
             }

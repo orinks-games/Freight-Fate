@@ -916,37 +916,61 @@ impl GameContext {
     /// How a touch player runs `action` at the wheel, as an instruction that
     /// opens a sentence: "Turn two fingers right", "Tap", or, for a command
     /// with no gesture, "Tap with three fingers and open Road and stops for
-    /// Rest stop".
-    pub fn touch_instruction(&self, action: crate::bindings::Action) -> String {
-        if let Some(gesture) = self.bindings.touch_instruction(action) {
-            return gesture;
-        }
-        match crate::states::driving_menu_states::command_group_label(action) {
-            Some(group) => format!(
-                "Tap with three fingers and open {group} for {}",
-                action.label()
-            ),
-            None => format!("Tap with three fingers for {}", action.label()),
-        }
+    /// Rest stop" (the gesture that opens the list). `None` when nothing
+    /// reaches it: the line leaves its instruction out.
+    pub fn touch_instruction(&self, action: crate::bindings::Action) -> Option<String> {
+        self.bindings.touch_words(
+            crate::bindings::TouchCommand::Action(action),
+            crate::bindings::TouchForm::Opening,
+        )
     }
 
     /// [`Self::touch_instruction`] for a sentence about a held pedal, where
     /// a second-finger slot is named before the plain gesture.
-    pub fn touch_instruction_while_pedal(&self, action: crate::bindings::Action) -> String {
+    pub fn touch_instruction_while_pedal(&self, action: crate::bindings::Action) -> Option<String> {
         match self.bindings.touch_instruction_while_pedal(action) {
-            Some(gesture) => gesture,
+            Some(gesture) => Some(gesture),
             None => self.touch_instruction(action),
         }
     }
 
     /// [`Self::touch_instruction`] for the middle of a sentence.
-    pub fn touch_instruction_mid(&self, action: crate::bindings::Action) -> String {
-        let text = self.touch_instruction(action);
-        let mut chars = text.chars();
-        match chars.next() {
-            Some(first) => first.to_lowercase().chain(chars).collect(),
-            None => text,
-        }
+    pub fn touch_instruction_mid(&self, action: crate::bindings::Action) -> Option<String> {
+        self.bindings.touch_words(
+            crate::bindings::TouchCommand::Action(action),
+            crate::bindings::TouchForm::Mid,
+        )
+    }
+
+    /// A touch line that names the gesture for `command`: `default`, the
+    /// line as it has always read, while the default layout's gesture runs
+    /// it; `moved(words)` once the player moved it, with the words in
+    /// `form`; `None` when nothing reaches the command, so the caller says
+    /// the line without its instruction. See [`crate::bindings::TouchForm`].
+    pub fn touch_line(
+        &self,
+        command: crate::bindings::TouchCommand,
+        form: crate::bindings::TouchForm,
+        default: &str,
+        moved: impl FnOnce(&str) -> String,
+    ) -> Option<String> {
+        self.bindings.touch_line(command, form, default, moved)
+    }
+
+    /// [`Self::touch_line`] for an [`crate::bindings::Action`].
+    pub fn touch_action_line(
+        &self,
+        action: crate::bindings::Action,
+        form: crate::bindings::TouchForm,
+        default: &str,
+        moved: impl FnOnce(&str) -> String,
+    ) -> Option<String> {
+        self.touch_line(
+            crate::bindings::TouchCommand::Action(action),
+            form,
+            default,
+            moved,
+        )
     }
 
     /// Name a control for a spoken prompt, following the active device and

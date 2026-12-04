@@ -9,7 +9,7 @@
 //! whatever hold runs it.
 
 use crate::app::{GameContext, SayEvent};
-use crate::bindings::{touch_follows, Action, TouchCommand, TouchLayer};
+use crate::bindings::{touch_follows, Action, PairWords, TouchCommand, TouchForm, TouchLayer};
 use crate::states::base::{InputEvent, Key, Mods};
 use crate::states::driving::DrivingState;
 use crate::states::driving_updates::live;
@@ -118,7 +118,14 @@ impl DrivingState {
             HeldControl::SteerLeft | HeldControl::SteerRight
                 if ctx.settings.lane_is_automated() =>
             {
-                ctx.say("Lane keeping is on full. Flick left or right to change lanes.");
+                let line = match ctx.bindings.lane_change_words(TouchForm::Opening) {
+                    PairWords::Default => {
+                        "Lane keeping is on full. Flick left or right to change lanes.".to_string()
+                    }
+                    PairWords::Moved(lanes) => format!("Lane keeping is on full. {lanes}."),
+                    PairWords::Missing => "Lane keeping is on full.".to_string(),
+                };
+                ctx.say(&line);
                 return HoldRun::Empty;
             }
             _ => {}
@@ -296,9 +303,23 @@ impl DrivingState {
         self.stop_offer_line_said = true;
         live::set_stop_offer_open(true);
         let line = if self.stop_waiting() == Some(true) {
-            "Double tap to check in."
+            ctx.touch_line(
+                TouchCommand::AnswerRoad,
+                TouchForm::Opening,
+                "Double tap to check in.",
+                |gesture| format!("{gesture} to check in."),
+            )
         } else {
-            "Double tap to pull in."
+            ctx.touch_line(
+                TouchCommand::AnswerRoad,
+                TouchForm::Opening,
+                "Double tap to pull in.",
+                |gesture| format!("{gesture} to pull in."),
+            )
+        };
+        // A line that is only an instruction is not spoken without one.
+        let Some(line) = line else {
+            return;
         };
         ctx.say_event_with(
             line,
@@ -328,9 +349,15 @@ impl DrivingState {
         ctx.audio
             .play_bank("vehicle/shift_auto", "vehicle/gear_shift");
         let text = if self.instruction_retired(ctx, TOUCH_GEAR_FROM_NEUTRAL) {
-            "Neutral."
+            "Neutral.".to_string()
         } else {
-            "Neutral. Hold a pedal and flick up with a second finger for a gear."
+            ctx.touch_action_line(
+                Action::ShiftUp,
+                TouchForm::Opening,
+                "Neutral. Hold a pedal and flick up with a second finger for a gear.",
+                |gear| format!("Neutral. {gear} for a gear."),
+            )
+            .unwrap_or_else(|| "Neutral.".to_string())
         };
         ctx.say_event_with(text, SayEvent::new().category(SpeechCategory::Safety));
     }

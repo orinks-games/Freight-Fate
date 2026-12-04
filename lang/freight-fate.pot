@@ -7313,7 +7313,7 @@ msgstr ""
 msgid "a swipe down and hold"
 msgstr ""
 
-#: crates/ff-core/src/input_hints.rs crates/ff-core/src/touch/recognizer.rs crates/ff-core/src/touch_holds.rs crates/freight-fate/src/bindings/touch.rs
+#: crates/ff-core/src/input_hints.rs crates/ff-core/src/touch/recognizer.rs crates/ff-core/src/touch_holds.rs crates/freight-fate/src/bindings/touch/words.rs
 msgid "brake"
 msgstr ""
 
@@ -17868,8 +17868,17 @@ msgstr ""
 msgid "No truck parking."
 msgstr ""
 
+#: crates/ff-core/src/speech_text.rs crates/freight-fate/src/bindings/touch/table.rs crates/freight-fate/src/states/main_menu/touch_practice.rs
+msgid "Double tap"
+msgstr ""
+
 #: crates/ff-core/src/speech_text.rs
 msgid "Double tap to signal for the exit."
+msgstr ""
+
+#. placeholders: {gesture}
+#: crates/ff-core/src/speech_text.rs
+msgid "{gesture} to signal for the exit."
 msgstr ""
 
 #. placeholders: {exit_hint}
@@ -17879,6 +17888,11 @@ msgstr ""
 
 #: crates/ff-core/src/speech_text.rs
 msgid "Double tap to signal."
+msgstr ""
+
+#. placeholders: {gesture}
+#: crates/ff-core/src/speech_text.rs
+msgid "{gesture} to signal."
 msgstr ""
 
 #. placeholders: {exit_hint}
@@ -17912,6 +17926,11 @@ msgstr ""
 #. placeholders: {terse}
 #: crates/ff-core/src/speech_text.rs
 msgid "{terse} Double tap to signal."
+msgstr ""
+
+#. placeholders: {terse}, {gesture}
+#: crates/ff-core/src/speech_text.rs
+msgid "{terse} {gesture} to signal."
 msgstr ""
 
 #. placeholders: {terse}, {exit_hint}
@@ -18075,7 +18094,7 @@ msgstr ""
 msgid "deciding"
 msgstr ""
 
-#: crates/ff-core/src/touch/recognizer.rs crates/freight-fate/src/bindings/touch.rs
+#: crates/ff-core/src/touch/recognizer.rs crates/freight-fate/src/bindings/touch/words.rs
 msgid "gas"
 msgstr ""
 
@@ -18446,16 +18465,6 @@ msgstr ""
 
 #: crates/freight-fate/src/app/co_driver.rs crates/freight-fate/src/states/driving_team/overlay.rs
 msgid "screen"
-msgstr ""
-
-#. placeholders: {group}, {label}
-#: crates/freight-fate/src/app/context.rs
-msgid "Tap with three fingers and open {group} for {label}"
-msgstr ""
-
-#. placeholders: {label}
-#: crates/freight-fate/src/app/context.rs
-msgid "Tap with three fingers for {label}"
 msgstr ""
 
 #: crates/freight-fate/src/app/crash_log.rs crates/freight-fate/src/app/win_keys.rs crates/freight-fate/src/online_activation.rs
@@ -19104,10 +19113,6 @@ msgstr ""
 msgid "Stop speech"
 msgstr ""
 
-#: crates/freight-fate/src/bindings/touch.rs crates/freight-fate/src/states/driving_menu_states/commands.rs
-msgid "Driving help"
-msgstr ""
-
 #: crates/freight-fate/src/bindings/touch.rs
 msgid "Previous message"
 msgstr ""
@@ -19132,11 +19137,6 @@ msgstr ""
 msgid "Nothing"
 msgstr ""
 
-#. placeholders: {motion}, {pedal}
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "a second-finger {motion} while holding {pedal}"
-msgstr ""
-
 #: crates/freight-fate/src/bindings/touch.rs
 msgid "Tap with three fingers, then double tap"
 msgstr ""
@@ -19155,11 +19155,6 @@ msgstr ""
 msgid "{row_noun} then a double tap"
 msgstr ""
 
-#. placeholders: {label}
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "{label} from the three-finger tap list"
-msgstr ""
-
 #. placeholders: {touch_noun}, {touch_noun2}
 #: crates/freight-fate/src/bindings/touch.rs
 msgid "{touch_noun} and {touch_noun2}"
@@ -19167,10 +19162,6 @@ msgstr ""
 
 #: crates/freight-fate/src/bindings/touch.rs
 msgid "a two-finger scrub"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
-msgid "Driving help from the three-finger tap list"
 msgstr ""
 
 #: crates/freight-fate/src/bindings/touch/table.rs
@@ -19185,11 +19176,11 @@ msgstr ""
 msgid "Three fingers"
 msgstr ""
 
-#: crates/freight-fate/src/bindings/touch/table.rs
+#: crates/freight-fate/src/bindings/touch/table.rs crates/freight-fate/src/bindings/touch/words.rs
 msgid "Second finger while holding gas"
 msgstr ""
 
-#: crates/freight-fate/src/bindings/touch/table.rs
+#: crates/freight-fate/src/bindings/touch/table.rs crates/freight-fate/src/bindings/touch/words.rs
 msgid "Second finger while holding brake"
 msgstr ""
 
@@ -19201,11 +19192,7 @@ msgstr ""
 msgid "a tap"
 msgstr ""
 
-#: crates/freight-fate/src/bindings/touch/table.rs crates/freight-fate/src/states/main_menu/touch_practice.rs
-msgid "Double tap"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch/table.rs crates/freight-fate/src/states/driving_speed_control.rs
+#: crates/freight-fate/src/bindings/touch/table.rs
 msgid "Flick up"
 msgstr ""
 
@@ -19643,6 +19630,145 @@ msgstr ""
 
 #: crates/freight-fate/src/bindings/touch/table.rs
 msgid "a second-finger flick right while holding brake"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/words.rs
+msgid "Second finger during a swipe up and hold"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/words.rs
+msgid "Second finger during a swipe down and hold"
+msgstr ""
+
+#. placeholders: {motion}
+#: crates/freight-fate/src/bindings/touch/words.rs
+msgid "Gas hold, {motion} with a second finger"
+msgstr ""
+
+#. placeholders: {motion}
+#: crates/freight-fate/src/bindings/touch/words.rs
+msgid "Brake hold, {motion} with a second finger"
+msgstr ""
+
+#. placeholders: {motion}
+#: crates/freight-fate/src/bindings/touch/words.rs
+msgid "Swipe up and hold, {motion} with a second finger"
+msgstr ""
+
+#. placeholders: {motion}
+#: crates/freight-fate/src/bindings/touch/words.rs
+msgid "Swipe down and hold, {motion} with a second finger"
+msgstr ""
+
+#. placeholders: {motion}
+#: crates/freight-fate/src/bindings/touch/words.rs
+msgid "Hold gas and {motion} with a second finger"
+msgstr ""
+
+#. placeholders: {motion}
+#: crates/freight-fate/src/bindings/touch/words.rs
+msgid "Hold the brake and {motion} with a second finger"
+msgstr ""
+
+#. placeholders: {motion}
+#: crates/freight-fate/src/bindings/touch/words.rs
+msgid "Swipe up and hold, then {motion} with a second finger"
+msgstr ""
+
+#. placeholders: {motion}
+#: crates/freight-fate/src/bindings/touch/words.rs
+msgid "Swipe down and hold, then {motion} with a second finger"
+msgstr ""
+
+#. placeholders: {motion}, {pedal}
+#: crates/freight-fate/src/bindings/touch/words.rs
+msgid "a second-finger {motion} while holding {pedal}"
+msgstr ""
+
+#. placeholders: {motion}
+#: crates/freight-fate/src/bindings/touch/words.rs
+msgid "a second-finger {motion} during a swipe up and hold"
+msgstr ""
+
+#. placeholders: {motion}
+#: crates/freight-fate/src/bindings/touch/words.rs
+msgid "a second-finger {motion} during a swipe down and hold"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/words.rs
+msgid "the three-finger tap list"
+msgstr ""
+
+#. placeholders: {gesture}
+#: crates/freight-fate/src/bindings/touch/words.rs
+msgid "the {gesture} list"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/words.rs crates/freight-fate/src/bindings/touch.rs crates/freight-fate/src/states/driving_menu_states/commands.rs
+msgid "Driving help"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/words.rs
+msgid "Driving help from the three-finger tap list"
+msgstr ""
+
+#. placeholders: {label}
+#: crates/freight-fate/src/bindings/touch/words.rs
+msgid "{label} from the three-finger tap list"
+msgstr ""
+
+#. placeholders: {label}, {list}
+#: crates/freight-fate/src/bindings/touch/words.rs
+msgid "{label} from {list}"
+msgstr ""
+
+#. placeholders: {group}, {label}
+#: crates/freight-fate/src/bindings/touch/words.rs
+msgid "Tap with three fingers and open {group} for {label}"
+msgstr ""
+
+#. placeholders: {label}
+#: crates/freight-fate/src/bindings/touch/words.rs
+msgid "Tap with three fingers for {label}"
+msgstr ""
+
+#. placeholders: {list}, {group}, {label}
+#: crates/freight-fate/src/bindings/touch/words.rs
+msgid "{list} and open {group} for {label}"
+msgstr ""
+
+#. placeholders: {list}, {label}
+#: crates/freight-fate/src/bindings/touch/words.rs
+msgid "{list} for {label}"
+msgstr ""
+
+#. placeholders: {left}, {right}
+#: crates/freight-fate/src/bindings/touch/words.rs
+msgid "{left}, or {right}"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/words.rs
+msgid "to change lanes left"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/words.rs
+msgid "to change lanes right"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/words.rs
+msgid "to steer left"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/words.rs
+msgid "to steer right"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/words.rs
+msgid "one finger still"
+msgstr ""
+
+#: crates/freight-fate/src/bindings/touch/words.rs
+msgid "two fingers"
 msgstr ""
 
 #. placeholders: {e}
@@ -25746,6 +25872,11 @@ msgstr ""
 msgid "Turn two fingers right to start the engine."
 msgstr ""
 
+#. placeholders: {gesture}
+#: crates/freight-fate/src/states/driving/init.rs crates/freight-fate/src/states/driving/lifecycle.rs crates/freight-fate/src/states/driving_rest_states/parking_full.rs
+msgid "{gesture} to start the engine."
+msgstr ""
+
 #. placeholders: {control_hint}
 #: crates/freight-fate/src/states/driving/init.rs crates/freight-fate/src/states/driving/lifecycle.rs
 msgid "Press {control_hint} to start the engine."
@@ -25784,6 +25915,15 @@ msgid "{highway} from {start} to {end}"
 msgstr ""
 
 #: crates/freight-fate/src/states/driving/lifecycle.rs
+msgid "Turn two fingers right to restart the engine."
+msgstr ""
+
+#. placeholders: {gesture}
+#: crates/freight-fate/src/states/driving/lifecycle.rs
+msgid "{gesture} to restart the engine."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving/lifecycle.rs
 msgid "Engine idling."
 msgstr ""
 
@@ -25816,6 +25956,11 @@ msgstr ""
 #: crates/freight-fate/src/states/driving/lifecycle.rs crates/freight-fate/src/states/driving_core/tutorial.rs
 msgid ""
 "At air ready, swipe up and hold to release the parking brake and drive."
+msgstr ""
+
+#. placeholders: {gesture}
+#: crates/freight-fate/src/states/driving/lifecycle.rs
+msgid "At air ready, {gesture} to release the parking brake and drive."
 msgstr ""
 
 #. placeholders: {control_hint}
@@ -26736,6 +26881,26 @@ msgstr ""
 
 #: crates/freight-fate/src/states/driving_controls/help.rs
 msgid ""
+"A flick is one step. A swipe and hold is continuous. Everything works "
+"anywhere on the screen. "
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_controls/help.rs
+msgid "Swipe up and hold for gas. Lift to coast. "
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_controls/help.rs
+msgid "Swipe down and hold to brake. "
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_controls/help.rs
+msgid ""
+"Swipe down three times as deep for the emergency brake. Stopped, that sets "
+"the parking brake, and gas releases it. "
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_controls/help.rs
+msgid ""
 "Flick left or right to change lanes. With lane keeping on full, flicks are "
 "the only lane control. "
 msgstr ""
@@ -26748,6 +26913,10 @@ msgstr ""
 msgid ""
 "Flick left or right to change lanes, or swipe left or right and hold to "
 "steer. "
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_controls/help.rs
+msgid "Swipe left or right and hold to steer. "
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_controls/help.rs
@@ -26771,10 +26940,58 @@ msgid ""
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_controls/help.rs
+msgid "Hold one finger still for half a second to straighten the wheel. "
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_controls/help.rs
+msgid "With cruise off, flick up to turn it on. "
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_controls/help.rs
+msgid ""
+"Double tap to take an exit, pull over, or confirm arrival at a gate. "
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_controls/help.rs
+msgid "Tap with two fingers to stop speech. "
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_controls/help.rs
+msgid ""
+"Turn two fingers right to start the engine, and left to stop it once the "
+"truck has stopped. "
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_controls/help.rs
+msgid "Hold two fingers for the horn. "
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_controls/help.rs
+msgid ""
+"While holding a pedal, a second finger's flicks and holds work the same "
+"way. "
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_controls/help.rs
+msgid "Turn two fingers right to start the engine. "
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_controls/help.rs
+msgid ""
+"Turn two fingers left to stop the engine once the truck has stopped. "
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_controls/help.rs
 msgid ""
 "In a manual, hold a pedal and flick up or down with a second finger to "
 "shift. The flick works the clutch. Slowing in a tall gear takes neutral, "
 "and a flick up from neutral takes the gear that fits your speed. "
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_controls/help.rs
+msgid ""
+"In a manual, the shift works the clutch. Slowing in a tall gear takes "
+"neutral, and a shift up from neutral takes the gear that fits your speed. "
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_controls/help.rs
@@ -26784,6 +27001,19 @@ msgid ""
 "left and right tune the radio. A three-finger tap lists the driving "
 "commands in groups, Status menu first. Flick to one and double tap to run "
 "it or open its group. "
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_controls/help.rs
+msgid ""
+"A two-finger flick down pauses, a two-finger flick up is this help, "
+"two-finger flicks left and right review messages, and three-finger flicks "
+"left and right tune the radio. "
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_controls/help.rs
+msgid ""
+"A three-finger tap lists the driving commands in groups, Status menu first. "
+"Flick to one and double tap to run it or open its group. "
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_controls/help.rs
@@ -27465,6 +27695,15 @@ msgstr ""
 msgid "Lane keeping is on full. Flick left or right to change lanes."
 msgstr ""
 
+#. placeholders: {lanes}
+#: crates/freight-fate/src/states/driving_controls/touch.rs
+msgid "Lane keeping is on full. {lanes}."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_controls/touch.rs
+msgid "Lane keeping is on full."
+msgstr ""
+
 #: crates/freight-fate/src/states/driving_controls/touch.rs
 msgid "Engine already running."
 msgstr ""
@@ -27477,12 +27716,33 @@ msgstr ""
 msgid "Double tap to check in."
 msgstr ""
 
+#. placeholders: {gesture}
+#: crates/freight-fate/src/states/driving_controls/touch.rs
+msgid "{gesture} to check in."
+msgstr ""
+
 #: crates/freight-fate/src/states/driving_controls/touch.rs
 msgid "Double tap to pull in."
 msgstr ""
 
+#. placeholders: {gesture}
+#: crates/freight-fate/src/states/driving_controls/touch.rs
+msgid "{gesture} to pull in."
+msgstr ""
+
 #: crates/freight-fate/src/states/driving_controls/touch.rs
 msgid "Neutral. Hold a pedal and flick up with a second finger for a gear."
+msgstr ""
+
+#. placeholders: {gear}
+#: crates/freight-fate/src/states/driving_controls/touch.rs
+msgid "Neutral. {gear} for a gear."
+msgstr ""
+
+#. placeholders: {gear}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_controls/touch.rs
+msgid "{gear} for a gear."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_controls/vehicle.rs
@@ -27574,8 +27834,30 @@ msgstr ""
 msgid "Air ready. Swipe up and hold to drive."
 msgstr ""
 
+#. placeholders: {gas}
+#: crates/freight-fate/src/states/driving_controls/vehicle.rs
+msgid "Air ready. {gas} to drive."
+msgstr ""
+
+#. placeholders: {gas}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_controls/vehicle.rs
+msgid "{gas} to drive."
+msgstr ""
+
 #: crates/freight-fate/src/states/driving_controls/vehicle.rs crates/freight-fate/src/states/driving_updates/air.rs
 msgid "Air ready. Swipe up and hold to release the parking brake and drive."
+msgstr ""
+
+#. placeholders: {gas}
+#: crates/freight-fate/src/states/driving_controls/vehicle.rs crates/freight-fate/src/states/driving_updates/air.rs
+msgid "Air ready. {gas} to release the parking brake and drive."
+msgstr ""
+
+#. placeholders: {gas}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_controls/vehicle.rs
+msgid "{gas} to release the parking brake and drive."
 msgstr ""
 
 #. placeholders: {psi}
@@ -27589,6 +27871,18 @@ msgstr ""
 #: crates/freight-fate/src/states/driving_controls/vehicle.rs
 msgid ""
 "At 100 psi, swipe up and hold to release the parking brake and drive."
+msgstr ""
+
+#. placeholders: {psi}, {gas}
+#: crates/freight-fate/src/states/driving_controls/vehicle.rs
+msgid ""
+"Air {psi} psi. At 100 psi, {gas} to release the parking brake and drive."
+msgstr ""
+
+#. placeholders: {gas}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_controls/vehicle.rs
+msgid "At 100 psi, {gas} to release the parking brake and drive."
 msgstr ""
 
 #. placeholders: {brake_hint}
@@ -27912,10 +28206,27 @@ msgid ""
 "truck damage."
 msgstr ""
 
+#. placeholders: {gas}
+#: crates/freight-fate/src/states/driving_core/tutorial.rs
+msgid "At air ready, {gas} to release the parking brake and drive."
+msgstr ""
+
 #: crates/freight-fate/src/states/driving_core/tutorial.rs
 msgid ""
 "At air ready, swipe up and hold to release the parking brake, then flick up "
 "with a second finger for first gear."
+msgstr ""
+
+#. placeholders: {gas}, {gear}
+#: crates/freight-fate/src/states/driving_core/tutorial.rs
+msgid ""
+"At air ready, {gas} to release the parking brake, then {gear} for first "
+"gear."
+msgstr ""
+
+#. placeholders: {gas}
+#: crates/freight-fate/src/states/driving_core/tutorial.rs
+msgid "At air ready, {gas} to release the parking brake."
 msgstr ""
 
 #. placeholders: {control_hint}, {control_hint2}
@@ -27952,7 +28263,17 @@ msgstr ""
 msgid "In gear. Swipe up and hold to accelerate."
 msgstr ""
 
+#. placeholders: {gas}
+#: crates/freight-fate/src/states/driving_core/tutorial.rs
+msgid "In gear. {gas} to accelerate."
+msgstr ""
+
+#. placeholders: {gas}
 #. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_core/tutorial.rs
+msgid "{gas} to accelerate."
+msgstr ""
+
 #: crates/freight-fate/src/states/driving_core/tutorial.rs
 msgid "In gear."
 msgstr ""
@@ -27967,14 +28288,31 @@ msgstr ""
 msgid "Brake hard at a hazard warning."
 msgstr ""
 
+#. placeholders: {control_hint}, {control_hint2}, {control_hint3}, {control_hint4}
+#: crates/freight-fate/src/states/driving_core/tutorial.rs
+msgid ""
+"Rolling. {control_hint} for your speed, {control_hint2} for a full report, "
+"{control_hint3} for all the controls. Brake hard at a hazard warning. "
+"{control_hint4} stops fast."
+msgstr ""
+
+#. placeholders: {control_hint4}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_core/tutorial.rs
-msgid "Flick up with two fingers for all the controls."
+msgid "{control_hint4} stops fast."
+msgstr ""
+
+#. placeholders: {control_hint}, {control_hint2}, {control_hint3}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_core/tutorial.rs
+msgid ""
+"{control_hint} for your speed, {control_hint2} for a full report, "
+"{control_hint3} for all the controls."
 msgstr ""
 
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_core/tutorial.rs
-msgid "Rolling."
+msgid "Flick up with two fingers for all the controls."
 msgstr ""
 
 #. placeholders: {touch_instruction}
@@ -28002,30 +28340,45 @@ msgstr ""
 msgid "{touch_instruction} for your speed."
 msgstr ""
 
-#. placeholders: {control_hint}, {control_hint2}, {control_hint3}, {control_hint4}
 #: crates/freight-fate/src/states/driving_core/tutorial.rs
-msgid ""
-"Rolling. {control_hint} for your speed, {control_hint2} for a full report, "
-"{control_hint3} for all the controls. Brake hard at a hazard warning. "
-"{control_hint4} stops fast."
+msgid "Rolling."
 msgstr ""
 
-#. placeholders: {control_hint4}
-#. one sentence of a longer line
+#. placeholders: {speed}
 #: crates/freight-fate/src/states/driving_core/tutorial.rs
-msgid "{control_hint4} stops fast."
+msgid " {speed} for your speed."
 msgstr ""
 
-#. placeholders: {control_hint}, {control_hint2}, {control_hint3}
-#. one sentence of a longer line
+#. placeholders: {status}
 #: crates/freight-fate/src/states/driving_core/tutorial.rs
-msgid ""
-"{control_hint} for your speed, {control_hint2} for a full report, "
-"{control_hint3} for all the controls."
+msgid " {status} for a full report."
+msgstr ""
+
+#. placeholders: {help}
+#: crates/freight-fate/src/states/driving_core/tutorial.rs
+msgid " {help} for all the controls."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_core/tutorial.rs
+msgid " Brake hard at a hazard warning."
+msgstr ""
+
+#. placeholders: {stop}
+#: crates/freight-fate/src/states/driving_core/tutorial.rs
+msgid " {stop} to stop fast."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_core/tutorial.rs
 msgid "Reminder: turn two fingers right to start the engine."
+msgstr ""
+
+#. placeholders: {engine}
+#: crates/freight-fate/src/states/driving_core/tutorial.rs
+msgid "Reminder: {engine} to start the engine."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_core/tutorial.rs
+msgid "Reminder: start the engine."
 msgstr ""
 
 #. placeholders: {control_hint}
@@ -28039,15 +28392,21 @@ msgid ""
 "drive."
 msgstr ""
 
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_core/tutorial.rs
+msgid "Reminder: air is ready."
+msgstr ""
+
+#. placeholders: {gas}
+#: crates/freight-fate/src/states/driving_core/tutorial.rs
+msgid ""
+"Reminder: air is ready. {gas} to release the parking brake and drive."
+msgstr ""
+
 #. placeholders: {control_hint}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_core/tutorial.rs
 msgid "Press {control_hint} to release the parking brake."
-msgstr ""
-
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_core/tutorial.rs
-msgid "Reminder: air is ready."
 msgstr ""
 
 #. placeholders: {control_hint}
@@ -28062,6 +28421,13 @@ msgid ""
 "release the parking brake and drive."
 msgstr ""
 
+#. placeholders: {gas}
+#: crates/freight-fate/src/states/driving_core/tutorial.rs
+msgid ""
+"Reminder: wait for air pressure to reach 100 psi, then {gas} to release the "
+"parking brake and drive."
+msgstr ""
+
 #. placeholders: {control_hint}
 #: crates/freight-fate/src/states/driving_core/tutorial.rs
 msgid ""
@@ -28072,6 +28438,15 @@ msgstr ""
 #: crates/freight-fate/src/states/driving_core/tutorial.rs
 msgid ""
 "Reminder: hold a pedal and flick up with a second finger for first gear."
+msgstr ""
+
+#. placeholders: {gear}
+#: crates/freight-fate/src/states/driving_core/tutorial.rs
+msgid "Reminder: {gear} for first gear."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_core/tutorial.rs
+msgid "Reminder: shift into first gear."
 msgstr ""
 
 #. placeholders: {control_hint}, {control_hint2}
@@ -28085,7 +28460,17 @@ msgstr ""
 msgid "Your first run. Turn two fingers right to start the engine."
 msgstr ""
 
+#. placeholders: {engine}
+#: crates/freight-fate/src/states/driving_core/tutorial.rs
+msgid "Your first run. {engine} to start the engine."
+msgstr ""
+
+#. placeholders: {engine}
 #. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_core/tutorial.rs
+msgid "{engine} to start the engine."
+msgstr ""
+
 #: crates/freight-fate/src/states/driving_core/tutorial.rs
 msgid "Your first run."
 msgstr ""
@@ -28630,10 +29015,6 @@ msgstr ""
 #. placeholders: {control_hint}
 #: crates/freight-fate/src/states/driving_damage.rs
 msgid "Press {control_hint} to restart the engine."
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_damage.rs crates/freight-fate/src/states/driving_events/arrival.rs
-msgid "Turn two fingers right to restart the engine."
 msgstr ""
 
 #. placeholders: {spare}
@@ -29507,6 +29888,19 @@ msgstr ""
 msgid "Lights behind you for a routine inspection."
 msgstr ""
 
+#. placeholders: {touch_signal}
+#: crates/freight-fate/src/states/driving_enforcement/inspections.rs
+msgid ""
+"Lights behind you for a routine inspection. {touch_signal} to signal, then "
+"stop on the shoulder."
+msgstr ""
+
+#. placeholders: {touch_signal}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_enforcement/inspections.rs
+msgid "{touch_signal} to signal, then stop on the shoulder."
+msgstr ""
+
 #. placeholders: {control_hint}
 #: crates/freight-fate/src/states/driving_enforcement/inspections.rs
 msgid ""
@@ -29625,6 +30019,14 @@ msgid ""
 "wants a look at the truck. Double tap to signal, then stop on the shoulder."
 msgstr ""
 
+#. placeholders: {reason}, {detail}, {touch_signal}
+#: crates/freight-fate/src/states/driving_enforcement/watch.rs
+msgid ""
+"Lights and siren behind you. A trooper on this {reason} saw {detail} and "
+"wants a look at the truck. {touch_signal} to signal, then stop on the "
+"shoulder."
+msgstr ""
+
 #. placeholders: {reason}, {detail}, {control_hint}
 #: crates/freight-fate/src/states/driving_enforcement/watch.rs
 msgid ""
@@ -29656,6 +30058,13 @@ msgstr ""
 msgid ""
 "Lights and siren behind you. A trooper on this {reason} saw {what}. Double "
 "tap to signal, then stop on the shoulder."
+msgstr ""
+
+#. placeholders: {reason}, {what}, {touch_signal}
+#: crates/freight-fate/src/states/driving_enforcement/watch.rs
+msgid ""
+"Lights and siren behind you. A trooper on this {reason} saw {what}. "
+"{touch_signal} to signal, then stop on the shoulder."
 msgstr ""
 
 #. placeholders: {reason}, {what}, {control_hint}
@@ -29837,6 +30246,17 @@ msgstr ""
 msgid "Destination exit ahead again. Double tap to signal."
 msgstr ""
 
+#. placeholders: {touch_signal}
+#: crates/freight-fate/src/states/driving_events/arrival.rs
+msgid "Destination exit ahead again. {touch_signal} to signal."
+msgstr ""
+
+#. placeholders: {touch_signal}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_events/arrival.rs
+msgid "{touch_signal} to signal."
+msgstr ""
+
 #. placeholders: {control_hint}
 #: crates/freight-fate/src/states/driving_events/arrival.rs
 msgid "Destination exit ahead again. Press {control_hint} to signal."
@@ -29861,6 +30281,19 @@ msgstr ""
 msgid ""
 "You turned around, and the destination exit is ahead again. Double tap to "
 "signal for it."
+msgstr ""
+
+#. placeholders: {touch_signal}
+#: crates/freight-fate/src/states/driving_events/arrival.rs
+msgid ""
+"You turned around, and the destination exit is ahead again. {touch_signal} "
+"to signal for it."
+msgstr ""
+
+#. placeholders: {touch_signal}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_events/arrival.rs
+msgid "{touch_signal} to signal for it."
 msgstr ""
 
 #. placeholders: {control_hint}
@@ -29893,6 +30326,17 @@ msgstr ""
 
 #: crates/freight-fate/src/states/driving_events/arrival.rs
 msgid "Holding at the entrance. Double tap to continue."
+msgstr ""
+
+#. placeholders: {gesture}
+#: crates/freight-fate/src/states/driving_events/arrival.rs
+msgid "Holding at the entrance. {gesture} to continue."
+msgstr ""
+
+#. placeholders: {gesture}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_events/arrival.rs
+msgid "{gesture} to continue."
 msgstr ""
 
 #. placeholders: {control_hint}
@@ -30794,6 +31238,17 @@ msgstr ""
 msgid "Signal stays {stays}. Double tap again to cancel the exit."
 msgstr ""
 
+#. placeholders: {stays}, {touch_signal}
+#: crates/freight-fate/src/states/driving_events/exits.rs
+msgid "Signal stays {stays}. {touch_signal} again to cancel the exit."
+msgstr ""
+
+#. placeholders: {touch_signal}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_events/exits.rs
+msgid "{touch_signal} again to cancel the exit."
+msgstr ""
+
 #. placeholders: {control_hint}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_events/exits.rs
@@ -30914,6 +31369,16 @@ msgstr ""
 
 #: crates/freight-fate/src/states/driving_events/gate_stop.rs
 msgid "Swipe down deep to set the parking brake and dock."
+msgstr ""
+
+#. placeholders: {gesture}
+#: crates/freight-fate/src/states/driving_events/gate_stop.rs
+msgid "{gesture} to set the parking brake and check in."
+msgstr ""
+
+#. placeholders: {gesture}
+#: crates/freight-fate/src/states/driving_events/gate_stop.rs
+msgid "{gesture} to set the parking brake and dock."
 msgstr ""
 
 #. placeholders: {key}
@@ -31590,6 +32055,18 @@ msgid ""
 "Resolve the police stop first. Double tap to signal the trooper stop."
 msgstr ""
 
+#. placeholders: {touch_signal}
+#: crates/freight-fate/src/states/driving_events/stops.rs
+msgid ""
+"Resolve the police stop first. {touch_signal} to signal the trooper stop."
+msgstr ""
+
+#. placeholders: {touch_signal}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_events/stops.rs
+msgid "{touch_signal} to signal the trooper stop."
+msgstr ""
+
 #. placeholders: {exit_hint}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_events/stops.rs
@@ -31621,6 +32098,18 @@ msgstr ""
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_events/stops.rs
 msgid "Stop at the scale, then double tap to check in."
+msgstr ""
+
+#. placeholders: {name}, {check_in}
+#: crates/freight-fate/src/states/driving_events/stops.rs
+msgid ""
+"On the ramp for {name}. Stop at the scale, then {check_in} to check in."
+msgstr ""
+
+#. placeholders: {check_in}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_events/stops.rs
+msgid "Stop at the scale, then {check_in} to check in."
 msgstr ""
 
 #. placeholders: {name}, {rest_hint}
@@ -31829,6 +32318,13 @@ msgstr ""
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_events/trip_events.rs
 msgid "Lights and siren behind you for a log check."
+msgstr ""
+
+#. placeholders: {touch_signal}
+#: crates/freight-fate/src/states/driving_events/trip_events.rs
+msgid ""
+"Lights and siren behind you for a log check. {touch_signal} to signal, then "
+"stop on the shoulder."
 msgstr ""
 
 #. placeholders: {control_hint}
@@ -32071,13 +32567,18 @@ msgstr ""
 msgid " Swipe down and hold to brake well before it."
 msgstr ""
 
-#. placeholders: {control_hint}
+#. placeholders: {brake}
 #: crates/freight-fate/src/states/driving_events/update_exit.rs
-msgid " Brake with {control_hint} well before it."
+msgid " {brake} to brake well before it."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_events/update_exit.rs
 msgid " Brake well before it."
+msgstr ""
+
+#. placeholders: {control_hint}
+#: crates/freight-fate/src/states/driving_events/update_exit.rs
+msgid " Brake with {control_hint} well before it."
 msgstr ""
 
 #. placeholders: {place}
@@ -32156,13 +32657,18 @@ msgstr ""
 msgid " Swipe down and hold to brake well before the gate."
 msgstr ""
 
-#. placeholders: {control_hint}
+#. placeholders: {brake}
 #: crates/freight-fate/src/states/driving_facility_gate.rs
-msgid " Brake with {control_hint} well before the gate."
+msgid " {brake} to brake well before the gate."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_facility_gate.rs
 msgid " Brake well before the gate."
+msgstr ""
+
+#. placeholders: {control_hint}
+#: crates/freight-fate/src/states/driving_facility_gate.rs
+msgid " Brake with {control_hint} well before the gate."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_facility_gate.rs
@@ -32580,6 +33086,11 @@ msgstr ""
 
 #: crates/freight-fate/src/states/driving_menu_states/apps.rs
 msgid "ELD commands: tap with three fingers and open Hours and clock."
+msgstr ""
+
+#. placeholders: {list}
+#: crates/freight-fate/src/states/driving_menu_states/apps.rs
+msgid "ELD commands: {list} and open Hours and clock."
 msgstr ""
 
 #. placeholders: {control_name}, {control_name2}, {control_name3}
@@ -36939,15 +37450,32 @@ msgstr ""
 msgid "Back on the road."
 msgstr ""
 
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_rest_states/shoulder.rs
+msgid "Shoulder sleep canceled."
+msgstr ""
+
+#. placeholders: {gas}
+#: crates/freight-fate/src/states/driving_rest_states/shoulder.rs
+msgid ""
+"Shoulder sleep canceled. Back on the road. Parking brake set. {gas} to "
+"release it and drive."
+msgstr ""
+
+#. placeholders: {gas}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_rest_states/shoulder.rs
+msgid "{gas} to release it and drive."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_rest_states/shoulder.rs
+msgid "Shoulder sleep canceled. Back on the road. Parking brake set."
+msgstr ""
+
 #. placeholders: {hint}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_rest_states/shoulder.rs
 msgid "Parking brake set, {hint} releases it."
-msgstr ""
-
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_rest_states/shoulder.rs
-msgid "Shoulder sleep canceled."
 msgstr ""
 
 #. placeholders: {hint}
@@ -36955,10 +37483,6 @@ msgstr ""
 msgid ""
 "Shoulder sleep canceled. Back on the road. Parking brake set, {hint} "
 "releases it."
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_rest_states/shoulder.rs
-msgid "Shoulder sleep canceled. Back on the road. Parking brake set."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_rollover.rs
@@ -37197,11 +37721,6 @@ msgstr ""
 msgid "No remembered cruise speed yet. Flick up to set one."
 msgstr ""
 
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_speed_control.rs
-msgid "No remembered cruise speed yet."
-msgstr ""
-
 #. placeholders: {touch_instruction}
 #: crates/freight-fate/src/states/driving_speed_control.rs
 msgid "No remembered cruise speed yet. {touch_instruction} to set one."
@@ -37211,6 +37730,10 @@ msgstr ""
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_speed_control.rs
 msgid "{touch_instruction} to set one."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_speed_control.rs
+msgid "No remembered cruise speed yet."
 msgstr ""
 
 #. placeholders: {key}
@@ -38286,6 +38809,11 @@ msgstr ""
 msgid "Parking brake set. Swipe up and hold to release it and drive."
 msgstr ""
 
+#. placeholders: {gas}
+#: crates/freight-fate/src/states/driving_updates/air.rs
+msgid "Parking brake set. {gas} to release it and drive."
+msgstr ""
+
 #. placeholders: {brake_hint}
 #: crates/freight-fate/src/states/driving_updates/air.rs
 msgid "Parking brake set. Press {brake_hint} to release it."
@@ -38776,8 +39304,8 @@ msgstr ""
 #. placeholders: {speed}, {zone}
 #: crates/freight-fate/src/states/driving_updates/enforcement.rs
 msgid ""
-"Lights and siren behind you. {speed} in a {zone} zone. Signal and stop on "
-"the shoulder."
+"Lights and siren behind you. {speed} in a {zone} zone. Double tap to "
+"signal, then stop on the shoulder."
 msgstr ""
 
 #. placeholders: {speed}, {zone}
@@ -38786,11 +39314,18 @@ msgstr ""
 msgid "{speed} in a {zone} zone."
 msgstr ""
 
+#. placeholders: {speed}, {zone}, {touch_signal}
+#: crates/freight-fate/src/states/driving_updates/enforcement.rs
+msgid ""
+"Lights and siren behind you. {speed} in a {zone} zone. {touch_signal} to "
+"signal, then stop on the shoulder."
+msgstr ""
+
 #. placeholders: {speed}, {zone}
 #: crates/freight-fate/src/states/driving_updates/enforcement.rs
 msgid ""
-"Lights and siren behind you. {speed} in a {zone} zone. Double tap to "
-"signal, then stop on the shoulder."
+"Lights and siren behind you. {speed} in a {zone} zone. Signal and stop on "
+"the shoulder."
 msgstr ""
 
 #. placeholders: {speed}, {zone}, {control_hint}
@@ -38865,6 +39400,13 @@ msgstr ""
 msgid "Scale bypass enforcement."
 msgstr ""
 
+#. placeholders: {touch_signal}
+#: crates/freight-fate/src/states/driving_updates/enforcement.rs
+msgid ""
+"Scale bypass enforcement. Lights and siren behind you. {touch_signal} to "
+"signal, then stop on the shoulder."
+msgstr ""
+
 #. placeholders: {control_hint}
 #: crates/freight-fate/src/states/driving_updates/enforcement.rs
 msgid ""
@@ -38909,6 +39451,13 @@ msgstr ""
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_updates/enforcement.rs
 msgid "Unsafe equipment stop."
+msgstr ""
+
+#. placeholders: {touch_signal}
+#: crates/freight-fate/src/states/driving_updates/enforcement.rs
+msgid ""
+"Unsafe equipment stop. Lights and siren behind you. {touch_signal} to "
+"signal, then stop on the shoulder."
 msgstr ""
 
 #. placeholders: {control_hint}
@@ -39046,6 +39595,17 @@ msgstr ""
 msgid "Engine stalled. Turn two fingers right to restart."
 msgstr ""
 
+#. placeholders: {gesture}
+#: crates/freight-fate/src/states/driving_updates/frame.rs
+msgid "Engine stalled. {gesture} to restart."
+msgstr ""
+
+#. placeholders: {gesture}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_updates/frame.rs
+msgid "{gesture} to restart."
+msgstr ""
+
 #. placeholders: {control_hint}
 #: crates/freight-fate/src/states/driving_updates/frame.rs
 msgid "Engine stalled. Press {control_hint} to restart."
@@ -39061,6 +39621,39 @@ msgstr ""
 msgid ""
 "Engine stalled. Turn two fingers right to restart, then hold a pedal and "
 "flick up with a second finger for first gear."
+msgstr ""
+
+#. placeholders: {engine}, {gear}
+#: crates/freight-fate/src/states/driving_updates/frame.rs
+msgid "Engine stalled. {engine} to restart, then {gear} for first gear."
+msgstr ""
+
+#. placeholders: {engine}, {gear}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_updates/frame.rs
+msgid "{engine} to restart, then {gear} for first gear."
+msgstr ""
+
+#. placeholders: {engine}
+#: crates/freight-fate/src/states/driving_updates/frame.rs
+msgid "Engine stalled. {engine} to restart."
+msgstr ""
+
+#. placeholders: {engine}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_updates/frame.rs
+msgid "{engine} to restart."
+msgstr ""
+
+#. placeholders: {gear}
+#: crates/freight-fate/src/states/driving_updates/frame.rs
+msgid "Engine stalled. Restart, then {gear} for first gear."
+msgstr ""
+
+#. placeholders: {gear}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_updates/frame.rs
+msgid "Restart, then {gear} for first gear."
 msgstr ""
 
 #. placeholders: {control_hint}, {control_hint2}, {control_name}
@@ -39097,14 +39690,13 @@ msgstr ""
 msgid "Pick your gear before it starts."
 msgstr ""
 
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_updates/hazards.rs
-msgid "Set the jake."
-msgstr ""
-
 #. placeholders: {touch_instruction}
 #: crates/freight-fate/src/states/driving_updates/hazards.rs
 msgid "Set the jake. {touch_instruction}."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_updates/hazards.rs
+msgid "Set the jake."
 msgstr ""
 
 #. placeholders: {control_hint}
@@ -39663,6 +40255,13 @@ msgstr ""
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_updates/stops.rs
 msgid "Failure-to-stop warning."
+msgstr ""
+
+#. placeholders: {touch_signal}
+#: crates/freight-fate/src/states/driving_updates/stops.rs
+msgid ""
+"Failure-to-stop warning. {touch_signal} to signal, then stop on the "
+"shoulder."
 msgstr ""
 
 #. placeholders: {control_hint}
@@ -41118,6 +41717,15 @@ msgid ""
 "lanes."
 msgstr ""
 
+#. placeholders: {lanes}
+#: crates/freight-fate/src/states/main_menu/settings_actions.rs
+msgid "Lane keeping full: the truck holds the lane, {lanes}."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu/settings_actions.rs
+msgid "Lane keeping full: the truck holds the lane."
+msgstr ""
+
 #. placeholders: {control_name}, {control_name2}
 #: crates/freight-fate/src/states/main_menu/settings_actions.rs
 msgid ""
@@ -41333,11 +41941,6 @@ msgstr ""
 
 #: crates/freight-fate/src/states/main_menu/settings_items.rs
 msgid "Latching brake"
-msgstr ""
-
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/main_menu/settings_items.rs
-msgid "A click means the brake now holds by itself."
 msgstr ""
 
 #. placeholders: {control_brake}
@@ -42158,6 +42761,24 @@ msgstr ""
 msgid "{up} to shift up."
 msgstr ""
 
+#. placeholders: {up}
+#: crates/freight-fate/src/states/main_menu/settings_items/controls.rs
+msgid ""
+"Automatic shifts for you. In manual, the clutch works itself. {up} to shift "
+"up."
+msgstr ""
+
+#. placeholders: {down}
+#: crates/freight-fate/src/states/main_menu/settings_items/controls.rs
+msgid ""
+"Automatic shifts for you. In manual, the clutch works itself. {down} to "
+"shift down."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu/settings_items/controls.rs
+msgid "Automatic shifts for you. In manual, the clutch works itself."
+msgstr ""
+
 #. placeholders: {else}
 #: crates/freight-fate/src/states/main_menu/settings_items/controls.rs
 msgid "Units: {else}"
@@ -42464,6 +43085,58 @@ msgid ""
 "The preset above never changes it."
 msgstr ""
 
+#. placeholders: {lanes}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu/settings_items/touch_help.rs
+msgid ""
+"All assists turns on every assist, sets descent speed control to Strong, "
+"and sets lane keeping to full: the truck holds the lane,{lanes} and your "
+"destination exit is taken for you."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu/settings_items/touch_help.rs
+msgid ""
+"Balanced adds partial lane keeping, Standard descent speed control, and "
+"facility stopping assistance."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu/settings_items/touch_help.rs
+msgid "Changing one assist makes this Custom."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu/settings_items/touch_help.rs
+msgid ""
+"Presets never change pacing, hours rules, transmission, weather, or hazards."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu/settings_items/touch_help.rs
+msgid ""
+"Realistic turns on every assist except facility stopping assistance, sets "
+"descent speed control to Light, and leaves lane keeping off."
+msgstr ""
+
+#. placeholders: {lanes}
+#: crates/freight-fate/src/states/main_menu/settings_items/touch_help.rs
+msgid ""
+"Realistic turns on every assist except facility stopping assistance, sets "
+"descent speed control to Light, and leaves lane keeping off. Balanced adds "
+"partial lane keeping, Standard descent speed control, and facility stopping "
+"assistance. All assists turns on every assist, sets descent speed control "
+"to Strong, and sets lane keeping to full: the truck holds the lane,{lanes} "
+"and your destination exit is taken for you. Changing one assist makes this "
+"Custom. You still choose routes and handle yards and docks. Presets never "
+"change pacing, hours rules, transmission, weather, or hazards."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu/settings_items/touch_help.rs
+msgid "You still choose routes and handle yards and docks."
+msgstr ""
+
 #: crates/freight-fate/src/states/main_menu/settings_items/touch_help.rs
 msgid ""
 "Realistic turns on every assist except facility stopping assistance, sets "
@@ -42486,6 +43159,40 @@ msgstr ""
 
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/main_menu/settings_items/touch_help.rs
+msgid "A click means the brake now holds by itself."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu/settings_items/touch_help.rs
+msgid "Brake again or accelerate to release it."
+msgstr ""
+
+#. placeholders: {brake}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu/settings_items/touch_help.rs
+msgid "Brake briefly, lift, then {brake} again for half a second."
+msgstr ""
+
+#. placeholders: {brake}
+#: crates/freight-fate/src/states/main_menu/settings_items/touch_help.rs
+msgid ""
+"Brake briefly, lift, then {brake} again for half a second. A click means "
+"the brake now holds by itself. Brake again or accelerate to release it. The "
+"gas never latches. Presets never change this."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu/settings_items/touch_help.rs
+msgid "Presets never change this."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu/settings_items/touch_help.rs
+msgid "The gas never latches."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu/settings_items/touch_help.rs
 msgid ""
 "Bends that demand slowing are called before they arrive, like Sharp left, "
 "half a mile, advise 35."
@@ -42504,15 +43211,17 @@ msgstr ""
 msgid "Bends you are already slow enough for stay silent."
 msgstr ""
 
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/main_menu/settings_items/touch_help.rs
-msgid "Presets never change this."
-msgstr ""
-
 #. placeholders: {upcoming}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/main_menu/settings_items/touch_help.rs
 msgid "{upcoming} to list the next few either way."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu/settings_items/touch_help.rs
+msgid ""
+"Bends that demand slowing are called before they arrive, like Sharp left, "
+"half a mile, advise 35. Bends you are already slow enough for stay silent. "
+"Presets never change this."
 msgstr ""
 
 #. one sentence of a longer line
@@ -42547,6 +43256,14 @@ msgstr ""
 msgid "{cruise} to set it."
 msgstr ""
 
+#: crates/freight-fate/src/states/main_menu/settings_items/touch_help.rs
+msgid ""
+"In low-speed zones, like facility roads, gates, and construction zones, "
+"cruise can hold your current speed. It hands back to normal cruise on open "
+"roads. It eases off early for the next turn or the next lower limit. "
+"Braking cancels it. Presets never change this."
+msgstr ""
+
 #. placeholders: {lean}
 #: crates/freight-fate/src/states/main_menu/settings_items/touch_help.rs
 msgid ""
@@ -42567,6 +43284,49 @@ msgstr ""
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/main_menu/settings_items/touch_help.rs
 msgid "On full, flick left or right to change lanes."
+msgstr ""
+
+#. placeholders: {lanes}
+#: crates/freight-fate/src/states/main_menu/settings_items/touch_help.rs
+msgid " On full, {lanes}."
+msgstr ""
+
+#. placeholders: {full}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu/settings_items/touch_help.rs
+msgid ""
+"Full holds the lane, leaves a lane that a work zone closes, and takes your "
+"exits and open weigh stations without a signal, including the destination "
+"exit.{full} Partial follows bends but lets the truck drift, and lane "
+"changes and speed are yours."
+msgstr ""
+
+#. placeholders: {full}, {lean}
+#: crates/freight-fate/src/states/main_menu/settings_items/touch_help.rs
+msgid ""
+"How much of the steering the truck does. Full holds the lane, leaves a lane "
+"that a work zone closes, and takes your exits and open weigh stations "
+"without a signal, including the destination exit.{full} Partial follows "
+"bends but lets the truck drift, and lane changes and speed are yours. Off "
+"drifts like a real truck. Bends are yours unless curve assistance is on, "
+"and every exit needs a signal and the exit lane. On partial or off, {lean}. "
+"Road noise sits where you are in the lane. At the lane's edge you hear a "
+"stutter as a tire touches the rumble strip, a buzz when it is fully on it, "
+"and gravel off the pavement. The Steering guide and Lane guide sound rows, "
+"under Audio, change which way to steer and what leans. Realistic sets this "
+"off, Balanced partial, All assists full."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu/settings_items/touch_help.rs
+msgid ""
+"Early advice to stop for a break or sleep while you still have time, plus "
+"the last stop you can legally reach. With Driving speech on Standard, one "
+"hint comes before the next hours warning. On Quiet or Urgent only, there is "
+"no hint. It also warns about chain laws. At the dispatch board, it warns "
+"when the load crosses a road that needs chains and the terminal garage can "
+"still sell you a set. On the road, it warns when a posted chain law covers "
+"your truck. It never buys anything. Hours warnings and readouts work "
+"whether this is on or off."
 msgstr ""
 
 #. one sentence of a longer line
@@ -45528,7 +46288,7 @@ msgstr ""
 msgid "pad"
 msgstr ""
 
-#: crates/freight-fate/src/states/main_menu_help.rs
+#: crates/freight-fate/src/states/main_menu_help.rs crates/freight-fate/src/states/main_menu_help_moved.rs
 msgid "do"
 msgstr ""
 
@@ -45572,6 +46332,836 @@ msgstr ""
 msgid "How to play - {title} ({page}/{pages})"
 msgstr ""
 
+#: crates/freight-fate/src/states/main_menu_help_moved.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"Turn two fingers right to start the engine. Turn them left to stop it once "
+"the truck has stopped."
+msgstr ""
+
+#. placeholders: {do_start_engine}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid "{do_start_engine} to start the engine."
+msgstr ""
+
+#. placeholders: {do_start_engine}, {do_stop_engine}
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"{do_start_engine} to start the engine. {do_stop_engine} to stop it once the "
+"truck has stopped."
+msgstr ""
+
+#. placeholders: {do_stop_engine}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid "{do_stop_engine} to stop it once the truck has stopped."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_help_moved.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"Wait for air pressure to reach 100 psi, then swipe up and hold to release "
+"the parking brake. Repeated hard braking uses air."
+msgstr ""
+
+#. placeholders: {do_accelerate}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"Wait for air pressure to reach 100 psi, then {do_accelerate} to release the "
+"parking brake."
+msgstr ""
+
+#. placeholders: {do_accelerate}
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"Wait for air pressure to reach 100 psi, then {do_accelerate} to release the "
+"parking brake. Repeated hard braking uses air."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_help_moved.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"Swipe up and hold to accelerate. Lift to coast. Swipe down and hold to "
+"brake."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid "Lift to coast."
+msgstr ""
+
+#. placeholders: {do_accelerate}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid "{do_accelerate} to accelerate."
+msgstr ""
+
+#. placeholders: {do_accelerate}, {do_brake}
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid "{do_accelerate} to accelerate. Lift to coast. {do_brake} to brake."
+msgstr ""
+
+#. placeholders: {do_brake}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid "{do_brake} to brake."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_help_moved.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"A deep swipe down, about three flicks long, is the hardest stop. Under one "
+"mile per hour it sets the parking brake."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"{{a:emergency_brake}} is the hardest stop. Under one mile per hour it sets "
+"the parking brake."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_help_moved.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"In automatic, stop fully, lift, then swipe down and hold again to reverse. "
+"A quick swipe or a brake held through the stop keeps the truck stopped."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"A quick swipe or a brake held through the stop keeps the truck stopped."
+msgstr ""
+
+#. placeholders: {do_brake}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid "In automatic, stop fully, lift, then {do_brake} again to reverse."
+msgstr ""
+
+#. placeholders: {do_brake}
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"In automatic, stop fully, lift, then {do_brake} again to reverse. A quick "
+"swipe or a brake held through the stop keeps the truck stopped."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_help_moved.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"While reversing, stop with a swipe up and hold, lift, then swipe up and "
+"hold again for forward."
+msgstr ""
+
+#. placeholders: {do_accelerate}
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"While reversing, stop with {{a:accelerate}}, lift, then {do_accelerate} "
+"again for forward."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_help_moved.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"With Latching brake on, brake briefly, then swipe down and hold again for "
+"half a second. A click and announcement confirm the latch."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid "A click and announcement confirm the latch."
+msgstr ""
+
+#. placeholders: {do_brake}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"With Latching brake on, brake briefly, then {do_brake} again for half a "
+"second."
+msgstr ""
+
+#. placeholders: {do_brake}
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"With Latching brake on, brake briefly, then {do_brake} again for half a "
+"second. A click and announcement confirm the latch."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_help_moved.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"In a manual, hold a pedal and flick up or down with a second finger to "
+"shift. The flick works the clutch."
+msgstr ""
+
+#. placeholders: {do_shift_up}, {do_shift_down}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"In a manual, {do_shift_up} to shift up, and {do_shift_down} to shift down."
+msgstr ""
+
+#. placeholders: {do_shift_up}, {do_shift_down}
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"In a manual, {do_shift_up} to shift up, and {do_shift_down} to shift down. "
+"The shift works the clutch."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid "The shift works the clutch."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_help_moved.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"Slowing in a tall gear takes neutral. A flick up from neutral takes the "
+"gear that fits your speed."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"Slowing in a tall gear takes neutral. {{a:shift_up}} from neutral takes the "
+"gear that fits your speed."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_help_moved.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"Neutral, Reverse, and Automatic or manual shifting are under Gears and "
+"engine brake on the three-finger tap list."
+msgstr ""
+
+#. placeholders: {control_list}
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"Neutral, Reverse, and Automatic or manual shifting are under Gears and "
+"engine brake on {control_list}."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_help_moved.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid "Hold two fingers to sound the horn."
+msgstr ""
+
+#. placeholders: {do_horn}
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid "{do_horn} to sound the horn."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_help_moved.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"Engine brake stage 1, 2 and 3, and Automatic engine brake on or off, are "
+"under Gears and engine brake on the three-finger tap list."
+msgstr ""
+
+#. placeholders: {control_list}
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"Engine brake stage 1, 2 and 3, and Automatic engine brake on or off, are "
+"under Gears and engine brake on {control_list}."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_help_moved.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid "Double tap to signal for an announced exit or cancel the signal."
+msgstr ""
+
+#. placeholders: {do_take_exit}
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid "{do_take_exit} to signal for an announced exit or cancel the signal."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_help_moved.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"Everything else is on the three-finger tap list. Tap with three fingers, "
+"flick to a command, and double tap to run it."
+msgstr ""
+
+#. placeholders: {control_list}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid "Everything else is on {control_list}."
+msgstr ""
+
+#. placeholders: {control_list}, {do_command_list}
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"Everything else is on {control_list}. {do_command_list}, flick to a "
+"command, and double tap to run it."
+msgstr ""
+
+#. placeholders: {do_command_list}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid "{do_command_list}, flick to a command, and double tap to run it."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_help_moved.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"Tap with two fingers to stop the driving event voice. Flick down with two "
+"fingers to pause. Flick up with two fingers for the wheel's help."
+msgstr ""
+
+#. placeholders: {do_help}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid "{do_help} for the wheel's help."
+msgstr ""
+
+#. placeholders: {do_pause}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid "{do_pause} to pause."
+msgstr ""
+
+#. placeholders: {do_stop_speech}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid "{do_stop_speech} to stop the driving event voice."
+msgstr ""
+
+#. placeholders: {do_stop_speech}, {do_pause}, {do_help}
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"{do_stop_speech} to stop the driving event voice. {do_pause} to pause. "
+"{do_help} for the wheel's help."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid "Flick left or right with three fingers to tune the radio."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid "Flick left or right with two fingers to review messages."
+msgstr ""
+
+#. placeholders: {do_radio}
+#: crates/freight-fate/src/states/main_menu_help_moved.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"Flick left or right with two fingers to review messages. Flick left or "
+"right with three fingers to tune the radio. {do_radio} to switch it on or "
+"off."
+msgstr ""
+
+#. placeholders: {do_radio}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid "{do_radio} to switch it on or off."
+msgstr ""
+
+#. placeholders: {do_previous_message}, {do_next_message}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"{do_previous_message} for the previous message, and {do_next_message} for "
+"the next."
+msgstr ""
+
+#. placeholders: {do_previous_message}, {do_next_message}, {do_radio_tune_prev}, {do_radio_tune_next}, {do_radio}
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"{do_previous_message} for the previous message, and {do_next_message} for "
+"the next. {do_radio_tune_prev} to tune back, and {do_radio_tune_next} to "
+"tune forward. {do_radio} to switch the radio on or off."
+msgstr ""
+
+#. placeholders: {do_radio_tune_prev}, {do_radio_tune_next}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"{do_radio_tune_prev} to tune back, and {do_radio_tune_next} to tune forward."
+msgstr ""
+
+#. placeholders: {do_radio}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid "{do_radio} to switch the radio on or off."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_help_moved.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"Full lane keeping centers the truck, follows bends, and takes route exits "
+"including the destination. Flick left or right to change one lane."
+msgstr ""
+
+#. placeholders: {control_lanes}
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"Full lane keeping centers the truck, follows bends, and takes route exits "
+"including the destination. {control_lanes}."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_help_moved.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"Partial follows bends with gentle drift. Off leaves steering to you unless "
+"curve assistance is enabled. Swipe left or right and hold to steer."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid "Off leaves steering to you unless curve assistance is enabled."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid "Partial follows bends with gentle drift."
+msgstr ""
+
+#. placeholders: {control_steer}
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"Partial follows bends with gentle drift. Off leaves steering to you unless "
+"curve assistance is enabled. {control_steer}."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_help_moved.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"With partial or off, hold the swipe across the lane line to change lanes. A "
+"flick changes one lane with any lane keeping."
+msgstr ""
+
+#. placeholders: {control_lanes}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid "With any lane keeping, {control_lanes}."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"With partial or off, keep steering across the lane line to change lanes."
+msgstr ""
+
+#. placeholders: {control_lanes}
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"With partial or off, keep steering across the lane line to change lanes. "
+"With any lane keeping, {control_lanes}."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_help_moved.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"Hold one finger still for half a second to straighten the wheel. Your "
+"position within the lane remains yours to correct."
+msgstr ""
+
+#. placeholders: {do_straighten}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid "{do_straighten} to straighten the wheel."
+msgstr ""
+
+#. placeholders: {do_straighten}
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"{do_straighten} to straighten the wheel. Your position within the lane "
+"remains yours to correct."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_help_moved.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"Lane locator, under Road and stops on the three-finger tap list, is a soft "
+"tock that follows your place in the lane, with lane keeping partial or off."
+msgstr ""
+
+#. placeholders: {control_list}
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"Lane locator, under Road and stops on {control_list}, is a soft tock that "
+"follows your place in the lane, with lane keeping partial or off."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_help_moved.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"While rolling, Rest stop asks what the stop is for: fuel, a break, sleep, "
+"fuel and sleep, or food. It is under Road and stops on the three-finger tap "
+"list."
+msgstr ""
+
+#. placeholders: {control_list}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid "It is under Road and stops on {control_list}."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"While rolling, Rest stop asks what the stop is for: fuel, a break, sleep, "
+"fuel and sleep, or food."
+msgstr ""
+
+#. placeholders: {control_list}
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"While rolling, Rest stop asks what the stop is for: fuel, a break, sleep, "
+"fuel and sleep, or food. It is under Road and stops on {control_list}."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_help_moved.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"Planning a stop does not signal for it. Double tap to signal for the "
+"announced exit or cancel the signal."
+msgstr ""
+
+#. placeholders: {do_take_exit}
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"Planning a stop does not signal for it. {do_take_exit} to signal for the "
+"announced exit or cancel the signal."
+msgstr ""
+
+#. placeholders: {do_take_exit}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"{do_take_exit} to signal for the announced exit or cancel the signal."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_help_moved.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"Follow the local street and yard guidance, stop at the gate, then double "
+"tap to confirm arrival. At the receiver choose Dock and deliver."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid "At the receiver choose Dock and deliver."
+msgstr ""
+
+#. placeholders: {do_answer_road}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"Follow the local street and yard guidance, stop at the gate, then "
+"{do_answer_road} to confirm arrival."
+msgstr ""
+
+#. placeholders: {do_answer_road}
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"Follow the local street and yard guidance, stop at the gate, then "
+"{do_answer_road} to confirm arrival. At the receiver choose Dock and "
+"deliver."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_help_moved.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"Fully stopped at a route stop, double tap to open its services. Fully "
+"stopped elsewhere, Rest stop on the list offers emergency sleep on the "
+"shoulder. A nearby stop always comes first."
+msgstr ""
+
+#. placeholders: {do_answer_road}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"Fully stopped at a route stop, {do_answer_road} to open its services."
+msgstr ""
+
+#. placeholders: {do_answer_road}
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"Fully stopped at a route stop, {do_answer_road} to open its services. Fully "
+"stopped elsewhere, Rest stop on the list offers emergency sleep on the "
+"shoulder. A nearby stop always comes first."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"Fully stopped elsewhere, Rest stop on the list offers emergency sleep on "
+"the shoulder."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_help_moved.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"Nearby vehicles merge, slow, pass, and queue. Lane position, under Road and "
+"stops on the three-finger tap list, tells you which neighboring lanes are "
+"available. Check before changing lanes or returning after a pass."
+msgstr ""
+
+#. placeholders: {control_list}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"Lane position, under Road and stops on {control_list}, tells you which "
+"neighboring lanes are available."
+msgstr ""
+
+#. placeholders: {control_list}
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"Nearby vehicles merge, slow, pass, and queue. Lane position, under Road and "
+"stops on {control_list}, tells you which neighboring lanes are available. "
+"Check before changing lanes or returning after a pass."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_help_moved.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"When a trooper signals you, double tap and brake to a stop for a license "
+"and logbook check. Ignoring the lights escalates to a forced stop or "
+"pursuit."
+msgstr ""
+
+#. placeholders: {do_take_exit}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"When a trooper signals you, {do_take_exit} and brake to a stop for a "
+"license and logbook check."
+msgstr ""
+
+#. placeholders: {do_take_exit}
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"When a trooper signals you, {do_take_exit} and brake to a stop for a "
+"license and logbook check. Ignoring the lights escalates to a forced stop "
+"or pursuit."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_help_moved.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"At an open scale, slow into its lane and double tap to signal. Stop on the "
+"scale, then double tap again to check in."
+msgstr ""
+
+#. placeholders: {do_take_exit}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid "At an open scale, slow into its lane and {do_take_exit} to signal."
+msgstr ""
+
+#. placeholders: {do_take_exit}, {do_answer_road}
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"At an open scale, slow into its lane and {do_take_exit} to signal. Stop on "
+"the scale, then {do_answer_road} again to check in."
+msgstr ""
+
+#. placeholders: {do_answer_road}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid "Stop on the scale, then {do_answer_road} again to check in."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_help_moved.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"Time at the wheel, When the break is due, and What ends this shift are "
+"under Hours and clock on the three-finger tap list. Check again as traffic "
+"or weather changes."
+msgstr ""
+
+#. placeholders: {control_list}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"Time at the wheel, When the break is due, and What ends this shift are "
+"under Hours and clock on {control_list}."
+msgstr ""
+
+#. placeholders: {control_list}
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"Time at the wheel, When the break is due, and What ends this shift are "
+"under Hours and clock on {control_list}. Check again as traffic or weather "
+"changes."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_help_moved.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"Open driving status with a three-finger tap, then a double tap, and choose "
+"Driver apps."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid "Open driving status with {{a:status}}, and choose Driver apps."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_help_moved.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"Road chatter gives informal driver reports that may be stale. With hours "
+"enforcement off, there are no enforcement reports. Repeat the last CB "
+"chatter, under Radio and CB on the three-finger tap list, repeats the last "
+"chatter with its distance updated."
+msgstr ""
+
+#. placeholders: {control_list}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"Repeat the last CB chatter, under Radio and CB on {control_list}, repeats "
+"the last chatter with its distance updated."
+msgstr ""
+
+#. placeholders: {control_list}
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"Road chatter gives informal driver reports that may be stale. With hours "
+"enforcement off, there are no enforcement reports. Repeat the last CB "
+"chatter, under Radio and CB on {control_list}, repeats the last chatter "
+"with its distance updated."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_help_moved.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"Why did I get a citation at a weigh station? When an open weigh station is "
+"called, every truck must pull in. Double tap to signal, stop on the scale, "
+"then double tap again to check in."
+msgstr ""
+
+#. placeholders: {do_take_exit}, {do_answer_road}
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"Why did I get a citation at a weigh station? When an open weigh station is "
+"called, every truck must pull in. {do_take_exit} to signal, stop on the "
+"scale, then {do_answer_road} again to check in."
+msgstr ""
+
+#. placeholders: {do_take_exit}, {do_answer_road}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"{do_take_exit} to signal, stop on the scale, then {do_answer_road} again to "
+"check in."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_help_moved.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"Why is the limit 55 on a fast highway? Some states hold trucks below the "
+"car limit. Posted speed limit, under Speed and cruise on the three-finger "
+"tap list, names the state when it does."
+msgstr ""
+
+#. placeholders: {control_list}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"Posted speed limit, under Speed and cruise on {control_list}, names the "
+"state when it does."
+msgstr ""
+
+#. placeholders: {control_list}
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"Why is the limit 55 on a fast highway? Some states hold trucks below the "
+"car limit. Posted speed limit, under Speed and cruise on {control_list}, "
+"names the state when it does."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid "How do I change stations?"
+msgstr ""
+
+#. placeholders: {do_radio}
+#: crates/freight-fate/src/states/main_menu_help_moved.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"How do I change stations? With the engine running, a three-finger flick "
+"right or left tunes. {do_radio} to switch the radio on or off."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid "With the engine running, a three-finger flick right or left tunes."
+msgstr ""
+
+#. placeholders: {do_radio}
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"How do I change stations? With the engine running, {{a:radio_tune_next}} "
+"tunes forward, and {{a:radio_tune_prev}} tunes back. {do_radio} to switch "
+"the radio on or off."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"With the engine running, {{a:radio_tune_next}} tunes forward, and "
+"{{a:radio_tune_prev}} tunes back."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_help_moved.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"Can I hear a weather warning again? With live weather on, the Weather app "
+"under Driver apps lists active alerts. A two-finger flick left also steps "
+"back through recent messages."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"Can I hear a weather warning again? With live weather on, the Weather app "
+"under Driver apps lists active alerts. {{a:previous_message}} also steps "
+"back through recent messages."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"A three-finger flick right tunes forward, and a three-finger flick left "
+"tunes backward."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid "The radio plays while the engine runs."
+msgstr ""
+
+#. placeholders: {do_radio}
+#: crates/freight-fate/src/states/main_menu_help_moved.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"The radio plays while the engine runs. {do_radio} to switch it on or off. A "
+"three-finger flick right tunes forward, and a three-finger flick left tunes "
+"backward."
+msgstr ""
+
+#. placeholders: {do_radio}
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"The radio plays while the engine runs. {do_radio} to switch it on or off. "
+"{{a:radio_tune_next}} tunes forward, and {{a:radio_tune_prev}} tunes "
+"backward."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"{{a:radio_tune_next}} tunes forward, and {{a:radio_tune_prev}} tunes "
+"backward."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_help_moved.rs crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"Radio and CB on the three-finger tap list saves favorites and changes the "
+"radio volume and category. Categories include route music, Freight Fate "
+"stations, favorites, and broadcast or web stations."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"Categories include route music, Freight Fate stations, favorites, and "
+"broadcast or web stations."
+msgstr ""
+
+#. placeholders: {control_list}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"Radio and CB on {control_list} saves favorites and changes the radio volume "
+"and category."
+msgstr ""
+
+#. placeholders: {control_list}
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid ""
+"Radio and CB on {control_list} saves favorites and changes the radio volume "
+"and category. Categories include route music, Freight Fate stations, "
+"favorites, and broadcast or web stations."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid "flick left or right to change lanes"
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid "swipe left or right and hold to steer"
+msgstr ""
+
 #: crates/freight-fate/src/states/main_menu_help_phone.rs
 msgid ""
 "Flick left or right with three fingers to move ten options back or forward."
@@ -45605,43 +47195,10 @@ msgid ""
 "phone steers too, and with lane keeping on full a tilt changes one lane."
 msgstr ""
 
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
-"A three-finger flick right tunes forward, and a three-finger flick left "
-"tunes backward."
-msgstr ""
-
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid "The radio plays while the engine runs."
-msgstr ""
-
-#. placeholders: {do_radio}
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
-"The radio plays while the engine runs. {do_radio} to switch it on or off. A "
-"three-finger flick right tunes forward, and a three-finger flick left tunes "
-"backward."
-msgstr ""
-
-#. placeholders: {do_radio}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid "{do_radio} to switch it on or off."
-msgstr ""
-
 #: crates/freight-fate/src/states/main_menu_help_phone.rs
 msgid ""
 "Hold Control with a tune key to jump between categories, including route "
 "music, Freight Fate stations, favorites, and broadcast or web stations."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
-"Radio and CB on the three-finger tap list saves favorites and changes the "
-"radio volume and category. Categories include route music, Freight Fate "
-"stations, favorites, and broadcast or web stations."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_help_phone.rs
@@ -45670,34 +47227,11 @@ msgstr ""
 msgid "You can choose a separate driving event voice."
 msgstr ""
 
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid "How do I change stations?"
-msgstr ""
-
 #. placeholders: {control_radio}
 #: crates/freight-fate/src/states/main_menu_help_phone.rs
 msgid ""
 "How do I change stations? With the engine running, {control_radio} switches "
 "the radio on, and Page Up or Page Down tunes."
-msgstr ""
-
-#. placeholders: {do_radio}
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
-"How do I change stations? With the engine running, a three-finger flick "
-"right or left tunes. {do_radio} to switch the radio on or off."
-msgstr ""
-
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid "With the engine running, a three-finger flick right or left tunes."
-msgstr ""
-
-#. placeholders: {do_radio}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid "{do_radio} to switch the radio on or off."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_help_phone.rs
@@ -45770,48 +47304,6 @@ msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_help_phone.rs
 msgid ""
-"Turn two fingers right to start the engine. Turn them left to stop it once "
-"the truck has stopped."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
-"Wait for air pressure to reach 100 psi, then swipe up and hold to release "
-"the parking brake. Repeated hard braking uses air."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
-"Swipe up and hold to accelerate. Lift to coast. Swipe down and hold to "
-"brake."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
-"A deep swipe down, about three flicks long, is the hardest stop. Under one "
-"mile per hour it sets the parking brake."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
-"In automatic, stop fully, lift, then swipe down and hold again to reverse. "
-"A quick swipe or a brake held through the stop keeps the truck stopped."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
-"While reversing, stop with a swipe up and hold, lift, then swipe up and "
-"hold again for forward."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
-"With Latching brake on, brake briefly, then swipe down and hold again for "
-"half a second. A click and announcement confirm the latch."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
 "Brake again or accelerate to release the latch. The gas never latches."
 msgstr ""
 
@@ -45835,28 +47327,6 @@ msgstr ""
 msgid ""
 "Parked with the parking brake set, {do_cruise} to run the engine at a fast "
 "idle."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
-"In a manual, hold a pedal and flick up or down with a second finger to "
-"shift. The flick works the clutch."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
-"Slowing in a tall gear takes neutral. A flick up from neutral takes the "
-"gear that fits your speed."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
-"Neutral, Reverse, and Automatic or manual shifting are under Gears and "
-"engine brake on the three-finger tap list."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid "Hold two fingers to sound the horn."
 msgstr ""
 
 #. placeholders: {do_cruise}
@@ -45910,12 +47380,6 @@ msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_help_phone.rs
 msgid ""
-"Engine brake stage 1, 2 and 3, and Automatic engine brake on or off, are "
-"under Gears and engine brake on the three-finger tap list."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
 "Hot brakes lose stopping power. Safe speed, under Speed and cruise on the "
 "list, gives a safe speed for the load, grade, weather, and bend. Strong "
 "engine braking can break traction on ice."
@@ -45955,16 +47419,6 @@ msgid ""
 "{do_upcoming} for what is coming up: your signaled exit, the light or stop "
 "sign at the end of the ramp, the next lower speed limit, the next stop, and "
 "the next bend you need to slow for."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid "Double tap to signal for an announced exit or cancel the signal."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
-"Everything else is on the three-finger tap list. Tap with three fingers, "
-"flick to a command, and double tap to run it."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_help_phone.rs
@@ -46016,50 +47470,8 @@ msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_help_phone.rs
 msgid ""
-"Tap with two fingers to stop the driving event voice. Flick down with two "
-"fingers to pause. Flick up with two fingers for the wheel's help."
-msgstr ""
-
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid "Flick left or right with three fingers to tune the radio."
-msgstr ""
-
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid "Flick left or right with two fingers to review messages."
-msgstr ""
-
-#. placeholders: {do_radio}
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
-"Flick left or right with two fingers to review messages. Flick left or "
-"right with three fingers to tune the radio. {do_radio} to switch it on or "
-"off."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
 "Most gestures can be moved under Settings, Gameplay, Controls, then Touch "
 "gestures. These pages follow your assignments."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
-"Full lane keeping centers the truck, follows bends, and takes route exits "
-"including the destination. Flick left or right to change one lane."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
-"Partial follows bends with gentle drift. Off leaves steering to you unless "
-"curve assistance is enabled. Swipe left or right and hold to steer."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
-"With partial or off, hold the swipe across the lane line to change lanes. A "
-"flick changes one lane with any lane keeping."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_help_phone.rs
@@ -46082,27 +47494,8 @@ msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_help_phone.rs
 msgid ""
-"Hold one finger still for half a second to straighten the wheel. Your "
-"position within the lane remains yours to correct."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
-"Lane locator, under Road and stops on the three-finger tap list, is a soft "
-"tock that follows your place in the lane, with lane keeping partial or off."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
 "The Steering guide setting can reverse which way to steer, and Lane guide "
 "sound can use a soft tone instead of the engine."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
-"While rolling, Rest stop asks what the stop is for: fuel, a break, sleep, "
-"fuel and sleep, or food. It is under Road and stops on the three-finger tap "
-"list."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_help_phone.rs
@@ -46113,34 +47506,8 @@ msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_help_phone.rs
 msgid ""
-"Planning a stop does not signal for it. Double tap to signal for the "
-"announced exit or cancel the signal."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
 "When clear, pull ahead as instructed. Facility stopping assistance can take "
 "the pedals to the gate. Braking ends it."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
-"Follow the local street and yard guidance, stop at the gate, then double "
-"tap to confirm arrival. At the receiver choose Dock and deliver."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
-"Fully stopped at a route stop, double tap to open its services. Fully "
-"stopped elsewhere, Rest stop on the list offers emergency sleep on the "
-"shoulder. A nearby stop always comes first."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
-"Nearby vehicles merge, slow, pass, and queue. Lane position, under Road and "
-"stops on the three-finger tap list, tells you which neighboring lanes are "
-"available. Check before changing lanes or returning after a pass."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_help_phone.rs
@@ -46152,13 +47519,6 @@ msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_help_phone.rs
 msgid ""
-"When a trooper signals you, double tap and brake to a stop for a license "
-"and logbook check. Ignoring the lights escalates to a forced stop or "
-"pursuit."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
 "CB chatter is what other drivers say they saw, and it is not always right. "
 "It can be stale and never claims the road is clear. Repeat the last CB "
 "chatter, under Radio and CB on the list, repeats it with updated distance."
@@ -46166,28 +47526,9 @@ msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_help_phone.rs
 msgid ""
-"At an open scale, slow into its lane and double tap to signal. Stop on the "
-"scale, then double tap again to check in."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
-"Time at the wheel, When the break is due, and What ends this shift are "
-"under Hours and clock on the three-finger tap list. Check again as traffic "
-"or weather changes."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
 "Away from route points and fully stopped, Rest stop under Road and stops, "
 "or the pause menu, offers emergency sleep on the shoulder. Ten hours pass "
 "with poor rest, and you may get a parking ticket or minor damage."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
-"Open driving status with a three-finger tap, then a double tap, and choose "
-"Driver apps."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_help_phone.rs
@@ -46201,14 +47542,6 @@ msgid ""
 "In a report, flick right or left to move through the information, and "
 "double tap to repeat what you selected. Flick down with two fingers to "
 "return to Driver apps, then to driving status."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
-"Road chatter gives informal driver reports that may be stale. With hours "
-"enforcement off, there are no enforcement reports. Repeat the last CB "
-"chatter, under Radio and CB on the three-finger tap list, repeats the last "
-"chatter with its distance updated."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_help_phone.rs
@@ -46261,20 +47594,6 @@ msgid ""
 "requirements, and Licenses and training offers the courses."
 msgstr ""
 
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
-"Why did I get a citation at a weigh station? When an open weigh station is "
-"called, every truck must pull in. Double tap to signal, stop on the scale, "
-"then double tap again to check in."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
-"Why is the limit 55 on a fast highway? Some states hold trucks below the "
-"car limit. Posted speed limit, under Speed and cruise on the three-finger "
-"tap list, names the state when it does."
-msgstr ""
-
 #. placeholders: {do_route}
 #: crates/freight-fate/src/states/main_menu_help_phone.rs
 msgid ""
@@ -46292,13 +47611,6 @@ msgstr ""
 msgid ""
 "How do I know when a hill ends? Grade, under Road and stops on the list, "
 "reads the grade under the wheels and the next one worth planning for."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
-"Can I hear a weather warning again? With live weather on, the Weather app "
-"under Driver apps lists active alerts. A two-finger flick left also steps "
-"back through recent messages."
 msgstr ""
 
 #: crates/freight-fate/src/states/newspaper.rs

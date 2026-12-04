@@ -110,7 +110,8 @@ Other driving gestures:
 The tables give the defaults. Every gesture in them can be given another
 command in Settings, Gameplay, Controls, Touch gestures, Driving gestures, the
 way keyboard keys and controller buttons can. The two-finger scrub is the one
-exception. It always pauses.
+exception. It always pauses. Spoken prompts and How to play name the gestures
+the player chose.
 
 A hold can run a held control (Accelerate, Brake, Steer left, Steer right,
 Emergency brake, Straighten up, Horn) until you lift, or a one-time command,

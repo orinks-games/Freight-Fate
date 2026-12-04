@@ -490,28 +490,80 @@ impl DrivingState {
 }
 
 impl DrivingState {
-    /// The touch-screen layout, from the player's own touch bindings.
+    /// The touch-screen layout, from the player's own touch bindings. A
+    /// sentence about a gesture that was fixed is read while the gesture
+    /// runs its default; once it moves, the row list below names it.
     pub fn speak_touch_help(&mut self, ctx: &mut GameContext) {
+        use crate::bindings::{PairWords, TouchForm};
+        use crate::touch::Gesture as G;
+        let at = |gestures: &[G]| {
+            gestures
+                .iter()
+                .all(|gesture| ctx.bindings.touch_row_at_default(*gesture))
+        };
         // The core rule comes first; everything after it is an example.
-        let mut text = String::from(
-            "A flick is one step. A swipe and hold is continuous. Everything works anywhere \
-             on the screen. Swipe up and hold for gas. Lift to coast. Swipe down and hold to \
-             brake. Swipe down three times as deep for the emergency brake. Stopped, that \
-             sets the parking brake, and gas releases it. ",
-        );
+        let mut text = String::new();
+        if at(&[G::HoldUpperBegan, G::HoldLowerBegan, G::DeepSwipeDownBegan]) {
+            text.push_str(
+                "A flick is one step. A swipe and hold is continuous. Everything works anywhere \
+                 on the screen. Swipe up and hold for gas. Lift to coast. Swipe down and hold to \
+                 brake. Swipe down three times as deep for the emergency brake. Stopped, that \
+                 sets the parking brake, and gas releases it. ",
+            );
+        } else {
+            text.push_str(
+                "A flick is one step. A swipe and hold is continuous. Everything works anywhere \
+                 on the screen. ",
+            );
+            if at(&[G::HoldUpperBegan]) {
+                text.push_str("Swipe up and hold for gas. Lift to coast. ");
+            }
+            if at(&[G::HoldLowerBegan]) {
+                text.push_str("Swipe down and hold to brake. ");
+            }
+            if at(&[G::DeepSwipeDownBegan]) {
+                text.push_str(
+                    "Swipe down three times as deep for the emergency brake. Stopped, that sets \
+                     the parking brake, and gas releases it. ",
+                );
+            }
+        }
         let lane_full = ctx.settings.lane_is_automated();
         let tilt = crate::app::tilt::wanted(&ctx.settings);
+        let flicks = ctx.bindings.lane_change_words(TouchForm::Opening);
+        let holds = ctx.bindings.steer_hold_words(TouchForm::Mid);
         // With tilt on, the flicks are not the only lane control any more.
-        text.push_str(match (lane_full, tilt) {
-            (true, false) => {
+        match (&flicks, &holds, lane_full, tilt) {
+            (PairWords::Default, _, true, false) => text.push_str(
                 "Flick left or right to change lanes. With lane keeping on full, flicks are the \
-                 only lane control. "
+                 only lane control. ",
+            ),
+            (PairWords::Default, _, true, true) => {
+                text.push_str("Flick left or right to change lanes. ")
             }
-            (true, true) => "Flick left or right to change lanes. ",
-            (false, _) => {
-                "Flick left or right to change lanes, or swipe left or right and hold to steer. "
+            (PairWords::Default, PairWords::Default, false, _) => text.push_str(
+                "Flick left or right to change lanes, or swipe left or right and hold to steer. ",
+            ),
+            _ => {
+                if let PairWords::Moved(lanes) = &flicks {
+                    text.push_str(&format!("{lanes}. "));
+                } else if flicks == PairWords::Default {
+                    text.push_str("Flick left or right to change lanes. ");
+                }
+                if !lane_full {
+                    match &holds {
+                        PairWords::Moved(steer) => {
+                            text.push_str(&ff_core::speech_text::sentence_start(steer));
+                            text.push_str(". ");
+                        }
+                        PairWords::Default => {
+                            text.push_str("Swipe left or right and hold to steer. ")
+                        }
+                        PairWords::Missing => {}
+                    }
+                }
             }
-        });
+        }
         if tilt {
             text.push_str(if lane_full {
                 "Tilt the phone left or right to change one lane, and bring it back level \
@@ -520,19 +572,70 @@ impl DrivingState {
                 "Tilt the phone left or right to steer. "
             });
         }
-        text.push_str(
-            "Hold one finger still for half a second to straighten the wheel. With cruise \
-             off, flick up to turn it on. Double tap to take an exit, pull over, or confirm \
-             arrival at a gate. Tap with two fingers to stop speech. Turn two fingers right \
-             to start the engine, and left to stop it once the truck has stopped. \
-             Hold two fingers for the horn. While holding a pedal, a second finger's flicks \
-             and holds work the same way. ",
-        );
+        let fixed = [
+            G::StillHoldBegan,
+            G::SwipeUp,
+            G::DoubleTap,
+            G::TwoFingerTap,
+            G::RotateRight,
+            G::RotateLeft,
+            G::HornHoldBegan,
+        ];
+        if at(&fixed) {
+            text.push_str(
+                "Hold one finger still for half a second to straighten the wheel. With cruise \
+                 off, flick up to turn it on. Double tap to take an exit, pull over, or confirm \
+                 arrival at a gate. Tap with two fingers to stop speech. Turn two fingers right \
+                 to start the engine, and left to stop it once the truck has stopped. \
+                 Hold two fingers for the horn. While holding a pedal, a second finger's flicks \
+                 and holds work the same way. ",
+            );
+        } else {
+            let sentences: [(&[G], &str); 7] = [
+                (
+                    &[G::StillHoldBegan],
+                    "Hold one finger still for half a second to straighten the wheel. ",
+                ),
+                (&[G::SwipeUp], "With cruise off, flick up to turn it on. "),
+                (
+                    &[G::DoubleTap],
+                    "Double tap to take an exit, pull over, or confirm arrival at a gate. ",
+                ),
+                (&[G::TwoFingerTap], "Tap with two fingers to stop speech. "),
+                (
+                    &[G::RotateRight, G::RotateLeft],
+                    "Turn two fingers right to start the engine, and left to stop it once the \
+                     truck has stopped. ",
+                ),
+                (&[G::HornHoldBegan], "Hold two fingers for the horn. "),
+                (
+                    &[],
+                    "While holding a pedal, a second finger's flicks and holds work the same \
+                     way. ",
+                ),
+            ];
+            for (gestures, sentence) in sentences {
+                if at(gestures) {
+                    text.push_str(sentence);
+                } else if gestures == [G::RotateRight, G::RotateLeft] {
+                    // One turn still at its default keeps its own sentence.
+                    if at(&[G::RotateRight]) {
+                        text.push_str("Turn two fingers right to start the engine. ");
+                    } else if at(&[G::RotateLeft]) {
+                        text.push_str(
+                            "Turn two fingers left to stop the engine once the truck has \
+                             stopped. ",
+                        );
+                    }
+                }
+            }
+        }
         for row in crate::bindings::touch_rows() {
             let Some(command) = ctx.bindings.touch_command(row.gesture) else {
                 continue;
             };
-            let (gesture, name) = (row.gesture, row.name);
+            let gesture = row.gesture;
+            let name = ctx.bindings.row_name(row);
             use crate::bindings::{Action, TouchCommand};
             // A gesture the sentences above describe is listed only once
             // it is moved. An automatic picks its own gears, and with lane
@@ -553,19 +656,51 @@ impl DrivingState {
                 text.push_str(&format!("{name}: {}. ", command.label()));
             }
         }
-        if !self.trip.truck.transmission.automatic {
+        let shifts = [
+            G::UpperHoldSwipeUp,
+            G::UpperHoldSwipeDown,
+            G::LowerHoldSwipeUp,
+            G::LowerHoldSwipeDown,
+        ];
+        if !self.trip.truck.transmission.automatic && at(&shifts) {
             text.push_str(
                 "In a manual, hold a pedal and flick up or down with a second finger to \
                  shift. The flick works the clutch. Slowing in a tall gear takes neutral, \
                  and a flick up from neutral takes the gear that fits your speed. ",
             );
+        } else if !self.trip.truck.transmission.automatic {
+            text.push_str(
+                "In a manual, the shift works the clutch. Slowing in a tall gear takes \
+                 neutral, and a shift up from neutral takes the gear that fits your speed. ",
+            );
         }
-        text.push_str(
-            "A two-finger flick down pauses, a two-finger flick up is this help, two-finger \
-             flicks left and right review messages, and three-finger flicks left and right \
-             tune the radio. A three-finger tap lists the driving commands in groups, Status \
-             menu first. Flick to one and double tap to run it or open its group. ",
-        );
+        let reviews = [
+            G::TwoFingerSwipeDown,
+            G::TwoFingerSwipeUp,
+            G::TwoFingerSwipeLeft,
+            G::TwoFingerSwipeRight,
+            G::ThreeFingerSwipeLeft,
+            G::ThreeFingerSwipeRight,
+        ];
+        if at(&reviews) && at(&[G::ThreeFingerTap]) {
+            text.push_str(
+                "A two-finger flick down pauses, a two-finger flick up is this help, two-finger \
+                 flicks left and right review messages, and three-finger flicks left and right \
+                 tune the radio. A three-finger tap lists the driving commands in groups, Status \
+                 menu first. Flick to one and double tap to run it or open its group. ",
+            );
+        } else if at(&reviews) {
+            text.push_str(
+                "A two-finger flick down pauses, a two-finger flick up is this help, two-finger \
+                 flicks left and right review messages, and three-finger flicks left and right \
+                 tune the radio. ",
+            );
+        } else if at(&[G::ThreeFingerTap]) {
+            text.push_str(
+                "A three-finger tap lists the driving commands in groups, Status menu first. \
+                 Flick to one and double tap to run it or open its group. ",
+            );
+        }
         text.push_str(&self.objective_help(ctx));
         text.push_str("Gestures can be moved in Settings, Gameplay, Controls, Touch gestures.");
         ctx.say(&text);
