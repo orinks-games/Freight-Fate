@@ -66,6 +66,7 @@ pub enum Action {
     DriverWindow,
     Fan,
     Climate,
+    Wipers,
     Cruise,
     CruiseResume,
     /// Pad only: the keyboard's plus and minus keys stay fixed.
@@ -230,6 +231,13 @@ const TABLE: &[Row] = &[
         "climate",
         "Heat or air conditioning",
         &[Chord::shift(Key::Z)],
+        &[],
+    ),
+    (
+        Action::Wipers,
+        "wipers",
+        "Wipers",
+        &[Chord::alt(Key::W)],
         &[],
     ),
     (

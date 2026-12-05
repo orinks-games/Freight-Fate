@@ -512,9 +512,13 @@ impl Trip {
         );
     }
 
-    /// Low visibility shortens the normal hazard reaction slack.
+    /// Low visibility (weather or clouded windshield) shortens the normal
+    /// hazard reaction slack toward fog levels.
     pub fn visibility_reaction_factor(&self) -> f64 {
-        let vis = self.weather.effects().visibility_mi;
+        let vis = crate::sim::windshield::effective_driver_visibility_mi(
+            self.weather.effects().visibility_mi,
+            self.windshield_clarity,
+        );
         if vis >= 3.0 {
             return 1.0;
         }

@@ -150,6 +150,8 @@ pub fn showcase() -> DriveView {
             siren: false,
             pulled_over: false,
             deadhead: false,
+            wipers: ff_core::sim::cab::Wipers::Off,
+            glass: ff_core::sim::cab::Glass::Clear,
         },
     }
 }

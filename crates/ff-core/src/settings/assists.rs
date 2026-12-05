@@ -125,7 +125,7 @@ pub struct AssistStash {
 /// Every field a co-driver handover changes.
 #[derive(Clone, Debug, PartialEq)]
 struct AssistSet {
-    values: [AssistValue; 9],
+    values: [AssistValue; 10],
     descent_speed_control: String,
     lane_keeping: String,
     preset: String,
@@ -136,7 +136,7 @@ struct AssistSet {
 
 impl Settings {
     /// The preset fields' current values, in DRIVING_ASSIST_FIELDS order.
-    pub fn assist_values(&self) -> [AssistValue; 9] {
+    pub fn assist_values(&self) -> [AssistValue; 10] {
         [
             Flag(self.automatic_emergency_braking),
             Flag(self.lane_departure_warning),
@@ -146,6 +146,7 @@ impl Settings {
             Flag(self.destination_approach_assist),
             Flag(self.curve_speed_assist),
             Flag(self.route_transition_assist),
+            Flag(self.auto_wipers),
             Mode(static_mode(&self.lane_keeping)),
         ]
     }
@@ -170,6 +171,7 @@ impl Settings {
             ("destination_approach_assist", Flag(v)) => self.destination_approach_assist = v,
             ("curve_speed_assist", Flag(v)) => self.curve_speed_assist = v,
             ("route_transition_assist", Flag(v)) => self.route_transition_assist = v,
+            ("auto_wipers", Flag(v)) => self.auto_wipers = v,
             ("lane_keeping", Mode(v)) => self.lane_keeping = v.to_string(),
             _ => return false,
         }

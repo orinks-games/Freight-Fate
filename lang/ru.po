@@ -18154,6 +18154,51 @@ msgstr ""
 msgid "eccc"
 msgstr ""
 
+msgid "Wipers off."
+msgstr ""
+
+msgid "Wipers intermittent."
+msgstr ""
+
+msgid "Wipers low."
+msgstr ""
+
+msgid "Wipers high."
+msgstr ""
+
+msgid "intermittent"
+msgstr ""
+
+msgid "low"
+msgstr ""
+
+msgid "high"
+msgstr ""
+
+msgid "hazy"
+msgstr ""
+
+msgid "blocked"
+msgstr ""
+
+msgid "Windshield: hazy"
+msgstr ""
+
+msgid "Windshield: blocked"
+msgstr ""
+
+msgid "Windshield hazy."
+msgstr ""
+
+msgid "Windshield blocked by rain."
+msgstr ""
+
+msgid "Windshield blocked by snow."
+msgstr ""
+
+msgid "Windshield blocked."
+msgstr ""
+
 msgid "Lane and steering"
 msgstr "Полоса и руление"
 
@@ -20047,6 +20092,12 @@ msgstr "климат"
 
 msgid "Heat or air conditioning"
 msgstr "Обогрев или кондиционер"
+
+msgid "wipers"
+msgstr ""
+
+msgid "Wipers"
+msgstr ""
 
 msgid "Cruise"
 msgstr "Круиз-контроль"
@@ -28194,6 +28245,10 @@ msgid ""
 msgstr ""
 "{window} опускает или поднимает окно водителя, {fan} переключает скорость "
 "вентилятора, {climate} переключает обогрев и кондиционер."
+
+#. placeholders: {wipers}
+msgid "{wipers} wipers."
+msgstr ""
 
 #. placeholders: {engine_brake}
 msgid "{engine_brake} engine brake."
@@ -42573,6 +42628,14 @@ msgstr ""
 "На съезде держит скорость съезда и останавливает грузовик перед светофором, "
 "знаком «стоп», знаком «уступи дорогу» или кольцом в конце."
 
+msgid "Automatic wipers"
+msgstr ""
+
+msgid ""
+"Matches wiper speed to rain and snow and turns wipers off when dry. On in "
+"All assists, off in Balanced and Realistic."
+msgstr ""
+
 msgid "Latching brake"
 msgstr "Фиксация тормоза"
 
@@ -50454,6 +50517,12 @@ msgstr "СТОЯНОЧНЫЙ ТОРМОЗ"
 msgid "ENGINE OFF"
 msgstr "ДВИГАТЕЛЬ ВЫКЛ."
 
+msgid "GLASS HAZY"
+msgstr ""
+
+msgid "GLASS BLOCKED"
+msgstr ""
+
 #. placeholders: {factor}
 msgid "CRUISE {factor}"
 msgstr "КРУИЗ {factor}"
@@ -50465,6 +50534,15 @@ msgstr "ПОДДЕРЖАНИЕ {factor}"
 #. placeholders: {jake_stage}
 msgid "JAKE {jake_stage}"
 msgstr "МОТОРНЫЙ ТОРМОЗ {jake_stage}"
+
+msgid "WIPERS INT"
+msgstr ""
+
+msgid "WIPERS LOW"
+msgstr ""
+
+msgid "WIPERS HIGH"
+msgstr ""
 
 msgid "CHECK ENGINE"
 msgstr "ПРОВЕРЬТЕ ДВИГАТЕЛЬ"

@@ -140,6 +140,7 @@ impl DrivingState {
             Action::DriverWindow => self.toggle_driver_window(ctx),
             Action::Fan => self.step_cab_fan(ctx),
             Action::Climate => self.toggle_cab_climate(ctx),
+            Action::Wipers => self.step_wipers(ctx),
             Action::CycleJake => self.cycle_jake_stage(ctx),
             Action::JakeStage1 => self.select_jake_stage(ctx, 1),
             Action::JakeStage2 => self.select_jake_stage(ctx, 2),

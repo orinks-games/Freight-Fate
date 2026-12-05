@@ -389,6 +389,22 @@ impl DrivingState {
         if let Some(down) = ctx.playtest_window_down {
             cab.set_window(down);
         }
+        if let Some(wipers) = ctx.playtest_wipers {
+            cab.set_wipers(wipers);
+        }
+        if let Some(glass) = ctx.playtest_glass {
+            cab.set_windshield_glass(glass);
+        }
+        if let Some(clarity) = ctx.playtest_clarity {
+            cab.set_windshield_clarity(clarity);
+        }
+        trip.windshield_clarity = cab.windshield_clarity();
+        let auto_wipers_synced = ctx.playtest_wipers.map(|_| {
+            let needs_clear = ff_core::sim::cab::wetting_rate_per_s(trip.weather.current, 0.0)
+                == 0.0
+                && cab.windshield_clarity() < 1.0;
+            (trip.weather.current, needs_clear)
+        });
         if let Some(abs) = ctx.playtest_abs {
             trip.truck.abs_state = abs;
         }
@@ -872,6 +888,7 @@ impl DrivingState {
             road_pan_applied: None,
             lane_guide_tone_on: false,
             lane_guide_pan_applied: 0.0,
+            lane_guide_volume_applied: 0.0,
             turn_guide: TurnGuide::new(),
             engine_guide_pan_applied: None,
             transverse_strip_miles,
@@ -879,6 +896,7 @@ impl DrivingState {
             lane_locator_on: false,
             lane_locator_timer: 0.0,
             cab,
+            auto_wipers_synced,
             outside: Default::default(),
             road_texture,
             steer_cue_active: false,

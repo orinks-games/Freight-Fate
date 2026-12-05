@@ -193,6 +193,10 @@ pub struct Scenario {
     /// The driver window every drive from here on starts with: `Some(true)`
     /// all the way down, `Some(false)` up.
     pub window_down: Option<bool>,
+    /// Starting windshield wipers, glass band, and clarity for every drive.
+    pub wipers: Option<ff_core::sim::cab::Wipers>,
+    pub glass: Option<ff_core::sim::cab::Glass>,
+    pub clarity: Option<f64>,
     /// The road surface every drive from here on keeps: `Some(true)` jointed
     /// the whole way, `Some(false)` smooth.
     pub road_jointed: Option<bool>,
@@ -348,6 +352,29 @@ impl Scenario {
             Some("down") => Some(true),
             Some("up") => Some(false),
             Some(other) => return Err(format!("window must be up or down, not {other}")),
+        };
+        let wipers = match text(args, "wipers")?.as_deref() {
+            None => None,
+            Some(tag) => match ff_core::sim::cab::Wipers::from_tag(tag) {
+                Some(w) => Some(w),
+                None => {
+                    return Err(format!(
+                        "wipers must be off, intermittent, low or high, not {tag}"
+                    ));
+                }
+            },
+        };
+        let glass = match text(args, "glass")?.as_deref() {
+            None => None,
+            Some(tag) => match ff_core::sim::cab::Glass::from_tag(tag) {
+                Some(g) => Some(g),
+                None => return Err(format!("glass must be clear, hazy or blocked, not {tag}")),
+            },
+        };
+        let clarity = match number(args, "clarity")? {
+            None => None,
+            Some(c) if (0.0..=1.0).contains(&c) => Some(c),
+            Some(c) => return Err(format!("clarity must be between 0 and 1, not {c}")),
         };
         let road_jointed = match text(args, "road_surface")?.as_deref() {
             None => None,
@@ -718,6 +745,9 @@ impl Scenario {
             came_from: text(args, "came_from")?,
             settings,
             window_down,
+            wipers,
+            glass,
+            clarity,
             road_jointed,
             tire_song,
             weather,
@@ -1191,6 +1221,26 @@ pub fn apply(ctx: &mut GameContext, scenario: &Scenario) -> Result<Vec<String>, 
             "Drives start with the driver window up.".to_string()
         });
     }
+    if let Some(wipers) = scenario.wipers {
+        ctx.playtest_wipers = Some(wipers);
+        notes.push(format!("Drives start with wipers {}.", wipers.name()));
+    }
+    if let Some(glass) = scenario.glass {
+        ctx.playtest_glass = Some(glass);
+        if scenario.clarity.is_none() {
+            ctx.playtest_clarity = None;
+        }
+        notes.push(format!("Drives start with windshield {}.", glass.name()));
+    }
+    if let Some(clarity) = scenario.clarity {
+        ctx.playtest_clarity = Some(clarity);
+        if scenario.glass.is_none() {
+            ctx.playtest_glass = None;
+        }
+        notes.push(format!(
+            "Drives start with windshield clarity {clarity:.2}."
+        ));
+    }
     if let Some(song) = scenario.tire_song {
         ctx.playtest_tire_song = Some(song);
         notes.push(format!("Drives hold the tire song {}.", song.name()));
@@ -1379,15 +1429,25 @@ mod tests {
         assert!(bad(r#"{"predictive_cruise": "coasting"}"#).contains("predictive_cruise"));
         assert!(bad(r#"{"assisted_lane_change": "swerving"}"#).contains("assisted_lane_change"));
         assert!(bad(r#"{"lane_keep_availability": "broken"}"#).contains("lane_keep_availability"));
+        assert!(bad(r#"{"wipers": "turbo"}"#).contains("wipers"));
+        assert!(bad(r#"{"glass": "frosted"}"#).contains("glass"));
+        assert!(bad(r#"{"clarity": -0.1}"#).contains("clarity"));
+        assert!(bad(r#"{"clarity": 1.1}"#).contains("clarity"));
         let args: Map<String, Value> = serde_json::from_str(
             r#"{"abs": "modulating", "drive_traction": "spinning",
                 "trailer_sway": "off_tracking", "mirror_glance": "left",
                 "predictive_cruise": "jake_anticipating",
                 "assisted_lane_change": "waiting_for_gap_left",
-                "lane_keep_availability": "dropped_out_snow"}"#,
+                "lane_keep_availability": "dropped_out_snow",
+                "wipers": "high",
+                "glass": "hazy",
+                "clarity": 0.42}"#,
         )
         .unwrap();
         let staged = Scenario::from_json(&args).unwrap();
+        assert_eq!(staged.wipers, Some(ff_core::sim::cab::Wipers::High));
+        assert_eq!(staged.glass, Some(ff_core::sim::cab::Glass::Hazy));
+        assert_eq!(staged.clarity, Some(0.42));
         assert_eq!(
             staged.predictive_cruise,
             Some(

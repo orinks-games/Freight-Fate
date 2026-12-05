@@ -145,7 +145,7 @@ fn back_row() -> Row {
 }
 
 /// `(field, label, help)` for each driving assist row.
-pub(super) const DRIVING_ASSIST_SPECS: [(&str, &str, &str); 12] = [
+pub(super) const DRIVING_ASSIST_SPECS: [(&str, &str, &str); 13] = [
     (
         "automatic_emergency_braking",
         "Automatic emergency braking",
@@ -185,6 +185,11 @@ pub(super) const DRIVING_ASSIST_SPECS: [(&str, &str, &str); 12] = [
         "route_transition_assist",
         "Ramp assistance",
         "On an exit ramp, holds the truck to the ramp's speed and stops it for the light, stop sign, yield or roundabout at the end.",
+    ),
+    (
+        "auto_wipers",
+        "Automatic wipers",
+        "Matches wiper speed to rain and snow and turns wipers off when dry. On in All assists, off in Balanced and Realistic.",
     ),
     // The speed keeper is an input-accessibility aid, not a driving
     // assist -- it lives in Gameplay, Controls, and there is exactly one
@@ -226,6 +231,7 @@ pub(super) fn assist_flag(s: &Settings, field: &str) -> bool {
         "destination_approach_assist" => s.destination_approach_assist,
         "curve_speed_assist" => s.curve_speed_assist,
         "route_transition_assist" => s.route_transition_assist,
+        "auto_wipers" => s.auto_wipers,
         "predictive_cruise" => s.predictive_cruise,
         "curve_callouts" => s.curve_callouts,
         "speed_keeper" => s.speed_keeper,

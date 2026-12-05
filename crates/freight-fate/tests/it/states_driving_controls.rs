@@ -131,3 +131,4 @@ include!("states_driving_controls/info.rs");
 include!("states_driving_controls/speed_control.rs");
 include!("states_driving_controls/route_and_cab.rs");
 include!("states_driving_controls/window_and_climate.rs");
+include!("states_driving_controls/wipers.rs");

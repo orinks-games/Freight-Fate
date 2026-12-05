@@ -22,6 +22,11 @@ pub const WINDOW_MOTOR_KEY: &str = "cab/window_motor";
 pub const WIND_RUSH_KEY: &str = "cab/wind";
 pub const FAN_KEY: &str = "cab/fan";
 pub const AC_CLUTCH_KEY: &str = "cab/ac_clutch";
+pub const WIPER_SWIPE_KEY: &str = "cab/wiper_swipe";
+pub const WIPER_SQUEAK_KEY: &str = "cab/wiper_squeak";
+pub const RAIN_GLASS_LIGHT_KEY: &str = "cab/rain_glass_light";
+pub const RAIN_GLASS_MEDIUM_KEY: &str = "cab/rain_glass_medium";
+pub const RAIN_GLASS_HEAVY_KEY: &str = "cab/rain_glass_heavy";
 
 const RATE: u32 = 44100;
 
@@ -160,6 +165,94 @@ pub fn ac_clutch_wav() -> Vec<u8> {
     to_wav(&mono, -24.0)
 }
 
+/// A single wet wiper swipe across glass: soft rubber friction sweep bookended
+/// by subtle end-of-travel thunks.
+pub fn wiper_swipe_wav() -> Vec<u8> {
+    let dur_s = 0.48;
+    let frames = (dur_s * RATE as f64) as usize;
+    let sweep = band_noise(frames, 0x5eed_0101, 220.0, 2400.0, 1);
+    let thunk = band_noise(frames, 0x5eed_0102, 45.0, 260.0, 1);
+    let mono: Vec<f64> = (0..frames)
+        .map(|i| {
+            let t = i as f64 / RATE as f64;
+            let u = (t / dur_s).clamp(0.0, 1.0);
+            let arc = (PI * u).sin().powf(0.85);
+            let edge_in = 0.65 * (-t / 0.016).exp();
+            let tail = (dur_s - t).max(0.0);
+            let edge_out = 0.55 * (-tail / 0.018).exp();
+            let thump = 0.45 * (2.0 * PI * 92.0 * t).sin() * (-t / 0.022).exp()
+                + 0.40 * (2.0 * PI * 84.0 * tail).sin() * (-tail / 0.024).exp();
+            sweep[i] * arc + thunk[i] * (edge_in + edge_out) + thump
+        })
+        .collect();
+    to_wav(&mono, -23.0)
+}
+
+/// Dry wiper blade chattering across dry glass: higher rubber friction plus a
+/// modulated stick-slip squeak chirp.
+pub fn wiper_squeak_wav() -> Vec<u8> {
+    let dur_s = 0.44;
+    let frames = (dur_s * RATE as f64) as usize;
+    let drag = band_noise(frames, 0x5eed_0201, 400.0, 3200.0, 1);
+    let mut phase = 0.0;
+    let mono: Vec<f64> = (0..frames)
+        .map(|i| {
+            let t = i as f64 / RATE as f64;
+            let u = (t / dur_s).clamp(0.0, 1.0);
+            let arc = (PI * u).sin().powf(0.8);
+            // Stick-slip chatter pulses along the middle of the stroke.
+            let chatter = (0.55 + 0.45 * (2.0 * PI * 28.0 * t).sin()).max(0.0);
+            let squeak_hz = 1950.0 + 380.0 * (PI * u).sin() + 120.0 * (2.0 * PI * 19.0 * t).sin();
+            phase += 2.0 * PI * squeak_hz / RATE as f64;
+            let squeak = (0.75 * phase.sin() + 0.35 * (2.0 * phase).sin())
+                * chatter
+                * (PI * u).sin().powi(2);
+            drag[i] * arc * 0.9 + squeak * 0.65
+        })
+        .collect();
+    to_wav(&mono, -22.5)
+}
+
+/// Seamless 3-second rain-on-windshield loop: broad glass wash plus circularly
+/// wrapped deterministic droplet impacts.
+fn rain_glass_wav(seed: u64, drops: usize, rms_dbfs: f64) -> Vec<u8> {
+    let frames = RATE as usize * 3;
+    let spray = looped_noise(frames, seed, 450.0, 4800.0);
+    let thrum = looped_noise(frames, seed.wrapping_add(1), 90.0, 520.0);
+    let mut mono: Vec<f64> = spray
+        .iter()
+        .zip(&thrum)
+        .map(|(s, t)| 0.85 * s + 0.45 * t)
+        .collect();
+    let mut rng = Noise(seed.wrapping_add(7));
+    let drop_len = RATE as usize / 20;
+    for _ in 0..drops {
+        let start = ((rng.next() * 0.5 + 0.5) * frames as f64) as usize % frames;
+        let hz = 950.0 + (rng.next() * 0.5 + 0.5) * 1900.0;
+        let amp = 0.08 + (rng.next() * 0.5 + 0.5) * 0.16;
+        let decay = 0.004 + (rng.next() * 0.5 + 0.5) * 0.006;
+        for k in 0..drop_len {
+            let t = k as f64 / RATE as f64;
+            let ping = amp * (2.0 * PI * hz * t).sin() * (-t / decay).exp();
+            let idx = (start + k) % frames;
+            mono[idx] += ping;
+        }
+    }
+    to_wav(&mono, rms_dbfs)
+}
+
+pub fn rain_glass_light_wav() -> Vec<u8> {
+    rain_glass_wav(0x5eed_0301, 80, -26.0)
+}
+
+pub fn rain_glass_medium_wav() -> Vec<u8> {
+    rain_glass_wav(0x5eed_0303, 180, -23.5)
+}
+
+pub fn rain_glass_heavy_wav() -> Vec<u8> {
+    rain_glass_wav(0x5eed_0305, 320, -21.5)
+}
+
 static REGISTERED: std::sync::Once = std::sync::Once::new();
 
 /// Publish the cab sounds under their ordinary keys. Idempotent.
@@ -169,6 +262,11 @@ pub fn register_cab_sounds() {
         register_generated_sound(WIND_RUSH_KEY, wind_rush_wav(), "wav");
         register_generated_sound(FAN_KEY, fan_wav(), "wav");
         register_generated_sound(AC_CLUTCH_KEY, ac_clutch_wav(), "wav");
+        register_generated_sound(WIPER_SWIPE_KEY, wiper_swipe_wav(), "wav");
+        register_generated_sound(WIPER_SQUEAK_KEY, wiper_squeak_wav(), "wav");
+        register_generated_sound(RAIN_GLASS_LIGHT_KEY, rain_glass_light_wav(), "wav");
+        register_generated_sound(RAIN_GLASS_MEDIUM_KEY, rain_glass_medium_wav(), "wav");
+        register_generated_sound(RAIN_GLASS_HEAVY_KEY, rain_glass_heavy_wav(), "wav");
     });
 }
 
@@ -191,7 +289,13 @@ mod tests {
 
     #[test]
     fn the_loops_wrap_with_no_step() {
-        for data in [wind_rush_wav(), fan_wav()] {
+        for data in [
+            wind_rush_wav(),
+            fan_wav(),
+            rain_glass_light_wav(),
+            rain_glass_medium_wav(),
+            rain_glass_heavy_wav(),
+        ] {
             let x = mono(&data);
             let n = x.len();
             // The step across the seam is no bigger than a typical step
@@ -209,6 +313,15 @@ mod tests {
         assert!((rms_dbfs(&mono(&wind_rush_wav())) + 22.0).abs() < 0.3);
         assert!((rms_dbfs(&mono(&fan_wav())) + 24.0).abs() < 0.3);
         assert!(rms_dbfs(&mono(&window_motor_wav())) < -20.0);
+        assert!(rms_dbfs(&mono(&wiper_swipe_wav())) < -20.0);
+        assert!(rms_dbfs(&mono(&wiper_squeak_wav())) < -20.0);
+        let light = rms_dbfs(&mono(&rain_glass_light_wav()));
+        let med = rms_dbfs(&mono(&rain_glass_medium_wav()));
+        let heavy = rms_dbfs(&mono(&rain_glass_heavy_wav()));
+        assert!(
+            light < med && med < heavy && heavy < -20.0,
+            "{light} {med} {heavy}"
+        );
     }
 
     #[test]
@@ -221,13 +334,26 @@ mod tests {
     fn the_bytes_never_change_between_calls() {
         assert_eq!(wind_rush_wav(), wind_rush_wav());
         assert_eq!(ac_clutch_wav(), ac_clutch_wav());
+        assert_eq!(wiper_swipe_wav(), wiper_swipe_wav());
+        assert_eq!(wiper_squeak_wav(), wiper_squeak_wav());
+        assert_eq!(rain_glass_medium_wav(), rain_glass_medium_wav());
     }
 
     #[test]
     fn register_is_idempotent() {
         register_cab_sounds();
         register_cab_sounds();
-        for key in [WINDOW_MOTOR_KEY, WIND_RUSH_KEY, FAN_KEY, AC_CLUTCH_KEY] {
+        for key in [
+            WINDOW_MOTOR_KEY,
+            WIND_RUSH_KEY,
+            FAN_KEY,
+            AC_CLUTCH_KEY,
+            WIPER_SWIPE_KEY,
+            WIPER_SQUEAK_KEY,
+            RAIN_GLASS_LIGHT_KEY,
+            RAIN_GLASS_MEDIUM_KEY,
+            RAIN_GLASS_HEAVY_KEY,
+        ] {
             let (_, ext) = crate::assets_pack::generated_sound(key).unwrap();
             assert_eq!(ext, "wav");
         }

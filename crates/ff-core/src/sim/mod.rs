@@ -69,3 +69,4 @@ pub mod vehicle;
 pub mod weather;
 pub mod weather_report;
 pub mod weather_service;
+pub mod windshield;

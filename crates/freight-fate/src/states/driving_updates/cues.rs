@@ -791,7 +791,10 @@ impl DrivingState {
         let seat_pan = if ctx.settings.lane_is_automated() {
             0.0
         } else {
-            self.lane.offset.clamp(-1.0, 1.0)
+            ff_core::sim::cab::blur_lane_pan(
+                self.lane.offset.clamp(-1.0, 1.0),
+                self.cab.windshield.lane_blur(),
+            )
         };
         if self.road_pan_applied != Some(seat_pan) {
             ctx.audio.set_loop_pan(CH_ROAD, seat_pan);
@@ -822,16 +825,25 @@ impl DrivingState {
         // tone does not replace and which a driver who switched guides still
         // wants.
         if frame.awake {
+            let blur = self.cab.windshield.lane_blur();
+            let volume = ff_core::sim::cab::blur_lane_guide_gain(
+                LANE_GUIDE_TONE_VOLUME * self.cue_loudness(ctx),
+                blur,
+            );
             if !self.lane_guide_tone_on {
-                let volume = LANE_GUIDE_TONE_VOLUME * self.cue_loudness(ctx);
                 ctx.audio
                     .start_loop_with(CH_LANE_GUIDE, LANE_GUIDE_TONE_KEY, volume, 120);
                 self.lane_guide_tone_on = true;
+                self.lane_guide_volume_applied = volume;
+            } else if (volume - self.lane_guide_volume_applied).abs() > 1e-4 {
+                ctx.audio.set_loop_volume(CH_LANE_GUIDE, volume);
+                self.lane_guide_volume_applied = volume;
             }
             // The Steering guide row reverses the tone exactly as it reverses
             // the engine. It used to reach only the turn guide, so with the
             // tone on the setting did nothing at all (review I3).
-            let pan = guide_sign(frame.pan, ctx.settings.steering_guide_inverted);
+            let raw_pan = guide_sign(frame.pan, ctx.settings.steering_guide_inverted);
+            let pan = ff_core::sim::cab::blur_lane_pan(raw_pan, blur);
             if pan != self.lane_guide_pan_applied {
                 ctx.audio.set_loop_pan(CH_LANE_GUIDE, pan);
                 self.lane_guide_pan_applied = pan;
@@ -840,6 +852,7 @@ impl DrivingState {
             ctx.audio.stop_loop_with(CH_LANE_GUIDE, 180);
             self.lane_guide_tone_on = false;
             self.lane_guide_pan_applied = 0.0;
+            self.lane_guide_volume_applied = 0.0;
         }
     }
 }

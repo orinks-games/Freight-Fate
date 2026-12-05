@@ -11,6 +11,12 @@
 //! saved. The state lives here, headless, so a test can assert what a key
 //! press did without a game.
 
+pub use super::windshield::{
+    blur_lane_guide_gain, blur_lane_pan, effective_driver_visibility_mi, lane_bed_blur_factor,
+    rain_glass_bed, wetting_rate_per_s, Glass, GlassEvent, Windshield, WindshieldStep, WiperPass,
+    Wipers,
+};
+
 /// Seconds the glass takes to travel all the way, which is also how long
 /// the window motor runs. The outside sounds follow the glass, so the cab
 /// opens up over the same two seconds the motor is heard.
@@ -162,6 +168,7 @@ pub struct CabState {
     window: Window,
     pub fan: FanSpeed,
     pub mode: ClimateMode,
+    pub windshield: Windshield,
 }
 
 impl Default for CabState {
@@ -181,6 +188,7 @@ impl CabState {
             window: Window::Up,
             fan: FanSpeed::Off,
             mode,
+            windshield: Windshield::default(),
         }
     }
 
@@ -232,6 +240,46 @@ impl CabState {
             ClimateMode::Heat => "Heat.",
             ClimateMode::AirConditioning => "Air conditioning.",
         }
+    }
+
+    /// Step the windshield wipers and return the two-word confirmation.
+    pub fn step_wipers(&mut self) -> &'static str {
+        self.windshield.step_wipers()
+    }
+
+    pub fn wipers(&self) -> Wipers {
+        self.windshield.wipers()
+    }
+
+    pub fn set_wipers(&mut self, wipers: Wipers) {
+        self.windshield.set_wipers(wipers);
+    }
+
+    pub fn windshield_glass(&self) -> Glass {
+        self.windshield.glass()
+    }
+
+    pub fn windshield_clarity(&self) -> f64 {
+        self.windshield.clarity()
+    }
+
+    pub fn set_windshield_glass(&mut self, glass: Glass) {
+        self.windshield.set_glass(glass);
+    }
+
+    pub fn set_windshield_clarity(&mut self, clarity: f64) {
+        self.windshield.set_clarity(clarity);
+    }
+
+    pub fn windshield_status_line(&self) -> Option<&'static str> {
+        self.windshield.status_line()
+    }
+
+    pub fn windshield_weather_suffix(
+        &self,
+        weather: crate::sim::weather::WeatherKind,
+    ) -> Option<&'static str> {
+        self.windshield.weather_suffix(weather)
     }
 
     /// Whether the compressor clutch should click in: air conditioning with

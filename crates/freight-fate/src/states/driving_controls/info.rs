@@ -934,6 +934,12 @@ impl DrivingState {
         if tod != "day" {
             parts.push(format!("It is {tod}."));
         }
+        if let Some(glass) = self
+            .cab
+            .windshield_weather_suffix(self.trip.weather.current)
+        {
+            parts.push(glass.to_string());
+        }
         ctx.say(&parts.join(" "));
     }
 }

@@ -582,3 +582,35 @@ fn test_the_speed_readout_names_the_slow_car_setting_the_keepers_number() {
     assert!(said.contains("Cruise holding 58."), "{said}");
     assert!(!said.contains("for the traffic"), "{said}");
 }
+
+#[test]
+fn test_status_and_driver_screens_show_windshield_only_when_not_clear() {
+    use ff_core::sim::cab::Glass;
+
+    let mut harness = a_drive("fargo_minneapolis");
+    for screen in ["status", "driver"] {
+        let lines = screen_lines(&mut harness, screen);
+        assert!(
+            !lines.iter().any(|l| l.contains("Windshield")),
+            "{screen} should omit clear windshield: {lines:#?}"
+        );
+    }
+
+    harness.with_drive(|d, _| d.cab.set_windshield_glass(Glass::Hazy));
+    for screen in ["status", "driver"] {
+        let lines = screen_lines(&mut harness, screen);
+        assert!(
+            lines.iter().any(|l| l == "Windshield: hazy"),
+            "{screen} missing hazy line: {lines:#?}"
+        );
+    }
+
+    harness.with_drive(|d, _| d.cab.set_windshield_glass(Glass::Blocked));
+    for screen in ["status", "driver"] {
+        let lines = screen_lines(&mut harness, screen);
+        assert!(
+            lines.iter().any(|l| l == "Windshield: blocked"),
+            "{screen} missing blocked line: {lines:#?}"
+        );
+    }
+}

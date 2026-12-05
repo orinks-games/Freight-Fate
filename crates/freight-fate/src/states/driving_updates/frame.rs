@@ -690,6 +690,7 @@ impl DrivingState {
         };
         let frame_start_hour = self.absolute_game_hour(ctx, None);
         let trip_already_finished = self.trip.finished;
+        self.trip.windshield_clarity = self.cab.windshield_clarity();
         let mut events = self.trip.update(dt);
         let frame_end_hour = self.absolute_game_hour(ctx, None);
         let frame_elapsed_min = self.trip.last_frame_game_min;

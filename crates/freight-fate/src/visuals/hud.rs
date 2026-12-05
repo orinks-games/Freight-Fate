@@ -664,6 +664,11 @@ fn cluster(p: &mut Painter, text: &mut Text, view: &DriveView, w: f32, h: f32, u
     if !hud.engine_on {
         lights.push((text.tr_drawn("ENGINE OFF"), AMBER));
     }
+    match hud.glass {
+        ff_core::sim::cab::Glass::Clear => {}
+        ff_core::sim::cab::Glass::Hazy => lights.push((text.tr_drawn("GLASS HAZY"), AMBER)),
+        ff_core::sim::cab::Glass::Blocked => lights.push((text.tr_drawn("GLASS BLOCKED"), RED)),
+    }
     if let Some(set) = hud.cruise_mph {
         lights.push((text.tr_drawn(&format!("CRUISE {:.0}", set * factor)), GREEN));
     }
@@ -672,6 +677,14 @@ fn cluster(p: &mut Painter, text: &mut Text, view: &DriveView, w: f32, h: f32, u
     }
     if hud.jake_stage > 0 {
         lights.push((text.tr_drawn(&format!("JAKE {}", hud.jake_stage)), GREEN));
+    }
+    match hud.wipers {
+        ff_core::sim::cab::Wipers::Off => {}
+        ff_core::sim::cab::Wipers::Intermittent => {
+            lights.push((text.tr_drawn("WIPERS INT"), CYAN));
+        }
+        ff_core::sim::cab::Wipers::Low => lights.push((text.tr_drawn("WIPERS LOW"), CYAN)),
+        ff_core::sim::cab::Wipers::High => lights.push((text.tr_drawn("WIPERS HIGH"), CYAN)),
     }
     if hud.truck_damage >= 60.0 {
         lights.push((text.tr_drawn("CHECK ENGINE"), AMBER));

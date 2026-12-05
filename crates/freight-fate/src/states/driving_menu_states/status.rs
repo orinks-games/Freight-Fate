@@ -278,6 +278,9 @@ impl DrivingStatusScreenState {
                 if let Some(cab) = d.cab.status_line() {
                     lines.push(cab.to_string());
                 }
+                if let Some(windshield) = d.cab.windshield_status_line() {
+                    lines.push(windshield.to_string());
+                }
                 // From Worn up the band rides with the number.
                 lines.push(match d.alertness.readout_word() {
                     Some(band) => {

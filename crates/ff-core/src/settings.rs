@@ -258,7 +258,7 @@ pub enum AssistValue {
     Mode(&'static str),
 }
 
-pub const DRIVING_ASSIST_FIELDS: [&str; 9] = [
+pub const DRIVING_ASSIST_FIELDS: [&str; 10] = [
     "automatic_emergency_braking",
     "lane_departure_warning",
     "stop_and_go_assist",
@@ -272,6 +272,9 @@ pub const DRIVING_ASSIST_FIELDS: [&str; 9] = [
     "destination_approach_assist",
     "curve_speed_assist",
     "route_transition_assist",
+    // Automatic wipers match wiper speed to rain and snow. On in All assists,
+    // off in Balanced and Realistic.
+    "auto_wipers",
     // Lane keeping is a preset field like the rest. It used to sit outside
     // them, which is how the preset row came to read "Realistic" over fully
     // automated lane keeping -- the one row a player checks to learn how much
@@ -281,7 +284,7 @@ pub const DRIVING_ASSIST_FIELDS: [&str; 9] = [
 
 use AssistValue::{Flag, Mode};
 
-pub const DRIVING_ASSIST_PRESETS: [(&str, [AssistValue; 9]); 3] = [
+pub const DRIVING_ASSIST_PRESETS: [(&str, [AssistValue; 10]); 3] = [
     (
         "realistic",
         [
@@ -293,6 +296,7 @@ pub const DRIVING_ASSIST_PRESETS: [(&str, [AssistValue; 9]); 3] = [
             Flag(false),
             Flag(true),
             Flag(true),
+            Flag(false),
             Mode("off"),
         ],
     ),
@@ -307,6 +311,7 @@ pub const DRIVING_ASSIST_PRESETS: [(&str, [AssistValue; 9]); 3] = [
             Flag(true),
             Flag(true),
             Flag(true),
+            Flag(false),
             Mode("partial"),
         ],
     ),
@@ -321,13 +326,14 @@ pub const DRIVING_ASSIST_PRESETS: [(&str, [AssistValue; 9]); 3] = [
             Flag(true),
             Flag(true),
             Flag(true),
+            Flag(true),
             Mode("full"),
         ],
     ),
 ];
 
 /// `DRIVING_ASSIST_PRESETS[name]`.
-pub fn driving_assist_preset(name: &str) -> Option<&'static [AssistValue; 9]> {
+pub fn driving_assist_preset(name: &str) -> Option<&'static [AssistValue; 10]> {
     DRIVING_ASSIST_PRESETS
         .iter()
         .find(|(preset, _)| *preset == name)
@@ -869,6 +875,9 @@ settings_fields! {
     /// Driving physics tuning: "chill" (default, forgiving thresholds and
     /// softened driving hazards) or "realistic" (full strict simulation).
     driving_physics: String = "chill" => str_checked,
+    /// Matches wiper speed to rain and snow and turns wipers off when dry.
+    /// On in All assists, off in Balanced and Realistic.
+    auto_wipers: bool = true => bool_strict,
 }
 
 impl Settings {
