@@ -42,8 +42,8 @@ pub mod youtube;
 
 pub use assets::{
     asset_bytes, asset_bytes_from, asset_length_s, asset_path, asset_path_in, asset_roots,
-    assets_dir, assets_licensed_dir, playback_bytes, verify_sound_assets, AssetBytes,
-    MODULE_EXTENSIONS, MUSIC_EXTENSIONS, SFX_EXTENSIONS, SOUND_ASSETS_MISSING,
+    assets_dir, assets_licensed_dir, has_shipped_asset, playback_bytes, verify_sound_assets,
+    AssetBytes, MODULE_EXTENSIONS, MUSIC_EXTENSIONS, SFX_EXTENSIONS, SOUND_ASSETS_MISSING,
 };
 pub use backend::{loop_category, one_shot_category, AudioBackend, Buses, Category, VolumeUpdate};
 pub use engine::{AudioEngine, BANK_JITTER};

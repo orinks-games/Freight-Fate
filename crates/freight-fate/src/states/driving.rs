@@ -1101,6 +1101,11 @@ pub struct DrivingState {
     pub cab: ff_core::sim::cab::CabState,
     /// Last `(weather, needs_clear)` synced by `auto_wipers` (`None` when off or unset).
     pub auto_wipers_synced: Option<(ff_core::sim::weather::WeatherKind, bool)>,
+    /// Last recommendation synced by `auto_climate` (`None` when off or unset).
+    pub auto_climate_synced:
+        Option<Option<(ff_core::sim::cab::ClimateMode, ff_core::sim::cab::FanSpeed)>>,
+    /// True when `auto_climate` turned the blower on so warming back up can shut it off.
+    pub auto_climate_engaged: bool,
     /// The beds outside the truck: birds, insects, a river under it.
     pub outside: crate::states::driving_updates::outside::OutsideAudio,
     /// Seams and bridge joints under the wheels.

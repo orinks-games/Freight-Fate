@@ -27,6 +27,9 @@ pub const WIPER_SQUEAK_KEY: &str = "cab/wiper_squeak";
 pub const RAIN_GLASS_LIGHT_KEY: &str = "cab/rain_glass_light";
 pub const RAIN_GLASS_MEDIUM_KEY: &str = "cab/rain_glass_medium";
 pub const RAIN_GLASS_HEAVY_KEY: &str = "cab/rain_glass_heavy";
+pub const FROST_CUE_KEY: &str = "cab/frost_cue";
+pub const FOG_CUE_KEY: &str = "cab/fog_cue";
+pub const GLASS_CLEAR_KEY: &str = "cab/glass_clear";
 
 const RATE: u32 = 44100;
 
@@ -253,20 +256,110 @@ pub fn rain_glass_heavy_wav() -> Vec<u8> {
     rain_glass_wav(0x5eed_0305, 320, -21.5)
 }
 
+/// Crisp icy frost onset cue: high-band crackle plus staggered crystalline pings.
+pub fn frost_cue_wav() -> Vec<u8> {
+    let dur_s = 0.45;
+    let frames = (dur_s * RATE as f64) as usize;
+    let crackle = band_noise(frames, 0x5eed_0401, 2200.0, 6500.0, 1);
+    let mut mono: Vec<f64> = (0..frames)
+        .map(|i| {
+            let t = i as f64 / RATE as f64;
+            let env = (t / 0.025).min(1.0) * (-t / 0.19).exp();
+            crackle[i] * env
+        })
+        .collect();
+    let pings: [(f64, f64, f64); 5] = [
+        (0.015, 3150.0, 0.45),
+        (0.070, 3820.0, 0.55),
+        (0.145, 2940.0, 0.50),
+        (0.220, 4280.0, 0.40),
+        (0.300, 3510.0, 0.35),
+    ];
+    for (start_s, hz, amp) in pings {
+        let start = (start_s * RATE as f64) as usize;
+        for (k, sample) in mono[start..].iter_mut().enumerate() {
+            let t = k as f64 / RATE as f64;
+            let ping = amp * (2.0 * PI * hz * t).sin() * (-t / 0.035).exp();
+            *sample += ping;
+        }
+    }
+    to_wav(&mono, -23.0)
+}
+
+/// Soft breathy interior fog onset cue: smooth mist swell under a gentle arch.
+pub fn fog_cue_wav() -> Vec<u8> {
+    let dur_s = 0.50;
+    let frames = (dur_s * RATE as f64) as usize;
+    let mist = band_noise(frames, 0x5eed_0501, 600.0, 2600.0, 1);
+    let wash = band_noise(frames, 0x5eed_0502, 240.0, 520.0, 1);
+    let mono: Vec<f64> = (0..frames)
+        .map(|i| {
+            let u = i as f64 / frames as f64;
+            let env = (PI * u).sin().powf(1.3);
+            (0.75 * mist[i] + 0.55 * wash[i]) * env
+        })
+        .collect();
+    to_wav(&mono, -24.0)
+}
+
+/// Glass clear cue: soft defroster air sweep with a gentle rising two-note resolution.
+pub fn glass_clear_wav() -> Vec<u8> {
+    let dur_s = 0.40;
+    let frames = (dur_s * RATE as f64) as usize;
+    let sweep = band_noise(frames, 0x5eed_0601, 350.0, 1800.0, 1);
+    let split = frames / 3;
+    let mono: Vec<f64> = (0..frames)
+        .map(|i| {
+            let t = i as f64 / RATE as f64;
+            let u = i as f64 / frames as f64;
+            let air_env = (PI * u).sin().powf(0.9);
+            let tone = if i < split {
+                let env = (t / 0.012).min(1.0) * (-t / 0.08).exp();
+                0.35 * (2.0 * PI * 523.25 * t).sin() * env
+            } else {
+                let dt = (i - split) as f64 / RATE as f64;
+                let env = (dt / 0.015).min(1.0) * (-dt / 0.12).exp();
+                0.42 * (2.0 * PI * 659.25 * dt).sin() * env
+            };
+            0.35 * sweep[i] * air_env + tone
+        })
+        .collect();
+    to_wav(&mono, -23.5)
+}
+
 static REGISTERED: std::sync::Once = std::sync::Once::new();
+
+type CabSoundEntry = (&'static str, fn() -> Vec<u8>);
+
+const CAB_SOUND_ENTRIES: &[CabSoundEntry] = &[
+    (WINDOW_MOTOR_KEY, window_motor_wav),
+    (WIND_RUSH_KEY, wind_rush_wav),
+    (FAN_KEY, fan_wav),
+    (AC_CLUTCH_KEY, ac_clutch_wav),
+    (WIPER_SWIPE_KEY, wiper_swipe_wav),
+    (WIPER_SQUEAK_KEY, wiper_squeak_wav),
+    (RAIN_GLASS_LIGHT_KEY, rain_glass_light_wav),
+    (RAIN_GLASS_MEDIUM_KEY, rain_glass_medium_wav),
+    (RAIN_GLASS_HEAVY_KEY, rain_glass_heavy_wav),
+    (FROST_CUE_KEY, frost_cue_wav),
+    (FOG_CUE_KEY, fog_cue_wav),
+    (GLASS_CLEAR_KEY, glass_clear_wav),
+];
+
+/// Publish synthesized cab placeholders only for keys where no shipped asset
+/// exists (`!is_shipped(key)`), leaving shipped `.ogg`/`.wav` assets unshadowed.
+pub fn register_missing_cab_sounds(mut is_shipped: impl FnMut(&str) -> bool) {
+    for &(key, make_wav) in CAB_SOUND_ENTRIES {
+        if !is_shipped(key) && crate::assets_pack::generated_sound(key).is_none() {
+            register_generated_sound(key, make_wav(), "wav");
+        }
+    }
+}
 
 /// Publish the cab sounds under their ordinary keys. Idempotent.
 pub fn register_cab_sounds() {
     REGISTERED.call_once(|| {
-        register_generated_sound(WINDOW_MOTOR_KEY, window_motor_wav(), "wav");
-        register_generated_sound(WIND_RUSH_KEY, wind_rush_wav(), "wav");
-        register_generated_sound(FAN_KEY, fan_wav(), "wav");
-        register_generated_sound(AC_CLUTCH_KEY, ac_clutch_wav(), "wav");
-        register_generated_sound(WIPER_SWIPE_KEY, wiper_swipe_wav(), "wav");
-        register_generated_sound(WIPER_SQUEAK_KEY, wiper_squeak_wav(), "wav");
-        register_generated_sound(RAIN_GLASS_LIGHT_KEY, rain_glass_light_wav(), "wav");
-        register_generated_sound(RAIN_GLASS_MEDIUM_KEY, rain_glass_medium_wav(), "wav");
-        register_generated_sound(RAIN_GLASS_HEAVY_KEY, rain_glass_heavy_wav(), "wav");
+        register_missing_cab_sounds(|_| false);
     });
 }
 
@@ -315,6 +408,9 @@ mod tests {
         assert!(rms_dbfs(&mono(&window_motor_wav())) < -20.0);
         assert!(rms_dbfs(&mono(&wiper_swipe_wav())) < -20.0);
         assert!(rms_dbfs(&mono(&wiper_squeak_wav())) < -20.0);
+        assert!(rms_dbfs(&mono(&frost_cue_wav())) < -20.0);
+        assert!(rms_dbfs(&mono(&fog_cue_wav())) < -20.0);
+        assert!(rms_dbfs(&mono(&glass_clear_wav())) < -20.0);
         let light = rms_dbfs(&mono(&rain_glass_light_wav()));
         let med = rms_dbfs(&mono(&rain_glass_medium_wav()));
         let heavy = rms_dbfs(&mono(&rain_glass_heavy_wav()));
@@ -337,6 +433,9 @@ mod tests {
         assert_eq!(wiper_swipe_wav(), wiper_swipe_wav());
         assert_eq!(wiper_squeak_wav(), wiper_squeak_wav());
         assert_eq!(rain_glass_medium_wav(), rain_glass_medium_wav());
+        assert_eq!(frost_cue_wav(), frost_cue_wav());
+        assert_eq!(fog_cue_wav(), fog_cue_wav());
+        assert_eq!(glass_clear_wav(), glass_clear_wav());
     }
 
     #[test]
@@ -353,6 +452,9 @@ mod tests {
             RAIN_GLASS_LIGHT_KEY,
             RAIN_GLASS_MEDIUM_KEY,
             RAIN_GLASS_HEAVY_KEY,
+            FROST_CUE_KEY,
+            FOG_CUE_KEY,
+            GLASS_CLEAR_KEY,
         ] {
             let (_, ext) = crate::assets_pack::generated_sound(key).unwrap();
             assert_eq!(ext, "wav");

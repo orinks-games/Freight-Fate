@@ -225,7 +225,7 @@ fn test_arrival_gate_repeats_after_overshoot() {
 fn stopped_at_gate(name: &str, pickup: bool) -> PlaytestHarness {
     let mut harness = a_drive(name);
     harness.app.ctx.settings.destination_approach_assist = false;
-    harness.with_drive(|drive, _| {
+    harness.with_drive(|drive, ctx| {
         if pickup {
             drive.phase = DRIVE_PHASE_PICKUP;
         }
@@ -233,6 +233,10 @@ fn stopped_at_gate(name: &str, pickup: bool) -> PlaytestHarness {
         drive.truck_mut().engine_on = true;
         drive.truck_mut().set_air_ready(false);
         drive.truck_mut().velocity_mps = 0.0;
+        // A truck that drove here idled the whole way: its glass is clear.
+        // Without this the parked cold start's frost clears at the gate and
+        // its "Windshield clear." restarts the quiet the brake line waits on.
+        drive.reset_cab_for_outside(ctx);
     });
     harness.clear_speech();
     harness

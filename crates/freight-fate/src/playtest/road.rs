@@ -1542,6 +1542,7 @@ pub fn build_driving(ctx: &mut GameContext, hit: &Hit, opts: &RoadOptions) -> (D
     let gears = driving.truck().transmission.num_gears();
     driving.truck_mut().start_engine();
     driving.truck_mut().set_air_ready(false);
+    driving.reset_cab_for_outside(ctx);
     if departure {
         // Do not teleport past the facility: `update_frame` starts this
         // loaded delivery on its real departure chain. The owner accelerates

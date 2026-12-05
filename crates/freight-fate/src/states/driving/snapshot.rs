@@ -716,6 +716,7 @@ impl DrivingState {
         if b(data, "engine_on", false) {
             state.trip.truck.start_engine();
         }
+        state.reset_cab_for_outside(ctx);
         state.trip.truck.reefer_on = b(data, "reefer_on", false);
         state.trip.truck.apu_on = b(data, "apu_on", false);
         state.trip.truck.cargo_temp_c = f(data, "cargo_temp_c", state.trip.truck.cargo_temp_c);

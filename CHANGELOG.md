@@ -17,6 +17,7 @@
 
 ### Added
 
+- **Cold weather now frosts and fogs the windshield until you clear it with cab heat or the fan.** Toggle automatic climate under Driving assistance.
 - **Rain and wet snow now cloud the windshield until you clear it with the wipers.** Toggle automatic wipers under Driving assistance.
 - **Sleeping through a co-driver's shift now plays the Sleeper Berth track.** It loops until you wake.
 - **The driver resting in the berth now changes hours rules at the border too.** Berth time counts toward the 34-hour restart, or 36 hours in Canada.
@@ -117,6 +118,7 @@
 
 ### Changed
 
+- **The driver window, fan, A/C clutch, wipers, rain on the windshield, and frost and fog cues now have full sound effects.**
 - **Driving physics now starts on Chill: bends, hard stops and slick roads cost less, and severe fatigue only warns.** Choose Realistic under Difficulty and hours of service.
 - **Dispatch steers a truck out of Alaska when its carrier has no terminal there.** A load that leaves the state is offered first.
 - **Every Freight Fate radio station, Channel 3000 included, is now its own download in Settings, Audio, Radio stations.** Add them one at a time or all at once; the game download is about 114 megabytes smaller.

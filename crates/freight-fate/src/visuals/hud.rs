@@ -114,6 +114,7 @@ fn speed_units(text: &Text, view: &DriveView) -> (f64, String, f64) {
 
 pub fn draw(p: &mut Painter, text: &mut Text, view: &DriveView, w: f32, h: f32, t: f32) {
     p.set_layer(Layer::Hud);
+    glass_vignette(p, view, w, h);
     let u = unit_of(w, h);
     top_left(p, text, view, u, t);
     next_cue(p, text, view, w, u);
@@ -143,6 +144,29 @@ pub fn draw(p: &mut Painter, text: &mut Text, view: &DriveView, w: f32, h: f32, 
             Rgba::WHITE,
         );
     }
+}
+
+/// Subtle translucent edge vignette for interior frost (cool icy white/blue)
+/// or interior fog (soft grey-white), melting back to nothing as heat clears.
+fn glass_vignette(p: &mut Painter, view: &DriveView, w: f32, h: f32) {
+    let frost = view.hud.frost_level.clamp(0.0, 1.0);
+    let fog = view.hud.fog_level.clamp(0.0, 1.0);
+    let (strength, tint, wash_scale) = if frost >= fog && frost > 0.01 {
+        (frost, Rgba::rgb(212, 234, 252), 0.14)
+    } else if fog > 0.01 {
+        (fog, Rgba::rgb(226, 230, 236), 0.18)
+    } else {
+        return;
+    };
+    p.rect(0.0, 0.0, w, h, tint.alpha(wash_scale * strength));
+    let edge = tint.alpha(0.42 * strength);
+    let clear = tint.alpha(0.0);
+    let band_h = h * (0.14 + 0.14 * strength);
+    let band_w = w * (0.12 + 0.12 * strength);
+    p.rect_vgrad(0.0, 0.0, w, band_h, edge, clear);
+    p.rect_vgrad(0.0, h - band_h, w, band_h, clear, edge);
+    p.rect_hgrad(0.0, 0.0, band_w, h, edge, clear);
+    p.rect_hgrad(w - band_w, 0.0, band_w, h, clear, edge);
 }
 
 fn top_left(p: &mut Painter, text: &mut Text, view: &DriveView, u: f32, t: f32) {
@@ -664,10 +688,15 @@ fn cluster(p: &mut Painter, text: &mut Text, view: &DriveView, w: f32, h: f32, u
     if !hud.engine_on {
         lights.push((text.tr_drawn("ENGINE OFF"), AMBER));
     }
-    match hud.glass {
-        ff_core::sim::cab::Glass::Clear => {}
-        ff_core::sim::cab::Glass::Hazy => lights.push((text.tr_drawn("GLASS HAZY"), AMBER)),
-        ff_core::sim::cab::Glass::Blocked => lights.push((text.tr_drawn("GLASS BLOCKED"), RED)),
+    use ff_core::sim::cab::{Glass, GlassIssue};
+    match (hud.glass, hud.glass_issue) {
+        (Glass::Clear, _) => {}
+        (Glass::Hazy, GlassIssue::Frosting) => lights.push((text.tr_drawn("FROST"), AMBER)),
+        (Glass::Blocked, GlassIssue::Frosting) => lights.push((text.tr_drawn("FROST"), RED)),
+        (Glass::Hazy, GlassIssue::Fogging) => lights.push((text.tr_drawn("FOGGED"), AMBER)),
+        (Glass::Blocked, GlassIssue::Fogging) => lights.push((text.tr_drawn("FOGGED"), RED)),
+        (Glass::Hazy, _) => lights.push((text.tr_drawn("GLASS HAZY"), AMBER)),
+        (Glass::Blocked, _) => lights.push((text.tr_drawn("GLASS BLOCKED"), RED)),
     }
     if let Some(set) = hud.cruise_mph {
         lights.push((text.tr_drawn(&format!("CRUISE {:.0}", set * factor)), GREEN));

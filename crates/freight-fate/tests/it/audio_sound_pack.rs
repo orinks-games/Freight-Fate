@@ -189,3 +189,41 @@ fn test_missing_music_pack_falls_back_to_loose_music_files() {
         (&b"fake ogg for menu select"[..], "ogg")
     );
 }
+
+#[test]
+fn test_shipped_cab_sounds_resolve_as_ogg_and_skip_generated_fallback() {
+    if !shipped_sounds() {
+        return;
+    }
+    let cab_keys = [
+        ff_core::cab_sounds::WINDOW_MOTOR_KEY,
+        ff_core::cab_sounds::WIND_RUSH_KEY,
+        ff_core::cab_sounds::FAN_KEY,
+        ff_core::cab_sounds::AC_CLUTCH_KEY,
+        ff_core::cab_sounds::WIPER_SWIPE_KEY,
+        ff_core::cab_sounds::WIPER_SQUEAK_KEY,
+        ff_core::cab_sounds::RAIN_GLASS_LIGHT_KEY,
+        ff_core::cab_sounds::RAIN_GLASS_MEDIUM_KEY,
+        ff_core::cab_sounds::RAIN_GLASS_HEAVY_KEY,
+        ff_core::cab_sounds::FROST_CUE_KEY,
+        ff_core::cab_sounds::FOG_CUE_KEY,
+        ff_core::cab_sounds::GLASS_CLEAR_KEY,
+    ];
+    ff_core::cab_sounds::register_missing_cab_sounds(|key| {
+        freight_fate::audio::has_shipped_asset(key, SFX_EXTENSIONS)
+    });
+    for key in cab_keys {
+        assert!(
+            freight_fate::audio::has_shipped_asset(key, SFX_EXTENSIONS),
+            "missing shipped cab asset: {key}"
+        );
+        let (bytes, ext) = asset_bytes(key, SFX_EXTENSIONS).unwrap();
+        assert_eq!(ext, "ogg", "{key} should resolve as ogg, not {ext}");
+        let info = freight_fate::audio::probe_clip(bytes)
+            .unwrap_or_else(|e| panic!("{key}.{ext} failed to decode: {e}"));
+        assert_eq!(
+            info.sample_rate, 44_100,
+            "{key}.{ext} unexpected sample rate"
+        );
+    }
+}

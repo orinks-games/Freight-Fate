@@ -385,26 +385,25 @@ impl DrivingState {
             "Engine off.".to_string()
         };
 
-        let mut cab = ff_core::sim::cab::CabState::for_outside(trip.weather.temperature_c());
-        if let Some(down) = ctx.playtest_window_down {
-            cab.set_window(down);
-        }
-        if let Some(wipers) = ctx.playtest_wipers {
-            cab.set_wipers(wipers);
-        }
-        if let Some(glass) = ctx.playtest_glass {
-            cab.set_windshield_glass(glass);
-        }
-        if let Some(clarity) = ctx.playtest_clarity {
-            cab.set_windshield_clarity(clarity);
-        }
+        let mut cab =
+            ff_core::sim::cab::CabState::for_outside(trip.weather.temperature_c(), engine_on);
+        Self::apply_playtest_cab(&mut cab, ctx);
         trip.windshield_clarity = cab.windshield_clarity();
         let auto_wipers_synced = ctx.playtest_wipers.map(|_| {
             let needs_clear = ff_core::sim::cab::wetting_rate_per_s(trip.weather.current, 0.0)
                 == 0.0
-                && cab.windshield_clarity() < 1.0;
+                && cab.windshield_wet_clarity() < 1.0;
             (trip.weather.current, needs_clear)
         });
+        let auto_climate_synced =
+            (ctx.playtest_fan.is_some() || ctx.playtest_climate_mode.is_some()).then(|| {
+                ff_core::sim::cab::recommended_climate(
+                    trip.weather.temperature_c(),
+                    trip.weather.current,
+                    cab.windshield_frost(),
+                    cab.windshield_fog(),
+                )
+            });
         if let Some(abs) = ctx.playtest_abs {
             trip.truck.abs_state = abs;
         }
@@ -897,6 +896,8 @@ impl DrivingState {
             lane_locator_timer: 0.0,
             cab,
             auto_wipers_synced,
+            auto_climate_synced,
+            auto_climate_engaged: false,
             outside: Default::default(),
             road_texture,
             steer_cue_active: false,

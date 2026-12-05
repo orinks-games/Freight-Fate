@@ -72,6 +72,7 @@ fn tuned_at(app: &mut TestApp, local_hour: f64) -> (DrivingState, AudioLog) {
     let mut d = a_drive_at(app, local_hour);
     let log = install_audio(app);
     d.trip.truck.start_engine();
+    d.reset_cab_for_outside(&app.ctx);
     let said = d.tune_radio_to(&mut app.ctx, CHANNEL_3000_ID);
     assert!(said.contains("Channel 3000"), "{said}");
     (d, log)

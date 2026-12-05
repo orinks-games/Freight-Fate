@@ -163,10 +163,16 @@ pub struct GameContext {
     /// driver window all the way down (`Some(true)`) or up. `None` in the
     /// shipped game, where every drive starts with it up.
     pub playtest_window_down: Option<bool>,
-    /// The agent server's staged wipers, windshield glass band, and clarity for the next drive.
+    /// The agent server's staged wipers, fan, climate mode, windshield glass band,
+    /// issue, clarity, frost, and interior fog for the next drive.
     pub playtest_wipers: Option<ff_core::sim::cab::Wipers>,
+    pub playtest_fan: Option<ff_core::sim::cab::FanSpeed>,
+    pub playtest_climate_mode: Option<ff_core::sim::cab::ClimateMode>,
     pub playtest_glass: Option<ff_core::sim::cab::Glass>,
     pub playtest_clarity: Option<f64>,
+    pub playtest_glass_issue: Option<ff_core::sim::cab::GlassIssue>,
+    pub playtest_frost: Option<f64>,
+    pub playtest_fog: Option<f64>,
     /// A staged scenario's road surface for every drive it starts: jointed
     /// the whole way (`Some(true)`) or smooth. `None` in the shipped game,
     /// where stretches of each alternate.
@@ -320,7 +326,9 @@ impl GameContext {
         // The guide tone must exist before a drive starts, not only after
         // the Learn game sounds screen has been opened. Idempotent and cheap.
         ff_core::lane_guide_tone::register_lane_guide_tone();
-        ff_core::cab_sounds::register_cab_sounds();
+        ff_core::cab_sounds::register_missing_cab_sounds(|key| {
+            crate::audio::has_shipped_asset(key, crate::audio::SFX_EXTENSIONS)
+        });
         Self {
             speech: parts.speech,
             audio: parts.audio,
@@ -339,8 +347,13 @@ impl GameContext {
             playtest_sandbox: false,
             playtest_window_down: None,
             playtest_wipers: None,
+            playtest_fan: None,
+            playtest_climate_mode: None,
             playtest_glass: None,
             playtest_clarity: None,
+            playtest_glass_issue: None,
+            playtest_frost: None,
+            playtest_fog: None,
             playtest_road_jointed: None,
             playtest_tire_song: None,
             playtest_weather: None,

@@ -585,9 +585,18 @@ fn test_the_speed_readout_names_the_slow_car_setting_the_keepers_number() {
 
 #[test]
 fn test_status_and_driver_screens_show_windshield_only_when_not_clear() {
-    use ff_core::sim::cab::Glass;
+    use ff_core::sim::cab::{Glass, GlassIssue};
 
     let mut harness = a_drive("fargo_minneapolis");
+    for screen in ["status", "driver"] {
+        let lines = screen_lines(&mut harness, screen);
+        assert!(
+            lines.iter().any(|l| l == "Windshield: frosted"),
+            "{screen} should name cold-start frosted windshield in Fargo: {lines:#?}"
+        );
+    }
+
+    harness.with_drive(|d, _| d.cab.set_windshield_glass(Glass::Clear));
     for screen in ["status", "driver"] {
         let lines = screen_lines(&mut harness, screen);
         assert!(
@@ -611,6 +620,15 @@ fn test_status_and_driver_screens_show_windshield_only_when_not_clear() {
         assert!(
             lines.iter().any(|l| l == "Windshield: blocked"),
             "{screen} missing blocked line: {lines:#?}"
+        );
+    }
+
+    harness.with_drive(|d, _| d.cab.set_windshield_issue(GlassIssue::Fogging));
+    for screen in ["status", "driver"] {
+        let lines = screen_lines(&mut harness, screen);
+        assert!(
+            lines.iter().any(|l| l == "Windshield: fogged"),
+            "{screen} missing fogged line: {lines:#?}"
         );
     }
 }

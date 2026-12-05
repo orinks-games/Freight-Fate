@@ -498,6 +498,10 @@ impl Settings {
                 let saved_preset = raw.get("driving_assistance_preset").and_then(Value::as_str);
                 s.auto_wipers = saved_preset == Some("all");
             }
+            if !raw.contains_key("auto_climate") {
+                let saved_preset = raw.get("driving_assistance_preset").and_then(Value::as_str);
+                s.auto_climate = saved_preset == Some("all");
+            }
         }
         if !DESCENT_SPEED_CONTROL_MODES.contains(&s.descent_speed_control.as_str()) {
             s.descent_speed_control = "realistic".to_string();

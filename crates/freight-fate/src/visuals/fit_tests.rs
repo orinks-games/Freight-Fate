@@ -193,3 +193,76 @@ fn a_character_overpass_lacks_counts_as_a_full_em_on_any_platform() {
     let cjk = text.measure_on_any_platform("この先", 10.0, Weight::Bold);
     assert!(cjk >= 29.99, "three full-width characters: {cjk}");
 }
+
+#[test]
+fn hud_vignette_draws_for_frost_or_fog_and_melts_cleanly_to_clear_baseline() {
+    use super::draw::Painter;
+    use super::hud;
+    use super::screens::showcase;
+    use super::text::Atlas;
+    use ff_core::sim::cab::{Glass, GlassIssue};
+
+    let mut text = Text::new();
+    let mut painter = Painter::new(Atlas::white_uv());
+    let draw_count = |painter: &mut Painter,
+                      text: &mut Text,
+                      glass: Glass,
+                      issue: GlassIssue,
+                      frost: f32,
+                      fog: f32| {
+        painter.clear();
+        let mut view = showcase();
+        view.hud.glass = glass;
+        view.hud.glass_issue = issue;
+        view.hud.frost_level = frost;
+        view.hud.fog_level = fog;
+        hud::draw(painter, text, &view, 900.0, 640.0, 0.0);
+        painter.vertex_count()
+    };
+
+    let clear_vertices = draw_count(
+        &mut painter,
+        &mut text,
+        Glass::Clear,
+        GlassIssue::Clear,
+        0.0,
+        0.0,
+    );
+    let frosted_vertices = draw_count(
+        &mut painter,
+        &mut text,
+        Glass::Blocked,
+        GlassIssue::Frosting,
+        0.95,
+        0.0,
+    );
+    let fogged_vertices = draw_count(
+        &mut painter,
+        &mut text,
+        Glass::Blocked,
+        GlassIssue::Fogging,
+        0.0,
+        0.85,
+    );
+    let melted_vertices = draw_count(
+        &mut painter,
+        &mut text,
+        Glass::Clear,
+        GlassIssue::Clear,
+        0.0,
+        0.0,
+    );
+
+    assert!(
+        frosted_vertices > clear_vertices,
+        "frost should draw vignette + FROST pill ({frosted_vertices} > {clear_vertices})"
+    );
+    assert!(
+        fogged_vertices > clear_vertices,
+        "interior fog should draw vignette + FOGGED pill ({fogged_vertices} > {clear_vertices})"
+    );
+    assert_eq!(
+        melted_vertices, clear_vertices,
+        "melting frost/fog back to clear must leave zero vignette artifacts"
+    );
+}
