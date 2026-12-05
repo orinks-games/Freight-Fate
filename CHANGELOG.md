@@ -144,6 +144,7 @@
 - **Exit, stop, fuel and road report calls no longer end in "ahead".** "Signal set for exit 323, 5 miles."
 - **F1 in a text field now repeats how the field works.**
 - **The manual now explains which NVDA Braille settings show Freight Fate's menu text.**
+- **The manual now explains the wipers, windshield frost and fog, and the cab heat,** with Automatic wipers and Automatic climate.
 - **The new roads, loads and achievements are translated in all eleven languages.**
 - **A new career starts at your carrier's terminal.** Pick a region, a home city, then a carrier hiring there.
 - **The career start list runs local, regional, then national carriers, nearest terminal first.** The owner-operator start stays last.
