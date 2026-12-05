@@ -20,6 +20,7 @@ Start at the [main menu](#main-menu), then follow [your first delivery](#quick-s
 - [Truck damage and being out of service](#truck-damage-and-being-out-of-service)
 - [Mountain driving](#mountain-driving)
 - [Taking curves](#taking-curves)
+- [Windshield, wipers and cab heat](#windshield-wipers-and-cab-heat)
 - [Winter driving](#winter-driving)
 - [Traffic and sharing the road](#traffic-and-sharing-the-road)
 - [Road events, weather, and rest stops](#road-events-weather-and-rest-stops)
@@ -535,6 +536,7 @@ A control marked Driving commands has no controller button. Hold the right bumpe
 | Z | Not on the controller | Lower or raise the driver window. With it down you hear the wind rush in, the road louder, and the birds, insects or river outside clearly on your side; with it up they are muffled. It closes again at the start of every drive. |
 | Alt+Z | Not on the controller | Step the fan: off, low, medium, high. The fan runs while the engine does. |
 | Shift+Z | Not on the controller | Switch the fan between heat and air conditioning. A drive starts on whichever the weather calls for. |
+| Alt+W | Not on the controller | Step the wipers: off, intermittent, low, high. Wipers clear rain and snow from the glass, not frost or fog. See [Windshield, wipers and cab heat](#windshield-wipers-and-cab-heat). |
 | Alt+R | Not on the controller | Turn the trailer reefer unit on or off. Only cold freight uses it. |
 | Alt+U | Not on the controller | Turn the APU on or off for low hotel power while parked. |
 | Space | B | Report speed, gear, and the active speed-control mode and cruise speed when speed control is on. RPM is added with a manual transmission, and air pressure or the parking brake only when they need attention. With the signal set for an exit, it ends with that exit and how far away it is. Tab has the full air and brake readings. |
@@ -693,6 +695,29 @@ The steering guide tells you which way to correct; road noise tells you where th
 Listen for warning-bar thuds before a hairpin. A side marker thump means a tire has crossed the line. Rumble-strip stutter, then buzz, then gravel tells you you're moving farther off the road on that side. Correct gently. Hard braking with the trailer wheels in dirt can make recovery worse.
 
 On an undivided road, crossing the centerline puts you into opposing traffic. At the bend's end, the verdict tells you whether you held your line, caught the edge, or entered too fast.
+
+## Windshield, wipers and cab heat
+
+Rain, snow, frost and fog can cloud the windshield. Clouded glass shortens how far you can see, as fog on the road does, and the lane sounds that tell you where you sit become less precise.
+
+Rain and snow wet the outside of the glass. Press Alt+W to step the wipers: off, intermittent, low, high. Match the speed to the weather. Intermittent wipes less often at low speed. Wipers running on dry glass squeak.
+
+Below freezing, frost forms on the glass while the heat is off. It forms faster and thicker below 0 degrees Fahrenheit. A truck parked in the cold with the engine off starts the drive frosted. In rain, snow or fog below 50 degrees Fahrenheit, the inside of the glass fogs while the fan is off. Frost and fog take a couple of minutes to build.
+
+To clear frost:
+
+1. Start the engine.
+2. Set the fan to heat with Shift+Z.
+3. Turn the fan up with Alt+Z.
+4. Keep the driver window up.
+
+A higher fan clears faster. On high, a heavy frost clears in about 15 seconds. Air conditioning doesn't clear frost. Interior fog clears with the fan on either heat or air conditioning. Wipers clear neither.
+
+Below freezing, frost comes back when the driver window is down, even with the heat on. It also comes back when the engine stops.
+
+You hear "Windshield frosting." or "Windshield fogging." when the glass starts to cloud, and "Windshield clear." once it is clear again. Each line has its own sound. With driving speech on quiet or urgent only, you hear just the sound. While the glass is clouded, V adds the windshield to the weather report and the Tab status report includes it.
+
+Automatic wipers and Automatic climate are under Settings, Gameplay, Driving assistance. Both are on in All assists and off in Balanced and Realistic. Automatic wipers match the wiper speed to the rain or snow and stop them when it's dry. Automatic climate runs the heat and fan to keep frost and fog off the glass, and doesn't announce its fan changes. If you press Alt+W, Alt+Z or Shift+Z yourself, your choice holds until the conditions change.
 
 ## Winter driving
 
@@ -1033,6 +1058,8 @@ Choose how much driving you'd like to handle yourself. Realistic keeps safety su
 Adjusting an assistance setting changes the preset name to Custom. Your driving pace, legal hours, transmission, weather and traffic sources, and separate options stay as they are. On the first-launch screen, Escape keeps your selection.
 
 For downhill assistance, choose Off, Light, Standard, or Strong. Following gap lets you choose close, normal, or far spacing behind traffic. Emergency braking, lane-departure warnings, stop-and-go, exit speed, facility stopping, curves, and ramps each have their own settings too.
+
+Automatic wipers and Automatic climate run the wipers, heat and fan for you. See [Windshield, wipers and cab heat](#windshield-wipers-and-cab-heat).
 
 Exit speed assistance slows you down once you're in the exit lane for your selected exit. Depending on your settings, stopping or transition assistance may also provide that braking. Near a facility entrance, facility stopping assistance handles the accelerator and brakes, and can pull away when the ramp light or stop sign allows it. Speed keeper helps with the streets in between.
 
