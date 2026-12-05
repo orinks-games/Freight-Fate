@@ -463,6 +463,9 @@ impl Glass {
 }
 
 /// Dominant cause currently obscuring the windshield, moved solely via [`GlassIssue::next`].
+/// [`GlassIssue::Frosting`] and [`GlassIssue::Fogging`] hold until that layer is
+/// fully gone, even after the glass reads [`Glass::Clear`], so the clear cue
+/// plays only on bare glass.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
 pub enum GlassIssue {
     #[default]
@@ -522,12 +525,20 @@ impl GlassIssue {
                 frost_level,
             } => (glass, wet_clarity, fog_level, frost_level),
         };
-        if glass == Glass::Clear {
-            return GlassIssue::Clear;
-        }
         let wet = (1.0 - wet_clarity.clamp(0.0, 1.0)).clamp(0.0, 1.0);
         let fog = fog_level.clamp(0.0, 1.0);
         let frost = frost_level.clamp(0.0, 1.0);
+        if glass == Glass::Clear {
+            // Frost or fog thin enough to see through still counts until it is
+            // gone, so "Windshield clear." means the glass is bare. Announcing it
+            // over leftover frost let frost return seconds after the driver
+            // opened the window or stopped the engine (PR 947 review, 2026-12-04).
+            return match self {
+                GlassIssue::Frosting if frost > 0.0 => GlassIssue::Frosting,
+                GlassIssue::Fogging if fog > 0.0 => GlassIssue::Fogging,
+                _ => GlassIssue::Clear,
+            };
+        }
         let active = 1.0 - GLASS_HAZY_BELOW;
         if frost >= active {
             GlassIssue::Frosting

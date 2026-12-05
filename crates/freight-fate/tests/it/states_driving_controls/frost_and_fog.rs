@@ -443,7 +443,7 @@ fn test_auto_climate_clears_and_prevents_frost_silently_and_no_fatigue_or_lane_k
     d.trip.truck.start_engine();
     app.clear_speech();
 
-    for _ in 0..32 {
+    for _ in 0..60 {
         d.update_cab_audio(&mut app.ctx, 0.5);
     }
     assert_eq!(d.cab.mode, ClimateMode::Heat);

@@ -81,7 +81,7 @@ fn glass_issue_and_transition_cue_table() {
     use GlassIssue::*;
     use GlassIssueEvent::*;
 
-    let rows: [(GlassIssue, GlassIssueEvent, GlassIssue, Option<GlassCue>); 17] = [
+    let rows: [(GlassIssue, GlassIssueEvent, GlassIssue, Option<GlassCue>); 19] = [
         (
             Clear,
             Update {
@@ -149,12 +149,25 @@ fn glass_issue_and_transition_cue_table() {
             Fogging,
             None,
         ),
+        // Leftover fog under clear glass holds the issue: no clear cue yet.
         (
             Fogging,
             Update {
                 glass: Glass::Clear,
                 wet_clarity: 1.0,
                 fog_level: 0.20,
+                frost_level: 0.0,
+            },
+            Fogging,
+            None,
+        ),
+        // Once the layer is gone, the clear cue plays.
+        (
+            Fogging,
+            Update {
+                glass: Glass::Clear,
+                wet_clarity: 1.0,
+                fog_level: 0.0,
                 frost_level: 0.0,
             },
             Clear,
@@ -194,6 +207,7 @@ fn glass_issue_and_transition_cue_table() {
             Frosting,
             None,
         ),
+        // Leftover frost under clear glass holds the issue: no clear cue yet.
         (
             Frosting,
             Update {
@@ -201,6 +215,18 @@ fn glass_issue_and_transition_cue_table() {
                 wet_clarity: 1.0,
                 fog_level: 0.0,
                 frost_level: 0.20,
+            },
+            Frosting,
+            None,
+        ),
+        // Once the layer is gone, the clear cue plays.
+        (
+            Frosting,
+            Update {
+                glass: Glass::Clear,
+                wet_clarity: 1.0,
+                fog_level: 0.0,
+                frost_level: 0.0,
             },
             Clear,
             Some(GlassCue::Clear),
@@ -901,4 +927,72 @@ fn visibility_and_lane_blur_helpers_follow_clarity() {
         WIPER_LOW_INTERVAL_S,
     );
     assert_eq!(dry_after.pass, Some(WiperPass::DrySqueak));
+}
+
+#[test]
+fn clear_cue_waits_for_bare_glass_so_frost_and_fog_do_not_snap_back() {
+    // Heat High on a deep-cold start: the glass reads clear well before the frost
+    // is gone, but "Windshield clear." waits for bare glass.
+    let mut ws = Windshield::cold_start_frosted(-20.0);
+    let heat = |window_open| {
+        input(
+            WeatherKind::Clear,
+            0.0,
+            Some(-20.0),
+            true,
+            FanSpeed::High,
+            ClimateMode::Heat,
+            window_open,
+        )
+    };
+    let mut saw_clear_glass_with_frost = false;
+    let mut cleared = false;
+    for _ in 0..40 {
+        let step = ws.step(heat(false), 0.5);
+        if ws.glass() == Glass::Clear && ws.frost_level() > 0.0 {
+            saw_clear_glass_with_frost = true;
+            assert_eq!(step.cue, None, "clear cue over leftover frost");
+            assert_eq!(ws.issue(), GlassIssue::Frosting);
+            assert_eq!(ws.status_line(), None);
+        }
+        if step.cue == Some(GlassCue::Clear) {
+            assert_eq!(ws.frost_level(), 0.0);
+            cleared = true;
+            break;
+        }
+    }
+    assert!(saw_clear_glass_with_frost && cleared);
+
+    // Opening the window right after the cue: a minute later the glass is still clear.
+    let mut cues = Vec::new();
+    for _ in 0..60 {
+        cues.extend(ws.step(heat(true), 1.0).cue);
+    }
+    assert!(cues.is_empty(), "frost came back within a minute: {cues:?}");
+    assert_eq!(ws.glass(), Glass::Clear);
+
+    // Interior fog: the fan clears it to bare glass before the clear cue.
+    let mut fogged = Windshield::new();
+    fogged.set_fog(FOG_CAP);
+    fogged.set_issue(GlassIssue::Fogging);
+    let mut clear_at = None;
+    for _ in 0..40 {
+        let step = fogged.step(
+            input(
+                WeatherKind::Clear,
+                15.0,
+                Some(5.0),
+                true,
+                FanSpeed::Low,
+                ClimateMode::Heat,
+                false,
+            ),
+            0.5,
+        );
+        if step.cue == Some(GlassCue::Clear) {
+            clear_at = Some(fogged.fog_level());
+            break;
+        }
+    }
+    assert_eq!(clear_at, Some(0.0));
 }
