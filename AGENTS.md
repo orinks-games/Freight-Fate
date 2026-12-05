@@ -11,6 +11,13 @@ as `CLAUDE.md` describes under **Test plan**.
 Full contributor policy: `CONTRIBUTING.md`. Feature status per release
 line: `ROADMAP.md`.
 
+## Communicating with the owner
+
+Explain what changed, what broke, and what is running in plain language about
+the truck and game behavior -- do not lead with file names, function or type
+names, flags, or command lines unless the owner asks for technical detail.
+See `CLAUDE.md` under **Working with the owner** for the full rules.
+
 ## Rust best practices
 
 The canonical Rust engineering rules are in `CLAUDE.md` under **Rust

@@ -535,6 +535,13 @@ that left the owner unsure whether the bugs in it were fixed or still open.
 Longer only when he asks for analysis, a decision needs context, or something
 is still broken.
 
+**Explain in plain language, not code.** Rule set 2026-12-04: when explaining
+what you did, what broke, or what is running, describe the truck and game
+behavior in plain English instead of file names, function names, type names,
+flags, or command lines. Keep progress updates and summaries easy to follow
+without reading code; include code symbols, paths, or commands only when the
+owner asks for technical detail.
+
 **Stay steerable: background anything that would block.** A foreground tool
 call holds the turn and queues whatever the owner types next. Background any
 single call over ~30 seconds (full suites, the adversarial battery, OSM
