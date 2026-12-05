@@ -394,6 +394,8 @@ pub struct DrivingObservation {
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct EngineReadout {
     pub rpm: f64,
+    pub audible_rpm: f64,
+    pub decel_voice: ff_core::engine_audio::DecelVoice,
     pub gear: i32,
     pub throttle: f64,
     pub sound_load: f64,
@@ -1394,6 +1396,8 @@ impl App {
             keeper_following: drive.keeper_follow.following(),
             engine: EngineReadout {
                 rpm: drive.trip.truck.rpm,
+                audible_rpm: drive.decel_voice.audible_rpm(drive.trip.truck.rpm),
+                decel_voice: drive.decel_voice,
                 gear: drive.trip.truck.transmission.gear,
                 throttle: drive.trip.truck.throttle,
                 sound_load: drive.engine_audio_throttle,

@@ -2,10 +2,10 @@
 //! joints, the reverse beeper, the air-fill loop, the jake growl, the
 //! weather bed, and automatic retarder management.
 
-use ff_core::engine_audio::{classify, EngineReading};
+use ff_core::engine_audio::{classify, DecelVoice, DecelVoiceInput, EngineReading};
 use ff_core::sim::turbo::{TurboInput, TURBO_BLOWOFF_KEY, TURBO_FADE_MS, TURBO_SPOOL_KEY};
 use ff_core::sim::vehicle::{
-    TruckState, DRIVE_AXLE_LOAD_FRACTION, JAKE_LOCK_MARGIN, JAKE_RPM_FLOOR,
+    TruckState, DRIVE_AXLE_LOAD_FRACTION, JAKE_LOCK_MARGIN, JAKE_RPM_FLOOR, MPS_TO_MPH,
 };
 
 use crate::app::GameContext;
@@ -219,6 +219,7 @@ impl DrivingState {
             ctx.audio.engine_stop_with(false);
             self.shift_hold_rpm = None;
             self.manual_engage_clunk_pending = false;
+            self.decel_voice = DecelVoice::Tracking;
         }
         // A shift briefly unloads the engine, but the old 0.08 clamp cut loop
         // gain by roughly forty percent and made repeated shifts sound like the
@@ -289,6 +290,33 @@ impl DrivingState {
             duck = 1.0;
             self.shift_hold_rpm = None;
         }
+        {
+            let t = &self.trip.truck;
+            self.decel_voice = self.decel_voice.next(DecelVoiceInput {
+                engine_on: t.engine_on,
+                automatic: t.transmission.automatic,
+                gear: t.transmission.gear,
+                rpm: t.rpm,
+                idle_rpm: t.specs.idle_rpm,
+                max_rpm: t.specs.max_rpm,
+                throttle: t.throttle,
+                engine_braking: t.engine_brake() && t.engine_on,
+                shifting: t.transmission.shifting(),
+                speed_mps: t.velocity_mps.max(0.0),
+                net_accel_mps2: t.net_accel_mph_per_s() / MPS_TO_MPH,
+                dt,
+            });
+        }
+        let unloaded_stop_shift = automatic
+            && (shifting || self.shift_recover_t < 1.0)
+            && self.trip.truck.throttle <= ff_core::engine_audio::DECEL_THROTTLE_OFF
+            && !self.trip.truck.engine_brake()
+            && self.trip.truck.velocity_mps.abs() <= ff_core::engine_audio::DECEL_MIN_SPEED_MPS;
+        let duck = if self.decel_voice.is_coasting() || unloaded_stop_shift {
+            1.0
+        } else {
+            duck
+        };
         ctx.audio.set_engine_duck(duck);
         // A manual shift is kachunk -- sigh -- kachunk too. The lever played
         // at the request; this is the gear taking, the moment the clutch is
@@ -318,8 +346,8 @@ impl DrivingState {
             self.engine_audio_throttle += (target_load - self.engine_audio_throttle) * blend;
         }
         let engine_load = self.engine_audio_throttle.min(cap);
-        ctx.audio
-            .set_engine_rpm_with(self.trip.truck.rpm, engine_load);
+        let audible_rpm = self.decel_voice.audible_rpm(self.trip.truck.rpm);
+        ctx.audio.set_engine_rpm_with(audible_rpm, engine_load);
         self.update_turbo_audio(ctx, dt, shifting, manual_clutch_out);
         self.update_driveline_audio(ctx, dt, shifting, manual_clutch_out);
         ctx.audio.set_road_noise(self.trip.truck.velocity_mps);

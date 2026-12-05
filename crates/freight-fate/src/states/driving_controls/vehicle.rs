@@ -184,6 +184,7 @@ impl DrivingState {
             ctx.audio.engine_stop();
             self.shift_hold_rpm = None;
             self.manual_engage_clunk_pending = false;
+            self.decel_voice = ff_core::engine_audio::DecelVoice::Tracking;
             self.set_status("Engine off.");
             ctx.say_with(
                 "Engine off.",

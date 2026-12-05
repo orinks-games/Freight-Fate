@@ -379,6 +379,7 @@ impl DrivingState {
     pub fn settle_engine_to_idle(&mut self, ctx: &mut GameContext) {
         self.trip.truck.throttle = 0.0;
         self.trip.truck.rpm = self.trip.truck.specs.idle_rpm;
+        self.decel_voice = ff_core::engine_audio::DecelVoice::Tracking;
         ctx.audio.set_engine_rpm_with(self.trip.truck.rpm, 0.0);
     }
 }

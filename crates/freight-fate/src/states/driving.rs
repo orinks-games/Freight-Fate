@@ -1144,6 +1144,8 @@ pub struct DrivingState {
     // Smooth only the audible engine load. Physics keeps the raw throttle,
     // while small controller and cruise changes blend into the engine bed.
     pub engine_audio_throttle: f64,
+    /// Audible RPM state during automatic deceleration.
+    pub decel_voice: ff_core::engine_audio::DecelVoice,
     /// In-cab diesel turbocharger boost and release state.
     pub turbo: ff_core::sim::turbo::TurboState,
     /// The rear axle whine's phase and level.

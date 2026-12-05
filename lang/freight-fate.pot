@@ -8626,6 +8626,18 @@ msgstr ""
 msgid "cruise"
 msgstr ""
 
+#: crates/ff-core/src/engine_audio.rs
+msgid "tracking"
+msgstr ""
+
+#: crates/ff-core/src/engine_audio.rs
+msgid "coasting"
+msgstr ""
+
+#: crates/ff-core/src/engine_audio.rs crates/ff-core/src/sim/alertness.rs
+msgid "recovering"
+msgstr ""
+
 #: crates/ff-core/src/input_hints.rs
 msgid "keyboard"
 msgstr ""
@@ -15854,10 +15866,6 @@ msgstr ""
 
 #: crates/ff-core/src/sim/alertness.rs
 msgid "nodding"
-msgstr ""
-
-#: crates/ff-core/src/sim/alertness.rs
-msgid "recovering"
 msgstr ""
 
 #: crates/ff-core/src/sim/alertness.rs

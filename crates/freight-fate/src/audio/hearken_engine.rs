@@ -907,4 +907,84 @@ mod tests {
         engine.engine_stop(false);
         unregister_ring();
     }
+
+    #[test]
+    fn freshly_started_ladder_loop_snaps_to_target_pitch_without_bending() {
+        let _fixtures = ENGINE_FIXTURES.lock().unwrap();
+        register_ladder();
+        let (backend, recording) = RecordingBackend::new();
+        let mut engine = HearkenBackend::with_backend(Box::new(backend));
+        engine.engine_start(false);
+        engine.engine_intro_gain.set(1.0);
+
+        // First move onto c1100 at 1140 RPM (rate > 1.0): c1100 starts from
+        // Sound::NONE directly at its target pitch rather than bending up from 1.0.
+        engine.set_engine_rpm(1140.0, 0.0);
+        let (c1100_channel, initial_pitch) = recording
+            .calls()
+            .into_iter()
+            .find_map(|call| match call {
+                Call::Play {
+                    channel, key, mix, ..
+                } if key == "engine_stereo/ladder/c1100" => Some((channel, mix.pitch)),
+                _ => None,
+            })
+            .expect("c1100 loop started");
+        assert!(
+            (initial_pitch - (1140.0_f32 / 1100.0)).abs() < 1e-5,
+            "freshly started c1100 must begin at target pitch {}, got {initial_pitch}",
+            1140.0_f32 / 1100.0
+        );
+
+        let pitch_changes_since = |calls: Vec<Call>, mut prev_pitch: f32| -> Vec<(f32, u32)> {
+            let mut changes = Vec::new();
+            for call in calls {
+                let (channel, pitch, ramp_ms) = match call {
+                    Call::SetMixRamped {
+                        channel,
+                        mix,
+                        ramps,
+                    } if channel == c1100_channel => (channel, mix.pitch, ramps.pitch_ms),
+                    Call::SetMix {
+                        channel,
+                        mix,
+                        ramp_ms,
+                    } if channel == c1100_channel => (channel, mix.pitch, ramp_ms),
+                    _ => continue,
+                };
+                let _ = channel;
+                if (pitch - prev_pitch).abs() > 1e-6 {
+                    changes.push((pitch, ramp_ms));
+                    prev_pitch = pitch;
+                }
+            }
+            changes
+        };
+
+        let initial_changes = pitch_changes_since(recording.calls(), initial_pitch);
+        assert!(
+            initial_changes.iter().all(|&(_, ramp_ms)| ramp_ms == 0),
+            "initial step on freshly started c1100 must not slide pitch from another value: {initial_changes:?}"
+        );
+
+        // Subsequent RPM update on the already-running loop slides at STEREO_RATE_SLIDE_MS.
+        engine.set_engine_rpm(1130.0, 0.0);
+        let changes = pitch_changes_since(recording.calls(), initial_pitch);
+        let (final_pitch, final_ramp_ms) = changes
+            .last()
+            .copied()
+            .expect("expected pitch change at 1130 RPM");
+        assert_eq!(
+            final_ramp_ms, STEREO_RATE_SLIDE_MS,
+            "running c1100 update must slide at {STEREO_RATE_SLIDE_MS} ms: {changes:?}"
+        );
+        assert!(
+            (final_pitch - (1130.0_f32 / 1100.0)).abs() < 1e-5,
+            "expected final pitch {}, got {final_pitch}",
+            1130.0_f32 / 1100.0
+        );
+
+        engine.engine_stop(false);
+        unregister_ladder();
+    }
 }

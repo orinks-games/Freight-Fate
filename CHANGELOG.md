@@ -176,6 +176,7 @@
 
 ### Fixed
 
+- **Braking or coasting in an automatic truck no longer makes the engine pitch up and down between gears.**
 - **Cruise now comes back after customs clears you.** Pull away from the booth and it resumes at the speed you had set.
 - **The Made It Through December achievement now waits for December to end.** A delivery in January or February earns it.
 - **Driving into heavy traffic plays the slowing sound once.** It used to play twice when the brake lights ahead were called at the same moment.

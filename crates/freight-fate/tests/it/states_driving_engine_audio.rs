@@ -23,8 +23,10 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use ff_core::engine_audio::DecelVoice;
 use ff_core::sim::road_texture::{axle_gap_s, RoadSurface, AXLE_GAP_M, SEAM_SPACING_M};
 use ff_core::sim::transmission::REVERSE;
+use ff_core::sim::vehicle::{MPS_TO_MPH, REFERENCE_CARGO_KG};
 use ff_core::sim::weather::WeatherKind;
 
 use freight_fate::audio::{
@@ -34,7 +36,8 @@ use freight_fate::playtest::harness::{PlaytestHarness, StartDelivery};
 use freight_fate::states::driving_core::shut_down_engine;
 use freight_fate::states::driving_updates::road_texture::SEAM_LEVEL;
 use freight_fate::states::driving_updates::{
-    ENGINE_LOAD_SMOOTH_S, JAKE_RATE_MAX, SHIFT_END_CLUNK_VOLUME, SHIFT_LOAD_CAP,
+    ENGINE_LOAD_SMOOTH_S, JAKE_RATE_MAX, SHIFT_DISENGAGE_DUCK, SHIFT_END_CLUNK_VOLUME,
+    SHIFT_LOAD_CAP,
 };
 
 // -- the recording backend --------------------------------------------------------------
@@ -1072,5 +1075,202 @@ fn test_the_engine_pan_is_the_guide_and_not_the_lane_position() {
         pan <= 0.0,
         "drifted right, the guide must lean left or sit centred, never mirror \
          the offset back as a position readout; got {pan}"
+    );
+}
+
+// -- deceleration audio ---------------------------------------------------------------
+
+#[test]
+fn test_automatic_braking_deceleration_does_not_pitch_up_and_down_through_gears() {
+    let dt = 1.0 / 60.0;
+    for cargo_kg in [REFERENCE_CARGO_KG, 0.0] {
+        let (mut harness, log) = a_drive("Auto Brake Decel");
+        harness.with_drive(|drive, _| {
+            let truck = drive.truck_mut();
+            truck.set_air_ready(false);
+            truck.start_engine();
+            truck.cargo_kg = cargo_kg;
+            truck.transmission.automatic = true;
+            truck.transmission.gear = 10;
+            truck.velocity_mps = 65.0 / MPS_TO_MPH;
+            truck.rpm = truck.coupled_rpm(None);
+            truck.brake = 0.45;
+        });
+        log.borrow_mut().engine_rpm.clear();
+        log.borrow_mut().ducks.clear();
+
+        let mut min_gear = 10;
+        for _ in 0..(40 * 60) {
+            let stopped = harness.with_drive(|drive, ctx| {
+                drive.trip.truck.auto_shift();
+                drive.trip.truck.update(dt);
+                min_gear = min_gear.min(drive.trip.truck.transmission.gear);
+                drive.update_audio(ctx, dt);
+                drive.trip.truck.velocity_mps <= 0.0
+            });
+            if stopped {
+                break;
+            }
+        }
+
+        assert!(
+            min_gear <= 3,
+            "cargo {cargo_kg}: expected physical downshifts, stopped at G{min_gear}"
+        );
+        let rpms: Vec<f64> = rpm_samples(&log).into_iter().map(|(rpm, _)| rpm).collect();
+        assert!(rpms.len() > 60, "expected full deceleration trace");
+        for pair in rpms.windows(2) {
+            assert!(
+                pair[1] <= pair[0] + 1e-6,
+                "cargo {cargo_kg}: audible RPM rose during braking: {:.2} -> {:.2}",
+                pair[0],
+                pair[1]
+            );
+        }
+        assert!(
+            *rpms.last().unwrap() <= 605.0,
+            "cargo {cargo_kg}: expected idle settle, got {}",
+            rpms.last().unwrap()
+        );
+        assert!(
+            log.borrow()
+                .ducks
+                .iter()
+                .all(|&duck| (duck - SHIFT_DISENGAGE_DUCK).abs() > 1e-3),
+            "cargo {cargo_kg}: coasting deceleration must not dip engine volume to {SHIFT_DISENGAGE_DUCK}"
+        );
+    }
+}
+
+#[test]
+fn test_jake_braking_deceleration_preserves_rev_matched_downshifts() {
+    let dt = 1.0 / 60.0;
+    let (mut harness, log) = a_drive("Jake Decel");
+    harness.with_drive(|drive, _| {
+        let truck = drive.truck_mut();
+        truck.set_air_ready(false);
+        truck.start_engine();
+        truck.transmission.automatic = true;
+        truck.transmission.gear = 9;
+        truck.velocity_mps = 50.0 / MPS_TO_MPH;
+        truck.rpm = truck.coupled_rpm(None);
+        truck.engine_brake_stage = 3;
+    });
+    log.borrow_mut().engine_rpm.clear();
+
+    let mut saw_upward_blip = false;
+    for _ in 0..(10 * 60) {
+        harness.with_drive(|drive, ctx| {
+            drive.trip.truck.auto_shift();
+            drive.trip.truck.update(dt);
+            drive.update_audio(ctx, dt);
+            assert_eq!(drive.decel_voice, DecelVoice::Tracking);
+        });
+        let samples = rpm_samples(&log);
+        if samples.windows(2).any(|w| w[1].0 > w[0].0 + 10.0) {
+            saw_upward_blip = true;
+        }
+    }
+    assert!(
+        saw_upward_blip,
+        "jake deceleration must keep audible rev-matched downshift blips"
+    );
+}
+
+#[test]
+fn test_resuming_throttle_after_braking_glides_engine_rpm_smoothly() {
+    let dt = 1.0 / 60.0;
+    let (mut harness, log) = a_drive("Resume Throttle");
+    harness.with_drive(|drive, _| {
+        let truck = drive.truck_mut();
+        truck.set_air_ready(false);
+        truck.start_engine();
+        truck.transmission.automatic = true;
+        truck.transmission.gear = 10;
+        truck.velocity_mps = 65.0 / MPS_TO_MPH;
+        truck.rpm = truck.coupled_rpm(None);
+        truck.brake = 0.45;
+    });
+    for _ in 0..(10 * 60) {
+        harness.with_drive(|drive, ctx| {
+            drive.trip.truck.auto_shift();
+            drive.trip.truck.update(dt);
+            drive.update_audio(ctx, dt);
+        });
+    }
+    let gap = harness.read_drive(|d| {
+        assert!(d.decel_voice.is_coasting());
+        d.truck().rpm - d.decel_voice.audible_rpm(d.truck().rpm)
+    });
+    assert!(
+        gap > 200.0,
+        "expected audible coast RPM well under downshifted gear RPM, gap={gap}"
+    );
+
+    log.borrow_mut().engine_rpm.clear();
+    harness.with_drive(|drive, _| {
+        let truck = drive.truck_mut();
+        truck.brake = 0.0;
+        truck.throttle = 0.6;
+    });
+    let mut saw_recovering = false;
+    for _ in 0..(2 * 60) {
+        harness.with_drive(|drive, ctx| {
+            drive.trip.truck.auto_shift();
+            drive.trip.truck.update(dt);
+            drive.update_audio(ctx, dt);
+            if matches!(drive.decel_voice, DecelVoice::Recovering { .. }) {
+                saw_recovering = true;
+            }
+        });
+    }
+    assert!(saw_recovering, "resuming throttle must enter Recovering");
+    assert_eq!(
+        harness.read_drive(|d| d.decel_voice),
+        DecelVoice::Tracking,
+        "expected smooth convergence back to Tracking"
+    );
+    let rpms: Vec<f64> = rpm_samples(&log).into_iter().map(|(rpm, _)| rpm).collect();
+    for pair in rpms.windows(2) {
+        assert!(
+            (pair[1] - pair[0]).abs() < 200.0,
+            "throttle recovery jumped in one frame: {:.1} -> {:.1}",
+            pair[0],
+            pair[1]
+        );
+    }
+}
+
+#[test]
+fn test_manual_braking_downshift_keeps_live_rev_matching() {
+    let dt = 1.0 / 60.0;
+    let (mut harness, log) = a_drive("Manual Brake Downshift");
+    harness.with_drive(|drive, ctx| {
+        let truck = drive.truck_mut();
+        truck.set_air_ready(false);
+        truck.start_engine();
+        truck.transmission.automatic = false;
+        truck.transmission.gear = 8;
+        truck.velocity_mps = 35.0 / MPS_TO_MPH;
+        truck.rpm = truck.coupled_rpm(None);
+        truck.brake = 0.4;
+        truck.transmission.clutch = 1.0;
+        drive.manual_shift(ctx, 7);
+    });
+    log.borrow_mut().engine_rpm.clear();
+
+    for _ in 0..30 {
+        harness.with_drive(|drive, ctx| {
+            drive.trip.truck.update(dt);
+            drive.update_audio(ctx, dt);
+            assert_eq!(drive.decel_voice, DecelVoice::Tracking);
+            let live_rpm = drive.trip.truck.rpm;
+            assert!((last_rpm(&log).0 - live_rpm).abs() < 1e-9);
+        });
+    }
+    let samples = rpm_samples(&log);
+    assert!(
+        samples.last().unwrap().0 > samples.first().unwrap().0 + 100.0,
+        "manual clutch-held downshift must still audibly rev-match"
     );
 }

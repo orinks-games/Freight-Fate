@@ -215,10 +215,13 @@ impl HearkenBackend {
                 // A lost voice comes back the next time it is heard.
                 sound = Sound::NONE;
             }
+            let rate = ladder_rate(rpm, native, lowest, limits.0, limits.1);
             let near = (rpm / native).max(native / rpm) < KEEP_RATIO;
+            let mut just_started = false;
             if sound == Sound::NONE && share > 0.0 {
                 let began = std::time::Instant::now();
-                let started = self.start_ladder_loop(i);
+                let initial_pitch = if starter_running { 1.0 } else { rate };
+                let started = self.start_ladder_loop(i, initial_pitch);
                 log::debug!(
                     "engine loop {} started in {:?}",
                     self.engine_ladder[i].key,
@@ -231,6 +234,7 @@ impl HearkenBackend {
                     return;
                 };
                 sound = started;
+                just_started = true;
             } else if sound != Sound::NONE && share == 0.0 && !near {
                 self.audio.stop(sound, RELEASE_MS);
                 sound = Sound::NONE;
@@ -242,9 +246,12 @@ impl HearkenBackend {
             if sound == Sound::NONE {
                 continue;
             }
-            let rate = ladder_rate(rpm, native, lowest, limits.0, limits.1);
             if !starter_running {
-                self.audio.set_pitch_over(sound, rate as f32, rate_ms);
+                // A newly started silent loop with clip=None fallback sits at
+                // 1.0; snap straight to the target rate so it does not bend as
+                // it fades in.
+                let pitch_ms = if just_started { 0 } else { rate_ms };
+                self.audio.set_pitch_over(sound, rate as f32, pitch_ms);
                 band.last_rate = rate;
             }
             self.audio.set_volume_over(sound, volume as f32, gain_ms);
@@ -295,9 +302,9 @@ impl HearkenBackend {
         true
     }
 
-    /// Start ladder loop `i` silent, from the clip prepared at engine start
-    /// (or read now, for a ladder set up without one).
-    fn start_ladder_loop(&mut self, i: usize) -> Option<Sound> {
+    /// Start ladder loop `i` silent at `pitch`, from the clip prepared at
+    /// engine start (or read now, for a ladder set up without one).
+    fn start_ladder_loop(&mut self, i: usize, pitch: f64) -> Option<Sound> {
         let cab = self.engine_ladder.get(i)?;
         let (key, clip) = (cab.key.clone(), cab.clip.clone());
         let Some(clip) = clip else {
@@ -306,7 +313,10 @@ impl HearkenBackend {
         if !self.sfx_allowed(&key) {
             return None;
         }
-        let start = Start::LOOP.volume(0.0).pan(self.engine_pan as f32);
+        let start = Start::LOOP
+            .volume(0.0)
+            .pan(self.engine_pan as f32)
+            .pitch(pitch as f32);
         let sound = self
             .audio
             .play_clip(&key, clip, bus_of(Category::Engine), start);

@@ -599,6 +599,7 @@ impl DrivingState {
             ctx.audio.engine_stop();
             self.shift_hold_rpm = None;
             self.manual_engage_clunk_pending = false;
+            self.decel_voice = ff_core::engine_audio::DecelVoice::Tracking;
             if self.trip.truck.stalled {
                 let tr = &self.trip.truck.transmission;
                 // A manual only stalls in fourth or taller, and restarting it

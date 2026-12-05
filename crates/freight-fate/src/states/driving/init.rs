@@ -924,6 +924,7 @@ impl DrivingState {
             shift_hold_rpm: None,
             manual_engage_clunk_pending: false,
             engine_audio_throttle: 0.0,
+            decel_voice: ff_core::engine_audio::DecelVoice::default(),
             turbo: ff_core::sim::turbo::TurboState::default(),
             driveline: ff_core::sim::driveline_whine::DrivelineWhine::default(),
             reverse_brake_held: false,
