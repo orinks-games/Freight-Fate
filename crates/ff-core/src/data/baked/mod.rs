@@ -170,6 +170,7 @@ pub const TEXT_FILES: &[&str] = &[
     "carriers.json",
     "border_yards.json",
     "ferries.json",
+    "freight_geography.json",
     "channel3000.json",
     "radio_catalog.json",
     "radio_imported.json",
