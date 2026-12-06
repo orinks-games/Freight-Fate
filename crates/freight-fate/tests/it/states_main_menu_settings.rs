@@ -78,6 +78,32 @@ fn test_settings_menu_cycles_hours_of_service() {
 }
 
 #[test]
+fn test_settings_menu_cycles_road_hazards() {
+    let mut app = TestApp::new();
+    assert_eq!(app.ctx.settings.road_hazards, "normal");
+    open_settings_category(&mut app, "Difficulty and hours of service");
+    move_to::<Cat>(&mut app, "Road hazards");
+    assert_eq!(current_label::<Cat>(&app), "Road hazards: Normal");
+    key(&mut app, Key::Return);
+    assert_eq!(app.ctx.settings.road_hazards, "rare");
+    assert_eq!(current_label::<Cat>(&app), "Road hazards: Rare");
+    assert_eq!(Settings::load().road_hazards, "rare");
+    key(&mut app, Key::Left);
+    assert_eq!(app.ctx.settings.road_hazards, "normal");
+    assert_eq!(Settings::load().road_hazards, "normal");
+    let help = cat_rows(&mut app, "difficulty")
+        .into_iter()
+        .find(|(label, _)| label.starts_with("Hours of service:"))
+        .map(|(_, help)| help)
+        .unwrap();
+    assert!(!help.contains("road hazards"), "{help}");
+    assert!(
+        help.contains("no 14-hour shift window or weekly cap"),
+        "{help}"
+    );
+}
+
+#[test]
 fn hos_planning_hints_row_explains_and_persists_the_opt_in() {
     let mut app = TestApp::new();
     assert!(!app.ctx.settings.hos_planning_hints);
@@ -250,6 +276,7 @@ fn gameplay_subcategory_rows(category: &str) -> &'static [&'static str] {
             "Driving mode",
             "Driving physics",
             "Hours of service",
+            "Road hazards",
             "Hours of service planning hints",
             "Back",
         ],
@@ -465,6 +492,7 @@ fn test_every_gameplay_setting_stays_reachable_after_the_split() {
     assert!(!reachable("controls", "Low-speed cruise"));
     assert!(reachable("difficulty", "Driving mode"));
     assert!(reachable("difficulty", "Hours of service"));
+    assert!(reachable("difficulty", "Road hazards"));
     assert!(reachable("difficulty", "Hours of service planning hints"));
     // The overspeed warning lost its row: it no longer fires at speeds
     // cruise itself picks, so there is nothing to turn off.

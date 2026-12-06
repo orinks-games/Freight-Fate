@@ -12,8 +12,8 @@ use super::{
     ACC_GAP_DEFAULT, BACKUP_ANNOUNCEMENT_MODES, DESCENT_SPEED_CONTROL_MODES, DRIVING_ASSIST_FIELDS,
     DRIVING_ASSIST_PRESETS, DRIVING_PHYSICS_MODES, LANE_CUE_LOUDNESS_MODES, LANE_KEEPING_FALLBACK,
     LANE_KEEPING_MODES, LANE_KEEPING_RENAME_NOTICES, PACE_RETIRED_NOTICES, PEDAL_LATCH_MODES,
-    PLACE_CALLOUT_MODES, PROFILE_SHARING_CONSENT_VERSION, RETIRED_TIME_SCALE, SETTINGS_VERSION,
-    TIME_SCALE_FALLBACK, UPDATE_CHANNELS,
+    PLACE_CALLOUT_MODES, PROFILE_SHARING_CONSENT_VERSION, RETIRED_TIME_SCALE, ROAD_HAZARD_MODES,
+    SETTINGS_VERSION, TIME_SCALE_FALLBACK, UPDATE_CHANNELS,
 };
 use crate::pyfmt::py_str_float;
 use crate::sim::hos::HOS_MODES;
@@ -425,10 +425,25 @@ impl Settings {
             }
         }
         // Legacy 1.5.0 saves carried a player-selectable "off" mode. It is no
-        // longer offered, so such saves fall through to the realistic default
-        // below. debug_off stays valid as an internal dev/test bypass only.
+        // longer offered, so such saves fall through to realistic rather than
+        // silently disabling enforcement. Missing hos_mode keeps the
+        // `Settings::default()` value ("relaxed"). `debug_off` stays valid as
+        // an internal dev/test bypass only.
         if !HOS_MODES.contains(&s.hos_mode.as_str()) {
             s.hos_mode = "realistic".to_string();
+        }
+        // Existing Relaxed HOS saves written before `road_hazards` split off
+        // keep rare hazards; new installs and partial sandbox resets stay on
+        // "normal".
+        if let Some(d) = data {
+            if !d.contains_key("road_hazards")
+                && d.get("hos_mode").and_then(Value::as_str) == Some("relaxed")
+            {
+                s.road_hazards = "rare".to_string();
+            }
+        }
+        if !ROAD_HAZARD_MODES.contains(&s.road_hazards.as_str()) {
+            s.road_hazards = "normal".to_string();
         }
         if !DRIVING_PHYSICS_MODES.contains(&s.driving_physics.as_str()) {
             s.driving_physics = "chill".to_string();

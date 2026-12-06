@@ -100,7 +100,14 @@ pub(super) fn sleep_preview(d: &DrivingState, ctx: &GameContext, choice: SleepCh
         SleepChoice::Lot => hos::rest_poor_sleep(lying_down, minutes),
         SleepChoice::Sleeper(_) => hos::rest_sleeper_split(lying_down, minutes, completed_split),
     };
-    let full_sleep_line = if reset_hours == 8 {
+    let enforces_window = hos::enforces_shift_window(&ctx.settings.hos_mode);
+    let full_sleep_line = if !enforces_window {
+        if reset_hours == 8 {
+            "A full 8-hour sleep resets your driving hours."
+        } else {
+            "A full 10-hour sleep resets your driving hours."
+        }
+    } else if reset_hours == 8 {
         "A full 8-hour sleep resets your driving hours and legal driving window."
     } else {
         "A full 10-hour sleep resets your driving hours and legal driving window."
@@ -114,29 +121,44 @@ pub(super) fn sleep_preview(d: &DrivingState, ctx: &GameContext, choice: SleepCh
             "This finishes a split rest, and both parts count."
         }
         SleepChoice::Sleeper(7 | 8) => {
-            "Your legal driving window pauses while you sleep. This rest alone does not restore driving time. Pairing the split can."
+            if enforces_window {
+                "Your legal driving window pauses while you sleep. This rest alone does not restore driving time. Pairing the split can."
+            } else {
+                "This rest alone does not restore driving time. Pairing the split can."
+            }
         }
         SleepChoice::Sleeper(_) => {
-            "This sleep alone does not restore driving time. Your legal driving window keeps counting until the split is paired."
+            if enforces_window {
+                "This sleep alone does not restore driving time. Your legal driving window keeps counting until the split is paired."
+            } else {
+                "This sleep alone does not restore driving time until the split is paired."
+            }
         }
     };
     let wake_hour = d.trip.local_hour() + minutes / 60.0;
     let legal = match after.drive_and_window_left_min(&ctx.settings.hos_mode) {
         Some((drive_left, duty_left)) => {
             let drive_left = drive_left / 60.0;
-            let duty_left = duty_left / 60.0;
-            if duty_left <= 0.0 {
+            if !enforces_window || !duty_left.is_finite() {
                 format!(
-                    "Afterward, driving allowance is {} hours, but your legal driving window is closed.",
+                    "Afterward, driving allowance is {} hours.",
                     fmt_f(drive_left, 1)
                 )
             } else {
-                let cutoff = clock_text((wake_hour + duty_left) % 24.0);
-                format!(
-                    "Afterward, driving allowance is {} hours. Your legal driving window closes in {} hours at {cutoff}.",
-                    fmt_f(drive_left, 1),
-                    fmt_f(duty_left, 1)
-                )
+                let duty_left = duty_left / 60.0;
+                if duty_left <= 0.0 {
+                    format!(
+                        "Afterward, driving allowance is {} hours, but your legal driving window is closed.",
+                        fmt_f(drive_left, 1)
+                    )
+                } else {
+                    let cutoff = clock_text((wake_hour + duty_left) % 24.0);
+                    format!(
+                        "Afterward, driving allowance is {} hours. Your legal driving window closes in {} hours at {cutoff}.",
+                        fmt_f(drive_left, 1),
+                        fmt_f(duty_left, 1)
+                    )
+                }
             }
         }
         None => "Hours of service enforcement is off.".to_string(),

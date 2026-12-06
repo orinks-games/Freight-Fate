@@ -142,7 +142,7 @@ impl DrivingState {
         self.update_pace_change(ctx, dt);
         let tuning = tuning_for_time_scale(self.trip.time_scale);
         self.trip.hazard_scale =
-            hos::hazard_scale(&ctx.settings.hos_mode) * tuning.hazard_frequency;
+            hos::road_hazard_scale(&ctx.settings.road_hazards) * tuning.hazard_frequency;
         self.trip.traffic_manager.hazard_scale = self.trip.hazard_scale;
         self.trip.truck.physics_mode = ctx.settings.physics_mode();
         self.sync_radio_settings(ctx);
