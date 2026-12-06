@@ -371,6 +371,11 @@ fn street_limits_buffs_and_the_radio_catalogs_match_in_full() {
         "carriers.json reads back from the container"
     );
 
+    assert!(
+        ff_core::models::freight_geography::regional_balance("florida", 15, 42, 0).is_some(),
+        "freight_geography.json reads back from the container"
+    );
+
     let want = ff_core::radio::load_full_catalog(json_dir).expect("radio catalog");
     let got = ff_core::radio::default_radio_catalog();
     assert_eq!(got.len(), want.len(), "radio station count");
@@ -398,6 +403,8 @@ fn the_container_holds_every_section_and_nothing_stray() {
         "text:buffs.json",
         "text:carriers.json",
         "text:channel3000.json",
+        "text:ferries.json",
+        "text:freight_geography.json",
         "text:radio_catalog.json",
         "text:radio_community.json",
         "text:radio_imported.json",
