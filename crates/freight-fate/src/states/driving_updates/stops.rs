@@ -6,6 +6,7 @@ use ff_core::models::enforcement::FAILURE_TO_STOP_CITATION_FINE;
 use ff_core::speech_pacing::SpeechCategory;
 
 use crate::app::{GameContext, SayEvent};
+use crate::speech::EventPriority;
 use crate::states::driving::DrivingState;
 use crate::states::driving_core::*;
 use crate::states::driving_updates::live;
@@ -368,5 +369,47 @@ impl DrivingState {
         self.pull_over_run_s = 0.0;
         ctx.audio.play("events/spike_strip");
         self.push_felony_stop_state(ctx);
+    }
+
+    /// End safe-parking grace when the driver passes an accessible sleep-capable
+    /// stop past `stop.at_mi + 0.5` without stopping for rest.
+    pub fn check_safe_parking_grace_passed(&mut self, ctx: &mut GameContext) {
+        if ctx.profile.is_none() || hos_of(ctx).safe_parking_grace != hos::SafeParkingGrace::Active
+        {
+            return;
+        }
+        if self.departure_chain || self.surface_chain || self.stop_chain.is_some() {
+            return;
+        }
+        let pos = self.trip.position_mi;
+        let bobtail = self.trip.bobtail;
+        let passed = self.trip.stops.iter().any(|stop| {
+            let has_sleep = stop.actions.iter().any(|action| action == "sleep")
+                && stop.parking != "none"
+                && stop.accessible_to(bobtail);
+            if !has_sleep || pos <= stop.at_mi + 0.5 {
+                return false;
+            }
+            let key = stop.key();
+            let taking_exit = self.ramp_stop.as_ref().is_some_and(|s| s.key() == key)
+                || self.exit_stop.as_ref().is_some_and(|s| s.key() == key);
+            !taking_exit
+        });
+        if !passed {
+            return;
+        }
+        if let Some(notice) =
+            hos_mut_of(ctx).apply_safe_parking_event(hos::SafeParkingEvent::PassedSafeParkingStop)
+        {
+            let mode = &ctx.settings.hos_mode;
+            self.trip.hos_violation = !hos::HOS_NON_ENFORCED_MODES.contains(&mode.as_str())
+                && hos_of(ctx).in_violation(mode);
+            ctx.say_event_with(
+                notice.text(),
+                SayEvent::queued()
+                    .priority(EventPriority::Important)
+                    .category(SpeechCategory::Safety),
+            );
+        }
     }
 }

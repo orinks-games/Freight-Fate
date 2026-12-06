@@ -19,7 +19,7 @@ use super::settings::{Adjust, SettingsCategoryState};
 use super::settings_actions::{
     acc_gap_label, assist_preset_label, backup_announcements_label, cue_loudness_label,
     descent_level_label, driving_physics_label, hos_label, lane_keeping_label, language_label,
-    output_label, pace_label, score_display_label, update_channel,
+    output_label, pace_label, road_hazards_label, score_display_label, update_channel,
 };
 use super::speech_voices::{
     event_voice_help, event_voice_label, main_voice_label, speech_voice_label,
@@ -491,6 +491,7 @@ impl SettingsCategoryState {
                 adjust(|s, ctx, d| s.cycle_pace(ctx, d)),
                 adjust(|s, ctx, d| s.cycle_driving_physics(ctx, d)),
                 adjust(|s, ctx, d| s.cycle_hos(ctx, d)),
+                adjust(|s, ctx, d| s.cycle_road_hazards(ctx, d)),
                 adjust(|s, ctx, d| s.toggle_hos_planning_hints(ctx, d)),
             ],
             "world" => vec![
@@ -620,10 +621,17 @@ impl SettingsCategoryState {
                 row(
                     dyn_label(|s| format!("Hours of service: {}", hos_label(s))),
                     adjust(|s, ctx, d| s.cycle_hos(ctx, d)),
-                    "Realistic: full hours rules and normal road hazards. \
-                     Relaxed: the same 11-hour drive, 14-hour window, and \
-                     30-minute break, with lighter fines, fewer inspections, and \
-                     rare road hazards.",
+                    "Relaxed: 11-hour drive limit, 30-minute break, and 10-hour sleep reset \
+                     (8 in Canada), with lighter fines, fewer inspections, and no 14-hour shift \
+                     window or weekly cap. Realistic: full 11-hour drive, 14-hour shift window, \
+                     30-minute break, and 70-hour 8-day cycle.",
+                ),
+                row(
+                    dyn_label(|s| format!("Road hazards: {}", road_hazards_label(s))),
+                    adjust(|s, ctx, d| s.cycle_road_hazards(ctx, d)),
+                    "Normal keeps standard random road hazards like debris, wildlife, and \
+                     sudden obstructions ahead. Rare makes random road hazards much less \
+                     frequent.",
                 ),
                 touch_help::with_touch(
                     row(

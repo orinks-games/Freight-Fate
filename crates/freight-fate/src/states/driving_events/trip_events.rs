@@ -1563,9 +1563,11 @@ impl DrivingState {
             _ => {}
         }
         let mode = ctx.settings.hos_mode.clone();
-        let fine = hos::hos_fine(&mode, self.hos_fine_count);
-        self.hos_fine_count += 1;
+        let grace_active = hos_of(ctx).safe_parking_grace == hos::SafeParkingGrace::Active;
         let mut evidence: Vec<String> = event.data.evidence.clone().unwrap_or_default();
+        if grace_active {
+            evidence.retain(|item| item != "hours-of-service violation");
+        }
         // A trailer hooked out of a drop yard came with whatever the last
         // driver left on it, and an inspector finds what a walk-around would
         // have. This is drop-and-hook's real cost, arriving at the worst moment.
@@ -1575,6 +1577,13 @@ impl DrivingState {
                 evidence.push(defect);
             }
         }
+        if grace_active && evidence.is_empty() {
+            // Safe-parking grace shields the driver from hours-of-service
+            // citations while heading straight to the nearest rest stop.
+            return;
+        }
+        let fine = hos::hos_fine(&mode, self.hos_fine_count);
+        self.hos_fine_count += 1;
         if evidence.is_empty() {
             evidence = vec!["hours-of-service violation".to_string()];
         }
@@ -1582,6 +1591,7 @@ impl DrivingState {
         ctx.audio.play("ui/error");
         ctx.controller.rumble.alert();
         let serious_hos = !hos::HOS_NON_ENFORCED_MODES.contains(&mode.as_str())
+            && !grace_active
             && hos_of(ctx).in_violation(&mode);
         if serious_hos {
             // A serious violation is a REAL roadside stop: lights, signal,

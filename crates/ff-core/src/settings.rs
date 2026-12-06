@@ -248,6 +248,7 @@ pub const ACC_GAP_DEFAULT: &str = "normal";
 pub const LANE_CUE_LOUDNESS_MODES: [&str; 3] = ["subtle", "standard", "prominent"];
 pub const DESCENT_SPEED_CONTROL_MODES: [&str; 4] = ["off", "realistic", "balanced", "interactive"];
 pub const PEDAL_LATCH_MODES: [&str; 2] = ["on", "off"];
+pub const ROAD_HAZARD_MODES: [&str; 2] = ["normal", "rare"];
 pub const UPDATE_CHANNELS: [&str; 4] = ["", "stable", "beta", "alpha"];
 
 /// One preset field's value: the assist switches are bools, descent speed
@@ -491,16 +492,18 @@ settings_fields! {
     /// follows the wall-clock date. Turn this off to let the career calendar
     /// advance while live conditions continue to come from the NWS.
     live_weather_controls_calendar: bool = true => bool_strict,
-    /// hours of service: realistic/relaxed (debug_off is an internal dev
-    /// bypass)
-    hos_mode: String = "realistic" => str_checked,
+    /// hours of service: relaxed (default: 11h drive, 30m break, 10h/8h reset,
+    /// no 14h shift window or weekly cap) or realistic (full FMCSA/Canadian
+    /// window and cycle rules). `debug_off` is an internal dev bypass.
+    hos_mode: String = "relaxed" => str_checked,
     /// Whether score readouts speak both the band and number, only the
     /// number, or only the descriptive band.
     #[serde(default)]
     score_display: ScoreDisplay = ScoreDisplay::Both => score_display,
-    /// Optional early advice from the legal-reach planner. The mandatory
-    /// hours warnings and requested readouts do not depend on this switch.
-    hos_planning_hints: bool = false => bool_strict,
+    /// Early advice from the legal-reach planner (on by default). The
+    /// mandatory hours warnings and requested readouts do not depend on
+    /// this switch.
+    hos_planning_hints: bool = true => bool_strict,
     /// How much of the lane-holding work the truck does. "full" keeps the
     /// truck centred, takes your exits for you, and turns Left and Right
     /// into tap lane changes. "partial" drifts gently and gives you generous
@@ -887,6 +890,8 @@ settings_fields! {
     /// Engages heat and fan speed to clear and prevent frost and fog.
     /// On in All assists, off in Balanced and Realistic.
     auto_climate: bool = true => bool_strict,
+    /// Random road hazards frequency ("normal" default or "rare").
+    road_hazards: String = "normal" => str_checked,
 }
 
 impl Settings {

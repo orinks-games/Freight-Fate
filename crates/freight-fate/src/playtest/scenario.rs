@@ -173,6 +173,8 @@ pub struct Scenario {
     /// Off-duty minutes already rested in a row toward the cycle restart,
     /// set after `hos_cycle_min`.
     pub hos_restart_off_min: Option<f64>,
+    /// Safe-parking grace after receiver unloading ("inactive" or "active").
+    pub safe_parking_grace: Option<ff_core::sim::hos::SafeParkingGrace>,
     /// The co-driver's own logbook counters, the way the `hos_` ones stage
     /// the player's: put on the load in progress if it has a co-driver, and
     /// on the next co-driver paired otherwise.
@@ -774,6 +776,18 @@ impl Scenario {
             hos_since_break_min: number(args, "hos_since_break_min")?,
             hos_cycle_min: number(args, "hos_cycle_min")?,
             hos_restart_off_min: number(args, "hos_restart_off_min")?,
+            safe_parking_grace: match text(args, "safe_parking_grace")?.as_deref() {
+                None => None,
+                Some(word) => match word.to_lowercase().as_str() {
+                    "inactive" => Some(ff_core::sim::hos::SafeParkingGrace::Inactive),
+                    "active" => Some(ff_core::sim::hos::SafeParkingGrace::Active),
+                    other => {
+                        return Err(format!(
+                            "safe_parking_grace must be inactive or active, not {other}"
+                        ))
+                    }
+                },
+            },
             co_driver_hos: CoDriverHos {
                 driving_min: number(args, "co_driver_driving_min")?,
                 duty_min: number(args, "co_driver_duty_min")?,
@@ -1187,6 +1201,10 @@ pub fn apply(ctx: &mut GameContext, scenario: &Scenario) -> Result<Vec<String>, 
         if let Some(minutes) = scenario.hos_restart_off_min {
             p.hos.restart_off_min = minutes;
             notes.push(format!("HOS restart: {minutes:.0} minutes off in a row."));
+        }
+        if let Some(grace) = scenario.safe_parking_grace {
+            p.hos.safe_parking_grace = grace;
+            notes.push(format!("Safe-parking grace {}.", grace.key()));
         }
         if let Some(city) = &scenario.came_from {
             let from = resolve_city_forgiving(world, city);
@@ -1614,6 +1632,14 @@ mod tests {
         assert_eq!(
             scenario.settings.get("real_traffic"),
             Some(&Value::Bool(true))
+        );
+        assert!(bad(r#"{"safe_parking_grace": "unknown"}"#).contains("safe_parking_grace"));
+        let grace_args: Map<String, Value> =
+            serde_json::from_str(r#"{"safe_parking_grace": "active"}"#).unwrap();
+        let grace = Scenario::from_json(&grace_args).unwrap();
+        assert_eq!(
+            grace.safe_parking_grace,
+            Some(ff_core::sim::hos::SafeParkingGrace::Active)
         );
         assert!(Scenario::from_json(&Map::new()).unwrap().is_empty());
     }
