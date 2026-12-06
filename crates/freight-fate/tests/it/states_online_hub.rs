@@ -597,7 +597,7 @@ fn test_hub_account_deletion_opens_the_page_and_falls_back_if_needed() {
             "Open account deletion page",
         );
         press(&mut app, Key::Return);
-        assert_eq!(browser.opened(), [url.clone()]);
+        assert_eq!(browser.opened(), std::slice::from_ref(&url));
         if clipboard {
             assert_eq!(app.ctx.clipboard.get_text().as_deref(), Some(url.as_str()));
         }
