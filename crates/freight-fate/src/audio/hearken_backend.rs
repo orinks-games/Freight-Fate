@@ -287,7 +287,7 @@ impl HearkenBackend {
         if headless_requested() {
             return Self::new();
         }
-        Self::deferred_with(open_kira)
+        Self::deferred_with(crate::app::lifecycle::open_on_screen(open_kira))
     }
 
     /// [`deferred`](Self::deferred) over any opener: a test's gated

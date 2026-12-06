@@ -37,6 +37,7 @@
 
 ### Fixed
 
+- **On iPhone and iPad, the game no longer reports a crash after iOS starts it in the background before you open it.** Game sounds start once the game is on screen.
 - **The Made It Through December achievement now waits for December to end.** A delivery in January or February earns it.
 - **Loading at a pickup no longer takes you off duty.**
 - **Driving in real time no longer takes you off duty every half hour.** You stay on the drivers list for as long as the truck is moving.

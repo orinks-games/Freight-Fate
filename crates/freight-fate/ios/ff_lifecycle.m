@@ -19,15 +19,23 @@
 //   codes, in the order of `AppEvent::ALL`.
 // - Entering the background asks iOS for extra time, which the game ends
 //   once its background save is written (`ff_lifecycle_background_saved`).
+// - Whether the app has been active on screen yet (`ff_lifecycle_seen`):
+//   iOS can start the app before the player opens it (prewarming) and
+//   suspend it out of view. The sound device waits for it, since iOS refuses
+//   sound to an app out of view, and so does the problem reports run. The
+//   first activation is also queued, because SDL starts listening only at
+//   its first event pump and can miss it.
 // - The app being ended from the foreground marks the problem reports run as
 //   ended, synchronously, because nothing runs after that notification.
 
 #import <AVFoundation/AVFoundation.h>
 #import <UIKit/UIKit.h>
 #import <os/lock.h>
+#import <stdatomic.h>
 
 // Codes, matching `AppEvent::ALL`'s order.
 enum {
+    FF_DID_BECOME_ACTIVE = 3,
     FF_AUDIO_INTERRUPTION_BEGAN = 4,
     FF_AUDIO_INTERRUPTION_ENDED = 5,
     FF_OUTPUT_DEVICE_LOST = 6,
@@ -43,6 +51,7 @@ static os_unfair_lock ff_lifecycle_lock = OS_UNFAIR_LOCK_INIT;
 // whether a task is held is its own flag.
 static UIBackgroundTaskIdentifier ff_background_task;
 static BOOL ff_background_task_held = NO;
+static atomic_int ff_seen = 0;
 
 static void ff_lifecycle_push(int32_t code) {
     os_unfair_lock_lock(&ff_lifecycle_lock);
@@ -79,6 +88,10 @@ void ff_lifecycle_background_saved(void) {
     } else {
         dispatch_async(dispatch_get_main_queue(), ^{ ff_end_background_task(); });
     }
+}
+
+int32_t ff_lifecycle_seen(void) {
+    return atomic_load(&ff_seen);
 }
 
 int32_t ff_lifecycle_wake_audio(void) {
@@ -121,6 +134,19 @@ void ff_lifecycle_install(void (*terminating)(void), int32_t mix) {
 
     NSNotificationCenter *center = NSNotificationCenter.defaultCenter;
     NSOperationQueue *main = NSOperationQueue.mainQueue;
+    // Read and watched in this one main-thread call, so no activation falls
+    // between the two.
+    if (UIApplication.sharedApplication.applicationState == UIApplicationStateActive) {
+        atomic_store(&ff_seen, 1);
+    }
+    [center addObserverForName:UIApplicationDidBecomeActiveNotification
+                        object:nil
+                         queue:main
+                    usingBlock:^(__unused NSNotification *note) {
+                        if (atomic_exchange(&ff_seen, 1) == 0) {
+                            ff_lifecycle_push(FF_DID_BECOME_ACTIVE);
+                        }
+                    }];
     [center addObserverForName:AVAudioSessionInterruptionNotification
                         object:session
                          queue:main

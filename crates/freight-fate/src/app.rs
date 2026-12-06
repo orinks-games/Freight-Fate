@@ -936,7 +936,7 @@ impl App {
             key_probe: None,
             co_driver: co_driver::CoDriverHands::default(),
             loop_watch: None,
-            app_lifecycle: Default::default(),
+            app_lifecycle: lifecycle::at_launch(),
             background_save: None,
         }
     }
@@ -2016,6 +2016,7 @@ pub fn main_with(options: CliOptions) -> i32 {
     // and its interruptions reach the loop.
     #[cfg(target_os = "ios")]
     lifecycle::native::install(ff_core::settings::Settings::load().other_apps_audio);
+    lifecycle::note_launch_place();
     let code = run_game(&options);
     crate::problem_reports::end_session();
     guard.release();
