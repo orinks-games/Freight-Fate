@@ -383,10 +383,23 @@ copy no longer exists; restarting the slot fresh"
             meaningful_play.as_ref(),
             self.transport.as_ref(),
         );
-        if self.identity.lock().unwrap().as_ref() != Some(&identity) {
+        let accepted = truthy(result.get("ok"));
+        let still_current = self
+            .identity
+            .lock()
+            .unwrap()
+            .as_ref()
+            .is_some_and(|current| {
+                if accepted {
+                    current.driver_id == identity.driver_id
+                } else {
+                    current == &identity
+                }
+            });
+        if !still_current {
             return;
         }
-        if truthy(result.get("ok")) {
+        if accepted {
             let revision = json_int(result.get("revision")).unwrap_or(0);
             self.sync_state.record_synced_for_driver(
                 name,

@@ -101,6 +101,56 @@ fn test_status_says_off_while_backups_are_disabled() {
 // -- upload scheduling ------------------------------------------------------------
 
 #[test]
+fn test_accepted_revision_survives_token_rotation_only_for_the_same_driver() {
+    struct RotateOnUpload {
+        replace: Mutex<Option<(CloudSaves, OnlineIdentity)>>,
+        server: Arc<FakeTransport>,
+    }
+
+    impl Transport for RotateOnUpload {
+        fn call(
+            &self,
+            url: &str,
+            payload: Option<&Value>,
+            headers: &[(String, String)],
+            method: Option<&str>,
+        ) -> Result<Value, NetError> {
+            let reply = self.server.call(url, payload, headers, method);
+            if let Some((service, identity)) = self.replace.lock().unwrap().take() {
+                service.set_identity(Some(identity));
+            }
+            reply
+        }
+    }
+
+    for same_driver in [true, false] {
+        let account = identity();
+        let driver_id = if same_driver {
+            &account.driver_id
+        } else {
+            "different-driver"
+        };
+        let replacement = OnlineIdentity::new(driver_id, &"r".repeat(48));
+        let transport = Arc::new(RotateOnUpload {
+            replace: Mutex::new(None),
+            server: FakeTransport::revisions(),
+        });
+        let clock = ManualClock::new();
+        let service = make_service_with(transport.clone(), &clock, true, Some(account));
+        *transport.replace.lock().unwrap() = Some((service.service.clone(), replacement));
+
+        service.queue_backup("Road Star", profile("Road Star", 5000.0));
+        drain(&service, &clock);
+        assert_eq!(revision_of(&service, "Road Star"), same_driver.then_some(1));
+        if same_driver {
+            service.queue_backup("Road Star", profile("Road Star", 5100.0));
+            drain(&service, &clock);
+            assert_eq!(transport.server.posts()[1]["parentRevision"], 1);
+        }
+    }
+}
+
+#[test]
 fn test_debounce_holds_then_uploads_once() {
     let transport = FakeTransport::revisions();
     let clock = ManualClock::new();
