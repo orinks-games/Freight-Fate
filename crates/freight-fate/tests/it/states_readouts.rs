@@ -210,7 +210,10 @@ fn test_logbook_opens_with_what_you_are_doing_and_since_when() {
     let mut app = TestApp::new();
     app.ctx.profile = Some(logged_profile("Logbook Rows"));
     let lines = logbook_lines(&app.ctx, None);
-    assert_eq!(lines[0], "Driving since 7 AM at I-90.");
+    assert_eq!(
+        lines[0],
+        "Driving since 6 AM at I-90. Times in Central Time."
+    );
     // The status is not said a second time inside the hours lines.
     assert!(!lines[1].contains("ELD status"), "{lines:?}");
     assert!(lines[1].starts_with("Driving left: "), "{lines:?}");
@@ -240,12 +243,15 @@ fn test_logbook_totals_are_one_line_and_entries_read_newest_first() {
         "{lines:?}"
     );
     let at = lines.iter().position(|l| l.starts_with("Today: ")).unwrap();
-    assert_eq!(lines[at + 1], "Driving, 7 AM to 10 AM, 3 hours, I-90.");
+    assert_eq!(lines[at + 1], "Driving, 6 AM to 9 AM, 3 hours, I-90.");
     assert_eq!(
         lines[at + 2],
-        "On duty, not driving, 6 AM to 7 AM, 1 hour, Chicago, pre-trip."
+        "On duty, not driving, 5 AM to 6 AM, 1 hour, Chicago, pre-trip."
     );
-    assert!(lines[at + 3].starts_with("Off duty, "), "{lines:?}");
+    assert!(
+        lines[at + 3].starts_with("Off duty, 11 PM to 5 AM, 6 hours, Chicago."),
+        "{lines:?}"
+    );
     assert_eq!(lines.len(), at + 4, "{lines:?}");
 }
 
@@ -257,7 +263,7 @@ fn test_logbook_screen_reads_the_first_line_on_entry() {
     app.push_state(LogbookState::new(None));
     let said = app.main_lines().join(" ");
     assert!(
-        said.contains("Logbook. Driving since 7 AM at I-90."),
+        said.contains("Logbook. Driving since 6 AM at I-90. Times in Central Time."),
         "{said}"
     );
     let rows = labels::<LogbookState>(&app);

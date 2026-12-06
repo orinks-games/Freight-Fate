@@ -307,3 +307,77 @@ fn test_empty_checkpoint_and_bobtail_arrival_do_not_log_unloading() {
         assert!(rows.iter().all(|row| row.note != "receiver unloading"));
     });
 }
+
+#[test]
+fn test_logbook_timestamps_and_day_rollover_follow_home_terminal_timezone() {
+    let mut app = TestApp::new();
+    let mut p = Profile::named_in("Cross Zone", "Denver");
+    p.home_terminal_city = "chicago_il_us".to_string();
+    // 25.5 Eastern = 1:30 AM Eastern, 12:30 AM Central (home terminal),
+    // and 11:30 PM Mountain (current city Denver).
+    p.game_hours = 25.5;
+    p.duty_log = DutyLog::new();
+    // Yesterday in Central Time (23.0..24.5 Eastern = 10 PM..11:30 PM Central).
+    // Use record_exact so DutyLog::record does not bridge the 24.5..25.0 gap.
+    p.duty_log
+        .record_exact("driving", 23.0, 24.5, "I-70", "before Central midnight");
+    // Today in Central Time (25.0..25.5 Eastern = 12 AM..12:30 AM Central).
+    p.duty_log
+        .record_exact("on_duty_not_driving", 25.0, 25.5, "Denver", "fuel");
+    app.ctx.profile = Some(p);
+
+    let lines = logbook_lines(&app.ctx, None);
+    assert_eq!(
+        lines[0],
+        "On duty, not driving since 12 AM at Denver. Times in Central Time."
+    );
+    let today = lines
+        .iter()
+        .find(|line| line.starts_with("Today: "))
+        .expect("today totals");
+    assert!(today.contains("driving 0 minutes"), "{today}");
+    assert!(today.contains("on duty not driving 30 minutes"), "{today}");
+
+    let at = lines.iter().position(|l| l.starts_with("Today: ")).unwrap();
+    assert_eq!(
+        lines[at + 1],
+        "On duty, not driving, 12 AM to 12:30 AM, 30 minutes, Denver, fuel."
+    );
+    assert_eq!(
+        lines[at + 2],
+        "Driving, 10 PM to 11:30 PM, 1.5 hours, I-70, before Central midnight."
+    );
+
+    // A segment spanning Central midnight (24.5..25.5 Eastern = 11:30 PM..12:30 AM Central)
+    // counts only the 30 minutes after Central midnight in Today's totals.
+    let p = app.ctx.profile.as_mut().unwrap();
+    p.duty_log = DutyLog::new();
+    p.duty_log
+        .record_exact("driving", 24.5, 25.5, "I-70", "across Central midnight");
+    let lines = logbook_lines(&app.ctx, None);
+    let today = lines
+        .iter()
+        .find(|line| line.starts_with("Today: "))
+        .expect("today totals");
+    assert!(today.contains("driving 30 minutes"), "{today}");
+    let at = lines.iter().position(|l| l.starts_with("Today: ")).unwrap();
+    assert_eq!(
+        lines[at + 1],
+        "Driving, 11:30 PM to 12:30 AM, 1 hour, I-70, across Central midnight."
+    );
+
+    // When home_terminal_city is blank, eld_time_zone falls back to home_city.
+    let p = app.ctx.profile.as_mut().unwrap();
+    p.home_terminal_city.clear();
+    p.home_city = "los_angeles_ca_us".to_string();
+    let lines = logbook_lines(&app.ctx, None);
+    assert_eq!(
+        lines[0],
+        "Driving since 9:30 PM at I-70. Times in Pacific Time."
+    );
+    let today = lines
+        .iter()
+        .find(|line| line.starts_with("Today: "))
+        .expect("today totals");
+    assert!(today.contains("driving 1 hour"), "{today}");
+}

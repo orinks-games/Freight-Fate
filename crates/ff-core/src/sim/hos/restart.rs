@@ -133,6 +133,11 @@ impl RestartOffer {
         })
     }
 
+    /// Menu-caller alias of [`Self::label`].
+    pub fn menu_label(self, place: RestartPlace) -> Option<String> {
+        self.label(place)
+    }
+
     /// The motel row's label, with the room's price; None when no row is
     /// shown.
     fn motel_label(self) -> Option<String> {
