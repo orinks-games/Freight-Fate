@@ -1,21 +1,28 @@
 //! Port of `tests/test_online_hub.py`: the Online hub, one main-menu home for
 //! the board, account, and sharing.
 
+use std::sync::{mpsc, Arc, Mutex};
+use std::time::Duration;
+
 use crate::states_main_menu_support as menus;
 use crate::states_online_support::*;
 use ff_core::achievements::{achievements_in_category, categories, ACHIEVEMENTS, HIDDEN_NAME};
 use freight_fate::app::testing::TestApp;
+use freight_fate::cloud_saves::{CloudSaves, CloudSavesOptions};
 use freight_fate::controller::ControllerButton;
+use freight_fate::discord_presence::PresenceState;
 use freight_fate::duty_watch::{DutyWatch, DutyWatchOptions, POLL_INTERVAL_S};
 use freight_fate::net::testing::FakeTransport;
 use freight_fate::net::testing::ManualClock;
+use freight_fate::net::{NetError, Transport};
+use freight_fate::online_presence::{OnlinePresence, OnlinePresenceOptions, OnlineReport};
 use freight_fate::states::account_achievements::{
     AccountAchievementCategoryState, AccountAchievementsState,
 };
-use freight_fate::states::base::{InputEvent, Key};
+use freight_fate::states::base::{InputEvent, Key, Menu};
 use freight_fate::states::main_menu::MainMenuState;
-use freight_fate::states::online_hub::OnlineHubState;
-use freight_fate::states::online_states::DriversOnlineState;
+use freight_fate::states::online_hub::{ConfirmAccountDeletionState, OnlineHubState};
+use freight_fate::states::online_states::{identity_store, DriversOnlineState, GuestSetupState};
 use serde_json::{json, Map, Value};
 
 fn hub(app: &mut TestApp) -> freight_fate::app::SharedState {
@@ -386,6 +393,7 @@ fn test_hub_left_right_adjust_rows_align_with_items() {
         "Your profile",
         "Open my driver setup page",
         "Restore a cloud backup",
+        "Delete account",
     ] {
         move_to::<OnlineHubState>(&mut app, &hub, label);
         let before = app.ctx.stack_len();
@@ -534,6 +542,225 @@ fn test_hub_setup_page_reads_the_address_out_when_nothing_else_works() {
     press(&mut app, Key::Return);
     assert!(said(&app).contains("https://dev.orinks.net/freight-fate/online/setup"));
     std::env::remove_var("FREIGHT_FATE_ONLINE_URL");
+}
+
+#[test]
+fn test_hub_account_deletion_starts_with_cancel_even_without_online_services() {
+    let mut app = TestApp::new();
+    let _identity = install_identity(&app, None);
+    let browser = install_browser(true);
+    app.ctx.settings.online_services = false;
+    app.ctx.settings.online_presence = false;
+    let hub = hub(&mut app);
+    let rows = labels::<OnlineHubState>(&hub, &app.ctx);
+    assert_eq!(rows[rows.len() - 2..], ["Delete account", "Back"]);
+    move_to::<OnlineHubState>(&mut app, &hub, "Delete account");
+
+    for cancel in [Key::Return, Key::Escape] {
+        press(&mut app, Key::Return);
+        let confirmation = app.state().unwrap();
+        assert_eq!(
+            current_label::<ConfirmAccountDeletionState>(&confirmation, &app.ctx),
+            "Cancel"
+        );
+        let speech = said(&app);
+        assert!(speech.contains("permanently removes its online data"));
+        assert!(speech.contains("Careers saved on your device stay there."));
+        assert!(browser.opened().is_empty());
+        press(&mut app, cancel);
+        assert!(std::rc::Rc::ptr_eq(&app.state().unwrap(), &hub));
+        assert_eq!(
+            current_label::<OnlineHubState>(&hub, &app.ctx),
+            "Delete account"
+        );
+        assert!(browser.opened().is_empty());
+    }
+}
+
+#[test]
+fn test_hub_account_deletion_opens_the_page_and_falls_back_if_needed() {
+    let _env = freight_fate::app::testing::env_lock();
+    let url = format!(
+        "{}/account/delete",
+        freight_fate::online_presence::PRODUCTION_BASE_URL,
+    );
+    for (opens, clipboard, expected) in [
+        (true, true, "Opening the account deletion page"),
+        (false, true, "The address is on your clipboard."),
+        (false, false, url.as_str()),
+    ] {
+        let mut app = TestApp::new();
+        if !clipboard {
+            app.ctx.clipboard = Box::new(RefusingClipboard);
+        }
+        let browser = install_browser(opens);
+        let hub = hub(&mut app);
+        move_to::<OnlineHubState>(&mut app, &hub, "Delete account");
+        press(&mut app, Key::Return);
+        let confirmation = app.state().unwrap();
+        move_to::<ConfirmAccountDeletionState>(
+            &mut app,
+            &confirmation,
+            "Open account deletion page",
+        );
+        press(&mut app, Key::Return);
+        assert_eq!(browser.opened(), std::slice::from_ref(&url));
+        if clipboard {
+            assert_eq!(app.ctx.clipboard.get_text().as_deref(), Some(url.as_str()));
+        }
+        assert!(said(&app).contains(expected));
+        assert!(std::rc::Rc::ptr_eq(&app.state().unwrap(), &hub));
+    }
+}
+
+#[test]
+fn test_hub_guest_row_forgets_only_an_authoritatively_rejected_sign_in() {
+    for (transport, rejected, announcement) in [
+        (
+            FakeTransport::failing(NetError::http_json(
+                404,
+                &json!({"error": "driver_not_found"}),
+            )),
+            true,
+            "no longer accepts this sign-in",
+        ),
+        (
+            FakeTransport::failing(NetError::http_json(401, &json!({"error": "unauthorized"}))),
+            true,
+            "no longer accepts this sign-in",
+        ),
+        (
+            FakeTransport::replying(json!({"ok": true, "saves": []})),
+            false,
+            "there's no guest driver",
+        ),
+        (
+            FakeTransport::failing(NetError::http(404)),
+            false,
+            "Could not check",
+        ),
+        (
+            FakeTransport::failing(NetError::Timeout("fake timeout".to_string())),
+            false,
+            "Could not check",
+        ),
+    ] {
+        let mut app = TestApp::new();
+        app.ctx.settings.online_services = false;
+        let account = identity();
+        let _identity = install_identity(&app, Some(&account));
+        let _transport = install_transport(transport.clone());
+        let hub = hub(&mut app);
+        move_to::<OnlineHubState>(&mut app, &hub, "Guest driver: off, account connected");
+        with_state::<OnlineHubState, _>(&hub, |state| state.threaded = false);
+        press(&mut app, Key::Return);
+        with_state::<OnlineHubState, _>(&hub, |state| Menu::update(state, &mut app.ctx, 0.0));
+        assert!(said(&app).contains(announcement));
+        assert_eq!(transport.requests().len(), 1);
+        assert!(transport.posts().is_empty());
+
+        let store = identity_store();
+        store.clear_cache();
+        assert_eq!(store.load(), (!rejected).then_some(account));
+        if rejected {
+            press(&mut app, Key::Return);
+            assert!(menus::is::<GuestSetupState>(&app));
+        }
+    }
+}
+
+#[test]
+fn test_hub_rejected_sign_in_does_not_wait_for_online_requests() {
+    struct HeldRequest {
+        entered: mpsc::Sender<()>,
+        release: Mutex<mpsc::Receiver<()>>,
+    }
+
+    impl Transport for HeldRequest {
+        fn call(
+            &self,
+            _url: &str,
+            _payload: Option<&Value>,
+            _headers: &[(String, String)],
+            _method: Option<&str>,
+        ) -> Result<Value, NetError> {
+            let _ = self.entered.send(());
+            let _ = self
+                .release
+                .lock()
+                .unwrap()
+                .recv_timeout(Duration::from_secs(8));
+            Err(NetError::http_json(401, &json!({"error": "unauthorized"})))
+        }
+    }
+
+    let (entered, entered_rx) = mpsc::channel();
+    let (release_cloud, cloud_rx) = mpsc::channel();
+    let (release_presence, presence_rx) = mpsc::channel();
+    let mut app = TestApp::new();
+    let account = identity();
+    let _identity = install_identity(&app, Some(&account));
+    let _transport = install_transport(FakeTransport::failing(NetError::http_json(
+        404,
+        &json!({"error": "driver_not_found"}),
+    )));
+    app.ctx.services.cloud = CloudSaves::new(CloudSavesOptions {
+        enabled: true,
+        identity: Some(account.clone()),
+        transport: Arc::new(HeldRequest {
+            entered: entered.clone(),
+            release: Mutex::new(cloud_rx),
+        }),
+        debounce_s: 0.0,
+        data_dir: app.data_dir.path().to_path_buf(),
+        ..CloudSavesOptions::default()
+    });
+    app.ctx.services.online = OnlinePresence::new(OnlinePresenceOptions {
+        enabled: true,
+        identity: Some(account),
+        transport: Arc::new(HeldRequest {
+            entered,
+            release: Mutex::new(presence_rx),
+        }),
+        ..OnlinePresenceOptions::default()
+    });
+    app.ctx.services.cloud.start();
+    app.ctx
+        .services
+        .cloud
+        .queue_backup("Test", json!({"name": "Test"}));
+    app.ctx.services.online.start();
+    app.ctx
+        .services
+        .online
+        .update(Some(OnlineReport::hauling(PresenceState::new(
+            "Driving", "",
+        ))));
+    for _ in 0..2 {
+        entered_rx.recv_timeout(Duration::from_secs(4)).unwrap();
+    }
+
+    let hub = hub(&mut app);
+    move_to::<OnlineHubState>(&mut app, &hub, "Guest driver: off, account connected");
+    with_state::<OnlineHubState, _>(&hub, |state| state.threaded = false);
+    press(&mut app, Key::Return);
+    let (done, done_rx) = mpsc::channel();
+    let release = std::thread::spawn(move || {
+        let finished_while_requests_pending = done_rx.recv_timeout(Duration::from_secs(1)).is_ok();
+        let _ = release_presence.send(());
+        let _ = release_cloud.send(());
+        finished_while_requests_pending
+    });
+    with_state::<OnlineHubState, _>(&hub, |state| Menu::update(state, &mut app.ctx, 0.0));
+    done.send(()).ok();
+    assert!(
+        release.join().unwrap(),
+        "the menu waited on an active request"
+    );
+    assert!(!app.ctx.services.online.enabled());
+    assert!(!app.ctx.services.cloud.enabled());
+    app.ctx.services.online.shutdown();
+    app.ctx.services.cloud.shutdown();
 }
 
 /// `build_items()` rather than the pushed rows: the rows are only populated

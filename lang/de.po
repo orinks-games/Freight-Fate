@@ -44000,9 +44000,26 @@ msgstr ""
 "Dein Profil braucht dein orinks.net-Konto. Wähle zuerst orinks.net-Konto "
 "einrichten."
 
+msgid "Checking whether this computer is still signed in to orinks.net."
+msgstr ""
+
+msgid "guest-account-check"
+msgstr ""
+
+msgid "Could not check your orinks.net sign-in. Try again."
+msgstr ""
+
 msgid "Your orinks.net account is connected, so there's no guest driver."
 msgstr ""
 "Dein orinks.net-Konto ist verbunden, deshalb gibt es keinen Gastfahrer."
+
+msgid ""
+"orinks.net no longer accepts this sign-in. Choose Drive online as a guest, "
+"or set up your account again."
+msgstr ""
+
+msgid "Could not remove the old sign-in from this computer. Try again."
+msgstr ""
 
 #. placeholders: {display_name}
 msgid "Guest name: {display_name}"
@@ -44013,34 +44030,6 @@ msgstr "Gastfahrer: aus, Konto verbunden"
 
 msgid "Drive online as a guest"
 msgstr "Online als Gast fahren"
-
-msgid "The browser could not be opened. The address is on your clipboard."
-msgstr ""
-"Der Browser konnte nicht geöffnet werden. Die Adresse liegt in deiner "
-"Zwischenablage."
-
-#. placeholders: {url}
-#. one sentence of a longer line
-msgid "Go to {url} in any browser."
-msgstr "Geh in einem beliebigen Browser auf {url}."
-
-#. one sentence of a longer line
-msgid ""
-"The browser could not be opened and the clipboard did not take the address."
-msgstr ""
-"Der Browser konnte nicht geöffnet werden, und die Zwischenablage hat die "
-"Adresse nicht übernommen."
-
-#. placeholders: {url}
-msgid ""
-"The browser could not be opened and the clipboard did not take the address. "
-"Go to {url} in any browser."
-msgstr ""
-"Der Browser konnte nicht geöffnet werden, und die Zwischenablage hat die "
-"Adresse nicht übernommen. Geh in einem beliebigen Browser auf {url}."
-
-msgid " The address is also on your clipboard."
-msgstr " Die Adresse liegt auch in deiner Zwischenablage."
 
 #. placeholders: {clipboard_note}
 msgid "Opening your driver setup page in your browser.{clipboard_note}"
@@ -44260,6 +44249,9 @@ msgstr ""
 msgid "Hear your guest name or ask orinks.net for a new one."
 msgstr "Höre deinen Gastnamen oder bitte orinks.net um einen neuen."
 
+msgid "Check whether this computer is still signed in to orinks.net."
+msgstr ""
+
 msgid ""
 "Puts you on the drivers board under a name orinks.net picks, with no "
 "account. A profile and cloud backup need an account."
@@ -44344,6 +44336,12 @@ msgstr ""
 "Spielstände oder persönliche Angaben. Braucht ein laufendes Discord, aber "
 "kein Fahrerprofil."
 
+msgid "Delete account"
+msgstr ""
+
+msgid "Start deleting your orinks.net account and cloud backups."
+msgstr ""
+
 #. placeholders: {on_off}
 msgid "Resume careers from other devices: {on_off}"
 msgstr "Karrieren von anderen Geräten fortsetzen: {on_off}"
@@ -44355,6 +44353,62 @@ msgstr ""
 "Prüft auf neueren Fortschritt, wenn du ins Hauptmenü zurückkehrst. Stelle "
 "jede Karriere zuerst einmal hier wieder her. Bei widersprüchlichen "
 "Spielständen musst du in der Cloud-Sicherung wählen."
+
+msgid " The address is also on your clipboard."
+msgstr " Die Adresse liegt auch in deiner Zwischenablage."
+
+msgid "The browser could not be opened. The address is on your clipboard."
+msgstr ""
+"Der Browser konnte nicht geöffnet werden. Die Adresse liegt in deiner "
+"Zwischenablage."
+
+#. placeholders: {url}
+#. one sentence of a longer line
+msgid "Go to {url} in any browser."
+msgstr "Geh in einem beliebigen Browser auf {url}."
+
+#. one sentence of a longer line
+msgid ""
+"The browser could not be opened and the clipboard did not take the address."
+msgstr ""
+"Der Browser konnte nicht geöffnet werden, und die Zwischenablage hat die "
+"Adresse nicht übernommen."
+
+#. placeholders: {url}
+msgid ""
+"The browser could not be opened and the clipboard did not take the address. "
+"Go to {url} in any browser."
+msgstr ""
+"Der Browser konnte nicht geöffnet werden, und die Zwischenablage hat die "
+"Adresse nicht übernommen. Geh in einem beliebigen Browser auf {url}."
+
+#. placeholders: {clipboard_note}
+msgid "Opening the account deletion page in your browser.{clipboard_note}"
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Careers saved on your device stay there."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Confirm deletion in your browser."
+msgstr ""
+
+#. one sentence of a longer line
+msgid ""
+"Deleting your orinks.net account permanently removes its online data, "
+"including your cloud backups."
+msgstr ""
+
+#. placeholders: {current}
+msgid ""
+"Deleting your orinks.net account permanently removes its online data, "
+"including your cloud backups. Careers saved on your device stay there. "
+"Confirm deletion in your browser. {current}"
+msgstr ""
+
+msgid "Open account deletion page"
+msgstr ""
 
 msgid "Connect to orinks.net"
 msgstr "Mit orinks.net verbinden"

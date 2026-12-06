@@ -123,6 +123,7 @@ pub use api::{
     backup_summary, delete_save, download_save, list_saves, restore_to_disk, set_public_save,
     upload_save, url_quote, DownloadError, RestoreError, RestoreHooks, SavesList,
 };
+pub(crate) use api::{check_account_connection, AccountConnection};
 pub use sync_state::SyncState;
 pub use wording::*;
 
@@ -371,12 +372,13 @@ impl CloudSaves {
         &self.inner.transport
     }
 
-    /// Adopt freshly confirmed credentials (from the setup flow).
+    /// Adopt credentials or park the worker when the server revokes them.
     pub fn set_identity(&self, identity: Option<OnlineIdentity>) {
         let none = identity.is_none();
         *self.inner.identity.lock().unwrap() = identity;
         if none {
-            self.set_enabled(false);
+            self.inner.enabled.store(false, Ordering::SeqCst);
+            self.inner.state.lock().unwrap().pending.clear();
         }
     }
 
@@ -389,6 +391,9 @@ impl CloudSaves {
         self.inner.enabled.store(enabled, Ordering::SeqCst);
         if enabled {
             self.start();
+            if self.inner.threaded {
+                self.inner.wake.set();
+            }
         } else {
             self.inner.stop_worker();
             self.inner.state.lock().unwrap().pending.clear();

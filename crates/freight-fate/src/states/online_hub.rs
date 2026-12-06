@@ -12,16 +12,18 @@
 //! rows ignore Left and Right the same way the old category did.
 
 use crate::app::GameContext;
+use crate::cloud_saves::{check_account_connection, AccountConnection};
 use crate::impl_state_for_menu;
-use crate::online_presence::setup_page_url;
+use crate::online_presence::{base_url, setup_page_url, OnlineIdentity};
 use crate::states::account_achievements::AccountAchievementsState;
 use crate::states::base::default_handle_event;
 use crate::states::base::{InputEvent, Key, Label, Menu, MenuCore, MenuItem};
 use crate::states::cloud_save_states::{CloudBackupConsentState, CloudBackupState};
 use crate::states::newspaper::{NewspaperState, OpenedFrom, NEWSPAPER_HELP, NEWSPAPER_LABEL};
 use crate::states::online_states::{
-    current_guest, load_identity, open_url, DriverDirectoryState, DriverProfileState,
-    DriversOnlineState, GuestNameState, GuestSetupState, OnlineSetupState, ProfileSharingSyncState,
+    current_guest, identity_store, load_identity, online_transport, open_url, run_worker,
+    DriverDirectoryState, DriverProfileState, DriversOnlineState, GuestNameState, GuestSetupState,
+    Mailbox, OnlineSetupState, ProfileSharingSyncState,
 };
 
 pub struct OnlineHubState {
@@ -30,6 +32,8 @@ pub struct OnlineHubState {
     /// [`Self::NEWSPAPER_ROW`]. Read by `adjust_row`, so the toggles below it
     /// answer from their own rows whether it is there or not.
     newspaper_row: bool,
+    guest_account_check: Option<Mailbox<(OnlineIdentity, AccountConnection)>>,
+    pub threaded: bool,
 }
 
 impl Default for OnlineHubState {
@@ -37,6 +41,8 @@ impl Default for OnlineHubState {
         Self {
             menu: MenuCore::new(Self::TITLE).with_intro_help(Self::INTRO_HELP),
             newspaper_row: false,
+            guest_account_check: None,
+            threaded: true,
         }
     }
 }
@@ -166,16 +172,59 @@ impl OnlineHubState {
     }
 
     /// No driver yet: go online as a guest. A guest: hear and change the
-    /// guest name. An account: nothing to do here.
+    /// guest name. An account: check whether the saved sign-in still works.
     fn guest_row(&mut self, ctx: &mut GameContext) {
         if current_guest().is_some() {
             let names = GuestNameState::new(ctx);
             ctx.push_state(names);
-        } else if load_identity().is_some() {
-            ctx.say("Your orinks.net account is connected, so there's no guest driver.");
+        } else if let Some(identity) = load_identity() {
+            ctx.say("Checking whether this computer is still signed in to orinks.net.");
+            if self.guest_account_check.is_some() {
+                return;
+            }
+            let outcome = Mailbox::new();
+            let result = outcome.clone();
+            let transport = online_transport();
+            let worker = run_worker(self.threaded, "guest-account-check", move || {
+                let status = check_account_connection(&identity, transport.as_ref());
+                result.post((identity, status));
+            });
+            if self.threaded && worker.is_none() {
+                ctx.say("Could not check your orinks.net sign-in. Try again.");
+            } else {
+                self.guest_account_check = Some(outcome);
+            }
         } else {
             let guest = GuestSetupState::new(ctx);
             ctx.push_state(guest);
+        }
+    }
+
+    fn finish_guest_account_check(
+        &mut self,
+        ctx: &mut GameContext,
+        identity: &OnlineIdentity,
+        status: AccountConnection,
+    ) {
+        match status {
+            AccountConnection::Connected => {
+                ctx.say("Your orinks.net account is connected, so there's no guest driver.");
+            }
+            AccountConnection::Unconfirmed => {
+                ctx.say("Could not check your orinks.net sign-in. Try again.");
+            }
+            AccountConnection::Rejected => match identity_store().forget_if_current(identity) {
+                Ok(true) => {
+                    ctx.adopt_online_identity(None);
+                    self.refresh(ctx, true);
+                    ctx.say("orinks.net no longer accepts this sign-in. Choose Drive online as a guest, or set up your account again.");
+                }
+                Ok(false) => {}
+                Err(e) => {
+                    log::warn!("Could not remove the rejected sign-in: {e}");
+                    ctx.say("Could not remove the old sign-in from this computer. Try again.");
+                }
+            },
         }
     }
 
@@ -192,35 +241,12 @@ impl OnlineHubState {
         ctx.push_state(setup);
     }
 
-    /// Open the driver setup page, or hand over the address if it cannot.
-    ///
-    /// The clipboard write is attempted first so the fallback can promise something true, and the
-    /// browser opener failing is never the end of the road -- a remote or
-    /// streamed session is the normal case where it does nothing at all.
     fn open_setup_page(&mut self, ctx: &mut GameContext) {
-        let url = setup_page_url();
-        let copied = ctx.write_clipboard_text(&url);
-        if !open_url(&url) {
-            if copied {
-                ctx.say("The browser could not be opened. The address is on your clipboard.");
-            } else {
-                // Spelled the way a player has to type it, since neither the
-                // browser nor the clipboard is going to carry it for them.
-                ctx.say(&format!(
-                    "The browser could not be opened and the clipboard did \
-                     not take the address. Go to {url} in any browser."
-                ));
-            }
-            return;
+        if let Some(clipboard_note) = open_account_page(ctx, &setup_page_url()) {
+            ctx.say(&format!(
+                "Opening your driver setup page in your browser.{clipboard_note}"
+            ));
         }
-        let clipboard_note = if copied {
-            " The address is also on your clipboard."
-        } else {
-            ""
-        };
-        ctx.say(&format!(
-            "Opening your driver setup page in your browser.{clipboard_note}"
-        ));
     }
 
     fn toggle_online_presence(&mut self, ctx: &mut GameContext, _direction: i64) {
@@ -468,6 +494,8 @@ impl Menu for OnlineHubState {
             .help(Label::dynamic(|_: &Self, _| {
                 if current_guest().is_some() {
                     "Hear your guest name or ask orinks.net for a new one.".to_string()
+                } else if load_identity().is_some() {
+                    "Check whether this computer is still signed in to orinks.net.".to_string()
                 } else {
                     "Puts you on the drivers board under a name orinks.net picks, with no \
                      account. A profile and cloud backup need an account."
@@ -575,6 +603,12 @@ impl Menu for OnlineHubState {
                 ),
             );
         }
+        items.push(
+            MenuItem::new("Delete account", |_s: &mut Self, ctx| {
+                ctx.push_state(ConfirmAccountDeletionState::new());
+            })
+            .help("Start deleting your orinks.net account and cloud backups."),
+        );
         items.push(MenuItem::new("Back", |s: &mut Self, ctx| s.go_back(ctx)));
         if ctx.settings.cloud_saves {
             items.insert(11, MenuItem::new(
@@ -598,6 +632,15 @@ impl Menu for OnlineHubState {
         items
     }
 
+    fn update(&mut self, ctx: &mut GameContext, dt: f64) {
+        ctx.update_music_rotation(dt);
+        if let Some((identity, status)) = self.guest_account_check.as_ref().and_then(Mailbox::take)
+        {
+            self.guest_account_check = None;
+            self.finish_guest_account_check(ctx, &identity, status);
+        }
+    }
+
     fn handle_event(&mut self, ctx: &mut GameContext, event: &InputEvent) {
         match event.key_down() {
             Some((Key::Right, _, _)) => self.adjust_row(ctx, 1),
@@ -613,3 +656,78 @@ impl Menu for OnlineHubState {
 }
 
 impl_state_for_menu!(OnlineHubState);
+
+/// Open the account page, or hand over the address if the browser fails.
+fn open_account_page(ctx: &mut GameContext, url: &str) -> Option<&'static str> {
+    let copied = ctx.write_clipboard_text(url);
+    if open_url(url) {
+        return Some(if copied {
+            " The address is also on your clipboard."
+        } else {
+            ""
+        });
+    }
+    if copied {
+        ctx.say("The browser could not be opened. The address is on your clipboard.");
+    } else {
+        ctx.say(&format!(
+            "The browser could not be opened and the clipboard did \
+             not take the address. Go to {url} in any browser."
+        ));
+    }
+    None
+}
+
+pub struct ConfirmAccountDeletionState {
+    menu: MenuCore<Self>,
+}
+
+impl ConfirmAccountDeletionState {
+    pub const TITLE: &'static str = "Delete account";
+
+    fn new() -> Self {
+        Self {
+            menu: MenuCore::new(Self::TITLE),
+        }
+    }
+
+    fn open_delete_page(&mut self, ctx: &mut GameContext) {
+        ctx.pop_state();
+        let url = format!("{}/account/delete", base_url());
+        if let Some(clipboard_note) = open_account_page(ctx, &url) {
+            ctx.say(&format!(
+                "Opening the account deletion page in your browser.{clipboard_note}"
+            ));
+        }
+    }
+}
+
+impl Menu for ConfirmAccountDeletionState {
+    fn menu(&self) -> &MenuCore<Self> {
+        &self.menu
+    }
+
+    fn menu_mut(&mut self) -> &mut MenuCore<Self> {
+        &mut self.menu
+    }
+
+    fn announce_entry(&mut self, ctx: &mut GameContext) {
+        let current = self.current_text(ctx);
+        ctx.say(&format!(
+            "Deleting your orinks.net account permanently removes its online data, including \
+             your cloud backups. Careers saved on your device stay there. Confirm deletion in \
+             your browser. {current}"
+        ));
+    }
+
+    fn build_items(&mut self, _ctx: &mut GameContext) -> Vec<MenuItem<Self>> {
+        vec![
+            MenuItem::new("Cancel", |s: &mut Self, ctx| s.go_back(ctx)),
+            MenuItem::new("Open account deletion page", |s: &mut Self, ctx| {
+                s.open_delete_page(ctx);
+            }),
+        ]
+    }
+}
+
+impl_state_for_menu!(ConfirmAccountDeletionState);

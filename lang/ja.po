@@ -39747,8 +39747,25 @@ msgid ""
 "account first."
 msgstr "プロフィールにはorinks.netのアカウントが必要です。先に「orinks.netのアカウントを設定」を選んでください。"
 
+msgid "Checking whether this computer is still signed in to orinks.net."
+msgstr ""
+
+msgid "guest-account-check"
+msgstr ""
+
+msgid "Could not check your orinks.net sign-in. Try again."
+msgstr ""
+
 msgid "Your orinks.net account is connected, so there's no guest driver."
 msgstr "orinks.netのアカウントが接続されているので、ゲストドライバーはありません。"
+
+msgid ""
+"orinks.net no longer accepts this sign-in. Choose Drive online as a guest, "
+"or set up your account again."
+msgstr ""
+
+msgid "Could not remove the old sign-in from this computer. Try again."
+msgstr ""
 
 #. placeholders: {display_name}
 msgid "Guest name: {display_name}"
@@ -39759,28 +39776,6 @@ msgstr "ゲストドライバー：オフ、アカウント接続済み"
 
 msgid "Drive online as a guest"
 msgstr "ゲストとしてオンラインで運転"
-
-msgid "The browser could not be opened. The address is on your clipboard."
-msgstr "ブラウザーを開けませんでした。アドレスはクリップボードにあります。"
-
-#. placeholders: {url}
-#. one sentence of a longer line
-msgid "Go to {url} in any browser."
-msgstr "どのブラウザーでも、{url}に移動してください。"
-
-#. one sentence of a longer line
-msgid ""
-"The browser could not be opened and the clipboard did not take the address."
-msgstr "ブラウザーを開けず、アドレスをクリップボードにコピーすることもできませんでした。"
-
-#. placeholders: {url}
-msgid ""
-"The browser could not be opened and the clipboard did not take the address. "
-"Go to {url} in any browser."
-msgstr "ブラウザーを開けず、アドレスをクリップボードにコピーすることもできませんでした。どのブラウザーでも、{url}に移動してください。"
-
-msgid " The address is also on your clipboard."
-msgstr " アドレスはクリップボードにもあります。"
 
 #. placeholders: {clipboard_note}
 msgid "Opening your driver setup page in your browser.{clipboard_note}"
@@ -39973,6 +39968,9 @@ msgstr ""
 msgid "Hear your guest name or ask orinks.net for a new one."
 msgstr "ゲスト名を聞くか、orinks.netに新しい名前を頼みます。"
 
+msgid "Check whether this computer is still signed in to orinks.net."
+msgstr ""
+
 msgid ""
 "Puts you on the drivers board under a name orinks.net picks, with no "
 "account. A profile and cloud backup need an account."
@@ -40048,6 +40046,12 @@ msgstr ""
 "運転中や休息中のような大まかな活動をDiscordに表示します。セーブや個人の詳細は表示しません。Discordが動いている必要がありますが、ドライバー"
 "プロフィールは不要です。"
 
+msgid "Delete account"
+msgstr ""
+
+msgid "Start deleting your orinks.net account and cloud backups."
+msgstr ""
+
 #. placeholders: {on_off}
 msgid "Resume careers from other devices: {on_off}"
 msgstr "ほかの端末のキャリアを再開する：{on_off}"
@@ -40058,6 +40062,56 @@ msgid ""
 msgstr ""
 "メインメニューに戻ったときに、より新しい進行状況を確認します。各キャリアは先に一度ここで復元してください。食い違うセーブは「クラウドバックアップ」で選ぶ"
 "必要があります。"
+
+msgid " The address is also on your clipboard."
+msgstr " アドレスはクリップボードにもあります。"
+
+msgid "The browser could not be opened. The address is on your clipboard."
+msgstr "ブラウザーを開けませんでした。アドレスはクリップボードにあります。"
+
+#. placeholders: {url}
+#. one sentence of a longer line
+msgid "Go to {url} in any browser."
+msgstr "どのブラウザーでも、{url}に移動してください。"
+
+#. one sentence of a longer line
+msgid ""
+"The browser could not be opened and the clipboard did not take the address."
+msgstr "ブラウザーを開けず、アドレスをクリップボードにコピーすることもできませんでした。"
+
+#. placeholders: {url}
+msgid ""
+"The browser could not be opened and the clipboard did not take the address. "
+"Go to {url} in any browser."
+msgstr "ブラウザーを開けず、アドレスをクリップボードにコピーすることもできませんでした。どのブラウザーでも、{url}に移動してください。"
+
+#. placeholders: {clipboard_note}
+msgid "Opening the account deletion page in your browser.{clipboard_note}"
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Careers saved on your device stay there."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Confirm deletion in your browser."
+msgstr ""
+
+#. one sentence of a longer line
+msgid ""
+"Deleting your orinks.net account permanently removes its online data, "
+"including your cloud backups."
+msgstr ""
+
+#. placeholders: {current}
+msgid ""
+"Deleting your orinks.net account permanently removes its online data, "
+"including your cloud backups. Careers saved on your device stay there. "
+"Confirm deletion in your browser. {current}"
+msgstr ""
+
+msgid "Open account deletion page"
+msgstr ""
 
 msgid "Connect to orinks.net"
 msgstr "orinks.netにつなぐ"

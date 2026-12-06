@@ -43614,9 +43614,26 @@ msgstr ""
 "Hồ sơ của bạn cần có tài khoản orinks.net. Hãy chọn Thiết lập tài khoản "
 "orinks.net trước."
 
+msgid "Checking whether this computer is still signed in to orinks.net."
+msgstr ""
+
+msgid "guest-account-check"
+msgstr ""
+
+msgid "Could not check your orinks.net sign-in. Try again."
+msgstr ""
+
 msgid "Your orinks.net account is connected, so there's no guest driver."
 msgstr ""
 "Tài khoản orinks.net của bạn đã được kết nối, nên không có tài xế khách."
+
+msgid ""
+"orinks.net no longer accepts this sign-in. Choose Drive online as a guest, "
+"or set up your account again."
+msgstr ""
+
+msgid "Could not remove the old sign-in from this computer. Try again."
+msgstr ""
 
 #. placeholders: {display_name}
 msgid "Guest name: {display_name}"
@@ -43627,31 +43644,6 @@ msgstr "Tài xế khách: tắt, đã kết nối tài khoản"
 
 msgid "Drive online as a guest"
 msgstr "Lái trực tuyến với tư cách khách"
-
-msgid "The browser could not be opened. The address is on your clipboard."
-msgstr "Không mở được trình duyệt. Địa chỉ đã được chép vào khay nhớ tạm."
-
-#. placeholders: {url}
-#. one sentence of a longer line
-msgid "Go to {url} in any browser."
-msgstr "Hãy truy cập {url} trên trình duyệt bất kỳ."
-
-#. one sentence of a longer line
-msgid ""
-"The browser could not be opened and the clipboard did not take the address."
-msgstr ""
-"Không mở được trình duyệt và cũng không chép được địa chỉ vào khay nhớ tạm."
-
-#. placeholders: {url}
-msgid ""
-"The browser could not be opened and the clipboard did not take the address. "
-"Go to {url} in any browser."
-msgstr ""
-"Không mở được trình duyệt và cũng không chép được địa chỉ vào khay nhớ tạm. "
-"Hãy truy cập {url} trên trình duyệt bất kỳ."
-
-msgid " The address is also on your clipboard."
-msgstr " Địa chỉ cũng đã được chép vào khay nhớ tạm."
 
 #. placeholders: {clipboard_note}
 msgid "Opening your driver setup page in your browser.{clipboard_note}"
@@ -43865,6 +43857,9 @@ msgstr ""
 msgid "Hear your guest name or ask orinks.net for a new one."
 msgstr "Nghe tên khách của bạn hoặc xin orinks.net một tên mới."
 
+msgid "Check whether this computer is still signed in to orinks.net."
+msgstr ""
+
 msgid ""
 "Puts you on the drivers board under a name orinks.net picks, with no "
 "account. A profile and cloud backup need an account."
@@ -43947,6 +43942,12 @@ msgstr ""
 "bao giờ lộ bản lưu hay thông tin cá nhân. Chỉ cần Discord đang chạy, không "
 "cần hồ sơ tài xế."
 
+msgid "Delete account"
+msgstr ""
+
+msgid "Start deleting your orinks.net account and cloud backups."
+msgstr ""
+
 #. placeholders: {on_off}
 msgid "Resume careers from other devices: {on_off}"
 msgstr "Tiếp tục sự nghiệp từ thiết bị khác: {on_off}"
@@ -43958,6 +43959,59 @@ msgstr ""
 "Kiểm tra tiến độ mới hơn khi bạn quay lại menu chính. Trước tiên hãy khôi "
 "phục mỗi sự nghiệp ở đây một lần; các bản lưu xung đột cần bạn chọn trong "
 "Sao lưu đám mây."
+
+msgid " The address is also on your clipboard."
+msgstr " Địa chỉ cũng đã được chép vào khay nhớ tạm."
+
+msgid "The browser could not be opened. The address is on your clipboard."
+msgstr "Không mở được trình duyệt. Địa chỉ đã được chép vào khay nhớ tạm."
+
+#. placeholders: {url}
+#. one sentence of a longer line
+msgid "Go to {url} in any browser."
+msgstr "Hãy truy cập {url} trên trình duyệt bất kỳ."
+
+#. one sentence of a longer line
+msgid ""
+"The browser could not be opened and the clipboard did not take the address."
+msgstr ""
+"Không mở được trình duyệt và cũng không chép được địa chỉ vào khay nhớ tạm."
+
+#. placeholders: {url}
+msgid ""
+"The browser could not be opened and the clipboard did not take the address. "
+"Go to {url} in any browser."
+msgstr ""
+"Không mở được trình duyệt và cũng không chép được địa chỉ vào khay nhớ tạm. "
+"Hãy truy cập {url} trên trình duyệt bất kỳ."
+
+#. placeholders: {clipboard_note}
+msgid "Opening the account deletion page in your browser.{clipboard_note}"
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Careers saved on your device stay there."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Confirm deletion in your browser."
+msgstr ""
+
+#. one sentence of a longer line
+msgid ""
+"Deleting your orinks.net account permanently removes its online data, "
+"including your cloud backups."
+msgstr ""
+
+#. placeholders: {current}
+msgid ""
+"Deleting your orinks.net account permanently removes its online data, "
+"including your cloud backups. Careers saved on your device stay there. "
+"Confirm deletion in your browser. {current}"
+msgstr ""
+
+msgid "Open account deletion page"
+msgstr ""
 
 msgid "Connect to orinks.net"
 msgstr "Kết nối tới orinks.net"

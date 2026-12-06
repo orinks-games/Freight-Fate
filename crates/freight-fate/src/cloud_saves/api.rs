@@ -25,6 +25,36 @@ fn saves_url() -> String {
     format!("{}/api/freight-fate/saves", base_url())
 }
 
+pub(crate) enum AccountConnection {
+    Connected,
+    Rejected,
+    Unconfirmed,
+}
+
+pub(crate) fn check_account_connection(
+    identity: &OnlineIdentity,
+    transport: &dyn Transport,
+) -> AccountConnection {
+    let url = format!("{}?driverId={}", saves_url(), identity.driver_id);
+    match transport.call(&url, None, &identity.auth_headers(), None) {
+        Ok(reply) if reply.get("ok").and_then(Value::as_bool) == Some(true) => {
+            AccountConnection::Connected
+        }
+        Err(error)
+            if matches!(
+                (
+                    error.http_code(),
+                    error.error_body().get("error").and_then(Value::as_str)
+                ),
+                (Some(401), Some("unauthorized")) | (Some(404), Some("driver_not_found"))
+            ) =>
+        {
+            AccountConnection::Rejected
+        }
+        _ => AccountConnection::Unconfirmed,
+    }
+}
+
 /// `urllib.parse.quote(text)`: percent-encode everything but the unreserved
 /// characters and `/`.
 pub fn url_quote(text: &str) -> String {
