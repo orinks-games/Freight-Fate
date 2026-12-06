@@ -14,7 +14,7 @@ use freight_fate::states::account_achievements::{
 };
 use freight_fate::states::base::{InputEvent, Key};
 use freight_fate::states::main_menu::MainMenuState;
-use freight_fate::states::online_hub::OnlineHubState;
+use freight_fate::states::online_hub::{ConfirmAccountDeletionState, OnlineHubState};
 use freight_fate::states::online_states::DriversOnlineState;
 use serde_json::{json, Map, Value};
 
@@ -386,6 +386,7 @@ fn test_hub_left_right_adjust_rows_align_with_items() {
         "Your profile",
         "Open my driver setup page",
         "Restore a cloud backup",
+        "Delete account",
     ] {
         move_to::<OnlineHubState>(&mut app, &hub, label);
         let before = app.ctx.stack_len();
@@ -534,6 +535,75 @@ fn test_hub_setup_page_reads_the_address_out_when_nothing_else_works() {
     press(&mut app, Key::Return);
     assert!(said(&app).contains("https://dev.orinks.net/freight-fate/online/setup"));
     std::env::remove_var("FREIGHT_FATE_ONLINE_URL");
+}
+
+#[test]
+fn test_hub_account_deletion_starts_with_cancel_even_without_online_services() {
+    let mut app = TestApp::new();
+    let _identity = install_identity(&app, None);
+    let browser = install_browser(true);
+    app.ctx.settings.online_services = false;
+    app.ctx.settings.online_presence = false;
+    let hub = hub(&mut app);
+    let rows = labels::<OnlineHubState>(&hub, &app.ctx);
+    assert_eq!(rows[rows.len() - 2..], ["Delete account", "Back"]);
+    move_to::<OnlineHubState>(&mut app, &hub, "Delete account");
+
+    for cancel in [Key::Return, Key::Escape] {
+        press(&mut app, Key::Return);
+        let confirmation = app.state().unwrap();
+        assert_eq!(
+            current_label::<ConfirmAccountDeletionState>(&confirmation, &app.ctx),
+            "Cancel"
+        );
+        let speech = said(&app);
+        assert!(speech.contains("permanently removes its online data"));
+        assert!(speech.contains("Careers saved on your device stay there."));
+        assert!(browser.opened().is_empty());
+        press(&mut app, cancel);
+        assert!(std::rc::Rc::ptr_eq(&app.state().unwrap(), &hub));
+        assert_eq!(
+            current_label::<OnlineHubState>(&hub, &app.ctx),
+            "Delete account"
+        );
+        assert!(browser.opened().is_empty());
+    }
+}
+
+#[test]
+fn test_hub_account_deletion_opens_the_page_and_falls_back_if_needed() {
+    let _env = freight_fate::app::testing::env_lock();
+    let url = format!(
+        "{}/account/delete",
+        freight_fate::online_presence::PRODUCTION_BASE_URL,
+    );
+    for (opens, clipboard, expected) in [
+        (true, true, "Opening the account deletion page"),
+        (false, true, "The address is on your clipboard."),
+        (false, false, url.as_str()),
+    ] {
+        let mut app = TestApp::new();
+        if !clipboard {
+            app.ctx.clipboard = Box::new(RefusingClipboard);
+        }
+        let browser = install_browser(opens);
+        let hub = hub(&mut app);
+        move_to::<OnlineHubState>(&mut app, &hub, "Delete account");
+        press(&mut app, Key::Return);
+        let confirmation = app.state().unwrap();
+        move_to::<ConfirmAccountDeletionState>(
+            &mut app,
+            &confirmation,
+            "Open account deletion page",
+        );
+        press(&mut app, Key::Return);
+        assert_eq!(browser.opened(), [url.clone()]);
+        if clipboard {
+            assert_eq!(app.ctx.clipboard.get_text().as_deref(), Some(url.as_str()));
+        }
+        assert!(said(&app).contains(expected));
+        assert!(std::rc::Rc::ptr_eq(&app.state().unwrap(), &hub));
+    }
 }
 
 /// `build_items()` rather than the pushed rows: the rows are only populated

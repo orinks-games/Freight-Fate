@@ -4,6 +4,8 @@
 
 ### Added
 
+- **Delete account in the Online menu opens the orinks.net account deletion page.**
+
 - **On Android with TalkBack suspended, text fields have a talking keyboard.** Slide to hear keys, lift to type, flick up or down to move the cursor.
 
 - **On iPhone and iPad, VoiceOver can read the current text in an open field without submitting it.**

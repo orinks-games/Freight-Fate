@@ -13,7 +13,7 @@
 
 use crate::app::GameContext;
 use crate::impl_state_for_menu;
-use crate::online_presence::setup_page_url;
+use crate::online_presence::{base_url, setup_page_url};
 use crate::states::account_achievements::AccountAchievementsState;
 use crate::states::base::default_handle_event;
 use crate::states::base::{InputEvent, Key, Label, Menu, MenuCore, MenuItem};
@@ -192,35 +192,12 @@ impl OnlineHubState {
         ctx.push_state(setup);
     }
 
-    /// Open the driver setup page, or hand over the address if it cannot.
-    ///
-    /// The clipboard write is attempted first so the fallback can promise something true, and the
-    /// browser opener failing is never the end of the road -- a remote or
-    /// streamed session is the normal case where it does nothing at all.
     fn open_setup_page(&mut self, ctx: &mut GameContext) {
-        let url = setup_page_url();
-        let copied = ctx.write_clipboard_text(&url);
-        if !open_url(&url) {
-            if copied {
-                ctx.say("The browser could not be opened. The address is on your clipboard.");
-            } else {
-                // Spelled the way a player has to type it, since neither the
-                // browser nor the clipboard is going to carry it for them.
-                ctx.say(&format!(
-                    "The browser could not be opened and the clipboard did \
-                     not take the address. Go to {url} in any browser."
-                ));
-            }
-            return;
+        if let Some(clipboard_note) = open_account_page(ctx, &setup_page_url()) {
+            ctx.say(&format!(
+                "Opening your driver setup page in your browser.{clipboard_note}"
+            ));
         }
-        let clipboard_note = if copied {
-            " The address is also on your clipboard."
-        } else {
-            ""
-        };
-        ctx.say(&format!(
-            "Opening your driver setup page in your browser.{clipboard_note}"
-        ));
     }
 
     fn toggle_online_presence(&mut self, ctx: &mut GameContext, _direction: i64) {
@@ -575,6 +552,12 @@ impl Menu for OnlineHubState {
                 ),
             );
         }
+        items.push(
+            MenuItem::new("Delete account", |_s: &mut Self, ctx| {
+                ctx.push_state(ConfirmAccountDeletionState::new());
+            })
+            .help("Start deleting your orinks.net account and cloud backups."),
+        );
         items.push(MenuItem::new("Back", |s: &mut Self, ctx| s.go_back(ctx)));
         if ctx.settings.cloud_saves {
             items.insert(11, MenuItem::new(
@@ -613,3 +596,78 @@ impl Menu for OnlineHubState {
 }
 
 impl_state_for_menu!(OnlineHubState);
+
+/// Open the account page, or hand over the address if the browser fails.
+fn open_account_page(ctx: &mut GameContext, url: &str) -> Option<&'static str> {
+    let copied = ctx.write_clipboard_text(url);
+    if open_url(url) {
+        return Some(if copied {
+            " The address is also on your clipboard."
+        } else {
+            ""
+        });
+    }
+    if copied {
+        ctx.say("The browser could not be opened. The address is on your clipboard.");
+    } else {
+        ctx.say(&format!(
+            "The browser could not be opened and the clipboard did \
+             not take the address. Go to {url} in any browser."
+        ));
+    }
+    None
+}
+
+pub struct ConfirmAccountDeletionState {
+    menu: MenuCore<Self>,
+}
+
+impl ConfirmAccountDeletionState {
+    pub const TITLE: &'static str = "Delete account";
+
+    fn new() -> Self {
+        Self {
+            menu: MenuCore::new(Self::TITLE),
+        }
+    }
+
+    fn open_delete_page(&mut self, ctx: &mut GameContext) {
+        ctx.pop_state();
+        let url = format!("{}/account/delete", base_url());
+        if let Some(clipboard_note) = open_account_page(ctx, &url) {
+            ctx.say(&format!(
+                "Opening the account deletion page in your browser.{clipboard_note}"
+            ));
+        }
+    }
+}
+
+impl Menu for ConfirmAccountDeletionState {
+    fn menu(&self) -> &MenuCore<Self> {
+        &self.menu
+    }
+
+    fn menu_mut(&mut self) -> &mut MenuCore<Self> {
+        &mut self.menu
+    }
+
+    fn announce_entry(&mut self, ctx: &mut GameContext) {
+        let current = self.current_text(ctx);
+        ctx.say(&format!(
+            "Deleting your orinks.net account permanently removes its online data, including \
+             your cloud backups. Careers saved on your device stay there. Confirm deletion in \
+             your browser. {current}"
+        ));
+    }
+
+    fn build_items(&mut self, _ctx: &mut GameContext) -> Vec<MenuItem<Self>> {
+        vec![
+            MenuItem::new("Cancel", |s: &mut Self, ctx| s.go_back(ctx)),
+            MenuItem::new("Open account deletion page", |s: &mut Self, ctx| {
+                s.open_delete_page(ctx);
+            }),
+        ]
+    }
+}
+
+impl_state_for_menu!(ConfirmAccountDeletionState);
