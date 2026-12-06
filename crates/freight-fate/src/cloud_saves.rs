@@ -123,6 +123,7 @@ pub use api::{
     backup_summary, delete_save, download_save, list_saves, restore_to_disk, set_public_save,
     upload_save, url_quote, DownloadError, RestoreError, RestoreHooks, SavesList,
 };
+pub(crate) use api::{check_account_connection, AccountConnection};
 pub use sync_state::SyncState;
 pub use wording::*;
 

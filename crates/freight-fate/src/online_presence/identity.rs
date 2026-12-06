@@ -434,6 +434,16 @@ impl IdentityStore {
         self.token_cache.lock().unwrap().clear();
     }
 
+    pub(crate) fn forget_if_current(&self, identity: &OnlineIdentity) -> io::Result<bool> {
+        if self.load().as_ref() != Some(identity) {
+            return Ok(false);
+        }
+        fs::remove_file(self.path())?;
+        self.remove_token_file();
+        self.token_cache.lock().unwrap().remove(&identity.driver_id);
+        Ok(true)
+    }
+
     fn store_token(&self, driver_id: &str, token: &str) -> bool {
         let Some(store) = &self.secret_store else {
             return false;

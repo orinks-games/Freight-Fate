@@ -9,13 +9,14 @@ use freight_fate::controller::ControllerButton;
 use freight_fate::duty_watch::{DutyWatch, DutyWatchOptions, POLL_INTERVAL_S};
 use freight_fate::net::testing::FakeTransport;
 use freight_fate::net::testing::ManualClock;
+use freight_fate::net::NetError;
 use freight_fate::states::account_achievements::{
     AccountAchievementCategoryState, AccountAchievementsState,
 };
-use freight_fate::states::base::{InputEvent, Key};
+use freight_fate::states::base::{InputEvent, Key, Menu};
 use freight_fate::states::main_menu::MainMenuState;
 use freight_fate::states::online_hub::{ConfirmAccountDeletionState, OnlineHubState};
-use freight_fate::states::online_states::DriversOnlineState;
+use freight_fate::states::online_states::{identity_store, DriversOnlineState, GuestSetupState};
 use serde_json::{json, Map, Value};
 
 fn hub(app: &mut TestApp) -> freight_fate::app::SharedState {
@@ -603,6 +604,62 @@ fn test_hub_account_deletion_opens_the_page_and_falls_back_if_needed() {
         }
         assert!(said(&app).contains(expected));
         assert!(std::rc::Rc::ptr_eq(&app.state().unwrap(), &hub));
+    }
+}
+
+#[test]
+fn test_hub_guest_row_forgets_only_an_authoritatively_rejected_sign_in() {
+    for (transport, rejected, announcement) in [
+        (
+            FakeTransport::failing(NetError::http_json(
+                404,
+                &json!({"error": "driver_not_found"}),
+            )),
+            true,
+            "no longer accepts this sign-in",
+        ),
+        (
+            FakeTransport::failing(NetError::http_json(401, &json!({"error": "unauthorized"}))),
+            true,
+            "no longer accepts this sign-in",
+        ),
+        (
+            FakeTransport::replying(json!({"ok": true, "saves": []})),
+            false,
+            "there's no guest driver",
+        ),
+        (
+            FakeTransport::failing(NetError::http(404)),
+            false,
+            "Could not check",
+        ),
+        (
+            FakeTransport::failing(NetError::Timeout("fake timeout".to_string())),
+            false,
+            "Could not check",
+        ),
+    ] {
+        let mut app = TestApp::new();
+        app.ctx.settings.online_services = false;
+        let account = identity();
+        let _identity = install_identity(&app, Some(&account));
+        let _transport = install_transport(transport.clone());
+        let hub = hub(&mut app);
+        move_to::<OnlineHubState>(&mut app, &hub, "Guest driver: off, account connected");
+        with_state::<OnlineHubState, _>(&hub, |state| state.threaded = false);
+        press(&mut app, Key::Return);
+        with_state::<OnlineHubState, _>(&hub, |state| Menu::update(state, &mut app.ctx, 0.0));
+        assert!(said(&app).contains(announcement));
+        assert_eq!(transport.requests().len(), 1);
+        assert!(transport.posts().is_empty());
+
+        let store = identity_store();
+        store.clear_cache();
+        assert_eq!(store.load(), (!rejected).then_some(account));
+        if rejected {
+            press(&mut app, Key::Return);
+            assert!(menus::is::<GuestSetupState>(&app));
+        }
     }
 }
 

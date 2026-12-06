@@ -48247,7 +48247,29 @@ msgid ""
 msgstr ""
 
 #: crates/freight-fate/src/states/online_hub.rs
+msgid "Checking whether this computer is still signed in to orinks.net."
+msgstr ""
+
+#: crates/freight-fate/src/states/online_hub.rs
+msgid "guest-account-check"
+msgstr ""
+
+#: crates/freight-fate/src/states/online_hub.rs
+msgid "Could not check your orinks.net sign-in. Try again."
+msgstr ""
+
+#: crates/freight-fate/src/states/online_hub.rs
 msgid "Your orinks.net account is connected, so there's no guest driver."
+msgstr ""
+
+#: crates/freight-fate/src/states/online_hub.rs
+msgid ""
+"orinks.net no longer accepts this sign-in. Choose Drive online as a guest, "
+"or set up your account again."
+msgstr ""
+
+#: crates/freight-fate/src/states/online_hub.rs
+msgid "Could not remove the old sign-in from this computer. Try again."
 msgstr ""
 
 #. placeholders: {display_name}
@@ -48475,6 +48497,10 @@ msgstr ""
 
 #: crates/freight-fate/src/states/online_hub.rs
 msgid "Hear your guest name or ask orinks.net for a new one."
+msgstr ""
+
+#: crates/freight-fate/src/states/online_hub.rs
+msgid "Check whether this computer is still signed in to orinks.net."
 msgstr ""
 
 #: crates/freight-fate/src/states/online_hub.rs
