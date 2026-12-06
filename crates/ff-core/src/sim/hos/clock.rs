@@ -963,6 +963,30 @@ impl HosClock {
             .min_by(|a, b| a.remaining_min.total_cmp(&b.remaining_min))
     }
 
+    /// Nearest enforced limit on the road ahead that requires a full rest or
+    /// cycle restart (`drive`, `duty`, `shift`, `cycle`), ignoring 30-minute
+    /// break limits.
+    pub fn next_sleep_limit_ahead(
+        &self,
+        mode: &str,
+        road_ahead_stays_in_canada: bool,
+    ) -> Option<HosLimit> {
+        let is_sleep_limit = |limit: &HosLimit| limit.kind != "break";
+        let here = self
+            .statuses(mode)
+            .into_iter()
+            .filter(is_sleep_limit)
+            .min_by(|a, b| a.remaining_min.total_cmp(&b.remaining_min));
+        if !self.rules.is_canadian() || road_ahead_stays_in_canada {
+            return here;
+        }
+        self.us_statuses(mode)
+            .into_iter()
+            .filter(is_sleep_limit)
+            .chain(here)
+            .min_by(|a, b| a.remaining_min.total_cmp(&b.remaining_min))
+    }
+
     /// (kind, minutes remaining, what is due) per enforced limit.
     pub(crate) fn statuses(&self, mode: &str) -> Vec<HosLimit> {
         if limits(mode).is_none() {

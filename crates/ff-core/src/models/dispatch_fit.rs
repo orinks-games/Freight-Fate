@@ -45,8 +45,16 @@ pub const REPAIR_STANDING_BELOW: f64 = 70.0;
 /// would make any pay infinite.
 const MIN_TRIP_H: f64 = 0.25;
 
+/// How much a load moving directly toward home improves its planner score in
+/// the last days before home time.
+pub const HOME_TIME_HEADING_BONUS: f64 = 0.25;
+
+/// Minimum progress fraction toward home (`closer_mi / dist_to_home`) to call
+/// out a recommendation as heading toward home.
+pub const HOME_TIME_NOTE_MIN_PROGRESS: f64 = 0.35;
+
 /// One load on the board, measured by the game for dispatch to compare.
-#[derive(Debug, Clone, PartialEq, Default)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct LoadFacts {
     /// What the driver keeps: the company wage, or an owner-operator's net
     /// before any advance (the board's "about N to you" figure).
@@ -74,6 +82,39 @@ pub struct LoadFacts {
     /// them ([`crate::models::carrier_home::is_load_back`]). Always false
     /// when the truck is not away.
     pub load_back: bool,
+    /// Outbound reload balance of the destination region (`1.0` when neutral/untracked).
+    pub dest_outbound: f64,
+    /// Regional directional lane rate multiplier (`1.0` when neutral/untracked).
+    pub lane_rate_mult: f64,
+    /// How much closer to home this load leaves the truck, in `[-1.0, 1.0]`,
+    /// when [`Self::home_time_due`] is true (`0.0` otherwise). `1.0` means
+    /// ending at home.
+    pub home_progress: f64,
+    /// The driver is away from home and in the last days before home time.
+    pub home_time_due: bool,
+    /// The load delivers right into the driver's home city or terminal.
+    pub ends_at_home: bool,
+}
+
+impl Default for LoadFacts {
+    fn default() -> Self {
+        Self {
+            take_home: 0.0,
+            trip_h: 0.0,
+            deadline_room_h: 0.0,
+            recent_lane: false,
+            locked: false,
+            training_score: 0.0,
+            relay: false,
+            forced: false,
+            load_back: false,
+            dest_outbound: 1.0,
+            lane_rate_mult: 1.0,
+            home_progress: 0.0,
+            home_time_due: false,
+            ends_at_home: false,
+        }
+    }
 }
 
 /// What dispatch is planning for.
@@ -101,6 +142,8 @@ pub enum FitReason {
     /// The truck is away from its carrier's roads and this load takes it
     /// back: the best-scoring load back on the board.
     LoadBack,
+    /// Approaching home time: this load works the truck toward its home terminal.
+    TowardHome,
     /// The lane rule moved the pick off the board's top score, so no
     /// superlative is true of it.
     Plain,
@@ -115,6 +158,7 @@ impl FitReason {
             FitReason::BestNetForHours => "best_net_for_hours",
             FitReason::MostDeadlineRoom => "most_deadline_room",
             FitReason::LoadBack => "load_back",
+            FitReason::TowardHome => "toward_home",
             FitReason::Plain => "plain",
         }
     }
@@ -147,13 +191,28 @@ pub fn dispatch_goal(
     }
 }
 
+/// Score a dispatch offer under `goal`; larger fits better.
+pub fn score_dispatch_offer(facts: &LoadFacts, goal: DispatchGoal) -> f64 {
+    fit_score(facts, goal)
+}
+
 /// The load's score under `goal`; larger fits better.
 pub fn fit_score(facts: &LoadFacts, goal: DispatchGoal) -> f64 {
     let hours = facts.trip_h.max(MIN_TRIP_H);
     match goal {
         DispatchGoal::Training(_) => -facts.training_score,
         DispatchGoal::RepairStanding => facts.deadline_room_h / hours,
-        DispatchGoal::Earn { .. } => facts.take_home / hours,
+        DispatchGoal::Earn { .. } => {
+            let base = facts.take_home / hours;
+            let reload_mult = (0.85 + 0.15 * facts.dest_outbound.clamp(0.5, 1.4))
+                * (0.95 + 0.05 * facts.lane_rate_mult.clamp(0.85, 1.20));
+            let home_mult = if facts.home_time_due && facts.home_progress > 0.0 {
+                1.0 + HOME_TIME_HEADING_BONUS * facts.home_progress.min(1.0)
+            } else {
+                1.0
+            };
+            base * reload_mult * home_mult
+        }
     }
 }
 
@@ -191,10 +250,11 @@ pub fn recommend(facts: &[LoadFacts], goal: DispatchGoal) -> Option<Recommendati
             reason: FitReason::LoadBack,
         });
     }
+    let home_exempt = |f: &LoadFacts| f.home_time_due && f.ends_at_home;
     let fresh: Vec<(f64, usize)> = all
         .iter()
         .copied()
-        .filter(|(_, i)| !facts[*i].recent_lane)
+        .filter(|(_, i)| !facts[*i].recent_lane || home_exempt(&facts[*i]))
         .collect();
     let pool = if fresh.is_empty() { &all } else { &fresh };
     let &(best, index) = pool.first()?;
@@ -209,8 +269,12 @@ pub fn recommend(facts: &[LoadFacts], goal: DispatchGoal) -> Option<Recommendati
             }
         }
     }
+    let toward_home = matches!(goal, DispatchGoal::Earn { .. })
+        && facts[index].home_time_due
+        && (facts[index].ends_at_home || facts[index].home_progress >= HOME_TIME_NOTE_MIN_PROGRESS);
     let reason = match goal {
         DispatchGoal::Training(_) => FitReason::Training,
+        _ if toward_home => FitReason::TowardHome,
         _ if all.first().map(|c| c.1) != Some(index) => FitReason::Plain,
         DispatchGoal::RepairStanding => FitReason::MostDeadlineRoom,
         DispatchGoal::Earn { after_costs: false } => FitReason::BestPayForHours,
@@ -240,8 +304,10 @@ pub fn assignment_order(
         ordered.iter().partition(|i| !declined.contains(i));
     let (mut queue, rest): (Vec<usize>, Vec<usize>) =
         fresh.iter().partition(|i| facts[**i].load_back);
-    let (not_recent, recent): (Vec<usize>, Vec<usize>) =
-        rest.iter().partition(|i| !facts[**i].recent_lane);
+    let (not_recent, recent): (Vec<usize>, Vec<usize>) = rest.iter().partition(|i| {
+        let f = &facts[**i];
+        !f.recent_lane || (f.home_time_due && f.ends_at_home)
+    });
     queue.extend(not_recent);
     queue.extend(recent);
     queue.extend(reoffered);

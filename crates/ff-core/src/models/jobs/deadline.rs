@@ -60,11 +60,19 @@ pub struct HosPlan {
     /// Hours booked at the border: on duty, not driving, at each customs
     /// booth the route stops at (`cross_border::CUSTOMS_PLANNED_H`).
     pub customs_h: f64,
+    /// Planned 34-hour (US) or 36-hour (Canada) cycle restarts under realistic HOS.
+    pub restarts: u32,
+    /// Total cycle-restart rest hours added to `total_h()`.
+    pub restart_hours: f64,
 }
 
 impl HosPlan {
     pub fn total_h(&self) -> f64 {
-        self.drive_h + self.breaks as f64 * 0.5 + self.sleeps as f64 * 10.0 + self.customs_h
+        self.drive_h
+            + self.breaks as f64 * 0.5
+            + self.sleeps as f64 * 10.0
+            + self.customs_h
+            + self.restart_hours
     }
 
     /// The plan in one short line; a break or sleep the route does not need
@@ -83,6 +91,14 @@ impl HosPlan {
                 ", {} 10-hour sleep{}",
                 self.sleeps,
                 if self.sleeps != 1 { "s" } else { "" }
+            ));
+        }
+        if self.restarts != 0 && self.restart_hours > 0.0 {
+            plan.push_str(&format!(
+                ", {} {}-hour restart{}",
+                self.restarts,
+                fmt_f(self.restart_hours / self.restarts as f64, 0),
+                if self.restarts != 1 { "s" } else { "" }
             ));
         }
         let coverage = if self.has_stop_coverage() {
@@ -144,6 +160,35 @@ pub fn plan_hos(
             )
         }
     }
+}
+
+/// Like [`plan_hos`], and when `hos_mode == "realistic"` budgets a 34-hour (or
+/// 36-hour in Canada) cycle restart whenever the driver's remaining weekly cycle
+/// cannot cover the run's on-duty time. Never budgets a restart under Relaxed.
+pub fn plan_hos_for_mode(
+    miles: f64,
+    route: Option<&Route>,
+    world: Option<&World>,
+    clock: Option<&HosClock>,
+    hos_mode: &str,
+) -> HosPlan {
+    let mut plan = plan_hos(miles, route, world, clock);
+    if hos_mode != "realistic" {
+        return plan;
+    }
+    let Some(clock) = clock else {
+        return plan;
+    };
+    let Some(cycle_remaining_min) = clock.cycle_remaining_min("realistic") else {
+        return plan;
+    };
+    let est_on_duty_min = (plan.drive_h + plan.customs_h) * 60.0;
+    if est_on_duty_min > 0.0 && cycle_remaining_min < est_on_duty_min {
+        let canada = clock.rules.is_canadian() && route.is_some_and(route_stays_in_canada);
+        plan.restarts = 1;
+        plan.restart_hours = if canada { 36.0 } else { 34.0 };
+    }
+    plan
 }
 
 /// Hours driven and on duty a plan starts from: the Canadian counts for a
@@ -223,6 +268,8 @@ fn plan_hos_for_drive_hours(
         break_stop_count: break_stops,
         sleep_stop_count: sleep_stops,
         customs_h: crate::models::jobs::cross_border::route_customs_hours(route),
+        restarts: 0,
+        restart_hours: 0.0,
     }
 }
 
@@ -283,6 +330,20 @@ pub fn dispatch_deadline_hours(
     clock: Option<&HosClock>,
 ) -> f64 {
     required_hours(miles, route, world, clock) * slack + DEADLINE_DISPATCH_MIN_SLACK_H
+}
+
+/// Mode-aware [`dispatch_deadline_hours`] that budgets a 34-hour / 36-hour cycle
+/// restart under `"realistic"` HOS when the weekly cycle cannot cover the run.
+pub fn dispatch_deadline_hours_for_mode(
+    miles: f64,
+    slack: f64,
+    route: Option<&Route>,
+    world: Option<&World>,
+    clock: Option<&HosClock>,
+    hos_mode: &str,
+) -> f64 {
+    plan_hos_for_mode(miles, route, world, clock, hos_mode).total_h() * slack
+        + DEADLINE_DISPATCH_MIN_SLACK_H
 }
 
 /// Honest hours for a team load: the same driving and 30-minute breaks, but
@@ -643,4 +704,77 @@ pub fn minimum_pay_for_level(miles: f64, level: i64) -> f64 {
         }
     }
     pay
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::sim::hos::{CycleEntry, HosRules};
+
+    #[test]
+    fn plan_hos_for_mode_budgets_us_and_canadian_restarts_only_in_realistic() {
+        let world = crate::data::world::get_world();
+        let us_route = world
+            .supported_route("chicago_il_us", "denver_co_us", None)
+            .unwrap()
+            .unwrap();
+        let mut us_clock = HosClock::default();
+        us_clock.cycle_entries.push(CycleEntry {
+            end_min: us_clock.cycle_clock_min,
+            on_duty_min: 66.0 * 60.0, // only 4h left, run needs ~18h
+        });
+        let realistic_us = plan_hos_for_mode(
+            us_route.miles(),
+            Some(&us_route),
+            Some(world),
+            Some(&us_clock),
+            "realistic",
+        );
+        assert_eq!(realistic_us.restarts, 1);
+        assert_eq!(realistic_us.restart_hours, 34.0);
+        assert!(
+            realistic_us.total_h()
+                >= plan_hos(
+                    us_route.miles(),
+                    Some(&us_route),
+                    Some(world),
+                    Some(&us_clock)
+                )
+                .total_h()
+                    + 33.9
+        );
+
+        let relaxed_us = plan_hos_for_mode(
+            us_route.miles(),
+            Some(&us_route),
+            Some(world),
+            Some(&us_clock),
+            "relaxed",
+        );
+        assert_eq!(relaxed_us.restarts, 0);
+        assert_eq!(relaxed_us.restart_hours, 0.0);
+
+        // Canadian corridor with Canadian HOS rules budgets 36 hours in realistic mode.
+        let ca_route = world
+            .supported_route("toronto_on_ca", "winnipeg_mb_ca", None)
+            .unwrap()
+            .unwrap();
+        let mut ca_clock = HosClock {
+            rules: HosRules::CanadaSouth60,
+            ..Default::default()
+        };
+        ca_clock.cycle_entries.push(CycleEntry {
+            end_min: ca_clock.cycle_clock_min,
+            on_duty_min: 66.0 * 60.0,
+        });
+        let realistic_ca = plan_hos_for_mode(
+            ca_route.miles(),
+            Some(&ca_route),
+            Some(world),
+            Some(&ca_clock),
+            "realistic",
+        );
+        assert_eq!(realistic_ca.restarts, 1);
+        assert_eq!(realistic_ca.restart_hours, 36.0);
+    }
 }

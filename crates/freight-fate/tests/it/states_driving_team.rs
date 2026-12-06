@@ -3,7 +3,7 @@
 
 use ff_core::models::co_driver::{self, PairingReason};
 use ff_core::sim::weather::WeatherKind;
-use freight_fate::playtest::harness::{PlaytestHarness, StartDelivery};
+use freight_fate::playtest::harness::{PlaytestHarness, RouteSetup, StartDelivery};
 use freight_fate::states::base::{InputEvent, Key};
 use freight_fate::states::driving::DrivingState;
 use freight_fate::states::driving_menu_states::{ArrivalState, FacilityArrivalState};
@@ -11,11 +11,12 @@ use freight_fate::states::driving_team::{TeamDrive, TeamMode};
 
 const DT: f64 = 1.0 / 60.0;
 
-/// A quiet road: no traffic, hazards, inspections, patrols or weather, so
-/// the case reads the co-driver and nothing else.
+/// A quiet road with fuel and parking stops on a real interstate corridor:
+/// no traffic, hazards, inspections, patrols or weather, so the case reads
+/// the co-driver and nothing else.
 fn quiet_drive(name: &str) -> PlaytestHarness {
     let mut harness = PlaytestHarness::new();
-    harness.start_delivery(StartDelivery::named(name));
+    harness.start_route("Chicago", "Indianapolis", RouteSetup::seeded(7).named(name));
     harness.with_drive(|d, _| {
         d.tutorial = None;
         d.departure_checked = true;

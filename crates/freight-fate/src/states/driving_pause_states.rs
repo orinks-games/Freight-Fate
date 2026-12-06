@@ -956,6 +956,7 @@ impl AbandonJobConfirmationState {
             p.market.advance_to(market_day);
             p.active_trip = None;
             p.pay_advance_used_for_load = false;
+            crate::states::city::held_load::clear_tour_continuation(p);
         });
         ctx.save_profile();
         ctx.pop_state(); // close this confirmation

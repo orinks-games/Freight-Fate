@@ -1,6 +1,8 @@
 //! Dispatch descriptions and the reviewable job-detail screen.
 
-use ff_core::models::business::pay_label;
+use ff_core::data::world::air_miles;
+use ff_core::models::business::{is_owner_operator, pay_label};
+use ff_core::models::freight_geography;
 use ff_core::models::jobs::{credentials_clause, facility_text, DescribeOptions, Job};
 use ff_core::models::market::market_condition;
 use ff_core::pyfmt::{fmt_f, fmt_grouped};
@@ -14,6 +16,7 @@ use crate::states::city::{
 };
 
 use super::briefing;
+use super::fit;
 use super::weight::load_weight_margin;
 use super::{
     locked_reason, market_preview, pay_basis_note, pickup_drive_hours, settlement_for,
@@ -48,7 +51,75 @@ pub fn describe_job(ctx: &GameContext, total: usize, job: &Job, index: Option<us
     let p = profile(ctx);
     let business = settlement_for(p, job, true);
     let note = trailer_note(p, job);
+    let mut extras: Vec<String> = Vec::new();
     let weight = load_weight_margin(ctx.world, &ctx.settings, p, job);
+    if !weight.is_empty() {
+        extras.push(weight);
+    }
+    let wait_h = job.pickup_wait_h(p.game_hours);
+    if wait_h >= 0.25 {
+        let zone = ctx
+            .world
+            .city(&job.origin)
+            .map(|c| city_zone(c))
+            .unwrap_or(ff_core::sim::timezones::EASTERN);
+        extras.push(format!(
+            "Ready {}.",
+            appointment_text(p.game_hours, wait_h, zone)
+        ));
+    }
+    if let Some(next) = &job.tour_next_leg {
+        let dest = if next.destination_spoken.is_empty() {
+            ctx.world.spoken_city(&next.destination, Some(true))
+        } else {
+            next.destination_spoken.clone()
+        };
+        extras.push(format!(
+            "Planned two-load tour: next leg to {}, {} dollars.",
+            dest,
+            fmt_grouped(next.pay, 0),
+        ));
+    }
+    if fit::is_home_time_due(ctx.world, p, &ctx.settings.hos_mode) {
+        if let Some(note) = briefing::home_lane_note(ctx, job) {
+            extras.push(note.to_string());
+        }
+    }
+    if ctx.settings.hos_mode == "realistic" && !job.team {
+        let route = super::first_drive_route(ctx.world, job);
+        let plan = ff_core::models::jobs::plan_hos_for_mode(
+            super::first_drive_mi(job),
+            route.as_ref(),
+            Some(ctx.world),
+            Some(&p.hos),
+            &ctx.settings.hos_mode,
+        );
+        if let Some(warning) =
+            briefing::restart_warning_line(ctx, job, plan.restarts, plan.restart_hours)
+        {
+            extras.push(warning);
+        }
+    }
+    if is_owner_operator(&p.business_status) {
+        let dest_key = ctx.world.resolve_city_key(&job.destination);
+        if let Some(dest_city) = ctx.world.cities.get(&dest_key) {
+            let doy = freight_geography::day_of_year_from_calendar_hours(p.calendar_game_hours());
+            if let Some(line) = freight_geography::regional_market_line(
+                &dest_city.region,
+                doy,
+                p.market.seed as u64,
+                p.market.day,
+            ) {
+                extras.push(line);
+            }
+            if job.lane_rate_mult >= 1.05 {
+                extras.push("Strong lane rate.".to_string());
+            } else if job.lane_rate_mult <= 0.95 {
+                extras.push("Light lane rate.".to_string());
+            }
+        }
+    }
+    let extra = extras.join(" ");
     let preview = market_preview(&business);
     let mut distance = ctx.settings.distance_text(job.distance_mi, false);
     // A ferry load's miles are the driven ones; the crossing is named. With
@@ -81,7 +152,7 @@ pub fn describe_job(ctx: &GameContext, total: usize, job: &Job, index: Option<us
         pay_preview: &preview,
         distance_text: &distance,
         empty_first: &empty_first,
-        extra: &weight,
+        extra: &extra,
         metric: !ctx.settings.imperial(),
     })
 }
@@ -155,11 +226,16 @@ impl JobDetailState {
             .city(&job.destination)
             .map(|city| city_zone(city))
             .unwrap_or(ff_core::sim::timezones::EASTERN);
+        let origin_zone = world
+            .city(&job.origin)
+            .map(|c| city_zone(c))
+            .unwrap_or(ff_core::sim::timezones::EASTERN);
+        let wait_h = job.pickup_wait_h(p.game_hours);
         // The delivery clock starts when the loaded truck leaves the shipper,
         // after the drive there and the check-in and loading: a relayed
         // load's deadhead can run longer than the deadline's slack.
-        let loaded_departure_h =
-            pickup_drive_hours(ctx, job) + (PICKUP_CHECK_IN_MIN + PICKUP_LOADING_MIN) / 60.0;
+        let loaded_departure_h = wait_h.max(pickup_drive_hours(ctx, job))
+            + (PICKUP_CHECK_IN_MIN + PICKUP_LOADING_MIN) / 60.0;
         // A ferry load with a port at both ends drives under a mile: no
         // Distance row and no per-mile figure, which would divide the pay
         // by nothing. The booking line names the crossing.
@@ -188,6 +264,14 @@ impl JobDetailState {
                 fmt_f(s.per_distance(dollars_per_mile), 2)
             ));
         }
+        if wait_h >= 0.25 {
+            lines.push(format!(
+                "Pickup window: ready {}, about {} hours from now. You can rest first or head to \
+                 the shipper and wait.",
+                appointment_text(p.game_hours, wait_h, origin_zone),
+                fmt_f(wait_h, 0),
+            ));
+        }
         lines.extend([format!(
             "Deadline {} hours after loading, about {}.",
             fmt_f(job.deadline_game_h, 0),
@@ -196,6 +280,60 @@ impl JobDetailState {
         let urgency = job.urgency.details_line();
         if !urgency.is_empty() {
             lines.push(urgency.to_string());
+        }
+        if let Some(next) = &job.tour_next_leg {
+            let leg1_dest = if job.destination_spoken.is_empty() {
+                world.spoken_city(&job.destination, Some(true))
+            } else {
+                job.destination_spoken.clone()
+            };
+            let leg2_dest = if next.destination_spoken.is_empty() {
+                world.spoken_city(&next.destination, Some(true))
+            } else {
+                next.destination_spoken.clone()
+            };
+            lines.push(format!(
+                "Planned two-load tour: next leg from {leg1_dest} to {leg2_dest}, {} of {}, {}, pays {} dollars.",
+                s.tons_text(next.weight_tons),
+                next.spoken_cargo_label(),
+                s.distance_text(next.distance_mi, false),
+                fmt_grouped(next.pay, 0),
+            ));
+        }
+        if let Some(note) = briefing::home_lane_note(ctx, job) {
+            let show_detail = fit::is_home_time_due(world, p, &ctx.settings.hos_mode);
+            if show_detail {
+                lines.push(note.to_string());
+                if let Some(home_key) = fit::home_target_city(world, p) {
+                    let here_key = world.resolve_city_key(&p.current_city);
+                    let dest_key = world.resolve_city_key(job.receiver_city());
+                    let at_terminal = p.hiring_carrier().is_some()
+                        && !p.home_terminal_city.trim().is_empty()
+                        && home_key == world.resolve_city_key(&p.home_terminal_city);
+                    if dest_key == home_key {
+                        lines.push(if at_terminal {
+                            "Ends at your home terminal.".to_string()
+                        } else {
+                            "Ends at your home city.".to_string()
+                        });
+                    } else if let (Some(home_c), Some(here_c), Some(dest_c)) = (
+                        world.cities.get(&home_key),
+                        world.cities.get(&here_key),
+                        world.cities.get(&dest_key),
+                    ) {
+                        let d_here = air_miles(here_c.lat, here_c.lon, home_c.lat, home_c.lon);
+                        let d_dest = air_miles(dest_c.lat, dest_c.lon, home_c.lat, home_c.lon);
+                        if d_here - d_dest >= 40.0 {
+                            let distance = s.distance_text(d_dest, false);
+                            lines.push(if at_terminal {
+                                format!("Leaves you about {distance} from your home terminal.")
+                            } else {
+                                format!("Leaves you about {distance} from your home city.")
+                            });
+                        }
+                    }
+                }
+            }
         }
         // The board row gives the head count; the limit the deadline answers
         // to is said here, once.
@@ -209,6 +347,34 @@ impl JobDetailState {
             "tight" => lines.push("Market: tight, so this load pays more than usual.".to_string()),
             "loose" => lines.push("Market: loose, so this load pays less than usual.".to_string()),
             _ => {}
+        }
+        if is_owner_operator(&p.business_status) {
+            let dest_key = world.resolve_city_key(&job.destination);
+            if let Some(dest_city) = world.cities.get(&dest_key) {
+                let doy =
+                    freight_geography::day_of_year_from_calendar_hours(p.calendar_game_hours());
+                if let Some(line) = freight_geography::regional_market_line(
+                    &dest_city.region,
+                    doy,
+                    p.market.seed as u64,
+                    p.market.day,
+                ) {
+                    lines.push(format!("Destination market: {line}"));
+                }
+                if job.lane_rate_mult >= 1.05 {
+                    let pct = fmt_f((job.lane_rate_mult - 1.0) * 100.0, 0);
+                    lines.push(format!(
+                        "Lane rate: pays about {pct} percent above average for this corridor."
+                    ));
+                } else if job.lane_rate_mult <= 0.95 {
+                    let pct = fmt_f((1.0 - job.lane_rate_mult) * 100.0, 0);
+                    lines.push(format!(
+                        "Lane rate: pays about {pct} percent below average for this corridor."
+                    ));
+                } else {
+                    lines.push("Lane rate: steady for this corridor.".to_string());
+                }
+            }
         }
         let weight = load_weight_margin(ctx.world, &ctx.settings, p, job);
         if !weight.is_empty() {

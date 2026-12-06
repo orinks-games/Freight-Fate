@@ -16,12 +16,13 @@ use crate::models::carriers::carrier;
 use crate::models::co_driver::{load_seed, team_load_drawn, TEAM_LOAD_PAY_MULT};
 use crate::models::jobs::cross_border::{self, LaneAuthority};
 use crate::models::jobs::{
-    cargo_type, dispatch_deadline_hours, market_tag_cargo_bonus, minimum_pay_for_level, plan_hos,
-    CargoType, Job, LoadUrgency, SeasonalWeightLimit, CANADIAN_BORDER_WEIGHT,
-    DEADLINE_DISPATCH_SLACK_RANGE, FACILITY_SELECTION_WEIGHTS, HELD_CREDENTIAL_CARGO_WEIGHT,
-    HELD_CREDENTIAL_FACILITY_BONUS, HOOKUP_FEE, LEVEL_DISTANCE_CAPS, LEVEL_DISTANCE_CAP_STEP_MI,
-    MAX_DISPATCH_DISTANCE_MI, MIN_JOB_DISTANCE_MI, PREMIUM_LANE_LEVEL, PREMIUM_LANE_LONG_HAUL_BIAS,
-    SPECIALIZED_FREIGHT_LEVEL, SPECIALIZED_FREIGHT_WEIGHT, THIN_OUTBOUND_ORIGIN_WEIGHT,
+    cargo_type, dispatch_deadline_hours_for_mode, market_tag_cargo_bonus, minimum_pay_for_level,
+    plan_hos, plan_hos_for_mode, CargoType, Job, LoadUrgency, SeasonalWeightLimit,
+    CANADIAN_BORDER_WEIGHT, DEADLINE_DISPATCH_SLACK_RANGE, FACILITY_SELECTION_WEIGHTS,
+    HELD_CREDENTIAL_CARGO_WEIGHT, HELD_CREDENTIAL_FACILITY_BONUS, HOOKUP_FEE, LEVEL_DISTANCE_CAPS,
+    LEVEL_DISTANCE_CAP_STEP_MI, MAX_DISPATCH_DISTANCE_MI, MIN_JOB_DISTANCE_MI, PREMIUM_LANE_LEVEL,
+    PREMIUM_LANE_LONG_HAUL_BIAS, SPECIALIZED_FREIGHT_LEVEL, SPECIALIZED_FREIGHT_WEIGHT,
+    THIN_OUTBOUND_ORIGIN_WEIGHT,
 };
 use crate::models::jobs::{required_hours, team_deadline_hours};
 use crate::models::jobs::{BEHIND_HEADING_PENALTY, RETURN_LANE_MIN_POOL, RETURN_LANE_SHARE};
@@ -39,6 +40,7 @@ use lanes::SHIPS_IN_STATE;
 mod cattle;
 mod ferry;
 mod lanes;
+mod planning;
 
 /// A team load's deadline stays this far short of the solo driver's legal
 /// hours, whatever its urgency, so it never leaves room for the 10-hour
@@ -146,6 +148,20 @@ pub struct OfferOptions<'a> {
     /// The driver's own answer to the lane law (`Profile::lane_authority`).
     /// `None` asks the carrier key, as a start picker or probe does.
     pub lane_authority: Option<LaneAuthority>,
+    /// Career calendar hours when `JobBoard::with_calendar_hours` was not called.
+    pub calendar_hours: f64,
+    /// Explicit market seed for regional freight geography (`0` falls back to `market`).
+    pub market_seed: u64,
+    /// Explicit market day for regional freight geography (`0` falls back to `market`).
+    pub market_day: i64,
+    /// Driver's home city for homeward dispatch steering.
+    pub home_city: &'a str,
+    /// Driver's carrier home terminal city fallback when `home_city` is empty.
+    pub home_terminal_city: &'a str,
+    /// Active HOS mode (`"realistic"`, `"relaxed"`, etc.) for cycle-restart budgeting.
+    pub hos_mode: &'a str,
+    /// Deterministically force a planned two-load tour offer on multi-load boards.
+    pub force_tour_offer: bool,
 }
 
 impl<'a> OfferOptions<'a> {
@@ -208,6 +224,21 @@ pub struct JobBoard<'w> {
     ferries_off: bool,
     /// The driver's answer to the lane law; `None` asks the carrier key.
     lane_authority: Option<LaneAuthority>,
+    /// Regional freight geography market identity (`(seed as u64, day)`).
+    market_seed: Option<u64>,
+    market_day: Option<i64>,
+    /// Career clock hour when board offers are built, for tomorrow-morning pickups.
+    game_hours: Option<f64>,
+    /// Compatible trailer program/owned keys for unlocked tour planning.
+    trailer_programs: Option<Vec<String>>,
+    /// Driver's home terminal / home city key for tour continuation and homeward steering.
+    home_city: Option<String>,
+    /// Active HOS mode for cycle-restart deadline budgeting and homeward steering.
+    hos_mode: String,
+    /// Force a planned tour offer onto multi-load boards when possible.
+    force_tour_offer: bool,
+    /// Prevent recursive tour generation when building follow-on candidates.
+    suppress_tours: bool,
     rng: PyRandom,
 }
 
@@ -223,6 +254,14 @@ impl<'w> JobBoard<'w> {
             ferry_clock: None,
             ferries_off: false,
             lane_authority: None,
+            market_seed: None,
+            market_day: None,
+            game_hours: None,
+            trailer_programs: None,
+            home_city: None,
+            hos_mode: String::new(),
+            force_tour_offer: false,
+            suppress_tours: false,
             rng: match seed {
                 Some(seed) => PyRandom::new_from_i64(seed),
                 None => PyRandom::new_unseeded(),
@@ -247,6 +286,34 @@ impl<'w> JobBoard<'w> {
     /// the carrier key's (`None` leaves it asking the key).
     pub fn with_lane_authority(mut self, authority: Option<LaneAuthority>) -> Self {
         self.lane_authority = authority;
+        self
+    }
+
+    /// Supply the market seed and day for regional geography weighting when
+    /// calling helpers directly (such as `destination_weight`).
+    pub fn with_market(mut self, market: &Market) -> Self {
+        self.market_seed = Some(market.seed as u64);
+        self.market_day = Some(market.day);
+        self
+    }
+
+    /// Career clock hour (`profile.game_hours`) for scheduling tomorrow-morning pickups.
+    pub fn with_game_hours(mut self, hours: f64) -> Self {
+        self.game_hours = Some(hours);
+        self
+    }
+
+    /// Trailer programs/owned trailers supported by the driver for tour planning.
+    pub fn with_trailer_programs(mut self, programs: Vec<String>) -> Self {
+        self.trailer_programs = Some(programs);
+        self
+    }
+
+    /// Driver's home terminal or home city key for steering tour leg 2 homeward.
+    pub fn with_home_city(mut self, home_city: &str) -> Self {
+        if !home_city.trim().is_empty() {
+            self.home_city = Some(self.world.resolve_city_key(home_city));
+        }
         self
     }
 
@@ -341,9 +408,7 @@ impl<'w> JobBoard<'w> {
         let count = opts.count_or_default();
         let level = opts.level_or_default();
         let carrier_key = opts.carrier();
-        if opts.lane_authority.is_some() {
-            self.lane_authority = opts.lane_authority;
-        }
+        self.apply_offer_options(&opts);
         let mut jobs: Vec<Job> = Vec::new();
         let city = self.world.resolve_city_key(city);
         let Ok(city_obj) = self.world.city(&city) else {
@@ -589,6 +654,7 @@ impl<'w> JobBoard<'w> {
         // their order is new. Shortest first made the last row the longest
         // load, and since pay follows miles, nearly always the best one.
         self.rng.shuffle(&mut jobs);
+        self.plan_board_options(city_obj, endorsements, &opts, &mut jobs);
         jobs
     }
 
@@ -607,9 +673,7 @@ impl<'w> JobBoard<'w> {
     ) -> Option<Job> {
         let level = opts.level_or_default();
         let carrier_key = opts.carrier();
-        if opts.lane_authority.is_some() {
-            self.lane_authority = opts.lane_authority;
-        }
+        self.apply_offer_options(&opts);
         let city = self.world.resolve_city_key(city);
         let destination = self.world.resolve_city_key(destination);
         let city_obj = self.world.city(&city).ok()?;
@@ -786,6 +850,8 @@ impl<'w> JobBoard<'w> {
         if self.is_border_draw(carrier_key, origin, destination) {
             weight *= self.border_weight;
         }
+        weight *= self.destination_geo_weight(destination);
+        weight *= self.homeward_draw_weight(origin, destination);
         weight.max(1e-12)
     }
 
@@ -1318,9 +1384,11 @@ impl<'w> JobBoard<'w> {
         } else {
             LoadUrgency::drawn(&seed)
         };
+        let lane_rate = self.lane_rate_for(origin, destination, market);
         let pay = round_py_n(
             base_pay.max(minimum_pay_for_level(miles, level))
                 * mult
+                * lane_rate
                 * direct_mult
                 * urgency.pay_mult(),
             2,
@@ -1332,20 +1400,28 @@ impl<'w> JobBoard<'w> {
             DEADLINE_DISPATCH_SLACK_RANGE.1,
         );
         let slack = urgency.slack(slack_draw, DEADLINE_DISPATCH_SLACK_RANGE);
-        let deadline = dispatch_deadline_hours(
+        let deadline = dispatch_deadline_hours_for_mode(
             miles,
             slack,
             route.as_ref(),
             Some(self.world),
             self.hos.as_ref(),
+            &self.hos_mode,
         ) * self.dispatch_profile(carrier_key).deadline_slack;
         // Speak the stretch when the driver's current clock forces a sleep a
         // fresh clock would not have needed -- the long number is the law.
-        let covers_rest = match &self.hos {
+        let (covers_rest, covers_restart) = match &self.hos {
             Some(hos) => {
-                plan_hos(miles, route.as_ref(), Some(self.world), Some(hos)).sleeps > fresh_sleeps
+                let plan = plan_hos_for_mode(
+                    miles,
+                    route.as_ref(),
+                    Some(self.world),
+                    Some(hos),
+                    &self.hos_mode,
+                );
+                (plan.sleeps > fresh_sleeps, plan.restarts > 0)
             }
-            None => false,
+            None => (false, false),
         };
         let mut job = Job::new(
             cargo,
@@ -1358,6 +1434,7 @@ impl<'w> JobBoard<'w> {
             round_py_n(deadline, 1),
         );
         job.market_mult = mult;
+        job.lane_rate_mult = lane_rate;
         job.origin_type = origin_facility.facility_type.clone();
         job.destination_location = destination_facility.name.clone();
         job.destination_type = destination_facility.facility_type.clone();
@@ -1366,6 +1443,7 @@ impl<'w> JobBoard<'w> {
         job.origin_locality = origin_facility.locality.clone();
         job.destination_locality = destination_facility.locality.clone();
         job.deadline_covers_rest = covers_rest;
+        job.deadline_covers_restart = covers_restart;
         job.urgency = urgency;
         job.origin_spoken = self.world.spoken_city(origin, Some(true));
         job.destination_spoken = self.world.spoken_city(destination, Some(true));
@@ -1386,6 +1464,7 @@ impl<'w> JobBoard<'w> {
         } else if team {
             job.team = true;
             job.deadline_covers_rest = false;
+            job.deadline_covers_restart = false;
             job.pay = round_py_n(job.pay * TEAM_LOAD_PAY_MULT, 2);
             let carrier_slack = self.dispatch_profile(carrier_key).deadline_slack;
             job.deadline_game_h = round_py_n(

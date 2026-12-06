@@ -179,6 +179,15 @@ impl DrivingState {
         )
     }
 
+    pub fn hos_sleep_stop_advice(&self, ctx: &GameContext) -> Option<HosStopAdvice> {
+        ff_core::models::jobs::hos_stops::plan_hos_sleep_stop_ahead(
+            &self.stop_planning_route(ctx)?,
+            hos_of(ctx),
+            &ctx.settings.hos_mode,
+            self.trip.road_ahead_stays_in_canada(),
+        )
+    }
+
     /// Minutes to the nearest stop ahead with parking to sleep at, by the
     /// same estimate as [`Self::hos_stop_advice`]; `None` when none is known.
     pub fn nearest_sleep_stop_travel_min(&self, ctx: &GameContext) -> Option<f64> {

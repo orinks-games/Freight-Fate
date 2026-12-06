@@ -186,6 +186,11 @@ pub struct Scenario {
     /// A load the next dispatch board adds as its last row: a city, or a
     /// facility by name ("SCI Cross Dock") for a load delivered there.
     pub board_load_to: Option<String>,
+    /// Force a planned two-load tour onto the next dispatch board built.
+    pub force_tour_offer: Option<bool>,
+    /// Stage the planned two-load tour state (`inactive`, `first_leg_active`,
+    /// `second_leg_waiting`, `second_leg_active`).
+    pub planned_tour: Option<ff_core::models::jobs::tour::PlannedTourState>,
     /// The city the truck delivered from to get here: the lane memory reads
     /// as one delivery from there to the parked city, which is what shapes
     /// the next board (the straight return damped, lanes recent both ways).
@@ -801,6 +806,28 @@ impl Scenario {
             market_seed: integer(args, "market_seed")?,
             board_seed: integer(args, "board_seed")?,
             board_load_to: text(args, "board_load_to")?,
+            force_tour_offer: args.get("force_tour_offer").and_then(Value::as_bool),
+            planned_tour: match text(args, "planned_tour")?.as_deref() {
+                None => None,
+                Some(word) => match word.to_lowercase().as_str() {
+                    "inactive" => Some(ff_core::models::jobs::tour::PlannedTourState::Inactive),
+                    "first_leg_active" => {
+                        Some(ff_core::models::jobs::tour::PlannedTourState::FirstLegActive)
+                    }
+                    "second_leg_waiting" => {
+                        Some(ff_core::models::jobs::tour::PlannedTourState::SecondLegWaiting)
+                    }
+                    "second_leg_active" => {
+                        Some(ff_core::models::jobs::tour::PlannedTourState::SecondLegActive)
+                    }
+                    other => {
+                        return Err(format!(
+                            "planned_tour must be inactive, first_leg_active, \
+                             second_leg_waiting or second_leg_active, not {other}"
+                        ))
+                    }
+                },
+            },
             came_from: text(args, "came_from")?,
             settings,
             window_down,
@@ -1427,6 +1454,123 @@ pub fn apply(ctx: &mut GameContext, scenario: &Scenario) -> Result<Vec<String>, 
         ctx.playtest_board_load_to = Some(to.clone());
         notes.push(format!("Dispatch boards add a load to {to}."));
     }
+    if let Some(force) = scenario.force_tour_offer {
+        ctx.playtest_force_tour_offer = force;
+        if force {
+            if let Some(p) = ctx.profile.as_mut() {
+                p.dispatch_board_cache = None;
+            }
+            notes.push("Next dispatch board forces a planned two-load tour.".to_string());
+        } else {
+            notes.push("Dispatch board forced tour off.".to_string());
+        }
+    }
+    if let Some(state) = scenario.planned_tour {
+        use ff_core::models::jobs::tour::PlannedTourState;
+        use ff_core::models::jobs::{job_from_payload, job_payload, JobBoard, OfferOptions};
+        let mut msg = format!("Planned tour state {}.", state.as_str());
+        if let Some(p) = ctx.profile.as_mut() {
+            match state {
+                PlannedTourState::Inactive => {
+                    crate::states::city::held_load::clear_tour_continuation(p);
+                    if let Some(trip) = p.active_trip.as_mut().and_then(Value::as_object_mut) {
+                        if let Some(job_obj) = trip.get_mut("job").and_then(Value::as_object_mut) {
+                            job_obj.remove("tour_next_leg");
+                            job_obj.remove("tour_next");
+                            job_obj.remove("tour_leg_number");
+                        }
+                    }
+                }
+                PlannedTourState::SecondLegWaiting => {
+                    let here = world.resolve_city_key(&p.current_city);
+                    let endorsements: Vec<&str> = p.career.endorsements().into_iter().collect();
+                    let next_job = JobBoard::seeded(world, 7)
+                        .offers(
+                            &here,
+                            &endorsements,
+                            OfferOptions {
+                                count: 5,
+                                level: p.career.level(),
+                                market: Some(&p.market),
+                                carrier_key: Some(&p.carrier_key),
+                                direct_freight: p.business_status
+                                    == ff_core::models::business::INDEPENDENT_AUTHORITY,
+                                lane_authority: Some(p.lane_authority()),
+                                ..OfferOptions::default()
+                            },
+                        )
+                        .into_iter()
+                        .next();
+                    if let Some(mut leg2) = next_job {
+                        ff_core::models::jobs::normalize_job_cities(&mut leg2, world);
+                        p.dispatch_board_cache = None;
+                        crate::states::city::held_load::stage_tour_continuation(p, world, &leg2);
+                        msg = format!(
+                            "Planned tour second_leg_waiting: leg 2 to {} waiting on board.",
+                            leg2.spoken_destination()
+                        );
+                    }
+                }
+                PlannedTourState::FirstLegActive | PlannedTourState::SecondLegActive => {
+                    crate::states::city::held_load::clear_tour_continuation(p);
+                    let level = p.career.level();
+                    let market = p.market.clone();
+                    let carrier_key = p.carrier_key.clone();
+                    let lane_authority = p.lane_authority();
+                    let endorsements: Vec<String> = p
+                        .career
+                        .endorsements()
+                        .into_iter()
+                        .map(str::to_string)
+                        .collect();
+                    let endorsement_refs: Vec<&str> =
+                        endorsements.iter().map(String::as_str).collect();
+                    if let Some(trip) = p.active_trip.as_mut().and_then(Value::as_object_mut) {
+                        let maybe_job = trip
+                            .get("job")
+                            .and_then(Value::as_object)
+                            .and_then(job_from_payload);
+                        if let Some(mut job) = maybe_job {
+                            ff_core::models::jobs::normalize_job_cities(&mut job, world);
+                            if state == PlannedTourState::FirstLegActive {
+                                job.tour_leg_number = 1;
+                                if job.tour_next_leg.is_none() {
+                                    let dest = world.resolve_city_key(&job.destination);
+                                    let leg2 = JobBoard::seeded(world, 7)
+                                        .offers(
+                                            &dest,
+                                            &endorsement_refs,
+                                            OfferOptions {
+                                                count: 3,
+                                                level,
+                                                market: Some(&market),
+                                                carrier_key: Some(&carrier_key),
+                                                lane_authority: Some(lane_authority),
+                                                ..OfferOptions::default()
+                                            },
+                                        )
+                                        .into_iter()
+                                        .next()
+                                        .map(|mut next| {
+                                            ff_core::models::jobs::normalize_job_cities(
+                                                &mut next, world,
+                                            );
+                                            next
+                                        });
+                                    job.tour_next_leg = leg2.map(Box::new);
+                                }
+                            } else {
+                                job.tour_leg_number = 2;
+                                job.tour_next_leg = None;
+                            }
+                            trip.insert("job".into(), Value::Object(job_payload(&job)));
+                        }
+                    }
+                }
+            }
+        }
+        notes.push(msg);
+    }
     if let Some(on) = scenario.tilt_steering {
         ctx.settings.touch_tilt_steering = on;
         notes.push(format!("Tilt steering {}.", if on { "on" } else { "off" }));
@@ -1640,6 +1784,17 @@ mod tests {
         assert_eq!(
             grace.safe_parking_grace,
             Some(ff_core::sim::hos::SafeParkingGrace::Active)
+        );
+        assert!(bad(r#"{"planned_tour": "bogus"}"#).contains("planned_tour"));
+        let tour_args: Map<String, Value> = serde_json::from_str(
+            r#"{"force_tour_offer": true, "planned_tour": "second_leg_waiting"}"#,
+        )
+        .unwrap();
+        let tour = Scenario::from_json(&tour_args).unwrap();
+        assert_eq!(tour.force_tour_offer, Some(true));
+        assert_eq!(
+            tour.planned_tour,
+            Some(ff_core::models::jobs::tour::PlannedTourState::SecondLegWaiting)
         );
         assert!(Scenario::from_json(&Map::new()).unwrap().is_empty());
     }

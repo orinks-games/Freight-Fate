@@ -891,7 +891,17 @@ fn test_tab_repeats_only_the_market_watch() {
     key(&mut app, Key::Tab);
 
     // Exactly the market summary is spoken -- no job line, no HOS note.
-    assert_eq!(app.main_lines(), vec![profile(&app).market.summary()]);
+    let p = profile(&app);
+    let region = app
+        .ctx
+        .world
+        .cities
+        .get(&app.ctx.world.resolve_city_key(&p.current_city))
+        .map(|c| c.region.as_str());
+    assert_eq!(
+        app.main_lines(),
+        vec![p.market.summary_for_region(region, p.calendar_game_hours())]
+    );
     assert_eq!(index::<JobBoardState>(&app), index_before); // Tab does not move the selection
 }
 
@@ -1056,10 +1066,27 @@ fn test_a_board_naming_a_retired_pickup_is_rebuilt_from_the_current_world() {
     });
     assert!(!offered.iter().any(|name| name == GONE));
     // Rebuilt, not merely filtered: the player still gets a full board.
-    let level = profile(&app).career.level();
+    let p = profile(&app);
+    let region = app
+        .ctx
+        .world
+        .cities
+        .get(&app.ctx.world.resolve_city_key(&p.current_city))
+        .map(|c| c.region.as_str())
+        .unwrap_or("");
+    let doy = ff_core::models::freight_geography::day_of_year_from_calendar_hours(
+        p.calendar_game_hours(),
+    );
+    let expected = ff_core::models::freight_geography::scale_board_offer_count(
+        board_offer_count(p.career.level()),
+        region,
+        doy,
+        p.market.seed as u64,
+        p.market.day,
+    );
     assert_eq!(
         with_state::<JobBoardState, _>(&app, |b, _| b.jobs.len()),
-        board_offer_count(level)
+        expected
     );
     let cache = profile(&app).dispatch_board_cache.clone().unwrap();
     let jobs = cache["jobs"].as_array().unwrap().clone();
@@ -1435,10 +1462,23 @@ fn test_a_relayed_load_replaces_a_board_slot_and_leads_the_assignment() {
             .any(|j| !j.bobtail && ctx.world.resolve_city_key(&j.origin) != here)
     });
     assert!(relayed, "Tonopah's board carries a relayed load");
-    let expected = enforcement::board_offers_for_band(
-        board_offer_count(p.career.level()) as i64,
-        enforcement::standing_band(&p),
-    ) as usize;
+    let expected = ff_core::models::freight_geography::scale_board_offer_count(
+        enforcement::board_offers_for_band(
+            board_offer_count(p.career.level()) as i64,
+            enforcement::standing_band(&p),
+        ) as usize,
+        app.ctx
+            .world
+            .cities
+            .get(&here)
+            .map(|c| c.region.as_str())
+            .unwrap_or(""),
+        ff_core::models::freight_geography::day_of_year_from_calendar_hours(
+            p.calendar_game_hours(),
+        ),
+        p.market.seed as u64,
+        p.market.day,
+    );
     assert_eq!(
         with_state::<JobBoardState, _>(&app, |b, _| b.jobs.len()),
         expected
@@ -1478,10 +1518,23 @@ fn test_a_level_1_board_in_tonopah_gets_no_relay_and_stays_full() {
         origins.iter().all(|origin| *origin == here),
         "no relay at level 1: {origins:?}"
     );
-    let expected = enforcement::board_offers_for_band(
-        board_offer_count(p.career.level()) as i64,
-        enforcement::standing_band(&p),
-    ) as usize;
+    let expected = ff_core::models::freight_geography::scale_board_offer_count(
+        enforcement::board_offers_for_band(
+            board_offer_count(p.career.level()) as i64,
+            enforcement::standing_band(&p),
+        ) as usize,
+        app.ctx
+            .world
+            .cities
+            .get(&here)
+            .map(|c| c.region.as_str())
+            .unwrap_or(""),
+        ff_core::models::freight_geography::day_of_year_from_calendar_hours(
+            p.calendar_game_hours(),
+        ),
+        p.market.seed as u64,
+        p.market.day,
+    );
     assert_eq!(
         with_state::<JobBoardState, _>(&app, |b, _| b.jobs.len()),
         expected,

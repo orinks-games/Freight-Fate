@@ -214,6 +214,9 @@ pub struct GameContext {
     /// The agent server's `board_load_to`: a city or a facility the next
     /// dispatch board adds a load to, the way the destination lever does.
     pub playtest_board_load_to: Option<String>,
+    /// The agent server's `force_tour_offer`: force a planned two-load tour
+    /// onto the next dispatch board built.
+    pub playtest_force_tour_offer: bool,
     /// Driving-school sandbox: the profile is a throwaway copy and must
     /// never reach disk; the real save is restored when school ends.
     pub school_sandbox: bool,
@@ -368,6 +371,7 @@ impl GameContext {
             crash_offer_pending: crate::problem_reports::take_crash_offer(),
             dispatch_board_seed: None,
             playtest_board_load_to: None,
+            playtest_force_tour_offer: false,
             school_sandbox: false,
             school_real_profile: None,
             event_pacer: EventSpeechPacer::new(super::FF_PACER),

@@ -12,16 +12,13 @@
 use ff_core::sim::hos::{self, HosClock};
 use ff_core::sim::team_shift::{TeamShift, TeamShiftEvent};
 use ff_core::sim::weather::WeatherKind;
-use freight_fate::playtest::harness::{PlaytestHarness, StartDelivery};
+use freight_fate::playtest::harness::{PlaytestHarness, RouteSetup};
 use freight_fate::states::base::{Key, Menu};
 use freight_fate::states::driving_pause_states::PauseMenuState;
 use freight_fate::states::driving_team::shift::CO_DRIVER_STOP_MARGIN_MIN;
 use freight_fate::states::driving_team::TeamMode;
 
 const DT: f64 = 1.0 / 60.0;
-/// The shortest load these drives take: the 148-mile Madison load the map
-/// assigned before Joliet joined it (2026-11-22) was the measure.
-const LONG_LOAD_MI: f64 = 140.0;
 const MODE: &str = "realistic";
 /// Dan's driving time left at the tester's hand-over.
 const DAN_LEFT_MIN: f64 = 85.0;
@@ -31,12 +28,9 @@ const TRIP_LEFT_MI: f64 = 230.0;
 
 fn quiet_drive(name: &str) -> PlaytestHarness {
     let mut harness = PlaytestHarness::new();
-    harness.start_delivery(StartDelivery {
-        // Longer than a shift's tail: the nearest neighbour (Joliet, 47
-        // miles) leaves no road for the co-driver.
-        min_load_mi: Some(LONG_LOAD_MI),
-        ..StartDelivery::named(name)
-    });
+    // Pinned to the 148-mile Madison corridor directly rather than burning
+    // level-1 declines on Chicago's dispatch board.
+    harness.start_route("Chicago", "Madison", RouteSetup::seeded(7).named(name));
     harness.app.ctx.settings.hos_mode = MODE.to_string();
     harness.app.ctx.settings.time_scale = 20.0;
     harness.with_drive(|d, _| {

@@ -314,6 +314,8 @@ impl JobBoardState {
         } else if let Some(held) = held_load::held_index(profile(ctx)) {
             // The load the driver went to sleep for is where they left it.
             state.menu.index = held.min(state.jobs.len().saturating_sub(1));
+        } else if let Some(tour) = held_load::tour_index(profile(ctx)) {
+            state.menu.index = tour.min(state.jobs.len().saturating_sub(1));
         } else if let Some(recommended) = state.recommended_row(ctx) {
             state.menu.index = recommended;
         }
@@ -334,12 +336,9 @@ impl JobBoardState {
         let facts = fit::load_facts(ctx, &self.jobs);
         let goal = fit::goal_for(profile(ctx));
         let assigned = if dispatch_policy(profile(ctx)).assigns_load {
-            assignment_order(
-                &facts,
-                goal,
-                &self.declined_indices(ctx),
-                held_load::held_index(profile(ctx)),
-            )
+            let priority =
+                held_load::held_index(profile(ctx)).or_else(|| held_load::tour_index(profile(ctx)));
+            assignment_order(&facts, goal, &self.declined_indices(ctx), priority)
         } else {
             Vec::new()
         };
@@ -421,10 +420,19 @@ impl JobBoardState {
              After pickup, Route planning lists rest, fuel, tolls and weather."
                 .to_string()
         };
-        let mut items = vec![MenuItem::new(
-            format!("Assigned load: {}", self.describe(ctx, job, None)),
-            move |s: &mut Self, ctx| s.accept(ctx, index),
-        )
+        let is_tour_leg2 =
+            job.tour_leg_number == 2 || held_load::tour_index(profile(ctx)) == Some(index);
+        let assigned_label = if is_tour_leg2 {
+            format!(
+                "Tour second leg: Assigned load: {}",
+                self.describe(ctx, job, None)
+            )
+        } else {
+            format!("Assigned load: {}", self.describe(ctx, job, None))
+        };
+        let mut items = vec![MenuItem::new(assigned_label, move |s: &mut Self, ctx| {
+            s.accept(ctx, index)
+        })
         .help(assignment_help)];
         let remaining = declines_remaining(profile(ctx));
         if queue.len() > 1 && remaining > 0 {
@@ -573,7 +581,9 @@ impl JobBoardState {
 
     fn job_label(&self, ctx: &GameContext, job: &Job, index: usize) -> String {
         let label = self.describe(ctx, job, Some(index));
-        match self.board.recommendation {
+        let is_tour_leg2 =
+            job.tour_leg_number == 2 || held_load::tour_index(profile(ctx)) == Some(index - 1);
+        let with_rec = match self.board.recommendation {
             Some(r) if r.index == index - 1 => match r.reason {
                 FitReason::BestPayForHours => {
                     format!("Recommended dispatch, best pay for the hours: {label}")
@@ -588,6 +598,18 @@ impl JobBoardState {
                     let state = self.here_state(ctx);
                     format!("Recommended dispatch, a load out of {state}: {label}")
                 }
+                FitReason::TowardHome => {
+                    let p = profile(ctx);
+                    let at_terminal = p.hiring_carrier().is_some()
+                        && !p.home_terminal_city.trim().is_empty()
+                        && fit::home_target_city(ctx.world, p).as_deref()
+                            == Some(ctx.world.resolve_city_key(&p.home_terminal_city).as_str());
+                    if at_terminal {
+                        format!("Recommended dispatch, heads toward your home terminal: {label}")
+                    } else {
+                        format!("Recommended dispatch, heads toward your home city: {label}")
+                    }
+                }
                 FitReason::Plain => format!("Recommended dispatch: {label}"),
                 FitReason::Training => match fit::training_label(profile(ctx)) {
                     Some(recommendation) => {
@@ -597,6 +619,11 @@ impl JobBoardState {
                 },
             },
             _ => label,
+        };
+        if is_tour_leg2 {
+            format!("Tour second leg: {with_rec}")
+        } else {
+            with_rec
         }
     }
 
@@ -808,9 +835,10 @@ impl JobBoardState {
             self.accept_reposition(ctx, index);
             return;
         }
-        // A load dispatch relayed from a nearby city: the deadhead there and
-        // the local approach to its shipper are one drive, so the pickup
-        // opens on arrival exactly as a same-city deadhead's does.
+        if job.tour_next_leg.is_some() && job.tour_leg_number != 2 {
+            ctx.push_state(TourOfferState::new(job));
+            return;
+        }
         let here = ctx.world.resolve_city_key(&profile(ctx).current_city);
         if ctx.world.resolve_city_key(&job.origin) != here {
             self.accept_relay(ctx, index, job, &here);
@@ -829,20 +857,20 @@ impl JobBoardState {
             ctx.say("That load's facility is no longer on the network. Dispatch pulled the offer.");
             return;
         };
+        self.dispatch_accepted_here(ctx, job, route);
+    }
+
+    fn dispatch_accepted_here(
+        &mut self,
+        ctx: &mut GameContext,
+        job: Job,
+        route: ff_core::data::world_models::Route,
+    ) {
         let terminal = parked_at(ctx);
-        // The load is staged in the very yard the truck is parked in --
-        // which is where a new hire's assigned loads are. Driving a
-        // two-mile "deadhead from the terminal to the terminal" was the
-        // first thing the agent playtest did on 2026-09-02, on every
-        // assigned load. The shipping office is a walk across the yard, so
-        // the pickup opens right here.
         if job_origin_is_this_yard(ctx, &job, &terminal.name) {
             self.accept_at_home_yard(ctx, job);
             return;
         }
-        // Junior drivers slip-seat: the yard picks the tractor for the load
-        // before the keys change hands, so the truck is decided before the
-        // trip snapshot is taken.
         let equipment_note = equipment::dispatch_equipment_note(ctx, &job);
         profile_mut(ctx).dispatch_board_cache = None;
         let line = format!(
@@ -851,7 +879,6 @@ impl JobBoardState {
             job.origin_short_name()
         );
         ctx.mark_meaningful_play(MeaningfulPlayReason::JobAccepted);
-        // The deadhead is time enough for 511 to answer before the pickup.
         warm_route_feeds(ctx, &job.origin, &job.destination);
         launch_driving(
             ctx,
@@ -862,9 +889,6 @@ impl JobBoardState {
                 LaunchAnnouncement::Line(line),
             ),
         );
-        // first_dispatch is retired as an award (folded into "first_day" at
-        // pickup completion, see city_pickup.py); the catalog entry and id
-        // stay so the cloud validator's allow-list never sees a removed id.
     }
 
     /// Accept a load dispatch relayed from a nearby city (`jobs::relay`):
@@ -1045,11 +1069,17 @@ impl Menu for JobBoardState {
         } else if self.assigned_mode() {
             self.announce_assignment(ctx);
         } else {
+            let cal_hours = crate::states::city::dispatch_calendar_hours(ctx);
             let p = profile(ctx);
+            let region = ctx
+                .world
+                .cities
+                .get(&ctx.world.resolve_city_key(&p.current_city))
+                .map(|c| c.region.as_str());
             // What listed amounts mean is on the job details' pay line, and
             // the objective in Career plan: the entry line is today's board.
             let hos_note = self.hos_board_note(ctx);
-            let market = p.market.headline();
+            let market = p.market.headline_for_region(region, cal_hours);
             ctx.say(
                 format!("Dispatch board. {n} dispatch{plural} available. {hos_note}{market}")
                     .trim_end(),
@@ -1117,7 +1147,14 @@ impl Menu for JobBoardState {
                 }
             }
             if key == Key::Tab {
-                let summary = profile(ctx).market.summary();
+                let cal_hours = crate::states::city::dispatch_calendar_hours(ctx);
+                let p = profile(ctx);
+                let region = ctx
+                    .world
+                    .cities
+                    .get(&ctx.world.resolve_city_key(&p.current_city))
+                    .map(|c| c.region.as_str());
+                let summary = p.market.summary_for_region(region, cal_hours);
                 ctx.say(&summary);
                 return;
             }
@@ -1127,6 +1164,182 @@ impl Menu for JobBoardState {
 }
 
 impl_state_for_menu!(JobBoardState);
+
+fn dispatch_accepted_board_job(ctx: &mut GameContext, job: Job) {
+    let here = ctx.world.resolve_city_key(&profile(ctx).current_city);
+    let origin = ctx.world.resolve_city_key(&job.origin);
+    if origin != here {
+        let Some(corridor) = ctx
+            .world
+            .supported_route(&here, &origin, None)
+            .ok()
+            .flatten()
+        else {
+            profile_mut(ctx).dispatch_board_cache = None;
+            ctx.say("That load's city is no longer on the network. Dispatch pulled the offer.");
+            return;
+        };
+        let route = match ctx.world.facility_approach_route_with(
+            &origin,
+            &job.origin_location,
+            ctx.settings.facility_streets,
+        ) {
+            Ok(approach) => corridor.then(&approach),
+            Err(_) => corridor.clone(),
+        };
+        let equipment_note = equipment::dispatch_equipment_note(ctx, &job);
+        profile_mut(ctx).dispatch_board_cache = None;
+        let line = format!(
+            "Accepted.{equipment_note} {} empty to {}.",
+            ctx.settings.distance_text(corridor.miles(), false),
+            job.origin_offer_text(),
+        );
+        ctx.mark_meaningful_play(MeaningfulPlayReason::JobAccepted);
+        warm_route_feeds(ctx, &job.origin, &job.destination);
+        launch_driving(
+            ctx,
+            DrivingLaunch::new(
+                job,
+                route,
+                DRIVE_PHASE_PICKUP,
+                LaunchAnnouncement::Line(line),
+            ),
+        );
+        return;
+    }
+    let route = ctx.world.facility_approach_route_with(
+        &job.origin,
+        &job.origin_location,
+        ctx.settings.facility_streets,
+    );
+    let Ok(route) = route else {
+        profile_mut(ctx).dispatch_board_cache = None;
+        ctx.say("That load's facility is no longer on the network. Dispatch pulled the offer.");
+        return;
+    };
+    let terminal = parked_at(ctx);
+    if job_origin_is_this_yard(ctx, &job, &terminal.name) {
+        warm_route_feeds(ctx, &job.origin, &job.destination);
+        let equipment_note = equipment::dispatch_equipment_note(ctx, &job);
+        profile_mut(ctx).dispatch_board_cache = None;
+        let snapshot = pickup_snapshot(&job, &PickupSnapshotOptions::default());
+        profile_mut(ctx).active_trip = Some(Value::Object(snapshot));
+        ctx.save_profile();
+        ctx.mark_meaningful_play(MeaningfulPlayReason::JobAccepted);
+        ctx.say(&format!(
+            "Accepted.{equipment_note} The load is here in the yard."
+        ));
+        let state = PickupFacilityState::new(ctx, job, PickupOptions::default());
+        ctx.push_state(state);
+        return;
+    }
+    let equipment_note = equipment::dispatch_equipment_note(ctx, &job);
+    profile_mut(ctx).dispatch_board_cache = None;
+    let line = format!(
+        "Accepted.{equipment_note} {} empty to {}.",
+        ctx.settings.distance_text(route.miles(), false),
+        job.origin_short_name()
+    );
+    ctx.mark_meaningful_play(MeaningfulPlayReason::JobAccepted);
+    warm_route_feeds(ctx, &job.origin, &job.destination);
+    launch_driving(
+        ctx,
+        DrivingLaunch::new(
+            job,
+            route,
+            DRIVE_PHASE_PICKUP,
+            LaunchAnnouncement::Line(line),
+        ),
+    );
+}
+
+/// Two-option confirmation menu opened when accepting a planned two-load tour
+/// offer from the dispatch board (`Job.tour_next_leg.is_some()`).
+pub struct TourOfferState {
+    menu: MenuCore<Self>,
+    pub job: Job,
+}
+
+impl TourOfferState {
+    pub fn new(job: Job) -> Self {
+        TourOfferState {
+            menu: MenuCore::new("Planned two-load tour").with_intro_help(
+                "Enter accepts your choice. Escape returns to the dispatch board.",
+            ),
+            job,
+        }
+    }
+
+    fn choose(&mut self, ctx: &mut GameContext, take_whole_tour: bool) {
+        let mut chosen = self.job.clone();
+        if take_whole_tour {
+            chosen.tour_leg_number = 1;
+        } else {
+            chosen.tour_next_leg = None;
+            chosen.tour_leg_number = 0;
+        }
+        ctx.pop_state();
+        dispatch_accepted_board_job(ctx, chosen);
+    }
+}
+
+impl Menu for TourOfferState {
+    fn menu(&self) -> &MenuCore<Self> {
+        &self.menu
+    }
+
+    fn menu_mut(&mut self) -> &mut MenuCore<Self> {
+        &mut self.menu
+    }
+
+    fn build_items(&mut self, ctx: &mut GameContext) -> Vec<MenuItem<Self>> {
+        let dest1 = if self.job.destination_spoken.is_empty() {
+            ctx.world.spoken_city(&self.job.destination, Some(true))
+        } else {
+            self.job.destination_spoken.clone()
+        };
+        let dest2 = self
+            .job
+            .tour_next_leg
+            .as_ref()
+            .map_or_else(String::new, |next| {
+                if next.destination_spoken.is_empty() {
+                    ctx.world.spoken_city(&next.destination, Some(true))
+                } else {
+                    next.destination_spoken.clone()
+                }
+            });
+        let pay2 = self
+            .job
+            .tour_next_leg
+            .as_ref()
+            .map_or_else(|| "0".to_string(), |next| fmt_grouped(next.pay, 0));
+        vec![
+            MenuItem::new(
+                format!("Accept two-load tour ({dest1}, then {dest2})"),
+                |s: &mut Self, ctx| s.choose(ctx, true),
+            )
+            .help(format!(
+                "Dispatches leg 1 to {dest1}, then stages leg 2 to {dest2} for {pay2} dollars \
+                 on the dispatch board there."
+            )),
+            MenuItem::new(
+                format!("Take first leg only ({dest1})"),
+                |s: &mut Self, ctx| s.choose(ctx, false),
+            )
+            .help(format!(
+                "Dispatches the load to {dest1} on its own without committing to the second leg."
+            )),
+        ]
+    }
+
+    fn announce_entry(&mut self, ctx: &mut GameContext) {
+        let current = self.current_text(ctx);
+        ctx.say(&format!("Planned two-load tour. {current}"));
+    }
+}
+
+impl_state_for_menu!(TourOfferState);
 
 #[cfg(test)]
 mod tests {
@@ -1164,5 +1377,107 @@ mod tests {
         board.drop_dead_offer(&mut app.ctx, 0);
         assert_eq!(board.jobs.len(), 1);
         assert_eq!(board.board.gate, AcceptGate::Clear);
+    }
+
+    #[test]
+    fn tour_offer_menu_dispatches_both_legs_or_first_leg_only_or_escapes() {
+        let mut app = TestApp::new();
+        app.ctx.profile = Some(Profile::named_in("Tour Tester", "Chicago"));
+        let real_pickup = app.ctx.world.cities["chicago_il_us"]
+            .locations
+            .iter()
+            .find(|l| !matches!(l.facility_type.as_str(), "travel_center" | "truck_parking"))
+            .expect("Chicago shipper")
+            .name
+            .clone();
+        let leg2 = Job::new(
+            cargo_type("general").expect("general"),
+            15.0,
+            "indianapolis_in_us",
+            "Indianapolis Dock",
+            "columbus_oh_us",
+            175.0,
+            1100.0,
+            10.0,
+        );
+        let mut leg1 = Job::new(
+            cargo_type("general").expect("general"),
+            15.0,
+            "chicago_il_us",
+            &real_pickup,
+            "indianapolis_in_us",
+            185.0,
+            980.0,
+            10.0,
+        );
+        leg1.origin_spoken = "Chicago, Illinois".to_string();
+        leg1.destination_spoken = "Indianapolis, Indiana".to_string();
+        leg1.tour_next_leg = Some(Box::new(leg2.clone()));
+
+        let board = JobBoardState::new(&app.ctx, vec![leg1.clone()]);
+        app.push_state(board);
+        app.dispatch_to_state(&InputEvent::key(Key::Return));
+        assert!(app
+            .state()
+            .is_some_and(|s| s.borrow().as_any().is::<TourOfferState>()));
+        let tour_row0 = app
+            .state()
+            .map(|s| {
+                let borrow = s.borrow();
+                let tour = borrow.as_any().downcast_ref::<TourOfferState>().unwrap();
+                tour.menu().items[0].text(tour, &app.ctx)
+            })
+            .unwrap();
+        assert!(
+            tour_row0.contains("Indianapolis, Indiana, then Columbus, Ohio"),
+            "{tour_row0}"
+        );
+
+        // Escape leaves neither load taken and returns to the board.
+        app.dispatch_to_state(&InputEvent::key(Key::Escape));
+        assert!(app
+            .state()
+            .is_some_and(|s| s.borrow().as_any().is::<JobBoardState>()));
+        assert!(app.ctx.profile.as_ref().unwrap().active_trip.is_none());
+
+        // Accept first leg only drops tour_next_leg and sets tour_leg_number = 0.
+        app.dispatch_to_state(&InputEvent::key(Key::Return));
+        app.dispatch_to_state(&InputEvent::key(Key::Down));
+        app.dispatch_to_state(&InputEvent::key(Key::Return));
+        assert!(app.state().is_some_and(|s| s
+            .borrow()
+            .as_any()
+            .is::<crate::states::driving::DrivingState>()));
+        assert_eq!(
+            ff_core::models::jobs::tour::planned_tour_state(
+                app.ctx.profile.as_ref().unwrap(),
+                None,
+                Some(app.ctx.world),
+            ),
+            ff_core::models::jobs::tour::PlannedTourState::Inactive
+        );
+
+        // Now accept both legs and verify FirstLegActive.
+        drop(app);
+        let mut app2 = TestApp::new();
+        app2.ctx.profile = Some(Profile::named_in("Tour Full", "Chicago"));
+        let board2 = JobBoardState::new(&app2.ctx, vec![leg1]);
+        app2.push_state(board2);
+        app2.dispatch_to_state(&InputEvent::key(Key::Return));
+        app2.dispatch_to_state(&InputEvent::key(Key::Return));
+        let active_job = app2.state().and_then(|s| {
+            s.borrow()
+                .as_any()
+                .downcast_ref::<crate::states::driving::DrivingState>()
+                .map(|d| d.job.clone())
+        });
+        assert_eq!(
+            ff_core::models::jobs::tour::planned_tour_state(
+                app2.ctx.profile.as_ref().unwrap(),
+                active_job.as_ref(),
+                Some(app2.ctx.world),
+            ),
+            ff_core::models::jobs::tour::PlannedTourState::FirstLegActive
+        );
     }
 }

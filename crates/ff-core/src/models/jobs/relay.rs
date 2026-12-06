@@ -229,6 +229,7 @@ pub fn best_relay(
                 direct_freight: request.direct_freight,
                 came_from: None,
                 lane_authority: request.lane_authority,
+                ..OfferOptions::default()
             },
         );
         for job in offers {
@@ -356,6 +357,7 @@ fn has_load(world: &World, request: &RelayRequest<'_>, city: &str) -> bool {
                 direct_freight: request.direct_freight,
                 came_from: None,
                 lane_authority: request.lane_authority,
+                ..OfferOptions::default()
             },
         )
         .iter()

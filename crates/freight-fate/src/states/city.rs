@@ -52,13 +52,14 @@ mod choose_carrier;
 mod close_out;
 mod extras;
 pub(crate) mod ferry;
-mod held_load;
+pub(crate) mod held_load;
 mod terminal;
 mod truck_status;
 mod weather;
 
 pub use board::{
-    describe_job, locked_reason, trailer_note, JobBoardState, JobDetailState, JOB_BOARD_INTRO_HELP,
+    describe_job, locked_reason, trailer_note, JobBoardState, JobDetailState, TourOfferState,
+    JOB_BOARD_INTRO_HELP,
 };
 pub use choose_carrier::ChooseCarrierState;
 pub use close_out::CloseOutCareerState;
@@ -430,9 +431,25 @@ pub(crate) fn dispatch_board_jobs(ctx: &mut GameContext) -> (Vec<Job>, String) {
     // terminal: the timetable read on the same calendar.
     let ferry_clock = crate::states::city::ferry::ferry_clock(ctx);
     let now_h = profile(ctx).game_hours;
+    let cal_hours = dispatch_calendar_hours(ctx);
     let mut board = JobBoard::new(world, seed, Some(&hos))
-        .with_calendar_hours(dispatch_calendar_hours(ctx))
+        .with_calendar_hours(cal_hours)
         .with_ferry_clock(now_h, ferry_clock);
+    {
+        let p = profile(ctx);
+        if p.career.deliveries > 0 {
+            board = board.with_game_hours(now_h);
+        }
+        let mut compatible = p.active_trailer_programs();
+        compatible.extend(p.visible_owned_trailers());
+        board = board.with_trailer_programs(compatible);
+        let home = if !p.home_terminal_city.trim().is_empty() {
+            p.home_terminal_city.as_str()
+        } else {
+            p.home_city.as_str()
+        };
+        board = board.with_home_city(home);
+    }
     let mut lever_note = String::new();
     let mut jobs: Option<Vec<Job>> = None;
     if let Some(cache) = cache.as_ref().and_then(Value::as_object) {
@@ -468,12 +485,33 @@ pub(crate) fn dispatch_board_jobs(ctx: &mut GameContext) -> (Vec<Job>, String) {
         Some(jobs) => jobs,
         None => {
             let mut fresh = {
+                let force_tour = ctx.playtest_force_tour_offer;
                 let p = profile(ctx);
                 let endorsements: Vec<&str> = p.career.endorsements().into_iter().collect();
                 // Where the truck came from shapes where dispatch sends it
                 // next: the straight return is damped, cities behind the
                 // truck lean down, so a career traces loops, not bounces.
                 let came_from = came_from_city(world, &p.recent_lanes, &p.current_city);
+                let base_count = enforcement::board_offers_for_band(
+                    board_offer_count(p.career.level()) as i64,
+                    enforcement::standing_band(p),
+                )
+                .max(0) as usize;
+                let doy =
+                    ff_core::models::freight_geography::day_of_year_from_calendar_hours(cal_hours);
+                let origin_key = world.resolve_city_key(&p.current_city);
+                let origin_region = world
+                    .cities
+                    .get(&origin_key)
+                    .map(|c| c.region.as_str())
+                    .unwrap_or("");
+                let count = ff_core::models::freight_geography::scale_board_offer_count(
+                    base_count,
+                    origin_region,
+                    doy,
+                    p.market.seed as u64,
+                    p.market.day,
+                );
                 board.offers(
                     &p.current_city,
                     &endorsements,
@@ -482,20 +520,24 @@ pub(crate) fn dispatch_board_jobs(ctx: &mut GameContext) -> (Vec<Job>, String) {
                         // trust: the band the dispatch trust line speaks, so a
                         // record or debt holding it down holds the board down
                         // too (owner, 2026-09-28).
-                        count: enforcement::board_offers_for_band(
-                            board_offer_count(p.career.level()) as i64,
-                            enforcement::standing_band(p),
-                        )
-                        .max(0) as usize,
+                        count,
                         level: p.career.level(),
                         market: Some(&p.market),
                         carrier_key: Some(&p.carrier_key),
                         direct_freight: p.business_status == INDEPENDENT_AUTHORITY,
                         came_from: came_from.as_deref(),
                         lane_authority: Some(p.lane_authority()),
+                        calendar_hours: cal_hours,
+                        market_seed: p.market.seed as u64,
+                        market_day: p.market.day,
+                        home_city: &p.home_city,
+                        home_terminal_city: &p.home_terminal_city,
+                        hos_mode: &ctx.settings.hos_mode,
+                        force_tour_offer: force_tour,
                     },
                 )
             };
+            ctx.playtest_force_tour_offer = false;
             let relay = relay_load_for_board(ctx, &key, &fresh, (now_h, ferry_clock));
             if let Some(relay) = relay {
                 if !fresh.is_empty() {
@@ -512,9 +554,16 @@ pub(crate) fn dispatch_board_jobs(ctx: &mut GameContext) -> (Vec<Job>, String) {
             }
             lever_note = add_forced_board_job(ctx, &mut board, &mut fresh);
             let mut cache = Map::new();
+            let forced = forced_dispatch_destination();
+            let forced = (!forced.is_empty()).then(|| world.resolve_city_key(&forced));
+            if let Some(tour_job) = held_load::tour_load(profile(ctx), world) {
+                held_load::carry_tour_onto_board(&mut fresh, tour_job, &mut cache, |job| {
+                    forced
+                        .as_ref()
+                        .is_some_and(|key| &world.resolve_city_key(&job.destination) == key)
+                });
+            }
             if let Some(held) = held_load::held_load(profile(ctx), world) {
-                let forced = forced_dispatch_destination();
-                let forced = (!forced.is_empty()).then(|| world.resolve_city_key(&forced));
                 held_load::carry_onto_board(&mut fresh, held, &mut cache, |job| {
                     forced
                         .as_ref()
@@ -734,6 +783,12 @@ fn add_forced_board_job(
                     direct_freight: p.business_status == INDEPENDENT_AUTHORITY,
                     came_from: None,
                     lane_authority: Some(p.lane_authority()),
+                    market_seed: p.market.seed as u64,
+                    market_day: p.market.day,
+                    home_city: &p.home_city,
+                    home_terminal_city: &p.home_terminal_city,
+                    hos_mode: &ctx.settings.hos_mode,
+                    ..OfferOptions::default()
                 },
             )
         })

@@ -626,6 +626,23 @@ impl ArrivalState {
             };
             announcements.extend(cleared);
         }
+        if let Some(next_job) = d.job.tour_next_leg.as_deref() {
+            let world = ctx.world;
+            let here = world.resolve_city_key(&profile_of(ctx).current_city);
+            if world.resolve_city_key(&next_job.origin) == here {
+                let mut next_job = next_job.clone();
+                ff_core::models::jobs::normalize_job_cities(&mut next_job, world);
+                let p = ctx
+                    .profile
+                    .as_mut()
+                    .expect("an active career at settlement");
+                crate::states::city::held_load::stage_tour_continuation(p, world, &next_job);
+                announcements.push(format!(
+                    "Second leg of your tour to {} is waiting on the dispatch board.",
+                    next_job.spoken_destination(),
+                ));
+            }
+        }
         ctx.mark_meaningful_play(MeaningfulPlayReason::DeliveryCompleted);
         ctx.save_profile();
         let occurred_at_ms = SystemTime::now()

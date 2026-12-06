@@ -25,11 +25,14 @@ pub(super) enum HosRestPurpose {
 
 pub(super) enum HosRestChoice {
     NotNeeded,
-    NoReachable,
+    NoReachable {
+        is_cycle: bool,
+    },
     Recommended {
         stop: Box<RoadStop>,
         purpose: HosRestPurpose,
         fallback: bool,
+        is_cycle: bool,
     },
 }
 
@@ -236,17 +239,33 @@ impl DrivingState {
     /// The stop itself comes from the planner, which checks action, parking,
     /// vehicle access, route position, and legal reach.
     pub(super) fn hos_rest_choice(&self, ctx: &GameContext) -> HosRestChoice {
+        self.rest_choice_from_advice(ctx, self.hos_stop_advice(ctx))
+    }
+
+    /// Sleep/cycle-specific recommendation for `StopPlanPurpose::Sleep`, checking
+    /// enforced drive, duty, shift, and cycle limits even when a 30-minute break
+    /// comes slightly earlier.
+    pub(super) fn hos_sleep_rest_choice(&self, ctx: &GameContext) -> HosRestChoice {
+        self.rest_choice_from_advice(ctx, self.hos_sleep_stop_advice(ctx))
+    }
+
+    fn rest_choice_from_advice(
+        &self,
+        ctx: &GameContext,
+        advice: Option<ff_core::models::jobs::hos_stops::HosStopAdvice>,
+    ) -> HosRestChoice {
         if !ctx.settings.hos_planning_hints {
             return HosRestChoice::NotNeeded;
         }
-        let Some(advice) = self.hos_stop_advice(ctx) else {
+        let Some(advice) = advice else {
             return HosRestChoice::NotNeeded;
         };
         if advice.destination_reachable {
             return HosRestChoice::NotNeeded;
         }
+        let is_cycle = advice.limit_kind == "cycle";
         let Some(fallback) = advice.stop.as_ref() else {
-            return HosRestChoice::NoReachable;
+            return HosRestChoice::NoReachable { is_cycle };
         };
         let Some(selected) = advice
             .suggested
@@ -270,6 +289,7 @@ impl DrivingState {
             stop: Box::new(selected.clone()),
             purpose,
             fallback: selected.key() == fallback.key(),
+            is_cycle,
         }
     }
 

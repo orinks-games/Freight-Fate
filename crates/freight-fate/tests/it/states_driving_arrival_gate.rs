@@ -18,7 +18,7 @@ use ff_core::sim::weather::WeatherKind;
 
 use freight_fate::app::testing::TestApp;
 use freight_fate::controller::ControllerButton;
-use freight_fate::playtest::harness::{key_event, PlaytestHarness, StartDelivery};
+use freight_fate::playtest::harness::{key_event, PlaytestHarness, RouteSetup, StartDelivery};
 use freight_fate::states::base::{InputEvent, Key, Menu, State};
 use freight_fate::states::driving::DrivingState;
 use freight_fate::states::driving_core::{
@@ -770,6 +770,26 @@ fn test_moving_in_automatic_marks_the_run_and_a_save_keeps_it() {
     assert!(resumed);
 }
 
+fn joliet_approach_drive(name: &str) -> PlaytestHarness {
+    let mut harness = PlaytestHarness::new();
+    harness.start_route("Chicago", "Joliet", RouteSetup::seeded(7).named(name));
+    harness.with_drive(|drive, _| {
+        drive.tutorial = None;
+        drive.departure_checked = true;
+        drive.trip.hazard_check_mi = 1e9;
+        drive.trip.inspection_check_mi = 1e9;
+        drive.trip.traffic_manager.rolling_bubble = false;
+        drive.trip.set_npc_vehicles(Vec::new());
+        drive.trip.traffic_pressures.clear();
+        drive.trip.zones.retain(|z| z.aadt.is_none());
+        drive.trip.weather.current = WeatherKind::Clear;
+        drive.trip.set_patrols(Vec::new());
+        drive.trip.posts.clear();
+    });
+    harness.clear_speech();
+    harness
+}
+
 #[test]
 fn test_s_off_the_destination_exit_reads_the_approach_not_the_interstate() {
     // R1 review drive, Chicago to Gary, 2026-11-22: off exit 14A, S said
@@ -779,7 +799,7 @@ fn test_s_off_the_destination_exit_reads_the_approach_not_the_interstate() {
     // ran on with. Joliet's end of the leg posts a read 40 on the street the
     // route leaves on (OpenStreetMap, 2026-11-16), so the town stretch ends
     // there rather than taking the state's assumed 30.
-    let mut harness = a_drive("Approach Limit");
+    let mut harness = joliet_approach_drive("Approach Limit");
     harness.with_drive(|drive, _| {
         mark_destination_exit_taken(drive);
         drive.ramp_mi = Some(1.5);
@@ -803,7 +823,7 @@ fn test_off_the_destination_exit_the_dash_and_ramp_cap_go_by_the_number_s_speaks
     // R1 follow-up, 2026-11-22: past the destination exit S gave the
     // approach's 45, while the ramp cap held the ramp's design speed and the
     // dash, off for every ramp, said nothing at any speed.
-    let mut harness = a_drive("Approach Enforced");
+    let mut harness = joliet_approach_drive("Approach Enforced");
     harness.with_drive(|drive, _| {
         mark_destination_exit_taken(drive);
         drive.ramp_mi = Some(0.6);

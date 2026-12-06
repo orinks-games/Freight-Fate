@@ -363,9 +363,11 @@ impl<'w> JobBoard<'w> {
             LoadUrgency::drawn(&seed)
         };
         let fare = fare_for(route, data.load_limits.loaded_length_ft.value)?;
+        let lane_rate = self.lane_rate_for(origin, destination, market);
         let pay = round_py_n(
             base_pay.max(minimum_pay_for_level(miles, level))
                 * mult
+                * lane_rate
                 * direct_mult
                 * urgency.pay_mult()
                 + fare,
@@ -421,6 +423,7 @@ impl<'w> JobBoard<'w> {
             round_py_n(deadline, 1),
         );
         job.market_mult = mult;
+        job.lane_rate_mult = lane_rate;
         job.origin_type = origin_facility.facility_type.clone();
         job.destination_location = destination_facility.name.clone();
         job.destination_type = destination_facility.facility_type.clone();

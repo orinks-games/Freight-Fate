@@ -120,6 +120,7 @@ mod states_city_pickup;
 mod states_city_route_planning;
 mod states_city_shops;
 mod states_cloud_save_states;
+mod states_dispatch_planning;
 mod states_driver_directory;
 mod states_driver_profile;
 mod states_drivers_board;
