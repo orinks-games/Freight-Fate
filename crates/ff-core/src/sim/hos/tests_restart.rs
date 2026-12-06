@@ -32,6 +32,7 @@ fn restart_offer_table() {
     complete.finish_restart("sleeper_berth");
     let rows: Vec<(&str, HosClock, &str, RestartOffer)> = vec![
         ("not enforced", used(us, 70.0), "debug_off", O::None),
+        ("relaxed", used(us, 70.0), "relaxed", O::None),
         ("30 hours left", used(us, 40.0), "realistic", O::None),
         (
             "24 left",
@@ -51,6 +52,7 @@ fn restart_offer_table() {
         ),
         ("complete", complete, "realistic", O::None),
         ("canada not enforced", used(ca, 70.0), "debug_off", O::None),
+        ("canada relaxed", used(ca, 70.0), "relaxed", O::None),
         ("canada 30 left", used(ca, 40.0), "realistic", O::None),
         (
             "canada 24 left",
