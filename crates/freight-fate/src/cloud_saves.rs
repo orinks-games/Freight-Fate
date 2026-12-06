@@ -372,12 +372,13 @@ impl CloudSaves {
         &self.inner.transport
     }
 
-    /// Adopt freshly confirmed credentials (from the setup flow).
+    /// Adopt credentials or park the worker when the server revokes them.
     pub fn set_identity(&self, identity: Option<OnlineIdentity>) {
         let none = identity.is_none();
         *self.inner.identity.lock().unwrap() = identity;
         if none {
-            self.set_enabled(false);
+            self.inner.enabled.store(false, Ordering::SeqCst);
+            self.inner.state.lock().unwrap().pending.clear();
         }
     }
 
@@ -390,6 +391,9 @@ impl CloudSaves {
         self.inner.enabled.store(enabled, Ordering::SeqCst);
         if enabled {
             self.start();
+            if self.inner.threaded {
+                self.inner.wake.set();
+            }
         } else {
             self.inner.stop_worker();
             self.inner.state.lock().unwrap().pending.clear();

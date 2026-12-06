@@ -1,15 +1,21 @@
 //! Port of `tests/test_online_hub.py`: the Online hub, one main-menu home for
 //! the board, account, and sharing.
 
+use std::sync::{mpsc, Arc, Mutex};
+use std::time::Duration;
+
 use crate::states_main_menu_support as menus;
 use crate::states_online_support::*;
 use ff_core::achievements::{achievements_in_category, categories, ACHIEVEMENTS, HIDDEN_NAME};
 use freight_fate::app::testing::TestApp;
+use freight_fate::cloud_saves::{CloudSaves, CloudSavesOptions};
 use freight_fate::controller::ControllerButton;
+use freight_fate::discord_presence::PresenceState;
 use freight_fate::duty_watch::{DutyWatch, DutyWatchOptions, POLL_INTERVAL_S};
 use freight_fate::net::testing::FakeTransport;
 use freight_fate::net::testing::ManualClock;
-use freight_fate::net::NetError;
+use freight_fate::net::{NetError, Transport};
+use freight_fate::online_presence::{OnlinePresence, OnlinePresenceOptions, OnlineReport};
 use freight_fate::states::account_achievements::{
     AccountAchievementCategoryState, AccountAchievementsState,
 };
@@ -661,6 +667,100 @@ fn test_hub_guest_row_forgets_only_an_authoritatively_rejected_sign_in() {
             assert!(menus::is::<GuestSetupState>(&app));
         }
     }
+}
+
+#[test]
+fn test_hub_rejected_sign_in_does_not_wait_for_online_requests() {
+    struct HeldRequest {
+        entered: mpsc::Sender<()>,
+        release: Mutex<mpsc::Receiver<()>>,
+    }
+
+    impl Transport for HeldRequest {
+        fn call(
+            &self,
+            _url: &str,
+            _payload: Option<&Value>,
+            _headers: &[(String, String)],
+            _method: Option<&str>,
+        ) -> Result<Value, NetError> {
+            let _ = self.entered.send(());
+            let _ = self
+                .release
+                .lock()
+                .unwrap()
+                .recv_timeout(Duration::from_secs(8));
+            Err(NetError::http_json(401, &json!({"error": "unauthorized"})))
+        }
+    }
+
+    let (entered, entered_rx) = mpsc::channel();
+    let (release_cloud, cloud_rx) = mpsc::channel();
+    let (release_presence, presence_rx) = mpsc::channel();
+    let mut app = TestApp::new();
+    let account = identity();
+    let _identity = install_identity(&app, Some(&account));
+    let _transport = install_transport(FakeTransport::failing(NetError::http_json(
+        404,
+        &json!({"error": "driver_not_found"}),
+    )));
+    app.ctx.services.cloud = CloudSaves::new(CloudSavesOptions {
+        enabled: true,
+        identity: Some(account.clone()),
+        transport: Arc::new(HeldRequest {
+            entered: entered.clone(),
+            release: Mutex::new(cloud_rx),
+        }),
+        debounce_s: 0.0,
+        data_dir: app.data_dir.path().to_path_buf(),
+        ..CloudSavesOptions::default()
+    });
+    app.ctx.services.online = OnlinePresence::new(OnlinePresenceOptions {
+        enabled: true,
+        identity: Some(account),
+        transport: Arc::new(HeldRequest {
+            entered,
+            release: Mutex::new(presence_rx),
+        }),
+        ..OnlinePresenceOptions::default()
+    });
+    app.ctx.services.cloud.start();
+    app.ctx
+        .services
+        .cloud
+        .queue_backup("Test", json!({"name": "Test"}));
+    app.ctx.services.online.start();
+    app.ctx
+        .services
+        .online
+        .update(Some(OnlineReport::hauling(PresenceState::new(
+            "Driving", "",
+        ))));
+    for _ in 0..2 {
+        entered_rx.recv_timeout(Duration::from_secs(4)).unwrap();
+    }
+
+    let hub = hub(&mut app);
+    move_to::<OnlineHubState>(&mut app, &hub, "Guest driver: off, account connected");
+    with_state::<OnlineHubState, _>(&hub, |state| state.threaded = false);
+    press(&mut app, Key::Return);
+    let (done, done_rx) = mpsc::channel();
+    let release = std::thread::spawn(move || {
+        let finished_while_requests_pending = done_rx.recv_timeout(Duration::from_secs(1)).is_ok();
+        let _ = release_presence.send(());
+        let _ = release_cloud.send(());
+        finished_while_requests_pending
+    });
+    with_state::<OnlineHubState, _>(&hub, |state| Menu::update(state, &mut app.ctx, 0.0));
+    done.send(()).ok();
+    assert!(
+        release.join().unwrap(),
+        "the menu waited on an active request"
+    );
+    assert!(!app.ctx.services.online.enabled());
+    assert!(!app.ctx.services.cloud.enabled());
+    app.ctx.services.online.shutdown();
+    app.ctx.services.cloud.shutdown();
 }
 
 /// `build_items()` rather than the pushed rows: the rows are only populated
