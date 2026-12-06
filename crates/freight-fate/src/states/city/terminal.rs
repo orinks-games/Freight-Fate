@@ -1142,7 +1142,7 @@ impl Menu for CityMenuState {
                  advances 10 hours.",
             ),
         );
-        items.extend(Self::restart_item(ctx));
+        items.extend(Self::restart_items(ctx));
         items.push(
             MenuItem::new("Save game", |s: &mut Self, ctx| s.save(ctx)).help("Saves the career."),
         );

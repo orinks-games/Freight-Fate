@@ -174,7 +174,7 @@ fn terminal_fueling_uses_fatigue_minutes_for_carrier_full_and_partial_fuel() {
 #[test]
 fn test_garage_offers_partial_fuel_and_repairs_when_cash_is_short() {
     let mut app = TestApp::new();
-    career(&mut app, "Partial Garage", "Chicago");
+    career(&mut app, "Partial Garage", "Milwaukee");
     profile_mut(&mut app).business_status = LEASED_OWNER_OPERATOR.to_string();
     app.push_state(GarageState::new());
 
@@ -207,7 +207,7 @@ fn test_garage_offers_partial_fuel_and_repairs_when_cash_is_short() {
 #[test]
 fn test_garage_services_tires_and_wash() {
     let mut app = TestApp::new();
-    career(&mut app, "Maintenance", "Chicago");
+    career(&mut app, "Maintenance", "Milwaukee");
     {
         let p = profile_mut(&mut app);
         p.business_status = LEASED_OWNER_OPERATOR.to_string();
@@ -216,7 +216,15 @@ fn test_garage_services_tires_and_wash() {
         p.set_tire_wear_pct(10.0);
         p.set_road_grime_pct(25.0);
     }
+    app.clear_speech();
     app.push_state(GarageState::new());
+    assert!(
+        !app.main_lines()
+            .iter()
+            .any(|l| l.contains("Home terminal shop discount applied.")),
+        "{:?}",
+        app.main_lines()
+    );
 
     let rows = labels::<GarageState>(&app);
     assert!(rows.iter().any(|t| t.contains("Replace all-season tires")));
@@ -234,7 +242,7 @@ fn test_garage_services_tires_and_wash() {
 #[test]
 fn test_garage_services_brakes_and_engine() {
     let mut app = TestApp::new();
-    career(&mut app, "Maintenance", "Chicago");
+    career(&mut app, "Maintenance", "Milwaukee");
     {
         let p = profile_mut(&mut app);
         p.business_status = LEASED_OWNER_OPERATOR.to_string();
@@ -261,7 +269,7 @@ fn test_garage_services_brakes_and_engine() {
 #[test]
 fn test_garage_partial_brake_service_when_broke() {
     let mut app = TestApp::new();
-    career(&mut app, "Broke", "Chicago");
+    career(&mut app, "Broke", "Milwaukee");
     {
         let p = profile_mut(&mut app);
         p.business_status = LEASED_OWNER_OPERATOR.to_string();
@@ -396,4 +404,153 @@ fn test_garage_help_strings_have_no_double_spaces() {
             "garage help for {label:?} has a double space: {help:?}"
         );
     }
+}
+
+#[test]
+fn test_home_terminal_garage_announces_discount_once_and_discounts_all_services() {
+    use ff_core::models::economy::Economy;
+    use freight_fate::states::city_garage::HOME_GARAGE_DISCOUNT_SHARE;
+
+    let mut app = TestApp::new();
+    career(&mut app, "Home Discount", "Chicago");
+    {
+        let p = profile_mut(&mut app);
+        p.business_status = LEASED_OWNER_OPERATOR.to_string();
+        p.owned_trucks = vec!["rig".to_string()];
+        p.set_money(20_000.0);
+        p.set_truck_damage_pct(10.0);
+        p.set_tire_wear_pct(10.0);
+        p.set_brake_wear_pct(20.0);
+        p.set_engine_wear_pct(30.0);
+        p.set_road_grime_pct(25.0);
+    }
+    app.clear_speech();
+    app.push_state(GarageState::new());
+    let intro = app.main_lines();
+    assert_eq!(
+        intro
+            .iter()
+            .filter(|l| l.as_str() == "Home terminal shop discount applied.")
+            .count(),
+        1,
+        "{intro:?}"
+    );
+
+    // Re-entering the garage after opening Upgrades must not repeat it.
+    app.clear_speech();
+    select::<GarageState>(&mut app, "Upgrades");
+    key(&mut app, Key::Escape);
+    assert!(
+        !app.main_lines()
+            .iter()
+            .any(|l| l.contains("Home terminal shop discount applied.")),
+        "{:?}",
+        app.main_lines()
+    );
+
+    let disc = |raw: f64| ((raw * (1.0 - HOME_GARAGE_DISCOUNT_SHARE)).round()).max(1.0);
+    let repair_expected = disc(Economy::repair_cost(10.0));
+    let tire_expected = disc(10.0 * 45.0); // 450 * 0.85 = 382.5 -> 383
+    let brake_expected = disc(20.0 * 40.0); // 800 * 0.85 = 680
+    let engine_expected = disc(30.0 * 120.0); // 3600 * 0.85 = 3060
+    let wash_expected = disc(35.0); // 35 * 0.85 = 29.75 -> 30
+
+    let rows = labels::<GarageState>(&app);
+    assert!(
+        rows.iter()
+            .any(|r| r.contains(&format!("for {} dollars", fmt_grouped(repair_expected, 0)))),
+        "{rows:?}"
+    );
+    assert!(
+        rows.iter()
+            .any(|r| r.contains(&format!("for {} dollars", fmt_grouped(tire_expected, 0)))),
+        "{rows:?}"
+    );
+    assert!(
+        rows.iter()
+            .any(|r| r.contains(&format!("for {} dollars", fmt_grouped(brake_expected, 0)))),
+        "{rows:?}"
+    );
+    assert!(
+        rows.iter()
+            .any(|r| r.contains(&format!("for {} dollars", fmt_grouped(engine_expected, 0)))),
+        "{rows:?}"
+    );
+    assert!(
+        rows.iter()
+            .any(|r| r.contains(&format!("for {} dollars", fmt_grouped(wash_expected, 0)))),
+        "{rows:?}"
+    );
+
+    let mut expected_cash = 20_000.0;
+    with_state_mut::<GarageState, _>(&mut app, |g, ctx| g.repair(ctx));
+    expected_cash -= repair_expected;
+    approx(profile(&app).money(), expected_cash);
+    assert_eq!(profile(&app).truck_damage_pct(), 0.0);
+
+    with_state_mut::<GarageState, _>(&mut app, |g, ctx| g.service_tires(ctx));
+    expected_cash -= tire_expected;
+    approx(profile(&app).money(), expected_cash);
+    assert_eq!(profile(&app).tire_wear_pct(), 0.0);
+
+    with_state_mut::<GarageState, _>(&mut app, |g, ctx| g.service_brakes(ctx));
+    expected_cash -= brake_expected;
+    approx(profile(&app).money(), expected_cash);
+    assert_eq!(profile(&app).brake_wear_pct(), 0.0);
+
+    with_state_mut::<GarageState, _>(&mut app, |g, ctx| g.service_engine(ctx));
+    expected_cash -= engine_expected;
+    approx(profile(&app).money(), expected_cash);
+    assert_eq!(profile(&app).engine_wear_pct(), 0.0);
+
+    with_state_mut::<GarageState, _>(&mut app, |g, ctx| g.wash_truck(ctx));
+    expected_cash -= wash_expected;
+    approx(profile(&app).money(), expected_cash);
+    assert_eq!(profile(&app).road_grime_pct(), 0.0);
+}
+
+#[test]
+fn test_company_driver_at_home_terminal_does_not_announce_shop_discount() {
+    let mut app = TestApp::new();
+    career(&mut app, "Company Home", "Chicago");
+    profile_mut(&mut app).business_status = COMPANY_DRIVER.to_string();
+    app.clear_speech();
+    app.push_state(GarageState::new());
+    assert!(
+        !app.main_lines()
+            .iter()
+            .any(|l| l.contains("Home terminal shop discount applied.")),
+        "{:?}",
+        app.main_lines()
+    );
+}
+
+#[test]
+fn test_own_authority_with_blank_terminal_gets_discount_at_home_city() {
+    use ff_core::models::business::INDEPENDENT_AUTHORITY;
+
+    let mut app = TestApp::new();
+    career(&mut app, "Authority Home", "Austin");
+    {
+        let p = profile_mut(&mut app);
+        p.business_status = INDEPENDENT_AUTHORITY.to_string();
+        p.carrier_key.clear();
+        p.carrier_name.clear();
+        p.home_terminal_city.clear();
+        p.home_city = "austin_tx_us".to_string();
+        p.owned_trucks = vec!["rig".to_string()];
+        p.set_money(1_000.0);
+        p.set_road_grime_pct(40.0);
+    }
+    app.clear_speech();
+    app.push_state(GarageState::new());
+    assert!(
+        app.main_lines()
+            .iter()
+            .any(|l| l == "Home terminal shop discount applied."),
+        "{:?}",
+        app.main_lines()
+    );
+    with_state_mut::<GarageState, _>(&mut app, |g, ctx| g.wash_truck(ctx));
+    approx(profile(&app).money(), 1_000.0 - 30.0);
 }

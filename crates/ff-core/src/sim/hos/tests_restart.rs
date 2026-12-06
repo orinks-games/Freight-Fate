@@ -39,7 +39,7 @@ fn restart_offer_table() {
             "realistic",
             O::Fresh { hours: 34 },
         ),
-        ("blown", used(us, 70.0), "relaxed", O::Fresh { hours: 34 }),
+        ("blown", used(us, 70.0), "realistic", O::Fresh { hours: 34 }),
         (
             "blown, 10 rested",
             ten_rested_us,
@@ -313,7 +313,13 @@ fn motel_restart_rows_name_the_room_and_its_nights() {
         )
     );
     assert_eq!(O::None.label(P::Motel), None);
+    assert_eq!(O::None.menu_label(P::Motel), None);
+    assert_eq!(fresh.menu_label(P::Terminal), fresh.label(P::Terminal));
+    assert_eq!(fresh.menu_label(P::Motel), fresh.label(P::Motel));
+    assert_eq!(fresh.menu_label(P::Lot), fresh.label(P::Lot));
     assert_eq!(P::Motel.duty_status(), "off_duty");
+    assert_eq!(P::Terminal.duty_status(), "off_duty");
+    assert_eq!(P::Lot.duty_status(), "off_duty");
     assert_eq!(P::Sleeper.duty_status(), "sleeper_berth");
 }
 

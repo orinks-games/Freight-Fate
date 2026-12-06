@@ -16,7 +16,9 @@
 
 use crate::data::world::World;
 use crate::data::world_models::HomeTerminal;
+use crate::models::business_constants::INDEPENDENT_AUTHORITY;
 use crate::models::carriers::{hiring_carrier, Carrier};
+use crate::sim::timezones::{city_zone, TimeZone, EASTERN};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ParkedKind {
@@ -271,6 +273,66 @@ pub fn carrier_home_terminal(
             let home = carrier.home_terminal_city(world, home_terminal_city)?;
             carrier.home_terminal(world, &home)
         })
+}
+
+/// Whether the truck is in the driver's home city or home terminal city for
+/// a free home restart: true when `current_city` resolves to a non-empty
+/// `home_city` or a non-empty `home_terminal_city`.
+pub fn is_at_home_for_restart(
+    world: &World,
+    current_city: &str,
+    home_city: &str,
+    home_terminal_city: &str,
+) -> bool {
+    let here = world.resolve_city_key(current_city);
+    if here.is_empty() {
+        return false;
+    }
+    (!home_city.trim().is_empty() && here == world.resolve_city_key(home_city))
+        || (!home_terminal_city.trim().is_empty()
+            && here == world.resolve_city_key(home_terminal_city))
+}
+
+/// Whether the truck is at its home terminal for terminal shop perks: true
+/// when `current_city` matches `home_terminal_city`, or `home_city` under
+/// own authority when `home_terminal_city` is blank.
+pub fn is_at_home_terminal(
+    world: &World,
+    current_city: &str,
+    home_terminal_city: &str,
+    home_city: &str,
+    business_status: &str,
+) -> bool {
+    let here = world.resolve_city_key(current_city);
+    if here.is_empty() {
+        return false;
+    }
+    if !home_terminal_city.trim().is_empty() {
+        return here == world.resolve_city_key(home_terminal_city);
+    }
+    matches!(business_status, INDEPENDENT_AUTHORITY | "own_authority")
+        && !home_city.trim().is_empty()
+        && here == world.resolve_city_key(home_city)
+}
+
+/// The ELD and logbook display time zone: `home_terminal_city` when
+/// non-empty and resolved in `world`, else `home_city`, else `fallback_city`,
+/// else [`EASTERN`].
+pub fn eld_time_zone(
+    world: &World,
+    home_terminal_city: &str,
+    home_city: &str,
+    fallback_city: &str,
+) -> TimeZone {
+    for candidate in [home_terminal_city, home_city, fallback_city] {
+        if candidate.trim().is_empty() {
+            continue;
+        }
+        if let Ok(city) = world.city(candidate) {
+            return city_zone(city);
+        }
+    }
+    EASTERN
 }
 
 #[cfg(test)]
@@ -607,5 +669,117 @@ mod tests {
             "chicago_il_us"
         )
         .is_none());
+    }
+
+    #[test]
+    fn test_is_at_home_for_restart_checks_home_city_and_home_terminal_city() {
+        let world = get_world();
+        assert!(is_at_home_for_restart(
+            world,
+            "Austin",
+            "austin_tx_us",
+            "chicago_il_us"
+        ));
+        assert!(is_at_home_for_restart(
+            world,
+            "chicago_il_us",
+            "Austin",
+            "Chicago"
+        ));
+        assert!(is_at_home_for_restart(
+            world,
+            "Chicago",
+            "",
+            "chicago_il_us"
+        ));
+        assert!(!is_at_home_for_restart(
+            world,
+            "Milwaukee",
+            "austin_tx_us",
+            "chicago_il_us"
+        ));
+        assert!(!is_at_home_for_restart(world, "Chicago", "", ""));
+        assert!(!is_at_home_for_restart(
+            world,
+            "",
+            "austin_tx_us",
+            "chicago_il_us"
+        ));
+    }
+
+    #[test]
+    fn test_is_at_home_terminal_respects_business_status_and_blank_terminal() {
+        let world = get_world();
+        assert!(is_at_home_terminal(
+            world,
+            "Chicago",
+            "chicago_il_us",
+            "austin_tx_us",
+            COMPANY_DRIVER,
+        ));
+        assert!(is_at_home_terminal(
+            world,
+            "chicago_il_us",
+            "Chicago",
+            "austin_tx_us",
+            crate::models::business_constants::LEASED_OWNER_OPERATOR,
+        ));
+        // Home city does not count as home terminal while a carrier terminal
+        // city is set or for company/leased drivers.
+        assert!(!is_at_home_terminal(
+            world,
+            "Austin",
+            "chicago_il_us",
+            "austin_tx_us",
+            COMPANY_DRIVER,
+        ));
+        assert!(!is_at_home_terminal(
+            world,
+            "Austin",
+            "",
+            "austin_tx_us",
+            COMPANY_DRIVER,
+        ));
+        // Own authority falls back to home_city when home_terminal_city is blank.
+        assert!(is_at_home_terminal(
+            world,
+            "Austin",
+            "",
+            "austin_tx_us",
+            INDEPENDENT_AUTHORITY,
+        ));
+        assert!(is_at_home_terminal(
+            world,
+            "Austin",
+            "",
+            "austin_tx_us",
+            "own_authority",
+        ));
+        assert!(!is_at_home_terminal(
+            world,
+            "Austin",
+            "chicago_il_us",
+            "austin_tx_us",
+            INDEPENDENT_AUTHORITY,
+        ));
+    }
+
+    #[test]
+    fn test_eld_time_zone_prefers_home_terminal_then_home_city_then_fallback() {
+        use crate::sim::timezones::{CENTRAL, MOUNTAIN, PACIFIC};
+        let world = get_world();
+        assert_eq!(
+            eld_time_zone(world, "Chicago", "denver_co_us", "los_angeles_ca_us"),
+            CENTRAL
+        );
+        assert_eq!(
+            eld_time_zone(world, "", "Denver", "los_angeles_ca_us"),
+            MOUNTAIN
+        );
+        assert_eq!(
+            eld_time_zone(world, "unknown_city", "", "Los Angeles"),
+            PACIFIC
+        );
+        assert_eq!(eld_time_zone(world, "", "unknown_city", ""), EASTERN);
     }
 }
