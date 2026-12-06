@@ -231,6 +231,11 @@ pub fn resume_session(data_dir: &Path) {
     }
 }
 
+/// Whether the last run crashed and the offer has not been taken yet.
+pub fn crash_offer_pending() -> bool {
+    CRASH_OFFER.load(Ordering::SeqCst)
+}
+
 /// Whether the last run crashed and nobody has been offered a report yet.
 /// True at most once per process.
 pub fn take_crash_offer() -> bool {

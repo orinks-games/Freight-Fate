@@ -194,10 +194,12 @@ impl AppPlace {
         use AppPlace::*;
         match (self, event) {
             // The first sight of an app started out of view: the run is
-            // tracked from here, and the sound session (refused while out of
-            // view) is asked for again. The first screen is still being read,
-            // so it is not read twice.
-            (Launching, DidBecomeActive) => (Active, &[ResumeReportSession, WakeAudio]),
+            // tracked from here, the sound session (refused while out of
+            // view) is asked for again, and the screen is read. The game
+            // skips that read when the first screen is still being read.
+            (Launching, DidBecomeActive) => {
+                (Active, &[ResumeReportSession, WakeAudio, ReadScreenAgain])
+            }
             (Launching, WillEnterForeground) => (Inactive, &[ResumeReportSession]),
             (Launching, WillResignActive) => (
                 Inactive,
@@ -318,7 +320,7 @@ mod tests {
     ];
     const FOREGROUND: &[AppAction] = &[ResumeReportSession, RestoreStopSave];
     const END: &[AppAction] = &[EndReportSession];
-    const FIRST_SIGHT: &[AppAction] = &[ResumeReportSession, WakeAudio];
+    const FIRST_SIGHT: &[AppAction] = &[ResumeReportSession, WakeAudio, ReadScreenAgain];
     const TRACK: &[AppAction] = &[ResumeReportSession];
     const TRACK_AND_LEAVE: &[AppAction] = &[ResumeReportSession, ReleaseControls, PauseDrive];
     const BACK_FROM_BACKGROUND: &[AppAction] = &[
@@ -575,8 +577,7 @@ mod tests {
 
     /// Started by iOS ahead of the player and suspended out of view: the
     /// run is never tracked, so its end is not offered as a crash. Opened
-    /// later, it is tracked from the first sight, read once, and the
-    /// first screen of a plain launch is not read twice.
+    /// later, it is tracked from the first sight and read once.
     #[test]
     fn a_run_started_out_of_view_is_tracked_from_its_first_sight() {
         let from_launch = |events: &[AppEvent]| {
@@ -595,10 +596,11 @@ mod tests {
 
         let (state, actions) = from_launch(&[DidBecomeActive]);
         assert_eq!(state, AppLifecycle::default());
-        assert_eq!(actions, [ResumeReportSession, WakeAudio]);
+        assert_eq!(actions, [ResumeReportSession, WakeAudio, ReadScreenAgain]);
         // SDL and the iOS bridge can both report the first activation.
         let (_, actions) = from_launch(&[DidBecomeActive, DidBecomeActive]);
         assert_eq!(count(&actions, ResumeReportSession), 1);
+        assert_eq!(count(&actions, ReadScreenAgain), 1);
 
         let (state, actions) = from_launch(&[WillEnterForeground, DidBecomeActive]);
         assert_eq!(state, AppLifecycle::default());

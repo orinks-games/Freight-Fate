@@ -8,7 +8,7 @@
 //! agent server sends the same events by name, so a drive can leave and come
 //! back headless.
 
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::OnceLock;
 use std::time::{Duration, Instant};
 
 use ff_core::app_lifecycle::{AppAction, AppEvent, AppLifecycle, AppPlace};
@@ -17,31 +17,49 @@ use serde_json::Value;
 use super::App;
 use crate::states::driving::DrivingState;
 
-/// Set once at boot when the app started without being on screen.
-static STARTED_OUT_OF_SIGHT: AtomicBool = AtomicBool::new(false);
+/// When the app started without being on screen, set once at boot.
+static LAUNCHED_OUT_OF_SIGHT: OnceLock<Instant> = OnceLock::new();
 
 /// How often the sound device's opener looks again for the app on screen.
 const ON_SCREEN_POLL: Duration = Duration::from_millis(50);
 
+/// An app seen this soon after an out-of-view start is a plain launch still
+/// reading its first screen; seen later, iOS started it ahead of the player
+/// (prewarming) and the first screen was read to nobody.
+const FIRST_SCREEN_FRESH: Duration = Duration::from_secs(2);
+
 /// At boot, after [`native::install`]: an app started out of view (iOS
 /// prewarming) is not tracked for problem reports until it comes forward,
-/// because iOS can suspend and end it there without a notification.
+/// because iOS can suspend and end it there without a notification. An
+/// earlier crash not yet offered keeps its marker, so a launch iOS discards
+/// unseen still leaves the offer for the next one.
 pub(crate) fn note_launch_place() {
     if native::seen_on_screen() {
         return;
     }
-    STARTED_OUT_OF_SIGHT.store(true, Ordering::SeqCst);
+    let _ = LAUNCHED_OUT_OF_SIGHT.set(Instant::now());
+    if crate::problem_reports::crash_offer_pending() {
+        log::info!("app lifecycle: started out of view; the earlier crash stays marked");
+        return;
+    }
     log::info!("app lifecycle: started out of view; the run is tracked once it is on screen");
     crate::problem_reports::end_session();
 }
 
 /// Where a new game's lifecycle starts, as [`note_launch_place`] found it.
 pub(crate) fn at_launch() -> AppLifecycle {
-    if STARTED_OUT_OF_SIGHT.load(Ordering::SeqCst) {
+    if LAUNCHED_OUT_OF_SIGHT.get().is_some() {
         AppLifecycle::launching()
     } else {
         AppLifecycle::default()
     }
+}
+
+/// Whether `action`, on leaving [`AppPlace::Launching`] `since_launch`
+/// after boot, still runs: the first screen is read again only when it was
+/// read out of view long before.
+fn runs_on_first_sight(action: AppAction, since_launch: Duration) -> bool {
+    action != AppAction::ReadScreenAgain || since_launch >= FIRST_SCREEN_FRESH
 }
 
 /// `open`, run once the app has been on screen. iOS refuses to start sound
@@ -100,8 +118,15 @@ impl App {
             self.app_lifecycle.key(),
             next.key()
         );
+        let first_sight = self.app_lifecycle.place == AppPlace::Launching;
         self.app_lifecycle = next;
+        let since_launch = LAUNCHED_OUT_OF_SIGHT
+            .get()
+            .map_or(Duration::MAX, Instant::elapsed);
         for &action in actions {
+            if first_sight && !runs_on_first_sight(action, since_launch) {
+                continue;
+            }
             self.apply_app_action(action);
         }
     }
@@ -316,7 +341,8 @@ mod tests {
     use std::sync::Arc;
     use std::time::Duration;
 
-    use super::open_when;
+    use super::{open_when, runs_on_first_sight};
+    use ff_core::app_lifecycle::AppAction;
 
     #[test]
     fn the_opener_waits_until_the_app_is_on_screen() {
@@ -336,6 +362,18 @@ mod tests {
         on_screen.store(true, Ordering::SeqCst);
         opener.join().unwrap();
         assert!(opened.load(Ordering::SeqCst));
+    }
+
+    /// A plain launch seen at once is still reading its first screen; one
+    /// iOS prewarmed and the player opened later hears it read again.
+    #[test]
+    fn the_first_screen_is_read_again_only_after_a_prewarmed_start() {
+        let soon = Duration::from_millis(300);
+        let later = Duration::from_secs(90);
+        assert!(!runs_on_first_sight(AppAction::ReadScreenAgain, soon));
+        assert!(runs_on_first_sight(AppAction::ReadScreenAgain, later));
+        assert!(runs_on_first_sight(AppAction::ResumeReportSession, soon));
+        assert!(runs_on_first_sight(AppAction::WakeAudio, soon));
     }
 
     #[test]
