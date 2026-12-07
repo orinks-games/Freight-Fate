@@ -10035,6 +10035,36 @@ msgstr "{label} がないか無効です"
 msgid "{label} must be an ISO-8601 timestamp with timezone"
 msgstr "{label} はタイムゾーン付きの ISO-8601 タイムスタンプでなければなりません"
 
+msgid "produce"
+msgstr ""
+
+msgid "harvest"
+msgstr ""
+
+#. placeholders: {region}
+msgid "Produce season is lifting outbound freight in {region}."
+msgstr ""
+
+#. placeholders: {region}
+msgid "Harvest season is lifting outbound freight in {region}."
+msgstr ""
+
+#. placeholders: {region}
+msgid "Holiday retail shipping is lifting outbound freight in {region}."
+msgstr ""
+
+#. placeholders: {region}
+msgid "Holiday retail deliveries are heavy into {region}."
+msgstr ""
+
+#. placeholders: {region}
+msgid "Outbound freight in {region} is strong."
+msgstr ""
+
+#. placeholders: {region}
+msgid "Outbound freight in {region} is thin."
+msgstr ""
+
 msgid " at an impound lot"
 msgstr " 車両保管所で"
 
@@ -10220,6 +10250,9 @@ msgstr "{unwrap_or_else}の貨物市場"
 msgid "{name} yard"
 msgstr "{name}のヤード"
 
+msgid "realistic"
+msgstr "リアル"
+
 msgid "general freight"
 msgstr "一般貨物"
 
@@ -10332,6 +10365,15 @@ msgstr "、10時間睡眠{sleeps}回"
 #. one clause of a longer line
 msgid "{sleeps} 10-hour sleep"
 msgstr "10時間睡眠{sleeps}回"
+
+#. placeholders: {restarts}, {f}, {s_ending}
+msgid ", {restarts} {f}-hour restart{s_ending}"
+msgstr ""
+
+#. placeholders: {restarts}, {f}
+#. one clause of a longer line
+msgid "{restarts} {f}-hour restart"
+msgstr ""
 
 #. placeholders: {break_stop_count}, {sleep_stop_count}
 msgid " Break stops: {break_stop_count}. Sleep stops: {sleep_stop_count}."
@@ -12643,6 +12685,9 @@ msgstr "目立つ"
 msgid "subtle"
 msgstr "控えめ"
 
+msgid "rare"
+msgstr ""
+
 msgid "alpha"
 msgstr "アルファ"
 
@@ -12682,9 +12727,6 @@ msgstr "強い"
 
 msgid "custom"
 msgstr "カスタム"
-
-msgid "realistic"
-msgstr "リアル"
 
 msgid "balanced"
 msgstr "バランス"
@@ -13330,6 +13372,15 @@ msgstr "前回8時間休んでから、20時間走っていました"
 msgid "US hours rules."
 msgstr ""
 
+#. placeholders: {duration_text}
+msgid "US hours rules. {duration_text} of driving left."
+msgstr ""
+
+#. placeholders: {duration_text}
+#. one sentence of a longer line
+msgid "{duration_text} of driving left."
+msgstr ""
+
 #. placeholders: {duration_text}, {duration_text2}
 msgid ""
 "US hours rules. {duration_text} of driving and {duration_text2} on duty "
@@ -13369,6 +13420,21 @@ msgstr "ELD ステータス: スリーパー。"
 msgid "ELD status {replace}."
 msgstr "ELD ステータス: {replace}。"
 
+#. placeholders: {duration_text}
+msgid "Hours of service: {duration_text} of driving left."
+msgstr ""
+
+#. placeholders: {duration_text}
+msgid ""
+"Hours of service: {duration_text} of driving left, 30-minute break overdue."
+msgstr ""
+
+#. placeholders: {duration_text}, {duration_text2}
+msgid ""
+"Hours of service: {duration_text} of driving left, 30-minute break due in "
+"{duration_text2}."
+msgstr ""
+
 #. placeholders: {duration_text}, {duration_text2}
 msgid ""
 "Hours of service: {duration_text} of driving left, {duration_text2} left in "
@@ -13386,6 +13452,9 @@ msgstr ""
 #. placeholders: {duration_text}, {duration_text2}
 msgid "Cycle: {duration_text} of 70 hours used, {duration_text2} left."
 msgstr "サイクル：70時間のうち{duration_text}を使用、残り{duration_text2}。"
+
+msgid "Safe-parking grace active to the nearest rest stop."
+msgstr ""
 
 msgid "your 80-hour cycle is used up"
 msgstr "80時間のサイクルを使い切りました"
@@ -13418,15 +13487,31 @@ msgstr "運転時間規制：上限を過ぎています。{advice}"
 msgid "Alaska hours rules."
 msgstr "Alaskaの運転時間規制。"
 
+#. placeholders: {duration_text}
+msgid "Alaska hours rules. {duration_text} of driving left."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Canadian hours rules."
+msgstr "カナダの運転時間規制。"
+
+#. placeholders: {duration_text}
+msgid "Canadian hours rules. {duration_text} of driving left."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "North of 60 hours rules."
+msgstr "北緯60度以北の運転時間規制。"
+
+#. placeholders: {duration_text}
+msgid "North of 60 hours rules. {duration_text} of driving left."
+msgstr ""
+
 #. placeholders: {duration_text}, {duration_text2}
 msgid ""
 "Alaska hours rules. {duration_text} of driving and {duration_text2} on duty "
 "left."
 msgstr "Alaskaの運転時間規制。運転は残り{duration_text}、勤務は残り{duration_text2}。"
-
-#. one sentence of a longer line
-msgid "Canadian hours rules."
-msgstr "カナダの運転時間規制。"
 
 #. placeholders: {duration_text}, {duration_text2}, {duration_text3}
 msgid ""
@@ -13443,10 +13528,6 @@ msgid ""
 "of shift left."
 msgstr "運転は残り{duration_text}、勤務は残り{duration_text2}、勤務枠は残り{duration_text3}。"
 
-#. one sentence of a longer line
-msgid "North of 60 hours rules."
-msgstr "北緯60度以北の運転時間規制。"
-
 #. placeholders: {duration_text}, {duration_text2}, {duration_text3}
 msgid ""
 "North of 60 hours rules. {duration_text} of driving, {duration_text2} on "
@@ -13460,26 +13541,37 @@ msgid ""
 " Cycle: {duration_text} used of {duration_text2}, {duration_text3} left."
 msgstr " サイクル：{duration_text2}のうち{duration_text}を使用、残り{duration_text3}。"
 
-# leave empty: a frame around whole sentences; the ELD status and hours sentences translate whole without it, and the frame left "ELD:" in front
-#. placeholders: {lead}, {status}, {cycle_clause}, {suffix}
-msgid "{lead} ELD status {status}.{cycle_clause}{suffix}"
+msgid " Safe-parking grace active to the nearest rest stop."
+msgstr ""
+
+#. placeholders: {lead}, {status}, {cycle_clause}, {suffix}, {grace}
+msgid "{lead} ELD status {status}.{cycle_clause}{suffix}{grace}"
 msgstr ""
 
 #. placeholders: {duration_text}
 msgid "Driving left: {duration_text}."
 msgstr "残り運転時間：{duration_text}。"
 
-#. placeholders: {duration_text}
-msgid "Duty window left: {duration_text}."
-msgstr "勤務枠の残り：{duration_text}。"
+msgid "30-minute break overdue."
+msgstr ""
 
 #. placeholders: {duration_text}
 msgid "30-minute break due in {duration_text}."
 msgstr "30分の休憩まで{duration_text}。"
 
 #. placeholders: {duration_text}
+msgid "Duty window left: {duration_text}."
+msgstr "勤務枠の残り：{duration_text}。"
+
+#. placeholders: {duration_text}
 msgid "Duty window closes in {duration_text}."
 msgstr "勤務枠が終わるまで{duration_text}。"
+
+msgid "Out of hours. Safe-parking grace active to the nearest rest stop."
+msgstr ""
+
+msgid "Out of hours."
+msgstr "時間切れです。"
 
 msgid "At the wheel: no driving yet"
 msgstr "運転済み時間：まだ運転していません"
@@ -13498,9 +13590,6 @@ msgstr "{driven}運転"
 #. placeholders: {spent}, {duration_text}
 msgid "At the wheel so far: {spent}, {duration_text} on duty this shift"
 msgstr "これまでの運転済み時間：{spent}、この勤務での勤務時間{duration_text}"
-
-msgid "Out of hours."
-msgstr "時間切れです。"
 
 msgid "nothing yet"
 msgstr "まだなし"
@@ -13610,6 +13699,20 @@ msgstr "勤務時間の残り：{duration_text}"
 msgid "Shift time left: {duration_text}"
 msgstr "勤務枠の残り：{duration_text}"
 
+msgid ", break overdue"
+msgstr "、休憩の期限切れ"
+
+#. one clause of a longer line
+msgid "break overdue"
+msgstr "休憩が遅れています"
+
+msgid ". Your 30-minute break is overdue and comes first"
+msgstr "。30分休憩の期限が過ぎているので、そちらが先です"
+
+#. placeholders: {text}
+msgid "{text}. Safe-parking grace active to the nearest rest stop."
+msgstr ""
+
 #. placeholders: {duration_text}
 msgid "Duty window closes in {duration_text}"
 msgstr "勤務枠が終わるまで{duration_text}"
@@ -13621,16 +13724,6 @@ msgstr "勤務枠{duration_text}、{drive_text}"
 #. placeholders: {drive_text}, {duration_text}
 msgid "{drive_text}, duty window {duration_text}"
 msgstr "{drive_text}、勤務枠{duration_text}"
-
-msgid ", break overdue"
-msgstr "、休憩の期限切れ"
-
-#. one clause of a longer line
-msgid "break overdue"
-msgstr "休憩が遅れています"
-
-msgid ". Your 30-minute break is overdue and comes first"
-msgstr "。30分休憩の期限が過ぎているので、そちらが先です"
 
 msgid "your Alaska driving limit runs out"
 msgstr "Alaskaの運転時間の上限が尽きる"
@@ -13929,6 +14022,14 @@ msgstr ""
 #. placeholders: {duration_text}
 msgid ""
 "Your cycle is still used up. Rest {duration_text} more to restart it."
+msgstr ""
+
+msgid ""
+"Out of hours after unloading. Safe-parking grace active to the nearest rest "
+"stop."
+msgstr ""
+
+msgid "Passed safe parking without stopping. Safe-parking grace ended."
 msgstr ""
 
 msgid "2 hours"
@@ -17925,10 +18026,11 @@ msgid ""
 "base {base_country}"
 msgstr ""
 
-#. placeholders: {map_or}, {key}, {restart_remaining_min}, {key2}
+#. placeholders: {map_or}, {key}, {restart_remaining_min}, {key2}, {key3}, {tour}
 msgid ""
 "cycle_left {map_or}; restart_offer {key}; restart_rest_left "
-"{restart_remaining_min} min; hos_rules {key2}"
+"{restart_remaining_min} min; hos_rules {key2}; safe_parking_grace={key3}; "
+"planned_tour={tour}"
 msgstr ""
 
 msgid "unenforced"
@@ -20532,6 +20634,10 @@ msgstr ""
 "この積荷は配車係が割り当てたものです。受けると、まず空荷で積み込み先へ向かいます。積み込み後は、「ルート計画」で休憩、給油、通行料、天気を確認できます。"
 
 #. placeholders: {describe}
+msgid "Tour second leg: Assigned load: {describe}"
+msgstr ""
+
+#. placeholders: {describe}
 msgid "Assigned load: {describe}"
 msgstr "割り当てられた積荷：{describe}"
 
@@ -20625,12 +20731,24 @@ msgid "Recommended dispatch, a load out of {state}: {label}"
 msgstr ""
 
 #. placeholders: {label}
+msgid "Recommended dispatch, heads toward your home terminal: {label}"
+msgstr ""
+
+#. placeholders: {label}
+msgid "Recommended dispatch, heads toward your home city: {label}"
+msgstr ""
+
+#. placeholders: {label}
 msgid "Recommended dispatch: {label}"
 msgstr "おすすめの配車：{label}"
 
 #. placeholders: {recommendation}, {label}
 msgid "Recommended dispatch, {recommendation}: {label}"
 msgstr "おすすめの配車、{recommendation}：{label}"
+
+#. placeholders: {with_rec}
+msgid "Tour second leg: {with_rec}"
+msgstr ""
 
 msgid "Every load needs an extra rest on your current hours. "
 msgstr "今の運転時間だと、どの積荷にも追加の休息が必要です。"
@@ -20771,6 +20889,49 @@ msgstr ""
 "{origin_facility_text}から{destination_facility_text}への貨物の依頼です。荷積みのあと、ルート計画で休憩"
 "、燃料、通行料、天気が確認できます。"
 
+msgid "Planned two-load tour"
+msgstr ""
+
+msgid "Enter accepts your choice. Escape returns to the dispatch board."
+msgstr ""
+
+#. placeholders: {dest1}, {dest2}
+msgid "Accept two-load tour ({dest1}, then {dest2})"
+msgstr ""
+
+#. placeholders: {dest1}, {dest2}, {pay2}
+msgid ""
+"Dispatches leg 1 to {dest1}, then stages leg 2 to {dest2} for {pay2} "
+"dollars on the dispatch board there."
+msgstr ""
+
+#. placeholders: {dest1}
+msgid "Take first leg only ({dest1})"
+msgstr ""
+
+#. placeholders: {dest1}
+msgid ""
+"Dispatches the load to {dest1} on its own without committing to the second "
+"leg."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Planned two-load tour."
+msgstr ""
+
+#. placeholders: {current}
+msgid "Planned two-load tour. {current}"
+msgstr ""
+
+msgid "This load works you toward home."
+msgstr ""
+
+msgid "Requires a 36-hour restart along the way."
+msgstr ""
+
+msgid "Requires a 34-hour restart along the way."
+msgstr ""
+
 #. placeholders: {hours}
 msgid ""
 "Trip hours: about {hours} driving hours, with the co-driver taking turns "
@@ -20905,6 +21066,14 @@ msgid ""
 "{grouped} dollars."
 msgstr "{prefix}{destination}への空荷回送、{distance_text}。報酬は{grouped}ドル。"
 
+#. placeholders: {appointment_text}
+msgid "Ready {appointment_text}."
+msgstr ""
+
+#. placeholders: {dest}, {grouped}
+msgid "Planned two-load tour: next leg to {dest}, {grouped} dollars."
+msgstr ""
+
 #. placeholders: {town}
 msgid "By the ferry from {town}"
 msgstr ""
@@ -20957,9 +21126,44 @@ msgstr "{pay_label}：{grouped}ドル。"
 msgid "Dollars per {distance_unit_text}: {f}."
 msgstr "{distance_unit_text}あたりのドル：{f}。"
 
+#. placeholders: {appointment_text}, {f}
+#. one sentence of a longer line
+msgid "Pickup window: ready {appointment_text}, about {f} hours from now."
+msgstr ""
+
+#. placeholders: {appointment_text}, {f}
+msgid ""
+"Pickup window: ready {appointment_text}, about {f} hours from now. You can "
+"rest first or head to the shipper and wait."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "You can rest first or head to the shipper and wait."
+msgstr ""
+
 #. placeholders: {f}, {appointment_text}
 msgid "Deadline {f} hours after loading, about {appointment_text}."
 msgstr "期限：積み込みから{f}時間、だいたい{appointment_text}。"
+
+#. placeholders: {leg1_dest}, {leg2_dest}, {tons_text}, {cargo_label}, {distance_text}, {grouped}
+msgid ""
+"Planned two-load tour: next leg from {leg1_dest} to {leg2_dest}, "
+"{tons_text} of {cargo_label}, {distance_text}, pays {grouped} dollars."
+msgstr ""
+
+msgid "Ends at your home terminal."
+msgstr ""
+
+msgid "Ends at your home city."
+msgstr ""
+
+#. placeholders: {distance}
+msgid "Leaves you about {distance} from your home terminal."
+msgstr ""
+
+#. placeholders: {distance}
+msgid "Leaves you about {distance} from your home city."
+msgstr ""
 
 #. placeholders: {head}
 #. one sentence of a longer line
@@ -20983,6 +21187,18 @@ msgstr "市場：逼迫しているので、この積荷は普段より高くな
 
 msgid "Market: loose, so this load pays less than usual."
 msgstr "市場：緩いので、この積荷は普段より安くなります。"
+
+#. placeholders: {line}
+msgid "Destination market: {line}"
+msgstr ""
+
+#. placeholders: {pct}
+msgid "Lane rate: pays about {pct} percent above average for this corridor."
+msgstr ""
+
+#. placeholders: {pct}
+msgid "Lane rate: pays about {pct} percent below average for this corridor."
+msgstr ""
 
 #. placeholders: {card_text}
 msgid "Material: {card_text}."
@@ -21850,9 +22066,6 @@ msgstr "運転日誌"
 msgid "Recent logbook entries."
 msgstr "最近の勤務状況記録。"
 
-msgid "Sleep 10 hours"
-msgstr "10時間眠る"
-
 msgid ""
 "Fresh hours of service. Sleep takes off 8 points of fatigue an hour. Clock "
 "advances 10 hours."
@@ -21926,8 +22139,23 @@ msgstr "すでにバックアップ済みです。クラウドのコピーはこ
 msgid "The backup will keep retrying in the background."
 msgstr "バックアップはバックグラウンドで再試行を続けます。"
 
+msgid "Not enough money for a motel room."
+msgstr ""
+
 msgid "cycle restart"
 msgstr ""
+
+#. placeholders: {grouped}
+#. one sentence of a longer line
+msgid "Motel, {grouped} dollars."
+msgstr ""
+
+#. placeholders: {grouped}, {rested_line}
+msgid "Motel, {grouped} dollars. {rested_line}"
+msgstr ""
+
+msgid "Sleep 10 hours"
+msgstr "10時間眠る"
 
 msgid ""
 "Until level 9, dispatch matches a spare to each load, and each spare keeps "
@@ -23460,6 +23688,12 @@ msgid ""
 "Truck washed for {grouped} dollars. You have {grouped2} dollars left."
 msgstr "{grouped}ドルでトラックを洗車しました。残りは{grouped2}ドルです。"
 
+msgid "Garage."
+msgstr ""
+
+msgid "Home terminal shop discount applied."
+msgstr ""
+
 msgid "Shut down the engine"
 msgstr "エンジンを止める"
 
@@ -23722,6 +23956,43 @@ msgstr "断ったので、ヤードが別のトレーラーを持ってきます
 msgid "{described} The swap cost {f} minutes."
 msgstr "{described}交換に{f}分かかりました。"
 
+msgid "waiting for pickup opening"
+msgstr ""
+
+#. placeholders: {clock}
+#. one sentence of a longer line
+msgid "It is {clock}."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Ready to check in."
+msgstr ""
+
+#. placeholders: {f}
+#. one sentence of a longer line
+msgid "Waited {f} hours until pickup opening."
+msgstr ""
+
+#. placeholders: {f}, {clock}
+msgid ""
+"Waited {f} hours until pickup opening. It is {clock}. Ready to check in."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Choose Wait for pickup to rest until opening."
+msgstr ""
+
+#. placeholders: {when}, {f}
+#. one sentence of a longer line
+msgid "The freight is not ready until {when}, about {f} hours from now."
+msgstr ""
+
+#. placeholders: {when}, {f}
+msgid ""
+"The freight is not ready until {when}, about {f} hours from now. Choose "
+"Wait for pickup to rest until opening."
+msgstr ""
+
 msgid "shipper check-in"
 msgstr "荷主での受付"
 
@@ -23961,6 +24232,13 @@ msgstr "ドックが割り当てられました。"
 #. placeholders: {facility}
 msgid "Arrived at {facility}."
 msgstr "{facility}に到着しました。"
+
+#. placeholders: {when}, {f}
+msgid "Wait for pickup at {when} ({f} hours)"
+msgstr ""
+
+msgid "Rests off duty in the berth until the shipping office opens."
+msgstr ""
 
 msgid "Depart for destination"
 msgstr "目的地に向けて出発する"
@@ -30036,11 +30314,19 @@ msgstr "給油と睡眠の停車を計画しました"
 msgid "Food stop planned"
 msgstr "食事の停車を計画しました"
 
+msgid "Sleep stop planned, the last one before your cycle limit"
+msgstr ""
+
 msgid "Sleep stop planned, the last one before your sleep limit"
 msgstr "睡眠の停車地を計画しました。睡眠の上限までの最後の停車地です"
 
 msgid "Sleep stop planned"
 msgstr "睡眠の停車地を計画しました"
+
+msgid ""
+"Nearest sleep stop planned, but none is reachable before your cycle limit. "
+"Stop somewhere safe sooner"
+msgstr ""
 
 msgid ""
 "Nearest sleep stop planned, but none is reachable before your hours limit. "
@@ -31363,6 +31649,11 @@ msgid ""
 "Dispatch trust bonus: {grouped} dollars for your reputation: "
 "{reputation_text}"
 msgstr "配車係の信頼ボーナス：{grouped}ドル。評判：{reputation_text}"
+
+#. placeholders: {destination}
+msgid ""
+"Second leg of your tour to {destination} is waiting on the dispatch board."
+msgstr ""
 
 #. placeholders: {f}
 msgid " Receiver service after check-in took {f} hours."
@@ -33604,6 +33895,12 @@ msgstr "モーテルの部屋"
 msgid " more"
 msgstr " あと"
 
+msgid "A full 8-hour sleep resets your driving hours."
+msgstr ""
+
+msgid "A full 10-hour sleep resets your driving hours."
+msgstr ""
+
 msgid ""
 "A full 8-hour sleep resets your driving hours and legal driving window."
 msgstr ""
@@ -33621,20 +33918,27 @@ msgid ""
 msgstr "眠っている間は法的な運転可能時間が止まります。この休息だけでは運転時間は戻りません。分割を組にすれば戻ります。"
 
 msgid ""
+"This rest alone does not restore driving time. Pairing the split can."
+msgstr ""
+
+msgid ""
 "This sleep alone does not restore driving time. Your legal driving window "
 "keeps counting until the split is paired."
 msgstr "この睡眠だけでは運転時間は戻りません。分割が組になるまで、法的な運転可能時間は進み続けます。"
+
+msgid ""
+"This sleep alone does not restore driving time until the split is paired."
+msgstr ""
+
+#. placeholders: {f}
+msgid "Afterward, driving allowance is {f} hours."
+msgstr "その後の運転可能時間は{f}時間です。"
 
 #. placeholders: {f}
 msgid ""
 "Afterward, driving allowance is {f} hours, but your legal driving window is "
 "closed."
 msgstr "その後の運転可能時間は{f}時間ですが、法的な運転可能時間の枠は閉じています。"
-
-#. placeholders: {f}
-#. one sentence of a longer line
-msgid "Afterward, driving allowance is {f} hours."
-msgstr "その後の運転可能時間は{f}時間です。"
 
 #. placeholders: {f}, {f2}, {cutoff}
 msgid ""
@@ -37560,6 +37864,10 @@ msgstr " {clock_text}から"
 msgid " at {location}"
 msgstr " {location}で"
 
+#. placeholders: {name}
+msgid "Times in {name}."
+msgstr ""
+
 msgid "Off duty. No logbook entries yet."
 msgstr "非勤務。運転日誌の記録はまだありません。"
 
@@ -38546,6 +38854,12 @@ msgstr "{g}倍"
 msgid "off (developer)"
 msgstr "オフ（開発者用）"
 
+msgid "Rare"
+msgstr ""
+
+msgid "Normal"
+msgstr ""
+
 msgid "Chill"
 msgstr ""
 
@@ -39115,12 +39429,20 @@ msgid "Hours of service: {hos_label}"
 msgstr "運転時間規制：{hos_label}"
 
 msgid ""
-"Realistic: full hours rules and normal road hazards. Relaxed: the same "
-"11-hour drive, 14-hour window, and 30-minute break, with lighter fines, "
-"fewer inspections, and rare road hazards."
+"Relaxed: 11-hour drive limit, 30-minute break, and 10-hour sleep reset (8 "
+"in Canada), with lighter fines, fewer inspections, and no 14-hour shift "
+"window or weekly cap. Realistic: full 11-hour drive, 14-hour shift window, "
+"30-minute break, and 70-hour 8-day cycle."
 msgstr ""
-"リアル：完全な運転時間のルールと通常の道路の危険。ゆったり：同じ11時間の運転、14時間の勤務枠、30分の休憩で、罰金が軽く、検査が少なく、道路の危険も"
-"まれです。"
+
+#. placeholders: {road_hazards_label}
+msgid "Road hazards: {road_hazards_label}"
+msgstr ""
+
+msgid ""
+"Normal keeps standard random road hazards like debris, wildlife, and sudden "
+"obstructions ahead. Rare makes random road hazards much less frequent."
+msgstr ""
 
 #. placeholders: {else}
 msgid "Hours of service planning hints: {else}"
@@ -47021,6 +47343,14 @@ msgstr "{count}センチメートル"
 
 msgid "{count} centimeter"
 msgstr "{count}センチメートル"
+
+#~ msgid ""
+#~ "Realistic: full hours rules and normal road hazards. Relaxed: the same "
+#~ "11-hour drive, 14-hour window, and 30-minute break, with lighter fines, "
+#~ "fewer inspections, and rare road hazards."
+#~ msgstr ""
+#~ "リアル：完全な運転時間のルールと通常の道路の危険。ゆったり：同じ11時間の運転、14時間の勤務枠、30分の休憩で、罰金が軽く、検査が少なく、道路の危険も"
+#~ "まれです。"
 
 #~ msgid ""
 #~ "; board_mode {mode_key}; board_offer {offer}; board_reason {reason}; "

@@ -585,7 +585,72 @@ impl PickupFacilityState {
         ctx.save_profile();
     }
 
+    fn pickup_wait_h(&self, ctx: &GameContext) -> Option<f64> {
+        if self.checked_in || self.loaded {
+            return None;
+        }
+        let wait_h = self.job.pickup_wait_h(profile(ctx).game_hours);
+        (wait_h >= 0.1).then_some(wait_h)
+    }
+
+    fn wait_for_pickup(&mut self, ctx: &mut GameContext) {
+        let Some(wait_h) = self.pickup_wait_h(ctx) else {
+            return;
+        };
+        let Some(ready_at) = self.job.ready_at_game_h else {
+            return;
+        };
+        let facility = self.facility();
+        let zone = ctx
+            .world
+            .city(&self.job.origin)
+            .map(|c| ff_core::sim::timezones::city_zone(c))
+            .unwrap_or(ff_core::sim::timezones::EASTERN);
+        {
+            let p = profile_mut(ctx);
+            let start = p.game_hours;
+            p.game_hours = ready_at;
+            p.duty_log.record(
+                "sleeper_berth",
+                start,
+                ready_at,
+                &facility,
+                "waiting for pickup opening",
+            );
+            p.hos.sleeper(wait_h * 60.0);
+            p.fatigue = ff_core::sim::hos::rest_sleep(p.fatigue, wait_h * 60.0);
+            p.repay_stimulant_loan(ready_at);
+            let day = p.market_day();
+            p.market.advance_to(day);
+        }
+        self.job.ready_at_game_h = None;
+        self.save_state(ctx);
+        self.refresh(ctx, false);
+        ctx.audio.play("ui/notify");
+        let clock = ff_core::sim::timezones::local_clock_text(profile(ctx).game_hours, zone, true);
+        ctx.say(&format!(
+            "Waited {} hours until pickup opening. It is {clock}. Ready to check in.",
+            fmt_f(wait_h, 0)
+        ));
+    }
+
     pub fn check_in(&mut self, ctx: &mut GameContext) {
+        if let Some(wait_h) = self.pickup_wait_h(ctx) {
+            let zone = ctx
+                .world
+                .city(&self.job.origin)
+                .map(|c| ff_core::sim::timezones::city_zone(c))
+                .unwrap_or(ff_core::sim::timezones::EASTERN);
+            let when =
+                ff_core::sim::timezones::appointment_text(profile(ctx).game_hours, wait_h, zone);
+            ctx.audio.play("ui/warning");
+            ctx.say(&format!(
+                "The freight is not ready until {when}, about {} hours from now. Choose Wait for \
+                 pickup to rest until opening.",
+                fmt_f(wait_h, 0)
+            ));
+            return;
+        }
         let facility = self.facility();
         let (start, end) = {
             let p = profile_mut(ctx);
@@ -1346,6 +1411,20 @@ impl Menu for PickupFacilityState {
 
     fn build_items(&mut self, ctx: &mut GameContext) -> Vec<MenuItem<Self>> {
         let plan = self.pickup_plan(ctx);
+        let wait_item = self.pickup_wait_h(ctx).map(|wait_h| {
+            let zone = ctx
+                .world
+                .city(&self.job.origin)
+                .map(|c| ff_core::sim::timezones::city_zone(c))
+                .unwrap_or(ff_core::sim::timezones::EASTERN);
+            let when =
+                ff_core::sim::timezones::appointment_text(profile(ctx).game_hours, wait_h, zone);
+            MenuItem::new(
+                format!("Wait for pickup at {when} ({} hours)", fmt_f(wait_h, 0)),
+                |s: &mut Self, ctx| s.wait_for_pickup(ctx),
+            )
+            .help("Rests off duty in the berth until the shipping office opens.")
+        });
         let primary = if self.loaded {
             MenuItem::new("Depart for destination", |s: &mut Self, ctx| {
                 s.team_departure = None;
@@ -1371,7 +1450,11 @@ impl Menu for PickupFacilityState {
             })
             .help("Gets the dock assignment.")
         };
-        let mut items = vec![primary];
+        let mut items = Vec::new();
+        if let Some(wait) = wait_item {
+            items.push(wait);
+        }
+        items.push(primary);
         items.extend(self.evening_load_row(ctx));
         items.extend(self.team_departure_rows(ctx));
         if self.loaded && plan.trailer.is_some() {

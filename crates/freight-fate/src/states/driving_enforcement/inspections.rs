@@ -60,6 +60,7 @@ impl DrivingState {
     pub fn inspection_report(&self, ctx: &GameContext, level: InspectionLevel) -> InspectionReport {
         let mode = ctx.settings.hos_mode.clone();
         let over_hours = !hos::HOS_NON_ENFORCED_MODES.contains(&mode.as_str())
+            && hos_of(ctx).safe_parking_grace != hos::SafeParkingGrace::Active
             && hos_of(ctx).in_violation(&mode);
         let trailer = self.citable_trailer_defect(ctx);
         let mut report = inspect(&InspectionInput {

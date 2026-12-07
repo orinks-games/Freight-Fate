@@ -15,12 +15,15 @@ const LONG_LOAD_MI: f64 = 140.0;
 /// driven.
 fn loaded_at_shipper(name: &str, drive_min: f64) -> PlaytestHarness {
     let mut harness = PlaytestHarness::new();
+    harness.app.ctx.dispatch_board_seed = Some(7);
     harness.start_delivery(StartDelivery {
         stop_at_pickup: true,
         // A load a shift does not cover; the nearest neighbour (Joliet, 47
         // miles) is one it does.
         min_load_mi: Some(LONG_LOAD_MI),
-        ..StartDelivery::named(name)
+        ..StartDelivery::named(name).configure(|p| {
+            p.market = ff_core::models::market::Market::with_seed(7);
+        })
     });
     harness.select_menu_item("Check in at shipping office");
     let labels = harness.menu_labels();

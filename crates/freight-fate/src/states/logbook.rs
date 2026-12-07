@@ -14,7 +14,9 @@
 //! driver arrowing down heard "8 AM to 10 AM" before hearing what that was
 //! (owner, 2026-09-14).
 
+use ff_core::models::home_base;
 use ff_core::sim::hos::{clock_text, duration_text, duty_status_label};
+use ff_core::sim::timezones::{to_local, TimeZone};
 
 use crate::app::GameContext;
 use crate::impl_state_for_menu;
@@ -29,19 +31,29 @@ pub fn logbook_lines(ctx: &GameContext, trip_game_minutes: Option<f64>) -> Vec<S
         return Vec::new();
     };
     let now = current_hour(p.game_hours, trip_game_minutes);
+    let eld_zone = home_base::eld_time_zone(
+        ctx.world,
+        &p.home_terminal_city,
+        &p.home_city,
+        &p.current_city,
+    );
+    let now_eld = to_local(now, eld_zone);
+    let day_start = (now - now_eld.rem_euclid(24.0)).max(0.0);
     let log = &p.duty_log;
-    let day_start = (now / 24.0).floor() * 24.0;
     let totals = log.totals_since(day_start, now);
     let mut lines = Vec::new();
     match log.recent(1).last() {
         Some(open) => {
             let mut status = sentence_start(&duty_status_label(&open.status));
-            status.push_str(&format!(" since {}", clock_text(open.start_hour)));
+            status.push_str(&format!(
+                " since {}",
+                clock_text(to_local(open.start_hour, eld_zone))
+            ));
             if !open.location.is_empty() {
                 status.push_str(&format!(" at {}", open.location));
             }
-            status.push('.');
-            lines.push(status);
+            let zone_note = format!("Times in {}.", eld_zone.name);
+            lines.push(format!("{status}. {zone_note}"));
         }
         None => lines.push("Off duty. No logbook entries yet.".to_string()),
     }
@@ -54,13 +66,13 @@ pub fn logbook_lines(ctx: &GameContext, trip_game_minutes: Option<f64>) -> Vec<S
         duration_text(totals.sleeper_berth),
     ));
     for segment in log.recent(LOGBOOK_ENTRIES).iter().rev() {
-        lines.push(entry_line(segment));
+        lines.push(entry_line(segment, eld_zone));
     }
     lines
 }
 
 /// One entry: what, when, how long, where, and the note if any.
-fn entry_line(segment: &ff_core::sim::hos::DutySegment) -> String {
+fn entry_line(segment: &ff_core::sim::hos::DutySegment, eld_zone: TimeZone) -> String {
     let note = if segment.note.is_empty() {
         String::new()
     } else {
@@ -69,8 +81,8 @@ fn entry_line(segment: &ff_core::sim::hos::DutySegment) -> String {
     format!(
         "{}, {} to {}, {}, {}{note}.",
         sentence_start(&duty_status_label(&segment.status)),
-        clock_text(segment.start_hour),
-        clock_text(segment.end_hour),
+        clock_text(to_local(segment.start_hour, eld_zone)),
+        clock_text(to_local(segment.end_hour, eld_zone)),
         duration_text(segment.duration_hours()),
         segment.location,
     )

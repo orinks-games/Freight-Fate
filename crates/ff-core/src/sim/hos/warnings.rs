@@ -90,6 +90,9 @@ impl HosClock {
         } in statuses
         {
             if rem <= 0.0 {
+                if self.safe_parking_grace == super::SafeParkingGrace::Active {
+                    continue;
+                }
                 let key = format!("{kind}:violation");
                 if !self.warned.contains(&key) {
                     self.warned.push(key);

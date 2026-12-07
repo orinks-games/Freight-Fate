@@ -13,7 +13,7 @@ use ff_core::music::{select_menu_music_sequence, MenuMusicProfile};
 use ff_core::pyfmt::{fmt_f, fmt_grouped, round_py_n};
 use ff_core::sim::vehicle::TruckState;
 
-use crate::app::GameContext;
+use crate::app::{GameContext, Say};
 use crate::audio::facility_ambient_key;
 use crate::discord_presence::PresenceState;
 use crate::impl_state_for_menu;
@@ -21,8 +21,9 @@ use crate::states::base::{Menu, MenuCore, MenuItem, TimedMessageState};
 use crate::states::city_pickup::sync_facility_engine_audio;
 use crate::states::driving::DrivingState;
 use crate::states::driving_core::{
-    advance_on_duty_clock_at, carrier_accessorial_charges, has_weigh_station_transponder,
-    is_owner_operator, profile_of, wallet_delta, FacilityEngine, DOCKING_MAX_MPH, UNLOADING_WAIT_S,
+    advance_on_duty_clock_at, carrier_accessorial_charges, has_weigh_station_transponder, hos,
+    hos_mut_of, hos_of, is_owner_operator, profile_of, wallet_delta, FacilityEngine,
+    DOCKING_MAX_MPH, UNLOADING_WAIT_S,
 };
 use crate::states::driving_menu_states::{keep_rows, settlement_hours, DriveRef};
 
@@ -209,18 +210,45 @@ impl FacilityArrivalState {
         let minutes = plan.minutes;
         let defect = self.hooked_defect(ctx);
         let complete = move |ctx: &mut GameContext| {
-            drive.with(ctx, |d, ctx| {
-                // The rest clock burns the dock wait's idle fuel. The
-                // settlement already reports the tank, so this one is felt
-                // rather than announced.
-                let location = d.destination_facility_text(ctx);
-                advance_on_duty_clock_at(d, ctx, minutes, None, "receiver unloading", &location);
-                d.set_status(if drop_hook {
-                    "Trailer dropped. Hooked to an empty, paperwork signed."
-                } else {
-                    "Unloaded. Delivery paperwork signed."
-                });
-            });
+            let grace_notice = drive
+                .with(ctx, |d, ctx| {
+                    // The rest clock burns the dock wait's idle fuel. The
+                    // settlement already reports the tank, so this one is felt
+                    // rather than announced.
+                    let location = d.destination_facility_text(ctx);
+                    advance_on_duty_clock_at(
+                        d,
+                        ctx,
+                        minutes,
+                        None,
+                        "receiver unloading",
+                        &location,
+                    );
+                    let mode = ctx.settings.hos_mode.clone();
+                    // The grace covers an empty drive to safe parking, and
+                    // only an owner-operator drives empty: a company
+                    // driver's truck goes where dispatch sends it, so the
+                    // grace line would offer a drive the terminal has no
+                    // row for (PR 951 drive).
+                    let out_of_hours = !hos::is_non_enforced(&mode)
+                        && hos_of(ctx).raw_in_violation(&mode)
+                        && is_owner_operator(&profile_of(ctx).business_status);
+                    let notice = hos_mut_of(ctx).apply_safe_parking_event(
+                        hos::SafeParkingEvent::ReceiverUnloadFinished { out_of_hours },
+                    );
+                    let base = if drop_hook {
+                        "Trailer dropped. Hooked to an empty, paperwork signed."
+                    } else {
+                        "Unloaded. Delivery paperwork signed."
+                    };
+                    if let Some(notice) = notice {
+                        d.set_status(format!("{base} {}", notice.text()));
+                    } else {
+                        d.set_status(base);
+                    }
+                    notice
+                })
+                .flatten();
             if drop_hook {
                 ctx.award_achievement("first_delivery_drop");
                 if defect {
@@ -232,6 +260,9 @@ impl FacilityArrivalState {
             drive.with(ctx, |d, ctx| {
                 d.replace_with_arrival_state_at(ctx, arrival_hours)
             });
+            if let Some(notice) = grace_notice {
+                ctx.say_with(notice.text(), Say::queued());
+            }
         };
 
         // Breaking a set of doubles was said on arrival and stays on the

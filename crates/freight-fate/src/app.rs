@@ -467,20 +467,45 @@ impl PlayerInputFrame<'_> {
     }
 
     /// The hours clock as `status` reports it: cycle minutes left (or
-    /// "unenforced"), the restart on offer and the off-duty minutes the
-    /// restart still needs, or "no_career".
+    /// "unenforced"), the restart on offer, the off-duty minutes the restart
+    /// still needs, active jurisdiction rules, safe-parking grace state, or
+    /// "no_career".
     pub fn hours_state(&self) -> String {
         let mode = &self.app.ctx.settings.hos_mode;
+        let on_arrival = self.app.ctx.states().iter().any(|s| {
+            s.borrow()
+                .as_any()
+                .is::<crate::states::driving_menu_states::ArrivalState>()
+        });
+        let active_job = if on_arrival {
+            None
+        } else {
+            self.app.ctx.states().iter().rev().find_map(|s| {
+                s.borrow()
+                    .as_any()
+                    .downcast_ref::<crate::states::driving::DrivingState>()
+                    .map(|d| d.job.clone())
+            })
+        };
         match self.app.ctx.profile.as_ref() {
-            Some(p) => format!(
-                "cycle_left {}; restart_offer {}; restart_rest_left {:.0} min; hos_rules {}",
-                p.hos
-                    .cycle_remaining_min(mode)
-                    .map_or("unenforced".to_string(), |left| format!("{left:.0} min")),
-                p.hos.restart_offer(mode).key(),
-                p.hos.restart_remaining_min(),
-                p.hos.rules.key()
-            ),
+            Some(p) => {
+                let tour = ff_core::models::jobs::tour::planned_tour_state(
+                    p,
+                    active_job.as_ref(),
+                    Some(self.app.ctx.world),
+                );
+                format!(
+                    "cycle_left {}; restart_offer {}; restart_rest_left {:.0} min; hos_rules {}; safe_parking_grace={}; planned_tour={}",
+                    p.hos
+                        .cycle_remaining_min(mode)
+                        .map_or("unenforced".to_string(), |left| format!("{left:.0} min")),
+                    p.hos.restart_offer(mode).key(),
+                    p.hos.restart_remaining_min(),
+                    p.hos.rules.key(),
+                    p.hos.safe_parking_grace.key(),
+                    tour.as_str(),
+                )
+            }
             None => "no_career".to_string(),
         }
     }

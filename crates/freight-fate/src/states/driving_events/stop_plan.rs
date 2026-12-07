@@ -152,7 +152,7 @@ impl DrivingState {
                 purpose: HosRestPurpose::Break | HosRestPurpose::SleepForBreak,
                 ..
             } => StopPlanPurpose::Break,
-            HosRestChoice::Recommended { .. } | HosRestChoice::NoReachable => {
+            HosRestChoice::Recommended { .. } | HosRestChoice::NoReachable { .. } => {
                 StopPlanPurpose::Sleep
             }
             HosRestChoice::NotNeeded => StopPlanPurpose::Fuel,
@@ -195,27 +195,35 @@ impl DrivingState {
             StopPlanPurpose::Food => self
                 .next_stop_where(|stop| has(stop, "food"))
                 .map(|stop| plain(stop, "Food stop planned")),
-            StopPlanPurpose::Sleep => match self.hos_rest_choice(ctx) {
+            StopPlanPurpose::Sleep => match self.hos_sleep_rest_choice(ctx) {
                 HosRestChoice::Recommended {
                     stop,
-                    purpose: HosRestPurpose::Sleep,
                     fallback,
+                    is_cycle,
+                    ..
                 } => Some(plain(
                     *stop,
-                    if fallback {
+                    if fallback && is_cycle {
+                        "Sleep stop planned, the last one before your cycle limit"
+                    } else if fallback {
                         "Sleep stop planned, the last one before your sleep limit"
                     } else {
                         "Sleep stop planned"
                     },
                 )),
-                HosRestChoice::NoReachable => self.next_stop_where(sleeps).map(|stop| {
+                HosRestChoice::NoReachable { is_cycle } => self.next_stop_where(sleeps).map(|stop| {
                     plain(
                         stop,
-                        "Nearest sleep stop planned, but none is reachable before your hours \
-                         limit. Stop somewhere safe sooner",
+                        if is_cycle {
+                            "Nearest sleep stop planned, but none is reachable before your cycle \
+                             limit. Stop somewhere safe sooner"
+                        } else {
+                            "Nearest sleep stop planned, but none is reachable before your hours \
+                             limit. Stop somewhere safe sooner"
+                        },
                     )
                 }),
-                _ => self
+                HosRestChoice::NotNeeded => self
                     .next_stop_where(sleeps)
                     .map(|stop| plain(stop, "Sleep stop planned")),
             },
@@ -224,6 +232,7 @@ impl DrivingState {
                     stop,
                     purpose: HosRestPurpose::Break,
                     fallback,
+                    ..
                 } => Some(StopPlanChoice {
                     stop: *stop,
                     prefix: if fallback {
@@ -237,6 +246,7 @@ impl DrivingState {
                     stop,
                     purpose: HosRestPurpose::SleepForBreak,
                     fallback,
+                    ..
                 } => Some(plain(
                     *stop,
                     if fallback {

@@ -19,6 +19,7 @@ mod clock;
 mod duty_log;
 mod pyjson;
 mod restart;
+mod safe_parking;
 #[cfg(test)]
 mod tests;
 #[cfg(test)]
@@ -30,6 +31,7 @@ mod warnings;
 pub use clock::{CycleEntry, HosClock, HosEvent, HosLimit};
 pub use duty_log::{DutyLog, DutySegment, DutyTotals};
 pub use restart::{RestartOffer, RestartPlace};
+pub use safe_parking::{SafeParkingEvent, SafeParkingGrace, SafeParkingNotice};
 
 use crate::pyfmt::{fmt_f, pct02, py_int, round_py_int};
 use crate::pyrandom::PyRandom;
@@ -242,17 +244,24 @@ pub const CANADA_CYCLE_WINDOW_MIN: f64 = 7.0 * 24.0 * 60.0;
 /// The ELD status line mentions the cycle once this little is left on it.
 pub const CYCLE_SPEAK_MIN: f64 = 24.0 * 60.0;
 
-/// The cycle limit of a mode; None for modes that enforce nothing. Relaxed
-/// keeps the real 70, same as its daily limits.
+/// Whether this mode enforces the elapsed shift window (14h US / 20h AK /
+/// 14h & 16h CA). Only realistic does; relaxed enforces driving hours and
+/// the 30-minute break without a shift window or weekly cycle cap.
+pub fn enforces_shift_window(mode: &str) -> bool {
+    mode == "realistic"
+}
+
+/// The cycle limit of a mode; `Some(CYCLE_LIMIT_MIN)` only in realistic mode
+/// and `None` in relaxed, warnings_only, off, or debug_off.
 pub fn cycle_limit(mode: &str) -> Option<f64> {
-    limits(mode).map(|_| CYCLE_LIMIT_MIN)
+    (mode == "realistic").then_some(CYCLE_LIMIT_MIN)
 }
 
 /// (drive limit, duty window, driving allowed before a 30-minute break),
 /// all in game minutes.
 pub const REALISTIC_LIMITS: (f64, f64, f64) = (11.0 * 60.0, 14.0 * 60.0, 8.0 * 60.0);
-/// Relaxed keeps the same 11-hour drive, 14-hour window, and 8-hour-before-break
-/// rule as realistic. What it eases is money and odds, not the clock.
+/// Relaxed shares the same 11-hour drive and 8-hour-before-break limits
+/// as realistic (while skipping the 14-hour shift window and weekly cycle).
 pub const RELAXED_LIMITS: (f64, f64, f64) = REALISTIC_LIMITS;
 
 /// `LIMITS[mode]`: the enforced limits of a mode, None for the modes that
@@ -286,13 +295,21 @@ pub fn duty_status_label(status: &str) -> String {
     }
 }
 
-// Relaxed mode keeps random road hazards rare so the player can focus on
-// driver responsibility -- hours of service, fueling, repairs, fatigue --
-// instead of constant emergency braking. Realistic and debug modes leave
-// hazard frequency untouched.
+// Rare road hazards reduces random road hazards to 20% so players who prefer
+// fewer sudden obstacles can separate that choice from HOS enforcement.
 pub const RELAXED_HAZARD_SCALE: f64 = 0.2;
 
-/// Random road-hazard frequency multiplier for a difficulty mode.
+/// Random road-hazard frequency multiplier for the `road_hazards` setting
+/// ("normal" vs "rare").
+pub fn road_hazard_scale(road_hazards: &str) -> f64 {
+    if road_hazards == "rare" {
+        RELAXED_HAZARD_SCALE
+    } else {
+        1.0
+    }
+}
+
+/// Legacy HOS-keyed random road-hazard frequency multiplier.
 pub fn hazard_scale(mode: &str) -> f64 {
     if mode == "relaxed" {
         RELAXED_HAZARD_SCALE

@@ -25,6 +25,7 @@ pub mod doubles;
 pub mod economy;
 pub mod enforcement;
 pub mod exchange;
+pub mod freight_geography;
 pub mod home_base;
 pub mod jobs;
 pub mod loyalty;

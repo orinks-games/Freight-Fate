@@ -11314,6 +11314,36 @@ msgstr "fehlt oder ungültig: {label}"
 msgid "{label} must be an ISO-8601 timestamp with timezone"
 msgstr "{label} muss ein ISO-8601-Zeitstempel mit Zeitzone sein"
 
+msgid "produce"
+msgstr ""
+
+msgid "harvest"
+msgstr ""
+
+#. placeholders: {region}
+msgid "Produce season is lifting outbound freight in {region}."
+msgstr ""
+
+#. placeholders: {region}
+msgid "Harvest season is lifting outbound freight in {region}."
+msgstr ""
+
+#. placeholders: {region}
+msgid "Holiday retail shipping is lifting outbound freight in {region}."
+msgstr ""
+
+#. placeholders: {region}
+msgid "Holiday retail deliveries are heavy into {region}."
+msgstr ""
+
+#. placeholders: {region}
+msgid "Outbound freight in {region} is strong."
+msgstr ""
+
+#. placeholders: {region}
+msgid "Outbound freight in {region} is thin."
+msgstr ""
+
 msgid " at an impound lot"
 msgstr " an einer Verwahrstelle"
 
@@ -11505,6 +11535,9 @@ msgstr "Frachtmarkt {unwrap_or_else}"
 msgid "{name} yard"
 msgstr "Hof {name}"
 
+msgid "realistic"
+msgstr "realistisch"
+
 msgid "general freight"
 msgstr "Stückgut"
 
@@ -11617,6 +11650,15 @@ msgstr ", {sleeps} {sleeps:Schlafpause|Schlafpausen} von 10 Stunden"
 #. one clause of a longer line
 msgid "{sleeps} 10-hour sleep"
 msgstr "{sleeps} Schlafpause von 10 Stunden"
+
+#. placeholders: {restarts}, {f}, {s_ending}
+msgid ", {restarts} {f}-hour restart{s_ending}"
+msgstr ""
+
+#. placeholders: {restarts}, {f}
+#. one clause of a longer line
+msgid "{restarts} {f}-hour restart"
+msgstr ""
 
 #. placeholders: {break_stop_count}, {sleep_stop_count}
 msgid " Break stops: {break_stop_count}. Sleep stops: {sleep_stop_count}."
@@ -14171,6 +14213,9 @@ msgstr "deutlich"
 msgid "subtle"
 msgstr "dezent"
 
+msgid "rare"
+msgstr ""
+
 msgid "alpha"
 msgstr "Alpha"
 
@@ -14210,9 +14255,6 @@ msgstr "stark"
 
 msgid "custom"
 msgstr "benutzerdefiniert"
-
-msgid "realistic"
-msgstr "realistisch"
 
 msgid "balanced"
 msgstr "ausgewogen"
@@ -14888,6 +14930,15 @@ msgstr "du warst 20 Stunden gefahren seit deinen letzten 8 Stunden Pause"
 msgid "US hours rules."
 msgstr ""
 
+#. placeholders: {duration_text}
+msgid "US hours rules. {duration_text} of driving left."
+msgstr ""
+
+#. placeholders: {duration_text}
+#. one sentence of a longer line
+msgid "{duration_text} of driving left."
+msgstr ""
+
 #. placeholders: {duration_text}, {duration_text2}
 msgid ""
 "US hours rules. {duration_text} of driving and {duration_text2} on duty "
@@ -14932,6 +14983,21 @@ msgstr "ELD-Status: Schlafkabine."
 msgid "ELD status {replace}."
 msgstr "ELD-Status: {replace}."
 
+#. placeholders: {duration_text}
+msgid "Hours of service: {duration_text} of driving left."
+msgstr ""
+
+#. placeholders: {duration_text}
+msgid ""
+"Hours of service: {duration_text} of driving left, 30-minute break overdue."
+msgstr ""
+
+#. placeholders: {duration_text}, {duration_text2}
+msgid ""
+"Hours of service: {duration_text} of driving left, 30-minute break due in "
+"{duration_text2}."
+msgstr ""
+
 #. placeholders: {duration_text}, {duration_text2}
 msgid ""
 "Hours of service: {duration_text} of driving left, {duration_text2} left in "
@@ -14953,6 +15019,9 @@ msgstr ""
 msgid "Cycle: {duration_text} of 70 hours used, {duration_text2} left."
 msgstr ""
 "Zyklus: {duration_text} von 70 Stunden verbraucht, noch {duration_text2}."
+
+msgid "Safe-parking grace active to the nearest rest stop."
+msgstr ""
 
 msgid "your 80-hour cycle is used up"
 msgstr "dein 80-Stunden-Zyklus ist aufgebraucht"
@@ -14985,6 +15054,26 @@ msgstr "Lenk- und Ruhezeiten: Grenze überschritten. {advice}"
 msgid "Alaska hours rules."
 msgstr "Alaska-Lenkzeitregeln."
 
+#. placeholders: {duration_text}
+msgid "Alaska hours rules. {duration_text} of driving left."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Canadian hours rules."
+msgstr "Kanadische Lenkzeitregeln."
+
+#. placeholders: {duration_text}
+msgid "Canadian hours rules. {duration_text} of driving left."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "North of 60 hours rules."
+msgstr "Lenkzeitregeln nördlich des 60. Breitengrads."
+
+#. placeholders: {duration_text}
+msgid "North of 60 hours rules. {duration_text} of driving left."
+msgstr ""
+
 #. placeholders: {duration_text}, {duration_text2}
 msgid ""
 "Alaska hours rules. {duration_text} of driving and {duration_text2} on duty "
@@ -14992,10 +15081,6 @@ msgid ""
 msgstr ""
 "Alaska-Lenkzeitregeln. Noch {duration_text} Lenkzeit und {duration_text2} "
 "im Dienst."
-
-#. one sentence of a longer line
-msgid "Canadian hours rules."
-msgstr "Kanadische Lenkzeitregeln."
 
 #. placeholders: {duration_text}, {duration_text2}, {duration_text3}
 msgid ""
@@ -15014,10 +15099,6 @@ msgstr ""
 "Noch {duration_text} Lenkzeit, {duration_text2} im Dienst und "
 "{duration_text3} im Schichtfenster."
 
-#. one sentence of a longer line
-msgid "North of 60 hours rules."
-msgstr "Lenkzeitregeln nördlich des 60. Breitengrads."
-
 #. placeholders: {duration_text}, {duration_text2}, {duration_text3}
 msgid ""
 "North of 60 hours rules. {duration_text} of driving, {duration_text2} on "
@@ -15033,26 +15114,37 @@ msgstr ""
 " Zyklus: {duration_text} von {duration_text2} verbraucht, noch "
 "{duration_text3}."
 
-# leave empty: a frame around whole sentences; the ELD status and hours sentences translate whole without it, and the frame left "ELD:" in front
-#. placeholders: {lead}, {status}, {cycle_clause}, {suffix}
-msgid "{lead} ELD status {status}.{cycle_clause}{suffix}"
+msgid " Safe-parking grace active to the nearest rest stop."
+msgstr ""
+
+#. placeholders: {lead}, {status}, {cycle_clause}, {suffix}, {grace}
+msgid "{lead} ELD status {status}.{cycle_clause}{suffix}{grace}"
 msgstr ""
 
 #. placeholders: {duration_text}
 msgid "Driving left: {duration_text}."
 msgstr "Verbleibende Lenkzeit: {duration_text}."
 
-#. placeholders: {duration_text}
-msgid "Duty window left: {duration_text}."
-msgstr "Verbleibendes Schichtfenster: {duration_text}."
+msgid "30-minute break overdue."
+msgstr ""
 
 #. placeholders: {duration_text}
 msgid "30-minute break due in {duration_text}."
 msgstr "30-minütige Pause fällig in {duration_text}."
 
 #. placeholders: {duration_text}
+msgid "Duty window left: {duration_text}."
+msgstr "Verbleibendes Schichtfenster: {duration_text}."
+
+#. placeholders: {duration_text}
 msgid "Duty window closes in {duration_text}."
 msgstr "Schichtfenster schließt in {duration_text}."
+
+msgid "Out of hours. Safe-parking grace active to the nearest rest stop."
+msgstr ""
+
+msgid "Out of hours."
+msgstr "Keine Zeit mehr."
 
 msgid "At the wheel: no driving yet"
 msgstr "Am Steuer: noch keine Fahrzeit"
@@ -15072,9 +15164,6 @@ msgstr "{driven} gefahren"
 msgid "At the wheel so far: {spent}, {duration_text} on duty this shift"
 msgstr ""
 "Bisher am Steuer: {spent}, {duration_text} im Dienst in dieser Schicht"
-
-msgid "Out of hours."
-msgstr "Keine Zeit mehr."
 
 msgid "nothing yet"
 msgstr "noch nichts"
@@ -15186,6 +15275,20 @@ msgstr "Verbleibende Dienstzeit: {duration_text}"
 msgid "Shift time left: {duration_text}"
 msgstr "Verbleibende Schichtzeit: {duration_text}"
 
+msgid ", break overdue"
+msgstr ", Pause überfällig"
+
+#. one clause of a longer line
+msgid "break overdue"
+msgstr "Pause überfällig"
+
+msgid ". Your 30-minute break is overdue and comes first"
+msgstr ". Deine Pause von 30 Minuten ist überfällig und kommt zuerst"
+
+#. placeholders: {text}
+msgid "{text}. Safe-parking grace active to the nearest rest stop."
+msgstr ""
+
 #. placeholders: {duration_text}
 msgid "Duty window closes in {duration_text}"
 msgstr "Schichtfenster schließt in {duration_text}"
@@ -15197,16 +15300,6 @@ msgstr "Schichtfenster {duration_text}, {drive_text}"
 #. placeholders: {drive_text}, {duration_text}
 msgid "{drive_text}, duty window {duration_text}"
 msgstr "{drive_text}, Schichtfenster {duration_text}"
-
-msgid ", break overdue"
-msgstr ", Pause überfällig"
-
-#. one clause of a longer line
-msgid "break overdue"
-msgstr "Pause überfällig"
-
-msgid ". Your 30-minute break is overdue and comes first"
-msgstr ". Deine Pause von 30 Minuten ist überfällig und kommt zuerst"
 
 msgid "your Alaska driving limit runs out"
 msgstr "deine Lenkzeitgrenze für Alaska abläuft"
@@ -15525,6 +15618,14 @@ msgstr ""
 #. placeholders: {duration_text}
 msgid ""
 "Your cycle is still used up. Rest {duration_text} more to restart it."
+msgstr ""
+
+msgid ""
+"Out of hours after unloading. Safe-parking grace active to the nearest rest "
+"stop."
+msgstr ""
+
+msgid "Passed safe parking without stopping. Safe-parking grace ended."
 msgstr ""
 
 msgid "2 hours"
@@ -19746,10 +19847,11 @@ msgid ""
 "base {base_country}"
 msgstr ""
 
-#. placeholders: {map_or}, {key}, {restart_remaining_min}, {key2}
+#. placeholders: {map_or}, {key}, {restart_remaining_min}, {key2}, {key3}, {tour}
 msgid ""
 "cycle_left {map_or}; restart_offer {key}; restart_rest_left "
-"{restart_remaining_min} min; hos_rules {key2}"
+"{restart_remaining_min} min; hos_rules {key2}; safe_parking_grace={key3}; "
+"planned_tour={tour}"
 msgstr ""
 
 msgid "unenforced"
@@ -22546,6 +22648,10 @@ msgstr ""
 "Pausen, Tankstopps, Mautstellen und Wetter auf."
 
 #. placeholders: {describe}
+msgid "Tour second leg: Assigned load: {describe}"
+msgstr ""
+
+#. placeholders: {describe}
 msgid "Assigned load: {describe}"
 msgstr "Zugewiesene Ladung: {describe}"
 
@@ -22647,12 +22753,24 @@ msgid "Recommended dispatch, a load out of {state}: {label}"
 msgstr ""
 
 #. placeholders: {label}
+msgid "Recommended dispatch, heads toward your home terminal: {label}"
+msgstr ""
+
+#. placeholders: {label}
+msgid "Recommended dispatch, heads toward your home city: {label}"
+msgstr ""
+
+#. placeholders: {label}
 msgid "Recommended dispatch: {label}"
 msgstr "Empfohlener Auftrag: {label}"
 
 #. placeholders: {recommendation}, {label}
 msgid "Recommended dispatch, {recommendation}: {label}"
 msgstr "Empfohlener Auftrag, {recommendation}: {label}"
+
+#. placeholders: {with_rec}
+msgid "Tour second leg: {with_rec}"
+msgstr ""
 
 msgid "Every load needs an extra rest on your current hours. "
 msgstr ""
@@ -22824,6 +22942,49 @@ msgstr ""
 "Nach der Abholung listet die Routenplanung Pausen, Kraftstoff, Maut und "
 "Wetter."
 
+msgid "Planned two-load tour"
+msgstr ""
+
+msgid "Enter accepts your choice. Escape returns to the dispatch board."
+msgstr ""
+
+#. placeholders: {dest1}, {dest2}
+msgid "Accept two-load tour ({dest1}, then {dest2})"
+msgstr ""
+
+#. placeholders: {dest1}, {dest2}, {pay2}
+msgid ""
+"Dispatches leg 1 to {dest1}, then stages leg 2 to {dest2} for {pay2} "
+"dollars on the dispatch board there."
+msgstr ""
+
+#. placeholders: {dest1}
+msgid "Take first leg only ({dest1})"
+msgstr ""
+
+#. placeholders: {dest1}
+msgid ""
+"Dispatches the load to {dest1} on its own without committing to the second "
+"leg."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Planned two-load tour."
+msgstr ""
+
+#. placeholders: {current}
+msgid "Planned two-load tour. {current}"
+msgstr ""
+
+msgid "This load works you toward home."
+msgstr ""
+
+msgid "Requires a 36-hour restart along the way."
+msgstr ""
+
+msgid "Requires a 34-hour restart along the way."
+msgstr ""
+
 #. placeholders: {hours}
 msgid ""
 "Trip hours: about {hours} driving hours, with the co-driver taking turns "
@@ -22971,6 +23132,14 @@ msgstr ""
 "{prefix}Überführung, leer, nach {destination}, {distance_text}. Zahlt "
 "{grouped} Dollar."
 
+#. placeholders: {appointment_text}
+msgid "Ready {appointment_text}."
+msgstr ""
+
+#. placeholders: {dest}, {grouped}
+msgid "Planned two-load tour: next leg to {dest}, {grouped} dollars."
+msgstr ""
+
 #. placeholders: {town}
 msgid "By the ferry from {town}"
 msgstr ""
@@ -23027,9 +23196,44 @@ msgstr "{pay_label}: {grouped} Dollar."
 msgid "Dollars per {distance_unit_text}: {f}."
 msgstr "Dollar pro {distance_unit_text}: {f}."
 
+#. placeholders: {appointment_text}, {f}
+#. one sentence of a longer line
+msgid "Pickup window: ready {appointment_text}, about {f} hours from now."
+msgstr ""
+
+#. placeholders: {appointment_text}, {f}
+msgid ""
+"Pickup window: ready {appointment_text}, about {f} hours from now. You can "
+"rest first or head to the shipper and wait."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "You can rest first or head to the shipper and wait."
+msgstr ""
+
 #. placeholders: {f}, {appointment_text}
 msgid "Deadline {f} hours after loading, about {appointment_text}."
 msgstr "Liefertermin {f} Stunden nach dem Beladen, etwa {appointment_text}."
+
+#. placeholders: {leg1_dest}, {leg2_dest}, {tons_text}, {cargo_label}, {distance_text}, {grouped}
+msgid ""
+"Planned two-load tour: next leg from {leg1_dest} to {leg2_dest}, "
+"{tons_text} of {cargo_label}, {distance_text}, pays {grouped} dollars."
+msgstr ""
+
+msgid "Ends at your home terminal."
+msgstr ""
+
+msgid "Ends at your home city."
+msgstr ""
+
+#. placeholders: {distance}
+msgid "Leaves you about {distance} from your home terminal."
+msgstr ""
+
+#. placeholders: {distance}
+msgid "Leaves you about {distance} from your home city."
+msgstr ""
 
 #. placeholders: {head}
 #. one sentence of a longer line
@@ -23053,6 +23257,18 @@ msgstr "Markt: knapp, deshalb zahlt diese Ladung mehr als üblich."
 
 msgid "Market: loose, so this load pays less than usual."
 msgstr "Markt: schwach, deshalb zahlt diese Ladung weniger als üblich."
+
+#. placeholders: {line}
+msgid "Destination market: {line}"
+msgstr ""
+
+#. placeholders: {pct}
+msgid "Lane rate: pays about {pct} percent above average for this corridor."
+msgstr ""
+
+#. placeholders: {pct}
+msgid "Lane rate: pays about {pct} percent below average for this corridor."
+msgstr ""
 
 # same as English
 #. placeholders: {card_text}
@@ -24005,9 +24221,6 @@ msgstr "Fahrtenbuch"
 msgid "Recent logbook entries."
 msgstr "Die letzten Einträge im Fahrtenbuch."
 
-msgid "Sleep 10 hours"
-msgstr "10 Stunden schlafen"
-
 msgid ""
 "Fresh hours of service. Sleep takes off 8 points of fatigue an hour. Clock "
 "advances 10 hours."
@@ -24093,8 +24306,23 @@ msgstr ""
 msgid "The backup will keep retrying in the background."
 msgstr "Die Sicherung versucht es im Hintergrund weiter."
 
+msgid "Not enough money for a motel room."
+msgstr ""
+
 msgid "cycle restart"
 msgstr ""
+
+#. placeholders: {grouped}
+#. one sentence of a longer line
+msgid "Motel, {grouped} dollars."
+msgstr ""
+
+#. placeholders: {grouped}, {rested_line}
+msgid "Motel, {grouped} dollars. {rested_line}"
+msgstr ""
+
+msgid "Sleep 10 hours"
+msgstr "10 Stunden schlafen"
 
 msgid ""
 "Until level 9, dispatch matches a spare to each load, and each spare keeps "
@@ -25771,6 +25999,12 @@ msgid ""
 "Truck washed for {grouped} dollars. You have {grouped2} dollars left."
 msgstr "Lkw für {grouped} Dollar gewaschen. Du hast noch {grouped2} Dollar."
 
+msgid "Garage."
+msgstr ""
+
+msgid "Home terminal shop discount applied."
+msgstr ""
+
 msgid "Shut down the engine"
 msgstr "Motor abstellen"
 
@@ -26073,6 +26307,43 @@ msgstr ""
 msgid "{described} The swap cost {f} minutes."
 msgstr "{described} Der Tausch hat {f} Minuten gekostet."
 
+msgid "waiting for pickup opening"
+msgstr ""
+
+#. placeholders: {clock}
+#. one sentence of a longer line
+msgid "It is {clock}."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Ready to check in."
+msgstr ""
+
+#. placeholders: {f}
+#. one sentence of a longer line
+msgid "Waited {f} hours until pickup opening."
+msgstr ""
+
+#. placeholders: {f}, {clock}
+msgid ""
+"Waited {f} hours until pickup opening. It is {clock}. Ready to check in."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Choose Wait for pickup to rest until opening."
+msgstr ""
+
+#. placeholders: {when}, {f}
+#. one sentence of a longer line
+msgid "The freight is not ready until {when}, about {f} hours from now."
+msgstr ""
+
+#. placeholders: {when}, {f}
+msgid ""
+"The freight is not ready until {when}, about {f} hours from now. Choose "
+"Wait for pickup to rest until opening."
+msgstr ""
+
 msgid "shipper check-in"
 msgstr "Anmeldung beim Versender"
 
@@ -26320,6 +26591,13 @@ msgstr "Rampe zugewiesen."
 #. placeholders: {facility}
 msgid "Arrived at {facility}."
 msgstr "Angekommen bei {facility}."
+
+#. placeholders: {when}, {f}
+msgid "Wait for pickup at {when} ({f} hours)"
+msgstr ""
+
+msgid "Rests off duty in the berth until the shipping office opens."
+msgstr ""
 
 msgid "Depart for destination"
 msgstr "Zum Ziel abfahren"
@@ -33014,11 +33292,19 @@ msgstr "Halt zum Tanken und Schlafen geplant"
 msgid "Food stop planned"
 msgstr "Essenshalt geplant"
 
+msgid "Sleep stop planned, the last one before your cycle limit"
+msgstr ""
+
 msgid "Sleep stop planned, the last one before your sleep limit"
 msgstr "Schlafhalt geplant, der letzte vor deiner Schlafgrenze"
 
 msgid "Sleep stop planned"
 msgstr "Schlafhalt geplant"
+
+msgid ""
+"Nearest sleep stop planned, but none is reachable before your cycle limit. "
+"Stop somewhere safe sooner"
+msgstr ""
 
 msgid ""
 "Nearest sleep stop planned, but none is reachable before your hours limit. "
@@ -34430,6 +34716,11 @@ msgid ""
 msgstr ""
 "Bonus für das Vertrauen der Disposition: {grouped} Dollar für deinen Ruf: "
 "{reputation_text}"
+
+#. placeholders: {destination}
+msgid ""
+"Second leg of your tour to {destination} is waiting on the dispatch board."
+msgstr ""
 
 #. placeholders: {f}
 msgid " Receiver service after check-in took {f} hours."
@@ -36900,6 +37191,12 @@ msgstr "Motelzimmer"
 msgid " more"
 msgstr " länger"
 
+msgid "A full 8-hour sleep resets your driving hours."
+msgstr ""
+
+msgid "A full 10-hour sleep resets your driving hours."
+msgstr ""
+
 msgid ""
 "A full 8-hour sleep resets your driving hours and legal driving window."
 msgstr ""
@@ -36922,11 +37219,23 @@ msgstr ""
 "Ruhezeit schon."
 
 msgid ""
+"This rest alone does not restore driving time. Pairing the split can."
+msgstr ""
+
+msgid ""
 "This sleep alone does not restore driving time. Your legal driving window "
 "keeps counting until the split is paired."
 msgstr ""
 "Dieser Schlaf allein gibt keine Lenkzeit zurück. Dein legales Fahrfenster "
 "läuft weiter, bis der zweite Teil der geteilten Ruhezeit dazukommt."
+
+msgid ""
+"This sleep alone does not restore driving time until the split is paired."
+msgstr ""
+
+#. placeholders: {f}
+msgid "Afterward, driving allowance is {f} hours."
+msgstr "Danach hast du {f} Stunden Lenkzeit."
 
 #. placeholders: {f}
 msgid ""
@@ -36935,11 +37244,6 @@ msgid ""
 msgstr ""
 "Danach hast du {f} Stunden Lenkzeit, aber dein legales Fahrfenster ist "
 "geschlossen."
-
-#. placeholders: {f}
-#. one sentence of a longer line
-msgid "Afterward, driving allowance is {f} hours."
-msgstr "Danach hast du {f} Stunden Lenkzeit."
 
 #. placeholders: {f}, {f2}, {cutoff}
 msgid ""
@@ -41325,6 +41629,10 @@ msgstr " seit {clock_text}"
 msgid " at {location}"
 msgstr " bei {location}"
 
+#. placeholders: {name}
+msgid "Times in {name}."
+msgstr ""
+
 msgid "Off duty. No logbook entries yet."
 msgstr "Außer Dienst. Noch keine Einträge im Fahrtenbuch."
 
@@ -42435,6 +42743,12 @@ msgstr "{g}-fach"
 msgid "off (developer)"
 msgstr "aus (Entwickler)"
 
+msgid "Rare"
+msgstr ""
+
+msgid "Normal"
+msgstr ""
+
 msgid "Chill"
 msgstr ""
 
@@ -43092,14 +43406,20 @@ msgid "Hours of service: {hos_label}"
 msgstr "Lenk- und Ruhezeiten: {hos_label}"
 
 msgid ""
-"Realistic: full hours rules and normal road hazards. Relaxed: the same "
-"11-hour drive, 14-hour window, and 30-minute break, with lighter fines, "
-"fewer inspections, and rare road hazards."
+"Relaxed: 11-hour drive limit, 30-minute break, and 10-hour sleep reset (8 "
+"in Canada), with lighter fines, fewer inspections, and no 14-hour shift "
+"window or weekly cap. Realistic: full 11-hour drive, 14-hour shift window, "
+"30-minute break, and 70-hour 8-day cycle."
 msgstr ""
-"Realistisch: volle Regeln für Lenk- und Ruhezeiten und normale Gefahren auf "
-"der Straße. Entspannt: dieselben 11 Stunden Lenkzeit, 14 Stunden "
-"Schichtfenster und 30 Minuten Pause, mit geringeren Bußgeldern, weniger "
-"Kontrollen und seltenen Gefahren auf der Straße."
+
+#. placeholders: {road_hazards_label}
+msgid "Road hazards: {road_hazards_label}"
+msgstr ""
+
+msgid ""
+"Normal keeps standard random road hazards like debris, wildlife, and sudden "
+"obstructions ahead. Rare makes random road hazards much less frequent."
+msgstr ""
 
 #. placeholders: {else}
 msgid "Hours of service planning hints: {else}"
@@ -52214,6 +52534,16 @@ msgstr "{count} Zentimeter"
 
 msgid "{count} centimeter"
 msgstr "{count} Zentimeter"
+
+#~ msgid ""
+#~ "Realistic: full hours rules and normal road hazards. Relaxed: the same "
+#~ "11-hour drive, 14-hour window, and 30-minute break, with lighter fines, "
+#~ "fewer inspections, and rare road hazards."
+#~ msgstr ""
+#~ "Realistisch: volle Regeln für Lenk- und Ruhezeiten und normale Gefahren auf "
+#~ "der Straße. Entspannt: dieselben 11 Stunden Lenkzeit, 14 Stunden "
+#~ "Schichtfenster und 30 Minuten Pause, mit geringeren Bußgeldern, weniger "
+#~ "Kontrollen und seltenen Gefahren auf der Straße."
 
 #~ msgid ""
 #~ "; board_mode {mode_key}; board_offer {offer}; board_reason {reason}; "

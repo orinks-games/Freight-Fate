@@ -580,6 +580,21 @@ fn test_wheel_time_flags_being_out_of_hours() {
 }
 
 #[test]
+fn test_wheel_time_names_the_safe_parking_grace_when_out_of_hours() {
+    let mut c = HosClock::new();
+    c.drive(11.0 * 60.0 + 30.0);
+    assert!(!c
+        .wheel_time_summary("realistic", false)
+        .contains("Safe-parking grace"));
+    c.safe_parking_grace = SafeParkingGrace::Active;
+    for terse in [false, true] {
+        assert!(c
+            .wheel_time_summary("realistic", terse)
+            .ends_with("Out of hours. Safe-parking grace active to the nearest rest stop."));
+    }
+}
+
+#[test]
 fn test_wheel_time_flags_an_overdue_break_without_calling_it_out_of_hours() {
     let mut c = HosClock::new();
     c.drive(481.0);
@@ -1724,13 +1739,18 @@ fn restart_clears_ledger() {
 }
 
 #[test]
-fn cycle_limit_enforced_in_realistic_and_relaxed_not_debug_off() {
+fn cycle_limit_enforced_in_realistic_only_not_relaxed_or_debug_off() {
     let mut c = HosClock::new();
     cycle_used_after(&mut c, 7, 600.0); // 4200 on-duty minutes on the ledger
     assert!(c.in_violation("realistic"));
-    assert!(c.in_violation("relaxed"));
+    assert!(!c.in_violation("relaxed"));
     assert!(!c.in_violation("debug_off"));
+    assert_eq!(cycle_limit("realistic"), Some(CYCLE_LIMIT_MIN));
+    assert_eq!(cycle_limit("relaxed"), None);
+    assert_eq!(cycle_limit("warnings_only"), None);
+    assert_eq!(cycle_limit("off"), None);
     assert_eq!(c.blown_kinds("realistic"), vec!["cycle"]);
+    assert!(c.blown_kinds("relaxed").is_empty());
     assert_eq!(
         c.summary("realistic"),
         "Hours of service: your 70-hour cycle is used up. \
@@ -2541,4 +2561,192 @@ fn test_next_limit_ahead_takes_the_nearer_us_limit_toward_the_border() {
         c.next_limit_ahead("realistic", false),
         c.next_limit("realistic")
     );
+}
+
+#[test]
+fn road_hazard_scale_follows_normal_and_rare() {
+    assert_eq!(road_hazard_scale("normal"), 1.0);
+    assert_eq!(road_hazard_scale("rare"), RELAXED_HAZARD_SCALE);
+    assert_eq!(road_hazard_scale("unexpected"), 1.0);
+    assert!(enforces_shift_window("realistic"));
+    assert!(!enforces_shift_window("relaxed"));
+    assert!(!enforces_shift_window("off"));
+}
+
+#[test]
+fn relaxed_us_skips_duty_window_and_cycle_while_enforcing_drive_and_break() {
+    let mut c = HosClock::new();
+    // Put 72 hours on the cycle ledger and 15 hours on the duty window, while
+    // keeping driving within 11 hours and breaks taken.
+    cycle_used_after(&mut c, 7, 600.0);
+    c.on_duty(900.0); // 15 hours on duty: past 14h window, resets break clock
+    c.drive(120.0); // 2h driving, 17h duty
+
+    assert!(c.in_violation("realistic"));
+    assert!(!c.in_violation("relaxed"));
+    assert_eq!(c.shift_over_kind("relaxed"), None);
+    assert_eq!(c.shift_over_kind("realistic"), Some("duty"));
+    assert_eq!(c.cycle_remaining_min("relaxed"), None);
+
+    let kinds: Vec<&str> = c.statuses("relaxed").iter().map(|s| s.kind).collect();
+    assert_eq!(kinds, vec!["break", "drive"]);
+    assert!(c.check_warnings("relaxed").is_empty());
+
+    let summary = c.summary("relaxed");
+    assert!(summary.contains("9 hours of driving left"), "{summary}");
+    assert!(
+        summary.contains("30-minute break due in 6 hours"),
+        "{summary}"
+    );
+    assert!(!summary.contains("duty window"), "{summary}");
+    assert!(!summary.contains("Cycle:"), "{summary}");
+
+    let lines = c.summary_lines("relaxed");
+    assert_eq!(
+        lines,
+        vec![
+            "Driving left: 9 hours.".to_string(),
+            "30-minute break due in 6 hours.".to_string(),
+        ]
+    );
+
+    let drive_summary = c.drive_time_summary("relaxed", false);
+    assert_eq!(drive_summary, "Driving time left: 9 hours.");
+    assert_eq!(
+        c.break_summary("relaxed", false),
+        "30-minute break due in 6 hours of driving."
+    );
+    let note = c.arrival_note("relaxed", 400.0);
+    assert!(note.contains("break"), "{note}");
+    assert!(!note.contains("duty window"), "{note}");
+    assert!(!note.contains("70-hour cycle"), "{note}");
+
+    // Drive past 8h without a break -> break violation in relaxed.
+    c.drive(361.0); // 481 driving since break, 481 total driving (<11h)
+    assert!(c.in_violation("relaxed"));
+    assert_eq!(c.blown_kinds("relaxed"), vec!["break"]);
+
+    // 30-min break clears break violation; drive past 11h triggers drive violation.
+    c.take_break(30.0);
+    assert!(!c.in_violation("relaxed"));
+    c.drive(180.0); // 661 total driving
+    assert!(c.in_violation("relaxed"));
+    assert_eq!(c.blown_kinds("relaxed"), vec!["drive"]);
+    assert_eq!(c.shift_over_kind("relaxed"), Some("drive"));
+
+    // 10h sleep resets driving & break in relaxed.
+    c.sleep();
+    assert!(!c.in_violation("relaxed"));
+    assert_eq!(c.driving_min, 0.0);
+    assert_eq!(c.since_break_min, 0.0);
+}
+
+#[test]
+fn relaxed_alaska_and_canada_skip_duty_shift_and_cycle_while_enforcing_drive() {
+    // Alaska: 20h duty and 80h cycle ignored in relaxed; 15h drive enforced.
+    let mut ak = HosClock::new();
+    ak.set_rules(HosRules::Alaska);
+    cycle_used_after(&mut ak, 8, 600.0);
+    ak.on_duty(21.0 * 60.0);
+    ak.drive(60.0);
+    assert!(ak.in_violation("realistic"));
+    assert!(!ak.in_violation("relaxed"));
+    assert_eq!(ak.shift_over_kind("relaxed"), None);
+    let ak_kinds: Vec<&str> = ak.statuses("relaxed").iter().map(|s| s.kind).collect();
+    assert_eq!(ak_kinds, vec!["drive"]);
+    assert!(!ak.summary("relaxed").contains("on duty"));
+    assert!(!ak.summary("relaxed").contains("Cycle:"));
+    assert_eq!(
+        ak.drive_time_summary("relaxed", false),
+        "Driving time left: 14 hours."
+    );
+    ak.drive(14.0 * 60.0 + 1.0);
+    assert!(ak.in_violation("relaxed"));
+    assert_eq!(ak.blown_kinds("relaxed"), vec!["drive"]);
+
+    // Canada South of 60: 14h duty, 16h shift, 70h cycle ignored in relaxed; 13h drive enforced.
+    let mut ca = HosClock::new();
+    ca.set_rules(HosRules::CanadaSouth60);
+    cycle_used_after(&mut ca, 7, 600.0);
+    ca.on_duty(15.0 * 60.0);
+    ca.off_duty(2.0 * 60.0);
+    ca.drive(60.0);
+    assert!(ca.in_violation("realistic"));
+    assert!(!ca.in_violation("relaxed"));
+    let ca_kinds: Vec<&str> = ca.statuses("relaxed").iter().map(|s| s.kind).collect();
+    assert_eq!(ca_kinds, vec!["drive"]);
+    assert_eq!(
+        ca.summary("relaxed"),
+        "Canadian hours rules. 12 hours of driving left. ELD status driving."
+    );
+    assert_eq!(
+        ca.us_hours_line("relaxed").as_deref(),
+        Some("US hours rules. 10 hours of driving left.")
+    );
+    assert!(!ca.arrival_note("relaxed", 800.0).contains("shift"));
+    ca.drive(12.0 * 60.0 + 1.0);
+    assert!(ca.in_violation("relaxed"));
+    assert_eq!(ca.blown_kinds("relaxed"), vec!["drive"]);
+
+    // 8-hour Canadian reset clears Canadian driving limit in relaxed.
+    ca.rest_reset(FullNight::EightHours);
+    assert!(!ca.in_violation("relaxed"));
+    assert_eq!(ca.ca_driving_min, 0.0);
+}
+
+#[test]
+fn safe_parking_grace_masks_violations_alarms_and_serializes_when_active() {
+    let mut c = HosClock::new();
+    assert_eq!(c.safe_parking_grace, SafeParkingGrace::Inactive);
+    assert!(!c
+        .to_dict()
+        .as_object()
+        .unwrap()
+        .contains_key("safe_parking_grace"));
+
+    c.drive(11.0 * 60.0 + 5.0);
+    assert!(c.raw_in_violation("realistic"));
+    assert!(c.in_violation("realistic"));
+
+    let notice =
+        c.apply_safe_parking_event(SafeParkingEvent::ReceiverUnloadFinished { out_of_hours: true });
+    assert_eq!(notice, Some(SafeParkingNotice::GrantedAfterUnload));
+    assert_eq!(c.safe_parking_grace, SafeParkingGrace::Active);
+    assert!(c.raw_in_violation("realistic"));
+    assert!(!c.in_violation("realistic"));
+    assert!(!c.in_violation("relaxed"));
+
+    // Violation alarms are suppressed while safe-parking grace is active.
+    assert!(c.check_warnings("realistic").is_empty());
+    assert!(c
+        .summary("realistic")
+        .contains("Safe-parking grace active to the nearest rest stop."));
+    assert!(c
+        .summary_lines("realistic")
+        .contains(&"Safe-parking grace active to the nearest rest stop.".to_string()));
+
+    // Serialization includes "safe_parking_grace": "active" only when Active.
+    let saved = c.to_dict();
+    assert_eq!(saved["safe_parking_grace"], "active");
+    let reloaded = HosClock::from_dict(&saved);
+    assert_eq!(reloaded.safe_parking_grace, SafeParkingGrace::Active);
+    assert!(!reloaded.in_violation("realistic"));
+
+    // Passing a stop ends grace and lets the violation alarm fire on the next check.
+    let ended = c.apply_safe_parking_event(SafeParkingEvent::PassedSafeParkingStop);
+    assert_eq!(ended, Some(SafeParkingNotice::EndedOnPassedStop));
+    assert_eq!(c.safe_parking_grace, SafeParkingGrace::Inactive);
+    assert!(c.in_violation("realistic"));
+    assert!(!c.check_warnings("realistic").is_empty());
+
+    // RestTaken via sleep clears Active grace.
+    c.apply_safe_parking_event(SafeParkingEvent::ReceiverUnloadFinished { out_of_hours: true });
+    assert_eq!(c.safe_parking_grace, SafeParkingGrace::Active);
+    c.sleep();
+    assert_eq!(c.safe_parking_grace, SafeParkingGrace::Inactive);
+    assert!(!c
+        .to_dict()
+        .as_object()
+        .unwrap()
+        .contains_key("safe_parking_grace"));
 }

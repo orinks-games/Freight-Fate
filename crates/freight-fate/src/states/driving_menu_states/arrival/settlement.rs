@@ -626,6 +626,34 @@ impl ArrivalState {
             };
             announcements.extend(cleared);
         }
+        // The tour moves on its transition table: a first leg settling
+        // leaves the second waiting here, and any other load moves nothing.
+        let tour_after = {
+            use ff_core::models::jobs::tour::{
+                planned_tour_state, PlannedTourEvent, PlannedTourState,
+            };
+            let before = planned_tour_state(profile_of(ctx), Some(&d.job), Some(ctx.world));
+            (before.next(PlannedTourEvent::FirstLegSettled) == PlannedTourState::SecondLegWaiting)
+                .then_some(d.job.tour_next_leg.as_deref())
+                .flatten()
+        };
+        if let Some(next_job) = tour_after {
+            let world = ctx.world;
+            let here = world.resolve_city_key(&profile_of(ctx).current_city);
+            if world.resolve_city_key(&next_job.origin) == here {
+                let mut next_job = next_job.clone();
+                ff_core::models::jobs::normalize_job_cities(&mut next_job, world);
+                let p = ctx
+                    .profile
+                    .as_mut()
+                    .expect("an active career at settlement");
+                crate::states::city::held_load::stage_tour_continuation(p, world, &next_job);
+                announcements.push(format!(
+                    "Second leg of your tour to {} is waiting on the dispatch board.",
+                    next_job.spoken_destination(),
+                ));
+            }
+        }
         ctx.mark_meaningful_play(MeaningfulPlayReason::DeliveryCompleted);
         ctx.save_profile();
         let occurred_at_ms = SystemTime::now()

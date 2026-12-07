@@ -76,6 +76,11 @@ impl DrivingState {
             profile_mut_of(ctx).sync_calendar_to(real_clock_game_hours(None));
             ctx.save_profile();
         }
+        if (!job.bobtail || job.assigned) && ctx.profile.is_some() {
+            hos_mut_of(ctx).apply_safe_parking_event(
+                ff_core::sim::hos::SafeParkingEvent::CommercialDispatchStarted,
+            );
+        }
         // `_enforcement_init` opened with this; the synthesized signature has
         // to exist before the first enforcement cue can play.
         register_enforcement_sounds();
@@ -181,7 +186,7 @@ impl DrivingState {
                 profile_of(ctx).game_hours.rem_euclid(24.0)
             }
         });
-        let hazard_scale = hos::hazard_scale(&ctx.settings.hos_mode)
+        let hazard_scale = hos::road_hazard_scale(&ctx.settings.road_hazards)
             * tuning_for_time_scale(ctx.settings.time_scale).hazard_frequency;
         // The arrival zones size the approach from the facility's own record
         // rather than a flat last-three-miles, so the run holds corridor speed

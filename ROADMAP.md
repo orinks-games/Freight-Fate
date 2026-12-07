@@ -5028,43 +5028,55 @@ remain planned or explicitly deferred.
       Coverage: [`profile/tests.rs`](crates/ff-core/src/models/profile/tests.rs),
       [`home_base.rs`](crates/ff-core/src/models/home_base.rs), and
       [`states_city.rs`](crates/freight-fate/tests/it/states_city.rs).
-- [ ] **Planned: home restarts are free, road restarts cost.** Home
-      persistence is available now; eligibility, accommodation pricing,
-      and the rest/fatigue rules still need the restart interaction.
-- [ ] **Partial: cycle-aware dispatch and daily recap.** The ELD and
-      logbook already read the cycle, but dispatch lane notes do not budget
-      it and the logbook still shows today's totals plus recent duty
-      entries, not the planned per-day cycle recap. The deadline planner
-      explicitly excludes the weekly cycle (`models/jobs/deadline.rs`).
-- [ ] **Planned: home-terminal ELD time and terminal benefits.** Read ELD
-      and duty-log times in the home terminal's zone, add home-garage
-      discounts and "gets you home" lane notes, and implement paid
-      owner-operator domicile relocation/company transfer rules. Persisted
-      home fields alone do not implement these benefits.
+- [x] **Home restarts are free, road restarts cost.**
+      `home_base::is_at_home_for_restart` and `states/city/terminal/restart.rs`
+      offer a free `RestartPlace::Terminal` restart at `home_city` or
+      `home_terminal_city`; away cities offer a paid `RestartPlace::Motel`
+      restart plus a free poor-sleep `RestartPlace::Lot` fallback.
+- [x] **Cycle-aware dispatch warnings and restart budgeting.**
+      `JobBoardState` and `JobDetailState` warn `"Requires a 34-hour restart along the way."`
+      (or `"36-hour"` in Canada) and `models/jobs/{deadline,hos_stops}.rs`
+      (`plan_hos_for_mode`) budget cycle restarts into deadlines and stop
+      planning under `Realistic` hours of service; `Relaxed` omits cycle
+      warnings and restarts.
+- [ ] **Logbook per-day cycle recap.** The logbook still shows today's totals
+      plus recent duty entries (now in the home terminal's time zone), not a
+      full per-day 8-day cycle breakdown.
+- [x] **Home-terminal ELD time and terminal benefits.**
+      `home_base::eld_time_zone` sets logbook timestamps and daily rollover
+      (`"Times in {zone}."` in `states/logbook.rs`), `states/city_garage.rs`
+      applies a 15% `HOME_GARAGE_DISCOUNT_SHARE` across repairs, tire/brake/engine
+      service, and washes at the home terminal (`"Home terminal shop discount applied."`),
+      and dispatch adds `"This load works you toward home."` lane notes.
+- [ ] **Paid owner-operator domicile relocation and company transfer rules.**
+      Not yet implemented.
 - [ ] **Planned: local board (short-haul identity).** A separate dispatch
       surface at home, short home-region runs, home-every-night behavior,
       and its own pay/HOS rules are still design work. Local carriers and
       their shorter distance caps below are not this second board.
-- [ ] **Freight with a geography** (owner, 2026-10-26). Each of the 16
-      regions gets an outbound and inbound freight balance by season, the
-      base derived from the FHWA Freight Analysis Framework and the
-      produce, harvest and holiday-retail layers labelled assumed. A
-      destination draws by what it has going out, the board at a city
-      grows or shrinks with its own outbound balance (into Florida: thin
-      and cheap, a relay to Georgia likelier; into Dallas: full), lane pay
-      moves with direction (about 0.85 to 1.2 on top of the cargo market),
-      and the market watch gains one geographic line inside the summary
-      it already speaks. The same city rolls a different board by season
-      and by the region's seeded drift.
-- [ ] **A dispatcher who plans ahead** (owner, 2026-10-26; needs the home
-      terminal and the freight geography). Dispatch scores a load by its
-      pay and by where it leaves the truck, and near home time by how
-      close it ends to the home terminal, spoken as a lane note ("This one
-      works you toward home"). Now and then a planned two-load tour to
-      accept whole or take the first leg of; some loads ready tomorrow
-      morning, so a night here or a short empty run now; and for
-      owner-operators a load-board view with each market's balance in
-      words and lane rates that follow it.
+- [x] **Freight with a geography** (owner, 2026-10-26). `data/freight_geography.json`
+      covers all 16 regions with `assumed` base indices (hand-set to FAF5's
+      broad pattern, relabelled 2026-12-07; no FAF5 figures went in) plus `assumed`
+      `produce`, `harvest`, and `holiday_retail` layers. `ff_core::models::freight_geography`
+      applies `0.85x..=1.20x` directional lane-rate multipliers, `[0.65, 1.35]`
+      destination weights, seeded drift in `[-0.08, +0.08]`, and
+      `scale_board_offer_count`; `JobBoard` and `Market::{summary_for_region, headline_for_region}`
+      drive city board sizing and the Market Watch regional demand line.
+- [ ] (Found along the way) Derive the regional freight indices from FAF5.
+      The base indices in `data/freight_geography.json` are hand-set and
+      labelled assumed (PR 951 review, 2026-12-07). Compute them from FAF5
+      truck tonnage by origin and destination region, record the inputs and
+      formula, and relabel them derived.
+- [x] **A dispatcher who plans ahead** (owner, 2026-10-26). `dispatch_fit`
+      scores reload outbound balance and directional lane-rate multipliers;
+      homeward steering prioritizes loads toward home near home time and adds
+      `"This load works you toward home."`; `models/jobs/tour.rs`,
+      `TourOfferState`, and `settlement.rs` implement planned two-load tour
+      offers (`PlannedTourState`, accept-tour vs first-leg-only choice, and
+      destination board Leg 2 staging); `board/planning.rs` and `city_pickup.rs`
+      support tomorrow-morning pickup windows; and owner-operators hear
+      destination market conditions and plain-English lane-rate notes on the
+      dispatch board and job details.
 - [ ] **BLOCKER (2.0 tester release): orinks.net profile integrity export.**
       Checked 2026-11-21: the site already accepted 2.0 backups (it stopped
       demanding an exact field list in August), but a 2.0 public profile
@@ -5475,9 +5487,6 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       end Canadian authority when own authority is revoked, and naming the
       company must move base country onto the company's own record (today
       it is read off the last carrier key).
-- [ ] (Found along the way) Canadian authority is one filing for every
-      province; real carriers register province by province (Ontario's CVOR
-      is one), and there is no renewal or loss over a later bad record.
 - [x] (Release gate) An independent's direct-freight board ran inside
       their last carrier's run band and home-state rule. Measured
       2026-12-01, level 25, 200 boards of 8: a Des Plaines Cartage key out
@@ -8089,57 +8098,27 @@ and [FMCSA ELD recording guidance](https://www.fmcsa.dot.gov/hours-service/elds/
       city's dispatch board records driving/on-duty repositioning. Bobtail
       still means a tractor without a trailer; deadhead with an empty trailer
       remains a separate physical configuration.
-- [ ] **Personal-conveyance first slice.** Add spoken Start personal
-      conveyance and End personal conveyance actions to the ELD menu.
-      Ask for a valid purpose and nearby destination: food, shower,
-      lodging, or the nearest reasonable safe parking after a shipper or
-      receiver releases the driver. Record the movement as off duty with
-      a personal-conveyance annotation, reason, start and end locations,
-      and distance; preserve it through save/resume.
-- [ ] **Keep the clock and truck behavior honest.** Personal conveyance
-      still consumes fuel, accumulates fatigue, and keeps all driving
-      safety and enforcement active. It does not consume driving or
-      on-duty hours, but a short move does not pause or extend an already
-      running 14-hour window. Use a carrier policy distance limit rather
-      than presenting it as a federal mileage rule; loaded versus empty
-      is not the deciding test, though a carrier may set a stricter
-      policy.
-- [ ] **Reject commercial uses and handle the after-hours exception
-      narrowly.** Do not permit personal conveyance to approach the next
-      pickup, shop another dispatch board, return to a terminal after a
-      dispatched trip, or travel for maintenance. Running out of hours
-      alone does not qualify; the exception is leaving a shipper or
-      receiver for the first reasonable safe parking location and then
-      taking the required rest.
-- [ ] **Make misuse reviewable.** The logbook and traffic-stop inspection
-      must read the annotation and route evidence. A later enforcement
-      slice can question repeated maximum-distance use or other suspicious
-      patterns without turning legitimate personal trips into random
-      punishment.
-- [ ] **Yard moves are separate.** On-property facility movements record
-      as on-duty yard time, not personal conveyance or ordinary highway
-      driving.
-- [ ] **Verify the complete spoken path.** Cover keyboard reachability,
-      ELD start/end confirmations, logbook wording, save/resume, eligible
-      and rejected destinations, HOS/fatigue behavior, and traffic-stop
-      review with transcript-backed playtests. Update in-game help, the
-      user manual, and the changelog when the feature lands.
-- [ ] **Other ELD character events.** Daily log certification, carrier
-      edit approve/reject prompts, a rare ELD-malfunction paper-log day,
-      and the adverse-conditions +2-hour exception wired to live weather.
-- [ ] **Training a carrier requires is work time.** Under 49 CFR 395.2,
-      training the carrier requires is on duty, not driving: it runs the
-      14-hour window and does not count toward a 10-hour reset. A course
-      the driver books and pays for on their own time can stay off duty.
-      Today every credential course logs off duty, so a long course, or two
-      short ones back to back, counts as a 10-hour reset. Course fatigue
-      was corrected separately (GitHub #314); this item is only the duty
-      status, and the owner decides how sponsored courses are logged.
+- [x] **Relaxed hours-of-service default, safe-parking grace, and bureaucracy scope cut.**
+      New installs default to `Relaxed` hours of service (`hos_mode = "relaxed"`,
+      `hos_planning_hints` on, and `Road hazards` split out to its own setting
+      defaulting to `Normal` while migrating legacy `relaxed` HOS profiles to
+      `Rare`), enforcing daily driving limits and the 30-minute break without a
+      14-hour shift window or 70-hour weekly cycle cap. `SafeParkingGrace`
+      (`sim/hos/safe_parking.rs`) grants automatic post-unload grace when
+      receiver unloading puts the driver out of hours, ending on rest,
+      commercial dispatch, or passing a sleep-capable stop. Explicit scope cut
+      for unbuilt ELD/DOT bureaucracy: no personal-conveyance ELD menus or
+      officer audits, daily log certifications, carrier log-edit prompts,
+      paper-log ELD malfunction days, extra DOT/MC filing waits, CDL
+      reinstatement fees/paperwork, written multiple-choice endorsement exams,
+      or billing training courses against the 14-hour clock.
+- [ ] **Adverse-conditions hours exception.** The adverse-conditions +2-hour
+      driving exception wired to live weather.
 - [ ] **A multi-day course ends at 4 PM on its last class day.** Course
       fatigue scores the last class day as 8 AM to 4 PM local, but the
       clock still moves ahead a flat course length: the 24-hour course
       started at 9 PM ends at 9 PM the next day, not at 4 PM. End the clock
-      at 4 PM local on the last class day, and log the duty time to match.
+      at 4 PM local on the last class day.
 
 ### Signalling a street turn
 
@@ -8302,17 +8281,6 @@ here 2026-09-25. Details stay in the linked dated sections.
       not merged as of 2026-09-30. Its follow-ups cover felony-stop location,
       the article in The Dalles freight-market text, and pickup-manual
       wording. Do not count the complete PR as landed from its green CI.
-
-- [ ] CDL reinstatement is not automatic. When a suspension or
-      disqualification ends, the state DMV wants a reinstatement fee and
-      paperwork before the CDL is valid again; the game hands the licence
-      back the moment the time is served. Not modeled.
-- [ ] Most lifetime disqualifications can be reinstated once, after 10
-      years, with a state-approved rehabilitation program (49 CFR
-      383.51(a)(6)); a lifetime disqualification for using a CMV in a
-      controlled-substance felony is permanent. The game treats every
-      lifetime disqualification as permanent and models neither the
-      10-year reinstatement nor the felony distinction.
 
 ### Career, dispatch, and business
 

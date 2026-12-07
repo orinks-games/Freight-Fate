@@ -5,12 +5,13 @@ use ff_core::models::business::{is_owner_operator, player_pays_operating_costs};
 use ff_core::models::economy::{
     cad_per_litre, canada_diesel_usd_per_gal, damage_severity_mult, Economy, REPAIR_COST_PER_PCT,
 };
+use ff_core::models::home_base;
 use ff_core::models::profile::{Profile, CHAIN_REPAIR_LINKS_PER_SET};
 use ff_core::pyfmt::{fmt_f, fmt_grouped, round_py_n};
 use ff_core::sim::roadside_inspection::DAMAGE_CITATION_PCT;
 use ff_core::sim::vehicle::COMPONENT_SERVICE_LIMIT_PCT;
 
-use crate::app::GameContext;
+use crate::app::{GameContext, Say};
 use crate::impl_state_for_menu;
 use crate::meaningful_play::MeaningfulPlayReason;
 use crate::states::base::{Label, Menu, MenuCore, MenuItem};
@@ -31,6 +32,8 @@ pub const TIRE_SERVICE_COST_PER_PCT: f64 = 45.0;
 pub const BRAKE_SERVICE_COST_PER_PCT: f64 = 40.0;
 pub const ENGINE_OVERHAUL_COST_PER_PCT: f64 = 120.0;
 pub const TRUCK_WASH_COST: f64 = 35.0;
+// ASSUMED: 15% home-terminal shop discount on truck repairs, maintenance service, and wash.
+pub const HOME_GARAGE_DISCOUNT_SHARE: f64 = 0.15;
 // Traction equipment. A tire-compound swap is a fresh set at that compound's
 // price -- the tread you hand back is gone, like real life. Winter rubber
 // carries a real premium; chains are a per-truck set that lives in the side
@@ -132,6 +135,7 @@ struct WearService {
 
 pub struct GarageState {
     menu: MenuCore<Self>,
+    discount_announced: bool,
 }
 
 impl Default for GarageState {
@@ -144,6 +148,45 @@ impl GarageState {
     pub fn new() -> Self {
         GarageState {
             menu: MenuCore::new("Garage"),
+            discount_announced: false,
+        }
+    }
+
+    /// A garage opened again on the same stay at the home terminal: the
+    /// discount was said on the first visit.
+    pub fn with_discount_said(mut self, said: bool) -> Self {
+        self.discount_announced = said;
+        self
+    }
+
+    pub(crate) fn home_discount_applies(ctx: &GameContext) -> bool {
+        let p = profile(ctx);
+        player_pays_operating_costs(&p.business_status)
+            && home_base::is_at_home_terminal(
+                ctx.world,
+                &p.current_city,
+                &p.home_terminal_city,
+                &p.home_city,
+                &p.business_status,
+            )
+    }
+
+    fn discounted_cost(ctx: &GameContext, raw_cost: f64) -> f64 {
+        if raw_cost <= 0.0 {
+            return 0.0;
+        }
+        if Self::home_discount_applies(ctx) {
+            ((raw_cost * (1.0 - HOME_GARAGE_DISCOUNT_SHARE)).round()).max(1.0)
+        } else {
+            raw_cost
+        }
+    }
+
+    fn discount_mult(ctx: &GameContext) -> f64 {
+        if Self::home_discount_applies(ctx) {
+            1.0 - HOME_GARAGE_DISCOUNT_SHARE
+        } else {
+            1.0
         }
     }
 
@@ -221,7 +264,7 @@ impl GarageState {
         if !player_pays_operating_costs(&p.business_status) {
             return format!("Repair: {} percent damage", fmt_f(p.truck_damage_pct(), 0));
         }
-        let cost = Economy::repair_cost(p.truck_damage_pct());
+        let cost = Self::discounted_cost(ctx, Economy::repair_cost(p.truck_damage_pct()));
         format!(
             "Repair {} percent damage for {} dollars",
             fmt_f(p.truck_damage_pct(), 0),
@@ -261,7 +304,7 @@ impl GarageState {
             self.refresh(ctx, true);
             return;
         }
-        let cost = Economy::repair_cost(damage);
+        let cost = Self::discounted_cost(ctx, Economy::repair_cost(damage));
         if profile(ctx).money() < cost {
             self.partial_repair(ctx);
             return;
@@ -299,17 +342,15 @@ impl GarageState {
             let p = profile(ctx);
             (p.money(), p.truck_damage_pct())
         };
-        let mut repairable = money / (REPAIR_COST_PER_PCT * damage_severity_mult(damage));
+        let per_pct = REPAIR_COST_PER_PCT * damage_severity_mult(damage) * Self::discount_mult(ctx);
+        let mut repairable = money / per_pct;
         repairable = repairable.min(damage);
         if repairable < 1.0 {
             ctx.audio.play("ui/error");
             ctx.say("Not enough money for one percent of repairs.");
             return;
         }
-        let cost = money.min(round_py_n(
-            repairable * REPAIR_COST_PER_PCT * damage_severity_mult(damage),
-            2,
-        ));
+        let cost = money.min(round_py_n(repairable * per_pct, 2));
         let (start, end, money) = {
             let p = profile_mut(ctx);
             p.spend(cost);
@@ -360,7 +401,7 @@ impl GarageState {
         if !player_pays_operating_costs(&p.business_status) {
             return format!("Replace tires: {} percent wear", fmt_f(wear, 0));
         }
-        let cost = round_py_n(wear * Self::tire_cost_per_pct(ctx), 2);
+        let cost = Self::discounted_cost(ctx, round_py_n(wear * Self::tire_cost_per_pct(ctx), 2));
         format!(
             "Replace {} tires: {} percent wear for {} dollars",
             Self::compound_word(ctx),
@@ -378,7 +419,7 @@ impl GarageState {
         if !player_pays_operating_costs(&p.business_status) {
             return format!("Brake job: {} percent wear", fmt_f(wear, 0));
         }
-        let cost = round_py_n(wear * BRAKE_SERVICE_COST_PER_PCT, 2);
+        let cost = Self::discounted_cost(ctx, round_py_n(wear * BRAKE_SERVICE_COST_PER_PCT, 2));
         format!(
             "Brake job: {} percent wear for {} dollars",
             fmt_f(wear, 0),
@@ -395,7 +436,7 @@ impl GarageState {
         if !player_pays_operating_costs(&p.business_status) {
             return format!("Engine overhaul: {} percent wear", fmt_f(wear, 0));
         }
-        let cost = round_py_n(wear * ENGINE_OVERHAUL_COST_PER_PCT, 2);
+        let cost = Self::discounted_cost(ctx, round_py_n(wear * ENGINE_OVERHAUL_COST_PER_PCT, 2));
         format!(
             "Engine overhaul: {} percent wear for {} dollars",
             fmt_f(wear, 0),
@@ -412,10 +453,11 @@ impl GarageState {
         if !player_pays_operating_costs(&p.business_status) {
             return format!("Wash: {} percent road grime", fmt_f(grime, 0));
         }
+        let cost = Self::discounted_cost(ctx, TRUCK_WASH_COST);
         format!(
             "Wash truck: {} percent road grime for {} dollars",
             fmt_f(grime, 0),
-            fmt_grouped(TRUCK_WASH_COST, 0)
+            fmt_grouped(cost, 0)
         )
     }
 
@@ -446,15 +488,18 @@ impl GarageState {
             return;
         }
         let per_pct = Self::tire_cost_per_pct(ctx);
-        let mut cost = round_py_n(wear * per_pct, 2);
+        let mut cost = Self::discounted_cost(ctx, round_py_n(wear * per_pct, 2));
         if profile(ctx).money() < cost && wear < COMPONENT_SERVICE_LIMIT_PCT {
-            let serviceable = profile(ctx).money() / per_pct;
+            let effective_per_pct = per_pct * Self::discount_mult(ctx);
+            let serviceable = profile(ctx).money() / effective_per_pct;
             if serviceable < 1.0 {
                 ctx.audio.play("ui/error");
                 ctx.say("Not enough money for one percent of tire service.");
                 return;
             }
-            cost = round_py_n(serviceable * per_pct, 2);
+            cost = profile(ctx)
+                .money()
+                .min(round_py_n(serviceable * effective_per_pct, 2));
             let (end, money) = {
                 let p = profile_mut(ctx);
                 p.spend(cost);
@@ -740,9 +785,10 @@ impl GarageState {
             self.refresh(ctx, true);
             return;
         }
-        let mut cost = round_py_n(wear * service.cost_per_pct, 2);
+        let mut cost = Self::discounted_cost(ctx, round_py_n(wear * service.cost_per_pct, 2));
         if profile(ctx).money() < cost && wear < COMPONENT_SERVICE_LIMIT_PCT {
-            let serviceable = profile(ctx).money() / service.cost_per_pct;
+            let effective_per_pct = service.cost_per_pct * Self::discount_mult(ctx);
+            let serviceable = profile(ctx).money() / effective_per_pct;
             if serviceable < 1.0 {
                 ctx.audio.play("ui/error");
                 ctx.say(&format!(
@@ -751,7 +797,9 @@ impl GarageState {
                 ));
                 return;
             }
-            cost = round_py_n(serviceable * service.cost_per_pct, 2);
+            cost = profile(ctx)
+                .money()
+                .min(round_py_n(serviceable * effective_per_pct, 2));
             let (end, money) = {
                 let p = profile_mut(ctx);
                 p.spend(cost);
@@ -820,17 +868,18 @@ impl GarageState {
             self.refresh(ctx, true);
             return;
         }
-        if profile(ctx).money() < TRUCK_WASH_COST {
+        let cost = Self::discounted_cost(ctx, TRUCK_WASH_COST);
+        if profile(ctx).money() < cost {
             ctx.audio.play("ui/error");
             ctx.say(&format!(
                 "A truck wash costs {} dollars.",
-                fmt_grouped(TRUCK_WASH_COST, 0)
+                fmt_grouped(cost, 0)
             ));
             return;
         }
         let (end, money) = {
             let p = profile_mut(ctx);
-            p.spend(TRUCK_WASH_COST);
+            p.spend(cost);
             p.set_road_grime_pct(0.0);
             p.game_hours += TERMINAL_WASH_MIN / 60.0;
             (p.game_hours, p.money())
@@ -842,7 +891,7 @@ impl GarageState {
         ctx.say(&format!(
             "Truck washed for {} dollars. \
              You have {} dollars left.",
-            fmt_grouped(TRUCK_WASH_COST, 0),
+            fmt_grouped(cost, 0),
             fmt_grouped(money, 0)
         ));
         self.refresh(ctx, true);
@@ -868,6 +917,16 @@ impl Menu for GarageState {
 
     fn menu_mut(&mut self) -> &mut MenuCore<Self> {
         &mut self.menu
+    }
+
+    fn announce_entry(&mut self, ctx: &mut GameContext) {
+        ctx.say("Garage.");
+        if Self::home_discount_applies(ctx) && !self.discount_announced {
+            self.discount_announced = true;
+            ctx.say_with("Home terminal shop discount applied.", Say::queued());
+        }
+        let current = self.current_text(ctx);
+        ctx.say_with(current, Say::queued().review(false));
     }
 
     fn build_items(&mut self, ctx: &mut GameContext) -> Vec<MenuItem<Self>> {

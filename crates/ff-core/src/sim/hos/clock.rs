@@ -4,14 +4,15 @@ use serde_json::{json, Value};
 
 use super::pyjson::{py_float_or, py_iter, py_max, py_repr_str, py_str, py_str_or};
 use super::{
-    cycle_limit, duration_text, is_duty_status, is_non_enforced, limits, positive_minutes,
-    FullNight, HosRules, ALASKA_CYCLE_LIMIT_MIN, ALASKA_DRIVE_LIMIT_MIN, ALASKA_ON_DUTY_LIMIT_MIN,
-    ALASKA_RESTART_MIN, BREAK_MIN, CANADA_CYCLE_WINDOW_MIN, CANADA_NORTH_CYCLE_LIMIT_MIN,
-    CANADA_NORTH_DRIVE_LIMIT_MIN, CANADA_NORTH_ON_DUTY_LIMIT_MIN, CANADA_NORTH_SHIFT_LIMIT_MIN,
-    CANADA_RESTART_MIN, CANADA_SOUTH_CYCLE_LIMIT_MIN, CANADA_SOUTH_DRIVE_LIMIT_MIN,
-    CANADA_SOUTH_ON_DUTY_LIMIT_MIN, CANADA_SOUTH_SHIFT_LIMIT_MIN, CYCLE_SPEAK_MIN,
-    CYCLE_WINDOW_MIN, HOS_HISTORY_MAX, HOS_SPLIT_REST_HISTORY_MAX, RESTART_MIN, SLEEP_MIN,
-    SPLIT_LONG_ALT_MIN, SPLIT_LONG_MIN, SPLIT_SHORT_ALT_MIN, SPLIT_SHORT_MIN,
+    cycle_limit, duration_text, enforces_shift_window, is_duty_status, is_non_enforced, limits,
+    positive_minutes, FullNight, HosRules, SafeParkingEvent, SafeParkingGrace, SafeParkingNotice,
+    ALASKA_CYCLE_LIMIT_MIN, ALASKA_DRIVE_LIMIT_MIN, ALASKA_ON_DUTY_LIMIT_MIN, ALASKA_RESTART_MIN,
+    BREAK_MIN, CANADA_CYCLE_WINDOW_MIN, CANADA_NORTH_CYCLE_LIMIT_MIN, CANADA_NORTH_DRIVE_LIMIT_MIN,
+    CANADA_NORTH_ON_DUTY_LIMIT_MIN, CANADA_NORTH_SHIFT_LIMIT_MIN, CANADA_RESTART_MIN,
+    CANADA_SOUTH_CYCLE_LIMIT_MIN, CANADA_SOUTH_DRIVE_LIMIT_MIN, CANADA_SOUTH_ON_DUTY_LIMIT_MIN,
+    CANADA_SOUTH_SHIFT_LIMIT_MIN, CYCLE_SPEAK_MIN, CYCLE_WINDOW_MIN, HOS_HISTORY_MAX,
+    HOS_SPLIT_REST_HISTORY_MAX, RESTART_MIN, SLEEP_MIN, SPLIT_LONG_ALT_MIN, SPLIT_LONG_MIN,
+    SPLIT_SHORT_ALT_MIN, SPLIT_SHORT_MIN,
 };
 use crate::pyfmt::py_str_float;
 
@@ -322,6 +323,9 @@ pub struct HosClock {
     /// ([`Self::waive_break`]). Not saved: the drive sets it again on its
     /// first frame, and the readouts stop naming a break that never comes.
     pub break_waived: bool,
+    /// Temporary grace allowing a driver who ran out of hours during
+    /// receiver unloading to drive empty to the nearest sleep-capable rest stop.
+    pub safe_parking_grace: SafeParkingGrace,
 }
 
 impl Default for HosClock {
@@ -346,6 +350,7 @@ impl Default for HosClock {
             cycle_entries: Vec::new(),
             restart_off_min: 0.0,
             break_waived: false,
+            safe_parking_grace: SafeParkingGrace::Inactive,
         }
     }
 }
@@ -494,6 +499,16 @@ impl HosClock {
         self.reset_as(status, SLEEP_MIN);
     }
 
+    /// Apply a safe-parking grace transition and return any spoken notice.
+    pub fn apply_safe_parking_event(
+        &mut self,
+        event: SafeParkingEvent,
+    ) -> Option<SafeParkingNotice> {
+        let (next, notice) = self.safe_parking_grace.next(event);
+        self.safe_parking_grace = next;
+        notice
+    }
+
     /// A full off-duty reset recorded under `status` as one rest period of
     /// `minutes`: a fresh shift, whatever the length of the rest.
     pub(super) fn reset_as(&mut self, status: &str, minutes: f64) {
@@ -514,6 +529,7 @@ impl HosClock {
         self.off_duty_min = SLEEP_MIN;
         self.split_credit_key = None;
         self.warned.clear();
+        self.apply_safe_parking_event(SafeParkingEvent::RestTaken);
     }
 
     /// Advance the cycle ledger. `on_duty` minutes accrue; anything else
@@ -665,6 +681,9 @@ impl HosClock {
             self.ca_driving_min = 0.0;
             self.ca_on_duty_min = 0.0;
             self.ca_elapsed_min = (self.restart_off_min - 8.0 * 60.0).max(0.0);
+            if self.rules.is_canadian() {
+                self.apply_safe_parking_event(SafeParkingEvent::RestTaken);
+            }
         }
     }
 
@@ -895,30 +914,32 @@ impl HosClock {
         let Some((us_drive_limit, us_duty_limit, break_after)) = limits(mode) else {
             return Vec::new();
         };
-        let mut limits = vec![
-            HosLimit {
+        let mut limits = Vec::new();
+        if !self.break_waived {
+            limits.push(HosLimit {
                 kind: "break",
                 remaining_min: break_after - self.since_break_min,
                 due: "you must take a 30 minute break at a rest stop",
-            },
-            HosLimit {
-                kind: "drive",
-                remaining_min: us_drive_limit - self.driving_min,
-                due: "your driving time for this shift ends. You need 10 hours of sleep",
-            },
-            HosLimit {
+            });
+        }
+        limits.push(HosLimit {
+            kind: "drive",
+            remaining_min: us_drive_limit - self.driving_min,
+            due: "your driving time for this shift ends. You need 10 hours of sleep",
+        });
+        if enforces_shift_window(mode) {
+            limits.push(HosLimit {
                 kind: "duty",
                 remaining_min: us_duty_limit - self.duty_min,
                 due: "your duty window closes. You need 10 hours of sleep",
-            },
-            HosLimit {
+            });
+        }
+        if let Some(cycle_max) = cycle_limit(mode) {
+            limits.push(HosLimit {
                 kind: "cycle",
-                remaining_min: cycle_limit(mode).unwrap_or(0.0) - self.cycle_used_min(),
+                remaining_min: cycle_max - self.cycle_used_min(),
                 due: "your 70-hour cycle is used up. You need a 34-hour restart",
-            },
-        ];
-        if self.break_waived {
-            limits.retain(|limit| limit.kind != "break");
+            });
         }
         limits
     }
@@ -938,6 +959,30 @@ impl HosClock {
         }
         self.us_statuses(mode)
             .into_iter()
+            .chain(here)
+            .min_by(|a, b| a.remaining_min.total_cmp(&b.remaining_min))
+    }
+
+    /// Nearest enforced limit on the road ahead that requires a full rest or
+    /// cycle restart (`drive`, `duty`, `shift`, `cycle`), ignoring 30-minute
+    /// break limits.
+    pub fn next_sleep_limit_ahead(
+        &self,
+        mode: &str,
+        road_ahead_stays_in_canada: bool,
+    ) -> Option<HosLimit> {
+        let is_sleep_limit = |limit: &HosLimit| limit.kind != "break";
+        let here = self
+            .statuses(mode)
+            .into_iter()
+            .filter(is_sleep_limit)
+            .min_by(|a, b| a.remaining_min.total_cmp(&b.remaining_min));
+        if !self.rules.is_canadian() || road_ahead_stays_in_canada {
+            return here;
+        }
+        self.us_statuses(mode)
+            .into_iter()
+            .filter(is_sleep_limit)
             .chain(here)
             .min_by(|a, b| a.remaining_min.total_cmp(&b.remaining_min))
     }
@@ -976,54 +1021,61 @@ impl HosClock {
             }
             HosRules::Us => unreachable!(),
         };
-        let mut statuses = vec![
-            HosLimit {
-                kind: "drive",
-                remaining_min: rule_limits.drive_limit - rule_limits.drive_used,
-                due: drive_due,
-            },
-            HosLimit {
+        let mut statuses = vec![HosLimit {
+            kind: "drive",
+            remaining_min: rule_limits.drive_limit - rule_limits.drive_used,
+            due: drive_due,
+        }];
+        if enforces_shift_window(mode) {
+            statuses.push(HosLimit {
                 kind: "duty",
                 remaining_min: rule_limits.duty_limit - rule_limits.duty_used,
                 due: duty_due,
-            },
-        ];
-        if let Some(shift_limit) = rule_limits.shift_limit {
+            });
+            if let Some(shift_limit) = rule_limits.shift_limit {
+                statuses.push(HosLimit {
+                    kind: "shift",
+                    remaining_min: shift_limit - rule_limits.shift_used,
+                    due: "your shift has run too long since your last 8 hours off. You need 8 hours off",
+                });
+            }
+        }
+        if let Some(cycle_remaining) = self.cycle_remaining_min(mode) {
             statuses.push(HosLimit {
-                kind: "shift",
-                remaining_min: shift_limit - rule_limits.shift_used,
-                due:
-                    "your shift has run too long since your last 8 hours off. You need 8 hours off",
+                kind: "cycle",
+                remaining_min: cycle_remaining,
+                due: cycle_due,
             });
         }
-        statuses.push(HosLimit {
-            kind: "cycle",
-            remaining_min: self.cycle_remaining_min(mode).unwrap_or(0.0),
-            due: cycle_due,
-        });
         statuses
     }
 
     /// Driving time left and time left in the legal driving window, in game
     /// minutes, under the rules the truck is under now: the 11 and 14 hours
-    /// in the US, 13 hours and the 16-hour shift in Canada. None when the
+    /// in the US, 13 hours and the 16-hour shift in Canada (`f64::INFINITY`
+    /// for the window when `!enforces_shift_window(mode)`). None when the
     /// mode enforces nothing.
     pub fn drive_and_window_left_min(&self, mode: &str) -> Option<(f64, f64)> {
         let (drive_limit, duty_limit, _) = limits(mode)?;
         Some(match self.non_us_limits() {
             None => (
                 (drive_limit - self.driving_min).max(0.0),
-                (duty_limit - self.duty_min).max(0.0),
+                if enforces_shift_window(mode) {
+                    (duty_limit - self.duty_min).max(0.0)
+                } else {
+                    f64::INFINITY
+                },
             ),
             Some(rule) => {
-                let window = match rule.shift_limit {
-                    Some(limit) => limit - rule.shift_used,
-                    None => rule.duty_limit - rule.duty_used,
+                let window = if enforces_shift_window(mode) {
+                    match rule.shift_limit {
+                        Some(limit) => (limit - rule.shift_used).max(0.0),
+                        None => (rule.duty_limit - rule.duty_used).max(0.0),
+                    }
+                } else {
+                    f64::INFINITY
                 };
-                (
-                    (rule.drive_limit - rule.drive_used).max(0.0),
-                    window.max(0.0),
-                )
+                ((rule.drive_limit - rule.drive_used).max(0.0), window)
             }
         })
     }
@@ -1049,10 +1101,19 @@ impl HosClock {
         best
     }
 
-    pub fn in_violation(&self, mode: &str) -> bool {
+    /// Whether any enforced limit is blown on the raw ledger, ignoring
+    /// safe-parking grace.
+    pub fn raw_in_violation(&self, mode: &str) -> bool {
         self.statuses(mode)
             .iter()
             .any(|s| self.limit_is_blown(s.remaining_min))
+    }
+
+    pub fn in_violation(&self, mode: &str) -> bool {
+        if self.safe_parking_grace == SafeParkingGrace::Active {
+            return false;
+        }
+        self.raw_in_violation(mode)
     }
 
     /// Limit kinds currently blown, in status order.
@@ -1190,6 +1251,12 @@ impl HosClock {
             return None;
         }
         let (drive_limit, duty_limit, _) = limits(mode)?;
+        if !enforces_shift_window(mode) {
+            return Some(format!(
+                "US hours rules. {} of driving left.",
+                duration_text(py_max(0.0, drive_limit - self.driving_min) / 60.0),
+            ));
+        }
         Some(format!(
             "US hours rules. {} of driving and {} on duty left.",
             duration_text(py_max(0.0, drive_limit - self.driving_min) / 60.0),
@@ -1265,7 +1332,25 @@ impl HosClock {
             "sleeper_berth" => "ELD status sleeper berth.".to_string(),
             other => format!("ELD status {}.", other.replace('_', " ")),
         };
-        let hours = if duty_left <= break_left {
+        let hours = if !enforces_shift_window(mode) {
+            if self.break_waived {
+                format!(
+                    "Hours of service: {} of driving left.",
+                    duration_text(drive_left),
+                )
+            } else if break_left <= 0.0 {
+                format!(
+                    "Hours of service: {} of driving left, 30-minute break overdue.",
+                    duration_text(drive_left),
+                )
+            } else {
+                format!(
+                    "Hours of service: {} of driving left, 30-minute break due in {}.",
+                    duration_text(drive_left),
+                    duration_text(break_left),
+                )
+            }
+        } else if duty_left <= break_left {
             format!(
                 "Hours of service: {} of driving left, {} left in the duty window.",
                 duration_text(drive_left),
@@ -1298,6 +1383,9 @@ impl HosClock {
         if let Some(pending) = self.split_pending_summary() {
             sentences.push(pending.to_string());
         }
+        if self.safe_parking_grace == SafeParkingGrace::Active {
+            sentences.push("Safe-parking grace active to the nearest rest stop.".to_string());
+        }
         sentences.join(" ")
     }
 
@@ -1328,25 +1416,43 @@ impl HosClock {
         let shift_left = rule_limits
             .shift_limit
             .map(|limit| py_max(0.0, limit - rule_limits.shift_used) / 60.0);
-        let lead = match (self.rules, shift_left) {
-            (HosRules::Alaska, _) => format!(
-                "Alaska hours rules. {} of driving and {} on duty left.",
-                duration_text(drive_left),
-                duration_text(duty_left),
-            ),
-            (HosRules::CanadaSouth60, Some(shift_left)) => format!(
-                "Canadian hours rules. {} of driving, {} on duty, and {} of shift left.",
-                duration_text(drive_left),
-                duration_text(duty_left),
-                duration_text(shift_left),
-            ),
-            (HosRules::CanadaNorth60, Some(shift_left)) => format!(
-                "North of 60 hours rules. {} of driving, {} on duty, and {} of shift left.",
-                duration_text(drive_left),
-                duration_text(duty_left),
-                duration_text(shift_left),
-            ),
-            (HosRules::Us, _) | (_, None) => unreachable!(),
+        let lead = if !enforces_shift_window(mode) {
+            match self.rules {
+                HosRules::Alaska => format!(
+                    "Alaska hours rules. {} of driving left.",
+                    duration_text(drive_left),
+                ),
+                HosRules::CanadaSouth60 => format!(
+                    "Canadian hours rules. {} of driving left.",
+                    duration_text(drive_left),
+                ),
+                HosRules::CanadaNorth60 => format!(
+                    "North of 60 hours rules. {} of driving left.",
+                    duration_text(drive_left),
+                ),
+                HosRules::Us => unreachable!(),
+            }
+        } else {
+            match (self.rules, shift_left) {
+                (HosRules::Alaska, _) => format!(
+                    "Alaska hours rules. {} of driving and {} on duty left.",
+                    duration_text(drive_left),
+                    duration_text(duty_left),
+                ),
+                (HosRules::CanadaSouth60, Some(shift_left)) => format!(
+                    "Canadian hours rules. {} of driving, {} on duty, and {} of shift left.",
+                    duration_text(drive_left),
+                    duration_text(duty_left),
+                    duration_text(shift_left),
+                ),
+                (HosRules::CanadaNorth60, Some(shift_left)) => format!(
+                    "North of 60 hours rules. {} of driving, {} on duty, and {} of shift left.",
+                    duration_text(drive_left),
+                    duration_text(duty_left),
+                    duration_text(shift_left),
+                ),
+                (HosRules::Us, _) | (_, None) => unreachable!(),
+            }
         };
         let status = self.status.replace('_', " ");
         let cycle_clause = match self.cycle_remaining_min(mode) {
@@ -1365,7 +1471,12 @@ impl HosClock {
         } else {
             String::new()
         };
-        format!("{lead} ELD status {status}.{cycle_clause}{suffix}")
+        let grace = if self.safe_parking_grace == SafeParkingGrace::Active {
+            " Safe-parking grace active to the nearest rest stop."
+        } else {
+            ""
+        };
+        format!("{lead} ELD status {status}.{cycle_clause}{suffix}{grace}")
     }
 
     // -- the one-answer readouts ------------------------------------------------
@@ -1389,7 +1500,18 @@ impl HosClock {
         }
         let (drive_left, duty_left, break_left) = self.hours_left(mode);
         let mut lines = vec![format!("Driving left: {}.", duration_text(drive_left))];
-        if duty_left <= break_left {
+        if !enforces_shift_window(mode) {
+            if !self.break_waived {
+                if break_left <= 0.0 {
+                    lines.push("30-minute break overdue.".to_string());
+                } else {
+                    lines.push(format!(
+                        "30-minute break due in {}.",
+                        duration_text(break_left)
+                    ));
+                }
+            }
+        } else if duty_left <= break_left {
             lines.push(format!("Duty window left: {}.", duration_text(duty_left)));
         } else {
             lines.push(format!(
@@ -1412,6 +1534,9 @@ impl HosClock {
         }
         if let Some(pending) = self.split_pending_summary() {
             lines.push(pending.to_string());
+        }
+        if self.safe_parking_grace == SafeParkingGrace::Active {
+            lines.push("Safe-parking grace active to the nearest rest stop.".to_string());
         }
         lines
     }
@@ -1456,6 +1581,17 @@ impl HosClock {
         }
     }
 
+    /// Alt A's note when the shift is spent. Under safe-parking grace the
+    /// driver may still roll to the nearest rest stop, and the readout says
+    /// so: "Out of hours." alone read as parked for the night.
+    fn out_of_hours_note(&self) -> &'static str {
+        if self.safe_parking_grace == SafeParkingGrace::Active {
+            "Out of hours. Safe-parking grace active to the nearest rest stop."
+        } else {
+            "Out of hours."
+        }
+    }
+
     /// Alt A: how much of this shift is spent -- not the hours on this run.
     pub fn wheel_time_summary(&self, mode: &str, terse: bool) -> String {
         if let Some(rule_limits) = self.non_us_limits() {
@@ -1481,7 +1617,7 @@ impl HosClock {
             let note = if limits(mode).is_none() {
                 ENFORCEMENT_OFF
             } else if self.shift_over_kind(mode).is_some() {
-                "Out of hours."
+                self.out_of_hours_note()
             } else {
                 ""
             };
@@ -1509,7 +1645,7 @@ impl HosClock {
         let note = if limits(mode).is_none() {
             ENFORCEMENT_OFF
         } else if self.shift_over_kind(mode).is_some() {
-            "Out of hours."
+            self.out_of_hours_note()
         } else if self.hours_left(mode).2 <= 0.0 {
             "Your 30-minute break is overdue."
         } else {
@@ -1565,7 +1701,7 @@ impl HosClock {
                 if terse { "" } else { " of driving" }
             );
             detail = "";
-            if over.is_none() && duty_left <= break_left {
+            if enforces_shift_window(mode) && over.is_none() && duty_left <= break_left {
                 // summary drops the break when the window closes first; a key
                 // pressed for the break answers it, then the overriding fact.
                 answer.push_str(&if terse {
@@ -1596,37 +1732,66 @@ impl HosClock {
         }
         if let Some(rule_limits) = self.non_us_limits() {
             if let Some(kind) = self.shift_over_kind(mode) {
-                return format!(
+                let mut text = format!(
                     "{} {}",
                     shift_over(kind, self.rules).1,
                     reset_advice(kind, self.rules)
                 );
+                if self.safe_parking_grace == SafeParkingGrace::Active {
+                    text.push_str(" Safe-parking grace active to the nearest rest stop.");
+                }
+                return text;
             }
             let drive_left = py_max(0.0, rule_limits.drive_limit - rule_limits.drive_used) / 60.0;
             let duty_left = py_max(0.0, rule_limits.duty_limit - rule_limits.duty_used) / 60.0;
-            let mut clauses = vec![
-                format!("Driving time left: {}", duration_text(drive_left)),
-                format!("On-duty time left: {}", duration_text(duty_left)),
-            ];
-            if let Some(shift_limit) = rule_limits.shift_limit {
-                let shift_left = py_max(0.0, shift_limit - rule_limits.shift_used) / 60.0;
-                clauses.push(format!("Shift time left: {}", duration_text(shift_left)));
+            let mut clauses = vec![format!("Driving time left: {}", duration_text(drive_left))];
+            if enforces_shift_window(mode) {
+                clauses.push(format!("On-duty time left: {}", duration_text(duty_left)));
+                if let Some(shift_limit) = rule_limits.shift_limit {
+                    let shift_left = py_max(0.0, shift_limit - rule_limits.shift_used) / 60.0;
+                    clauses.push(format!("Shift time left: {}", duration_text(shift_left)));
+                }
             }
-            return if terse {
+            let mut text = if terse {
                 format!("{}.", clauses.join(", "))
             } else {
                 format!("{}.", clauses.join(". "))
             };
+            if self.safe_parking_grace == SafeParkingGrace::Active {
+                text.push_str(" Safe-parking grace active to the nearest rest stop.");
+            }
+            return text;
         }
         let (drive_left, duty_left, break_left) = self.hours_left(mode);
         if let Some(kind) = self.shift_over_kind(mode) {
-            return format!(
+            let mut text = format!(
                 "{} {}",
                 shift_over(kind, self.rules).1,
                 reset_advice(kind, self.rules)
             );
+            if self.safe_parking_grace == SafeParkingGrace::Active {
+                text.push_str(" Safe-parking grace active to the nearest rest stop.");
+            }
+            return text;
         }
         let drive_text = format!("Driving time left: {}", duration_text(drive_left));
+        if !enforces_shift_window(mode) {
+            let mut text = drive_text;
+            if break_left <= 0.0 {
+                text.push_str(if terse {
+                    ", break overdue"
+                } else {
+                    ". Your 30-minute break is overdue and comes first"
+                });
+            }
+            if self.safe_parking_grace == SafeParkingGrace::Active {
+                return format!("{text}. Safe-parking grace active to the nearest rest stop.");
+            }
+            return match self.split_pending_spoken() {
+                Some(pending) => format!("{text}. {pending}"),
+                None => format!("{text}."),
+            };
+        }
         let duty_text = format!("Duty window closes in {}", duration_text(duty_left));
         let duty_binds = duty_left <= drive_left; // the window, not the wheel, ends this shift
         let mut text = if terse {
@@ -1651,6 +1816,9 @@ impl HosClock {
                 ". Your 30-minute break is overdue and comes first"
             });
         }
+        if self.safe_parking_grace == SafeParkingGrace::Active {
+            return format!("{text}. Safe-parking grace active to the nearest rest stop.");
+        }
         match self.split_pending_spoken() {
             Some(pending) => format!("{text}. {pending}"),
             None => format!("{text}."),
@@ -1668,7 +1836,6 @@ impl HosClock {
             return String::new();
         }
         if let Some(rule_limits) = self.non_us_limits() {
-            let cycle_left = self.cycle_remaining_min(mode).unwrap_or(f64::INFINITY);
             let (drive_phrase, duty_phrase, cycle_phrase, cycle_name) = match self.rules {
                 HosRules::Alaska => (
                     "your Alaska driving limit runs out",
@@ -1690,38 +1857,40 @@ impl HosClock {
                 ),
                 HosRules::Us => unreachable!(),
             };
-            let mut candidates = vec![
-                (
-                    "drive",
-                    rule_limits.drive_limit - rule_limits.drive_used,
-                    drive_phrase,
-                    "driving limit",
-                ),
-                (
+            let mut candidates = vec![(
+                "drive",
+                rule_limits.drive_limit - rule_limits.drive_used,
+                drive_phrase,
+                "driving limit",
+            )];
+            if enforces_shift_window(mode) {
+                candidates.push((
                     "duty",
                     rule_limits.duty_limit - rule_limits.duty_used,
                     duty_phrase,
                     "on-duty limit",
-                ),
-            ];
-            if let Some(shift_limit) = rule_limits.shift_limit {
-                let shift_phrase = match self.rules {
-                    HosRules::CanadaSouth60 => {
-                        "your shift reaches 16 hours after your last 8 hours off"
-                    }
-                    HosRules::CanadaNorth60 => {
-                        "your shift reaches 20 hours after your last 8 hours off"
-                    }
-                    _ => unreachable!(),
-                };
-                candidates.push((
-                    "shift",
-                    shift_limit - rule_limits.shift_used,
-                    shift_phrase,
-                    "shift limit",
                 ));
+                if let Some(shift_limit) = rule_limits.shift_limit {
+                    let shift_phrase = match self.rules {
+                        HosRules::CanadaSouth60 => {
+                            "your shift reaches 16 hours after your last 8 hours off"
+                        }
+                        HosRules::CanadaNorth60 => {
+                            "your shift reaches 20 hours after your last 8 hours off"
+                        }
+                        _ => unreachable!(),
+                    };
+                    candidates.push((
+                        "shift",
+                        shift_limit - rule_limits.shift_used,
+                        shift_phrase,
+                        "shift limit",
+                    ));
+                }
             }
-            candidates.push(("cycle", cycle_left, cycle_phrase, cycle_name));
+            if let Some(cycle_left) = self.cycle_remaining_min(mode) {
+                candidates.push(("cycle", cycle_left, cycle_phrase, cycle_name));
+            }
             let mut nearest = candidates[0];
             for candidate in &candidates[1..] {
                 if candidate.1 < nearest.1 {
@@ -1742,17 +1911,18 @@ impl HosClock {
         let drive_left = drive_limit - self.driving_min;
         let duty_left = duty_limit - self.duty_min;
         let break_left = break_after - self.since_break_min;
-        let cycle_left = self.cycle_remaining_min(mode).unwrap_or(f64::INFINITY);
-        let mut candidates = vec![
-            (
-                "drive",
-                drive_left,
-                "your driving time for this shift runs out",
-            ),
-            ("duty", duty_left, "your duty window closes"),
-            ("cycle", cycle_left, "your 70-hour cycle runs out"),
-        ];
-        if duty_left > break_left && !self.break_waived {
+        let mut candidates = vec![(
+            "drive",
+            drive_left,
+            "your driving time for this shift runs out",
+        )];
+        if enforces_shift_window(mode) {
+            candidates.push(("duty", duty_left, "your duty window closes"));
+        }
+        if let Some(cycle_left) = self.cycle_remaining_min(mode) {
+            candidates.push(("cycle", cycle_left, "your 70-hour cycle runs out"));
+        }
+        if (!enforces_shift_window(mode) || duty_left > break_left) && !self.break_waived {
             candidates.push(("break", break_left, "your 30-minute break is due"));
         }
         let mut nearest = candidates[0];
@@ -1859,6 +2029,9 @@ impl HosClock {
                     obj.insert(key.to_string(), json!(value));
                 }
             }
+            if self.safe_parking_grace == SafeParkingGrace::Active {
+                obj.insert("safe_parking_grace".to_string(), json!("active"));
+            }
         }
         data
     }
@@ -1930,6 +2103,11 @@ impl HosClock {
             .and_then(Value::as_str)
             .map(HosRules::from_key)
             .unwrap_or_default();
+        let safe_parking_grace = obj
+            .get("safe_parking_grace")
+            .and_then(Value::as_str)
+            .map(SafeParkingGrace::from_key)
+            .unwrap_or_default();
         keep_last(&mut history, HOS_HISTORY_MAX);
         keep_last(&mut split_rest_history, HOS_SPLIT_REST_HISTORY_MAX);
         Some(Self {
@@ -1952,6 +2130,7 @@ impl HosClock {
             cycle_entries,
             restart_off_min: py_float_or(obj.get("restart_off_min"), 0.0).unwrap_or(0.0),
             break_waived: false,
+            safe_parking_grace,
         })
     }
 }

@@ -272,6 +272,11 @@ impl TestApp {
             // inherit a player-facing default that changes what the truck
             // does for you.
             destination_approach_assist: false,
+            // Existing driving and terminal tests pin the strict 14-hour
+            // window, 70-hour cycle, and manual planning opt-in while the
+            // shipped defaults start new players on Relaxed hours and hints on.
+            hos_mode: "realistic".to_string(),
+            hos_planning_hints: false,
             ..Default::default()
         };
         let _ = settings.save();

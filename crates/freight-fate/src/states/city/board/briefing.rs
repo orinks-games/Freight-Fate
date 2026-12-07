@@ -3,7 +3,7 @@
 //! countdown at the wheel (player report, 2026-10-17).
 
 use ff_core::data::world_models::Route;
-use ff_core::models::jobs::{plan_hos, Job};
+use ff_core::models::jobs::{plan_hos, plan_hos_for_mode, Job};
 use ff_core::pyfmt::fmt_f;
 use ff_core::sim::hos::{limits, night_driving_line};
 use ff_core::sim::timezones::to_local;
@@ -13,7 +13,68 @@ use crate::states::city::{city_local_zone, profile};
 use crate::states::city_pickup::{PICKUP_CHECK_IN_MIN, PICKUP_LOADING_MIN};
 use crate::states::driving_core::ASSUMED_RANGE_MPG;
 
-use super::pickup_drive_hours;
+use super::{fit, pickup_drive_hours};
+
+/// Concise homeward lane note when away from home on a load that delivers at
+/// home or materially closes the distance toward home.
+pub(super) fn home_lane_note(ctx: &GameContext, job: &Job) -> Option<&'static str> {
+    if job.bobtail {
+        return None;
+    }
+    let p = profile(ctx);
+    let home_key = fit::home_target_city(ctx.world, p)?;
+    let here_key = ctx.world.resolve_city_key(&p.current_city);
+    if here_key == home_key {
+        return None;
+    }
+    let dest_key = ctx.world.resolve_city_key(job.receiver_city());
+    if dest_key == home_key {
+        return Some("This load works you toward home.");
+    }
+    let (Some(home_c), Some(here_c), Some(dest_c)) = (
+        ctx.world.cities.get(&home_key),
+        ctx.world.cities.get(&here_key),
+        ctx.world.cities.get(&dest_key),
+    ) else {
+        return None;
+    };
+    let d_here = ff_core::data::world::air_miles(here_c.lat, here_c.lon, home_c.lat, home_c.lon);
+    let d_dest = ff_core::data::world::air_miles(dest_c.lat, dest_c.lon, home_c.lat, home_c.lon);
+    if d_here - d_dest >= 40.0 {
+        Some("This load works you toward home.")
+    } else {
+        None
+    }
+}
+
+/// Spoken cycle-restart warning under Realistic HOS when `plan.restarts > 0` or
+/// `job.deadline_covers_restart`. Never emitted under Relaxed HOS.
+pub(super) fn restart_warning_line(
+    ctx: &GameContext,
+    job: &Job,
+    plan_restarts: u32,
+    plan_restart_h: f64,
+) -> Option<String> {
+    if job.team || ctx.settings.hos_mode != "realistic" {
+        return None;
+    }
+    if plan_restarts == 0 && !job.deadline_covers_restart {
+        return None;
+    }
+    let canada_route = super::first_drive_route(ctx.world, job)
+        .as_ref()
+        .is_none_or(ff_core::models::jobs::cross_border::route_stays_in_canada);
+    let canadian = plan_restart_h >= 35.5
+        || (plan_restarts == 0 && profile(ctx).hos.rules.is_canadian() && canada_route);
+    Some(
+        if canadian {
+            "Requires a 36-hour restart along the way."
+        } else {
+            "Requires a 34-hour restart along the way."
+        }
+        .to_string(),
+    )
+}
 
 /// "Trip hours: about 14 driving hours, with a 10-hour sleep." then the
 /// driver's own driving time left.
@@ -33,11 +94,12 @@ pub(super) fn hours_lines(ctx: &GameContext, job: &Job) -> Vec<String> {
     clock.on_duty(PICKUP_CHECK_IN_MIN + PICKUP_LOADING_MIN);
     // A load booked on a ferry: the drive to the port, the part on the clock.
     let route = super::first_drive_route(ctx.world, job);
-    let plan = plan_hos(
+    let plan = plan_hos_for_mode(
         super::first_drive_mi(job),
         route.as_ref(),
         Some(ctx.world),
         Some(&clock),
+        mode,
     );
     let night = night_line(ctx, pickup_h + plan.drive_h);
     if limits(mode).is_none() {
@@ -66,6 +128,9 @@ pub(super) fn hours_lines(ctx: &GameContext, job: &Job) -> Vec<String> {
         Some(ferry) => ferry_hours_lines(ctx, job, ferry, &hours, sleeps, plan.breaks),
         None => vec![trip],
     };
+    if let Some(restart) = restart_warning_line(ctx, job, plan.restarts, plan.restart_hours) {
+        lines.push(restart);
+    }
     lines.extend(night);
     lines.push(p.hos.drive_time_summary(mode, false));
     // Where the co-driver is offered, before the rows turn up there: the

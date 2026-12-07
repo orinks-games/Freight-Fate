@@ -32,6 +32,7 @@ pub mod relay;
 mod team_tests;
 #[cfg(test)]
 mod tests;
+pub mod tour;
 mod urgency;
 #[cfg(test)]
 mod urgency_tests;
@@ -41,8 +42,9 @@ pub use board::{
     JobBoard, OfferOptions,
 };
 pub use deadline::{
-    curve_ceilings, departure_deadline_hours, dispatch_deadline_hours, fair_active_deadline,
-    minimum_pay_for_level, plan_hos, remaining_route_hos_plan, required_hours, route_drive_hours,
+    curve_ceilings, departure_deadline_hours, dispatch_deadline_hours,
+    dispatch_deadline_hours_for_mode, fair_active_deadline, minimum_pay_for_level, plan_hos,
+    plan_hos_for_mode, remaining_route_hos_plan, required_hours, route_drive_hours,
     route_drive_hours_over, route_planning_limit, route_required_hours, segment_hours,
     start_counts, team_deadline_hours, team_required_hours, CurveBand, HosPlan,
     ACTIVE_TRIP_FAIRNESS_SLACK, DEADLINE_AVG_MPH, DEADLINE_DISPATCH_MIN_SLACK_H,
@@ -178,6 +180,9 @@ pub struct Job {
     // have needed one). Spoken so the long number reads as the law, not
     // dispatcher generosity.
     pub deadline_covers_rest: bool,
+    /// The deadline also budgets a 34-hour (or 36-hour in Canada) weekly cycle
+    /// restart under realistic HOS.
+    pub deadline_covers_restart: bool,
     /// A team load: booked for a driver and a co-driver taking turns, so its
     /// deadline allows no 10-hour break and it pays more.
     pub team: bool,
@@ -190,6 +195,14 @@ pub struct Job {
     pub urgency: LoadUrgency,
     /// A load that rides a ferry: its crossing, fare and passage.
     pub ferry: Option<ferry_lane::FerryLoad>,
+    /// Regional directional lane rate multiplier already applied to pay (`1.0` when neutral/untracked).
+    pub lane_rate_mult: f64,
+    /// Career clock hour (`profile.game_hours`) when the freight is ready to load, or `None` when ready now.
+    pub ready_at_game_h: Option<f64>,
+    /// Optional follow-on leg for a planned two-load tour, waiting at the destination city.
+    pub tour_next_leg: Option<Box<Job>>,
+    /// Tour leg indicator: `0` = standalone, `1` = accepted leg 1 of a tour, `2` = leg 2 of a tour.
+    pub tour_leg_number: u8,
 }
 
 /// Seasonal weight restriction recorded when a job is dispatched.
@@ -280,12 +293,23 @@ impl Job {
             origin_spoken: String::new(),
             destination_spoken: String::new(),
             deadline_covers_rest: false,
+            deadline_covers_restart: false,
             seasonal_weight_limit: None,
             team: false,
             hazmat: hazmat::default_commodity(cargo.key),
             urgency: LoadUrgency::Standard,
             ferry: None,
+            lane_rate_mult: 1.0,
+            ready_at_game_h: None,
+            tour_next_leg: None,
+            tour_leg_number: 0,
         }
+    }
+
+    /// Hours remaining until this pickup is ready (`0.0` when ready now).
+    pub fn pickup_wait_h(&self, now_game_h: f64) -> f64 {
+        self.ready_at_game_h
+            .map_or(0.0, |ready| (ready - now_game_h).max(0.0))
     }
 
     /// Dispatch sent the truck a longer road than the board posted, for
@@ -687,6 +711,21 @@ pub fn job_payload(job: &Job) -> Map<String, Value> {
                     map.insert("ferry".into(), value);
                 }
             }
+            if (job.lane_rate_mult - 1.0).abs() > 1e-6 {
+                map.insert("lane_rate_mult".into(), json!(job.lane_rate_mult));
+            }
+            if let Some(ready_at) = job.ready_at_game_h {
+                map.insert("ready_at_game_h".into(), json!(ready_at));
+            }
+            if job.deadline_covers_restart {
+                map.insert("deadline_covers_restart".into(), json!(true));
+            }
+            if let Some(next) = &job.tour_next_leg {
+                map.insert("tour_next_leg".into(), Value::Object(job_payload(next)));
+            }
+            if job.tour_leg_number != 0 {
+                map.insert("tour_leg_number".into(), json!(job.tour_leg_number));
+            }
             map
         }
         _ => unreachable!("json! object"),
@@ -747,6 +786,11 @@ pub fn job_from_payload(data: &Map<String, Value>) -> Option<Job> {
         number("deadline_game_h")?,
     );
     job.market_mult = json_f64(data.get("market_mult"), 1.0);
+    job.lane_rate_mult = json_f64(data.get("lane_rate_mult"), 1.0);
+    job.ready_at_game_h = data
+        .get("ready_at_game_h")
+        .and_then(Value::as_f64)
+        .filter(|h| h.is_finite());
     job.dispatched_mi = json_f64(data.get("dispatched_mi"), 0.0).max(0.0);
     job.origin_type = str_or(data, "origin_type", "metro_market");
     job.destination_location = destination_location;
@@ -760,6 +804,7 @@ pub fn job_from_payload(data: &Map<String, Value>) -> Option<Job> {
     job.origin_spoken = str_or(data, "origin_spoken", "");
     job.destination_spoken = str_or(data, "destination_spoken", "");
     job.deadline_covers_rest = data.get("deadline_covers_rest").is_some_and(py_truthy);
+    job.deadline_covers_restart = data.get("deadline_covers_restart").is_some_and(py_truthy);
     job.seasonal_weight_limit = data
         .get("seasonal_weight_limit")
         .and_then(Value::as_object)
@@ -784,6 +829,17 @@ pub fn job_from_payload(data: &Map<String, Value>) -> Option<Job> {
     job.ferry = data
         .get("ferry")
         .and_then(|v| serde_json::from_value(v.clone()).ok());
+    job.tour_next_leg = data
+        .get("tour_next_leg")
+        .or_else(|| data.get("tour_next"))
+        .and_then(Value::as_object)
+        .and_then(job_from_payload)
+        .map(Box::new);
+    job.tour_leg_number = data
+        .get("tour_leg_number")
+        .and_then(Value::as_u64)
+        .and_then(|n| u8::try_from(n).ok())
+        .unwrap_or(0);
     Some(job)
 }
 
@@ -803,6 +859,9 @@ pub fn normalize_job_cities(job: &mut Job, world: &World) {
     }
     job.origin = world.resolve_city_key(&job.origin);
     job.destination = world.resolve_city_key(&job.destination);
+    if let Some(next) = job.tour_next_leg.as_deref_mut() {
+        normalize_job_cities(next, world);
+    }
 }
 
 // Carriers really do pay empty (deadhead) miles, just at a reduced rate --

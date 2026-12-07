@@ -93,6 +93,7 @@ impl DrivingState {
         } else if hos_of(ctx).break_waived {
             hos_mut_of(ctx).restore_break();
         }
+        self.check_safe_parking_grace_passed(ctx);
         if !hos::HOS_NON_ENFORCED_MODES.contains(&mode.as_str()) && self.hazard_deadline.is_none() {
             let marks = tuning_for_time_scale(self.trip.time_scale).hos_warning_marks_min;
             // A countdown to a limit the drive ends inside is no use to the

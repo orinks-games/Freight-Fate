@@ -22,7 +22,7 @@ use ff_core::sim::traffic_manager::TrafficVehicle;
 use ff_core::sim::trip_models::{NavigationCue, Zone};
 use ff_core::sim::weather::WeatherKind;
 
-use freight_fate::playtest::harness::{key_event, PlaytestHarness, StartDelivery};
+use freight_fate::playtest::harness::{key_event, PlaytestHarness, RouteSetup, StartDelivery};
 use freight_fate::states::base::{Key, Menu, State};
 use freight_fate::states::driving_menu_states::{
     DriveRef, DriverAppScreenState, DriverAppsState, DrivingStatusScreenState, DrivingStatusState,
@@ -457,7 +457,12 @@ fn test_metric_status_lines_do_not_mix_mph_and_miles() {
 
 #[test]
 fn test_status_map_screen_describes_source_backed_poi_services() {
-    let mut harness = a_drive("Map Services");
+    let mut harness = PlaytestHarness::new();
+    harness.start_route(
+        "Chicago",
+        "Indianapolis",
+        RouteSetup::seeded(7).named("Map Services"),
+    );
 
     let text = screen_lines(&mut harness, "map").join(" ");
 

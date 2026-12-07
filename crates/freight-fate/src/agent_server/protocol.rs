@@ -176,6 +176,15 @@ fn scenario_properties() -> Value {
         "enum": ["chill", "realistic"],
         "description": "override Settings driving_physics (chill default, realistic strict sim)"
     });
+    properties["force_tour_offer"] = json!({
+        "type": "boolean",
+        "description": "force a planned two-load tour onto the next dispatch board built"
+    });
+    properties["planned_tour"] = json!({
+        "type": "string",
+        "enum": ["inactive", "first_leg_active", "second_leg_waiting", "second_leg_active"],
+        "description": "stage the planned two-load tour state"
+    });
     properties
 }
 
@@ -403,7 +412,7 @@ fn tools_list() -> Value {
              board_mode (assigned or browse), board_offer (the row dispatch \
              assigned or recommends, or none), board_reason (assigned, none, \
              training, best_pay_for_hours, best_net_for_hours, \
-             most_deadline_room, load_back or plain), board_gate (clear, or \
+             most_deadline_room, load_back, toward_home or plain), board_gate (clear, or \
              hours_heard or chains_heard with the row whose warning was heard) \
              and board_away (yes when the truck stands outside its carrier's \
              home states, in its base country); there it presses \
@@ -420,8 +429,10 @@ fn tools_list() -> Value {
              or carrier_choice_due), the carrier key, home_city (blank when none is \
              saved) and home_terminal_city. An HOURS line gives cycle_left (cycle \
              minutes left, or unenforced), restart_offer (none, fresh or finish: the \
-             restart row on offer) and restart_rest_left (off-duty minutes the cycle \
-             restart still needs) and hos_rules (the rules the driver's logbook is under). Under a \
+             restart row on offer), restart_rest_left (off-duty minutes the cycle \
+             restart still needs), hos_rules (the rules the driver's logbook is under), \
+             safe_parking_grace (inactive or active) and planned_tour (inactive, \
+             first_leg_active, second_leg_waiting or second_leg_active). Under a \
              load or reposition that rides a ferry, a FERRY LOAD line gives the passage \
              (booked, waiting, aboard, landed), the port codes, the sailing's check-in, \
              departure and docking in career hours, the fare and whether it is a \

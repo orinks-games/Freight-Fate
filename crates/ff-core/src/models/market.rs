@@ -205,6 +205,52 @@ impl Market {
             .collect();
         format!("Market watch: {}.", parts.join(", "))
     }
+
+    /// Spoken job-board summary naming standout cargo classes plus regional freight conditions.
+    pub fn summary_for_region(&self, region_key: Option<&str>, calendar_hours: f64) -> String {
+        let base = self.summary();
+        let Some(region_key) = region_key.map(str::trim).filter(|k| !k.is_empty()) else {
+            return base;
+        };
+        let doy = crate::models::freight_geography::day_of_year_from_calendar_hours(calendar_hours);
+        match crate::models::freight_geography::regional_market_line(
+            region_key,
+            doy,
+            self.seed as u64,
+            self.day,
+        ) {
+            Some(regional) => format!("{base} {regional}"),
+            None => base,
+        }
+    }
+
+    /// Board entry line combining cargo standouts with notable regional freight conditions.
+    pub fn headline_for_region(&self, region_key: Option<&str>, calendar_hours: f64) -> String {
+        let base_headline = self.headline();
+        let Some(region_key) = region_key.map(str::trim).filter(|k| !k.is_empty()) else {
+            return base_headline;
+        };
+        let doy = crate::models::freight_geography::day_of_year_from_calendar_hours(calendar_hours);
+        let seed = self.seed as u64;
+        if !base_headline.is_empty() {
+            return match crate::models::freight_geography::regional_market_line(
+                region_key, doy, seed, self.day,
+            ) {
+                Some(regional) => format!("{base_headline} {regional}"),
+                None => base_headline,
+            };
+        }
+        let Some(balance) =
+            crate::models::freight_geography::regional_balance(region_key, doy, seed, self.day)
+        else {
+            return String::new();
+        };
+        if !crate::models::freight_geography::balance_is_notable(&balance) {
+            return String::new();
+        }
+        crate::models::freight_geography::regional_market_line(region_key, doy, seed, self.day)
+            .unwrap_or_default()
+    }
 }
 
 #[cfg(test)]
@@ -478,5 +524,48 @@ mod tests {
         // 0.6394267984578837, 3) == 1.06 (first draw of Random(42)).
         let m = Market::with_seed(42);
         assert_eq!(m.multipliers["general"], 1.06);
+    }
+
+    #[test]
+    fn regional_summary_and_headline_append_concise_geography() {
+        let mut steady = uniform_market(1.0);
+        steady.seed = 42;
+        steady.day = 0;
+
+        // Career day 0 (calendar_hours = 0.0 -> day 80, March 21, outside produce season).
+        assert_eq!(steady.summary_for_region(None, 0.0), STEADY_SUMMARY);
+        assert_eq!(
+            steady.summary_for_region(Some("unknown"), 0.0),
+            STEADY_SUMMARY
+        );
+        assert_eq!(
+            steady.summary_for_region(Some("florida"), 0.0),
+            "Freight market is steady across the board. Outbound freight in Florida is thin."
+        );
+        assert_eq!(
+            steady.headline_for_region(Some("florida"), 0.0),
+            "Outbound freight in Florida is thin."
+        );
+        // A steady region outside an active season stays silent on board entry.
+        assert_eq!(steady.headline_for_region(Some("appalachia"), 0.0), "");
+
+        // Standout cargo market appends regional line inside Market watch.
+        let mut active = steady.clone();
+        active.multipliers.insert("steel".into(), 1.2);
+        assert_eq!(
+            active.summary_for_region(Some("florida"), 0.0),
+            "Market watch: steel tight. Outbound freight in Florida is thin."
+        );
+        assert_eq!(
+            active.headline_for_region(Some("florida"), 0.0),
+            "Market watch: steel tight. Outbound freight in Florida is thin."
+        );
+
+        // Produce season in May (day 135 = 55 days after March 21 -> 55 * 24 hours).
+        let may_hours = 55.0 * 24.0;
+        assert_eq!(
+            active.summary_for_region(Some("florida"), may_hours),
+            "Market watch: steel tight. Produce season is lifting outbound freight in Florida."
+        );
     }
 }

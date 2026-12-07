@@ -3,7 +3,7 @@
 use crate::data::world::World;
 use crate::data::world_models::Route;
 use crate::models::jobs::deadline::{curve_ceilings, route_drive_hours_between};
-use crate::sim::hos::{limits, HosClock, BREAK_MIN};
+use crate::sim::hos::{enforces_shift_window, limits, HosClock, HosLimit, BREAK_MIN};
 use crate::sim::trip_models::RoadStop;
 
 /// Assumed allowance for leaving the road and parking, in game minutes.
@@ -33,9 +33,18 @@ pub struct StopPlanningRoute<'a> {
     pub world: Option<&'a World>,
 }
 
+/// Purpose of the planned stop on the road ahead.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum HosStopPurpose {
+    Break,
+    Sleep,
+    CycleRestart { hours: u32 },
+}
+
 #[derive(Debug, Clone, PartialEq)]
 pub struct HosStopAdvice {
     pub action: &'static str,
+    pub purpose: HosStopPurpose,
     pub limit_kind: &'static str,
     pub remaining_min: f64,
     pub stop: Option<RoadStop>,
@@ -190,9 +199,71 @@ pub fn plan_hos_stop_ahead(
 ) -> Option<HosStopAdvice> {
     let limit = clock.next_limit_ahead(mode, road_ahead_stays_in_canada)?;
     let (_, duty_limit, _) = limits(mode)?;
-    let needs_sleep = limit.kind != "break"
-        || duty_limit - clock.duty_min <= limit.remaining_min + BREAK_MIN + STOP_MARGIN_MIN;
+    let window_needs_sleep = enforces_shift_window(mode)
+        && duty_limit - clock.duty_min <= limit.remaining_min + BREAK_MIN + STOP_MARGIN_MIN;
+    let cycle_needs_sleep = clock
+        .cycle_remaining_min(mode)
+        .is_some_and(|left| left <= limit.remaining_min + BREAK_MIN + STOP_MARGIN_MIN);
+    let needs_sleep = limit.kind != "break" || window_needs_sleep || cycle_needs_sleep;
     let action = if needs_sleep { "sleep" } else { "break" };
+    let purpose =
+        stop_purpose_for_limit(limit.kind, action, mode, clock, road_ahead_stays_in_canada);
+    Some(plan_hos_stop_for_limit(request, limit, action, purpose))
+}
+
+/// Sleep/cycle-specific stop advice ignoring 30-minute break limits, used when
+/// the driver explicitly plans a sleep stop (`StopPlanPurpose::Sleep`).
+pub fn plan_hos_sleep_stop_ahead(
+    request: &StopPlanningRoute<'_>,
+    clock: &HosClock,
+    mode: &str,
+    road_ahead_stays_in_canada: bool,
+) -> Option<HosStopAdvice> {
+    let limit = clock.next_sleep_limit_ahead(mode, road_ahead_stays_in_canada)?;
+    let purpose =
+        stop_purpose_for_limit(limit.kind, "sleep", mode, clock, road_ahead_stays_in_canada);
+    Some(plan_hos_stop_for_limit(request, limit, "sleep", purpose))
+}
+
+fn stop_purpose_for_limit(
+    limit_kind: &str,
+    action: &str,
+    mode: &str,
+    clock: &HosClock,
+    road_ahead_stays_in_canada: bool,
+) -> HosStopPurpose {
+    if mode == "realistic" && limit_kind == "cycle" {
+        let hours = if clock.rules.is_canadian() && road_ahead_stays_in_canada {
+            36
+        } else {
+            34
+        };
+        HosStopPurpose::CycleRestart { hours }
+    } else if action == "break" {
+        HosStopPurpose::Break
+    } else {
+        HosStopPurpose::Sleep
+    }
+}
+
+/// Apply the planned stop's rest effect to a copy of `clock`, confirming that
+/// a [`HosStopPurpose::CycleRestart`] resets weekly cycle hours cleanly.
+pub fn simulate_clock_after_stop(clock: &HosClock, purpose: HosStopPurpose) -> HosClock {
+    let mut after = clock.clone();
+    match purpose {
+        HosStopPurpose::Break => after.on_duty(BREAK_MIN),
+        HosStopPurpose::Sleep => after.sleep(),
+        HosStopPurpose::CycleRestart { hours } => after.sleeper(f64::from(hours) * 60.0),
+    }
+    after
+}
+
+fn plan_hos_stop_for_limit(
+    request: &StopPlanningRoute<'_>,
+    limit: HosLimit,
+    action: &'static str,
+    purpose: HosStopPurpose,
+) -> HosStopAdvice {
     let ceilings = curve_ceilings(request.route);
     let destination_travel_min = route_drive_hours_between(
         request.route,
@@ -206,6 +277,7 @@ pub fn plan_hos_stop_ahead(
     let destination_reachable = destination_travel_min + STOP_MARGIN_MIN <= limit.remaining_min;
     let mut plan = HosStopAdvice {
         action,
+        purpose,
         limit_kind: limit.kind,
         remaining_min: limit.remaining_min,
         stop: None,
@@ -216,7 +288,7 @@ pub fn plan_hos_stop_ahead(
         suggested: None,
     };
     if destination_reachable {
-        return Some(plan);
+        return plan;
     }
     let mut comfortable = Vec::new();
     for stop in request.stops {
@@ -281,7 +353,7 @@ pub fn plan_hos_stop_ahead(
             None
         };
     }
-    Some(plan)
+    plan
 }
 
 #[cfg(test)]
@@ -591,5 +663,76 @@ mod tests {
             "{hint}"
         );
         assert!(hint.contains("Last legal stop:"), "{hint}");
+    }
+
+    #[test]
+    fn realistic_cycle_limit_recommends_sleep_stop_even_when_break_is_earlier() {
+        let route = long_route();
+        let stops = vec![
+            rest(35.0, "break"),
+            rest(60.0, "sleep"),
+            rest(100.0, "sleep"),
+        ];
+        let cycle_left = just_reaches(&route, 100.0);
+        let mut clock = HosClock {
+            since_break_min: 480.0 - just_reaches(&route, 40.0),
+            ..Default::default()
+        };
+        clock.cycle_entries.push(crate::sim::hos::CycleEntry {
+            end_min: clock.cycle_clock_min,
+            on_duty_min: 70.0 * 60.0 - cycle_left,
+        });
+        let request = StopPlanningRoute {
+            route: &route,
+            stops: &stops,
+            position_mi: 0.0,
+            bobtail: false,
+            local_drive_min: 0.0,
+            world: None,
+        };
+        let sleep_advice = plan_hos_sleep_stop_ahead(&request, &clock, "realistic", true).unwrap();
+        assert_eq!(sleep_advice.limit_kind, "cycle");
+        assert_eq!(sleep_advice.action, "sleep");
+        assert_eq!(
+            sleep_advice.purpose,
+            HosStopPurpose::CycleRestart { hours: 34 }
+        );
+        assert!(!sleep_advice.destination_reachable);
+        assert_eq!(sleep_advice.suggested.as_ref().unwrap().stop.at_mi, 60.0);
+        assert_eq!(sleep_advice.stop.as_ref().unwrap().at_mi, 100.0);
+        let after = simulate_clock_after_stop(&clock, sleep_advice.purpose);
+        assert_eq!(after.cycle_remaining_min("realistic"), Some(70.0 * 60.0));
+    }
+
+    #[test]
+    fn relaxed_mode_ignores_cycle_and_duty_window_in_stop_planning() {
+        let route = route(); // 100 miles (~93 min travel)
+        let stops = vec![rest(30.0, "break"), rest(40.0, "sleep")];
+        let mut clock = HosClock {
+            duty_min: 830.0, // only 10 min in 14h window, ignored under relaxed
+            since_break_min: 480.0 - just_reaches(&route, 40.0),
+            ..Default::default()
+        };
+        clock.cycle_entries.push(crate::sim::hos::CycleEntry {
+            end_min: clock.cycle_clock_min,
+            on_duty_min: 70.0 * 60.0, // cycle spent, ignored under relaxed
+        });
+        let request = StopPlanningRoute {
+            route: &route,
+            stops: &stops,
+            position_mi: 0.0,
+            bobtail: false,
+            local_drive_min: 0.0,
+            world: None,
+        };
+        let advice = plan_hos_stop(&request, &clock, "relaxed").unwrap();
+        assert_eq!(advice.action, "break");
+        assert_eq!(advice.purpose, HosStopPurpose::Break);
+        assert_eq!(advice.limit_kind, "break");
+        // Under relaxed mode, sleep planning sees full 11h driving left so destination is reachable.
+        let sleep_advice = plan_hos_sleep_stop_ahead(&request, &clock, "relaxed", true).unwrap();
+        assert_eq!(sleep_advice.limit_kind, "drive");
+        assert_eq!(sleep_advice.purpose, HosStopPurpose::Sleep);
+        assert!(sleep_advice.destination_reachable);
     }
 }
