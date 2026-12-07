@@ -148,24 +148,36 @@ pub(super) fn hours_lines(ctx: &GameContext, job: &Job) -> Vec<String> {
     // Whole lines, so a translation matches each one as it is spoken.
     let hours = fmt_f(pickup_h + plan.drive_h, 1);
     let sleeps = plan.sleeps;
+    // A route that stays in Canada plans the 8-hour Canadian night.
+    let eight = plan.eight_hour_nights();
     let trip = match (sleeps, plan.breaks) {
         // A team load's deadline has the drivers changing over where a solo
         // driver would sleep: naming the sleeps planned a run the deadline
         // cannot fit (player report, 2026-10-20).
+        (1.., _) if job.team && eight => format!(
+            "Trip hours: about {hours} driving hours, with the co-driver taking turns instead of \
+             8-hour sleeps."
+        ),
         (1.., _) if job.team => format!(
             "Trip hours: about {hours} driving hours, with the co-driver taking turns instead of \
              10-hour sleeps."
         ),
         (0, 0) => format!("Trip hours: about {hours} driving hours."),
         (0, _) => format!("Trip hours: about {hours} driving hours, with a 30-minute break."),
+        (1, _) if eight => {
+            format!("Trip hours: about {hours} driving hours, with an 8-hour sleep.")
+        }
         (1, _) => format!("Trip hours: about {hours} driving hours, with a 10-hour sleep."),
+        _ if eight => {
+            format!("Trip hours: about {hours} driving hours, with {sleeps} 8-hour sleeps.")
+        }
         _ => format!("Trip hours: about {hours} driving hours, with {sleeps} 10-hour sleeps."),
     };
     let mut lines = match job.ferry.as_ref().filter(|_| job.ferry_ahead()) {
         // A ferry load says its two drives apart (Brief D, ruling 2): the
         // trip line planned only the drive to the port, and read 0.0 from
         // a town where the shipper stands by the terminal.
-        Some(ferry) => ferry_hours_lines(ctx, job, ferry, &hours, sleeps, plan.breaks),
+        Some(ferry) => ferry_hours_lines(ctx, job, ferry, &hours, &plan),
         None => vec![trip],
     };
     if let Some(restart) = restart_warning_line(ctx, job, plan.restarts, plan.restart_hours) {
@@ -195,11 +207,26 @@ fn ferry_hours_lines(
     job: &Job,
     ferry: &ff_core::models::jobs::ferry_lane::FerryLoad,
     hours: &str,
-    sleeps: i64,
-    breaks: i64,
+    plan: &ff_core::models::jobs::HosPlan,
 ) -> Vec<String> {
+    let (sleeps, breaks) = (plan.sleeps, plan.breaks);
     let mut lines = Vec::new();
-    if hours != "0.0" {
+    // The ferry ports are in Washington and British Columbia; a drive to
+    // Prince Rupert that stays in Canada plans the 8-hour night.
+    if hours != "0.0" && plan.eight_hour_nights() {
+        lines.push(match (sleeps, breaks) {
+            (1.., _) if job.team => format!(
+                "To the ferry: about {hours} driving hours, with the co-driver taking turns \
+                 instead of 8-hour sleeps."
+            ),
+            (0, 0) => format!("To the ferry: about {hours} driving hours."),
+            (0, _) => format!("To the ferry: about {hours} driving hours, with a 30-minute break."),
+            (1, _) => format!("To the ferry: about {hours} driving hours, with an 8-hour sleep."),
+            _ => {
+                format!("To the ferry: about {hours} driving hours, with {sleeps} 8-hour sleeps.")
+            }
+        });
+    } else if hours != "0.0" {
         lines.push(match (sleeps, breaks) {
             (1.., _) if job.team => format!(
                 "To the ferry: about {hours} driving hours, with the co-driver taking turns \
@@ -285,10 +312,13 @@ pub(crate) fn departure_briefing(ctx: &GameContext, route: &Route, team: bool) -
     }
     if limits(mode).is_some() && !team && !shift_over {
         let plan = plan_hos(route.miles(), Some(route), Some(ctx.world), Some(&p.hos));
+        let eight = plan.eight_hour_nights();
         needs = match (plan.sleeps, plan.breaks) {
             (0, 0) => None,
             (0, _) => Some("This run needs a 30-minute break.".to_string()),
+            (1, _) if eight => Some("This run needs an 8-hour sleep.".to_string()),
             (1, _) => Some("This run needs a 10-hour sleep.".to_string()),
+            (sleeps, _) if eight => Some(format!("This run needs {sleeps} 8-hour sleeps.")),
             (sleeps, _) => Some(format!("This run needs {sleeps} 10-hour sleeps.")),
         };
     }

@@ -332,6 +332,9 @@ pub struct HosClock {
     pub destination_goal: DestinationGoalState,
     /// Off-duty owner-operator personal road trip lifecycle.
     pub personal_travel: PersonalTravelState,
+    /// Kilometers this road trip has driven under Canadian rules, toward
+    /// the 75 km personal-use allowance ([`super::CANADA_PERSONAL_USE_KM`]).
+    pub road_trip_canada_km: f64,
 }
 
 impl Default for HosClock {
@@ -359,6 +362,7 @@ impl Default for HosClock {
             safe_parking_grace: SafeParkingGrace::Inactive,
             destination_goal: DestinationGoalState::None,
             personal_travel: PersonalTravelState::Inactive,
+            road_trip_canada_km: 0.0,
         }
     }
 }
@@ -539,8 +543,29 @@ impl HosClock {
         &mut self,
         event: PersonalTravelEvent,
     ) -> PersonalTravelState {
+        if event == PersonalTravelEvent::StartRoadTrip {
+            self.road_trip_canada_km = 0.0;
+        }
         self.personal_travel = self.personal_travel.next(event);
         self.personal_travel
+    }
+
+    /// Count `km` of road-trip driving. Under Canadian rules it spends the
+    /// 75 km personal-use allowance; true on the frame the allowance runs
+    /// out and the rest of the trip goes on the driver's hours.
+    pub fn record_road_trip_km(&mut self, km: f64) -> bool {
+        if self.personal_travel != PersonalTravelState::RoadTripActive
+            || !self.rules.is_canadian()
+            || km <= 0.0
+        {
+            return false;
+        }
+        self.road_trip_canada_km += km;
+        if self.road_trip_canada_km > super::CANADA_PERSONAL_USE_KM {
+            self.apply_personal_travel_event(PersonalTravelEvent::PersonalUseSpent);
+            return true;
+        }
+        false
     }
 
     /// A full off-duty reset recorded under `status` as one rest period of
@@ -668,6 +693,13 @@ impl HosClock {
             HosRules::CanadaSouth60 => CANADA_SOUTH_CYCLE_LIMIT_MIN,
             HosRules::CanadaNorth60 => CANADA_NORTH_CYCLE_LIMIT_MIN,
         })
+    }
+
+    /// Days in the hours cycle the mode enforces: 8 under US rules, 7 under
+    /// Canadian cycle 1. None when the mode enforces no cycle.
+    pub fn cycle_days(&self, mode: &str) -> Option<usize> {
+        self.cycle_limit_min(mode)?;
+        Some((self.cycle_window_min() / (24.0 * 60.0)).round() as usize)
     }
 
     fn cycle_window_min(&self) -> f64 {
@@ -2076,6 +2108,12 @@ impl HosClock {
                     json!(self.personal_travel.key()),
                 );
             }
+            if self.road_trip_canada_km != 0.0 {
+                obj.insert(
+                    "road_trip_canada_km".to_string(),
+                    json!(self.road_trip_canada_km),
+                );
+            }
         }
         data
     }
@@ -2183,6 +2221,7 @@ impl HosClock {
             safe_parking_grace,
             destination_goal,
             personal_travel,
+            road_trip_canada_km: py_float_or(obj.get("road_trip_canada_km"), 0.0).unwrap_or(0.0),
         })
     }
 }

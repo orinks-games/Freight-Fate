@@ -160,13 +160,13 @@ pub fn advance_on_duty_clock(
     note: &str,
 ) {
     accrue_on_duty_fatigue(driving, ctx, minutes);
-    let logged_status = if driving.job.personal_road_trip {
+    let logged_status = if driving.road_trip_off_duty(ctx) {
         "off_duty"
     } else {
         duty_status.unwrap_or("on_duty_not_driving")
     };
     advance_clock(driving, ctx, minutes, Some(logged_status), note, true, None);
-    if driving.job.personal_road_trip {
+    if driving.road_trip_off_duty(ctx) {
         hos_mut_of(ctx).exempt(minutes);
     } else {
         hos_mut_of(ctx).on_duty(minutes);
@@ -182,7 +182,7 @@ pub fn advance_on_duty_clock_at(
     location: &str,
 ) {
     accrue_on_duty_fatigue(driving, ctx, minutes);
-    let logged_status = if driving.job.personal_road_trip {
+    let logged_status = if driving.road_trip_off_duty(ctx) {
         "off_duty"
     } else {
         duty_status.unwrap_or("on_duty_not_driving")
@@ -196,7 +196,7 @@ pub fn advance_on_duty_clock_at(
         true,
         Some(location),
     );
-    if driving.job.personal_road_trip {
+    if driving.road_trip_off_duty(ctx) {
         hos_mut_of(ctx).exempt(minutes);
     } else {
         hos_mut_of(ctx).on_duty(minutes);
@@ -213,7 +213,7 @@ pub fn advance_on_duty_clock_holding_sky(
     note: &str,
 ) {
     accrue_on_duty_fatigue(driving, ctx, minutes);
-    let logged_status = if driving.job.personal_road_trip {
+    let logged_status = if driving.road_trip_off_duty(ctx) {
         "off_duty"
     } else {
         duty_status.unwrap_or("on_duty_not_driving")
@@ -227,7 +227,7 @@ pub fn advance_on_duty_clock_holding_sky(
         false,
         None,
     );
-    if driving.job.personal_road_trip {
+    if driving.road_trip_off_duty(ctx) {
         hos_mut_of(ctx).exempt(minutes);
     } else {
         hos_mut_of(ctx).on_duty(minutes);

@@ -8200,6 +8200,15 @@ msgid ""
 "Level up! You are now level {gained_level}: {title}. Unlock: {unlock}"
 msgstr "レベルアップ！レベル{gained_level}、{title}になりました。解禁：{unlock}"
 
+#. placeholders: {level}, {title}
+msgid "Level up! You are now level {level}: {title}."
+msgstr ""
+
+#. placeholders: {level}, {title}
+#. one sentence of a longer line
+msgid "You are now level {level}: {title}."
+msgstr ""
+
 msgid "Run the business you built"
 msgstr "築き上げた事業を動かす"
 
@@ -8296,13 +8305,16 @@ msgid ""
 "requires, before you take own authority."
 msgstr "独自の運送許可を取る前に、貯金とトレーラーの知識を積み、直接取引に必要な条件を確かめてください。"
 
-msgid "Protect owner-operator readiness"
-msgstr "オーナードライバーの準備を守る"
+msgid "The TWIC port card is open now."
+msgstr ""
 
 msgid ""
 "The TWIC port card is open now, and LCV training once you hold the doubles "
 "endorsement with a clean record."
 msgstr "TWICの港湾カードの申請ができるようになりました。ダブルスの免許付記を取り、記録がきれいなら、LCVの研修も受けられます。"
+
+msgid "Protect owner-operator readiness"
+msgstr "オーナードライバーの準備を守る"
 
 msgid "reserve-building freight"
 msgstr "積立を増やす貨物"
@@ -10193,6 +10205,10 @@ msgid "Pays {pay} dollars, {pay_preview}."
 msgstr "報酬{pay}ドル、{pay_preview}。"
 
 #. placeholders: {distance}, {hours}
+msgid "{distance}, deadline {hours} hours with an 8-hour rest."
+msgstr ""
+
+#. placeholders: {distance}, {hours}
 msgid "{distance}, deadline {hours} hours with a 10-hour rest."
 msgstr "{distance}、期限{hours}時間、10時間の休息込み。"
 
@@ -10363,9 +10379,18 @@ msgstr "、30分休憩{breaks}回"
 msgid "{breaks} 30-minute break"
 msgstr "30分休憩{breaks}回"
 
-#. placeholders: {sleeps}, {s_ending}
-msgid ", {sleeps} 10-hour sleep{s_ending}"
-msgstr "、10時間睡眠{sleeps}回"
+#. placeholders: {sleeps}, {plural}
+msgid ", {sleeps} 8-hour sleep{plural}"
+msgstr ""
+
+#. placeholders: {sleeps}
+#. one clause of a longer line
+msgid "{sleeps} 8-hour sleep"
+msgstr ""
+
+#. placeholders: {sleeps}, {plural}
+msgid ", {sleeps} 10-hour sleep{plural}"
+msgstr ""
 
 #. placeholders: {sleeps}
 #. one clause of a longer line
@@ -20956,6 +20981,12 @@ msgstr ""
 #. placeholders: {hours}
 msgid ""
 "Trip hours: about {hours} driving hours, with the co-driver taking turns "
+"instead of 8-hour sleeps."
+msgstr ""
+
+#. placeholders: {hours}
+msgid ""
+"Trip hours: about {hours} driving hours, with the co-driver taking turns "
 "instead of 10-hour sleeps."
 msgstr "運行時間：運転は約{hours}時間。10時間の睡眠の代わりに相棒の運転手と交代で運転します。"
 
@@ -20968,8 +20999,17 @@ msgid "Trip hours: about {hours} driving hours, with a 30-minute break."
 msgstr "運行時間：運転約{hours}時間、30分の休憩1回。"
 
 #. placeholders: {hours}
+msgid "Trip hours: about {hours} driving hours, with an 8-hour sleep."
+msgstr ""
+
+#. placeholders: {hours}
 msgid "Trip hours: about {hours} driving hours, with a 10-hour sleep."
 msgstr "運行時間：運転約{hours}時間、10時間の睡眠1回。"
+
+#. placeholders: {hours}, {sleeps}
+msgid ""
+"Trip hours: about {hours} driving hours, with {sleeps} 8-hour sleeps."
+msgstr ""
 
 #. placeholders: {hours}, {sleeps}
 msgid ""
@@ -20984,7 +21024,7 @@ msgstr "相棒の運転手：荷主のドックか一時停止メニューで、
 #. placeholders: {hours}
 msgid ""
 "To the ferry: about {hours} driving hours, with the co-driver taking turns "
-"instead of 10-hour sleeps."
+"instead of 8-hour sleeps."
 msgstr ""
 
 #. placeholders: {hours}
@@ -20993,6 +21033,21 @@ msgstr ""
 
 #. placeholders: {hours}
 msgid "To the ferry: about {hours} driving hours, with a 30-minute break."
+msgstr ""
+
+#. placeholders: {hours}
+msgid "To the ferry: about {hours} driving hours, with an 8-hour sleep."
+msgstr ""
+
+#. placeholders: {hours}, {sleeps}
+msgid ""
+"To the ferry: about {hours} driving hours, with {sleeps} 8-hour sleeps."
+msgstr ""
+
+#. placeholders: {hours}
+msgid ""
+"To the ferry: about {hours} driving hours, with the co-driver taking turns "
+"instead of 10-hour sleeps."
 msgstr ""
 
 #. placeholders: {hours}
@@ -21019,8 +21074,15 @@ msgstr "燃料：{percent}パーセント、航続距離は約{range}。"
 msgid "This run needs a 30-minute break."
 msgstr "この運行には30分の休憩が必要です。"
 
+msgid "This run needs an 8-hour sleep."
+msgstr ""
+
 msgid "This run needs a 10-hour sleep."
 msgstr "この運行には10時間の睡眠が必要です。"
+
+#. placeholders: {sleeps}
+msgid "This run needs {sleeps} 8-hour sleeps."
+msgstr ""
 
 #. placeholders: {sleeps}
 msgid "This run needs {sleeps} 10-hour sleeps."
@@ -26019,6 +26081,17 @@ msgstr ""
 msgid ""
 "{now} Personal road trip, arrival in {eta} hours. Off duty, hours of "
 "service paused, no deadline."
+msgstr ""
+
+#. one sentence of a longer line
+msgid ""
+"Driving on your hours past the 75 kilometers of personal use, no deadline."
+msgstr ""
+
+#. placeholders: {now}, {eta}
+msgid ""
+"{now} Personal road trip, arrival in {eta} hours. Driving on your hours "
+"past the 75 kilometers of personal use, no deadline."
 msgstr ""
 
 #. placeholders: {tail}
@@ -37585,6 +37658,11 @@ msgid ""
 "window."
 msgstr "北緯60度以北の運転時間規制：20時間の枠の中で運転15時間、勤務18時間。"
 
+msgid ""
+"Past 75 kilometers of personal use in Canada. The rest of this road trip "
+"counts as driving time on your hours."
+msgstr ""
+
 msgid " The clock is back to normal speed."
 msgstr ""
 
@@ -38356,6 +38434,21 @@ msgid ""
 msgstr ""
 "今日：運転{duration_text}、運転以外の勤務{duration_text2}、非勤務{duration_text3}、スリーパー{durat"
 "ion_text4}。"
+
+msgid "Yesterday"
+msgstr ""
+
+#. placeholders: {back}
+msgid "{back} days ago"
+msgstr ""
+
+#. placeholders: {day}
+msgid "{day}: off duty."
+msgstr ""
+
+#. placeholders: {day}, {duration_text}
+msgid "{day}: on duty {duration_text}."
+msgstr ""
 
 #. placeholders: {sentence_start}, {clock_text}, {clock_text2}, {duration_text}, {location}, {note}
 msgid ""
@@ -47818,6 +47911,9 @@ msgstr "{count}センチメートル"
 
 msgid "{count} centimeter"
 msgstr "{count}センチメートル"
+
+#~ msgid ", {sleeps} 10-hour sleep{s_ending}"
+#~ msgstr "、10時間睡眠{sleeps}回"
 
 #~ msgid ""
 #~ "Drive empty to a nearby city for its dispatch board. No load and no pay, "

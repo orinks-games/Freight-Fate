@@ -1429,7 +1429,7 @@ impl<'w> JobBoard<'w> {
         ) * self.dispatch_profile(carrier_key).deadline_slack;
         // Speak the stretch when the driver's current clock forces a sleep a
         // fresh clock would not have needed -- the long number is the law.
-        let (covers_rest, covers_restart) = match &self.hos {
+        let (covers_rest, covers_restart, rest_canadian) = match &self.hos {
             Some(hos) => {
                 let plan = plan_hos_for_mode(
                     miles,
@@ -1438,9 +1438,13 @@ impl<'w> JobBoard<'w> {
                     Some(hos),
                     &self.hos_mode,
                 );
-                (plan.sleeps > fresh_sleeps, plan.restarts > 0)
+                (
+                    plan.sleeps > fresh_sleeps,
+                    plan.restarts > 0,
+                    plan.eight_hour_nights(),
+                )
             }
-            None => (false, false),
+            None => (false, false, false),
         };
         let mut job = Job::new(
             cargo,
@@ -1462,6 +1466,7 @@ impl<'w> JobBoard<'w> {
         job.origin_locality = origin_facility.locality.clone();
         job.destination_locality = destination_facility.locality.clone();
         job.deadline_covers_rest = covers_rest;
+        job.deadline_rest_canadian = covers_rest && rest_canadian;
         job.deadline_covers_restart = covers_restart;
         job.urgency = urgency;
         job.origin_spoken = self.world.spoken_city(origin, Some(true));

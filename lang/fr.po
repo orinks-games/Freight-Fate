@@ -9336,6 +9336,15 @@ msgstr ""
 "Niveau supérieur ! Vous êtes maintenant niveau {gained_level} : {title}. "
 "Débloqué : {unlock}"
 
+#. placeholders: {level}, {title}
+msgid "Level up! You are now level {level}: {title}."
+msgstr ""
+
+#. placeholders: {level}, {title}
+#. one sentence of a longer line
+msgid "You are now level {level}: {title}."
+msgstr ""
+
 msgid "Run the business you built"
 msgstr "Dirigez l'entreprise que vous avez bâtie"
 
@@ -9451,8 +9460,8 @@ msgstr ""
 "Constituez des économies et une connaissance des remorques, et apprenez ce "
 "qu'exige le fret direct, avant de prendre votre licence propre."
 
-msgid "Protect owner-operator readiness"
-msgstr "Protégez votre préparation de chauffeur propriétaire"
+msgid "The TWIC port card is open now."
+msgstr ""
 
 msgid ""
 "The TWIC port card is open now, and LCV training once you hold the doubles "
@@ -9460,6 +9469,9 @@ msgid ""
 msgstr ""
 "La carte portuaire TWIC est disponible maintenant, et la formation LCV dès "
 "que vous avez la mention double avec un dossier propre."
+
+msgid "Protect owner-operator readiness"
+msgstr "Protégez votre préparation de chauffeur propriétaire"
 
 msgid "reserve-building freight"
 msgstr "fret pour bâtir les réserves"
@@ -11565,6 +11577,10 @@ msgid "Pays {pay} dollars, {pay_preview}."
 msgstr "Paie {pay} dollars, {pay_preview}."
 
 #. placeholders: {distance}, {hours}
+msgid "{distance}, deadline {hours} hours with an 8-hour rest."
+msgstr ""
+
+#. placeholders: {distance}, {hours}
 msgid "{distance}, deadline {hours} hours with a 10-hour rest."
 msgstr "{distance}, délai {hours} heures avec un repos de 10 heures."
 
@@ -11737,9 +11753,18 @@ msgstr ", {breaks} {breaks:pause|pauses} de 30 minutes"
 msgid "{breaks} 30-minute break"
 msgstr "{breaks} {breaks:pause|pauses} de 30 minutes"
 
-#. placeholders: {sleeps}, {s_ending}
-msgid ", {sleeps} 10-hour sleep{s_ending}"
-msgstr ", {sleeps} {sleeps:période|périodes} de sommeil de 10 heures"
+#. placeholders: {sleeps}, {plural}
+msgid ", {sleeps} 8-hour sleep{plural}"
+msgstr ""
+
+#. placeholders: {sleeps}
+#. one clause of a longer line
+msgid "{sleeps} 8-hour sleep"
+msgstr ""
+
+#. placeholders: {sleeps}, {plural}
+msgid ", {sleeps} 10-hour sleep{plural}"
+msgstr ""
 
 #. placeholders: {sleeps}
 #. one clause of a longer line
@@ -23202,6 +23227,12 @@ msgstr ""
 #. placeholders: {hours}
 msgid ""
 "Trip hours: about {hours} driving hours, with the co-driver taking turns "
+"instead of 8-hour sleeps."
+msgstr ""
+
+#. placeholders: {hours}
+msgid ""
+"Trip hours: about {hours} driving hours, with the co-driver taking turns "
 "instead of 10-hour sleeps."
 msgstr ""
 "Heures du trajet : environ {hours} heures de conduite, avec le coéquipier "
@@ -23218,10 +23249,19 @@ msgstr ""
 "minutes."
 
 #. placeholders: {hours}
+msgid "Trip hours: about {hours} driving hours, with an 8-hour sleep."
+msgstr ""
+
+#. placeholders: {hours}
 msgid "Trip hours: about {hours} driving hours, with a 10-hour sleep."
 msgstr ""
 "Heures du trajet : environ {hours} heures de conduite, avec une période de "
 "sommeil de 10 heures."
+
+#. placeholders: {hours}, {sleeps}
+msgid ""
+"Trip hours: about {hours} driving hours, with {sleeps} 8-hour sleeps."
+msgstr ""
 
 #. placeholders: {hours}, {sleeps}
 msgid ""
@@ -23240,7 +23280,7 @@ msgstr ""
 #. placeholders: {hours}
 msgid ""
 "To the ferry: about {hours} driving hours, with the co-driver taking turns "
-"instead of 10-hour sleeps."
+"instead of 8-hour sleeps."
 msgstr ""
 
 #. placeholders: {hours}
@@ -23249,6 +23289,21 @@ msgstr ""
 
 #. placeholders: {hours}
 msgid "To the ferry: about {hours} driving hours, with a 30-minute break."
+msgstr ""
+
+#. placeholders: {hours}
+msgid "To the ferry: about {hours} driving hours, with an 8-hour sleep."
+msgstr ""
+
+#. placeholders: {hours}, {sleeps}
+msgid ""
+"To the ferry: about {hours} driving hours, with {sleeps} 8-hour sleeps."
+msgstr ""
+
+#. placeholders: {hours}
+msgid ""
+"To the ferry: about {hours} driving hours, with the co-driver taking turns "
+"instead of 10-hour sleeps."
 msgstr ""
 
 #. placeholders: {hours}
@@ -23277,8 +23332,15 @@ msgstr "Carburant : {percent} pour cent, environ {range} d'autonomie."
 msgid "This run needs a 30-minute break."
 msgstr "Ce trajet demande une pause de 30 minutes."
 
+msgid "This run needs an 8-hour sleep."
+msgstr ""
+
 msgid "This run needs a 10-hour sleep."
 msgstr "Ce trajet demande une période de sommeil de 10 heures."
+
+#. placeholders: {sleeps}
+msgid "This run needs {sleeps} 8-hour sleeps."
+msgstr ""
 
 #. placeholders: {sleeps}
 msgid "This run needs {sleeps} 10-hour sleeps."
@@ -28767,6 +28829,17 @@ msgstr ""
 msgid ""
 "{now} Personal road trip, arrival in {eta} hours. Off duty, hours of "
 "service paused, no deadline."
+msgstr ""
+
+#. one sentence of a longer line
+msgid ""
+"Driving on your hours past the 75 kilometers of personal use, no deadline."
+msgstr ""
+
+#. placeholders: {now}, {eta}
+msgid ""
+"{now} Personal road trip, arrival in {eta} hours. Driving on your hours "
+"past the 75 kilometers of personal use, no deadline."
 msgstr ""
 
 #. placeholders: {tail}
@@ -41563,6 +41636,11 @@ msgstr ""
 "Règles d'heures au nord du 60e parallèle : 15 heures de conduite et 18 de "
 "service dans une amplitude de 20 heures."
 
+msgid ""
+"Past 75 kilometers of personal use in Canada. The rest of this road trip "
+"counts as driving time on your hours."
+msgstr ""
+
 msgid " The clock is back to normal speed."
 msgstr ""
 
@@ -42415,6 +42493,21 @@ msgid ""
 msgstr ""
 "Aujourd'hui : conduite {duration_text}, en service sans conduire "
 "{duration_text2}, hors service {duration_text3}, couchette {duration_text4}."
+
+msgid "Yesterday"
+msgstr ""
+
+#. placeholders: {back}
+msgid "{back} days ago"
+msgstr ""
+
+#. placeholders: {day}
+msgid "{day}: off duty."
+msgstr ""
+
+#. placeholders: {day}, {duration_text}
+msgid "{day}: on duty {duration_text}."
+msgstr ""
 
 #. placeholders: {sentence_start}, {clock_text}, {clock_text2}, {duration_text}, {location}, {note}
 msgid ""
@@ -53407,6 +53500,9 @@ msgstr "{count} centimètres"
 
 msgid "{count} centimeter"
 msgstr "{count} centimètre"
+
+#~ msgid ", {sleeps} 10-hour sleep{s_ending}"
+#~ msgstr ", {sleeps} {sleeps:période|périodes} de sommeil de 10 heures"
 
 #~ msgid ""
 #~ "Drive empty to a nearby city for its dispatch board. No load and no pay, "

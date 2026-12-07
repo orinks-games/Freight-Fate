@@ -498,6 +498,7 @@ impl DrivingState {
                             + DEADLINE_DISPATCH_MIN_SLACK_H;
                         job.deadline_game_h = round_py_n(job.deadline_game_h.max(floor), 1);
                         job.deadline_covers_rest = true;
+                        job.deadline_rest_canadian = legal.eight_hour_nights();
                     }
                 }
             }

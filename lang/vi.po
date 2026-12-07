@@ -9295,6 +9295,15 @@ msgid ""
 "Level up! You are now level {gained_level}: {title}. Unlock: {unlock}"
 msgstr "Lên cấp! Bạn đã lên cấp {gained_level}: {title}. Mở khóa: {unlock}"
 
+#. placeholders: {level}, {title}
+msgid "Level up! You are now level {level}: {title}."
+msgstr ""
+
+#. placeholders: {level}, {title}
+#. one sentence of a longer line
+msgid "You are now level {level}: {title}."
+msgstr ""
+
 msgid "Run the business you built"
 msgstr "Điều hành cơ ngơi bạn đã gây dựng"
 
@@ -9410,8 +9419,8 @@ msgstr ""
 "Hãy tích lũy tiền tiết kiệm, nắm vững kiến thức về rơ-moóc và hiểu rõ yêu "
 "cầu của hàng trực tiếp trước khi xin giấy phép vận tải riêng."
 
-msgid "Protect owner-operator readiness"
-msgstr "Giữ vững độ sẵn sàng cho tài xế chủ xe"
+msgid "The TWIC port card is open now."
+msgstr ""
 
 msgid ""
 "The TWIC port card is open now, and LCV training once you hold the doubles "
@@ -9419,6 +9428,9 @@ msgid ""
 msgstr ""
 "Thẻ cảng TWIC hiện đã mở, còn khóa đào tạo LCV sẽ mở khi bạn có hạng bổ "
 "sung rơ-moóc đôi cùng hồ sơ sạch."
+
+msgid "Protect owner-operator readiness"
+msgstr "Giữ vững độ sẵn sàng cho tài xế chủ xe"
 
 msgid "reserve-building freight"
 msgstr "hàng tích lũy quỹ dự phòng"
@@ -11504,6 +11516,10 @@ msgid "Pays {pay} dollars, {pay_preview}."
 msgstr "Trả {pay} đô la, {pay_preview}."
 
 #. placeholders: {distance}, {hours}
+msgid "{distance}, deadline {hours} hours with an 8-hour rest."
+msgstr ""
+
+#. placeholders: {distance}, {hours}
 msgid "{distance}, deadline {hours} hours with a 10-hour rest."
 msgstr "{distance}, hạn giao hàng {hours} giờ đã tính 10 giờ nghỉ."
 
@@ -11674,9 +11690,18 @@ msgstr ", {breaks} giờ nghỉ 30 phút"
 msgid "{breaks} 30-minute break"
 msgstr "{breaks} giờ nghỉ 30 phút"
 
-#. placeholders: {sleeps}, {s_ending}
-msgid ", {sleeps} 10-hour sleep{s_ending}"
-msgstr ", {sleeps} giấc ngủ 10 giờ"
+#. placeholders: {sleeps}, {plural}
+msgid ", {sleeps} 8-hour sleep{plural}"
+msgstr ""
+
+#. placeholders: {sleeps}
+#. one clause of a longer line
+msgid "{sleeps} 8-hour sleep"
+msgstr ""
+
+#. placeholders: {sleeps}, {plural}
+msgid ", {sleeps} 10-hour sleep{plural}"
+msgstr ""
 
 #. placeholders: {sleeps}
 #. one clause of a longer line
@@ -22910,6 +22935,12 @@ msgstr ""
 #. placeholders: {hours}
 msgid ""
 "Trip hours: about {hours} driving hours, with the co-driver taking turns "
+"instead of 8-hour sleeps."
+msgstr ""
+
+#. placeholders: {hours}
+msgid ""
+"Trip hours: about {hours} driving hours, with the co-driver taking turns "
 "instead of 10-hour sleeps."
 msgstr ""
 "Thời gian chuyến chạy: khoảng {hours} giờ lái, đổi ca với tài xế phụ thay "
@@ -22925,9 +22956,18 @@ msgstr ""
 "Thời gian chuyến chạy: khoảng {hours} giờ lái, kèm một giờ nghỉ 30 phút."
 
 #. placeholders: {hours}
+msgid "Trip hours: about {hours} driving hours, with an 8-hour sleep."
+msgstr ""
+
+#. placeholders: {hours}
 msgid "Trip hours: about {hours} driving hours, with a 10-hour sleep."
 msgstr ""
 "Thời gian chuyến chạy: khoảng {hours} giờ lái, kèm một giấc ngủ 10 giờ."
+
+#. placeholders: {hours}, {sleeps}
+msgid ""
+"Trip hours: about {hours} driving hours, with {sleeps} 8-hour sleeps."
+msgstr ""
 
 #. placeholders: {hours}, {sleeps}
 msgid ""
@@ -22945,7 +22985,7 @@ msgstr ""
 #. placeholders: {hours}
 msgid ""
 "To the ferry: about {hours} driving hours, with the co-driver taking turns "
-"instead of 10-hour sleeps."
+"instead of 8-hour sleeps."
 msgstr ""
 
 #. placeholders: {hours}
@@ -22954,6 +22994,21 @@ msgstr ""
 
 #. placeholders: {hours}
 msgid "To the ferry: about {hours} driving hours, with a 30-minute break."
+msgstr ""
+
+#. placeholders: {hours}
+msgid "To the ferry: about {hours} driving hours, with an 8-hour sleep."
+msgstr ""
+
+#. placeholders: {hours}, {sleeps}
+msgid ""
+"To the ferry: about {hours} driving hours, with {sleeps} 8-hour sleeps."
+msgstr ""
+
+#. placeholders: {hours}
+msgid ""
+"To the ferry: about {hours} driving hours, with the co-driver taking turns "
+"instead of 10-hour sleeps."
 msgstr ""
 
 #. placeholders: {hours}
@@ -22982,8 +23037,15 @@ msgstr "Nhiên liệu: {percent} phần trăm, tầm chạy còn lại khoảng 
 msgid "This run needs a 30-minute break."
 msgstr "Chuyến chạy này cần một giờ nghỉ 30 phút."
 
+msgid "This run needs an 8-hour sleep."
+msgstr ""
+
 msgid "This run needs a 10-hour sleep."
 msgstr "Chuyến chạy này cần một giấc ngủ 10 giờ."
+
+#. placeholders: {sleeps}
+msgid "This run needs {sleeps} 8-hour sleeps."
+msgstr ""
 
 #. placeholders: {sleeps}
 msgid "This run needs {sleeps} 10-hour sleeps."
@@ -28348,6 +28410,17 @@ msgstr ""
 msgid ""
 "{now} Personal road trip, arrival in {eta} hours. Off duty, hours of "
 "service paused, no deadline."
+msgstr ""
+
+#. one sentence of a longer line
+msgid ""
+"Driving on your hours past the 75 kilometers of personal use, no deadline."
+msgstr ""
+
+#. placeholders: {now}, {eta}
+msgid ""
+"{now} Personal road trip, arrival in {eta} hours. Driving on your hours "
+"past the 75 kilometers of personal use, no deadline."
 msgstr ""
 
 #. placeholders: {tail}
@@ -40869,6 +40942,11 @@ msgstr ""
 "Quy định giờ lái phía bắc vĩ tuyến 60: lái 15 giờ và làm việc 18 giờ trong "
 "khung 20 giờ."
 
+msgid ""
+"Past 75 kilometers of personal use in Canada. The rest of this road trip "
+"counts as driving time on your hours."
+msgstr ""
+
 msgid " The clock is back to normal speed."
 msgstr ""
 
@@ -41703,6 +41781,21 @@ msgid ""
 msgstr ""
 "Hôm nay: lái xe {duration_text}, làm việc không lái {duration_text2}, nghỉ "
 "ca {duration_text3}, nghỉ trên giường nằm {duration_text4}."
+
+msgid "Yesterday"
+msgstr ""
+
+#. placeholders: {back}
+msgid "{back} days ago"
+msgstr ""
+
+#. placeholders: {day}
+msgid "{day}: off duty."
+msgstr ""
+
+#. placeholders: {day}, {duration_text}
+msgid "{day}: on duty {duration_text}."
+msgstr ""
 
 #. placeholders: {sentence_start}, {clock_text}, {clock_text2}, {duration_text}, {location}, {note}
 msgid ""
@@ -52409,6 +52502,9 @@ msgstr "{count} xen-ti-mét"
 
 msgid "{count} centimeter"
 msgstr "{count} xen-ti-mét"
+
+#~ msgid ", {sleeps} 10-hour sleep{s_ending}"
+#~ msgstr ", {sleeps} giấc ngủ 10 giờ"
 
 #~ msgid ""
 #~ "Drive empty to a nearby city for its dispatch board. No load and no pay, "

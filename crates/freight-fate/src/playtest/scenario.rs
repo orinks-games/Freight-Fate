@@ -869,13 +869,16 @@ impl Scenario {
                     "road_trip_active" => {
                         Some(ff_core::sim::hos::PersonalTravelState::RoadTripActive)
                     }
+                    "road_trip_on_hours" => {
+                        Some(ff_core::sim::hos::PersonalTravelState::RoadTripOnHours)
+                    }
                     "rest_required_before_dispatch" => {
                         Some(ff_core::sim::hos::PersonalTravelState::RestRequiredBeforeDispatch)
                     }
                     other => {
                         return Err(format!(
-                            "personal_travel must be inactive, road_trip_active or \
-                             rest_required_before_dispatch, not {other}"
+                            "personal_travel must be inactive, road_trip_active, road_trip_on_hours \
+                             or rest_required_before_dispatch, not {other}"
                         ))
                     }
                 },

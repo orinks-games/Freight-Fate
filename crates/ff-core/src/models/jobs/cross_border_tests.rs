@@ -102,7 +102,7 @@ fn a_border_load_books_the_customs_booth() {
         (plan.total_h()
             - plan.drive_h
             - plan.breaks as f64 * 0.5
-            - plan.sleeps as f64 * 10.0
+            - plan.sleeps as f64 * plan.sleep_h
             - plan.customs_h)
             .abs()
             < 1e-9
@@ -643,4 +643,39 @@ fn alaska_to_alaska_through_the_yukon_takes_any_freight() {
         cargo.iter().any(|key| !cross_border::road_freight(key)),
         "only road freight reached Skagway: {cargo:?}"
     );
+}
+
+#[test]
+fn a_route_that_stays_in_canada_plans_canadian_shifts_and_8_hour_nights() {
+    let world = get_world();
+    let route = world
+        .supported_route("vancouver_bc_ca", "winnipeg_mb_ca", None)
+        .ok()
+        .flatten()
+        .expect("Vancouver reaches Winnipeg");
+    assert!(cross_border::route_stays_in_canada(&route));
+    let plan = plan_hos(route.miles(), Some(&route), Some(world), None);
+    // 13 driving hours a shift after 8 hours off, and no 30-minute break
+    // (SOR/2005-313 ss.12 and 13).
+    let shifts = (plan.drive_h / 13.0).ceil() as i64;
+    assert_eq!(plan.sleeps, shifts - 1, "{plan:?}");
+    assert_eq!(plan.breaks, 0, "{plan:?}");
+    assert!(plan.eight_hour_nights());
+    assert!(
+        plan.summary().contains(" 8-hour sleep"),
+        "{}",
+        plan.summary()
+    );
+    assert!(
+        (plan.total_h() - plan.drive_h - plan.sleeps as f64 * 8.0 - plan.customs_h).abs() < 1e-9
+    );
+
+    // A crossing plans US rules the whole way.
+    let south = world
+        .supported_route("vancouver_bc_ca", "portland_or_us", None)
+        .ok()
+        .flatten()
+        .expect("Vancouver reaches Portland");
+    let plan = plan_hos(south.miles(), Some(&south), Some(world), None);
+    assert!(!plan.eight_hour_nights());
 }

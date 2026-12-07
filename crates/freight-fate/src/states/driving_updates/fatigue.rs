@@ -37,7 +37,16 @@ pub fn hours_rules_line(rules: HosRules) -> &'static str {
     }
 }
 
+const KM_PER_MILE: f64 = 1.609344;
+
 impl DrivingState {
+    /// On a personal road trip whose driving spends no hours: every road
+    /// trip in the US, and one in Canada until its 75 km of personal use
+    /// are spent ([`ff_core::sim::hos::PersonalTravelState::on_hours`]).
+    pub fn road_trip_off_duty(&self, ctx: &GameContext) -> bool {
+        self.job.personal_road_trip && !hos_of(ctx).personal_travel.on_hours()
+    }
+
     /// Advance the HOS shift clock and fatigue on game time, not wall time.
     pub fn update_hours_and_fatigue(&mut self, ctx: &mut GameContext, dt: f64) {
         let gm = dt * self.trip.effective_time_scale() / 60.0;
@@ -83,7 +92,24 @@ impl DrivingState {
         let (cattle_exempt, cattle_aboard) = self
             .livestock()
             .map_or((false, false), |load| (load.hours_exempt(), load.aboard()));
-        if self.job.personal_road_trip || cattle_exempt {
+        // In Canada a road trip is personal use for its first 75 km; past
+        // that it is driving time on the driver's hours (SOR/2005-313 s.2).
+        if self.job.personal_road_trip && moving {
+            let km = self.trip.truck.speed_mph() * gm / 60.0 * KM_PER_MILE;
+            if hos_mut_of(ctx).record_road_trip_km(km) {
+                ctx.audio.play_with("ui/notify", 0.7, 0.0);
+                ctx.say_event_with(
+                    "Past 75 kilometers of personal use in Canada. The rest of this road trip \
+                     counts as driving time on your hours."
+                        .to_string(),
+                    SayEvent::new()
+                        .priority(EventPriority::Important)
+                        .category(SpeechCategory::Status),
+                );
+            }
+        }
+        let road_trip_off_duty = self.road_trip_off_duty(ctx);
+        if road_trip_off_duty || cattle_exempt {
             hos_mut_of(ctx).exempt(gm);
         } else if moving {
             hos_mut_of(ctx).drive(gm);
@@ -96,7 +122,7 @@ impl DrivingState {
             hos_mut_of(ctx).restore_break();
         }
         self.check_safe_parking_grace_passed(ctx);
-        if !self.job.personal_road_trip
+        if !road_trip_off_duty
             && !hos::HOS_NON_ENFORCED_MODES.contains(&mode.as_str())
             && self.hazard_deadline.is_none()
         {
@@ -152,10 +178,10 @@ impl DrivingState {
                 ctx.say_event_with(message, opts);
             }
         }
-        self.trip.hos_violation = !self.job.personal_road_trip
+        self.trip.hos_violation = !road_trip_off_duty
             && !hos::HOS_NON_ENFORCED_MODES.contains(&mode.as_str())
             && hos_of(ctx).in_violation(&mode);
-        if moving && self.hazard_deadline.is_none() && !self.job.personal_road_trip {
+        if moving && self.hazard_deadline.is_none() && !road_trip_off_duty {
             self.warn_last_hos_stop(ctx);
             self.maybe_hos_planning_hint(ctx);
         }

@@ -62,9 +62,10 @@ pub(crate) fn held_load(p: &Profile, world: &World) -> Option<Job> {
             .supported_route(&job.origin, &job.destination, None)
             .ok()
             .flatten();
+        let plan = plan_hos(job.distance_mi, route.as_ref(), Some(world), Some(&p.hos));
         job.deadline_covers_rest =
-            plan_hos(job.distance_mi, route.as_ref(), Some(world), Some(&p.hos)).sleeps
-                > plan_hos(job.distance_mi, route.as_ref(), Some(world), None).sleeps;
+            plan.sleeps > plan_hos(job.distance_mi, route.as_ref(), Some(world), None).sleeps;
+        job.deadline_rest_canadian = job.deadline_covers_rest && plan.eight_hour_nights();
     }
     Some(job)
 }

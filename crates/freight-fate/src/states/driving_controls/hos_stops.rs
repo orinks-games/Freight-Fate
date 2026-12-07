@@ -175,7 +175,7 @@ impl DrivingState {
         // stop; the legal-reach planner would call that stop out of reach
         // and send them to the shoulder instead. Personal road trips burn zero
         // hours of service, so the HOS reach planner stays silent.
-        if self.job.personal_road_trip || hos_of(ctx).safe_parking_grace.is_active() {
+        if self.road_trip_off_duty(ctx) || hos_of(ctx).safe_parking_grace.is_active() {
             return None;
         }
         plan_hos_stop_ahead(
@@ -187,7 +187,7 @@ impl DrivingState {
     }
 
     pub fn hos_sleep_stop_advice(&self, ctx: &GameContext) -> Option<HosStopAdvice> {
-        if self.job.personal_road_trip || hos_of(ctx).safe_parking_grace.is_active() {
+        if self.road_trip_off_duty(ctx) || hos_of(ctx).safe_parking_grace.is_active() {
             return None;
         }
         ff_core::models::jobs::hos_stops::plan_hos_sleep_stop_ahead(

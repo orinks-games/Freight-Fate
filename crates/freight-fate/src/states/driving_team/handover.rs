@@ -319,18 +319,18 @@ impl PauseMenuState {
     }
 
     fn take_the_wheel_back(&mut self, ctx: &mut GameContext) {
-        let restarted = self
+        let lines = self
             .drive()
-            .with(ctx, |d, ctx| d.take_wheel_back(ctx))
-            .flatten()
-            .and_then(|log| super::cycle_restarted_sentence(&log));
+            .with(ctx, |d, ctx| d.wake_and_take_wheel_back(ctx))
+            .unwrap_or_default();
         ctx.audio.play("ui/unpause");
         ctx.resume_event_speech();
         ctx.pop_state();
-        let line = std::iter::once("You have the wheel.")
-            .chain(restarted)
-            .collect::<Vec<_>>()
-            .join(" ");
+        let line = if lines.is_empty() {
+            "You have the wheel.".to_string()
+        } else {
+            lines.join(" ")
+        };
         ctx.say_with(line, Say::queued().review(false));
     }
 }

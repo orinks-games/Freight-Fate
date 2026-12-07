@@ -137,10 +137,17 @@ impl DrivingState {
                 Some(gate) => gate / if moving { speed } else { STREET_PACE_MPH },
                 None => self.trip.eta_game_hours(HIGHWAY_PACE_MPH),
             };
-            ctx.say(&format!(
-                "{now} Personal road trip, arrival in {eta:.1} hours. Off duty, hours of service \
-                 paused, no deadline."
-            ));
+            if self.road_trip_off_duty(ctx) {
+                ctx.say(&format!(
+                    "{now} Personal road trip, arrival in {eta:.1} hours. Off duty, hours of \
+                     service paused, no deadline."
+                ));
+            } else {
+                ctx.say(&format!(
+                    "{now} Personal road trip, arrival in {eta:.1} hours. Driving on your hours \
+                     past the 75 kilometers of personal use, no deadline."
+                ));
+            }
             return;
         }
         let remaining = self.job.deadline_game_h - hours_used;
@@ -279,7 +286,7 @@ impl DrivingState {
     /// `_speak_hos_wheel_time()`: Alt A -- how much of this shift is already
     /// behind you.
     pub fn speak_hos_wheel_time(&mut self, ctx: &mut GameContext) {
-        if self.job.personal_road_trip {
+        if self.road_trip_off_duty(ctx) {
             ctx.say("Personal road trip, off duty, hours of service paused.");
             return;
         }
@@ -291,7 +298,7 @@ impl DrivingState {
 
     /// `_speak_hos_break()`: Alt S -- when the 30-minute break comes due.
     pub fn speak_hos_break(&mut self, ctx: &mut GameContext) {
-        if self.job.personal_road_trip {
+        if self.road_trip_off_duty(ctx) {
             ctx.say("Personal road trip, off duty, hours of service paused.");
             return;
         }
@@ -304,7 +311,7 @@ impl DrivingState {
     /// `_speak_hos_drive_left()`: Alt D -- what ends this shift, and where you
     /// can legally stop before it.
     pub fn speak_hos_drive_left(&mut self, ctx: &mut GameContext) {
-        if self.job.personal_road_trip {
+        if self.road_trip_off_duty(ctx) {
             ctx.say("Personal road trip, off duty, hours of service paused.");
             return;
         }
@@ -385,7 +392,7 @@ impl DrivingState {
             return Some("Fatigue is severe, and no route stop is nearby.".to_string());
         }
         let mode = &ctx.settings.hos_mode;
-        if !self.job.personal_road_trip && !hos::HOS_NON_ENFORCED_MODES.contains(&mode.as_str()) {
+        if !self.road_trip_off_duty(ctx) && !hos::HOS_NON_ENFORCED_MODES.contains(&mode.as_str()) {
             if hos_of(ctx).in_violation(mode) {
                 return Some(
                     "You are past your hours-of-service limit, and there is no stop here."

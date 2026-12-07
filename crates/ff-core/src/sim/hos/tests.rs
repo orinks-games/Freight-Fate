@@ -2815,3 +2815,29 @@ fn destination_goal_and_personal_travel_persist_on_hos_clock_only_when_active() 
     assert!(!clean.as_object().unwrap().contains_key("destination_goal"));
     assert!(!clean.as_object().unwrap().contains_key("personal_travel"));
 }
+
+#[test]
+fn a_canadian_road_trip_goes_on_hours_past_75_km() {
+    let mut c = HosClock::default();
+    c.apply_personal_travel_event(PersonalTravelEvent::StartRoadTrip);
+    // Under US rules the kilometers are not counted.
+    assert!(!c.record_road_trip_km(200.0));
+    assert_eq!(c.personal_travel, PersonalTravelState::RoadTripActive);
+    c.set_rules(HosRules::CanadaSouth60);
+    assert!(!c.record_road_trip_km(70.0));
+    assert!(c.record_road_trip_km(10.0), "past 75 km of personal use");
+    assert_eq!(c.personal_travel, PersonalTravelState::RoadTripOnHours);
+    assert!(!c.record_road_trip_km(10.0), "said once");
+    // Saved and loaded mid-trip, the allowance stays spent.
+    let back = HosClock::from_dict(&c.to_dict());
+    assert_eq!(back.personal_travel, PersonalTravelState::RoadTripOnHours);
+    assert!((back.road_trip_canada_km - 80.0).abs() < 1e-9);
+    // Arrival owes the same rest; a new trip starts a fresh allowance.
+    c.apply_personal_travel_event(PersonalTravelEvent::ArrivedFromRoadTrip);
+    assert_eq!(
+        c.personal_travel,
+        PersonalTravelState::RestRequiredBeforeDispatch
+    );
+    c.apply_personal_travel_event(PersonalTravelEvent::StartRoadTrip);
+    assert_eq!(c.road_trip_canada_km, 0.0);
+}
