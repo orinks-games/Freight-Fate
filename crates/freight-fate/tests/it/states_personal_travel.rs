@@ -105,13 +105,44 @@ fn destination_request_picker_steers_dispatch_and_time_off_resets_goal() {
     // Real dispatch board surfaces at least one load toward Phoenix.
     select::<CityMenuState>(&mut app, "Dispatch board");
     assert!(is::<JobBoardState>(&app));
+    // A row says it, or the recommendation does (the recommended row then
+    // leaves its own note out).
     let board_rows = labels::<JobBoardState>(&app);
     assert!(
         board_rows.iter().any(|l| {
-            l.contains("This load works you toward Phoenix.")
-                || l.contains("This load takes you to Phoenix.")
+            let l = l.to_lowercase();
+            l.contains("works you toward phoenix") || l.contains("takes you to phoenix")
         }),
         "{board_rows:?}"
+    );
+    app.pop_state();
+
+    // A note every row shares stays off the rows; Job details read it once,
+    // with the distance left.
+    let near = make_load("denver_co_us", "albuquerque_nm_us", 450.0, 2000.0, 18.0);
+    let direct = make_load("denver_co_us", "phoenix_az_us", 820.0, 3500.0, 30.0);
+    let board = JobBoardState::new(&app.ctx, vec![near, direct]);
+    app.push_state(board);
+    for row in labels::<JobBoardState>(&app) {
+        assert!(
+            !row.contains("This load works you toward Phoenix."),
+            "{row}"
+        );
+        assert!(!row.contains("This load takes you to Phoenix."), "{row}");
+    }
+    // F1 reads the focused row's details.
+    app.dispatch_to_state(&freight_fate::states::base::InputEvent::key(Key::F1));
+    let detail_lines = labels::<freight_fate::states::city::JobDetailState>(&app);
+    app.pop_state();
+    let goal_lines: Vec<&String> = detail_lines
+        .iter()
+        .filter(|l| l.contains("Phoenix") && l.contains("This load"))
+        .collect();
+    assert_eq!(goal_lines.len(), 1, "{detail_lines:?}");
+    assert!(
+        goal_lines[0] == "This load takes you to Phoenix."
+            || goal_lines[0].starts_with("This load works you toward Phoenix, leaving you about"),
+        "{detail_lines:?}"
     );
     app.pop_state();
 
@@ -280,10 +311,11 @@ fn owner_operator_browse_by_region_personal_road_trip_burns_zero_hos_and_gates_d
     app.clear_speech();
     let terminal = CityMenuState::new(&app.ctx, false);
     app.push_state(terminal);
+    // The arrival summary already said it; the terminal does not repeat it.
     assert!(
-        app.main_lines()
+        !app.main_lines()
             .iter()
-            .any(|l| l.contains("Rest or sleep here before opening the dispatch board.")),
+            .any(|l| l.contains("before opening the dispatch board")),
         "{:?}",
         app.main_lines()
     );
@@ -306,6 +338,30 @@ fn owner_operator_browse_by_region_personal_road_trip_burns_zero_hos_and_gates_d
         "{:?}",
         app.main_lines()
     );
+
+    // An on-duty empty move is refused too: it would make the personal
+    // road trip the commercial reposition it may not be.
+    select::<CityMenuState>(&mut app, "Drive to a nearby city without a trailer");
+    select::<BobtailDestState>(&mut app, "Browse by region");
+    select::<BobtailRegionPickerState>(&mut app, "Southwest");
+    select::<BobtailCityPickerState>(&mut app, "Tucson");
+    app.clear_speech();
+    select::<BobtailModeState>(&mut app, "Empty reposition (on duty)");
+    assert!(is::<BobtailModeState>(&app));
+    assert!(
+        app.main_lines()
+            .iter()
+            .any(|l| l.contains("Sleep or take time off here before driving on duty.")),
+        "{:?}",
+        app.main_lines()
+    );
+    assert_eq!(
+        profile(&app).hos.personal_travel,
+        PersonalTravelState::RestRequiredBeforeDispatch
+    );
+    while !is::<CityMenuState>(&app) {
+        app.pop_state();
+    }
 
     // A single press on Sleep 10 hours while rested clears the personal-travel gate without confirmation trap.
     profile_mut(&mut app).fatigue = 0.0;

@@ -20930,12 +20930,9 @@ msgstr ""
 msgid "your requested city"
 msgstr ""
 
-#. placeholders: {goal_name}
-msgid "Delivers directly to your requested destination, {goal_name}."
-msgstr ""
-
 #. placeholders: {goal_name}, {distance}
-msgid "Works you toward {goal_name}, leaving you about {distance} away."
+msgid ""
+"This load works you toward {goal_name}, leaving you about {distance} away."
 msgstr ""
 
 msgid "Ends at your home terminal."
@@ -21729,9 +21726,6 @@ msgstr "{city_name}的{name}"
 msgid "{place}. {grouped} dollars.{cdl}{record}"
 msgstr "{place}。{grouped}美元。{cdl}{record}"
 
-msgid "Rest or sleep here before opening the dispatch board."
-msgstr ""
-
 msgid ""
 "Carriers that would take you on from your home. There is no dispatch board "
 "until one does."
@@ -21766,8 +21760,7 @@ msgid "Take time off here"
 msgstr ""
 
 msgid ""
-"Take one to three days off duty with full rest and cycle recovery, no "
-"commercial pressure."
+"Take one to three days off duty. Two or more days reset the weekly cycle."
 msgstr ""
 
 msgid "Destination request: none"
@@ -21976,6 +21969,9 @@ msgid ""
 "dollars."
 msgstr ""
 
+msgid "Sleep or take time off here before driving on duty."
+msgstr ""
+
 msgid "No route to that city."
 msgstr "没有通往那个城市的路线。"
 
@@ -22070,11 +22066,6 @@ msgid ""
 msgstr ""
 
 #. placeholders: {spoken}
-#. one sentence of a longer line
-msgid "Destination request set to {spoken}."
-msgstr ""
-
-#. placeholders: {spoken}
 msgid "Destination request set to {spoken}. You are already there."
 msgstr ""
 
@@ -22083,14 +22074,7 @@ msgid "You are already there."
 msgstr ""
 
 #. placeholders: {spoken}
-msgid ""
-"Destination request set to {spoken}. Dispatch will favor loads toward "
-"{spoken}."
-msgstr ""
-
-#. placeholders: {spoken}
-#. one sentence of a longer line
-msgid "Dispatch will favor loads toward {spoken}."
+msgid "Destination request set to {spoken}."
 msgstr ""
 
 #. placeholders: {spoken}
@@ -22101,8 +22085,8 @@ msgid "Back to regions"
 msgstr ""
 
 msgid ""
-"Take one to three days off duty with full rest and weekly cycle recovery, "
-"no commercial pressure. Escape returns to the terminal."
+"Take one to three days off duty. Two or more days reset the weekly cycle. "
+"Escape returns to the terminal."
 msgstr ""
 
 msgid "time off"
@@ -31496,14 +31480,14 @@ msgstr "燃油百分之{f2}。"
 
 #. placeholders: {destination}, {f}
 #. one sentence of a longer line
-msgid "Personal road trip to {destination} finished in {f} hours."
+msgid "Reached {destination} in {f} hours."
 msgstr ""
 
 #. placeholders: {destination}, {f}, {clock_text}, {service_area_phrase}, {f2}
 msgid ""
-"Personal road trip to {destination} finished in {f} hours. It is "
-"{clock_text}. Parked {service_area_phrase}. Take a sleep or time off here "
-"before opening the dispatch board. Fuel {f2} percent."
+"Reached {destination} in {f} hours. It is {clock_text}. Parked "
+"{service_area_phrase}. Take a sleep or time off here before opening the "
+"dispatch board. Fuel {f2} percent."
 msgstr ""
 
 #. one sentence of a longer line
@@ -31535,18 +31519,7 @@ msgid "{pay_clause}Parked {service_area_phrase}."
 msgstr "{pay_clause}停放{service_area_phrase}。"
 
 #. placeholders: {goal_city_name}
-#. one sentence of a longer line
 msgid "Reached your destination request: {goal_city_name}."
-msgstr ""
-
-#. placeholders: {goal_city_name}
-msgid ""
-"Reached your destination request: {goal_city_name}. Take time off here from "
-"the terminal when ready."
-msgstr ""
-
-#. one sentence of a longer line
-msgid "Take time off here from the terminal when ready."
 msgstr ""
 
 #. placeholders: {f}

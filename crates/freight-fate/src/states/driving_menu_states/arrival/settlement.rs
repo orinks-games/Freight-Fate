@@ -123,8 +123,8 @@ impl ArrivalState {
         ctx.save_profile();
         let summary_head = if job.personal_road_trip {
             format!(
-                "Personal road trip to {} finished in {} hours. It is {}. Parked {}. Take a sleep \
-                 or time off here before opening the dispatch board. Fuel {} percent.",
+                "Reached {} in {} hours. It is {}. Parked {}. Take a sleep or time off here \
+                 before opening the dispatch board. Fuel {} percent.",
                 job.spoken_destination(),
                 fmt_f(hours, 1),
                 clock_text(to_local(game_hours, destination_timezone)),
@@ -146,7 +146,7 @@ impl ArrivalState {
         self.summary_parts.insert(0, summary_head);
         if arrived_goal {
             self.summary_parts.push(format!(
-                "Reached your destination request: {goal_city_name}. Take time off here from the terminal when ready."
+                "Reached your destination request: {goal_city_name}."
             ));
         }
         if trip_damage > 1.0 {
@@ -576,9 +576,7 @@ impl ArrivalState {
                 .cities
                 .get(&dest_key)
                 .map_or(job.spoken_destination(), |c| c.name.as_str());
-            format!(
-                "Reached your destination request: {goal_city_name}. Take time off here from the terminal when ready."
-            )
+            format!("Reached your destination request: {goal_city_name}.")
         });
         let lane = lane_key(ctx.world, &job);
         profile_mut_of(ctx).remember_lane(&lane);

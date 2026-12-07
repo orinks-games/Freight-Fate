@@ -277,8 +277,16 @@ impl<'a> JobBoard<'a> {
             }
             let dc = self.world.cities.get(&dk)?;
             let d_dest = air_miles(dc.lat, dc.lon, goal_c.lat, goal_c.lon);
-            (d_orig > 1.0 && d_orig - d_dest >= 40.0)
-                .then(|| (false, ((d_orig - d_dest) / d_orig).clamp(0.0, 1.0)))
+            // The board's "works you toward" note: 40 air miles and a
+            // fair share of the distance, so the offer this adds carries it.
+            let progress = if d_orig > 1.0 {
+                ((d_orig - d_dest) / d_orig).clamp(0.0, 1.0)
+            } else {
+                0.0
+            };
+            (d_orig - d_dest >= 40.0
+                && progress >= crate::models::dispatch_fit::DESTINATION_GOAL_NOTE_MIN_PROGRESS)
+                .then_some((false, progress))
         };
         let has_helpful_offer = jobs.iter().any(|job| {
             !job.bobtail

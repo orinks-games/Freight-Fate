@@ -1,4 +1,4 @@
-//! Destination request ("Work me toward a city"), chill time off,
+//! Destination request ("Work me toward a city"), time off,
 //! owner-operator region travel pickers, personal road trip mode choice,
 //! and optional own-authority home-base relocation.
 
@@ -110,6 +110,13 @@ pub(crate) fn launch_empty_drive(ctx: &mut GameContext, dest: &str, personal: bo
     if let Some(line) = cdl_drive_refusal(ctx) {
         ctx.audio.play("ui/error");
         ctx.say(&line);
+        return;
+    }
+    // An on-duty move straight after a personal road trip would turn the trip
+    // into the commercial reposition it is not allowed to be.
+    if !personal && profile(ctx).hos.personal_travel.blocks_dispatch() {
+        ctx.audio.play("ui/error");
+        ctx.say("Sleep or take time off here before driving on duty.");
         return;
     }
     let world = ctx.world;
@@ -334,9 +341,7 @@ impl DestinationCityPickerState {
         let msg = if arrived {
             format!("Destination request set to {spoken}. You are already there.")
         } else {
-            format!(
-                "Destination request set to {spoken}. Dispatch will favor loads toward {spoken}."
-            )
+            format!("Destination request set to {spoken}.")
         };
         let pops = self.levels_above_terminal;
         ctx.say_result_then(&msg, |ctx| {
@@ -381,7 +386,7 @@ impl_state_for_menu!(DestinationCityPickerState);
 
 // -- Take time off here -------------------------------------------------------------------
 
-/// Chill multi-day time off in a destination city, with optional own-authority
+/// Multi-day time off in a destination city, with optional own-authority
 /// home-base relocation.
 pub struct TimeOffState {
     menu: MenuCore<Self>,
@@ -398,7 +403,7 @@ impl TimeOffState {
     pub fn new() -> Self {
         TimeOffState {
             menu: MenuCore::new("Take time off here").with_intro_help(
-                "Take one to three days off duty with full rest and weekly cycle recovery, no commercial pressure. Escape returns to the terminal.",
+                "Take one to three days off duty. Two or more days reset the weekly cycle. Escape returns to the terminal.",
             ),
             relocate_armed: false,
         }

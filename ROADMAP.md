@@ -8118,16 +8118,18 @@ and [FMCSA ELD recording guidance](https://www.fmcsa.dot.gov/hours-service/elds/
       paper-log ELD malfunction days, extra DOT/MC filing waits, CDL
       reinstatement fees/paperwork, written multiple-choice endorsement exams,
       or billing training courses against the 14-hour clock.
-- [x] **Destination requests and chill off-duty personal road trips.**
+- [x] **Destination requests and off-duty personal road trips.**
       Any driver can pick a reachable city on the terminal as a
       `DestinationRequest` (`DestinationGoalState`, boosted via `FitReason::TowardDestination`
       and `"This load works you toward <City>."` / `"This load takes you to <City>."`
-      notes) and take 1–3 days off on arrival (`TimeOffState`, cycle reset with no
-      commercial pressure). Leased and own-authority owner-operators also unlock
-      `Browse by region` on `BobtailDestState` plus `Personal road trip (off duty)`
-      (`PersonalTravelState`, zero deadline and zero hours-of-service burn/audits,
-      gating destination dispatch until resting or taking time off in town),
-      with zero ELD toggles or logbook paperwork.
+      notes) and take 1–3 days off on arrival (`TimeOffState`; two or more days
+      complete the 34-hour or 36-hour restart). Leased and own-authority
+      owner-operators also unlock `Browse by region` on `BobtailDestState` plus
+      `Personal road trip (off duty)` (`PersonalTravelState`: no deadline, no
+      hours of service spent or earned, open scales still apply; the dispatch
+      board and on-duty empty moves wait until a sleep or time off in town),
+      with no ELD toggles or logbook paperwork. Board rows drop the destination
+      note when every row shares it or the recommendation already says it.
 - [ ] **Adverse-conditions hours exception.** The adverse-conditions +2-hour
       driving exception wired to live weather.
 - [ ] **A multi-day course ends at 4 PM on its last class day.** Course

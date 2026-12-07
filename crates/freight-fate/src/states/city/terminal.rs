@@ -968,14 +968,6 @@ impl Menu for CityMenuState {
         if !line.is_empty() {
             ctx.say_with(line, Say::new().interrupt(interrupt));
         }
-        if !profile(ctx).is_unassigned_company_driver()
-            && profile(ctx).hos.personal_travel.blocks_dispatch()
-        {
-            ctx.say_with(
-                "Rest or sleep here before opening the dispatch board.",
-                Say::queued(),
-            );
-        }
         if Self::carrier_choice_open(ctx) {
             if let Some(notice) = profile(ctx).carrier_choice_notice() {
                 ctx.audio.play("ui/notify");
@@ -1090,8 +1082,7 @@ impl Menu for CityMenuState {
                         ctx.push_state(crate::states::city::TimeOffState::new());
                     })
                     .help(
-                        "Take one to three days off duty with full rest and cycle recovery, no \
-                         commercial pressure.",
+                        "Take one to three days off duty. Two or more days reset the weekly cycle.",
                     ),
                 );
             }

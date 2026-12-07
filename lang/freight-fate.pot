@@ -26045,7 +26045,7 @@ msgid "This load works you toward home."
 msgstr ""
 
 #. placeholders: {goal_name}
-#: crates/freight-fate/src/states/city/board/briefing.rs
+#: crates/freight-fate/src/states/city/board/briefing.rs crates/freight-fate/src/states/city/board/details.rs
 msgid "This load takes you to {goal_name}."
 msgstr ""
 
@@ -26328,14 +26328,10 @@ msgstr ""
 msgid "your requested city"
 msgstr ""
 
-#. placeholders: {goal_name}
-#: crates/freight-fate/src/states/city/board/details.rs
-msgid "Delivers directly to your requested destination, {goal_name}."
-msgstr ""
-
 #. placeholders: {goal_name}, {distance}
 #: crates/freight-fate/src/states/city/board/details.rs
-msgid "Works you toward {goal_name}, leaving you about {distance} away."
+msgid ""
+"This load works you toward {goal_name}, leaving you about {distance} away."
 msgstr ""
 
 #: crates/freight-fate/src/states/city/board/details.rs
@@ -27316,10 +27312,6 @@ msgid "{place}. {grouped} dollars.{cdl}{record}"
 msgstr ""
 
 #: crates/freight-fate/src/states/city/terminal.rs
-msgid "Rest or sleep here before opening the dispatch board."
-msgstr ""
-
-#: crates/freight-fate/src/states/city/terminal.rs
 msgid ""
 "Carriers that would take you on from your home. There is no dispatch board "
 "until one does."
@@ -27362,8 +27354,7 @@ msgstr ""
 
 #: crates/freight-fate/src/states/city/terminal.rs
 msgid ""
-"Take one to three days off duty with full rest and cycle recovery, no "
-"commercial pressure."
+"Take one to three days off duty. Two or more days reset the weekly cycle."
 msgstr ""
 
 #: crates/freight-fate/src/states/city/terminal.rs
@@ -27626,6 +27617,10 @@ msgid ""
 msgstr ""
 
 #: crates/freight-fate/src/states/city/travel.rs
+msgid "Sleep or take time off here before driving on duty."
+msgstr ""
+
+#: crates/freight-fate/src/states/city/travel.rs
 msgid "No route to that city."
 msgstr ""
 
@@ -27743,12 +27738,6 @@ msgid ""
 msgstr ""
 
 #. placeholders: {spoken}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/city/travel.rs
-msgid "Destination request set to {spoken}."
-msgstr ""
-
-#. placeholders: {spoken}
 #: crates/freight-fate/src/states/city/travel.rs
 msgid "Destination request set to {spoken}. You are already there."
 msgstr ""
@@ -27760,15 +27749,7 @@ msgstr ""
 
 #. placeholders: {spoken}
 #: crates/freight-fate/src/states/city/travel.rs
-msgid ""
-"Destination request set to {spoken}. Dispatch will favor loads toward "
-"{spoken}."
-msgstr ""
-
-#. placeholders: {spoken}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/city/travel.rs
-msgid "Dispatch will favor loads toward {spoken}."
+msgid "Destination request set to {spoken}."
 msgstr ""
 
 #. placeholders: {spoken}
@@ -27782,8 +27763,8 @@ msgstr ""
 
 #: crates/freight-fate/src/states/city/travel.rs
 msgid ""
-"Take one to three days off duty with full rest and weekly cycle recovery, "
-"no commercial pressure. Escape returns to the terminal."
+"Take one to three days off duty. Two or more days reset the weekly cycle. "
+"Escape returns to the terminal."
 msgstr ""
 
 #: crates/freight-fate/src/states/city/travel.rs
@@ -39391,15 +39372,15 @@ msgstr ""
 #. placeholders: {destination}, {f}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
-msgid "Personal road trip to {destination} finished in {f} hours."
+msgid "Reached {destination} in {f} hours."
 msgstr ""
 
 #. placeholders: {destination}, {f}, {clock_text}, {service_area_phrase}, {f2}
 #: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
 msgid ""
-"Personal road trip to {destination} finished in {f} hours. It is "
-"{clock_text}. Parked {service_area_phrase}. Take a sleep or time off here "
-"before opening the dispatch board. Fuel {f2} percent."
+"Reached {destination} in {f} hours. It is {clock_text}. Parked "
+"{service_area_phrase}. Take a sleep or time off here before opening the "
+"dispatch board. Fuel {f2} percent."
 msgstr ""
 
 #. one sentence of a longer line
@@ -39434,21 +39415,8 @@ msgid "{pay_clause}Parked {service_area_phrase}."
 msgstr ""
 
 #. placeholders: {goal_city_name}
-#. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
 msgid "Reached your destination request: {goal_city_name}."
-msgstr ""
-
-#. placeholders: {goal_city_name}
-#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
-msgid ""
-"Reached your destination request: {goal_city_name}. Take time off here from "
-"the terminal when ready."
-msgstr ""
-
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/driving_menu_states/arrival/settlement.rs
-msgid "Take time off here from the terminal when ready."
 msgstr ""
 
 #. placeholders: {f}
