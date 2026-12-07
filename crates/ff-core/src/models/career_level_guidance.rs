@@ -123,10 +123,17 @@ pub fn career_level_guidance<P: CareerProfile + ?Sized>(profile: &P) -> CareerLe
         );
     }
     if level >= 18 {
+        // A Canadian career is not offered doubles or LCV
+        // (`credentials::course_offered_to`).
+        let text = if profile.base_country() == "CA" {
+            "The TWIC port card is open now."
+        } else {
+            "The TWIC port card is open now, and LCV training once you hold the doubles \
+             endorsement with a clean record."
+        };
         return CareerLevelGuidance::new(
             "Protect owner-operator readiness",
-            "The TWIC port card is open now, and LCV training once you hold the doubles \
-             endorsement with a clean record.",
+            text,
             "reserve-building freight",
             "",
         );

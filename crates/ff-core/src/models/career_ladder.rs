@@ -698,6 +698,35 @@ pub fn level_up_line(gained_level: i64, rank: &CareerRank) -> String {
     }
 }
 
+/// Drop an unlock a career based in `base_country` is never offered from
+/// its level-up lines: a Canadian career is offered neither doubles nor LCV
+/// (`credentials::course_offered_to`), so its level 20 line says the level
+/// and title only.
+pub fn drop_unoffered_unlocks(
+    messages: &mut [String],
+    from_level: i64,
+    to_level: i64,
+    base_country: &str,
+) {
+    if base_country != "CA" || from_level >= to_level {
+        return;
+    }
+    for level in (from_level + 1)..=to_level {
+        for rank in [rank_for_level(level), company_rank_for_level(level)] {
+            if !rank.unlock.contains("LCV") {
+                continue;
+            }
+            let from = level_up_line(level, rank);
+            let to = format!("Level up! You are now level {level}: {}.", rank.title);
+            for message in messages.iter_mut() {
+                if let Some(rest) = message.strip_prefix(&from) {
+                    *message = format!("{to}{rest}");
+                }
+            }
+        }
+    }
+}
+
 /// Rewrite level-up lines so a company-path driver hears company titles.
 pub fn relabel_level_up_announcements(
     messages: &mut [String],
@@ -925,6 +954,28 @@ mod tests {
             level_up_line(30, rank_for_level(30)),
             "Level up! You are now level 30: Freight Fate Independent."
         );
+    }
+
+    #[test]
+    fn a_canadian_career_hears_no_lcv_unlock_at_level_20() {
+        for rank in [rank_for_level(20), company_rank_for_level(20)] {
+            let mut messages = vec![
+                level_up_line(19, rank_for_level(19)),
+                format!("{} Keep going.", level_up_line(20, rank)),
+            ];
+            let us = messages.clone();
+            drop_unoffered_unlocks(&mut messages, 18, 20, "US");
+            assert_eq!(messages, us);
+            drop_unoffered_unlocks(&mut messages, 18, 20, "CA");
+            assert_eq!(messages[0], us[0]);
+            assert_eq!(
+                messages[1],
+                format!(
+                    "Level up! You are now level 20: {}. Keep going.",
+                    rank.title
+                )
+            );
+        }
     }
 
     #[test]

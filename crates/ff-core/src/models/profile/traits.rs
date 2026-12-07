@@ -198,6 +198,9 @@ impl CareerProfile for Profile {
     fn owner_operator_eligible(&self) -> bool {
         owner_operator_eligibility(self).0
     }
+    fn base_country(&self) -> &str {
+        Profile::base_country(self)
+    }
     fn authority_readiness_eligible(&self) -> bool {
         authority_readiness_eligibility(self).0
     }
