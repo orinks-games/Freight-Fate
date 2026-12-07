@@ -17,19 +17,19 @@
 
 ### Added
 
-- **Destination request lets any driver steer toward a chosen city.** Dispatch favors paid loads heading there, and arrival opens Take time off here.
-- **Owner-operators can now browse by region for an off-duty personal road trip of up to 600 miles.** It uses no hours of service; rest before driving again.
-- **In Canada a road trip is off duty for its first 75 kilometers.** Past that, the rest of the trip counts as driving time on your hours.
-- **The logbook now reads each earlier day of your weekly cycle.** Each line gives that day's hours on duty, under realistic hours.
-- **Own-authority drivers can move their home base within their country for 1,500 dollars.** Choose Move home base in Business status or Take time off here.
-- **Owner-operators unloading past their hours now get safe-parking grace to the nearest rest stop.** Passing a sleep stop or taking a load ends it.
-- **Owner-operators and leased drivers now get a 15 percent shop discount at their home terminal.** The garage announces the discount once on arrival across repairs, service, and washes.
 - **Dispatch boards and lane pay now follow regional freight supply and seasons.** Busier outbound regions post fuller boards, while thinner markets pay more coming in.
 - **Market watch now notes regional freight conditions and seasonal shifts for your region.** Open the dispatch board or press Tab to hear them.
 - **Dispatch now offers planned two-load tours from level 3.** Accept both legs together or just the first, and the second leg waits on the destination dispatch board.
 - **Some loads now post a pickup window for the next morning.** You can rest before departing or head to the shipper and wait.
 - **Away from home near home time, dispatch now favors loads heading toward your home terminal or home city.** Job details name which loads work you toward home.
+- **Destination request lets any driver steer toward a chosen city.** Dispatch favors paid loads heading there, and arrival opens Take time off here.
 - **Job details now report realistic 34-hour or 36-hour restart needs and regional lane rates.** Owner-operators also hear the destination market's freight conditions.
+- **Owner-operators unloading past their hours now get safe-parking grace to the nearest rest stop.** Passing a sleep stop or taking a load ends it.
+- **The logbook now reads each earlier day of your weekly cycle.** Each line gives that day's hours on duty, under realistic hours.
+- **Owner-operators can now browse by region for an off-duty personal road trip of up to 600 miles.** It uses no hours of service; rest before driving again.
+- **In Canada a road trip is off duty for its first 75 kilometers.** Past that, the rest of the trip counts as driving time on your hours.
+- **Own-authority drivers can move their home base within their country for 1,500 dollars.** Choose Move home base in Business status or Take time off here.
+- **Owner-operators and leased drivers now get a 15 percent shop discount at their home terminal.** The garage announces the discount once on arrival across repairs, service, and washes.
 - **Cold weather now frosts and fogs the windshield until you clear it with cab heat or the fan.** Toggle automatic climate under Driving assistance.
 - **Rain and wet snow now cloud the windshield until you clear it with the wipers.** Toggle automatic wipers under Driving assistance.
 - **Sleeping through a co-driver's shift now plays the Sleeper Berth track.** It loops until you wake.
@@ -131,13 +131,11 @@
 
 ### Changed
 
-- **Loads that stay in Canada now plan on Canadian hours.** Trip hours and deadlines count 13-hour shifts and 8-hour sleeps.
-- **Taking the wheel back from a sleeping shift now reads the shift summary.** You hear how far your co-driver drove, fuel and customs, as at a normal hand-back.
-
 - **Relaxed hours of service is now the default, with hours planning hints turned on.** It enforces daily driving limits and the 30-minute break without a duty window or 70-hour cycle.
 - **Road hazards now have their own setting under Difficulty and hours of service.** Existing Relaxed profiles keep rare hazards, while new profiles start on normal.
 - **Cycle restarts are free at your home city or home terminal, and cost a motel room on the road.** A free parking-lot restart stays open if you are short on cash.
 - **Logbook times and daily totals now follow your home terminal's time zone.** The opening logbook line names the time zone you are reading.
+- **Taking the wheel back from a sleeping shift now reads the shift summary.** You hear how far your co-driver drove, fuel and customs, as at a normal hand-back.
 - **The driver window, fan, A/C clutch, wipers, rain on the windshield, and frost and fog cues now have full sound effects.**
 - **Driving physics now starts on Chill: bends, hard stops and slick roads cost less, and severe fatigue only warns.** Choose Realistic under Difficulty and hours of service.
 - **Dispatch steers a truck out of Alaska when its carrier has no terminal there.** A load that leaves the state is offered first.
@@ -147,7 +145,7 @@
 - **Company drivers can change carriers between loads from Business status, including when moving to the US or Canada.** (#893)
 - **All assists now brakes to a stop at the customs booth.** At lower assist levels the stop is still yours.
 - **Waiting with the parking brake set now drops to normal clock speed when an hours notice comes due.**
-- **On a load that stays in Canada, the rest menu offers the 8-hour Canadian night.** A load headed into the United States still sleeps 10 hours, so you cross with fresh hours.
+- **On a load that stays in Canada, trip plans and the rest menu use Canadian hours and 8-hour nights.** A load into the United States still sleeps 10 hours.
 - **In Canada with the United States ahead, the hours readout also gives your US hours.** The board's rest warning for a load into the United States reads them too.
 - **The career start rows now speak in the units of the home city you are picking,** kilometers for a Canadian city on Automatic.
 - **The engine, startup and shutdown are now Mack cab recordings in stereo, taken about every 100 RPM.** Pulling and coasting sound different, as in American Truck Simulator, and low speeds run smoothly.
