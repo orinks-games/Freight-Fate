@@ -468,7 +468,7 @@ impl DrivingState {
         // model they were written under, so the floor is applied once to a
         // save that predates the marker and never again.
         let deadline_model = i(data, "deadline_model", 0);
-        if deadline_model < 1 {
+        if deadline_model < 1 && !job.personal_road_trip {
             job.deadline_game_h = fair_active_deadline(
                 &job,
                 &route,
@@ -482,6 +482,7 @@ impl DrivingState {
         // requires sleep and will overrun its saved deadline. This runs once;
         // the resume owner persists the new marker immediately.
         if deadline_model < ACTIVE_TRIP_DEADLINE_MODEL
+            && !job.personal_road_trip
             && phase == DRIVE_PHASE_DELIVERY
             && limits(&ctx.settings.hos_mode).is_some()
         {

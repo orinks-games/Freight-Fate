@@ -5,15 +5,17 @@ use serde_json::{json, Value};
 use super::pyjson::{py_float_or, py_iter, py_max, py_repr_str, py_str, py_str_or};
 use super::{
     cycle_limit, duration_text, enforces_shift_window, is_duty_status, is_non_enforced, limits,
-    positive_minutes, FullNight, HosRules, SafeParkingEvent, SafeParkingGrace, SafeParkingNotice,
-    ALASKA_CYCLE_LIMIT_MIN, ALASKA_DRIVE_LIMIT_MIN, ALASKA_ON_DUTY_LIMIT_MIN, ALASKA_RESTART_MIN,
-    BREAK_MIN, CANADA_CYCLE_WINDOW_MIN, CANADA_NORTH_CYCLE_LIMIT_MIN, CANADA_NORTH_DRIVE_LIMIT_MIN,
+    positive_minutes, FullNight, HosRules, PersonalTravelEvent, PersonalTravelState,
+    SafeParkingEvent, SafeParkingGrace, SafeParkingNotice, ALASKA_CYCLE_LIMIT_MIN,
+    ALASKA_DRIVE_LIMIT_MIN, ALASKA_ON_DUTY_LIMIT_MIN, ALASKA_RESTART_MIN, BREAK_MIN,
+    CANADA_CYCLE_WINDOW_MIN, CANADA_NORTH_CYCLE_LIMIT_MIN, CANADA_NORTH_DRIVE_LIMIT_MIN,
     CANADA_NORTH_ON_DUTY_LIMIT_MIN, CANADA_NORTH_SHIFT_LIMIT_MIN, CANADA_RESTART_MIN,
     CANADA_SOUTH_CYCLE_LIMIT_MIN, CANADA_SOUTH_DRIVE_LIMIT_MIN, CANADA_SOUTH_ON_DUTY_LIMIT_MIN,
     CANADA_SOUTH_SHIFT_LIMIT_MIN, CYCLE_SPEAK_MIN, CYCLE_WINDOW_MIN, HOS_HISTORY_MAX,
     HOS_SPLIT_REST_HISTORY_MAX, RESTART_MIN, SLEEP_MIN, SPLIT_LONG_ALT_MIN, SPLIT_LONG_MIN,
     SPLIT_SHORT_ALT_MIN, SPLIT_SHORT_MIN,
 };
+use crate::models::destination_goal::{DestinationGoalEvent, DestinationGoalState};
 use crate::pyfmt::py_str_float;
 
 /// One duty-status entry in the shift ledger.
@@ -326,6 +328,10 @@ pub struct HosClock {
     /// Temporary grace allowing a driver who ran out of hours during
     /// receiver unloading to drive empty to the nearest sleep-capable rest stop.
     pub safe_parking_grace: SafeParkingGrace,
+    /// Optional personal destination request ("Work me toward a city").
+    pub destination_goal: DestinationGoalState,
+    /// Off-duty owner-operator personal road trip lifecycle.
+    pub personal_travel: PersonalTravelState,
 }
 
 impl Default for HosClock {
@@ -351,6 +357,8 @@ impl Default for HosClock {
             restart_off_min: 0.0,
             break_waived: false,
             safe_parking_grace: SafeParkingGrace::Inactive,
+            destination_goal: DestinationGoalState::None,
+            personal_travel: PersonalTravelState::Inactive,
         }
     }
 }
@@ -494,6 +502,13 @@ impl HosClock {
         self.reset_as("sleeper_berth", minutes);
     }
 
+    /// Chill off-duty rest of `hours` (e.g. 24, 48, or 72 hours) with cycle recovery.
+    pub fn take_time_off(&mut self, hours: f64) {
+        let minutes = hours.max(1.0) * 60.0;
+        self.advance_cycle(minutes, false);
+        self.reset_as("off_duty", minutes);
+    }
+
     /// A full 10-hour off-duty reset recorded under `status`.
     pub fn sleep_as(&mut self, status: &str) {
         self.reset_as(status, SLEEP_MIN);
@@ -507,6 +522,25 @@ impl HosClock {
         let (next, notice) = self.safe_parking_grace.next(event);
         self.safe_parking_grace = next;
         notice
+    }
+
+    /// Apply a destination-request transition.
+    pub fn apply_destination_goal_event(
+        &mut self,
+        event: DestinationGoalEvent,
+    ) -> &DestinationGoalState {
+        let current = std::mem::take(&mut self.destination_goal);
+        self.destination_goal = current.next(event);
+        &self.destination_goal
+    }
+
+    /// Apply a personal-travel transition.
+    pub fn apply_personal_travel_event(
+        &mut self,
+        event: PersonalTravelEvent,
+    ) -> PersonalTravelState {
+        self.personal_travel = self.personal_travel.next(event);
+        self.personal_travel
     }
 
     /// A full off-duty reset recorded under `status` as one rest period of
@@ -530,6 +564,7 @@ impl HosClock {
         self.split_credit_key = None;
         self.warned.clear();
         self.apply_safe_parking_event(SafeParkingEvent::RestTaken);
+        self.apply_personal_travel_event(PersonalTravelEvent::RestCompleted);
     }
 
     /// Advance the cycle ledger. `on_duty` minutes accrue; anything else
@@ -2032,6 +2067,15 @@ impl HosClock {
             if self.safe_parking_grace == SafeParkingGrace::Active {
                 obj.insert("safe_parking_grace".to_string(), json!("active"));
             }
+            if let Some(goal_json) = self.destination_goal.to_json() {
+                obj.insert("destination_goal".to_string(), goal_json);
+            }
+            if self.personal_travel != PersonalTravelState::Inactive {
+                obj.insert(
+                    "personal_travel".to_string(),
+                    json!(self.personal_travel.key()),
+                );
+            }
         }
         data
     }
@@ -2108,6 +2152,12 @@ impl HosClock {
             .and_then(Value::as_str)
             .map(SafeParkingGrace::from_key)
             .unwrap_or_default();
+        let destination_goal = DestinationGoalState::from_json(obj.get("destination_goal"));
+        let personal_travel = obj
+            .get("personal_travel")
+            .and_then(Value::as_str)
+            .map(PersonalTravelState::from_key)
+            .unwrap_or_default();
         keep_last(&mut history, HOS_HISTORY_MAX);
         keep_last(&mut split_rest_history, HOS_SPLIT_REST_HISTORY_MAX);
         Some(Self {
@@ -2131,6 +2181,8 @@ impl HosClock {
             restart_off_min: py_float_or(obj.get("restart_off_min"), 0.0).unwrap_or(0.0),
             break_waived: false,
             safe_parking_grace,
+            destination_goal,
+            personal_travel,
         })
     }
 }

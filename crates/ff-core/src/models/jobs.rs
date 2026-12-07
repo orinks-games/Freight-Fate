@@ -38,8 +38,8 @@ mod urgency;
 mod urgency_tests;
 
 pub use board::{
-    reachable_cities, reachable_cities_for, reachable_cities_with, turn_angle_deg, Candidate,
-    JobBoard, OfferOptions,
+    city_heading_progress, reachable_cities, reachable_cities_for, reachable_cities_with,
+    turn_angle_deg, Candidate, JobBoard, OfferOptions,
 };
 pub use deadline::{
     curve_ceilings, departure_deadline_hours, dispatch_deadline_hours,
@@ -203,6 +203,8 @@ pub struct Job {
     pub tour_next_leg: Option<Box<Job>>,
     /// Tour leg indicator: `0` = standalone, `1` = accepted leg 1 of a tour, `2` = leg 2 of a tour.
     pub tour_leg_number: u8,
+    /// Off-duty owner-operator personal road trip: zero deadline, zero hours-of-service burn.
+    pub personal_road_trip: bool,
 }
 
 /// Seasonal weight restriction recorded when a job is dispatched.
@@ -303,6 +305,7 @@ impl Job {
             ready_at_game_h: None,
             tour_next_leg: None,
             tour_leg_number: 0,
+            personal_road_trip: false,
         }
     }
 
@@ -726,6 +729,9 @@ pub fn job_payload(job: &Job) -> Map<String, Value> {
             if job.tour_leg_number != 0 {
                 map.insert("tour_leg_number".into(), json!(job.tour_leg_number));
             }
+            if job.personal_road_trip {
+                map.insert("personal_road_trip".into(), json!(true));
+            }
             map
         }
         _ => unreachable!("json! object"),
@@ -840,6 +846,7 @@ pub fn job_from_payload(data: &Map<String, Value>) -> Option<Job> {
         .and_then(Value::as_u64)
         .and_then(|n| u8::try_from(n).ok())
         .unwrap_or(0);
+    job.personal_road_trip = data.get("personal_road_trip").is_some_and(py_truthy);
     Some(job)
 }
 
@@ -935,6 +942,15 @@ pub fn make_reposition_job(
     // (player request).
     job.origin_spoken = world.spoken_city(&origin, Some(true));
     job.destination_spoken = world.spoken_city(&destination, Some(true));
+    Some(job)
+}
+
+/// An off-duty owner-operator personal road trip: empty tractor travel to any
+/// reachable city on the map with zero deadline and zero hours-of-service burn.
+pub fn make_personal_road_trip_job(world: &World, origin: &str, destination: &str) -> Option<Job> {
+    let mut job = make_reposition_job(world, origin, destination, false, None)?;
+    job.deadline_game_h = 0.0;
+    job.personal_road_trip = true;
     Some(job)
 }
 

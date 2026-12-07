@@ -18,6 +18,7 @@ pub mod carriers;
 pub mod carryover;
 pub mod co_driver;
 pub mod credentials;
+pub mod destination_goal;
 pub mod dispatch_board;
 pub mod dispatch_fit;
 pub mod dispatch_policy;

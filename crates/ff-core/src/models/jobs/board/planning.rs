@@ -3,11 +3,11 @@
 
 use sha2::{Digest, Sha256};
 
-use crate::data::world::air_miles;
+use crate::data::world::{air_miles, World};
 use crate::data::world_models::City;
 use crate::models::carrier_home::truck_is_away;
 use crate::models::freight_geography;
-use crate::models::jobs::{Job, JobBoard, OfferOptions};
+use crate::models::jobs::{Job, JobBoard, OfferOptions, MIN_JOB_DISTANCE_MI};
 use crate::models::market::Market;
 use crate::models::trailers::compatible_with_programs;
 use crate::sim::livestock::LIVESTOCK_CARGO_KEY;
@@ -72,6 +72,13 @@ impl<'w> JobBoard<'w> {
         if opts.force_tour_offer {
             self.force_tour_offer = true;
         }
+        let goal_raw = opts.destination_goal.trim();
+        if !goal_raw.is_empty() {
+            let key = self.world.resolve_city_key(goal_raw);
+            if self.world.cities.contains_key(&key) {
+                self.destination_goal = Some(key);
+            }
+        }
     }
 
     fn geography_enabled(&self, market: Option<&Market>) -> bool {
@@ -93,7 +100,50 @@ impl<'w> JobBoard<'w> {
             hos.cycle_used_min() >= 36.0 * 60.0
         }
     }
+}
 
+/// Compute heading progress `(ends_at_target, progress_fraction)` from
+/// `origin` to `destination` relative to `target_raw` using great-circle
+/// air miles. `progress_fraction` is in `[0.0, 1.0]` (`1.0` when delivering
+/// directly to the target, or `(d_orig - d_dest) / d_orig` when closing at
+/// least 25 air miles toward it).
+pub fn city_heading_progress(
+    world: &World,
+    origin: &str,
+    destination: &str,
+    target_raw: &str,
+) -> (bool, f64) {
+    let target_trimmed = target_raw.trim();
+    if target_trimmed.is_empty() {
+        return (false, 0.0);
+    }
+    let target_key = world.resolve_city_key(target_trimmed);
+    let origin_key = world.resolve_city_key(origin);
+    if origin_key == target_key {
+        return (false, 0.0);
+    }
+    let dest_key = world.resolve_city_key(destination);
+    if dest_key == target_key {
+        return (true, 1.0);
+    }
+    let (Some(target_c), Some(orig_c), Some(dest_c)) = (
+        world.cities.get(&target_key),
+        world.cities.get(&origin_key),
+        world.cities.get(&dest_key),
+    ) else {
+        return (false, 0.0);
+    };
+    let d_orig = air_miles(orig_c.lat, orig_c.lon, target_c.lat, target_c.lon);
+    let d_dest = air_miles(dest_c.lat, dest_c.lon, target_c.lat, target_c.lon);
+    if d_orig > 1.0 && d_orig - d_dest >= 25.0 {
+        let progress = ((d_orig - d_dest) / d_orig).clamp(0.0, 1.0);
+        (false, progress)
+    } else {
+        (false, 0.0)
+    }
+}
+
+impl<'a> JobBoard<'a> {
     /// Boost destination draw up to ~2.5x when steering toward home is active
     /// and `destination` brings the truck materially closer to home.
     pub(crate) fn homeward_draw_weight(&self, origin: &str, destination: &str) -> f64 {
@@ -103,27 +153,25 @@ impl<'w> JobBoard<'w> {
         let Some(home_raw) = self.home_city.as_deref() else {
             return 1.0;
         };
-        let home_key = self.world.resolve_city_key(home_raw);
-        let origin_key = self.world.resolve_city_key(origin);
-        if origin_key == home_key {
-            return 1.0;
+        let (ends_at, progress) = city_heading_progress(self.world, origin, destination, home_raw);
+        if ends_at {
+            2.5
+        } else if progress > 0.0 {
+            1.0 + 1.5 * progress
+        } else {
+            1.0
         }
-        let dest_key = self.world.resolve_city_key(destination);
-        if dest_key == home_key {
-            return 2.5;
-        }
-        let (Some(home_c), Some(orig_c), Some(dest_c)) = (
-            self.world.cities.get(&home_key),
-            self.world.cities.get(&origin_key),
-            self.world.cities.get(&dest_key),
-        ) else {
+    }
+
+    pub(crate) fn destination_goal_draw_weight(&self, origin: &str, destination: &str) -> f64 {
+        let Some(goal_raw) = self.destination_goal.as_deref() else {
             return 1.0;
         };
-        let d_orig = air_miles(orig_c.lat, orig_c.lon, home_c.lat, home_c.lon);
-        let d_dest = air_miles(dest_c.lat, dest_c.lon, home_c.lat, home_c.lon);
-        if d_orig > 1.0 && d_orig - d_dest >= 25.0 {
-            let progress = ((d_orig - d_dest) / d_orig).clamp(0.0, 1.0);
-            1.0 + 1.5 * progress
+        let (ends_at, progress) = city_heading_progress(self.world, origin, destination, goal_raw);
+        if ends_at {
+            3.5
+        } else if progress > 0.0 {
+            1.0 + 2.0 * progress
         } else {
             1.0
         }
@@ -190,6 +238,7 @@ impl<'w> JobBoard<'w> {
         if self.standard_only || jobs.is_empty() {
             return;
         }
+        self.ensure_destination_goal_offer(city, endorsements, opts, jobs);
         let tour_eligible =
             self.force_tour_offer || (jobs.len() >= 3 && opts.level.max(1) >= TOUR_MIN_LEVEL);
         if !self.suppress_tours && tour_eligible {
@@ -197,6 +246,145 @@ impl<'w> JobBoard<'w> {
         }
         if let Some(now_h) = self.game_hours {
             self.attach_tomorrow_morning_pickup(city, endorsements, opts, jobs, now_h);
+        }
+    }
+
+    fn ensure_destination_goal_offer<S: AsRef<str>>(
+        &self,
+        city: &City,
+        endorsements: &[S],
+        opts: &OfferOptions<'_>,
+        jobs: &mut [Job],
+    ) {
+        if jobs.is_empty() {
+            return;
+        }
+        let Some(goal_raw) = self.destination_goal.as_deref() else {
+            return;
+        };
+        let goal_key = self.world.resolve_city_key(goal_raw);
+        if goal_key == city.key {
+            return;
+        }
+        let Some(goal_c) = self.world.cities.get(&goal_key) else {
+            return;
+        };
+        let d_orig = air_miles(city.lat, city.lon, goal_c.lat, goal_c.lon);
+        let dest_progress = |dest_raw: &str| -> Option<(bool, f64)> {
+            let dk = self.world.resolve_city_key(dest_raw);
+            if dk == goal_key {
+                return Some((true, 1.0));
+            }
+            let dc = self.world.cities.get(&dk)?;
+            let d_dest = air_miles(dc.lat, dc.lon, goal_c.lat, goal_c.lon);
+            // The board's "works you toward" note: 40 air miles and a
+            // fair share of the distance, so the offer this adds carries it.
+            let progress = if d_orig > 1.0 {
+                ((d_orig - d_dest) / d_orig).clamp(0.0, 1.0)
+            } else {
+                0.0
+            };
+            (d_orig - d_dest >= 40.0
+                && progress >= crate::models::dispatch_fit::DESTINATION_GOAL_NOTE_MIN_PROGRESS)
+                .then_some((false, progress))
+        };
+        let has_helpful_offer = jobs.iter().any(|job| {
+            !job.bobtail
+                && self.is_unlocked_for_board(job, endorsements, opts)
+                && self.job_compatible_with_programs(job, opts)
+                && dest_progress(job.receiver_city()).is_some()
+        });
+        if has_helpful_offer {
+            return;
+        }
+        let level = opts.level_or_default();
+        let carrier_key = opts.carrier();
+        let held: Vec<&str> = endorsements.iter().map(AsRef::as_ref).collect();
+        let mut ranked: Vec<(bool, bool, f64, String)> = self
+            .candidates_for(&city.key, carrier_key)
+            .into_iter()
+            .filter(|c| c.1 >= MIN_JOB_DISTANCE_MI && self.city_has_freight_receiver(&c.0))
+            .filter(|c| self.run_out_has_load_home(level, carrier_key, &city.key, &c.0, &held))
+            .filter_map(|c| {
+                let (ends_at, progress) = dest_progress(&c.0)?;
+                let cap = self.lane_cap_mi(level, carrier_key, &city.key, &c.0)?;
+                let within_cap = c.1 <= cap;
+                Some((within_cap, ends_at, progress, c.0))
+            })
+            .collect();
+        if ranked.is_empty() {
+            return;
+        }
+        ranked.sort_by(|a, b| {
+            b.0.cmp(&a.0)
+                .then_with(|| b.1.cmp(&a.1))
+                .then_with(|| b.2.total_cmp(&a.2))
+                .then_with(|| a.3.cmp(&b.3))
+        });
+
+        let seed_tag = format!(
+            "{}:{}:{}:{}:goal",
+            city.key,
+            goal_key,
+            self.market_seed.unwrap_or(0),
+            self.market_day.unwrap_or(0)
+        );
+        let goal_seed = i64::from(crate::music::crc32(seed_tag.as_bytes()));
+        let mut side_board = JobBoard::new(self.world, Some(goal_seed), None)
+            .with_lane_authority(self.lane_authority);
+        side_board.hos = self.hos.clone();
+        if let Some(cal_h) = self.calendar_hours {
+            side_board = side_board.with_calendar_hours(cal_h);
+        }
+        if let Some(game_h) = self.game_hours {
+            side_board = side_board.with_game_hours(game_h);
+        }
+        if let Some(programs) = &self.trailer_programs {
+            side_board.trailer_programs = Some(programs.clone());
+        }
+        if let Some(home) = &self.home_city {
+            side_board.home_city = Some(home.clone());
+        }
+        side_board.market_seed = self.market_seed;
+        side_board.market_day = self.market_day;
+        side_board.hos_mode = self.hos_mode.clone();
+
+        for (_, _, _, dest_key) in ranked.into_iter().take(8) {
+            let Some(mut job) = side_board.offer_to(
+                &city.key,
+                &dest_key,
+                endorsements,
+                OfferOptions {
+                    count: opts.count,
+                    level: opts.level,
+                    market: opts.market,
+                    carrier_key: opts.carrier_key,
+                    direct_freight: opts.direct_freight,
+                    came_from: opts.came_from,
+                    lane_authority: opts.lane_authority,
+                    calendar_hours: opts.calendar_hours,
+                    market_seed: opts.market_seed,
+                    market_day: opts.market_day,
+                    home_city: opts.home_city,
+                    home_terminal_city: opts.home_terminal_city,
+                    hos_mode: opts.hos_mode,
+                    force_tour_offer: false,
+                    destination_goal: "",
+                },
+            ) else {
+                continue;
+            };
+            crate::models::jobs::normalize_job_cities(&mut job, self.world);
+            if self.is_unlocked_for_board(&job, endorsements, opts)
+                && self.job_compatible_with_programs(&job, opts)
+            {
+                let slot = jobs
+                    .iter()
+                    .rposition(|j| !j.bobtail && self.is_unlocked_for_board(j, endorsements, opts))
+                    .unwrap_or(jobs.len() - 1);
+                jobs[slot] = job;
+                break;
+            }
         }
     }
 
@@ -314,6 +502,9 @@ impl<'w> JobBoard<'w> {
         if let Some(home) = &self.home_city {
             next_board.home_city = Some(home.clone());
         }
+        if let Some(goal) = &self.destination_goal {
+            next_board.destination_goal = Some(goal.clone());
+        }
         let candidates = next_board.offers(
             &leg1.destination,
             endorsements,
@@ -325,6 +516,7 @@ impl<'w> JobBoard<'w> {
                 direct_freight: opts.direct_freight,
                 came_from: Some(&city.key),
                 lane_authority: opts.lane_authority,
+                destination_goal: self.destination_goal.as_deref().unwrap_or(""),
                 ..OfferOptions::default()
             },
         );
@@ -355,9 +547,11 @@ impl<'w> JobBoard<'w> {
         let doy =
             freight_geography::day_of_year_from_calendar_hours(self.calendar_hours.unwrap_or(0.0));
         let (seed, mday) = (self.market_seed.unwrap_or(0), self.market_day.unwrap_or(0));
-        let home_city = self
-            .home_city
+        let target_city = self
+            .destination_goal
             .as_deref()
+            .filter(|g| !g.trim().is_empty())
+            .or(self.home_city.as_deref())
             .map(|h| self.world.resolve_city_key(h))
             .and_then(|k| self.world.cities.get(&k));
         let leg1_dest = self.world.cities.get(&leg1.destination);
@@ -376,7 +570,7 @@ impl<'w> JobBoard<'w> {
         if viable.is_empty() {
             return None;
         }
-        // Prefer a triangle or homebound leg instead of bouncing straight back to origin.
+        // Prefer a triangle or target-bound leg instead of bouncing straight back to origin.
         if viable
             .iter()
             .any(|next| next.destination != origin_city.key)
@@ -394,15 +588,15 @@ impl<'w> JobBoard<'w> {
                     .get(&job.destination)
                     .and_then(|c| freight_geography::regional_balance(&c.region, doy, seed, mday))
                     .map_or(1.0, |b| b.outbound.clamp(0.7, 1.3));
-                let home_mult = match (
-                    home_city,
+                let target_mult = match (
+                    target_city,
                     leg1_dest,
                     self.world.cities.get(&job.destination),
                 ) {
-                    (Some(home), Some(mid), Some(end)) => {
-                        let mid_d = air_miles(mid.lat, mid.lon, home.lat, home.lon);
-                        let end_d = air_miles(end.lat, end.lon, home.lat, home.lon);
-                        if end.key == home.key {
+                    (Some(target), Some(mid), Some(end)) => {
+                        let mid_d = air_miles(mid.lat, mid.lon, target.lat, target.lon);
+                        let end_d = air_miles(end.lat, end.lon, target.lat, target.lon);
+                        if end.key == target.key {
                             1.35
                         } else if end_d < mid_d {
                             1.15
@@ -412,7 +606,7 @@ impl<'w> JobBoard<'w> {
                     }
                     _ => 1.0,
                 };
-                rate * outbound_mult * home_mult
+                rate * outbound_mult * target_mult
             };
             score(a).total_cmp(&score(b))
         })
@@ -727,5 +921,59 @@ mod tests {
 
         let restored = job_from_payload(&job_payload(&job)).unwrap();
         assert_eq!(restored.ready_at_game_h, job.ready_at_game_h);
+    }
+
+    #[test]
+    fn destination_goal_draw_weight_boosts_closer_and_direct_cities() {
+        let world = get_world();
+        let board = JobBoard::seeded(world, 7).with_destination_goal("phoenix_az_us");
+        let w_direct = board.destination_goal_draw_weight("chicago_il_us", "phoenix_az_us");
+        let w_closer = board.destination_goal_draw_weight("chicago_il_us", "albuquerque_nm_us");
+        let w_away = board.destination_goal_draw_weight("chicago_il_us", "boston_ma_us");
+        assert!(w_direct > w_closer, "{w_direct} vs {w_closer}");
+        assert!(w_closer > w_away, "{w_closer} vs {w_away}");
+        assert!((w_away - 1.0).abs() < 1e-9);
+    }
+
+    #[test]
+    fn offers_with_destination_goal_includes_load_toward_phoenix() {
+        let world = get_world();
+        let market = Market::with_seed(5);
+        for seed in 0..5 {
+            let jobs = JobBoard::seeded(world, seed).offers(
+                "denver_co_us",
+                &[] as &[&str],
+                OfferOptions {
+                    count: 5,
+                    level: 10,
+                    market: Some(&market),
+                    direct_freight: true,
+                    lane_authority: Some(crate::models::jobs::cross_border::LaneAuthority {
+                        base: crate::models::jobs::cross_border::CarrierBase::Us,
+                        crosses: false,
+                        own_authority: true,
+                    }),
+                    destination_goal: "phoenix_az_us",
+                    ..Default::default()
+                },
+            );
+            let phoenix_c = &world.cities["phoenix_az_us"];
+            let denver_c = &world.cities["denver_co_us"];
+            let d_den = air_miles(denver_c.lat, denver_c.lon, phoenix_c.lat, phoenix_c.lon);
+            let has_helpful = jobs.iter().any(|j| {
+                let dk = world.resolve_city_key(j.receiver_city());
+                if dk == "phoenix_az_us" {
+                    return true;
+                }
+                world.cities.get(&dk).is_some_and(|dc| {
+                    d_den - air_miles(dc.lat, dc.lon, phoenix_c.lat, phoenix_c.lon) >= 40.0
+                })
+            });
+            assert!(
+                has_helpful,
+                "seed {seed} from Denver with destination_goal Phoenix should offer a load moving meaningfully toward Phoenix: {:?}",
+                jobs.iter().map(|j| &j.destination).collect::<Vec<_>>()
+            );
+        }
     }
 }

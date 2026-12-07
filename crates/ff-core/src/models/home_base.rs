@@ -337,6 +337,35 @@ pub fn is_at_home_terminal(
         && here == world.resolve_city_key(home_city)
 }
 
+/// ASSUMED: flat administrative fee for relocating an own-authority domicile
+/// and home base to the city where the truck is currently parked.
+pub const DOMICILE_RELOCATION_FEE: f64 = 1500.0;
+
+/// Whether an own-authority owner-operator can relocate their home base to
+/// `current_city`: requires own authority, a reachable world city in the same
+/// base country as the company's authority, and a city different from the
+/// current home city/terminal.
+pub fn can_relocate_home_base(
+    world: &World,
+    business_status: &str,
+    base_country: &str,
+    current_city: &str,
+    home_city: &str,
+    home_terminal_city: &str,
+) -> bool {
+    if !matches!(business_status, INDEPENDENT_AUTHORITY | "own_authority") {
+        return false;
+    }
+    let here = world.resolve_city_key(current_city);
+    let Some(city) = world.cities.get(&here) else {
+        return false;
+    };
+    if !city.country.eq_ignore_ascii_case(base_country.trim()) {
+        return false;
+    }
+    !is_at_home_for_restart(world, &here, home_city, home_terminal_city)
+}
+
 /// The ELD and logbook display time zone: `home_terminal_city` when
 /// non-empty and resolved in `world`, else `home_city`, else `fallback_city`,
 /// else [`EASTERN`].
@@ -821,5 +850,80 @@ mod tests {
             PACIFIC
         );
         assert_eq!(eld_time_zone(world, "", "unknown_city", ""), EASTERN);
+    }
+
+    #[test]
+    fn test_can_relocate_home_base_rules() {
+        let world = get_world();
+        // Own-authority parked in another US city can relocate from US base country.
+        assert!(can_relocate_home_base(
+            world,
+            INDEPENDENT_AUTHORITY,
+            "US",
+            "phoenix_az_us",
+            "chicago_il_us",
+            "chicago_il_us",
+        ));
+        // Accepts "own_authority" alias as well.
+        assert!(can_relocate_home_base(
+            world,
+            "own_authority",
+            "US",
+            "Phoenix",
+            "Chicago",
+            "",
+        ));
+        // Already at home city or home terminal -> false.
+        assert!(!can_relocate_home_base(
+            world,
+            INDEPENDENT_AUTHORITY,
+            "US",
+            "phoenix_az_us",
+            "phoenix_az_us",
+            "",
+        ));
+        assert!(!can_relocate_home_base(
+            world,
+            INDEPENDENT_AUTHORITY,
+            "US",
+            "phoenix_az_us",
+            "chicago_il_us",
+            "phoenix_az_us",
+        ));
+        // Company driver or leased-on owner-operator -> false.
+        assert!(!can_relocate_home_base(
+            world,
+            COMPANY_DRIVER,
+            "US",
+            "phoenix_az_us",
+            "chicago_il_us",
+            "chicago_il_us",
+        ));
+        assert!(!can_relocate_home_base(
+            world,
+            "leased_on",
+            "US",
+            "phoenix_az_us",
+            "chicago_il_us",
+            "chicago_il_us",
+        ));
+        // Cross-border city outside base_country -> false.
+        assert!(!can_relocate_home_base(
+            world,
+            INDEPENDENT_AUTHORITY,
+            "US",
+            "toronto_on_ca",
+            "chicago_il_us",
+            "chicago_il_us",
+        ));
+        // Canadian own-authority moving within Canada -> true.
+        assert!(can_relocate_home_base(
+            world,
+            INDEPENDENT_AUTHORITY,
+            "CA",
+            "calgary_ab_ca",
+            "toronto_on_ca",
+            "",
+        ));
     }
 }

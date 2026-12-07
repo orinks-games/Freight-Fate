@@ -5048,7 +5048,13 @@ remain planned or explicitly deferred.
       applies a 15% `HOME_GARAGE_DISCOUNT_SHARE` across repairs, tire/brake/engine
       service, and washes at the home terminal (`"Home terminal shop discount applied."`),
       and dispatch adds `"This load works you toward home."` lane notes.
-- [ ] **Paid owner-operator domicile relocation and company transfer rules.**
+- [x] **Paid own-authority domicile relocation.**
+      `home_base::{DOMICILE_RELOCATION_FEE, can_relocate_home_base}` (`assumed`
+      `$1,500`) and `states/city/travel.rs::relocate_home_base_here` let an
+      own-authority owner-operator parked in another same-country city move
+      `home_city` and `home_terminal_city` via two-press confirmation in
+      `TimeOffState` or `BusinessStatusState`.
+- [ ] **Company driver terminal transfer rules.**
       Not yet implemented.
 - [ ] **Planned: local board (short-haul identity).** A separate dispatch
       surface at home, short home-region runs, home-every-night behavior,
@@ -8112,6 +8118,18 @@ and [FMCSA ELD recording guidance](https://www.fmcsa.dot.gov/hours-service/elds/
       paper-log ELD malfunction days, extra DOT/MC filing waits, CDL
       reinstatement fees/paperwork, written multiple-choice endorsement exams,
       or billing training courses against the 14-hour clock.
+- [x] **Destination requests and off-duty personal road trips.**
+      Any driver can pick a reachable city on the terminal as a
+      `DestinationRequest` (`DestinationGoalState`, boosted via `FitReason::TowardDestination`
+      and `"This load works you toward <City>."` / `"This load takes you to <City>."`
+      notes) and take 1–3 days off on arrival (`TimeOffState`; two or more days
+      complete the 34-hour or 36-hour restart). Leased and own-authority
+      owner-operators also unlock `Browse by region` on `BobtailDestState` plus
+      `Personal road trip (off duty)` (`PersonalTravelState`: no deadline, no
+      hours of service spent or earned, open scales still apply; the dispatch
+      board and on-duty empty moves wait until a sleep or time off in town),
+      with no ELD toggles or logbook paperwork. Board rows drop the destination
+      note when every row shares it or the recommendation already says it.
 - [ ] **Adverse-conditions hours exception.** The adverse-conditions +2-hour
       driving exception wired to live weather.
 - [ ] **A multi-day course ends at 4 PM on its last class day.** Course

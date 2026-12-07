@@ -185,12 +185,17 @@ impl DrivingState {
             if let Some(band) = self.alertness.readout_word() {
                 lines.push(format!("Fatigue: {fatigue:.0} percent, {band}"));
             }
-            let mode = ctx.settings.hos_mode.clone();
-            let summary = hos_of(ctx).summary_ahead(&mode, self.trip.road_ahead_stays_in_canada());
-            lines.push(format!("HOS: {}", summary.trim_end_matches('.')));
-            let context = self.hos_route_context(ctx);
-            if !context.is_empty() {
-                lines.push(format!("HOS route: {context}"));
+            if self.job.personal_road_trip {
+                lines.push("Hours of service: paused (personal road trip).".to_string());
+            } else {
+                let mode = ctx.settings.hos_mode.clone();
+                let summary =
+                    hos_of(ctx).summary_ahead(&mode, self.trip.road_ahead_stays_in_canada());
+                lines.push(format!("HOS: {}", summary.trim_end_matches('.')));
+                let context = self.hos_route_context(ctx);
+                if !context.is_empty() {
+                    lines.push(format!("HOS route: {context}"));
+                }
             }
         }
         if let Some(windshield) = self.cab.windshield_status_line() {

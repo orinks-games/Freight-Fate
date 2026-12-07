@@ -63,6 +63,7 @@ impl DrivingState {
         self.hos_jurisdiction_initialized = true;
         if rules_changed
             && !first_jurisdiction_frame
+            && !self.job.personal_road_trip
             && !hos::HOS_NON_ENFORCED_MODES.contains(&mode.as_str())
         {
             // Spoken after the crossing call has finished, never over it.
@@ -74,14 +75,15 @@ impl DrivingState {
         }
 
         // Traveling to find work is commercial repositioning, including
-        // self-serve bobtail runs. Stopped time remains on duty.
+        // self-serve bobtail runs. Off-duty personal road trips burn zero
+        // hours-of-service clock (calendar still advances via hos.exempt).
         // Live cattle bend two rules: inside 150 air miles of the shipper or
         // the receiver the hours do not count at all, and the 30-minute
         // break never applies while the cattle are aboard.
         let (cattle_exempt, cattle_aboard) = self
             .livestock()
             .map_or((false, false), |load| (load.hours_exempt(), load.aboard()));
-        if cattle_exempt {
+        if self.job.personal_road_trip || cattle_exempt {
             hos_mut_of(ctx).exempt(gm);
         } else if moving {
             hos_mut_of(ctx).drive(gm);
@@ -94,7 +96,10 @@ impl DrivingState {
             hos_mut_of(ctx).restore_break();
         }
         self.check_safe_parking_grace_passed(ctx);
-        if !hos::HOS_NON_ENFORCED_MODES.contains(&mode.as_str()) && self.hazard_deadline.is_none() {
+        if !self.job.personal_road_trip
+            && !hos::HOS_NON_ENFORCED_MODES.contains(&mode.as_str())
+            && self.hazard_deadline.is_none()
+        {
             let marks = tuning_for_time_scale(self.trip.time_scale).hos_warning_marks_min;
             // A countdown to a limit the drive ends inside is no use to the
             // driver: worked out only when a mark comes due.
@@ -147,9 +152,10 @@ impl DrivingState {
                 ctx.say_event_with(message, opts);
             }
         }
-        self.trip.hos_violation = !hos::HOS_NON_ENFORCED_MODES.contains(&mode.as_str())
+        self.trip.hos_violation = !self.job.personal_road_trip
+            && !hos::HOS_NON_ENFORCED_MODES.contains(&mode.as_str())
             && hos_of(ctx).in_violation(&mode);
-        if moving && self.hazard_deadline.is_none() {
+        if moving && self.hazard_deadline.is_none() && !self.job.personal_road_trip {
             self.warn_last_hos_stop(ctx);
             self.maybe_hos_planning_hint(ctx);
         }

@@ -17,6 +17,9 @@
 
 ### Added
 
+- **Destination request lets any driver steer toward a chosen city.** Dispatch favors paid loads heading there, and arrival opens Take time off here.
+- **Owner-operators can now browse by region for an off-duty personal road trip.** It uses no hours of service; rest before opening the dispatch board.
+- **Own-authority drivers can move their home base within their country for 1,500 dollars.** Choose Move home base in Business status or Take time off here.
 - **Owner-operators unloading past their hours now get safe-parking grace to the nearest rest stop.** Passing a sleep stop or taking a load ends it.
 - **Owner-operators and leased drivers now get a 15 percent shop discount at their home terminal.** The garage announces the discount once on arrival across repairs, service, and washes.
 - **Dispatch boards and lane pay now follow regional freight supply and seasons.** Busier outbound regions post fuller boards, while thinner markets pay more coming in.

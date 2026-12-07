@@ -185,6 +185,15 @@ fn scenario_properties() -> Value {
         "enum": ["inactive", "first_leg_active", "second_leg_waiting", "second_leg_active"],
         "description": "stage the planned two-load tour state"
     });
+    properties["destination_goal"] = json!({
+        "type": "string",
+        "description": "stage the personal destination request: \"none\", a city name or key (\"Phoenix\" or \"phoenix_az_us\"), \"working_toward:<city>\", or \"arrived:<city>\""
+    });
+    properties["personal_travel"] = json!({
+        "type": "string",
+        "enum": ["inactive", "road_trip_active", "rest_required_before_dispatch"],
+        "description": "stage the owner-operator personal road trip state"
+    });
     properties
 }
 
@@ -412,8 +421,8 @@ fn tools_list() -> Value {
              board_mode (assigned or browse), board_offer (the row dispatch \
              assigned or recommends, or none), board_reason (assigned, none, \
              training, best_pay_for_hours, best_net_for_hours, \
-             most_deadline_room, load_back, toward_home or plain), board_gate (clear, or \
-             hours_heard or chains_heard with the row whose warning was heard) \
+             most_deadline_room, load_back, toward_home, toward_destination or plain), board_gate \
+             (clear, or hours_heard or chains_heard with the row whose warning was heard) \
              and board_away (yes when the truck stands outside its carrier's \
              home states, in its base country); there it presses \
              no keys, since they are menu keys. A SPEECH line follows it \
@@ -431,8 +440,10 @@ fn tools_list() -> Value {
              minutes left, or unenforced), restart_offer (none, fresh or finish: the \
              restart row on offer), restart_rest_left (off-duty minutes the cycle \
              restart still needs), hos_rules (the rules the driver's logbook is under), \
-             safe_parking_grace (inactive or active) and planned_tour (inactive, \
-             first_leg_active, second_leg_waiting or second_leg_active). Under a \
+             safe_parking_grace (inactive or active), planned_tour (inactive, \
+             first_leg_active, second_leg_waiting or second_leg_active), destination_goal \
+             (none, working_toward:<city>, or arrived:<city>), and personal_travel \
+             (inactive, road_trip_active, or rest_required_before_dispatch). Under a \
              load or reposition that rides a ferry, a FERRY LOAD line gives the passage \
              (booked, waiting, aboard, landed), the port codes, the sailing's check-in, \
              departure and docking in career hours, the fare and whether it is a \

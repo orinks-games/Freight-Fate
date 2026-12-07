@@ -495,7 +495,7 @@ impl PlayerInputFrame<'_> {
                     Some(self.app.ctx.world),
                 );
                 format!(
-                    "cycle_left {}; restart_offer {}; restart_rest_left {:.0} min; hos_rules {}; safe_parking_grace={}; planned_tour={}",
+                    "cycle_left {}; restart_offer {}; restart_rest_left {:.0} min; hos_rules {}; safe_parking_grace={}; planned_tour={}; destination_goal={}; personal_travel={}",
                     p.hos
                         .cycle_remaining_min(mode)
                         .map_or("unenforced".to_string(), |left| format!("{left:.0} min")),
@@ -504,6 +504,8 @@ impl PlayerInputFrame<'_> {
                     p.hos.rules.key(),
                     p.hos.safe_parking_grace.key(),
                     tour.as_str(),
+                    p.hos.destination_goal.status_value(),
+                    p.hos.personal_travel.key(),
                 )
             }
             None => "no_career".to_string(),

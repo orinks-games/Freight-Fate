@@ -916,11 +916,20 @@ impl AbandonJobConfirmationState {
     /// self-serve bobtail the driver chose from the menu. There is still no
     /// freight and no pay to lose, but walking away from an ASSIGNMENT is
     /// walking away from dispatch, not just from a drive.
+    pub fn is_personal_road_trip(&self) -> bool {
+        self.driving
+            .read(|d| d.job.personal_road_trip)
+            .unwrap_or(false)
+    }
+
     pub fn is_assigned_reposition(&self) -> bool {
         self.is_bobtail() && self.driving.read(|d| d.job.assigned).unwrap_or(false)
     }
 
     fn abandon_help_text(&self) -> &'static str {
+        if self.is_personal_road_trip() {
+            return "Personal road trip, no penalty, returns you to the origin city.";
+        }
         if self.is_assigned_reposition() {
             return "Costs reputation, no money, and returns you to the origin city.";
         }
@@ -932,6 +941,7 @@ impl AbandonJobConfirmationState {
 
     fn confirm(&mut self, ctx: &mut GameContext) {
         let bobtail = self.is_bobtail();
+        let personal_road_trip = self.is_personal_road_trip();
         let assigned_reposition = self.is_assigned_reposition();
         if assigned_reposition {
             let p = profile_mut_of(ctx);
@@ -956,6 +966,11 @@ impl AbandonJobConfirmationState {
             p.market.advance_to(market_day);
             p.active_trip = None;
             p.pay_advance_used_for_load = false;
+            if personal_road_trip {
+                p.hos.apply_personal_travel_event(
+                    ff_core::sim::hos::PersonalTravelEvent::AbandonRoadTrip,
+                );
+            }
             crate::states::city::held_load::clear_tour_continuation(p);
         });
         ctx.save_profile();
@@ -967,7 +982,11 @@ impl AbandonJobConfirmationState {
             .world
             .spoken_city(&profile_of(ctx).current_city.clone(), None);
         // interrupt so this overrides any menu re-announcement during unwind
-        if assigned_reposition {
+        if personal_road_trip {
+            ctx.say(&format!(
+                "Personal road trip ended. No freight, no penalty. Back in {where_}."
+            ));
+        } else if assigned_reposition {
             ctx.say(&format!(
                 "Dispatch assignment abandoned. Reputation down, no fine. Back in {where_}."
             ));

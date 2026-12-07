@@ -2750,3 +2750,68 @@ fn safe_parking_grace_masks_violations_alarms_and_serializes_when_active() {
         .unwrap()
         .contains_key("safe_parking_grace"));
 }
+
+#[test]
+fn destination_goal_and_personal_travel_persist_on_hos_clock_only_when_active() {
+    use crate::models::destination_goal::{DestinationGoalEvent, DestinationGoalState};
+
+    let mut c = HosClock::new();
+    let default_dict = c.to_dict();
+    let obj = default_dict.as_object().unwrap();
+    assert!(!obj.contains_key("destination_goal"));
+    assert!(!obj.contains_key("personal_travel"));
+
+    c.apply_destination_goal_event(DestinationGoalEvent::SetGoal {
+        city: "phoenix_az_us".to_string(),
+        current_city: "chicago_il_us".to_string(),
+    });
+    c.apply_personal_travel_event(PersonalTravelEvent::StartRoadTrip);
+
+    let saved = c.to_dict();
+    assert_eq!(saved["destination_goal"]["state"], "working_toward");
+    assert_eq!(saved["destination_goal"]["city"], "phoenix_az_us");
+    assert_eq!(saved["personal_travel"], "road_trip_active");
+
+    let reloaded = HosClock::from_dict(&saved);
+    assert_eq!(
+        reloaded.destination_goal,
+        DestinationGoalState::WorkingToward {
+            city: "phoenix_az_us".to_string()
+        }
+    );
+    assert_eq!(
+        reloaded.personal_travel,
+        PersonalTravelState::RoadTripActive
+    );
+
+    // Mid-trip sleep keeps RoadTripActive; arrival transitions to RestRequiredBeforeDispatch,
+    // which clears on full rest.
+    let mut arrived = reloaded;
+    arrived.sleep();
+    assert_eq!(arrived.personal_travel, PersonalTravelState::RoadTripActive);
+    arrived.apply_personal_travel_event(PersonalTravelEvent::ArrivedFromRoadTrip);
+    arrived.apply_destination_goal_event(DestinationGoalEvent::ArrivedInCity {
+        city: "phoenix_az_us".to_string(),
+    });
+    let saved_arrived = arrived.to_dict();
+    let reloaded_arrived = HosClock::from_dict(&saved_arrived);
+    assert_eq!(
+        reloaded_arrived.personal_travel,
+        PersonalTravelState::RestRequiredBeforeDispatch
+    );
+    assert_eq!(
+        reloaded_arrived.destination_goal,
+        DestinationGoalState::Arrived {
+            city: "phoenix_az_us".to_string()
+        }
+    );
+
+    let mut after_sleep = reloaded_arrived;
+    after_sleep.sleep();
+    assert_eq!(after_sleep.personal_travel, PersonalTravelState::Inactive);
+    after_sleep.apply_destination_goal_event(DestinationGoalEvent::TimeOffFinished);
+    assert_eq!(after_sleep.destination_goal, DestinationGoalState::None);
+    let clean = after_sleep.to_dict();
+    assert!(!clean.as_object().unwrap().contains_key("destination_goal"));
+    assert!(!clean.as_object().unwrap().contains_key("personal_travel"));
+}

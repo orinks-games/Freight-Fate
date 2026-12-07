@@ -390,19 +390,28 @@ impl JobBoardState {
     }
 
     fn describe(&self, ctx: &GameContext, job: &Job, index: Option<usize>) -> String {
-        let shared = details::home_note_on_every_row(ctx, &self.jobs);
-        details::describe_board_row(ctx, self.jobs.len(), job, index, shared)
+        let notes = details::RowNotes {
+            hide_home: details::home_note_on_every_row(ctx, &self.jobs),
+            hide_goal: details::goal_note_on_every_row(ctx, &self.jobs),
+        };
+        details::describe_board_row(ctx, self.jobs.len(), job, index, notes)
     }
 
-    /// A row whose recommendation already says it heads home leaves out
-    /// "This load works you toward home." as well.
+    /// A row whose recommendation already says it heads home, or toward the
+    /// destination request, leaves that row note out as well.
     fn describe_row(&self, ctx: &GameContext, job: &Job, index: usize) -> String {
-        let says_home = matches!(
-            self.board.recommendation,
-            Some(r) if r.index == index - 1 && r.reason == FitReason::TowardHome
-        );
-        let hide_home = says_home || details::home_note_on_every_row(ctx, &self.jobs);
-        details::describe_board_row(ctx, self.jobs.len(), job, Some(index), hide_home)
+        let reason = self
+            .board
+            .recommendation
+            .filter(|r| r.index == index - 1)
+            .map(|r| r.reason);
+        let notes = details::RowNotes {
+            hide_home: reason == Some(FitReason::TowardHome)
+                || details::home_note_on_every_row(ctx, &self.jobs),
+            hide_goal: reason == Some(FitReason::TowardDestination)
+                || details::goal_note_on_every_row(ctx, &self.jobs),
+        };
+        details::describe_board_row(ctx, self.jobs.len(), job, Some(index), notes)
     }
 
     fn announce_assignment(&mut self, ctx: &mut GameContext) {
@@ -620,6 +629,27 @@ impl JobBoardState {
                         format!("Recommended dispatch, heads toward your home terminal: {label}")
                     } else {
                         format!("Recommended dispatch, heads toward your home city: {label}")
+                    }
+                }
+                FitReason::TowardDestination => {
+                    let p = profile(ctx);
+                    let goal_name = p
+                        .hos
+                        .destination_goal
+                        .working_toward_city()
+                        .and_then(|g| ctx.world.cities.get(&ctx.world.resolve_city_key(g)))
+                        .map_or("your requested city", |c| c.name.as_str());
+                    let goal_key = p
+                        .hos
+                        .destination_goal
+                        .working_toward_city()
+                        .map(|g| ctx.world.resolve_city_key(g))
+                        .unwrap_or_default();
+                    let dest_key = ctx.world.resolve_city_key(job.receiver_city());
+                    if !goal_key.is_empty() && dest_key == goal_key {
+                        format!("Recommended dispatch, takes you to {goal_name}: {label}")
+                    } else {
+                        format!("Recommended dispatch, works you toward {goal_name}: {label}")
                     }
                 }
                 FitReason::Plain => format!("Recommended dispatch: {label}"),

@@ -1590,7 +1590,8 @@ impl DrivingState {
         let evidence_text = evidence.join(", ");
         ctx.audio.play("ui/error");
         ctx.controller.rumble.alert();
-        let serious_hos = !hos::HOS_NON_ENFORCED_MODES.contains(&mode.as_str())
+        let serious_hos = !self.job.personal_road_trip
+            && !hos::HOS_NON_ENFORCED_MODES.contains(&mode.as_str())
             && !grace_active
             && hos_of(ctx).in_violation(&mode);
         if serious_hos {

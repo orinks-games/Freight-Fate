@@ -85,6 +85,7 @@ impl CityMenuState {
             ctx.say("Not enough money for a motel room.");
             return;
         }
+        let was_blocked = profile(ctx).hos.personal_travel.blocks_dispatch();
         self.confirm_sleep_rested = false;
         let row = self.restart_row_index(ctx, offer, place);
         let (before_fatigue, start, end) = {
@@ -115,15 +116,20 @@ impl CityMenuState {
         let zone = local_zone(ctx);
         let hour = to_local(profile(ctx).game_hours, zone).rem_euclid(24.0);
         let rested_line = offer.rested_line(&clock_text(hour), time_of_day(hour));
+        let board_note = if was_blocked {
+            " Dispatch board open."
+        } else {
+            ""
+        };
         match place {
             RestartPlace::Motel => {
                 ctx.say(&format!(
-                    "Motel, {} dollars. {rested_line}",
+                    "Motel, {} dollars. {rested_line}{board_note}",
                     fmt_grouped(motel_cost, 0),
                 ));
             }
             RestartPlace::Terminal | RestartPlace::Lot | RestartPlace::Sleeper => {
-                ctx.say(&rested_line);
+                ctx.say(&format!("{rested_line}{board_note}"));
             }
         }
         if Alertness::from_fatigue(before_fatigue) < Alertness::Severe {
