@@ -180,7 +180,7 @@ On a controller, D-pad up reads where you are, D-pad left the weather, and D-pad
 
 Check those readouts before you need a stop. T plans a stop for fuel, a break, sleep or food while you're rolling; X signals for its exit. Keep an eye on your legal driving time as well as the delivery clock. Alt+A tells you how much time you've used at the wheel and on duty. Alt+S tells you when your break is due, and Alt+D tells you what will end the shift and which rest stops you can reach.
 
-When a break is due, pull into a stop and take it before driving farther. Don't wait for the eleven-hour driving limit: your break can come due earlier, and the duty window can end your shift before you've driven eleven hours. A short break won't reset the shift. Check the [hours and fatigue guide](#hours-of-service-and-fatigue) when you're deciding whether you need a break or sleep.
+When a break is due, pull into a stop and take it before driving farther. Don't wait for the eleven-hour driving limit: your break can come due earlier, and under Realistic hours of service the duty window can end your shift before you've driven eleven hours. A short break won't reset the shift. Check the [hours and fatigue guide](#hours-of-service-and-fatigue) when you're deciding whether you need a break or sleep.
 
 ### Reaching the receiver
 
@@ -283,9 +283,9 @@ The terminal is your stop between jobs. Before taking another load, you can revi
 | Truck status | Review truck model, fuel, tank size, damage and its band, tire wear, and road grime. |
 | Walk around the truck | A pre-trip walk-around that finds what a roadside inspector would find on the tractor. It takes 15 minutes on duty. |
 | Time and weather | Check the clock, date, season, career day, and local weather, including the age of a live weather report when available. |
-| Logbook | Review your Record of Duty Status: what you are doing now, your hours limits, today's totals, and the recent entries. |
+| Logbook | Review your Record of Duty Status: what you are doing now, your hours limits, today's totals, and the recent entries, shown in your home terminal's time zone. |
 | Sleep 10 hours | Rest at the terminal and reset hours of service. When the sleep finishes a restart, it also says "Cycle clock reset." |
-| Take a 34-hour restart | Shown once a day or less of your cycle is left. Rests until 34 hours off in a row are in, 36 under Canadian rules, and starts a fresh cycle. |
+| Take a 34-hour restart | Shown under Realistic hours of service once a day or less of your cycle is left. Free at your home city or home terminal; away from home, offers a paid motel room or a free parking-lot restart with poor rest. Rests 34 hours off in a row, 36 under Canadian rules, and starts a fresh cycle. |
 | Save game | Save the current career. |
 | Settings | Open settings categories. |
 | Quit to main menu | Save and return to the title menu. |
@@ -308,7 +308,7 @@ The terminal is your stop between jobs. Before taking another load, you can revi
 
 Open Truck status before another load if you need to check fuel, damage, tire wear, or grime. Walk around the truck takes fifteen minutes on duty and checks the tractor for defects an inspector could find. If you find a problem, open Garage and choose the service you need before driving.
 
-Garage offers fuel, repairs, tire service, brake service, engine work, snow chains, and a wash. A company supplies your equipment and handles its routine costs. As an owner, you'll pay those bills yourself, so keep enough cash for service and fuel between settlements.
+Garage offers fuel, repairs, tire service, brake service, engine work, snow chains, and a wash. A company supplies your equipment and handles its routine costs. As an owner, you'll pay those bills yourself, so keep enough cash for service and fuel between settlements. Owner-operators and leased drivers receive a 15 percent home terminal shop discount on repairs, tire, brake, and engine service, and truck washes at their home terminal, announced once when entering the garage.
 
 The truck dealer reads each tractor's torque, tank size and miles per gallon at a steady 60 miles per hour.
 
@@ -374,7 +374,9 @@ When cash is short, you can request a capped advance against your next load. Roa
 
 Early in a company career, dispatch assigns your load. You can decline, but each refusal costs reputation and uses one of your limited refusals. Load choice opens at level 8 unless low trust restricts it. Even when you choose the freight, the company still assigns the route. Owners choose their own routes.
 
-Before accepting a job, press F1, or Back on a controller, to hear what you're taking on. The details cover cargo, weight and gross-weight margin, facilities, distance, gross pay, estimated take-home, deadline, and required equipment. Remember that fuel adds weight too. The market note tells you whether pricing for that cargo is tight or loose. Deadlines allow for route speeds and legal rest; the details explain the break and sleep allowances.
+Freight supply, lane pay, and board size also shift with regional freight geography and the seasons. Press Tab on the dispatch board for Market watch, including regional freight conditions and seasonal shifts where you are parked. Away from home near home time, dispatch favors loads heading back toward your home terminal or home city and marks them with "This load works you toward home." From level 3, dispatch also offers an occasional planned two-load tour: choose Accept two-load tour to haul leg 1 and reserve leg 2 on the destination dispatch board, or Take first leg only to leave the second leg unbooked. Some afternoon or evening offers also carry a next-morning pickup window ("Ready ..."), letting you rest first or drive to the shipper and choose Wait for pickup there.
+
+Before accepting a job, press F1, or Back on a controller, to hear what you're taking on. The details cover cargo, weight and gross-weight margin, facilities, distance, gross pay, estimated take-home, deadline, and required equipment. Remember that fuel adds weight too. The market note tells you whether pricing for that cargo is tight or loose, and owner-operators also hear the destination market's regional freight conditions and plain-English lane rate ("Strong lane rate." or "Light lane rate."). Deadlines allow for route speeds and legal rest; the details explain the break and sleep allowances, and under Realistic hours of service warn when a run requires a 34-hour or 36-hour restart along the way.
 
 The company supplies trailers for approved freight. An owner starts with dry van access and can add specialty programs. If a job is locked, its description tells you which equipment requirement isn't met. Direct freight also tells you when an owned trailer matches the job and lowers the charges.
 
@@ -476,7 +478,7 @@ Hours of service follow the place the truck is in, and you hear the new rules as
 | Canada south of 60 degrees north | 13 hours of driving and 14 on duty in a 16-hour window, and 70 hours in 7 days. |
 | North of 60 degrees north: the Yukon and the Northwest Territories | 15 hours of driving and 18 on duty in a 20-hour window, and 80 hours in 7 days. |
 
-The C key, the ELD app and the logbook read the rules you are under, starting "Canadian hours rules" or "Alaska hours rules". In the United States 34 hours off in a row restart your cycle; in Canada it takes 36. Under Canadian rules 8 hours off reset your hours, so on a load that stays in Canada the rest menu offers an 8-hour sleep, in the sleeper, the lot or a motel. The US rules want 10 hours off, so on a load headed into the United States the night is 10 hours, and you cross with fresh hours. After a night in Canada on a load that ended there, the US clocks are still counting, and a load to the United States plans the rest you need first. On a road that enters the United States, the C key and the ELD app add a second sentence for the US clocks, such as "US hours rules. 39 minutes of driving and 2 hours on duty left.", and a load into the United States that needs a rest is warned on those US hours. A split sleeper rest is a US rule: under Canadian rules it is mentioned only with the US hours. Five-by-Two still takes 10 hours in the bunk. A night at a terminal is always 10 hours. A load's deadline is planned on the lower-48 daily rules for the whole route: 11 hours of driving, the 14-hour window and the 30-minute break. The work cycle isn't part of that plan.
+The C key, the ELD app and the logbook read the rules you are under, starting "Canadian hours rules" or "Alaska hours rules". In the United States 34 hours off in a row restart your cycle; in Canada it takes 36. Under Canadian rules 8 hours off reset your hours, so on a load that stays in Canada the rest menu offers an 8-hour sleep, in the sleeper, the lot or a motel. The US rules want 10 hours off, so on a load headed into the United States the night is 10 hours, and you cross with fresh hours. After a night in Canada on a load that ended there, the US clocks are still counting, and a load to the United States plans the rest you need first. On a road that enters the United States, the C key and the ELD app add a second sentence for the US clocks, such as "US hours rules. 39 minutes of driving and 2 hours on duty left.", and a load into the United States that needs a rest is warned on those US hours. A split sleeper rest is a US rule: under Canadian rules it is mentioned only with the US hours. Five-by-Two still takes 10 hours in the bunk. A night at a terminal is always 10 hours. A load's deadline is planned on the lower-48 daily rules for the whole route (11 hours of driving, the 14-hour window, and the 30-minute break), and under Realistic hours of service long runs also budget a 34-hour or 36-hour restart when needed.
 
 ### Time zones on the map
 
@@ -857,13 +859,13 @@ If you're already at Great Lakes, or at the carrier that took you on after your 
 
 ## Hours of service and fatigue
 
-Your legal hours are the same in both hours modes. In the lower 48 they are eleven driving hours after ten off, a fourteen-hour duty window, and a thirty-minute break after eight cumulative driving hours. Alaska and Canada have their own limits, listed under [Hours rules where you drive](#hours-rules-where-you-drive). Relaxed reduces enforcement pressure; it doesn't extend those limits.
+Hours of service has two modes: Relaxed (the default) and Realistic. Under Relaxed hours of service, the lower-48 daily driving limit of 11 hours and the 30-minute break after 8 cumulative driving hours apply, and a 10-hour sleep (8 in Canada) always restores a full shift without a 14-hour duty window or 70-hour cycle cap. Relaxed also lowers fines and inspection frequency. Under Realistic hours of service, the full rules apply: in the lower 48, 11 driving hours in a 14-hour duty window after 10 hours off, a 30-minute break after 8 cumulative driving hours, and the 70-hour 8-day cycle. Alaska and Canada have their own limits, listed under [Hours rules where you drive](#hours-rules-where-you-drive).
 
-On top of each day's limits there is a work cycle: 70 hours on duty in any 8 days in the lower 48. When a day of cycle hours is left, the ELD status line says so. Thirty-four hours off duty in a row start a fresh week, and the sleep that finishes them says your cycle clock reset. Once a day or less of cycle hours is left, the terminal and any stop where you can sleep offer Take a 34-hour restart, which rests the whole stretch in one go. Rest you have already taken counts toward it. Under Canadian rules the row reads Take 36 hours off. Where a stop has no sleeper spot, or its truck parking is full, the motel offers the restart as well, at a night's room for each day it spans: 34 or 36 hours is two nights. A sleep that leaves the cycle used up says how much more rest restarts it.
+Under Realistic hours of service, there is a work cycle: 70 hours on duty in any 8 days in the lower 48. When a day of cycle hours is left, the ELD status line says so. Thirty-four hours off duty in a row start a fresh week, and the sleep that finishes them says your cycle clock reset. Once a day or less of cycle hours is left, the terminal and any stop where you can sleep offer Take a 34-hour restart, which rests the whole stretch in one go. Rest you have already taken counts toward it. Under Canadian rules the row reads Take 36 hours off. At your home city or home terminal, terminal restarts are free; away from home, the terminal offers a paid motel room (at a night's room for each day it spans, so 34 or 36 hours is two nights) alongside a free parking-lot restart with poor rest. On the road, where a stop has no sleeper spot or its truck parking is full, the motel offers the restart as well. A sleep that leaves the cycle used up says how much more rest restarts it.
 
 Time in the truck on the road counts as on duty, stopped or moving, and that includes a wait with the parking brake set. Rest taken from a stop's menu or at the terminal is off duty and counts toward your 10 hours and your restart. In Relaxed and Standard a wait with the parking brake set runs the clock faster. When an hours notice comes due the clock drops back to normal speed, and setting the brake again resumes the wait.
 
-Any thirty consecutive minutes without driving can meet the driving-break requirement. Loading and inspections can count, but they won't reset the duty window. Moving the truck for work counts even when you're driving without a trailer.
+Any thirty consecutive minutes without driving can meet the driving-break requirement. Loading and inspections can count, but they won't reset the duty window. Moving the truck for work counts even when you're driving without a trailer. If receiver unloading puts you out of hours, safe-parking grace covers an empty drive to the nearest sleep-capable rest stop ("Out of hours after unloading. Safe-parking grace active to the nearest rest stop."). Taking rest or starting a new load clears the grace; passing a sleep-capable stop without stopping ends it ("Passed safe parking without stopping. Safe-parking grace ended.").
 
 Check your hours before choosing how far to continue. Alt+A reads time used, Alt+S tells you when the break is due, and Alt+D reads both shift limits with reachable legal rest. C gives the clock, deadline, and nearest limit. On a controller, D-pad right reads the clock with all of these limits in one report. Before each limit you'll hear one warning: with one hour left in the Relaxed driving mode, two hours in Standard, and two hours, one hour and thirty minutes in Real time. A limit the trip ends inside gets no warning. When you leave with a load, the departure line says your driving time left, your fuel, and whether the run needs a break or a sleep. It and the job details on the dispatch board also say how much of the drive falls at night, between 9 PM and 5 AM, if you leave now and drive straight through: "About 4 hours of night driving." A daytime run says nothing about night.
 
@@ -871,7 +873,7 @@ A half-hour break won't solve a shift that's ending. Check reachability again if
 
 Ten hours of sleep resets your legal hours. At supported parking, you can also use two, three, seven, or eight hours in the berth to make an 8+2 or 7+3 split. The long half pauses the duty window. The short half counts until you complete the pair, then the game recalculates the duty between rests. If a nap leaves the window running, the description tells you when it closes.
 
-Open Logbook to review your current duty, limits, daily totals, and earlier entries with their place and reason. While driving, the ELD app gives your hours and reachable stops. If an inspection finds you over hours, it orders a ten-hour hold and explains what that does to the deadline.
+Open Logbook to review your current duty, limits, daily totals, and earlier entries with their place and reason. Logbook times and daily rollover follow your home terminal's time zone, and the opening logbook line names that zone ("Times in Central Time."). While driving, the ELD app gives your hours and reachable stops. If an inspection finds you over hours, it orders a ten-hour hold and explains what that does to the deadline.
 
 Fatigue comes in four bands: rested, worn from 40 percent, drowsy from 60 and severe from 80. A quiet yawn marks worn, and a yawn and "Getting drowsy." mark drowsy. From worn up the Tab status screens name the band with the number, as in "Fatigue: 64 percent, drowsy." A band is left only once fatigue falls 5 points below where it began.
 
@@ -960,7 +962,7 @@ Use a readout hotkey for a quick check of fuel or time left. Press Tab, or the r
 | Driver apps | A tablet-style app menu for Radio, Navigation, Weather, Traffic, Truck stops, Road chatter, ELD, and Newspaper. |
 | Driving commands | Every driving command by name. Choose one to run it and return to the road. This is how a controller reaches the commands with no button of their own. |
 
-Inside a report, Up and Down move through the information, Enter repeats what you selected, and Escape returns. On a controller, use the D-pad, A, and B. See [Driver apps](#driver-apps) for the individual app walkthroughs.
+Inside a report, Up and Down move through the information, Enter repeats what you selected, and Escape returns. On a controller, use the D-pad, A, and B. See [Driver apps](#driver-apps) for the individual app walkthroughs. Off the road on the dispatch board, Tab opens Market watch with regional freight conditions and seasonal shifts.
 
 ## Driver apps
 
@@ -998,7 +1000,7 @@ Road chatter gives informal reports from other drivers, including possible enfor
 
 ### ELD app
 
-ELD has your hours summary and the legal rest stops along your route. Use it when you're deciding whether you can reach the next stop before a limit. It also reminds you of Alt+A for time used, Alt+S for the break, and Alt+D for what ends the shift. Check again if traffic or weather makes the trip slower than expected.
+ELD has your hours summary (including active safe-parking grace after unloading) and the legal rest stops along your route, and the terminal Logbook lists duty entries in your home terminal's time zone. Use ELD when you're deciding whether you can reach the next stop before a limit. It also reminds you of Alt+A for time used, Alt+S for the break, and Alt+D for what ends the shift. Check again if traffic or weather makes the trip slower than expected.
 
 ### Newspaper app
 
@@ -1085,13 +1087,15 @@ Press F1 on a setting in the game, or Back on a controller, to hear its explanat
 
 ### Difficulty and hours of service
 
-Choose the driving pace first. Relaxed gives you more time to react, Standard compresses the trip, and Real time follows the computer clock. Hours of service is a separate choice: its relaxed setting reduces enforcement pressure without granting extra legal driving hours.
+Choose the driving pace first. Relaxed gives you more time to react, Standard compresses the trip, and Real time follows the computer clock. Hours of service, Driving physics, and Road hazards are separate choices: new profiles default to Relaxed hours of service, Normal road hazards, and Hours of service planning hints turned on.
 
 | Setting | Purpose |
 | --- | --- |
 | Driving mode | Choose Relaxed, Standard, or Real time. |
-| Hours of service | Choose realistic or relaxed legal limits. Both use the same limits: in the lower 48, the 11-hour driving limit, 14-hour duty window, and break after 8 hours. Relaxed reduces fines, inspections, and random hazards. |
-| Hours of service planning hints | Off by default. On, when the delivery is out of legal reach, the cab suggests a break or sleep stop once, with time to spare before the next hours warning, and names the last stop you can legally reach if it suggests an earlier one. While rolling, choosing a break or sleep from T plans that stop; press T again to cancel. Quiet and Urgent only driving speech skip the spoken suggestion. |
+| Driving physics | Choose Chill (default, gentler bends, stops, and slick roads, with severe fatigue warning only) or Realistic (full simulation). |
+| Hours of service | Choose Relaxed (default: 11-hour driving limit, 30-minute break, and 10-hour sleep reset, or 8 in Canada, with lighter fines, fewer inspections, and no 14-hour duty window or weekly cycle cap) or Realistic (full 11-hour driving limit, 14-hour duty window, 30-minute break, and 70-hour 8-day cycle, plus regional limits in Alaska and Canada). |
+| Road hazards | Choose Normal (default: standard random road hazards like debris, wildlife, and sudden obstructions ahead) or Rare (much less frequent random road hazards; profiles carried over from older Relaxed hours of service settings keep Rare). |
+| Hours of service planning hints | On by default. When the delivery is out of legal reach, the cab suggests a break or sleep stop once, with time to spare before the next hours warning, and names the last stop you can legally reach if it suggests an earlier one. Also warns about chain laws on the dispatch board and road. While rolling, choosing a break or sleep from T plans that stop; press T again to cancel. Quiet and Urgent only driving speech skip the spoken suggestion. |
 
 #### Choosing your driving pace
 

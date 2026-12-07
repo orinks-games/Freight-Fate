@@ -236,7 +236,7 @@ impl FacilityArrivalState {
                         "Unloaded. Delivery paperwork signed."
                     };
                     if let Some(notice) = notice {
-                        d.set_status(&format!("{base} {}", notice.text()));
+                        d.set_status(format!("{base} {}", notice.text()));
                     } else {
                         d.set_status(base);
                     }

@@ -11344,6 +11344,40 @@ msgstr "thiếu hoặc sai {label}"
 msgid "{label} must be an ISO-8601 timestamp with timezone"
 msgstr "{label} phải là dấu thời gian ISO-8601 có múi giờ"
 
+msgid "produce"
+msgstr ""
+
+msgid "harvest"
+msgstr ""
+
+#. placeholders: {region}
+msgid "Produce season is lifting outbound freight in {region}."
+msgstr ""
+
+#. placeholders: {region}
+msgid "Harvest season is lifting outbound freight in {region}."
+msgstr ""
+
+#. placeholders: {region}
+msgid "Holiday retail shipping is lifting outbound freight in {region}."
+msgstr ""
+
+#. placeholders: {region}
+msgid "Holiday retail deliveries are heavy into {region}."
+msgstr ""
+
+#. placeholders: {region}
+msgid "Outbound freight in {region} is strong."
+msgstr ""
+
+#. placeholders: {region}
+msgid "Outbound freight in {region} is thin."
+msgstr ""
+
+#. placeholders: {region}
+msgid "Outbound freight in {region} is steady."
+msgstr ""
+
 msgid " at an impound lot"
 msgstr " tại bãi giữ xe"
 
@@ -11531,6 +11565,9 @@ msgstr "thị trường vận tải {unwrap_or_else}"
 msgid "{name} yard"
 msgstr "bãi xe {name}"
 
+msgid "realistic"
+msgstr "thực tế"
+
 msgid "general freight"
 msgstr "hàng hóa thông thường"
 
@@ -11643,6 +11680,15 @@ msgstr ", {sleeps} giấc ngủ 10 giờ"
 #. one clause of a longer line
 msgid "{sleeps} 10-hour sleep"
 msgstr "{sleeps} giấc ngủ 10 giờ"
+
+#. placeholders: {restarts}, {f}, {s_ending}
+msgid ", {restarts} {f}-hour restart{s_ending}"
+msgstr ""
+
+#. placeholders: {restarts}, {f}
+#. one clause of a longer line
+msgid "{restarts} {f}-hour restart"
+msgstr ""
 
 #. placeholders: {break_stop_count}, {sleep_stop_count}
 msgid " Break stops: {break_stop_count}. Sleep stops: {sleep_stop_count}."
@@ -14162,6 +14208,9 @@ msgstr "nổi bật"
 msgid "subtle"
 msgstr "tinh tế"
 
+msgid "rare"
+msgstr ""
+
 # same as English
 msgid "alpha"
 msgstr "alpha"
@@ -14202,9 +14251,6 @@ msgstr "mạnh"
 
 msgid "custom"
 msgstr "tùy chỉnh"
-
-msgid "realistic"
-msgstr "thực tế"
 
 msgid "balanced"
 msgstr "cân bằng"
@@ -14861,6 +14907,15 @@ msgstr "bạn đã lái 20 giờ kể từ lần nghỉ 8 giờ gần nhất"
 msgid "US hours rules."
 msgstr ""
 
+#. placeholders: {duration_text}
+msgid "US hours rules. {duration_text} of driving left."
+msgstr ""
+
+#. placeholders: {duration_text}
+#. one sentence of a longer line
+msgid "{duration_text} of driving left."
+msgstr ""
+
 #. placeholders: {duration_text}, {duration_text2}
 msgid ""
 "US hours rules. {duration_text} of driving and {duration_text2} on duty "
@@ -14903,6 +14958,21 @@ msgstr "Trạng thái ELD: nghỉ trong khoang ngủ."
 msgid "ELD status {replace}."
 msgstr "Trạng thái ELD: {replace}."
 
+#. placeholders: {duration_text}
+msgid "Hours of service: {duration_text} of driving left."
+msgstr ""
+
+#. placeholders: {duration_text}
+msgid ""
+"Hours of service: {duration_text} of driving left, 30-minute break overdue."
+msgstr ""
+
+#. placeholders: {duration_text}, {duration_text2}
+msgid ""
+"Hours of service: {duration_text} of driving left, 30-minute break due in "
+"{duration_text2}."
+msgstr ""
+
 #. placeholders: {duration_text}, {duration_text2}
 msgid ""
 "Hours of service: {duration_text} of driving left, {duration_text2} left in "
@@ -14922,6 +14992,9 @@ msgstr ""
 #. placeholders: {duration_text}, {duration_text2}
 msgid "Cycle: {duration_text} of 70 hours used, {duration_text2} left."
 msgstr "Chu kỳ: đã dùng {duration_text} trên 70 giờ, còn {duration_text2}."
+
+msgid "Safe-parking grace active to the nearest rest stop."
+msgstr ""
 
 msgid "your 80-hour cycle is used up"
 msgstr "chu kỳ 80 giờ của bạn đã hết"
@@ -14954,6 +15027,26 @@ msgstr "Giờ lái quy định: đã quá giới hạn. {advice}"
 msgid "Alaska hours rules."
 msgstr "Quy định giờ lái của Alaska."
 
+#. placeholders: {duration_text}
+msgid "Alaska hours rules. {duration_text} of driving left."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Canadian hours rules."
+msgstr "Quy định giờ lái của Canada."
+
+#. placeholders: {duration_text}
+msgid "Canadian hours rules. {duration_text} of driving left."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "North of 60 hours rules."
+msgstr "Quy định giờ lái phía bắc vĩ tuyến 60."
+
+#. placeholders: {duration_text}
+msgid "North of 60 hours rules. {duration_text} of driving left."
+msgstr ""
+
 #. placeholders: {duration_text}, {duration_text2}
 msgid ""
 "Alaska hours rules. {duration_text} of driving and {duration_text2} on duty "
@@ -14961,10 +15054,6 @@ msgid ""
 msgstr ""
 "Quy định giờ lái của Alaska. Còn {duration_text} lái và {duration_text2} "
 "làm việc."
-
-#. one sentence of a longer line
-msgid "Canadian hours rules."
-msgstr "Quy định giờ lái của Canada."
 
 #. placeholders: {duration_text}, {duration_text2}, {duration_text3}
 msgid ""
@@ -14983,10 +15072,6 @@ msgstr ""
 "Còn {duration_text} lái, {duration_text2} làm việc và {duration_text3} "
 "trong ca."
 
-#. one sentence of a longer line
-msgid "North of 60 hours rules."
-msgstr "Quy định giờ lái phía bắc vĩ tuyến 60."
-
 #. placeholders: {duration_text}, {duration_text2}, {duration_text3}
 msgid ""
 "North of 60 hours rules. {duration_text} of driving, {duration_text2} on "
@@ -15002,22 +15087,27 @@ msgstr ""
 " Chu kỳ: đã dùng {duration_text} trên {duration_text2}, còn "
 "{duration_text3}."
 
-# leave empty: a frame around whole sentences; the ELD status and hours sentences translate whole without it, and the frame left "ELD:" in front
-#. placeholders: {lead}, {status}, {cycle_clause}, {suffix}
-msgid "{lead} ELD status {status}.{cycle_clause}{suffix}"
+msgid " Safe-parking grace active to the nearest rest stop."
+msgstr ""
+
+#. placeholders: {lead}, {status}, {cycle_clause}, {suffix}, {grace}
+msgid "{lead} ELD status {status}.{cycle_clause}{suffix}{grace}"
 msgstr ""
 
 #. placeholders: {duration_text}
 msgid "Driving left: {duration_text}."
 msgstr "Giờ lái còn lại: {duration_text}."
 
-#. placeholders: {duration_text}
-msgid "Duty window left: {duration_text}."
-msgstr "Khung giờ làm việc còn lại: {duration_text}."
+msgid "30-minute break overdue."
+msgstr ""
 
 #. placeholders: {duration_text}
 msgid "30-minute break due in {duration_text}."
 msgstr "Cần nghỉ 30 phút sau {duration_text}."
+
+#. placeholders: {duration_text}
+msgid "Duty window left: {duration_text}."
+msgstr "Khung giờ làm việc còn lại: {duration_text}."
 
 #. placeholders: {duration_text}
 msgid "Duty window closes in {duration_text}."
@@ -15152,6 +15242,20 @@ msgstr "Giờ làm việc còn lại: {duration_text}"
 msgid "Shift time left: {duration_text}"
 msgstr "Thời gian ca còn lại: {duration_text}"
 
+msgid ", break overdue"
+msgstr ", đã quá hạn nghỉ 30 phút"
+
+#. one clause of a longer line
+msgid "break overdue"
+msgstr "đã quá hạn nghỉ 30 phút"
+
+msgid ". Your 30-minute break is overdue and comes first"
+msgstr ". Giờ nghỉ 30 phút đã quá hạn và phải nghỉ trước"
+
+#. placeholders: {text}
+msgid "{text}. Safe-parking grace active to the nearest rest stop."
+msgstr ""
+
 #. placeholders: {duration_text}
 msgid "Duty window closes in {duration_text}"
 msgstr "Khung giờ làm việc kết thúc sau {duration_text}"
@@ -15163,16 +15267,6 @@ msgstr "Khung giờ làm việc {duration_text}, {drive_text}"
 #. placeholders: {drive_text}, {duration_text}
 msgid "{drive_text}, duty window {duration_text}"
 msgstr "{drive_text}, khung giờ làm việc {duration_text}"
-
-msgid ", break overdue"
-msgstr ", đã quá hạn nghỉ 30 phút"
-
-#. one clause of a longer line
-msgid "break overdue"
-msgstr "đã quá hạn nghỉ 30 phút"
-
-msgid ". Your 30-minute break is overdue and comes first"
-msgstr ". Giờ nghỉ 30 phút đã quá hạn và phải nghỉ trước"
 
 msgid "your Alaska driving limit runs out"
 msgstr "giới hạn giờ lái của Alaska hết"
@@ -15484,6 +15578,14 @@ msgstr ""
 #. placeholders: {duration_text}
 msgid ""
 "Your cycle is still used up. Rest {duration_text} more to restart it."
+msgstr ""
+
+msgid ""
+"Out of hours after unloading. Safe-parking grace active to the nearest rest "
+"stop."
+msgstr ""
+
+msgid "Passed safe parking without stopping. Safe-parking grace ended."
 msgstr ""
 
 msgid "2 hours"
@@ -19681,10 +19783,11 @@ msgid ""
 "base {base_country}"
 msgstr ""
 
-#. placeholders: {map_or}, {key}, {restart_remaining_min}, {key2}
+#. placeholders: {map_or}, {key}, {restart_remaining_min}, {key2}, {key3}, {tour}
 msgid ""
 "cycle_left {map_or}; restart_offer {key}; restart_rest_left "
-"{restart_remaining_min} min; hos_rules {key2}"
+"{restart_remaining_min} min; hos_rules {key2}; safe_parking_grace={key3}; "
+"planned_tour={tour}"
 msgstr ""
 
 msgid "unenforced"
@@ -22451,6 +22554,10 @@ msgstr ""
 "dầu, phí cầu đường và thời tiết."
 
 #. placeholders: {describe}
+msgid "Tour second leg: Assigned load: {describe}"
+msgstr ""
+
+#. placeholders: {describe}
 msgid "Assigned load: {describe}"
 msgstr "Lô hàng được giao: {describe}"
 
@@ -22552,12 +22659,24 @@ msgid "Recommended dispatch, a load out of {state}: {label}"
 msgstr ""
 
 #. placeholders: {label}
+msgid "Recommended dispatch, heads toward your home terminal: {label}"
+msgstr ""
+
+#. placeholders: {label}
+msgid "Recommended dispatch, heads toward your home city: {label}"
+msgstr ""
+
+#. placeholders: {label}
 msgid "Recommended dispatch: {label}"
 msgstr "Đơn hàng gợi ý: {label}"
 
 #. placeholders: {recommendation}, {label}
 msgid "Recommended dispatch, {recommendation}: {label}"
 msgstr "Đơn hàng gợi ý, {recommendation}: {label}"
+
+#. placeholders: {with_rec}
+msgid "Tour second leg: {with_rec}"
+msgstr ""
 
 msgid "Every load needs an extra rest on your current hours. "
 msgstr "Mọi lô hàng đều cần nghỉ thêm theo giờ lái hiện tại. "
@@ -22725,6 +22844,49 @@ msgstr ""
 "{destination_facility_text}. Sau khi lấy hàng, mục Lập kế hoạch lộ trình sẽ "
 "liệt kê điểm nghỉ, dầu, phí cầu đường và thời tiết."
 
+msgid "Planned two-load tour"
+msgstr ""
+
+msgid "Enter accepts your choice. Escape returns to the dispatch board."
+msgstr ""
+
+#. placeholders: {dest1}, {dest2}
+msgid "Accept two-load tour ({dest1}, then {dest2})"
+msgstr ""
+
+#. placeholders: {dest1}, {dest2}, {pay2}
+msgid ""
+"Dispatches leg 1 to {dest1}, then stages leg 2 to {dest2} for {pay2} "
+"dollars on the dispatch board there."
+msgstr ""
+
+#. placeholders: {dest1}
+msgid "Take first leg only ({dest1})"
+msgstr ""
+
+#. placeholders: {dest1}
+msgid ""
+"Dispatches the load to {dest1} on its own without committing to the second "
+"leg."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Planned two-load tour."
+msgstr ""
+
+#. placeholders: {current}
+msgid "Planned two-load tour. {current}"
+msgstr ""
+
+msgid "This load works you toward home."
+msgstr ""
+
+msgid "Requires a 36-hour restart along the way."
+msgstr ""
+
+msgid "Requires a 34-hour restart along the way."
+msgstr ""
+
 #. placeholders: {hours}
 msgid ""
 "Trip hours: about {hours} driving hours, with the co-driver taking turns "
@@ -22872,6 +23034,20 @@ msgstr ""
 "{prefix}Điều chuyển xe rỗng tới {destination}, {distance_text}. Trả "
 "{grouped} đô la."
 
+#. placeholders: {appointment_text}
+msgid "Ready {appointment_text}."
+msgstr ""
+
+#. placeholders: {dest}, {grouped}
+msgid "Planned two-load tour: next leg to {dest}, {grouped} dollars."
+msgstr ""
+
+msgid "Strong lane rate."
+msgstr ""
+
+msgid "Light lane rate."
+msgstr ""
+
 #. placeholders: {town}
 msgid "By the ferry from {town}"
 msgstr ""
@@ -22928,9 +23104,44 @@ msgstr "{pay_label}: {grouped} đô la."
 msgid "Dollars per {distance_unit_text}: {f}."
 msgstr "Đơn giá mỗi {distance_unit_text}: {f} đô la."
 
+#. placeholders: {appointment_text}, {f}
+#. one sentence of a longer line
+msgid "Pickup window: ready {appointment_text}, about {f} hours from now."
+msgstr ""
+
+#. placeholders: {appointment_text}, {f}
+msgid ""
+"Pickup window: ready {appointment_text}, about {f} hours from now. You can "
+"rest first or head to the shipper and wait."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "You can rest first or head to the shipper and wait."
+msgstr ""
+
 #. placeholders: {f}, {appointment_text}
 msgid "Deadline {f} hours after loading, about {appointment_text}."
 msgstr "Hạn giao hàng {f} giờ sau khi bốc hàng, khoảng {appointment_text}."
+
+#. placeholders: {leg1_dest}, {leg2_dest}, {tons_text}, {cargo_label}, {distance_text}, {grouped}
+msgid ""
+"Planned two-load tour: next leg from {leg1_dest} to {leg2_dest}, "
+"{tons_text} of {cargo_label}, {distance_text}, pays {grouped} dollars."
+msgstr ""
+
+msgid "Ends at your home terminal."
+msgstr ""
+
+msgid "Ends at your home city."
+msgstr ""
+
+#. placeholders: {distance}
+msgid "Leaves you about {distance} from your home terminal."
+msgstr ""
+
+#. placeholders: {distance}
+msgid "Leaves you about {distance} from your home city."
+msgstr ""
 
 #. placeholders: {head}
 #. one sentence of a longer line
@@ -22954,6 +23165,21 @@ msgstr "Thị trường: khan xe, nên lô hàng này trả cước cao hơn bì
 
 msgid "Market: loose, so this load pays less than usual."
 msgstr "Thị trường: dư xe, nên lô hàng này trả cước thấp hơn bình thường."
+
+#. placeholders: {line}
+msgid "Destination market: {line}"
+msgstr ""
+
+#. placeholders: {pct}
+msgid "Lane rate: pays about {pct} percent above average for this corridor."
+msgstr ""
+
+#. placeholders: {pct}
+msgid "Lane rate: pays about {pct} percent below average for this corridor."
+msgstr ""
+
+msgid "Lane rate: steady for this corridor."
+msgstr ""
 
 #. placeholders: {card_text}
 msgid "Material: {card_text}."
@@ -23898,9 +24124,6 @@ msgstr "Nhật ký hành trình"
 msgid "Recent logbook entries."
 msgstr "Các mục nhật ký hành trình gần đây."
 
-msgid "Sleep 10 hours"
-msgstr "Ngủ 10 giờ"
-
 msgid ""
 "Fresh hours of service. Sleep takes off 8 points of fatigue an hour. Clock "
 "advances 10 hours."
@@ -23986,8 +24209,23 @@ msgstr ""
 msgid "The backup will keep retrying in the background."
 msgstr "Quá trình sao lưu sẽ tiếp tục thử lại ở chế độ nền."
 
+msgid "Not enough money for a motel room."
+msgstr ""
+
 msgid "cycle restart"
 msgstr ""
+
+#. placeholders: {grouped}
+#. one sentence of a longer line
+msgid "Motel, {grouped} dollars."
+msgstr ""
+
+#. placeholders: {grouped}, {rested_line}
+msgid "Motel, {grouped} dollars. {rested_line}"
+msgstr ""
+
+msgid "Sleep 10 hours"
+msgstr "Ngủ 10 giờ"
 
 msgid ""
 "Until level 9, dispatch matches a spare to each load, and each spare keeps "
@@ -25643,6 +25881,12 @@ msgid ""
 "Truck washed for {grouped} dollars. You have {grouped2} dollars left."
 msgstr "Đã rửa xe hết {grouped} đô la. Bạn còn lại {grouped2} đô la."
 
+msgid "Garage."
+msgstr ""
+
+msgid "Home terminal shop discount applied."
+msgstr ""
+
 msgid "Shut down the engine"
 msgstr "Tắt máy"
 
@@ -25941,6 +26185,43 @@ msgstr ""
 msgid "{described} The swap cost {f} minutes."
 msgstr "{described} Việc đổi moóc mất {f} phút."
 
+msgid "waiting for pickup opening"
+msgstr ""
+
+#. placeholders: {clock}
+#. one sentence of a longer line
+msgid "It is {clock}."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Ready to check in."
+msgstr ""
+
+#. placeholders: {f}
+#. one sentence of a longer line
+msgid "Waited {f} hours until pickup opening."
+msgstr ""
+
+#. placeholders: {f}, {clock}
+msgid ""
+"Waited {f} hours until pickup opening. It is {clock}. Ready to check in."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Choose Wait for pickup to rest until opening."
+msgstr ""
+
+#. placeholders: {when}, {f}
+#. one sentence of a longer line
+msgid "The freight is not ready until {when}, about {f} hours from now."
+msgstr ""
+
+#. placeholders: {when}, {f}
+msgid ""
+"The freight is not ready until {when}, about {f} hours from now. Choose "
+"Wait for pickup to rest until opening."
+msgstr ""
+
 msgid "shipper check-in"
 msgstr "làm thủ tục tại nơi nhận hàng"
 
@@ -26187,6 +26468,13 @@ msgstr "Đã được phân cửa bốc hàng."
 #. placeholders: {facility}
 msgid "Arrived at {facility}."
 msgstr "Đã tới {facility}."
+
+#. placeholders: {when}, {f}
+msgid "Wait for pickup at {when} ({f} hours)"
+msgstr ""
+
+msgid "Rests off duty in the berth until the shipping office opens."
+msgstr ""
 
 msgid "Depart for destination"
 msgstr "Khởi hành tới điểm giao"
@@ -32746,11 +33034,19 @@ msgstr "Đã lên lịch điểm đổ dầu và ngủ nghỉ"
 msgid "Food stop planned"
 msgstr "Đã lên lịch điểm ăn uống"
 
+msgid "Sleep stop planned, the last one before your cycle limit"
+msgstr ""
+
 msgid "Sleep stop planned, the last one before your sleep limit"
 msgstr "Đã lên lịch điểm ngủ nghỉ, là điểm cuối cùng trước giới hạn giờ ngủ"
 
 msgid "Sleep stop planned"
 msgstr "Đã lên lịch điểm ngủ nghỉ"
+
+msgid ""
+"Nearest sleep stop planned, but none is reachable before your cycle limit. "
+"Stop somewhere safe sooner"
+msgstr ""
 
 msgid ""
 "Nearest sleep stop planned, but none is reachable before your hours limit. "
@@ -34153,6 +34449,11 @@ msgid ""
 msgstr ""
 "Thưởng tín nhiệm điều phối: {grouped} đô la cho mức uy tín của bạn: "
 "{reputation_text}"
+
+#. placeholders: {destination}
+msgid ""
+"Second leg of your tour to {destination} is waiting on the dispatch board."
+msgstr ""
 
 #. placeholders: {f}
 msgid " Receiver service after check-in took {f} hours."
@@ -36581,6 +36882,12 @@ msgstr "phòng nhà nghỉ"
 msgid " more"
 msgstr " nữa"
 
+msgid "A full 8-hour sleep resets your driving hours."
+msgstr ""
+
+msgid "A full 10-hour sleep resets your driving hours."
+msgstr ""
+
 msgid ""
 "A full 8-hour sleep resets your driving hours and legal driving window."
 msgstr ""
@@ -36601,11 +36908,23 @@ msgstr ""
 "chưa khôi phục giờ lái. Cần ghép đủ cặp tách ca."
 
 msgid ""
+"This rest alone does not restore driving time. Pairing the split can."
+msgstr ""
+
+msgid ""
 "This sleep alone does not restore driving time. Your legal driving window "
 "keeps counting until the split is paired."
 msgstr ""
 "Chỉ riêng giấc ngủ này chưa khôi phục giờ lái. Khung giờ làm việc hợp lệ "
 "vẫn tiếp tục trôi cho đến khi ghép đủ cặp tách ca."
+
+msgid ""
+"This sleep alone does not restore driving time until the split is paired."
+msgstr ""
+
+#. placeholders: {f}
+msgid "Afterward, driving allowance is {f} hours."
+msgstr "Sau khi dậy, giờ lái còn {f} giờ."
 
 #. placeholders: {f}
 msgid ""
@@ -36613,11 +36932,6 @@ msgid ""
 "closed."
 msgstr ""
 "Sau khi dậy, giờ lái còn {f} giờ, nhưng khung giờ làm việc hợp lệ đã hết."
-
-#. placeholders: {f}
-#. one sentence of a longer line
-msgid "Afterward, driving allowance is {f} hours."
-msgstr "Sau khi dậy, giờ lái còn {f} giờ."
 
 #. placeholders: {f}, {f2}, {cutoff}
 msgid ""
@@ -40913,6 +41227,10 @@ msgstr " từ {clock_text}"
 msgid " at {location}"
 msgstr " tại {location}"
 
+#. placeholders: {name}
+msgid "Times in {name}."
+msgstr ""
+
 msgid "Off duty. No logbook entries yet."
 msgstr "Đang nghỉ ca. Chưa có dòng nhật ký nào."
 
@@ -42003,6 +42321,12 @@ msgstr "{g} lần"
 msgid "off (developer)"
 msgstr "tắt (nhà phát triển)"
 
+msgid "Rare"
+msgstr ""
+
+msgid "Normal"
+msgstr ""
+
 msgid "Chill"
 msgstr ""
 
@@ -42653,14 +42977,20 @@ msgid "Hours of service: {hos_label}"
 msgstr "Giờ lái quy định: {hos_label}"
 
 msgid ""
-"Realistic: full hours rules and normal road hazards. Relaxed: the same "
-"11-hour drive, 14-hour window, and 30-minute break, with lighter fines, "
-"fewer inspections, and rare road hazards."
+"Relaxed: 11-hour drive limit, 30-minute break, and 10-hour sleep reset (8 "
+"in Canada), with lighter fines, fewer inspections, and no 14-hour shift "
+"window or weekly cap. Realistic: full 11-hour drive, 14-hour shift window, "
+"30-minute break, and 70-hour 8-day cycle."
 msgstr ""
-"Thực tế: áp dụng đầy đủ quy định giờ lái và tần suất chướng ngại vật bình "
-"thường. Thư thả: vẫn giữ giới hạn 11 giờ lái, khung 14 giờ làm việc và 30 "
-"phút nghỉ bắt buộc, nhưng tiền phạt nhẹ hơn, ít kiểm tra hơn và hiếm gặp "
-"chướng ngại vật hơn."
+
+#. placeholders: {road_hazards_label}
+msgid "Road hazards: {road_hazards_label}"
+msgstr ""
+
+msgid ""
+"Normal keeps standard random road hazards like debris, wildlife, and sudden "
+"obstructions ahead. Rare makes random road hazards much less frequent."
+msgstr ""
 
 #. placeholders: {else}
 msgid "Hours of service planning hints: {else}"
@@ -51620,6 +51950,16 @@ msgstr "{count} xen-ti-mét"
 
 msgid "{count} centimeter"
 msgstr "{count} xen-ti-mét"
+
+#~ msgid ""
+#~ "Realistic: full hours rules and normal road hazards. Relaxed: the same "
+#~ "11-hour drive, 14-hour window, and 30-minute break, with lighter fines, "
+#~ "fewer inspections, and rare road hazards."
+#~ msgstr ""
+#~ "Thực tế: áp dụng đầy đủ quy định giờ lái và tần suất chướng ngại vật bình "
+#~ "thường. Thư thả: vẫn giữ giới hạn 11 giờ lái, khung 14 giờ làm việc và 30 "
+#~ "phút nghỉ bắt buộc, nhưng tiền phạt nhẹ hơn, ít kiểm tra hơn và hiếm gặp "
+#~ "chướng ngại vật hơn."
 
 #~ msgid ""
 #~ "; board_mode {mode_key}; board_offer {offer}; board_reason {reason}; "

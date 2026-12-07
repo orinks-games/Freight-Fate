@@ -17,6 +17,14 @@
 
 ### Added
 
+- **Safe-parking grace now covers an empty drive to the nearest rest stop when unloading runs past your hours.** Passing a sleep stop or starting a new load ends it.
+- **Owner-operators and leased drivers now get a 15 percent shop discount at their home terminal.** The garage announces the discount once on arrival across repairs, service, and washes.
+- **Dispatch boards and lane pay now follow regional freight supply and seasons.** Busier outbound regions post fuller boards, while thinner markets pay more coming in.
+- **Market watch now notes regional freight conditions and seasonal shifts for your region.** Open the dispatch board or press Tab to hear them.
+- **Dispatch now offers planned two-load tours from level 3.** Accept both legs together or just the first, and the second leg waits on the destination dispatch board.
+- **Some loads now post a pickup window for the next morning.** You can rest before departing or head to the shipper and wait.
+- **Away from home near home time, dispatch now favors loads heading toward your home terminal or home city.** Job details name which loads work you toward home.
+- **Job details now report realistic 34-hour or 36-hour restart needs and regional lane rates.** Owner-operators also hear the destination market's freight conditions.
 - **Cold weather now frosts and fogs the windshield until you clear it with cab heat or the fan.** Toggle automatic climate under Driving assistance.
 - **Rain and wet snow now cloud the windshield until you clear it with the wipers.** Toggle automatic wipers under Driving assistance.
 - **Sleeping through a co-driver's shift now plays the Sleeper Berth track.** It loops until you wake.
@@ -118,6 +126,10 @@
 
 ### Changed
 
+- **Relaxed hours of service is now the default, with hours planning hints turned on.** It enforces daily driving limits and the 30-minute break without a duty window or 70-hour cycle.
+- **Road hazards now have their own setting under Difficulty and hours of service.** Existing Relaxed profiles keep rare hazards, while new profiles start on normal.
+- **Cycle restarts are free at your home city or home terminal, and cost a motel room on the road.** A free parking-lot restart stays open if you are short on cash.
+- **Logbook times and daily totals now follow your home terminal's time zone.** The opening logbook line names the time zone you are reading.
 - **The driver window, fan, A/C clutch, wipers, rain on the windshield, and frost and fog cues now have full sound effects.**
 - **Driving physics now starts on Chill: bends, hard stops and slick roads cost less, and severe fatigue only warns.** Choose Realistic under Difficulty and hours of service.
 - **Dispatch steers a truck out of Alaska when its carrier has no terminal there.** A load that leaves the state is offered first.

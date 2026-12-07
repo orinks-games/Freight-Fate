@@ -10924,6 +10924,40 @@ msgstr "eksik ya da geçersiz {label}"
 msgid "{label} must be an ISO-8601 timestamp with timezone"
 msgstr "{label} saat dilimli bir ISO-8601 zaman damgası olmalı"
 
+msgid "produce"
+msgstr ""
+
+msgid "harvest"
+msgstr ""
+
+#. placeholders: {region}
+msgid "Produce season is lifting outbound freight in {region}."
+msgstr ""
+
+#. placeholders: {region}
+msgid "Harvest season is lifting outbound freight in {region}."
+msgstr ""
+
+#. placeholders: {region}
+msgid "Holiday retail shipping is lifting outbound freight in {region}."
+msgstr ""
+
+#. placeholders: {region}
+msgid "Holiday retail deliveries are heavy into {region}."
+msgstr ""
+
+#. placeholders: {region}
+msgid "Outbound freight in {region} is strong."
+msgstr ""
+
+#. placeholders: {region}
+msgid "Outbound freight in {region} is thin."
+msgstr ""
+
+#. placeholders: {region}
+msgid "Outbound freight in {region} is steady."
+msgstr ""
+
 msgid " at an impound lot"
 msgstr " bir araç çekme otoparkında"
 
@@ -11112,6 +11146,9 @@ msgstr "{unwrap_or_else} yük pazarı"
 msgid "{name} yard"
 msgstr "{name} sahası"
 
+msgid "realistic"
+msgstr "gerçekçi"
+
 msgid "general freight"
 msgstr "genel yük"
 
@@ -11224,6 +11261,15 @@ msgstr ", {sleeps} kez 10 saatlik uyku"
 #. one clause of a longer line
 msgid "{sleeps} 10-hour sleep"
 msgstr "{sleeps} kez 10 saatlik uyku"
+
+#. placeholders: {restarts}, {f}, {s_ending}
+msgid ", {restarts} {f}-hour restart{s_ending}"
+msgstr ""
+
+#. placeholders: {restarts}, {f}
+#. one clause of a longer line
+msgid "{restarts} {f}-hour restart"
+msgstr ""
 
 #. placeholders: {break_stop_count}, {sleep_stop_count}
 msgid " Break stops: {break_stop_count}. Sleep stops: {sleep_stop_count}."
@@ -13712,6 +13758,9 @@ msgstr "belirgin"
 msgid "subtle"
 msgstr "hafif"
 
+msgid "rare"
+msgstr ""
+
 msgid "alpha"
 msgstr "alfa"
 
@@ -13751,9 +13800,6 @@ msgstr "güçlü"
 
 msgid "custom"
 msgstr "özel"
-
-msgid "realistic"
-msgstr "gerçekçi"
 
 msgid "balanced"
 msgstr "dengeli"
@@ -14414,6 +14460,15 @@ msgstr "son 8 saatlik aranızdan sonra 20 saat sürmüştünüz"
 msgid "US hours rules."
 msgstr ""
 
+#. placeholders: {duration_text}
+msgid "US hours rules. {duration_text} of driving left."
+msgstr ""
+
+#. placeholders: {duration_text}
+#. one sentence of a longer line
+msgid "{duration_text} of driving left."
+msgstr ""
+
 #. placeholders: {duration_text}, {duration_text2}
 msgid ""
 "US hours rules. {duration_text} of driving and {duration_text2} on duty "
@@ -14458,6 +14513,21 @@ msgstr "ELD durumu: yatakta."
 msgid "ELD status {replace}."
 msgstr "ELD durumu: {replace}."
 
+#. placeholders: {duration_text}
+msgid "Hours of service: {duration_text} of driving left."
+msgstr ""
+
+#. placeholders: {duration_text}
+msgid ""
+"Hours of service: {duration_text} of driving left, 30-minute break overdue."
+msgstr ""
+
+#. placeholders: {duration_text}, {duration_text2}
+msgid ""
+"Hours of service: {duration_text} of driving left, 30-minute break due in "
+"{duration_text2}."
+msgstr ""
+
 #. placeholders: {duration_text}, {duration_text2}
 msgid ""
 "Hours of service: {duration_text} of driving left, {duration_text2} left in "
@@ -14478,6 +14548,9 @@ msgstr ""
 msgid "Cycle: {duration_text} of 70 hours used, {duration_text2} left."
 msgstr ""
 "Döngü: 70 saatin {duration_text} kadarı kullanıldı, {duration_text2} kaldı."
+
+msgid "Safe-parking grace active to the nearest rest stop."
+msgstr ""
 
 msgid "your 80-hour cycle is used up"
 msgstr "80 saatlik döngünüz doldu"
@@ -14510,6 +14583,26 @@ msgstr "Çalışma ve dinlenme süreleri: sınır aşıldı. {advice}"
 msgid "Alaska hours rules."
 msgstr "Alaska çalışma süresi kuralları."
 
+#. placeholders: {duration_text}
+msgid "Alaska hours rules. {duration_text} of driving left."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Canadian hours rules."
+msgstr "Kanada çalışma süresi kuralları."
+
+#. placeholders: {duration_text}
+msgid "Canadian hours rules. {duration_text} of driving left."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "North of 60 hours rules."
+msgstr "60. paralelin kuzeyi çalışma süresi kuralları."
+
+#. placeholders: {duration_text}
+msgid "North of 60 hours rules. {duration_text} of driving left."
+msgstr ""
+
 #. placeholders: {duration_text}, {duration_text2}
 msgid ""
 "Alaska hours rules. {duration_text} of driving and {duration_text2} on duty "
@@ -14517,10 +14610,6 @@ msgid ""
 msgstr ""
 "Alaska çalışma süresi kuralları. {duration_text} sürüş ve {duration_text2} "
 "görev süresi kaldı."
-
-#. one sentence of a longer line
-msgid "Canadian hours rules."
-msgstr "Kanada çalışma süresi kuralları."
 
 #. placeholders: {duration_text}, {duration_text2}, {duration_text3}
 msgid ""
@@ -14539,10 +14628,6 @@ msgstr ""
 "{duration_text} sürüş, {duration_text2} görev ve {duration_text3} görev "
 "penceresi kaldı."
 
-#. one sentence of a longer line
-msgid "North of 60 hours rules."
-msgstr "60. paralelin kuzeyi çalışma süresi kuralları."
-
 #. placeholders: {duration_text}, {duration_text2}, {duration_text3}
 msgid ""
 "North of 60 hours rules. {duration_text} of driving, {duration_text2} on "
@@ -14558,22 +14643,27 @@ msgstr ""
 " Döngü: {duration_text2} içinde {duration_text} kullanıldı, "
 "{duration_text3} kaldı."
 
-# leave empty: a frame around whole sentences; the ELD status and hours sentences translate whole without it, and the frame left "ELD:" in front
-#. placeholders: {lead}, {status}, {cycle_clause}, {suffix}
-msgid "{lead} ELD status {status}.{cycle_clause}{suffix}"
+msgid " Safe-parking grace active to the nearest rest stop."
+msgstr ""
+
+#. placeholders: {lead}, {status}, {cycle_clause}, {suffix}, {grace}
+msgid "{lead} ELD status {status}.{cycle_clause}{suffix}{grace}"
 msgstr ""
 
 #. placeholders: {duration_text}
 msgid "Driving left: {duration_text}."
 msgstr "Kalan sürüş: {duration_text}."
 
-#. placeholders: {duration_text}
-msgid "Duty window left: {duration_text}."
-msgstr "Kalan görev penceresi: {duration_text}."
+msgid "30-minute break overdue."
+msgstr ""
 
 #. placeholders: {duration_text}
 msgid "30-minute break due in {duration_text}."
 msgstr "30 dakikalık mola {duration_text} sonra."
+
+#. placeholders: {duration_text}
+msgid "Duty window left: {duration_text}."
+msgstr "Kalan görev penceresi: {duration_text}."
 
 #. placeholders: {duration_text}
 msgid "Duty window closes in {duration_text}."
@@ -14709,6 +14799,20 @@ msgstr "Kalan görev süresi: {duration_text}"
 msgid "Shift time left: {duration_text}"
 msgstr "Kalan vardiya süresi: {duration_text}"
 
+msgid ", break overdue"
+msgstr ", mola gecikti"
+
+#. one clause of a longer line
+msgid "break overdue"
+msgstr "mola gecikti"
+
+msgid ". Your 30-minute break is overdue and comes first"
+msgstr ". 30 dakikalık molanız gecikti, önce o gelir"
+
+#. placeholders: {text}
+msgid "{text}. Safe-parking grace active to the nearest rest stop."
+msgstr ""
+
 #. placeholders: {duration_text}
 msgid "Duty window closes in {duration_text}"
 msgstr "Görev penceresi {duration_text} sonra kapanıyor"
@@ -14720,16 +14824,6 @@ msgstr "Görev penceresi {duration_text}, {drive_text}"
 #. placeholders: {drive_text}, {duration_text}
 msgid "{drive_text}, duty window {duration_text}"
 msgstr "{drive_text}, görev penceresi {duration_text}"
-
-msgid ", break overdue"
-msgstr ", mola gecikti"
-
-#. one clause of a longer line
-msgid "break overdue"
-msgstr "mola gecikti"
-
-msgid ". Your 30-minute break is overdue and comes first"
-msgstr ". 30 dakikalık molanız gecikti, önce o gelir"
 
 msgid "your Alaska driving limit runs out"
 msgstr "Alaska sürüş sınırınız doluyor"
@@ -15042,6 +15136,14 @@ msgstr ""
 #. placeholders: {duration_text}
 msgid ""
 "Your cycle is still used up. Rest {duration_text} more to restart it."
+msgstr ""
+
+msgid ""
+"Out of hours after unloading. Safe-parking grace active to the nearest rest "
+"stop."
+msgstr ""
+
+msgid "Passed safe parking without stopping. Safe-parking grace ended."
 msgstr ""
 
 msgid "2 hours"
@@ -19213,10 +19315,11 @@ msgid ""
 "base {base_country}"
 msgstr ""
 
-#. placeholders: {map_or}, {key}, {restart_remaining_min}, {key2}
+#. placeholders: {map_or}, {key}, {restart_remaining_min}, {key2}, {key3}, {tour}
 msgid ""
 "cycle_left {map_or}; restart_offer {key}; restart_rest_left "
-"{restart_remaining_min} min; hos_rules {key2}"
+"{restart_remaining_min} min; hos_rules {key2}; safe_parking_grace={key3}; "
+"planned_tour={tour}"
 msgstr ""
 
 msgid "unenforced"
@@ -21964,6 +22067,10 @@ msgstr ""
 "hava durumu listeler."
 
 #. placeholders: {describe}
+msgid "Tour second leg: Assigned load: {describe}"
+msgstr ""
+
+#. placeholders: {describe}
 msgid "Assigned load: {describe}"
 msgstr "Atanan yük: {describe}"
 
@@ -22062,12 +22169,24 @@ msgid "Recommended dispatch, a load out of {state}: {label}"
 msgstr ""
 
 #. placeholders: {label}
+msgid "Recommended dispatch, heads toward your home terminal: {label}"
+msgstr ""
+
+#. placeholders: {label}
+msgid "Recommended dispatch, heads toward your home city: {label}"
+msgstr ""
+
+#. placeholders: {label}
 msgid "Recommended dispatch: {label}"
 msgstr "Önerilen iş: {label}"
 
 #. placeholders: {recommendation}, {label}
 msgid "Recommended dispatch, {recommendation}: {label}"
 msgstr "Önerilen iş, {recommendation}: {label}"
+
+#. placeholders: {with_rec}
+msgid "Tour second leg: {with_rec}"
+msgstr ""
 
 msgid "Every load needs an extra rest on your current hours. "
 msgstr "Şu anki sürelerinizle her yük fazladan bir dinlenme gerektiriyor. "
@@ -22231,6 +22350,49 @@ msgstr ""
 "varışlı. Yüklemeden sonra Güzergâh planlama molaları, yakıtı, geçiş "
 "ücretlerini ve havayı listeler."
 
+msgid "Planned two-load tour"
+msgstr ""
+
+msgid "Enter accepts your choice. Escape returns to the dispatch board."
+msgstr ""
+
+#. placeholders: {dest1}, {dest2}
+msgid "Accept two-load tour ({dest1}, then {dest2})"
+msgstr ""
+
+#. placeholders: {dest1}, {dest2}, {pay2}
+msgid ""
+"Dispatches leg 1 to {dest1}, then stages leg 2 to {dest2} for {pay2} "
+"dollars on the dispatch board there."
+msgstr ""
+
+#. placeholders: {dest1}
+msgid "Take first leg only ({dest1})"
+msgstr ""
+
+#. placeholders: {dest1}
+msgid ""
+"Dispatches the load to {dest1} on its own without committing to the second "
+"leg."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Planned two-load tour."
+msgstr ""
+
+#. placeholders: {current}
+msgid "Planned two-load tour. {current}"
+msgstr ""
+
+msgid "This load works you toward home."
+msgstr ""
+
+msgid "Requires a 36-hour restart along the way."
+msgstr ""
+
+msgid "Requires a 34-hour restart along the way."
+msgstr ""
+
 #. placeholders: {hours}
 msgid ""
 "Trip hours: about {hours} driving hours, with the co-driver taking turns "
@@ -22374,6 +22536,20 @@ msgstr ""
 "{prefix}Boş yer değiştirme, varış {destination}, {distance_text}. Ücret "
 "{grouped} dolar."
 
+#. placeholders: {appointment_text}
+msgid "Ready {appointment_text}."
+msgstr ""
+
+#. placeholders: {dest}, {grouped}
+msgid "Planned two-load tour: next leg to {dest}, {grouped} dollars."
+msgstr ""
+
+msgid "Strong lane rate."
+msgstr ""
+
+msgid "Light lane rate."
+msgstr ""
+
 #. placeholders: {town}
 msgid "By the ferry from {town}"
 msgstr ""
@@ -22430,10 +22606,45 @@ msgstr "{pay_label}: {grouped} dolar."
 msgid "Dollars per {distance_unit_text}: {f}."
 msgstr "{distance_unit_text} başına dolar: {f}."
 
+#. placeholders: {appointment_text}, {f}
+#. one sentence of a longer line
+msgid "Pickup window: ready {appointment_text}, about {f} hours from now."
+msgstr ""
+
+#. placeholders: {appointment_text}, {f}
+msgid ""
+"Pickup window: ready {appointment_text}, about {f} hours from now. You can "
+"rest first or head to the shipper and wait."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "You can rest first or head to the shipper and wait."
+msgstr ""
+
 #. placeholders: {f}, {appointment_text}
 msgid "Deadline {f} hours after loading, about {appointment_text}."
 msgstr ""
 "Teslim süresi yüklemeden {f} saat sonra, yaklaşık {appointment_text}."
+
+#. placeholders: {leg1_dest}, {leg2_dest}, {tons_text}, {cargo_label}, {distance_text}, {grouped}
+msgid ""
+"Planned two-load tour: next leg from {leg1_dest} to {leg2_dest}, "
+"{tons_text} of {cargo_label}, {distance_text}, pays {grouped} dollars."
+msgstr ""
+
+msgid "Ends at your home terminal."
+msgstr ""
+
+msgid "Ends at your home city."
+msgstr ""
+
+#. placeholders: {distance}
+msgid "Leaves you about {distance} from your home terminal."
+msgstr ""
+
+#. placeholders: {distance}
+msgid "Leaves you about {distance} from your home city."
+msgstr ""
 
 #. placeholders: {head}
 #. one sentence of a longer line
@@ -22457,6 +22668,21 @@ msgstr "Piyasa: sıkışık, bu yüzden bu yük her zamankinden fazla ödüyor."
 
 msgid "Market: loose, so this load pays less than usual."
 msgstr "Piyasa: gevşek, bu yüzden bu yük her zamankinden az ödüyor."
+
+#. placeholders: {line}
+msgid "Destination market: {line}"
+msgstr ""
+
+#. placeholders: {pct}
+msgid "Lane rate: pays about {pct} percent above average for this corridor."
+msgstr ""
+
+#. placeholders: {pct}
+msgid "Lane rate: pays about {pct} percent below average for this corridor."
+msgstr ""
+
+msgid "Lane rate: steady for this corridor."
+msgstr ""
 
 #. placeholders: {card_text}
 msgid "Material: {card_text}."
@@ -23392,9 +23618,6 @@ msgstr "Seyir defteri"
 msgid "Recent logbook entries."
 msgstr "Son görev durumu kayıtları."
 
-msgid "Sleep 10 hours"
-msgstr "10 saat uyu"
-
 msgid ""
 "Fresh hours of service. Sleep takes off 8 points of fatigue an hour. Clock "
 "advances 10 hours."
@@ -23477,8 +23700,23 @@ msgstr "Zaten yedeklendi. Bulut kopyası bu bilgisayardaki kayıtla aynı."
 msgid "The backup will keep retrying in the background."
 msgstr "Yedekleme arka planda yeniden denemeye devam edecek."
 
+msgid "Not enough money for a motel room."
+msgstr ""
+
 msgid "cycle restart"
 msgstr ""
+
+#. placeholders: {grouped}
+#. one sentence of a longer line
+msgid "Motel, {grouped} dollars."
+msgstr ""
+
+#. placeholders: {grouped}, {rested_line}
+msgid "Motel, {grouped} dollars. {rested_line}"
+msgstr ""
+
+msgid "Sleep 10 hours"
+msgstr "10 saat uyu"
 
 msgid ""
 "Until level 9, dispatch matches a spare to each load, and each spare keeps "
@@ -25109,6 +25347,12 @@ msgid ""
 "Truck washed for {grouped} dollars. You have {grouped2} dollars left."
 msgstr "Tır {grouped} dolara yıkandı. {grouped2} dolarınız kaldı."
 
+msgid "Garage."
+msgstr ""
+
+msgid "Home terminal shop discount applied."
+msgstr ""
+
 msgid "Shut down the engine"
 msgstr "Motoru kapat"
 
@@ -25407,6 +25651,43 @@ msgstr ""
 msgid "{described} The swap cost {f} minutes."
 msgstr "{described} Değişim {f} dakika sürdü."
 
+msgid "waiting for pickup opening"
+msgstr ""
+
+#. placeholders: {clock}
+#. one sentence of a longer line
+msgid "It is {clock}."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Ready to check in."
+msgstr ""
+
+#. placeholders: {f}
+#. one sentence of a longer line
+msgid "Waited {f} hours until pickup opening."
+msgstr ""
+
+#. placeholders: {f}, {clock}
+msgid ""
+"Waited {f} hours until pickup opening. It is {clock}. Ready to check in."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Choose Wait for pickup to rest until opening."
+msgstr ""
+
+#. placeholders: {when}, {f}
+#. one sentence of a longer line
+msgid "The freight is not ready until {when}, about {f} hours from now."
+msgstr ""
+
+#. placeholders: {when}, {f}
+msgid ""
+"The freight is not ready until {when}, about {f} hours from now. Choose "
+"Wait for pickup to rest until opening."
+msgstr ""
+
 msgid "shipper check-in"
 msgstr "yükleyicide kayıt"
 
@@ -25653,6 +25934,13 @@ msgstr "Rampa verildi."
 #. placeholders: {facility}
 msgid "Arrived at {facility}."
 msgstr "Varıldı: {facility}."
+
+#. placeholders: {when}, {f}
+msgid "Wait for pickup at {when} ({f} hours)"
+msgstr ""
+
+msgid "Rests off duty in the berth until the shipping office opens."
+msgstr ""
 
 msgid "Depart for destination"
 msgstr "Varış yerine doğru yola çık"
@@ -32183,11 +32471,19 @@ msgstr "Yakıt ve uyku molası planlandı"
 msgid "Food stop planned"
 msgstr "Yemek molası planlandı"
 
+msgid "Sleep stop planned, the last one before your cycle limit"
+msgstr ""
+
 msgid "Sleep stop planned, the last one before your sleep limit"
 msgstr "Uyku yeri planlandı, uyku sınırınızdan önceki son yer"
 
 msgid "Sleep stop planned"
 msgstr "Uyku yeri planlandı"
+
+msgid ""
+"Nearest sleep stop planned, but none is reachable before your cycle limit. "
+"Stop somewhere safe sooner"
+msgstr ""
 
 msgid ""
 "Nearest sleep stop planned, but none is reachable before your hours limit. "
@@ -33575,6 +33871,11 @@ msgid ""
 "{reputation_text}"
 msgstr ""
 "Sevkiyat güveni bonusu: itibarınız için {grouped} dolar: {reputation_text}"
+
+#. placeholders: {destination}
+msgid ""
+"Second leg of your tour to {destination} is waiting on the dispatch board."
+msgstr ""
 
 #. placeholders: {f}
 msgid " Receiver service after check-in took {f} hours."
@@ -35977,6 +36278,12 @@ msgstr "bir motel odası"
 msgid " more"
 msgstr " daha"
 
+msgid "A full 8-hour sleep resets your driving hours."
+msgstr ""
+
+msgid "A full 10-hour sleep resets your driving hours."
+msgstr ""
+
 msgid ""
 "A full 8-hour sleep resets your driving hours and legal driving window."
 msgstr ""
@@ -35997,11 +36304,23 @@ msgstr ""
 "geri vermez. Bölünmüş uykuyu eşlemek verebilir."
 
 msgid ""
+"This rest alone does not restore driving time. Pairing the split can."
+msgstr ""
+
+msgid ""
 "This sleep alone does not restore driving time. Your legal driving window "
 "keeps counting until the split is paired."
 msgstr ""
 "Bu uyku tek başına sürüş süresini geri vermez. Bölünmüş uyku eşlenene kadar "
 "yasal sürüş pencereniz işlemeye devam eder."
+
+msgid ""
+"This sleep alone does not restore driving time until the split is paired."
+msgstr ""
+
+#. placeholders: {f}
+msgid "Afterward, driving allowance is {f} hours."
+msgstr "Sonrasında sürüş hakkınız {f} saat."
 
 #. placeholders: {f}
 msgid ""
@@ -36009,11 +36328,6 @@ msgid ""
 "closed."
 msgstr ""
 "Sonrasında sürüş hakkınız {f} saat, ama yasal sürüş pencereniz kapalı."
-
-#. placeholders: {f}
-#. one sentence of a longer line
-msgid "Afterward, driving allowance is {f} hours."
-msgstr "Sonrasında sürüş hakkınız {f} saat."
 
 #. placeholders: {f}, {f2}, {cutoff}
 msgid ""
@@ -40289,6 +40603,10 @@ msgstr " saat {clock_text} itibarıyla"
 msgid " at {location}"
 msgstr " konum: {location}"
 
+#. placeholders: {name}
+msgid "Times in {name}."
+msgstr ""
+
 msgid "Off duty. No logbook entries yet."
 msgstr "Görev dışı. Henüz sürüş defteri kaydı yok."
 
@@ -41370,6 +41688,12 @@ msgstr "{g} kat"
 msgid "off (developer)"
 msgstr "kapalı, geliştirici"
 
+msgid "Rare"
+msgstr ""
+
+msgid "Normal"
+msgstr ""
+
 msgid "Chill"
 msgstr ""
 
@@ -42021,13 +42345,20 @@ msgid "Hours of service: {hos_label}"
 msgstr "Çalışma ve dinlenme süreleri: {hos_label}"
 
 msgid ""
-"Realistic: full hours rules and normal road hazards. Relaxed: the same "
-"11-hour drive, 14-hour window, and 30-minute break, with lighter fines, "
-"fewer inspections, and rare road hazards."
+"Relaxed: 11-hour drive limit, 30-minute break, and 10-hour sleep reset (8 "
+"in Canada), with lighter fines, fewer inspections, and no 14-hour shift "
+"window or weekly cap. Realistic: full 11-hour drive, 14-hour shift window, "
+"30-minute break, and 70-hour 8-day cycle."
 msgstr ""
-"Gerçekçi: tam süre kuralları ve normal yol tehlikeleri. Rahat: aynı 11 "
-"saatlik sürüş, 14 saatlik pencere ve 30 dakikalık mola, ama daha hafif "
-"cezalar, daha az denetim ve seyrek yol tehlikeleri."
+
+#. placeholders: {road_hazards_label}
+msgid "Road hazards: {road_hazards_label}"
+msgstr ""
+
+msgid ""
+"Normal keeps standard random road hazards like debris, wildlife, and sudden "
+"obstructions ahead. Rare makes random road hazards much less frequent."
+msgstr ""
 
 #. placeholders: {else}
 msgid "Hours of service planning hints: {else}"
@@ -50913,6 +51244,15 @@ msgstr "{count} santimetre"
 
 msgid "{count} centimeter"
 msgstr "{count} santimetre"
+
+#~ msgid ""
+#~ "Realistic: full hours rules and normal road hazards. Relaxed: the same "
+#~ "11-hour drive, 14-hour window, and 30-minute break, with lighter fines, "
+#~ "fewer inspections, and rare road hazards."
+#~ msgstr ""
+#~ "Gerçekçi: tam süre kuralları ve normal yol tehlikeleri. Rahat: aynı 11 "
+#~ "saatlik sürüş, 14 saatlik pencere ve 30 dakikalık mola, ama daha hafif "
+#~ "cezalar, daha az denetim ve seyrek yol tehlikeleri."
 
 #~ msgid ""
 #~ "; board_mode {mode_key}; board_offer {offer}; board_reason {reason}; "
