@@ -51,14 +51,18 @@ impl<'w> JobBoard<'w> {
                 self.market_day = Some(opts.market_day);
             }
         }
-        if !opts.home_city.trim().is_empty() {
-            let key = self.world.resolve_city_key(opts.home_city);
-            if !key.is_empty() {
-                self.home_city = Some(key);
-            }
-        } else if !opts.home_terminal_city.trim().is_empty() {
-            let key = self.world.resolve_city_key(opts.home_terminal_city);
-            if !key.is_empty() {
+        // A home set with `with_home_city` came from
+        // `home_base::home_time_target` and stands. Otherwise the terminal
+        // comes first, the same order as that function, so the board and
+        // the homeward line never steer to two different homes.
+        if self.home_city.is_none() {
+            let raw = if !opts.home_terminal_city.trim().is_empty() {
+                opts.home_terminal_city
+            } else {
+                opts.home_city
+            };
+            let key = self.world.resolve_city_key(raw);
+            if !raw.trim().is_empty() && !key.is_empty() {
                 self.home_city = Some(key);
             }
         }

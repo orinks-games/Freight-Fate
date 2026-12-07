@@ -390,7 +390,19 @@ impl JobBoardState {
     }
 
     fn describe(&self, ctx: &GameContext, job: &Job, index: Option<usize>) -> String {
-        describe_job(ctx, self.jobs.len(), job, index)
+        let shared = details::home_note_on_every_row(ctx, &self.jobs);
+        details::describe_board_row(ctx, self.jobs.len(), job, index, shared)
+    }
+
+    /// A row whose recommendation already says it heads home leaves out
+    /// "This load works you toward home." as well.
+    fn describe_row(&self, ctx: &GameContext, job: &Job, index: usize) -> String {
+        let says_home = matches!(
+            self.board.recommendation,
+            Some(r) if r.index == index - 1 && r.reason == FitReason::TowardHome
+        );
+        let hide_home = says_home || details::home_note_on_every_row(ctx, &self.jobs);
+        details::describe_board_row(ctx, self.jobs.len(), job, Some(index), hide_home)
     }
 
     fn announce_assignment(&mut self, ctx: &mut GameContext) {
@@ -580,7 +592,7 @@ impl JobBoardState {
     }
 
     fn job_label(&self, ctx: &GameContext, job: &Job, index: usize) -> String {
-        let label = self.describe(ctx, job, Some(index));
+        let label = self.describe_row(ctx, job, index);
         let is_tour_leg2 =
             job.tour_leg_number == 2 || held_load::tour_index(profile(ctx)) == Some(index - 1);
         let with_rec = match self.board.recommendation {
@@ -1271,13 +1283,16 @@ impl TourOfferState {
     }
 
     fn choose(&mut self, ctx: &mut GameContext, take_whole_tour: bool) {
+        use ff_core::models::jobs::tour::{PlannedTourEvent, PlannedTourState};
         let mut chosen = self.job.clone();
-        if take_whole_tour {
-            chosen.tour_leg_number = 1;
+        let event = if take_whole_tour {
+            PlannedTourEvent::TourAccepted
         } else {
-            chosen.tour_next_leg = None;
-            chosen.tour_leg_number = 0;
-        }
+            PlannedTourEvent::FirstLegOnlyAccepted
+        };
+        PlannedTourState::Inactive
+            .next(event)
+            .write_job(&mut chosen);
         // Back to the board without re-entering it: the dispatch line that
         // follows is the answer, and the board's own opening would only be
         // cut off by it.

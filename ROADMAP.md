@@ -5055,12 +5055,18 @@ remain planned or explicitly deferred.
       and its own pay/HOS rules are still design work. Local carriers and
       their shorter distance caps below are not this second board.
 - [x] **Freight with a geography** (owner, 2026-10-26). `data/freight_geography.json`
-      covers all 16 regions with `derived` FHWA FAF5 base indices plus `assumed`
+      covers all 16 regions with `assumed` base indices (hand-set to FAF5's
+      broad pattern, relabelled 2026-12-07; no FAF5 figures went in) plus `assumed`
       `produce`, `harvest`, and `holiday_retail` layers. `ff_core::models::freight_geography`
       applies `0.85x..=1.20x` directional lane-rate multipliers, `[0.65, 1.35]`
       destination weights, seeded drift in `[-0.08, +0.08]`, and
       `scale_board_offer_count`; `JobBoard` and `Market::{summary_for_region, headline_for_region}`
       drive city board sizing and the Market Watch regional demand line.
+- [ ] (Found along the way) Derive the regional freight indices from FAF5.
+      The base indices in `data/freight_geography.json` are hand-set and
+      labelled assumed (PR 951 review, 2026-12-07). Compute them from FAF5
+      truck tonnage by origin and destination region, record the inputs and
+      formula, and relabel them derived.
 - [x] **A dispatcher who plans ahead** (owner, 2026-10-26). `dispatch_fit`
       scores reload outbound balance and directional lane-rate multipliers;
       homeward steering prioritizes loads toward home near home time and adds

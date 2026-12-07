@@ -57,18 +57,15 @@ pub(super) fn truck_away(ctx: &GameContext) -> bool {
         .is_some_and(|c| truck_is_away(ctx.world, c, &p.current_city))
 }
 
-/// The home city or terminal dispatch steers toward near the end of a week
-/// (`home_city` when set, else `home_terminal_city`).
+/// The home terminal or city dispatch steers toward near the end of a week
+/// ([`ff_core::models::home_base::home_time_target`]).
 pub(super) fn home_target_city(world: &ff_core::data::world::World, p: &Profile) -> Option<String> {
-    let raw = if !p.home_city.trim().is_empty() {
-        &p.home_city
-    } else if p.hiring_carrier().is_some() && !p.home_terminal_city.trim().is_empty() {
-        &p.home_terminal_city
-    } else {
-        return None;
-    };
-    let resolved = world.resolve_city_key(raw);
-    world.cities.contains_key(&resolved).then_some(resolved)
+    ff_core::models::home_base::home_time_target(
+        world,
+        &p.home_terminal_city,
+        &p.home_city,
+        p.hiring_carrier().is_some(),
+    )
 }
 
 /// True when the driver is away from home and nearing home time (either low

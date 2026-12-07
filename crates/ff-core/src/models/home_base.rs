@@ -275,6 +275,28 @@ pub fn carrier_home_terminal(
         })
 }
 
+/// Where home time steers the truck: the home terminal for a driver with a
+/// carrier, else the home city. Dispatch's scoring, the board's "heads
+/// toward your home terminal" and the homeward note all ask this one
+/// question, so they never point at two different homes. `None` when
+/// neither resolves to a city on the map.
+pub fn home_time_target(
+    world: &World,
+    home_terminal_city: &str,
+    home_city: &str,
+    has_carrier: bool,
+) -> Option<String> {
+    let raw = if has_carrier && !home_terminal_city.trim().is_empty() {
+        home_terminal_city
+    } else if !home_city.trim().is_empty() {
+        home_city
+    } else {
+        return None;
+    };
+    let key = world.resolve_city_key(raw);
+    world.cities.contains_key(&key).then_some(key)
+}
+
 /// Whether the truck is in the driver's home city or home terminal city for
 /// a free home restart: true when `current_city` resolves to a non-empty
 /// `home_city` or a non-empty `home_terminal_city`.
@@ -669,6 +691,24 @@ mod tests {
             "chicago_il_us"
         )
         .is_none());
+    }
+
+    #[test]
+    fn test_home_time_steers_to_the_terminal_for_a_carrier_driver() {
+        let world = crate::data::world::get_world();
+        assert_eq!(
+            home_time_target(world, "chicago_il_us", "minneapolis_mn_us", true).as_deref(),
+            Some("chicago_il_us")
+        );
+        assert_eq!(
+            home_time_target(world, "chicago_il_us", "minneapolis_mn_us", false).as_deref(),
+            Some("minneapolis_mn_us")
+        );
+        assert_eq!(
+            home_time_target(world, "", "minneapolis_mn_us", true).as_deref(),
+            Some("minneapolis_mn_us")
+        );
+        assert_eq!(home_time_target(world, "", "", true), None);
     }
 
     #[test]

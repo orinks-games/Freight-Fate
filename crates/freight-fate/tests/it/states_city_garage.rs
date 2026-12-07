@@ -510,6 +510,36 @@ fn test_home_terminal_garage_announces_discount_once_and_discounts_all_services(
 }
 
 #[test]
+fn test_home_terminal_discount_is_said_on_the_first_garage_visit_of_a_stay() {
+    use freight_fate::states::city::CityMenuState;
+
+    let mut app = TestApp::new();
+    career(&mut app, "Discount Stay", "Chicago");
+    {
+        let p = profile_mut(&mut app);
+        p.business_status = LEASED_OWNER_OPERATOR.to_string();
+        p.owned_trucks = vec!["rig".to_string()];
+    }
+    let terminal = CityMenuState::new(&app.ctx, false);
+    app.push_state(terminal);
+    let said = |app: &TestApp| {
+        app.main_lines()
+            .iter()
+            .filter(|l| l.as_str() == "Home terminal shop discount applied.")
+            .count()
+    };
+
+    app.clear_speech();
+    select::<CityMenuState>(&mut app, "Garage");
+    assert_eq!(said(&app), 1, "{:?}", app.main_lines());
+    key(&mut app, Key::Escape);
+
+    app.clear_speech();
+    select::<CityMenuState>(&mut app, "Garage");
+    assert_eq!(said(&app), 0, "{:?}", app.main_lines());
+}
+
+#[test]
 fn test_company_driver_at_home_terminal_does_not_announce_shop_discount() {
     let mut app = TestApp::new();
     career(&mut app, "Company Home", "Chicago");

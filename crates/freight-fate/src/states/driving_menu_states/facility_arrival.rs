@@ -225,8 +225,14 @@ impl FacilityArrivalState {
                         &location,
                     );
                     let mode = ctx.settings.hos_mode.clone();
-                    let out_of_hours =
-                        !hos::is_non_enforced(&mode) && hos_of(ctx).raw_in_violation(&mode);
+                    // The grace covers an empty drive to safe parking, and
+                    // only an owner-operator drives empty: a company
+                    // driver's truck goes where dispatch sends it, so the
+                    // grace line would offer a drive the terminal has no
+                    // row for (PR 951 drive).
+                    let out_of_hours = !hos::is_non_enforced(&mode)
+                        && hos_of(ctx).raw_in_violation(&mode)
+                        && is_owner_operator(&profile_of(ctx).business_status);
                     let notice = hos_mut_of(ctx).apply_safe_parking_event(
                         hos::SafeParkingEvent::ReceiverUnloadFinished { out_of_hours },
                     );

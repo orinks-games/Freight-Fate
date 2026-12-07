@@ -447,12 +447,14 @@ pub(crate) fn dispatch_board_jobs(ctx: &mut GameContext) -> (Vec<Job>, String) {
             compatible.extend(p.visible_owned_trailers());
             board = board.with_trailer_programs(compatible);
         }
-        let home = if !p.home_terminal_city.trim().is_empty() {
-            p.home_terminal_city.as_str()
-        } else {
-            p.home_city.as_str()
-        };
-        board = board.with_home_city(home);
+        if let Some(home) = ff_core::models::home_base::home_time_target(
+            ctx.world,
+            &p.home_terminal_city,
+            &p.home_city,
+            p.hiring_carrier().is_some(),
+        ) {
+            board = board.with_home_city(&home);
+        }
     }
     let mut lever_note = String::new();
     let mut jobs: Option<Vec<Job>> = None;

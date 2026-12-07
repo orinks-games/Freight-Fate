@@ -1532,36 +1532,33 @@ pub fn apply(ctx: &mut GameContext, scenario: &Scenario) -> Result<Vec<String>, 
                             .and_then(job_from_payload);
                         if let Some(mut job) = maybe_job {
                             ff_core::models::jobs::normalize_job_cities(&mut job, world);
-                            if state == PlannedTourState::FirstLegActive {
-                                job.tour_leg_number = 1;
-                                if job.tour_next_leg.is_none() {
-                                    let dest = world.resolve_city_key(&job.destination);
-                                    let leg2 = JobBoard::seeded(world, 7)
-                                        .offers(
-                                            &dest,
-                                            &endorsement_refs,
-                                            OfferOptions {
-                                                count: 3,
-                                                level,
-                                                market: Some(&market),
-                                                carrier_key: Some(&carrier_key),
-                                                lane_authority: Some(lane_authority),
-                                                ..OfferOptions::default()
-                                            },
-                                        )
-                                        .into_iter()
-                                        .next()
-                                        .map(|mut next| {
-                                            ff_core::models::jobs::normalize_job_cities(
-                                                &mut next, world,
-                                            );
-                                            next
-                                        });
-                                    job.tour_next_leg = leg2.map(Box::new);
-                                }
-                            } else {
-                                job.tour_leg_number = 2;
-                                job.tour_next_leg = None;
+                            state.write_job(&mut job);
+                            if state == PlannedTourState::FirstLegActive
+                                && job.tour_next_leg.is_none()
+                            {
+                                let dest = world.resolve_city_key(&job.destination);
+                                let leg2 = JobBoard::seeded(world, 7)
+                                    .offers(
+                                        &dest,
+                                        &endorsement_refs,
+                                        OfferOptions {
+                                            count: 3,
+                                            level,
+                                            market: Some(&market),
+                                            carrier_key: Some(&carrier_key),
+                                            lane_authority: Some(lane_authority),
+                                            ..OfferOptions::default()
+                                        },
+                                    )
+                                    .into_iter()
+                                    .next()
+                                    .map(|mut next| {
+                                        ff_core::models::jobs::normalize_job_cities(
+                                            &mut next, world,
+                                        );
+                                        next
+                                    });
+                                job.tour_next_leg = leg2.map(Box::new);
                             }
                             trip.insert("job".into(), Value::Object(job_payload(&job)));
                         }

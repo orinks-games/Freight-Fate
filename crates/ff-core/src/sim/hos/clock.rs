@@ -1581,6 +1581,17 @@ impl HosClock {
         }
     }
 
+    /// Alt A's note when the shift is spent. Under safe-parking grace the
+    /// driver may still roll to the nearest rest stop, and the readout says
+    /// so: "Out of hours." alone read as parked for the night.
+    fn out_of_hours_note(&self) -> &'static str {
+        if self.safe_parking_grace == SafeParkingGrace::Active {
+            "Out of hours. Safe-parking grace active to the nearest rest stop."
+        } else {
+            "Out of hours."
+        }
+    }
+
     /// Alt A: how much of this shift is spent -- not the hours on this run.
     pub fn wheel_time_summary(&self, mode: &str, terse: bool) -> String {
         if let Some(rule_limits) = self.non_us_limits() {
@@ -1606,7 +1617,7 @@ impl HosClock {
             let note = if limits(mode).is_none() {
                 ENFORCEMENT_OFF
             } else if self.shift_over_kind(mode).is_some() {
-                "Out of hours."
+                self.out_of_hours_note()
             } else {
                 ""
             };
@@ -1634,7 +1645,7 @@ impl HosClock {
         let note = if limits(mode).is_none() {
             ENFORCEMENT_OFF
         } else if self.shift_over_kind(mode).is_some() {
-            "Out of hours."
+            self.out_of_hours_note()
         } else if self.hours_left(mode).2 <= 0.0 {
             "Your 30-minute break is overdue."
         } else {

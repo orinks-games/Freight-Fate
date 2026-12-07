@@ -116,10 +116,22 @@ fn home_time_due_steers_board_toward_home_terminal_with_lane_note() {
         "{}",
         rows[1]
     );
+    // The recommendation names the homeward heading, so the row does not
+    // say it again; the partway load, not recommended, still carries it.
     assert!(
-        rows[1].contains("This load works you toward home."),
+        !rows[1].contains("This load works you toward home."),
         "{}",
         rows[1]
+    );
+    assert!(
+        rows[2].contains("This load works you toward home."),
+        "{}",
+        rows[2]
+    );
+    assert!(
+        !rows[0].contains("This load works you toward home."),
+        "{}",
+        rows[0]
     );
 
     // JobDetailState carries "This load works you toward home." and destination note.
@@ -136,6 +148,46 @@ fn home_time_due_steers_board_toward_home_terminal_with_lane_note() {
         detail_lines
             .iter()
             .any(|l| l == "Ends at your home terminal."),
+        "{detail_lines:?}"
+    );
+}
+
+#[test]
+fn a_homeward_note_every_row_shares_stays_off_the_rows() {
+    // From Minneapolis with home in Chicago, two loads that both head home
+    // and one that does not: the note marks the two. With only the two on
+    // the board, it tells the driver nothing, and no row says it.
+    let mut app = TestApp::new();
+    let mut p = Profile::named_in("Home Driver", "Minneapolis");
+    p.business_status = COMPANY_DRIVER.to_string();
+    p.carrier_key = "northstar".to_string();
+    p.home_terminal_city = "chicago_il_us".to_string();
+    p.career.deliveries = 12;
+    p.career.reputation = 85.0;
+    p.career.xp = ff_core::models::career::LEVEL_XP[9];
+    p.hos.cycle_entries.push(CycleEntry {
+        end_min: p.hos.cycle_clock_min,
+        on_duty_min: 55.0 * 60.0,
+    });
+    app.ctx.profile = Some(p);
+    app.ctx.settings.hos_mode = "realistic".to_string();
+
+    let home = make_load("minneapolis_mn_us", "chicago_il_us", 410.0, 1500.0, 18.0);
+    let partway = make_load("minneapolis_mn_us", "milwaukee_wi_us", 340.0, 2600.0, 16.0);
+    let board = JobBoardState::new(&app.ctx, vec![home, partway]);
+    app.push_state(board);
+    let rows = labels::<JobBoardState>(&app);
+    for row in rows.iter().take(2) {
+        assert!(!row.contains("This load works you toward home."), "{row}");
+    }
+
+    // Job details still read it.
+    app.dispatch_to_state(&InputEvent::key(Key::F1));
+    let detail_lines = labels::<JobDetailState>(&app);
+    assert!(
+        detail_lines
+            .iter()
+            .any(|l| l == "This load works you toward home."),
         "{detail_lines:?}"
     );
 }
@@ -358,7 +410,7 @@ fn tomorrow_morning_pickup_guides_wait_at_facility_and_recovers_hos() {
 }
 
 #[test]
-fn owner_operator_load_board_shows_destination_market_and_lane_rate_in_plain_words() {
+fn owner_operator_job_details_carry_destination_market_and_lane_rate_off_the_row() {
     let mut app = TestApp::new();
     let mut p = Profile::named_in("Owner Board", "Chicago");
     p.business_status = INDEPENDENT_AUTHORITY.to_string();
@@ -379,8 +431,9 @@ fn owner_operator_load_board_shows_destination_market_and_lane_rate_in_plain_wor
         0,
     )
     .unwrap();
-    assert!(row.contains(&expected_line), "{row}");
-    assert!(row.contains("Strong lane rate."), "{row}");
+    // The row stays short: the market and lane rate are in Job details.
+    assert!(!row.contains(&expected_line), "{row}");
+    assert!(!row.contains("lane rate"), "{row}");
 
     app.dispatch_to_state(&InputEvent::key(Key::F1));
     let detail_lines = labels::<JobDetailState>(&app);

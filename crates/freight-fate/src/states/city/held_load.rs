@@ -9,6 +9,7 @@
 use serde_json::{Map, Value};
 
 use ff_core::data::world::World;
+use ff_core::models::jobs::tour::PlannedTourState;
 use ff_core::models::jobs::{job_from_payload, job_payload, normalize_job_cities, plan_hos, Job};
 use ff_core::models::profile::Profile;
 
@@ -115,8 +116,7 @@ const TOUR_INDEX: &str = "tour_index";
 pub(crate) fn stage_tour_continuation(p: &mut Profile, world: &World, next_job: &Job) {
     let mut staged = next_job.clone();
     normalize_job_cities(&mut staged, world);
-    staged.tour_leg_number = 2;
-    staged.tour_next_leg = None;
+    PlannedTourState::SecondLegWaiting.write_job(&mut staged);
     let mut entry = Map::new();
     entry.insert(
         "city".into(),
@@ -159,8 +159,7 @@ pub(crate) fn tour_load(p: &Profile, world: &World) -> Option<Job> {
     }
     let mut job = job_from_payload(entry.get("job")?.as_object()?)?;
     normalize_job_cities(&mut job, world);
-    job.tour_leg_number = 2;
-    job.tour_next_leg = None;
+    PlannedTourState::SecondLegWaiting.write_job(&mut job);
     if job.origin != here || !job_origin_exists(&job, world) {
         return None;
     }
@@ -175,8 +174,7 @@ pub(crate) fn carry_tour_onto_board(
     cache: &mut Map<String, Value>,
     keep: impl Fn(&Job) -> bool,
 ) {
-    tour_job.tour_leg_number = 2;
-    tour_job.tour_next_leg = None;
+    PlannedTourState::SecondLegWaiting.write_job(&mut tour_job);
     let payload = Value::Object(job_payload(&tour_job));
     let same = |job: &Job| Value::Object(job_payload(job)) == payload;
     let origin = tour_job.origin.clone();

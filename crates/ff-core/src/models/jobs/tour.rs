@@ -66,6 +66,26 @@ impl PlannedTourState {
     }
 }
 
+impl PlannedTourState {
+    /// Write this state into a load's tour fields. Game code moves a tour
+    /// with [`Self::next`] and then this, never by setting the fields: the
+    /// fields are where the state is kept, and [`planned_tour_state`] reads
+    /// it back from them.
+    pub fn write_job(self, job: &mut Job) {
+        match self {
+            PlannedTourState::Inactive => {
+                job.tour_leg_number = 0;
+                job.tour_next_leg = None;
+            }
+            PlannedTourState::FirstLegActive => job.tour_leg_number = 1,
+            PlannedTourState::SecondLegWaiting | PlannedTourState::SecondLegActive => {
+                job.tour_leg_number = 2;
+                job.tour_next_leg = None;
+            }
+        }
+    }
+}
+
 /// Derive the live [`PlannedTourState`] from the active job (or persisted active
 /// trip payload when in a city/pickup screen) and `dispatch_board_cache`.
 pub fn planned_tour_state(
@@ -172,6 +192,45 @@ mod tests {
         for ((state, event), want) in expected {
             assert_eq!(state.next(event), want, "{state:?} + {event:?}");
         }
+    }
+
+    #[test]
+    fn each_state_written_to_a_load_reads_back_as_itself() {
+        let next = Job::new(
+            crate::models::jobs::cargo_type("food").expect("food"),
+            10.0,
+            "b",
+            "x",
+            "c",
+            100.0,
+            500.0,
+            10.0,
+        );
+        let mut job = next.clone();
+        job.tour_next_leg = Some(Box::new(next));
+        let p = Profile::named_in("Tour", "chicago_il_us");
+
+        let accepted = PlannedTourState::Inactive.next(PlannedTourEvent::TourAccepted);
+        accepted.write_job(&mut job);
+        assert_eq!(planned_tour_state(&p, Some(&job), None), accepted);
+
+        let leg2 = accepted.next(PlannedTourEvent::FirstLegSettled);
+        let mut second = (**job.tour_next_leg.as_ref().unwrap()).clone();
+        leg2.next(PlannedTourEvent::SecondLegAccepted)
+            .write_job(&mut second);
+        assert_eq!(
+            planned_tour_state(&p, Some(&second), None),
+            PlannedTourState::SecondLegActive
+        );
+
+        PlannedTourState::Inactive
+            .next(PlannedTourEvent::FirstLegOnlyAccepted)
+            .write_job(&mut job);
+        assert!(job.tour_next_leg.is_none());
+        assert_eq!(
+            planned_tour_state(&p, Some(&job), None),
+            PlannedTourState::Inactive
+        );
     }
 
     #[test]

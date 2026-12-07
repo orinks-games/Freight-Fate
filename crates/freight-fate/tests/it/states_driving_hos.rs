@@ -2184,6 +2184,8 @@ fn test_safe_parking_grace_after_unload_protects_empty_return_until_passed_stop_
     let drive = harness.shared_driving().expect("active drive");
     {
         let p = harness.app.ctx.profile.as_mut().expect("a career");
+        // The grace covers an empty drive, which only an owner-operator makes.
+        p.business_status = ff_core::models::business::LEASED_OWNER_OPERATOR.to_string();
         // Leave 5 minutes in the 14-hour window so receiver unloading runs
         // past the limit on duty.
         p.hos.on_duty(14.0 * 60.0 - 5.0);
@@ -2360,6 +2362,42 @@ fn test_safe_parking_grace_after_unload_protects_empty_return_until_passed_stop_
 
 /// A lot full tonight is no safe parking. Driving on from one, or past one,
 /// keeps safe-parking grace; passing a lot with room ends it.
+#[test]
+fn test_a_company_driver_unloading_past_hours_gets_no_grace_line() {
+    // A company driver cannot drive empty from the terminal, so a grace to
+    // the nearest rest stop would offer a drive with no row to start it.
+    let mut harness = a_drive("Company Grace");
+    harness.app.ctx.settings.hos_mode = "realistic".to_string();
+    let drive = harness.shared_driving().expect("active drive");
+    {
+        let p = harness.app.ctx.profile.as_mut().expect("a career");
+        p.business_status = ff_core::models::business::COMPANY_DRIVER.to_string();
+        p.hos.on_duty(14.0 * 60.0 - 5.0);
+    }
+    harness.with_drive(|d, _| {
+        d.trip.truck.velocity_mps = 0.0;
+    });
+    harness
+        .app
+        .replace_state(FacilityArrivalState::with_drive(DriveRef::of(&drive)));
+    harness.clear_speech();
+    let primary = harness.menu_labels()[0].clone();
+    harness.select_menu_item(&primary);
+    harness.finish_timed_state();
+
+    assert!(harness.state_is::<ArrivalState>());
+    let p = harness.app.ctx.profile.as_ref().expect("a career");
+    assert!(p.hos.raw_in_violation("realistic"));
+    assert_eq!(p.hos.safe_parking_grace, SafeParkingGrace::Inactive);
+    assert!(
+        !spoken(&harness)
+            .iter()
+            .any(|line| line.contains("Safe-parking grace")),
+        "{:?}",
+        spoken(&harness)
+    );
+}
+
 #[test]
 fn test_safe_parking_grace_survives_a_full_lot() {
     let mut harness = a_drive("Grace Full Lot");
