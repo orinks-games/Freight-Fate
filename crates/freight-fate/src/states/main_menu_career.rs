@@ -271,7 +271,7 @@ pub const ALASKA_PICKER_REGION: &str = "alaska";
 /// The region a home city is listed under in the picker: Alaska and each
 /// Canadian province group have rows of their own, worked out from the
 /// state or province; every other city its weather region.
-fn picker_region(city: &ff_core::data::world_models::City) -> String {
+pub(crate) fn picker_region(city: &ff_core::data::world_models::City) -> String {
     if city.state_code.eq_ignore_ascii_case("AK") {
         ALASKA_PICKER_REGION.to_string()
     } else if let Some(group) = city

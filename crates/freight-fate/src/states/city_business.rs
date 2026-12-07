@@ -55,6 +55,8 @@ pub struct BusinessStatusState {
     /// "Go back to company driving" was pressed once; the next press on it
     /// does it. Hands back every tractor, so it is never a single Enter.
     return_armed: bool,
+    /// "Move home base" was pressed once; the next press spends the fee and relocates.
+    relocate_armed: bool,
     /// The ownership stage this screen was last opened on. Coming back to it
     /// on another stage (the buy-in bought a tractor) rebuilds every row, so
     /// focus goes to the top rather than onto whatever row now sits there.
@@ -75,6 +77,7 @@ impl BusinessStatusState {
                  terminal.",
             ),
             return_armed: false,
+            relocate_armed: false,
             entered_stage: None,
         }
     }
@@ -88,20 +91,56 @@ impl BusinessStatusState {
 
     fn summary(&mut self, ctx: &mut GameContext) {
         self.return_armed = false;
+        self.relocate_armed = false;
         let text = business_status_summary(profile(ctx));
         ctx.say(&text);
     }
 
     fn rank_status(&mut self, ctx: &mut GameContext) {
         self.return_armed = false;
+        self.relocate_armed = false;
         let text = business_path_label(profile(ctx));
         ctx.say(&text);
     }
 
     fn next_unlock(&mut self, ctx: &mut GameContext) {
         self.return_armed = false;
+        self.relocate_armed = false;
         let text = next_business_unlock(profile(ctx));
         ctx.say(&text);
+    }
+
+    fn relocate_home_base(&mut self, ctx: &mut GameContext) {
+        self.return_armed = false;
+        if !self.relocate_armed {
+            self.relocate_armed = true;
+            let here = ctx.world.spoken_city(&profile(ctx).current_city, None);
+            ctx.audio.play("ui/warning");
+            if ctx.touch_hints() {
+                ctx.say(&format!(
+                    "Move your home base to {here} for {} dollars? Double tap again to confirm.",
+                    fmt_grouped(ff_core::models::home_base::DOMICILE_RELOCATION_FEE, 0)
+                ));
+            } else {
+                ctx.say(&format!(
+                    "Move your home base to {here} for {} dollars? Press Enter again to confirm.",
+                    fmt_grouped(ff_core::models::home_base::DOMICILE_RELOCATION_FEE, 0)
+                ));
+            }
+            return;
+        }
+        self.relocate_armed = false;
+        match crate::states::city::relocate_home_base_here(ctx) {
+            Ok(msg) => {
+                ctx.audio.play("ui/notify");
+                self.refresh(ctx, true);
+                ctx.say(&msg);
+            }
+            Err(err) => {
+                ctx.audio.play("ui/error");
+                ctx.say(&err);
+            }
+        }
     }
 
     /// The driver says no to the buy-in and means it: the row stays, the
@@ -321,9 +360,35 @@ impl Menu for BusinessStatusState {
         if self.entered_stage.is_some_and(|was| was != stage) {
             self.menu.index = 0;
             self.return_armed = false;
+            self.relocate_armed = false;
         }
         self.entered_stage = Some(stage);
         default_enter(self, ctx);
+    }
+
+    fn move_by(&mut self, ctx: &mut GameContext, delta: i64) {
+        self.return_armed = false;
+        self.relocate_armed = false;
+        let core = self.menu_mut();
+        if core.items.is_empty() {
+            return;
+        }
+        let n = core.items.len() as i64;
+        core.index = ((core.index as i64 + delta).rem_euclid(n)) as usize;
+        ctx.audio.play("ui/menu_move");
+        self.speak_current(ctx);
+    }
+
+    fn jump(&mut self, ctx: &mut GameContext, index: usize) {
+        self.return_armed = false;
+        self.relocate_armed = false;
+        let core = self.menu_mut();
+        if core.items.is_empty() {
+            return;
+        }
+        core.index = index.min(core.items.len() - 1);
+        ctx.audio.play("ui/menu_move");
+        self.speak_current(ctx);
     }
 
     fn announce_entry(&mut self, ctx: &mut GameContext) {
@@ -414,6 +479,38 @@ impl Menu for BusinessStatusState {
                     ),
                 );
                 items.push(Self::border_authority_item(p));
+                if ff_core::models::home_base::can_relocate_home_base(
+                    ctx.world,
+                    &p.business_status,
+                    p.base_country(),
+                    &p.current_city,
+                    &p.home_city,
+                    &p.home_terminal_city,
+                ) {
+                    let here_name = ctx.world.spoken_city(&p.current_city, None);
+                    let fee = fmt_grouped(ff_core::models::home_base::DOMICILE_RELOCATION_FEE, 0);
+                    items.push(
+                        MenuItem::new(
+                            Label::dynamic(move |s: &Self, ctx| {
+                                if s.relocate_armed && ctx.touch_hints() {
+                                    format!(
+                                        "Move home base to {here_name}: double tap again to confirm"
+                                    )
+                                } else if s.relocate_armed {
+                                    format!(
+                                        "Move home base to {here_name}: press Enter again to confirm"
+                                    )
+                                } else {
+                                    format!("Move home base to {here_name}: {fee} dollars")
+                                }
+                            }),
+                            |s: &mut Self, ctx| s.relocate_home_base(ctx),
+                        )
+                        .help(
+                            "Relocate your own-authority home base and terminal to this city.",
+                        ),
+                    );
+                }
             } else if has_authority_readiness(p) {
                 items.push(
                     MenuItem::new("Authority prep reserve: set", |s: &mut Self, ctx| {

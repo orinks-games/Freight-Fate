@@ -17,6 +17,7 @@
 
 mod clock;
 mod duty_log;
+mod personal_travel;
 mod pyjson;
 mod restart;
 mod safe_parking;
@@ -30,6 +31,7 @@ mod warnings;
 
 pub use clock::{CycleEntry, HosClock, HosEvent, HosLimit};
 pub use duty_log::{DutyLog, DutySegment, DutyTotals};
+pub use personal_travel::{PersonalTravelEvent, PersonalTravelState};
 pub use restart::{RestartOffer, RestartPlace};
 pub use safe_parking::{SafeParkingEvent, SafeParkingGrace, SafeParkingNotice};
 

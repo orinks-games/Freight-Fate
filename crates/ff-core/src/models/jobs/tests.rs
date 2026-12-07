@@ -2105,3 +2105,27 @@ fn a_longer_dispatched_road_is_paid_and_a_shorter_one_keeps_the_posted_pay() {
     empty.bobtail = true;
     assert!(!empty.rerate_for_dispatched_miles(150.0, 1.0));
 }
+
+#[test]
+fn personal_road_trip_job_round_trips_and_has_zero_deadline() {
+    let job = make_personal_road_trip_job(world(), "chicago_il_us", "phoenix_az_us")
+        .expect("Chicago -> Phoenix route exists");
+    assert!(job.bobtail);
+    assert!(!job.assigned);
+    assert!(job.personal_road_trip);
+    assert_eq!(job.deadline_game_h, 0.0);
+    assert_eq!(job.pay, 0.0);
+
+    let payload = job_payload(&job);
+    assert_eq!(payload.get("personal_road_trip"), Some(&json!(true)));
+    let loaded = job_from_payload(&payload).expect("personal road trip restores");
+    assert!(loaded.personal_road_trip);
+    assert!(loaded.bobtail);
+    assert_eq!(loaded.deadline_game_h, 0.0);
+
+    let repo = make_reposition_job(world(), "chicago_il_us", "gary_in_us", false, None)
+        .expect("reposition job");
+    assert!(!repo.personal_road_trip);
+    let repo_payload = job_payload(&repo);
+    assert!(!repo_payload.contains_key("personal_road_trip"));
+}

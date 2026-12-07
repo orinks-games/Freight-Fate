@@ -105,7 +105,22 @@ pub(super) fn describe_board_row(
             fmt_grouped(next.pay, 0),
         ));
     }
-    if !home_note_shared && fit::is_home_time_due(ctx.world, p, &ctx.settings.hos_mode) {
+    let goal_note = briefing::destination_goal_lane_note(ctx, job);
+    let same_city_as_goal = goal_note.is_some()
+        && p.hos
+            .destination_goal
+            .working_toward_city()
+            .is_some_and(|g| {
+                fit::home_target_city(ctx.world, p)
+                    .is_some_and(|h| h == ctx.world.resolve_city_key(g))
+            });
+    if let Some(note) = goal_note {
+        extras.push(note);
+    }
+    if !home_note_shared
+        && !same_city_as_goal
+        && fit::is_home_time_due(ctx.world, p, &ctx.settings.hos_mode)
+    {
         if let Some(note) = briefing::home_lane_note(ctx, job) {
             extras.push(note.to_string());
         }
@@ -305,6 +320,36 @@ impl JobDetailState {
                 s.distance_text(next.distance_mi, false),
                 fmt_grouped(next.pay, 0),
             ));
+        }
+        if let Some(note) = briefing::destination_goal_lane_note(ctx, job) {
+            lines.push(note);
+            if let Some(goal_raw) = p.hos.destination_goal.working_toward_city() {
+                let goal_key = world.resolve_city_key(goal_raw);
+                let here_key = world.resolve_city_key(&p.current_city);
+                let dest_key = world.resolve_city_key(job.receiver_city());
+                let goal_name = world
+                    .cities
+                    .get(&goal_key)
+                    .map_or("your requested city", |c| c.name.as_str());
+                if dest_key == goal_key {
+                    lines.push(format!(
+                        "Delivers directly to your requested destination, {goal_name}."
+                    ));
+                } else if let (Some(goal_c), Some(here_c), Some(dest_c)) = (
+                    world.cities.get(&goal_key),
+                    world.cities.get(&here_key),
+                    world.cities.get(&dest_key),
+                ) {
+                    let d_here = air_miles(here_c.lat, here_c.lon, goal_c.lat, goal_c.lon);
+                    let d_dest = air_miles(dest_c.lat, dest_c.lon, goal_c.lat, goal_c.lon);
+                    if d_here - d_dest >= 40.0 {
+                        let distance = s.distance_text(d_dest, false);
+                        lines.push(format!(
+                            "Works you toward {goal_name}, leaving you about {distance} away."
+                        ));
+                    }
+                }
+            }
         }
         if let Some(note) = briefing::home_lane_note(ctx, job) {
             let show_detail = fit::is_home_time_due(world, p, &ctx.settings.hos_mode);

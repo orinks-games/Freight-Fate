@@ -191,6 +191,11 @@ pub struct Scenario {
     /// Stage the planned two-load tour state (`inactive`, `first_leg_active`,
     /// `second_leg_waiting`, `second_leg_active`).
     pub planned_tour: Option<ff_core::models::jobs::tour::PlannedTourState>,
+    /// Stage the personal destination request: `"none"`, a city name/key,
+    /// `"working_toward:<city>"`, or `"arrived:<city>"`.
+    pub destination_goal: Option<String>,
+    /// Stage the owner-operator personal road trip state.
+    pub personal_travel: Option<ff_core::sim::hos::PersonalTravelState>,
     /// The city the truck delivered from to get here: the lane memory reads
     /// as one delivery from there to the parked city, which is what shapes
     /// the next board (the straight return damped, lanes recent both ways).
@@ -824,6 +829,53 @@ impl Scenario {
                         return Err(format!(
                             "planned_tour must be inactive, first_leg_active, \
                              second_leg_waiting or second_leg_active, not {other}"
+                        ))
+                    }
+                },
+            },
+            destination_goal: match args.get("destination_goal") {
+                None | Some(Value::Null) => None,
+                Some(Value::String(s)) => {
+                    let raw = s.trim();
+                    let lower = raw.to_ascii_lowercase();
+                    if raw.is_empty() || lower == "none" {
+                        Some("none".to_string())
+                    } else if let Some(rest) = lower
+                        .strip_prefix("working_toward:")
+                        .map(|_| &raw["working_toward:".len()..])
+                    {
+                        if rest.trim().is_empty() {
+                            return Err("destination_goal working_toward requires a city".to_string());
+                        }
+                        Some(format!("working_toward:{}", rest.trim()))
+                    } else if let Some(rest) = lower
+                        .strip_prefix("arrived:")
+                        .map(|_| &raw["arrived:".len()..])
+                    {
+                        if rest.trim().is_empty() {
+                            return Err("destination_goal arrived requires a city".to_string());
+                        }
+                        Some(format!("arrived:{}", rest.trim()))
+                    } else {
+                        Some(raw.to_string())
+                    }
+                }
+                Some(_) => return Err("destination_goal must be text".to_string()),
+            },
+            personal_travel: match text(args, "personal_travel")?.as_deref() {
+                None => None,
+                Some(word) => match word.to_ascii_lowercase().as_str() {
+                    "inactive" => Some(ff_core::sim::hos::PersonalTravelState::Inactive),
+                    "road_trip_active" => {
+                        Some(ff_core::sim::hos::PersonalTravelState::RoadTripActive)
+                    }
+                    "rest_required_before_dispatch" => {
+                        Some(ff_core::sim::hos::PersonalTravelState::RestRequiredBeforeDispatch)
+                    }
+                    other => {
+                        return Err(format!(
+                            "personal_travel must be inactive, road_trip_active or \
+                             rest_required_before_dispatch, not {other}"
                         ))
                     }
                 },
@@ -1568,6 +1620,57 @@ pub fn apply(ctx: &mut GameContext, scenario: &Scenario) -> Result<Vec<String>, 
         }
         notes.push(msg);
     }
+    if let Some(goal_raw) = &scenario.destination_goal {
+        use ff_core::models::destination_goal::{DestinationGoalEvent, DestinationGoalState};
+        let lower = goal_raw.to_ascii_lowercase();
+        let next_goal = if lower == "none" {
+            DestinationGoalState::None
+        } else if let Some(raw_city) = lower
+            .strip_prefix("working_toward:")
+            .map(|_| goal_raw["working_toward:".len()..].trim())
+        {
+            let resolved = resolve_city_forgiving(world, raw_city);
+            if !world.cities.contains_key(&resolved) {
+                return Err(format!("no city called {raw_city}"));
+            }
+            DestinationGoalState::WorkingToward { city: resolved }
+        } else if let Some(raw_city) = lower
+            .strip_prefix("arrived:")
+            .map(|_| goal_raw["arrived:".len()..].trim())
+        {
+            let resolved = resolve_city_forgiving(world, raw_city);
+            if !world.cities.contains_key(&resolved) {
+                return Err(format!("no city called {raw_city}"));
+            }
+            DestinationGoalState::Arrived { city: resolved }
+        } else {
+            let resolved = resolve_city_forgiving(world, goal_raw);
+            if !world.cities.contains_key(&resolved) {
+                return Err(format!("no city called {goal_raw}"));
+            }
+            let here = ctx
+                .profile
+                .as_ref()
+                .map(|p| world.resolve_city_key(&p.current_city))
+                .unwrap_or_default();
+            DestinationGoalState::None.next(DestinationGoalEvent::SetGoal {
+                city: resolved,
+                current_city: here,
+            })
+        };
+        let status = next_goal.status_value();
+        if let Some(p) = ctx.profile.as_mut() {
+            p.hos.destination_goal = next_goal;
+            p.dispatch_board_cache = None;
+        }
+        notes.push(format!("Destination request staged: {status}."));
+    }
+    if let Some(state) = scenario.personal_travel {
+        if let Some(p) = ctx.profile.as_mut() {
+            p.hos.personal_travel = state;
+        }
+        notes.push(format!("Personal travel state: {}.", state.key()));
+    }
     if let Some(on) = scenario.tilt_steering {
         ctx.settings.touch_tilt_steering = on;
         notes.push(format!("Tilt steering {}.", if on { "on" } else { "off" }));
@@ -1792,6 +1895,32 @@ mod tests {
         assert_eq!(
             tour.planned_tour,
             Some(ff_core::models::jobs::tour::PlannedTourState::SecondLegWaiting)
+        );
+
+        assert!(bad(r#"{"personal_travel": "bogus"}"#).contains("personal_travel"));
+        assert!(bad(r#"{"destination_goal": "working_toward:   "}"#).contains("destination_goal"));
+        assert!(bad(r#"{"destination_goal": "arrived:"}"#).contains("destination_goal"));
+        let travel_args: Map<String, Value> = serde_json::from_str(
+            r#"{"city": "Denver", "destination_goal": "working_toward:Phoenix", "personal_travel": "rest_required_before_dispatch"}"#,
+        )
+        .unwrap();
+        let travel = Scenario::from_json(&travel_args).unwrap();
+        assert_eq!(
+            travel.destination_goal.as_deref(),
+            Some("working_toward:Phoenix")
+        );
+        assert_eq!(
+            travel.personal_travel,
+            Some(ff_core::sim::hos::PersonalTravelState::RestRequiredBeforeDispatch)
+        );
+        let clear_args: Map<String, Value> =
+            serde_json::from_str(r#"{"destination_goal": "none", "personal_travel": "inactive"}"#)
+                .unwrap();
+        let clear = Scenario::from_json(&clear_args).unwrap();
+        assert_eq!(clear.destination_goal.as_deref(), Some("none"));
+        assert_eq!(
+            clear.personal_travel,
+            Some(ff_core::sim::hos::PersonalTravelState::Inactive)
         );
         assert!(Scenario::from_json(&Map::new()).unwrap().is_empty());
     }

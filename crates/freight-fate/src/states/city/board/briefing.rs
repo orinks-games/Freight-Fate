@@ -47,6 +47,38 @@ pub(super) fn home_lane_note(ctx: &GameContext, job: &Job) -> Option<&'static st
     }
 }
 
+/// Concise destination-request lane note on a board offer when a load
+/// delivers directly to or closes at least 40 air miles toward the requested city.
+pub(super) fn destination_goal_lane_note(ctx: &GameContext, job: &Job) -> Option<String> {
+    if job.bobtail {
+        return None;
+    }
+    let p = profile(ctx);
+    let goal_raw = p.hos.destination_goal.working_toward_city()?;
+    let goal_key = ctx.world.resolve_city_key(goal_raw);
+    let here_key = ctx.world.resolve_city_key(&p.current_city);
+    if here_key == goal_key {
+        return None;
+    }
+    let goal_city = ctx.world.cities.get(&goal_key)?;
+    let goal_name = goal_city.name.as_str();
+    let dest_key = ctx.world.resolve_city_key(job.receiver_city());
+    if dest_key == goal_key {
+        return Some(format!("This load takes you to {goal_name}."));
+    }
+    let (Some(here_c), Some(dest_c)) = (
+        ctx.world.cities.get(&here_key),
+        ctx.world.cities.get(&dest_key),
+    ) else {
+        return None;
+    };
+    let d_here =
+        ff_core::data::world::air_miles(here_c.lat, here_c.lon, goal_city.lat, goal_city.lon);
+    let d_dest =
+        ff_core::data::world::air_miles(dest_c.lat, dest_c.lon, goal_city.lat, goal_city.lon);
+    (d_here - d_dest >= 40.0).then(|| format!("This load works you toward {goal_name}."))
+}
+
 /// Spoken cycle-restart warning under Realistic HOS when `plan.restarts > 0` or
 /// `job.deadline_covers_restart`. Never emitted under Relaxed HOS.
 pub(super) fn restart_warning_line(

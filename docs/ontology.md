@@ -46,6 +46,8 @@ This file catalogues the game layer, and then the spoken vocabulary for both.
 | Profile | `Profile` | `models/profile.py` |
 | Truck condition | `TruckCondition` | `models/trucks.py` |
 | Duty log | `DutyLog` | `sim/hos.py` |
+| Destination goal | `DestinationGoalState`, `DestinationGoalEvent` | `models/destination_goal.rs` |
+| Personal travel | `PersonalTravelState`, `PersonalTravelEvent` | `sim/hos/personal_travel.rs` |
 | Loyalty account | `LoyaltyAccount` | `models/loyalty.py` |
 | Radio favorite (spoken "favorites", a saved station; plays anywhere, its signal spoken "streaming" once it is out of clear range) | `RadioState.favorite_ids` | `radio.py` |
 | Radio app (the Driver apps tablet app that searches the dial, tunes by name, and keeps favorites; "Search stations", "Stations in range", "Favorites") | `RadioAppState`, `RadioState.search`, `RadioState.favorites` | `states/driving_radio_app.py`, `radio.py` |
@@ -314,6 +316,10 @@ from the words, and synonyms cost them a re-read.
 | The 30 minutes off the wheel the law requires | break | rest break, 30, half-hour rest | `HosClock.break_summary` |
 | The on-duty limit over several days: 70 hours in 8 days in the lower 48 | cycle, 70-hour cycle ("Your cycle is still used up.") | week limit, weekly hours | `HosClock.cycle_remaining_min`, `cycle_entries` |
 | The long rest that starts a fresh cycle: 34 hours off in a row, 36 in Canada | 34-hour restart ("Take a 34-hour restart"); in Canada, 36 hours off ("Take 36 hours off") | reset (that is the 10-hour night), weekly reset | `HosClock.restart_offer`, `RestartOffer`, `HosClock.finish_restart` |
+| An optional chosen city dispatch works toward | destination request ("Destination request: Phoenix"); "This load works you toward Phoenix." / "This load takes you to Phoenix." | waypoint, route target, home request | `DestinationGoalState`, `FitReason::TowardDestination` |
+| Chill multi-day rest in a destination city | Take time off here ("Took 2 days off in Phoenix.") | vacation, skip days, HOS holiday | `TimeOffState`, `HosClock::take_time_off` |
+| An owner-operator driving empty off duty across the map | Personal road trip (off duty); "Personal road trip to Phoenix..." | personal conveyance, PC, off-duty ELD toggle | `PersonalTravelState`, `BobtailModeState` |
+| An own-authority driver relocating home city and terminal within their country | Move home base ("Move home base to Phoenix: 1,500 dollars") | domicile transfer, terminal switch, relocation fee | `home_base::can_relocate_home_base`, `relocate_home_base_here` |
 | The second driver on a team load, who drives while the player is in the sleeper | co-driver, or their name ("Dan needs you. The truck took damage.") | partner, teammate, relief driver, autopilot, AI driver | `TeamDrive`, `models::co_driver` |
 | A delivery run with a co-driver, including a load dispatch books for two drivers ("Team load" in the job details) | team load | team run, relay, duo | `TeamDrive`, `Job.team`, the `team:loads:` counters |
 | Resting in the sleeper while the co-driver drives at the normal pace | ride along ("Hand the wheel to Dan and ride along"; at the shipper, "Depart with Dan driving, and ride along") | watch, spectate, passenger seat | `TeamMode::RideAlong` |

@@ -665,6 +665,8 @@ fn test_an_empty_reposition_out_of_the_impound_lot_then_abandoned_is_not_impound
     select::<CityMenuState>(&mut app, "Drive to a nearby city without a trailer");
     assert!(is::<BobtailDestState>(&app));
     key(&mut app, Key::Return);
+    assert!(is::<freight_fate::states::city::BobtailModeState>(&app));
+    key(&mut app, Key::Return);
     assert!(is::<DrivingState>(&app));
     assert_ne!(profile(&app).parked_facility, IMPOUND_LOT_FACILITY);
 

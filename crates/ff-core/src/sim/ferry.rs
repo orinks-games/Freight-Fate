@@ -455,6 +455,10 @@ pub fn apply_passage_paid_by(
     profile.current_city = to.city.clone();
     profile.parked_facility = to.terminal.clone();
     profile.dispatch_board_cache = None;
+    let arrived_city = world.resolve_city_key(&to.city);
+    profile.hos.apply_destination_goal_event(
+        crate::models::destination_goal::DestinationGoalEvent::ArrivedInCity { city: arrived_city },
+    );
     Some(outcome)
 }
 

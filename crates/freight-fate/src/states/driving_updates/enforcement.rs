@@ -316,6 +316,9 @@ impl DrivingState {
     }
 
     pub fn check_weigh_station_enforcement(&mut self, ctx: &mut GameContext, previous_mi: f64) {
+        if self.job.personal_road_trip {
+            return;
+        }
         // One demand on the driver at a time. This guarded on the stop and the
         // ramp but not on a running hazard deadline, so a scale could speak
         // over a braking window the player had two seconds to make.

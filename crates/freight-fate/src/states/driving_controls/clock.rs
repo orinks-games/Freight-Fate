@@ -129,6 +129,20 @@ impl DrivingState {
             ctx.say(&format!("{now} Pickup {facility}, {remaining}.{tail}"));
             return;
         }
+        if self.job.personal_road_trip {
+            let speed = self.trip.truck.speed_mph();
+            let moving = speed >= ff_core::sim::trip::ETA_MIN_MPH;
+            let gate_mi = self.gate_distance_mi(ctx);
+            let eta = match gate_mi {
+                Some(gate) => gate / if moving { speed } else { STREET_PACE_MPH },
+                None => self.trip.eta_game_hours(HIGHWAY_PACE_MPH),
+            };
+            ctx.say(&format!(
+                "{now} Personal road trip, arrival in {eta:.1} hours. Off duty, hours of service \
+                 paused, no deadline."
+            ));
+            return;
+        }
         let remaining = self.job.deadline_game_h - hours_used;
         // On the departure chain `self.trip` is the two miles of streets to
         // the on-ramp and the highway run sits parked in `highway_trip`, so
@@ -265,6 +279,10 @@ impl DrivingState {
     /// `_speak_hos_wheel_time()`: Alt A -- how much of this shift is already
     /// behind you.
     pub fn speak_hos_wheel_time(&mut self, ctx: &mut GameContext) {
+        if self.job.personal_road_trip {
+            ctx.say("Personal road trip, off duty, hours of service paused.");
+            return;
+        }
         let terse = self.terse_speech(ctx);
         let mode = ctx.settings.hos_mode.clone();
         let text = hos_of(ctx).wheel_time_summary(&mode, terse);
@@ -273,6 +291,10 @@ impl DrivingState {
 
     /// `_speak_hos_break()`: Alt S -- when the 30-minute break comes due.
     pub fn speak_hos_break(&mut self, ctx: &mut GameContext) {
+        if self.job.personal_road_trip {
+            ctx.say("Personal road trip, off duty, hours of service paused.");
+            return;
+        }
         let terse = self.terse_speech(ctx);
         let mode = ctx.settings.hos_mode.clone();
         let text = hos_of(ctx).break_summary(&mode, terse);
@@ -282,6 +304,10 @@ impl DrivingState {
     /// `_speak_hos_drive_left()`: Alt D -- what ends this shift, and where you
     /// can legally stop before it.
     pub fn speak_hos_drive_left(&mut self, ctx: &mut GameContext) {
+        if self.job.personal_road_trip {
+            ctx.say("Personal road trip, off duty, hours of service paused.");
+            return;
+        }
         let terse = self.terse_speech(ctx);
         let mode = ctx.settings.hos_mode.clone();
         let mut text = hos_of(ctx).drive_time_summary(&mode, terse);
@@ -359,7 +385,7 @@ impl DrivingState {
             return Some("Fatigue is severe, and no route stop is nearby.".to_string());
         }
         let mode = &ctx.settings.hos_mode;
-        if !hos::HOS_NON_ENFORCED_MODES.contains(&mode.as_str()) {
+        if !self.job.personal_road_trip && !hos::HOS_NON_ENFORCED_MODES.contains(&mode.as_str()) {
             if hos_of(ctx).in_violation(mode) {
                 return Some(
                     "You are past your hours-of-service limit, and there is no stop here."

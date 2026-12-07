@@ -53,6 +53,14 @@ pub const HOME_TIME_HEADING_BONUS: f64 = 0.25;
 /// out a recommendation as heading toward home.
 pub const HOME_TIME_NOTE_MIN_PROGRESS: f64 = 0.35;
 
+/// How much a load moving toward an active personal destination goal improves
+/// its planner score.
+pub const DESTINATION_GOAL_HEADING_BONUS: f64 = 0.40;
+
+/// Minimum progress fraction toward a requested destination (`closer_mi / dist_to_goal`)
+/// before dispatch calls out a recommendation as working toward that city.
+pub const DESTINATION_GOAL_NOTE_MIN_PROGRESS: f64 = 0.15;
+
 /// One load on the board, measured by the game for dispatch to compare.
 #[derive(Debug, Clone, PartialEq)]
 pub struct LoadFacts {
@@ -94,6 +102,13 @@ pub struct LoadFacts {
     pub home_time_due: bool,
     /// The load delivers right into the driver's home city or terminal.
     pub ends_at_home: bool,
+    /// How much closer to an active destination request this load leaves the truck,
+    /// in `[0.0, 1.0]`, when [`Self::goal_active`] is true (`1.0` at destination).
+    pub goal_progress: f64,
+    /// The driver has an active personal destination request (`"Work me toward a city"`).
+    pub goal_active: bool,
+    /// The load delivers directly to the requested destination city.
+    pub ends_at_goal: bool,
 }
 
 impl Default for LoadFacts {
@@ -113,6 +128,9 @@ impl Default for LoadFacts {
             home_progress: 0.0,
             home_time_due: false,
             ends_at_home: false,
+            goal_progress: 0.0,
+            goal_active: false,
+            ends_at_goal: false,
         }
     }
 }
@@ -144,6 +162,8 @@ pub enum FitReason {
     LoadBack,
     /// Approaching home time: this load works the truck toward its home terminal.
     TowardHome,
+    /// Personal destination request: this load moves toward or reaches the requested city.
+    TowardDestination,
     /// The lane rule moved the pick off the board's top score, so no
     /// superlative is true of it.
     Plain,
@@ -159,6 +179,7 @@ impl FitReason {
             FitReason::MostDeadlineRoom => "most_deadline_room",
             FitReason::LoadBack => "load_back",
             FitReason::TowardHome => "toward_home",
+            FitReason::TowardDestination => "toward_destination",
             FitReason::Plain => "plain",
         }
     }
@@ -211,7 +232,12 @@ pub fn fit_score(facts: &LoadFacts, goal: DispatchGoal) -> f64 {
             } else {
                 1.0
             };
-            base * reload_mult * home_mult
+            let goal_mult = if facts.goal_active && facts.goal_progress > 0.0 {
+                1.0 + DESTINATION_GOAL_HEADING_BONUS * facts.goal_progress.min(1.0)
+            } else {
+                1.0
+            };
+            base * reload_mult * home_mult * goal_mult
         }
     }
 }
@@ -251,10 +277,15 @@ pub fn recommend(facts: &[LoadFacts], goal: DispatchGoal) -> Option<Recommendati
         });
     }
     let home_exempt = |f: &LoadFacts| f.home_time_due && f.ends_at_home;
+    let goal_exempt = |f: &LoadFacts| {
+        f.goal_active && (f.ends_at_goal || f.goal_progress >= DESTINATION_GOAL_NOTE_MIN_PROGRESS)
+    };
     let fresh: Vec<(f64, usize)> = all
         .iter()
         .copied()
-        .filter(|(_, i)| !facts[*i].recent_lane || home_exempt(&facts[*i]))
+        .filter(|(_, i)| {
+            !facts[*i].recent_lane || home_exempt(&facts[*i]) || goal_exempt(&facts[*i])
+        })
         .collect();
     let pool = if fresh.is_empty() { &all } else { &fresh };
     let &(best, index) = pool.first()?;
@@ -269,11 +300,16 @@ pub fn recommend(facts: &[LoadFacts], goal: DispatchGoal) -> Option<Recommendati
             }
         }
     }
+    let toward_destination = matches!(goal, DispatchGoal::Earn { .. })
+        && facts[index].goal_active
+        && (facts[index].ends_at_goal
+            || facts[index].goal_progress >= DESTINATION_GOAL_NOTE_MIN_PROGRESS);
     let toward_home = matches!(goal, DispatchGoal::Earn { .. })
         && facts[index].home_time_due
         && (facts[index].ends_at_home || facts[index].home_progress >= HOME_TIME_NOTE_MIN_PROGRESS);
     let reason = match goal {
         DispatchGoal::Training(_) => FitReason::Training,
+        _ if toward_destination => FitReason::TowardDestination,
         _ if toward_home => FitReason::TowardHome,
         _ if all.first().map(|c| c.1) != Some(index) => FitReason::Plain,
         DispatchGoal::RepairStanding => FitReason::MostDeadlineRoom,
@@ -306,7 +342,10 @@ pub fn assignment_order(
         fresh.iter().partition(|i| facts[**i].load_back);
     let (not_recent, recent): (Vec<usize>, Vec<usize>) = rest.iter().partition(|i| {
         let f = &facts[**i];
-        !f.recent_lane || (f.home_time_due && f.ends_at_home)
+        !f.recent_lane
+            || (f.home_time_due && f.ends_at_home)
+            || (f.goal_active
+                && (f.ends_at_goal || f.goal_progress >= DESTINATION_GOAL_NOTE_MIN_PROGRESS))
     });
     queue.extend(not_recent);
     queue.extend(recent);

@@ -163,19 +163,23 @@ pub(super) fn sleep_preview(d: &DrivingState, ctx: &GameContext, choice: SleepCh
         }
         None => "Hours of service enforcement is off.".to_string(),
     };
-    let deadline_left = d.job.deadline_game_h - (d.trip.game_minutes + minutes) / 60.0;
-    let deadline = if deadline_left > 0.0 {
-        format!(
-            "The delivery deadline will be in {} hours.",
-            fmt_f(deadline_left, 1)
-        )
-    } else if deadline_left < 0.0 {
-        format!(
-            "You will be {} hours past the delivery deadline.",
-            fmt_f(-deadline_left, 1)
-        )
+    let deadline = if d.job.personal_road_trip {
+        "Personal road trip, no deadline.".to_string()
     } else {
-        "The delivery deadline will have arrived.".to_string()
+        let deadline_left = d.job.deadline_game_h - (d.trip.game_minutes + minutes) / 60.0;
+        if deadline_left > 0.0 {
+            format!(
+                "The delivery deadline will be in {} hours.",
+                fmt_f(deadline_left, 1)
+            )
+        } else if deadline_left < 0.0 {
+            format!(
+                "You will be {} hours past the delivery deadline.",
+                fmt_f(-deadline_left, 1)
+            )
+        } else {
+            "The delivery deadline will have arrived.".to_string()
+        }
     };
     // A sleep that carries live cattle past their 28-hour limit costs the
     // load every hour past it; the forecast is the last place to hear it.

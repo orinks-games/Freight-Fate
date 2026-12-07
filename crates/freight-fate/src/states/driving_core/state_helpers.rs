@@ -160,16 +160,17 @@ pub fn advance_on_duty_clock(
     note: &str,
 ) {
     accrue_on_duty_fatigue(driving, ctx, minutes);
-    advance_clock(
-        driving,
-        ctx,
-        minutes,
-        Some(duty_status.unwrap_or("on_duty_not_driving")),
-        note,
-        true,
-        None,
-    );
-    hos_mut_of(ctx).on_duty(minutes);
+    let logged_status = if driving.job.personal_road_trip {
+        "off_duty"
+    } else {
+        duty_status.unwrap_or("on_duty_not_driving")
+    };
+    advance_clock(driving, ctx, minutes, Some(logged_status), note, true, None);
+    if driving.job.personal_road_trip {
+        hos_mut_of(ctx).exempt(minutes);
+    } else {
+        hos_mut_of(ctx).on_duty(minutes);
+    }
 }
 
 pub fn advance_on_duty_clock_at(
@@ -181,16 +182,25 @@ pub fn advance_on_duty_clock_at(
     location: &str,
 ) {
     accrue_on_duty_fatigue(driving, ctx, minutes);
+    let logged_status = if driving.job.personal_road_trip {
+        "off_duty"
+    } else {
+        duty_status.unwrap_or("on_duty_not_driving")
+    };
     advance_clock(
         driving,
         ctx,
         minutes,
-        Some(duty_status.unwrap_or("on_duty_not_driving")),
+        Some(logged_status),
         note,
         true,
         Some(location),
     );
-    hos_mut_of(ctx).on_duty(minutes);
+    if driving.job.personal_road_trip {
+        hos_mut_of(ctx).exempt(minutes);
+    } else {
+        hos_mut_of(ctx).on_duty(minutes);
+    }
 }
 
 /// `advance_on_duty_clock` for putting chains on: the simulated sky holds
@@ -203,16 +213,25 @@ pub fn advance_on_duty_clock_holding_sky(
     note: &str,
 ) {
     accrue_on_duty_fatigue(driving, ctx, minutes);
+    let logged_status = if driving.job.personal_road_trip {
+        "off_duty"
+    } else {
+        duty_status.unwrap_or("on_duty_not_driving")
+    };
     advance_clock(
         driving,
         ctx,
         minutes,
-        Some(duty_status.unwrap_or("on_duty_not_driving")),
+        Some(logged_status),
         note,
         false,
         None,
     );
-    hos_mut_of(ctx).on_duty(minutes);
+    if driving.job.personal_road_trip {
+        hos_mut_of(ctx).exempt(minutes);
+    } else {
+        hos_mut_of(ctx).on_duty(minutes);
+    }
 }
 
 /// Fatigue for `minutes` on duty not driving, starting now: a third of the
@@ -319,6 +338,9 @@ pub fn deadline_appointment(driving: &DrivingState, ctx: &GameContext) -> String
 }
 
 pub fn deadline_text(driving: &DrivingState, ctx: &GameContext) -> String {
+    if driving.job.personal_road_trip {
+        return "Personal road trip, no deadline.".to_string();
+    }
     let remaining = driving.job.deadline_game_h - driving.trip.game_minutes / 60.0;
     if remaining > 0.0 {
         // The appointment reads in the receiver's local time, the way a real

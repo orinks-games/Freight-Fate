@@ -2,8 +2,8 @@
 //! paying down what a driver owes, and applying to a carrier when the
 //! driver has none.
 
+use ff_core::models::business::is_owner_operator;
 use ff_core::models::carriers::{openings_for_unassigned, CarrierOpening};
-use ff_core::models::jobs::make_reposition_job;
 use ff_core::models::solvency;
 
 use crate::app::GameContext;
@@ -11,11 +11,11 @@ use crate::impl_state_for_menu;
 use crate::meaningful_play::MeaningfulPlayReason;
 use crate::states::base::{Menu, MenuCore, MenuItem};
 use crate::states::city::{
-    launch_driving, profile, profile_mut, CityMenuState, DrivingLaunch, LaunchAnnouncement,
-    DRIVE_PHASE_DELIVERY,
+    cdl_drive_refusal, launch_empty_drive, profile, profile_mut, BobtailModeState,
+    BobtailRegionPickerState, CityMenuState,
 };
 
-/// Pick a nearby city to bobtail (drive empty) to, to shop its board.
+/// Pick a nearby city to drive empty to, to shop its board or take a personal road trip.
 pub struct BobtailDestState {
     menu: MenuCore<Self>,
     cities: Vec<String>,
@@ -25,52 +25,25 @@ impl BobtailDestState {
     pub fn new(cities: Vec<String>) -> Self {
         BobtailDestState {
             menu: MenuCore::new("Drive to a nearby city without a trailer").with_intro_help(
-                "Drive empty to a nearby city for its dispatch board. No load and no pay, costs \
-                 fuel and hours of service. Escape returns to the terminal.",
+                "Pick a nearby city, or browse any region on the map. Empty commercial moves \
+                 cost fuel and hours of service; personal road trips are off duty. Escape \
+                 returns to the terminal.",
             ),
             cities,
         }
     }
 
     fn start(&mut self, ctx: &mut GameContext, dest: &str) {
-        if let Some(line) = crate::states::city::cdl_drive_refusal(ctx) {
+        if let Some(line) = cdl_drive_refusal(ctx) {
             ctx.audio.play("ui/error");
             ctx.say(&line);
             return;
         }
-        let world = ctx.world;
-        let (job, route) = {
-            let p = profile(ctx);
-            (
-                make_reposition_job(world, &p.current_city, dest, false, None),
-                world
-                    .supported_route(&p.current_city, dest, None)
-                    .ok()
-                    .flatten(),
-            )
-        };
-        let (Some(job), Some(route)) = (job, route) else {
-            ctx.audio.play("ui/error");
-            ctx.say("No route to that city.");
-            return;
-        };
-        profile_mut(ctx).dispatch_board_cache = None;
-        let spoken_dest = job.spoken_destination().to_string();
-        let line = format!(
-            "Drive without a trailer to {spoken_dest}, {} on {}. No pay.",
-            ctx.settings.distance_text(route.miles(), false),
-            route.highways().first().cloned().unwrap_or_default()
-        );
-        ctx.mark_meaningful_play(MeaningfulPlayReason::DriveStarted);
-        launch_driving(
-            ctx,
-            DrivingLaunch::new(
-                job,
-                route,
-                DRIVE_PHASE_DELIVERY,
-                LaunchAnnouncement::Line(line),
-            ),
-        );
+        if is_owner_operator(&profile(ctx).business_status) {
+            ctx.push_state(BobtailModeState::new(ctx, dest));
+        } else {
+            launch_empty_drive(ctx, dest, false);
+        }
     }
 }
 
@@ -85,7 +58,9 @@ impl Menu for BobtailDestState {
 
     fn build_items(&mut self, ctx: &mut GameContext) -> Vec<MenuItem<Self>> {
         let world = ctx.world;
-        let here = profile(ctx).current_city.clone();
+        let p = profile(ctx);
+        let here = p.current_city.clone();
+        let owner_op = is_owner_operator(&p.business_status);
         let mut items: Vec<MenuItem<Self>> = Vec::new();
         for name in &self.cities {
             let miles = world
@@ -105,9 +80,17 @@ impl Menu for BobtailDestState {
             let dest = name.clone();
             items.push(
                 MenuItem::new(label, move |s: &mut Self, ctx| s.start(ctx, &dest)).help(format!(
-                    "Drive empty to {} to see its dispatch board.",
+                    "Drive empty to {} without a trailer.",
                     world.spoken_city(name, None)
                 )),
+            );
+        }
+        if owner_op {
+            items.push(
+                MenuItem::new("Browse by region", |_s: &mut Self, ctx| {
+                    ctx.push_state(BobtailRegionPickerState::new());
+                })
+                .help("Pick any reachable city on the map by region."),
             );
         }
         items.push(MenuItem::new("Back to terminal", |s: &mut Self, ctx| {

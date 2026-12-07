@@ -665,7 +665,14 @@ fn the_tool_list_carries_the_driving_tools() {
         .find(|t| t["name"] == "scenario")
         .expect("scenario tool");
     let props = &scenario["inputSchema"]["properties"];
-    for key in ["abs", "drive_traction", "trailer_sway", "mirror_glance"] {
+    for key in [
+        "abs",
+        "drive_traction",
+        "trailer_sway",
+        "mirror_glance",
+        "destination_goal",
+        "personal_travel",
+    ] {
         assert!(props.get(key).is_some(), "scenario missing {key}");
     }
 }
@@ -696,4 +703,37 @@ fn status_on_a_menu_presses_nothing() {
     let text = answer.try_recv().unwrap().unwrap();
     assert!(text.contains("UNITS: "), "{text}");
     assert!(pressed.is_empty(), "status pressed {pressed:?} on a menu");
+}
+
+#[test]
+fn status_reports_destination_goal_and_personal_travel_with_a_career() {
+    let mut app = TestApp::new();
+    let mut profile = ff_core::models::profile::Profile::named_in("Goal Status", "Chicago");
+    profile.hos.apply_destination_goal_event(
+        ff_core::models::destination_goal::DestinationGoalEvent::SetGoal {
+            city: "phoenix_az_us".into(),
+            current_city: "chicago_il_us".into(),
+        },
+    );
+    profile
+        .hos
+        .apply_personal_travel_event(ff_core::sim::hos::PersonalTravelEvent::StartRoadTrip);
+    app.app.ctx.profile = Some(profile);
+
+    let (tx, rx) = mpsc::channel();
+    let (reply, answer) = mpsc::channel();
+    tx.send(freight_fate::agent_server::Request::for_test(
+        Command::Status,
+        reply,
+    ))
+    .unwrap();
+    let mut agent = policy(Ears::shared(), rx, None);
+    app.run_with_player_input(Some(240), |input, _dt| agent.step(input, FRAME));
+    let text = answer.try_recv().unwrap().unwrap();
+    assert!(
+        text.contains(
+            "destination_goal=working_toward:phoenix_az_us; personal_travel=road_trip_active."
+        ),
+        "{text}"
+    );
 }

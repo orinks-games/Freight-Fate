@@ -296,17 +296,26 @@ impl DrivingState {
     /// drive that burns its own fuel (the chain checkpoint turn back).
     pub fn charge_scripted_hours(&mut self, ctx: &mut GameContext, minutes: f64) {
         let end_hour = self.absolute_game_hour(ctx, None);
+        let duty_status = if self.job.personal_road_trip {
+            "off_duty"
+        } else {
+            "driving"
+        };
         record_duty_interval(
             self,
             ctx,
             end_hour - minutes / 60.0,
             end_hour,
-            "driving",
+            duty_status,
             "",
             None,
         );
-        // A turnaround is driving time on every commercial reposition.
-        hos_mut_of(ctx).drive(minutes);
+        if self.job.personal_road_trip {
+            hos_mut_of(ctx).exempt(minutes);
+        } else {
+            // A turnaround is driving time on every commercial reposition.
+            hos_mut_of(ctx).drive(minutes);
+        }
         let fatigue_mult = tuning_for_time_scale(self.trip.time_scale).fatigue_rate;
         let night = is_night(self.trip.local_hour());
         let now_h = self.absolute_game_hour(ctx, None);

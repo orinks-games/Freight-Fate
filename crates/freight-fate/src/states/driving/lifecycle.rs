@@ -283,6 +283,11 @@ impl DrivingState {
             let hours_used = self.trip.game_minutes / 60.0;
             let (drive_name, destination) = if self.phase == DRIVE_PHASE_PICKUP {
                 ("pickup drive", self.pickup_facility_text(ctx))
+            } else if self.job.personal_road_trip {
+                (
+                    "personal road trip",
+                    self.job.spoken_destination().to_string(),
+                )
             } else {
                 ("loaded delivery", self.job.spoken_destination().to_string())
             };
@@ -299,11 +304,18 @@ impl DrivingState {
                 // a translated line split them mid-sentence and left the
                 // parking brake in English.
                 let status = format!("{speed_control}{}", self.parked_entry_status());
-                let text = format!(
-                    "Resuming {drive_name}: {destination}. {progress} {hours_used:.1} of {:.0} \
-                     hours used. {now}. {mode}. {report_lead}. {status}",
-                    self.job.deadline_game_h
-                );
+                let text = if self.job.personal_road_trip {
+                    format!(
+                        "Resuming {drive_name}: {destination}. {progress} {hours_used:.1} hours \
+                         in. {now}. {mode}. {report_lead}. {status}"
+                    )
+                } else {
+                    format!(
+                        "Resuming {drive_name}: {destination}. {progress} {hours_used:.1} of \
+                         {:.0} hours used. {now}. {mode}. {report_lead}. {status}",
+                        self.job.deadline_game_h
+                    )
+                };
                 ctx.say_with(text, Say::queued());
             } else {
                 let engine = self.engine_entry_instruction(ctx);
@@ -314,14 +326,21 @@ impl DrivingState {
                 // in every translation of this line.
                 let status = format!("{speed_control}{engine} {brake}");
                 let status = status.trim_end();
-                let text = format!(
-                    "Resuming {drive_name}: {} of {} to {destination}. {progress} \
-                     {hours_used:.1} of {:.0} hours. {now}. {transmission} {report_lead}. \
-                     {status}",
-                    ctx.settings.tons_text(self.job.weight_tons),
-                    self.job.spoken_cargo_label(),
-                    self.job.deadline_game_h,
-                );
+                let text = if self.job.personal_road_trip {
+                    format!(
+                        "Resuming {drive_name} to {destination}. {progress} {hours_used:.1} hours \
+                         in, no deadline. {now}. {transmission} {report_lead}. {status}"
+                    )
+                } else {
+                    format!(
+                        "Resuming {drive_name}: {} of {} to {destination}. {progress} \
+                         {hours_used:.1} of {:.0} hours. {now}. {transmission} {report_lead}. \
+                         {status}",
+                        ctx.settings.tons_text(self.job.weight_tons),
+                        self.job.spoken_cargo_label(),
+                        self.job.deadline_game_h,
+                    )
+                };
                 ctx.say_with(text, Say::queued());
             }
         } else {

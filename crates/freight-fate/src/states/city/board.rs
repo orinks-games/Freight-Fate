@@ -622,6 +622,27 @@ impl JobBoardState {
                         format!("Recommended dispatch, heads toward your home city: {label}")
                     }
                 }
+                FitReason::TowardDestination => {
+                    let p = profile(ctx);
+                    let goal_name = p
+                        .hos
+                        .destination_goal
+                        .working_toward_city()
+                        .and_then(|g| ctx.world.cities.get(&ctx.world.resolve_city_key(g)))
+                        .map_or("your requested city", |c| c.name.as_str());
+                    let goal_key = p
+                        .hos
+                        .destination_goal
+                        .working_toward_city()
+                        .map(|g| ctx.world.resolve_city_key(g))
+                        .unwrap_or_default();
+                    let dest_key = ctx.world.resolve_city_key(job.receiver_city());
+                    if !goal_key.is_empty() && dest_key == goal_key {
+                        format!("Recommended dispatch, takes you to {goal_name}: {label}")
+                    } else {
+                        format!("Recommended dispatch, works you toward {goal_name}: {label}")
+                    }
+                }
                 FitReason::Plain => format!("Recommended dispatch: {label}"),
                 FitReason::Training => match fit::training_label(profile(ctx)) {
                     Some(recommendation) => {

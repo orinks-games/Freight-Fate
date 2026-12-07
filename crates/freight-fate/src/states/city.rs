@@ -54,6 +54,7 @@ mod extras;
 pub(crate) mod ferry;
 pub(crate) mod held_load;
 mod terminal;
+mod travel;
 mod truck_status;
 mod weather;
 
@@ -68,6 +69,11 @@ pub use ferry::FerrySailingsState;
 pub(crate) use ferry::{ferry_row_help, has_sailings, in_alaska};
 pub(crate) use terminal::local_zone as city_local_zone;
 pub use terminal::CityMenuState;
+pub(crate) use travel::{launch_empty_drive, relocate_home_base_here};
+pub use travel::{
+    BobtailCityPickerState, BobtailModeState, BobtailRegionPickerState, DestinationCityPickerState,
+    DestinationGoalMenuState, DestinationRegionPickerState, TimeOffState,
+};
 pub use truck_status::TruckStatusState;
 
 // `from .city_pickup import ...` / `from .city_business import ...`: the
@@ -358,6 +364,9 @@ pub fn dispatch_cache_key(p: &Profile) -> Value {
     if p.lane_authority().own_authority {
         key.insert("own_freight".into(), Value::from(true));
     }
+    if let Some(goal) = p.hos.destination_goal.working_toward_city() {
+        key.insert("destination_goal".into(), Value::from(goal.to_string()));
+    }
     Value::Object(key)
 }
 
@@ -455,6 +464,9 @@ pub(crate) fn dispatch_board_jobs(ctx: &mut GameContext) -> (Vec<Job>, String) {
         ) {
             board = board.with_home_city(&home);
         }
+        if let Some(goal) = p.hos.destination_goal.working_toward_city() {
+            board = board.with_destination_goal(goal);
+        }
     }
     let mut lever_note = String::new();
     let mut jobs: Option<Vec<Job>> = None;
@@ -518,6 +530,7 @@ pub(crate) fn dispatch_board_jobs(ctx: &mut GameContext) -> (Vec<Job>, String) {
                     p.market.seed as u64,
                     p.market.day,
                 );
+                let destination_goal = p.hos.destination_goal.working_toward_city().unwrap_or("");
                 board.offers(
                     &p.current_city,
                     &endorsements,
@@ -540,6 +553,7 @@ pub(crate) fn dispatch_board_jobs(ctx: &mut GameContext) -> (Vec<Job>, String) {
                         home_terminal_city: &p.home_terminal_city,
                         hos_mode: &ctx.settings.hos_mode,
                         force_tour_offer: force_tour,
+                        destination_goal,
                     },
                 )
             };
@@ -599,6 +613,14 @@ pub fn open_freight_market(ctx: &mut GameContext) -> Vec<Job> {
         ctx.say(
             "You have no carrier, so there is no dispatch board. Choose Apply to a carrier \
              at the terminal to take a seat.",
+        );
+        return Vec::new();
+    }
+    if profile(ctx).hos.personal_travel.blocks_dispatch() {
+        ctx.audio.play("ui/error");
+        ctx.say(
+            "You arrived on a personal road trip. Sleep or take time off here before opening the \
+             dispatch board.",
         );
         return Vec::new();
     }
@@ -992,7 +1014,7 @@ pub fn launch_driving(ctx: &mut GameContext, launch: DrivingLaunch) {
     // The drive from the far port keeps the deadline the booking set: the
     // crossing and the road to it are already spent.
     let crossed = job.ferry.as_ref().is_some_and(|f| f.crossed());
-    let deadline_note = if phase == DRIVE_PHASE_DELIVERY && !crossed {
+    let deadline_note = if phase == DRIVE_PHASE_DELIVERY && !crossed && !job.personal_road_trip {
         let clock = limits(&ctx.settings.hos_mode)
             .is_some()
             .then(|| &profile(ctx).hos);

@@ -42,6 +42,8 @@ mod ferry;
 mod lanes;
 mod planning;
 
+pub use planning::city_heading_progress;
+
 /// A team load's deadline stays this far short of the solo driver's legal
 /// hours, whatever its urgency, so it never leaves room for the 10-hour
 /// sleep a team load skips. A design margin, not a measurement.
@@ -162,6 +164,8 @@ pub struct OfferOptions<'a> {
     pub hos_mode: &'a str,
     /// Deterministically force a planned two-load tour offer on multi-load boards.
     pub force_tour_offer: bool,
+    /// Optional personal destination request (`"Work me toward a city"`).
+    pub destination_goal: &'a str,
 }
 
 impl<'a> OfferOptions<'a> {
@@ -239,6 +243,8 @@ pub struct JobBoard<'w> {
     force_tour_offer: bool,
     /// Prevent recursive tour generation when building follow-on candidates.
     suppress_tours: bool,
+    /// Optional personal destination request (`"Work me toward a city"`).
+    destination_goal: Option<String>,
     rng: PyRandom,
 }
 
@@ -262,6 +268,7 @@ impl<'w> JobBoard<'w> {
             hos_mode: String::new(),
             force_tour_offer: false,
             suppress_tours: false,
+            destination_goal: None,
             rng: match seed {
                 Some(seed) => PyRandom::new_from_i64(seed),
                 None => PyRandom::new_unseeded(),
@@ -313,6 +320,17 @@ impl<'w> JobBoard<'w> {
     pub fn with_home_city(mut self, home_city: &str) -> Self {
         if !home_city.trim().is_empty() {
             self.home_city = Some(self.world.resolve_city_key(home_city));
+        }
+        self
+    }
+
+    /// Driver's requested destination city key ("Work me toward a city").
+    pub fn with_destination_goal(mut self, goal_city: &str) -> Self {
+        if !goal_city.trim().is_empty() {
+            let key = self.world.resolve_city_key(goal_city);
+            if self.world.cities.contains_key(&key) {
+                self.destination_goal = Some(key);
+            }
         }
         self
     }
@@ -852,6 +870,7 @@ impl<'w> JobBoard<'w> {
         }
         weight *= self.destination_geo_weight(destination);
         weight *= self.homeward_draw_weight(origin, destination);
+        weight *= self.destination_goal_draw_weight(origin, destination);
         weight.max(1e-12)
     }
 

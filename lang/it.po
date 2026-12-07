@@ -10435,6 +10435,12 @@ msgstr ", sponsorizzato gratis dalla ditta al livello {level}"
 msgid "carrier-sponsored free at level {level}"
 msgstr "gratuito, sponsorizzato dal vettore, al livello {level}"
 
+msgid "arrived"
+msgstr "arrivato"
+
+msgid "city"
+msgstr "city"
+
 msgid "clear"
 msgstr "sereno"
 
@@ -17488,9 +17494,6 @@ msgstr "pericolo"
 msgid "curve"
 msgstr "curva"
 
-msgid "arrived"
-msgstr "arrivato"
-
 #. placeholders: {text}, {parking_spaces}
 msgid "{text}, {parking_spaces} spaces"
 msgstr "{text}, {parking_spaces} {parking_spaces:posto|posti}"
@@ -19783,11 +19786,11 @@ msgid ""
 "base {base_country}"
 msgstr ""
 
-#. placeholders: {map_or}, {key}, {restart_remaining_min}, {key2}, {key3}, {tour}
+#. placeholders: {map_or}, {key}, {restart_remaining_min}, {key2}, {key3}, {tour}, {status_value}, {key4}
 msgid ""
 "cycle_left {map_or}; restart_offer {key}; restart_rest_left "
 "{restart_remaining_min} min; hos_rules {key2}; safe_parking_grace={key3}; "
-"planned_tour={tour}"
+"planned_tour={tour}; destination_goal={status_value}; personal_travel={key4}"
 msgstr ""
 
 msgid "unenforced"
@@ -21224,9 +21227,6 @@ msgstr "Ultimo backup accettato e verificato dal server."
 msgid "community-stations"
 msgstr "community-stations"
 
-msgid "city"
-msgstr "city"
-
 msgid "frequency"
 msgstr "frequency"
 
@@ -22430,6 +22430,11 @@ msgstr ""
 "Non hai una ditta, quindi non c'è la bacheca degli incarichi. Scegli "
 "Candidati a una ditta al terminal per prendere un posto."
 
+msgid ""
+"You arrived on a personal road trip. Sleep or take time off here before "
+"opening the dispatch board."
+msgstr ""
+
 msgid "dispatch-warm"
 msgstr "dispatch-warm"
 
@@ -22696,6 +22701,14 @@ msgstr ""
 msgid "Recommended dispatch, heads toward your home city: {label}"
 msgstr ""
 
+#. placeholders: {goal_name}, {label}
+msgid "Recommended dispatch, takes you to {goal_name}: {label}"
+msgstr ""
+
+#. placeholders: {goal_name}, {label}
+msgid "Recommended dispatch, works you toward {goal_name}: {label}"
+msgstr ""
+
 #. placeholders: {label}
 msgid "Recommended dispatch: {label}"
 msgstr "Incarico consigliato: {label}"
@@ -22910,6 +22923,14 @@ msgid "Planned two-load tour. {current}"
 msgstr ""
 
 msgid "This load works you toward home."
+msgstr ""
+
+#. placeholders: {goal_name}
+msgid "This load takes you to {goal_name}."
+msgstr ""
+
+#. placeholders: {goal_name}
+msgid "This load works you toward {goal_name}."
 msgstr ""
 
 msgid "Requires a 36-hour restart along the way."
@@ -23156,6 +23177,17 @@ msgstr ""
 msgid ""
 "Planned two-load tour: next leg from {leg1_dest} to {leg2_dest}, "
 "{tons_text} of {cargo_label}, {distance_text}, pays {grouped} dollars."
+msgstr ""
+
+msgid "your requested city"
+msgstr ""
+
+#. placeholders: {goal_name}
+msgid "Delivers directly to your requested destination, {goal_name}."
+msgstr ""
+
+#. placeholders: {goal_name}, {distance}
+msgid "Works you toward {goal_name}, leaving you about {distance} away."
 msgstr ""
 
 msgid "Ends at your home terminal."
@@ -23466,43 +23498,24 @@ msgid "Drive to a nearby city without a trailer"
 msgstr "Guida senza rimorchio fino a una città vicina"
 
 msgid ""
-"Drive empty to a nearby city for its dispatch board. No load and no pay, "
-"costs fuel and hours of service. Escape returns to the terminal."
+"Pick a nearby city, or browse any region on the map. Empty commercial moves "
+"cost fuel and hours of service; personal road trips are off duty. Escape "
+"returns to the terminal."
 msgstr ""
-"Vai a vuoto in una città vicina per la sua bacheca degli incarichi. Niente "
-"carico e niente paga, costa carburante e ore di servizio. Escape torna alla "
-"sede."
-
-msgid "No route to that city."
-msgstr "Nessun percorso per quella città."
-
-#. placeholders: {spoken_dest}, {distance_text}, {cloned}
-#. one sentence of a longer line
-msgid ""
-"Drive without a trailer to {spoken_dest}, {distance_text} on {cloned}."
-msgstr ""
-"Guida senza rimorchio fino a {spoken_dest}, {distance_text} su {cloned}."
-
-#. placeholders: {spoken_dest}, {distance_text}, {cloned}
-msgid ""
-"Drive without a trailer to {spoken_dest}, {distance_text} on {cloned}. No "
-"pay."
-msgstr ""
-"Guida senza rimorchio fino a {spoken_dest}, {distance_text} su {cloned}. "
-"Senza paga."
-
-#. one sentence of a longer line
-msgid "No pay."
-msgstr "Non pagato."
 
 #. placeholders: {city_name}, {state}, {distance_text}
 msgid "{city_name}, {state}, {distance_text} empty"
 msgstr "{city_name}, {state}, {distance_text} a vuoto"
 
 #. placeholders: {city}
-msgid "Drive empty to {city} to see its dispatch board."
+msgid "Drive empty to {city} without a trailer."
 msgstr ""
-"Vai a vuoto fino a {city} per vedere la sua bacheca degli incarichi."
+
+msgid "Browse by region"
+msgstr ""
+
+msgid "Pick any reachable city on the map by region."
+msgstr ""
 
 msgid "Pay down what you owe"
 msgstr "Ripaga quanto devi"
@@ -23886,18 +23899,19 @@ msgstr "Sei già riposato. Premi di nuovo Enter per dormire comunque."
 msgid "terminal sleep"
 msgstr "dormita alla sede"
 
-#. placeholders: {clock_text}, {time_of_day}, {cycle}
+#. placeholders: {clock_text}, {time_of_day}, {cycle}, {board_note}
 #. one sentence of a longer line
-msgid "It is {clock_text}, {time_of_day}.{cycle}"
-msgstr "Sono le {clock_text}, {time_of_day}.{cycle}"
+msgid "It is {clock_text}, {time_of_day}.{cycle}{board_note}"
+msgstr ""
 
 #. one sentence of a longer line
 msgid "Slept 10 hours."
 msgstr "Hai dormito 10 ore."
 
-#. placeholders: {clock_text}, {time_of_day}, {cycle}
-msgid "Slept 10 hours. It is {clock_text}, {time_of_day}.{cycle}"
-msgstr "Hai dormito 10 ore. Sono le {clock_text}, {time_of_day}.{cycle}"
+#. placeholders: {clock_text}, {time_of_day}, {cycle}, {board_note}
+msgid ""
+"Slept 10 hours. It is {clock_text}, {time_of_day}.{cycle}{board_note}"
+msgstr ""
 
 msgid "Your CDL is clear. Nothing to wait out."
 msgstr "La tua CDL è a posto. Non c'è niente da aspettare."
@@ -24025,6 +24039,9 @@ msgstr "{name} a {city_name}"
 msgid "{place}. {grouped} dollars.{cdl}{record}"
 msgstr "{place}. {grouped} dollari.{cdl}{record}"
 
+msgid "Rest or sleep here before opening the dispatch board."
+msgstr ""
+
 msgid ""
 "Carriers that would take you on from your home. There is no dispatch board "
 "until one does."
@@ -24061,6 +24078,30 @@ msgstr ""
 "carburante e ore di servizio, niente carico, niente paga."
 
 msgid "Ferry sailings"
+msgstr ""
+
+msgid "Take time off here"
+msgstr ""
+
+msgid ""
+"Take one to three days off duty with full rest and cycle recovery, no "
+"commercial pressure."
+msgstr ""
+
+msgid "Destination request: none"
+msgstr ""
+
+#. placeholders: {city}
+msgid "Destination request: {city}"
+msgstr ""
+
+#. placeholders: {city}
+msgid "Destination request: arrived in {city}"
+msgstr ""
+
+msgid ""
+"Ask dispatch to favor paid loads heading toward any city on the map, or "
+"clear your current request."
 msgstr ""
 
 msgid ""
@@ -24245,17 +24286,309 @@ msgstr ""
 msgid "cycle restart"
 msgstr ""
 
+msgid " Dispatch board open."
+msgstr ""
+
 #. placeholders: {grouped}
 #. one sentence of a longer line
 msgid "Motel, {grouped} dollars."
 msgstr ""
 
-#. placeholders: {grouped}, {rested_line}
-msgid "Motel, {grouped} dollars. {rested_line}"
+#. placeholders: {grouped}, {rested_line}, {board_note}
+msgid "Motel, {grouped} dollars. {rested_line}{board_note}"
 msgstr ""
 
 msgid "Sleep 10 hours"
 msgstr "Dormi 10 ore"
+
+msgid "Home base relocation is not available here."
+msgstr ""
+
+#. placeholders: {grouped}
+msgid "You need {grouped} dollars to move your home base here."
+msgstr ""
+
+#. placeholders: {grouped2}
+#. one sentence of a longer line
+msgid "Balance: {grouped2} dollars."
+msgstr ""
+
+#. placeholders: {spoken}, {grouped}
+#. one sentence of a longer line
+msgid "Home base moved to {spoken} for {grouped} dollars."
+msgstr ""
+
+#. placeholders: {spoken}, {grouped}, {grouped2}
+msgid ""
+"Home base moved to {spoken} for {grouped} dollars. Balance: {grouped2} "
+"dollars."
+msgstr ""
+
+msgid "No route to that city."
+msgstr "Nessun percorso per quella città."
+
+#. one sentence of a longer line
+msgid "Off duty, no deadline."
+msgstr ""
+
+#. placeholders: {spoken_dest}, {dist}
+#. one sentence of a longer line
+msgid "Personal road trip to {spoken_dest}, {dist}."
+msgstr ""
+
+#. placeholders: {spoken_dest}, {dist}
+msgid "Personal road trip to {spoken_dest}, {dist}. Off duty, no deadline."
+msgstr ""
+
+#. placeholders: {spoken_dest}, {dist}, {hw}
+#. one sentence of a longer line
+msgid "Personal road trip to {spoken_dest}, {dist} on {hw}."
+msgstr ""
+
+#. placeholders: {spoken_dest}, {dist}, {hw}
+msgid ""
+"Personal road trip to {spoken_dest}, {dist} on {hw}. Off duty, no deadline."
+msgstr ""
+
+#. placeholders: {spoken_dest}, {dist}, {hw}
+#. one sentence of a longer line
+msgid "Drive without a trailer to {spoken_dest}, {dist} on {hw}."
+msgstr ""
+
+#. placeholders: {spoken_dest}, {dist}, {hw}
+msgid "Drive without a trailer to {spoken_dest}, {dist} on {hw}. No pay."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "No pay."
+msgstr "Non pagato."
+
+msgid "Destination request"
+msgstr ""
+
+msgid ""
+"Ask dispatch to favor paid loads heading toward any city, or clear your "
+"current request. Escape returns to the terminal."
+msgstr ""
+
+msgid "Destination request cleared."
+msgstr ""
+
+#. placeholders: {city}
+msgid "Destination request: working toward {city}. "
+msgstr ""
+
+#. placeholders: {city}
+msgid "Destination request: arrived in {city}. "
+msgstr ""
+
+msgid "Destination request. "
+msgstr ""
+
+msgid "Change destination request"
+msgstr ""
+
+msgid "Pick any reachable region and city on the map."
+msgstr ""
+
+msgid "Clear destination request"
+msgstr ""
+
+msgid "Stop steering dispatch offers toward a requested city."
+msgstr ""
+
+msgid "Destination request: pick a region"
+msgstr ""
+
+msgid ""
+"Pick a region, then a city. Dispatch will favor paid freight heading toward "
+"that city. Escape backs out."
+msgstr ""
+
+#. placeholders: {region_label}
+msgid "Cities in {region_label}."
+msgstr ""
+
+#. placeholders: {region_menu_name}
+msgid "Destination request: {region_menu_name}"
+msgstr ""
+
+msgid ""
+"Choose a city as your destination request. Escape picks another region."
+msgstr ""
+
+#. placeholders: {spoken}
+#. one sentence of a longer line
+msgid "Destination request set to {spoken}."
+msgstr ""
+
+#. placeholders: {spoken}
+msgid "Destination request set to {spoken}. You are already there."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "You are already there."
+msgstr ""
+
+#. placeholders: {spoken}
+msgid ""
+"Destination request set to {spoken}. Dispatch will favor loads toward "
+"{spoken}."
+msgstr ""
+
+#. placeholders: {spoken}
+#. one sentence of a longer line
+msgid "Dispatch will favor loads toward {spoken}."
+msgstr ""
+
+#. placeholders: {spoken}
+msgid "Work dispatch loads toward {spoken}."
+msgstr ""
+
+msgid "Back to regions"
+msgstr ""
+
+msgid ""
+"Take one to three days off duty with full rest and weekly cycle recovery, "
+"no commercial pressure. Escape returns to the terminal."
+msgstr ""
+
+msgid "time off"
+msgstr ""
+
+msgid "days"
+msgstr "giorni"
+
+msgid " Weekly cycle reset."
+msgstr ""
+
+#. placeholders: {cycle_note}, {board_note}
+#. one sentence of a longer line
+msgid "Fully rested.{cycle_note}{board_note}"
+msgstr ""
+
+#. placeholders: {days}, {day_word}, {city_spoken}
+#. one sentence of a longer line
+msgid "Took {days} {day_word} off in {city_spoken}."
+msgstr ""
+
+#. placeholders: {days}, {day_word}, {city_spoken}, {clock_text}, {time_of_day}, {cycle_note}, {board_note}
+msgid ""
+"Took {days} {day_word} off in {city_spoken}. It is {clock_text}, "
+"{time_of_day}. Fully rested.{cycle_note}{board_note}"
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Double tap again to confirm."
+msgstr ""
+
+#. placeholders: {here}, {grouped}
+#. one sentence of a longer line
+msgid "Move your home base to {here} for {grouped} dollars?"
+msgstr ""
+
+#. placeholders: {here}, {grouped}
+msgid ""
+"Move your home base to {here} for {grouped} dollars? Double tap again to "
+"confirm."
+msgstr ""
+
+#. placeholders: {here}, {grouped}
+msgid ""
+"Move your home base to {here} for {grouped} dollars? Press Enter again to "
+"confirm."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Press Enter again to confirm."
+msgstr ""
+
+msgid "Take 1 day off: 24 hours"
+msgstr ""
+
+msgid "Advance 24 hours off duty with full rest."
+msgstr ""
+
+msgid "Take 2 days off: 48 hours, resets weekly cycle"
+msgstr ""
+
+msgid "Advance 48 hours off duty with full rest and weekly cycle reset."
+msgstr ""
+
+msgid "Take 3 days off: 72 hours, resets weekly cycle"
+msgstr ""
+
+msgid "Advance 72 hours off duty with full rest and weekly cycle reset."
+msgstr ""
+
+#. placeholders: {city}
+msgid "Move home base to {city}: double tap again to confirm"
+msgstr ""
+
+#. placeholders: {city}
+msgid "Move home base to {city}: press Enter again to confirm"
+msgstr ""
+
+#. placeholders: {city}, {fee}
+msgid "Move home base to {city}: {fee} dollars"
+msgstr ""
+
+msgid "Relocate your own-authority home base and terminal to this city."
+msgstr ""
+
+msgid "Clear your destination request without waiting."
+msgstr ""
+
+msgid "Browse cities by region"
+msgstr ""
+
+msgid ""
+"Pick any reachable region on the map to drive there empty or on a personal "
+"road trip. Escape goes back."
+msgstr ""
+
+#. placeholders: {region_menu_name}
+msgid "Drive empty: {region_menu_name}"
+msgstr ""
+
+msgid ""
+"Pick a city to choose between an empty commercial move or an off-duty "
+"personal road trip. Escape goes back."
+msgstr ""
+
+#. placeholders: {spoken}, {dist}
+msgid "{spoken}, {dist} empty"
+msgstr ""
+
+#. placeholders: {spoken}
+msgid "Choose empty travel mode to {spoken}."
+msgstr ""
+
+#. placeholders: {spoken}
+msgid "Drive without a trailer to {spoken}"
+msgstr ""
+
+msgid ""
+"Choose empty commercial move on duty, or personal road trip off duty. "
+"Escape goes back."
+msgstr ""
+
+msgid "Empty reposition (on duty)"
+msgstr ""
+
+msgid ""
+"Commercial empty move. Costs fuel and hours of service. Opens the "
+"destination dispatch board on arrival."
+msgstr ""
+
+msgid "Personal road trip (off duty)"
+msgstr ""
+
+msgid ""
+"Off-duty personal travel. No deadline and no hours of service used. Fuel, "
+"fatigue, weather, and traffic stay active; rest in town before opening the "
+"dispatch board."
+msgstr ""
 
 msgid ""
 "Until level 9, dispatch matches a spare to each load, and each spare keeps "
@@ -24657,6 +24990,18 @@ msgid ""
 msgstr ""
 "I carichi diretti sono disponibili. Il compenso include commissioni di "
 "assicurazione, conformità e fatturazione."
+
+#. placeholders: {here_name}
+msgid "Move home base to {here_name}: double tap again to confirm"
+msgstr ""
+
+#. placeholders: {here_name}
+msgid "Move home base to {here_name}: press Enter again to confirm"
+msgstr ""
+
+#. placeholders: {here_name}, {fee}
+msgid "Move home base to {here_name}: {fee} dollars"
+msgstr ""
 
 msgid "Authority prep reserve: set"
 msgstr "Riserva di preparazione alla licenza propria: messa da parte"
@@ -27810,6 +28155,9 @@ msgstr "aria {air_pressure_psi} psi"
 msgid "pickup drive"
 msgstr "viaggio verso il ritiro"
 
+msgid "personal road trip"
+msgstr ""
+
 msgid "loaded delivery"
 msgstr "consegna con carico"
 
@@ -27817,6 +28165,17 @@ msgstr "consegna con carico"
 #. one sentence of a longer line
 msgid "Resuming {drive_name}: {destination}."
 msgstr "Riprendi {drive_name}: {destination}."
+
+#. placeholders: {drive_name}, {destination}, {progress}, {hours_used}, {now}, {mode}, {report_lead}, {status}
+msgid ""
+"Resuming {drive_name}: {destination}. {progress} {hours_used} hours in. "
+"{now}. {mode}. {report_lead}. {status}"
+msgstr ""
+
+#. placeholders: {progress}, {hours_used}
+#. one sentence of a longer line
+msgid "{progress} {hours_used} hours in."
+msgstr ""
 
 #. placeholders: {drive_name}, {destination}, {progress}, {hours_used}, {deadline_game_h}, {now}, {mode}, {report_lead}, {status}
 msgid ""
@@ -27830,6 +28189,22 @@ msgstr ""
 #. one sentence of a longer line
 msgid "{progress} {hours_used} of {deadline_game_h} hours used."
 msgstr "{progress} {hours_used} ore usate su {deadline_game_h}."
+
+#. placeholders: {drive_name}, {destination}
+#. one sentence of a longer line
+msgid "Resuming {drive_name} to {destination}."
+msgstr ""
+
+#. placeholders: {drive_name}, {destination}, {progress}, {hours_used}, {now}, {transmission}, {report_lead}, {status}
+msgid ""
+"Resuming {drive_name} to {destination}. {progress} {hours_used} hours in, "
+"no deadline. {now}. {transmission} {report_lead}. {status}"
+msgstr ""
+
+#. placeholders: {progress}, {hours_used}
+#. one sentence of a longer line
+msgid "{progress} {hours_used} hours in, no deadline."
+msgstr ""
 
 #. placeholders: {drive_name}, {tons_text}, {cargo_label}, {destination}
 #. one sentence of a longer line
@@ -28059,6 +28434,21 @@ msgstr "ora di gioco locale"
 msgid "{now} Pickup {facility}, {remaining}.{tail}"
 msgstr "{now} Ritiro presso {facility}, {remaining}.{tail}"
 
+#. one sentence of a longer line
+msgid "Off duty, hours of service paused, no deadline."
+msgstr ""
+
+#. placeholders: {now}, {eta}
+#. one sentence of a longer line
+msgid "{now} Personal road trip, arrival in {eta} hours."
+msgstr ""
+
+#. placeholders: {now}, {eta}
+msgid ""
+"{now} Personal road trip, arrival in {eta} hours. Off duty, hours of "
+"service paused, no deadline."
+msgstr ""
+
 #. placeholders: {tail}
 #. one sentence of a longer line
 msgid "Pay is dropping.{tail}"
@@ -28138,6 +28528,9 @@ msgid ""
 msgstr ""
 " Le ore di servizio sono passate a {control_name}, {control_name2} e "
 "{control_name3}."
+
+msgid "Personal road trip, off duty, hours of service paused."
+msgstr ""
 
 msgid "Fatigue is severe, and no route stop is nearby."
 msgstr ""
@@ -29489,6 +29882,9 @@ msgstr "{label}: valido per il resto del viaggio"
 msgid "Fatigue: {fatigue} percent, {band}"
 msgstr "Stanchezza: {fatigue} per cento, {band}"
 
+msgid "Hours of service: paused (personal road trip)."
+msgstr ""
+
 #. placeholders: {context}
 msgid "HOS route: {context}"
 msgstr "Ore di servizio sul percorso: {context}"
@@ -29895,6 +30291,9 @@ msgstr " Aria {psi} psi."
 #. placeholders: {psi}
 msgid " Engine off, air {psi} psi."
 msgstr " Motore spento, aria {psi} psi."
+
+msgid "Personal road trip, no deadline."
+msgstr ""
 
 #. placeholders: {remaining}, {deadline_appointment}
 msgid "{remaining} hours left to deliver, by {deadline_appointment}."
@@ -34233,6 +34632,12 @@ msgstr ""
 "Commenti sulla strada: le segnalazioni sono informali e possono essere "
 "vecchie."
 
+msgid "ELD: personal road trip, off duty, hours of service paused."
+msgstr ""
+
+msgid "ELD route note: rest in town before opening the dispatch board."
+msgstr ""
+
 #. placeholders: {summary}
 msgid "ELD: {summary}"
 msgstr "ELD: {summary}"
@@ -34367,6 +34772,9 @@ msgstr ""
 msgid "Route: {before}, the ferry to {arrive}, then {after}."
 msgstr ""
 
+msgid "Personal road trip complete"
+msgstr ""
+
 msgid "Repositioned"
 msgstr "Trasferimento completato"
 
@@ -34388,6 +34796,27 @@ msgstr "Ora hai {grouped2} dollari."
 msgid "No load and no pay. "
 msgstr "Nessun carico e nessuna paga. "
 
+#. placeholders: {f2}
+#. one sentence of a longer line
+msgid "Fuel {f2} percent."
+msgstr "Carburante al {f2} percento."
+
+#. placeholders: {destination}, {f}
+#. one sentence of a longer line
+msgid "Personal road trip to {destination} finished in {f} hours."
+msgstr ""
+
+#. placeholders: {destination}, {f}, {clock_text}, {service_area_phrase}, {f2}
+msgid ""
+"Personal road trip to {destination} finished in {f} hours. It is "
+"{clock_text}. Parked {service_area_phrase}. Take a sleep or time off here "
+"before opening the dispatch board. Fuel {f2} percent."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Take a sleep or time off here before opening the dispatch board."
+msgstr ""
+
 #. placeholders: {destination}, {f}
 #. one sentence of a longer line
 msgid "Drove without a trailer to {destination} in {f} hours."
@@ -34403,11 +34832,6 @@ msgstr ""
 "{clock_text}. {pay_clause}Parcheggiato {service_area_phrase}. Bacheca degli "
 "incarichi di {destination2} disponibile. Carburante {f2} per cento."
 
-#. placeholders: {f2}
-#. one sentence of a longer line
-msgid "Fuel {f2} percent."
-msgstr "Carburante al {f2} percento."
-
 #. placeholders: {destination2}
 #. one sentence of a longer line
 msgid "{destination2} dispatch board available."
@@ -34417,6 +34841,21 @@ msgstr "Bacheca degli incarichi di {destination2} disponibile."
 #. one sentence of a longer line
 msgid "{pay_clause}Parked {service_area_phrase}."
 msgstr "{pay_clause}Parcheggiato {service_area_phrase}."
+
+#. placeholders: {goal_city_name}
+#. one sentence of a longer line
+msgid "Reached your destination request: {goal_city_name}."
+msgstr ""
+
+#. placeholders: {goal_city_name}
+msgid ""
+"Reached your destination request: {goal_city_name}. Take time off here from "
+"the terminal when ready."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Take time off here from the terminal when ready."
+msgstr ""
 
 #. placeholders: {f}
 msgid "The empty run added {f} percent truck damage."
@@ -35308,9 +35747,15 @@ msgstr ""
 msgid "Status"
 msgstr "Stato"
 
+msgid "personal road trip, no deadline"
+msgstr ""
+
 #. placeholders: {f}, {deadline_appointment}
 msgid "{f} hours before the deadline, due {deadline_appointment}"
 msgstr "{f} ore prima della scadenza, consegna entro {deadline_appointment}"
+
+msgid "Load: personal road trip, no trailer"
+msgstr ""
 
 #. placeholders: {tons}, {cargo_label}, {gross}
 #. one sentence of a longer line
@@ -35330,6 +35775,9 @@ msgstr ""
 #. placeholders: {clock}, {deadline_text}
 msgid "Time: {clock}, {deadline_text}"
 msgstr "Ora: {clock}, {deadline_text}"
+
+msgid "Off duty, hours of service paused (personal road trip)."
+msgstr ""
 
 #. placeholders: {driver_name}
 msgid "Driver: {driver_name}"
@@ -35784,6 +36232,9 @@ msgstr "{duration_text} usate su {duration_text2}."
 msgid "Abandon job?"
 msgstr "Abbandonare l'incarico?"
 
+msgid "Personal road trip, no penalty, returns you to the origin city."
+msgstr ""
+
 msgid "Costs reputation, no money, and returns you to the origin city."
 msgstr ""
 "Costa reputazione, niente soldi, e ti riporta alla città di partenza."
@@ -35795,6 +36246,18 @@ msgstr "Nessun carico, nessuna penale, ti riporta alla città di partenza."
 #. one sentence of a longer line
 msgid "Back in {where_}."
 msgstr "Di nuovo a {where_}."
+
+#. one sentence of a longer line
+msgid "No freight, no penalty."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Personal road trip ended."
+msgstr ""
+
+#. placeholders: {where_}
+msgid "Personal road trip ended. No freight, no penalty. Back in {where_}."
+msgstr ""
 
 #. one sentence of a longer line
 msgid "Dispatch assignment abandoned."
@@ -49499,9 +49962,6 @@ msgstr "In servizio l'ultima volta meno di un'ora fa"
 msgid "an hour ago"
 msgstr "un'ora fa"
 
-msgid "days"
-msgstr "giorni"
-
 msgid "yesterday"
 msgstr "ieri"
 
@@ -52384,6 +52844,36 @@ msgstr "{count} centimetri"
 
 msgid "{count} centimeter"
 msgstr "{count} centimetro"
+
+#~ msgid ""
+#~ "Drive empty to a nearby city for its dispatch board. No load and no pay, "
+#~ "costs fuel and hours of service. Escape returns to the terminal."
+#~ msgstr ""
+#~ "Vai a vuoto in una città vicina per la sua bacheca degli incarichi. Niente "
+#~ "carico e niente paga, costa carburante e ore di servizio. Escape torna alla "
+#~ "sede."
+
+#~ msgid ""
+#~ "Drive without a trailer to {spoken_dest}, {distance_text} on {cloned}."
+#~ msgstr ""
+#~ "Guida senza rimorchio fino a {spoken_dest}, {distance_text} su {cloned}."
+
+#~ msgid ""
+#~ "Drive without a trailer to {spoken_dest}, {distance_text} on {cloned}. No "
+#~ "pay."
+#~ msgstr ""
+#~ "Guida senza rimorchio fino a {spoken_dest}, {distance_text} su {cloned}. "
+#~ "Senza paga."
+
+#~ msgid "Drive empty to {city} to see its dispatch board."
+#~ msgstr ""
+#~ "Vai a vuoto fino a {city} per vedere la sua bacheca degli incarichi."
+
+#~ msgid "It is {clock_text}, {time_of_day}.{cycle}"
+#~ msgstr "Sono le {clock_text}, {time_of_day}.{cycle}"
+
+#~ msgid "Slept 10 hours. It is {clock_text}, {time_of_day}.{cycle}"
+#~ msgstr "Hai dormito 10 ore. Sono le {clock_text}, {time_of_day}.{cycle}"
 
 #~ msgid ""
 #~ "Realistic: full hours rules and normal road hazards. Relaxed: the same "

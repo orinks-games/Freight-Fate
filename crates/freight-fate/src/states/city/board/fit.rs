@@ -103,6 +103,12 @@ pub(super) fn load_facts(ctx: &GameContext, jobs: &[Job]) -> Vec<LoadFacts> {
         .filter(|c| truck_is_away(world, c, &here));
     let home_time_due = is_home_time_due(world, p, &ctx.settings.hos_mode);
     let home_city = home_target_city(world, p).and_then(|key| world.cities.get(&key));
+    let goal_key = p
+        .hos
+        .destination_goal
+        .working_toward_city()
+        .map(|g| world.resolve_city_key(g))
+        .filter(|g| g != &here && world.cities.contains_key(g));
     let here_city = world.cities.get(&here);
     let forced = forced_dispatch_destination();
     let forced = (!forced.is_empty()).then(|| world.resolve_city_key(&forced));
@@ -137,6 +143,15 @@ pub(super) fn load_facts(ctx: &GameContext, jobs: &[Job]) -> Vec<LoadFacts> {
                     }
                     _ => (0.0, false),
                 };
+            let (ends_at_goal, goal_progress) = match (goal_key.as_deref(), job.bobtail) {
+                (Some(goal), false) => ff_core::models::jobs::city_heading_progress(
+                    world,
+                    &here,
+                    job.receiver_city(),
+                    goal,
+                ),
+                _ => (false, 0.0),
+            };
             LoadFacts {
                 take_home: settlement_for(p, job, true).net_before_advance,
                 trip_h,
@@ -155,6 +170,9 @@ pub(super) fn load_facts(ctx: &GameContext, jobs: &[Job]) -> Vec<LoadFacts> {
                 home_progress,
                 home_time_due,
                 ends_at_home,
+                goal_progress,
+                goal_active: goal_key.is_some(),
+                ends_at_goal,
             }
         })
         .collect()

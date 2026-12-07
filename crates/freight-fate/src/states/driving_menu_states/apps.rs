@@ -299,6 +299,13 @@ impl DriverAppScreenState {
     fn eld_lines(&mut self, ctx: &mut GameContext) -> Vec<String> {
         self.driving
             .with(ctx, |d, ctx| {
+                if d.job.personal_road_trip {
+                    return vec![
+                        "ELD: personal road trip, off duty, hours of service paused.".to_string(),
+                        "ELD route note: rest in town before opening the dispatch board."
+                            .to_string(),
+                    ];
+                }
                 let stays = d.trip.road_ahead_stays_in_canada();
                 let summary = d
                     .player_hos_now(ctx)

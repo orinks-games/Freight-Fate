@@ -439,7 +439,8 @@ impl CityMenuState {
 
     /// `_sleep`: a full night in the terminal bunk room.
     pub fn sleep(&mut self, ctx: &mut GameContext) {
-        if fully_rested(profile(ctx)) && !self.confirm_sleep_rested {
+        let was_blocked = profile(ctx).hos.personal_travel.blocks_dispatch();
+        if !was_blocked && fully_rested(profile(ctx)) && !self.confirm_sleep_rested {
             self.confirm_sleep_rested = true;
             ctx.audio.play("ui/warning");
             if ctx.touch_hints() {
@@ -481,10 +482,15 @@ impl CityMenuState {
         } else {
             ""
         };
+        let board_note = if was_blocked {
+            " Dispatch board open."
+        } else {
+            ""
+        };
         // A night that leaves the cycle used up says how much more rest
         // restarts it, so the restart row is not the only place to learn it.
         let slept = format!(
-            "Slept 10 hours. It is {}, {}.{cycle}",
+            "Slept 10 hours. It is {}, {}.{cycle}{board_note}",
             clock_text(hour),
             time_of_day(hour)
         );
@@ -962,6 +968,14 @@ impl Menu for CityMenuState {
         if !line.is_empty() {
             ctx.say_with(line, Say::new().interrupt(interrupt));
         }
+        if !profile(ctx).is_unassigned_company_driver()
+            && profile(ctx).hos.personal_travel.blocks_dispatch()
+        {
+            ctx.say_with(
+                "Rest or sleep here before opening the dispatch board.",
+                Say::queued(),
+            );
+        }
         if Self::carrier_choice_open(ctx) {
             if let Some(notice) = profile(ctx).carrier_choice_notice() {
                 ctx.audio.play("ui/notify");
@@ -1065,6 +1079,53 @@ impl Menu for CityMenuState {
                     .help(crate::states::city::ferry_row_help(ctx)),
                 );
             }
+        }
+        if !no_carrier {
+            let here_key = ctx.world.resolve_city_key(&p.current_city);
+            if p.hos.destination_goal.arrived_city() == Some(here_key.as_str())
+                || p.hos.personal_travel.blocks_dispatch()
+            {
+                items.push(
+                    MenuItem::new("Take time off here", |_s: &mut Self, ctx| {
+                        ctx.push_state(crate::states::city::TimeOffState::new());
+                    })
+                    .help(
+                        "Take one to three days off duty with full rest and cycle recovery, no \
+                         commercial pressure.",
+                    ),
+                );
+            }
+            let goal_label = match &p.hos.destination_goal {
+                ff_core::models::destination_goal::DestinationGoalState::None => {
+                    "Destination request: none".to_string()
+                }
+                ff_core::models::destination_goal::DestinationGoalState::WorkingToward { city } => {
+                    format!("Destination request: {}", ctx.world.spoken_city(city, None))
+                }
+                ff_core::models::destination_goal::DestinationGoalState::Arrived { city } => {
+                    format!(
+                        "Destination request: arrived in {}",
+                        ctx.world.spoken_city(city, None)
+                    )
+                }
+            };
+            let has_goal = !matches!(
+                p.hos.destination_goal,
+                ff_core::models::destination_goal::DestinationGoalState::None
+            );
+            items.push(
+                MenuItem::new(goal_label, move |_s: &mut Self, ctx| {
+                    if has_goal {
+                        ctx.push_state(crate::states::city::DestinationGoalMenuState::new());
+                    } else {
+                        ctx.push_state(crate::states::city::DestinationRegionPickerState::new(1));
+                    }
+                })
+                .help(
+                    "Ask dispatch to favor paid loads heading toward any city on the map, or \
+                     clear your current request.",
+                ),
+            );
         }
         if !no_carrier {
             items.push(

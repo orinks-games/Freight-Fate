@@ -76,10 +76,26 @@ impl DrivingState {
             profile_mut_of(ctx).sync_calendar_to(real_clock_game_hours(None));
             ctx.save_profile();
         }
-        if (!job.bobtail || job.assigned) && ctx.profile.is_some() {
-            hos_mut_of(ctx).apply_safe_parking_event(
-                ff_core::sim::hos::SafeParkingEvent::CommercialDispatchStarted,
-            );
+        if ctx.profile.is_some() {
+            if start_hour.is_none() {
+                hos_mut_of(ctx).apply_destination_goal_event(
+                    ff_core::models::destination_goal::DestinationGoalEvent::Departed,
+                );
+            }
+            if job.personal_road_trip {
+                hos_mut_of(ctx).apply_personal_travel_event(
+                    ff_core::sim::hos::PersonalTravelEvent::StartRoadTrip,
+                );
+            } else {
+                hos_mut_of(ctx).apply_personal_travel_event(
+                    ff_core::sim::hos::PersonalTravelEvent::CommercialDispatchStarted,
+                );
+            }
+            if !job.bobtail || job.assigned {
+                hos_mut_of(ctx).apply_safe_parking_event(
+                    ff_core::sim::hos::SafeParkingEvent::CommercialDispatchStarted,
+                );
+            }
         }
         // `_enforcement_init` opened with this; the synthesized signature has
         // to exist before the first enforcement cue can play.
