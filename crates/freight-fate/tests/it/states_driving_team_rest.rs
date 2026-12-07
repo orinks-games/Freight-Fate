@@ -339,6 +339,49 @@ fn woken_from_a_slept_shift_the_player_hears_the_rest_still_to_go() {
 }
 
 #[test]
+fn taking_the_wheel_back_from_a_slept_shift_reads_the_wake_summary() {
+    // Waking yourself (pause, Take the wheel back) used to say only "You
+    // have the wheel.", leaving the shift's miles, fuel and customs unsaid.
+    let mut harness = quiet_drive("Team Wake Self");
+    hand_over_after(&mut harness, 600.0, TeamMode::SleepThrough);
+    harness.with_drive(|d, _| {
+        d.truck_mut().start_engine();
+        d.truck_mut().set_air_ready(false);
+        d.truck_mut().parking_brake = false;
+        d.truck_mut().velocity_mps = 60.0 / 2.236_936;
+        d.cruise_mph = Some(60.0);
+    });
+    let driven = run_until(&mut harness, 60 * 60, |h| {
+        h.read_drive(|d| {
+            d.team
+                .as_ref()
+                .and_then(|team| team.wheel.as_ref())
+                .is_some_and(|wheel| wheel.log.miles > 5.0)
+        })
+    });
+    assert!(driven, "{}", tail(&harness));
+    let lines = harness.with_drive(|d, ctx| d.wake_and_take_wheel_back(ctx));
+    let said = lines.join(" ");
+    assert!(said.starts_with("You slept"), "{said}");
+    assert!(said.contains("Dan drove"), "{said}");
+    assert!(said.contains("You have the wheel."), "{said}");
+    assert!(
+        harness.read_drive(|d| d.team.as_ref().is_some_and(|team| team.wheel.is_none())),
+        "the wheel is the player's"
+    );
+
+    // Riding along, there is nothing to sum up.
+    drop(harness);
+    let mut harness = quiet_drive("Team Wake Ride");
+    hand_over_after(&mut harness, 300.0, TeamMode::RideAlong);
+    let lines = harness.with_drive(|d, ctx| d.wake_and_take_wheel_back(ctx));
+    assert_eq!(
+        lines.first().map(String::as_str),
+        Some("You have the wheel.")
+    );
+}
+
+#[test]
 fn with_no_lot_in_reach_the_rest_is_slept_out_on_the_shoulder() {
     // An agent drive on I-5, 2026-10-22: no truck lot between Corning and
     // Ripon, and Dan handed back on the road with 8.7 hours of the rest

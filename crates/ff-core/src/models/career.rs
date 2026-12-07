@@ -554,6 +554,11 @@ pub trait CareerProfile: StandingProfile {
     fn owner_operator_declined(&self) -> bool {
         false
     }
+    /// `Profile::base_country`: "US" or "CA". A Canadian career is not
+    /// offered doubles or LCV, so no line may promise them.
+    fn base_country(&self) -> &str {
+        "US"
+    }
 }
 
 /// `business.carrier_name(profile)`: the carrier on the profile, or empty

@@ -10282,6 +10282,17 @@ msgid ""
 "Level up! You are now level {gained_level}: {title}. Unlock: {unlock}"
 msgstr ""
 
+#. placeholders: {level}, {title}
+#: crates/ff-core/src/models/career_ladder.rs
+msgid "Level up! You are now level {level}: {title}."
+msgstr ""
+
+#. placeholders: {level}, {title}
+#. one sentence of a longer line
+#: crates/ff-core/src/models/career_ladder.rs
+msgid "You are now level {level}: {title}."
+msgstr ""
+
 #: crates/ff-core/src/models/career_level_guidance.rs
 msgid "Run the business you built"
 msgstr ""
@@ -10406,13 +10417,17 @@ msgid ""
 msgstr ""
 
 #: crates/ff-core/src/models/career_level_guidance.rs
-msgid "Protect owner-operator readiness"
+msgid "The TWIC port card is open now."
 msgstr ""
 
 #: crates/ff-core/src/models/career_level_guidance.rs
 msgid ""
 "The TWIC port card is open now, and LCV training once you hold the doubles "
 "endorsement with a clean record."
+msgstr ""
+
+#: crates/ff-core/src/models/career_level_guidance.rs
+msgid "Protect owner-operator readiness"
 msgstr ""
 
 #: crates/ff-core/src/models/career_level_guidance.rs
@@ -12747,6 +12762,11 @@ msgstr ""
 
 #. placeholders: {distance}, {hours}
 #: crates/ff-core/src/models/jobs.rs
+msgid "{distance}, deadline {hours} hours with an 8-hour rest."
+msgstr ""
+
+#. placeholders: {distance}, {hours}
+#: crates/ff-core/src/models/jobs.rs
 msgid "{distance}, deadline {hours} hours with a 10-hour rest."
 msgstr ""
 
@@ -12968,9 +12988,20 @@ msgstr ""
 msgid "{breaks} 30-minute break"
 msgstr ""
 
-#. placeholders: {sleeps}, {s_ending}
+#. placeholders: {sleeps}, {plural}
 #: crates/ff-core/src/models/jobs/deadline.rs
-msgid ", {sleeps} 10-hour sleep{s_ending}"
+msgid ", {sleeps} 8-hour sleep{plural}"
+msgstr ""
+
+#. placeholders: {sleeps}
+#. one clause of a longer line
+#: crates/ff-core/src/models/jobs/deadline.rs
+msgid "{sleeps} 8-hour sleep"
+msgstr ""
+
+#. placeholders: {sleeps}, {plural}
+#: crates/ff-core/src/models/jobs/deadline.rs
+msgid ", {sleeps} 10-hour sleep{plural}"
 msgstr ""
 
 #. placeholders: {sleeps}
@@ -26066,6 +26097,13 @@ msgstr ""
 #: crates/freight-fate/src/states/city/board/briefing.rs
 msgid ""
 "Trip hours: about {hours} driving hours, with the co-driver taking turns "
+"instead of 8-hour sleeps."
+msgstr ""
+
+#. placeholders: {hours}
+#: crates/freight-fate/src/states/city/board/briefing.rs
+msgid ""
+"Trip hours: about {hours} driving hours, with the co-driver taking turns "
 "instead of 10-hour sleeps."
 msgstr ""
 
@@ -26081,7 +26119,18 @@ msgstr ""
 
 #. placeholders: {hours}
 #: crates/freight-fate/src/states/city/board/briefing.rs
+msgid "Trip hours: about {hours} driving hours, with an 8-hour sleep."
+msgstr ""
+
+#. placeholders: {hours}
+#: crates/freight-fate/src/states/city/board/briefing.rs
 msgid "Trip hours: about {hours} driving hours, with a 10-hour sleep."
+msgstr ""
+
+#. placeholders: {hours}, {sleeps}
+#: crates/freight-fate/src/states/city/board/briefing.rs
+msgid ""
+"Trip hours: about {hours} driving hours, with {sleeps} 8-hour sleeps."
 msgstr ""
 
 #. placeholders: {hours}, {sleeps}
@@ -26100,7 +26149,7 @@ msgstr ""
 #: crates/freight-fate/src/states/city/board/briefing.rs
 msgid ""
 "To the ferry: about {hours} driving hours, with the co-driver taking turns "
-"instead of 10-hour sleeps."
+"instead of 8-hour sleeps."
 msgstr ""
 
 #. placeholders: {hours}
@@ -26111,6 +26160,24 @@ msgstr ""
 #. placeholders: {hours}
 #: crates/freight-fate/src/states/city/board/briefing.rs
 msgid "To the ferry: about {hours} driving hours, with a 30-minute break."
+msgstr ""
+
+#. placeholders: {hours}
+#: crates/freight-fate/src/states/city/board/briefing.rs
+msgid "To the ferry: about {hours} driving hours, with an 8-hour sleep."
+msgstr ""
+
+#. placeholders: {hours}, {sleeps}
+#: crates/freight-fate/src/states/city/board/briefing.rs
+msgid ""
+"To the ferry: about {hours} driving hours, with {sleeps} 8-hour sleeps."
+msgstr ""
+
+#. placeholders: {hours}
+#: crates/freight-fate/src/states/city/board/briefing.rs
+msgid ""
+"To the ferry: about {hours} driving hours, with the co-driver taking turns "
+"instead of 10-hour sleeps."
 msgstr ""
 
 #. placeholders: {hours}
@@ -26144,7 +26211,16 @@ msgid "This run needs a 30-minute break."
 msgstr ""
 
 #: crates/freight-fate/src/states/city/board/briefing.rs
+msgid "This run needs an 8-hour sleep."
+msgstr ""
+
+#: crates/freight-fate/src/states/city/board/briefing.rs
 msgid "This run needs a 10-hour sleep."
+msgstr ""
+
+#. placeholders: {sleeps}
+#: crates/freight-fate/src/states/city/board/briefing.rs
+msgid "This run needs {sleeps} 8-hour sleeps."
 msgstr ""
 
 #. placeholders: {sleeps}
@@ -27617,11 +27693,34 @@ msgid ""
 msgstr ""
 
 #: crates/freight-fate/src/states/city/travel.rs
+msgid "Sleep or take time off here before another road trip."
+msgstr ""
+
+#: crates/freight-fate/src/states/city/travel.rs
 msgid "Sleep or take time off here before driving on duty."
 msgstr ""
 
 #: crates/freight-fate/src/states/city/travel.rs
 msgid "No route to that city."
+msgstr ""
+
+#. placeholders: {cap}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city/travel.rs
+msgid "Personal road trips go up to {cap}, about a day's drive."
+msgstr ""
+
+#. placeholders: {cap}, {destination}, {dist}
+#: crates/freight-fate/src/states/city/travel.rs
+msgid ""
+"Personal road trips go up to {cap}, about a day's drive. {destination} is "
+"{dist} away."
+msgstr ""
+
+#. placeholders: {destination}, {dist}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city/travel.rs
+msgid "{destination} is {dist} away."
 msgstr ""
 
 #. one sentence of a longer line
@@ -27931,11 +28030,30 @@ msgstr ""
 msgid "Personal road trip (off duty)"
 msgstr ""
 
+#. one sentence of a longer line
 #: crates/freight-fate/src/states/city/travel.rs
 msgid ""
-"Off-duty personal travel. No deadline and no hours of service used. Fuel, "
-"fatigue, weather, and traffic stay active; rest in town before opening the "
-"dispatch board."
+"Fuel, fatigue, weather, and traffic stay active; sleep or take time off in "
+"town before driving again."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city/travel.rs
+msgid "No deadline and no hours of service used."
+msgstr ""
+
+#. placeholders: {cap}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city/travel.rs
+msgid "Off-duty personal travel, up to {cap}."
+msgstr ""
+
+#. placeholders: {cap}
+#: crates/freight-fate/src/states/city/travel.rs
+msgid ""
+"Off-duty personal travel, up to {cap}. No deadline and no hours of service "
+"used. Fuel, fatigue, weather, and traffic stay active; sleep or take time "
+"off in town before driving again."
 msgstr ""
 
 #: crates/freight-fate/src/states/city/truck_status.rs
@@ -32211,6 +32329,19 @@ msgstr ""
 msgid ""
 "{now} Personal road trip, arrival in {eta} hours. Off duty, hours of "
 "service paused, no deadline."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_controls/clock.rs
+msgid ""
+"Driving on your hours past the 75 kilometers of personal use, no deadline."
+msgstr ""
+
+#. placeholders: {now}, {eta}
+#: crates/freight-fate/src/states/driving_controls/clock.rs
+msgid ""
+"{now} Personal road trip, arrival in {eta} hours. Driving on your hours "
+"past the 75 kilometers of personal use, no deadline."
 msgstr ""
 
 #. placeholders: {tail}
@@ -45127,7 +45258,7 @@ msgstr ""
 msgid "Hand the wheel to {co_driver_name} and sleep"
 msgstr ""
 
-#: crates/freight-fate/src/states/driving_team/handover.rs
+#: crates/freight-fate/src/states/driving_team/handover.rs crates/freight-fate/src/states/driving_team.rs
 msgid "You have the wheel."
 msgstr ""
 
@@ -46240,6 +46371,12 @@ msgid ""
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_updates/fatigue.rs
+msgid ""
+"Past 75 kilometers of personal use in Canada. The rest of this road trip "
+"counts as driving time on your hours."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_updates/fatigue.rs
 msgid " The clock is back to normal speed."
 msgstr ""
 
@@ -47164,6 +47301,25 @@ msgstr ""
 msgid ""
 "Today: driving {duration_text}, on duty not driving {duration_text2}, off "
 "duty {duration_text3}, sleeper berth {duration_text4}."
+msgstr ""
+
+#: crates/freight-fate/src/states/logbook.rs
+msgid "Yesterday"
+msgstr ""
+
+#. placeholders: {back}
+#: crates/freight-fate/src/states/logbook.rs
+msgid "{back} days ago"
+msgstr ""
+
+#. placeholders: {day}
+#: crates/freight-fate/src/states/logbook.rs
+msgid "{day}: off duty."
+msgstr ""
+
+#. placeholders: {day}, {duration_text}
+#: crates/freight-fate/src/states/logbook.rs
+msgid "{day}: on duty {duration_text}."
 msgstr ""
 
 #. placeholders: {sentence_start}, {clock_text}, {clock_text2}, {duration_text}, {location}, {note}

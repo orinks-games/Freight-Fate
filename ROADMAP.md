@@ -4947,14 +4947,14 @@ town at 15 to 23 mph. Design: the doc "Realistic traffic pass: design"
 - [x] (Found along the way) Restart rows for the motel and a full lot (2026-11-28). Where a stop has no sleeper spot, and at a full lot, the motel offers the restart under the night's row ("Take a 34-hour restart in a motel room for 190 dollars", 36 hours off under Canadian rules, or "Rest ... more to finish"), from the same `RestartOffer` (`RestartPlace::Motel`). The room is a night's price for each day the rest spans (`RestartOffer::motel_nights`: 34 or 36 hours is two nights), a starting value for the owner. The rest stop forecasts first as its other rows do; the full lot rests in one pick, as its motel night does. Regression: `states_driving_restart`.
 - [x] (Found along the way) Team restart (owner ruling 2026-11-28). Berth time while the co-driver drives is off duty and counts toward the cycle restart under the rules of the place the truck is in: 34 hours off in the US and Alaska (49 CFR 395.3(c)), 36 hours off for Canadian cycle 1 (SOR/2005-313 s. 28 and 53). Both logbooks take the jurisdiction's rules, so a rest that crosses the line finishes under the new country's threshold. When the cycle had hours at the handover and is clear at the handback, the handback and the wake summary end with "Your cycle restarted." The handback stop's restart row counts the berth time. Canadian cycle 2 is not modeled (its own bullet below); the co-driver's own cycle does not shape the offer.
 - [x] (Found along the way) A slept shift skips the customs booth (agent drive, 2026-11-28: a team load out of Seattle handed over 5 miles before Abbotsford-Huntingdon woke 531 miles into British Columbia with no stop, no clearance and no police). Owner ruling changed 2026-11-28 13:00 UTC, replacing that morning's hand-back short of the border: the co-driver clears customs alone. On All assists the truck stops at the booth as it does for a solo driver, and the clearance's effects follow with no menu (one shared function with the officer's menu: the primary minutes, plus 45 on a secondary referral, on duty on the co-driver's logbook with the player's berth time running). One note says it, heard riding along and in the wake summary: "Dan cleared customs into Canada at Abbotsford-Huntingdon Port of Entry.", or "... after a 45-minute secondary inspection." The officer's lines and the booth's notice are not said for the co-driver's crossing, and `first_customs` is not earned by it. A co-driver who reaches a booth moving is stopped there and cleared, never charged with running it. A slept shift's jump ends short of the booth's stop and of any line where the hours rules change (60 north has no booth), so both are driven live and jumped time is always counted under one rule set; once the booth is cleared the next jump starts (Beaver Creek, Fraser and Skagway, miles past their lines, included). The units and hours rules lines wait for the player to have the wheel. `driving_team::customs`; the agent server's `status` reports `off_wheel_rules` and `hos_rules`. Regression: `states_driving_team_customs`. Fixed 2026-11-28.
-- [ ] (Found along the way) A player who wakes themselves from a slept shift (pause, Take the wheel back) hears only "You have the wheel.": the shift's wake notes, now including a customs clearance, are in the message review under the co-driver's category but are not read, as they are when the co-driver hands back. Whether the wake summary should be said there is the owner's call.
+- [x] (Found along the way) A player who wakes themselves from a slept shift (pause, Take the wheel back) heard only "You have the wheel.": the shift's wake notes, including a customs clearance, were in the message review but not read. Owner's call 2026-12-07, on the recommendation: the same wake summary a hand-back gives comes first, then "You have the wheel.", the rest still owed and a finished restart (`DrivingState::wake_and_take_wheel_back`). Regression: `taking_the_wheel_back_from_a_slept_shift_reads_the_wake_summary`.
 - [x] (Found along the way) A co-driver driving across a line that changes only the hours rules (British Columbia into the Yukon or the Northwest Territories) said the new rules to nobody, and a player who cleared customs at a booth on the line and handed the wheel straight back lost the units and hours rules lines the same way (agent drive, 2026-11-28, Abbotsford-Huntingdon). The units and hours rules lines now wait while a co-driver has the wheel and are said once the player is driving again; the crossing call and the clock change pass with the shift (`driving_updates::after_crossing`). Regression: `what_changed_at_a_line_waits_for_the_player_to_have_the_wheel`. Fixed 2026-11-28.
 - [ ] (Found along the way) "Your cycle restarted." is not reachable in play (agent drive, 2026-11-28). Every handover is made from the wheel, and taking the wheel, even parked with the engine off, starts the off-duty count over, so the berth time that reaches the handback is one shift's 10 to 11 hours; the restart is finished at the stop's row instead. The owner's call: let a straight handover from a parked truck keep the count, or keep the line for staged tests only.
 - [ ] (Found along the way) The committed pack carries the recut idle, low, mid and upper-mid loops, the trimmed cab shutdown, the 2.75 second starter, and the high pull (52,848 frames) and high coast (16,372 frames) loops (owner, 2026-11-25). With pull and coast in the pack the game no longer plays the earlier high loop: it carries a steady 596 Hz tone, heard as a dirt-bike whine on every run-up to a shift in the first full drive recording. The newer high on the owner's PC (52,648 frames) is a piece of the same recording with the same tone. The earlier high stays in the pack only because packaging requires the entry. Still owed: a clean high loop for a pack without pull and coast, the owner's ear on the pull loop (its firing line at 2,160 RPM is weak next to a 139 Hz tone, and its right channel is 5.6 dB louder), and a ruling on the 6.7 second starter in the owner's copy.
 - [x] Career level cap 40 (owner, 2026-11-27; plan in the project files, `career-level-cap/plan.md`). Levels 31 to 40 cost 25,000 experience each (412,000 to 637,000; 1 to 30 unchanged), with new titles on both ladders. A level that opens nothing speaks its level and title only. The board grows to nine offers at 31; company drivers get experience pay (1, 2, 3 percent of the load at 33, 36, 39, `business::experience_pay`); owner-operator settlement service and billing fees drop half a point at the same levels (`business::owner_fee_discount_share`). Experience already past level 30 counts, with one terminal line (`Career::banked_levels_heard`). Seven achievements for levels 35 and 40, 300 and 500 deliveries, and 250,000, 500,000 and 1,000,000 miles. The pay and fee steps are starting values for the owner's ear.
 - [x] (Found along the way) Levels 19 to 30 still speak unlock lines that open nothing, such as "Owner-operator settlements are now routine." Each now keeps a line only for what opens there: LCV training at 20, liquid food loads (and authority prep on the owner-operator ladder) at 21, own authority at 25; the rest say their level and title (2026-11-28). The LCV line is untrue for a Canadian-based driver, who cannot take doubles or LCV; still open, below.
 - [ ] (Found along the way) The company ladder from 31 to 40 has titles, the larger board and experience pay only.
-- [ ] (Found along the way) The level 20 line says LCV training opens, but a Canadian-based driver can take neither doubles nor LCV; that driver hears an unlock that is not there.
+- [x] (Found along the way) The level 20 line said LCV training opens, but a Canadian-based driver can take neither doubles nor LCV. A Canadian career now hears the level and title only (`career_ladder::drop_unoffered_unlocks`), and the level 18 career plan leaves LCV out. Fixed 2026-12-07.
 - [ ] (Found along the way) Player-run carrier roster steps by owner level (4 at opening, 6 at 32, 8 at 35, 10 at 38) are proposed for the phase that builds those carriers, and their unlock lines go in the empty owner-operator rows.
 - [x] (Found along the way) River water with no river name (owner report, 2026-11-27, Springfield MA to Fort Frances ON: 11 of 18 crossings he drove played the water silently). The name was thinned like scenery, by the 90-second chatter budget and the 2-mile town spacing. One water sound, one name: the name now comes from the water's own onset (`ff_core::sim::river_crossing::RiverCrossing`), never waits on the budget and still spends it; a named bridge's line covers its crossing, and two rivers whose water runs together get the first name. A withheld name is logged with the reason; the agent server's `status` reports the water and the last river named. Regression: `sim_river_crossings`. Fixed 2026-11-27.
 
@@ -5039,9 +5039,12 @@ remain planned or explicitly deferred.
       (`plan_hos_for_mode`) budget cycle restarts into deadlines and stop
       planning under `Realistic` hours of service; `Relaxed` omits cycle
       warnings and restarts.
-- [ ] **Logbook per-day cycle recap.** The logbook still shows today's totals
-      plus recent duty entries (now in the home terminal's time zone), not a
-      full per-day 8-day cycle breakdown.
+- [x] **Logbook per-day cycle recap.** Under realistic hours the logbook
+      reads one line per earlier day of the cycle after today's totals,
+      newest first ("Yesterday: on duty 9.5 hours.", "3 days ago: off
+      duty."), 7 days back in the US and 6 under Canadian cycle 1; the cycle
+      line above gives the hours left. Relaxed keeps no weekly cycle and
+      reads none (owner's call 2026-12-07).
 - [x] **Home-terminal ELD time and terminal benefits.**
       `home_base::eld_time_zone` sets logbook timestamps and daily rollover
       (`"Times in {zone}."` in `states/logbook.rs`), `states/city_garage.rs`
@@ -5592,8 +5595,14 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       `ca_on_duty_min`), and a route that enters the United States from the
       US counts; the plan itself stays on US daily rules, and only the
       starting clock changes (`jobs::start_counts`).
-  - [ ] The board's trip hours, the deadline plan and the team hand-over
-        lines still say 10 hours in Canada.
+  - [x] A route that stays in Canada is planned on Canadian daily rules
+        (2026-12-07): 13 driving hours and 14 on duty a shift, 8-hour sleeps,
+        no 30-minute break (`HosPlan::sleep_h`). The board's trip hours, the
+        load's deadline line ("with an 8-hour rest") and the planning hint
+        say 8 hours there.
+  - [ ] A team's hand-back still waits for the player's 10-hour rest in
+        Canada, where 8 hours clear the Canadian counts, so "Your 10-hour
+        rest is in." stays true but asks more than the law.
 - [x] **Canadian rest menus.** Built 2026-11-25, corrected the same day
       (brief 2 review): a full night is 8 hours only under Canadian rules
       when the rest of the trip stays in Canada (`hos::FullNight`, chosen
@@ -8127,9 +8136,21 @@ and [FMCSA ELD recording guidance](https://www.fmcsa.dot.gov/hours-service/elds/
       owner-operators also unlock `Browse by region` on `BobtailDestState` plus
       `Personal road trip (off duty)` (`PersonalTravelState`: no deadline, no
       hours of service spent or earned, open scales still apply; the dispatch
-      board and on-duty empty moves wait until a sleep or time off in town),
+      board, on-duty empty moves and another road trip wait until a sleep or
+      time off in town; `PERSONAL_ROAD_TRIP_MAX_MILES` caps a trip at 600
+      route miles, derived from the 11-hour driving limit at 55 mph, so the
+      truck cannot cross the map off the clock; under Canadian rules the
+      first 75 km are personal use and the rest of the trip is driving time
+      on the driver's hours, `PersonalTravelState::RoadTripOnHours`, READ from
+      SOR/2005-313 s.2),
       with no ELD toggles or logbook paperwork. Board rows drop the destination
       note when every row shares it or the recommendation already says it.
+- [ ] **Company-driver personal conveyance (owner undecided, 2026-12-07).**
+      Realistic shape if built: a per-carrier allowance (US carriers set
+      their own policy and often a mile cap; Canada allows 75 km a day,
+      unloaded) for driving the tractor home from the terminal off duty,
+      which would also fill the carrier home-time gap. Not a road trip across
+      the map in a company truck.
 - [ ] **Adverse-conditions hours exception.** The adverse-conditions +2-hour
       driving exception wired to live weather.
 - [ ] **A multi-day course ends at 4 PM on its last class day.** Course

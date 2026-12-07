@@ -9,6 +9,7 @@ use ff_core::models::destination_goal::{DestinationGoalEvent, DestinationGoalSta
 use ff_core::models::home_base::{can_relocate_home_base, DOMICILE_RELOCATION_FEE};
 use ff_core::models::jobs::{
     make_personal_road_trip_job, make_reposition_job, reachable_cities_with,
+    PERSONAL_ROAD_TRIP_MAX_MILES,
 };
 use ff_core::pyfmt::fmt_grouped;
 use ff_core::sim::hos::{clock_text, time_of_day};
@@ -113,10 +114,15 @@ pub(crate) fn launch_empty_drive(ctx: &mut GameContext, dest: &str, personal: bo
         return;
     }
     // An on-duty move straight after a personal road trip would turn the trip
-    // into the commercial reposition it is not allowed to be.
-    if !personal && profile(ctx).hos.personal_travel.blocks_dispatch() {
+    // into the commercial reposition it is not allowed to be, and a second
+    // road trip would chain past the one-day cap.
+    if profile(ctx).hos.personal_travel.blocks_dispatch() {
         ctx.audio.play("ui/error");
-        ctx.say("Sleep or take time off here before driving on duty.");
+        ctx.say(if personal {
+            "Sleep or take time off here before another road trip."
+        } else {
+            "Sleep or take time off here before driving on duty."
+        });
         return;
     }
     let world = ctx.world;
@@ -138,6 +144,18 @@ pub(crate) fn launch_empty_drive(ctx: &mut GameContext, dest: &str, personal: bo
         ctx.say("No route to that city.");
         return;
     };
+    if personal && route.miles() > PERSONAL_ROAD_TRIP_MAX_MILES {
+        ctx.audio.play("ui/error");
+        let cap = ctx
+            .settings
+            .distance_text(PERSONAL_ROAD_TRIP_MAX_MILES, false);
+        let dist = ctx.settings.distance_text(route.miles(), false);
+        let destination = job.spoken_destination();
+        ctx.say(&format!(
+            "Personal road trips go up to {cap}, about a day's drive. {destination} is {dist} away."
+        ));
+        return;
+    }
     profile_mut(ctx).dispatch_board_cache = None;
     let spoken_dest = job.spoken_destination().to_string();
     let hw = route.highways().first().cloned().unwrap_or_default();
@@ -758,7 +776,10 @@ impl Menu for BobtailModeState {
         &mut self.menu
     }
 
-    fn build_items(&mut self, _ctx: &mut GameContext) -> Vec<MenuItem<Self>> {
+    fn build_items(&mut self, ctx: &mut GameContext) -> Vec<MenuItem<Self>> {
+        let cap = ctx
+            .settings
+            .distance_text(PERSONAL_ROAD_TRIP_MAX_MILES, false);
         vec![
             MenuItem::new("Empty reposition (on duty)", |s: &mut Self, ctx| {
                 launch_empty_drive(ctx, &s.dest, false);
@@ -769,9 +790,9 @@ impl Menu for BobtailModeState {
             MenuItem::new("Personal road trip (off duty)", |s: &mut Self, ctx| {
                 launch_empty_drive(ctx, &s.dest, true);
             })
-            .help(
-                "Off-duty personal travel. No deadline and no hours of service used. Fuel, fatigue, weather, and traffic stay active; rest in town before opening the dispatch board.",
-            ),
+            .help(format!(
+                "Off-duty personal travel, up to {cap}. No deadline and no hours of service used. Fuel, fatigue, weather, and traffic stay active; sleep or take time off in town before driving again."
+            )),
             MenuItem::new("Back", |s: &mut Self, ctx| s.go_back(ctx)),
         ]
     }

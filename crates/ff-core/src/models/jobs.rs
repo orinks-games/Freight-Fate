@@ -180,6 +180,9 @@ pub struct Job {
     // have needed one). Spoken so the long number reads as the law, not
     // dispatcher generosity.
     pub deadline_covers_rest: bool,
+    /// That rest is the 8-hour Canadian night: the route stays in Canada
+    /// (`HosPlan::eight_hour_nights`).
+    pub deadline_rest_canadian: bool,
     /// The deadline also budgets a 34-hour (or 36-hour in Canada) weekly cycle
     /// restart under realistic HOS.
     pub deadline_covers_restart: bool,
@@ -295,6 +298,7 @@ impl Job {
             origin_spoken: String::new(),
             destination_spoken: String::new(),
             deadline_covers_rest: false,
+            deadline_rest_canadian: false,
             deadline_covers_restart: false,
             seasonal_weight_limit: None,
             team: false,
@@ -453,7 +457,9 @@ impl Job {
             opts.distance_text.to_string()
         };
         let hours = fmt_f(self.deadline_game_h, 0);
-        let terms = if self.deadline_covers_rest && !self.team {
+        let terms = if self.deadline_covers_rest && !self.team && self.deadline_rest_canadian {
+            format!("{distance}, deadline {hours} hours with an 8-hour rest.")
+        } else if self.deadline_covers_rest && !self.team {
             format!("{distance}, deadline {hours} hours with a 10-hour rest.")
         } else {
             format!("{distance}, deadline {hours} hours.")
@@ -723,6 +729,9 @@ pub fn job_payload(job: &Job) -> Map<String, Value> {
             if job.deadline_covers_restart {
                 map.insert("deadline_covers_restart".into(), json!(true));
             }
+            if job.deadline_rest_canadian {
+                map.insert("deadline_rest_canadian".into(), json!(true));
+            }
             if let Some(next) = &job.tour_next_leg {
                 map.insert("tour_next_leg".into(), Value::Object(job_payload(next)));
             }
@@ -811,6 +820,7 @@ pub fn job_from_payload(data: &Map<String, Value>) -> Option<Job> {
     job.destination_spoken = str_or(data, "destination_spoken", "");
     job.deadline_covers_rest = data.get("deadline_covers_rest").is_some_and(py_truthy);
     job.deadline_covers_restart = data.get("deadline_covers_restart").is_some_and(py_truthy);
+    job.deadline_rest_canadian = data.get("deadline_rest_canadian").is_some_and(py_truthy);
     job.seasonal_weight_limit = data
         .get("seasonal_weight_limit")
         .and_then(Value::as_object)
@@ -945,8 +955,15 @@ pub fn make_reposition_job(
     Some(job)
 }
 
-/// An off-duty owner-operator personal road trip: empty tractor travel to any
-/// reachable city on the map with zero deadline and zero hours-of-service burn.
+/// Longest personal road trip, in route miles: about one day's drive.
+/// Derived: the 11-hour daily driving limit (49 CFR 395.3(a)(3)) at 55 mph is
+/// 605 miles, rounded down. Without it an owner-operator could cross the map
+/// off the clock and owe only the one sleep on arrival.
+pub const PERSONAL_ROAD_TRIP_MAX_MILES: f64 = 600.0;
+
+/// An off-duty owner-operator personal road trip: empty tractor travel to a
+/// reachable city up to [`PERSONAL_ROAD_TRIP_MAX_MILES`] away, with zero
+/// deadline and zero hours-of-service burn. The caller checks the distance.
 pub fn make_personal_road_trip_job(world: &World, origin: &str, destination: &str) -> Option<Job> {
     let mut job = make_reposition_job(world, origin, destination, false, None)?;
     job.deadline_game_h = 0.0;

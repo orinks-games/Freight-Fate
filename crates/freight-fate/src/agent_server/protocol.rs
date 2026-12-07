@@ -191,7 +191,7 @@ fn scenario_properties() -> Value {
     });
     properties["personal_travel"] = json!({
         "type": "string",
-        "enum": ["inactive", "road_trip_active", "rest_required_before_dispatch"],
+        "enum": ["inactive", "road_trip_active", "road_trip_on_hours", "rest_required_before_dispatch"],
         "description": "stage the owner-operator personal road trip state"
     });
     properties

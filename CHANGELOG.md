@@ -18,7 +18,9 @@
 ### Added
 
 - **Destination request lets any driver steer toward a chosen city.** Dispatch favors paid loads heading there, and arrival opens Take time off here.
-- **Owner-operators can now browse by region for an off-duty personal road trip.** It uses no hours of service; rest before opening the dispatch board.
+- **Owner-operators can now browse by region for an off-duty personal road trip of up to 600 miles.** It uses no hours of service; rest before driving again.
+- **In Canada a road trip is off duty for its first 75 kilometers.** Past that, the rest of the trip counts as driving time on your hours.
+- **The logbook now reads each earlier day of your weekly cycle.** Each line gives that day's hours on duty, under realistic hours.
 - **Own-authority drivers can move their home base within their country for 1,500 dollars.** Choose Move home base in Business status or Take time off here.
 - **Owner-operators unloading past their hours now get safe-parking grace to the nearest rest stop.** Passing a sleep stop or taking a load ends it.
 - **Owner-operators and leased drivers now get a 15 percent shop discount at their home terminal.** The garage announces the discount once on arrival across repairs, service, and washes.
@@ -129,6 +131,9 @@
 
 ### Changed
 
+- **Loads that stay in Canada now plan on Canadian hours.** Trip hours and deadlines count 13-hour shifts and 8-hour sleeps.
+- **Taking the wheel back from a sleeping shift now reads the shift summary.** You hear how far your co-driver drove, fuel and customs, as at a normal hand-back.
+
 - **Relaxed hours of service is now the default, with hours planning hints turned on.** It enforces daily driving limits and the 30-minute break without a duty window or 70-hour cycle.
 - **Road hazards now have their own setting under Difficulty and hours of service.** Existing Relaxed profiles keep rare hazards, while new profiles start on normal.
 - **Cycle restarts are free at your home city or home terminal, and cost a motel room on the road.** A free parking-lot restart stays open if you are short on cash.
@@ -190,6 +195,8 @@
 - **Tires no longer whine on grooved concrete.**
 
 ### Fixed
+
+- **A driver based in Canada no longer hears that LCV training opens at level 20.** Doubles and LCV are not offered there.
 
 - **Cruise now comes back after customs clears you.** Pull away from the booth and it resumes at the speed you had set.
 - **The Made It Through December achievement now waits for December to end.** A delivery in January or February earns it.

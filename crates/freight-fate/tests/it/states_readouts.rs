@@ -243,16 +243,18 @@ fn test_logbook_totals_are_one_line_and_entries_read_newest_first() {
         "{lines:?}"
     );
     let at = lines.iter().position(|l| l.starts_with("Today: ")).unwrap();
-    assert_eq!(lines[at + 1], "Driving, 6 AM to 9 AM, 3 hours, I-90.");
+    // Yesterday held only the start of the night off.
+    assert_eq!(lines[at + 1], "Yesterday: off duty.");
+    assert_eq!(lines[at + 2], "Driving, 6 AM to 9 AM, 3 hours, I-90.");
     assert_eq!(
-        lines[at + 2],
+        lines[at + 3],
         "On duty, not driving, 5 AM to 6 AM, 1 hour, Chicago, pre-trip."
     );
     assert!(
-        lines[at + 3].starts_with("Off duty, 11 PM to 5 AM, 6 hours, Chicago."),
+        lines[at + 4].starts_with("Off duty, 11 PM to 5 AM, 6 hours, Chicago."),
         "{lines:?}"
     );
-    assert_eq!(lines.len(), at + 4, "{lines:?}");
+    assert_eq!(lines.len(), at + 5, "{lines:?}");
 }
 
 #[test]

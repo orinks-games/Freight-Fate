@@ -31,7 +31,7 @@ mod warnings;
 
 pub use clock::{CycleEntry, HosClock, HosEvent, HosLimit};
 pub use duty_log::{DutyLog, DutySegment, DutyTotals};
-pub use personal_travel::{PersonalTravelEvent, PersonalTravelState};
+pub use personal_travel::{PersonalTravelEvent, PersonalTravelState, CANADA_PERSONAL_USE_KM};
 pub use restart::{RestartOffer, RestartPlace};
 pub use safe_parking::{SafeParkingEvent, SafeParkingGrace, SafeParkingNotice};
 

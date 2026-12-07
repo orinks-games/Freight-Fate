@@ -85,6 +85,12 @@ impl ArrivalState {
                     p.career.level(),
                     uses_company_career_ranks_for(p),
                 );
+                ff_core::models::career_ladder::drop_unoffered_unlocks(
+                    &mut announcements,
+                    previous_level,
+                    p.career.level(),
+                    p.base_country(),
+                );
             }
             let promotion = self.handle_fleet_promotion(ctx, previous_level, &mut announcements);
             announcements.extend(promotion);
@@ -610,6 +616,12 @@ impl ArrivalState {
                 previous_level,
                 p.career.level(),
                 uses_company_career_ranks_for(p),
+            );
+            ff_core::models::career_ladder::drop_unoffered_unlocks(
+                &mut announcements,
+                previous_level,
+                p.career.level(),
+                p.base_country(),
             );
         }
         let promotion = self.handle_fleet_promotion(ctx, previous_level, &mut announcements);

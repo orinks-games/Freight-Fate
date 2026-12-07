@@ -624,6 +624,40 @@ impl DrivingState {
         ctx.player_asked(|ctx| ctx.say_with(text, crate::app::Say::new()));
     }
 
+    /// The player wakes themselves and takes the wheel back. A slept-through
+    /// shift gets the same wake summary a hand-back gives, so the stops,
+    /// fuel and customs the shift brought are heard either way; then the
+    /// rest still owed and a finished cycle restart.
+    pub fn wake_and_take_wheel_back(&mut self, ctx: &mut GameContext) -> Vec<String> {
+        let Some(team) = self.team.as_ref() else {
+            return Vec::new();
+        };
+        let co_driver_name = team.co_driver.name;
+        let mode = team.wheel.as_ref().map(|wheel| wheel.mode);
+        let owed_rest = team
+            .wheel
+            .as_ref()
+            .is_some_and(|wheel| wheel.player_rest_owed);
+        let Some(log) = self.take_wheel_back(ctx) else {
+            return Vec::new();
+        };
+        let mut lines = Vec::new();
+        let slept_min = (mode == Some(TeamMode::SleepThrough)).then_some(log.game_minutes);
+        if slept_min.is_some() {
+            let distance_text = ctx.settings.distance_text(log.miles, false);
+            lines.push(wake_summary(co_driver_name, &log, &distance_text));
+        }
+        lines.push("You have the wheel.".to_string());
+        if let Some(short) = rest_short_line(owed_rest, self.player_hos_now(ctx), slept_min, ctx) {
+            lines.push(short);
+        }
+        lines.extend(cycle_restarted_sentence(&log).map(str::to_string));
+        if let Some(team) = self.team.as_mut() {
+            team.last_summary = lines.clone();
+        }
+        lines
+    }
+
     /// The co-driver chose a row on a stop's screen: keep the shift's log,
     /// and a stop they are leaving is no longer one they are making for.
     pub fn note_co_driver_choice(&mut self, _ctx: &mut GameContext, label: &str) {

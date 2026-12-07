@@ -65,8 +65,39 @@ pub fn logbook_lines(ctx: &GameContext, trip_game_minutes: Option<f64>) -> Vec<S
         duration_text(totals.off_duty),
         duration_text(totals.sleeper_berth),
     ));
+    if let Some(days) = p.hos.cycle_days(&ctx.settings.hos_mode) {
+        lines.extend(cycle_day_lines(log, day_start, days));
+    }
     for segment in log.recent(LOGBOOK_ENTRIES).iter().rev() {
         lines.push(entry_line(segment, eld_zone));
+    }
+    lines
+}
+
+/// One line per earlier day of the hours cycle, newest first: the hours on
+/// duty (driving and not driving) in that ELD day. Days before the first
+/// logbook entry are left out; the cycle line above gives the hours left.
+fn cycle_day_lines(log: &ff_core::sim::hos::DutyLog, today_start: f64, days: usize) -> Vec<String> {
+    let first = log.recent(usize::MAX).first().map(|s| s.start_hour);
+    let mut lines = Vec::new();
+    for back in 1..days {
+        let start = today_start - back as f64 * 24.0;
+        let end = start + 24.0;
+        if first.is_none_or(|first| first >= end) {
+            break;
+        }
+        let totals = log.totals_since(start, end);
+        let on_duty = totals.driving + totals.on_duty_not_driving;
+        let day = if back == 1 {
+            "Yesterday".to_string()
+        } else {
+            format!("{back} days ago")
+        };
+        if on_duty <= 0.0 {
+            lines.push(format!("{day}: off duty."));
+        } else {
+            lines.push(format!("{day}: on duty {}.", duration_text(on_duty)));
+        }
     }
     lines
 }
