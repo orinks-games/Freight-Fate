@@ -75,6 +75,9 @@ pub struct CityMenuState {
     briefing_navigation: BriefingNavigation,
     /// This screen's hold on the gate bed, while it is the holder's.
     ambience: Option<BedClaim>,
+    /// The garage has said its home terminal discount on this stay: the
+    /// line plays on the first garage visit after arriving, not every one.
+    garage_discount_said: bool,
 }
 
 /// Where a driver with no carrier is: the city, with no truck parked
@@ -114,6 +117,7 @@ impl CityMenuState {
             after_briefing: false,
             briefing_navigation: BriefingNavigation::default(),
             ambience: None,
+            garage_discount_said: false,
         }
     }
 
@@ -283,7 +287,9 @@ impl CityMenuState {
     }
 
     fn garage(&mut self, ctx: &mut GameContext) {
-        ctx.push_state(GarageState::new());
+        let said = self.garage_discount_said;
+        self.garage_discount_said |= GarageState::home_discount_applies(ctx);
+        ctx.push_state(GarageState::new().with_discount_said(said));
     }
 
     fn business_status(&mut self, ctx: &mut GameContext) {

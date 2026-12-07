@@ -384,9 +384,12 @@ impl DrivingState {
         let pos = self.trip.position_mi;
         let bobtail = self.trip.bobtail;
         let passed = self.trip.stops.iter().any(|stop| {
+            // A lot full tonight is not safe parking: the driver who pulls
+            // in finds no space, and driving on from it is all they can do.
             let has_sleep = stop.actions.iter().any(|action| action == "sleep")
                 && stop.parking != "none"
-                && stop.accessible_to(bobtail);
+                && stop.accessible_to(bobtail)
+                && !self.lot_at(stop).is_full();
             if !has_sleep || pos <= stop.at_mi + 0.5 {
                 return false;
             }

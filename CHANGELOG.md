@@ -17,7 +17,7 @@
 
 ### Added
 
-- **Safe-parking grace now covers an empty drive to the nearest rest stop when unloading runs past your hours.** Passing a sleep stop or starting a new load ends it.
+- **Owner-operators unloading past their hours now get safe-parking grace to the nearest rest stop.** Passing a sleep stop or taking a load ends it.
 - **Owner-operators and leased drivers now get a 15 percent shop discount at their home terminal.** The garage announces the discount once on arrival across repairs, service, and washes.
 - **Dispatch boards and lane pay now follow regional freight supply and seasons.** Busier outbound regions post fuller boards, while thinner markets pay more coming in.
 - **Market watch now notes regional freight conditions and seasonal shifts for your region.** Open the dispatch board or press Tab to hear them.

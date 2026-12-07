@@ -152,7 +152,14 @@ impl GarageState {
         }
     }
 
-    fn home_discount_applies(ctx: &GameContext) -> bool {
+    /// A garage opened again on the same stay at the home terminal: the
+    /// discount was said on the first visit.
+    pub fn with_discount_said(mut self, said: bool) -> Self {
+        self.discount_announced = said;
+        self
+    }
+
+    pub(crate) fn home_discount_applies(ctx: &GameContext) -> bool {
         let p = profile(ctx);
         player_pays_operating_costs(&p.business_status)
             && home_base::is_at_home_terminal(

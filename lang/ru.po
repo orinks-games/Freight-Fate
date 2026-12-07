@@ -11137,10 +11137,6 @@ msgstr ""
 msgid "Outbound freight in {region} is thin."
 msgstr ""
 
-#. placeholders: {region}
-msgid "Outbound freight in {region} is steady."
-msgstr ""
-
 msgid " at an impound lot"
 msgstr " на штрафстоянке"
 
@@ -14894,6 +14890,12 @@ msgstr "Осталось окна смены: {duration_text}."
 msgid "Duty window closes in {duration_text}."
 msgstr "Окно смены закроется через {duration_text}."
 
+msgid "Out of hours. Safe-parking grace active to the nearest rest stop."
+msgstr ""
+
+msgid "Out of hours."
+msgstr "Время вышло."
+
 msgid "At the wheel: no driving yet"
 msgstr "За рулём: ещё не ездили"
 
@@ -14911,9 +14913,6 @@ msgstr "{driven} вождения"
 #. placeholders: {spent}, {duration_text}
 msgid "At the wheel so far: {spent}, {duration_text} on duty this shift"
 msgstr "За рулём пока: {spent}, на смене {duration_text}"
-
-msgid "Out of hours."
-msgstr "Время вышло."
 
 msgid "nothing yet"
 msgstr "пока ничего"
@@ -22866,12 +22865,6 @@ msgstr ""
 msgid "Planned two-load tour: next leg to {dest}, {grouped} dollars."
 msgstr ""
 
-msgid "Strong lane rate."
-msgstr ""
-
-msgid "Light lane rate."
-msgstr ""
-
 #. placeholders: {town}
 msgid "By the ferry from {town}"
 msgstr ""
@@ -23002,9 +22995,6 @@ msgstr ""
 
 #. placeholders: {pct}
 msgid "Lane rate: pays about {pct} percent below average for this corridor."
-msgstr ""
-
-msgid "Lane rate: steady for this corridor."
 msgstr ""
 
 #. placeholders: {card_text}

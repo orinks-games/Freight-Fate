@@ -626,7 +626,18 @@ impl ArrivalState {
             };
             announcements.extend(cleared);
         }
-        if let Some(next_job) = d.job.tour_next_leg.as_deref() {
+        // The tour moves on its transition table: a first leg settling
+        // leaves the second waiting here, and any other load moves nothing.
+        let tour_after = {
+            use ff_core::models::jobs::tour::{
+                planned_tour_state, PlannedTourEvent, PlannedTourState,
+            };
+            let before = planned_tour_state(profile_of(ctx), Some(&d.job), Some(ctx.world));
+            (before.next(PlannedTourEvent::FirstLegSettled) == PlannedTourState::SecondLegWaiting)
+                .then_some(d.job.tour_next_leg.as_deref())
+                .flatten()
+        };
+        if let Some(next_job) = tour_after {
             let world = ctx.world;
             let here = world.resolve_city_key(&profile_of(ctx).current_city);
             if world.resolve_city_key(&next_job.origin) == here {

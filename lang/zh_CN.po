@@ -9964,10 +9964,6 @@ msgstr ""
 msgid "Outbound freight in {region} is thin."
 msgstr ""
 
-#. placeholders: {region}
-msgid "Outbound freight in {region} is steady."
-msgstr ""
-
 msgid " at an impound lot"
 msgstr " 在扣车场"
 
@@ -13409,6 +13405,12 @@ msgstr "当班时段剩余：{duration_text}。"
 msgid "Duty window closes in {duration_text}."
 msgstr "当班时段{duration_text}后结束。"
 
+msgid "Out of hours. Safe-parking grace active to the nearest rest stop."
+msgstr ""
+
+msgid "Out of hours."
+msgstr "工时已用完。"
+
 msgid "At the wheel: no driving yet"
 msgstr "已驾驶时间：还没开车"
 
@@ -13426,9 +13428,6 @@ msgstr "驾驶{driven}"
 #. placeholders: {spent}, {duration_text}
 msgid "At the wheel so far: {spent}, {duration_text} on duty this shift"
 msgstr "目前已驾驶时间：{spent}，本班次当班{duration_text}"
-
-msgid "Out of hours."
-msgstr "工时已用完。"
 
 msgid "nothing yet"
 msgstr "还没有什么"
@@ -20832,12 +20831,6 @@ msgstr ""
 msgid "Planned two-load tour: next leg to {dest}, {grouped} dollars."
 msgstr ""
 
-msgid "Strong lane rate."
-msgstr ""
-
-msgid "Light lane rate."
-msgstr ""
-
 #. placeholders: {town}
 msgid "By the ferry from {town}"
 msgstr ""
@@ -20960,9 +20953,6 @@ msgstr ""
 
 #. placeholders: {pct}
 msgid "Lane rate: pays about {pct} percent below average for this corridor."
-msgstr ""
-
-msgid "Lane rate: steady for this corridor."
 msgstr ""
 
 #. placeholders: {card_text}

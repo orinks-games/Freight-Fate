@@ -1,10 +1,12 @@
-//! Regional freight geography: FAF5-derived outbound/inbound balance,
+//! Regional freight geography: outbound/inbound regional balance,
 //! seasonal produce/harvest/holiday layers, and seeded regional drift
 //! (Option B of `docs/dispatch-realism-design.md`).
 //!
 //! Provenance split:
-//! - Base outbound/inbound regional indices are **derived** from FHWA Freight
-//!   Analysis Framework (FAF5) domestic truck origin/destination balances.
+//! - Base outbound/inbound regional indices are **assumed**: hand-set to
+//!   follow the broad pattern of FHWA's Freight Analysis Framework (FAF5),
+//!   with no FAF5 figures computed into them. A derivation from FAF5 truck
+//!   tonnage would replace them and change the label to derived.
 //! - Seasonal shifts (`produce`, `harvest`, `holiday_retail`), day windows,
 //!   lane rate bounds, destination draw bounds, and daily drift bounds are
 //!   **assumed** gameplay parameters documented in `data/freight_geography.json`.
@@ -169,9 +171,9 @@ pub fn parse_freight_geography(text: &str) -> Result<FreightGeographyCatalog, Da
     let raw: RawFreightGeography = serde_json::from_str(text)
         .map_err(|e| DataError::io(format!("freight_geography.json: {e}")))?;
 
-    if raw.base_provenance.kind != "derived" {
+    if raw.base_provenance.kind != "assumed" {
         return Err(DataError::value(format!(
-            "freight_geography.json: base_provenance.kind must be 'derived', got {:?}",
+            "freight_geography.json: base_provenance.kind must be 'assumed', got {:?}",
             raw.base_provenance.kind
         )));
     }
@@ -193,9 +195,9 @@ pub fn parse_freight_geography(text: &str) -> Result<FreightGeographyCatalog, Da
                 "freight_geography.json: region {key:?} needs a display_name"
             )));
         }
-        if region.provenance_kind != "derived" {
+        if region.provenance_kind != "assumed" {
             return Err(DataError::value(format!(
-                "freight_geography.json: region {key:?} provenance_kind must be 'derived', got {:?}",
+                "freight_geography.json: region {key:?} provenance_kind must be 'assumed', got {:?}",
                 region.provenance_kind
             )));
         }
@@ -479,7 +481,9 @@ pub(crate) fn balance_is_notable(balance: &RegionalBalance) -> bool {
         || balance.net_balance <= THIN_NET_THRESHOLD
 }
 
-/// One concise, plain-English spoken sentence describing regional freight conditions.
+/// One concise, plain-English spoken sentence describing regional freight
+/// conditions, or `None` when the region is unremarkable: "steady" told the
+/// driver nothing, and was spoken on every row bound for a quiet region.
 pub fn regional_market_line(
     region_key: &str,
     day_of_year: u32,
@@ -516,7 +520,7 @@ pub fn regional_market_line(
             {
                 format!("Outbound freight in {region} is thin.")
             } else {
-                format!("Outbound freight in {region} is steady.")
+                return None;
             }
         }
     };
@@ -753,9 +757,14 @@ mod tests {
             "soundscape",
             "hos",
         ];
+        let mut quiet = 0;
         for doy in [15u32, 135, 255, 325] {
             for &region in REGIONS {
-                let line = regional_market_line(region, doy, 42, 0).unwrap();
+                let Some(line) = regional_market_line(region, doy, 42, 0) else {
+                    quiet += 1;
+                    continue;
+                };
+                assert!(!line.contains("steady"), "{line:?}");
                 let name = region_label(region).unwrap();
                 assert!(line.contains(name), "expected {line:?} to contain {name:?}");
                 assert!(line.ends_with('.'), "expected sentence end: {line:?}");
@@ -772,6 +781,8 @@ mod tests {
                 }
             }
         }
+
+        assert!(quiet > 0, "an unremarkable region should have no line");
 
         // Spot-check clear phrasing across regimes.
         assert_eq!(
@@ -801,10 +812,24 @@ mod tests {
         assert!(parse_freight_geography("{not json").is_err());
 
         let text = read_data_text("freight_geography.json").unwrap();
-        let bad_base = text.replacen(r#""kind": "derived""#, r#""kind": "assumed""#, 1);
+        // Hand-set numbers claiming a derivation are refused.
+        let bad_base = text.replacen(r#""kind": "assumed""#, r#""kind": "derived""#, 1);
         assert!(parse_freight_geography(&bad_base).is_err());
+        let bad_region = text.replacen(
+            r#""provenance_kind": "assumed""#,
+            r#""provenance_kind": "derived""#,
+            1,
+        );
+        assert!(parse_freight_geography(&bad_region).is_err());
 
-        let bad_season = text.replacen(r#""kind": "assumed""#, r#""kind": "read""#, 1);
+        let bad_season = text.replacen(
+            r#""seasonal_provenance": {
+    "kind": "assumed""#,
+            r#""seasonal_provenance": {
+    "kind": "read""#,
+            1,
+        );
+        assert_ne!(bad_season, text);
         assert!(parse_freight_geography(&bad_season).is_err());
     }
 }

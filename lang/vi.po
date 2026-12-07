@@ -11374,10 +11374,6 @@ msgstr ""
 msgid "Outbound freight in {region} is thin."
 msgstr ""
 
-#. placeholders: {region}
-msgid "Outbound freight in {region} is steady."
-msgstr ""
-
 msgid " at an impound lot"
 msgstr " tại bãi giữ xe"
 
@@ -15113,6 +15109,12 @@ msgstr "Khung giờ làm việc còn lại: {duration_text}."
 msgid "Duty window closes in {duration_text}."
 msgstr "Khung giờ làm việc kết thúc sau {duration_text}."
 
+msgid "Out of hours. Safe-parking grace active to the nearest rest stop."
+msgstr ""
+
+msgid "Out of hours."
+msgstr "Đã hết giờ lái hợp lệ."
+
 msgid "At the wheel: no driving yet"
 msgstr "Đã cầm lái: chưa lái"
 
@@ -15130,9 +15132,6 @@ msgstr "đã lái {driven}"
 #. placeholders: {spent}, {duration_text}
 msgid "At the wheel so far: {spent}, {duration_text} on duty this shift"
 msgstr "Đã cầm lái đến giờ: {spent}, làm việc {duration_text} trong ca này"
-
-msgid "Out of hours."
-msgstr "Đã hết giờ lái hợp lệ."
 
 msgid "nothing yet"
 msgstr "chưa có"
@@ -23042,12 +23041,6 @@ msgstr ""
 msgid "Planned two-load tour: next leg to {dest}, {grouped} dollars."
 msgstr ""
 
-msgid "Strong lane rate."
-msgstr ""
-
-msgid "Light lane rate."
-msgstr ""
-
 #. placeholders: {town}
 msgid "By the ferry from {town}"
 msgstr ""
@@ -23176,9 +23169,6 @@ msgstr ""
 
 #. placeholders: {pct}
 msgid "Lane rate: pays about {pct} percent below average for this corridor."
-msgstr ""
-
-msgid "Lane rate: steady for this corridor."
 msgstr ""
 
 #. placeholders: {card_text}

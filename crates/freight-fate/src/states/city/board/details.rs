@@ -45,6 +45,31 @@ fn describe_reposition(ctx: &GameContext, total: usize, job: &Job, index: Option
 
 /// Job-board description. `index` is the one-based board position.
 pub fn describe_job(ctx: &GameContext, total: usize, job: &Job, index: Option<usize>) -> String {
+    describe_board_row(ctx, total, job, index, false)
+}
+
+/// Whether every load on `jobs` carries the homeward note. A note every row
+/// shares tells the driver nothing (PR 951 drive: all five Miami rows said
+/// it), so the rows leave it out; Job details still reads it.
+pub(super) fn home_note_on_every_row(ctx: &GameContext, jobs: &[Job]) -> bool {
+    let p = profile(ctx);
+    if !fit::is_home_time_due(ctx.world, p, &ctx.settings.hos_mode) {
+        return false;
+    }
+    let mut loads = jobs.iter().filter(|j| !j.bobtail).peekable();
+    loads.peek().is_some() && loads.all(|j| briefing::home_lane_note(ctx, j).is_some())
+}
+
+/// A board row. The regional market and lane rate are in Job details and
+/// on Tab, not on the row: the lane rate is already in the pay, and the
+/// destination's market repeated on every row bound for one region.
+pub(super) fn describe_board_row(
+    ctx: &GameContext,
+    total: usize,
+    job: &Job,
+    index: Option<usize>,
+    home_note_shared: bool,
+) -> String {
     if job.bobtail {
         return describe_reposition(ctx, total, job, index);
     }
@@ -80,7 +105,7 @@ pub fn describe_job(ctx: &GameContext, total: usize, job: &Job, index: Option<us
             fmt_grouped(next.pay, 0),
         ));
     }
-    if fit::is_home_time_due(ctx.world, p, &ctx.settings.hos_mode) {
+    if !home_note_shared && fit::is_home_time_due(ctx.world, p, &ctx.settings.hos_mode) {
         if let Some(note) = briefing::home_lane_note(ctx, job) {
             extras.push(note.to_string());
         }
@@ -98,25 +123,6 @@ pub fn describe_job(ctx: &GameContext, total: usize, job: &Job, index: Option<us
             briefing::restart_warning_line(ctx, job, plan.restarts, plan.restart_hours)
         {
             extras.push(warning);
-        }
-    }
-    if is_owner_operator(&p.business_status) {
-        let dest_key = ctx.world.resolve_city_key(&job.destination);
-        if let Some(dest_city) = ctx.world.cities.get(&dest_key) {
-            let doy = freight_geography::day_of_year_from_calendar_hours(p.calendar_game_hours());
-            if let Some(line) = freight_geography::regional_market_line(
-                &dest_city.region,
-                doy,
-                p.market.seed as u64,
-                p.market.day,
-            ) {
-                extras.push(line);
-            }
-            if job.lane_rate_mult >= 1.05 {
-                extras.push("Strong lane rate.".to_string());
-            } else if job.lane_rate_mult <= 0.95 {
-                extras.push("Light lane rate.".to_string());
-            }
         }
     }
     let extra = extras.join(" ");
@@ -371,8 +377,6 @@ impl JobDetailState {
                     lines.push(format!(
                         "Lane rate: pays about {pct} percent below average for this corridor."
                     ));
-                } else {
-                    lines.push("Lane rate: steady for this corridor.".to_string());
                 }
             }
         }

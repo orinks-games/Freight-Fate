@@ -12586,11 +12586,6 @@ msgstr ""
 msgid "Outbound freight in {region} is thin."
 msgstr ""
 
-#. placeholders: {region}
-#: crates/ff-core/src/models/freight_geography.rs
-msgid "Outbound freight in {region} is steady."
-msgstr ""
-
 #: crates/ff-core/src/models/home_base.rs
 msgid " at an impound lot"
 msgstr ""
@@ -16915,6 +16910,14 @@ msgid "Duty window closes in {duration_text}."
 msgstr ""
 
 #: crates/ff-core/src/sim/hos/clock.rs
+msgid "Out of hours. Safe-parking grace active to the nearest rest stop."
+msgstr ""
+
+#: crates/ff-core/src/sim/hos/clock.rs
+msgid "Out of hours."
+msgstr ""
+
+#: crates/ff-core/src/sim/hos/clock.rs
 msgid "At the wheel: no driving yet"
 msgstr ""
 
@@ -16935,10 +16938,6 @@ msgstr ""
 #. placeholders: {spent}, {duration_text}
 #: crates/ff-core/src/sim/hos/clock.rs
 msgid "At the wheel so far: {spent}, {duration_text} on duty this shift"
-msgstr ""
-
-#: crates/ff-core/src/sim/hos/clock.rs
-msgid "Out of hours."
 msgstr ""
 
 #: crates/ff-core/src/sim/hos/clock.rs
@@ -26207,14 +26206,6 @@ msgstr ""
 msgid "Planned two-load tour: next leg to {dest}, {grouped} dollars."
 msgstr ""
 
-#: crates/freight-fate/src/states/city/board/details.rs
-msgid "Strong lane rate."
-msgstr ""
-
-#: crates/freight-fate/src/states/city/board/details.rs
-msgid "Light lane rate."
-msgstr ""
-
 #. placeholders: {town}
 #: crates/freight-fate/src/states/city/board/details.rs
 msgid "By the ferry from {town}"
@@ -26367,10 +26358,6 @@ msgstr ""
 #. placeholders: {pct}
 #: crates/freight-fate/src/states/city/board/details.rs
 msgid "Lane rate: pays about {pct} percent below average for this corridor."
-msgstr ""
-
-#: crates/freight-fate/src/states/city/board/details.rs
-msgid "Lane rate: steady for this corridor."
 msgstr ""
 
 #. placeholders: {card_text}

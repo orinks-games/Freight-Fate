@@ -580,6 +580,21 @@ fn test_wheel_time_flags_being_out_of_hours() {
 }
 
 #[test]
+fn test_wheel_time_names_the_safe_parking_grace_when_out_of_hours() {
+    let mut c = HosClock::new();
+    c.drive(11.0 * 60.0 + 30.0);
+    assert!(!c
+        .wheel_time_summary("realistic", false)
+        .contains("Safe-parking grace"));
+    c.safe_parking_grace = SafeParkingGrace::Active;
+    for terse in [false, true] {
+        assert!(c
+            .wheel_time_summary("realistic", terse)
+            .ends_with("Out of hours. Safe-parking grace active to the nearest rest stop."));
+    }
+}
+
+#[test]
 fn test_wheel_time_flags_an_overdue_break_without_calling_it_out_of_hours() {
     let mut c = HosClock::new();
     c.drive(481.0);
