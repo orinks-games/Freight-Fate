@@ -5,7 +5,6 @@ use sha2::{Digest, Sha256};
 
 use crate::data::world::air_miles;
 use crate::data::world_models::City;
-use crate::models::business_constants::is_owner_operator;
 use crate::models::carrier_home::truck_is_away;
 use crate::models::freight_geography;
 use crate::models::jobs::{Job, JobBoard, OfferOptions};
@@ -212,7 +211,10 @@ impl<'w> JobBoard<'w> {
             &held,
             opts.level.max(1),
             program_refs.as_deref(),
-            !is_owner_operator_key(opts),
+            // Trailer programs only bind a driver who pays for them; the
+            // caller passes them for owner-operators alone (leased drivers
+            // included), so their presence is the test.
+            false,
         )
         .is_empty()
     }
@@ -329,10 +331,7 @@ impl<'w> JobBoard<'w> {
         }
     }
 
-    fn job_compatible_with_programs(&self, job: &Job, opts: &OfferOptions<'_>) -> bool {
-        if !is_owner_operator_key(opts) || self.trailer_programs.is_none() {
-            return true;
-        }
+    fn job_compatible_with_programs(&self, job: &Job, _opts: &OfferOptions<'_>) -> bool {
         match &self.trailer_programs {
             Some(programs) => {
                 compatible_with_programs(job.cargo.key, programs.iter().map(String::as_str))
@@ -467,14 +466,6 @@ impl<'w> JobBoard<'w> {
         let wait_h = (24.0 - local_hour) + MORNING_PICKUP_LOCAL_HOUR;
         jobs[idx].ready_at_game_h = Some(now_h + wait_h);
     }
-}
-
-fn is_owner_operator_key(opts: &OfferOptions<'_>) -> bool {
-    opts.direct_freight
-        || opts.lane_authority.is_some_and(|a| a.own_authority)
-        || opts
-            .carrier_key
-            .is_some_and(|k| is_owner_operator(k) || k.contains("owner_operator"))
 }
 
 #[cfg(test)]
@@ -620,6 +611,48 @@ mod tests {
 
         let restored = job_from_payload(&job_payload(&job)).unwrap();
         assert_eq!(restored.tour_next_leg, job.tour_next_leg);
+    }
+
+    /// A leased driver's carrier key names the carrier, not the business, so
+    /// the trailer programs the caller passes are what lock a load. Before
+    /// this, a tour (and its second leg) could land on a reefer load a
+    /// dry-van-only leased driver could not take (agent drive, 2026-12-07).
+    #[test]
+    fn planned_tours_respect_trailer_programs_under_a_carrier_key() {
+        let world = get_world();
+        let market = Market::with_seed(42);
+        let endorsements = ["refrigerated", "heavy_haul"];
+        let mut tours = 0;
+        for seed in 1..=12 {
+            let jobs = JobBoard::seeded(world, seed)
+                .with_calendar_hours(24.0)
+                .with_home_city("Chicago")
+                .with_trailer_programs(vec!["dry_van".into()])
+                .offers(
+                    "Chicago",
+                    &endorsements,
+                    OfferOptions {
+                        count: 8,
+                        level: 12,
+                        market: Some(&market),
+                        carrier_key: Some("northstar"),
+                        force_tour_offer: true,
+                        ..Default::default()
+                    },
+                );
+            for job in jobs.iter().filter(|j| j.tour_next_leg.is_some()) {
+                tours += 1;
+                let next = job.tour_next_leg.as_ref().unwrap();
+                for leg in [job, next.as_ref()] {
+                    assert!(
+                        compatible_with_programs(leg.cargo.key, ["dry_van"]),
+                        "seed {seed}: tour leg {} needs a program the driver lacks",
+                        leg.cargo.key
+                    );
+                }
+            }
+        }
+        assert!(tours > 0, "no seed offered a tour to check");
     }
 
     #[test]

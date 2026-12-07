@@ -2358,6 +2358,105 @@ fn test_safe_parking_grace_after_unload_protects_empty_return_until_passed_stop_
     );
 }
 
+/// A lot full tonight is no safe parking. Driving on from one, or past one,
+/// keeps safe-parking grace; passing a lot with room ends it.
+#[test]
+fn test_safe_parking_grace_survives_a_full_lot() {
+    let mut harness = a_drive("Grace Full Lot");
+    harness.app.ctx.settings.hos_mode = "realistic".to_string();
+    let found = harness.with_drive(|d, _| {
+        d.departure_chain = false;
+        d.surface_chain = false;
+        d.stop_chain = None;
+        d.exit_stop = None;
+        d.ramp_stop = None;
+        let mut full = None;
+        let mut open = None;
+        // 2 AM local at a small lot is the busiest the lots get; walk the
+        // stop's mile marker until the draw comes up full, and one that has
+        // room at the same hour.
+        d.trip.game_minutes = 0.0;
+        d.trip.start_hour = (2.0 - d.trip.current_timezone().offset_h).rem_euclid(24.0);
+        for tenth in 0..400 {
+            let mut stop = RoadStop::new("Grace Lot", 10.0 + f64::from(tenth) / 10.0, "rest_area");
+            stop.actions = vec!["park".into(), "sleep".into()];
+            stop.parking = "confirmed".into();
+            stop.parking_spaces = 10;
+            if d.lot_at(&stop).is_full() {
+                full.get_or_insert(stop);
+            } else {
+                open.get_or_insert(stop);
+            }
+        }
+        (
+            full.expect("a full lot at 2 AM"),
+            open.expect("a lot with room"),
+        )
+    });
+    let (full, open) = found;
+    for (stop, keeps) in [(full, true), (open, false)] {
+        harness
+            .app
+            .ctx
+            .profile
+            .as_mut()
+            .expect("a career")
+            .hos
+            .safe_parking_grace = SafeParkingGrace::Active;
+        harness.with_drive(|d, ctx| {
+            d.trip.position_mi = stop.at_mi + 0.6;
+            d.trip.stops = vec![stop.clone()];
+            d.check_safe_parking_grace_passed(ctx);
+        });
+        let grace = harness
+            .app
+            .ctx
+            .profile
+            .as_ref()
+            .expect("a career")
+            .hos
+            .safe_parking_grace;
+        assert_eq!(
+            grace == SafeParkingGrace::Active,
+            keeps,
+            "lot full: {keeps}, grace {grace:?}"
+        );
+    }
+}
+
+/// Out of hours under safe-parking grace, the nearest sleep stop is where
+/// the driver is going. The legal-reach planner measured it against hours
+/// already spent, so planning a sleep stop said none was reachable and sent
+/// the driver to the shoulder (agent drive, 2026-12-07).
+#[test]
+fn test_safe_parking_grace_silences_the_legal_reach_planner() {
+    let mut harness = a_drive("Grace Planner");
+    harness.app.ctx.settings.hos_mode = "realistic".to_string();
+    harness.app.ctx.settings.hos_planning_hints = true;
+    {
+        let p = harness.app.ctx.profile.as_mut().expect("a career");
+        p.hos.driving_min = 11.0 * 60.0 + 10.0;
+        p.hos.duty_min = 11.0 * 60.0 + 10.0;
+    }
+    let before = harness.with_drive(|d, ctx| d.hos_sleep_stop_advice(ctx).is_some());
+    assert!(before, "out of hours, the planner has advice to give");
+    harness
+        .app
+        .ctx
+        .profile
+        .as_mut()
+        .expect("a career")
+        .hos
+        .safe_parking_grace = SafeParkingGrace::Active;
+    let (sleep, any) = harness.with_drive(|d, ctx| {
+        (
+            d.hos_sleep_stop_advice(ctx).is_none(),
+            d.hos_stop_advice(ctx).is_none(),
+        )
+    });
+    assert!(sleep && any, "grace leaves the planner silent");
+}
+
 #[test]
 fn test_hours_state_and_scenario_report_safe_parking_grace() {
     use freight_fate::app::testing::TestApp;

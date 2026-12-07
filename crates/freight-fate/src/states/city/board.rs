@@ -1278,7 +1278,10 @@ impl TourOfferState {
             chosen.tour_next_leg = None;
             chosen.tour_leg_number = 0;
         }
-        ctx.pop_state();
+        // Back to the board without re-entering it: the dispatch line that
+        // follows is the answer, and the board's own opening would only be
+        // cut off by it.
+        ctx.pop_state_with(true, false);
         dispatch_accepted_board_job(ctx, chosen);
     }
 }

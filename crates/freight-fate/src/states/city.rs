@@ -440,9 +440,13 @@ pub(crate) fn dispatch_board_jobs(ctx: &mut GameContext) -> (Vec<Job>, String) {
         if p.career.deliveries > 0 {
             board = board.with_game_hours(now_h);
         }
-        let mut compatible = p.active_trailer_programs();
-        compatible.extend(p.visible_owned_trailers());
-        board = board.with_trailer_programs(compatible);
+        // Trailer programs lock loads only for a driver who pays for them,
+        // the same test as the board's own locked rows (`locked_reason`).
+        if is_owner_operator(&p.business_status) {
+            let mut compatible = p.active_trailer_programs();
+            compatible.extend(p.visible_owned_trailers());
+            board = board.with_trailer_programs(compatible);
+        }
         let home = if !p.home_terminal_city.trim().is_empty() {
             p.home_terminal_city.as_str()
         } else {
