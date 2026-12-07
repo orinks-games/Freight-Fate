@@ -8127,7 +8127,10 @@ and [FMCSA ELD recording guidance](https://www.fmcsa.dot.gov/hours-service/elds/
       owner-operators also unlock `Browse by region` on `BobtailDestState` plus
       `Personal road trip (off duty)` (`PersonalTravelState`: no deadline, no
       hours of service spent or earned, open scales still apply; the dispatch
-      board and on-duty empty moves wait until a sleep or time off in town),
+      board, on-duty empty moves and another road trip wait until a sleep or
+      time off in town; `PERSONAL_ROAD_TRIP_MAX_MILES` caps a trip at 600
+      route miles, derived from the 11-hour driving limit at 55 mph, so the
+      truck cannot cross the map off the clock),
       with no ELD toggles or logbook paperwork. Board rows drop the destination
       note when every row shares it or the recommendation already says it.
 - [ ] **Adverse-conditions hours exception.** The adverse-conditions +2-hour

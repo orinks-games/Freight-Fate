@@ -27617,11 +27617,34 @@ msgid ""
 msgstr ""
 
 #: crates/freight-fate/src/states/city/travel.rs
+msgid "Sleep or take time off here before another road trip."
+msgstr ""
+
+#: crates/freight-fate/src/states/city/travel.rs
 msgid "Sleep or take time off here before driving on duty."
 msgstr ""
 
 #: crates/freight-fate/src/states/city/travel.rs
 msgid "No route to that city."
+msgstr ""
+
+#. placeholders: {cap}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city/travel.rs
+msgid "Personal road trips go up to {cap}, about a day's drive."
+msgstr ""
+
+#. placeholders: {cap}, {destination}, {dist}
+#: crates/freight-fate/src/states/city/travel.rs
+msgid ""
+"Personal road trips go up to {cap}, about a day's drive. {destination} is "
+"{dist} away."
+msgstr ""
+
+#. placeholders: {destination}, {dist}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city/travel.rs
+msgid "{destination} is {dist} away."
 msgstr ""
 
 #. one sentence of a longer line
@@ -27931,11 +27954,30 @@ msgstr ""
 msgid "Personal road trip (off duty)"
 msgstr ""
 
+#. one sentence of a longer line
 #: crates/freight-fate/src/states/city/travel.rs
 msgid ""
-"Off-duty personal travel. No deadline and no hours of service used. Fuel, "
-"fatigue, weather, and traffic stay active; rest in town before opening the "
-"dispatch board."
+"Fuel, fatigue, weather, and traffic stay active; sleep or take time off in "
+"town before driving again."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city/travel.rs
+msgid "No deadline and no hours of service used."
+msgstr ""
+
+#. placeholders: {cap}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city/travel.rs
+msgid "Off-duty personal travel, up to {cap}."
+msgstr ""
+
+#. placeholders: {cap}
+#: crates/freight-fate/src/states/city/travel.rs
+msgid ""
+"Off-duty personal travel, up to {cap}. No deadline and no hours of service "
+"used. Fuel, fatigue, weather, and traffic stay active; sleep or take time "
+"off in town before driving again."
 msgstr ""
 
 #: crates/freight-fate/src/states/city/truck_status.rs

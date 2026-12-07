@@ -945,8 +945,15 @@ pub fn make_reposition_job(
     Some(job)
 }
 
-/// An off-duty owner-operator personal road trip: empty tractor travel to any
-/// reachable city on the map with zero deadline and zero hours-of-service burn.
+/// Longest personal road trip, in route miles: about one day's drive.
+/// Derived: the 11-hour daily driving limit (49 CFR 395.3(a)(3)) at 55 mph is
+/// 605 miles, rounded down. Without it an owner-operator could cross the map
+/// off the clock and owe only the one sleep on arrival.
+pub const PERSONAL_ROAD_TRIP_MAX_MILES: f64 = 600.0;
+
+/// An off-duty owner-operator personal road trip: empty tractor travel to a
+/// reachable city up to [`PERSONAL_ROAD_TRIP_MAX_MILES`] away, with zero
+/// deadline and zero hours-of-service burn. The caller checks the distance.
 pub fn make_personal_road_trip_job(world: &World, origin: &str, destination: &str) -> Option<Job> {
     let mut job = make_reposition_job(world, origin, destination, false, None)?;
     job.deadline_game_h = 0.0;

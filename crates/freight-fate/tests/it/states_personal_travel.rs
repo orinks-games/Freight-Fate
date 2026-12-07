@@ -265,6 +265,26 @@ fn owner_operator_browse_by_region_personal_road_trip_burns_zero_hos_and_gates_d
         "{modes:?}"
     );
 
+    // Phoenix is past the one-day cap, so the road trip is refused there.
+    app.clear_speech();
+    select::<BobtailModeState>(&mut app, "Personal road trip (off duty)");
+    assert!(is::<BobtailModeState>(&app));
+    assert!(
+        app.main_lines().iter().any(|l| l.starts_with(
+            "Personal road trips go up to 600 miles, about a day's drive. Phoenix, Arizona is"
+        )),
+        "{:?}",
+        app.main_lines()
+    );
+    assert_eq!(
+        profile(&app).hos.personal_travel,
+        PersonalTravelState::Inactive
+    );
+    app.pop_state();
+    app.pop_state();
+    assert!(is::<BobtailRegionPickerState>(&app));
+    select::<BobtailRegionPickerState>(&mut app, "Southwest");
+    select::<BobtailCityPickerState>(&mut app, "Albuquerque");
     select::<BobtailModeState>(&mut app, "Personal road trip (off duty)");
     assert!(is::<DrivingState>(&app));
     assert_eq!(
@@ -296,7 +316,7 @@ fn owner_operator_browse_by_region_personal_road_trip_burns_zero_hos_and_gates_d
         arrival.summary_parts.join(" ")
     });
 
-    assert_eq!(profile(&app).current_city, "phoenix_az_us");
+    assert_eq!(profile(&app).current_city, "albuquerque_nm_us");
     assert_eq!(
         profile(&app).hos.personal_travel,
         PersonalTravelState::RestRequiredBeforeDispatch
@@ -352,6 +372,18 @@ fn owner_operator_browse_by_region_personal_road_trip_burns_zero_hos_and_gates_d
         app.main_lines()
             .iter()
             .any(|l| l.contains("Sleep or take time off here before driving on duty.")),
+        "{:?}",
+        app.main_lines()
+    );
+    // A second road trip waits for the same rest, so trips cannot chain
+    // past the one-day cap.
+    app.clear_speech();
+    select::<BobtailModeState>(&mut app, "Personal road trip (off duty)");
+    assert!(is::<BobtailModeState>(&app));
+    assert!(
+        app.main_lines()
+            .iter()
+            .any(|l| l.contains("Sleep or take time off here before another road trip.")),
         "{:?}",
         app.main_lines()
     );
