@@ -98,10 +98,11 @@ One state, in `ff-core`: how clear the windshield is, 0 to 1.
      owner's answer to question 1 below). Radar-based assists are not
      affected.
 - Sounds: the wipers are computed live from the wiper arm (2026-12-08,
-  replacing the two fixed clips). Blade rub follows the blade's speed, a
-  motor hums while the arm moves, each end of travel knocks, a relay clicks
-  before each intermittent sweep, and the blades squeak at random, more
-  often on dry glass. The blades span the stereo image, out to the edges of
+  replacing the two fixed clips). The wiper motor's whir carries most of
+  the sound, its pitch rising with the speed setting. A quiet, bright blade
+  hiss swells mid-glass, each end of travel gives a soft thud, a relay
+  clicks before each intermittent sweep, and the blades squeak at random,
+  more often on dry glass. The blades span the stereo image, out to the edges of
   the windshield. Low takes 1.4 s per sweep and High 0.9 s; switched off,
   the arm finishes its sweep and parks; with the engine off it stops where
   it is. Rain on glass stays at three recorded strengths.

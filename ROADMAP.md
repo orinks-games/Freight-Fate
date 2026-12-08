@@ -8039,11 +8039,14 @@ design, each with the director's pick.
 - [x] Live wipers (2026-12-08). The two fixed wiper clips gave way to
       sound computed from the wiper arm (`sim/wiper_arm.rs`, a state
       machine: parked, sweeping, waiting, stalled) by `wiper_synth.rs`:
-      blade rub that follows the blade's speed, a motor hum, knocks at both
-      ends, a relay click per intermittent sweep and a drifting squeak,
-      more on dry glass, across the whole stereo width. Low 1.4 s and High
-      0.9 s a sweep (assumed; FMVSS 104 floor). `cargo tools wiper-demo`
-      renders a listening file. Tone and level wait on the owner's ear.
+      a motor whir that leads and follows the sweep rate, a quiet bright
+      blade hiss, soft thuds at both ends, a relay click per intermittent
+      sweep and a drifting squeak, more on dry glass, across the whole
+      stereo width. Tuned against the studied synth demo's measured bands
+      and tones. Low 1.4 s and High 0.9 s a sweep (assumed; FMVSS 104
+      floor). `cargo tools wiper-demo` renders a listening file, `--cab`
+      through a short cab echo the game leaves off for now. Tone, level
+      and the cab echo wait on the owner's ear.
 - [ ] (Found along the way) Rain on the glass as single drops instead of
       three recorded loops: drops drawn from the rain rate, more on the
       windshield at speed, each striking a resonator for its surface. It

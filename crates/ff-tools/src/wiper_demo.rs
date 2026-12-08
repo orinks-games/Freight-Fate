@@ -5,6 +5,7 @@
 //! 60 frames a second the way a drive does, through six sections with a
 //! second of silence between them, and writes 48 kHz 16-bit stereo at the
 //! level the game plays the wipers. It prints each section's level.
+//! `--cab` plays them through the short cab echo, which the game leaves off.
 
 use ff_core::sim::windshield::Wipers;
 use ff_core::sim::wiper_arm::{ArmTick, WiperArm};
@@ -13,7 +14,7 @@ use ff_core::wiper_synth::{WiperDrive, WiperSynth, WIPER_FEED_VOLUME};
 
 use crate::util::Result;
 
-const USAGE: &str = "usage: wiper-demo --out <file.wav> [--seed N]";
+const USAGE: &str = "usage: wiper-demo --out <file.wav> [--seed N] [--cab]";
 const SAMPLE_RATE: u32 = 48_000;
 const FPS: f64 = 60.0;
 
@@ -115,10 +116,12 @@ fn level_dbfs(frames: &[[f32; 2]]) -> f64 {
 pub fn main(args: &[String]) -> Result<i32> {
     let mut out_path = None;
     let mut seed = 1u64;
+    let mut cab = false;
     let mut it = args.iter();
     while let Some(arg) = it.next() {
         match arg.as_str() {
             "--out" => out_path = it.next().cloned(),
+            "--cab" => cab = true,
             "--seed" => {
                 seed = it
                     .next()
@@ -136,6 +139,7 @@ pub fn main(args: &[String]) -> Result<i32> {
         relays: 0,
         out: Vec::new(),
     };
+    r.synth.set_cab(cab);
     r.silence(0.5);
     let volume = WIPER_FEED_VOLUME as f32;
     for (i, (name, parts)) in sections().into_iter().enumerate() {

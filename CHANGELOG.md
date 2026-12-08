@@ -131,7 +131,7 @@
 
 ### Changed
 
-- **Windshield wipers are now generated live from the moving arm.** You hear the wiper motor, a knock at each end of travel, and more squeak on dry glass.
+- **Windshield wipers are now generated live from the moving arm.** The motor whirs under a soft blade hiss and rises in pitch on high.
 - **Relaxed hours of service is now the default, with hours planning hints turned on.** It enforces daily driving limits and the 30-minute break without a duty window or 70-hour cycle.
 - **Road hazards now have their own setting under Difficulty and hours of service.** Existing Relaxed profiles keep rare hazards, while new profiles start on normal.
 - **Cycle restarts are free at your home city or home terminal, and cost a motel room on the road.** A free parking-lot restart stays open if you are short on cash.

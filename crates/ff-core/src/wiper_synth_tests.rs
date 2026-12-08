@@ -7,7 +7,9 @@ const FPS: f64 = 60.0;
 /// The old swipe clip's level over one low-speed cycle as the game played
 /// it: the shipped recording (-21.1 dBFS RMS over 0.54 s) at volume 0.55,
 /// once every 1.4 s, measured before it was retired: -30.41 dBFS.
-const OLD_SWIPE_CYCLE_DBFS: f64 = -30.41;
+/// The level brief 2 sets for one Low cycle on wet glass at game volume: a
+/// steady motor reads louder than a short clip at the same RMS.
+const LOW_WET_CYCLE_DBFS: f64 = -33.0;
 
 /// A drive the way the game runs it: the arm stepped at 60 frames a second,
 /// each frame's drive published, then a frame's worth of audio rendered.
@@ -96,7 +98,7 @@ fn same_seed_same_sound() {
 }
 
 #[test]
-fn a_low_wet_sweep_lands_on_the_old_clip_level() {
+fn a_low_wet_sweep_lands_on_its_level() {
     let mut rig = Rig::new(2);
     rig.run(1.4 * 11.0, Wipers::Low, 0.0, true);
     // Skip the first sweep's start-up; measure ten whole sweeps.
@@ -105,8 +107,8 @@ fn a_low_wet_sweep_lands_on_the_old_clip_level() {
     let p = power(&rig.out[start..start + len]) * WIPER_FEED_VOLUME.powi(2);
     let level = dbfs(p);
     assert!(
-        (level - OLD_SWIPE_CYCLE_DBFS).abs() <= 2.0,
-        "low wet sweep {level:.2} dBFS against {OLD_SWIPE_CYCLE_DBFS}"
+        (level - LOW_WET_CYCLE_DBFS).abs() <= 1.0,
+        "low wet sweep {level:.2} dBFS against {LOW_WET_CYCLE_DBFS}"
     );
 }
 
@@ -141,7 +143,8 @@ fn a_low_sweep_is_loudest_mid_stroke() {
     // Just before the turn, before its knock rings.
     let end = power(&in_window(0.45, 0.49));
     assert!(
-        dbfs(mid) > dbfs(end) + 6.0,
+        // The motor swells about 5 dB with the stroke; the hiss far more.
+        dbfs(mid) > dbfs(end) + 4.0,
         "mid {:.1} dB, end {:.1} dB",
         dbfs(mid),
         dbfs(end)
@@ -244,8 +247,15 @@ fn the_blades_cross_the_whole_glass() {
     const { assert!(BLADE_PAN_EDGE >= 0.85, "the image is as wide as the glass") };
     // Near park both blades sit toward the left; near the far end, toward
     // the right. Two blades heard at once smear the balance, so a shift of
-    // a few decibels is the whole glass crossed.
+    // a few decibels is the whole glass crossed. The motor stays near
+    // centre, so listen to the blades alone.
     let mut rig = Rig::new(13);
+    rig.synth.parts = Parts {
+        rub: true,
+        motor: false,
+        knocks: false,
+        squeak: true,
+    };
     rig.run(1.4 * 6.0, Wipers::Low, 0.0, true);
     let skip = (1.4 * SR as f64) as usize;
     let balance = |lo: f32, hi: f32| -> f64 {
@@ -339,20 +349,54 @@ fn fine_low_wet(seed: u64, sweeps: f64, parts: Parts) -> Fine {
     Fine { out, phases }
 }
 
+/// Mono sum at game volume, in 20 ms frames, as the comparison script reads it.
+fn power_20ms(x: &[f64]) -> Vec<f64> {
+    let k = (0.02 * SR as f64) as usize;
+    x.chunks_exact(k)
+        .map(|c| c.iter().map(|v| v * v).sum::<f64>() / k as f64)
+        .collect()
+}
+
+fn mono(out: &[[f32; 2]]) -> Vec<f64> {
+    out.iter()
+        .map(|[l, r]| (f64::from(*l) + f64::from(*r)) * 0.5 * WIPER_FEED_VOLUME)
+        .collect()
+}
+
+/// The loudest 20 ms frame over the median of the loudest fifth, in dB.
+fn loudest_over_stroke(x: &[f64]) -> f64 {
+    let mut e = power_20ms(x);
+    e.sort_by(f64::total_cmp);
+    let fifth = (e.len() / 5).max(1);
+    let top = &e[e.len() - fifth..];
+    dbfs(e[e.len() - 1]) - dbfs(top[top.len() / 2])
+}
+
 #[test]
-fn each_knock_stands_out_and_the_park_is_the_louder() {
-    let fine = fine_low_wet(21, 6.0, Parts::ALL);
-    let (turns, parks) = knock_samples(&fine.phases);
-    assert!(turns.len() >= 5 && parks.len() >= 5);
-    let before = (0.030 * SR as f64) as usize;
-    let rise = |at: usize| level_at(&fine.out, at) - level_at(&fine.out, at - before);
-    for &at in turns.iter().chain(&parks) {
-        assert!(rise(at) >= 8.0, "knock at {at} rises {:.1} dB", rise(at));
-    }
-    let mean =
-        |v: &[usize]| v.iter().map(|&i| level_at(&fine.out, i)).sum::<f64>() / v.len() as f64;
+fn the_end_stops_stay_soft_and_the_park_is_firmer() {
+    let all = fine_low_wet(21, 6.0, Parts::ALL);
+    let skip = (WIPER_LOW_SWEEP_S * SR as f64) as usize;
+    let over = loudest_over_stroke(&mono(&all.out[skip..]));
     assert!(
-        mean(&parks) > mean(&turns) + 2.0,
+        over <= 2.0,
+        "an end stop stands {over:.1} dB over the stroke"
+    );
+    let (turns, parks) = knock_samples(&all.phases);
+    assert!(turns.len() >= 5 && parks.len() >= 5);
+    let knocks = fine_low_wet(
+        21,
+        6.0,
+        Parts {
+            rub: false,
+            motor: false,
+            knocks: true,
+            squeak: false,
+        },
+    );
+    let mean =
+        |v: &[usize]| v.iter().map(|&i| level_at(&knocks.out, i)).sum::<f64>() / v.len() as f64;
+    assert!(
+        mean(&parks) > mean(&turns),
         "park {:.1}, turn {:.1}",
         mean(&parks),
         mean(&turns)
@@ -360,7 +404,7 @@ fn each_knock_stands_out_and_the_park_is_the_louder() {
 }
 
 #[test]
-fn the_motor_sits_under_the_rub() {
+fn the_motor_leads() {
     let sweeps = 6.0;
     let all = fine_low_wet(22, sweeps, Parts::ALL);
     let motor_only = fine_low_wet(
@@ -376,10 +420,109 @@ fn the_motor_sits_under_the_rub() {
     let skip = (WIPER_LOW_SWEEP_S * SR as f64) as usize;
     let share = power(&motor_only.out[skip..]) / power(&all.out[skip..]);
     assert!(
-        share < 0.2,
+        share > 0.5,
         "the motor carries {:.0}% of a low sweep",
         share * 100.0
     );
+}
+
+/// Power spectrum of the first 2^16 samples of `x` (Hann window), by a
+/// plain radix-2 FFT; bin `i` is `i * SR / 2^16` Hz.
+fn spectrum(x: &[f64]) -> Vec<f64> {
+    let n = 1 << 16;
+    assert!(x.len() >= n);
+    let mut re: Vec<f64> = (0..n)
+        .map(|i| x[i] * (0.5 - 0.5 * (std::f64::consts::TAU * i as f64 / n as f64).cos()))
+        .collect();
+    let mut im = vec![0.0; n];
+    let mut j = 0;
+    for i in 1..n {
+        let mut bit = n >> 1;
+        while j & bit != 0 {
+            j ^= bit;
+            bit >>= 1;
+        }
+        j |= bit;
+        if i < j {
+            re.swap(i, j);
+            im.swap(i, j);
+        }
+    }
+    let mut len = 2;
+    while len <= n {
+        let ang = -std::f64::consts::TAU / len as f64;
+        for start in (0..n).step_by(len) {
+            for k in 0..len / 2 {
+                let (s, c) = (ang * k as f64).sin_cos();
+                let (a, b) = (start + k, start + k + len / 2);
+                let tr = re[b] * c - im[b] * s;
+                let ti = re[b] * s + im[b] * c;
+                re[b] = re[a] - tr;
+                im[b] = im[a] - ti;
+                re[a] += tr;
+                im[a] += ti;
+            }
+        }
+        len <<= 1;
+    }
+    (0..n / 2).map(|i| re[i] * re[i] + im[i] * im[i]).collect()
+}
+
+fn hz_bin(hz: f64) -> usize {
+    (hz * (1 << 16) as f64 / SR as f64).round() as usize
+}
+
+/// Each band's share of the energy, in dB under the total.
+fn band_share(spec: &[f64], lo: f64, hi: f64) -> f64 {
+    let total: f64 = spec.iter().sum();
+    dbfs(spec[hz_bin(lo)..hz_bin(hi)].iter().sum::<f64>() / total)
+}
+
+/// Whether a strong steady tone sits within 3 percent of `hz`: the peak
+/// there stands well over the median of 40 Hz to 1.5 kHz.
+fn has_tone(spec: &[f64], hz: f64) -> bool {
+    let mut floor: Vec<f64> = spec[hz_bin(40.0)..hz_bin(1_500.0)].to_vec();
+    floor.sort_by(f64::total_cmp);
+    let median = floor[floor.len() / 2];
+    let peak = spec[hz_bin(hz * 0.97)..=hz_bin(hz * 1.03)]
+        .iter()
+        .fold(0.0f64, |m, v| m.max(*v));
+    peak > median * 1_000.0
+}
+
+fn steady(wipers: Wipers, seed: u64) -> Vec<f64> {
+    let mut rig = Rig::new(seed);
+    rig.run(1.4 * 4.0, wipers, 0.0, true);
+    mono(&rig.out[(1.4 * SR as f64) as usize..])
+}
+
+#[test]
+fn a_low_sweep_has_the_motor_body_and_a_bright_quiet_hiss() {
+    let spec = spectrum(&steady(Wipers::Low, 31));
+    for (lo, hi, min, max) in [
+        (60.0, 400.0, -4.0, -1.0),
+        (400.0, 1_200.0, -12.0, -7.0),
+        (1_200.0, 3_000.0, -13.0, -6.0),
+        (3_000.0, 8_000.0, -16.0, -9.0),
+    ] {
+        let share = band_share(&spec, lo, hi);
+        assert!(
+            (min..=max).contains(&share),
+            "{lo} to {hi} Hz: {share:.1} dB"
+        );
+    }
+    for hz in [115.0, 230.0, 300.0] {
+        assert!(has_tone(&spec, hz), "no steady tone near {hz} Hz on Low");
+    }
+}
+
+#[test]
+fn the_motor_pitch_follows_the_sweep_rate() {
+    let spec = spectrum(&steady(Wipers::High, 32));
+    for hz in [177.0, 355.0, 460.0] {
+        assert!(has_tone(&spec, hz), "no steady tone near {hz} Hz on High");
+    }
+    assert!(!has_tone(&spec, 115.0), "High still hums at the Low pitch");
 }
 
 #[test]

@@ -10,14 +10,16 @@
 //!
 //! What it plays:
 //!
-//! 1. **Blade rub**, one noise stream per blade, as loud as the blade is
-//!    fast: silent at each end of travel, loudest mid-glass. Wet glass rubs
-//!    lower and softer; dry glass higher, rougher, with a stick-slip flutter.
-//! 2. **The motor**, a low hum with its second harmonic and a quieter gear
-//!    tone, whose pitch follows the sweep rate and lifts a little mid-sweep.
-//!    It runs only while the arm moves.
-//! 3. **Knocks** at the far-end turn and at park: a strike burst into a small
-//!    resonator bank, the turn softer than the park.
+//! 1. **The motor**, which carries most of the sound: a hum with its second
+//!    harmonic, and a gear tone 2.6 times higher with its own. Its pitch
+//!    follows the sweep rate in direct proportion, and it swells with the
+//!    blades' speed, more on Low than on High. It runs only while the arm
+//!    moves.
+//! 2. **Blade rub**, one noise stream per blade: a quiet, bright hiss from
+//!    about 1.2 to 8 kHz, as loud as the blade is fast, so it swells
+//!    mid-glass. Dry glass rubs rougher, with a stick-slip flutter.
+//! 3. **End stops** at the far-end turn and at park: a strike burst into a
+//!    small resonator bank, a soft low thud, the turn softer than the park.
 //! 4. **The relay click** that starts each intermittent sweep.
 //! 5. **Squeak**: each blade has a drifting stickiness; above a threshold
 //!    that dry glass lowers, a squeal fades in, its pitch following it.
@@ -32,16 +34,21 @@
 //! lockstep holding the world), the synth fades to silence over
 //! [`STALE_FADE_S`] and holds its place; the next published frame resumes it.
 //!
+//! [`WiperSynth::set_cab`] adds a short cab echo ([`CabEcho`]); the game
+//! leaves it off.
+//!
 //! Every tuning number below is ASSUMED: chosen for the sound, not measured
 //! from a truck.
 
 use std::f32::consts::TAU;
 
 use crate::live_sound::{
-    pan_gains, soft_clip, Biquad, Drift, Mode, ResonatorBank, Rng, StrikeBurst,
+    pan_gains, soft_clip, Biquad, CabEcho, Drift, Mode, ResonatorBank, Rng, StrikeBurst,
 };
 use crate::sim::windshield::Wipers;
-use crate::sim::wiper_arm::{sweep_rate, ArmEdges, WiperArm, WIPER_LOW_SWEEP_S};
+use crate::sim::wiper_arm::{
+    sweep_rate, ArmEdges, WiperArm, WIPER_HIGH_SWEEP_S, WIPER_LOW_SWEEP_S,
+};
 
 /// ASSUMED: the volume the game plays the wiper feed at on the effects bus,
 /// the level the old swipe clip played at.
@@ -60,8 +67,8 @@ pub const BLADE_PAN_EDGE: f32 = 0.9;
 const BLADE_PAN_INNER: f32 = 0.05;
 
 /// ASSUMED: overall gain, set so one low sweep on wet glass played at
-/// [`WIPER_FEED_VOLUME`] lands on the old swipe clip's level.
-const MASTER_GAIN: f32 = 0.68;
+/// [`WIPER_FEED_VOLUME`] lands near -33 dBFS RMS.
+const MASTER_GAIN: f32 = 0.6;
 
 /// ASSUMED: how hard the synth's phase leans toward the published one
 /// (rate change per unit of phase error), and the most it may lean.
@@ -70,15 +77,17 @@ const PHASE_PULL_MAX: f32 = 0.5;
 /// ASSUMED: a phase error past this after a stale pause snaps instead.
 const RESYNC_SNAP: f32 = 0.25;
 
-/// ASSUMED: wet rub centre and Q (a soft hiss low in the band).
-const RUB_WET_HZ: f32 = 750.0;
+/// ASSUMED: wet rub centre and Q: a quiet, bright hiss from about 1.2 to
+/// 8 kHz, with as much above 3 kHz as below.
+const RUB_WET_HZ: f32 = 2_000.0;
 const RUB_WET_Q: f32 = 0.7;
-/// ASSUMED: dry rub centre and Q (higher and narrower: rubber on glass).
-const RUB_DRY_HZ: f32 = 1_750.0;
-const RUB_DRY_Q: f32 = 1.4;
+/// ASSUMED: dry rub centre and Q (a little lower and narrower: rubber
+/// dragging on glass).
+const RUB_DRY_HZ: f32 = 2_200.0;
+const RUB_DRY_Q: f32 = 0.9;
 /// ASSUMED: rub gain on wet and on dry glass at low-speed mid-stroke.
-const RUB_WET_GAIN: f32 = 0.73;
-const RUB_DRY_GAIN: f32 = 0.60;
+const RUB_WET_GAIN: f32 = 0.22;
+const RUB_DRY_GAIN: f32 = 0.19;
 /// ASSUMED: the passenger blade is a little further from the driver.
 const FAR_BLADE_GAIN: f32 = 0.75;
 /// ASSUMED: stick-slip flutter on dry glass: base rate, rise with blade
@@ -87,49 +96,51 @@ const FLUTTER_HZ: f32 = 20.0;
 const FLUTTER_SPEED_HZ: f32 = 26.0;
 const FLUTTER_DEPTH: f32 = 0.65;
 
-/// ASSUMED: motor hum at the low speed, its harmonics, the gear tone's
-/// ratio, and the mid-sweep lift in pitch.
+/// ASSUMED: the motor leads the sound. Its hum at the low speed, the second
+/// harmonic, and a gear tone 2.6 times higher with its own second harmonic.
+/// Pitch follows the sweep rate in direct proportion.
 const MOTOR_HZ: f32 = 115.0;
-const MOTOR_GAIN: f32 = 0.021;
-const MOTOR_SECOND: f32 = 0.45;
-const GEAR_RATIO: f32 = 3.1;
-const GEAR_GAIN: f32 = 0.12;
-const MOTOR_MID_LIFT: f32 = 0.05;
+const MOTOR_GAIN: f32 = 0.10;
+const MOTOR_SECOND: f32 = 0.55;
+const GEAR_RATIO: f32 = 2.6;
+const GEAR_GAIN: f32 = 0.5;
+const GEAR_SECOND: f32 = 0.9;
+/// ASSUMED: the motor swells with the stroke: its level at the ends of
+/// travel against mid-stroke, on Low (about 5 dB under) and on High
+/// (about 2 dB under).
+const MOTOR_END_LOW: f32 = 0.56;
+const MOTOR_END_HIGH: f32 = 0.79;
 /// ASSUMED: motor fade in and out, seconds.
 const MOTOR_FADE_S: f32 = 0.04;
 /// ASSUMED: the motor sits just left of centre, under the dash.
 const MOTOR_PAN: f32 = -0.08;
 
-/// ASSUMED: the linkage and glass modes the knocks ring (roughly 140 Hz to
-/// 2.2 kHz).
-const KNOCK_MODES: [Mode; 4] = [
+/// ASSUMED: the linkage modes the end stops ring: a soft, low thud, mostly
+/// under 400 Hz.
+const KNOCK_MODES: [Mode; 3] = [
     Mode {
-        freq_hz: 150.0,
-        decay_s: 0.060,
-        gain: 0.9,
+        freq_hz: 95.0,
+        decay_s: 0.050,
+        gain: 1.0,
     },
     Mode {
-        freq_hz: 335.0,
-        decay_s: 0.040,
-        gain: 0.7,
+        freq_hz: 180.0,
+        decay_s: 0.035,
+        gain: 0.6,
     },
     Mode {
-        freq_hz: 940.0,
-        decay_s: 0.022,
-        gain: 0.45,
-    },
-    Mode {
-        freq_hz: 2_150.0,
-        decay_s: 0.010,
+        freq_hz: 330.0,
+        decay_s: 0.020,
         gain: 0.25,
     },
 ];
 /// ASSUMED: strike lengths and levels; the turn is softer than the park.
 const KNOCK_LEN_S: f32 = 0.004;
 const PARK_KNOCK: f32 = 1.0;
-const TURN_KNOCK: f32 = 0.5;
-/// ASSUMED: knock gain once rung (the bank's output is quiet).
-const KNOCK_GAIN: f32 = 13.0;
+const TURN_KNOCK: f32 = 0.7;
+/// ASSUMED: knock gain once rung. A narrow resonator passes little of a
+/// short noise burst, so this is large for a soft thud.
+const KNOCK_GAIN: f32 = 3.0;
 
 /// ASSUMED: the relay: one short bright mode, quiet, under the dash.
 const RELAY_MODE: Mode = Mode {
@@ -284,6 +295,9 @@ pub struct WiperSynth {
     live_gain: f32,
     motor_env: f32,
     motor_phase: f32,
+    /// The short cab echo, when it is on (off in the game for now).
+    cab: Option<CabEcho>,
+    gear_phase: f32,
     blades: [Blade; 2],
     knocks: ResonatorBank,
     knock_strike: StrikeBurst,
@@ -319,6 +333,8 @@ impl WiperSynth {
             live_gain: 0.0,
             motor_env: 0.0,
             motor_phase: 0.0,
+            cab: None,
+            gear_phase: 0.0,
             blades: [
                 Blade::new(
                     seed.wrapping_add(11),
@@ -348,6 +364,11 @@ impl WiperSynth {
     }
 
     /// Knocks struck so far, turns and parks together.
+    /// Plays the wipers through a short cab echo, or dry.
+    pub fn set_cab(&mut self, on: bool) {
+        self.cab = on.then(|| CabEcho::new(self.sr));
+    }
+
     pub fn knocks_struck(&self) -> u32 {
         self.knocks_struck
     }
@@ -458,7 +479,7 @@ impl WiperSynth {
             let flutter =
                 1.0 - dry * FLUTTER_DEPTH * (0.5 + 0.5 * (TAU * blade.flutter_phase).sin());
             let rub_gain = RUB_WET_GAIN + (RUB_DRY_GAIN - RUB_WET_GAIN) * dry;
-            let rub = rub * rub_gain * speed.powf(1.2) * flutter;
+            let rub = rub * rub_gain * speed.powf(0.8) * flutter;
 
             let stick = blade.stick.tick();
             let over = ((stick - threshold) / SQUEAK_RAMP).clamp(0.0, 1.0);
@@ -488,13 +509,22 @@ impl WiperSynth {
         let motor_on = if self.moving && rate > 0.0 { 1.0 } else { 0.0 };
         self.motor_env += (motor_on - self.motor_env) * self.motor_coef;
         if self.motor_env > 1e-5 {
-            let hz =
-                MOTOR_HZ * (rate.max(low_rate) / low_rate).sqrt() * (1.0 + MOTOR_MID_LIFT * stroke);
+            let speed_ratio = rate.max(low_rate) / low_rate;
+            let hz = MOTOR_HZ * speed_ratio;
             self.motor_phase = (self.motor_phase + hz * dt).fract();
+            self.gear_phase = (self.gear_phase + GEAR_RATIO * hz * dt).fract();
             let p = TAU * self.motor_phase;
-            let hum = p.sin() + MOTOR_SECOND * (2.0 * p).sin() + GEAR_GAIN * (GEAR_RATIO * p).sin();
+            let g = TAU * self.gear_phase;
+            let hum = p.sin()
+                + MOTOR_SECOND * (2.0 * p).sin()
+                + GEAR_GAIN * (g.sin() + GEAR_SECOND * (2.0 * g).sin());
+            // The load on the motor follows the blades' speed across the glass.
+            let high_ratio = (WIPER_LOW_SWEEP_S / WIPER_HIGH_SWEEP_S) as f32;
+            let k = ((speed_ratio - 1.0) / (high_ratio - 1.0)).clamp(0.0, 1.0);
+            let end = MOTOR_END_LOW + (MOTOR_END_HIGH - MOTOR_END_LOW) * k;
+            let swell = end + (1.0 - end) * stroke;
             let on = if self.parts.motor { 1.0 } else { 0.0 };
-            let m = hum * MOTOR_GAIN * self.motor_env * on;
+            let m = hum * MOTOR_GAIN * swell * self.motor_env * on;
             let (gl, gr) = pan_gains(MOTOR_PAN);
             left += m * gl;
             right += m * gr;
@@ -509,7 +539,11 @@ impl WiperSynth {
         right += k * knock_r + r * rr;
 
         let g = MASTER_GAIN * self.live_gain;
-        [soft_clip(left * g), soft_clip(right * g)]
+        let [left, right] = match &mut self.cab {
+            Some(cab) => cab.process([left * g, right * g]),
+            None => [left * g, right * g],
+        };
+        [soft_clip(left), soft_clip(right)]
     }
 
     /// Move the synth's own arm one sample and strike the knocks it

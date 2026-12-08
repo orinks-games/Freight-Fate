@@ -7,7 +7,7 @@
 //! own seeded noise, so the same seed and the same calls give the same
 //! samples on every machine, and nothing allocates once built.
 
-use std::f32::consts::PI;
+use std::f32::consts::{PI, TAU};
 
 /// A small deterministic noise source (xorshift64*).
 #[derive(Clone, Debug)]
@@ -254,6 +254,137 @@ pub fn soft_clip(x: f32) -> f32 {
     }
 }
 
+/// One early reflection: its delay, its level, and how dull it is (a
+/// one-pole low-pass coefficient; higher is duller).
+#[derive(Clone, Copy, Debug)]
+struct Reflection {
+    delay_s: f32,
+    gain: f32,
+    cutoff_hz: f32,
+}
+
+/// ASSUMED: a truck cab's first reflections off the glass, the roof and
+/// the doors, all inside about 15 ms. Each is quieter and duller than the
+/// last, and they land at different times on the left and the right.
+const CAB_REFLECTIONS: [[Reflection; 5]; 2] = [
+    [
+        Reflection {
+            delay_s: 0.0023,
+            gain: 0.42,
+            cutoff_hz: 7_000.0,
+        },
+        Reflection {
+            delay_s: 0.0049,
+            gain: 0.31,
+            cutoff_hz: 5_000.0,
+        },
+        Reflection {
+            delay_s: 0.0081,
+            gain: 0.23,
+            cutoff_hz: 3_600.0,
+        },
+        Reflection {
+            delay_s: 0.0117,
+            gain: 0.16,
+            cutoff_hz: 2_600.0,
+        },
+        Reflection {
+            delay_s: 0.0146,
+            gain: 0.11,
+            cutoff_hz: 1_900.0,
+        },
+    ],
+    [
+        Reflection {
+            delay_s: 0.0031,
+            gain: 0.40,
+            cutoff_hz: 6_500.0,
+        },
+        Reflection {
+            delay_s: 0.0062,
+            gain: 0.29,
+            cutoff_hz: 4_600.0,
+        },
+        Reflection {
+            delay_s: 0.0094,
+            gain: 0.21,
+            cutoff_hz: 3_300.0,
+        },
+        Reflection {
+            delay_s: 0.0128,
+            gain: 0.15,
+            cutoff_hz: 2_400.0,
+        },
+        Reflection {
+            delay_s: 0.0149,
+            gain: 0.10,
+            cutoff_hz: 1_800.0,
+        },
+    ],
+];
+/// ASSUMED: how much of the other side reaches each side's reflections.
+const CAB_CROSS: f32 = 0.35;
+
+/// A short cab echo: a handful of early reflections and no tail. It adds to
+/// the dry sound rather than replacing it.
+#[derive(Clone, Debug)]
+pub struct CabEcho {
+    history: Vec<[f32; 2]>,
+    at: usize,
+    delays: [[usize; 5]; 2],
+    gains: [[f32; 5]; 2],
+    coefs: [[f32; 5]; 2],
+    lows: [[f32; 5]; 2],
+}
+
+impl CabEcho {
+    pub fn new(sample_rate: f32) -> Self {
+        let mut delays = [[0; 5]; 2];
+        let mut gains = [[0.0; 5]; 2];
+        let mut coefs = [[0.0; 5]; 2];
+        for (side, refs) in CAB_REFLECTIONS.iter().enumerate() {
+            for (i, r) in refs.iter().enumerate() {
+                delays[side][i] = ((r.delay_s * sample_rate) as usize).max(1);
+                gains[side][i] = r.gain;
+                coefs[side][i] = 1.0 - (-TAU * r.cutoff_hz / sample_rate).exp();
+            }
+        }
+        let longest = delays.iter().flatten().copied().max().unwrap_or(1);
+        Self {
+            history: vec![[0.0; 2]; longest + 1],
+            at: 0,
+            delays,
+            gains,
+            coefs,
+            lows: [[0.0; 5]; 2],
+        }
+    }
+
+    /// The frame with its reflections added.
+    pub fn process(&mut self, frame: [f32; 2]) -> [f32; 2] {
+        let len = self.history.len();
+        self.history[self.at] = frame;
+        let mut out = frame;
+        for side in 0..2 {
+            for i in 0..5 {
+                let [l, r] = self.history[(self.at + len - self.delays[side][i]) % len];
+                let (own, other) = if side == 0 { (l, r) } else { (r, l) };
+                let x = (own + CAB_CROSS * other) / (1.0 + CAB_CROSS);
+                let low = &mut self.lows[side][i];
+                *low += (x - *low) * self.coefs[side][i];
+                out[side] += *low * self.gains[side][i];
+            }
+        }
+        self.at = (self.at + 1) % len;
+        out
+    }
+
+    pub fn clear(&mut self) {
+        self.history.fill([0.0; 2]);
+        self.lows = [[0.0; 5]; 2];
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -292,6 +423,22 @@ mod tests {
         let late = peak(19_200, 24_000);
         assert!(early > 0.01, "rings: {early}");
         assert!(late < early * 0.01, "dies: {late} vs {early}");
+    }
+
+    #[test]
+    fn the_cab_echo_rings_briefly_and_stops() {
+        let mut cab = CabEcho::new(SR);
+        let mut out = vec![cab.process([1.0, 0.0])];
+        out.extend((0..2_400).map(|_| cab.process([0.0, 0.0])));
+        assert_eq!(out[0], [1.0, 0.0]);
+        let after = |a: usize, b: usize, side: usize| {
+            out[a..b].iter().fold(0.0f32, |m, f| m.max(f[side].abs()))
+        };
+        // Reflections within 15 ms, on both sides, each under the click.
+        assert!(after(1, 720, 0) > 0.05 && after(1, 720, 0) < 1.0);
+        assert!(after(1, 720, 1) > 0.01);
+        // No tail past 20 ms.
+        assert!(after(960, 2_400, 0) < 1e-3 && after(960, 2_400, 1) < 1e-3);
     }
 
     #[test]
