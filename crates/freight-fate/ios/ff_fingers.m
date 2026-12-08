@@ -10,7 +10,7 @@
 // `ff_core::touch::recognizer` (`src/app/sdl_shell/ios.rs`), which ticks on
 // the same clock (ff_fingers_now), so a slow frame cannot turn a flick into
 // a hold. VoiceOver's own actions (activate, escape, the magic tap, the
-// adjustable swipes, the three-finger scroll) are not finger events: they
+// three-finger scroll) are not finger events: they
 // keep arriving through ff_touch.m's codes either way.
 
 #import <QuartzCore/QuartzCore.h>

@@ -44,9 +44,9 @@ pub enum Gesture {
     MagicTap,
     /// VoiceOver's double tap, when direct touch is not active.
     Activate,
-    /// VoiceOver's swipe up on the adjustable element.
+    /// Legacy VoiceOver adjustable swipe up, available for scripted input.
     Increment,
-    /// VoiceOver's swipe down on the adjustable element.
+    /// Legacy VoiceOver adjustable swipe down, available for scripted input.
     Decrement,
     /// A second finger's tap while gas is held.
     UpperHoldTap,

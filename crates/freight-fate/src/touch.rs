@@ -188,9 +188,8 @@ pub fn route(mode: TouchMode, gesture: Gesture) -> Route {
 /// gesture with a menu row runs the menu command the player has on it
 /// ([`crate::bindings::MenuCommand`]); a swipe and hold, and the deep
 /// swipe, run what the flick in their direction runs, once. What has no row
-/// stays fixed: VoiceOver's own swipes on the adjustable element (with
-/// direct touch off) stay on Up and Down, since they are then the only way
-/// through a list, its double tap chooses, and the scrub goes back.
+/// stays fixed: VoiceOver's own double tap chooses, the scrub goes back,
+/// and legacy scripted VoiceOver swipes stay on Up and Down.
 fn menu_route(gesture: Gesture) -> Route {
     use Gesture as G;
     let row = crate::bindings::menu_follows(gesture);
