@@ -47,11 +47,11 @@ mod zones;
 pub use zones::keep_exits_open;
 
 pub use lookups::LaneRun;
+pub use stray_postings::StrayRun;
 pub use streets::{
     is_gate_zone_reason, is_highway_zone_reason, is_street_zone_reason, spoken_zone, LOT_ZONE,
     STOP_STREET_ZONE, STREET_ZONE, YARD_ZONE,
 };
-pub use stray_postings::StrayRun;
 pub use through_towns::is_town_bend;
 
 /// A stop is announced ("stop ahead") when it first comes within this many

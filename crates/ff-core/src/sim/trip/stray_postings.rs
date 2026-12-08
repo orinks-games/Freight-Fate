@@ -2,7 +2,9 @@
 //! Interstate leg of this route, which of them the truck holds the
 //! Interstate's posting through, and why the others are left.
 
-use crate::data::curves::{bend_bank, leg_design_speed, route_curves, superelevation_at, RouteCurve};
+use crate::data::curves::{
+    bend_bank, leg_design_speed, route_curves, superelevation_at, RouteCurve,
+};
 use crate::sim::limit_gaps::in_canada_at;
 use crate::sim::stray_posting::{
     first_costly_bend, low_runs, BendSpan, LeftFor, LowRun, Reading, STRAY_JOIN_GAP_MI,
@@ -158,7 +160,10 @@ impl Trip {
                 // Lanes and traffic read the road where the held limit was
                 // read; inside a window or the driven streets, where theirs
                 // was.
-                let source_mi = match (windows.iter().find(|w| w.contains(at)), self.town_streets_driven) {
+                let source_mi = match (
+                    windows.iter().find(|w| w.contains(at)),
+                    self.town_streets_driven,
+                ) {
                     (Some(w), _) => w.source_mi,
                     (None, Some((until_mi, _))) if at < until_mi => until_mi,
                     _ => at,

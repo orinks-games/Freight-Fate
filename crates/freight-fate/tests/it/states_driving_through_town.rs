@@ -3,6 +3,11 @@
 //! there (owner, 2026-12-08: "I shouldn't be approaching a town going 25, or
 //! leaving etc, not on the interstate"). It used to slow to 35 from mile 42
 //! to mile 49.5 for a 40 and an assumed 30 read off Joliet's streets.
+//!
+//! And Chicago to Indianapolis on I-65 past the on-ramp, over a stray 45
+//! with no bend to slow for (`sim::stray_posting`). With the held run taken
+//! out the truck slows under 50 at mile 5 and hears "Speed limit drops to
+//! 45".
 
 use ff_core::sim::vehicle::KG_PER_TON;
 use freight_fate::playtest::harness::PlaytestHarness;
@@ -96,4 +101,89 @@ fn cruise_holds_highway_speed_past_joliet() {
     assert_eq!(cargo, 0.0, "{text}");
     assert!(!text.contains(ROLLED), "{text}");
     assert!(!text.contains("Speed limit drops to 40"), "{text}");
+}
+
+/// Chicago to Indianapolis, staged on I-65 at mile 2.5 past the on-ramp
+/// with a 20-ton load, cruise at 55, Facility streets off. The leg read 45
+/// from mile 3.2 to 8.6 there, a stray posting with no bend to slow for, so
+/// the truck holds the Interstate's 55 through it.
+fn past_the_chicago_on_ramp() -> PlaytestHarness {
+    let opts = RoadOptions {
+        origin: Some("chicago_il_us".to_string()),
+        destination: Some("indianapolis_in_us".to_string()),
+        seed: Some(7),
+        trip_seed: Some(7),
+        cargo: 20.0,
+        cargo_type: "general".to_string(),
+        lead: Some(1.5),
+        cruise: 55.0,
+        speed: 55.0,
+        sandbox: false,
+        ..Default::default()
+    };
+    let hit = Hit {
+        origin: "chicago_il_us".to_string(),
+        destination: "indianapolis_in_us".to_string(),
+        at_mi: 4.0,
+        total_mi: 185.0,
+        magnitude: 0.0,
+        run_mi: 0.0,
+        limit_mph: 55.0,
+        label: "I-65 past the on-ramp".to_string(),
+        trip_seed: Some(7),
+        origin_location: None,
+    };
+    let mut harness = PlaytestHarness::new();
+    {
+        let s = &mut harness.app.ctx.settings;
+        s.facility_streets = false;
+        s.lane_keeping = "full".to_string();
+    }
+    harness.start_road_feature(&hit, &opts);
+    harness.with_drive(|d, _| {
+        d.trip.zones.retain(|z| z.end_mi < 1.0 || z.start_mi > 12.0);
+        assert!(d.truck().cargo_kg >= 19.0 * KG_PER_TON);
+    });
+    harness.clear_speech();
+    harness
+}
+
+#[test]
+fn cruise_holds_the_interstate_posting_over_a_stray_45() {
+    let mut harness = past_the_chicago_on_ramp();
+    let (start, raw) =
+        harness.read_drive(|d| (d.trip.position_mi, d.trip.raw_corridor_limit_at(5.0)));
+    assert!((start - 2.5).abs() < 0.1, "{start}");
+    // The leg's own reading is still the 45; the trip reads 55.
+    assert_eq!(raw, 45.0);
+    let mut slowest = f64::INFINITY;
+    let mut slowest_at = start;
+    for _ in 0..(FRAMES_PER_S * 60 * 10) {
+        frame(&mut harness);
+        let (mile, mph) = harness.read_drive(|d| (d.trip.position_mi, d.truck().speed_mph()));
+        if mph < slowest {
+            slowest = mph;
+            slowest_at = mile;
+        }
+        if mile >= 10.0 {
+            break;
+        }
+    }
+    let (mile, damage, cargo) = harness.read_drive(|d| {
+        (
+            d.trip.position_mi,
+            d.truck().damage_pct,
+            d.truck().cargo_damage_pct,
+        )
+    });
+    let text = harness.transcript_text();
+    assert!(mile >= 10.0, "stopped short at {mile:.2}\n{text}");
+    assert!(
+        slowest >= 50.0,
+        "slowed to {slowest:.1} mph at mile {slowest_at:.2}\n{text}"
+    );
+    assert_eq!(damage, 0.0, "{text}");
+    assert_eq!(cargo, 0.0, "{text}");
+    assert!(!text.contains(ROLLED), "{text}");
+    assert!(!text.contains("Speed limit drops to 45"), "{text}");
 }

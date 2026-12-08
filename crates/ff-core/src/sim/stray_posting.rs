@@ -234,7 +234,8 @@ pub fn first_costly_bend(bends: &[BendSpan], run: &LowRun, held: f64) -> Option<
     bends.iter().position(|b| {
         b.safe_mph < held
             && b.to_mi >= run.from_mi
-            && (b.from_mi <= run.to_mi || b.from_mi - run.to_mi < approach_shed_mi(held, b.safe_mph))
+            && (b.from_mi <= run.to_mi
+                || b.from_mi - run.to_mi < approach_shed_mi(held, b.safe_mph))
     })
 }
 
