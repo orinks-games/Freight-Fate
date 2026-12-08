@@ -183,6 +183,7 @@ impl CueAudio {
 }
 
 impl Audio for CueAudio {
+    fn set_wiper_drive(&mut self, _drive: &ff_core::wiper_synth::WiperDrive) {}
     fn enabled(&self) -> bool {
         false
     }

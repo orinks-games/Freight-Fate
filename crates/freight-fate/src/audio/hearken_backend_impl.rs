@@ -122,6 +122,14 @@ impl AudioBackend for HearkenBackend {
         HearkenBackend::update(self, dt);
     }
 
+    fn set_wiper_drive(&mut self, drive: &ff_core::wiper_synth::WiperDrive) {
+        HearkenBackend::set_wiper_drive(self, drive);
+    }
+
+    fn stop_wipers(&mut self) {
+        HearkenBackend::stop_wipers(self);
+    }
+
     fn reverse_start(&mut self) {
         HearkenBackend::reverse_start(self);
     }

@@ -677,6 +677,8 @@ pub struct Windshield {
     frost_level: f64,
     arm: WiperArm,
     dryness: f64,
+    /// Intermittent sweeps started so far, wrapping (each a relay click).
+    relays: u32,
 }
 
 impl Default for Windshield {
@@ -690,6 +692,7 @@ impl Default for Windshield {
             frost_level: 0.0,
             arm: WiperArm::Parked,
             dryness: 1.0,
+            relays: 0,
         }
     }
 }
@@ -714,6 +717,7 @@ impl Windshield {
             frost_level,
             arm: WiperArm::Parked,
             dryness: 1.0,
+            relays: 0,
         }
     }
 
@@ -735,6 +739,11 @@ impl Windshield {
 
     pub fn dryness(&self) -> f64 {
         self.dryness
+    }
+
+    /// Intermittent sweeps started so far, wrapping.
+    pub fn relays(&self) -> u32 {
+        self.relays
     }
 
     pub fn wet_clarity(&self) -> f64 {
@@ -963,6 +972,7 @@ impl Windshield {
             engine_on: input.engine_on,
         });
         self.arm = arm;
+        self.relays = self.relays.wrapping_add(edges.relays);
         let target = dryness_target(
             self.wipers,
             input.weather,

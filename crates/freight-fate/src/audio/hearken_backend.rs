@@ -269,6 +269,12 @@ pub struct HearkenBackend {
     pub(super) radio_cab: CabSpeakers,
     /// The voicing last asked for; `None` off the road.
     pub(super) radio_voicing: Option<RadioVoicing>,
+    /// The live wipers' feed while the arm moves.
+    pub(super) wipers: Option<super::hearken_wipers::WiperPlayback>,
+    /// How many times the wipers' feed has started, for its seed.
+    pub(super) wiper_starts: u32,
+    /// The wipers' feed would not start; they stay silent this run.
+    pub(super) wiper_feed_failed: bool,
 }
 
 impl HearkenBackend {
@@ -368,6 +374,9 @@ impl HearkenBackend {
             requested_keys: None,
             radio_cab,
             radio_voicing: None,
+            wipers: None,
+            wiper_starts: 0,
+            wiper_feed_failed: false,
         }
     }
 
@@ -720,6 +729,7 @@ impl HearkenBackend {
 
     pub(super) fn set_volumes(&mut self, volumes: &VolumeUpdate) {
         self.buses.apply(volumes);
+        self.relevel_wipers();
         let mut channels: Vec<u32> = self.loops.keys().copied().collect();
         channels.sort_unstable();
         for channel in channels {
@@ -758,6 +768,7 @@ impl HearkenBackend {
 
     pub(super) fn shutdown(&mut self) {
         self.fades.clear();
+        self.stop_wipers();
         let channels: Vec<u32> = self.loops.keys().copied().collect();
         for channel in channels {
             self.stop_loop(channel, 0);

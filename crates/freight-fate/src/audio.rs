@@ -37,7 +37,9 @@ mod hearken_engine;
 mod hearken_ladder;
 mod hearken_music;
 mod hearken_radio;
+mod hearken_wipers;
 mod null;
+pub mod wiper_feed;
 pub mod youtube;
 
 pub use assets::{
@@ -52,6 +54,8 @@ pub use ff_core::audio_loops::{to_seconds, LoopUnits, SustainLoopSpec};
 pub use hearken_backend::{headless_requested, BandRole, HearkenBackend, HearkenEngineBand};
 // The device-free decode check, used by the smoke run and the music picker.
 pub use hearken::audio::{probe_clip, ClipInfo};
+// What a live sound computed by the game implements (the wipers).
+pub use hearken::audio::{Feed, FeedRead};
 pub use hearken_radio::radio_stream_options;
 pub use null::NullBackend;
 
@@ -674,6 +678,12 @@ pub trait Audio {
     /// music started after it (menu music) plays clean. Only the radio is
     /// voiced: the station, its music tracks, and its own hiss and static.
     fn set_radio_voicing(&mut self, _voicing: Option<RadioVoicing>) {}
+    /// The windshield wipers this frame. Call every frame of a drive: the
+    /// sound follows the arm, starts when it moves, and goes quiet on its
+    /// own when the drive stops calling (a menu, a frozen world).
+    /// No default: a wrapper that forgot to forward it would leave the
+    /// wipers silent.
+    fn set_wiper_drive(&mut self, drive: &ff_core::wiper_synth::WiperDrive);
     fn set_ambient_with(&mut self, key: Option<&str>, volume: f64);
     fn set_ambient(&mut self, key: Option<&str>) {
         self.set_ambient_with(key, 1.0);

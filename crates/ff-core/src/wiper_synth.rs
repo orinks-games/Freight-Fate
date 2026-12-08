@@ -460,7 +460,7 @@ impl WiperSynth {
             let rub_gain = RUB_WET_GAIN + (RUB_DRY_GAIN - RUB_WET_GAIN) * dry;
             let rub = rub * rub_gain * speed.powf(1.2) * flutter;
 
-            let stick = blade.stick.next();
+            let stick = blade.stick.tick();
             let over = ((stick - threshold) / SQUEAK_RAMP).clamp(0.0, 1.0);
             let want = if speed > 0.25 { over } else { 0.0 };
             blade.squeal_env += (want - blade.squeal_env) * self.squeal_coef;

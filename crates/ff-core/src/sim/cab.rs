@@ -308,6 +308,11 @@ impl CabState {
         self.windshield.dryness()
     }
 
+    /// Intermittent sweeps started so far, wrapping.
+    pub fn wiper_relays(&self) -> u32 {
+        self.windshield.relays()
+    }
+
     pub fn set_wipers(&mut self, wipers: Wipers) {
         self.windshield.set_wipers(wipers);
     }

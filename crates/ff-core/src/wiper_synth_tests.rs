@@ -241,7 +241,7 @@ fn the_phase_never_runs_backward_within_a_sweep() {
 
 #[test]
 fn the_blades_cross_the_whole_glass() {
-    assert!(BLADE_PAN_EDGE >= 0.85, "the image is as wide as the glass");
+    const { assert!(BLADE_PAN_EDGE >= 0.85, "the image is as wide as the glass") };
     // Near park both blades sit toward the left; near the far end, toward
     // the right. Two blades heard at once smear the balance, so a shift of
     // a few decibels is the whole glass crossed.

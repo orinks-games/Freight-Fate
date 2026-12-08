@@ -15659,7 +15659,7 @@ msgstr ""
 msgid "waiting to update"
 msgstr ""
 
-#: crates/ff-core/src/radio_packs/install.rs crates/ff-core/src/sim/ferry.rs crates/ff-core/src/sim/tilt_steering.rs crates/freight-fate/src/radio_pack/text.rs
+#: crates/ff-core/src/radio_packs/install.rs crates/ff-core/src/sim/ferry.rs crates/ff-core/src/sim/tilt_steering.rs crates/ff-core/src/sim/wiper_arm.rs
 msgid "waiting"
 msgstr ""
 
@@ -21246,6 +21246,33 @@ msgstr ""
 
 #: crates/ff-core/src/sim/windshield.rs
 msgid "Windshield fogged."
+msgstr ""
+
+#: crates/ff-core/src/sim/wiper_arm.rs
+msgid "parked"
+msgstr ""
+
+#: crates/ff-core/src/sim/wiper_arm.rs
+msgid "sweeping"
+msgstr ""
+
+#: crates/ff-core/src/sim/wiper_arm.rs crates/freight-fate/src/states/driving_team/pilot.rs
+msgid "stalled"
+msgstr ""
+
+#. placeholders: {phase}
+#: crates/ff-core/src/sim/wiper_arm.rs
+msgid "sweeping {phase}"
+msgstr ""
+
+#. placeholders: {left_s}
+#: crates/ff-core/src/sim/wiper_arm.rs
+msgid "waiting {left_s} s"
+msgstr ""
+
+#. placeholders: {phase}
+#: crates/ff-core/src/sim/wiper_arm.rs
+msgid "stalled {phase}"
 msgstr ""
 
 #: crates/ff-core/src/sound_catalog.rs
@@ -45356,10 +45383,6 @@ msgstr ""
 
 #: crates/freight-fate/src/states/driving_team/pilot.rs crates/freight-fate/src/states/driving_team.rs
 msgid "shoulder break"
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_team/pilot.rs
-msgid "stalled"
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_team/pilot.rs

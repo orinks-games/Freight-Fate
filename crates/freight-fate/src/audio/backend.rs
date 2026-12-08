@@ -345,6 +345,10 @@ pub trait AudioBackend {
     /// The radio's voicing; see `Audio::set_radio_voicing`.
     fn set_radio_voicing(&mut self, _voicing: Option<super::RadioVoicing>) {}
     fn update(&mut self, _dt: f64) {}
+    /// This frame's live wiper drive; see `Audio::set_wiper_drive`.
+    fn set_wiper_drive(&mut self, _drive: &ff_core::wiper_synth::WiperDrive) {}
+    /// Stop the live wipers now.
+    fn stop_wipers(&mut self) {}
     fn reverse_start(&mut self) {}
     fn reverse_stop(&mut self) {}
     fn engine_running(&self) -> bool {

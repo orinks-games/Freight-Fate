@@ -90,7 +90,7 @@ fn test_cold_start_frosted_in_fairbanks_january_and_heat_clears_by_fan_speed() {
     d.trip.truck.start_engine();
     let starting_frost = d.cab.windshield_frost();
 
-    // Wipers alone cannot clear frost and squeak on dry frosted glass.
+    // Wipers alone cannot clear frost; they run dry over frosted glass.
     d.cab.set_wipers(ff_core::sim::cab::Wipers::High);
     for _ in 0..4 {
         d.update_cab_audio(&mut app.ctx, 0.5);
@@ -99,10 +99,10 @@ fn test_cold_start_frosted_in_fairbanks_january_and_heat_clears_by_fan_speed() {
     assert!(
         audio
             .borrow()
-            .played
+            .wiper_drives
             .iter()
-            .any(|(k, ..)| k == "cab/wiper_squeak"),
-        "dry wipers should squeak on frosted glass"
+            .any(|w| w.running && w.dryness > 0.9),
+        "the wipers run dry over frosted glass"
     );
     d.cab.set_wipers(ff_core::sim::cab::Wipers::Off);
 

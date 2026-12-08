@@ -230,6 +230,8 @@ struct TeeAudio {
     /// See `Audio::set_cues_muted`: a cue held back is not heard either.
     cues_muted: bool,
     music_looping: bool,
+    /// Whether the wiper arm was moving at the last drive frame.
+    wipers_moving: bool,
 }
 
 /// The key the road bed plays under. The game never starts that bed by key:
@@ -515,6 +517,14 @@ impl Audio for TeeAudio {
     fn set_radio_voicing(&mut self, voicing: Option<crate::audio::RadioVoicing>) {
         self.inner.set_radio_voicing(voicing);
     }
+    fn set_wiper_drive(&mut self, drive: &ff_core::wiper_synth::WiperDrive) {
+        if drive.running != self.wipers_moving {
+            self.wipers_moving = drive.running;
+            let what = if drive.running { "starts" } else { "stops" };
+            self.hear(format!("[sound bed] live wipers {what}"));
+        }
+        self.inner.set_wiper_drive(drive);
+    }
     fn set_ambient_with(&mut self, key: Option<&str>, volume: f64) {
         let audible_key = key.filter(|_| volume > 0.0);
         if audible_key != self.ambient_key.as_deref() {
@@ -554,6 +564,9 @@ impl Audio for TeeAudio {
         }
         if self.ambient_key.take().is_some() {
             self.hear("[ambience] stopped".to_string());
+        }
+        if std::mem::take(&mut self.wipers_moving) {
+            self.hear("[sound bed] live wipers stops".to_string());
         }
         self.loop_keys.clear();
         self.loop_pan_steps.clear();
@@ -623,6 +636,7 @@ pub fn install_ears(app: &mut App) -> SharedEars {
         engine_pan_step: 0,
         cues_muted: false,
         music_looping: false,
+        wipers_moving: false,
     });
     ears
 }
@@ -699,6 +713,7 @@ mod tests {
             engine_pan_step: 0,
             cues_muted: false,
             music_looping: false,
+            wipers_moving: false,
         }
     }
 

@@ -151,3 +151,68 @@ fn late_backend_starts_the_loops_boot_left_running() {
         Some("test/engine_open_ambient".to_string())
     );
 }
+
+/// The live wipers on a mixer with no device: the feed rides the effects
+/// bus and makes sound while the arm sweeps, starts for nothing else, and
+/// stops a moment after the arm parks.
+#[test]
+fn live_wipers_sound_on_the_effects_bus_only_while_the_arm_moves() {
+    use ff_core::sim::cab::Wipers;
+    use ff_core::sim::wiper_arm::{ArmTick, WiperArm};
+    use ff_core::wiper_synth::WiperDrive;
+    use hearken::audio::{Bus, KiraBackend};
+
+    let kira = KiraBackend::offline(48_000).expect("offline mixer");
+    let mut engine =
+        AudioEngine::with_backend(Box::new(HearkenBackend::with_backend(Box::new(kira))));
+    let wipers_sound = |e: &AudioEngine| e.hearken().unwrap().wiper_sound();
+
+    // Run the arm at 60 frames a second, publishing each frame, and return
+    // the loudest sample mixed.
+    let mut arm = WiperArm::Parked;
+    let mut run = |e: &mut AudioEngine, secs: f64, wipers: Wipers, engine_on: bool| -> f32 {
+        let mut peak = 0.0f32;
+        for _ in 0..(secs * 60.0) as usize {
+            let (next, edges) = arm.next(ArmTick {
+                dt_s: 1.0 / 60.0,
+                wipers,
+                speed_mps: 0.0,
+                engine_on,
+            });
+            arm = next;
+            e.set_wiper_drive(&WiperDrive::new(next, wipers, 0.0, edges, 0));
+            e.update(1.0 / 60.0);
+            let mixed = e
+                .hearken_mut()
+                .unwrap()
+                .audio
+                .render(800)
+                .unwrap_or_default();
+            peak = mixed
+                .iter()
+                .fold(peak, |m, [l, r]| m.max(l.abs()).max(r.abs()));
+        }
+        peak
+    };
+
+    // Off, and on with the engine off: no feed, no sound.
+    assert_eq!(run(&mut engine, 1.0, Wipers::Off, true), 0.0);
+    assert_eq!(run(&mut engine, 1.0, Wipers::Low, false), 0.0);
+    assert!(wipers_sound(&engine).is_none());
+
+    // Low: the feed starts on the effects bus and is heard.
+    let peak = run(&mut engine, 3.0, Wipers::Low, true);
+    let sound = wipers_sound(&engine).expect("the wipers' feed plays");
+    let live = engine.hearken().unwrap().pool().live();
+    assert!(live
+        .iter()
+        .any(|l| l.sound == sound && l.bus == Bus::EFFECTS));
+    assert!(peak > 1e-3, "the wipers are heard: {peak}");
+
+    // Off: the arm parks, the sound dies, and the feed stops.
+    run(&mut engine, 2.0, Wipers::Off, true);
+    let quiet = run(&mut engine, 0.5, Wipers::Off, true);
+    assert!(quiet < 1e-4, "silent once parked: {quiet}");
+    run(&mut engine, 4.0, Wipers::Off, true);
+    assert!(wipers_sound(&engine).is_none(), "the feed stopped");
+}

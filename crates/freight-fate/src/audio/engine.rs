@@ -566,6 +566,10 @@ impl Audio for AudioEngine {
         self.backend.set_radio_voicing(voicing);
     }
 
+    fn set_wiper_drive(&mut self, drive: &ff_core::wiper_synth::WiperDrive) {
+        self.backend.set_wiper_drive(drive);
+    }
+
     fn set_ambient_with(&mut self, key: Option<&str>, volume: f64) {
         match key {
             None => self.stop_loop_with(CH_AMBIENT, 800),
@@ -592,6 +596,7 @@ impl Audio for AudioEngine {
 
     fn stop_world(&mut self) {
         self.engine_stop_with(false);
+        self.backend.stop_wipers();
         for (key, _) in self.cue_holds.drain() {
             self.backend.stop_cue(&key);
         }

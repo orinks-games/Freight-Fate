@@ -200,8 +200,6 @@ fn test_shipped_cab_sounds_resolve_as_ogg_and_skip_generated_fallback() {
         ff_core::cab_sounds::WIND_RUSH_KEY,
         ff_core::cab_sounds::FAN_KEY,
         ff_core::cab_sounds::AC_CLUTCH_KEY,
-        ff_core::cab_sounds::WIPER_SWIPE_KEY,
-        ff_core::cab_sounds::WIPER_SQUEAK_KEY,
         ff_core::cab_sounds::RAIN_GLASS_LIGHT_KEY,
         ff_core::cab_sounds::RAIN_GLASS_MEDIUM_KEY,
         ff_core::cab_sounds::RAIN_GLASS_HEAVY_KEY,

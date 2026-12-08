@@ -8036,6 +8036,22 @@ design, each with the director's pick.
       restore it; a glass that is not clear blurs the lane sound and, if
       the owner agrees, shortens sight as fog does. A driving assistance
       row runs the wipers for a driver who wants help.
+- [x] Live wipers (2026-12-08). The two fixed wiper clips gave way to
+      sound computed from the wiper arm (`sim/wiper_arm.rs`, a state
+      machine: parked, sweeping, waiting, stalled) by `wiper_synth.rs`:
+      blade rub that follows the blade's speed, a motor hum, knocks at both
+      ends, a relay click per intermittent sweep and a drifting squeak,
+      more on dry glass, across the whole stereo width. Low 1.4 s and High
+      0.9 s a sweep (assumed; FMVSS 104 floor). `cargo tools wiper-demo`
+      renders a listening file. Tone and level wait on the owner's ear.
+- [ ] (Found along the way) Rain on the glass as single drops instead of
+      three recorded loops: drops drawn from the rain rate, more on the
+      windshield at speed, each striking a resonator for its surface. It
+      reuses the live wipers' resonator bank, strike burst and drifting
+      value (`ff_core::live_sound`).
+- [ ] (Found along the way) The retired wiper recordings
+      (`cab/wiper_swipe.ogg`, `cab/wiper_squeak.ogg`) still sit in
+      `sounds.pak`; drop them and their credits at the next pack rebuild.
 - [x] Step 3: frost, fog and the heat. Frost below freezing (accelerated below 0 °F) and cold-wet interior fog below 10 °C lower clarity and speak onset/clear cues gated by driving speech verbosity; Heat (window up) clears frost, Heat or AC clears fog, wipers clear exterior wet only, parked cold starts begin frosted, and Automatic climate clears it on All assists.
 - [ ] Step 4: resting in the cold. A rest in the truck in hard cold or
       heat idles the engine and the fuel is charged, said once at waking.

@@ -1,11 +1,12 @@
-//! The cab's sound and windshield climate each frame: the glass moving,
+//! The cab's sound and windshield climate each frame: the wipers, the glass moving,
 //! the wind through the open window, the blower, the lift the open window
 //! gives the outside, and edge-triggered frost/fog/clear cues.
 
-use ff_core::cab_sounds::{FAN_KEY, WIND_RUSH_KEY, WIPER_SQUEAK_KEY, WIPER_SWIPE_KEY};
-use ff_core::sim::cab::{recommended_climate, CabState, FanSpeed, WiperPass, Wipers};
+use ff_core::cab_sounds::{FAN_KEY, WIND_RUSH_KEY};
+use ff_core::sim::cab::{recommended_climate, CabState, FanSpeed, Wipers};
 use ff_core::speech_pacing::SpeechCategory;
 use ff_core::speech_text::SpokenMessage;
+use ff_core::wiper_synth::WiperDrive;
 
 use crate::app::{GameContext, SayEvent};
 use crate::audio::{RadioVoicing, CH_CAB_FAN, CH_CAB_WIND, CH_RAIN_GLASS};
@@ -150,13 +151,14 @@ impl DrivingState {
                     .key("windshield_glass"),
             );
         }
-        if let Some(pass) = windshield_step.pass {
-            let key = match pass {
-                WiperPass::WetSwipe => WIPER_SWIPE_KEY,
-                WiperPass::DrySqueak => WIPER_SQUEAK_KEY,
-            };
-            ctx.audio.play_with(key, 0.55, 0.0);
-        }
+        // The wipers are heard live from the arm, every frame.
+        ctx.audio.set_wiper_drive(&WiperDrive::new(
+            windshield_step.arm,
+            self.cab.wipers(),
+            windshield_step.dryness,
+            windshield_step.edges,
+            self.cab.wiper_relays(),
+        ));
         match windshield_step.rain_glass {
             Some((key, gain, rate)) => {
                 ctx.audio.start_loop_with(CH_RAIN_GLASS, key, gain, 400);

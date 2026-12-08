@@ -97,10 +97,15 @@ One state, in `ff-core`: how clear the windshield is, 0 to 1.
   2. effective visibility falls toward the fog values (new; waits on the
      owner's answer to question 1 below). Radar-based assists are not
      affected.
-- Sounds: one swipe per wiper pass; a squeak and drag when the glass is
-  dry for the setting; rain on glass at three strengths. Synthesized
-  placeholders first, under final keys, as the cab sounds were.
-- Speech: none for the wipers beyond the key's answer; the swipe is their
+- Sounds: the wipers are computed live from the wiper arm (2026-12-08,
+  replacing the two fixed clips). Blade rub follows the blade's speed, a
+  motor hums while the arm moves, each end of travel knocks, a relay clicks
+  before each intermittent sweep, and the blades squeak at random, more
+  often on dry glass. The blades span the stereo image, out to the edges of
+  the windshield. Low takes 1.4 s per sweep and High 0.9 s; switched off,
+  the arm finishes its sweep and parks; with the engine off it stops where
+  it is. Rain on glass stays at three recorded strengths.
+- Speech: none for the wipers beyond the key's answer; the sweep is their
   sound. The status screen names the windshield only when it is not clear.
 - Driving assistance: a wipers row. The most assisted preset runs them
   (rain-sensing); Realistic leaves them to the driver. Company and owned

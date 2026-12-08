@@ -222,7 +222,7 @@ impl Drift {
         self.value
     }
 
-    pub fn next(&mut self) -> f32 {
+    pub fn tick(&mut self) -> f32 {
         if self.left == 0 {
             self.goal = self.lo + (self.hi - self.lo) * self.rng.unit();
             // Half to one and a half holds, so the goals do not tick.
@@ -300,7 +300,7 @@ mod tests {
         let mut lo = 1.0f32;
         let mut hi = 0.0f32;
         for _ in 0..(SR as usize * 10) {
-            let v = d.next();
+            let v = d.tick();
             lo = lo.min(v);
             hi = hi.max(v);
         }

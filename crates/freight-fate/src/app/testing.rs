@@ -477,6 +477,8 @@ pub struct AudioCalls {
     pub radio_voicing: Vec<Option<crate::audio::RadioVoicing>>,
     /// The ambient bed sounding now, or `None` once it was stopped.
     pub ambient: Option<String>,
+    /// Every `set_wiper_drive`, in order.
+    pub wiper_drives: Vec<ff_core::wiper_synth::WiperDrive>,
 }
 
 /// One running loop as [`RecordingAudio`] last left it.
@@ -606,6 +608,9 @@ impl Audio for RecordingAudio {
     }
     fn set_radio_voicing(&mut self, voicing: Option<crate::audio::RadioVoicing>) {
         self.log.borrow_mut().radio_voicing.push(voicing);
+    }
+    fn set_wiper_drive(&mut self, drive: &ff_core::wiper_synth::WiperDrive) {
+        self.log.borrow_mut().wiper_drives.push(*drive);
     }
     fn start_sustain_loop_with(
         &mut self,

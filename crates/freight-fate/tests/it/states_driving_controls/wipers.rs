@@ -42,18 +42,13 @@ fn test_alt_w_cycles_wipers_with_two_word_confirmations_and_respects_ignition() 
         "rain still wets the windshield with the engine off"
     );
     assert!(
-        !audio
-            .borrow()
-            .played
-            .iter()
-            .any(|(k, ..)| k == "cab/wiper_swipe" || k == "cab/wiper_squeak"),
-        "wipers must not move when the engine is off: {:?}",
-        audio.borrow().played
+        !audio.borrow().wiper_drives.iter().any(|w| w.running),
+        "wipers must not move when the engine is off"
     );
 }
 
 #[test]
-fn test_rain_snow_rain_on_glass_wet_swipe_and_dry_squeak() {
+fn test_rain_snow_rain_on_glass_and_wipers_on_wet_and_dry_glass() {
     use ff_core::sim::cab::{Glass, Wipers};
     use freight_fate::audio::CH_RAIN_GLASS;
 
@@ -90,7 +85,7 @@ fn test_rain_snow_rain_on_glass_wet_swipe_and_dry_squeak() {
         "snow must not play rain on glass"
     );
 
-    // High wipers restore HeavyRain back to Clear and emit wet swipes (never dry squeak).
+    // High wipers restore HeavyRain back to Clear, sweeping wet glass.
     d.trip.weather.current = WeatherKind::HeavyRain;
     d.handle_key_event(&mut app.ctx, &alt(Key::W)); // Int
     d.handle_key_event(&mut app.ctx, &alt(Key::W)); // Low
@@ -103,24 +98,22 @@ fn test_rain_snow_rain_on_glass_wet_swipe_and_dry_squeak() {
     assert!(
         audio
             .borrow()
-            .played
+            .wiper_drives
             .iter()
-            .any(|(k, ..)| k == "cab/wiper_swipe"),
-        "wet swipe expected: {:?}",
-        audio.borrow().played
+            .any(|w| w.running && w.dryness < 0.1),
+        "the wipers sweep wet glass"
     );
     assert!(
         !audio
             .borrow()
-            .played
+            .wiper_drives
             .iter()
-            .any(|(k, ..)| k == "cab/wiper_squeak"),
-        "wet glass should not squeak: {:?}",
-        audio.borrow().played
+            .any(|w| w.running && w.dryness > 0.5),
+        "wet glass does not wipe dry"
     );
 
-    // Clear weather on dry glass triggers dry squeaks and stops rain-on-glass.
-    audio.borrow_mut().played.clear();
+    // Clear weather on dry glass: the blades dry out and rain-on-glass stops.
+    audio.borrow_mut().wiper_drives.clear();
     d.trip.weather.current = WeatherKind::Clear;
     d.cab.set_windshield_clarity(1.0);
     for _ in 0..6 {
@@ -130,11 +123,10 @@ fn test_rain_snow_rain_on_glass_wet_swipe_and_dry_squeak() {
     assert!(
         audio
             .borrow()
-            .played
+            .wiper_drives
             .iter()
-            .any(|(k, ..)| k == "cab/wiper_squeak"),
-        "dry squeak expected: {:?}",
-        audio.borrow().played
+            .any(|w| w.running && w.dryness > 0.5),
+        "the blades run on dry glass"
     );
 }
 
@@ -295,7 +287,7 @@ fn test_auto_wipers_matches_rain_clears_residual_and_restores_across_co_driver_h
     d.update_cab_audio(&mut app.ctx, 0.25);
     assert_eq!(d.cab.wipers(), Wipers::High);
 
-    // Moving into clear weather while still wet keeps Low until 1.0, then turns Off without squeaking.
+    // Moving into clear weather while still wet keeps Low until 1.0, then turns Off before the blades run dry.
     d.trip.weather.current = WeatherKind::Clear;
     d.cab.set_windshield_clarity(0.7);
     d.update_cab_audio(&mut app.ctx, 0.5);
@@ -309,10 +301,10 @@ fn test_auto_wipers_matches_rain_clears_residual_and_restores_across_co_driver_h
     assert!(
         !audio
             .borrow()
-            .played
+            .wiper_drives
             .iter()
-            .any(|(k, ..)| k == "cab/wiper_squeak"),
-        "auto wipers should turn off before squeaking"
+            .any(|w| w.running && w.dryness >= 0.5),
+        "auto wipers should turn off before the blades run dry"
     );
 
     // Starting with auto_wipers off, co-driver handover turns it on and handback restores false.

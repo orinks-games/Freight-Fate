@@ -316,6 +316,9 @@ pub struct DrivingObservation {
     pub window: ff_core::sim::cab::Window,
     /// Windshield wiper position, blower fan/mode, glass band/issue, and clarity/frost/fog levels.
     pub wipers: ff_core::sim::cab::Wipers,
+    /// Where the wiper arm is, and what its blades meet (0 wet, 1 dry).
+    pub wiper_arm: ff_core::sim::cab::WiperArm,
+    pub wiper_dryness: f64,
     pub fan: ff_core::sim::cab::FanSpeed,
     pub climate_mode: ff_core::sim::cab::ClimateMode,
     pub glass: ff_core::sim::cab::Glass,
@@ -1466,6 +1469,8 @@ impl App {
                 .and_then(|team| team.last_handback.clone()),
             window: drive.cab.window(),
             wipers: drive.cab.wipers(),
+            wiper_arm: drive.cab.wiper_arm(),
+            wiper_dryness: drive.cab.wiper_dryness(),
             fan: drive.cab.fan,
             climate_mode: drive.cab.mode,
             glass: drive.cab.windshield_glass(),
