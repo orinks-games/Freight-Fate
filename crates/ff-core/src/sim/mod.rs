@@ -34,6 +34,7 @@ pub mod runaway;
 pub mod season;
 pub mod stimulant;
 pub mod stop_lot;
+pub mod stray_posting;
 pub mod surge;
 pub mod team_shift;
 pub mod through_town;

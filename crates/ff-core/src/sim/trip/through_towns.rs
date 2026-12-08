@@ -76,6 +76,7 @@ impl Trip {
         self.town_streets_driven = self.highway_limit_leaving_town(0.0, 0.0);
         if self.town_streets_driven.is_some() {
             self.drop_through_town_bends();
+            self.replace_stray_postings();
             // Built again on the next check, with the Interstate's lanes.
             self.lane_runs = None;
         }
@@ -103,7 +104,7 @@ impl Trip {
     }
 
     /// Whether leg `i` is an Interstate.
-    fn leg_is_interstate(&self, i: usize) -> bool {
+    pub(super) fn leg_is_interstate(&self, i: usize) -> bool {
         self.route
             .legs
             .get(i)
@@ -193,14 +194,7 @@ impl Trip {
             return None;
         };
         let total = self.total_miles();
-        let raw = |d: f64| self.raw_corridor_limit_at(total - d);
-        let bend = |d: f64| on_bend(total - d);
-        let side = Side {
-            limit_mi: THROUGH_TOWN_REACH_MI.min(self.route.legs[last].miles / 2.0),
-            raw: &raw,
-            town_bend: &bend,
-        };
-        let behind = side.reach(gap_mi);
+        let behind = self.inbound_town_reach(gap_mi, on_bend);
         let from_mi = total - behind - EDGE_PAD_MI;
         // Up to the gore: the exit, its ramp and the streets after it are
         // driven as they are.
@@ -221,6 +215,34 @@ impl Trip {
         })
     }
 
+    /// How far back from the trip's end the last leg's town miles reach:
+    /// the window scan on the inbound side.
+    fn inbound_town_reach(&self, gap_mi: f64, on_bend: &dyn Fn(f64) -> bool) -> f64 {
+        let Some(last) = self.route.legs.len().checked_sub(1) else {
+            return 0.0;
+        };
+        let total = self.total_miles();
+        let raw = |d: f64| self.raw_corridor_limit_at(total - d);
+        let bend = |d: f64| on_bend(total - d);
+        let side = Side {
+            limit_mi: THROUGH_TOWN_REACH_MI.min(self.route.legs[last].miles / 2.0),
+            raw: &raw,
+            town_bend: &bend,
+        };
+        side.reach(gap_mi)
+    }
+
+    /// The same, at the game's gap, for an in-town arrival.
+    pub(super) fn arrival_town_reach(&self) -> f64 {
+        let bends: Vec<(f64, f64)> = route_curves(&self.route, &self.route.cities, false)
+            .iter()
+            .filter(|c| is_town_bend(c))
+            .map(|c| (c.start_mi.min(c.end_mi), c.start_mi.max(c.end_mi)))
+            .collect();
+        let on_bend = |mile: f64| bends.iter().any(|(lo, hi)| *lo <= mile && mile <= *hi);
+        self.inbound_town_reach(THROUGH_TOWN_GAP_MI, &on_bend)
+    }
+
     /// Where leg `i`'s "Continue on" cue goes: 0.1 mile into the leg, or 0.1
     /// mile past the window of the town at its start, where the truck is
     /// back on the open Interstate.
@@ -235,15 +257,29 @@ impl Trip {
             .unwrap_or(start + 0.1)
     }
 
-    /// Every window on this route at the game's gap.
+    /// Every window on this route at the game's gap, then the stray
+    /// postings held beside them (`sim::stray_posting`).
     pub fn place_through_towns(&self) -> Vec<ThroughTown> {
-        self.place_through_towns_with_gap(THROUGH_TOWN_GAP_MI)
+        let mut held = self.place_through_towns_with_gap(THROUGH_TOWN_GAP_MI);
+        let strays = self.place_stray_postings(&held);
+        held.extend(strays);
+        held
+    }
+
+    /// Places the stray postings again beside the windows already placed:
+    /// the driven streets changed what neighbours them.
+    fn replace_stray_postings(&mut self) {
+        self.through_towns
+            .retain(|w| w.kind != ThroughTownKind::StrayPosting);
+        let strays = self.place_stray_postings(&self.through_towns);
+        self.through_towns.extend(strays);
     }
 
     /// Takes the street bends inside a window, and on the origin's streets
-    /// once driven, off the road. Mainline bends stay.
+    /// once driven, off the road. Mainline bends stay, and so does every
+    /// bend in a held stray posting: those are roads the truck drives.
     pub fn drop_through_town_bends(&mut self) {
-        let spans = self.held_road_spans();
+        let spans = self.spans_read_elsewhere(false);
         self.curves.retain(|c| {
             let (lo, hi) = (c.start_mi.min(c.end_mi), c.start_mi.max(c.end_mi));
             !(is_town_bend(c) && spans.iter().any(|s| lo <= s.to_mi && hi >= s.from_mi))
@@ -300,12 +336,18 @@ impl Trip {
         out
     }
 
-    /// The windows and the origin's driven streets as spans of road read at
-    /// another mile.
+    /// The windows, the held stray postings and the origin's driven streets
+    /// as spans of road read at another mile.
     fn held_road_spans(&self) -> Vec<HeldRoad> {
+        self.spans_read_elsewhere(true)
+    }
+
+    /// The same, with the stray postings only if `strays`.
+    fn spans_read_elsewhere(&self, strays: bool) -> Vec<HeldRoad> {
         let mut spans: Vec<HeldRoad> = self
             .through_towns
             .iter()
+            .filter(|w| strays || w.kind != ThroughTownKind::StrayPosting)
             .map(|w| HeldRoad {
                 from_mi: w.from_mi,
                 to_mi: w.to_mi,

@@ -14,6 +14,7 @@
 //! binary each, which is what process-global state costs.
 
 mod data_support;
+mod sim_stray_posting;
 mod sim_support;
 
 mod data_city_keys;
