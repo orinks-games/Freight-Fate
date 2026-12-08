@@ -1028,17 +1028,18 @@ pub const PREMIUM_LANE_LONG_HAUL_BIAS: f64 = 0.5;
 /// year. w is the value, found by bisection and rounded to two significant
 /// figures, at which the reference fleet's US share of loads is p, capped
 /// at 1. The fleet is 532 pairs at 3 levels, 1,596 cells of 20 boards of 8
-/// loads; the 4 cells whose boards post no load carry no share, so the mean
-/// is over 1,592.
+/// loads; a cell whose boards post no load carries no share (6 cells at
+/// the present calibration, so the mean is over 1,590).
 ///
 /// Recalibrated 2026-12-08, after boards began holding each carrier's
-/// run-band minimum (a national's 400 miles, a regional's own): 46.0% with
-/// no weight, 31.9% at the old 0.29, 19.18% at w = 0.085 (19.10% at
-/// 0.084, 19.31% at 0.0859). Two decimals no longer fit: 0.08 measures
-/// 18.63%, under the band. Pooled, 26.5% of the fleet's
-/// loaded miles are on transborder loads, beside the survey's 38.7% of
-/// tonne-kilometres (not fitted; see ROADMAP). First calibrated 2026-11-25:
-/// 34.5% with no weight, 19.15% at w = 0.29, 41.4% of loaded miles.
+/// run-band minimum, with the Canadian nationals' minimum lowered from 400
+/// to 250 miles in the same change (Orinks's choice: at 400 a level 1
+/// Longspur driver in Toronto was sent only to the US). At 250: 41.71%
+/// with no weight, 19.33% at w = 0.15 (19.10% at 0.1465). Pooled, 31.15%
+/// of the fleet's loaded miles are on transborder loads, beside the
+/// survey's 38.7% of tonne-kilometres (not fitted; see ROADMAP). At 400
+/// the fleet measured 46.0% with no weight and needed w = 0.085. First calibrated 2026-11-25: 34.5% with no weight, 19.15% at
+/// w = 0.29, 41.4% of loaded miles.
 ///
 /// The reference fleet is assumed, not surveyed: every pair of a Canadian
 /// carrier and a city where it hires and the home rule passes (the careers
@@ -1052,7 +1053,7 @@ pub const PREMIUM_LANE_LONG_HAUL_BIAS: f64 = 0.5;
 /// recomputes the fleet share and fails outside 19.0 to 21.5%, the table's
 /// 2014 to 2018 range; the ignored `calibrate_the_canadian_border_weight`
 /// in the same file reproduces w.
-pub const CANADIAN_BORDER_WEIGHT: f64 = 0.085;
+pub const CANADIAN_BORDER_WEIGHT: f64 = 0.15;
 
 /// Canonical from:to lane for dispatch-variety memory.
 pub fn lane_key(world: &World, job: &Job) -> String {

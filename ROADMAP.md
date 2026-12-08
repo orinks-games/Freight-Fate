@@ -5601,10 +5601,12 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       levels (1,596 cells, 1,592 that post loads); a slow test holds it
       inside 19.0 to 21.5%, the table's 2014 to 2018 range. The nationals
       stay well above 19% and the regionals fall below it. That was w = 0.29.
-      Recalibrated 2026-12-08 to w = 0.085: once boards held each carrier's
+      Recalibrated 2026-12-08 to w = 0.15: once boards held each carrier's
       run-band minimum, the fleet measured 46.0% with no weight and 31.9% at
       0.29, failing the slow test. The minimum alone moved it; with the
-      minimum switched off the fleet measured 19.15% again.
+      minimum switched off the fleet measured 19.15% again. In the same
+      change the Canadian nationals' minimum went from 400 to 250 miles
+      (Orinks, 2026-12-08), and the fleet now measures 19.33%.
 - [x] (Found along the way) Loaded miles across the border on Canadian
       boards, a check not fitted into the weight: with it, 41.4% of the
       reference fleet's loaded miles (pooled: its US loaded miles over all
@@ -5612,20 +5614,20 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       tonne-kilometres and 39.6% of shipment-kilometres (derived: 10.0 M at
       1,504 km against 53.7 M at 427 km) in the same survey. Without the
       weight it is 63.7%.
-- [ ] (Found along the way) Since the run-band minimum, the border weight
-      and the loaded-miles check disagree. At w = 0.085 the reference fleet
-      has 26.5% of its loaded miles on transborder loads, against the
-      survey's 38.7% (65.5% with no weight). The cause is the Canadian
-      nationals' 400-mile minimum, copied from the US nationals: it rules
-      out Toronto to Montreal (about 340 miles), the busiest Canadian lane,
-      so a rookie at Longspur or Great Shield sees mostly US loads, and the
-      weight has to press every US load down to bring the fleet back to
-      19.2%. The rookie board shows it most. The level 1 cap (300 miles) is
-      under the minimum, so the board falls back to the four nearest lanes
-      above 400 miles, and from Toronto all four are in the US (Mansfield,
-      DuBois, Kalamazoo). A Canadian minimum near 250 miles would likely
-      bring both figures closer. That is a carrier design call, not part of
-      the weight.
+- [x] (Found along the way) Canadian nationals' minimum run lowered from
+      400 to 250 miles (2026-12-08). At 400, copied from the US nationals,
+      the minimum ruled out Toronto to Montreal, the busiest Canadian lane.
+      A level 1 board fell back to the four nearest lanes above 400 miles,
+      which from Toronto were all in the US. To bring the fleet back to
+      19.2%, the weight had to fall to 0.085. Loaded miles on transborder
+      loads then fell to 26.5%, against the survey's 38.7%. At 250, a level
+      1 Longspur board in Toronto is half US (80 of 160 loads), the weight is
+      0.15, and loaded miles are 31.2%.
+- [ ] (Found along the way) A level 1 national board in Toronto has too few
+      lanes between 250 and 300 miles for the border weight to change it.
+      It holds 80 of 160 US loads at any weight, because the spread picks
+      distinct destinations. Toronto to Montreal (about 340 miles) still
+      opens only at level 2.
 - [ ] (Found along the way, test lever) A drive staged with the agent
       server's `start_at` that begins in the other country speaks the origin
       country's units for a few seconds, until "Speeds and distances are in
