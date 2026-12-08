@@ -52,6 +52,10 @@ const MAX_JUMPS: usize = 400;
 /// by the weather at its start, so it ends after this and the next one reads
 /// the weather again.
 const ADVERSE_JUMP_MAX_MIN: f64 = 60.0;
+/// How near a chain law area's edge the truck must be for the area to be
+/// judged from where it is: a jump that ended at the edge, give or take
+/// the walk's rounding.
+const EDGE_SLACK_MI: f64 = 0.05;
 /// The most a jump may start under the pace it walks at.
 const READY_UNDER_PACE_MPH: f64 = 5.0;
 /// The speed a jump may start from in clear weather.
@@ -67,7 +71,7 @@ pub struct Jump {
 /// How far a jump may go: to `mile` on the highway, or past the receiver's
 /// exit to the gate when `gate_exit` is set.
 #[derive(Debug, Clone)]
-pub(super) struct JumpLimit {
+pub struct JumpLimit {
     pub mile: f64,
     /// The receiver's exit, when nothing between the truck and it is
     /// driven live.
@@ -158,7 +162,7 @@ impl DrivingState {
     /// and of any line where the hours rules change. When none of those is
     /// before the receiver's exit, the limit carries it, for a run to the
     /// gate. None when nothing allows a jump.
-    pub(super) fn sleep_jump_limit(&mut self, ctx: &mut GameContext) -> Option<JumpLimit> {
+    pub fn sleep_jump_limit(&mut self, ctx: &mut GameContext) -> Option<JumpLimit> {
         // Off the highway for the receiver: the streets are driven live.
         if self.destination_exit_taken {
             return None;
@@ -200,10 +204,18 @@ impl DrivingState {
             held |= line.at_mi < exit.at_mi;
         }
         // A chain law area is the checkpoint's to judge, live, unless it
-        // has nothing to judge.
+        // has nothing to judge. It is judged on the weather at its edge, not
+        // the weather here: a jump ends at the edge, which places the
+        // weather there, and the next jump judges the area from it.
         for &(start, end) in &self.trip.chain_law_areas {
             if end < here || start >= exit.at_mi {
                 continue;
+            }
+            let edge = start - window;
+            if edge > here + EDGE_SLACK_MI {
+                limit = limit.min(edge);
+                held = true;
+                break;
             }
             if self.chain_area_passes(ctx, start, end) {
                 continue;

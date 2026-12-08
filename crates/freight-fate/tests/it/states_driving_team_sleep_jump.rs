@@ -159,6 +159,46 @@ fn a_chain_law_in_force_ends_the_jump_short_of_the_area() {
 }
 
 #[test]
+fn a_chain_law_area_is_judged_on_the_weather_at_its_edge() {
+    // Clear where the jump starts: the jump may go no further than the
+    // area's edge, and no run to the gate is offered past it.
+    let (mut harness, (start, end)) = over_the_pass("Jump Chain Edge", WeatherKind::Clear, true);
+    let (limit, window) =
+        harness.with_drive(|d, ctx| (d.sleep_jump_limit(ctx), d.exit_window_mi()));
+    let limit = limit.expect("a jump to the edge");
+    let edge = start - window;
+    assert!(
+        (limit.mile - edge).abs() < 1e-9,
+        "{limit:?}, the edge at {edge}"
+    );
+    assert!(limit.gate_exit.is_none(), "{limit:?}");
+    // At the edge, snow with the law in force: the area is driven live.
+    harness.with_drive(|d, _| {
+        d.trip.position_mi = edge;
+        d.enforcement_prev_mi = edge;
+        d.weather_mut().forced = Some(WeatherKind::Snow);
+        d.weather_mut().current = WeatherKind::Snow;
+    });
+    assert!(harness.read_drive(|d| d.trip.chain_law_level() > 0));
+    let jump = harness.with_drive(|d, ctx| d.sleep_ahead(ctx));
+    let at = harness.read_drive(|d| d.trip.position_mi);
+    assert_eq!(jump, None, "the area is driven live");
+    assert!((at - edge).abs() < 1e-9, "{at} from {edge}");
+    // At the edge in clear weather, the area has nothing to judge: the
+    // jump goes on through it.
+    harness.with_drive(|d, _| {
+        d.weather_mut().forced = Some(WeatherKind::Clear);
+        d.weather_mut().current = WeatherKind::Clear;
+    });
+    let (at, finished) = after_jump(&mut harness);
+    assert!(
+        finished || at > end,
+        "stopped at {at}, short of {end}: {}",
+        tail(&harness)
+    );
+}
+
+#[test]
 fn a_colorado_carry_corridor_without_chains_ends_the_jump_short_of_it() {
     let (mut harness, (start, _)) = over_the_pass("Jump No Chains", WeatherKind::Clear, false);
     let (at, finished) = after_jump(&mut harness);
