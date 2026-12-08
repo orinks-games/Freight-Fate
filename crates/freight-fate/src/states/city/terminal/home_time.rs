@@ -38,7 +38,7 @@ impl CityMenuState {
         if p.carrier_home_time() == CarrierHomeTime::AtHomeTruckAtHome
             && terminal != ctx.world.resolve_city_key(&p.current_city)
         {
-            crate::states::city::travel::return_company_truck_to_terminal(ctx, &terminal);
+            crate::states::city::travel::launch_empty_drive(ctx, &terminal, false);
             return;
         }
         let world = ctx.world;

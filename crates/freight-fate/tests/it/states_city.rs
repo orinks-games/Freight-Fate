@@ -168,6 +168,24 @@ fn authorized_home_parking_returns_the_truck_by_road() {
         assert!(drive.job.bobtail);
         assert_eq!(drive.job.destination, "chicago_il_us");
     });
+    key(&mut app, Key::Escape);
+    select::<PauseMenuState>(&mut app, "Abandon job");
+    key(&mut app, Key::Down);
+    key(&mut app, Key::Return);
+    assert_eq!(
+        profile(&app).carrier_home_time(),
+        CarrierHomeTime::AtHomeTruckAtHome
+    );
+    assert_eq!(profile(&app).current_city, "joliet_il_us");
+    assert!(!labels::<CityMenuState>(&app)
+        .iter()
+        .any(|label| label.contains("Dispatch board")));
+
+    select::<CityMenuState>(&mut app, "Return to work");
+    with_state_mut::<DrivingState, _>(&mut app, |drive, ctx| drive.replace_with_arrival_state(ctx));
+    app.ctx.run_deferred();
+    assert_eq!(profile(&app).carrier_home_time(), CarrierHomeTime::Working);
+    assert_eq!(profile(&app).current_city, "chicago_il_us");
     assert_eq!(profile(&app).home_city, "joliet_il_us");
 }
 

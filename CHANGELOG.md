@@ -197,6 +197,8 @@
 
 ### Fixed
 
+- **Company drivers who park at home stay on home time until the truck reaches the terminal.**
+- **Local company drivers are paid for the empty drive to pick up a relayed load.**
 - **A driver based in Canada no longer hears that LCV training opens at level 20.** Doubles and LCV are not offered there.
 
 - **Cruise now comes back after customs clears you.** Pull away from the booth and it resumes at the speed you had set.
