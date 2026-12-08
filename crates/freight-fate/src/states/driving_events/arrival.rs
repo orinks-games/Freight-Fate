@@ -176,6 +176,7 @@ impl DrivingState {
             }
         };
         self.trip.truck.refuel(Some(30.0));
+        ctx.release_toggle_pedal();
         self.trip.truck.recover_from_fuel_depletion();
         self.cancel_cruise(ctx, false);
         self.rescue_offered = false;
