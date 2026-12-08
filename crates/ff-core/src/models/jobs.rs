@@ -151,6 +151,8 @@ pub struct Job {
     /// the shipper's yard and dock draws are seeded from.
     pub dispatched_mi: f64,
     pub pay: f64,
+    /// Empty-leg pay already included in a relayed load's posted pay.
+    pub(crate) relay_deadhead_pay: f64,
     pub deadline_game_h: f64,
     /// market multiplier already applied to pay
     pub market_mult: f64,
@@ -284,6 +286,7 @@ impl Job {
             distance_mi,
             dispatched_mi: 0.0,
             pay,
+            relay_deadhead_pay: 0.0,
             deadline_game_h,
             market_mult: 1.0,
             origin_type: "terminal".to_string(),
@@ -715,6 +718,9 @@ pub fn job_payload(job: &Job) -> Map<String, Value> {
             if job.dispatched_mi > 0.0 {
                 map.insert("dispatched_mi".into(), json!(job.dispatched_mi));
             }
+            if job.relay_deadhead_pay > 0.0 {
+                map.insert("relay_deadhead_pay".into(), json!(job.relay_deadhead_pay));
+            }
             if let Some(ferry) = &job.ferry {
                 if let Ok(value) = serde_json::to_value(ferry) {
                     map.insert("ferry".into(), value);
@@ -807,6 +813,7 @@ pub fn job_from_payload(data: &Map<String, Value>) -> Option<Job> {
         .and_then(Value::as_f64)
         .filter(|h| h.is_finite());
     job.dispatched_mi = json_f64(data.get("dispatched_mi"), 0.0).max(0.0);
+    job.relay_deadhead_pay = json_f64(data.get("relay_deadhead_pay"), 0.0).max(0.0);
     job.origin_type = str_or(data, "origin_type", "metro_market");
     job.destination_location = destination_location;
     job.destination_type = str_or(data, "destination_type", "metro_market");
@@ -892,6 +899,12 @@ pub fn normalize_job_cities(job: &mut Job, world: &World) {
 // that one is the driver's own choice to burn fuel, not dispatch's.
 pub const ASSIGNED_REPOSITION_PAY_FRACTION: f64 = 0.6;
 
+fn assigned_reposition_pay(miles: f64, carrier_key: Option<&str>) -> f64 {
+    let plan = pay_plan_for_key(carrier_key);
+    let base = plan.per_move.unwrap_or(miles * plan.min_per_mile);
+    round_py_n(base * ASSIGNED_REPOSITION_PAY_FRACTION, 2)
+}
+
 /// An empty 'bobtail' run to relocate to a nearby city.
 ///
 /// Reuses the normal delivery drive for fuel, weather, and save/resume, but
@@ -918,14 +931,11 @@ pub fn make_reposition_job(
     let miles = round_py_n(route.miles(), 1);
     let dest = world.city(&destination).ok()?;
     let dest_loc = dest.locations.first();
-    let mut pay = 0.0;
-    if assigned {
-        let plan = pay_plan_for_key(carrier_key);
-        pay = round_py_n(
-            miles * plan.min_per_mile * ASSIGNED_REPOSITION_PAY_FRACTION,
-            2,
-        );
-    }
+    let pay = if assigned {
+        assigned_reposition_pay(miles, carrier_key)
+    } else {
+        0.0
+    };
     let mut job = Job::new(
         cargo_type("general").expect("general freight is on the catalog"),
         0.0,

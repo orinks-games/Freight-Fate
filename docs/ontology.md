@@ -47,6 +47,7 @@ This file catalogues the game layer, and then the spoken vocabulary for both.
 | Truck condition | `TruckCondition` | `models/trucks.py` |
 | Duty log | `DutyLog` | `sim/hos.py` |
 | Destination goal | `DestinationGoalState`, `DestinationGoalEvent` | `models/destination_goal.rs` |
+| Carrier home time (spoken “Park at the terminal and go home”, “Park the truck at home”, and “Return to work”) | `CarrierHomeTime`, `HomeParkingPolicy` | `models/carrier_home_time.rs` |
 | Personal travel | `PersonalTravelState`, `PersonalTravelEvent` | `sim/hos/personal_travel.rs` |
 | Loyalty account | `LoyaltyAccount` | `models/loyalty.py` |
 | Radio favorite (spoken "favorites", a saved station; plays anywhere, its signal spoken "streaming" once it is out of clear range) | `RadioState.favorite_ids` | `radio.py` |

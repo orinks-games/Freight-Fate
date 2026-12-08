@@ -148,7 +148,13 @@ pub(crate) fn record_city_duty(
     if ctx.profile.is_none() {
         return;
     }
-    let place = parked_at(ctx).name;
+    let p = profile(ctx);
+    let place =
+        if p.carrier_home_time() == ff_core::models::carrier_home_time::CarrierHomeTime::Working {
+            parked_at(ctx).name
+        } else {
+            ctx.world.spoken_city(p.driver_city(), Some(true))
+        };
     profile_mut(ctx)
         .duty_log
         .record(status, start_hour, end_hour, &place, note);
@@ -340,6 +346,9 @@ pub fn dispatch_cache_key(p: &Profile) -> Value {
         Value::from(p.business_status.clone()),
     );
     key.insert("carrier_key".into(), Value::from(p.carrier_key.clone()));
+    if p.hiring_carrier().is_some() {
+        key.insert("carrier_run_band".into(), Value::from(true));
+    }
     key.insert(
         "authority_readiness".into(),
         Value::from(p.authority_readiness),

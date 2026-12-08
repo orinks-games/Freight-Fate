@@ -316,6 +316,41 @@ fn test_tier_distance_bands() {
     }
 }
 
+#[test]
+fn rookie_carrier_boards_respect_minimum_and_local_bias_is_not_training() {
+    use ff_core::models::jobs::{JobBoard, OfferOptions};
+    let world = world();
+    let endorsements: &[&str] = &[];
+    for carrier_key in ["northstar", "great_lakes_training", "des_plaines_cartage"] {
+        let carrier = carrier_catalog().get(carrier_key).unwrap();
+        for seed in 0..3 {
+            let offers = JobBoard::seeded(world, seed).offers(
+                &carrier.terminal_city_keys[0],
+                endorsements,
+                OfferOptions {
+                    level: 1,
+                    carrier_key: Some(carrier_key),
+                    ..OfferOptions::default()
+                },
+            );
+            assert!(!offers.is_empty(), "{carrier_key}");
+            assert!(
+                offers
+                    .iter()
+                    .all(|job| job.distance_mi >= carrier.run_band.min_mi),
+                "{carrier_key}"
+            );
+        }
+    }
+    let local = &carrier_catalog()["des_plaines_cartage"];
+    assert!(local.dispatch.local_short_haul_bias > 0.0);
+    assert_eq!(local.dispatch.short_haul_bias, 0.0);
+    assert_eq!(
+        local.dispatch.summary(),
+        "more local short-haul loads, more appointment slack"
+    );
+}
+
 /// Terminal cities are real map cities, and carrier-owned terminals need no
 /// world yard pin. A home terminal is the carrier's own yard, synthesized
 /// from `terminal_city_keys` as "{Carrier} {City} terminal"; world

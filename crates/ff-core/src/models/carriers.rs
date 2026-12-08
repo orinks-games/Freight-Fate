@@ -2,8 +2,7 @@
 //!
 //! Start-flow UX (`START_OPTIONS`) still names the career opens; pay knobs,
 //! dispatch biases, cargo bonuses, tier, terminals, hiring radius, and run
-//! band live here. `home_time_policy` is stored but inert until the week/home
-//! loop lands — never claim weekly home time in UI or speech.
+//! band live here, along with company truck parking permission for home time.
 
 use indexmap::IndexMap;
 use once_cell::sync::OnceCell;
@@ -12,6 +11,7 @@ use serde::Deserialize;
 use crate::data::data_resources::read_data_text;
 use crate::data::world::{air_miles, get_world, World};
 use crate::data::world_models::{City, DataError, HomeTerminal};
+use crate::models::carrier_home_time::HomeParkingPolicy;
 use crate::models::start_options::{CompanyPayPlan, DispatchProfile, NORTHSTAR_PAY};
 
 pub const CARRIER_TIERS: &[&str] = &["local", "regional", "national"];
@@ -30,8 +30,7 @@ pub struct Carrier {
     pub terminal_city_keys: Vec<String>,
     /// `None` = nationwide (national tier).
     pub hiring_radius_mi: Option<f64>,
-    /// Stored for later week/home work; must stay inert in speech/UI.
-    pub home_time_policy: String,
+    pub home_time_policy: HomeParkingPolicy,
     pub run_band: RunBand,
     pub company_pay: CompanyPayPlan,
     pub dispatch: DispatchProfile,
@@ -303,9 +302,13 @@ struct RawRunBand {
 
 #[derive(Deserialize)]
 struct RawPay {
+    #[serde(default)]
     pay_share: f64,
+    #[serde(default)]
     min_per_mile: f64,
+    #[serde(default)]
     stop_pay: f64,
+    per_move: Option<f64>,
     on_time_bonus_share: f64,
 }
 
@@ -313,6 +316,8 @@ struct RawPay {
 struct RawDispatch {
     #[serde(default)]
     short_haul_bias: f64,
+    #[serde(default)]
+    local_short_haul_bias: f64,
     #[serde(default)]
     regional_bias: f64,
     #[serde(default)]
@@ -332,8 +337,8 @@ struct RawCarrier {
     terminal_city_keys: Vec<String>,
     #[serde(default)]
     hiring_radius_mi: Option<f64>,
-    #[serde(default = "inert_policy")]
-    home_time_policy: String,
+    #[serde(default)]
+    home_time_policy: HomeParkingPolicy,
     run_band_mi: RawRunBand,
     company_pay: RawPay,
     #[serde(default)]
@@ -354,14 +359,11 @@ struct RawCarrier {
     highway_home_state: Option<String>,
 }
 
-fn inert_policy() -> String {
-    "inert".into()
-}
-
 impl Default for RawDispatch {
     fn default() -> Self {
         RawDispatch {
             short_haul_bias: 0.0,
+            local_short_haul_bias: 0.0,
             regional_bias: 0.0,
             long_haul_bias: 0.0,
             deadline_slack: 1.0,
@@ -452,10 +454,12 @@ fn parse_catalog(text: &str) -> Result<IndexMap<String, Carrier>, DataError> {
                 pay_share: raw.company_pay.pay_share,
                 min_per_mile: raw.company_pay.min_per_mile,
                 stop_pay: raw.company_pay.stop_pay,
+                per_move: raw.company_pay.per_move,
                 on_time_bonus_share: raw.company_pay.on_time_bonus_share,
             },
             dispatch: DispatchProfile {
                 short_haul_bias: raw.dispatch.short_haul_bias,
+                local_short_haul_bias: raw.dispatch.local_short_haul_bias,
                 regional_bias: raw.dispatch.regional_bias,
                 long_haul_bias: raw.dispatch.long_haul_bias,
                 deadline_slack: raw.dispatch.deadline_slack,
@@ -824,7 +828,7 @@ mod tests {
 
         let summit = carrier("summit_value").expect("summit");
         assert_eq!(summit.tier, "national");
-        assert_eq!(summit.home_time_policy, "inert");
+        assert_eq!(summit.home_time_policy, HomeParkingPolicy::TerminalOnly);
     }
 
     #[test]

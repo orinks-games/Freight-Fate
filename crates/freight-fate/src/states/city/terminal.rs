@@ -8,6 +8,7 @@ use ff_core::models::career_training::{
     is_company_training_profile, training_guidance, TrainingStage,
 };
 use ff_core::models::carrier_fleet::fleet_assignment_text;
+use ff_core::models::carrier_home_time::CarrierHomeTime;
 use ff_core::models::economy::{
     cad_per_litre, canada_diesel_usd_per_gal, pay_advance_grant, pay_advance_unavailable_reason,
 };
@@ -45,6 +46,7 @@ use super::close_out::CloseOutCareerState;
 use super::truck_status::TruckStatusState;
 
 mod backup;
+mod home_time;
 mod restart;
 
 use restart::at_home_terminal;
@@ -101,7 +103,7 @@ enum BriefingNavigation {
 /// The wall-clock zone of the city the driver is standing in.
 pub(crate) fn local_zone(ctx: &GameContext) -> TimeZone {
     ctx.world
-        .city(&profile(ctx).current_city)
+        .city(profile(ctx).driver_city())
         .map(|city| city_zone(city))
         .unwrap_or(EASTERN)
 }
@@ -135,6 +137,9 @@ impl CityMenuState {
         let Some(p) = ctx.profile.as_ref() else {
             return "Terminal".to_string();
         };
+        if p.carrier_home_time() != CarrierHomeTime::Working {
+            return format!("Home in {}", ctx.world.spoken_city(p.driver_city(), None));
+        }
         if p.is_unassigned_company_driver() {
             // No truck to be parked anywhere: the title is just the city.
             return ctx.world.spoken_city(&p.current_city, None);
@@ -439,6 +444,7 @@ impl CityMenuState {
 
     /// `_sleep`: a full night in the terminal bunk room.
     pub fn sleep(&mut self, ctx: &mut GameContext) {
+        let at_home = profile(ctx).carrier_home_time() != CarrierHomeTime::Working;
         let was_blocked = profile(ctx).hos.personal_travel.blocks_dispatch();
         if !was_blocked && fully_rested(profile(ctx)) && !self.confirm_sleep_rested {
             self.confirm_sleep_rested = true;
@@ -458,12 +464,20 @@ impl CityMenuState {
             p.game_hours += 10.0;
             (before_fatigue, start, p.game_hours)
         };
-        record_city_duty(ctx, "sleeper_berth", start, end, "terminal sleep");
+        if at_home {
+            record_city_duty(ctx, "off_duty", start, end, "sleep at home");
+        } else {
+            record_city_duty(ctx, "sleeper_berth", start, end, "terminal sleep");
+        }
         let mode = ctx.settings.hos_mode.clone();
         let (cycle_restarted, used_up) = {
             let p = profile_mut(ctx);
             let cycle_before = p.hos.cycle_used_min();
-            p.hos.sleep();
+            if at_home {
+                p.hos.off_duty(hos::SLEEP_MIN);
+            } else {
+                p.hos.sleep();
+            }
             p.fatigue = hos::rest_sleep(p.fatigue, hos::SLEEP_MIN);
             let day = p.market_day();
             p.market.advance_to(day);
@@ -482,7 +496,7 @@ impl CityMenuState {
         } else {
             ""
         };
-        let board_note = if was_blocked {
+        let board_note = if was_blocked && !at_home {
             " Dispatch board open."
         } else {
             ""
@@ -503,7 +517,7 @@ impl CityMenuState {
         if Alertness::from_fatigue(before_fatigue) < Alertness::Severe {
             ctx.award_achievement("sleep_before_exhaustion");
         }
-        ctx.award_restart_badges(at_home_terminal(ctx));
+        ctx.award_restart_badges(at_home || at_home_terminal(ctx));
         // The restart row reads the rest so far, or goes once it is done.
         self.refresh(ctx, true);
     }
@@ -558,6 +572,22 @@ impl CityMenuState {
             clock_text(hour),
             time_of_day(hour)
         ));
+        self.refresh(ctx, true);
+    }
+
+    fn wait_out_suspension_item(ctx: &GameContext) -> Option<MenuItem<Self>> {
+        let p = profile(ctx);
+        let record = &p.driving_record;
+        (record.suspended(p.game_hours) && !record.lifetime_disqualified).then(|| {
+            MenuItem::new(enforcement::wait_out_label(record), |s: &mut Self, ctx| {
+                s.wait_out_suspension(ctx)
+            })
+            .help(format!(
+                "Waits out the {} in one go. The clock jumps to the day it ends. Your \
+                 money, truck and record stay as they are.",
+                enforcement::status_noun(record)
+            ))
+        })
     }
 
     /// Background checks that cleared, and grants worth hearing twice.
@@ -764,7 +794,7 @@ impl Menu for CityMenuState {
         // Every screen in town speaks in the city's own units (Automatic).
         let country = ctx
             .world
-            .city(&profile(ctx).current_city)
+            .city(profile(ctx).driver_city())
             .map(|city| city.country.clone())
             .unwrap_or_default();
         ctx.settings
@@ -779,6 +809,10 @@ impl Menu for CityMenuState {
             select_menu_music_sequence(ctx.profile.as_ref().map(|p| p as &dyn MenuMusicProfile));
         let refs: Vec<&str> = sequence.iter().map(String::as_str).collect();
         ctx.play_music_sequence("menu", &refs);
+        if profile(ctx).carrier_home_time() != CarrierHomeTime::Working {
+            base_menu_enter(self, ctx);
+            return;
+        }
         self.ambience = Some(ctx.claim_ambient("poi/facility_gate"));
         // Parked at the terminal the truck's location is known: warm the live
         // weather now so the next drive starts on real conditions, not
@@ -847,6 +881,10 @@ impl Menu for CityMenuState {
         let interrupt = !self.queue_entry_announcement;
         self.queue_entry_announcement = false;
         let after_briefing = std::mem::take(&mut self.after_briefing);
+        if profile(ctx).carrier_home_time() != CarrierHomeTime::Working {
+            self.announce_home_time(ctx, interrupt);
+            return;
+        }
         // A career-changing setback goes first and takes the screen: nothing
         // else the terminal has to say survives being read over the top of
         // it, and the hub line and the current row would describe the seat
@@ -990,6 +1028,9 @@ impl Menu for CityMenuState {
 
     fn build_items(&mut self, ctx: &mut GameContext) -> Vec<MenuItem<Self>> {
         let p = profile(ctx);
+        if p.carrier_home_time() != CarrierHomeTime::Working {
+            return Self::home_time_items(ctx);
+        }
         let status = if p.business_status.is_empty() {
             COMPANY_DRIVER
         } else {
@@ -1201,6 +1242,7 @@ impl Menu for CityMenuState {
             ),
         );
         items.extend(Self::restart_items(ctx));
+        items.extend(Self::park_for_home_time_items(ctx));
         items.push(
             MenuItem::new("Save game", |s: &mut Self, ctx| s.save(ctx)).help("Saves the career."),
         );
@@ -1233,21 +1275,10 @@ impl Menu for CityMenuState {
                     .help("The next career objective and the dispatch it suggests."),
             );
         }
-        let record = &p.driving_record;
-        if record.suspended(p.game_hours) && !record.lifetime_disqualified {
-            items.insert(
-                1,
-                MenuItem::new(enforcement::wait_out_label(record), |s: &mut Self, ctx| {
-                    s.wait_out_suspension(ctx)
-                })
-                .help(format!(
-                    "Waits out the {} in one go. The clock jumps to the day it ends. Your \
-                     money, truck and record stay as they are.",
-                    enforcement::status_noun(record)
-                )),
-            );
+        if let Some(item) = Self::wait_out_suspension_item(ctx) {
+            items.insert(1, item);
         }
-        if record.lifetime_disqualified {
+        if p.driving_record.lifetime_disqualified {
             // Last on the list, after Quit: the one destructive act on this
             // screen, never where a driver arrowing for the board lands on it.
             items.push(

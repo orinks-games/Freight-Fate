@@ -1,4 +1,5 @@
 use super::*;
+use ff_core::models::carrier_home_time::{CarrierHomeTime, HomeTimeEvent};
 
 impl ArrivalState {
     /// Empty reposition run: relocate to the destination city.
@@ -25,10 +26,16 @@ impl ArrivalState {
         let destination_timezone = d.trip.destination_timezone();
         let fuel_fraction = d.trip.truck.fuel_fraction();
         let dest_key = ctx.world.resolve_city_key(&job.destination);
+        let world = ctx.world;
         let (arrived_goal, goal_city_name) = {
             let p = profile_mut_of(ctx);
             p.current_city = job.destination.clone();
             p.parked_facility = arrival_parked_facility(&job);
+            if p.carrier_home_time() == CarrierHomeTime::AtHomeTruckAtHome
+                && dest_key == world.resolve_city_key(&p.home_terminal_city)
+            {
+                p.apply_carrier_home_time(world, HomeTimeEvent::ReturnToWork);
+            }
             let prev_goal = p.hos.destination_goal.clone();
             p.hos.apply_destination_goal_event(
                 ff_core::models::destination_goal::DestinationGoalEvent::ArrivedInCity {

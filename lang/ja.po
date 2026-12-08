@@ -8773,6 +8773,9 @@ msgstr ""
 msgid "Truck: none. You have no carrier, so no tractor is assigned to you."
 msgstr "トラック：なし。運送会社がないので、トラクターは割り当てられていません。"
 
+msgid "working"
+msgstr ""
+
 msgid "Finish your current load before changing carriers."
 msgstr ""
 
@@ -8835,10 +8838,6 @@ msgstr "全国"
 #. placeholders: {name}, {name2}
 msgid "{name} {name2} terminal"
 msgstr ""
-
-# same as English
-msgid "inert"
-msgstr "inert"
 
 msgid "dan"
 msgstr "dan"
@@ -11395,6 +11394,10 @@ msgstr "Buffaloの本拠地"
 msgid "Hand Back"
 msgstr ""
 
+#. placeholders: {f}, {f2}
+msgid "{f} dollars per move, {f2} percent on-time bonus"
+msgstr ""
+
 #. placeholders: {f}, {f2}, {f3}, {f4}
 msgid ""
 "{f} percent pay share, {f2} dollars per mile floor, {f3} dollar stop pay, "
@@ -11403,6 +11406,9 @@ msgstr "取り分{f}パーセント、1マイルあたり最低{f2}ドル、停�
 
 msgid "more short training loads"
 msgstr "短い研修用の積荷が多め"
+
+msgid "more local short-haul loads"
+msgstr ""
 
 msgid "more same-region lanes"
 msgstr "同じ地域のルートが多め"
@@ -11593,6 +11599,26 @@ msgstr ""
 #. placeholders: {max}, {area}
 msgid "Loads of up to {max} miles in {area}."
 msgstr "{area}で最大{max}マイルまでの積荷。"
+
+#. placeholders: {area}
+#. one sentence of a longer line
+msgid "A local company-driver start in {area}."
+msgstr ""
+
+#. placeholders: {area}, {wages}, {equipment}
+msgid ""
+"A local company-driver start in {area}. Dispatch favors shorter runs. Pay: "
+"{wages}. {equipment}"
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Dispatch favors shorter runs."
+msgstr ""
+
+#. placeholders: {wages}
+#. one sentence of a longer line
+msgid "Pay: {wages}."
+msgstr ""
 
 #. placeholders: {tier}, {area}, {max}, {equipment}
 msgid ""
@@ -18102,6 +18128,12 @@ msgstr ""
 msgid "blank"
 msgstr ""
 
+#. placeholders: {key}, {driver_city}, {current_city}, {home_terminal_city}
+msgid ""
+"{key}; driver_city {driver_city}; truck_city {current_city}; terminal_city "
+"{home_terminal_city}"
+msgstr ""
+
 #. placeholders: {i}
 msgid "job {i}"
 msgstr "仕事 {i}"
@@ -18219,13 +18251,19 @@ msgstr ""
 msgid " The message at start is open; listen for it."
 msgstr ""
 
-#. placeholders: {name}, {the_city}, {level}, {deliveries}, {grouped}, {business_status}
-msgid ""
-"Scenario staged: {name} at {the_city} terminal, level {level}, {deliveries} "
-"deliveries, {grouped} dollars, {business_status}."
+#. placeholders: {the_city}
+msgid "at {the_city} terminal"
 msgstr ""
-"シナリオ準備完了：{name}、{the_city}のターミナル、レベル{level}、配達{deliveries}件、{grouped}ドル、{bus"
-"iness_status}。"
+
+#. placeholders: {where_now}
+msgid "at home in {where_now}"
+msgstr ""
+
+#. placeholders: {name}, {location}, {level}, {deliveries}, {grouped}, {business_status}
+msgid ""
+"Scenario staged: {name} {location}, level {level}, {deliveries} deliveries, "
+"{grouped} dollars, {business_status}."
+msgstr ""
 
 msgid " Touch gestures is open over the terminal; listen for it."
 msgstr " タッチ操作がターミナルの上に開いています。読み上げを聞いてください。"
@@ -21804,6 +21842,10 @@ msgstr "{city_name}、{city_state}にいます。"
 msgid "Terminal"
 msgstr "ターミナル"
 
+#. placeholders: {city}
+msgid "Home in {city}"
+msgstr ""
+
 msgid "First-day briefing"
 msgstr "初日の説明"
 
@@ -21911,6 +21953,9 @@ msgstr "もう十分休んでいます。それでも眠るなら、もう一度
 msgid "Already rested. Enter again to sleep anyway."
 msgstr "もう十分休んでいます。それでも寝るなら、もう一度Enterを押してください。"
 
+msgid "sleep at home"
+msgstr ""
+
 msgid "terminal sleep"
 msgstr "ターミナルでの睡眠"
 
@@ -21945,6 +21990,25 @@ msgstr "{py_capitalize}が明けました。CDLは問題ありません。"
 msgid ""
 "{py_capitalize} served, CDL clear. It is {clock_text}, {time_of_day}."
 msgstr "{py_capitalize}が明けました。CDLは問題ありません。現在{clock_text}、{time_of_day}です。"
+
+#. one sentence of a longer line
+msgid "The clock jumps to the day it ends."
+msgstr "時計は、それが明ける日まで進みます。"
+
+#. placeholders: {status_noun}
+#. one sentence of a longer line
+msgid "Waits out the {status_noun} in one go."
+msgstr "{status_noun}が明けるまで一気に待ちます。"
+
+#. placeholders: {status_noun}
+msgid ""
+"Waits out the {status_noun} in one go. The clock jumps to the day it ends. "
+"Your money, truck and record stay as they are."
+msgstr "{status_noun}が明けるまで一気に待ちます。時計は、それが明ける日まで進みます。お金、トラック、記録はそのままです。"
+
+#. one sentence of a longer line
+msgid "Your money, truck and record stay as they are."
+msgstr "お金、トラック、記録はそのままです。"
 
 #. placeholders: {former}
 msgid "{former} ended your employment over your safety record."
@@ -22163,9 +22227,6 @@ msgstr "{f}分の勤務です。"
 msgid "Clock, career day, and the conditions outside."
 msgstr "時刻、キャリアの日数、外の状況。"
 
-msgid "Logbook"
-msgstr "運転日誌"
-
 msgid "Recent logbook entries."
 msgstr "最近の勤務状況記録。"
 
@@ -22180,12 +22241,6 @@ msgstr "ゲームを保存"
 msgid "Saves the career."
 msgstr "キャリアを保存します。"
 
-msgid "Settings"
-msgstr "設定"
-
-msgid "Quit to main menu"
-msgstr "メインメニューに戻る"
-
 msgid "Save your career and return to the title menu."
 msgstr "キャリアを保存して、タイトルメニューに戻ります。"
 
@@ -22194,25 +22249,6 @@ msgstr "運送会社、ターミナル、事業の費用、最初の目標を繰
 
 msgid "The next career objective and the dispatch it suggests."
 msgstr "次のキャリアの目標と、それに合ったおすすめの配車。"
-
-#. one sentence of a longer line
-msgid "The clock jumps to the day it ends."
-msgstr "時計は、それが明ける日まで進みます。"
-
-#. placeholders: {status_noun}
-#. one sentence of a longer line
-msgid "Waits out the {status_noun} in one go."
-msgstr "{status_noun}が明けるまで一気に待ちます。"
-
-#. placeholders: {status_noun}
-msgid ""
-"Waits out the {status_noun} in one go. The clock jumps to the day it ends. "
-"Your money, truck and record stay as they are."
-msgstr "{status_noun}が明けるまで一気に待ちます。時計は、それが明ける日まで進みます。お金、トラック、記録はそのままです。"
-
-#. one sentence of a longer line
-msgid "Your money, truck and record stay as they are."
-msgstr "お金、トラック、記録はそのままです。"
 
 msgid ""
 "Removes this career's save from this computer and its cloud backups from "
@@ -22242,6 +22278,65 @@ msgstr "すでにバックアップ済みです。クラウドのコピーはこ
 msgid "The backup will keep retrying in the background."
 msgstr "バックアップはバックグラウンドで再試行を続けます。"
 
+msgid "Park at the terminal and go home"
+msgstr ""
+
+msgid "Leave the truck at your carrier terminal and go to your home city."
+msgstr ""
+
+msgid "Park the truck at home"
+msgstr ""
+
+msgid ""
+"Your carrier lets you park here for home time. Return the truck to the "
+"terminal when you go back to work."
+msgstr ""
+
+#. placeholders: {home}
+#. one sentence of a longer line
+msgid "You're home in {home}."
+msgstr ""
+
+#. placeholders: {home}
+msgid "You're home in {home}. Your truck is parked at home."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Your truck is parked at home."
+msgstr ""
+
+#. placeholders: {home}, {name}
+msgid "You're home in {home}. Your truck is parked at {name}."
+msgstr ""
+
+#. placeholders: {name}
+#. one sentence of a longer line
+msgid "Your truck is parked at {name}."
+msgstr ""
+
+msgid "Return to work"
+msgstr ""
+
+msgid ""
+"Return to your carrier terminal. If your truck is at home, take it back "
+"with you."
+msgstr ""
+
+msgid "Sleep 10 hours"
+msgstr "10時間眠る"
+
+msgid "Rest off duty at home."
+msgstr ""
+
+msgid "Logbook"
+msgstr "運転日誌"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "Quit to main menu"
+msgstr "メインメニューに戻る"
+
 msgid "Not enough money for a motel room."
 msgstr ""
 
@@ -22259,9 +22354,6 @@ msgstr ""
 #. placeholders: {grouped}, {rested_line}, {board_note}
 msgid "Motel, {grouped} dollars. {rested_line}{board_note}"
 msgstr ""
-
-msgid "Sleep 10 hours"
-msgstr "10時間眠る"
 
 msgid "Home base relocation is not available here."
 msgstr ""
@@ -47911,6 +48003,17 @@ msgstr "{count}センチメートル"
 
 msgid "{count} centimeter"
 msgstr "{count}センチメートル"
+
+# same as English
+#~ msgid "inert"
+#~ msgstr "inert"
+
+#~ msgid ""
+#~ "Scenario staged: {name} at {the_city} terminal, level {level}, {deliveries} "
+#~ "deliveries, {grouped} dollars, {business_status}."
+#~ msgstr ""
+#~ "シナリオ準備完了：{name}、{the_city}のターミナル、レベル{level}、配達{deliveries}件、{grouped}ドル、{bus"
+#~ "iness_status}。"
 
 #~ msgid ", {sleeps} 10-hour sleep{s_ending}"
 #~ msgstr "、10時間睡眠{sleeps}回"

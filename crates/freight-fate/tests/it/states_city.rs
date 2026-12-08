@@ -12,6 +12,7 @@
 use crate::states_city_support::*;
 use ff_core::models::business::{COMPANY_DRIVER, INDEPENDENT_AUTHORITY, LEASED_OWNER_OPERATOR};
 use ff_core::models::career::LEVEL_XP;
+use ff_core::models::carrier_home_time::CarrierHomeTime;
 use ff_core::models::carriers::fallback_carrier_for;
 use ff_core::models::dispatch_policy::{NEW_HIRE_DECLINE_BUDGET, SENIOR_LOAD_CHOICE_LEVEL};
 use ff_core::models::economy::{cad_per_litre, PAY_ADVANCE_ELIGIBLE_BELOW, PAY_ADVANCE_LIMIT};
@@ -37,6 +38,7 @@ use freight_fate::states::driving::DrivingState;
 use freight_fate::states::driving_pause_states::{
     AbandonJobConfirmationState, PauseMenuState, ASSIGNED_REPOSITION_ABANDON_REPUTATION_PENALTY,
 };
+use freight_fate::states::driving_rest_states::LicencePulledState;
 use freight_fate::states::main_menu::{
     ConfirmQuitState, InputPracticeState, MainMenuState, TouchPracticeOfferState,
 };
@@ -93,6 +95,147 @@ fn terminal_garage_label(app: &mut TestApp, city: &str) -> String {
         .into_iter()
         .find(|label| label.starts_with("Garage: fuel "))
         .expect("the terminal garage row")
+}
+
+#[test]
+fn terminal_home_time_separates_driver_and_truck_and_survives_a_save() {
+    let mut app = TestApp::new();
+    career(&mut app, "Home Time", "chicago_il_us");
+    profile_mut(&mut app).home_city = "rockford_il_us".into();
+    let menu = CityMenuState::new(&app.ctx, false);
+    app.push_state(menu);
+    assert!(!labels::<CityMenuState>(&app)
+        .iter()
+        .any(|row| row == "Park the truck at home"));
+
+    select::<CityMenuState>(&mut app, "Park at the terminal and go home");
+    let p = profile(&app);
+    assert_eq!(
+        p.carrier_home_time(),
+        CarrierHomeTime::AtHomeTruckAtTerminal
+    );
+    assert_eq!(p.driver_city(), "rockford_il_us");
+    assert_eq!(p.current_city, "chicago_il_us");
+    assert!(app
+        .main_lines()
+        .iter()
+        .any(|line| { line.contains("home in Rockford") && line.contains("Chicago terminal") }));
+    assert!(!labels::<CityMenuState>(&app)
+        .iter()
+        .any(|row| row == "Dispatch board"));
+
+    let saved = p.to_dict();
+    app.ctx.profile = Some(Profile::from_dict(&saved));
+    select::<CityMenuState>(&mut app, "Sleep 10 hours");
+    if profile(&app).duty_log.segments.is_empty() {
+        select::<CityMenuState>(&mut app, "Sleep 10 hours");
+    }
+    assert!(profile(&app).duty_log.segments.last().is_some_and(|entry| {
+        entry.status == "off_duty" && entry.location.contains("Rockford")
+    }));
+    select::<CityMenuState>(&mut app, "Return to work");
+    let p = profile(&app);
+    assert_eq!(p.carrier_home_time(), CarrierHomeTime::Working);
+    assert_eq!(p.driver_city(), "chicago_il_us");
+    assert_eq!(p.home_city, "rockford_il_us");
+    assert!(labels::<CityMenuState>(&app)
+        .iter()
+        .any(|row| row == "Dispatch board"));
+}
+
+#[test]
+fn authorized_home_parking_returns_the_truck_by_road() {
+    let mut app = TestApp::new();
+    career(&mut app, "Local Home Time", "Chicago");
+    let p = profile_mut(&mut app);
+    p.change_carrier("des_plaines_cartage", "Des Plaines River Cartage");
+    p.current_city = "joliet_il_us".into();
+    p.home_city = p.current_city.clone();
+    let menu = CityMenuState::new(&app.ctx, false);
+    app.push_state(menu);
+
+    select::<CityMenuState>(&mut app, "Park the truck at home");
+    assert_eq!(
+        profile(&app).carrier_home_time(),
+        CarrierHomeTime::AtHomeTruckAtHome
+    );
+    assert!(app
+        .main_lines()
+        .iter()
+        .any(|line| line.contains("Your truck is parked at home.")));
+
+    select::<CityMenuState>(&mut app, "Return to work");
+    with_state_mut::<DrivingState, _>(&mut app, |drive, _| {
+        assert!(drive.job.bobtail);
+        assert_eq!(drive.job.destination, "chicago_il_us");
+    });
+    key(&mut app, Key::Escape);
+    select::<PauseMenuState>(&mut app, "Abandon job");
+    key(&mut app, Key::Down);
+    key(&mut app, Key::Return);
+    assert_eq!(
+        profile(&app).carrier_home_time(),
+        CarrierHomeTime::AtHomeTruckAtHome
+    );
+    assert_eq!(profile(&app).current_city, "joliet_il_us");
+    assert!(!labels::<CityMenuState>(&app)
+        .iter()
+        .any(|label| label.contains("Dispatch board")));
+
+    select::<CityMenuState>(&mut app, "Return to work");
+    with_state_mut::<DrivingState, _>(&mut app, |drive, ctx| drive.replace_with_arrival_state(ctx));
+    app.ctx.run_deferred();
+    assert_eq!(profile(&app).carrier_home_time(), CarrierHomeTime::Working);
+    assert_eq!(profile(&app).current_city, "chicago_il_us");
+    assert_eq!(profile(&app).home_city, "joliet_il_us");
+}
+
+#[test]
+fn a_suspended_home_time_driver_can_wait_then_return_to_work() {
+    let mut app = TestApp::new();
+    career(&mut app, "Local Home Time", "Chicago");
+    let p = profile_mut(&mut app);
+    p.change_carrier("des_plaines_cartage", "Des Plaines River Cartage");
+    p.current_city = "joliet_il_us".into();
+    p.home_city = p.current_city.clone();
+    let menu = CityMenuState::new(&app.ctx, false);
+    app.push_state(menu);
+
+    select::<CityMenuState>(&mut app, "Park the truck at home");
+    select::<CityMenuState>(&mut app, "Return to work");
+    assert!(is::<DrivingState>(&app));
+    let p = profile_mut(&mut app);
+    p.driving_record.record_serious_violation(p.game_hours);
+    p.driving_record.record_serious_violation(p.game_hours);
+    let roadside = with_state_mut::<DrivingState, _>(&mut app, |drive, ctx| {
+        LicencePulledState::new(ctx, drive)
+    });
+    app.push_state(roadside);
+    select::<LicencePulledState>(&mut app, "Hand the truck to the relief driver");
+    assert!(profile(&app).active_trip.is_none());
+    assert_eq!(profile(&app).current_city, "joliet_il_us");
+    assert_eq!(
+        profile(&app).carrier_home_time(),
+        CarrierHomeTime::AtHomeTruckAtHome
+    );
+
+    app.clear_speech();
+    select::<CityMenuState>(&mut app, "Return to work");
+    assert!(is::<CityMenuState>(&app));
+    assert!(app
+        .main_lines()
+        .iter()
+        .any(|line| line.contains("while your CDL is suspended")));
+    select::<CityMenuState>(&mut app, "Wait out the CDL suspension");
+    let p = profile(&app);
+    assert!(!p.driving_record.suspended(p.game_hours));
+    assert_eq!(p.current_city, "joliet_il_us");
+    assert_eq!(p.carrier_home_time(), CarrierHomeTime::AtHomeTruckAtHome);
+    assert!(!labels::<CityMenuState>(&app)
+        .iter()
+        .any(|label| label == "Wait out the CDL suspension"));
+    select::<CityMenuState>(&mut app, "Return to work");
+    assert!(is::<DrivingState>(&app));
 }
 
 #[test]

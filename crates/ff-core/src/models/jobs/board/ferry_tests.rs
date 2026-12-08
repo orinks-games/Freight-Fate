@@ -270,6 +270,7 @@ fn no_carrier_starts_a_driver_in_an_alaska_port_town_where_only_a_ferry_leaves()
 
 #[test]
 fn a_ferry_reposition_goes_to_the_far_port_on_a_ship_that_carries_a_loaded_truck() {
+    use crate::models::jobs::cross_border::{CarrierBase, LaneAuthority};
     use crate::models::jobs::relay::{ferry_reposition, RelayRequest};
     let world = get_world();
     let data = ferries().unwrap();
@@ -281,7 +282,7 @@ fn a_ferry_reposition_goes_to_the_far_port_on_a_ship_that_carries_a_loaded_truck
         carrier_key: Some("great_lakes_training"),
         direct_freight: false,
         seed: 3,
-        lane_authority: None,
+        lane_authority: Some(LaneAuthority::for_own_authority(CarrierBase::Us, false)),
     };
     // The shortest crossing that carries a loaded truck to a town with a
     // load wins: from Skagway that is Juneau on the Bellingham ship, not
@@ -465,6 +466,7 @@ fn an_empty_crossing_is_booked_on_the_first_boat_that_takes_the_tractor() {
     // A reposition crosses with no trailer, so the Skagway day boat to
     // Juneau (60 feet, too short for a loaded truck) takes it. The driver
     // holds the refrigerated certificate, which Juneau's seafood needs.
+    use crate::models::jobs::cross_border::{CarrierBase, LaneAuthority};
     use crate::models::jobs::ferry_lane::book;
     use crate::models::jobs::relay::{ferry_reposition, RelayRequest};
     let world = get_world();
@@ -477,7 +479,7 @@ fn an_empty_crossing_is_booked_on_the_first_boat_that_takes_the_tractor() {
         carrier_key: Some("great_lakes_training"),
         direct_freight: false,
         seed: 3,
-        lane_authority: None,
+        lane_authority: Some(LaneAuthority::for_own_authority(CarrierBase::Us, false)),
     };
     let job = ferry_reposition(world, &request, data, (0.0, FerryClock::CAREER)).unwrap();
     let load = job.ferry.as_ref().unwrap();

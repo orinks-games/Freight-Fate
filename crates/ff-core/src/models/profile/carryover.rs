@@ -57,6 +57,10 @@ impl Profile {
     /// the carrier that caused it.
     pub(crate) fn note_carrier_changed(&mut self) {
         self.apply_carryover_event(CarryoverEvent::CarrierChanged);
+        self.apply_carrier_home_time(
+            get_world(),
+            crate::models::carrier_home_time::HomeTimeEvent::CarrierChanged,
+        );
     }
 
     /// The copy from 1.9 (or a career an earlier 2.0 build copied): fix the

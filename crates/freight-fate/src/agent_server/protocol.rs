@@ -141,6 +141,7 @@ fn scenario_properties() -> Value {
     properties["trailer_programs"] = json!({"type": "array", "items": {"type": "string"}, "description": "trailer program keys the career runs (dry_van, reefer, flatbed, ...), replacing what it held"});
     properties["carrier"] = json!({"type": "string", "description": "a carriers.json key (prairie_link, northstar, ...): the career drives for it, or is leased to it as an owner-operator; the home terminal is re-derived, the truck stays"});
     properties["home_city"] = json!({"type": "string", "description": "the driver's home city; empty string for a blank home, as on a 1.9 save"});
+    properties["carrier_home_time"] = json!({"type": "string", "enum": ["working", "at_home_truck_at_terminal", "at_home_truck_at_home"], "description": "stage carrier home time; city sets the truck location, home_city sets the driver's home"});
     properties["first_delivery_city"] = json!({"type": "string", "description": "the city the first delivery loaded in, as a 1.9 save records it; empty string clears the record"});
     properties["copied_from_1_9"] = json!({"type": "boolean", "description": "true runs the 1.9 copy's carry-over on the career as staged (home fix and carryover state), after carrier, home_city and first_delivery_city"});
     properties["border_authority"] = json!({"type": "string", "enum": ["not_held", "pending", "held"], "description": "an independent's Canadian (or US) authority; a scenario that sets business or business_stage without it stages not_held"});

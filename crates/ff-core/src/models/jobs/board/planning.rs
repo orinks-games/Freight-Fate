@@ -34,6 +34,7 @@ fn deterministic_roll(tag: &[u8], parts: &[&str], modulo: u64) -> u64 {
 
 impl<'w> JobBoard<'w> {
     pub(super) fn apply_offer_options(&mut self, opts: &OfferOptions<'_>) {
+        self.enforce_run_band = opts.carrier_key.is_some_and(|key| !key.is_empty());
         if opts.lane_authority.is_some() {
             self.lane_authority = opts.lane_authority;
         }
@@ -304,6 +305,7 @@ impl<'a> JobBoard<'a> {
             .candidates_for(&city.key, carrier_key)
             .into_iter()
             .filter(|c| c.1 >= MIN_JOB_DISTANCE_MI && self.city_has_freight_receiver(&c.0))
+            .filter(|c| self.meets_run_minimum(carrier_key, &city.key, &c.0, c.1))
             .filter(|c| self.run_out_has_load_home(level, carrier_key, &city.key, &c.0, &held))
             .filter_map(|c| {
                 let (ends_at, progress) = dest_progress(&c.0)?;

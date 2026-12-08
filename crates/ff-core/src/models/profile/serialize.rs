@@ -69,6 +69,12 @@ impl Profile {
             Value::from(self.parked_facility.as_str()),
         );
         d.insert("home_city".into(), Value::from(self.home_city.as_str()));
+        if self.carrier_home_time != Default::default() {
+            d.insert(
+                "carrier_home_time".into(),
+                Value::from(self.carrier_home_time.key()),
+            );
+        }
         d.insert(
             "created_line".into(),
             Value::from(self.created_line.as_str()),
@@ -376,6 +382,11 @@ impl Profile {
             home_terminal_city: home_terminal_city.clone(),
             parked_facility: s("parked_facility", ""),
             home_city: s("home_city", ""),
+            carrier_home_time: crate::models::carrier_home_time::CarrierHomeTime::from_key(&s(
+                "carrier_home_time",
+                "",
+            ))
+            .unwrap_or_default(),
             created_line: s("created_line", &defaults.created_line),
             migration_notice_pending: b("migration_notice_pending", false),
             integrity_modified: b("integrity_modified", false),

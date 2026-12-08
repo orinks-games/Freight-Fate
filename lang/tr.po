@@ -9557,6 +9557,9 @@ msgstr ""
 msgid "Truck: none. You have no carrier, so no tractor is assigned to you."
 msgstr "Tır: yok. Taşıyıcı firmanız olmadığı için size çekici verilmedi."
 
+msgid "working"
+msgstr ""
+
 msgid "Finish your current load before changing carriers."
 msgstr ""
 
@@ -9621,9 +9624,6 @@ msgstr "ulusal"
 #. placeholders: {name}, {name2}
 msgid "{name} {name2} terminal"
 msgstr ""
-
-msgid "inert"
-msgstr "durağan"
 
 msgid "dan"
 msgstr "dan"
@@ -12366,6 +12366,10 @@ msgstr "Buffalo'daki eviniz"
 msgid "Hand Back"
 msgstr ""
 
+#. placeholders: {f}, {f2}
+msgid "{f} dollars per move, {f2} percent on-time bonus"
+msgstr ""
+
 #. placeholders: {f}, {f2}, {f3}, {f4}
 msgid ""
 "{f} percent pay share, {f2} dollars per mile floor, {f3} dollar stop pay, "
@@ -12376,6 +12380,9 @@ msgstr ""
 
 msgid "more short training loads"
 msgstr "daha çok kısa eğitim yükü"
+
+msgid "more local short-haul loads"
+msgstr ""
 
 msgid "more same-region lanes"
 msgstr "daha çok bölge içi hat"
@@ -12591,6 +12598,26 @@ msgstr ""
 #. placeholders: {max}, {area}
 msgid "Loads of up to {max} miles in {area}."
 msgstr "{area} içinde {max} mile kadar yükler."
+
+#. placeholders: {area}
+#. one sentence of a longer line
+msgid "A local company-driver start in {area}."
+msgstr ""
+
+#. placeholders: {area}, {wages}, {equipment}
+msgid ""
+"A local company-driver start in {area}. Dispatch favors shorter runs. Pay: "
+"{wages}. {equipment}"
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Dispatch favors shorter runs."
+msgstr ""
+
+#. placeholders: {wages}
+#. one sentence of a longer line
+msgid "Pay: {wages}."
+msgstr ""
 
 #. placeholders: {tier}, {area}, {max}, {equipment}
 msgid ""
@@ -19390,6 +19417,12 @@ msgstr ""
 msgid "blank"
 msgstr ""
 
+#. placeholders: {key}, {driver_city}, {current_city}, {home_terminal_city}
+msgid ""
+"{key}; driver_city {driver_city}; truck_city {current_city}; terminal_city "
+"{home_terminal_city}"
+msgstr ""
+
 #. placeholders: {i}
 msgid "job {i}"
 msgstr "iş {i}"
@@ -19516,13 +19549,19 @@ msgstr ""
 msgid " The message at start is open; listen for it."
 msgstr ""
 
-#. placeholders: {name}, {the_city}, {level}, {deliveries}, {grouped}, {business_status}
-msgid ""
-"Scenario staged: {name} at {the_city} terminal, level {level}, {deliveries} "
-"deliveries, {grouped} dollars, {business_status}."
+#. placeholders: {the_city}
+msgid "at {the_city} terminal"
 msgstr ""
-"Senaryo hazır: {name}, {the_city} terminali, seviye {level}, {deliveries} "
-"teslimat, {grouped} dolar, {business_status}."
+
+#. placeholders: {where_now}
+msgid "at home in {where_now}"
+msgstr ""
+
+#. placeholders: {name}, {location}, {level}, {deliveries}, {grouped}, {business_status}
+msgid ""
+"Scenario staged: {name} {location}, level {level}, {deliveries} deliveries, "
+"{grouped} dollars, {business_status}."
+msgstr ""
 
 msgid " Touch gestures is open over the terminal; listen for it."
 msgstr ""
@@ -23305,6 +23344,10 @@ msgstr "{city_name}, {city_state} şehrindesiniz."
 msgid "Terminal"
 msgstr "Ana terminal"
 
+#. placeholders: {city}
+msgid "Home in {city}"
+msgstr ""
+
 msgid "First-day briefing"
 msgstr "İlk gün bilgilendirmesi"
 
@@ -23414,6 +23457,9 @@ msgstr "Zaten dinlendiniz. Yine de uyumak için yeniden iki kez dokunun."
 msgid "Already rested. Enter again to sleep anyway."
 msgstr "Zaten dinlenmişsiniz. Yine de uyumak için yeniden Enter'a basın."
 
+msgid "sleep at home"
+msgstr ""
+
 msgid "terminal sleep"
 msgstr "terminalde uyku"
 
@@ -23449,6 +23495,27 @@ msgid ""
 "{py_capitalize} served, CDL clear. It is {clock_text}, {time_of_day}."
 msgstr ""
 "{py_capitalize} tamamlandı, CDL temiz. Saat {clock_text}, {time_of_day}."
+
+#. one sentence of a longer line
+msgid "The clock jumps to the day it ends."
+msgstr "Saat, bitiş gününe atlar."
+
+#. placeholders: {status_noun}
+#. one sentence of a longer line
+msgid "Waits out the {status_noun} in one go."
+msgstr "{status_noun} süresini tek seferde bekler."
+
+#. placeholders: {status_noun}
+msgid ""
+"Waits out the {status_noun} in one go. The clock jumps to the day it ends. "
+"Your money, truck and record stay as they are."
+msgstr ""
+"{status_noun} süresini tek seferde bekler. Saat, bitiş gününe atlar. "
+"Paranız, tırınız ve sicilinizde değişiklik olmaz."
+
+#. one sentence of a longer line
+msgid "Your money, truck and record stay as they are."
+msgstr "Paranız, tırınız ve sicilinizde değişiklik olmaz."
 
 #. placeholders: {former}
 msgid "{former} ended your employment over your safety record."
@@ -23700,9 +23767,6 @@ msgstr "Görevde {f} dakika."
 msgid "Clock, career day, and the conditions outside."
 msgstr "Saat, kariyer günü ve dışarıdaki koşullar."
 
-msgid "Logbook"
-msgstr "Seyir defteri"
-
 msgid "Recent logbook entries."
 msgstr "Son görev durumu kayıtları."
 
@@ -23719,12 +23783,6 @@ msgstr "Oyunu kaydet"
 msgid "Saves the career."
 msgstr "Kariyeri kaydeder."
 
-msgid "Settings"
-msgstr "Ayarlar"
-
-msgid "Quit to main menu"
-msgstr "Ana menüye çık"
-
 msgid "Save your career and return to the title menu."
 msgstr "Kariyerinizi kaydedin ve başlık menüsüne dönün."
 
@@ -23734,27 +23792,6 @@ msgstr ""
 
 msgid "The next career objective and the dispatch it suggests."
 msgstr "Sıradaki kariyer hedefi ve önerdiği iş."
-
-#. one sentence of a longer line
-msgid "The clock jumps to the day it ends."
-msgstr "Saat, bitiş gününe atlar."
-
-#. placeholders: {status_noun}
-#. one sentence of a longer line
-msgid "Waits out the {status_noun} in one go."
-msgstr "{status_noun} süresini tek seferde bekler."
-
-#. placeholders: {status_noun}
-msgid ""
-"Waits out the {status_noun} in one go. The clock jumps to the day it ends. "
-"Your money, truck and record stay as they are."
-msgstr ""
-"{status_noun} süresini tek seferde bekler. Saat, bitiş gününe atlar. "
-"Paranız, tırınız ve sicilinizde değişiklik olmaz."
-
-#. one sentence of a longer line
-msgid "Your money, truck and record stay as they are."
-msgstr "Paranız, tırınız ve sicilinizde değişiklik olmaz."
 
 msgid ""
 "Removes this career's save from this computer and its cloud backups from "
@@ -23788,6 +23825,65 @@ msgstr "Zaten yedeklendi. Bulut kopyası bu bilgisayardaki kayıtla aynı."
 msgid "The backup will keep retrying in the background."
 msgstr "Yedekleme arka planda yeniden denemeye devam edecek."
 
+msgid "Park at the terminal and go home"
+msgstr ""
+
+msgid "Leave the truck at your carrier terminal and go to your home city."
+msgstr ""
+
+msgid "Park the truck at home"
+msgstr ""
+
+msgid ""
+"Your carrier lets you park here for home time. Return the truck to the "
+"terminal when you go back to work."
+msgstr ""
+
+#. placeholders: {home}
+#. one sentence of a longer line
+msgid "You're home in {home}."
+msgstr ""
+
+#. placeholders: {home}
+msgid "You're home in {home}. Your truck is parked at home."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Your truck is parked at home."
+msgstr ""
+
+#. placeholders: {home}, {name}
+msgid "You're home in {home}. Your truck is parked at {name}."
+msgstr ""
+
+#. placeholders: {name}
+#. one sentence of a longer line
+msgid "Your truck is parked at {name}."
+msgstr ""
+
+msgid "Return to work"
+msgstr ""
+
+msgid ""
+"Return to your carrier terminal. If your truck is at home, take it back "
+"with you."
+msgstr ""
+
+msgid "Sleep 10 hours"
+msgstr "10 saat uyu"
+
+msgid "Rest off duty at home."
+msgstr ""
+
+msgid "Logbook"
+msgstr "Seyir defteri"
+
+msgid "Settings"
+msgstr "Ayarlar"
+
+msgid "Quit to main menu"
+msgstr "Ana menüye çık"
+
 msgid "Not enough money for a motel room."
 msgstr ""
 
@@ -23805,9 +23901,6 @@ msgstr ""
 #. placeholders: {grouped}, {rested_line}, {board_note}
 msgid "Motel, {grouped} dollars. {rested_line}{board_note}"
 msgstr ""
-
-msgid "Sleep 10 hours"
-msgstr "10 saat uyu"
 
 msgid "Home base relocation is not available here."
 msgstr ""
@@ -51797,6 +51890,16 @@ msgstr "{count} santimetre"
 
 msgid "{count} centimeter"
 msgstr "{count} santimetre"
+
+#~ msgid "inert"
+#~ msgstr "durağan"
+
+#~ msgid ""
+#~ "Scenario staged: {name} at {the_city} terminal, level {level}, {deliveries} "
+#~ "deliveries, {grouped} dollars, {business_status}."
+#~ msgstr ""
+#~ "Senaryo hazır: {name}, {the_city} terminali, seviye {level}, {deliveries} "
+#~ "teslimat, {grouped} dolar, {business_status}."
 
 #~ msgid ", {sleeps} 10-hour sleep{s_ending}"
 #~ msgstr ", {sleeps} kez 10 saatlik uyku"

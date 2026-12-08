@@ -13,6 +13,7 @@ pub mod career_training;
 pub mod cargo_condition;
 pub mod carrier_fleet;
 pub mod carrier_home;
+pub mod carrier_home_time;
 pub mod carrier_move;
 pub mod carriers;
 pub mod carryover;

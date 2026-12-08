@@ -9942,6 +9942,9 @@ msgid "Truck: none. You have no carrier, so no tractor is assigned to you."
 msgstr ""
 "Xe: chưa có. Bạn chưa có hãng vận tải nên chưa được giao xe đầu kéo."
 
+msgid "working"
+msgstr ""
+
 msgid "Finish your current load before changing carriers."
 msgstr ""
 
@@ -10006,10 +10009,6 @@ msgstr "toàn quốc"
 #. placeholders: {name}, {name2}
 msgid "{name} {name2} terminal"
 msgstr ""
-
-# same as English
-msgid "inert"
-msgstr "inert"
 
 msgid "dan"
 msgstr "dan"
@@ -12799,6 +12798,10 @@ msgstr "nhà bạn ở Buffalo"
 msgid "Hand Back"
 msgstr ""
 
+#. placeholders: {f}, {f2}
+msgid "{f} dollars per move, {f2} percent on-time bonus"
+msgstr ""
+
 #. placeholders: {f}, {f2}, {f3}, {f4}
 msgid ""
 "{f} percent pay share, {f2} dollars per mile floor, {f3} dollar stop pay, "
@@ -12809,6 +12812,9 @@ msgstr ""
 
 msgid "more short training loads"
 msgstr "nhiều chuyến ngắn tập lái hơn"
+
+msgid "more local short-haul loads"
+msgstr ""
 
 msgid "more same-region lanes"
 msgstr "nhiều tuyến trong vùng hơn"
@@ -13025,6 +13031,26 @@ msgstr ""
 #. placeholders: {max}, {area}
 msgid "Loads of up to {max} miles in {area}."
 msgstr "Đơn hàng dài tới {max} dặm trong {area}."
+
+#. placeholders: {area}
+#. one sentence of a longer line
+msgid "A local company-driver start in {area}."
+msgstr ""
+
+#. placeholders: {area}, {wages}, {equipment}
+msgid ""
+"A local company-driver start in {area}. Dispatch favors shorter runs. Pay: "
+"{wages}. {equipment}"
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Dispatch favors shorter runs."
+msgstr ""
+
+#. placeholders: {wages}
+#. one sentence of a longer line
+msgid "Pay: {wages}."
+msgstr ""
 
 #. placeholders: {tier}, {area}, {max}, {equipment}
 msgid ""
@@ -19858,6 +19884,12 @@ msgstr ""
 msgid "blank"
 msgstr ""
 
+#. placeholders: {key}, {driver_city}, {current_city}, {home_terminal_city}
+msgid ""
+"{key}; driver_city {driver_city}; truck_city {current_city}; terminal_city "
+"{home_terminal_city}"
+msgstr ""
+
 #. placeholders: {i}
 msgid "job {i}"
 msgstr "đơn hàng {i}"
@@ -19988,13 +20020,19 @@ msgstr ""
 msgid " The message at start is open; listen for it."
 msgstr ""
 
-#. placeholders: {name}, {the_city}, {level}, {deliveries}, {grouped}, {business_status}
-msgid ""
-"Scenario staged: {name} at {the_city} terminal, level {level}, {deliveries} "
-"deliveries, {grouped} dollars, {business_status}."
+#. placeholders: {the_city}
+msgid "at {the_city} terminal"
 msgstr ""
-"Đã dàn dựng tình huống: {name} tại trạm {the_city}, cấp {level}, "
-"{deliveries} chuyến giao, {grouped} đô la, {business_status}."
+
+#. placeholders: {where_now}
+msgid "at home in {where_now}"
+msgstr ""
+
+#. placeholders: {name}, {location}, {level}, {deliveries}, {grouped}, {business_status}
+msgid ""
+"Scenario staged: {name} {location}, level {level}, {deliveries} deliveries, "
+"{grouped} dollars, {business_status}."
+msgstr ""
 
 msgid " Touch gestures is open over the terminal; listen for it."
 msgstr " Cử chỉ cảm ứng đang mở trên terminal; hãy lắng nghe."
@@ -23808,6 +23846,10 @@ msgstr "Bạn đang ở {city_name}, {city_state}."
 msgid "Terminal"
 msgstr "Trạm chính"
 
+#. placeholders: {city}
+msgid "Home in {city}"
+msgstr ""
+
 msgid "First-day briefing"
 msgstr "Hướng dẫn ngày đầu"
 
@@ -23919,6 +23961,9 @@ msgstr "Đã nghỉ đủ rồi. Chạm đúp lần nữa để vẫn đi ngủ.
 msgid "Already rested. Enter again to sleep anyway."
 msgstr "Bạn đã nghỉ đủ giấc rồi. Nhấn Enter lần nữa nếu vẫn muốn ngủ."
 
+msgid "sleep at home"
+msgstr ""
+
 msgid "terminal sleep"
 msgstr "ngủ nghỉ tại trạm"
 
@@ -23955,6 +24000,27 @@ msgid ""
 msgstr ""
 "{py_capitalize} đã chấp hành xong, CDL không còn vướng. Bây giờ là "
 "{clock_text}, {time_of_day}."
+
+#. one sentence of a longer line
+msgid "The clock jumps to the day it ends."
+msgstr "Đồng hồ nhảy tới ngày kết thúc."
+
+#. placeholders: {status_noun}
+#. one sentence of a longer line
+msgid "Waits out the {status_noun} in one go."
+msgstr "Chờ hết {status_noun} một lần."
+
+#. placeholders: {status_noun}
+msgid ""
+"Waits out the {status_noun} in one go. The clock jumps to the day it ends. "
+"Your money, truck and record stay as they are."
+msgstr ""
+"Chờ hết {status_noun} một lần. Đồng hồ nhảy tới ngày kết thúc. Tiền, xe và "
+"hồ sơ của bạn giữ nguyên."
+
+#. one sentence of a longer line
+msgid "Your money, truck and record stay as they are."
+msgstr "Tiền, xe và hồ sơ của bạn giữ nguyên."
 
 #. placeholders: {former}
 msgid "{former} ended your employment over your safety record."
@@ -24205,9 +24271,6 @@ msgstr "Mất {f} phút làm việc."
 msgid "Clock, career day, and the conditions outside."
 msgstr "Giờ hiện tại, ngày sự nghiệp và thời tiết bên ngoài."
 
-msgid "Logbook"
-msgstr "Nhật ký hành trình"
-
 msgid "Recent logbook entries."
 msgstr "Các mục nhật ký hành trình gần đây."
 
@@ -24224,12 +24287,6 @@ msgstr "Lưu game"
 msgid "Saves the career."
 msgstr "Lưu lại tiến trình sự nghiệp."
 
-msgid "Settings"
-msgstr "Cài đặt"
-
-msgid "Quit to main menu"
-msgstr "Thoát về menu chính"
-
 msgid "Save your career and return to the title menu."
 msgstr "Lưu sự nghiệp và quay về menu chính."
 
@@ -24240,27 +24297,6 @@ msgstr ""
 
 msgid "The next career objective and the dispatch it suggests."
 msgstr "Mục tiêu sự nghiệp tiếp theo và chuyến điều phối gợi ý."
-
-#. one sentence of a longer line
-msgid "The clock jumps to the day it ends."
-msgstr "Đồng hồ nhảy tới ngày kết thúc."
-
-#. placeholders: {status_noun}
-#. one sentence of a longer line
-msgid "Waits out the {status_noun} in one go."
-msgstr "Chờ hết {status_noun} một lần."
-
-#. placeholders: {status_noun}
-msgid ""
-"Waits out the {status_noun} in one go. The clock jumps to the day it ends. "
-"Your money, truck and record stay as they are."
-msgstr ""
-"Chờ hết {status_noun} một lần. Đồng hồ nhảy tới ngày kết thúc. Tiền, xe và "
-"hồ sơ của bạn giữ nguyên."
-
-#. one sentence of a longer line
-msgid "Your money, truck and record stay as they are."
-msgstr "Tiền, xe và hồ sơ của bạn giữ nguyên."
 
 msgid ""
 "Removes this career's save from this computer and its cloud backups from "
@@ -24296,6 +24332,65 @@ msgstr ""
 msgid "The backup will keep retrying in the background."
 msgstr "Quá trình sao lưu sẽ tiếp tục thử lại ở chế độ nền."
 
+msgid "Park at the terminal and go home"
+msgstr ""
+
+msgid "Leave the truck at your carrier terminal and go to your home city."
+msgstr ""
+
+msgid "Park the truck at home"
+msgstr ""
+
+msgid ""
+"Your carrier lets you park here for home time. Return the truck to the "
+"terminal when you go back to work."
+msgstr ""
+
+#. placeholders: {home}
+#. one sentence of a longer line
+msgid "You're home in {home}."
+msgstr ""
+
+#. placeholders: {home}
+msgid "You're home in {home}. Your truck is parked at home."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Your truck is parked at home."
+msgstr ""
+
+#. placeholders: {home}, {name}
+msgid "You're home in {home}. Your truck is parked at {name}."
+msgstr ""
+
+#. placeholders: {name}
+#. one sentence of a longer line
+msgid "Your truck is parked at {name}."
+msgstr ""
+
+msgid "Return to work"
+msgstr ""
+
+msgid ""
+"Return to your carrier terminal. If your truck is at home, take it back "
+"with you."
+msgstr ""
+
+msgid "Sleep 10 hours"
+msgstr "Ngủ 10 giờ"
+
+msgid "Rest off duty at home."
+msgstr ""
+
+msgid "Logbook"
+msgstr "Nhật ký hành trình"
+
+msgid "Settings"
+msgstr "Cài đặt"
+
+msgid "Quit to main menu"
+msgstr "Thoát về menu chính"
+
 msgid "Not enough money for a motel room."
 msgstr ""
 
@@ -24313,9 +24408,6 @@ msgstr ""
 #. placeholders: {grouped}, {rested_line}, {board_note}
 msgid "Motel, {grouped} dollars. {rested_line}{board_note}"
 msgstr ""
-
-msgid "Sleep 10 hours"
-msgstr "Ngủ 10 giờ"
 
 msgid "Home base relocation is not available here."
 msgstr ""
@@ -52502,6 +52594,17 @@ msgstr "{count} xen-ti-mét"
 
 msgid "{count} centimeter"
 msgstr "{count} xen-ti-mét"
+
+# same as English
+#~ msgid "inert"
+#~ msgstr "inert"
+
+#~ msgid ""
+#~ "Scenario staged: {name} at {the_city} terminal, level {level}, {deliveries} "
+#~ "deliveries, {grouped} dollars, {business_status}."
+#~ msgstr ""
+#~ "Đã dàn dựng tình huống: {name} tại trạm {the_city}, cấp {level}, "
+#~ "{deliveries} chuyến giao, {grouped} đô la, {business_status}."
 
 #~ msgid ", {sleeps} 10-hour sleep{s_ending}"
 #~ msgstr ", {sleeps} giấc ngủ 10 giờ"

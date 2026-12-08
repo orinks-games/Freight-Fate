@@ -58,15 +58,14 @@ impl<'w> JobBoard<'w> {
         carrier.lane_cap_mi(level_cap, end(origin), end(destination))
     }
 
-    /// The carrier's run band ceiling where it caps this lane, `None` where
-    /// the level alone does (`Carrier::lane_band_max_mi`), and always `None`
-    /// for a driver on their own authority, who has no run band.
-    pub(crate) fn lane_band_max_mi(
+    /// The carrier's band, except on a highway lane the level alone caps or
+    /// a driver on their own authority who has no run band.
+    fn lane_run_band(
         &self,
         carrier_key: &str,
         origin: &str,
         destination: &str,
-    ) -> Option<f64> {
+    ) -> Option<&'static crate::models::carriers::RunBand> {
         let carrier = self.carrier_record(carrier_key)?;
         let end = |key: &str| {
             let (country, state_code) = self
@@ -80,7 +79,32 @@ impl<'w> JobBoard<'w> {
                 state_code,
             }
         };
-        carrier.lane_band_max_mi(end(origin), end(destination))
+        carrier
+            .lane_band_max_mi(end(origin), end(destination))
+            .map(|_| &carrier.run_band)
+    }
+
+    pub(crate) fn lane_band_max_mi(
+        &self,
+        carrier_key: &str,
+        origin: &str,
+        destination: &str,
+    ) -> Option<f64> {
+        self.lane_run_band(carrier_key, origin, destination)
+            .map(|band| band.max_mi)
+    }
+
+    pub(crate) fn meets_run_minimum(
+        &self,
+        carrier_key: &str,
+        origin: &str,
+        destination: &str,
+        freight_mi: f64,
+    ) -> bool {
+        !self.enforce_run_band
+            || self
+                .lane_run_band(carrier_key, origin, destination)
+                .is_none_or(|band| freight_mi >= band.min_mi)
     }
 
     /// Whether this carrier may send a load from `origin` to `destination`

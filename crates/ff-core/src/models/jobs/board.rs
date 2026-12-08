@@ -228,6 +228,9 @@ pub struct JobBoard<'w> {
     ferries_off: bool,
     /// The driver's answer to the lane law; `None` asks the carrier key.
     lane_authority: Option<LaneAuthority>,
+    /// An identified carrier's run band applies; a board without an employer
+    /// uses the generic distance progression and default dispatch style.
+    enforce_run_band: bool,
     /// Regional freight geography market identity (`(seed as u64, day)`).
     market_seed: Option<u64>,
     market_day: Option<i64>,
@@ -260,6 +263,7 @@ impl<'w> JobBoard<'w> {
             ferry_clock: None,
             ferries_off: false,
             lane_authority: None,
+            enforce_run_band: false,
             market_seed: None,
             market_day: None,
             game_hours: None,
@@ -440,6 +444,7 @@ impl<'w> JobBoard<'w> {
             .candidates_for(&city, carrier_key)
             .into_iter()
             .filter(|c| c.1 >= MIN_JOB_DISTANCE_MI)
+            .filter(|c| self.meets_run_minimum(carrier_key, &city, &c.0, c.1))
             .filter(|c| self.city_has_freight_receiver(&c.0))
             .filter(|c| self.lane_cap_mi(level, carrier_key, &city, &c.0).is_some())
             .filter(|c| self.run_out_has_load_home(level, carrier_key, &city, &c.0, &held))
@@ -447,10 +452,9 @@ impl<'w> JobBoard<'w> {
         let cap = self.distance_cap_for_board(level, carrier_key);
         // Each lane's cap is the tighter of the level cap and the carrier's
         // run-band max, except a highway run out of or into its home state,
-        // which the level alone caps (`lane_cap_mi`). The run-band *min* is
-        // stored on the carrier for slice 4 lane-area enforcement; applying
-        // it here would wipe short national boards (Northstar 400–3000)
-        // that rookies still need.
+        // which the level alone caps (`lane_cap_mi`). If no lane fits the
+        // level cap, the existing nearest-lane fallback still stays above
+        // the carrier's minimum, including on rookie national boards.
         let mut reachable: Vec<Candidate> = candidates
             .iter()
             .filter(|c| {
@@ -842,15 +846,16 @@ impl<'w> JobBoard<'w> {
             .unwrap_or_else(|| self.distance_cap_for_board(level, carrier_key))
             .max(1.0);
         let dispatch = self.dispatch_profile(carrier_key);
-        if dispatch.short_haul_bias != 0.0 {
+        let short_haul_bias = dispatch.short_haul_bias + dispatch.local_short_haul_bias;
+        if short_haul_bias != 0.0 {
             let short_factor = (1.0 - miles.min(cap) / cap).max(0.0);
-            weight *= 1.0 + dispatch.short_haul_bias * short_factor;
+            weight *= 1.0 + short_haul_bias * short_factor;
         }
         if dispatch.long_haul_bias != 0.0 {
             let long_factor = (miles / cap).min(1.0);
             weight *= 1.0 + dispatch.long_haul_bias * long_factor;
         }
-        if level >= PREMIUM_LANE_LEVEL {
+        if level >= PREMIUM_LANE_LEVEL && dispatch.local_short_haul_bias == 0.0 {
             // Premium-lane seniority: dispatch shows the long freight first.
             weight *= 1.0 + PREMIUM_LANE_LONG_HAUL_BIAS * (miles / cap).min(1.0);
         }

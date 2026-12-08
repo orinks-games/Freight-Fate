@@ -5038,8 +5038,8 @@ is in the [detailed roadmap](docs/roadmap-details.md#deferred-past-20-owner-2026
 There is no separate 1.10 release: the working-week-and-home slate that
 was planned under that number is the opening slice of 2.0, on the
 `feat/career-2.0` branch. The ELD and home-terminal foundations are built;
-the restart choice is built; home-time behavior and the local working week are not
-complete. `docs/eld-home-terminal-design.md` remains a design reference,
+the restart choice, carrier home-time parking, and local per-move dispatch
+are built. `docs/eld-home-terminal-design.md` remains a design reference,
 but its Python paths, missing-home-field description, and old migration
 proposal predate the current Rust implementation. Use the status below
 for what is actually on this branch.
@@ -5185,7 +5185,7 @@ remain planned or explicitly deferred.
 
 <a id="career-carriers-slices-24"></a>
 
-### Career carriers (slices 1–3 built; slice 4 planned)
+### Career carriers (slices 1–4 built)
 
 Slice 1 landed tiers, `data/carriers.json`, carrier-owned home terminals
 ("{Carrier} {City} terminal"), the hub's "parked at" rule, and the
@@ -5195,8 +5195,9 @@ enforce it: region, then offerable home city, then the carriers hiring
 there, with the truck starting at that carrier's terminal. Slice 3 is also
 landed: the catalog had **24 carriers: 3 national, 18 regional, and
 3 local**. The 2.0 carrier spread (brief 12, 2026-11-22) takes it to **54:
-6 national, 32 regional, 16 local**. `home_time_policy` remains `inert` for
-all of them.
+6 national, 32 regional, 16 local**. Local carriers allow parking at home;
+other carriers require their terminal. Parking permission is not a promise
+of a weekly return schedule.
 
 Automated evidence: [`carrier_slice3.rs`](crates/ff-core/tests/it/carrier_slice3.rs)
 checks the catalog, hiring areas, coverage, terminal cities, and fallback
@@ -5213,24 +5214,24 @@ in the audited Windows run.
 - [x] **Slice 2: the home-base picker lists only offerable cities.** Only
       cities where `is_offerable_home_city` is true (some carrier hires
       there) appear in the start picker.
-- [ ] **Partial: carrier home-time behavior.** The picked `home_city`
-      already persists separately from the terminal. The remaining plan is
-      to park the truck at the terminal (or at home if the carrier allows it)
-      while the driver goes to the home city. The terminal
-      city must never silently become the driver's home. Parking permission,
-      going home, and returning to work are not yet implemented.
+- [x] **Carrier home-time parking.** Park the truck at the carrier terminal
+      and go to the career's chosen home city, or park at home if the carrier
+      allows it. Sleep and restarts at home count as off duty. Return to work
+      at the terminal; if the truck is at home in another city, drive it back.
+      An older career without a chosen home does not use the terminal as home.
 
-- [ ] **Run-band minimum is deferred to carrier slice 4.** `run_band_mi.min`
-      is stored per carrier but not applied on the board; only the max folds
-      into the distance cap today. Slice 4 (board lane area) enforces it.
-- [ ] **Slice 4: hourly or per-move pay for local carriers.** Local pickup
-      and delivery and port drayage are not paid by the mile; Des Plaines
-      River Cartage, Basin Harbor Drayage, and Knik Arm Cartage use the
-      per-mile company pay plan today.
-- [ ] **Slice 4: a short-haul board bias for locals under its own
-      setting.** Locals carry no `short_haul_bias` today because that
-      setting's spoken summary says "training loads"; give locals their own
-      short-haul setting and summary instead of reusing it.
+- [x] **Slice 4: run-band minimum.** Posted carrier freight respects
+      `run_band_mi.min`, including ferries (freight miles) and destination
+      requests. When the level cap leaves no qualifying road lanes, the
+      existing nearest-lane fallback stays above the carrier minimum.
+      Highway runs out of or into their configured home state still use the
+      level cap alone. Independents have no carrier band.
+- [x] **Slice 4: per-move pay for local carriers.** Local freight pays a
+      fixed base per completed move, with the applicable driver bonuses on
+      that base. Assigned empty moves use the reduced reposition rate.
+- [x] **Slice 4: a short-haul board bias for locals.** Their dedicated
+      setting and spoken summary favor local short-haul loads, not training
+      loads.
 - [x] **The 16 regionals plus an Alaska regional.** Slice 3: sixteen new
       regionals join Prairie Link, Chatanika Freight Lines hires across
       Alaska out of Anchorage and Fairbanks, and three locals (Des Plaines
@@ -5251,8 +5252,7 @@ in the audited Windows run.
       nearby carrier and preserves the old-save blank-home rule.
 - [x] **Loonwater terminal-span decision recorded: keep Bismarck.** Its
       terminals span 636 air mi to Green Bay; terminal span is not run
-      length. The regional 600 mi maximum is enforced. The stored 150 mi
-      minimum is still deferred to slice 4, as above (slice 3 plan, §11).
+      length. The regional 150–600 mi band is enforced in the lane draw.
 - [x] **Fairbanks terminal: no world pin needed; carrier-owned terminal.**
       Home terminals are carrier-owned yards synthesized from
       `terminal_city_keys` ("Chatanika Freight Lines Fairbanks terminal"),
@@ -5337,9 +5337,12 @@ in the audited Windows run.
       Great Lakes Training and Summit Value say "national company driver",
       Prairie Link "regional company driver", and their summaries no longer
       repeat it (director's wording, 2026-11-22).
-- [ ] **Great Lakes Training `short_haul_bias` 0.8 conflicts with its 400 mi
-      national run band.** The dispatch bias asks for short rookie loads the
-      band minimum would forbid once enforced. Revisit in slice 4.
+- [x] **Great Lakes Training leaves room for shorter rookie loads.**
+      Its run band starts at 250 miles, so the training bias still has lanes
+      inside the standard rookie cap.
+- [ ] **Show per-move company pay on the carrier website (Found along the
+      way).** The game exports the local rate; carrier pages should display
+      it in place of per-mile terms.
 - [ ] **Knik Arm Cartage runs thin: two cities in its 25-150 mi band.**
       The next AK map adds for an Anchorage local are the Kenai Peninsula
       (Soldotna/Kenai, about 147 road mi) and Seward (about 125 road mi),

@@ -15,7 +15,6 @@
 use crate::data::ferries::{FerryData, FerryRoute};
 use crate::data::world::World;
 use crate::models::market::Market;
-use crate::models::start_options::pay_plan_for_key;
 use crate::music::crc32;
 use crate::pyfmt::round_py_n;
 use crate::sim::ferry::{
@@ -26,7 +25,7 @@ use super::board::{reachable_cities, Candidate, JobBoard, OfferOptions};
 use super::cargo_type;
 use super::deadline::{required_hours, route_drive_hours};
 use super::ferry_lane::FerryLoad;
-use super::{make_reposition_job, Job, ASSIGNED_REPOSITION_PAY_FRACTION, MIN_JOB_DISTANCE_MI};
+use super::{assigned_reposition_pay, make_reposition_job, Job, MIN_JOB_DISTANCE_MI};
 
 /// Fewer loads than this that the driver can actually take, and the board
 /// is thin. Three is the smallest board that still reads as a choice.
@@ -196,7 +195,6 @@ pub fn best_relay(
     nearby: &[Candidate],
 ) -> Option<RelayLoad> {
     let here = world.resolve_city_key(request.here);
-    let plan = pay_plan_for_key(request.carrier_key);
     let mut best: Option<RelayLoad> = None;
     for (city, _, _) in relay_towns(world, &here, nearby, request.level) {
         if !request.may_run(world, &here, city) {
@@ -211,10 +209,7 @@ pub fn best_relay(
             continue;
         }
         let deadhead_h = route_drive_hours(Some(&deadhead), 0.0, Some(world));
-        let deadhead_pay = round_py_n(
-            deadhead_mi * plan.min_per_mile * ASSIGNED_REPOSITION_PAY_FRACTION,
-            2,
-        );
+        let deadhead_pay = assigned_reposition_pay(deadhead_mi, request.carrier_key);
         let seed = request.seed ^ i64::from(crc32(city.as_bytes()));
         let mut board = JobBoard::new(world, Some(seed), None);
         board.standard_only = true;
@@ -298,6 +293,7 @@ pub fn relay_load(
     // (2026-09-28). The board's hours fit and the departure check already
     // count the deadhead.
     relay.job.pay = round_py_n(relay.job.pay + relay.deadhead_pay, 2);
+    relay.job.relay_deadhead_pay = relay.deadhead_pay;
     Some(relay)
 }
 
@@ -522,6 +518,23 @@ mod tests {
         assert_eq!(again.job.origin, relay.job.origin);
         assert_eq!(again.job.destination, relay.job.destination);
         assert_eq!(again.job.pay, relay.job.pay);
+    }
+
+    #[test]
+    fn local_relay_pays_for_the_empty_move_after_reload() {
+        use crate::models::business::company_driver_pay;
+        use crate::models::jobs::{job_from_payload, job_payload};
+        let world = get_world();
+        let mut request = request("Joliet", &[]);
+        request.carrier_key = Some("des_plaines_cartage");
+        let relay = relay_load(world, &request, &[], &nearby(world, "Joliet"))
+            .expect("local relay available");
+        let job = job_from_payload(&job_payload(&relay.job)).unwrap();
+        assert_eq!(relay.deadhead_pay, 126.0);
+        assert_eq!(
+            company_driver_pay(&job, job.pay, true, request.carrier_key, None, None),
+            342.30
+        );
     }
 
     #[test]

@@ -8696,6 +8696,9 @@ msgstr "卡车：{truck}，{label}，由承运商分配。到{min_level}级时�
 msgid "Truck: none. You have no carrier, so no tractor is assigned to you."
 msgstr "卡车：无。你没有承运商，所以没有给你分配牵引车。"
 
+msgid "working"
+msgstr ""
+
 msgid "Finish your current load before changing carriers."
 msgstr ""
 
@@ -8758,10 +8761,6 @@ msgstr "全国性"
 #. placeholders: {name}, {name2}
 msgid "{name} {name2} terminal"
 msgstr ""
-
-# same as English
-msgid "inert"
-msgstr "inert"
 
 msgid "dan"
 msgstr "dan"
@@ -11280,6 +11279,10 @@ msgstr "你在Buffalo的家"
 msgid "Hand Back"
 msgstr ""
 
+#. placeholders: {f}, {f2}
+msgid "{f} dollars per move, {f2} percent on-time bonus"
+msgstr ""
+
 #. placeholders: {f}, {f2}, {f3}, {f4}
 msgid ""
 "{f} percent pay share, {f2} dollars per mile floor, {f3} dollar stop pay, "
@@ -11288,6 +11291,9 @@ msgstr "分成百分之{f}，每英里保底{f2}美元，每个停靠点{f3}美�
 
 msgid "more short training loads"
 msgstr "更多短途培训货物"
+
+msgid "more local short-haul loads"
+msgstr ""
 
 msgid "more same-region lanes"
 msgstr "更多同区域线路"
@@ -11473,6 +11479,26 @@ msgstr ""
 #. placeholders: {max}, {area}
 msgid "Loads of up to {max} miles in {area}."
 msgstr "{area}内，货运里程最长{max}英里。"
+
+#. placeholders: {area}
+#. one sentence of a longer line
+msgid "A local company-driver start in {area}."
+msgstr ""
+
+#. placeholders: {area}, {wages}, {equipment}
+msgid ""
+"A local company-driver start in {area}. Dispatch favors shorter runs. Pay: "
+"{wages}. {equipment}"
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Dispatch favors shorter runs."
+msgstr ""
+
+#. placeholders: {wages}
+#. one sentence of a longer line
+msgid "Pay: {wages}."
+msgstr ""
 
 #. placeholders: {tier}, {area}, {max}, {equipment}
 msgid ""
@@ -17886,6 +17912,12 @@ msgstr ""
 msgid "blank"
 msgstr ""
 
+#. placeholders: {key}, {driver_city}, {current_city}, {home_terminal_city}
+msgid ""
+"{key}; driver_city {driver_city}; truck_city {current_city}; terminal_city "
+"{home_terminal_city}"
+msgstr ""
+
 #. placeholders: {i}
 msgid "job {i}"
 msgstr "任务 {i}"
@@ -17998,13 +18030,19 @@ msgstr ""
 msgid " The message at start is open; listen for it."
 msgstr ""
 
-#. placeholders: {name}, {the_city}, {level}, {deliveries}, {grouped}, {business_status}
-msgid ""
-"Scenario staged: {name} at {the_city} terminal, level {level}, {deliveries} "
-"deliveries, {grouped} dollars, {business_status}."
+#. placeholders: {the_city}
+msgid "at {the_city} terminal"
 msgstr ""
-"场景已布置：{name}，位于{the_city}基地，{level}级，送货{deliveries}次，{grouped}美元，{business_s"
-"tatus}。"
+
+#. placeholders: {where_now}
+msgid "at home in {where_now}"
+msgstr ""
+
+#. placeholders: {name}, {location}, {level}, {deliveries}, {grouped}, {business_status}
+msgid ""
+"Scenario staged: {name} {location}, level {level}, {deliveries} deliveries, "
+"{grouped} dollars, {business_status}."
+msgstr ""
 
 msgid " Touch gestures is open over the terminal; listen for it."
 msgstr " 触控手势已在基地界面上打开；请留意播报。"
@@ -21554,6 +21592,10 @@ msgstr "你在{city_name}，{city_state}。"
 msgid "Terminal"
 msgstr "场站"
 
+#. placeholders: {city}
+msgid "Home in {city}"
+msgstr ""
+
 msgid "First-day briefing"
 msgstr "第一天简报"
 
@@ -21661,6 +21703,9 @@ msgstr "已经休息好了。仍要睡觉请再次双击。"
 msgid "Already rested. Enter again to sleep anyway."
 msgstr "已经休息过。仍要睡觉，请再次按Enter。"
 
+msgid "sleep at home"
+msgstr ""
+
 msgid "terminal sleep"
 msgstr "在基地睡觉"
 
@@ -21695,6 +21740,25 @@ msgstr "{py_capitalize}已服满，CDL恢复正常。"
 msgid ""
 "{py_capitalize} served, CDL clear. It is {clock_text}, {time_of_day}."
 msgstr "{py_capitalize}已服满，CDL恢复正常。现在是{clock_text}，{time_of_day}。"
+
+#. one sentence of a longer line
+msgid "The clock jumps to the day it ends."
+msgstr "时钟直接跳到它结束的那天。"
+
+#. placeholders: {status_noun}
+#. one sentence of a longer line
+msgid "Waits out the {status_noun} in one go."
+msgstr "一次性等完{status_noun}。"
+
+#. placeholders: {status_noun}
+msgid ""
+"Waits out the {status_noun} in one go. The clock jumps to the day it ends. "
+"Your money, truck and record stay as they are."
+msgstr "一次性等完{status_noun}。时钟直接跳到它结束的那天。你的钱、卡车和记录都保持原样。"
+
+#. one sentence of a longer line
+msgid "Your money, truck and record stay as they are."
+msgstr "你的钱、卡车和记录都保持原样。"
 
 #. placeholders: {former}
 msgid "{former} ended your employment over your safety record."
@@ -21908,9 +21972,6 @@ msgstr "值班{f}分钟。"
 msgid "Clock, career day, and the conditions outside."
 msgstr "时钟、职业天数和外面的天气状况。"
 
-msgid "Logbook"
-msgstr "驾驶日志"
-
 msgid "Recent logbook entries."
 msgstr "最近的值班状态记录条目。"
 
@@ -21925,12 +21986,6 @@ msgstr "保存游戏"
 msgid "Saves the career."
 msgstr "保存这段职业生涯。"
 
-msgid "Settings"
-msgstr "设置"
-
-msgid "Quit to main menu"
-msgstr "退出到主菜单"
-
 msgid "Save your career and return to the title menu."
 msgstr "保存你的职业生涯并回到标题菜单。"
 
@@ -21939,25 +21994,6 @@ msgstr "重复承运商、场站、经营成本和第一个目标。"
 
 msgid "The next career objective and the dispatch it suggests."
 msgstr "下一个职业目标，以及它建议的调度。"
-
-#. one sentence of a longer line
-msgid "The clock jumps to the day it ends."
-msgstr "时钟直接跳到它结束的那天。"
-
-#. placeholders: {status_noun}
-#. one sentence of a longer line
-msgid "Waits out the {status_noun} in one go."
-msgstr "一次性等完{status_noun}。"
-
-#. placeholders: {status_noun}
-msgid ""
-"Waits out the {status_noun} in one go. The clock jumps to the day it ends. "
-"Your money, truck and record stay as they are."
-msgstr "一次性等完{status_noun}。时钟直接跳到它结束的那天。你的钱、卡车和记录都保持原样。"
-
-#. one sentence of a longer line
-msgid "Your money, truck and record stay as they are."
-msgstr "你的钱、卡车和记录都保持原样。"
 
 msgid ""
 "Removes this career's save from this computer and its cloud backups from "
@@ -21987,6 +22023,65 @@ msgstr "已经备份过了。云端副本和这台电脑上的存档一致。"
 msgid "The backup will keep retrying in the background."
 msgstr "备份会在后台继续重试。"
 
+msgid "Park at the terminal and go home"
+msgstr ""
+
+msgid "Leave the truck at your carrier terminal and go to your home city."
+msgstr ""
+
+msgid "Park the truck at home"
+msgstr ""
+
+msgid ""
+"Your carrier lets you park here for home time. Return the truck to the "
+"terminal when you go back to work."
+msgstr ""
+
+#. placeholders: {home}
+#. one sentence of a longer line
+msgid "You're home in {home}."
+msgstr ""
+
+#. placeholders: {home}
+msgid "You're home in {home}. Your truck is parked at home."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Your truck is parked at home."
+msgstr ""
+
+#. placeholders: {home}, {name}
+msgid "You're home in {home}. Your truck is parked at {name}."
+msgstr ""
+
+#. placeholders: {name}
+#. one sentence of a longer line
+msgid "Your truck is parked at {name}."
+msgstr ""
+
+msgid "Return to work"
+msgstr ""
+
+msgid ""
+"Return to your carrier terminal. If your truck is at home, take it back "
+"with you."
+msgstr ""
+
+msgid "Sleep 10 hours"
+msgstr "睡10小时"
+
+msgid "Rest off duty at home."
+msgstr ""
+
+msgid "Logbook"
+msgstr "驾驶日志"
+
+msgid "Settings"
+msgstr "设置"
+
+msgid "Quit to main menu"
+msgstr "退出到主菜单"
+
 msgid "Not enough money for a motel room."
 msgstr ""
 
@@ -22004,9 +22099,6 @@ msgstr ""
 #. placeholders: {grouped}, {rested_line}, {board_note}
 msgid "Motel, {grouped} dollars. {rested_line}{board_note}"
 msgstr ""
-
-msgid "Sleep 10 hours"
-msgstr "睡10小时"
 
 msgid "Home base relocation is not available here."
 msgstr ""
@@ -47091,6 +47183,17 @@ msgstr "{count}厘米"
 
 msgid "{count} centimeter"
 msgstr "{count}厘米"
+
+# same as English
+#~ msgid "inert"
+#~ msgstr "inert"
+
+#~ msgid ""
+#~ "Scenario staged: {name} at {the_city} terminal, level {level}, {deliveries} "
+#~ "deliveries, {grouped} dollars, {business_status}."
+#~ msgstr ""
+#~ "场景已布置：{name}，位于{the_city}基地，{level}级，送货{deliveries}次，{grouped}美元，{business_s"
+#~ "tatus}。"
 
 #~ msgid ", {sleeps} 10-hour sleep{s_ending}"
 #~ msgstr ", {sleeps} 10 小时睡眠{s_ending}"

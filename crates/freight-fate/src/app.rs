@@ -579,6 +579,19 @@ impl PlayerInputFrame<'_> {
         }
     }
 
+    pub fn carrier_home_time_state(&self) -> String {
+        match self.app.ctx.profile.as_ref() {
+            Some(p) => format!(
+                "{}; driver_city {}; truck_city {}; terminal_city {}",
+                p.carrier_home_time().key(),
+                p.driver_city(),
+                p.current_city,
+                p.home_terminal_city
+            ),
+            None => "no_career".to_string(),
+        }
+    }
+
     /// The drivers-board duty state and its clocks (`ff_core::online_duty`),
     /// for the agent server's `status`.
     pub fn duty_state(&self) -> String {
@@ -971,11 +984,17 @@ impl PlayerInputFrame<'_> {
             .app
             .ctx
             .world
-            .spoken_city(&profile.current_city, Some(true));
+            .spoken_city(profile.driver_city(), Some(true));
+        let location = if profile.carrier_home_time()
+            == ff_core::models::carrier_home_time::CarrierHomeTime::Working
+        {
+            format!("at {} terminal", ff_core::speech_text::the_city(&where_now))
+        } else {
+            format!("at home in {where_now}")
+        };
         let mut text = format!(
-            "Scenario staged: {} at {} terminal, level {}, {} deliveries, {} dollars, {}.",
+            "Scenario staged: {} {location}, level {}, {} deliveries, {} dollars, {}.",
             profile.name,
-            ff_core::speech_text::the_city(&where_now),
             profile.career.level(),
             profile.career.deliveries,
             ff_core::pyfmt::fmt_grouped(profile.money(), 0),

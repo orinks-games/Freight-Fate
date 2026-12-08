@@ -16,6 +16,7 @@ use ff_core::data::world::World;
 use ff_core::models::business_stage::BusinessStage;
 use ff_core::models::career::LEVEL_XP;
 use ff_core::models::career_ladder::MAX_CAREER_LEVEL;
+use ff_core::models::carrier_home_time::{CarrierHomeTime, HomeTimeEvent};
 use ff_core::models::credentials::credential_keys;
 use ff_core::models::profile::Profile;
 use ff_core::models::trucks::truck_model;
@@ -106,6 +107,7 @@ pub struct Scenario {
     pub carrier: Option<String>,
     /// The driver's home city; `Some("")` blanks it, as on a 1.9 save.
     pub home_city: Option<String>,
+    pub carrier_home_time: Option<CarrierHomeTime>,
     /// The city a 1.9 save records the first delivery loading in;
     /// `Some("")` clears the record.
     pub first_delivery_city: Option<String>,
@@ -724,6 +726,12 @@ impl Scenario {
             border_authority,
             carrier,
             home_city: text_or_blank(args, "home_city")?,
+            carrier_home_time: text_or_blank(args, "carrier_home_time")?
+                .map(|key| {
+                    CarrierHomeTime::from_key(&key)
+                        .ok_or_else(|| format!("unknown carrier_home_time {key}"))
+                })
+                .transpose()?,
             first_delivery_city: text_or_blank(args, "first_delivery_city")?,
             copied_from_1_9: args
                 .get("copied_from_1_9")
@@ -998,6 +1006,13 @@ pub fn apply(ctx: &mut GameContext, scenario: &Scenario) -> Result<Vec<String>, 
     }
     {
         let p = ctx.profile.as_mut().expect("ensured above");
+        if scenario.city.is_some()
+            || scenario.home_city.is_some()
+            || scenario.business.is_some()
+            || scenario.carrier_home_time.is_some()
+        {
+            p.apply_carrier_home_time(world, HomeTimeEvent::ReturnToWork);
+        }
         if let Some(level) = scenario.level {
             let level = level.clamp(1, MAX_CAREER_LEVEL) as usize;
             p.career.xp = LEVEL_XP[level - 1];
@@ -1059,20 +1074,6 @@ pub fn apply(ctx: &mut GameContext, scenario: &Scenario) -> Result<Vec<String>, 
                 format!("Tractors owned: {}.", trucks.join(", "))
             });
         }
-        if let Some(key) = &scenario.carrier {
-            // A start option's key takes the name that start gives.
-            let name = ff_core::models::carriers::carrier(key)
-                .map(|c| c.name.clone())
-                .or_else(|| {
-                    ff_core::models::start_options::all_start_options()
-                        .into_iter()
-                        .find(|option| option.key == *key)
-                        .map(|option| option.carrier_name.to_string())
-                })
-                .unwrap_or_default();
-            p.change_carrier(key, &name);
-            notes.push(format!("Carrier {name}."));
-        }
         for (city, field) in [
             (&scenario.home_city, "home city"),
             (&scenario.first_delivery_city, "first delivery city"),
@@ -1103,6 +1104,19 @@ pub fn apply(ctx: &mut GameContext, scenario: &Scenario) -> Result<Vec<String>, 
                     .insert("home_city".to_string(), Value::from(key));
             }
         }
+        if let Some(key) = &scenario.carrier {
+            let name = ff_core::models::carriers::carrier(key)
+                .map(|c| c.name.clone())
+                .or_else(|| {
+                    ff_core::models::start_options::all_start_options()
+                        .into_iter()
+                        .find(|option| option.key == *key)
+                        .map(|option| option.carrier_name.to_string())
+                })
+                .unwrap_or_default();
+            p.change_carrier(key, &name);
+            notes.push(format!("Carrier {name}."));
+        }
         if scenario.copied_from_1_9 {
             p.carryover = ff_core::models::carryover::Carryover::Native;
             p.carry_over_from_1_9();
@@ -1115,6 +1129,22 @@ pub fn apply(ctx: &mut GameContext, scenario: &Scenario) -> Result<Vec<String>, 
         if let Some(state) = scenario.carryover {
             p.carryover = state;
             notes.push(format!("Carry-over {}.", state.key()));
+        }
+        if let Some(state) = scenario.carrier_home_time {
+            let event = match state {
+                CarrierHomeTime::Working => None,
+                CarrierHomeTime::AtHomeTruckAtTerminal => {
+                    Some(HomeTimeEvent::ParkAtTerminalAndGoHome)
+                }
+                CarrierHomeTime::AtHomeTruckAtHome => Some(HomeTimeEvent::ParkAtHomeAndGoHome),
+            };
+            if event.is_some_and(|event| !p.apply_carrier_home_time(world, event)) {
+                return Err(format!(
+                    "cannot stage carrier_home_time {} with this carrier, home and truck city",
+                    state.key()
+                ));
+            }
+            notes.push(format!("Carrier home time {}.", state.key()));
         }
         if let Some(endorsements) = &scenario.endorsements {
             p.career.purchased_endorsements = endorsements.clone();
