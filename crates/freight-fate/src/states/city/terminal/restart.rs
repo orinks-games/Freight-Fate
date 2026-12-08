@@ -24,12 +24,13 @@ pub(super) fn at_home_terminal(ctx: &GameContext) -> bool {
 
 fn at_home_for_restart(ctx: &GameContext) -> bool {
     let p = profile(ctx);
-    home_base::is_at_home_for_restart(
-        ctx.world,
-        &p.current_city,
-        &p.home_city,
-        &p.home_terminal_city,
-    )
+    p.carrier_home_time() != CarrierHomeTime::Working
+        || home_base::is_at_home_for_restart(
+            ctx.world,
+            &p.current_city,
+            &p.home_city,
+            &p.home_terminal_city,
+        )
 }
 
 impl CityMenuState {
@@ -98,7 +99,12 @@ impl CityMenuState {
             p.game_hours += offer.minutes() / 60.0;
             (before_fatigue, start, p.game_hours)
         };
-        let duty_status = place.duty_status();
+        let at_home = profile(ctx).carrier_home_time() != CarrierHomeTime::Working;
+        let duty_status = if at_home {
+            "off_duty"
+        } else {
+            place.duty_status()
+        };
         record_city_duty(ctx, duty_status, start, end, "cycle restart");
         {
             let p = profile_mut(ctx);
@@ -116,7 +122,7 @@ impl CityMenuState {
         let zone = local_zone(ctx);
         let hour = to_local(profile(ctx).game_hours, zone).rem_euclid(24.0);
         let rested_line = offer.rested_line(&clock_text(hour), time_of_day(hour));
-        let board_note = if was_blocked {
+        let board_note = if was_blocked && !at_home {
             " Dispatch board open."
         } else {
             ""

@@ -17,6 +17,8 @@
 
 ### Added
 
+- **Company drivers can go home without moving their truck from the terminal.** When your carrier allows home parking, bring the truck back when work resumes.
+- **Local carriers pay per move and favor shorter runs on their dispatch boards.**
 - **Dispatch boards and lane pay now follow regional freight supply and seasons.** Busier outbound regions post fuller boards, while thinner markets pay more coming in.
 - **Market watch now notes regional freight conditions and seasonal shifts for your region.** Open the dispatch board or press Tab to hear them.
 - **Dispatch now offers planned two-load tours from level 3.** Accept both legs together or just the first, and the second leg waits on the destination dispatch board.
@@ -131,6 +133,7 @@
 
 ### Changed
 
+- **Carrier dispatch boards now honor their minimum haul distance.**
 - **Relaxed hours of service is now the default, with hours planning hints turned on.** It enforces daily driving limits and the 30-minute break without a duty window or 70-hour cycle.
 - **Road hazards now have their own setting under Difficulty and hours of service.** Existing Relaxed profiles keep rare hazards, while new profiles start on normal.
 - **Cycle restarts are free at your home city or home terminal, and cost a motel room on the road.** A free parking-lot restart stays open if you are short on cash.

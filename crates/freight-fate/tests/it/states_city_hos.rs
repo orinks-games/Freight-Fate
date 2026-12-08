@@ -779,7 +779,7 @@ fn warn_sleep_and_reopen(app: &mut TestApp, xp: f64) -> (Job, i64, i64) {
     // is taken on Enter and leaves the board.
     let mut order: Vec<usize> = with_state::<JobBoardState, _>(app, |b, _| {
         (0..b.jobs.len())
-            .filter(|i| b.jobs[*i].deadline_covers_rest)
+            .filter(|i| b.jobs[*i].deadline_covers_rest && b.jobs[*i].tour_next_leg.is_none())
             .collect()
     });
     let mut warned = None;
@@ -850,7 +850,11 @@ fn test_the_load_you_sleep_for_is_still_on_the_board_after_the_rest() {
         "{:?}",
         app.main_lines()
     );
-    assert!(profile(&app).active_trip.is_some());
+    assert!(
+        profile(&app).active_trip.is_some(),
+        "{:?}",
+        app.main_lines()
+    );
 }
 
 #[test]

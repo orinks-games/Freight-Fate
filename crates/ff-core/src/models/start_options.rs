@@ -28,11 +28,20 @@ pub struct CompanyPayPlan {
     pub pay_share: f64,
     pub min_per_mile: f64,
     pub stop_pay: f64,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub per_move: Option<f64>,
     pub on_time_bonus_share: f64,
 }
 
 impl CompanyPayPlan {
     pub fn summary(&self) -> String {
+        if let Some(rate) = self.per_move {
+            return format!(
+                "{} dollars per move, {} percent on-time bonus",
+                fmt_f(rate, 0),
+                fmt_f(self.on_time_bonus_share * 100.0, 0),
+            );
+        }
         format!(
             "{} percent pay share, \
              {} dollars per mile floor, \
@@ -50,6 +59,7 @@ impl CompanyPayPlan {
 #[derive(Debug, Clone, Copy, PartialEq, Serialize)]
 pub struct DispatchProfile {
     pub short_haul_bias: f64,
+    pub local_short_haul_bias: f64,
     pub regional_bias: f64,
     pub long_haul_bias: f64,
     pub deadline_slack: f64,
@@ -59,6 +69,7 @@ impl Default for DispatchProfile {
     fn default() -> Self {
         DispatchProfile {
             short_haul_bias: 0.0,
+            local_short_haul_bias: 0.0,
             regional_bias: 0.0,
             long_haul_bias: 0.0,
             deadline_slack: 1.0,
@@ -70,6 +81,7 @@ impl DispatchProfile {
     /// `DispatchProfile()`, usable in a `const`.
     pub const BALANCED: DispatchProfile = DispatchProfile {
         short_haul_bias: 0.0,
+        local_short_haul_bias: 0.0,
         regional_bias: 0.0,
         long_haul_bias: 0.0,
         deadline_slack: 1.0,
@@ -79,6 +91,9 @@ impl DispatchProfile {
         let mut parts: Vec<&str> = Vec::new();
         if self.short_haul_bias != 0.0 {
             parts.push("more short training loads");
+        }
+        if self.local_short_haul_bias != 0.0 {
+            parts.push("more local short-haul loads");
         }
         if self.regional_bias != 0.0 {
             parts.push("more same-region lanes");
@@ -201,6 +216,7 @@ pub const NORTHSTAR_PAY: CompanyPayPlan = CompanyPayPlan {
     pay_share: 0.36,
     min_per_mile: 0.82,
     stop_pay: 175.0,
+    per_move: None,
     on_time_bonus_share: 0.04,
 };
 
@@ -275,6 +291,7 @@ pub const START_OPTIONS: [CareerStartOption; 6] = [
             pay_share: 0.33,
             min_per_mile: 0.74,
             stop_pay: 225.0,
+            per_move: None,
             on_time_bonus_share: 0.02,
         }),
         dispatch: DispatchProfile {
@@ -300,6 +317,7 @@ pub const START_OPTIONS: [CareerStartOption; 6] = [
             pay_share: 0.34,
             min_per_mile: 0.95,
             stop_pay: 130.0,
+            per_move: None,
             on_time_bonus_share: 0.03,
         }),
         cargo_weight_bonus: &[("grain", 0.25), ("farm_inputs", 0.2), ("bulk", 0.15)],
@@ -326,6 +344,7 @@ pub const START_OPTIONS: [CareerStartOption; 6] = [
             pay_share: 0.38,
             min_per_mile: 0.78,
             stop_pay: 150.0,
+            per_move: None,
             on_time_bonus_share: 0.06,
         }),
         cargo_weight_bonus: &[("electronics", 0.2), ("automotive", 0.15), ("parcel", 0.15)],
@@ -349,8 +368,7 @@ pub const START_OPTIONS: [CareerStartOption; 6] = [
 /// `data/carriers.json`, in catalog order. Their pay, dispatch and cargo
 /// knobs come from the carrier record like every company start's; the words
 /// say only what the game does today: the run-band maximum and the lane
-/// area. The band minimum is not enforced yet and home time is inert, so
-/// neither is promised.
+/// area.
 fn generated_start_options() -> &'static [CareerStartOption] {
     static GENERATED: std::sync::OnceLock<Vec<CareerStartOption>> = std::sync::OnceLock::new();
     GENERATED.get_or_init(|| {
@@ -432,6 +450,17 @@ fn generated_start_words(c: &carriers::Carrier, max: &str) -> (String, String, S
             format!(
                 "A {tier} company-driver start in {area}. Dispatch offers loads of up to {max} \
                  miles, and longer runs out of {state} and back as your level rises. {equipment}"
+            ),
+        );
+    }
+    if c.is_local() {
+        let wages = c.company_pay.summary();
+        return (
+            format!("{}: {tier} company driver", c.name),
+            format!("Loads of up to {max} miles in {area}."),
+            format!(
+                "A local company-driver start in {area}. Dispatch favors shorter runs. \
+                 Pay: {wages}. {equipment}"
             ),
         );
     }

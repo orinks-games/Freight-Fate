@@ -313,6 +313,7 @@ fn test_every_carrier_a_save_can_name_has_a_carrier_page() {
     }
     for (key, row) in carriers {
         let plan = pay_plan_for_key(Some(key));
+        assert_eq!(row["pay"]["perMove"].as_f64(), plan.per_move, "{key}");
         assert_eq!(
             row["pay"]["payShare"].as_f64().unwrap(),
             plan.pay_share,

@@ -422,6 +422,35 @@ fn company_pay_uses_the_wage_floor_share_and_trust_bonus() {
 }
 
 #[test]
+fn local_company_pay_pays_the_move_not_the_miles_or_freight_rate() {
+    let carrier = Some("des_plaines_cartage");
+    let base = pay_plan_for_key(carrier).per_move.unwrap();
+    let mut job = Job::new(
+        cargo_type("general").unwrap(),
+        10.0,
+        "Chicago",
+        "Yard",
+        "Gary",
+        35.0,
+        800.0,
+        6.0,
+    );
+    assert_eq!(
+        company_driver_pay(&job, 800.0, false, carrier, None, None),
+        base
+    );
+    job.distance_mi = 125.0;
+    assert_eq!(
+        company_driver_pay(&job, 2200.0, false, carrier, None, None),
+        base
+    );
+    assert_eq!(
+        company_driver_pay(&job, 2200.0, true, carrier, None, None),
+        216.30
+    );
+}
+
+#[test]
 fn test_a_company_driver_who_chose_to_stay_is_not_nudged_toward_the_buy_in() {
     // Owner, 2026-09-03: a driver who does not want the lease had no way to
     // say so, and every terminal visit, board and level-up repeated the

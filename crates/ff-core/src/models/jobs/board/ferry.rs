@@ -179,6 +179,7 @@ impl<'w> JobBoard<'w> {
     ) -> Option<FerryLane> {
         let lanes = self.ferry_lanes(origin);
         let lane = lanes.get(destination)?;
+        let freight_mi = lane.freight_mi(self.world);
         let home = self.run_out_has_load_home(level, carrier_key, origin, destination, held);
         let road = self
             .candidate_set(origin)
@@ -186,13 +187,16 @@ impl<'w> JobBoard<'w> {
             .iter()
             .find(|c| c.0 == destination)
             .map(|c| LaneOption {
-                permitted: home && self.carrier_may_haul(carrier_key, origin, destination),
+                permitted: home
+                    && self.carrier_may_haul(carrier_key, origin, destination)
+                    && self.meets_run_minimum(carrier_key, origin, destination, c.1),
                 miles: c.1,
             });
         let ferry = Some(ferry_option(
-            home && lane.permitted(self.authority_for(carrier_key)),
+            home && lane.permitted(self.authority_for(carrier_key))
+                && self.meets_run_minimum(carrier_key, origin, destination, freight_mi),
             lane.driven_mi(),
-            lane.freight_mi(self.world),
+            freight_mi,
             self.lane_band_max_mi(carrier_key, origin, destination),
         ));
         let cap = self.lane_cap_mi(level, carrier_key, origin, destination);

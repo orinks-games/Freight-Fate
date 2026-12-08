@@ -156,6 +156,7 @@ pub const PROFILE_FIELDS: &[&str] = &[
     "home_terminal_city",
     "parked_facility",
     "home_city",
+    "carrier_home_time",
     "created_line",
     "migration_notice_pending",
     "integrity_modified",
@@ -469,6 +470,7 @@ pub struct Profile {
     /// on careers from before it was recorded. The driver's home, which the
     /// carrier terminal city never silently replaces.
     pub home_city: String,
+    pub(super) carrier_home_time: crate::models::carrier_home_time::CarrierHomeTime,
     // The release line this career was created on. New careers stamp the
     // current line; a save without the field is judged by its save version
     // instead (see is_pre_1_9_save), and pre-1.9 saves never get this far --
@@ -619,6 +621,7 @@ impl Default for Profile {
             home_terminal_city: DEFAULT_CITY.to_string(),
             parked_facility: String::new(),
             home_city: String::new(),
+            carrier_home_time: Default::default(),
             created_line: CREATED_LINE.to_string(),
             migration_notice_pending: false,
             integrity_modified: false,

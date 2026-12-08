@@ -868,6 +868,10 @@ impl AgentPolicy {
                     text.push_str(&format!("\nFERRY LOAD: {load}."));
                 }
                 text.push_str(&format!("\nCARRYOVER: {}.", input.carryover_state()));
+                text.push_str(&format!(
+                    "\nHOME TIME: {}.",
+                    input.carrier_home_time_state()
+                ));
                 text.push_str(&format!("\nDUTY: {}.", input.duty_state()));
             }
             let _ = waiting.reply.send(Ok(text));

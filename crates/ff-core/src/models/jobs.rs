@@ -892,6 +892,12 @@ pub fn normalize_job_cities(job: &mut Job, world: &World) {
 // that one is the driver's own choice to burn fuel, not dispatch's.
 pub const ASSIGNED_REPOSITION_PAY_FRACTION: f64 = 0.6;
 
+fn assigned_reposition_pay(miles: f64, carrier_key: Option<&str>) -> f64 {
+    let plan = pay_plan_for_key(carrier_key);
+    let base = plan.per_move.unwrap_or(miles * plan.min_per_mile);
+    round_py_n(base * ASSIGNED_REPOSITION_PAY_FRACTION, 2)
+}
+
 /// An empty 'bobtail' run to relocate to a nearby city.
 ///
 /// Reuses the normal delivery drive for fuel, weather, and save/resume, but
@@ -918,14 +924,11 @@ pub fn make_reposition_job(
     let miles = round_py_n(route.miles(), 1);
     let dest = world.city(&destination).ok()?;
     let dest_loc = dest.locations.first();
-    let mut pay = 0.0;
-    if assigned {
-        let plan = pay_plan_for_key(carrier_key);
-        pay = round_py_n(
-            miles * plan.min_per_mile * ASSIGNED_REPOSITION_PAY_FRACTION,
-            2,
-        );
-    }
+    let pay = if assigned {
+        assigned_reposition_pay(miles, carrier_key)
+    } else {
+        0.0
+    };
     let mut job = Job::new(
         cargo_type("general").expect("general freight is on the catalog"),
         0.0,

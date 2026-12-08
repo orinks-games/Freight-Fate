@@ -108,6 +108,25 @@ pub(crate) fn relocate_home_base_here(ctx: &mut GameContext) -> Result<String, S
 /// Launch an empty tractor drive from the terminal (commercial reposition or
 /// off-duty owner-operator personal road trip).
 pub(crate) fn launch_empty_drive(ctx: &mut GameContext, dest: &str, personal: bool) {
+    launch_empty_drive_with_departure(ctx, dest, personal, |_| {});
+}
+
+pub(super) fn return_company_truck_to_terminal(ctx: &mut GameContext, dest: &str) {
+    launch_empty_drive_with_departure(ctx, dest, false, |ctx| {
+        let world = ctx.world;
+        profile_mut(ctx).apply_carrier_home_time(
+            world,
+            ff_core::models::carrier_home_time::HomeTimeEvent::ReturnToWork,
+        );
+    });
+}
+
+fn launch_empty_drive_with_departure(
+    ctx: &mut GameContext,
+    dest: &str,
+    personal: bool,
+    on_departure: impl FnOnce(&mut GameContext),
+) {
     if let Some(line) = cdl_drive_refusal(ctx) {
         ctx.audio.play("ui/error");
         ctx.say(&line);
@@ -156,6 +175,7 @@ pub(crate) fn launch_empty_drive(ctx: &mut GameContext, dest: &str, personal: bo
         ));
         return;
     }
+    on_departure(ctx);
     profile_mut(ctx).dispatch_board_cache = None;
     let spoken_dest = job.spoken_destination().to_string();
     let hw = route.highways().first().cloned().unwrap_or_default();

@@ -38,6 +38,42 @@ fn status_reports_cloud_resume_without_a_career() {
 }
 
 #[test]
+fn scenario_stages_home_time_and_status_reports_both_locations() {
+    let mut app = TestApp::new();
+    let args = serde_json::json!({
+        "city": "Chicago",
+        "carrier": "northstar",
+        "home_city": "Rockford",
+        "carrier_home_time": "at_home_truck_at_terminal"
+    });
+    let scenario = build_command("scenario", args.as_object().unwrap()).unwrap();
+    let (tx, rx) = mpsc::channel();
+    let (staged, stage_result) = mpsc::channel();
+    let (status, status_result) = mpsc::channel();
+    tx.send(freight_fate::agent_server::Request::for_test(
+        scenario, staged,
+    ))
+    .unwrap();
+    tx.send(freight_fate::agent_server::Request::for_test(
+        Command::Status,
+        status,
+    ))
+    .unwrap();
+    let mut agent = policy(Ears::shared(), rx, None);
+    app.run_with_player_input(Some(240), |input, _dt| agent.step(input, FRAME));
+    assert!(stage_result
+        .try_recv()
+        .unwrap()
+        .unwrap()
+        .contains("at home in Rockford"));
+    let text = status_result.try_recv().unwrap().unwrap();
+    assert!(
+        text.contains("HOME TIME: at_home_truck_at_terminal; driver_city rockford_il_us; truck_city chicago_il_us; terminal_city chicago_il_us."),
+        "{text}"
+    );
+}
+
+#[test]
 fn status_reports_the_units_mode_and_what_the_readouts_use() {
     for (mode, effective) in [
         ("automatic", "miles"),

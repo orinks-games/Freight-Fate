@@ -672,16 +672,19 @@ pub fn company_driver_pay(
     level: Option<i64>,
 ) -> f64 {
     let plan = pay_plan_for_key(carrier_key_value);
-    let wage_floor = plan.stop_pay + job.credited_mi() * plan.min_per_mile;
-    let wage_share = gross_pay * plan.pay_share;
+    let wage = plan.per_move.unwrap_or_else(|| {
+        let floor = plan.stop_pay + job.credited_mi() * plan.min_per_mile;
+        floor.max(gross_pay * plan.pay_share)
+    });
+    let bonus_basis = plan.per_move.unwrap_or(gross_pay);
     let mut bonus = if on_time {
-        gross_pay * plan.on_time_bonus_share
+        bonus_basis * plan.on_time_bonus_share
     } else {
         0.0
     };
-    bonus += reputation_pay_bonus(gross_pay, reputation);
-    bonus += experience_pay(gross_pay, level);
-    round_py_n(wage_floor.max(wage_share) + bonus, 2)
+    bonus += reputation_pay_bonus(bonus_basis, reputation);
+    bonus += experience_pay(bonus_basis, level);
+    round_py_n(wage + bonus, 2)
 }
 
 pub fn owner_operator_gross(gross_pay: f64) -> f64 {

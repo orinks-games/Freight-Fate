@@ -72,6 +72,7 @@ pub struct CarrierRow {
     pub pay_share: f64,
     pub min_per_mile: f64,
     pub stop_pay: f64,
+    pub per_move: Option<f64>,
     pub on_time_bonus_share: f64,
     /// `DispatchProfile::summary`, the game's own words.
     pub dispatch: String,
@@ -262,6 +263,7 @@ impl CatalogInputs {
                         pay_share: pay.pay_share,
                         min_per_mile: pay.min_per_mile,
                         stop_pay: pay.stop_pay,
+                        per_move: pay.per_move,
                         on_time_bonus_share: pay.on_time_bonus_share,
                         dispatch: option.dispatch.summary(),
                         favored_freight: option
@@ -510,6 +512,9 @@ pub fn invariant_data(data_root: &Path, inputs: &CatalogInputs) -> Result<Value,
             pay.insert("payShare".into(), json_number(carrier.pay_share));
             pay.insert("minPerMile".into(), json_number(carrier.min_per_mile));
             pay.insert("stopPay".into(), json_number(carrier.stop_pay));
+            if let Some(rate) = carrier.per_move {
+                pay.insert("perMove".into(), json_number(rate));
+            }
             pay.insert(
                 "onTimeBonusShare".into(),
                 json_number(carrier.on_time_bonus_share),

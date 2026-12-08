@@ -15,7 +15,6 @@
 use crate::data::ferries::{FerryData, FerryRoute};
 use crate::data::world::World;
 use crate::models::market::Market;
-use crate::models::start_options::pay_plan_for_key;
 use crate::music::crc32;
 use crate::pyfmt::round_py_n;
 use crate::sim::ferry::{
@@ -26,7 +25,7 @@ use super::board::{reachable_cities, Candidate, JobBoard, OfferOptions};
 use super::cargo_type;
 use super::deadline::{required_hours, route_drive_hours};
 use super::ferry_lane::FerryLoad;
-use super::{make_reposition_job, Job, ASSIGNED_REPOSITION_PAY_FRACTION, MIN_JOB_DISTANCE_MI};
+use super::{assigned_reposition_pay, make_reposition_job, Job, MIN_JOB_DISTANCE_MI};
 
 /// Fewer loads than this that the driver can actually take, and the board
 /// is thin. Three is the smallest board that still reads as a choice.
@@ -196,7 +195,6 @@ pub fn best_relay(
     nearby: &[Candidate],
 ) -> Option<RelayLoad> {
     let here = world.resolve_city_key(request.here);
-    let plan = pay_plan_for_key(request.carrier_key);
     let mut best: Option<RelayLoad> = None;
     for (city, _, _) in relay_towns(world, &here, nearby, request.level) {
         if !request.may_run(world, &here, city) {
@@ -211,10 +209,7 @@ pub fn best_relay(
             continue;
         }
         let deadhead_h = route_drive_hours(Some(&deadhead), 0.0, Some(world));
-        let deadhead_pay = round_py_n(
-            deadhead_mi * plan.min_per_mile * ASSIGNED_REPOSITION_PAY_FRACTION,
-            2,
-        );
+        let deadhead_pay = assigned_reposition_pay(deadhead_mi, request.carrier_key);
         let seed = request.seed ^ i64::from(crc32(city.as_bytes()));
         let mut board = JobBoard::new(world, Some(seed), None);
         board.standard_only = true;
