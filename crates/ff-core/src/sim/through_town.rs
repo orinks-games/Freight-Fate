@@ -24,14 +24,24 @@
 //! off-Interstate point once [`THROUGH_TOWN_GAP_MI`] miles with no such point
 //! follow it. A street posting the window reads at its edge that carries on
 //! past it for less than the gap is the same street's posting running out to
-//! the ramp (Bloomington's 45, which ends where I-55's 70 begins), so the
-//! window takes it in.
+//! the ramp (a 50 that ends where the Interstate's 70 begins), so the window
+//! takes it in.
 //!
 //! The held limit inside the window is DERIVED from the postings on either
 //! side: the lower of the limits just outside its two ends, and never under
 //! [`THROUGH_TOWN_STREET_MPH`]. Where the Interstate is posted 55 on the way
-//! into a city, the truck passes the city at 55. A posting of 45 to 54
+//! into a city, the truck passes the city at 55. A posting of 50 to 54
 //! outside the window stays: it is the Interstate's own urban limit.
+//!
+//! ## The street threshold
+//!
+//! DERIVED from the road's class, and a screen that can be wrong. AASHTO's
+//! "A Policy on Design Standards: Interstate System", the standard FHWA
+//! adopts in 23 CFR 625.4, sets the minimum design speed of an Interstate
+//! at 50 mph, in urban areas and in mountains. A posting under 50 on an
+//! Interstate leg near a leg end contradicts the road's own class, so it is
+//! read as a ramp or a street. Segments built before the standard can be
+//! posted lower, and the screen would take one of those for a street.
 //!
 //! ## Calibration
 //!
@@ -40,19 +50,19 @@
 //! of the end. Half of those reach 2.2 miles from the end or less, 90% reach
 //! 7.8 or less, and 93.4% reach 10 or less, which is the reach. More than 10
 //! miles from a leg end the data posts an Interstate under 45 once in 93,861
-//! miles (a 35 beside a connector arc), so a reading under 45 near a leg end
-//! is a ramp or a street: that is the street threshold. The gap is the
-//! length of Interstate a route runs between two ramps at one city (at
-//! Joliet, 1.2 miles of I-80 at 55 between the ramp on and the ramp off).
-//! Calibrated 2026-12-08 over 54 long Interstate routes and their 83 passed
-//! Interstate nodes: every node gets a window at a gap of 1, 2 and 3 miles.
-//! From 1 to 2 miles 19 windows change, 10 of them raising the held limit
-//! (eight from 45, to the Interstate's 55 to 75: Bloomington, Lafayette,
-//! LaGrange, Florence). From 2 to 3, 10 change: 3 raise it (Brunswick,
-//! Raleigh, Springfield, Missouri) and 7 only grow, by 2.4 to 6.8 miles of
-//! road the truck would hold through. Kept at 2. At 2, 12 of the 83 still hold 45 or 50, where a street posted 45 or
-//! 50 runs on past the window for more than the gap.
+//! miles (a 35 beside a connector arc). The gap is the length of Interstate
+//! a route runs between two ramps at one city (at Joliet, 1.2 miles of I-80
+//! at 55 between the ramp on and the ramp off).
 //!
+//! Calibrated 2026-12-08 at the 50 threshold, over 54 long Interstate routes
+//! and their 83 passed Interstate nodes: every node gets a window at a gap
+//! of 1, 2 and 3 miles. From 1 to 2 miles 13 windows change. From 2 to 3, 7
+//! change: 3 raise the held limit (Grand Junction 50 to 75, Brunswick 55 to
+//! 65, Fayetteville 55 to 60) and 4 only grow. Kept at 2. At 2, 5 of the 83
+//! hold under 55, all at 50: St. Louis, Milwaukee, Glenwood Springs and
+//! Gulfport, where the Interstate itself is posted 50, and Grand Junction,
+//! where a business route posted 45 starts 2.4 miles past the window.
+
 //! ## Before the receiver's exit
 //!
 //! The same scan, on the inbound side of an Interstate last leg, finds where
@@ -64,7 +74,7 @@
 
 /// Under this, a limit near a leg end on an Interstate route is a ramp or a
 /// street. Also the floor of a held limit.
-pub const THROUGH_TOWN_STREET_MPH: f64 = 45.0;
+pub const THROUGH_TOWN_STREET_MPH: f64 = 50.0;
 
 /// How far from a city's node a window can reach, on each side.
 pub const THROUGH_TOWN_REACH_MI: f64 = 10.0;

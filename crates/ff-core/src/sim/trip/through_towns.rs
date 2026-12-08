@@ -14,9 +14,11 @@ use super::destination_exit::{destination_arrival, DestinationArrival};
 use super::lookups::LaneRun;
 use super::Trip;
 
-/// Half a scan step: a window covers its edge samples whatever the rounding
-/// of the miles they were taken at.
-const EDGE_PAD_MI: f64 = THROUGH_TOWN_STEP_MI / 2.0;
+/// One scan step: the road between a window's last off-Interstate sample
+/// and the first one outside it is unread, so the window covers it. Less
+/// left a sliver of the street posting, a few hundred feet at Springfield,
+/// between the window and the Interstate's.
+const EDGE_PAD_MI: f64 = THROUGH_TOWN_STEP_MI;
 
 /// A street corner or a ramp: the bends a window takes off the road.
 pub fn is_town_bend(curve: &RouteCurve) -> bool {
@@ -217,6 +219,20 @@ impl Trip {
                 .max(THROUGH_TOWN_STREET_MPH),
             source_mi,
         })
+    }
+
+    /// Where leg `i`'s "Continue on" cue goes: 0.1 mile into the leg, or 0.1
+    /// mile past the window of the town at its start, where the truck is
+    /// back on the open Interstate.
+    pub(super) fn continue_cue_mi(&self, i: usize) -> f64 {
+        let start = self.leg_starts[i];
+        let end = start + self.route.legs[i].miles;
+        self.through_towns
+            .iter()
+            .find(|w| w.kind == ThroughTownKind::Passed && w.node == i)
+            .map(|w| w.to_mi + 0.1)
+            .filter(|at| *at < end)
+            .unwrap_or(start + 0.1)
     }
 
     /// Every window on this route at the game's gap.

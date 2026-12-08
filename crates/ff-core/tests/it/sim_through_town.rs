@@ -142,11 +142,21 @@ fn the_held_limit_follows_a_posted_55_on_one_side() {
 }
 
 #[test]
+fn a_45_near_the_city_is_a_street_and_a_50_is_the_interstate() {
+    // No Interstate is designed for under 50, so a 45 a mile out is the
+    // business route; a 50 is the Interstate's own and ends the window.
+    assert!(near(reach(&[(0.0, 45.0), (3.0, 70.0)], &[], 10.0), 2.95));
+    assert_eq!(reach(&[(0.0, 50.0), (3.0, 70.0)], &[], 10.0), 0.0);
+    assert_eq!(THROUGH_TOWN_STREET_MPH, 50.0);
+}
+
+#[test]
 fn a_street_posting_running_out_to_the_ramp_is_taken_in() {
-    // Bloomington's shape: a 45 street past the last corner, running on to
-    // where the Interstate's 70 begins, under the gap from the corner.
+    // Bloomington's shape, with the street posted 50: past the last corner
+    // it runs on to where the Interstate's 70 begins, under the gap from the
+    // corner.
     let got = reach(
-        &[(0.0, 30.0), (0.65, 45.0), (3.45, 70.0)],
+        &[(0.0, 30.0), (0.65, 50.0), (3.45, 70.0)],
         &[(1.75, 1.93), (2.37, 2.43)],
         THROUGH_TOWN_REACH_MI,
     );
@@ -265,6 +275,56 @@ fn chicago_to_st_louis_holds_highway_speed_past_joliet_and_bloomington() {
     }
     assert!(low.is_empty(), "{}", low.join("\n"));
     assert!(trip.town_limit_source_at(47.5).is_none());
+}
+
+#[test]
+fn chicago_to_st_louis_holds_the_interstate_posting_at_springfield() {
+    // A 45 business route runs four miles south of Springfield's centre;
+    // I-55 there is posted 65.
+    let trip = chicago_st_louis();
+    let springfield = trip
+        .through_towns
+        .iter()
+        .find(|w| w.node == 3)
+        .expect("a window at Springfield");
+    assert!(springfield.held_mph >= 55.0, "{springfield:?}");
+    assert!(trip.corridor_limit_at(210.0) >= 55.0);
+}
+
+#[test]
+fn the_continue_cue_follows_the_window_and_says_the_miles_left() {
+    let trip = chicago_st_louis();
+    let joliet = trip
+        .through_towns
+        .iter()
+        .find(|w| w.node == 1)
+        .expect("a window at Joliet")
+        .clone();
+    let cue = trip
+        .navigation_cues
+        .iter()
+        .find(|c| c.key == "continue:1")
+        .expect("the continue cue toward Bloomington");
+    assert!((cue.at_mi - (joliet.to_mi + 0.1)).abs() < 1e-9, "{cue:?}");
+    let left = trip.leg_starts[2] - cue.at_mi;
+    assert!(
+        cue.text.contains(&format!(
+            "for {} toward Bloomington",
+            trip.distance_text(left)
+        )),
+        "{} ({left:.2} miles left)",
+        cue.text
+    );
+    // A metric driver hears the same cue, rebuilt.
+    let mut metric = chicago_st_louis();
+    metric.set_imperial(false);
+    let metric_cue = metric
+        .navigation_cues
+        .iter()
+        .find(|c| c.key == "continue:1")
+        .expect("the metric cue");
+    assert_eq!(metric_cue.at_mi, cue.at_mi);
+    assert!(metric_cue.text.contains(&metric.distance_text(left)));
 }
 
 #[test]
