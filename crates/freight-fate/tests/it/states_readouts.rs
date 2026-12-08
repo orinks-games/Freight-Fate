@@ -8,6 +8,7 @@ use ff_core::models::profile::Profile;
 use ff_core::sim::hos::DutySegment;
 use ff_core::sim::real_weather::{Observation, RealWeatherProvider};
 use freight_fate::app::testing::TestApp;
+use freight_fate::bindings::{Action, TouchCommand};
 use freight_fate::states::base::SimpleMenuState;
 use freight_fate::states::city::CityMenuState;
 use freight_fate::states::driving_menu_states::DriveRef;
@@ -55,6 +56,7 @@ fn test_time_and_weather_is_a_screen_of_lines() {
 #[test]
 fn test_first_day_briefing_is_a_screen_of_lines() {
     let mut app = TestApp::new();
+    app.ctx.controller.set_hardware_keyboard(true);
     at_terminal(&mut app, "Briefing Rows");
     app.clear_speech();
     select::<CityMenuState>(&mut app, "First-day briefing");
@@ -135,6 +137,57 @@ fn phone_first_day_briefing_queues_navigation_cues_once() {
             .main_lines()
             .iter()
             .any(|line| line == BRIEFING_BACK_CUE || line == TERMINAL_QUIT_CUE));
+    }
+}
+
+#[test]
+fn phone_first_day_briefing_reads_the_current_touch_controls() {
+    struct Phone;
+    impl Drop for Phone {
+        fn drop(&mut self) {
+            freight_fate::device::force_phone(false);
+        }
+    }
+
+    freight_fate::device::force_phone(true);
+    let _phone = Phone;
+    let mut app = TestApp::new();
+    app.ctx.controller.restart_input(true);
+    at_terminal(&mut app, "Briefing Touch Controls");
+    move_to::<CityMenuState>(&mut app, "First-day briefing");
+    app.dispatch_gesture(Gesture::DoubleTap);
+    let rows = labels::<SimpleMenuState>(&app);
+    for line in [
+        "To hear fuel and remaining range, tap with three fingers and open Truck for Fuel.",
+        "To hear the posted limit, the zone, and how far over you are, tap with three fingers and open Speed and cruise for Posted speed limit.",
+        "Hold three fingers on the screen to switch the radio on or off.",
+    ] {
+        assert!(rows.iter().any(|row| row == line), "{rows:?}");
+    }
+
+    app.dispatch_gesture(Gesture::Escape);
+    app.ctx
+        .bindings
+        .set_touch_command(Gesture::ThreeFingerHoldBegan, TouchCommand::Nothing);
+    app.ctx
+        .bindings
+        .set_touch_command(Gesture::Tap, TouchCommand::Action(Action::Radio));
+    app.ctx
+        .bindings
+        .set_touch_command(Gesture::ThreeFingerTap, TouchCommand::Nothing);
+    move_to::<CityMenuState>(&mut app, "First-day briefing");
+    app.dispatch_gesture(Gesture::DoubleTap);
+    let rows = labels::<SimpleMenuState>(&app);
+    assert!(
+        rows.iter()
+            .any(|row| row == "Tap to switch the radio on or off."),
+        "{rows:?}"
+    );
+    for line in [
+        "To hear fuel and remaining range, scrub with two fingers to pause, then open Driving commands, Truck, and Fuel.",
+        "To hear the posted limit, the zone, and how far over you are, scrub with two fingers to pause, then open Driving commands, Speed and cruise, and Posted speed limit.",
+    ] {
+        assert!(rows.iter().any(|row| row == line), "{rows:?}");
     }
 }
 

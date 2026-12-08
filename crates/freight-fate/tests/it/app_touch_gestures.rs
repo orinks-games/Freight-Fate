@@ -378,6 +378,28 @@ fn the_fixed_gestures_keep_their_keys_at_the_wheel() {
 }
 
 #[test]
+fn a_three_finger_hold_speaks_both_radio_power_states() {
+    let mut harness = a_drive("Touch Radio Power");
+    rolling(&mut harness, 30.0);
+    harness.with_drive(|drive, _| drive.radio.enabled = true);
+    let mut input = TouchInput::new();
+
+    touch(&mut harness, &mut input, Gesture::ThreeFingerHoldBegan);
+    assert!(!harness.with_drive(|drive, _| drive.radio.enabled));
+    let spoken = harness.transcript();
+    assert!(spoken.iter().any(|line| line == "Radio off."), "{spoken:?}");
+
+    harness.clear_speech();
+    touch(&mut harness, &mut input, Gesture::ThreeFingerHoldBegan);
+    assert!(harness.with_drive(|drive, _| drive.radio.enabled));
+    let spoken = harness.transcript();
+    assert!(
+        spoken.iter().any(|line| line.starts_with("Radio on.")),
+        "{spoken:?}"
+    );
+}
+
+#[test]
 fn a_gesture_moved_to_another_command_runs_that_one() {
     let (expected, _) = by_key("Touch Moved Key", |_| {}, Action::Fuel, |_| ());
     let mut harness = a_drive("Touch Moved");

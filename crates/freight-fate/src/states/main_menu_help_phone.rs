@@ -14,6 +14,33 @@
 //! player moves: each page says once which group of the three-finger tap
 //! list it is in.
 
+use crate::bindings::KeyBindings;
+
+use super::main_menu_help_moved::{render_touch, COMMAND_LIST_TOUCH_TEMPLATE};
+
+pub(super) const FUEL_TOUCH_LINE: &str = "To hear fuel and remaining range, {{do:fuel}}.";
+pub(super) const SPEED_LIMIT_TOUCH_LINE: &str =
+    "To hear the posted limit, the zone, and how far over you are, {{do:speed_limit}}.";
+pub(super) const RADIO_POWER_TOUCH_LINE: &str = "{{do:radio}} to switch the radio on or off.";
+
+pub(super) fn render_phone_touch(b: &KeyBindings, line: &str) -> Option<String> {
+    render_touch(b, line).or_else(|| {
+        let fallback = match line {
+            FUEL_TOUCH_LINE => {
+                "To hear fuel and remaining range, scrub with two fingers to pause, then open Driving commands, Truck, and Fuel."
+            }
+            SPEED_LIMIT_TOUCH_LINE => {
+                "To hear the posted limit, the zone, and how far over you are, scrub with two fingers to pause, then open Driving commands, Speed and cruise, and Posted speed limit."
+            }
+            COMMAND_LIST_TOUCH_TEMPLATE => {
+                "Scrub with two fingers to pause, then open Driving commands. Flick to a command and double tap to run it."
+            }
+            _ => return None,
+        };
+        Some(fallback.to_string())
+    })
+}
+
 /// Lines a phone or tablet build reads differently: `(desktop line, with a
 /// keyboard, by touch)`, `None` leaving the line out. Phones have no
 /// personal playlists (their Playlists folder is out of the player's reach),
@@ -196,15 +223,17 @@ pub(super) static TOUCH_PAGES: &[(&str, &str, &[&str])] = &[
             "Double tap to signal for an announced exit or cancel the signal.",
             "Everything else is on the three-finger tap list. Tap with three fingers, flick to a command, and double tap to run it.",
             "Its first row is the Status menu, with Route, Driver, Map, and Radio reports, plus Driver apps.",
-            "Under Speed and cruise, Posted speed limit reads the limit, the zone, and how far over you are. Safe speed is there too.",
+            SPEED_LIMIT_TOUCH_LINE,
+            "Safe speed is under Speed and cruise.",
             "Under Road and stops are Grade, Weather, and Lane position, which also says whether the lane beside you is open.",
             "Rest stop, also under Road and stops, plans rest while moving or opens a nearby stop when fully stopped.",
             "Repeat the last announcement is on the list. Repeat the last CB chatter, under Radio and CB, gives its current distance.",
             "Where am I has the state, the road, the town or nearest town, the direction, and the county.",
-            "Under Truck, Fuel reads fuel and range.",
+            FUEL_TOUCH_LINE,
             "Under Hours and clock, Clock reads the clock, deadline, and nearest hours limit. Time at the wheel adds time on duty. What ends this shift adds reachable legal rest.",
             "Tap with two fingers to stop the driving event voice. Flick down with two fingers to pause. Flick up with two fingers for the wheel's help.",
-            "Flick left or right with two fingers to review messages. Flick left or right with three fingers to tune the radio. {{do:radio}} to switch it on or off.",
+            "Flick left or right with two fingers to review messages. Flick left or right with three fingers to tune the radio.",
+            RADIO_POWER_TOUCH_LINE,
             "Most gestures can be moved under Settings, Gameplay, Controls, then Touch gestures. These pages follow your assignments.",
         ],
     ),

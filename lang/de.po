@@ -19511,9 +19511,6 @@ msgstr ""
 "Kraftstoff, Reparaturen, Lkw-Verschleiß, Aufliegerprogramme und "
 "Geschäftsrücklagen gehen von deinem Geld ab."
 
-msgid "Next: the dispatch board."
-msgstr "Als Nächstes: die Auftragsbörse."
-
 #. placeholders: {prefix}, {carrier_name}
 msgid "{prefix}First-day briefing: welcome aboard {carrier_name}."
 msgstr "{prefix}Einweisung am ersten Tag: Willkommen bei {carrier_name}."
@@ -19536,6 +19533,9 @@ msgid ""
 msgstr ""
 "Als Neuling bekommst du Ladung und Route von der Disposition zugewiesen, "
 "und das Ablehnen einer Zuweisung kommt in deine Servicebilanz."
+
+msgid "Next: the dispatch board."
+msgstr "Als Nächstes: die Auftragsbörse."
 
 msgid "level"
 msgstr "level"
@@ -43190,24 +43190,9 @@ msgid ""
 "{do_help} for the wheel's help."
 msgstr ""
 
-#. one sentence of a longer line
-msgid "Flick left or right with three fingers to tune the radio."
-msgstr ""
-
-#. one sentence of a longer line
-msgid "Flick left or right with two fingers to review messages."
-msgstr ""
-
-#. placeholders: {do_radio}
 msgid ""
 "Flick left or right with two fingers to review messages. Flick left or "
-"right with three fingers to tune the radio. {do_radio} to switch it on or "
-"off."
-msgstr ""
-
-#. placeholders: {do_radio}
-#. one sentence of a longer line
-msgid "{do_radio} to switch it on or off."
+"right with three fingers to tune the radio."
 msgstr ""
 
 #. placeholders: {do_previous_message}, {do_next_message}
@@ -43217,22 +43202,17 @@ msgid ""
 "the next."
 msgstr ""
 
-#. placeholders: {do_previous_message}, {do_next_message}, {do_radio_tune_prev}, {do_radio_tune_next}, {do_radio}
+#. placeholders: {do_previous_message}, {do_next_message}, {do_radio_tune_prev}, {do_radio_tune_next}
 msgid ""
 "{do_previous_message} for the previous message, and {do_next_message} for "
 "the next. {do_radio_tune_prev} to tune back, and {do_radio_tune_next} to "
-"tune forward. {do_radio} to switch the radio on or off."
+"tune forward."
 msgstr ""
 
 #. placeholders: {do_radio_tune_prev}, {do_radio_tune_next}
 #. one sentence of a longer line
 msgid ""
 "{do_radio_tune_prev} to tune back, and {do_radio_tune_next} to tune forward."
-msgstr ""
-
-#. placeholders: {do_radio}
-#. one sentence of a longer line
-msgid "{do_radio} to switch the radio on or off."
 msgstr ""
 
 msgid ""
@@ -43604,6 +43584,11 @@ msgid ""
 msgstr ""
 
 #. placeholders: {do_radio}
+#. one sentence of a longer line
+msgid "{do_radio} to switch it on or off."
+msgstr ""
+
+#. placeholders: {do_radio}
 msgid ""
 "The radio plays while the engine runs. {do_radio} to switch it on or off. "
 "{{a:radio_tune_next}} tunes forward, and {{a:radio_tune_prev}} tunes "
@@ -43646,6 +43631,36 @@ msgid "flick left or right to change lanes"
 msgstr ""
 
 msgid "swipe left or right and hold to steer"
+msgstr ""
+
+#. placeholders: {do_fuel}
+msgid "To hear fuel and remaining range, {do_fuel}."
+msgstr ""
+
+#. placeholders: {do_speed_limit}
+msgid ""
+"To hear the posted limit, the zone, and how far over you are, "
+"{do_speed_limit}."
+msgstr ""
+
+#. placeholders: {do_radio}
+msgid "{do_radio} to switch the radio on or off."
+msgstr ""
+
+msgid ""
+"To hear fuel and remaining range, scrub with two fingers to pause, then "
+"open Driving commands, Truck, and Fuel."
+msgstr ""
+
+msgid ""
+"To hear the posted limit, the zone, and how far over you are, scrub with "
+"two fingers to pause, then open Driving commands, Speed and cruise, and "
+"Posted speed limit."
+msgstr ""
+
+msgid ""
+"Scrub with two fingers to pause, then open Driving commands. Flick to a "
+"command and double tap to run it."
 msgstr ""
 
 msgid ""
@@ -43827,9 +43842,7 @@ msgid ""
 "reports, plus Driver apps."
 msgstr ""
 
-msgid ""
-"Under Speed and cruise, Posted speed limit reads the limit, the zone, and "
-"how far over you are. Safe speed is there too."
+msgid "Safe speed is under Speed and cruise."
 msgstr ""
 
 msgid ""
@@ -43850,9 +43863,6 @@ msgstr ""
 msgid ""
 "Where am I has the state, the road, the town or nearest town, the "
 "direction, and the county."
-msgstr ""
-
-msgid "Under Truck, Fuel reads fuel and range."
 msgstr ""
 
 msgid ""

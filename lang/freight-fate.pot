@@ -22060,10 +22060,6 @@ msgid ""
 "of your cash."
 msgstr ""
 
-#: crates/freight-fate/src/states/city.rs
-msgid "Next: the dispatch board."
-msgstr ""
-
 #. placeholders: {prefix}, {carrier_name}
 #: crates/freight-fate/src/states/city.rs
 msgid "{prefix}First-day briefing: welcome aboard {carrier_name}."
@@ -22087,6 +22083,10 @@ msgstr ""
 msgid ""
 "As a new hire, dispatch assigns your load and route, and refusing an "
 "assignment goes on your service record."
+msgstr ""
+
+#: crates/freight-fate/src/states/city.rs
+msgid "Next: the dispatch board."
 msgstr ""
 
 #: crates/freight-fate/src/states/city.rs crates/freight-fate/src/states/online_states/profile.rs
@@ -47319,28 +47319,10 @@ msgid ""
 "{do_help} for the wheel's help."
 msgstr ""
 
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/main_menu_help_moved.rs
-msgid "Flick left or right with three fingers to tune the radio."
-msgstr ""
-
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/main_menu_help_moved.rs
-msgid "Flick left or right with two fingers to review messages."
-msgstr ""
-
-#. placeholders: {do_radio}
 #: crates/freight-fate/src/states/main_menu_help_moved.rs crates/freight-fate/src/states/main_menu_help_phone.rs
 msgid ""
 "Flick left or right with two fingers to review messages. Flick left or "
-"right with three fingers to tune the radio. {do_radio} to switch it on or "
-"off."
-msgstr ""
-
-#. placeholders: {do_radio}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/main_menu_help_moved.rs
-msgid "{do_radio} to switch it on or off."
+"right with three fingers to tune the radio."
 msgstr ""
 
 #. placeholders: {do_previous_message}, {do_next_message}
@@ -47351,12 +47333,12 @@ msgid ""
 "the next."
 msgstr ""
 
-#. placeholders: {do_previous_message}, {do_next_message}, {do_radio_tune_prev}, {do_radio_tune_next}, {do_radio}
+#. placeholders: {do_previous_message}, {do_next_message}, {do_radio_tune_prev}, {do_radio_tune_next}
 #: crates/freight-fate/src/states/main_menu_help_moved.rs
 msgid ""
 "{do_previous_message} for the previous message, and {do_next_message} for "
 "the next. {do_radio_tune_prev} to tune back, and {do_radio_tune_next} to "
-"tune forward. {do_radio} to switch the radio on or off."
+"tune forward."
 msgstr ""
 
 #. placeholders: {do_radio_tune_prev}, {do_radio_tune_next}
@@ -47364,12 +47346,6 @@ msgstr ""
 #: crates/freight-fate/src/states/main_menu_help_moved.rs
 msgid ""
 "{do_radio_tune_prev} to tune back, and {do_radio_tune_next} to tune forward."
-msgstr ""
-
-#. placeholders: {do_radio}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/main_menu_help_moved.rs
-msgid "{do_radio} to switch the radio on or off."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_help_moved.rs crates/freight-fate/src/states/main_menu_help_phone.rs
@@ -47804,6 +47780,12 @@ msgid ""
 msgstr ""
 
 #. placeholders: {do_radio}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_help_moved.rs
+msgid "{do_radio} to switch it on or off."
+msgstr ""
+
+#. placeholders: {do_radio}
 #: crates/freight-fate/src/states/main_menu_help_moved.rs
 msgid ""
 "The radio plays while the engine runs. {do_radio} to switch it on or off. "
@@ -47854,6 +47836,42 @@ msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_help_moved.rs
 msgid "swipe left or right and hold to steer"
+msgstr ""
+
+#. placeholders: {do_fuel}
+#: crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid "To hear fuel and remaining range, {do_fuel}."
+msgstr ""
+
+#. placeholders: {do_speed_limit}
+#: crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"To hear the posted limit, the zone, and how far over you are, "
+"{do_speed_limit}."
+msgstr ""
+
+#. placeholders: {do_radio}
+#: crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid "{do_radio} to switch the radio on or off."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"To hear fuel and remaining range, scrub with two fingers to pause, then "
+"open Driving commands, Truck, and Fuel."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"To hear the posted limit, the zone, and how far over you are, scrub with "
+"two fingers to pause, then open Driving commands, Speed and cruise, and "
+"Posted speed limit."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_help_phone.rs
+msgid ""
+"Scrub with two fingers to pause, then open Driving commands. Flick to a "
+"command and double tap to run it."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_help_phone.rs
@@ -48054,9 +48072,7 @@ msgid ""
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid ""
-"Under Speed and cruise, Posted speed limit reads the limit, the zone, and "
-"how far over you are. Safe speed is there too."
+msgid "Safe speed is under Speed and cruise."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_help_phone.rs
@@ -48081,10 +48097,6 @@ msgstr ""
 msgid ""
 "Where am I has the state, the road, the town or nearest town, the "
 "direction, and the county."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu_help_phone.rs
-msgid "Under Truck, Fuel reads fuel and range."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_help_phone.rs
