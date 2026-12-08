@@ -7,8 +7,8 @@ use crate::bindings::MenuCommand;
 use crate::states::base::{InputEvent, Key, State};
 use crate::states::main_menu::ShortcutDevice;
 
-use super::main_menu_help_moved::{render_touch, touch_line};
-use super::main_menu_help_phone::{touch_page, PHONE_LINES};
+use super::main_menu_help_moved::touch_line;
+use super::main_menu_help_phone::{render_phone_touch, touch_page, PHONE_LINES};
 
 /// Control names in the page text are `{{id}}` placeholders (`{{engine}}`,
 /// `{{pad:fuel}}`, `{{key:horn}}`) resolved at render time against the
@@ -317,14 +317,14 @@ pub static HELP_PAGES: &[(&str, &[&str])] = &[
 /// player and device. A placeholder that names nothing the table knows is
 /// left as written, so a typo reads aloud in a test instead of vanishing.
 pub fn render_help_line(ctx: &GameContext, template: &str) -> String {
-    // A touch player hears the gestures their layout has; a line naming a
-    // command no gesture reaches is left out.
+    // A touch player hears the gestures their layout has, or the pause menu
+    // path for driving commands and readouts that would otherwise be left out.
     let touch;
     let template = if ctx.touch_hints() {
         // Menu gestures first, then the driving ones: a line's driving
         // template can name a menu gesture too.
         let menu = ctx.bindings.menu_line(template);
-        touch = render_touch(&ctx.bindings, &menu).unwrap_or_default();
+        touch = render_phone_touch(&ctx.bindings, &menu).unwrap_or_default();
         touch.as_str()
     } else {
         template

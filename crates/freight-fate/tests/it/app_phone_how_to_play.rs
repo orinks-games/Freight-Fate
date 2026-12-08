@@ -125,6 +125,39 @@ fn a_moved_gesture_is_followed_in_the_touch_pages() {
 }
 
 #[test]
+fn touch_help_names_the_pause_menu_path_without_a_command_list_gesture() {
+    use freight_fate::bindings::TouchCommand;
+    use freight_fate::touch::Gesture;
+    let mut app = TestApp::new();
+    let _phone = Phone::on(&mut app);
+    app.ctx
+        .bindings
+        .set_touch_command(Gesture::ThreeFingerTap, TouchCommand::Nothing);
+    let (_, lines) = freight_fate::states::main_menu::help_page(&app.ctx, controls_help_page());
+    for line in [
+        "Scrub with two fingers to pause, then open Driving commands. Flick to a command and double tap to run it.",
+        "To hear fuel and remaining range, scrub with two fingers to pause, then open Driving commands, Truck, and Fuel.",
+        "To hear the posted limit, the zone, and how far over you are, scrub with two fingers to pause, then open Driving commands, Speed and cruise, and Posted speed limit.",
+    ] {
+        assert!(lines.iter().any(|row| row == line), "{lines:?}");
+    }
+    assert!(
+        !lines
+            .iter()
+            .any(|row| row.contains("three-finger tap list")),
+        "{lines:?}"
+    );
+    app.ctx
+        .bindings
+        .set_touch_command(Gesture::MagicTap, TouchCommand::CommandList);
+    let (_, lines) = freight_fate::states::main_menu::help_page(&app.ctx, controls_help_page());
+    assert!(
+        lines.iter().any(|row| row == "Everything else is on the two-finger double tap list. Double tap with two fingers, flick to a command, and double tap to run it."),
+        "{lines:?}"
+    );
+}
+
+#[test]
 fn a_desktop_run_reads_the_desktop_pages() {
     let app = TestApp::new();
     let pages = help_pages(&app.ctx);

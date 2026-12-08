@@ -44,9 +44,8 @@ use crate::app::{GameContext, Say};
 use crate::states::base::{Menu, MenuItem, SimpleMenuState};
 use crate::states::driving::DrivingState;
 use crate::states::main_menu::TouchPracticeOfferState;
-use crate::states::main_menu_help_moved::render_touch;
 use crate::states::main_menu_help_phone::{
-    FUEL_TOUCH_LINE, RADIO_POWER_TOUCH_LINE, SPEED_LIMIT_TOUCH_LINE,
+    render_phone_touch, FUEL_TOUCH_LINE, RADIO_POWER_TOUCH_LINE, SPEED_LIMIT_TOUCH_LINE,
 };
 
 mod board;
@@ -258,7 +257,7 @@ pub fn first_day_orientation_lines(ctx: &GameContext, prefix: &str) -> Vec<Strin
                 RADIO_POWER_TOUCH_LINE,
             ]
             .into_iter()
-            .filter_map(|line| render_touch(&ctx.bindings, line)),
+            .filter_map(|line| render_phone_touch(&ctx.bindings, line)),
         );
     }
     lines.push("Next: the dispatch board.".to_string());

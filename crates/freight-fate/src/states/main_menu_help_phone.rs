@@ -14,10 +14,32 @@
 //! player moves: each page says once which group of the three-finger tap
 //! list it is in.
 
+use crate::bindings::KeyBindings;
+
+use super::main_menu_help_moved::{render_touch, COMMAND_LIST_TOUCH_TEMPLATE};
+
 pub(super) const FUEL_TOUCH_LINE: &str = "To hear fuel and remaining range, {{do:fuel}}.";
 pub(super) const SPEED_LIMIT_TOUCH_LINE: &str =
     "To hear the posted limit, the zone, and how far over you are, {{do:speed_limit}}.";
 pub(super) const RADIO_POWER_TOUCH_LINE: &str = "{{do:radio}} to switch the radio on or off.";
+
+pub(super) fn render_phone_touch(b: &KeyBindings, line: &str) -> Option<String> {
+    render_touch(b, line).or_else(|| {
+        let fallback = match line {
+            FUEL_TOUCH_LINE => {
+                "To hear fuel and remaining range, scrub with two fingers to pause, then open Driving commands, Truck, and Fuel."
+            }
+            SPEED_LIMIT_TOUCH_LINE => {
+                "To hear the posted limit, the zone, and how far over you are, scrub with two fingers to pause, then open Driving commands, Speed and cruise, and Posted speed limit."
+            }
+            COMMAND_LIST_TOUCH_TEMPLATE => {
+                "Scrub with two fingers to pause, then open Driving commands. Flick to a command and double tap to run it."
+            }
+            _ => return None,
+        };
+        Some(fallback.to_string())
+    })
+}
 
 /// Lines a phone or tablet build reads differently: `(desktop line, with a
 /// keyboard, by touch)`, `None` leaving the line out. Phones have no

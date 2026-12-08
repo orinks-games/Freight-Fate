@@ -172,6 +172,9 @@ fn phone_first_day_briefing_reads_the_current_touch_controls() {
     app.ctx
         .bindings
         .set_touch_command(Gesture::Tap, TouchCommand::Action(Action::Radio));
+    app.ctx
+        .bindings
+        .set_touch_command(Gesture::ThreeFingerTap, TouchCommand::Nothing);
     move_to::<CityMenuState>(&mut app, "First-day briefing");
     app.dispatch_gesture(Gesture::DoubleTap);
     let rows = labels::<SimpleMenuState>(&app);
@@ -180,6 +183,12 @@ fn phone_first_day_briefing_reads_the_current_touch_controls() {
             .any(|row| row == "Tap to switch the radio on or off."),
         "{rows:?}"
     );
+    for line in [
+        "To hear fuel and remaining range, scrub with two fingers to pause, then open Driving commands, Truck, and Fuel.",
+        "To hear the posted limit, the zone, and how far over you are, scrub with two fingers to pause, then open Driving commands, Speed and cruise, and Posted speed limit.",
+    ] {
+        assert!(rows.iter().any(|row| row == line), "{rows:?}");
+    }
 }
 
 #[test]

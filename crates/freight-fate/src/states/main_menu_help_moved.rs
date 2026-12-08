@@ -23,6 +23,9 @@
 use crate::bindings::{KeyBindings, PairWords, TouchCommand, TouchForm};
 use ff_core::speech_text::sentence_start;
 
+pub(super) const COMMAND_LIST_TOUCH_TEMPLATE: &str =
+    "Everything else is on {{list}}. {{do:command_list}}, flick to a command, and double tap to run it.";
+
 /// `(today's line, the template read once a gesture it names has moved)`.
 pub(super) static MOVED_LINES: &[(&str, &str)] = &[
     // Starting and stopping the truck.
@@ -82,7 +85,7 @@ pub(super) static MOVED_LINES: &[(&str, &str)] = &[
     ),
     (
         "Everything else is on the three-finger tap list. Tap with three fingers, flick to a command, and double tap to run it.",
-        "Everything else is on {{list}}. {{do:command_list}}, flick to a command, and double tap to run it.",
+        COMMAND_LIST_TOUCH_TEMPLATE,
     ),
     (
         "Tap with two fingers to stop the driving event voice. Flick down with two fingers to pause. Flick up with two fingers for the wheel's help.",
