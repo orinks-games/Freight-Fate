@@ -1407,6 +1407,20 @@ impl App {
 
     /// [`App::handle_event`]'s switch itself.
     fn route_event(&mut self, event: &InputEvent) {
+        // Input already queued when iOS took focus must not reapply a
+        // control after the background drive let it go.
+        if crate::device::iphone()
+            && self.app_place() != ff_core::app_lifecycle::AppPlace::Active
+            && matches!(
+                event,
+                InputEvent::KeyDown { .. }
+                    | InputEvent::ControllerButtonDown { .. }
+                    | InputEvent::ControllerAxis { .. }
+                    | InputEvent::Gesture(_)
+            )
+        {
+            return;
+        }
         match event {
             InputEvent::WindowFocusGained => {
                 log::info!("window focus returned");
@@ -1683,9 +1697,16 @@ impl App {
         self.update_tilt(dt);
         self.tick(dt);
         self.co_driver_fast_forward();
-        self.sync_text_field();
-        self.mark(loop_watch::Phase::Render);
-        self.render();
+        if crate::device::iphone() {
+            self.checkpoint_background_drive();
+        }
+        // iOS can keep ticking with audio while its window has no drawable.
+        if !cfg!(target_os = "ios") || self.app_place() == ff_core::app_lifecycle::AppPlace::Active
+        {
+            self.sync_text_field();
+            self.mark(loop_watch::Phase::Render);
+            self.render();
+        }
         self.mark(loop_watch::Phase::BetweenFrames);
     }
 
@@ -2008,10 +2029,10 @@ pub fn main_with(options: CliOptions) -> i32 {
     // ends any other way is offered as a report next time.
     crate::problem_reports::begin_session(&ff_core::settings::data_dir());
     // Before the audio engine opens: the sound session plays through the
-    // silent switch, mixes with other apps' sound if the player wants it,
-    // and its interruptions reach the loop.
+    // silent switch, mixes with other apps' sound, and its interruptions
+    // reach the loop.
     #[cfg(target_os = "ios")]
-    lifecycle::native::install(ff_core::settings::Settings::load().other_apps_audio);
+    lifecycle::native::install();
     lifecycle::note_launch_place();
     let code = run_game(&options);
     crate::problem_reports::end_session();

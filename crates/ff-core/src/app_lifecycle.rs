@@ -12,10 +12,10 @@
 //!
 //! The rules the actions keep:
 //!
-//! - Leaving the foreground at the wheel pauses the drive, so the truck never
-//!   rolls unheard, and lets go of every control held.
-//! - Reaching the background saves the career and the drive in progress, so
-//!   the system ending the app loses nothing. Coming back puts the save back
+//! - Leaving the foreground releases held controls. The drive pauses unless
+//!   the platform keeps playing its audio in the background.
+//! - Reaching the background saves a checkpoint of the career and the drive
+//!   in progress in case the system ends the app. Coming back puts the save back
 //!   at the last stop, because the game's rule stays that a drive is saved
 //!   only at a stop; the background save is there for the system, not the
 //!   player.
@@ -105,6 +105,12 @@ pub enum AppAction {
 
 use AppAction::*;
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum BackgroundDrive {
+    Pause,
+    ContinueWithAudio,
+}
+
 /// Where the app is, and whether the system holds its sound.
 ///
 /// `sound_taken` is set by an interruption beginning, in any place, and
@@ -132,10 +138,20 @@ impl AppLifecycle {
 
     /// The state after `event`, and what to do about it.
     pub fn next(self, event: AppEvent) -> (Self, &'static [AppAction]) {
+        self.next_with_background_drive(event, BackgroundDrive::Pause)
+    }
+
+    /// Apply a platform event using the platform's background driving policy.
+    pub fn next_with_background_drive(
+        self,
+        event: AppEvent,
+        background_drive: BackgroundDrive,
+    ) -> (Self, &'static [AppAction]) {
         use AppEvent::*;
         if self.place == AppPlace::Ending {
             return (self, &[]);
         }
+        let continuing = background_drive == BackgroundDrive::ContinueWithAudio;
         let active = self.place == AppPlace::Active;
         match event {
             AudioInterruptionBegan => {
@@ -143,10 +159,13 @@ impl AppLifecycle {
                     sound_taken: true,
                     ..self
                 };
-                let actions: &'static [AppAction] = if active {
-                    &[ReleaseControls, PauseDrive]
-                } else {
-                    &[]
+                let actions: &'static [AppAction] = match self.place {
+                    AppPlace::Active => &[ReleaseControls, PauseDrive],
+                    AppPlace::Inactive if continuing => &[ReleaseControls, PauseDrive],
+                    AppPlace::Background if continuing => {
+                        &[ReleaseControls, PauseDrive, SaveForBackground]
+                    }
+                    _ => &[],
                 };
                 (next, actions)
             }
@@ -163,7 +182,31 @@ impl AppLifecycle {
                 (next, actions)
             }
             _ => {
-                let (place, actions) = self.place.next(event);
+                let (place, actions) = if continuing {
+                    use AppPlace::*;
+                    match (self.place, event) {
+                        (Active, WillResignActive) => {
+                            (Inactive, &[EndReportSession, ReleaseControls][..])
+                        }
+                        (Active, DidEnterBackground) => (
+                            Background,
+                            &[EndReportSession, ReleaseControls, SaveForBackground][..],
+                        ),
+                        (Inactive, OutputDeviceLost) => {
+                            (Inactive, &[ReleaseControls, PauseDrive][..])
+                        }
+                        (Background, OutputDeviceLost) => (
+                            Background,
+                            &[ReleaseControls, PauseDrive, SaveForBackground][..],
+                        ),
+                        (Active | Inactive | Background, WillTerminate) => {
+                            (Ending, &[EndReportSession, SaveForBackground][..])
+                        }
+                        _ => self.place.next(event),
+                    }
+                } else {
+                    self.place.next(event)
+                };
                 let sound_taken = if event == DidBecomeActive && !active {
                     false
                 } else {
@@ -444,6 +487,85 @@ mod tests {
                     );
                 }
             }
+        }
+    }
+
+    #[test]
+    fn background_audio_policy_keeps_driving_until_sound_is_lost() {
+        const RELEASE: &[AppAction] = &[EndReportSession, ReleaseControls];
+        const SAVE_AND_RELEASE: &[AppAction] =
+            &[EndReportSession, ReleaseControls, SaveForBackground];
+        const PAUSE_AND_SAVE: &[AppAction] = &[ReleaseControls, PauseDrive, SaveForBackground];
+        const SAVE_AND_END: &[AppAction] = &[EndReportSession, SaveForBackground];
+        let table: &[Row] = &[
+            (Active, false, WillResignActive, Inactive, false, RELEASE),
+            (Inactive, false, DidEnterBackground, Background, false, SAVE),
+            (
+                Active,
+                false,
+                DidEnterBackground,
+                Background,
+                false,
+                SAVE_AND_RELEASE,
+            ),
+            (
+                Inactive,
+                false,
+                AudioInterruptionBegan,
+                Inactive,
+                true,
+                LEAVE,
+            ),
+            (
+                Background,
+                false,
+                AudioInterruptionBegan,
+                Background,
+                true,
+                PAUSE_AND_SAVE,
+            ),
+            (
+                Background,
+                false,
+                OutputDeviceLost,
+                Background,
+                false,
+                PAUSE_AND_SAVE,
+            ),
+            (
+                Background,
+                true,
+                AudioInterruptionEnded,
+                Background,
+                false,
+                WAKE,
+            ),
+            (
+                Background,
+                false,
+                WillEnterForeground,
+                Inactive,
+                false,
+                FOREGROUND,
+            ),
+            (Inactive, false, DidBecomeActive, Active, false, ACTIVATE),
+            (
+                Background,
+                false,
+                WillTerminate,
+                Ending,
+                false,
+                SAVE_AND_END,
+            ),
+            (Ending, false, DidBecomeActive, Ending, false, NONE),
+        ];
+        for &(place, taken, event, to, to_taken, actions) in table {
+            assert_eq!(
+                at(place, taken)
+                    .next_with_background_drive(event, BackgroundDrive::ContinueWithAudio),
+                (at(to, to_taken), actions),
+                "{place:?} + {event:?}"
+            );
         }
     }
 

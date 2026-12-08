@@ -71,6 +71,7 @@
 
 ### Mobile
 
+- **On iPhone and iPad, your truck keeps driving while the screen is locked or another app is open.** Phone calls still pause the drive.
 - **On iPhone and iPad, VoiceOver Direct Touch lets go when a call comes in.**
 - **On iPhone and iPad, game audio stays quiet during calls and comes back when they end.**
 - **On iPhone and iPad, VoiceOver no longer announces the Freight Fate touch area as adjustable.**
@@ -82,7 +83,7 @@
 - **On a phone or tablet, spoken prompts and How to play name the gesture you chose for each command.**
 - **On a phone or tablet, menu gestures can run other commands too.** Settings lists them under Menu gestures.
 - **Tilt steering has a Tilt dead zone setting, and Tilt for full steering now reaches 60 degrees.** Raising either keeps small phone movements from steering.
-- **On iPhone and iPad, music or a podcast from another app keeps playing under the game.** Settings, Audio, Other apps' audio set to Pauses stops it instead.
+- **On iPhone and iPad, music or a podcast from another app always plays alongside the game.** There is no longer an Other apps' audio setting.
 - **On phones and tablets, How to play and the first-day briefing teach the fuel, speed limit, and radio power controls.**
 - **On iPhone and iPad, game sounds come back as soon as a phone call ends.** They could stay silent for up to 16 seconds.
 - **Leaving the app at the wheel now shows you as paused on the drivers list.** You used to go off duty a few minutes into a call.

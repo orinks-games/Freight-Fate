@@ -10,10 +10,7 @@
 //   opens its device, so the game plays with the ring/silent switch on
 //   silent. cpal 0.18 sets no category (iOS's default, SoloAmbient, follows
 //   the switch) but does stop and resume its own stream on an interruption.
-//   With the Other apps' audio setting on (the default) the category mixes
-//   with others, so music or a podcast from another app keeps playing under
-//   the game; off, starting the game stops it. The setting can change while
-//   the game runs (`ff_lifecycle_set_mix`).
+//   The category always mixes with music or podcasts from other apps.
 // - Interruptions hold the game's output from the notification itself.
 //   CallKit also watches for calls that don't interrupt a mixing session.
 //   Interruptions and lost outputs are queued for the game loop as event
@@ -160,14 +157,11 @@ int32_t ff_lifecycle_wake_audio(void) {
     return 1;
 }
 
-// Playback, mixed with other apps' sound or not, then started.
-static void ff_lifecycle_apply_category(int32_t mix) {
+static void ff_lifecycle_apply_category(void) {
     AVAudioSession *session = AVAudioSession.sharedInstance;
-    AVAudioSessionCategoryOptions options =
-        mix ? AVAudioSessionCategoryOptionMixWithOthers : 0;
     NSError *error = nil;
     if (![session setCategory:AVAudioSessionCategoryPlayback
-                  withOptions:options
+                  withOptions:AVAudioSessionCategoryOptionMixWithOthers
                         error:&error]) {
         NSLog(@"Freight Fate: the sound session category was refused: %@", error);
     }
@@ -180,18 +174,9 @@ static void ff_lifecycle_apply_category(int32_t mix) {
     }
 }
 
-void ff_lifecycle_set_mix(int32_t mix) {
-    if (NSThread.isMainThread) {
-        ff_lifecycle_apply_category(mix);
-    } else {
-        dispatch_async(dispatch_get_main_queue(), ^{ ff_lifecycle_apply_category(mix); });
-    }
-}
-
 void ff_lifecycle_install(void (*terminating)(void),
                           int32_t (*sound_event)(int32_t),
-                          int32_t (*sound_held)(void),
-                          int32_t mix) {
+                          int32_t (*sound_held)(void)) {
     ff_sound_event = sound_event;
     ff_sound_held = sound_held;
     CXCallObserver *calls = [CXCallObserver new];
@@ -200,7 +185,7 @@ void ff_lifecycle_install(void (*terminating)(void),
     [callDelegate syncCalls:calls];
 
     AVAudioSession *session = AVAudioSession.sharedInstance;
-    ff_lifecycle_apply_category(mix);
+    ff_lifecycle_apply_category();
 
     NSNotificationCenter *center = NSNotificationCenter.defaultCenter;
     NSOperationQueue *main = NSOperationQueue.mainQueue;

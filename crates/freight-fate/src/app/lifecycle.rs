@@ -11,7 +11,7 @@
 use std::sync::OnceLock;
 use std::time::{Duration, Instant};
 
-use ff_core::app_lifecycle::{AppAction, AppEvent, AppLifecycle, AppPlace};
+use ff_core::app_lifecycle::{AppAction, AppEvent, AppLifecycle, AppPlace, BackgroundDrive};
 use serde_json::Value;
 
 use super::{App, GameContext};
@@ -110,12 +110,13 @@ fn wake_sound() {
 
 /// The save put down as the app reached the background, and the one it
 /// stood in for, to be put back when the app returns.
-#[derive(Debug, Default)]
+#[derive(Debug)]
 pub(crate) struct BackgroundSave {
     /// The drive's place as it went to the background.
     written: Option<Value>,
     /// The drive's last stop, which the career saves at.
     stop: Option<Value>,
+    checkpointed_at: Instant,
 }
 
 impl GameContext {
@@ -137,7 +138,15 @@ impl App {
 
     /// One platform notification, through the place's transition.
     pub(crate) fn handle_app_event(&mut self, event: AppEvent) {
-        let (mut next, actions) = self.ctx.app_lifecycle.next(event);
+        let background_drive = if crate::device::iphone() {
+            BackgroundDrive::ContinueWithAudio
+        } else {
+            BackgroundDrive::Pause
+        };
+        let (mut next, actions) = self
+            .ctx
+            .app_lifecycle
+            .next_with_background_drive(event, background_drive);
         let sound_held = native::sound_held();
         if sound_held {
             next.sound_taken = true;
@@ -170,6 +179,16 @@ impl App {
         match action {
             AppAction::ReleaseControls => {
                 self.ctx.input.clear();
+                if crate::device::iphone() {
+                    self.ctx.controller.reset_analog();
+                    // A held horn's key or button may never send its lift.
+                    if let Some(state) = self.ctx.state() {
+                        state.borrow_mut().touch_controls_released(
+                            &mut self.ctx,
+                            &[ff_core::touch_holds::HeldControl::Horn],
+                        );
+                    }
+                }
                 self.release_touch_holds(ff_core::touch_holds::HoldEvent::TakenAway);
             }
             AppAction::PauseDrive => {
@@ -179,10 +198,11 @@ impl App {
                 }
             }
             AppAction::SaveForBackground => {
-                // The drivers board hears "Paused" first, on the presence
-                // worker: the system suspends the app a few seconds from
-                // here, and the change throttle used to hold the post past it.
-                self.ctx.services.online.app_backgrounded();
+                // Post "Paused" before the OS can suspend us, but not while
+                // the truck is still hauling with background audio.
+                if !crate::device::iphone() || !self.driving_in_background() {
+                    self.ctx.services.online.app_backgrounded();
+                }
                 self.save_for_background();
             }
             AppAction::RestoreStopSave => self.restore_stop_save(),
@@ -200,14 +220,40 @@ impl App {
         }
     }
 
+    fn driving_in_background(&self) -> bool {
+        self.app_place() == AppPlace::Background
+            && self
+                .ctx
+                .state()
+                .is_some_and(|state| state.borrow().as_any().is::<DrivingState>())
+    }
+
+    pub(super) fn checkpoint_background_drive(&mut self) {
+        const CHECKPOINT_INTERVAL: Duration = Duration::from_secs(30);
+
+        // A force-quit while suspended need not deliver WillTerminate.
+        if self
+            .background_save
+            .as_ref()
+            .is_some_and(|save| save.checkpointed_at.elapsed() >= CHECKPOINT_INTERVAL)
+            && self.driving_in_background()
+            && self
+                .ctx
+                .profile
+                .as_ref()
+                .is_some_and(|profile| profile.active_trip.is_some())
+        {
+            self.save_for_background();
+        }
+    }
+
     /// Write the career, and the drive in progress as it stands, so the
-    /// system ending the app in the background loses nothing.
+    /// game can recover it if the system ends the app in the background.
     ///
     /// The drive is saved in the shape a stop saves it in (the same
     /// snapshot an out-of-service order writes on the shoulder), so Continue
-    /// after the app was ended resumes it here, parked. iOS gives an app
-    /// about five seconds in the background before it is suspended; the
-    /// write is one profile file, logged on both sides with its time.
+    /// after the app was ended resumes it here, parked. The write is one
+    /// profile file, logged on both sides with its time.
     fn save_for_background(&mut self) {
         let started = Instant::now();
         log::info!("app lifecycle: background save started");
@@ -231,12 +277,13 @@ impl App {
                 // A second background before the return keeps the first
                 // stop: the snapshot just written is not a stop.
                 let stop = match self.background_save.take() {
-                    Some(earlier) => earlier.stop,
-                    None => stop,
+                    Some(earlier) if earlier.written == stop => earlier.stop,
+                    _ => stop,
                 };
                 self.background_save = Some(BackgroundSave {
                     written: Some(snapshot),
                     stop,
+                    checkpointed_at: started,
                 });
             }
             self.ctx.save_profile();
@@ -293,9 +340,7 @@ pub(crate) mod native {
             terminating: extern "C" fn(),
             sound_event: extern "C" fn(i32) -> i32,
             sound_held: extern "C" fn() -> i32,
-            mix: i32,
         );
-        fn ff_lifecycle_set_mix(mix: i32);
         fn ff_lifecycle_next() -> i32;
         fn ff_lifecycle_background_saved();
         fn ff_lifecycle_wake_audio() -> i32;
@@ -347,26 +392,12 @@ pub(crate) mod native {
     }
 
     /// Set the sound session to play through the silent switch, mixed with
-    /// other apps' sound when `mix` is set, and watch for interruptions and
+    /// other apps' sound, and watch for interruptions and
     /// lost outputs. Before the audio engine opens.
-    pub(crate) fn install(mix: bool) {
+    pub(crate) fn install() {
         // SAFETY: called once on the main thread before the game loop; UIKit
         // keeps the function pointer for the life of the app.
-        unsafe {
-            ff_lifecycle_install(
-                terminating,
-                sound_event,
-                sound_held_for_native,
-                i32::from(mix),
-            )
-        };
-    }
-
-    /// Mix with other apps' sound, or stop it, from now on.
-    pub(super) fn set_mix(mix: bool) {
-        // SAFETY: a plain integer; the bridge moves the work to the main
-        // thread and logs its own failure.
-        unsafe { ff_lifecycle_set_mix(i32::from(mix)) };
+        unsafe { ff_lifecycle_install(terminating, sound_event, sound_held_for_native) };
     }
 
     /// The next queued sound-session event.
@@ -418,18 +449,6 @@ mod native {
         false
     }
     pub(super) fn resume_output() {}
-    pub(super) fn set_mix(_mix: bool) {}
-}
-
-/// Apply the Other apps' audio setting: on, another app's music or podcast
-/// keeps playing under the game; off, the game stops it. Only iOS has a
-/// sound session to change; elsewhere this does nothing.
-pub(crate) fn share_sound_with_other_apps(on: bool) {
-    log::info!(
-        "app lifecycle: other apps' audio {}",
-        if on { "mixes" } else { "stops" }
-    );
-    native::set_mix(on);
 }
 
 #[cfg(test)]
