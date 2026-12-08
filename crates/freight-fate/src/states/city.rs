@@ -44,6 +44,10 @@ use crate::app::{GameContext, Say};
 use crate::states::base::{Menu, MenuItem, SimpleMenuState};
 use crate::states::driving::DrivingState;
 use crate::states::main_menu::TouchPracticeOfferState;
+use crate::states::main_menu_help_moved::render_touch;
+use crate::states::main_menu_help_phone::{
+    FUEL_TOUCH_LINE, RADIO_POWER_TOUCH_LINE, SPEED_LIMIT_TOUCH_LINE,
+};
 
 mod board;
 mod close_out;
@@ -218,8 +222,8 @@ pub fn first_day_orientation_lines(ctx: &GameContext, prefix: &str) -> Vec<Strin
         terminal.spoken_name(),
         ff_core::speech_text::the_city(&ctx.world.spoken_city(&p.current_city, None))
     );
-    if option.is_owner_operator() {
-        return vec![
+    let mut lines = if option.is_owner_operator() {
+        vec![
             format!(
                 "{prefix}First-day briefing: leased to {}, parked at {location}.",
                 option.carrier_name
@@ -231,22 +235,34 @@ pub fn first_day_orientation_lines(ctx: &GameContext, prefix: &str) -> Vec<Strin
             "Fuel, repairs, truck wear, trailer programs, and business reserves come out \
              of your cash."
                 .to_string(),
-            "Next: the dispatch board.".to_string(),
-        ];
+        ]
+    } else {
+        vec![
+            format!(
+                "{prefix}First-day briefing: welcome aboard {}.",
+                option.carrier_name
+            ),
+            format!("Your assigned truck is parked at {location}."),
+            "The carrier covers fuel, repairs, insurance, and trailer support.".to_string(),
+            format!("Dispatch style: {}.", option.dispatch.summary()),
+            "As a new hire, dispatch assigns your load and route, and refusing an assignment \
+             goes on your service record."
+                .to_string(),
+        ]
+    };
+    if crate::device::phone() && ctx.touch_hints() {
+        lines.extend(
+            [
+                FUEL_TOUCH_LINE,
+                SPEED_LIMIT_TOUCH_LINE,
+                RADIO_POWER_TOUCH_LINE,
+            ]
+            .into_iter()
+            .filter_map(|line| render_touch(&ctx.bindings, line)),
+        );
     }
-    vec![
-        format!(
-            "{prefix}First-day briefing: welcome aboard {}.",
-            option.carrier_name
-        ),
-        format!("Your assigned truck is parked at {location}."),
-        "The carrier covers fuel, repairs, insurance, and trailer support.".to_string(),
-        format!("Dispatch style: {}.", option.dispatch.summary()),
-        "As a new hire, dispatch assigns your load and route, and refusing an assignment \
-         goes on your service record."
-            .to_string(),
-        "Next: the dispatch board.".to_string(),
-    ]
+    lines.push("Next: the dispatch board.".to_string());
+    lines
 }
 
 /// The refusal for any drive started from the terminal while the CDL is

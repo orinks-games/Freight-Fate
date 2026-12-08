@@ -419,7 +419,8 @@ frameworks it and SDL2 need, plus clang's iOS runtime for `@available` checks.
   BASS (which had no Simulator device); speech is heard there. The game
   sets the `AVAudioSession` category to Playback before the audio engine
   opens (`ios/ff_lifecycle.m`), so it plays with the ring/silent switch on
-  silent, and stops other apps' audio while it plays. cpal stops and resumes
+  silent and mixes with other apps by default. In Settings, Audio, set
+  Other apps' audio to Pauses to stop it instead. cpal stops and resumes
   its stream around an interruption; the game asks for the session again
   when it is active.
 
@@ -464,7 +465,8 @@ frameworks it and SDL2 need, plus clang's iOS runtime for `@available` checks.
 - At the wheel with tilt steering on, turn the phone from portrait to landscape: the screen stays put. Open the pause menu and turn it: the screen turns. Resume holding the phone tilted: the new pose is level.
 - Put "Set tilt level" on a gesture slot, tilt the phone a little at the wheel, run it, and hear "Level set."; the truck no longer drifts.
 - Repeat the tilt checks with VoiceOver on.
-- Verify magic tap pauses, a three-finger hold does nothing, the three-finger double tap does nothing, and the haptics switch changes feedback.
+- With the engine running, hold three fingers at the wheel. Hear the radio switch off or on, without sounding the horn or opening the command list. Lift and hold again to switch it back.
+- Verify magic tap pauses, the three-finger double tap does nothing, and the haptics switch changes feedback.
 - Enter Practice gestures from the main menu row, flick up: it is named as a flick, never as an arrow key. Flick down with two fingers, wait ten seconds, and flick down again: practice closes. Verify the first-drive practice offer appears once.
 - Pause the drive: Driving commands is the second row. Open it, choose a radio command: the drive resumes and the command runs.
 - On Touch gestures, put "Driving command list" on the tap: a tap at the wheel opens the list.

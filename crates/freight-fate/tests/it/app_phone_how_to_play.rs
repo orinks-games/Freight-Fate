@@ -90,6 +90,8 @@ fn the_touch_pages_name_the_plain_gesture() {
         "Flick up with three fingers for how far along you are",
         "With cruise on, flick up or flick down to move the cruise speed to the next multiple of five.",
         "Keep driving and follow the turnaround guidance. Flick up with three fingers for the distance left.",
+        "To hear fuel and remaining range, tap with three fingers and open Truck for Fuel.",
+        "To hear the posted limit, the zone, and how far over you are, tap with three fingers and open Speed and cruise for Posted speed limit.",
         "Hold three fingers on the screen to switch the radio on or off.",
         "The radio plays while the engine runs. Hold three fingers on the screen to switch it on or off.",
     ] {
@@ -113,6 +115,12 @@ fn a_moved_gesture_is_followed_in_the_touch_pages() {
         ),
         "{}",
         lines[0]
+    );
+    assert!(
+        lines
+            .iter()
+            .any(|line| line == "To hear fuel and remaining range, tap."),
+        "{lines:?}"
     );
 }
 

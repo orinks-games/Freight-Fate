@@ -89,8 +89,8 @@ pub(super) static MOVED_LINES: &[(&str, &str)] = &[
         "{{do:stop_speech}} to stop the driving event voice. {{do:pause}} to pause. {{do:help}} for the wheel's help.",
     ),
     (
-        "Flick left or right with two fingers to review messages. Flick left or right with three fingers to tune the radio. {{do:radio}} to switch it on or off.",
-        "{{do:previous_message}} for the previous message, and {{do:next_message}} for the next. {{do:radio_tune_prev}} to tune back, and {{do:radio_tune_next}} to tune forward. {{do:radio}} to switch the radio on or off.",
+        "Flick left or right with two fingers to review messages. Flick left or right with three fingers to tune the radio.",
+        "{{do:previous_message}} for the previous message, and {{do:next_message}} for the next. {{do:radio_tune_prev}} to tune back, and {{do:radio_tune_next}} to tune forward.",
     ),
     // Steering and curves.
     (
