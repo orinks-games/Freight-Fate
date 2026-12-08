@@ -3,11 +3,14 @@
 
 use ff_core::models::co_driver::{self, PairingReason};
 use ff_core::sim::weather::WeatherKind;
+use freight_fate::app::GameContext;
 use freight_fate::playtest::harness::{PlaytestHarness, RouteSetup, StartDelivery};
 use freight_fate::states::base::{InputEvent, Key};
 use freight_fate::states::driving::DrivingState;
 use freight_fate::states::driving_menu_states::{ArrivalState, FacilityArrivalState};
 use freight_fate::states::driving_team::{TeamDrive, TeamMode};
+
+use crate::states_driving_team_sleep_jump::a_scale_wanting_the_truck_in;
 
 const DT: f64 = 1.0 / 60.0;
 
@@ -531,6 +534,7 @@ fn a_slept_shift_is_simulated_rather_than_played() {
         d.trip.position_mi = 3.0;
         d.truck_mut().velocity_mps = 60.0 / 2.236_936;
         d.cruise_mph = Some(60.0);
+        scale_before_the_exit(d, ctx);
         d.hand_wheel_to_co_driver(ctx, TeamMode::SleepThrough);
         d.truck_mut().parking_brake = false;
     });
@@ -582,6 +586,16 @@ fn a_slept_shift_is_simulated_rather_than_played() {
     assert!(exit.is_some_and(|exit| at < exit), "{at} past {exit:?}");
 }
 
+/// An open scale 15 miles short of the receiver's exit: driven live, so a
+/// slept shift stays on the road short of it rather than passing on to the
+/// receiver's gate.
+fn scale_before_the_exit(d: &mut DrivingState, ctx: &mut GameContext) {
+    let exit = d
+        .destination_exit_stop(ctx)
+        .expect("this route has a destination exit");
+    a_scale_wanting_the_truck_in(d, exit.at_mi - 15.0);
+}
+
 /// The truck on the open road at 60 with the cruise set, the co-driver at
 /// the wheel and the player asleep.
 fn asleep_at_speed(name: &str) -> PlaytestHarness {
@@ -601,6 +615,7 @@ fn asleep_at_speed(name: &str) -> PlaytestHarness {
 #[test]
 fn a_slept_shift_fuels_without_leaving_the_road() {
     let mut harness = asleep_at_speed("Team Sim Fuel");
+    harness.with_drive(scale_before_the_exit);
     let (first_fuel, exit) = harness.with_drive(|d, ctx| {
         let tank = d.truck().specs.fuel_tank_gal;
         d.truck_mut().fuel_gal = tank * 0.2;
