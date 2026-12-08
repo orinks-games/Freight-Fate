@@ -572,6 +572,22 @@ impl CityMenuState {
             clock_text(hour),
             time_of_day(hour)
         ));
+        self.refresh(ctx, true);
+    }
+
+    fn wait_out_suspension_item(ctx: &GameContext) -> Option<MenuItem<Self>> {
+        let p = profile(ctx);
+        let record = &p.driving_record;
+        (record.suspended(p.game_hours) && !record.lifetime_disqualified).then(|| {
+            MenuItem::new(enforcement::wait_out_label(record), |s: &mut Self, ctx| {
+                s.wait_out_suspension(ctx)
+            })
+            .help(format!(
+                "Waits out the {} in one go. The clock jumps to the day it ends. Your \
+                 money, truck and record stay as they are.",
+                enforcement::status_noun(record)
+            ))
+        })
     }
 
     /// Background checks that cleared, and grants worth hearing twice.
@@ -1259,21 +1275,10 @@ impl Menu for CityMenuState {
                     .help("The next career objective and the dispatch it suggests."),
             );
         }
-        let record = &p.driving_record;
-        if record.suspended(p.game_hours) && !record.lifetime_disqualified {
-            items.insert(
-                1,
-                MenuItem::new(enforcement::wait_out_label(record), |s: &mut Self, ctx| {
-                    s.wait_out_suspension(ctx)
-                })
-                .help(format!(
-                    "Waits out the {} in one go. The clock jumps to the day it ends. Your \
-                     money, truck and record stay as they are.",
-                    enforcement::status_noun(record)
-                )),
-            );
+        if let Some(item) = Self::wait_out_suspension_item(ctx) {
+            items.insert(1, item);
         }
-        if record.lifetime_disqualified {
+        if p.driving_record.lifetime_disqualified {
             // Last on the list, after Quit: the one destructive act on this
             // screen, never where a driver arrowing for the board lands on it.
             items.push(

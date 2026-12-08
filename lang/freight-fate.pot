@@ -27337,6 +27337,29 @@ msgid ""
 "{py_capitalize} served, CDL clear. It is {clock_text}, {time_of_day}."
 msgstr ""
 
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city/terminal.rs
+msgid "The clock jumps to the day it ends."
+msgstr ""
+
+#. placeholders: {status_noun}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city/terminal.rs
+msgid "Waits out the {status_noun} in one go."
+msgstr ""
+
+#. placeholders: {status_noun}
+#: crates/freight-fate/src/states/city/terminal.rs
+msgid ""
+"Waits out the {status_noun} in one go. The clock jumps to the day it ends. "
+"Your money, truck and record stay as they are."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city/terminal.rs
+msgid "Your money, truck and record stay as they are."
+msgstr ""
+
 #. placeholders: {former}
 #: crates/freight-fate/src/states/city/terminal.rs
 msgid "{former} ended your employment over your safety record."
@@ -27623,29 +27646,6 @@ msgstr ""
 
 #: crates/freight-fate/src/states/city/terminal.rs
 msgid "The next career objective and the dispatch it suggests."
-msgstr ""
-
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/city/terminal.rs
-msgid "The clock jumps to the day it ends."
-msgstr ""
-
-#. placeholders: {status_noun}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/city/terminal.rs
-msgid "Waits out the {status_noun} in one go."
-msgstr ""
-
-#. placeholders: {status_noun}
-#: crates/freight-fate/src/states/city/terminal.rs
-msgid ""
-"Waits out the {status_noun} in one go. The clock jumps to the day it ends. "
-"Your money, truck and record stay as they are."
-msgstr ""
-
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/city/terminal.rs
-msgid "Your money, truck and record stay as they are."
 msgstr ""
 
 #: crates/freight-fate/src/states/city/terminal.rs

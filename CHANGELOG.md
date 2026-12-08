@@ -197,6 +197,7 @@
 
 ### Fixed
 
+- **Company drivers can wait out a CDL suspension from the home-time menu.**
 - **Company drivers who park at home stay on home time until the truck reaches the terminal.**
 - **Local company drivers are paid for the empty drive to pick up a relayed load.**
 - **A driver based in Canada no longer hears that LCV training opens at level 20.** Doubles and LCV are not offered there.

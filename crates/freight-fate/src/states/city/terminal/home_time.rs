@@ -71,6 +71,9 @@ impl CityMenuState {
             MenuItem::new("Sleep 10 hours", |s: &mut Self, ctx| s.sleep(ctx))
                 .help("Rest off duty at home."),
         ];
+        if let Some(item) = Self::wait_out_suspension_item(ctx) {
+            items.insert(1, item);
+        }
         items.extend(Self::restart_items(ctx));
         items.extend([
             MenuItem::new("Logbook", |s: &mut Self, ctx| s.logbook(ctx)),
