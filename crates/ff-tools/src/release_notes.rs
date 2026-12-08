@@ -812,29 +812,58 @@ fn all_mobile_sections(text: &str) -> Vec<Section> {
         .collect()
 }
 
+struct AddedEntries {
+    /// Bullets newly present in desktop sections (including bullets moved in from mobile).
+    desktop_introduced: Vec<String>,
+    /// Genuinely new bullets added to desktop sections (absent from all base sections).
+    desktop_new: Vec<String>,
+    /// Genuinely new bullets added to mobile sections (absent from all base sections).
+    mobile_new: Vec<String>,
+}
+
+fn diff_changelog_entries(base_text: &str, head_text: &str) -> AddedEntries {
+    let base_desktop = entries_from_sections(&all_player_facing_sections(base_text));
+    let base_mobile = entries_from_sections(&all_mobile_sections(base_text));
+    let mut base_all = base_desktop.clone();
+    base_all.extend(base_mobile);
+
+    let head_desktop: Vec<String> = all_player_facing_sections(head_text)
+        .into_iter()
+        .flat_map(|s| s.entries)
+        .collect();
+    let desktop_introduced = head_desktop
+        .iter()
+        .filter(|e| !base_desktop.contains(&normalize_entry(e)))
+        .cloned()
+        .collect();
+    let desktop_new = head_desktop
+        .into_iter()
+        .filter(|e| !base_all.contains(&normalize_entry(e)))
+        .collect();
+    let mobile_new = all_mobile_sections(head_text)
+        .into_iter()
+        .flat_map(|s| s.entries)
+        .filter(|e| !base_all.contains(&normalize_entry(e)))
+        .collect();
+    AddedEntries {
+        desktop_introduced,
+        desktop_new,
+        mobile_new,
+    }
+}
+
 /// Player-facing bullets present at `head` but not at `base`, split into
 /// desktop sections and mobile-only sections (`### Mobile`, `### iOS`,
-/// `### Android`).
-fn changelog_added_entries(base: &str, head: &str) -> Result<(Vec<String>, Vec<String>)> {
+/// `### Android`). Moving an existing bullet between sections does not count
+/// as a new entry.
+fn changelog_added_entries(base: &str, head: &str) -> Result<AddedEntries> {
     let base_text = changelog_at(base);
     let head_text = if head == "HEAD" {
         changelog_text()?
     } else {
         changelog_at(head)
     };
-    let base_desktop = entries_from_sections(&all_player_facing_sections(&base_text));
-    let desktop_added = all_player_facing_sections(&head_text)
-        .into_iter()
-        .flat_map(|s| s.entries)
-        .filter(|e| !base_desktop.contains(&normalize_entry(e)))
-        .collect();
-    let base_mobile = entries_from_sections(&all_mobile_sections(&base_text));
-    let mobile_added = all_mobile_sections(&head_text)
-        .into_iter()
-        .flat_map(|s| s.entries)
-        .filter(|e| !base_mobile.contains(&normalize_entry(e)))
-        .collect();
-    Ok((desktop_added, mobile_added))
+    Ok(diff_changelog_entries(&base_text, &head_text))
 }
 
 fn check(base: &str, head: &str, pr_title: &str) -> Result<i32> {
@@ -856,23 +885,23 @@ fn check(base: &str, head: &str, pr_title: &str) -> Result<i32> {
         }
         return Ok(1);
     }
-    let (desktop_added, mobile_added) = changelog_added_entries(&base, head)?;
+    let added = changelog_added_entries(&base, head)?;
     let skip_desktop =
         has_marker(pr_title, SKIP_DESKTOP_MARKERS) || commits_skip_desktop(&base, head)?;
-    if skip_desktop && !desktop_added.is_empty() {
+    if skip_desktop && !added.desktop_introduced.is_empty() {
         eprintln!(
             "Commits or PR title carry [skip desktop], so changelog entries belong under ### Mobile, not desktop sections:"
         );
-        for entry in &desktop_added {
+        for entry in &added.desktop_introduced {
             eprintln!("- {entry}");
         }
         return Ok(1);
     }
-    if desktop_added.is_empty() && mobile_added.is_empty() {
+    if added.desktop_new.is_empty() && added.mobile_new.is_empty() {
         eprintln!("CHANGELOG.md changed, but no new player-facing bullet was added.");
         return Ok(1);
     }
-    if desktop_added.is_empty() {
+    if added.desktop_new.is_empty() {
         println!("Found new mobile CHANGELOG.md entries for user-facing changes.");
     } else {
         println!("Found new CHANGELOG.md entries for user-facing changes.");
@@ -1195,5 +1224,20 @@ mod tests {
     #[test]
     fn strip_mobile_sections_leaves_desktop_only_changelog_unchanged() {
         assert_eq!(strip_mobile_sections(CHANGELOG), CHANGELOG);
+    }
+
+    #[test]
+    fn moving_existing_bullet_to_mobile_does_not_count_as_new() {
+        let base = "# Changelog\n\n## Unreleased\n\n### Fixed\n\n- **Existing bullet.**\n";
+        let moved = "# Changelog\n\n## Unreleased\n\n### Mobile\n\n- **Existing bullet.**\n";
+        let diff = diff_changelog_entries(base, moved);
+        assert!(diff.desktop_new.is_empty());
+        assert!(diff.mobile_new.is_empty());
+        assert!(diff.desktop_introduced.is_empty());
+
+        let with_new = "# Changelog\n\n## Unreleased\n\n### Mobile\n\n- **Existing bullet.**\n- **Brand new mobile fix.**\n";
+        let diff = diff_changelog_entries(base, with_new);
+        assert!(diff.desktop_new.is_empty());
+        assert_eq!(diff.mobile_new.len(), 1);
     }
 }
