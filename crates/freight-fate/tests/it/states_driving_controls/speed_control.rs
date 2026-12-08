@@ -447,6 +447,24 @@ fn toggle_pedals_latches_keys_and_touch_and_releases_when_the_drive_is_covered()
 }
 
 #[test]
+fn keyboard_disconnect_releases_toggle_pedals() {
+    use ff_core::sim::pedal_latch::TogglePedal;
+    use freight_fate::touch::Gesture;
+
+    let mut app = TestApp::new();
+    let drive = a_drive(&mut app);
+    app.ctx.push_state_with(drive, false);
+    app.ctx.settings.toggle_pedals = true;
+    app.dispatch_gesture(Gesture::KeyboardConnected);
+    app.handle_event(&InputEvent::key(Key::Up));
+    app.handle_event(&InputEvent::key_up(Key::Up));
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Gas);
+    app.dispatch_gesture(Gesture::KeyboardDisconnected);
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Released);
+    assert!(app.event_lines().iter().any(|line| line == "Gas released."));
+}
+
+#[test]
 fn toggle_pedals_selects_automatic_direction_without_a_hold_at_a_stop() {
     use ff_core::sim::pedal_latch::TogglePedal;
     let mut app = TestApp::new();

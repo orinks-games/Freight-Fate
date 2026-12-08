@@ -1285,6 +1285,9 @@ impl App {
         let mode = self.touch_mode();
         let route = crate::touch::route(mode, gesture);
         if route == Route::Keyboard {
+            if gesture == Gesture::KeyboardDisconnected {
+                self.ctx.release_toggle_pedal();
+            }
             self.ctx
                 .controller
                 .set_hardware_keyboard(gesture == Gesture::KeyboardConnected);
