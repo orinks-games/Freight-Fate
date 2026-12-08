@@ -25,20 +25,18 @@ use crate::sim_support::*;
 
 // -- The scan, on made-up profiles ------------------------------------------
 
+type Raw = Box<dyn Fn(f64) -> f64>;
+type Bend = Box<dyn Fn(f64) -> bool>;
+
 /// A side read from step postings `(from distance, mph)` and town bends
 /// `(from, to)`, out to `limit_mi`.
-fn scan(
-    postings: &[(f64, f64)],
-    bends: &[(f64, f64)],
-    limit_mi: f64,
-) -> (Box<dyn Fn(f64) -> f64>, Box<dyn Fn(f64) -> bool>, f64) {
+fn scan(postings: &[(f64, f64)], bends: &[(f64, f64)], limit_mi: f64) -> (Raw, Bend, f64) {
     let postings = postings.to_vec();
     let bends = bends.to_vec();
     let raw = move |d: f64| {
         postings
             .iter()
-            .filter(|(at, _)| *at <= d + 1e-9)
-            .last()
+            .rfind(|(at, _)| *at <= d + 1e-9)
             .map_or(70.0, |(_, mph)| *mph)
     };
     let bend = move |d: f64| bends.iter().any(|(a, b)| *a <= d && d <= *b);
