@@ -621,6 +621,24 @@ fn toggle_pedals_uses_trigger_edges_even_when_a_tap_finishes_before_the_frame() 
 }
 
 #[test]
+fn keyboard_disconnect_keeps_toggle_pedals_with_a_controller_connected() {
+    use ff_core::sim::pedal_latch::TogglePedal;
+    use freight_fate::touch::Gesture;
+
+    let mut app = TestApp::new();
+    start_drive(&mut app);
+    force_controller(&mut app);
+    app.ctx.settings.toggle_pedals = true;
+    app.dispatch_gesture(Gesture::KeyboardConnected);
+    app.dispatch_controller(&axis(ControllerAxis::TriggerLeft, 16000, 0));
+    app.dispatch_controller(&axis(ControllerAxis::TriggerLeft, 0, 0));
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Brake);
+    app.dispatch_gesture(Gesture::KeyboardDisconnected);
+    assert!(app.ctx.controller.connected());
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Brake);
+}
+
+#[test]
 fn test_duplicate_button_down_does_not_double_toggle() {
     // Regression: a single RB+A press delivered twice in a frame must toggle
     // the engine exactly once, not on-then-off. Python spied on
