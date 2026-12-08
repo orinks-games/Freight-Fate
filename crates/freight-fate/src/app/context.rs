@@ -202,6 +202,7 @@ pub struct GameContext {
     /// What the touch holds keep pressed (gas, brake, steering and the
     /// rest), read beside the keys by [`GameContext::control_held`].
     pub touch_holds: ff_core::touch_holds::TouchHolds,
+    pub toggle_pedal: ff_core::sim::pedal_latch::TogglePedal,
     /// `App.running`.
     pub running: bool,
 
@@ -336,6 +337,7 @@ impl GameContext {
             services: parts.services,
             input: HeldKeys::default(),
             touch_holds: Default::default(),
+            toggle_pedal: Default::default(),
             running: false,
             speech_ducked: false,
             speech_requested: false,
@@ -623,6 +625,7 @@ impl GameContext {
     }
 
     pub fn push_shared_with(&mut self, shared: SharedState, should_enter: bool) {
+        self.release_toggle_pedal();
         let paces_main_speech = shared
             .try_borrow()
             .map(|s| s.paces_main_speech())
@@ -645,6 +648,7 @@ impl GameContext {
     /// the last state; the rebuilding methods below empty it on their way to
     /// a new state, so they use this instead of `pop_state`.
     fn take_top(&mut self, should_exit: bool) {
+        self.release_toggle_pedal();
         self.input.clear_pulses();
         if let Some(entry) = self.stack.pop() {
             if should_exit {

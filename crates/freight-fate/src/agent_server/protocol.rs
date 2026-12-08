@@ -112,7 +112,7 @@ fn scenario_properties() -> Value {
         "board_seed": {"type": "integer"},
         "came_from": {"type": "string"},
         "newspaper": {"type": "string", "description": "a file holding a driver newspaper issue in the site's body (crates/ff-core/src/newspaper/fixture_issue.json is a made-up one) for the game to hold, or none for no issue"},
-        "settings": {"type": "object"},
+        "settings": {"type": "object", "description": "Setting names and values, e.g. toggle_pedals: true"},
     });
     for key in [
         "co_driver_driving_min",

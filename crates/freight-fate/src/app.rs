@@ -472,6 +472,14 @@ impl PlayerInputFrame<'_> {
         self.app.ctx.touch_holds
     }
 
+    pub fn toggle_pedal_status(&self) -> &'static str {
+        if self.app.ctx.settings.toggle_pedals {
+            self.app.ctx.toggle_pedal.key()
+        } else {
+            "off"
+        }
+    }
+
     pub fn queue_player_input(&mut self, event: InputEvent) {
         self.app.queue_player_input(event);
     }
@@ -1180,8 +1188,31 @@ impl App {
     /// controller; only those reach the state, so a duplicate from a pad
     /// that enumerates twice can never fire an action a second time.
     pub fn dispatch_controller(&mut self, event: &InputEvent) {
+        use crate::controller::ControllerAxis;
+        let trigger = |ctx: &GameContext| match event {
+            InputEvent::ControllerAxis {
+                axis: ControllerAxis::TriggerRight,
+                ..
+            } => ctx.controller.throttle_target(),
+            InputEvent::ControllerAxis {
+                axis: ControllerAxis::TriggerLeft,
+                ..
+            } => ctx.controller.brake_target(),
+            _ => 0.0,
+        };
+        let before = trigger(&self.ctx);
         let forward = self.ctx.controller.process_event(event);
-        if forward && self.ctx.controller.active() {
+        let toggle_press = self.ctx.settings.toggle_pedals
+            && ((before <= 0.05 && trigger(&self.ctx) > 0.05)
+                || (matches!(
+                    event,
+                    InputEvent::ControllerAxis {
+                        axis: ControllerAxis::TriggerLeft,
+                        ..
+                    }
+                ) && before < crate::states::driving_updates::PAD_EMERGENCY_BRAKE
+                    && trigger(&self.ctx) >= crate::states::driving_updates::PAD_EMERGENCY_BRAKE));
+        if (forward || toggle_press) && self.ctx.controller.active() {
             // Back plus Start opens key and button practice over any screen;
             // inside practice it is one more chord to name.
             if let InputEvent::ControllerButtonDown { button, .. } = event {
@@ -1442,6 +1473,7 @@ impl App {
             }
             InputEvent::WindowFocusLost => {
                 log::info!("window focus lost");
+                self.ctx.release_toggle_pedal();
                 self.ctx.input.clear();
                 self.dispatch_to_state(event);
             }
@@ -1505,6 +1537,7 @@ impl App {
             self.ctx.say(&line);
         }
         if self.ctx.controller.take_disconnect() {
+            self.ctx.release_toggle_pedal();
             self.ctx.say(
                 "Controller disconnected. You can keep playing with the \
                  keyboard, or reconnect your controller.",

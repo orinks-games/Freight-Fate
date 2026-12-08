@@ -341,6 +341,7 @@ impl DrivingState {
         if team.wheel.is_some() {
             return;
         }
+        ctx.release_toggle_pedal();
         std::mem::swap(hos_mut_of(ctx), &mut team.off_wheel_hos);
         let player_rest_owed = !co_driver::fully_rested(&team.off_wheel_hos);
         let seed = self.trip_seed + self.trip.game_minutes as i64;

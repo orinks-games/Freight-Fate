@@ -8,12 +8,42 @@
 //! lifts, which can arrive over any screen, and the app leaving. Either way
 //! the screen on top hears what was let go, so the drive can stop the horn.
 
-use super::{App, GameContext};
+use super::{App, GameContext, SayEvent};
 use crate::bindings::{held_control, Action};
+use crate::speech::EventPriority;
 use crate::touch::Gesture;
+use ff_core::sim::pedal_latch::{TogglePedal, TogglePedalEvent};
+use ff_core::speech_pacing::SpeechCategory;
 use ff_core::touch_holds::{HoldEvent, HoldStep};
 
 impl GameContext {
+    pub(crate) fn release_toggle_pedal(&mut self) {
+        self.toggle_pedal_event(TogglePedalEvent::Release);
+    }
+
+    pub(crate) fn toggle_pedal_event(&mut self, event: TogglePedalEvent) {
+        let previous = self.toggle_pedal;
+        let next = previous.next(event);
+        if previous == next {
+            return;
+        }
+        self.toggle_pedal = next;
+        let line = match (previous, next) {
+            (TogglePedal::Gas, TogglePedal::Released) => "Gas released.",
+            (TogglePedal::Brake, TogglePedal::Released) => "Brake released.",
+            (_, TogglePedal::Gas) => "Gas latched.",
+            (_, TogglePedal::Brake) => "Brake latched.",
+            (TogglePedal::Released, TogglePedal::Released) => return,
+        };
+        self.say_event_with(
+            line,
+            SayEvent::queued()
+                .priority(EventPriority::Important)
+                .category(SpeechCategory::Confirmation)
+                .force(true),
+        );
+    }
+
     /// Whether held `action` is down: its key, or a touch hold.
     pub fn control_held(&self, action: Action) -> bool {
         self.bindings.pressed(&self.input, action)

@@ -92,6 +92,27 @@ impl DrivingState {
             if self.co_driver_driving() && !co_driver_leaves_to_player(action) {
                 return;
             }
+            if ctx.settings.toggle_pedals {
+                use ff_core::sim::pedal_latch::TogglePedalEvent;
+                match action {
+                    Action::Accelerate | Action::Brake => {
+                        if !repeat {
+                            self.press_toggle_pedal(
+                                ctx,
+                                if action == Action::Accelerate {
+                                    TogglePedalEvent::PressGas
+                                } else {
+                                    TogglePedalEvent::PressBrake
+                                },
+                            );
+                        }
+                        return;
+                    }
+                    Action::EmergencyBrake => ctx.release_toggle_pedal(),
+                    Action::Reverse | Action::ShiftUp if automatic && repeat => return,
+                    _ => {}
+                }
+            }
             self.run_key_action(ctx, action);
             return;
         }
@@ -174,12 +195,17 @@ impl DrivingState {
                 }
             }
             Action::Reverse => {
-                if !automatic {
+                if automatic && ctx.settings.toggle_pedals {
+                    self.select_toggle_direction(ctx, true);
+                } else if !automatic {
                     self.manual_shift(ctx, REVERSE);
                 }
             }
             Action::ShiftUp => {
                 if automatic {
+                    if ctx.settings.toggle_pedals {
+                        self.select_toggle_direction(ctx, false);
+                    }
                     return;
                 }
                 let tr = &self.trip.truck.transmission;

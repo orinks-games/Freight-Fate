@@ -45,14 +45,14 @@ pub(super) const ASSISTS_WITH_TOUCH_HELP: [&str; 3] =
 pub(super) fn assist(field: &str, ctx: &GameContext) -> Option<String> {
     Some(match field {
         "pedal_latch" => {
-            let default = "Brake briefly, lift, then swipe down and hold again for half a \
+            let default = "With Toggle pedals off, brake briefly, lift, then swipe down and hold again for half a \
              second. A click means the brake now holds by itself. Brake again or accelerate \
-             to release it. The gas never latches. Presets never change this.";
+             to release it. Presets never change this.";
             ctx.touch_action_line(Action::Brake, TouchForm::Mid, default, |brake| {
                 format!(
-                    "Brake briefly, lift, then {brake} again for half a second. A click means \
+                    "With Toggle pedals off, brake briefly, lift, then {brake} again for half a second. A click means \
                      the brake now holds by itself. Brake again or accelerate to release it. \
-                     The gas never latches. Presets never change this."
+                     Presets never change this."
                 )
             })
             .unwrap_or_else(|| default.to_string())

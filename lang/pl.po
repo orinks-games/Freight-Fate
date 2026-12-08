@@ -12544,6 +12544,9 @@ msgstr "zablokowany"
 msgid "released"
 msgstr "zwolniony"
 
+msgid "gas"
+msgstr "gaz"
+
 msgid "diesel-price"
 msgstr "diesel-price"
 
@@ -15883,9 +15886,6 @@ msgstr ""
 msgid "deciding"
 msgstr ""
 
-msgid "gas"
-msgstr "gaz"
-
 msgid "spent"
 msgstr ""
 
@@ -16395,6 +16395,18 @@ msgstr "recording"
 #. placeholders: {key}, {angle}, {angle2}
 msgid "tilt {key}; tilt_level {angle}; tilt_angle {angle2}"
 msgstr ""
+
+msgid "Gas released."
+msgstr ""
+
+msgid "Brake released."
+msgstr "Hamulec zwolniony."
+
+msgid "Gas latched."
+msgstr ""
+
+msgid "Brake latched."
+msgstr "Hamulec zablokowany."
 
 msgid "title"
 msgstr "title"
@@ -23874,6 +23886,11 @@ msgid "No route stop is nearby. You can pull over and rest on the shoulder."
 msgstr ""
 "W pobliżu nie ma postoju na trasie. Możesz zjechać na pobocze i odpocząć."
 
+msgid ""
+"To change direction, stop and choose Reverse or Shift up from Driving "
+"commands, Gears and engine brake. Gas drives in either direction."
+msgstr ""
+
 #. placeholders: {pickup_facility_text}
 msgid ""
 "Pickup: drive to {pickup_facility_text}, stop at the gate, check in and "
@@ -23886,6 +23903,19 @@ msgid "At your destination, stop, then dock and deliver. "
 msgstr ""
 "W miejscu docelowym zatrzymaj się, potem podjedź pod rampę i dostarcz "
 "ładunek. "
+
+#. one sentence of a longer line
+msgid "Press again to release."
+msgstr ""
+
+#. placeholders: {up}, {down}
+#. one sentence of a longer line
+msgid "Press {up} for gas or {down} for brake."
+msgstr ""
+
+#. placeholders: {up}, {down}
+msgid "Press {up} for gas or {down} for brake. Press again to release."
+msgstr ""
 
 #. placeholders: {up}, {down}
 msgid "Hold {up} to accelerate, {down} to brake."
@@ -24399,6 +24429,10 @@ msgid ""
 msgstr ""
 "Przy pełnym utrzymaniu pasa wychylenie w lewo lub w prawo zmienia jeden pas."
 
+msgid ""
+"Pull and release a trigger to latch the pedal; pull again to release it."
+msgstr ""
+
 msgid "Hold the right bumper for the clutch."
 msgstr "Przytrzymaj prawy bumper jako sprzęgło."
 
@@ -24548,6 +24582,11 @@ msgid ""
 msgstr ""
 "Każdy z tych przycisków można przenieść w menu Ustawienia, Rozgrywka, "
 "Sterowanie, Przyciski kontrolera."
+
+msgid ""
+"Start the gas or brake gesture, then lift. Repeat the gesture to release "
+"the pedal. "
+msgstr ""
 
 msgid ""
 "A flick is one step. A swipe and hold is continuous. Everything works "
@@ -25062,11 +25101,14 @@ msgstr "{name} pas jest tu zamknięty."
 msgid "Changing to the {lane_label} lane."
 msgstr "Zmiana na {lane_label} pas."
 
-msgid "Brake released."
-msgstr "Hamulec zwolniony."
+msgid "Stop before changing direction."
+msgstr ""
 
-msgid "Brake latched."
-msgstr "Hamulec zablokowany."
+msgid "Reverse selected."
+msgstr ""
+
+msgid "Forward gear selected."
+msgstr "Wybrany bieg do przodu."
 
 #. placeholders: {grouped}, {level}
 msgid "{grouped} experience to level {level}"
@@ -35294,9 +35336,6 @@ msgstr ""
 msgid "Press {brake_hint} to release the parking brake."
 msgstr "Naciśnij {brake_hint}, żeby zwolnić hamulec postojowy."
 
-msgid "Forward gear selected."
-msgstr "Wybrany bieg do przodu."
-
 msgid "Reverse selected. Backing slowly."
 msgstr "Wybrany wsteczny. Powolne cofanie."
 
@@ -38166,20 +38205,29 @@ msgid ""
 msgstr "Jedno naciśnięcie {control_brake} go zwalnia, a pedał gazu też."
 
 #. one sentence of a longer line
-msgid "Tap the brake, then press it again and hold half a second."
-msgstr "Dotknij hamulca, potem naciśnij go znowu i przytrzymaj pół sekundy."
+msgid ""
+"With Toggle pedals off, tap the brake, then press it again and hold half a "
+"second."
+msgstr ""
 
 #. placeholders: {control_brake}
 msgid ""
-"Tap the brake, then press it again and hold half a second. A click means "
-"the brake now holds by itself. One press of {control_brake} releases it, "
-"and so does the accelerator. The throttle key never latches. Presets never "
+"With Toggle pedals off, tap the brake, then press it again and hold half a "
+"second. A click means the brake now holds by itself. One press of "
+"{control_brake} releases it, and so does the accelerator. Presets never "
 "change this."
 msgstr ""
-"Dotknij hamulca, potem naciśnij go znowu i przytrzymaj pół sekundy. "
-"Kliknięcie znaczy, że hamulec trzyma teraz sam. Jedno naciśnięcie "
-"{control_brake} go zwalnia, a pedał gazu też. Klawisz gazu nigdy się nie "
-"blokuje. Ustawienia wstępne nigdy tego nie zmieniają."
+
+msgid "Toggle pedals"
+msgstr ""
+
+msgid ""
+"Press and release gas or brake to keep it on. Press it again to let it go, "
+"or press the other pedal to switch. On a controller, a full pull of the "
+"brake trigger is the emergency brake. To change direction, stop and choose "
+"Reverse or Shift up in Driving commands, Gears and engine brake. This "
+"replaces Latching brake while on."
+msgstr ""
 
 msgid "Predictive cruise"
 msgstr "Tempomat przewidujący"
@@ -39372,9 +39420,9 @@ msgid ""
 msgstr ""
 
 msgid ""
-"Brake briefly, lift, then swipe down and hold again for half a second. A "
-"click means the brake now holds by itself. Brake again or accelerate to "
-"release it. The gas never latches. Presets never change this."
+"With Toggle pedals off, brake briefly, lift, then swipe down and hold again "
+"for half a second. A click means the brake now holds by itself. Brake again "
+"or accelerate to release it. Presets never change this."
 msgstr ""
 
 #. one sentence of a longer line
@@ -39385,24 +39433,22 @@ msgstr "Kliknięcie znaczy, że hamulec trzyma teraz sam."
 msgid "Brake again or accelerate to release it."
 msgstr ""
 
-#. placeholders: {brake}
-#. one sentence of a longer line
-msgid "Brake briefly, lift, then {brake} again for half a second."
-msgstr ""
-
-#. placeholders: {brake}
-msgid ""
-"Brake briefly, lift, then {brake} again for half a second. A click means "
-"the brake now holds by itself. Brake again or accelerate to release it. The "
-"gas never latches. Presets never change this."
-msgstr ""
-
 #. one sentence of a longer line
 msgid "Presets never change this."
 msgstr "Ustawienia asystentów nigdy tego nie zmieniają."
 
+#. placeholders: {brake}
 #. one sentence of a longer line
-msgid "The gas never latches."
+msgid ""
+"With Toggle pedals off, brake briefly, lift, then {brake} again for half a "
+"second."
+msgstr ""
+
+#. placeholders: {brake}
+msgid ""
+"With Toggle pedals off, brake briefly, lift, then {brake} again for half a "
+"second. A click means the brake now holds by itself. Brake again or "
+"accelerate to release it. Presets never change this."
 msgstr ""
 
 #. one sentence of a longer line
@@ -47355,6 +47401,20 @@ msgstr "muśnięcie w lewo"
 
 msgid "flick right"
 msgstr "muśnięcie w prawo"
+
+#~ msgid "Tap the brake, then press it again and hold half a second."
+#~ msgstr "Dotknij hamulca, potem naciśnij go znowu i przytrzymaj pół sekundy."
+
+#~ msgid ""
+#~ "Tap the brake, then press it again and hold half a second. A click means "
+#~ "the brake now holds by itself. One press of {control_brake} releases it, "
+#~ "and so does the accelerator. The throttle key never latches. Presets never "
+#~ "change this."
+#~ msgstr ""
+#~ "Dotknij hamulca, potem naciśnij go znowu i przytrzymaj pół sekundy. "
+#~ "Kliknięcie znaczy, że hamulec trzyma teraz sam. Jedno naciśnięcie "
+#~ "{control_brake} go zwalnia, a pedał gazu też. Klawisz gazu nigdy się nie "
+#~ "blokuje. Ustawienia wstępne nigdy tego nie zmieniają."
 
 #~ msgid ""
 #~ "The radio plays while the engine runs. A three-finger flick right tunes "

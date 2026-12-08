@@ -588,6 +588,39 @@ fn drive_frame(app: &mut TestApp, shared: &SharedState, dt: f64) {
 }
 
 #[test]
+fn toggle_pedals_uses_trigger_edges_even_when_a_tap_finishes_before_the_frame() {
+    use ff_core::sim::pedal_latch::TogglePedal;
+    let mut app = TestApp::new();
+    let drive = start_drive(&mut app);
+    force_controller(&mut app);
+    app.ctx.settings.toggle_pedals = true;
+    with_drive(&drive, |d| {
+        d.trip.truck.start_engine();
+        d.trip.truck.set_air_ready(false);
+        d.trip.truck.parking_brake = false;
+    });
+    let right = ControllerAxis::TriggerRight;
+    let left = ControllerAxis::TriggerLeft;
+    for (which, pressure) in [(right, 16000), (right, 24000), (right, 0)] {
+        app.dispatch_controller(&axis(which, pressure, 0));
+    }
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Gas);
+    drive_frame(&mut app, &drive, DT);
+    assert!(with_drive(&drive, |d| d.trip.truck.throttle) > 0.0);
+
+    for (which, pressure) in [(left, 16000), (left, 0)] {
+        app.dispatch_controller(&axis(which, pressure, 0));
+    }
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Brake);
+    drive_frame(&mut app, &drive, DT);
+    assert!(with_drive(&drive, |d| d.trip.truck.brake) > 0.0);
+    app.dispatch_controller(&axis(left, i16::MAX, 0));
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Released);
+    drive_frame(&mut app, &drive, DT);
+    assert!(with_drive(&drive, |d| d.trip.truck.emergency_brake));
+}
+
+#[test]
 fn test_duplicate_button_down_does_not_double_toggle() {
     // Regression: a single RB+A press delivered twice in a frame must toggle
     // the engine exactly once, not on-then-off. Python spied on

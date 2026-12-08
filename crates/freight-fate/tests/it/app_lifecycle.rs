@@ -153,6 +153,31 @@ fn on_iphone_the_drive_keeps_ticking_in_background_until_a_call() {
 }
 
 #[test]
+fn background_releases_toggle_pedals_without_covering_the_iphone_drive() {
+    use ff_core::sim::pedal_latch::TogglePedal;
+    struct IPhoneRun;
+    impl Drop for IPhoneRun {
+        fn drop(&mut self) {
+            freight_fate::device::force_phone(false);
+        }
+    }
+    let mut app = TestApp::new();
+    let _phone = IPhoneRun;
+    freight_fate::device::force_phone(true);
+    start_drive(&mut app);
+    app.ctx.settings.toggle_pedals = true;
+    send(&mut app, &[AppEvent::DidBecomeActive]);
+    app.handle_event(&InputEvent::key(Key::Up));
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Gas);
+    send(
+        &mut app,
+        &[AppEvent::WillResignActive, AppEvent::DidEnterBackground],
+    );
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Released);
+    assert!(top_is::<DrivingState>(&app));
+}
+
+#[test]
 fn the_sound_taken_or_headphones_out_pause_the_drive() {
     for event in [AppEvent::AudioInterruptionBegan, AppEvent::OutputDeviceLost] {
         let mut app = TestApp::new();

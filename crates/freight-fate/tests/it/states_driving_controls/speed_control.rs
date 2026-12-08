@@ -417,6 +417,74 @@ fn test_the_restricted_zone_look_ahead_waits_for_the_spoken_warning() {
 
 const DT: f64 = 1.0 / 60.0;
 
+#[test]
+fn toggle_pedals_latches_keys_and_touch_and_releases_when_the_drive_is_covered() {
+    use ff_core::sim::pedal_latch::TogglePedal;
+    use freight_fate::touch::Gesture;
+    let mut app = TestApp::new();
+    let d = a_drive(&mut app);
+    app.ctx.push_state_with(d, false);
+    app.ctx.settings.toggle_pedals = true;
+    let gas = InputEvent::key(Key::Up);
+    app.handle_event(&gas);
+    app.handle_event(&InputEvent::KeyDown {
+        key: Key::Up,
+        mods: Mods::NONE,
+        text: None,
+        repeat: true,
+    });
+    app.handle_event(&InputEvent::KeyUp { key: Key::Up, mods: Mods::NONE });
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Gas);
+    app.dispatch_gesture(Gesture::HoldLowerBegan);
+    app.dispatch_gesture(Gesture::HoldEnded);
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Brake);
+    app.dispatch_gesture(Gesture::HoldLowerBegan);
+    app.dispatch_gesture(Gesture::HoldEnded);
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Released);
+    app.handle_event(&gas);
+    app.handle_event(&InputEvent::key(Key::Escape));
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Released);
+}
+
+#[test]
+fn toggle_pedals_selects_automatic_direction_without_a_hold_at_a_stop() {
+    use ff_core::sim::pedal_latch::TogglePedal;
+    let mut app = TestApp::new();
+    let mut d = a_drive(&mut app);
+    app.ctx.settings.toggle_pedals = true;
+    d.trip.truck.transmission.automatic = true;
+    d.trip.truck.transmission.gear = 1;
+    d.trip.truck.velocity_mps = 1.0;
+    let reverse = InputEvent::key(Key::Backspace);
+    d.handle_key_event(&mut app.ctx, &reverse);
+    assert!(!d.trip.truck.transmission.in_reverse());
+    d.trip.truck.velocity_mps = 0.0;
+    d.handle_key_event(&mut app.ctx, &InputEvent::key(Key::Down));
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Brake);
+    d.handle_key_event(&mut app.ctx, &reverse);
+    assert!(d.trip.truck.transmission.in_reverse());
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Released);
+    d.handle_key_event(&mut app.ctx, &InputEvent::key(Key::W));
+    assert_eq!(d.trip.truck.transmission.gear, 1);
+}
+
+#[test]
+fn toggle_pedals_works_the_manual_clutch_for_direction_selection_at_a_stop() {
+    let mut app = TestApp::new();
+    let mut d = a_drive(&mut app);
+    app.ctx.settings.toggle_pedals = true;
+    app.ctx.settings.automatic_transmission = false;
+    d.trip.truck.transmission.automatic = false;
+    d.trip.truck.transmission.gear = 1;
+    d.trip.truck.velocity_mps = 0.0;
+    d.trip.truck.transmission.clutch = 0.0;
+    d.handle_key_event(&mut app.ctx, &InputEvent::key(Key::Backspace));
+    assert!(d.trip.truck.transmission.in_reverse());
+    assert!(d.touch_clutch.pressed());
+    d.handle_key_event(&mut app.ctx, &InputEvent::key(Key::W));
+    assert_eq!(d.trip.truck.transmission.gear, 1);
+}
+
 /// Tap, release, press and hold through the catch window.
 fn catch_gesture(d: &mut DrivingState, app: &mut TestApp, throttle: bool, seconds_held: f64) {
     let run = |held: bool, seconds: f64, d: &mut DrivingState, app: &mut TestApp| {

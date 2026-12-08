@@ -732,6 +732,10 @@ impl AgentPolicy {
                     )),
                 }
                 text.push_str(&format!("\nTILT: {}.", input.tilt_status()));
+                text.push_str(&format!(
+                    "\nTOGGLE PEDALS: {}.",
+                    input.toggle_pedal_status()
+                ));
                 let moved = input.bindings().touch_saved();
                 text.push_str(&format!(
                     "\nTOUCH BINDINGS: {}.",
