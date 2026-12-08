@@ -44,8 +44,23 @@
 //! is a ramp or a street: that is the street threshold. The gap is the
 //! length of Interstate a route runs between two ramps at one city (at
 //! Joliet, 1.2 miles of I-80 at 55 between the ramp on and the ramp off).
-//! The window counts at a gap of 1, 2 and 3 miles are in the ROADMAP entry
-//! for this change.
+//! Calibrated 2026-12-08 over 54 long Interstate routes and their 83 passed
+//! Interstate nodes: every node gets a window at a gap of 1, 2 and 3 miles.
+//! From 1 to 2 miles 19 windows change, 10 of them raising the held limit
+//! (eight from 45, to the Interstate's 55 to 75: Bloomington, Lafayette,
+//! LaGrange, Florence). From 2 to 3, 10 change: 3 raise it (Brunswick,
+//! Raleigh, Springfield, Missouri) and 7 only grow, by 2.4 to 6.8 miles of
+//! road the truck would hold through. Kept at 2. At 2, 12 of the 83 still hold 45 or 50, where a street posted 45 or
+//! 50 runs on past the window for more than the gap.
+//!
+//! ## Before the receiver's exit
+//!
+//! The same scan, on the inbound side of an Interstate last leg, finds where
+//! the town miles start; from there to the gore of a signed destination exit
+//! the truck is still on the Interstate and holds the posting just before
+//! them. An in-town arrival keeps its town limits: that trip does end on the
+//! town's road. The origin's town miles are the facility streets' to replace
+//! (`Trip::join_highway_after_streets`).
 
 /// Under this, a limit near a leg end on an Interstate route is a ramp or a
 /// street. Also the floor of a held limit.
