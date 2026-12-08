@@ -85,25 +85,28 @@ fn is_mobile_section(title: &str) -> bool {
         .any(|m| m.eq_ignore_ascii_case(title.trim()))
 }
 
-/// Remove mobile-only level-3 sections (`### Mobile`, `### iOS`, `### Android`)
-/// from a changelog so desktop packages only ship desktop-relevant notes.
+/// Remove mobile-only sections (`### Mobile`, `### iOS`, `### Android`, and
+/// nested subheadings like `#### Android`) from a changelog so desktop
+/// packages only ship desktop-relevant notes.
 pub fn strip_mobile_sections(markdown: &str) -> String {
     static HEADING: OnceLock<Regex> = OnceLock::new();
-    let heading_re = re(&HEADING, r"^(#{2,3})\s+(.+?)\s*$");
+    let heading_re = re(&HEADING, r"^(#{2,6})\s+(.+?)\s*$");
     let mut out = String::with_capacity(markdown.len());
-    let mut skipping = false;
+    let mut skipping_level: Option<usize> = None;
     for line in markdown.split_inclusive('\n') {
         let trimmed = line.trim_end_matches(['\r', '\n']);
         if let Some(h) = heading_re.captures(trimmed) {
             let level = h[1].len();
             let title = h[2].trim();
-            if level == 3 && is_mobile_section(title) {
-                skipping = true;
+            if level >= 3 && is_mobile_section(title) {
+                skipping_level = Some(skipping_level.map_or(level, |cur| cur.min(level)));
                 continue;
             }
-            skipping = false;
+            if skipping_level.is_some_and(|cur| level <= cur) {
+                skipping_level = None;
+            }
         }
-        if !skipping {
+        if skipping_level.is_none() {
             out.push_str(line);
         }
     }
@@ -1217,6 +1220,32 @@ mod tests {
     #[test]
     fn strip_mobile_sections_leaves_desktop_only_changelog_unchanged() {
         assert_eq!(strip_mobile_sections(CHANGELOG), CHANGELOG);
+    }
+
+    #[test]
+    fn strip_mobile_sections_removes_nested_mobile_subheadings() {
+        let doc = "\
+# Changelog
+
+## Unreleased
+
+### Fixed
+
+- **Desktop fix.**
+
+#### Android
+
+- **Android-only fix.**
+
+### Changed
+
+- **Desktop change.**
+";
+        let stripped = strip_mobile_sections(doc);
+        assert!(stripped.contains("Desktop fix."));
+        assert!(stripped.contains("Desktop change."));
+        assert!(!stripped.contains("#### Android"));
+        assert!(!stripped.contains("Android-only fix."));
     }
 
     #[test]
