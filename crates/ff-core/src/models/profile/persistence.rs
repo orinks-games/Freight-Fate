@@ -12,6 +12,13 @@ impl Profile {
 
     /// Write the signed, packed save atomically; returns its path.
     pub fn save(&self) -> std::io::Result<PathBuf> {
+        let path = self.save_local()?;
+        notify_save_listener(self);
+        Ok(path)
+    }
+
+    /// Write the same save without notifying the cloud backup listener.
+    pub fn save_local(&self) -> std::io::Result<PathBuf> {
         let path = self.path();
         if !self.money_guard.matches(self.money) {
             origin::forget_origin(&self.name);
@@ -23,7 +30,6 @@ impl Profile {
         if legacy.exists() {
             let _ = std::fs::rename(&legacy, legacy.with_extension("json.bak"));
         }
-        notify_save_listener(self);
         Ok(path)
     }
 

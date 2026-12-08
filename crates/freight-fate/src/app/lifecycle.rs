@@ -119,6 +119,11 @@ pub(crate) struct BackgroundSave {
     checkpointed_at: Instant,
 }
 
+enum BackgroundSaveKind {
+    Transition,
+    Checkpoint,
+}
+
 impl GameContext {
     pub(crate) fn sound_held(&self) -> bool {
         self.app_lifecycle.sound_taken || native::sound_held()
@@ -203,7 +208,7 @@ impl App {
                 if !crate::device::iphone() || !self.driving_in_background() {
                     self.ctx.services.online.app_backgrounded();
                 }
-                self.save_for_background();
+                self.save_for_background(BackgroundSaveKind::Transition);
             }
             AppAction::RestoreStopSave => self.restore_stop_save(),
             AppAction::EndReportSession => crate::problem_reports::end_session(),
@@ -243,7 +248,7 @@ impl App {
                 .as_ref()
                 .is_some_and(|profile| profile.active_trip.is_some())
         {
-            self.save_for_background();
+            self.save_for_background(BackgroundSaveKind::Checkpoint);
         }
     }
 
@@ -254,7 +259,7 @@ impl App {
     /// snapshot an out-of-service order writes on the shoulder), so Continue
     /// after the app was ended resumes it here, parked. The write is one
     /// profile file, logged on both sides with its time.
-    fn save_for_background(&mut self) {
+    fn save_for_background(&mut self, kind: BackgroundSaveKind) {
         let started = Instant::now();
         log::info!("app lifecycle: background save started");
         if let Some(profile) = self.ctx.profile.as_ref() {
@@ -286,7 +291,10 @@ impl App {
                     checkpointed_at: started,
                 });
             }
-            self.ctx.save_profile();
+            match kind {
+                BackgroundSaveKind::Transition => self.ctx.save_profile(),
+                BackgroundSaveKind::Checkpoint => self.ctx.save_profile_locally(),
+            }
         }
         log::info!(
             "app lifecycle: background save finished in {} ms",
@@ -453,12 +461,20 @@ mod native {
 
 #[cfg(test)]
 mod tests {
-    use std::sync::atomic::{AtomicBool, Ordering};
+    use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
     use std::sync::Arc;
     use std::time::Duration;
 
+    use ff_core::app_lifecycle::{AppAction, AppEvent, AppPlace};
+    use ff_core::data::world::get_world;
+    use ff_core::models::jobs::{Job, CARGO_CATALOG};
+    use ff_core::models::profile::{set_save_listener, Profile};
+    use serde_json::json;
+
     use super::{open_when, runs_on_first_sight};
-    use ff_core::app_lifecycle::AppAction;
+    use crate::app::testing::TestApp;
+    use crate::states::driving::DrivingState;
+    use crate::states::driving_core::DRIVE_PHASE_DELIVERY;
 
     #[test]
     fn the_opener_waits_until_the_app_is_on_screen() {
@@ -496,5 +512,65 @@ mod tests {
     fn an_app_already_on_screen_opens_at_once() {
         let open = open_when(|| true, Duration::from_secs(60), || 7);
         assert_eq!(open(), 7);
+    }
+
+    #[test]
+    fn periodic_background_checkpoints_save_locally_without_queuing_backups() {
+        struct IPhoneRun;
+        impl Drop for IPhoneRun {
+            fn drop(&mut self) {
+                crate::device::force_phone(false);
+            }
+        }
+
+        let mut app = TestApp::new();
+        let _phone = IPhoneRun;
+        crate::device::force_phone(true);
+        let route = get_world()
+            .supported_route("Buffalo", "Rochester", None)
+            .unwrap()
+            .unwrap();
+        let job = Job::new(
+            &CARGO_CATALOG["general"],
+            12.0,
+            "Buffalo",
+            "company yard",
+            "Rochester",
+            route.miles(),
+            1000.0,
+            12.0,
+        );
+        app.ctx.profile = Some(Profile::named_in("Phone", "Buffalo"));
+        let mut drive =
+            DrivingState::new(&mut app.ctx, job, route, None, DRIVE_PHASE_DELIVERY, None);
+        app.ctx.profile.as_mut().unwrap().active_trip = Some(drive.snapshot(&app.ctx));
+        drive.trip.position_mi = 10.0;
+        let drive = crate::app::share(drive);
+        app.ctx.push_shared_with(drive.clone(), false);
+        app.ctx.run_deferred();
+        let saves = Arc::new(AtomicUsize::new(0));
+        let listener_saves = saves.clone();
+        set_save_listener(Some(Arc::new(move |_| {
+            listener_saves.fetch_add(1, Ordering::Relaxed);
+        })));
+
+        app.handle_app_event(AppEvent::DidEnterBackground);
+        assert_eq!(app.app_place(), AppPlace::Background);
+        assert_eq!(saves.load(Ordering::Relaxed), 1);
+        let path = app.ctx.profile.as_ref().unwrap().path();
+        for mile in [11.0, 12.0] {
+            drive
+                .borrow_mut()
+                .as_any_mut()
+                .downcast_mut::<DrivingState>()
+                .unwrap()
+                .trip
+                .position_mi = mile;
+            app.background_save.as_mut().unwrap().checkpointed_at -= Duration::from_secs(30);
+            app.checkpoint_background_drive();
+            let saved = Profile::load(&path).unwrap().active_trip.unwrap();
+            assert_eq!(saved["position_mi"], json!(mile));
+            assert_eq!(saves.load(Ordering::Relaxed), 1);
+        }
     }
 }
