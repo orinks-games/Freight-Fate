@@ -50,6 +50,7 @@
 //! data; the measurements are on the constant.
 
 use crate::sim::through_town::THROUGH_TOWN_STREET_MPH;
+use crate::sim::trip_models::approach_shed_mi;
 
 /// The step the runs are sampled at, the windows' step.
 pub const STRAY_STEP_MI: f64 = crate::sim::through_town::THROUGH_TOWN_STEP_MI;
@@ -58,13 +59,13 @@ pub const STRAY_STEP_MI: f64 = crate::sim::through_town::THROUGH_TOWN_STEP_MI;
 /// joins them.
 ///
 /// Calibrated 2026-12-08 over the 841 Interstate legs, each as a
-/// single-leg trip. With no joining there are 934 low runs and 109 gaps
-/// between two runs on one leg. One gap is 0.5 mile (posted 50); the next
-/// shortest is 1.9. Every join gap from 0.5 to 1.85 gives the same result:
-/// 53 runs held (160.6 miles), 44 left for a bend, 836 left for a neighbour,
-/// the one joined pair being two runs both left for a bend. At 2 miles three
-/// held runs join a run with a costly bend and are lost (8.7 miles). The
-/// gap sits inside that plateau, clear of both ends.
+/// single-leg trip. With no joining there are 932 low runs and 109 gaps
+/// between two runs on one leg. One gap is 0.5 mile; the next shortest is
+/// 1.9. Every join gap from 0.5 to 1.85 gives the same result: 53 runs held
+/// (160.7 miles), 44 left for a bend, 834 left for a neighbour, the one
+/// joined pair being two runs both left for a bend. At 2 miles three held
+/// runs join a run with a costly bend and are lost (8.7 miles); at 3, six.
+/// The gap sits inside the plateau, clear of both ends.
 pub const STRAY_JOIN_GAP_MI: f64 = 1.0;
 
 /// Edges are found to this, between two samples.
@@ -217,8 +218,30 @@ pub fn low_runs(
         .collect()
 }
 
+/// A bend on the road, for the bend check: its span of route miles and the
+/// fastest the truck takes it before it costs anything.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct BendSpan {
+    pub from_mi: f64,
+    pub to_mi: f64,
+    pub safe_mph: f64,
+}
+
+/// The first bend, in the order given, that costs the truck at `held` and
+/// overlaps the run or starts past it closer than the truck needs to shed
+/// `held` to the bend's speed (`approach_shed_mi`).
+pub fn first_costly_bend(bends: &[BendSpan], run: &LowRun, held: f64) -> Option<usize> {
+    bends.iter().position(|b| {
+        b.safe_mph < held
+            && b.to_mi >= run.from_mi
+            && (b.from_mi <= run.to_mi || b.from_mi - run.to_mi < approach_shed_mi(held, b.safe_mph))
+    })
+}
+
 /// The point between `out` (not low) and `inside` (low) where the road turns
-/// low, to [`EDGE_TOLERANCE_MI`], on the low side.
+/// low, to [`EDGE_TOLERANCE_MI`], on the outer side: the run covers its
+/// whole posting, and at most that much of its neighbour's, which reads the
+/// held limit, never above the neighbour's own.
 fn edge(mut out: f64, mut inside: f64, low_at: &dyn Fn(f64) -> bool) -> f64 {
     while (inside - out).abs() > EDGE_TOLERANCE_MI {
         let mid = (out + inside) / 2.0;
@@ -228,5 +251,5 @@ fn edge(mut out: f64, mut inside: f64, low_at: &dyn Fn(f64) -> bool) -> f64 {
             out = mid;
         }
     }
-    inside
+    out
 }
