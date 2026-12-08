@@ -194,7 +194,7 @@
 
 ### Fixed
 
-- **Interstate routes hold highway speed past towns.** The limit no longer drops to 25 or 30 at each city, or before the receiver's exit.
+- **Interstate routes hold highway speed past towns.** The limit no longer drops to 25 or 30 at a city, before the receiver's exit, or mid-route.
 - **A slept co-driver shift passes in seconds in snow, on ice and over mountain passes.** The run to the receiver's gate does too.
 - **Company drivers can wait out a CDL suspension from the home-time menu.**
 - **Company drivers who park at home stay on home time until the truck reaches the terminal.**

@@ -42,6 +42,8 @@
 //! Interstate leg near a leg end contradicts the road's own class, so it is
 //! read as a ramp or a street. Segments built before the standard can be
 //! posted lower, and the screen would take one of those for a street.
+//! [`crate::sim::stray_posting`] applies the same screen to the rest of an
+//! Interstate leg, where no bend gives the truck a reason to slow.
 //!
 //! ## Calibration
 //!
