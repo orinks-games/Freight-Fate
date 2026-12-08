@@ -88,6 +88,17 @@ fn open_when<T>(
     }
 }
 
+/// Ask for the sound session again, then have the game's sound and the
+/// built-in voice reopen their output if it is still silent at the next
+/// check. iOS restarts an output a call stopped only when it says the app
+/// should resume; without the wake the output waited out its stall check,
+/// up to 16 s after a long call.
+fn wake_sound() {
+    native::wake_audio();
+    crate::audio::wake_output();
+    crate::speech::wake_builtin_voice_output();
+}
+
 /// The save put down as the app reached the background, and the one it
 /// stood in for, to be put back when the app returns.
 #[derive(Debug, Default)]
@@ -155,7 +166,7 @@ impl App {
             AppAction::ResumeReportSession => {
                 crate::problem_reports::resume_session(&ff_core::settings::data_dir());
             }
-            AppAction::WakeAudio => native::wake_audio(),
+            AppAction::WakeAudio => wake_sound(),
             AppAction::ReadScreenAgain => {
                 if let Some(state) = self.ctx.state() {
                     state.borrow_mut().on_app_return(&mut self.ctx);

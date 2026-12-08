@@ -1205,11 +1205,14 @@ Everything found before 2026-09-25 moved to
       let the engine bands' gain go above 1.0 (or rescale them); run
       `ios-build.yml` on the ported tree; consider bundling `libasound` in
       the AppImage. The iOS `AVAudioSession` category is now set to
-      Playback by the game (`ios/ff_lifecycle.m`) before Kira opens; it
-      could move into Hearken with a call to reopen the device at once, so
-      the sound comes back after an interruption that cpal does not resume
-      itself (one with no "should resume") without waiting for the
-      device watcher's stall check, which can take up to 16 s.
+      Playback by the game (`ios/ff_lifecycle.m`) before Kira opens. Done
+      2026-12-08 (player report, AppleVis): sounds did not come back after
+      a phone call, because cpal resumes only an interruption with "should
+      resume" and the device watcher's stall check had backed off to 16 s.
+      The game's WakeAudio now calls Hearken's `wake_output` for the sound
+      and the built-in voice, and a stream still silent at the next check
+      is reopened. Waiting on an on-device check: a call answered at the
+      wheel, one declined, and one with the game in the background.
 - [ ] (Found along the way) Before release, run
       `test_hearken_music_never_loops_catalog_tracks` with `music.pak`
       present: no M6 run had the pack, so no shipped catalog track has been

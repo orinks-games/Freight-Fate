@@ -37,6 +37,7 @@
 
 ### Fixed
 
+- **On iPhone and iPad, game sounds come back as soon as a phone call ends.** They could stay silent for up to 16 seconds.
 - **On iPhone and iPad, the game no longer reports a crash after iOS starts it in the background before you open it.** Game sounds start once the game is on screen.
 - **The Made It Through December achievement now waits for December to end.** A delivery in January or February earns it.
 - **Loading at a pickup no longer takes you off duty.**
