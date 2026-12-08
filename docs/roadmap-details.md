@@ -10294,3 +10294,440 @@ documentation edit.
       2026-09-01). FIXED 2026-09-01: the sample is the first quarter mile
       of the cell inside the truck's state. The `real_weather` log line
       per fetch stays, so a repeat of this shape is visible in any log.
+
+## Deferred past 2.0 (owner, 2026-12-07)
+
+Cut from the 2.0 plan when the owner trimmed the roadmap on 2026-12-07.
+Each item keeps its text from `ROADMAP.md` and names the section it came
+from. Red-light, stop-sign and truck-route citations on city streets were
+cut from streets slice 4 too; the rest of that slice stays in 2.0.
+
+### CDL revocation and towing (deferred past 2.0)
+
+- [ ] **A felony in a commercial vehicle carries its full 49 CFR 383.51
+      weight.** Modelled today: running from a stop is a major offense
+      (383.51 Table 1), a one-year CDL disqualification, and a second
+      major offense is lifetime. Not modelled: the lifetime
+      disqualification for a felony involving a controlled substance (the
+      game has no such offense yet), and termination -- a company driver
+      keeps the job after a felony stop, where a carrier would let the
+      driver go. It should land as a carrier termination notice at the
+      terminal, like the record-review termination.
+      (From "Working week and home terminal".)
+- [ ] **Pin real tow and impound yards per city.** A police tow after a
+      felony stop goes to a generic impound lot in the stop city, because
+      the map has no tow or storage yards. Real rotation-wrecker impound
+      yards, sourced per city, would let the tow name the actual yard.
+      (From "Working week and home terminal".)
+- [ ] **Tow and storage fees after a police tow.** Nothing charges for the
+      tow or the impound storage today. Model both: the carrier pays for
+      company drivers and leased owner-operators, and the driver pays under
+      own authority.
+      (From "Working week and home terminal".)
+
+### Company-driver personal conveyance (deferred past 2.0)
+
+- [ ] **Company-driver personal conveyance (owner undecided, 2026-12-07).**
+      Realistic shape if built: a per-carrier allowance (US carriers set
+      their own policy and often a mile cap; Canada allows 75 km a day,
+      unloaded) for driving the tractor home from the terminal off duty,
+      which would also fill the carrier home-time gap. Not a road trip across
+      the map in a company truck.
+      (From "Personal conveyance and duty-purpose correction".)
+
+### Adverse-conditions hours exception (deferred past 2.0)
+
+- [ ] **Adverse-conditions hours exception.** The adverse-conditions +2-hour
+      driving exception wired to live weather.
+      (From "Personal conveyance and duty-purpose correction".)
+
+### LCV turnpike doubles rules and staging (deferred past 2.0)
+
+- [ ] (Found along the way) The LCV 90-foot drive-axle provision is not
+      modeled.
+      (From "ALCAN and Alaska (B3 road graph; international systems partial)".)
+- [ ] **Honesty debt: Florida's Turnpike and Western LCV corridors.** FL
+      Turnpike is not Interstate-numbered in world data, so FL turnpike
+      doubles are not offered. Rocky Mountain / other Western LCV routes
+      outside the classic turnpike list are not modeled.
+      (From "Twin parcel / STAA doubles (Track A)".)
+- [ ] **Honesty debt: staging lots.** Break-bulk yards at turnpike exits
+      are approximated as same-city locals or first/last end legs of
+      ≤ 1.0 mi (cue'd approaches share the stub cap, as on the STAA
+      National Network gate), not curated LCV staging facilities.
+      (From "Twin parcel / STAA doubles (Track A)".)
+- [ ] **Honesty debt: no LCV driver certification or carrier permit gate
+      (49 CFR 380).** Holding the in-game LCV certificate opens the
+      freight; federal driver entry-level LCV training and carrier
+      permits are not modeled.
+      (From "Twin parcel / STAA doubles (Track A)".)
+- [ ] **Honesty debt / world-data gap: Ohio Turnpike east of Toledo to
+      the PA line.** No I-80 city-pair that avoids Cleveland, and no
+      Elyria node in world data. Pending map work; not faked.
+      (From "Twin parcel / STAA doubles (Track A)".)
+- [ ] **Honesty debt / world-data gap: Kansas Turnpike I-70 Topeka to
+      Kansas City.** No shipped leg (KC is in Missouri). Pending map
+      work; not faked.
+      (From "Twin parcel / STAA doubles (Track A)".)
+- [ ] **Honesty debt: NY I-87 Albany–Yonkers Thruway not modeled as a
+      city-pair.** Thruway tandems cannot leave onto public NY roads
+      (TAP-602); southern staging is Exit 6A Yonkers. `new_york_ny_us`
+      is refused as origin/destination, and the coarse world
+      `new_york`–`albany` I-87 leg is omitted rather than treated as a
+      legal turnpike-doubles lane. A Yonkers (or Exit 6A) node would be
+      needed before that corridor can be offered honestly.
+      (From "Twin parcel / STAA doubles (Track A)".)
+- [ ] **Map debt (medium priority): Ohio Turnpike I-80 leg, Toledo through
+      the Elyria split to Youngstown or the PA line, avoiding Cleveland.** A
+      long-doubles lane. Needs an Elyria node and I-80 city-pair legs.
+      Needs a realism review before it lands.
+      (From "Twin parcel / STAA doubles (Track A)".)
+- [ ] **Map debt (low priority): Newburgh, NY on I-87 between NYC and
+      Albany (not on the map today).** Thruway Exit 17 is a tandem lot in a
+      distribution-center cluster and would become the downstate end for
+      turnpike doubles. Needs a realism review before it lands.
+      (From "Twin parcel / STAA doubles (Track A)".)
+- [ ] **Map debt (low priority): Kansas City, KS map city as the Kansas
+      Turnpike's east end,** so an I-70 Topeka–Kansas City, KS leg can exist.
+      Missouri stays outside the LCV gate. Needs a realism review before it
+      lands.
+      (From "Twin parcel / STAA doubles (Track A)".)
+
+### Travel-center bulk fuel (deferred past 2.0)
+
+- [ ] **Restore `fuel_bulk` deliveries to `travel_center` as receive-only,**
+      gated behind the tanker and hazmat endorsements. Public travel centers
+      take bulk fuel drops but never originate freight. Non-blocking for the
+      carrier and home-terminal slices.
+      (From "Travel-center bulk fuel (non-blocking)".)
+
+### Reefer frozen setpoint (deferred past 2.0)
+
+- [ ] **Frozen setpoint (-18 C)** for loads to or from frozen-food docks,
+      keyed off `facility_ships_frozen_as_chilled` (the same facility check
+      that drives the chilled spoken cargo label). Drop the chilled relabel
+      once this lands.
+      (From "Reefer, APU, and fuel-island hotel power (v1 built)".)
+
+### More Mexico border yards (deferred past 2.0)
+
+- [ ] *(Deferred)* El Paso, Pharr and Otay Mesa transfer yards, after real
+      yards with published addresses are sourced.
+      (From "Mexico freight v1: Laredo border transfer yards".)
+- [ ] *(Deferred)* Averitt Laredo Service Center (11921 Conly Rd), pending
+      a verified coordinate; the address did not geocode in OpenStreetMap.
+      (From "Mexico freight v1: Laredo border transfer yards".)
+
+### Minor US map data (deferred past 2.0)
+
+- [ ] (Found along the way) The Delaware Memorial Bridge is not named on
+      the road: the named bridges layer (`osm-bridges`) is not on this
+      branch yet.
+      (From "South Jersey roads (missing roads brief 1, November 22)".)
+- [ ] (Found along the way) Billboards on the eight new legs: a sheet
+      needs Orinks's approval.
+      (From "South Jersey roads (missing roads brief 1, November 22)".)
+- [ ] (Found along the way) Billboards on the region's new legs: a sheet
+      needs Orinks's approval.
+      (From "Florida and Georgia roads (missing roads, Florida and Georgia region, November 22)".)
+- [ ] (Found along the way) Billboards on the new legs: a sheet needs
+      Orinks's approval.
+      (From "California and the Southwest roads (missing roads brief 3, November 22)".)
+- [ ] (Found along the way) Billboards on the new legs: a sheet needs
+      Orinks's approval.
+      (From "Great Lakes roads (missing roads brief 3, November 22)".)
+- [ ] (Found along the way) Billboards on the new legs: a sheet needs
+      Orinks's approval.
+      (From "Northeast roads (missing roads brief 3, November 23)".)
+- [ ] (Found along the way) Billboards on the new legs: a sheet needs
+      Orinks's approval.
+      (From "Mountain and Northwest roads (missing roads brief 3, November 23)".)
+- [ ] (Found along the way) Billboards on the new legs: a sheet needs
+      Orinks's approval.
+      (From "Upper Midwest and Northern Plains roads (missing roads brief 3, November 23)".)
+- [ ] (Found along the way) Billboards on the new legs: a sheet needs
+      Orinks's approval.
+      (From "Alabama, Mississippi and South Carolina roads (missing roads brief 3, November 23)".)
+- [ ] (Found along the way) Billboards on the new legs: a sheet needs
+      Orinks's approval.
+      (From "Texas and Louisiana roads (missing roads brief 3, November 23)".)
+- [ ] (Found along the way) Billboards on the new legs: a sheet needs
+      Orinks's approval.
+      (From "Appalachia and Mid-South roads (missing roads brief 3, November 23)".)
+- [ ] (Found along the way) Billboards on the new legs: a sheet needs
+      Orinks's approval.
+      (From "South Central roads (missing roads brief 3, November 23)".)
+- [ ] (Found along the way) Tolls still missing: the Atlantic City
+      Expressway (its operator's site refuses automated reads), the Ben
+      Franklin Bridge on Atlantic City to Philadelphia, and Newark to
+      Philadelphia through the Turnpike's Pennsylvania extension.
+      (From "South Jersey roads (missing roads brief 1, November 22)".)
+- [ ] (Found along the way) Tolls still missing: Lakeland to Tampa (the
+      Selmon Expressway ramp; the Tampa Hillsborough Expressway Authority
+      table was not read), Coral Springs to Miami (two ramp gantries no
+      table row matches), Augusta to Greenville on the Southern Connector
+      (only a rate study is published), and the Becker Road gantry on the
+      Turnpike near Port Saint Lucie (newer than the table). The express
+      lanes on I-4 and I-95 are left out: tractor-trailers may not use them.
+      (From "Florida and Georgia roads (missing roads, Florida and Georgia region, November 22)".)
+- [ ] (Found along the way) Tolls still missing: the Jane Addams Tollway
+      on Kenosha to Rockford, the Reagan Tollway (I-88) on Aurora to
+      Davenport and the Indiana Toll Road on Gary to Muskegon; the
+      tollways' sites refuse automated reads.
+      (From "Great Lakes roads (missing roads brief 3, November 22)".)
+- [ ] (Found along the way) Tolls still unread: the Massachusetts Turnpike
+      on Pittsfield to Springfield, Hooksett on Manchester to St.
+      Johnsbury, the Throgs Neck Bridge on Riverhead to New York, the Tobin
+      Bridge, the Pell Bridge on Newport to New London, and a Thruway
+      reading for exit 17 to replace the estimated fares.
+      (From "Northeast roads (missing roads brief 3, November 23)".)
+- [ ] (Found along the way) Tolls still unread: the Reagan Tollway (I-88)
+      on Des Moines to Aurora and Aurora to Chicago; the Illinois Tollway's
+      site has no readable rate table.
+      (From "Upper Midwest and Northern Plains roads (missing roads brief 3, November 23)".)
+- [ ] (Found along the way) Tolls still unread: the Monroe Expressway on
+      Charlotte to Florence (the only five-axle table found is a 2023 PDF)
+      and the Dominion Boulevard Veterans Bridge on Greenville to Norfolk.
+      (From "Appalachia and Mid-South roads (missing roads brief 3, November 23)".)
+- [ ] (Found along the way) Tolls still unpriced: SH 130 segment 5 on
+      Austin to Victoria (its operator posts rates by class and plaza name,
+      with no plaza locations), the Montgomery County stretch of SH 249 on
+      College Station to Houston (no five-axle table read), and a newer
+      HCTRA and OTA five-axle table to replace the estimates.
+      (From "Texas and Louisiana roads (missing roads brief 3, November 23)".)
+- [ ] (Found along the way) Toll still unread: Stillwater to Oklahoma City
+      rides 4 miles of the Kilpatrick Turnpike on its stored road, and the
+      truck router no longer finds a toll there. A fresh OTA schedule would
+      also replace the estimated Oklahoma fares.
+      (From "South Central roads (missing roads brief 3, November 23)".)
+- [ ] (Found along the way) No truck stop is on Carneys Point to Vineland,
+      Toms River to Trenton, Vineland to Cape May or Carneys Point to
+      Wilmington; the leads found none a truck can use.
+      (From "South Jersey roads (missing roads brief 1, November 22)".)
+- [ ] (Found along the way) Love's Bordentown (OpenStreetMap way
+      217783542) is an unverified lead near Turnpike Interchange 7; it is
+      not placed.
+      (From "South Jersey roads (missing roads brief 1, November 22)".)
+- [ ] (Found along the way) No tool writes the curve artifact list
+      (`curve_artifacts.jsonl`) since `screen_curve_artifacts.py` was
+      deleted, so a rename that moves a leg between the interstate and the
+      US-route curve screens needs a hand edit (Spring Hill to Ocala, renamed
+      I-75, lost its one flag on 2026-11-22). Port the screen to cargo tools.
+      (From "Florida and Georgia roads (missing roads, Florida and Georgia region, November 22)".)
+- [ ] (Found along the way) Sebring and Crystal River, Florida are on the
+      template market: they still need real freight sites with sources.
+      (From "Florida and Georgia roads (missing roads, Florida and Georgia region, November 22)".)
+- [ ] (Found along the way) Seventeen legs of 60 miles or more still have no
+      stop a tractor-trailer can use; the leads found none with a name or a
+      source: Crystal River to Gainesville, Daytona Beach and Palm Coast to
+      Ocala on SR-40, Fort Myers and Sebring to Port Saint Lucie on SR-70,
+      Orlando to Spring Hill, Panama City to Pensacola, Sebring to Fort
+      Myers and to Sarasota, West Palm Beach to Miami, Americus to Columbus
+      and to Troy, Augusta to Greenville, Hinesville to Brunswick and to
+      Tifton, LaGrange to Rome and Rome to Chattanooga.
+      (From "Florida and Georgia roads (missing roads, Florida and Georgia region, November 22)".)
+- [ ] (Found along the way) Oak Creek Canyon (Flagstaff to Sedona on AZ
+      89A): Wikipedia's route description and AARoads say trucks over 50
+      feet were barred from the switchbacks (AARoads: the sign came down
+      after 2008). Both are unverified; ADOT's pages are silent and
+      OpenStreetMap carries no length, weight or truck tag there. A person
+      should drive it, and an ADOT source would settle the length limit.
+      (From "California and the Southwest roads (missing roads brief 3, November 22)".)
+- [ ] (Found along the way) Still no stop a tractor-trailer can use on
+      Austin to Fallon, Eureka to Austin, Phoenix to Payson, Oxnard to Los
+      Angeles, Santa Rosa to Ukiah, Carson City to Fallon, Lancaster to Los
+      Angeles, Casa Grande to Globe, Payson to Show Low, Globe to Tucson,
+      Blythe to Bullhead City, Carson City to Sacramento, Payson to Winslow and Chico to
+      Fortuna; the leads found none.
+      (From "California and the Southwest roads (missing roads brief 3, November 22)".)
+- [ ] (Found along the way) Still no stop a tractor-trailer can use on
+      Bend to Eugene, Coos Bay to Newport, Coos Bay to Roseburg, McMinnville
+      to Newport, Newport to Albany, Kalispell to Libby, Wolf Point to
+      Williston, Alamogordo to El Paso, Alamogordo to Roswell, Colorado
+      Springs to Limon, Denver to Silverthorne and back, Durango to Pagosa
+      Springs, Pagosa Springs to Santa Fe, Laramie to Wheatland and Port
+      Angeles to Olympia; the leads found only town fuel stations with no
+      truck tag.
+      (From "Mountain and Northwest roads (missing roads brief 3, November 23)".)
+- [ ] (Found along the way) Still no stop a tractor-trailer can use on
+      Laredo to McAllen, Corpus Christi to Laredo, Longview to Paris, Point
+      Comfort to Freeport, Port Fourchon to New Orleans, Alexandria to
+      Monroe, Victoria to Corpus Christi, Alexandria to Ruston, Point Comfort
+      to Corpus Christi, Ozona to San Angelo, Natchitoches to Ruston, Venice
+      to New Orleans, Alexandria to Natchez, Dumas to Pampa, Uvalde to Del
+      Rio and Port Fourchon to Houma; OpenStreetMap shows nothing truck
+      usable within half a mile.
+      (From "Texas and Louisiana roads (missing roads brief 3, November 23)".)
+- [ ] (Found along the way) 16 state rest areas have truck access assumed,
+      not read; Caltrans, ADOT and NDOT rest area lists would settle them.
+      (From "California and the Southwest roads (missing roads brief 3, November 22)".)
+- [ ] (Found along the way) Bakersfield to Barstow (CA 58) passes 3.45
+      miles from the Mojave pin, so it was not split; it runs beside the
+      Mojave chain on the same road.
+      (From "California and the Southwest roads (missing roads brief 3, November 22)".)
+- [ ] (Found along the way) CA 138 between Lancaster and Valencia (decision
+      10) is left undone: the leg would be 284 miles; a junction town on CA
+      138 would fix it.
+      (From "California and the Southwest roads (missing roads brief 3, November 22)".)
+- [ ] (Found along the way) 14 pairs within 150 miles are still well over
+      their road, mostly central Nevada around Austin, Eureka and Alamo
+      (their roads fail the road screen) and Payson to Globe and Holbrook.
+      (From "California and the Southwest roads (missing roads brief 3, November 22)".)
+- [ ] (Found along the way) The older Ohio Turnpike legs cite "class 6"
+      from the retired fare calculator; the 2026 schedule calls a high
+      five-axle truck class 5. Re-price them from the schedule.
+      (From "Great Lakes roads (missing roads brief 3, November 22)".)
+- [ ] (Found along the way) Three through roads the list leaves undone,
+      each over 200 miles between cities with no junction town on it: US 36
+      from Springfield, Illinois to Kansas City (a town near Quincy would
+      fix it), US 250 from Charleston, West Virginia to Toledo (near Akron)
+      and US 27 from Richmond, Indiana to Kalamazoo (near Richmond).
+      (From "Great Lakes roads (missing roads brief 3, November 22)".)
+- [ ] (Found along the way) Gaps of 52 to 65 miles with no truck stop:
+      Elmira to Jamestown, Newburgh to Binghamton, Altoona to Cumberland,
+      Plattsburgh to Watertown.
+      (From "Northeast roads (missing roads brief 3, November 23)".)
+- [ ] (Found along the way) Gaps of 51 to 64 miles with no stop of any
+      kind: Memphis to Stuttgart, Dyersburg to Jonesboro, Chattanooga to
+      Cookeville, Cookeville to London, Pinehurst to Florence, Louisville
+      to Vincennes, Wilmington to Fayetteville, Elizabethtown to Owensboro.
+      (From "Appalachia and Mid-South roads (missing roads brief 3, November 23)".)
+- [ ] (Found along the way) Gillette to Hot Springs was left out: the truck
+      router's road is 173 miles (I-90 to Sundance, WY 585, US 85), not the
+      list's 144, so the game's 202 is under the cut.
+      (From "Mountain and Northwest roads (missing roads brief 3, November 23)".)
+- [ ] (Found along the way) 28 rest areas have truck access assumed, not
+      read; eight of them have no name in OpenStreetMap and are named for the
+      nearest town (Poncha Springs, Cheraw, Sterling, Carrizozo, Capitan,
+      Moorcroft, Mule Creek Junction, Tampico). State DOT rest area lists
+      would settle both.
+      (From "Mountain and Northwest roads (missing roads brief 3, November 23)".)
+- [ ] (Found along the way) Screen Interstate mainline curve advisories
+      against the terrain's design speed (60 mph in hills, 50 in mountains).
+      30 sit under 50 mph today, the slowest 40 mph on Charlottesville to
+      Harrisonburg, Dallas to St. Louis (twice) and Johnson City to
+      Asheville; three 45s on Athens to Columbia look like town streets
+      under an I- label. The interstate slowdown test now counts flat
+      ground only. Measurements:
+      /mnt/project-files/missing-roads/mountain-northwest/interstate-curves-by-terrain.md
+      (From "Mountain and Northwest roads (missing roads brief 3, November 23)".)
+- [ ] (Found along the way) Colorado Springs to Limon leaves town on East
+      Platte Avenue, which OpenStreetMap tags as closed to trucks over four
+      axles for its first miles; the router takes it, and the city start is
+      not judged.
+      (From "Mountain and Northwest roads (missing roads brief 3, November 23)".)
+- [ ] (Found along the way) No station a tractor-trailer can use is on
+      Burlington to Quincy or Scottsbluff to Sidney. Gaps of 60 to 103
+      miles between fuel, counting town stations marked bobtail only, on
+      Aberdeen to Pierre, Fargo to Willmar, Rapid City to Sioux Falls,
+      Mankato to Willmar, Fort Dodge to Waterloo, Grand Island to Salina,
+      Fort Dodge to Mason City, Burlington to Ottumwa, Aberdeen to
+      Jamestown, Grand Rapids to Minneapolis, Iowa City to Quincy and
+      Brookings to Willmar. Many town stations there likely take trucks;
+      a source that says so would let them count.
+      (From "Upper Midwest and Northern Plains roads (missing roads brief 3, November 23)".)
+- [ ] (Found along the way) US 30 from Cedar Rapids to Joliet is left
+      undone: 224 router miles with no city between, over the 200 mile cap.
+      A town near Clinton or DeKalb would fix it.
+      (From "Upper Midwest and Northern Plains roads (missing roads brief 3, November 23)".)
+- [ ] (Found along the way) Grenada to Oxford rides I-55 and MS 32: two
+      MS 7 bridges south of Water Valley are posted at 26 and 28 short tons
+      (31 and 32 for a tractor-trailer) in OpenStreetMap. If MDOT lifts the
+      postings, re-route it onto MS 7 (52 miles against 59).
+      (From "Alabama, Mississippi and South Carolina roads (missing roads brief 3, November 23)".)
+- [ ] (Found along the way) Legs of 60 miles or more still with no stop a
+      tractor-trailer can use; the leads found none with a name and truck
+      access: Florence to Tupelo, Clarksdale to Memphis, Greenville and
+      Grenada, Oxford to Clarksdale, Greenville and Natchez to Vicksburg,
+      Charleston to Myrtle Beach, and the new Florence to Tuscaloosa,
+      Gadsden to LaGrange and Huntsville, Columbus to Meridian, Hattiesburg
+      to Natchez, Clarksdale to Stuttgart and Beaufort to Charleston. The
+      welcome centres on US 231, I-10 and I-26 need their truck parking
+      read before they go on.
+      (From "Alabama, Mississippi and South Carolina roads (missing roads brief 3, November 23)".)
+- [ ] (Found along the way) Legs of 60 miles or more with no stop a
+      tractor-trailer can use (most have a fuel station now): Ada to Lawton,
+      Ada to Stillwater, Ada to McAlester, Coffeyville to Joplin and to
+      Wichita, El Dorado to Hot Springs, Hot Springs to Pine Bluff, Pine
+      Bluff, Little Rock and Texarkana to El Dorado, Conway and Fayetteville
+      to Harrison, Poplar Bluff to Rolla and to Jonesboro, Rolla to Sedalia,
+      Sedalia to Kansas City, Kirksville to Quincy, Columbia and Ottumwa,
+      St. Joseph to Topeka, Ponca City to Bartlesville, Great Bend to Hays.
+      (From "South Central roads (missing roads brief 3, November 23)".)
+- [ ] (Found along the way) Pascagoula's port terminals are not sites: the
+      port authority's and MDOT's pages refuse automated reads and
+      OpenStreetMap names none of them.
+      (From "Alabama, Mississippi and South Carolina roads (missing roads brief 3, November 23)".)
+- [ ] (Found along the way) Pilot Joplin and Love's Strafford rode the
+      old Dallas to St. Louis leg with estimated miles and no coordinates;
+      no leg carries them now. For the chain truck stop pass.
+      (From "Texas and Louisiana roads (missing roads brief 3, November 23)".)
+- [ ] **The interchange bake is direction-blind.** `osm-exits` now reads
+      signs only from the exit's own ramps, so mainline entrance ramps no
+      longer lend their via (Ardmore 31B reads US 70 West). Both
+      directions' signs still share one record; splitting them per
+      direction of travel would let the run-time filter landed for 1.9 go.
+      (From "World data deferred from 1.9".)
+- [ ] **995 sourced facility endpoints are unnamed.** Plan: take OSM
+      buildings over 500 m2 and name them from Overture Places keyed by
+      GERS id ([record](../ROADMAP.md#release-gate-record)).
+      (From "World data deferred from 1.9".)
+- [ ] **196 legs have no sleep stop a loaded truck can use**
+      ([September 18](../ROADMAP.md#september-18-a-nights-parking-on-every-road)).
+      (From "World data deferred from 1.9".)
+- [ ] **Where the state scale houses are**
+      ([September 19](../ROADMAP.md#september-19-keyless-public-data-sources-surveyed)).
+      (From "World data deferred from 1.9".)
+- [ ] **Chain truck stops' mile markers are loose**
+      ([September 17](../ROADMAP.md#september-17-truck-stops-listed-twice)).
+      (From "World data deferred from 1.9".)
+- [ ] **Truck stops whose ramp control is still seeded**
+      ([September 17](../ROADMAP.md#september-17-truck-stops-listed-twice)).
+      (From "World data deferred from 1.9".)
+- [ ] **Rest areas are stored for both directions**, so a pair is
+      announced twice within a mile
+      ([September 18](../ROADMAP.md#september-18-a-nights-parking-on-every-road)).
+      (From "World data deferred from 1.9".)
+- [ ] **Wholesale and trade sites are refused as retail**
+      ([September 11](../ROADMAP.md#september-11-trucking-corrections)).
+      (From "World data deferred from 1.9".)
+- [ ] **Two facility endpoints reached only over miles of private road**
+      want an endpoint fix ([record](../ROADMAP.md#release-gate-record)).
+      (From "World data deferred from 1.9".)
+- [ ] Bridge coverage: Peoria–Springfield / Murray Baker has no verified
+      projection (the current archive is at least 317.6 m from its OSM
+      carriers); Lafayette–Baton Rouge / Atchafalaya Basin fails the 80 m
+      alignment gate (one vertex on each carrier is 80.2 m and 83.8 m away)
+      ([named bridges](../ROADMAP.md#named-bridges-november-22)).
+      (From "Found along the way in 1.9, moved to 2.0".)
+- [ ] Per-exit ramp grade: past the deceleration lane a ramp is assumed
+      level ([September 24](../ROADMAP.md#september-24-realistic-interstate-exit)).
+      (From "Found along the way in 1.9, moved to 2.0".)
+- [ ] 234 travel centers have no mapped CAT Scale within 0.25 mi; check
+      them against CAT's locator
+      ([September 19](../ROADMAP.md#september-19-keyless-public-data-sources-surveyed)).
+      (From "Found along the way in 1.9, moved to 2.0".)
+- [ ] 3,630 road stops have no decided exit, so no street chain (PR #232).
+      (From "Found along the way in 1.9, moved to 2.0".)
+- [ ] 394 older facility chains still carry no street detail (PR #232).
+      (From "Found along the way in 1.9, moved to 2.0".)
+- [ ] 995 streets with an OSM speed tag on under half their miles take the
+      statutory fill for the whole street; splitting them needs a
+      per-stretch limit (PR #232).
+      (From "Found along the way in 1.9, moved to 2.0".)
+- [ ] Owner call: a rural statutory limit inside city limits. North Arnold
+      Boulevard (FM 3438), the last 0.27 mile before the Abilene Company
+      Yard's street, reads 70 (Tex. Transp. Code 545.352(b)(2), rural
+      basis): it is inside Abilene's corporate limits but outside the Census
+      2020 urban area that stands in for Texas's urban district, and OSM
+      tags no limit. Counting corporate limits as town would undo the IA 175
+      ruling (PR #232); the official source is TxDOT's posted speed zones.
+      (From "Found along the way in 1.9, moved to 2.0".)
+- [ ] Owner call: one limit for an older chain. The 394 chains with no
+      street detail post one limit for the whole chain: the state's in-town
+      figure, else the highest street's. Oklahoma sets no in-town figure, so
+      the Ardmore Company Yard's 3.06 miles post 55 from the ramp, service
+      road included; OSM reads 35, then 40, 45 and 55 along West Broadway
+      Street west of M Street. Options: each street's own number, or match
+      the chain to the map.
+      (From "Found along the way in 1.9, moved to 2.0".)

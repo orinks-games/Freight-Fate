@@ -18,7 +18,8 @@
 > On September 11, the owner approved five corrections to existing 1.9 systems:
 > commercial bobtail duty, braking estimates, component service limits, fuel
 > weight, and reachable HOS rest stops. The weekly HOS cycle and full personal
-> conveyance controls remain in the 2.0 plan.
+> conveyance controls remain in the 2.0 plan; company-driver personal
+> conveyance is deferred past 2.0 (owner, 2026-12-07).
 
 > Current stable: **1.8.8.1** (hotfix shipped 2026-08-08). Next release: **1.9.0**, in
 > flight on `dev`, released from `main` -- driving realism between the exits
@@ -40,7 +41,9 @@ what stands between here and 1.9.0, and
 [Found along the way](#found-along-the-way-not-blocking-190), open work
 that does not block it. The [release gate record](#release-gate-record)
 keeps the cutover checklist, the closed blockers and the owner decisions.
-The [2.0 progress and plan](#20-in-progress-featcareer-20----the-working-week-and-home) follows it.
+The [2.0 progress and plan](#20-in-progress-featcareer-20----the-working-week-and-home) follows it;
+its [at a glance](#20-at-a-glance-trimmed-2026-12-07) list holds the 2.0 release gates,
+what 2.0 keeps and what was cut.
 The [detailed roadmap](docs/roadmap-details.md) preserves the implementation
 record and full pending backlog. Section links below keep existing roadmap
 bookmarks usable.
@@ -851,7 +854,7 @@ Costs the drive (found 2026-10-01, owner's drive into Chicago):
       ([October 1](#october-1-seasons)).
 
 World data (the rest of the 1.9 world-data list moved to
-[2.0](#world-data-deferred-from-19) on 2026-09-25):
+[2.0](docs/roadmap-details.md#minor-us-map-data-deferred-past-20) on 2026-09-25):
 
 - [x] The Flying J listed at exit 286A is off the Abilene to Wichita Falls
       leg and on Lubbock to Abilene, which passes it on I-20 at exit 277
@@ -4084,7 +4087,7 @@ the owner chose the small fix for 1.9 and the regional freight model for
       the board. When it is on the board it is a choice, and a town with
       fewer than four cities in reach keeps it every time.
 - [ ] Freight with a geography and a dispatcher who plans ahead: the 2.0
-      bullets under [the working week and home](#20-planned----the-working-week-and-home).
+      bullets under [the working week and home](#20-in-progress-featcareer-20----the-working-week-and-home).
 
 ### October 24 Mall of America (Found along the way)
 
@@ -4265,7 +4268,7 @@ and 7.
 The plan from 1.9.5 to the first 2.0 nightly, agreed by the owner on
 2026-10-26 (planning doc in the project; three agent-server street drives
 behind the streets part). The 2.0 side is under
-[2.0 planned](#20-planned----the-working-week-and-home).
+[2.0 planned](#20-in-progress-featcareer-20----the-working-week-and-home).
 
 Rules set that day:
 
@@ -4935,6 +4938,80 @@ town at 15 to 23 mph. Design: the doc "Realistic traffic pass: design"
 
 ## 2.0 in progress (`feat/career-2.0`) -- the working week and home
 
+### 2.0 at a glance (trimmed 2026-12-07)
+
+The owner trimmed 2.0 on 2026-12-07. This list is what 2.0 still owes;
+each line links to the section that keeps the detail. Landing a gate
+item ticks it here and in its section. Open "Found along the way" items
+in the sections below stay open and do not block 2.0.
+
+**Release gates**
+
+- [ ] orinks.net takes the 2.0 profile fields in production and one live
+      2.0 backup goes through
+      ([blocker](#working-week-and-home-terminal),
+      [first nightly](#the-first-20-nightly)).
+- [ ] An alpha from the synced branch that the owner plays before the
+      merge into dev
+      ([November 14](#november-14-the-road-to-197-and-the-20-beta-found-along-the-way)).
+- [ ] The roughly 620 untranslated 2.0 lines per language, before the beta
+      ([November 14](#november-14-the-road-to-197-and-the-20-beta-found-along-the-way)).
+- [ ] Workspace version 2.0.0 in the merge commit, with the 2.0 preview
+      heading in the release notes ([first nightly](#the-first-20-nightly)).
+- [ ] The branch's unreleased changelog lines curated, and the manual's
+      hours-of-service and home-terminal pages
+      ([first nightly](#the-first-20-nightly)).
+- [ ] Gates before the first tag: the full test pair and the battery green
+      on the merged dev, one whole-map sweep, agent-server drives of a
+      carrier-terminal start, one Alcan leg and one street arrival, and the
+      owner's listening pass ([first nightly](#the-first-20-nightly)).
+
+**Kept for 2.0**
+
+- Home time: the truck parks at the terminal, or at home where the
+  carrier allows it, while the driver goes home and comes back to work;
+  local carriers paid by the hour or the move, with their own short-haul
+  board and run-band minimum ([career carriers](#career-carriers-slices-24));
+  the local board ([working week](#working-week-and-home-terminal)).
+- Winter cab: resting in the cold, then seasonal ice roads and more
+  winter roads, steps 4 to 6
+  ([winter cab](#winter-cab-wipers-and-ice-roads-designed-november-22)).
+- Headlights as a control, on the cab's clarity model
+  ([winter cab](#winter-cab-wipers-and-ice-roads-designed-november-22)).
+- Trucks that drive differently: each model's own gearing, power curve,
+  top speed and engine sound ([trucks](#trucks-that-drive-differently)).
+- Driving School reopened and finished: `DRIVING_SCHOOL_ENABLED` on, the
+  terminal entry and the rest of the curriculum
+  ([career, dispatch and business](#career-dispatch-and-business)).
+- Canadian money and words for a Canadian career: pay, fines and prices
+  in Canadian dollars, and the provincial licence, dangerous goods, port
+  and police terms
+  ([ALCAN and Alaska](#alcan-and-alaska-b3-road-graph-international-systems-partial)).
+- Canada and the ALCAN complete on the map: the open corridors and passes
+  ([Canada](#canada-all-routes-in-and-baked)), the Alaska legs' route
+  geometry, curves and grades
+  ([map audit](#map-audit-seven-layers-one-planet-cut-rust-tools)), and the
+  open ALCAN and Alaska items
+  ([ALCAN and Alaska](#alcan-and-alaska-b3-road-graph-international-systems-partial)).
+
+**Deferred past 2.0** (owner, 2026-12-07). The full text of each cut item
+is in the [detailed roadmap](docs/roadmap-details.md#deferred-past-20-owner-2026-12-07).
+
+- CDL revocation and towing: a felony's lifetime disqualification and the
+  carrier's termination, real tow and impound yards, tow and storage fees.
+- Company-driver personal conveyance.
+- The adverse-conditions +2-hour driving exception.
+- LCV turnpike doubles rules and staging: Florida and Western LCV
+  corridors, curated staging lots, 49 CFR 380 certification, the 90-foot
+  drive-axle provision, and the Ohio, Kansas and New York turnpike map
+  gaps.
+- Bulk fuel deliveries to travel centers.
+- The reefer's frozen setpoint.
+- Red-light, stop-sign and truck-route citations on city streets.
+- More Mexico border yards: El Paso, Pharr, Otay Mesa and Averitt Laredo.
+- Minor US map data: tolls, billboard sheets, truck-stop and rest-area
+  gaps, unsplit legs, and the world-data leftovers from 1.9.
+
 - [x] Driving assistance improvements (`ff_core::sim::predictive_cruise`, `lane_change_assist`, `lane_keep_status`, `keeper_follow`, `settings::assists`, `driving_core::assist_cues`): explicit `PredictiveCruiseState` with jake-first crest/downgrade anticipation for cruise and speed keeper plus smooth resume out of work zones and green lights; explicit `AssistedLaneChange` with directional blind-spot chirps on Balanced/All and signal-wait-glide lane changes on All wired to PR #789 courtesy yielding; independent Steering assist and Speed assist settings rows with preset sync and clean save migration; and non-verbal assist handoff earcons for keeper lock-on and curve servo engagement, all exposed in `DrivingObservation`, Agent MCP `status`, and `scenario`. Lane keeping, full or partial, keeps steering in snow and freezing rain (2.0 alpha report and Orinks's ruling, 2026-11-27): the snow/ice dropout handed the wheel back with only a tone, and under All assists (drift cues off) the truck left the road within seconds. Nothing raises `LaneKeepAvailability::DroppedOut` in play today; the machine, its `dropped_out_snow` scenario tag and status key, and the `assist/lane_keep_dropout` tone stay, and a staged dropout still runs as lane keeping off. Fixed pedals an assist writes (cruise's snub and closing trim, the speed keeper's snub ceiling, curve assistance, descent control, the exit gore brake) are carried to the road's grip by `TruckState::assist_brake_pedal` (capped at 0.90, under the ABS threshold), and cruise and the keeper cap their throttle under the drive-wheel traction limit (`assist_throttle_cap`).
 - [ ] (Found along the way) Lane keeping handback: Orinks wants a spoken handoff the day something raises `LaneKeepAvailability::DroppedOut` again (tone plus one short line at standard speech). A candidate trigger is the winter cab work, where a frosted or blocked windshield could blind the lane camera; where it belongs is not ruled yet.
 - [x] Player truck behavior improvements (`ff_core::sim::vehicle::traction`, `shifting`, `mirror_glance`, `driving_lane_gap`, `driving_updates`): explicit `AbsState` braking modulation and `DriveTractionState` wheelspin on snow/ice with edge-triggered safety alerts (since 2026-11-27 ABS modulates only on a real full application, the pedal compared against a full application on the same road rather than an unscaled demand against the grip, and the two lines speak only while the driver's own foot is on that pedal); single-trailer `TrailerSwayState` for crosswind sway and tight-ramp off-tracking (leaving doubles to `trailer_set`); sustained-descent automatic gear-hold protection against shift hunting; and configurable `Action::MirrorLeft` / `Action::MirrorRight` (`Alt+Left` / `Alt+Right`) mirror glances that temporarily bias positional traffic audio to the checked side and speak terse lane/blind-spot status.
@@ -5105,25 +5182,6 @@ remain planned or explicitly deferred.
       from a 2.0 build (the agent `--staging` site address still points at
       the retired Vercel preview, and the current preview reads production
       data). The public profile does not show the home terminal yet.
-
-- [ ] **A felony in a commercial vehicle carries its full 49 CFR 383.51
-      weight.** Modelled today: running from a stop is a major offense
-      (383.51 Table 1), a one-year CDL disqualification, and a second
-      major offense is lifetime. Not modelled: the lifetime
-      disqualification for a felony involving a controlled substance (the
-      game has no such offense yet), and termination -- a company driver
-      keeps the job after a felony stop, where a carrier would let the
-      driver go. It should land as a carrier termination notice at the
-      terminal, like the record-review termination.
-
-- [ ] **Pin real tow and impound yards per city.** A police tow after a
-      felony stop goes to a generic impound lot in the stop city, because
-      the map has no tow or storage yards. Real rotation-wrecker impound
-      yards, sourced per city, would let the tow name the actual yard.
-- [ ] **Tow and storage fees after a police tow.** Nothing charges for the
-      tow or the impound storage today. Model both: the carrier pays for
-      company drivers and leased owner-operators, and the driver pays under
-      own authority.
 
 <a id="career-carriers-slices-24"></a>
 
@@ -5301,7 +5359,6 @@ in the audited Windows run.
 - [ ] **Low priority: name the fallback garage as a truck repair shop.** The
       fallback garage borrows `yard_pin_name` for its label; it should be
       named as a truck repair shop in that city instead.
-
 
 ### ALCAN and Alaska (B3 road graph; international systems partial)
 
@@ -5931,8 +5988,6 @@ branch. The older Phase A/B plan checklists are not a live completion list.
 - [ ] (Found along the way) Anchorage/Mat-Su/Kenai area-wide 75%/50% limits
       on unlisted local roads are not modeled; there are no local streets in
       the game.
-- [ ] (Found along the way) The LCV 90-foot drive-axle provision is not
-      modeled.
 - [ ] (Found along the way) Doubles use a conservative percentage of legal
       gross weight because the axle model does not split their axle groups.
 - [ ] (Found along the way) Seasonal limits apply to the strictest restriction
@@ -6090,45 +6145,8 @@ turnpike gross caps are only recorded is superseded by this implementation.
       Wichita–Emporia–Topeka) plus short staging stubs. Buffalo–Erie and
       NYC endpoints are refused. Spoken refusal: "Dispatch only clears
       long doubles on the turnpike."
-- [ ] **Honesty debt: Florida's Turnpike and Western LCV corridors.** FL
-      Turnpike is not Interstate-numbered in world data, so FL turnpike
-      doubles are not offered. Rocky Mountain / other Western LCV routes
-      outside the classic turnpike list are not modeled.
-- [ ] **Honesty debt: staging lots.** Break-bulk yards at turnpike exits
-      are approximated as same-city locals or first/last end legs of
-      ≤ 1.0 mi (cue'd approaches share the stub cap, as on the STAA
-      National Network gate), not curated LCV staging facilities.
-- [ ] **Honesty debt: no LCV driver certification or carrier permit gate
-      (49 CFR 380).** Holding the in-game LCV certificate opens the
-      freight; federal driver entry-level LCV training and carrier
-      permits are not modeled.
 - [ ] **Honesty debt: hazmat in doubles not modeled.** Placarded freight
       never uses `turnpike_double`; twin hazmat rules are not simulated.
-- [ ] **Honesty debt / world-data gap: Ohio Turnpike east of Toledo to
-      the PA line.** No I-80 city-pair that avoids Cleveland, and no
-      Elyria node in world data. Pending map work; not faked.
-- [ ] **Honesty debt / world-data gap: Kansas Turnpike I-70 Topeka to
-      Kansas City.** No shipped leg (KC is in Missouri). Pending map
-      work; not faked.
-- [ ] **Honesty debt: NY I-87 Albany–Yonkers Thruway not modeled as a
-      city-pair.** Thruway tandems cannot leave onto public NY roads
-      (TAP-602); southern staging is Exit 6A Yonkers. `new_york_ny_us`
-      is refused as origin/destination, and the coarse world
-      `new_york`–`albany` I-87 leg is omitted rather than treated as a
-      legal turnpike-doubles lane. A Yonkers (or Exit 6A) node would be
-      needed before that corridor can be offered honestly.
-- [ ] **Map debt (medium priority): Ohio Turnpike I-80 leg, Toledo through
-      the Elyria split to Youngstown or the PA line, avoiding Cleveland.** A
-      long-doubles lane. Needs an Elyria node and I-80 city-pair legs.
-      Needs a realism review before it lands.
-- [ ] **Map debt (low priority): Newburgh, NY on I-87 between NYC and
-      Albany (not on the map today).** Thruway Exit 17 is a tandem lot in a
-      distribution-center cluster and would become the downstate end for
-      turnpike doubles. Needs a realism review before it lands.
-- [ ] **Map debt (low priority): Kansas City, KS map city as the Kansas
-      Turnpike's east end,** so an I-70 Topeka–Kansas City, KS leg can exist.
-      Missouri stays outside the LCV gate. Needs a realism review before it
-      lands.
 - [x] **FIX 3: Dual hook time (landed).** A set of doubles adds a second
       hook-up (15 min) and a walk-around of both trailers and the converter
       dolly (10 min) at the shipper: 25 extra on-duty minutes, spoken at
@@ -6239,13 +6257,9 @@ the bridge. The yards and every spoken line live in `data/border_yards.json`
 - [ ] *(Found along the way)* Facility endpoint and approach records for
       the two yard ids, so the final approach uses the yards' own pins
       instead of the synthetic fallback approach.
-- [ ] *(Deferred)* El Paso, Pharr and Otay Mesa transfer yards, after real
-      yards with published addresses are sourced.
 - [ ] *(Deferred)* Speak the accented consignee names ("Nuevo Leon" with
       its accent) once a live screen-reader test passes; the accented form
       is already kept in the data.
-- [ ] *(Deferred)* Averitt Laredo Service Center (11921 Conly Rd), pending
-      a verified coordinate; the address did not geocode in OpenStreetMap.
 - [ ] *(Deferred)* Texas DPS inspection stations near the Laredo bridges
       for northbound flavor; exact sites unverified.
 - [ ] *(Deferred)* Colombia Solidarity Bridge commercial hours; unverified.
@@ -6255,13 +6269,6 @@ the bridge. The yards and every spoken line live in `data/border_yards.json`
       Laredo rate; the player is never charged it.
 - [ ] *(Deferred)* World Trade Bridge Saturday pilot hours (to 7 PM from
       September 5, 2026); left out of the story text on purpose.
-
-### Travel-center bulk fuel (non-blocking)
-
-- [ ] **Restore `fuel_bulk` deliveries to `travel_center` as receive-only,**
-      gated behind the tanker and hazmat endorsements. Public travel centers
-      take bulk fuel drops but never originate freight. Non-blocking for the
-      carrier and home-terminal slices.
 
 ### Live cattle (four slices built, November 11)
 
@@ -6332,10 +6339,6 @@ the ALCAN corridor.
 - [x] **APU on/off** as low hotel burn versus idling the tractor. Alt+U.
 - [x] **Fuel island: tractor-off required** while reefer TRU / APU may stay on
       ("Shut the engine off before you fuel.").
-- [ ] **Frozen setpoint (-18 C)** for loads to or from frozen-food docks,
-      keyed off `facility_ships_frozen_as_chilled` (the same facility check
-      that drives the chilled spoken cargo label). Drop the chilled relabel
-      once this lands.
 - [ ] *(defer)* Multi-temp compartments, shore power, deep TRU fault trees,
       battery APU, scored idle noise, and HOS accounting driven from reefer
       duty — park until the coarse slice earns its keep.
@@ -6351,16 +6354,13 @@ Honesty debts for this v1 slice (do not paper over):
    facilities keep their names; their loads are spoken as chilled cargo until
    a frozen setpoint exists. Multi-temp stays deferred.
 
+### Trucks that drive differently
+
 - [ ] Trucks that drive differently (player report, 2026-10-14): models
       already differ in torque, weight, drag, tank and thirst, but every one
       shares the same gearbox, RPM band, governed speed and engine recording,
       so they feel alike. Give each its own gearing, power curve, top speed
       and engine sound.
-- [ ] genny's instruments in Synthesized music (owner, 2026-10-08): the game
-      already composes endless seeded pieces in Rust (`ff_core::music_synth`);
-      porting genny's voiced instruments, drums and styles into that renderer
-      would give the synth mode a real band. genny is Python, so it is a port,
-      not an embed.
 
 ### Achievements for 2.0 (waves 1 and 2 built)
 
@@ -6626,11 +6626,11 @@ three assist levels before it is called ready.
       one clips the curb; no reaction window); turn lanes from `lanes` and
       `turn:lanes`; gate, yard and dock as three points with an audio-first
       backing sequence (owner, 2026-10-26: build it); departure to match.
-- [ ] **Slice 4, consequences.** Red-light, stop-sign and truck-route
-      violations through the existing citation paths; curb and off-tracking
-      damage; the stale "holding 55" readout and the doubled easing lines;
-      a street truth test and the three-level agent-server street matrix
-      kept as a regression drive.
+- [ ] **Slice 4, consequences.** Curb and off-tracking damage; the stale
+      "holding 55" readout and the doubled easing lines; a street truth
+      test and the three-level agent-server street matrix kept as a
+      regression drive. Red-light, stop-sign and truck-route citations are
+      deferred past 2.0 (owner, 2026-12-07).
 
 ### Canada: all routes in and baked
 
@@ -7247,21 +7247,6 @@ a carrier slice (owner, 2026-10-26).
       Great Egg and Cape May barriers; the Delaware Memorial Bridge
       southbound only. A route's toll quote now counts a one-way booth only
       in the direction it collects, as the drive charges it.
-- [ ] (Found along the way) Billboards on the eight new legs: a sheet
-      needs Orinks's approval.
-- [ ] (Found along the way) The Delaware Memorial Bridge is not named on
-      the road: the named bridges layer (`osm-bridges`) is not on this
-      branch yet.
-- [ ] (Found along the way) Tolls still missing: the Atlantic City
-      Expressway (its operator's site refuses automated reads), the Ben
-      Franklin Bridge on Atlantic City to Philadelphia, and Newark to
-      Philadelphia through the Turnpike's Pennsylvania extension.
-- [ ] (Found along the way) No truck stop is on Carneys Point to Vineland,
-      Toms River to Trenton, Vineland to Cape May or Carneys Point to
-      Wilmington; the leads found none a truck can use.
-- [ ] (Found along the way) Love's Bordentown (OpenStreetMap way
-      217783542) is an unverified lead near Turnpike Interchange 7; it is
-      not placed.
 - [ ] (Found along the way) About 24 Canadian border-crossing legs have
       no counties on their US side. `census-counties` now takes `--only`;
       run it for those legs on their own.
@@ -7304,30 +7289,6 @@ a carrier slice (owner, 2026-10-26).
       the Turnpike from Wildwood to Orlando, Lantana and West Palm Beach to
       Port Saint Lucie, the Sawgrass Expressway, the Beachline, GreeneWay
       and East-West Expressway, and Alligator Alley, one plaza each way.
-- [ ] (Found along the way) Billboards on the region's new legs: a sheet
-      needs Orinks's approval.
-- [ ] (Found along the way) Tolls still missing: Lakeland to Tampa (the
-      Selmon Expressway ramp; the Tampa Hillsborough Expressway Authority
-      table was not read), Coral Springs to Miami (two ramp gantries no
-      table row matches), Augusta to Greenville on the Southern Connector
-      (only a rate study is published), and the Becker Road gantry on the
-      Turnpike near Port Saint Lucie (newer than the table). The express
-      lanes on I-4 and I-95 are left out: tractor-trailers may not use them.
-- [ ] (Found along the way) No tool writes the curve artifact list
-      (`curve_artifacts.jsonl`) since `screen_curve_artifacts.py` was
-      deleted, so a rename that moves a leg between the interstate and the
-      US-route curve screens needs a hand edit (Spring Hill to Ocala, renamed
-      I-75, lost its one flag on 2026-11-22). Port the screen to cargo tools.
-- [ ] (Found along the way) Sebring and Crystal River, Florida are on the
-      template market: they still need real freight sites with sources.
-- [ ] (Found along the way) Seventeen legs of 60 miles or more still have no
-      stop a tractor-trailer can use; the leads found none with a name or a
-      source: Crystal River to Gainesville, Daytona Beach and Palm Coast to
-      Ocala on SR-40, Fort Myers and Sebring to Port Saint Lucie on SR-70,
-      Orlando to Spring Hill, Panama City to Pensacola, Sebring to Fort
-      Myers and to Sarasota, West Palm Beach to Miami, Americus to Columbus
-      and to Troy, Augusta to Greenville, Hinesville to Brunswick and to
-      Tifton, LaGrange to Rome and Rome to Chattanooga.
 
 ### California and the Southwest roads (missing roads brief 3, November 22)
 
@@ -7368,28 +7329,6 @@ a carrier slice (owner, 2026-10-26).
       Dispatch is unchanged: Tonopah now relays from its new nearest towns
       (Bishop, Austin, Mammoth Lakes) by the nearest-first rule, and its
       test was re-pinned to that.
-- [ ] (Found along the way) Oak Creek Canyon (Flagstaff to Sedona on AZ
-      89A): Wikipedia's route description and AARoads say trucks over 50
-      feet were barred from the switchbacks (AARoads: the sign came down
-      after 2008). Both are unverified; ADOT's pages are silent and
-      OpenStreetMap carries no length, weight or truck tag there. A person
-      should drive it, and an ADOT source would settle the length limit.
-- [ ] (Found along the way) Still no stop a tractor-trailer can use on
-      Austin to Fallon, Eureka to Austin, Phoenix to Payson, Oxnard to Los
-      Angeles, Santa Rosa to Ukiah, Carson City to Fallon, Lancaster to Los
-      Angeles, Casa Grande to Globe, Payson to Show Low, Globe to Tucson,
-      Blythe to Bullhead City, Carson City to Sacramento, Payson to Winslow and Chico to
-      Fortuna; the leads found none.
-- [ ] (Found along the way) 16 state rest areas have truck access assumed,
-      not read; Caltrans, ADOT and NDOT rest area lists would settle them.
-- [ ] (Found along the way) Billboards on the new legs: a sheet needs
-      Orinks's approval.
-- [ ] (Found along the way) Bakersfield to Barstow (CA 58) passes 3.45
-      miles from the Mojave pin, so it was not split; it runs beside the
-      Mojave chain on the same road.
-- [ ] (Found along the way) CA 138 between Lancaster and Valencia (decision
-      10) is left undone: the leg would be 284 miles; a junction town on CA
-      138 would fix it.
 - [x] (Found along the way) A trip whose last leg leaves a freeway and runs
       on a two-lane road to the town can end at the freeway exit, up to 25
       miles short: the destination exit is the last exit within 25 miles of
@@ -7407,9 +7346,6 @@ a carrier slice (owner, 2026-10-26).
       (announced, answer window open, taken, missed) is still four fields on
       the driving state; it could move into the `DestinationArrival` enum
       with a `next(event)` and a transition table.
-- [ ] (Found along the way) 14 pairs within 150 miles are still well over
-      their road, mostly central Nevada around Austin, Eureka and Alamo
-      (their roads fail the road screen) and Payson to Globe and Holbrook.
 
 ### Great Lakes roads (missing roads brief 3, November 22)
 
@@ -7439,21 +7375,7 @@ a carrier slice (owner, 2026-10-26).
       to Toledo and Cleveland to Toledo, charged at the exit booth each way;
       the Mackinac Bridge on Alpena to Sault Ste. Marie and Escanaba to
       Traverse City.
-- [ ] (Found along the way) Billboards on the new legs: a sheet needs
-      Orinks's approval.
-- [ ] (Found along the way) Tolls still missing: the Jane Addams Tollway
-      on Kenosha to Rockford, the Reagan Tollway (I-88) on Aurora to
-      Davenport and the Indiana Toll Road on Gary to Muskegon; the
-      tollways' sites refuse automated reads.
-- [ ] (Found along the way) The older Ohio Turnpike legs cite "class 6"
-      from the retired fare calculator; the 2026 schedule calls a high
-      five-axle truck class 5. Re-price them from the schedule.
 - [x] Youngstown to DuBois (I-80) is built in the Northeast roads below.
-- [ ] (Found along the way) Three through roads the list leaves undone,
-      each over 200 miles between cities with no junction town on it: US 36
-      from Springfield, Illinois to Kansas City (a town near Quincy would
-      fix it), US 250 from Charleston, West Virginia to Toledo (near Akron)
-      and US 27 from Richmond, Indiana to Kalamazoo (near Richmond).
 
 ### Northeast roads (missing roads brief 3, November 23)
 
@@ -7485,20 +7407,10 @@ a carrier slice (owner, 2026-10-26).
       collect; Hampton on the roads into Portsmouth; the Garden State
       Parkway on Toms River to Vineland. Thruway fares on the Newburgh
       pieces are the old fare shared by Thruway miles, marked estimated.
-- [ ] (Found along the way) Tolls still unread: the Massachusetts Turnpike
-      on Pittsfield to Springfield, Hooksett on Manchester to St.
-      Johnsbury, the Throgs Neck Bridge on Riverhead to New York, the Tobin
-      Bridge, the Pell Bridge on Newport to New London, and a Thruway
-      reading for exit 17 to replace the estimated fares.
 - Two chains run longer than the legs they replaced, and they are right:
       Allentown to Baltimore by 16 miles and New York to Albany by 14 (the
       Thruway puts exit 17 at mile 60 and exit 24 at mile 148, before the
       Bronx). The old legs were short; do not shorten the chains.
-- [ ] (Found along the way) Gaps of 52 to 65 miles with no truck stop:
-      Elmira to Jamestown, Newburgh to Binghamton, Altoona to Cumberland,
-      Plattsburgh to Watertown.
-- [ ] (Found along the way) Billboards on the new legs: a sheet needs
-      Orinks's approval.
 
 ### Mountain and Northwest roads (missing roads brief 3, November 23)
 
@@ -7538,36 +7450,6 @@ a carrier slice (owner, 2026-10-26).
       areas read from OpenStreetMap (18 with truck access read, 28 assumed),
       among them Love's Madras, Pilot Orla, Pilot Lolo, ONE9 Tucumcari and
       the Independence Rock, Mule Creek Junction and Kane Springs rest areas.
-- [ ] (Found along the way) Gillette to Hot Springs was left out: the truck
-      router's road is 173 miles (I-90 to Sundance, WY 585, US 85), not the
-      list's 144, so the game's 202 is under the cut.
-- [ ] (Found along the way) Still no stop a tractor-trailer can use on
-      Bend to Eugene, Coos Bay to Newport, Coos Bay to Roseburg, McMinnville
-      to Newport, Newport to Albany, Kalispell to Libby, Wolf Point to
-      Williston, Alamogordo to El Paso, Alamogordo to Roswell, Colorado
-      Springs to Limon, Denver to Silverthorne and back, Durango to Pagosa
-      Springs, Pagosa Springs to Santa Fe, Laramie to Wheatland and Port
-      Angeles to Olympia; the leads found only town fuel stations with no
-      truck tag.
-- [ ] (Found along the way) 28 rest areas have truck access assumed, not
-      read; eight of them have no name in OpenStreetMap and are named for the
-      nearest town (Poncha Springs, Cheraw, Sterling, Carrizozo, Capitan,
-      Moorcroft, Mule Creek Junction, Tampico). State DOT rest area lists
-      would settle both.
-- [ ] (Found along the way) Billboards on the new legs: a sheet needs
-      Orinks's approval.
-- [ ] (Found along the way) Screen Interstate mainline curve advisories
-      against the terrain's design speed (60 mph in hills, 50 in mountains).
-      30 sit under 50 mph today, the slowest 40 mph on Charlottesville to
-      Harrisonburg, Dallas to St. Louis (twice) and Johnson City to
-      Asheville; three 45s on Athens to Columbia look like town streets
-      under an I- label. The interstate slowdown test now counts flat
-      ground only. Measurements:
-      /mnt/project-files/missing-roads/mountain-northwest/interstate-curves-by-terrain.md
-- [ ] (Found along the way) Colorado Springs to Limon leaves town on East
-      Platte Avenue, which OpenStreetMap tags as closed to trucks over four
-      axles for its first miles; the router takes it, and the city start is
-      not judged.
 
 ### Upper Midwest and Northern Plains roads (missing roads brief 3, November 23)
 
@@ -7589,23 +7471,6 @@ a carrier slice (owner, 2026-10-26).
       ride, and their towns' roads read again.
 - [x] Upper Midwest and Northern Plains stops list
       (`docs/stops/upper-midwest-northern-plains.json`), 391 stops.
-- [ ] (Found along the way) Tolls still unread: the Reagan Tollway (I-88)
-      on Des Moines to Aurora and Aurora to Chicago; the Illinois Tollway's
-      site has no readable rate table.
-- [ ] (Found along the way) No station a tractor-trailer can use is on
-      Burlington to Quincy or Scottsbluff to Sidney. Gaps of 60 to 103
-      miles between fuel, counting town stations marked bobtail only, on
-      Aberdeen to Pierre, Fargo to Willmar, Rapid City to Sioux Falls,
-      Mankato to Willmar, Fort Dodge to Waterloo, Grand Island to Salina,
-      Fort Dodge to Mason City, Burlington to Ottumwa, Aberdeen to
-      Jamestown, Grand Rapids to Minneapolis, Iowa City to Quincy and
-      Brookings to Willmar. Many town stations there likely take trucks;
-      a source that says so would let them count.
-- [ ] (Found along the way) US 30 from Cedar Rapids to Joliet is left
-      undone: 224 router miles with no city between, over the 200 mile cap.
-      A town near Clinton or DeKalb would fix it.
-- [ ] (Found along the way) Billboards on the new legs: a sheet needs
-      Orinks's approval.
 - [ ] (Found along the way) Coming into Aberdeen from Jamestown, the
       destination exit sits 0.8 miles out on US-281 inside town, where the
       road drops from 45 to 30 and then a 15 mph street; cruise is down to
@@ -7649,24 +7514,6 @@ a carrier slice (owner, 2026-10-26).
       stops new to the map, among them Love's at Tuscumbia, Lucedale, Lake
       Village and Pine Bluff, Pilot at Rising Fawn and ONE9 at Wildwood on
       legs that had none.
-- [ ] (Found along the way) Billboards on the new legs: a sheet needs
-      Orinks's approval.
-- [ ] (Found along the way) Grenada to Oxford rides I-55 and MS 32: two
-      MS 7 bridges south of Water Valley are posted at 26 and 28 short tons
-      (31 and 32 for a tractor-trailer) in OpenStreetMap. If MDOT lifts the
-      postings, re-route it onto MS 7 (52 miles against 59).
-- [ ] (Found along the way) Legs of 60 miles or more still with no stop a
-      tractor-trailer can use; the leads found none with a name and truck
-      access: Florence to Tupelo, Clarksdale to Memphis, Greenville and
-      Grenada, Oxford to Clarksdale, Greenville and Natchez to Vicksburg,
-      Charleston to Myrtle Beach, and the new Florence to Tuscaloosa,
-      Gadsden to LaGrange and Huntsville, Columbus to Meridian, Hattiesburg
-      to Natchez, Clarksdale to Stuttgart and Beaufort to Charleston. The
-      welcome centres on US 231, I-10 and I-26 need their truck parking
-      read before they go on.
-- [ ] (Found along the way) Pascagoula's port terminals are not sites: the
-      port authority's and MDOT's pages refuse automated reads and
-      OpenStreetMap names none of them.
 - [x] Grenada to Oxford is labelled "I-55 / MS-7", as the Northeast did for
       Newport to New London: it starts with 20 miles of I-55 and 15 of MS 32
       before MS 7, so "Merge onto MS-7" was untrue for its first 35 miles.
@@ -7709,24 +7556,6 @@ a carrier slice (owner, 2026-10-26).
       legs carried, plus 76 read from OpenStreetMap (41 with truck access
       read, 35 assumed). QuikTrip stores are left out: the stop access
       rule screens them as convenience stations.
-- [ ] (Found along the way) Tolls still unpriced: SH 130 segment 5 on
-      Austin to Victoria (its operator posts rates by class and plaza name,
-      with no plaza locations), the Montgomery County stretch of SH 249 on
-      College Station to Houston (no five-axle table read), and a newer
-      HCTRA and OTA five-axle table to replace the estimates.
-- [ ] (Found along the way) Still no stop a tractor-trailer can use on
-      Laredo to McAllen, Corpus Christi to Laredo, Longview to Paris, Point
-      Comfort to Freeport, Port Fourchon to New Orleans, Alexandria to
-      Monroe, Victoria to Corpus Christi, Alexandria to Ruston, Point Comfort
-      to Corpus Christi, Ozona to San Angelo, Natchitoches to Ruston, Venice
-      to New Orleans, Alexandria to Natchez, Dumas to Pampa, Uvalde to Del
-      Rio and Port Fourchon to Houma; OpenStreetMap shows nothing truck
-      usable within half a mile.
-- [ ] (Found along the way) Pilot Joplin and Love's Strafford rode the
-      old Dallas to St. Louis leg with estimated miles and no coordinates;
-      no leg carries them now. For the chain truck stop pass.
-- [ ] (Found along the way) Billboards on the new legs: a sheet needs
-      Orinks's approval.
 - [ ] (Found along the way) The South Central region: Galena and the Big
       Blue Whale billboards on the I-44 legs, and the Dallas to St. Louis
       chain legs (Oklahoma City to Tulsa, Tulsa to Joplin, Joplin to
@@ -7762,15 +7591,6 @@ a carrier slice (owner, 2026-10-26).
       legal roads run 126 miles (via Elizabethton and Mountain City) and
       142 (I-26 and US 19E) against 102. If TDOT or NCDOT posts a truck
       length limit there, the leg comes out.
-- [ ] (Found along the way) Tolls still unread: the Monroe Expressway on
-      Charlotte to Florence (the only five-axle table found is a 2023 PDF)
-      and the Dominion Boulevard Veterans Bridge on Greenville to Norfolk.
-- [ ] (Found along the way) Gaps of 51 to 64 miles with no stop of any
-      kind: Memphis to Stuttgart, Dyersburg to Jonesboro, Chattanooga to
-      Cookeville, Cookeville to London, Pinehurst to Florence, Louisville
-      to Vincennes, Wilmington to Fayetteville, Elizabethtown to Owensboro.
-- [ ] (Found along the way) Billboards on the new legs: a sheet needs
-      Orinks's approval.
 
 ### South Central roads (missing roads brief 3, November 23)
 
@@ -7797,23 +7617,9 @@ a carrier slice (owner, 2026-10-26).
       and Muskogee turnpikes on the legs that ride them, from the Oklahoma
       Turnpike Authority's 2024 rates (marked estimated), and the Kansas
       Turnpike from the per-mile rate the map already uses.
-- [ ] (Found along the way) Toll still unread: Stillwater to Oklahoma City
-      rides 4 miles of the Kilpatrick Turnpike on its stored road, and the
-      truck router no longer finds a toll there. A fresh OTA schedule would
-      also replace the estimated Oklahoma fares.
 - Dodge City to Salina runs 15 miles shorter over Great Bend than the leg
       it replaced (182 to 167): the old leg went north to I-70. The
       chain is right.
-- [ ] (Found along the way) Legs of 60 miles or more with no stop a
-      tractor-trailer can use (most have a fuel station now): Ada to Lawton,
-      Ada to Stillwater, Ada to McAlester, Coffeyville to Joplin and to
-      Wichita, El Dorado to Hot Springs, Hot Springs to Pine Bluff, Pine
-      Bluff, Little Rock and Texarkana to El Dorado, Conway and Fayetteville
-      to Harrison, Poplar Bluff to Rolla and to Jonesboro, Rolla to Sedalia,
-      Sedalia to Kansas City, Kirksville to Quincy, Columbia and Ottumwa,
-      St. Joseph to Topeka, Ponca City to Bartlesville, Great Bend to Hays.
-- [ ] (Found along the way) Billboards on the new legs: a sheet needs
-      Orinks's approval.
 
 ### Roadhouse radio for 2.0 (November 25)
 
@@ -8145,14 +7951,6 @@ and [FMCSA ELD recording guidance](https://www.fmcsa.dot.gov/hours-service/elds/
       SOR/2005-313 s.2),
       with no ELD toggles or logbook paperwork. Board rows drop the destination
       note when every row shares it or the recommendation already says it.
-- [ ] **Company-driver personal conveyance (owner undecided, 2026-12-07).**
-      Realistic shape if built: a per-carrier allowance (US carriers set
-      their own policy and often a mile cap; Canada allows 75 km a day,
-      unloaded) for driving the tractor home from the terminal off duty,
-      which would also fill the carrier home-time gap. Not a road trip across
-      the map in a company truck.
-- [ ] **Adverse-conditions hours exception.** The adverse-conditions +2-hour
-      driving exception wired to live weather.
 - [ ] **A multi-day course ends at 4 PM on its last class day.** Course
       fatigue scores the last class day as 8 AM to 4 PM local, but the
       clock still moves ahead a flat course length: the 24-hour course
@@ -8216,47 +8014,11 @@ parked on `feat/street-lights-2-0`. Detail in
       812).** Its text could not be fetched; the cycle, splits and band
       come from FHWA-HOP-08-024 and TTI 0-6402-P1 (PR #232).
 
-### World data deferred from 1.9
-
-Moved out of the 1.9 release gate on 2026-09-25: none of these makes the
-truck do the wrong thing on a drive.
-
-- [ ] **The interchange bake is direction-blind.** `osm-exits` now reads
-      signs only from the exit's own ramps, so mainline entrance ramps no
-      longer lend their via (Ardmore 31B reads US 70 West). Both
-      directions' signs still share one record; splitting them per
-      direction of travel would let the run-time filter landed for 1.9 go.
-- [ ] **995 sourced facility endpoints are unnamed.** Plan: take OSM
-      buildings over 500 m2 and name them from Overture Places keyed by
-      GERS id ([record](#release-gate-record)).
-- [ ] **196 legs have no sleep stop a loaded truck can use**
-      ([September 18](#september-18-a-nights-parking-on-every-road)).
-- [ ] **Where the state scale houses are**
-      ([September 19](#september-19-keyless-public-data-sources-surveyed)).
-- [ ] **Chain truck stops' mile markers are loose**
-      ([September 17](#september-17-truck-stops-listed-twice)).
-- [ ] **Truck stops whose ramp control is still seeded**
-      ([September 17](#september-17-truck-stops-listed-twice)).
-- [ ] **Rest areas are stored for both directions**, so a pair is
-      announced twice within a mile
-      ([September 18](#september-18-a-nights-parking-on-every-road)).
-- [ ] **Wholesale and trade sites are refused as retail**
-      ([September 11](#september-11-trucking-corrections)).
-- [ ] **Two facility endpoints reached only over miles of private road**
-      want an endpoint fix ([record](#release-gate-record)).
-
 ### Found along the way in 1.9, moved to 2.0
 
 Open work found during the 1.9 gate that does not cost the drive, moved
 here 2026-09-25. Details stay in the linked dated sections.
 
-- [ ] Bridge coverage: Peoria–Springfield / Murray Baker has no verified
-      projection (the current archive is at least 317.6 m from its OSM
-      carriers); Lafayette–Baton Rouge / Atchafalaya Basin fails the 80 m
-      alignment gate (one vertex on each carrier is 80.2 m and 83.8 m away)
-      ([named bridges](#named-bridges-november-22)).
-- [ ] Per-exit ramp grade: past the deceleration lane a ramp is assumed
-      level ([September 24](#september-24-realistic-interstate-exit)).
 - [ ] A lane change is called a sideswipe when a vehicle in the new lane is
       anywhere within a third of a mile ahead, not only alongside; owner's
       call whether contact should need overlap
@@ -8267,33 +8029,11 @@ here 2026-09-25. Details stay in the linked dated sections.
 - [ ] Catch an axle over while the gross is legal: needs load placement and
       an axle check at the scale house
       ([September 19](#september-19-keyless-public-data-sources-surveyed)).
-- [ ] 234 travel centers have no mapped CAT Scale within 0.25 mi; check
-      them against CAT's locator
-      ([September 19](#september-19-keyless-public-data-sources-surveyed)).
 - [ ] Street controls on the way out: a departure chain drops the signals
       and signs, which face the inbound truck (PR #232).
 - [ ] Gate and dock are one point, where a real arrival checks in, drives
       the yard and backs into a door. The owner has not decided; not to be
       built unasked (PR #232).
-- [ ] 3,630 road stops have no decided exit, so no street chain (PR #232).
-- [ ] 394 older facility chains still carry no street detail (PR #232).
-- [ ] 995 streets with an OSM speed tag on under half their miles take the
-      statutory fill for the whole street; splitting them needs a
-      per-stretch limit (PR #232).
-- [ ] Owner call: a rural statutory limit inside city limits. North Arnold
-      Boulevard (FM 3438), the last 0.27 mile before the Abilene Company
-      Yard's street, reads 70 (Tex. Transp. Code 545.352(b)(2), rural
-      basis): it is inside Abilene's corporate limits but outside the Census
-      2020 urban area that stands in for Texas's urban district, and OSM
-      tags no limit. Counting corporate limits as town would undo the IA 175
-      ruling (PR #232); the official source is TxDOT's posted speed zones.
-- [ ] Owner call: one limit for an older chain. The 394 chains with no
-      street detail post one limit for the whole chain: the state's in-town
-      figure, else the highest street's. Oklahoma sets no in-town figure, so
-      the Ardmore Company Yard's 3.06 miles post 55 from the ramp, service
-      road included; OSM reads 35, then 40, 45 and 55 along West Broadway
-      Street west of M Street. Options: each street's own number, or match
-      the chain to the map.
 
 ### Lanes and maneuvering
 
@@ -8309,17 +8049,14 @@ here 2026-09-25. Details stay in the linked dated sections.
       lifetime disqualification has no driving objective. Owner-operator
       bobtail starts are refused, including from an already-open destination
       menu. Targeted `states_city.rs` tests pass in the audited head's CI.
-- [ ] **In progress: a CDL pulled mid-drive must end the run.**
-      [PR #261](https://github.com/Orinks/Freight-Fate/pull/261) is open,
-      not merged into this branch as of 2026-09-30. It adds the missing
+- [x] **A CDL pulled mid-drive ends the run.** Merged in
+      [PR #261](https://github.com/Orinks/Freight-Fate/pull/261): the
       fatigue-runoff/work-zone-strike stop path, loaded-departure and
       saved-trip backstops, and truthful dispatch-trust/relief-driver text.
-      Its own passing CI is not evidence that the audited branch has the fix.
-- [ ] **In progress: remaining location and pickup wording.**
-      [PR #256](https://github.com/Orinks/Freight-Fate/pull/256) is open,
-      not merged as of 2026-09-30. Its follow-ups cover felony-stop location,
-      the article in The Dalles freight-market text, and pickup-manual
-      wording. Do not count the complete PR as landed from its green CI.
+- [x] **Remaining location and pickup wording.** Merged in
+      [PR #256](https://github.com/Orinks/Freight-Fate/pull/256): the
+      felony-stop location, the article in The Dalles freight-market text,
+      and pickup-manual wording.
 
 ### Career, dispatch, and business
 
@@ -8417,6 +8154,12 @@ here 2026-09-25. Details stay in the linked dated sections.
 ### Radio
 
 [Read this section in the detailed roadmap](docs/roadmap-details.md#radio).
+
+- [ ] genny's instruments in Synthesized music (owner, 2026-10-08): the game
+      already composes endless seeded pieces in Rust (`ff_core::music_synth`);
+      porting genny's voiced instruments, drums and styles into that renderer
+      would give the synth mode a real band. genny is Python, so it is a port,
+      not an embed.
 
 ### World and narration
 
