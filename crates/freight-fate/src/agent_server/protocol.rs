@@ -191,6 +191,15 @@ fn tools_list() -> Value {
             &["key", "seconds"],
         ),
         tool(
+            "ios_action",
+            "Invoke a fixed iOS custom action after UIKit, through the game's input dispatch. \
+             Menu: next_option, previous_option, next_value, previous_value, choose, back. \
+             Wheel: steer_left, steer_right, horn, pause, driving_commands, toggle_gas, toggle_brake. \
+             Actions outside their active context do nothing, as on iPhone and iPad.",
+            json!({"name": {"type": "string"}}),
+            &["name"],
+        ),
+        tool(
             "gesture",
             "Send an iPhone touch gesture by name, through the same translator and \
              dispatch the touch screen uses, then reply with what was heard. Names: tap, \
@@ -797,6 +806,12 @@ pub fn build_command(name: &str, args: &Map<String, Value>) -> Result<Command, S
             }
             Ok(Command::Pedal { key, seconds })
         }
+        "ios_action" => args
+            .get("name")
+            .and_then(Value::as_str)
+            .and_then(crate::app::ios_actions::CustomAction::from_id)
+            .map(Command::IosCustomAction)
+            .ok_or_else(|| "Unknown iOS custom action.".to_string()),
         "gesture" => {
             let name = args
                 .get("name")

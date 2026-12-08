@@ -724,12 +724,42 @@ static FFDirection ff_direction(CGFloat dx, CGFloat dy) {
 @property(nonatomic) BOOL softwareKeyboardShown;
 - (void)updateDirectTouch;
 - (BOOL)allowsDirectTouch;
+- (void)setGameCustomActions:(NSArray<UIAccessibilityCustomAction *> *)actions;
 - (BOOL)setFieldLabel:(NSString *)label text:(NSString *)text cursor:(NSUInteger)cursor;
 - (const char *)takeFieldEdit:(size_t *)len cursor:(size_t *)cursor;
 @end
 
 static __weak FFTouchView *ff_touch_surface;
 static BOOL ff_touch_sound_held;
+
+typedef struct {
+    int32_t code;
+    const uint8_t *label;
+    size_t len;
+} FFCustomActionEntry;
+
+void ff_touch_set_custom_actions(const FFCustomActionEntry *entries, size_t count) {
+    FFTouchView *surface = ff_touch_surface;
+    if (!surface) return;
+
+    NSMutableArray<UIAccessibilityCustomAction *> *actions = [NSMutableArray arrayWithCapacity:count];
+    __weak FFTouchView *weakSurface = surface;
+    for (size_t i = 0; i < count; i++) {
+        const FFCustomActionEntry entry = entries[i];
+        NSString *name = [[NSString alloc] initWithBytes:entry.label length:entry.len encoding:NSUTF8StringEncoding];
+        if (!name.length) continue;
+        const int32_t code = entry.code;
+        UIAccessibilityCustomAction *action = [[UIAccessibilityCustomAction alloc]
+            initWithName:name actionHandler:^BOOL(UIAccessibilityCustomAction *invoked) {
+                NSArray *available = weakSurface.accessibilityCustomActions;
+                if (!available || [available indexOfObjectIdenticalTo:invoked] == NSNotFound) return NO;
+                ff_push(code);
+                return YES;
+            }];
+        [actions addObject:action];
+    }
+    [surface setGameCustomActions:actions];
+}
 
 // app/lifecycle/direct_touch.rs.
 int32_t ff_touch_allows_direct_touch(int32_t active, int32_t held, int32_t keyboard, int32_t field);
@@ -770,6 +800,7 @@ const char *ff_touch_take_field_edit(size_t *len, size_t *cursor) {
     BOOL _hornCancelled;
     BOOL _foregroundActive;
     BOOL _keyboardTakingTouches;
+    NSArray<UIAccessibilityCustomAction *> *_gameCustomActions;
 }
 
 - (instancetype)initWithFrame:(CGRect)frame {
@@ -991,6 +1022,14 @@ const char *ff_touch_take_field_edit(size_t *len, size_t *cursor) {
 - (BOOL)allowsDirectTouch {
     return ff_touch_allows_direct_touch(_foregroundActive, ff_touch_sound_held,
                                         _keyboardTakingTouches, _field != nil) != 0;
+}
+
+- (void)setGameCustomActions:(NSArray<UIAccessibilityCustomAction *> *)actions {
+    _gameCustomActions = [actions copy];
+}
+
+- (NSArray<UIAccessibilityCustomAction *> *)accessibilityCustomActions {
+    return [self allowsDirectTouch] && _gameCustomActions.count ? _gameCustomActions : nil;
 }
 
 - (void)updateDirectTouch {

@@ -73,6 +73,8 @@
 
 ### Mobile
 
+- **On iPhone and iPad, custom actions let you navigate menus, steer, sound the horn, pause, and toggle pedals without swiping or holding.**
+
 - **On iPhone and iPad, your truck keeps driving while the screen is locked or another app is open.** Phone calls still pause the drive.
 - **On iPhone and iPad, VoiceOver Direct Touch lets go when a call comes in.**
 - **On iPhone and iPad, game audio stays quiet during calls and comes back when they end.**

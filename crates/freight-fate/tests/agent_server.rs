@@ -623,6 +623,7 @@ fn the_tool_list_carries_the_driving_tools() {
         "lockstep",
         "key_probe",
         "app_event",
+        "ios_action",
     ] {
         assert!(names.iter().any(|n| n == name), "{name} in {names:?}");
     }

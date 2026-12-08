@@ -46,6 +46,7 @@ pub mod context;
 #[cfg(windows)]
 mod crash_log;
 pub mod held_keys;
+pub mod ios_actions;
 pub mod key_probe;
 pub mod language;
 pub(crate) mod lifecycle;
@@ -1485,6 +1486,7 @@ impl App {
             InputEvent::Quit => self.handle_close_request(),
             InputEvent::App(event) => self.handle_app_event(*event),
             InputEvent::Gesture(gesture) => self.dispatch_gesture(*gesture),
+            InputEvent::IosCustomAction(action) => self.dispatch_ios_custom_action(*action),
             InputEvent::KeyDown { key, mods, .. } => {
                 self.ctx.input.press(*key, *mods);
                 self.dispatch_to_state(event);
@@ -1743,6 +1745,13 @@ impl App {
         if !cfg!(target_os = "ios") || self.app_place() == ff_core::app_lifecycle::AppPlace::Active
         {
             self.sync_text_field();
+            #[cfg(target_os = "ios")]
+            {
+                let actions = self.ios_custom_actions();
+                if let Some(shell) = self.shell.as_mut() {
+                    shell.set_ios_custom_actions(actions, &self.ctx);
+                }
+            }
             self.mark(loop_watch::Phase::Render);
             self.render();
         }

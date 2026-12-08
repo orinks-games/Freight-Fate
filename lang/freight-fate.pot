@@ -7329,7 +7329,7 @@ msgstr ""
 msgid "a two-finger hold"
 msgstr ""
 
-#: crates/ff-core/src/input_hints.rs crates/ff-core/src/touch/recognizer.rs crates/ff-core/src/touch_holds.rs crates/freight-fate/src/bindings.rs
+#: crates/ff-core/src/input_hints.rs crates/ff-core/src/touch/recognizer.rs crates/ff-core/src/touch_holds.rs crates/freight-fate/src/app/ios_actions.rs
 msgid "horn"
 msgstr ""
 
@@ -7353,7 +7353,7 @@ msgstr ""
 msgid "a two-finger flick down"
 msgstr ""
 
-#: crates/ff-core/src/input_hints.rs crates/freight-fate/src/bindings/touch.rs
+#: crates/ff-core/src/input_hints.rs crates/freight-fate/src/app/ios_actions.rs crates/freight-fate/src/bindings/touch.rs
 msgid "pause"
 msgstr ""
 
@@ -18475,6 +18475,42 @@ msgstr ""
 msgid "system"
 msgstr ""
 
+#: crates/freight-fate/src/app/ios_actions.rs crates/freight-fate/src/bindings/touch/menu.rs
+msgid "choose"
+msgstr ""
+
+#: crates/freight-fate/src/app/ios_actions.rs crates/freight-fate/src/bindings/touch/menu.rs
+msgid "back"
+msgstr ""
+
+#: crates/freight-fate/src/app/ios_actions.rs crates/freight-fate/src/bindings.rs
+msgid "Steer left"
+msgstr ""
+
+#: crates/freight-fate/src/app/ios_actions.rs crates/freight-fate/src/bindings.rs
+msgid "Steer right"
+msgstr ""
+
+#: crates/freight-fate/src/app/ios_actions.rs crates/freight-fate/src/bindings.rs
+msgid "Horn"
+msgstr ""
+
+#: crates/freight-fate/src/app/ios_actions.rs crates/freight-fate/src/bindings/touch.rs
+msgid "Pause"
+msgstr ""
+
+#: crates/freight-fate/src/app/ios_actions.rs crates/freight-fate/src/states/driving_menu_states/commands.rs crates/freight-fate/src/states/driving_menu_states/status.rs crates/freight-fate/src/states/driving_pause_states.rs
+msgid "Driving commands"
+msgstr ""
+
+#: crates/freight-fate/src/app/ios_actions.rs
+msgid "Toggle gas"
+msgstr ""
+
+#: crates/freight-fate/src/app/ios_actions.rs
+msgid "Toggle brake"
+msgstr ""
+
 #. placeholders: {spacing}
 #: crates/freight-fate/src/app/key_probe.rs
 msgid ", {spacing} ms after the last press"
@@ -18793,14 +18829,6 @@ msgid "Brake"
 msgstr ""
 
 #: crates/freight-fate/src/bindings.rs
-msgid "Steer left"
-msgstr ""
-
-#: crates/freight-fate/src/bindings.rs
-msgid "Steer right"
-msgstr ""
-
-#: crates/freight-fate/src/bindings.rs
 msgid "Straighten up"
 msgstr ""
 
@@ -18810,10 +18838,6 @@ msgstr ""
 
 #: crates/freight-fate/src/bindings.rs
 msgid "Parking brake"
-msgstr ""
-
-#: crates/freight-fate/src/bindings.rs
-msgid "Horn"
 msgstr ""
 
 #: crates/freight-fate/src/bindings.rs
@@ -19118,10 +19142,6 @@ msgid "or"
 msgstr ""
 
 #: crates/freight-fate/src/bindings/touch.rs
-msgid "Pause"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch.rs
 msgid "Driving command list"
 msgstr ""
 
@@ -19247,15 +19267,7 @@ msgid "Nothing"
 msgstr ""
 
 #: crates/freight-fate/src/bindings/touch/menu.rs
-msgid "choose"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch/menu.rs
 msgid "resume"
-msgstr ""
-
-#: crates/freight-fate/src/bindings/touch/menu.rs
-msgid "back"
 msgstr ""
 
 #: crates/freight-fate/src/bindings/touch/menu_lines.rs crates/freight-fate/src/states/base/menu.rs
@@ -34679,10 +34691,6 @@ msgstr ""
 
 #: crates/freight-fate/src/states/driving_menu_states/commands.rs
 msgid "Hours and clock"
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_menu_states/commands.rs crates/freight-fate/src/states/driving_menu_states/status.rs crates/freight-fate/src/states/driving_pause_states.rs
-msgid "Driving commands"
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_menu_states/commands.rs

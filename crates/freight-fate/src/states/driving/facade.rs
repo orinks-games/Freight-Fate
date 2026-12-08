@@ -102,6 +102,14 @@ impl State for DrivingState {
         self.handle_touch_gesture(ctx, gesture)
     }
 
+    fn handle_ios_custom_action(
+        &mut self,
+        ctx: &mut GameContext,
+        action: crate::app::ios_actions::CustomAction,
+    ) {
+        self.run_ios_wheel_action(ctx, action);
+    }
+
     fn touch_controls_released(
         &mut self,
         ctx: &mut GameContext,

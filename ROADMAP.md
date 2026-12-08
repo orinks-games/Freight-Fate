@@ -47,6 +47,7 @@ bookmarks usable.
 ## 1.9 in flight (`feat/career-1.9`)
 
 - [x] (Found along the way) Optional Toggle pedals: gas and brake stay on after a key, trigger, or touch press. Select direction at a stop from Driving commands.
+- [x] (Found along the way) iPhone and iPad custom actions for menus and driving. Verify discovery and invocation with Switch Control, Eye Tracking, and Voice Control on a device.
 
 - [x] (Found along the way) A touch gesture for the radio (owner ask, 2026-12-03): a three-finger hold at the wheel switches the radio on or off. It is a Touch gestures slot like the others, so it can be moved. Still needs a phone: that a three-finger hold never sounds the horn first, and that a quick three-finger tap still opens the command list.
 - [x] (Found along the way) How to play and the first-day briefing teach the current touch controls for fuel, the posted speed limit, and radio power.

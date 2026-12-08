@@ -24,6 +24,36 @@ use ff_core::touch_mode::RoadFacts;
 const STOP_LINE_STANDSTILL_MPH: f64 = 0.05;
 
 impl DrivingState {
+    pub(crate) fn run_ios_wheel_action(
+        &mut self,
+        ctx: &mut GameContext,
+        action: crate::app::ios_actions::CustomAction,
+    ) {
+        use crate::app::ios_actions::CustomAction::*;
+
+        let previous = ctx.player_asked_begin();
+        match action {
+            SteerLeft => self.run_touch_command(ctx, TouchCommand::Action(Action::SteerLeft)),
+            SteerRight => self.run_touch_command(ctx, TouchCommand::Action(Action::SteerRight)),
+            Pause => self.run_touch_command(ctx, TouchCommand::Pause),
+            DrivingCommands => self.run_touch_command(ctx, TouchCommand::CommandList),
+            Horn if !self.co_driver_driving() => {
+                if !self.trip.truck.horn_on {
+                    ctx.audio.play("vehicle/horn");
+                }
+                self.horn_scare_animals(ctx);
+            }
+            ToggleGas => {
+                self.press_toggle_pedal(ctx, TogglePedalEvent::PressGas, TogglePedalSource::Touch)
+            }
+            ToggleBrake => {
+                self.press_toggle_pedal(ctx, TogglePedalEvent::PressBrake, TogglePedalSource::Touch)
+            }
+            _ => {}
+        }
+        ctx.player_asked_end(previous);
+    }
+
     /// `true` when `gesture` has a driving row and ran (or deliberately did
     /// nothing); a fixed gesture is left to the key it stands for.
     ///
