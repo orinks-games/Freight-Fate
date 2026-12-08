@@ -4,9 +4,6 @@
 
 ### Added
 
-- **On iPhone and iPad, VoiceOver can read the current text in an open field without submitting it.**
-
-- **Tilt steering has a Tilt dead zone setting, and Tilt for full steering now reaches 60 degrees.** Raising either keeps small phone movements from steering.
 - **Settings, Audio now has Outside sounds volume and Road surface volume.** Birds, insects, rivers, seams and bridge joints no longer share a volume with weather or gameplay cues.
 - **Page Up and Page Down now move ten options at a time in every menu.**
 - **Tires hum on steel grate bridge decks.** The pitch rises and falls with your speed.
@@ -28,14 +25,9 @@
 - **Hours of service and the trip clock stay in step when time slows for a turn.** (#817)
 
 - **Changing the Speech voice on Windows no longer crashes when using SAPI.**
-- **VoiceOver announces the driver-name prompt after the on-screen keyboard opens on iPhone and iPad.**
-- **On iPhone and iPad, VoiceOver reads the keys during name entry.** Use the Characters rotor to move the cursor before typing or deleting.
-- **On iPhone and iPad, VoiceOver names text fields by what they ask for, such as Driver name.**
-- **On iPhone and iPad, the first-day briefing explains how to go back and save your career before returning to the main menu.**
 - **Cruise no longer slows on the highway for a town limit past your exit,** then speeds up again before the exit. It eases to its exit speed by the exit.
 - **The ramp curve warning comes before the exit when the truck needs more room than the exit lane to slow.**
 - **The GPS no longer calls a speed limit drop that lies past the exit you are taking.**
-- **On Android, a Bluetooth keyboard is no longer taken for a controller.** Its arrow keys work as arrow keys while driving and in menus.
 - **The engine cab sound no longer has a short, phasey echo.**
 - **The Logbook now includes driving, unloading and 30-minute breaks in its entries and daily totals.**
 - **Weather reports and alerts now use the selected language.** Players hear over a thousand fewer English lines.
@@ -67,6 +59,16 @@
 - **Exit, stop, fuel and road report calls no longer end in "ahead".** "Signal set for exit 323, 5 miles."
 - **F1 in a text field now repeats how the field works.**
 - **The manual now explains which NVDA Braille settings show Freight Fate's menu text.**
+
+### Mobile
+
+- **On iPhone and iPad, VoiceOver can read the current text in an open field without submitting it.**
+- **Tilt steering has a Tilt dead zone setting, and Tilt for full steering now reaches 60 degrees.** Raising either keeps small phone movements from steering.
+- **VoiceOver announces the driver-name prompt after the on-screen keyboard opens on iPhone and iPad.**
+- **On iPhone and iPad, VoiceOver reads the keys during name entry.** Use the Characters rotor to move the cursor before typing or deleting.
+- **On iPhone and iPad, VoiceOver names text fields by what they ask for, such as Driver name.**
+- **On iPhone and iPad, the first-day briefing explains how to go back and save your career before returning to the main menu.**
+- **On Android, a Bluetooth keyboard is no longer taken for a controller.** Its arrow keys work as arrow keys while driving and in menus.
 
 ## 1.9.7 - 2026-11-21
 

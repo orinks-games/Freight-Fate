@@ -74,7 +74,10 @@ each one up on its own.
 - The canonical noun from docs/ontology.md. Keys, settings and menu rows are
   named; files, functions, constants and data sources are not.
 - Section is one of Added, Changed, Improved, Fixed, Removed, Deprecated,
-  Security, Compatibility. Any other heading is dropped from release notes.
+  Security, Compatibility for desktop/shared changes, or Mobile for
+  phone/tablet-only changes (iPhone, iPad, Android; excluded from desktop
+  release notes and desktop snapshot builds). Any other heading is dropped
+  from release notes.
   The one exception is a stable release's curated summary, directly under
   its `## X.Y.Z - date` heading: Compatibility, Highlights, New features,
   Fixes, Changes. It is published whole as the stable notes; the detailed

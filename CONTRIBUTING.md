@@ -98,7 +98,9 @@ and `benches/`), plus `CHANGELOG.md`, `README.md`, `pyproject.toml`,
 `cargo tools build-release` and `cargo tools release-notes`.
 
 - Add a bullet under `## Unreleased` in the fitting section (`Added`,
-  `Changed`, `Fixed`, and so on).
+  `Changed`, `Fixed`, and so on). Put phone/tablet-only changes (iPhone, iPad,
+  Android) under `### Mobile` instead so desktop snapshots, desktop stable
+  release notes, and desktop `CHANGELOG.md` files omit them.
 - Write for players, not maintainers: a bold lead sentence that says what
   is different now, then at most one sentence about what they will hear or
   notice. Under 25 words. Entries are read aloud by screen readers, so avoid
@@ -116,7 +118,8 @@ A change that only affects one side can skip the other with a tag in every
 commit message and in the pull request title (the merge commit carries the
 title):
 
-- `[skip desktop]`: an iPhone-only change. No desktop snapshot is built.
+- `[skip desktop]`: a phone/tablet-only change. No desktop snapshot is built,
+  and CI requires any `CHANGELOG.md` bullet to go under `### Mobile`.
 - `[skip ios]`: a desktop-only change. No TestFlight build is made.
 
 A push builds everything as soon as one of its commits lacks the tag. The
