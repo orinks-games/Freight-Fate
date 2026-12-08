@@ -5620,8 +5620,12 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       out Toronto to Montreal (about 340 miles), the busiest Canadian lane,
       so a rookie at Longspur or Great Shield sees mostly US loads, and the
       weight has to press every US load down to bring the fleet back to
-      19.2%. A Canadian minimum near 250 miles would likely bring both
-      figures closer. That is a carrier design call, not part of the weight.
+      19.2%. The rookie board shows it most. The level 1 cap (300 miles) is
+      under the minimum, so the board falls back to the four nearest lanes
+      above 400 miles, and from Toronto all four are in the US (Mansfield,
+      DuBois, Kalamazoo). A Canadian minimum near 250 miles would likely
+      bring both figures closer. That is a carrier design call, not part of
+      the weight.
 - [ ] (Found along the way, test lever) A drive staged with the agent
       server's `start_at` that begins in the other country speaks the origin
       country's units for a few seconds, until "Speeds and distances are in
