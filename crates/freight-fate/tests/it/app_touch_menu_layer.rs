@@ -157,8 +157,7 @@ fn with_every_row_it_may_lose_on_nothing_the_scrub_and_voiceover_still_work() {
     ));
     app.push_state(three_rows());
     app.push_state(three_rows());
-    // VoiceOver's swipes move, its double tap chooses nothing harmful,
-    // and the scrub goes back.
+    // Scripted legacy VoiceOver swipes move, and the scrub goes back.
     app.dispatch_gesture(Gesture::Decrement);
     assert_eq!(current_label::<SimpleMenuState>(&app), "Second");
     app.dispatch_gesture(Gesture::Increment);
