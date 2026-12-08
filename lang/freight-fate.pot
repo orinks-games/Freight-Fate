@@ -11003,6 +11003,10 @@ msgstr ""
 msgid "Truck: none. You have no carrier, so no tractor is assigned to you."
 msgstr ""
 
+#: crates/ff-core/src/models/carrier_home_time.rs
+msgid "working"
+msgstr ""
+
 #: crates/ff-core/src/models/carrier_move.rs
 msgid "Finish your current load before changing carriers."
 msgstr ""
@@ -11079,10 +11083,6 @@ msgstr ""
 #. placeholders: {name}, {name2}
 #: crates/ff-core/src/models/carriers.rs
 msgid "{name} {name2} terminal"
-msgstr ""
-
-#: crates/ff-core/src/models/carriers.rs
-msgid "inert"
 msgstr ""
 
 #: crates/ff-core/src/models/co_driver.rs
@@ -14201,6 +14201,11 @@ msgstr ""
 msgid "Hand Back"
 msgstr ""
 
+#. placeholders: {f}, {f2}
+#: crates/ff-core/src/models/start_options.rs
+msgid "{f} dollars per move, {f2} percent on-time bonus"
+msgstr ""
+
 #. placeholders: {f}, {f2}, {f3}, {f4}
 #: crates/ff-core/src/models/start_options.rs
 msgid ""
@@ -14210,6 +14215,10 @@ msgstr ""
 
 #: crates/ff-core/src/models/start_options.rs
 msgid "more short training loads"
+msgstr ""
+
+#: crates/ff-core/src/models/start_options.rs
+msgid "more local short-haul loads"
 msgstr ""
 
 #: crates/ff-core/src/models/start_options.rs
@@ -14429,6 +14438,30 @@ msgstr ""
 #. placeholders: {max}, {area}
 #: crates/ff-core/src/models/start_options.rs
 msgid "Loads of up to {max} miles in {area}."
+msgstr ""
+
+#. placeholders: {area}
+#. one sentence of a longer line
+#: crates/ff-core/src/models/start_options.rs
+msgid "A local company-driver start in {area}."
+msgstr ""
+
+#. placeholders: {area}, {wages}, {equipment}
+#: crates/ff-core/src/models/start_options.rs
+msgid ""
+"A local company-driver start in {area}. Dispatch favors shorter runs. Pay: "
+"{wages}. {equipment}"
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/ff-core/src/models/start_options.rs
+msgid "Dispatch favors shorter runs."
+msgstr ""
+
+#. placeholders: {wages}
+#. one sentence of a longer line
+#: crates/ff-core/src/models/start_options.rs
+msgid "Pay: {wages}."
 msgstr ""
 
 #. placeholders: {tier}, {area}, {max}, {equipment}
@@ -22596,6 +22629,13 @@ msgstr ""
 msgid "blank"
 msgstr ""
 
+#. placeholders: {key}, {driver_city}, {current_city}, {home_terminal_city}
+#: crates/freight-fate/src/app.rs
+msgid ""
+"{key}; driver_city {driver_city}; truck_city {current_city}; terminal_city "
+"{home_terminal_city}"
+msgstr ""
+
 #. placeholders: {i}
 #: crates/freight-fate/src/app.rs
 msgid "job {i}"
@@ -22732,11 +22772,21 @@ msgstr ""
 msgid " The message at start is open; listen for it."
 msgstr ""
 
-#. placeholders: {name}, {the_city}, {level}, {deliveries}, {grouped}, {business_status}
+#. placeholders: {the_city}
+#: crates/freight-fate/src/app.rs
+msgid "at {the_city} terminal"
+msgstr ""
+
+#. placeholders: {where_now}
+#: crates/freight-fate/src/app.rs
+msgid "at home in {where_now}"
+msgstr ""
+
+#. placeholders: {name}, {location}, {level}, {deliveries}, {grouped}, {business_status}
 #: crates/freight-fate/src/app.rs
 msgid ""
-"Scenario staged: {name} at {the_city} terminal, level {level}, {deliveries} "
-"deliveries, {grouped} dollars, {business_status}."
+"Scenario staged: {name} {location}, level {level}, {deliveries} deliveries, "
+"{grouped} dollars, {business_status}."
 msgstr ""
 
 #: crates/freight-fate/src/app.rs
@@ -27101,6 +27151,11 @@ msgstr ""
 msgid "Terminal"
 msgstr ""
 
+#. placeholders: {city}
+#: crates/freight-fate/src/states/city/terminal.rs
+msgid "Home in {city}"
+msgstr ""
+
 #: crates/freight-fate/src/states/city/terminal.rs
 msgid "First-day briefing"
 msgstr ""
@@ -27233,6 +27288,10 @@ msgstr ""
 
 #: crates/freight-fate/src/states/city/terminal.rs
 msgid "Already rested. Enter again to sleep anyway."
+msgstr ""
+
+#: crates/freight-fate/src/states/city/terminal.rs
+msgid "sleep at home"
 msgstr ""
 
 #: crates/freight-fate/src/states/city/terminal.rs
@@ -27536,10 +27595,6 @@ msgstr ""
 msgid "Clock, career day, and the conditions outside."
 msgstr ""
 
-#: crates/freight-fate/src/states/city/terminal.rs crates/freight-fate/src/states/logbook.rs
-msgid "Logbook"
-msgstr ""
-
 #: crates/freight-fate/src/states/city/terminal.rs
 msgid "Recent logbook entries."
 msgstr ""
@@ -27556,14 +27611,6 @@ msgstr ""
 
 #: crates/freight-fate/src/states/city/terminal.rs
 msgid "Saves the career."
-msgstr ""
-
-#: crates/freight-fate/src/states/city/terminal.rs crates/freight-fate/src/states/driving_pause_states.rs crates/freight-fate/src/states/main_menu/home.rs crates/freight-fate/src/states/main_menu/settings.rs
-msgid "Settings"
-msgstr ""
-
-#: crates/freight-fate/src/states/city/terminal.rs crates/freight-fate/src/states/driving_pause_states.rs
-msgid "Quit to main menu"
 msgstr ""
 
 #: crates/freight-fate/src/states/city/terminal.rs
@@ -27637,6 +27684,81 @@ msgstr ""
 msgid "The backup will keep retrying in the background."
 msgstr ""
 
+#: crates/freight-fate/src/states/city/terminal/home_time.rs
+msgid "Park at the terminal and go home"
+msgstr ""
+
+#: crates/freight-fate/src/states/city/terminal/home_time.rs
+msgid "Leave the truck at your carrier terminal and go to your home city."
+msgstr ""
+
+#: crates/freight-fate/src/states/city/terminal/home_time.rs
+msgid "Park the truck at home"
+msgstr ""
+
+#: crates/freight-fate/src/states/city/terminal/home_time.rs
+msgid ""
+"Your carrier lets you park here for home time. Return the truck to the "
+"terminal when you go back to work."
+msgstr ""
+
+#. placeholders: {home}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city/terminal/home_time.rs
+msgid "You're home in {home}."
+msgstr ""
+
+#. placeholders: {home}
+#: crates/freight-fate/src/states/city/terminal/home_time.rs
+msgid "You're home in {home}. Your truck is parked at home."
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city/terminal/home_time.rs
+msgid "Your truck is parked at home."
+msgstr ""
+
+#. placeholders: {home}, {name}
+#: crates/freight-fate/src/states/city/terminal/home_time.rs
+msgid "You're home in {home}. Your truck is parked at {name}."
+msgstr ""
+
+#. placeholders: {name}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city/terminal/home_time.rs
+msgid "Your truck is parked at {name}."
+msgstr ""
+
+#: crates/freight-fate/src/states/city/terminal/home_time.rs
+msgid "Return to work"
+msgstr ""
+
+#: crates/freight-fate/src/states/city/terminal/home_time.rs
+msgid ""
+"Return to your carrier terminal. If your truck is at home, take it back "
+"with you."
+msgstr ""
+
+#: crates/freight-fate/src/states/city/terminal/home_time.rs crates/freight-fate/src/states/city/terminal/restart.rs crates/freight-fate/src/states/city/terminal.rs crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
+msgid "Sleep 10 hours"
+msgstr ""
+
+#: crates/freight-fate/src/states/city/terminal/home_time.rs
+msgid "Rest off duty at home."
+msgstr ""
+
+#: crates/freight-fate/src/states/city/terminal/home_time.rs crates/freight-fate/src/states/city/terminal.rs crates/freight-fate/src/states/logbook.rs
+msgid "Logbook"
+msgstr ""
+
+#: crates/freight-fate/src/states/city/terminal/home_time.rs crates/freight-fate/src/states/city/terminal.rs crates/freight-fate/src/states/driving_pause_states.rs crates/freight-fate/src/states/main_menu/home.rs
+msgid "Settings"
+msgstr ""
+
+#: crates/freight-fate/src/states/city/terminal/home_time.rs crates/freight-fate/src/states/city/terminal.rs crates/freight-fate/src/states/driving_pause_states.rs
+msgid "Quit to main menu"
+msgstr ""
+
 #: crates/freight-fate/src/states/city/terminal/restart.rs
 msgid "Not enough money for a motel room."
 msgstr ""
@@ -27658,10 +27780,6 @@ msgstr ""
 #. placeholders: {grouped}, {rested_line}, {board_note}
 #: crates/freight-fate/src/states/city/terminal/restart.rs
 msgid "Motel, {grouped} dollars. {rested_line}{board_note}"
-msgstr ""
-
-#: crates/freight-fate/src/states/city/terminal/restart.rs crates/freight-fate/src/states/city/terminal.rs crates/freight-fate/src/states/driving_rest_states/rest_stop.rs
-msgid "Sleep 10 hours"
 msgstr ""
 
 #: crates/freight-fate/src/states/city/travel.rs

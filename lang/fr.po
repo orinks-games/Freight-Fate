@@ -9988,6 +9988,9 @@ msgstr ""
 "Camion : aucun. Vous n'avez pas de transporteur, donc aucun tracteur ne "
 "vous est attribué."
 
+msgid "working"
+msgstr ""
+
 msgid "Finish your current load before changing carriers."
 msgstr ""
 
@@ -10054,9 +10057,6 @@ msgstr "national"
 #. placeholders: {name}, {name2}
 msgid "{name} {name2} terminal"
 msgstr ""
-
-msgid "inert"
-msgstr "inerte"
 
 msgid "dan"
 msgstr "dan"
@@ -12871,6 +12871,10 @@ msgstr "votre domicile à Buffalo"
 msgid "Hand Back"
 msgstr ""
 
+#. placeholders: {f}, {f2}
+msgid "{f} dollars per move, {f2} percent on-time bonus"
+msgstr ""
+
 #. placeholders: {f}, {f2}, {f3}, {f4}
 msgid ""
 "{f} percent pay share, {f2} dollars per mile floor, {f3} dollar stop pay, "
@@ -12881,6 +12885,9 @@ msgstr ""
 
 msgid "more short training loads"
 msgstr "plus de courts chargements de formation"
+
+msgid "more local short-haul loads"
+msgstr ""
 
 msgid "more same-region lanes"
 msgstr "plus de lignes dans la même région"
@@ -13106,6 +13113,26 @@ msgstr ""
 #. placeholders: {max}, {area}
 msgid "Loads of up to {max} miles in {area}."
 msgstr "Des chargements allant jusqu'à {max} miles dans {area}."
+
+#. placeholders: {area}
+#. one sentence of a longer line
+msgid "A local company-driver start in {area}."
+msgstr ""
+
+#. placeholders: {area}, {wages}, {equipment}
+msgid ""
+"A local company-driver start in {area}. Dispatch favors shorter runs. Pay: "
+"{wages}. {equipment}"
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Dispatch favors shorter runs."
+msgstr ""
+
+#. placeholders: {wages}
+#. one sentence of a longer line
+msgid "Pay: {wages}."
+msgstr ""
 
 #. placeholders: {tier}, {area}, {max}, {equipment}
 msgid ""
@@ -20064,6 +20091,12 @@ msgstr ""
 msgid "blank"
 msgstr ""
 
+#. placeholders: {key}, {driver_city}, {current_city}, {home_terminal_city}
+msgid ""
+"{key}; driver_city {driver_city}; truck_city {current_city}; terminal_city "
+"{home_terminal_city}"
+msgstr ""
+
 #. placeholders: {i}
 msgid "job {i}"
 msgstr "mission {i}"
@@ -20201,14 +20234,19 @@ msgstr ""
 msgid " The message at start is open; listen for it."
 msgstr ""
 
-#. placeholders: {name}, {the_city}, {level}, {deliveries}, {grouped}, {business_status}
-msgid ""
-"Scenario staged: {name} at {the_city} terminal, level {level}, {deliveries} "
-"deliveries, {grouped} dollars, {business_status}."
+#. placeholders: {the_city}
+msgid "at {the_city} terminal"
 msgstr ""
-"Scénario mis en place : {name} au terminal de {the_city}, niveau {level}, "
-"{deliveries} {deliveries:livraison|livraisons}, {grouped} dollars, "
-"{business_status}."
+
+#. placeholders: {where_now}
+msgid "at home in {where_now}"
+msgstr ""
+
+#. placeholders: {name}, {location}, {level}, {deliveries}, {grouped}, {business_status}
+msgid ""
+"Scenario staged: {name} {location}, level {level}, {deliveries} deliveries, "
+"{grouped} dollars, {business_status}."
+msgstr ""
 
 msgid " Touch gestures is open over the terminal; listen for it."
 msgstr " Gestes tactiles est ouvert par-dessus le terminal ; écoutez-le."
@@ -24112,6 +24150,10 @@ msgstr "Vous êtes à {city_name}, {city_state}."
 msgid "Terminal"
 msgstr "Dépôt"
 
+#. placeholders: {city}
+msgid "Home in {city}"
+msgstr ""
+
 msgid "First-day briefing"
 msgstr "Briefing du premier jour"
 
@@ -24223,6 +24265,9 @@ msgstr "Déjà reposé. Touchez encore deux fois pour dormir quand même."
 
 msgid "Already rested. Enter again to sleep anyway."
 msgstr "Déjà reposé. Enter de nouveau pour dormir quand même."
+
+msgid "sleep at home"
+msgstr ""
 
 msgid "terminal sleep"
 msgstr "nuit au dépôt"
@@ -24518,9 +24563,6 @@ msgstr "{f} minutes en service."
 msgid "Clock, career day, and the conditions outside."
 msgstr "Horloge, jour de carrière et conditions extérieures."
 
-msgid "Logbook"
-msgstr "Carnet de route"
-
 msgid "Recent logbook entries."
 msgstr "Entrées récentes du relevé des temps de service."
 
@@ -24536,12 +24578,6 @@ msgstr "Enregistrer la partie"
 
 msgid "Saves the career."
 msgstr "Enregistre la carrière."
-
-msgid "Settings"
-msgstr "Paramètres"
-
-msgid "Quit to main menu"
-msgstr "Quitter vers le menu principal"
 
 msgid "Save your career and return to the title menu."
 msgstr "Enregistrer votre carrière et revenir au menu titre."
@@ -24612,6 +24648,65 @@ msgstr ""
 msgid "The backup will keep retrying in the background."
 msgstr "La sauvegarde continuera de réessayer en arrière-plan."
 
+msgid "Park at the terminal and go home"
+msgstr ""
+
+msgid "Leave the truck at your carrier terminal and go to your home city."
+msgstr ""
+
+msgid "Park the truck at home"
+msgstr ""
+
+msgid ""
+"Your carrier lets you park here for home time. Return the truck to the "
+"terminal when you go back to work."
+msgstr ""
+
+#. placeholders: {home}
+#. one sentence of a longer line
+msgid "You're home in {home}."
+msgstr ""
+
+#. placeholders: {home}
+msgid "You're home in {home}. Your truck is parked at home."
+msgstr ""
+
+#. one sentence of a longer line
+msgid "Your truck is parked at home."
+msgstr ""
+
+#. placeholders: {home}, {name}
+msgid "You're home in {home}. Your truck is parked at {name}."
+msgstr ""
+
+#. placeholders: {name}
+#. one sentence of a longer line
+msgid "Your truck is parked at {name}."
+msgstr ""
+
+msgid "Return to work"
+msgstr ""
+
+msgid ""
+"Return to your carrier terminal. If your truck is at home, take it back "
+"with you."
+msgstr ""
+
+msgid "Sleep 10 hours"
+msgstr "Dormir 10 heures"
+
+msgid "Rest off duty at home."
+msgstr ""
+
+msgid "Logbook"
+msgstr "Carnet de route"
+
+msgid "Settings"
+msgstr "Paramètres"
+
+msgid "Quit to main menu"
+msgstr "Quitter vers le menu principal"
+
 msgid "Not enough money for a motel room."
 msgstr ""
 
@@ -24629,9 +24724,6 @@ msgstr ""
 #. placeholders: {grouped}, {rested_line}, {board_note}
 msgid "Motel, {grouped} dollars. {rested_line}{board_note}"
 msgstr ""
-
-msgid "Sleep 10 hours"
-msgstr "Dormir 10 heures"
 
 msgid "Home base relocation is not available here."
 msgstr ""
@@ -53500,6 +53592,17 @@ msgstr "{count} centimètres"
 
 msgid "{count} centimeter"
 msgstr "{count} centimètre"
+
+#~ msgid "inert"
+#~ msgstr "inerte"
+
+#~ msgid ""
+#~ "Scenario staged: {name} at {the_city} terminal, level {level}, {deliveries} "
+#~ "deliveries, {grouped} dollars, {business_status}."
+#~ msgstr ""
+#~ "Scénario mis en place : {name} au terminal de {the_city}, niveau {level}, "
+#~ "{deliveries} {deliveries:livraison|livraisons}, {grouped} dollars, "
+#~ "{business_status}."
 
 #~ msgid ", {sleeps} 10-hour sleep{s_ending}"
 #~ msgstr ", {sleeps} {sleeps:période|périodes} de sommeil de 10 heures"
