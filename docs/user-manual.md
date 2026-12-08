@@ -1043,7 +1043,10 @@ If one sound is stepping on another, dial back that single slider instead of tur
 | Shuffle personal playlists | Plays tracks in your playlists in a fresh random order each time through. Off by default. |
 | Lower game sounds during speech | Off by default. When on, engine, weather, outside sounds, and radio duck to half volume while the road voice speaks, then come back up. |
 | Menu and UI sounds volume | Menu movement, selection, warning, and cash sounds. |
-| Other apps' audio | iPhone and iPad only. **Keeps playing** (default) lets music or a podcast from another app play along with the game. **Pauses** stops it when the game starts. Applies immediately. |
+
+On iPhone and iPad, music and podcasts from other apps play alongside the
+game. The truck keeps driving if you lock the screen or switch apps, so
+pause before leaving if you want it to stop. Calls still pause the drive.
 
 ### Speech settings
 
@@ -1277,4 +1280,3 @@ If your controller is not responding, walk through [If the controller doesn't re
 Trying to rest? **T** plans a stop while rolling and opens a supported stop's services once you are stopped. For emergency shoulder sleep, come to a complete stop first. If you missed a destination exit, follow the turnaround guidance.
 
 Still stuck, or ran into a bug? Open **Problem reports** in Settings or **Report a problem** on the main menu. **Where the game log is saved** shows where your session transcript and log live. They stay on your computer unless you choose to send a report.
-

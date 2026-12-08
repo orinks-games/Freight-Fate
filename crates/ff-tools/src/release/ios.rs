@@ -118,6 +118,7 @@ fn info_plist(version: &str, target: Target, build_number: Option<&str>) -> Plis
             Plist::Array(vec![Plist::Int(1), Plist::Int(2)]),
         ),
         ("UILaunchScreen", Plist::Dict(Vec::new())),
+        ("UIBackgroundModes", Plist::strings(&["audio"])),
         // iOS 27 will not launch an app built against its SDK without a
         // scene lifecycle; `FFSceneDelegate` (in `ff_window.m`) puts SDL2's
         // windows on the scene.
@@ -520,6 +521,17 @@ mod tests {
         assert!(xml.contains("<string>ExtendedGamepad</string>"));
         assert!(xml.contains("<string>iPhoneOS</string>"));
         assert!(xml.contains("<string>FFSceneDelegate</string>"));
+    }
+
+    #[test]
+    fn info_plist_allows_background_audio() {
+        for target in [DEVICE, SIMULATOR] {
+            let info = info_plist("1.9.0", target, None);
+            assert_eq!(
+                info.get("UIBackgroundModes"),
+                Some(&Plist::strings(&["audio"]))
+            );
+        }
     }
 
     #[test]

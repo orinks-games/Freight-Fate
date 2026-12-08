@@ -11,7 +11,7 @@
 use std::sync::OnceLock;
 use std::time::{Duration, Instant};
 
-use ff_core::app_lifecycle::{AppAction, AppEvent, AppLifecycle, AppPlace};
+use ff_core::app_lifecycle::{AppAction, AppEvent, AppLifecycle, AppPlace, BackgroundDrive};
 use serde_json::Value;
 
 use super::{App, GameContext};
@@ -110,12 +110,18 @@ fn wake_sound() {
 
 /// The save put down as the app reached the background, and the one it
 /// stood in for, to be put back when the app returns.
-#[derive(Debug, Default)]
+#[derive(Debug)]
 pub(crate) struct BackgroundSave {
     /// The drive's place as it went to the background.
     written: Option<Value>,
     /// The drive's last stop, which the career saves at.
     stop: Option<Value>,
+    checkpointed_at: Instant,
+}
+
+enum BackgroundSaveKind {
+    Transition,
+    Checkpoint,
 }
 
 impl GameContext {
@@ -137,7 +143,15 @@ impl App {
 
     /// One platform notification, through the place's transition.
     pub(crate) fn handle_app_event(&mut self, event: AppEvent) {
-        let (mut next, actions) = self.ctx.app_lifecycle.next(event);
+        let background_drive = if crate::device::iphone() {
+            BackgroundDrive::ContinueWithAudio
+        } else {
+            BackgroundDrive::Pause
+        };
+        let (mut next, actions) = self
+            .ctx
+            .app_lifecycle
+            .next_with_background_drive(event, background_drive);
         let sound_held = native::sound_held();
         if sound_held {
             next.sound_taken = true;
@@ -170,6 +184,16 @@ impl App {
         match action {
             AppAction::ReleaseControls => {
                 self.ctx.input.clear();
+                if crate::device::iphone() {
+                    self.ctx.controller.reset_analog();
+                    // A held horn's key or button may never send its lift.
+                    if let Some(state) = self.ctx.state() {
+                        state.borrow_mut().touch_controls_released(
+                            &mut self.ctx,
+                            &[ff_core::touch_holds::HeldControl::Horn],
+                        );
+                    }
+                }
                 self.release_touch_holds(ff_core::touch_holds::HoldEvent::TakenAway);
             }
             AppAction::PauseDrive => {
@@ -179,11 +203,12 @@ impl App {
                 }
             }
             AppAction::SaveForBackground => {
-                // The drivers board hears "Paused" first, on the presence
-                // worker: the system suspends the app a few seconds from
-                // here, and the change throttle used to hold the post past it.
-                self.ctx.services.online.app_backgrounded();
-                self.save_for_background();
+                // Post "Paused" before the OS can suspend us, but not while
+                // the truck is still hauling with background audio.
+                if !crate::device::iphone() || !self.driving_in_background() {
+                    self.ctx.services.online.app_backgrounded();
+                }
+                self.save_for_background(BackgroundSaveKind::Transition);
             }
             AppAction::RestoreStopSave => self.restore_stop_save(),
             AppAction::EndReportSession => crate::problem_reports::end_session(),
@@ -200,15 +225,41 @@ impl App {
         }
     }
 
+    fn driving_in_background(&self) -> bool {
+        self.app_place() == AppPlace::Background
+            && self
+                .ctx
+                .state()
+                .is_some_and(|state| state.borrow().as_any().is::<DrivingState>())
+    }
+
+    pub(super) fn checkpoint_background_drive(&mut self) {
+        const CHECKPOINT_INTERVAL: Duration = Duration::from_secs(30);
+
+        // A force-quit while suspended need not deliver WillTerminate.
+        if self
+            .background_save
+            .as_ref()
+            .is_some_and(|save| save.checkpointed_at.elapsed() >= CHECKPOINT_INTERVAL)
+            && self.driving_in_background()
+            && self
+                .ctx
+                .profile
+                .as_ref()
+                .is_some_and(|profile| profile.active_trip.is_some())
+        {
+            self.save_for_background(BackgroundSaveKind::Checkpoint);
+        }
+    }
+
     /// Write the career, and the drive in progress as it stands, so the
-    /// system ending the app in the background loses nothing.
+    /// game can recover it if the system ends the app in the background.
     ///
     /// The drive is saved in the shape a stop saves it in (the same
     /// snapshot an out-of-service order writes on the shoulder), so Continue
-    /// after the app was ended resumes it here, parked. iOS gives an app
-    /// about five seconds in the background before it is suspended; the
-    /// write is one profile file, logged on both sides with its time.
-    fn save_for_background(&mut self) {
+    /// after the app was ended resumes it here, parked. The write is one
+    /// profile file, logged on both sides with its time.
+    fn save_for_background(&mut self, kind: BackgroundSaveKind) {
         let started = Instant::now();
         log::info!("app lifecycle: background save started");
         if let Some(profile) = self.ctx.profile.as_ref() {
@@ -231,15 +282,19 @@ impl App {
                 // A second background before the return keeps the first
                 // stop: the snapshot just written is not a stop.
                 let stop = match self.background_save.take() {
-                    Some(earlier) => earlier.stop,
-                    None => stop,
+                    Some(earlier) if earlier.written == stop => earlier.stop,
+                    _ => stop,
                 };
                 self.background_save = Some(BackgroundSave {
                     written: Some(snapshot),
                     stop,
+                    checkpointed_at: started,
                 });
             }
-            self.ctx.save_profile();
+            match kind {
+                BackgroundSaveKind::Transition => self.ctx.save_profile(),
+                BackgroundSaveKind::Checkpoint => self.ctx.save_profile_locally(),
+            }
         }
         log::info!(
             "app lifecycle: background save finished in {} ms",
@@ -293,9 +348,7 @@ pub(crate) mod native {
             terminating: extern "C" fn(),
             sound_event: extern "C" fn(i32) -> i32,
             sound_held: extern "C" fn() -> i32,
-            mix: i32,
         );
-        fn ff_lifecycle_set_mix(mix: i32);
         fn ff_lifecycle_next() -> i32;
         fn ff_lifecycle_background_saved();
         fn ff_lifecycle_wake_audio() -> i32;
@@ -347,26 +400,12 @@ pub(crate) mod native {
     }
 
     /// Set the sound session to play through the silent switch, mixed with
-    /// other apps' sound when `mix` is set, and watch for interruptions and
+    /// other apps' sound, and watch for interruptions and
     /// lost outputs. Before the audio engine opens.
-    pub(crate) fn install(mix: bool) {
+    pub(crate) fn install() {
         // SAFETY: called once on the main thread before the game loop; UIKit
         // keeps the function pointer for the life of the app.
-        unsafe {
-            ff_lifecycle_install(
-                terminating,
-                sound_event,
-                sound_held_for_native,
-                i32::from(mix),
-            )
-        };
-    }
-
-    /// Mix with other apps' sound, or stop it, from now on.
-    pub(super) fn set_mix(mix: bool) {
-        // SAFETY: a plain integer; the bridge moves the work to the main
-        // thread and logs its own failure.
-        unsafe { ff_lifecycle_set_mix(i32::from(mix)) };
+        unsafe { ff_lifecycle_install(terminating, sound_event, sound_held_for_native) };
     }
 
     /// The next queued sound-session event.
@@ -418,28 +457,24 @@ mod native {
         false
     }
     pub(super) fn resume_output() {}
-    pub(super) fn set_mix(_mix: bool) {}
-}
-
-/// Apply the Other apps' audio setting: on, another app's music or podcast
-/// keeps playing under the game; off, the game stops it. Only iOS has a
-/// sound session to change; elsewhere this does nothing.
-pub(crate) fn share_sound_with_other_apps(on: bool) {
-    log::info!(
-        "app lifecycle: other apps' audio {}",
-        if on { "mixes" } else { "stops" }
-    );
-    native::set_mix(on);
 }
 
 #[cfg(test)]
 mod tests {
-    use std::sync::atomic::{AtomicBool, Ordering};
+    use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
     use std::sync::Arc;
     use std::time::Duration;
 
+    use ff_core::app_lifecycle::{AppAction, AppEvent, AppPlace};
+    use ff_core::data::world::get_world;
+    use ff_core::models::jobs::{Job, CARGO_CATALOG};
+    use ff_core::models::profile::{set_save_listener, Profile};
+    use serde_json::json;
+
     use super::{open_when, runs_on_first_sight};
-    use ff_core::app_lifecycle::AppAction;
+    use crate::app::testing::TestApp;
+    use crate::states::driving::DrivingState;
+    use crate::states::driving_core::DRIVE_PHASE_DELIVERY;
 
     #[test]
     fn the_opener_waits_until_the_app_is_on_screen() {
@@ -477,5 +512,65 @@ mod tests {
     fn an_app_already_on_screen_opens_at_once() {
         let open = open_when(|| true, Duration::from_secs(60), || 7);
         assert_eq!(open(), 7);
+    }
+
+    #[test]
+    fn periodic_background_checkpoints_save_locally_without_queuing_backups() {
+        struct IPhoneRun;
+        impl Drop for IPhoneRun {
+            fn drop(&mut self) {
+                crate::device::force_phone(false);
+            }
+        }
+
+        let mut app = TestApp::new();
+        let _phone = IPhoneRun;
+        crate::device::force_phone(true);
+        let route = get_world()
+            .supported_route("Buffalo", "Rochester", None)
+            .unwrap()
+            .unwrap();
+        let job = Job::new(
+            &CARGO_CATALOG["general"],
+            12.0,
+            "Buffalo",
+            "company yard",
+            "Rochester",
+            route.miles(),
+            1000.0,
+            12.0,
+        );
+        app.ctx.profile = Some(Profile::named_in("Phone", "Buffalo"));
+        let mut drive =
+            DrivingState::new(&mut app.ctx, job, route, None, DRIVE_PHASE_DELIVERY, None);
+        app.ctx.profile.as_mut().unwrap().active_trip = Some(drive.snapshot(&app.ctx));
+        drive.trip.position_mi = 10.0;
+        let drive = crate::app::share(drive);
+        app.ctx.push_shared_with(drive.clone(), false);
+        app.ctx.run_deferred();
+        let saves = Arc::new(AtomicUsize::new(0));
+        let listener_saves = saves.clone();
+        set_save_listener(Some(Arc::new(move |_| {
+            listener_saves.fetch_add(1, Ordering::Relaxed);
+        })));
+
+        app.handle_app_event(AppEvent::DidEnterBackground);
+        assert_eq!(app.app_place(), AppPlace::Background);
+        assert_eq!(saves.load(Ordering::Relaxed), 1);
+        let path = app.ctx.profile.as_ref().unwrap().path();
+        for mile in [11.0, 12.0] {
+            drive
+                .borrow_mut()
+                .as_any_mut()
+                .downcast_mut::<DrivingState>()
+                .unwrap()
+                .trip
+                .position_mi = mile;
+            app.background_save.as_mut().unwrap().checkpointed_at -= Duration::from_secs(30);
+            app.checkpoint_background_drive();
+            let saved = Profile::load(&path).unwrap().active_trip.unwrap();
+            assert_eq!(saved["position_mi"], json!(mile));
+            assert_eq!(saves.load(Ordering::Relaxed), 1);
+        }
     }
 }

@@ -635,7 +635,7 @@ impl ControllerManager {
         None
     }
 
-    fn reset_analog(&mut self) {
+    pub(crate) fn reset_analog(&mut self) {
         self.steer_target = 0.0;
         self.throttle_target = 0.0;
         self.brake_target = 0.0;

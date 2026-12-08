@@ -267,7 +267,7 @@ fn force_controller(app: &mut TestApp) {
 }
 
 #[test]
-fn other_apps_audio_is_an_iphone_row_that_flips_both_ways() {
+fn other_apps_audio_is_not_a_setting_on_desktop_or_iphone() {
     let mut app = TestApp::new();
     app.push_state(SettingsCategoryState::new("audio"));
     assert!(!labels::<SettingsCategoryState>(&app)
@@ -278,21 +278,7 @@ fn other_apps_audio_is_an_iphone_row_that_flips_both_ways() {
 
     let _phone = Phone::on(&mut app);
     app.push_state(SettingsCategoryState::new("audio"));
-    let rows = labels::<SettingsCategoryState>(&app);
-    assert_eq!(
-        rows.iter().rev().nth(1).map(String::as_str),
-        Some("Other apps' audio: keeps playing"),
-        "{rows:?}"
-    );
-    move_to::<SettingsCategoryState>(&mut app, "Other apps' audio");
-    assert!(app.ctx.settings.other_apps_audio);
-    key(&mut app, Key::Right);
-    assert!(!app.ctx.settings.other_apps_audio);
-    assert_eq!(
-        current_label::<SettingsCategoryState>(&app),
-        "Other apps' audio: pauses"
-    );
-    key(&mut app, Key::Return);
-    assert!(app.ctx.settings.other_apps_audio);
-    assert!(current_help::<SettingsCategoryState>(&app).contains("podcast"));
+    assert!(!labels::<SettingsCategoryState>(&app)
+        .iter()
+        .any(|row| row.starts_with("Other apps' audio")));
 }

@@ -786,11 +786,6 @@ settings_fields! {
     /// (`ff_core::touch::recognizer`) instead of UIKit's (Touch gestures,
     /// New gesture reading). Kept until the native one is retired.
     touch_shared_recogniser: bool = false => bool_strict,
-    /// iPhone and iPad: music or a podcast from another app keeps playing
-    /// under the game (the sound session mixes with others) instead of
-    /// stopping when the game starts (the Settings > Audio row "Other apps'
-    /// audio"). Other systems never stop another app's sound.
-    other_apps_audio: bool = true => bool_strict,
 }
 
 impl Settings {

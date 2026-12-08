@@ -747,14 +747,7 @@ impl GameContext {
     // -- profile and settings reflectors ------------------------------------------------
 
     pub fn save_profile(&mut self) {
-        // Driving-school sandbox: the profile is a throwaway copy and must
-        // never reach disk; the real save is restored when school ends.
-        // Playtest-lever sandbox: a forced scenario run is temporary by
-        // default -- the career file on disk stays exactly as it was.
-        if self.school_sandbox || self.playtest_sandbox {
-            return;
-        }
-        if let Some(profile) = &self.profile {
+        if let Some(profile) = self.profile_to_save() {
             let save_name = profile.name.clone();
             let slot_name = crate::cloud_saves::save_slot_name(&save_name);
             let already_marked = self
@@ -785,6 +778,25 @@ impl GameContext {
                 log::error!("Could not save the profile: {e}");
             }
         }
+    }
+
+    pub(super) fn save_profile_locally(&self) {
+        if let Some(profile) = self.profile_to_save() {
+            if let Err(e) = profile.save_local() {
+                log::error!("Could not save the profile: {e}");
+            }
+        }
+    }
+
+    fn profile_to_save(&self) -> Option<&Profile> {
+        // Driving-school sandbox: the profile is a throwaway copy and must
+        // never reach disk; the real save is restored when school ends.
+        // Playtest-lever sandbox: a forced scenario run is temporary by
+        // default -- the career file on disk stays exactly as it was.
+        if self.school_sandbox || self.playtest_sandbox {
+            return None;
+        }
+        self.profile.as_ref()
     }
 
     /// Record a durable gameplay event for this career's next accepted upload.

@@ -81,6 +81,78 @@ fn leaving_at_the_wheel_pauses_the_drive() {
 }
 
 #[test]
+fn on_iphone_the_drive_keeps_ticking_in_background_until_a_call() {
+    struct IPhoneRun;
+    impl Drop for IPhoneRun {
+        fn drop(&mut self) {
+            freight_fate::device::force_phone(false);
+        }
+    }
+
+    let mut app = TestApp::new();
+    let _phone = IPhoneRun;
+    freight_fate::device::force_phone(true);
+    let shared = start_drive(&mut app);
+    let stop = json!({"kind": "delivery", "position_mi": 0.0});
+    app.ctx.profile.as_mut().unwrap().active_trip = Some(stop.clone());
+    with_drive(&shared, |drive| {
+        drive.trip.position_mi = 10.0;
+        drive.trip.truck.start_engine();
+        drive.trip.truck.parking_brake = false;
+        drive.trip.truck.velocity_mps = 20.0;
+    });
+    app.handle_event(&InputEvent::key(Key::H));
+    assert!(with_drive(&shared, |drive| drive.trip.truck.horn_on));
+    send(
+        &mut app,
+        &[AppEvent::WillResignActive, AppEvent::DidEnterBackground],
+    );
+    assert!(top_is::<DrivingState>(&app));
+    assert!(!with_drive(&shared, |drive| drive.trip.truck.horn_on));
+    app.handle_event(&InputEvent::key(Key::Escape));
+    assert!(
+        top_is::<DrivingState>(&app),
+        "queued input is not used off screen"
+    );
+    let saved_position = |app: &TestApp| {
+        app.ctx
+            .profile
+            .as_ref()
+            .unwrap()
+            .active_trip
+            .as_ref()
+            .unwrap()["position_mi"]
+            .as_f64()
+            .unwrap()
+    };
+    assert_eq!(saved_position(&app), 10.0);
+    app.frame(0.1);
+    let progressed = with_drive(&shared, |drive| drive.trip.position_mi);
+    assert!(progressed > 10.0);
+
+    send(&mut app, &[AppEvent::AudioInterruptionBegan]);
+    assert!(top_is::<PauseMenuState>(&app));
+    assert!(app.app_lifecycle().sound_taken);
+    assert_eq!(saved_position(&app), progressed);
+    app.frame(0.1);
+    assert_eq!(
+        with_drive(&shared, |drive| drive.trip.position_mi),
+        progressed
+    );
+    send(
+        &mut app,
+        &[
+            AppEvent::AudioInterruptionEnded,
+            AppEvent::WillEnterForeground,
+            AppEvent::DidBecomeActive,
+        ],
+    );
+    assert!(top_is::<PauseMenuState>(&app));
+    assert_eq!(app.ctx.profile.as_ref().unwrap().active_trip, Some(stop));
+    app.shutdown();
+}
+
+#[test]
 fn the_sound_taken_or_headphones_out_pause_the_drive() {
     for event in [AppEvent::AudioInterruptionBegan, AppEvent::OutputDeviceLost] {
         let mut app = TestApp::new();

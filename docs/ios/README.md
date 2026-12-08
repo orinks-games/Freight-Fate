@@ -421,33 +421,34 @@ frameworks it and SDL2 need, plus clang's iOS runtime for `@available` checks.
   BASS (which had no Simulator device); speech is heard there. The game
   sets the `AVAudioSession` category to Playback before the audio engine
   opens (`ios/ff_lifecycle.m`), so it plays with the ring/silent switch on
-  silent and mixes with other apps by default. In Settings, Audio, set
-  Other apps' audio to Pauses to stop it instead. cpal stops and resumes
-  its stream around an interruption; the game asks for the session again
-  when it is active.
+  silent and mixes with other apps. The background audio mode lets the
+  drive and its audio continue without drawing the window. The game
+  saves a parked checkpoint on entry and refreshes it every 30 seconds
+  at the wheel; iOS need not warn the game before ending it.
 
 ## Manual VoiceOver test checklist
 
-- Leaving and coming back, mid-drive at speed: take a call, pull down
-  Control Center, press the lock button, and swipe up to the Home screen.
-  Each time the truck stops where it was, and coming back reads "Paused."
-  and the focused row. Do it again from a menu (Status, the terminal): the
-  focused row is read once.
+- At cruise speed with lane keeping on, press the lock button, then unlock
+  and check that the truck covered ground while the cab was audible.
+  Repeat by leaving for the Home screen or another app. From a menu
+  (Status, the terminal), coming back reads the focused row once.
+- Start music or an audiobook in another app and return to the game.
+  Listen for both that app and the cab; Settings, Audio has no switch for it.
 - An alarm or timer going off mid-drive pauses the drive; the game's sound
   comes back when it is dismissed.
 - With the ring/silent switch on silent, the game's sound plays.
 - Unplug wired headphones or switch off Bluetooth headphones mid-drive: the
   drive pauses, as a controller unplugged does.
 - Mid-drive, swipe up to the app switcher and swipe the game away. Open it
-  again and Continue: the drive resumes where it was, not at the last stop.
+  again and Continue: the drive resumes parked at its latest checkpoint,
+  not at the last stop. The game does not offer a crash report.
 
 - Test with VoiceOver on and off; on iOS 17 or later, confirm direct touch is silent when the screen is touched.
-- With VoiceOver on and Other apps' audio set to Keeps playing, receive a
-  call while the game is in front. Answer from the banner using VoiceOver,
-  hang up and check that game gestures work again. Repeat with Other apps'
-  audio set to Pauses, and answer with VoiceOver's two-finger double tap.
+- With VoiceOver on, receive a call at the wheel. Answer from the banner
+  using VoiceOver, check that the cab goes quiet, then hang up. The drive
+  stays paused and game gestures work again. Repeat with the phone locked.
   Open Control Center or the app switcher and return; game gestures should
-  work again without taking over system gestures while away.
+  not take over system gestures while away.
 - With VoiceOver on, focus the Freight Fate touch area in the main menu and in Settings. It is not announced as adjustable.
 - Help and practice say the core rule first: a flick is one step, a swipe and hold is continuous.
 - At the centre, corners and every edge: swipe up and hold for gas, lift and hear the truck coast; swipe down and hold for brake. Edge strokes must not open Control Center, Notification Center or the app switcher on the first swipe.
