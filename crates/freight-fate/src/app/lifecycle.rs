@@ -1,7 +1,7 @@
 //! A phone app leaving and coming back: the actions of
 //! [`ff_core::app_lifecycle`], applied to the game.
 //!
-//! The place lives on [`App`], moved only by [`App::handle_app_event`]. The
+//! The place lives on [`GameContext`], moved only by [`App::handle_app_event`]. The
 //! platform's notifications reach it as [`InputEvent::App`]: SDL's four app
 //! events on both phones (translated in `sdl_shell`), and on iOS the sound
 //! session's interruptions and lost outputs from `ios/ff_lifecycle.m`. The
@@ -14,7 +14,7 @@ use std::time::{Duration, Instant};
 use ff_core::app_lifecycle::{AppAction, AppEvent, AppLifecycle, AppPlace};
 use serde_json::Value;
 
-use super::App;
+use super::{App, GameContext};
 use crate::states::driving::DrivingState;
 
 #[cfg(any(target_os = "ios", test))]
@@ -116,20 +116,26 @@ pub(crate) struct BackgroundSave {
     stop: Option<Value>,
 }
 
+impl GameContext {
+    pub(crate) fn sound_held(&self) -> bool {
+        self.app_lifecycle.sound_taken || native::sound_held()
+    }
+}
+
 impl App {
     /// Where the app is, for the agent server's `status`.
     pub fn app_place(&self) -> AppPlace {
-        self.app_lifecycle.place
+        self.ctx.app_lifecycle.place
     }
 
     /// The place and whether the system holds the sound, for `status`.
     pub fn app_lifecycle(&self) -> AppLifecycle {
-        self.app_lifecycle
+        self.ctx.app_lifecycle
     }
 
     /// One platform notification, through the place's transition.
     pub(crate) fn handle_app_event(&mut self, event: AppEvent) {
-        let (mut next, actions) = self.app_lifecycle.next(event);
+        let (mut next, actions) = self.ctx.app_lifecycle.next(event);
         let sound_held = native::sound_held();
         if sound_held {
             next.sound_taken = true;
@@ -137,11 +143,11 @@ impl App {
         log::info!(
             "app lifecycle: {} while {} -> {}",
             event.key(),
-            self.app_lifecycle.key(),
+            self.ctx.app_lifecycle.key(),
             next.key()
         );
-        let first_sight = self.app_lifecycle.place == AppPlace::Launching;
-        self.app_lifecycle = next;
+        let first_sight = self.ctx.app_lifecycle.place == AppPlace::Launching;
+        self.ctx.app_lifecycle = next;
         if event == AppEvent::AudioInterruptionBegan {
             self.ctx.speech.stop();
         }

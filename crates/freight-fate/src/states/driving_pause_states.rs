@@ -353,6 +353,9 @@ impl PauseMenuState {
     /// The command list over the drive, as the three-finger tap opens it: a
     /// command chosen there runs on the resumed drive.
     fn driving_commands(&mut self, ctx: &mut GameContext) {
+        if ctx.sound_held() {
+            return;
+        }
         self.leave_pause();
         ctx.resume_event_speech();
         ctx.pop_state();
@@ -502,6 +505,9 @@ impl PauseMenuState {
     }
 
     fn resume(&mut self, ctx: &mut GameContext) {
+        if ctx.sound_held() {
+            return;
+        }
         ctx.audio.play("ui/unpause");
         // Anything that reached the voice while the menu was up describes a
         // road the player was not on. They come back to the road as it is

@@ -11,7 +11,8 @@ use ff_core::sim::weather::WeatherKind;
 use freight_fate::app::share;
 use freight_fate::app::testing::TestApp;
 use freight_fate::app::SharedState;
-use freight_fate::states::base::InputEvent;
+use freight_fate::playtest::harness::key_event;
+use freight_fate::states::base::{InputEvent, Key};
 use freight_fate::states::driving::DrivingState;
 use freight_fate::states::driving_core::DRIVE_PHASE_DELIVERY;
 use freight_fate::states::driving_menu_states::DrivingStatusState;
@@ -478,5 +479,21 @@ fn an_interruption_stops_an_utterance_even_if_the_app_already_resigned() {
     let before = app.speech().stop_calls();
     send(&mut app, &[AppEvent::AudioInterruptionBegan]);
     assert!(app.speech().stop_calls() > before);
+    app.shutdown();
+}
+
+#[test]
+fn a_paused_drive_cannot_resume_until_the_sound_is_back() {
+    let mut app = TestApp::new();
+    start_drive(&mut app);
+    send(&mut app, &[AppEvent::AudioInterruptionBegan]);
+    assert!(top_is::<PauseMenuState>(&app));
+    for key in [Key::Return, Key::Escape] {
+        app.handle_event(&key_event(key, None));
+        assert!(top_is::<PauseMenuState>(&app), "{key:?}");
+    }
+    send(&mut app, &[AppEvent::AudioInterruptionEnded]);
+    app.handle_event(&key_event(Key::Return, None));
+    assert!(top_is::<DrivingState>(&app));
     app.shutdown();
 }
