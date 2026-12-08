@@ -91,6 +91,7 @@ pub use hearken::speech::backend::{
     preserve_backend_default_pitch, usable, BackendId, PrismRegistry, PrismVoice, VoiceBackend,
     VoiceFeatures, VoiceRegistry,
 };
+pub use hearken::speech::builtin::wake_output as wake_builtin_voice_output;
 pub use hearken::speech::capture::{
     CaptureProfile, CaptureSpeech, ConfigureCall, NullSpeech, SharedCapture, SpeechChannel,
     SpokenEntry,

@@ -446,3 +446,27 @@ fn a_name_field_says_its_prompt_again_on_return() {
     assert!(lines[0].starts_with("Driver name."), "{lines:?}");
     app.shutdown();
 }
+
+/// A call iOS ends without "should resume" leaves the output stopped; the
+/// return wakes it, so a silent stream reopens at once.
+#[test]
+fn the_sound_is_woken_after_a_call() {
+    let mut app = TestApp::new();
+    start_drive(&mut app);
+    let before = freight_fate::audio::output_wakes();
+    send(
+        &mut app,
+        &[
+            AppEvent::AudioInterruptionBegan,
+            AppEvent::WillResignActive,
+            AppEvent::DidEnterBackground,
+            AppEvent::WillEnterForeground,
+            AppEvent::DidBecomeActive,
+        ],
+    );
+    assert!(freight_fate::audio::output_wakes() > before);
+    let before = freight_fate::audio::output_wakes();
+    send(&mut app, &[AppEvent::AudioInterruptionEnded]);
+    assert!(freight_fate::audio::output_wakes() > before);
+    app.shutdown();
+}
