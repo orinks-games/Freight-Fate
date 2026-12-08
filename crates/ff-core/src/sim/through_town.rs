@@ -96,15 +96,20 @@ pub enum ThroughTownKind {
     Passed,
     /// The town miles before the receiver's signed exit.
     Arrival,
+    /// A run posted under 50 in the middle of an Interstate leg with no bend
+    /// to slow for (`sim::stray_posting`). Not a town: its bends stay on the
+    /// road, and `node` is the route leg it is on.
+    StrayPosting,
 }
 
 /// One stretch of route miles where the truck is on the Interstate though
-/// the leg's own route is on a ramp or a street.
+/// the leg's own route reads a lower posting: a ramp or a street at a town,
+/// or a stray posting mid-leg.
 #[derive(Debug, Clone, PartialEq)]
 pub struct ThroughTown {
     pub kind: ThroughTownKind,
     /// The route node it is for: the passed city's index in the route, or
-    /// the last index for the receiver.
+    /// the last index for the receiver. For a stray posting, the leg.
     pub node: usize,
     pub from_mi: f64,
     pub to_mi: f64,
