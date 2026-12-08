@@ -36,6 +36,7 @@ pub mod stimulant;
 pub mod stop_lot;
 pub mod surge;
 pub mod team_shift;
+pub mod through_town;
 pub mod tilt_sensor;
 pub mod tilt_steering;
 pub mod timezones;
