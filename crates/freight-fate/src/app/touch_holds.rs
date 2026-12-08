@@ -16,18 +16,40 @@ use ff_core::sim::pedal_latch::{TogglePedal, TogglePedalEvent};
 use ff_core::speech_pacing::SpeechCategory;
 use ff_core::touch_holds::{HoldEvent, HoldStep};
 
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(crate) enum TogglePedalSource {
+    Keyboard,
+    Touch,
+    Controller,
+}
+
 impl GameContext {
     pub(crate) fn release_toggle_pedal(&mut self) {
-        self.toggle_pedal_event(TogglePedalEvent::Release);
+        self.update_toggle_pedal(TogglePedalEvent::Release, None);
     }
 
-    pub(crate) fn toggle_pedal_event(&mut self, event: TogglePedalEvent) {
+    pub(super) fn release_toggle_pedal_from(&mut self, source: TogglePedalSource) {
+        if self.toggle_pedal_source == Some(source) {
+            self.release_toggle_pedal();
+        }
+    }
+
+    pub(crate) fn toggle_pedal_event(
+        &mut self,
+        event: TogglePedalEvent,
+        source: TogglePedalSource,
+    ) {
+        self.update_toggle_pedal(event, Some(source));
+    }
+
+    fn update_toggle_pedal(&mut self, event: TogglePedalEvent, source: Option<TogglePedalSource>) {
         let previous = self.toggle_pedal;
         let next = previous.next(event);
         if previous == next {
             return;
         }
         self.toggle_pedal = next;
+        self.toggle_pedal_source = source.filter(|_| next != TogglePedal::Released);
         let line = match (previous, next) {
             (TogglePedal::Gas, TogglePedal::Released) => "Gas released.",
             (TogglePedal::Brake, TogglePedal::Released) => "Brake released.",

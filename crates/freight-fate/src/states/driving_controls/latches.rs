@@ -6,18 +6,23 @@
 use ff_core::sim::pedal_latch::{LatchEvent, TogglePedalEvent};
 use ff_core::speech_pacing::SpeechCategory;
 
-use crate::app::{GameContext, SayEvent};
+use crate::app::{GameContext, SayEvent, TogglePedalSource};
 use crate::states::driving::DrivingState;
 
 impl DrivingState {
-    pub(crate) fn press_toggle_pedal(&mut self, ctx: &mut GameContext, event: TogglePedalEvent) {
+    pub(crate) fn press_toggle_pedal(
+        &mut self,
+        ctx: &mut GameContext,
+        event: TogglePedalEvent,
+        source: TogglePedalSource,
+    ) {
         if ctx.settings.toggle_pedals
             && !self.co_driver_driving()
             && (!self.nod.demands_driver() || matches!(event, TogglePedalEvent::PressBrake))
             && !ctx.control_held(crate::bindings::Action::EmergencyBrake)
             && ctx.controller.brake_target() < crate::states::driving_updates::PAD_EMERGENCY_BRAKE
         {
-            ctx.toggle_pedal_event(event);
+            ctx.toggle_pedal_event(event, source);
         }
     }
 

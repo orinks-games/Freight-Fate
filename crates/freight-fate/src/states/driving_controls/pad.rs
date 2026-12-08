@@ -1,7 +1,7 @@
 //! The pad at the wheel: the plain button layer, the right-bumper modified
 //! layer, and what happens when the controller is unplugged mid-drive.
 
-use crate::app::GameContext;
+use crate::app::{GameContext, TogglePedalSource};
 use crate::bindings::Action;
 use crate::controller::{ControllerAxis, ControllerButton};
 use crate::states::base::InputEvent;
@@ -31,18 +31,22 @@ impl DrivingState {
         let button = match event {
             InputEvent::ControllerAxis { axis, .. } if ctx.settings.toggle_pedals => {
                 match axis {
-                    ControllerAxis::TriggerRight => {
-                        self.press_toggle_pedal(ctx, TogglePedalEvent::PressGas)
-                    }
+                    ControllerAxis::TriggerRight => self.press_toggle_pedal(
+                        ctx,
+                        TogglePedalEvent::PressGas,
+                        TogglePedalSource::Controller,
+                    ),
                     ControllerAxis::TriggerLeft
                         if ctx.controller.brake_target()
                             >= crate::states::driving_updates::PAD_EMERGENCY_BRAKE =>
                     {
                         ctx.release_toggle_pedal();
                     }
-                    ControllerAxis::TriggerLeft => {
-                        self.press_toggle_pedal(ctx, TogglePedalEvent::PressBrake)
-                    }
+                    ControllerAxis::TriggerLeft => self.press_toggle_pedal(
+                        ctx,
+                        TogglePedalEvent::PressBrake,
+                        TogglePedalSource::Controller,
+                    ),
                     _ => {}
                 }
                 return;

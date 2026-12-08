@@ -203,6 +203,7 @@ pub struct GameContext {
     /// rest), read beside the keys by [`GameContext::control_held`].
     pub touch_holds: ff_core::touch_holds::TouchHolds,
     pub toggle_pedal: ff_core::sim::pedal_latch::TogglePedal,
+    pub(super) toggle_pedal_source: Option<super::touch_holds::TogglePedalSource>,
     /// `App.running`.
     pub running: bool,
 
@@ -338,6 +339,7 @@ impl GameContext {
             input: HeldKeys::default(),
             touch_holds: Default::default(),
             toggle_pedal: Default::default(),
+            toggle_pedal_source: None,
             running: false,
             speech_ducked: false,
             speech_requested: false,

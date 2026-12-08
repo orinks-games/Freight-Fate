@@ -8,7 +8,7 @@
 //! (gas releases the parking brake, and so on) go with the control, on
 //! whatever hold runs it.
 
-use crate::app::{GameContext, SayEvent};
+use crate::app::{GameContext, SayEvent, TogglePedalSource};
 use crate::bindings::{touch_follows, Action, PairWords, TouchCommand, TouchForm, TouchLayer};
 use crate::states::base::{InputEvent, Key, Mods};
 use crate::states::driving::DrivingState;
@@ -143,8 +143,16 @@ impl DrivingState {
         self.touch_controls_let_go(ctx, &step.released);
         for control in &step.pressed {
             match control {
-                HeldControl::Accelerate => self.press_toggle_pedal(ctx, TogglePedalEvent::PressGas),
-                HeldControl::Brake => self.press_toggle_pedal(ctx, TogglePedalEvent::PressBrake),
+                HeldControl::Accelerate => self.press_toggle_pedal(
+                    ctx,
+                    TogglePedalEvent::PressGas,
+                    TogglePedalSource::Touch,
+                ),
+                HeldControl::Brake => self.press_toggle_pedal(
+                    ctx,
+                    TogglePedalEvent::PressBrake,
+                    TogglePedalSource::Touch,
+                ),
                 HeldControl::EmergencyBrake => ctx.release_toggle_pedal(),
                 _ => {}
             }

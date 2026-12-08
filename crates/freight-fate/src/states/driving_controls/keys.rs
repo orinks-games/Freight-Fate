@@ -1,7 +1,7 @@
 //! `handle_event` / `_handle_key`: the whole discrete keyboard table at the
 //! wheel, plus the assist-off tap lane change the arrows fall back to.
 
-use crate::app::GameContext;
+use crate::app::{GameContext, TogglePedalSource};
 use crate::bindings::Action;
 use crate::states::base::{InputEvent, Key};
 use crate::states::driving::DrivingState;
@@ -103,6 +103,11 @@ impl DrivingState {
                                     TogglePedalEvent::PressGas
                                 } else {
                                     TogglePedalEvent::PressBrake
+                                },
+                                if ctx.controller.touch_keys {
+                                    TogglePedalSource::Touch
+                                } else {
+                                    TogglePedalSource::Keyboard
                                 },
                             );
                         }

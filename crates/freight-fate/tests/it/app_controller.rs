@@ -621,7 +621,7 @@ fn toggle_pedals_uses_trigger_edges_even_when_a_tap_finishes_before_the_frame() 
 }
 
 #[test]
-fn keyboard_disconnect_keeps_toggle_pedals_with_a_controller_connected() {
+fn keyboard_disconnect_only_releases_keyboard_toggle_pedals() {
     use ff_core::sim::pedal_latch::TogglePedal;
     use freight_fate::touch::Gesture;
 
@@ -636,6 +636,37 @@ fn keyboard_disconnect_keeps_toggle_pedals_with_a_controller_connected() {
     app.dispatch_gesture(Gesture::KeyboardDisconnected);
     assert!(app.ctx.controller.connected());
     assert_eq!(app.ctx.toggle_pedal, TogglePedal::Brake);
+
+    app.dispatch_gesture(Gesture::KeyboardConnected);
+    app.handle_event(&InputEvent::key(Key::Up));
+    app.handle_event(&InputEvent::key_up(Key::Up));
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Gas);
+    app.dispatch_gesture(Gesture::KeyboardDisconnected);
+    assert!(app.ctx.controller.connected());
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Released);
+}
+
+#[test]
+fn controller_disconnect_releases_controller_toggle_pedals_and_pauses() {
+    use ff_core::sim::pedal_latch::TogglePedal;
+
+    let mut app = TestApp::new();
+    start_drive(&mut app);
+    force_controller(&mut app);
+    app.ctx.settings.toggle_pedals = true;
+    app.dispatch_controller(&axis(ControllerAxis::TriggerLeft, 16000, 0));
+    app.dispatch_controller(&axis(ControllerAxis::TriggerLeft, 0, 0));
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Brake);
+    app.dispatch_controller(&InputEvent::ControllerRemoved { instance_id: 0 });
+    app.tick(DT);
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Released);
+    assert!(app
+        .ctx
+        .state()
+        .unwrap()
+        .borrow()
+        .as_any()
+        .is::<PauseMenuState>());
 }
 
 #[test]

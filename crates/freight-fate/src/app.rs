@@ -57,6 +57,7 @@ pub mod synth_music;
 pub mod testing;
 pub mod tilt;
 mod touch_holds;
+pub(crate) use touch_holds::TogglePedalSource;
 #[cfg(any(windows, test))]
 mod win_keys;
 
@@ -1285,8 +1286,9 @@ impl App {
         let mode = self.touch_mode();
         let route = crate::touch::route(mode, gesture);
         if route == Route::Keyboard {
-            if gesture == Gesture::KeyboardDisconnected && !self.ctx.controller.connected() {
-                self.ctx.release_toggle_pedal();
+            if gesture == Gesture::KeyboardDisconnected {
+                self.ctx
+                    .release_toggle_pedal_from(TogglePedalSource::Keyboard);
             }
             self.ctx
                 .controller
@@ -1540,7 +1542,8 @@ impl App {
             self.ctx.say(&line);
         }
         if self.ctx.controller.take_disconnect() {
-            self.ctx.release_toggle_pedal();
+            self.ctx
+                .release_toggle_pedal_from(TogglePedalSource::Controller);
             self.ctx.say(
                 "Controller disconnected. You can keep playing with the \
                  keyboard, or reconnect your controller.",
