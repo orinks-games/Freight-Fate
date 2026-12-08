@@ -18,6 +18,8 @@ use super::{App, GameContext};
 use crate::states::driving::DrivingState;
 
 #[cfg(any(target_os = "ios", test))]
+mod direct_touch;
+#[cfg(any(target_os = "ios", test))]
 mod sound_hold;
 
 /// When the app started without being on screen, set once at boot.
