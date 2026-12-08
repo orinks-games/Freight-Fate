@@ -769,18 +769,11 @@ fn commits_opt_out_of_changelog(base: &str, head: &str) -> Result<bool> {
 }
 
 fn commits_skip_desktop(base: &str, head: &str) -> Result<bool> {
-    let commits = git_lines(&["rev-list", "--first-parent", &format!("{base}..{head}")])?;
-    let mut fresh = Vec::new();
-    for commit in commits {
-        if ref_is_ancestor(&commit, "origin/main") {
-            continue;
-        }
-        fresh.push(util::git(&root(), &["show", "-s", "--format=%B", &commit])?);
-    }
-    if fresh.is_empty() {
+    let messages = commit_messages(base, head, true)?;
+    if messages.is_empty() {
         return Ok(false);
     }
-    Ok(fresh.iter().all(|m| has_marker(m, SKIP_DESKTOP_MARKERS)))
+    Ok(messages.iter().all(|m| has_marker(m, SKIP_DESKTOP_MARKERS)))
 }
 
 pub fn is_user_facing_path(path: &str) -> bool {
