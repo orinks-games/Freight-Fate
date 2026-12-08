@@ -28,6 +28,7 @@ pub mod input_device;
 pub mod input_hints;
 pub mod l10n;
 pub mod lane_guide_tone;
+pub mod live_sound;
 pub mod message_log;
 pub mod music;
 pub mod music_cues;
@@ -54,6 +55,7 @@ pub mod touch;
 pub mod touch_mode;
 pub mod units;
 pub mod wav;
+pub mod wiper_synth;
 
 // Packages.
 pub mod data;

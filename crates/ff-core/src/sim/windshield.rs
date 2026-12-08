@@ -22,6 +22,12 @@ use crate::cab_sounds::{
 use crate::sim::cab::{ClimateMode, FanSpeed};
 use crate::sim::weather::WeatherKind;
 
+pub use super::wiper_arm::{
+    dryness_target, intermittent_spacing_s, intermittent_wait_s, sweep_rate, sweep_s, ArmEdges,
+    ArmTick, WiperArm, DRYNESS_SLEW_PER_S, DRY_GLASS_AT, DRY_GLASS_FROM, WIPER_HIGH_SWEEP_S,
+    WIPER_INT_HIGHWAY_S, WIPER_INT_PARKED_S, WIPER_LOW_SWEEP_S,
+};
+
 /// ASSUMED: speed (m/s, ~67 mph) at which spray wetting and intermittent wiper
 /// cadence reach their highway rates.
 pub const CLARITY_SPEED_REF_MPS: f64 = 30.0;
@@ -53,15 +59,6 @@ pub const WIPER_CLEAR_INTERMITTENT_PER_S: f64 = 0.045;
 pub const WIPER_CLEAR_LOW_PER_S: f64 = 0.090;
 /// ASSUMED: high wiper clearing rate (`clarity` units per real second).
 pub const WIPER_CLEAR_HIGH_PER_S: f64 = 0.220;
-
-/// ASSUMED: real seconds between intermittent wiper passes when parked (`0 m/s`).
-pub const WIPER_INT_PARKED_S: f64 = 4.5;
-/// ASSUMED: real seconds between intermittent wiper passes at highway speed.
-pub const WIPER_INT_HIGHWAY_S: f64 = 2.6;
-/// ASSUMED: real seconds between low wiper passes.
-pub const WIPER_LOW_INTERVAL_S: f64 = 1.4;
-/// ASSUMED: real seconds between high wiper passes.
-pub const WIPER_HIGH_INTERVAL_S: f64 = 0.75;
 
 /// ASSUMED: clarity below which clear glass becomes [`Glass::Hazy`].
 pub const GLASS_HAZY_BELOW: f64 = 0.70;
@@ -214,19 +211,6 @@ impl Wipers {
             Wipers::Intermittent => WIPER_CLEAR_INTERMITTENT_PER_S,
             Wipers::Low => WIPER_CLEAR_LOW_PER_S,
             Wipers::High => WIPER_CLEAR_HIGH_PER_S,
-        }
-    }
-
-    /// Real seconds between individual wiper passes at `speed_mps` (`ASSUMED`).
-    pub fn pass_interval_s(self, speed_mps: f64) -> Option<f64> {
-        let speed_frac = (speed_mps.max(0.0) / CLARITY_SPEED_REF_MPS).min(1.0);
-        match self {
-            Wipers::Off => None,
-            Wipers::Intermittent => {
-                Some(WIPER_INT_PARKED_S - (WIPER_INT_PARKED_S - WIPER_INT_HIGHWAY_S) * speed_frac)
-            }
-            Wipers::Low => Some(WIPER_LOW_INTERVAL_S),
-            Wipers::High => Some(WIPER_HIGH_INTERVAL_S),
         }
     }
 }
@@ -636,13 +620,6 @@ pub fn blur_lane_guide_gain(base_gain: f64, blur: f64) -> f64 {
     base_gain.max(0.0) * scale
 }
 
-/// Discrete audio event emitted on each wiper pass.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum WiperPass {
-    WetSwipe,
-    DrySqueak,
-}
-
 /// Inputs for stepping [`Windshield`].
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct WindshieldInput {
@@ -658,7 +635,12 @@ pub struct WindshieldInput {
 /// Frame output from stepping [`Windshield`].
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct WindshieldStep {
-    pub pass: Option<WiperPass>,
+    /// The wiper arm after this step.
+    pub arm: WiperArm,
+    /// The edges the arm crossed during the step.
+    pub edges: ArmEdges,
+    /// What the blades meet, `0.0` wet to `1.0` dry, smoothed while sweeping.
+    pub dryness: f64,
     /// Rain-on-glass loop `(key, volume, rate)` if precipitating liquid/ice.
     pub rain_glass: Option<(&'static str, f64, f64)>,
     /// Edge-triggered frost/fog onset or clear cue.
@@ -693,7 +675,8 @@ pub struct Windshield {
     wet_clarity: f64,
     fog_level: f64,
     frost_level: f64,
-    pass_timer_s: f64,
+    arm: WiperArm,
+    dryness: f64,
 }
 
 impl Default for Windshield {
@@ -705,7 +688,8 @@ impl Default for Windshield {
             wet_clarity: 1.0,
             fog_level: 0.0,
             frost_level: 0.0,
-            pass_timer_s: 0.0,
+            arm: WiperArm::Parked,
+            dryness: 1.0,
         }
     }
 }
@@ -728,7 +712,8 @@ impl Windshield {
             wet_clarity: 1.0,
             fog_level: 0.0,
             frost_level,
-            pass_timer_s: 0.0,
+            arm: WiperArm::Parked,
+            dryness: 1.0,
         }
     }
 
@@ -742,6 +727,14 @@ impl Windshield {
 
     pub fn issue(&self) -> GlassIssue {
         self.issue
+    }
+
+    pub fn arm(&self) -> WiperArm {
+        self.arm
+    }
+
+    pub fn dryness(&self) -> f64 {
+        self.dryness
     }
 
     pub fn wet_clarity(&self) -> f64 {
@@ -794,19 +787,12 @@ impl Windshield {
     /// Cycle wiper speed (`Off -> Intermittent -> Low -> High -> Off`) and
     /// return its two-word spoken confirmation.
     pub fn step_wipers(&mut self) -> &'static str {
-        let was_off = self.wipers == Wipers::Off;
         self.wipers = self.wipers.next();
-        if was_off || self.wipers == Wipers::Off {
-            self.pass_timer_s = 0.0;
-        }
         self.wipers.spoken_confirmation()
     }
 
     /// Set wipers directly (for `auto_wipers` or `scenario` staging).
     pub fn set_wipers(&mut self, wipers: Wipers) {
-        if self.wipers != wipers && (self.wipers == Wipers::Off || wipers == Wipers::Off) {
-            self.pass_timer_s = 0.0;
-        }
         self.wipers = wipers;
     }
 
@@ -903,7 +889,9 @@ impl Windshield {
         let rain_glass = rain_glass_bed(input.weather, input.speed_mps);
         if dt_real_s <= 0.0 {
             return WindshieldStep {
-                pass: None,
+                arm: self.arm,
+                edges: ArmEdges::default(),
+                dryness: self.dryness,
                 rain_glass,
                 cue: None,
             };
@@ -966,33 +954,32 @@ impl Windshield {
         let cue = GlassIssue::transition_cue(self.issue, next_issue);
         self.issue = next_issue;
 
-        // 5. Wiper swipe / dry squeak audio event (based strictly on exterior wetness).
-        let pass = if !input.engine_on || self.wipers == Wipers::Off {
-            self.pass_timer_s = 0.0;
-            None
+        // 5. The wiper arm, and what its blades meet (exterior wetness only).
+        let was_sweeping = self.arm.is_sweeping();
+        let (arm, edges) = self.arm.next(ArmTick {
+            dt_s: dt_real_s,
+            wipers: self.wipers,
+            speed_mps: input.speed_mps,
+            engine_on: input.engine_on,
+        });
+        self.arm = arm;
+        let target = dryness_target(
+            self.wipers,
+            input.weather,
+            input.speed_mps,
+            prev_wet_clarity,
+        );
+        self.dryness = if was_sweeping || matches!(arm, WiperArm::Stalled { .. }) {
+            let most = DRYNESS_SLEW_PER_S * dt_real_s;
+            self.dryness + (target - self.dryness).clamp(-most, most)
         } else {
-            self.pass_timer_s -= dt_real_s;
-            if self.pass_timer_s <= 0.0 {
-                self.pass_timer_s = self
-                    .wipers
-                    .pass_interval_s(input.speed_mps)
-                    .unwrap_or(WIPER_LOW_INTERVAL_S);
-                let dry_glass = wet == 0.0 && prev_wet_clarity >= 0.99;
-                let too_fast_for_snow = self.wipers == Wipers::High
-                    && input.weather == WeatherKind::Snow
-                    && prev_wet_clarity >= 0.99;
-                Some(if dry_glass || too_fast_for_snow {
-                    WiperPass::DrySqueak
-                } else {
-                    WiperPass::WetSwipe
-                })
-            } else {
-                None
-            }
+            target
         };
 
         WindshieldStep {
-            pass,
+            arm,
+            edges,
+            dryness: self.dryness,
             rain_glass,
             cue,
         }

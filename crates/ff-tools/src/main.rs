@@ -37,6 +37,8 @@ mod playtest_watch;
 #[cfg(feature = "world")]
 mod radio_packs;
 #[cfg(feature = "world")]
+mod wiper_demo;
+#[cfg(feature = "world")]
 mod world;
 
 type Command = fn(&[String]) -> util::Result<i32>;
@@ -107,6 +109,12 @@ const COMMANDS: &[(&str, &str, Command)] = &[
         "version",
         "print the project version (--release-line drops a .devN suffix)",
         release::version_main,
+    ),
+    #[cfg(feature = "world")]
+    (
+        "wiper-demo",
+        "render a listening file of the live windshield wipers (--out file.wav)",
+        wiper_demo::main,
     ),
     (
         "agent-script",

@@ -348,7 +348,7 @@ fn windshield_steps_clarity_and_emits_wet_and_dry_passes() {
     assert_eq!(ws.status_line(), None);
     assert_eq!(ws.weather_suffix(WeatherKind::HeavyRain), None);
 
-    // Dry wipers squeak once per pass when engine is on (using warm weather >= 10 C
+    // Dry glass reads dry to the blades when the engine runs (using warm weather >= 10 C
     // so cold-rain fog doesn't mix with exterior rain assertions).
     assert_eq!(ws.step_wipers(), "Wipers intermittent.");
     let dry_off = ws.step(
@@ -363,7 +363,11 @@ fn windshield_steps_clarity_and_emits_wet_and_dry_passes() {
         ),
         1.0,
     );
-    assert_eq!(dry_off.pass, None, "wipers do not move with engine off");
+    assert_eq!(
+        dry_off.arm,
+        WiperArm::Parked,
+        "wipers do not move with engine off"
+    );
     let dry_on = ws.step(
         input(
             WeatherKind::Clear,
@@ -376,7 +380,9 @@ fn windshield_steps_clarity_and_emits_wet_and_dry_passes() {
         ),
         0.1,
     );
-    assert_eq!(dry_on.pass, Some(WiperPass::DrySqueak));
+    assert!(dry_on.arm.is_sweeping());
+    assert_eq!(dry_on.edges.relays, 1, "intermittent starts with the relay");
+    assert_eq!(dry_on.dryness, 1.0, "dry glass");
 
     // Heavy rain with wipers off drops Clear -> Hazy -> Blocked.
     ws.set_wipers(Wipers::Off);
@@ -439,7 +445,8 @@ fn windshield_steps_clarity_and_emits_wet_and_dry_passes() {
         ),
         0.1,
     );
-    assert_eq!(first_wet.pass, Some(WiperPass::WetSwipe));
+    assert!(first_wet.arm.is_sweeping());
+    assert_eq!(first_wet.dryness, 0.0, "wet glass");
     assert_eq!(
         first_wet.rain_glass.map(|r| r.0),
         Some(RAIN_GLASS_MEDIUM_KEY)
@@ -811,7 +818,7 @@ fn wipers_never_clear_frost_or_interior_fog() {
         ),
         1.0,
     );
-    assert_eq!(step.pass, Some(WiperPass::DrySqueak));
+    assert_eq!(step.dryness, 1.0);
     assert!(frosted.frost_level() >= initial_frost);
     assert_eq!(frosted.glass(), Glass::Blocked);
 
@@ -831,7 +838,7 @@ fn wipers_never_clear_frost_or_interior_fog() {
         ),
         1.0,
     );
-    assert_eq!(step.pass, Some(WiperPass::DrySqueak));
+    assert_eq!(step.dryness, 1.0);
     assert!(fogged.fog_level() >= initial_fog);
     assert_eq!(fogged.glass(), Glass::Blocked);
 }
@@ -866,10 +873,9 @@ fn recommended_climate_picks_heat_and_fan_by_condition() {
 
 #[test]
 fn intermittent_cadence_scales_with_speed_and_snow_keeps_rain_bed_silent() {
-    let parked = Wipers::Intermittent.pass_interval_s(0.0).unwrap();
-    let fast = Wipers::Intermittent.pass_interval_s(30.0).unwrap();
+    let parked = intermittent_spacing_s(0.0);
+    let fast = intermittent_spacing_s(30.0);
     assert!(parked > fast);
-    assert_eq!(Wipers::Off.pass_interval_s(30.0), None);
     assert_eq!(rain_glass_bed(WeatherKind::Snow, 25.0), None);
     assert_eq!(rain_glass_bed(WeatherKind::Clear, 25.0), None);
     assert!(rain_glass_bed(WeatherKind::Rain, 25.0).is_some());
@@ -895,8 +901,8 @@ fn visibility_and_lane_blur_helpers_follow_clarity() {
     assert_eq!(blur_lane_pan(-0.0, 1.0).to_bits(), 0.0f64.to_bits());
     assert!(blur_lane_guide_gain(0.35, 1.0) < 0.35);
 
-    // Finishing the final bit of residual moisture plays WetSwipe, not DrySqueak;
-    // the next pass once already dry squeaks.
+    // Wiping off the last of the moisture is still wet glass; the blade
+    // dries over the next few sweeps.
     let mut finish = Windshield::new();
     finish.set_clarity(0.97);
     finish.set_wipers(Wipers::Low);
@@ -912,7 +918,7 @@ fn visibility_and_lane_blur_helpers_follow_clarity() {
         ),
         0.5,
     );
-    assert_eq!(clearing.pass, Some(WiperPass::WetSwipe));
+    assert_eq!(clearing.dryness, 0.0);
     assert_eq!(finish.clarity(), 1.0);
     let dry_after = finish.step(
         input(
@@ -924,9 +930,33 @@ fn visibility_and_lane_blur_helpers_follow_clarity() {
             ClimateMode::AirConditioning,
             false,
         ),
-        WIPER_LOW_INTERVAL_S,
+        WIPER_LOW_SWEEP_S,
     );
-    assert_eq!(dry_after.pass, Some(WiperPass::DrySqueak));
+    // Mid-sweep the blade dries gradually rather than jumping...
+    assert!(
+        dry_after.dryness > 0.0 && dry_after.dryness < 1.0,
+        "{}",
+        dry_after.dryness
+    );
+    // ...and a few sweeps later it runs on dry glass.
+    let mut dryness = dry_after.dryness;
+    for _ in 0..3 {
+        dryness = finish
+            .step(
+                input(
+                    WeatherKind::Clear,
+                    25.0,
+                    Some(20.0),
+                    true,
+                    FanSpeed::Off,
+                    ClimateMode::AirConditioning,
+                    false,
+                ),
+                WIPER_LOW_SWEEP_S,
+            )
+            .dryness;
+    }
+    assert_eq!(dryness, 1.0);
 }
 
 #[test]

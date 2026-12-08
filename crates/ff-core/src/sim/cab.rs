@@ -16,7 +16,7 @@ pub use super::windshield::{
     fog_clear_rate_per_s, frost_build_rate_per_s, frost_cap, frost_clear_rate_per_s,
     is_fog_weather, lane_bed_blur_factor, rain_glass_bed, recommended_climate, wetting_rate_per_s,
     Glass, GlassCue, GlassEvent, GlassIssue, GlassIssueEvent, Windshield, WindshieldInput,
-    WindshieldStep, WiperPass, Wipers, DEEP_COLD_BELOW_C, FOG_BELOW_C, FROST_BELOW_C,
+    WindshieldStep, WiperArm, Wipers, DEEP_COLD_BELOW_C, FOG_BELOW_C, FROST_BELOW_C,
 };
 
 /// Seconds the glass takes to travel all the way, which is also how long
@@ -296,6 +296,16 @@ impl CabState {
 
     pub fn wipers(&self) -> Wipers {
         self.windshield.wipers()
+    }
+
+    /// Where the wiper arm is on the glass.
+    pub fn wiper_arm(&self) -> WiperArm {
+        self.windshield.arm()
+    }
+
+    /// What the wiper blades meet, `0.0` wet to `1.0` dry.
+    pub fn wiper_dryness(&self) -> f64 {
+        self.windshield.dryness()
     }
 
     pub fn set_wipers(&mut self, wipers: Wipers) {
