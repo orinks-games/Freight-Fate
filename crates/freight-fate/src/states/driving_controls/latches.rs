@@ -13,7 +13,7 @@ impl DrivingState {
     pub(crate) fn press_toggle_pedal(&mut self, ctx: &mut GameContext, event: TogglePedalEvent) {
         if ctx.settings.toggle_pedals
             && !self.co_driver_driving()
-            && !self.nod.demands_driver()
+            && (!self.nod.demands_driver() || matches!(event, TogglePedalEvent::PressBrake))
             && !ctx.control_held(crate::bindings::Action::EmergencyBrake)
             && ctx.controller.brake_target() < crate::states::driving_updates::PAD_EMERGENCY_BRAKE
         {

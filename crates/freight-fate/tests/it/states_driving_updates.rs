@@ -375,6 +375,32 @@ fn test_reacting_to_a_microsleep_avoids_damage() {
 }
 
 #[test]
+fn toggle_pedals_brake_tap_brakes_and_recovers_from_microsleep() {
+    use ff_core::sim::pedal_latch::TogglePedal;
+
+    let mut app = TestApp::new();
+    let mut drive = a_drive(&mut app);
+    drive.trip.truck.velocity_mps = 30.0;
+    drive.trip.truck.brake = 0.0;
+    app.ctx.settings.toggle_pedals = true;
+    let tap = |app: &mut TestApp, drive: &mut DrivingState, key| {
+        drive.handle_key_event(&mut app.ctx, &InputEvent::key(key));
+        drive.handle_key_event(&mut app.ctx, &InputEvent::key_up(key));
+    };
+    tap(&mut app, &mut drive, Key::Up);
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Gas);
+    drive.begin_microsleep(&mut app.ctx);
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Released);
+    tap(&mut app, &mut drive, Key::Up);
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Released);
+    tap(&mut app, &mut drive, Key::Down);
+    drive.update_frame(&mut app.ctx, 0.1);
+    assert!(drive.trip.truck.brake > 0.0, "the service brake applies");
+    assert!(!drive.nod.demands_driver(), "a brake tap wakes the driver");
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Brake);
+}
+
+#[test]
 fn test_ignoring_a_microsleep_drifts_off_the_road() {
     let mut app = TestApp::new();
     let mut d = a_drive(&mut app);

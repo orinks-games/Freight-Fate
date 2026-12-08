@@ -179,7 +179,7 @@ impl DrivingState {
             toggle && pad_on && ctx.controller.brake_target() >= PAD_EMERGENCY_BRAKE;
         let (pad_throttle, pad_brake) = if toggle {
             use ff_core::sim::pedal_latch::TogglePedal;
-            if b_held || trigger_emergency || self.nod.demands_driver() {
+            if b_held || trigger_emergency {
                 ctx.release_toggle_pedal();
             }
             self.brake_latch = Default::default();
