@@ -159,9 +159,12 @@ from commit subjects. CI fails any PR that changes user-facing paths
   rationale, mechanism and sub-cases go instead.
 - Nothing player-facing (refactors, CI, tests, tooling): put
   `[skip changelog]` or `changelog: none` in every commit message.
-- Platform-only changes: `[skip desktop]` (iPhone only) or `[skip ios]`
+- Platform-only changes: `[skip desktop]` (phone/tablet only) or `[skip ios]`
   (desktop only) in every commit message and the PR title skips that side's
-  push build. See `CONTRIBUTING.md`.
+  push build. Put phone/tablet-only changelog bullets under `### Mobile` in
+  `CHANGELOG.md` (never under `Added`/`Changed`/`Fixed`), so desktop release
+  notes and desktop snapshots omit them; CI enforces this for `[skip desktop]`
+  PRs. See `CONTRIBUTING.md`.
 
 ## Roadmap upkeep
 

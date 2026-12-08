@@ -19,6 +19,7 @@ on:
   push:
     branches: [main, dev, feat/career-1.9, feat/career-2.0, feat/rust-port]
   pull_request:
+    types: [opened, synchronize, reopened, edited]
     branches: [main, dev, feat/career-1.9, feat/career-2.0]
 
 concurrency:
@@ -61,6 +62,7 @@ jobs:
           # PRs diff against their target branch; pushes diff against the
           # ref the branch pointed at before this push.
           BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event.before }}
+          PR_TITLE: ${{ github.event_name == 'pull_request' && github.event.pull_request.title || '' }}
         run: |
           if [ "${{ github.event_name }}" = "push" ] && ! git cat-file -e "$BASE" 2>/dev/null; then
             # A brand-new branch pushes an all-zeros "before", and a force
@@ -68,4 +70,4 @@ jobs:
             echo "Base commit $BASE unavailable (new branch or force push); skipping."
             exit 0
           fi
-          target/debug/ff-tools release-notes check --base "$BASE" --head HEAD
+          target/debug/ff-tools release-notes check --base "$BASE" --head HEAD --pr-title "$PR_TITLE"
