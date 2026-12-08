@@ -71,6 +71,7 @@
 
 ### Mobile
 
+- **On iPhone and iPad, VoiceOver no longer announces the Freight Fate touch area as adjustable.**
 - **On Android with TalkBack suspended, text fields have a talking keyboard.** Slide to hear keys, lift to type, flick up or down to move the cursor.
 - **On iPhone and iPad, VoiceOver can read the current text in an open field without submitting it.**
 - **On a phone or tablet, a three-finger hold while driving switches the radio on or off.** Touch gestures settings can move it.

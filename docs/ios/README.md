@@ -21,8 +21,10 @@ the game first.
 
 With VoiceOver on, the game screen is a direct-touch area (silent on touch on
 iOS 17 and later): once VoiceOver focus lands on it (it does at launch), your
-gestures go straight to the game. VoiceOver's own standard actions are also
-answered.
+gestures go straight to the game. Keep Direct Touch enabled in VoiceOver
+for touch navigation and driving. VoiceOver's double tap, escape scrub,
+magic tap and three-finger scroll are also answered when Direct Touch is
+off, but single-finger swipes then don't navigate the game's menus.
 
 In menus, and the readers and prompts outside the drive, these are the
 defaults. Each gesture runs a menu command, and Settings, Gameplay, Controls,
@@ -35,7 +37,6 @@ Touch gestures, Menu gestures puts another command on it:
 | Swipe and hold, or the deep swipe | The flick in that direction, once | as the flick |
 | Tap | Read the focused row or line again | none |
 | Double tap, or VoiceOver double tap | Choose | Enter |
-| VoiceOver swipe up / down (direct touch off) | Previous / next row | Up / Down |
 | Two-finger tap | Stop speech, on every screen | Control |
 | Two-finger double tap (magic tap) | Resume from the pause menu; nothing in other menus | none |
 | Two-finger flick up | Help | F1 |
@@ -55,10 +56,9 @@ gesture that ran the chosen command, or is refused when no gesture did. A
 saved layout without one gets that command's default gesture back on load.
 Reset every touch gesture to its default resets the menu gestures too.
 
-Some gestures stay fixed in menus. The two-finger scrub always goes back.
-VoiceOver's own double tap, and its swipes up and down with direct touch off,
-keep choosing and moving. A swipe and hold, the deep swipe and a second
-finger's swipe and hold run what the flick in their direction runs, once.
+Some gestures stay fixed in menus. The two-finger scrub always goes back,
+and VoiceOver's own double tap chooses. A swipe and hold, the deep swipe and a
+second finger's swipe and hold run what the flick in their direction runs, once.
 Hold still and the two-finger hold do nothing. Name fields and Practice
 gestures keep their own gestures. Practice gestures leaves on two of the
 gesture that runs Go back, or two scrubs.
@@ -225,9 +225,7 @@ The game recognises the two-finger scrub itself (two or more quick reversals
 of sideways direction within about a second, decided when the fingers lift),
 so it goes back with direct touch on as well as off. Because of that, the
 two-finger flicks left and right arrive when the fingers lift rather than
-mid-stroke. VoiceOver's adjustable swipes (up and down with VoiceOver focus on
-the game and direct touch off) move through a menu's rows, since they are then
-the only way through a list.
+mid-stroke.
 
 ## How gestures are recognised
 
@@ -244,7 +242,7 @@ only: "New gesture reading", off by default.
   timestamps and ticks it on the same clock each frame, so a slow frame
   cannot turn a flick into a hold. The haptics are the same table either
   way. VoiceOver's own actions (double tap with direct touch off, the
-  adjustable swipes, the escape scrub, the magic tap, the three-finger
+  escape scrub, the magic tap, the three-finger
   scroll) are not finger events and arrive the same way with the row on or
   off.
 - Switching lets go of anything a finger was holding first: a pedal, the
@@ -440,6 +438,7 @@ frameworks it and SDL2 need, plus clang's iOS runtime for `@available` checks.
   again and Continue: the drive resumes where it was, not at the last stop.
 
 - Test with VoiceOver on and off; on iOS 17 or later, confirm direct touch is silent when the screen is touched.
+- With VoiceOver on, focus the Freight Fate touch area in the main menu and in Settings. It is not announced as adjustable.
 - Help and practice say the core rule first: a flick is one step, a swipe and hold is continuous.
 - At the centre, corners and every edge: swipe up and hold for gas, lift and hear the truck coast; swipe down and hold for brake. Edge strokes must not open Control Center, Notification Center or the app switcher on the first swipe.
 - Flick up with cruise off: the first time it sets the current speed, after that it resumes the last one. Flick down with cruise off does nothing and says nothing; a short brake swipe must not set cruise. With cruise on, flicks raise and lower the target. Flick left and right for one lane each.

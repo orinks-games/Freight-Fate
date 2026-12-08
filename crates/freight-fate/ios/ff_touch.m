@@ -4,10 +4,9 @@
 // VoiceOver users meet a single element, "Freight Fate", that allows direct
 // interaction (silent on touch), so the gestures below reach the game with
 // VoiceOver on or off. The standard VoiceOver actions (double tap to
-// activate, swipe up and down on an adjustable element, the two-finger
-// scrub, the magic tap, the three-finger scroll) are answered too, for when
-// direct touch is not active. While the system keyboard is open, it owns
-// VoiceOver touch exploration instead.
+// activate, the two-finger scrub, the magic tap, the three-finger scroll)
+// are answered too, for when direct touch is not active. While the system
+// keyboard is open, it owns VoiceOver touch exploration instead.
 //
 // The core rule: a flick is one step, a swipe and hold is continuous. A
 // stroke that travels ff_flick_points and lifts within ff_flick_seconds is
@@ -55,8 +54,7 @@ enum {
     FF_ESCAPE = 17,
     FF_MAGIC_TAP = 18,
     FF_ACTIVATE = 19,
-    FF_INCREMENT = 20,
-    FF_DECREMENT = 21,
+    // 20 and 21 were the VoiceOver adjustable actions.
     FF_THREE_FINGER_SWIPE_LEFT = 22,
     FF_THREE_FINGER_SWIPE_RIGHT = 23,
     FF_THREE_FINGER_TAP = 24,
@@ -773,8 +771,7 @@ const char *ff_touch_take_field_edit(size_t *len, size_t *cursor) {
     self.accessibilityLabel = @"Freight Fate";
     self.accessibilityHint = @"A flick is one step, a swipe and hold is continuous. Swipe up and hold "
                              @"for gas, swipe down and hold to brake, anywhere on the screen.";
-    self.accessibilityTraits =
-        UIAccessibilityTraitAllowsDirectInteraction | UIAccessibilityTraitAdjustable;
+    self.accessibilityTraits = UIAccessibilityTraitAllowsDirectInteraction;
     if (@available(iOS 17.0, *)) {
         self.accessibilityDirectTouchOptions = UIAccessibilityDirectTouchOptionSilentOnTouch;
     }
@@ -1120,14 +1117,6 @@ const char *ff_touch_take_field_edit(size_t *len, size_t *cursor) {
 - (BOOL)accessibilityActivate {
     ff_emit(FF_ACTIVATE);
     return YES;
-}
-
-- (void)accessibilityIncrement {
-    ff_emit(FF_INCREMENT);
-}
-
-- (void)accessibilityDecrement {
-    ff_emit(FF_DECREMENT);
 }
 
 - (BOOL)accessibilityPerformEscape {

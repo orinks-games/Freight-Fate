@@ -38,6 +38,21 @@ fn last_line(app: &TestApp) -> String {
 }
 
 #[test]
+fn ios_touch_surface_allows_direct_touch_without_exposing_a_slider() {
+    let bridge = include_str!("../../ios/ff_touch.m");
+    assert!(
+        bridge.contains("self.accessibilityTraits = UIAccessibilityTraitAllowsDirectInteraction;")
+    );
+    for symbol in [
+        "UIAccessibilityTraitAdjustable",
+        "accessibilityIncrement",
+        "accessibilityDecrement",
+    ] {
+        assert!(!bridge.contains(symbol), "{symbol} exposes a slider");
+    }
+}
+
+#[test]
 fn flick_right_and_left_walk_the_rows_and_up_and_down_do_not() {
     let mut app = on_touch();
     app.push_state(three_rows());
@@ -61,8 +76,7 @@ fn flick_right_and_left_walk_the_rows_and_up_and_down_do_not() {
     app.dispatch_gesture(Gesture::HoldLeftBegan);
     assert_eq!(current_label::<SimpleMenuState>(&app), "First");
 
-    // VoiceOver's swipes on the adjustable element, with direct touch off,
-    // are the only way through a list there, so they still move.
+    // Scripted legacy VoiceOver swipes keep their fixed routing.
     app.dispatch_gesture(Gesture::Decrement);
     assert_eq!(current_label::<SimpleMenuState>(&app), "Second");
     app.dispatch_gesture(Gesture::Increment);
