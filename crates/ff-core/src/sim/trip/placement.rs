@@ -266,14 +266,17 @@ impl Trip {
             let maneuver = i > 0 && self.route.legs[i - 1].highway != leg.highway;
             let long = segment_miles >= 40.0;
             if i > 0 && long && !maneuver {
+                // Past a town the route only passes, where the truck rejoins
+                // the open Interstate, so the city's own line goes first.
+                let at_mi = self.continue_cue_mi(i);
                 cues.push(NavigationCue::new(
                     &format!("continue:{i}"),
                     "continue",
-                    start + 0.1,
+                    at_mi,
                     &format!(
                         "Continue on {} for {} toward {toward}.",
                         leg.highway,
-                        self.distance_text(segment_miles)
+                        self.distance_text(start + segment_miles - at_mi)
                     ),
                     "",
                 ));
