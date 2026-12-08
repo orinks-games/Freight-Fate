@@ -4,9 +4,10 @@
 
 use crate::data::curves::{bend_bank, leg_design_speed, route_curves, superelevation_at, RouteCurve};
 use crate::sim::limit_gaps::in_canada_at;
-use crate::sim::stray_posting::{low_runs, LeftFor, LowRun, Reading, STRAY_JOIN_GAP_MI};
+use crate::sim::stray_posting::{
+    first_costly_bend, low_runs, BendSpan, LeftFor, LowRun, Reading, STRAY_JOIN_GAP_MI,
+};
 use crate::sim::through_town::{ThroughTown, ThroughTownKind};
-use crate::sim::trip_models::approach_shed_mi;
 
 use super::destination_exit::{destination_arrival, DestinationArrival};
 use super::through_towns::is_town_bend;
@@ -98,6 +99,14 @@ impl Trip {
                 !(is_town_bend(c) && in_window)
             })
             .collect();
+        let spans: Vec<BendSpan> = bends
+            .iter()
+            .map(|c| BendSpan {
+                from_mi: c.start_mi.min(c.end_mi),
+                to_mi: c.start_mi.max(c.end_mi),
+                safe_mph: self.stray_bend_safe_mph(c),
+            })
+            .collect();
         let mut out = Vec::new();
         for (i, leg) in self.route.legs.iter().enumerate() {
             if !self.leg_is_interstate(i) {
@@ -108,8 +117,8 @@ impl Trip {
             for run in low_runs(start, end, join_gap_mi, &read) {
                 let (left, bend) = match run.held {
                     None => (Some(LeftFor::Neighbour), None),
-                    Some((held, _)) => match self.costly_bend(&bends, &run, held) {
-                        Some(bend) => (Some(LeftFor::Bend), Some(bend)),
+                    Some((held, _)) => match first_costly_bend(&spans, &run, held) {
+                        Some(k) => (Some(LeftFor::Bend), Some(bends[k])),
                         None => (None, None),
                     },
                 };
@@ -136,23 +145,6 @@ impl Trip {
             leg.miles - offset
         };
         in_canada_at(leg, leg_offset)
-    }
-
-    /// The first bend that overlaps the run, or starts past it closer than
-    /// the truck needs to shed the held limit to the bend's speed, and costs
-    /// the truck at the held limit.
-    fn costly_bend(&self, bends: &[RouteCurve], run: &LowRun, held: f64) -> Option<RouteCurve> {
-        bends.iter().copied().find(|c| {
-            let (lo, hi) = (c.start_mi.min(c.end_mi), c.start_mi.max(c.end_mi));
-            if hi < run.from_mi {
-                return false;
-            }
-            let safe = self.stray_bend_safe_mph(c);
-            if safe >= held {
-                return false;
-            }
-            lo <= run.to_mi || lo - run.to_mi < approach_shed_mi(held, safe)
-        })
     }
 
     /// The held runs beside the given windows, as stretches the trip reads

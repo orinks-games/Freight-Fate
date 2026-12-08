@@ -543,7 +543,13 @@ fn nothing_left_inside_a_window_costs_the_truck_at_the_held_limit() {
                 bare_nodes.push(format!("{from} to {to} at {}", trip.route.cities[k]));
             }
         }
-        for window in &trip.through_towns {
+        // The held stray postings are swept in `sim_stray_posting`, at each
+        // bend's own leg; this sweep is the towns'.
+        for window in trip
+            .through_towns
+            .iter()
+            .filter(|w| w.kind != ThroughTownKind::StrayPosting)
+        {
             windows += 1;
             for curve in trip
                 .curves
