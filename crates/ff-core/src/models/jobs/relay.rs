@@ -293,6 +293,7 @@ pub fn relay_load(
     // (2026-09-28). The board's hours fit and the departure check already
     // count the deadhead.
     relay.job.pay = round_py_n(relay.job.pay + relay.deadhead_pay, 2);
+    relay.job.relay_deadhead_pay = relay.deadhead_pay;
     Some(relay)
 }
 
@@ -517,6 +518,23 @@ mod tests {
         assert_eq!(again.job.origin, relay.job.origin);
         assert_eq!(again.job.destination, relay.job.destination);
         assert_eq!(again.job.pay, relay.job.pay);
+    }
+
+    #[test]
+    fn local_relay_pays_for_the_empty_move_after_reload() {
+        use crate::models::business::company_driver_pay;
+        use crate::models::jobs::{job_from_payload, job_payload};
+        let world = get_world();
+        let mut request = request("Joliet", &[]);
+        request.carrier_key = Some("des_plaines_cartage");
+        let relay = relay_load(world, &request, &[], &nearby(world, "Joliet"))
+            .expect("local relay available");
+        let job = job_from_payload(&job_payload(&relay.job)).unwrap();
+        assert_eq!(relay.deadhead_pay, 126.0);
+        assert_eq!(
+            company_driver_pay(&job, job.pay, true, request.carrier_key, None, None),
+            342.30
+        );
     }
 
     #[test]

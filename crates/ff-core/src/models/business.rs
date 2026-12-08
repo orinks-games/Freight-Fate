@@ -672,10 +672,12 @@ pub fn company_driver_pay(
     level: Option<i64>,
 ) -> f64 {
     let plan = pay_plan_for_key(carrier_key_value);
-    let wage = plan.per_move.unwrap_or_else(|| {
+    let wage = if let Some(per_move) = plan.per_move {
+        per_move + job.relay_deadhead_pay
+    } else {
         let floor = plan.stop_pay + job.credited_mi() * plan.min_per_mile;
         floor.max(gross_pay * plan.pay_share)
-    });
+    };
     let bonus_basis = plan.per_move.unwrap_or(gross_pay);
     let mut bonus = if on_time {
         bonus_basis * plan.on_time_bonus_share
