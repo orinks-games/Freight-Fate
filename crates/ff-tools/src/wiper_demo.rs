@@ -6,8 +6,8 @@
 //! second of silence between them, and writes 48 kHz 16-bit stereo at the
 //! level the game plays the wipers. It prints each section's level.
 
-use ff_core::sim::wiper_arm::{ArmTick, WiperArm};
 use ff_core::sim::windshield::Wipers;
+use ff_core::sim::wiper_arm::{ArmTick, WiperArm};
 use ff_core::wav::pcm16_wav;
 use ff_core::wiper_synth::{WiperDrive, WiperSynth, WIPER_FEED_VOLUME};
 
@@ -73,7 +73,13 @@ impl Render {
             engine_on: true,
         });
         self.arm = arm;
-        let drive = WiperDrive::new(arm, wipers, dryness, edges, self.relays);
+        let drive = WiperDrive::new(
+            arm,
+            wipers,
+            dryness,
+            edges,
+            self.relays.wrapping_add(edges.relays),
+        );
         self.relays = drive.relays;
         self.synth.set(drive);
         let mut buf = vec![[0.0f32; 2]; (f64::from(SAMPLE_RATE) / FPS) as usize];
@@ -169,5 +175,21 @@ pub fn main(args: &[String]) -> Result<i32> {
         r.out.len() as f64 / f64::from(SAMPLE_RATE),
         20.0 * f64::from(peak).max(1e-9).log10()
     );
+    write_mp3_copy(&out_path);
     Ok(0)
+}
+
+/// Writes an MP3 next to the WAV when ffmpeg is on the PATH; without it the
+/// WAV alone is the demo.
+fn write_mp3_copy(wav_path: &str) {
+    let mp3 = std::path::Path::new(wav_path).with_extension("mp3");
+    let status = std::process::Command::new("ffmpeg")
+        .args(["-y", "-loglevel", "error", "-i", wav_path, "-b:a", "192k"])
+        .arg(&mp3)
+        .status();
+    match status {
+        Ok(s) if s.success() => println!("Wrote {}", mp3.display()),
+        Ok(s) => println!("ffmpeg failed ({s}); no MP3 copy"),
+        Err(_) => println!("ffmpeg is not on the PATH; no MP3 copy"),
+    }
 }

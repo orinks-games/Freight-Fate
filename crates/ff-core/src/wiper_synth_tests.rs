@@ -5,9 +5,9 @@ const SR: u32 = 48_000;
 const FPS: f64 = 60.0;
 
 /// The old swipe clip's level over one low-speed cycle as the game played
-/// it: -23 dBFS RMS for 0.48 s, at volume 0.55, every 1.4 s (measured from
-/// the clip before it was removed: -32.84 dBFS).
-const OLD_SWIPE_CYCLE_DBFS: f64 = -32.84;
+/// it: the shipped recording (-21.1 dBFS RMS over 0.54 s) at volume 0.55,
+/// once every 1.4 s, measured before it was retired: -30.41 dBFS.
+const OLD_SWIPE_CYCLE_DBFS: f64 = -30.41;
 
 /// A drive the way the game runs it: the arm stepped at 60 frames a second,
 /// each frame's drive published, then a frame's worth of audio rendered.
@@ -42,12 +42,19 @@ impl Rig {
                 engine_on,
             });
             self.arm = arm;
-            let drive = WiperDrive::new(arm, wipers, dryness, edges, self.relays);
+            let drive = WiperDrive::new(
+                arm,
+                wipers,
+                dryness,
+                edges,
+                self.relays.wrapping_add(edges.relays),
+            );
             self.relays = drive.relays;
             self.synth.set(drive);
             self.synth.render(&mut buf);
             self.out.extend_from_slice(&buf);
-            self.phases.extend(std::iter::repeat_n(self.synth.phase, per));
+            self.phases
+                .extend(std::iter::repeat_n(self.synth.phase, per));
         }
     }
 }
@@ -257,4 +264,214 @@ fn the_blades_cross_the_whole_glass() {
         near_far_end - near_park > 3.0,
         "park {near_park:.1} dB, far end {near_far_end:.1} dB"
     );
+}
+
+/// 10 ms frames of the mono sum at game volume, in dBFS, with the sample
+/// each frame starts at.
+fn frames_10ms(out: &[[f32; 2]], from: usize, to: usize) -> Vec<(usize, f64)> {
+    let n = (0.010 * SR as f64) as usize;
+    let vol = WIPER_FEED_VOLUME;
+    (from..to.saturating_sub(n))
+        .step_by(n)
+        .map(|i| {
+            let p: f64 = out[i..i + n]
+                .iter()
+                .map(|[l, r]| ((*l as f64 + *r as f64) * 0.5 * vol).powi(2))
+                .sum::<f64>()
+                / n as f64;
+            (i, dbfs(p))
+        })
+        .collect()
+}
+
+/// The level (mono sum, game volume) of the 10 ms starting at `at`.
+fn level_at(out: &[[f32; 2]], at: usize) -> f64 {
+    frames_10ms(out, at, at + (0.011 * SR as f64) as usize)[0].1
+}
+
+/// Where the synth's phase crossed the turn and wrapped at park.
+fn knock_samples(phases: &[f32]) -> (Vec<usize>, Vec<usize>) {
+    let mut turns = Vec::new();
+    let mut parks = Vec::new();
+    for (i, w) in phases.windows(2).enumerate() {
+        if w[0] < 0.5 && w[1] >= 0.5 {
+            turns.push(i + 1);
+        }
+        if w[1] + 0.5 < w[0] {
+            parks.push(i + 1);
+        }
+    }
+    (turns, parks)
+}
+
+/// Phase as rendered, one entry per sample (the rig's per-frame record is
+/// too coarse to find a knock).
+struct Fine {
+    out: Vec<[f32; 2]>,
+    phases: Vec<f32>,
+}
+
+fn fine_low_wet(seed: u64, sweeps: f64, parts: Parts) -> Fine {
+    let mut synth = WiperSynth::new(SR, seed);
+    synth.parts = parts;
+    let mut arm = WiperArm::Parked;
+    let mut relays = 0;
+    let mut out = Vec::new();
+    let mut phases = Vec::new();
+    let per = (SR as f64 / FPS) as usize;
+    let mut one = [[0.0f32; 2]; 1];
+    for _ in 0..(sweeps * WIPER_LOW_SWEEP_S * FPS).round() as usize {
+        let (next, edges) = arm.next(ArmTick {
+            dt_s: 1.0 / FPS,
+            wipers: Wipers::Low,
+            speed_mps: 0.0,
+            engine_on: true,
+        });
+        arm = next;
+        relays += edges.relays;
+        synth.set(WiperDrive::new(arm, Wipers::Low, 0.0, edges, relays));
+        for _ in 0..per {
+            synth.render(&mut one);
+            out.push(one[0]);
+            phases.push(synth.phase);
+        }
+    }
+    Fine { out, phases }
+}
+
+#[test]
+fn each_knock_stands_out_and_the_park_is_the_louder() {
+    let fine = fine_low_wet(21, 6.0, Parts::ALL);
+    let (turns, parks) = knock_samples(&fine.phases);
+    assert!(turns.len() >= 5 && parks.len() >= 5);
+    let before = (0.030 * SR as f64) as usize;
+    let rise = |at: usize| level_at(&fine.out, at) - level_at(&fine.out, at - before);
+    for &at in turns.iter().chain(&parks) {
+        assert!(rise(at) >= 8.0, "knock at {at} rises {:.1} dB", rise(at));
+    }
+    let mean =
+        |v: &[usize]| v.iter().map(|&i| level_at(&fine.out, i)).sum::<f64>() / v.len() as f64;
+    assert!(
+        mean(&parks) > mean(&turns) + 2.0,
+        "park {:.1}, turn {:.1}",
+        mean(&parks),
+        mean(&turns)
+    );
+}
+
+#[test]
+fn the_motor_sits_under_the_rub() {
+    let sweeps = 6.0;
+    let all = fine_low_wet(22, sweeps, Parts::ALL);
+    let motor_only = fine_low_wet(
+        22,
+        sweeps,
+        Parts {
+            rub: false,
+            motor: true,
+            knocks: false,
+            squeak: false,
+        },
+    );
+    let skip = (WIPER_LOW_SWEEP_S * SR as f64) as usize;
+    let share = power(&motor_only.out[skip..]) / power(&all.out[skip..]);
+    assert!(
+        share < 0.2,
+        "the motor carries {:.0}% of a low sweep",
+        share * 100.0
+    );
+}
+
+#[test]
+#[ignore = "prints the levels used to tune the wipers"]
+fn print_levels() {
+    let fine = fine_low_wet(21, 6.0, Parts::ALL);
+    let (turns, parks) = knock_samples(&fine.phases);
+    let t: Vec<String> = turns
+        .iter()
+        .map(|&i| format!("{:.1}", level_at(&fine.out, i)))
+        .collect();
+    let p: Vec<String> = parks
+        .iter()
+        .map(|&i| format!("{:.1}", level_at(&fine.out, i)))
+        .collect();
+    println!("turn knocks {t:?}");
+    println!("park knocks {p:?}");
+    let ko = fine_low_wet(
+        21,
+        6.0,
+        Parts {
+            rub: false,
+            motor: false,
+            knocks: true,
+            squeak: false,
+        },
+    );
+    let kt: Vec<String> = turns
+        .iter()
+        .map(|&i| format!("{:.1}", level_at(&ko.out, i)))
+        .collect();
+    let kp: Vec<String> = parks
+        .iter()
+        .map(|&i| format!("{:.1}", level_at(&ko.out, i)))
+        .collect();
+    println!("knock only: turns {kt:?} parks {kp:?}");
+    let skip = (WIPER_LOW_SWEEP_S * SR as f64) as usize;
+    let mid: f64 = frames_10ms(&fine.out, skip, fine.out.len())
+        .into_iter()
+        .filter(|(i, _)| {
+            (0.2..0.3).contains(&fine.phases[*i]) || (0.7..0.8).contains(&fine.phases[*i])
+        })
+        .map(|(_, l)| l)
+        .fold(-200.0, f64::max);
+    println!("rub mid-stroke peak {mid:.1}");
+    let cyc = dbfs(power(&fine.out[skip..]) * WIPER_FEED_VOLUME.powi(2));
+    println!("low wet cycle {cyc:.2} (stereo power)");
+    for (name, parts) in [
+        (
+            "motor",
+            Parts {
+                rub: false,
+                motor: true,
+                knocks: false,
+                squeak: false,
+            },
+        ),
+        (
+            "rub",
+            Parts {
+                rub: true,
+                motor: false,
+                knocks: false,
+                squeak: false,
+            },
+        ),
+    ] {
+        let f = fine_low_wet(21, 6.0, parts);
+        println!(
+            "{name} only {:.2}",
+            dbfs(power(&f.out[skip..]) * WIPER_FEED_VOLUME.powi(2))
+        );
+    }
+    let mut rig = Rig::new(30);
+    rig.synth.parts = Parts {
+        rub: false,
+        motor: false,
+        knocks: true,
+        squeak: false,
+    };
+    rig.run(10.0, Wipers::Intermittent, 0.0, true);
+    let n5 = (0.005 * SR as f64) as usize;
+    let relay = (0..n5 * 6)
+        .step_by(n5)
+        .map(|i| {
+            let p: f64 = rig.out[i..i + n5]
+                .iter()
+                .map(|[l, r]| ((*l as f64 + *r as f64) * 0.5 * WIPER_FEED_VOLUME).powi(2))
+                .sum::<f64>()
+                / n5 as f64;
+            dbfs(p)
+        })
+        .fold(-200.0, f64::max);
+    println!("relay peak (first 30 ms, 5 ms frames) {relay:.1}");
 }

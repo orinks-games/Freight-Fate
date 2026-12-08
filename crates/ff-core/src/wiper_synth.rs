@@ -40,8 +40,8 @@ use std::f32::consts::TAU;
 use crate::live_sound::{
     pan_gains, soft_clip, Biquad, Drift, Mode, ResonatorBank, Rng, StrikeBurst,
 };
-use crate::sim::wiper_arm::{sweep_rate, ArmEdges, WiperArm, WIPER_LOW_SWEEP_S};
 use crate::sim::windshield::Wipers;
+use crate::sim::wiper_arm::{sweep_rate, ArmEdges, WiperArm, WIPER_LOW_SWEEP_S};
 
 /// ASSUMED: the volume the game plays the wiper feed at on the effects bus,
 /// the level the old swipe clip played at.
@@ -77,8 +77,8 @@ const RUB_WET_Q: f32 = 0.7;
 const RUB_DRY_HZ: f32 = 1_750.0;
 const RUB_DRY_Q: f32 = 1.4;
 /// ASSUMED: rub gain on wet and on dry glass at low-speed mid-stroke.
-const RUB_WET_GAIN: f32 = 0.55;
-const RUB_DRY_GAIN: f32 = 0.45;
+const RUB_WET_GAIN: f32 = 0.73;
+const RUB_DRY_GAIN: f32 = 0.60;
 /// ASSUMED: the passenger blade is a little further from the driver.
 const FAR_BLADE_GAIN: f32 = 0.75;
 /// ASSUMED: stick-slip flutter on dry glass: base rate, rise with blade
@@ -90,7 +90,7 @@ const FLUTTER_DEPTH: f32 = 0.65;
 /// ASSUMED: motor hum at the low speed, its harmonics, the gear tone's
 /// ratio, and the mid-sweep lift in pitch.
 const MOTOR_HZ: f32 = 115.0;
-const MOTOR_GAIN: f32 = 0.060;
+const MOTOR_GAIN: f32 = 0.021;
 const MOTOR_SECOND: f32 = 0.45;
 const GEAR_RATIO: f32 = 3.1;
 const GEAR_GAIN: f32 = 0.12;
@@ -126,10 +126,10 @@ const KNOCK_MODES: [Mode; 4] = [
 ];
 /// ASSUMED: strike lengths and levels; the turn is softer than the park.
 const KNOCK_LEN_S: f32 = 0.004;
-const PARK_KNOCK: f32 = 0.10;
-const TURN_KNOCK: f32 = 0.055;
+const PARK_KNOCK: f32 = 1.0;
+const TURN_KNOCK: f32 = 0.5;
 /// ASSUMED: knock gain once rung (the bank's output is quiet).
-const KNOCK_GAIN: f32 = 0.9;
+const KNOCK_GAIN: f32 = 13.0;
 
 /// ASSUMED: the relay: one short bright mode, quiet, under the dash.
 const RELAY_MODE: Mode = Mode {
@@ -138,8 +138,9 @@ const RELAY_MODE: Mode = Mode {
     gain: 1.0,
 };
 const RELAY_LEN_S: f32 = 0.0015;
-const RELAY_STRIKE: f32 = 0.08;
+const RELAY_STRIKE: f32 = 0.375;
 const RELAY_PAN: f32 = -0.15;
+const RELAY_GAIN: f32 = 4.2;
 
 /// ASSUMED: stickiness drift (range, hold and ease), the squeak threshold on
 /// wet and on dry glass, and the squeal itself.
@@ -187,7 +188,8 @@ pub struct WiperDrive {
 
 impl WiperDrive {
     /// The drive for an arm at this switch position, after a step that
-    /// crossed `edges`, given the count of relays published before.
+    /// crossed `edges`; `relays` counts every intermittent start so far,
+    /// this step's included.
     pub fn new(arm: WiperArm, wipers: Wipers, dryness: f64, edges: ArmEdges, relays: u32) -> Self {
         let running = arm.is_sweeping();
         Self {
@@ -197,10 +199,28 @@ impl WiperDrive {
             running,
             stalled: matches!(arm, WiperArm::Stalled { .. }),
             continues: matches!(wipers, Wipers::Low | Wipers::High),
-            relays: relays.wrapping_add(edges.relays),
+            relays,
             fresh_relays: edges.relays,
         }
     }
+}
+
+/// Which parts of the wipers sound (for weighing them in tests).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) struct Parts {
+    pub rub: bool,
+    pub motor: bool,
+    pub knocks: bool,
+    pub squeak: bool,
+}
+
+impl Parts {
+    pub const ALL: Parts = Parts {
+        rub: true,
+        motor: true,
+        knocks: true,
+        squeak: true,
+    };
 }
 
 /// One blade's sound: its rub filter, flutter, stickiness and squeal.
@@ -270,6 +290,9 @@ pub struct WiperSynth {
     relay: ResonatorBank,
     relay_strike: StrikeBurst,
     retune_in: u32,
+    /// Which parts sound: rub, motor, knocks and relay, squeak. All on in
+    /// the game; a test turns parts off to weigh the others.
+    pub(crate) parts: Parts,
     // Per-sample coefficients, worked out once.
     motor_coef: f32,
     squeal_coef: f32,
@@ -317,6 +340,7 @@ impl WiperSynth {
             relay: ResonatorBank::new(&[RELAY_MODE], sr),
             relay_strike: StrikeBurst::default(),
             retune_in: 0,
+            parts: Parts::ALL,
             motor_coef: ease(MOTOR_FADE_S),
             squeal_coef: ease(SQUEAK_FADE_S),
             dry_coef: ease(DRYNESS_EASE_S),
@@ -341,7 +365,8 @@ impl WiperSynth {
             .relays_heard
             .unwrap_or_else(|| drive.relays.wrapping_sub(drive.fresh_relays));
         if heard != drive.relays {
-            self.relay_strike.trigger(RELAY_STRIKE, RELAY_LEN_S, self.sr);
+            self.relay_strike
+                .trigger(RELAY_STRIKE, RELAY_LEN_S, self.sr);
         }
         self.relays_heard = Some(drive.relays);
         if self.since_set as f32 >= STALE_AFTER_S * self.sr {
@@ -400,11 +425,19 @@ impl WiperSynth {
         // so low speed mid-stroke is 1.
         let low_rate = 1.0 / WIPER_LOW_SWEEP_S as f32;
         let stroke = (TAU * self.phase).sin().abs();
-        let speed = if self.moving { stroke * rate / low_rate } else { 0.0 };
+        let speed = if self.moving {
+            stroke * rate / low_rate
+        } else {
+            0.0
+        };
         let reach = 0.5 - 0.5 * (TAU * self.phase).cos();
 
         let retune = self.retune_in == 0;
-        self.retune_in = if retune { RETUNE_EVERY } else { self.retune_in - 1 };
+        self.retune_in = if retune {
+            RETUNE_EVERY
+        } else {
+            self.retune_in - 1
+        };
 
         let (mut left, mut right) = (0.0f32, 0.0f32);
         let (mut knock_l, mut knock_r) = (0.0f32, 0.0f32);
@@ -414,13 +447,16 @@ impl WiperSynth {
             if retune {
                 let hz = RUB_WET_HZ + (RUB_DRY_HZ - RUB_WET_HZ) * dry;
                 let q = RUB_WET_Q + (RUB_DRY_Q - RUB_WET_Q) * dry;
-                blade.rub.set_band_pass(hz * (0.9 + 0.2 * speed.min(1.5)), q, self.sr);
+                blade
+                    .rub
+                    .set_band_pass(hz * (0.9 + 0.2 * speed.min(1.5)), q, self.sr);
             }
             let noise = blade.rng.bipolar();
             let rub = blade.rub.process(noise);
             blade.flutter_phase =
                 (blade.flutter_phase + (FLUTTER_HZ + FLUTTER_SPEED_HZ * speed) * dt).fract();
-            let flutter = 1.0 - dry * FLUTTER_DEPTH * (0.5 + 0.5 * (TAU * blade.flutter_phase).sin());
+            let flutter =
+                1.0 - dry * FLUTTER_DEPTH * (0.5 + 0.5 * (TAU * blade.flutter_phase).sin());
             let rub_gain = RUB_WET_GAIN + (RUB_DRY_GAIN - RUB_WET_GAIN) * dry;
             let rub = rub * rub_gain * speed.powf(1.2) * flutter;
 
@@ -441,6 +477,8 @@ impl WiperSynth {
             let (gl, gr) = pan_gains(pan);
             knock_l += 0.5 * gl;
             knock_r += 0.5 * gr;
+            let rub = if self.parts.rub { rub } else { 0.0 };
+            let squeal = if self.parts.squeak { squeal } else { 0.0 };
             let s = (rub + squeal) * blade.gain;
             left += s * gl;
             right += s * gr;
@@ -450,19 +488,22 @@ impl WiperSynth {
         let motor_on = if self.moving && rate > 0.0 { 1.0 } else { 0.0 };
         self.motor_env += (motor_on - self.motor_env) * self.motor_coef;
         if self.motor_env > 1e-5 {
-            let hz = MOTOR_HZ * (rate.max(low_rate) / low_rate).sqrt() * (1.0 + MOTOR_MID_LIFT * stroke);
+            let hz =
+                MOTOR_HZ * (rate.max(low_rate) / low_rate).sqrt() * (1.0 + MOTOR_MID_LIFT * stroke);
             self.motor_phase = (self.motor_phase + hz * dt).fract();
             let p = TAU * self.motor_phase;
             let hum = p.sin() + MOTOR_SECOND * (2.0 * p).sin() + GEAR_GAIN * (GEAR_RATIO * p).sin();
-            let m = hum * MOTOR_GAIN * self.motor_env;
+            let on = if self.parts.motor { 1.0 } else { 0.0 };
+            let m = hum * MOTOR_GAIN * self.motor_env * on;
             let (gl, gr) = pan_gains(MOTOR_PAN);
             left += m * gl;
             right += m * gr;
         }
 
         // Knocks and the relay ring on after the strike.
-        let k = self.knocks.process(self.knock_strike.next(&mut self.rng)) * KNOCK_GAIN;
-        let r = self.relay.process(self.relay_strike.next(&mut self.rng));
+        let on = if self.parts.knocks { 1.0 } else { 0.0 };
+        let k = self.knocks.process(self.knock_strike.next(&mut self.rng)) * KNOCK_GAIN * on;
+        let r = self.relay.process(self.relay_strike.next(&mut self.rng)) * RELAY_GAIN * on;
         let (rl, rr) = pan_gains(RELAY_PAN);
         left += k * knock_l + r * rl;
         right += k * knock_r + r * rr;
