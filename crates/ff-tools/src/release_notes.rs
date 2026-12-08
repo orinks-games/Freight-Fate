@@ -60,6 +60,11 @@ const INTERNAL_SECTIONS: &[&str] = &[
 ];
 const NIGHTLY_BUILD_MARKERS: &[&str] = &["nightly: build", "[nightly build]"];
 const SKIP_CHANGELOG_MARKERS: &[&str] = &["changelog: none", "[skip changelog]"];
+const SKIP_DESKTOP_MARKERS: &[&str] = &["[skip desktop]"];
+/// Sections whose entries describe phone and tablet changes only. The CI
+/// changelog gate accepts them, while desktop snapshot/stable release notes
+/// and packaged desktop `CHANGELOG.md` files exclude them.
+const MOBILE_SECTIONS: &[&str] = &["Mobile", "iOS", "Android"];
 /// `crates/` was added 2026-09-20: the Rust port moved every line of gameplay
 /// there. `data/` and `assets/` are the world data and the shipped sounds.
 const USER_FACING_PATH_PREFIXES: &[&str] = &["data/", "assets/", "docs/", "crates/"];
@@ -72,6 +77,40 @@ const REPUBLISHED_FILE: &str = "tools/release_notes_republished.txt";
 
 fn player_facing(title: &str) -> bool {
     SECTION_ORDER.contains(&title) || title == "Compatibility"
+}
+
+fn is_mobile_section(title: &str) -> bool {
+    MOBILE_SECTIONS
+        .iter()
+        .any(|m| m.eq_ignore_ascii_case(title.trim()))
+}
+
+/// Remove mobile-only sections (`### Mobile`, `### iOS`, `### Android`, and
+/// nested subheadings like `#### Android`) from a changelog so desktop
+/// packages only ship desktop-relevant notes.
+pub fn strip_mobile_sections(markdown: &str) -> String {
+    static HEADING: OnceLock<Regex> = OnceLock::new();
+    let heading_re = re(&HEADING, r"^(#{2,6})\s+(.+?)\s*$");
+    let mut out = String::with_capacity(markdown.len());
+    let mut skipping_level: Option<usize> = None;
+    for line in markdown.split_inclusive('\n') {
+        let trimmed = line.trim_end_matches(['\r', '\n']);
+        if let Some(h) = heading_re.captures(trimmed) {
+            let level = h[1].len();
+            let title = h[2].trim();
+            if level >= 3 && is_mobile_section(title) {
+                skipping_level = Some(skipping_level.map_or(level, |cur| cur.min(level)));
+                continue;
+            }
+            if skipping_level.is_some_and(|cur| level <= cur) {
+                skipping_level = None;
+            }
+        }
+        if skipping_level.is_none() {
+            out.push_str(line);
+        }
+    }
+    out
 }
 
 fn re(cell: &'static OnceLock<Regex>, pattern: &str) -> &'static Regex {
@@ -396,8 +435,52 @@ fn republished_entries(released: &HashSet<String>) -> Result<HashSet<String>> {
     )
 }
 
+/// Normalized desktop-section entries introduced by first-parent commits in
+/// `base_ref..head_ref` whose commit message carries `[skip desktop]`.
+/// Defense in depth: even if a `[skip desktop]` commit added a bullet under a
+/// desktop section instead of `### Mobile`, desktop snapshots still omit it.
+fn skip_desktop_entries_since(
+    base_ref: &str,
+    head_ref: &str,
+    released: &HashSet<String>,
+) -> HashSet<String> {
+    if base_ref.is_empty() {
+        return HashSet::new();
+    }
+    let Ok(commits) = git_lines(&[
+        "rev-list",
+        "--first-parent",
+        &format!("{base_ref}..{head_ref}"),
+    ]) else {
+        return HashSet::new();
+    };
+    let mut excluded = HashSet::new();
+    for commit in commits {
+        let Ok(message) = util::git(&root(), &["show", "-s", "--format=%B", &commit]) else {
+            continue;
+        };
+        if !has_marker(&message, SKIP_DESKTOP_MARKERS) {
+            continue;
+        }
+        let before = entries_from_sections(&nightly_candidate_sections(
+            &changelog_at(&format!("{commit}^")),
+            released,
+        ));
+        let after = entries_from_sections(&nightly_candidate_sections(
+            &changelog_at(&commit),
+            released,
+        ));
+        for entry in after.difference(&before) {
+            eprintln!("Excluding [skip desktop] entry from desktop notes: {entry}");
+            excluded.insert(entry.clone());
+        }
+    }
+    excluded
+}
+
 fn sections_added_since(
     base_ref: &str,
+    head_ref: &str,
     head_text: &str,
     extra_excluded: &HashSet<String>,
     released: &HashSet<String>,
@@ -407,6 +490,7 @@ fn sections_added_since(
         released,
     ));
     base.extend(republished_entries(released)?);
+    base.extend(skip_desktop_entries_since(base_ref, head_ref, released));
     base.extend(extra_excluded.iter().cloned());
     let published = Published::new(base);
     Ok(nightly_candidate_sections(head_text, released)
@@ -461,7 +545,10 @@ fn stable_notes(version: &str) -> Result<String> {
     if block.is_empty() {
         block = unreleased_block(&text);
     }
-    let sections = parse_sections(&block, 3);
+    let sections: Vec<Section> = parse_sections(&block, 3)
+        .into_iter()
+        .filter(|s| !is_mobile_section(&s.title) && !INTERNAL_SECTIONS.contains(&s.title.as_str()))
+        .collect();
     if sections
         .iter()
         .any(|s| SUMMARY_SECTIONS.contains(&s.title.as_str()))
@@ -569,7 +656,7 @@ fn nightly_notes(
     let sections = if previous_tag.is_empty() {
         nightly_candidate_sections(&text, &released)
     } else {
-        sections_added_since(previous_tag, &text, &excluded, &released)?
+        sections_added_since(previous_tag, "HEAD", &text, &excluded, &released)?
     };
     let heading = if first_snapshot {
         "Changes in this snapshot"
@@ -684,6 +771,14 @@ fn commits_opt_out_of_changelog(base: &str, head: &str) -> Result<bool> {
         .all(|m| has_marker(m, SKIP_CHANGELOG_MARKERS)))
 }
 
+fn commits_skip_desktop(base: &str, head: &str) -> Result<bool> {
+    let messages = commit_messages(base, head, true)?;
+    if messages.is_empty() {
+        return Ok(false);
+    }
+    Ok(messages.iter().all(|m| has_marker(m, SKIP_DESKTOP_MARKERS)))
+}
+
 pub fn is_user_facing_path(path: &str) -> bool {
     let normalized = path.replace('\\', "/");
     if not_user_facing(&normalized) {
@@ -702,24 +797,72 @@ fn all_player_facing_sections(text: &str) -> Vec<Section> {
         .collect()
 }
 
-/// Player-facing bullets present at `head` but not at `base`, wherever they
-/// land in the changelog: a single-push release sync moves curated notes
-/// from `Unreleased` straight under a freshly tagged version heading.
-fn changelog_added_entries(base: &str, head: &str) -> Result<Vec<String>> {
-    let base_entries = entries_from_sections(&all_player_facing_sections(&changelog_at(base)));
+fn all_mobile_sections(text: &str) -> Vec<Section> {
+    release_blocks(text)
+        .iter()
+        .flat_map(|b| {
+            parse_sections(&b.body, 3)
+                .into_iter()
+                .filter(|s| is_mobile_section(&s.title))
+        })
+        .collect()
+}
+
+struct AddedEntries {
+    /// Bullets newly present in desktop sections (including bullets moved in from mobile).
+    desktop_introduced: Vec<String>,
+    /// Genuinely new bullets added to desktop sections (absent from all base sections).
+    desktop_new: Vec<String>,
+    /// Genuinely new bullets added to mobile sections (absent from all base sections).
+    mobile_new: Vec<String>,
+}
+
+fn diff_changelog_entries(base_text: &str, head_text: &str) -> AddedEntries {
+    let base_desktop = entries_from_sections(&all_player_facing_sections(base_text));
+    let base_mobile = entries_from_sections(&all_mobile_sections(base_text));
+    let mut base_all = base_desktop.clone();
+    base_all.extend(base_mobile);
+
+    let head_desktop: Vec<String> = all_player_facing_sections(head_text)
+        .into_iter()
+        .flat_map(|s| s.entries)
+        .collect();
+    let desktop_introduced = head_desktop
+        .iter()
+        .filter(|e| !base_desktop.contains(&normalize_entry(e)))
+        .cloned()
+        .collect();
+    let desktop_new = head_desktop
+        .into_iter()
+        .filter(|e| !base_all.contains(&normalize_entry(e)))
+        .collect();
+    let mobile_new = all_mobile_sections(head_text)
+        .into_iter()
+        .flat_map(|s| s.entries)
+        .filter(|e| !base_all.contains(&normalize_entry(e)))
+        .collect();
+    AddedEntries {
+        desktop_introduced,
+        desktop_new,
+        mobile_new,
+    }
+}
+
+/// Player-facing bullets present at `head` but not at `base`, split into
+/// desktop sections and mobile-only sections (`### Mobile`, `### iOS`,
+/// `### Android`). Moving an existing bullet between sections does not count
+/// as a new entry.
+fn changelog_added_entries(base: &str, head: &str) -> Result<AddedEntries> {
+    let base_text = changelog_at(base);
     let head_text = if head == "HEAD" {
         changelog_text()?
     } else {
         changelog_at(head)
     };
-    Ok(all_player_facing_sections(&head_text)
-        .into_iter()
-        .flat_map(|s| s.entries)
-        .filter(|e| !base_entries.contains(&normalize_entry(e)))
-        .collect())
+    Ok(diff_changelog_entries(&base_text, &head_text))
 }
 
-fn check(base: &str, head: &str) -> Result<i32> {
+fn check(base: &str, head: &str, pr_title: &str) -> Result<i32> {
     let base = resolve_base(base)?;
     let files = git_lines(&["diff", "--name-only", &format!("{base}..{head}")])?;
     let user_facing: Vec<&String> = files.iter().filter(|p| is_user_facing_path(p)).collect();
@@ -738,11 +881,27 @@ fn check(base: &str, head: &str) -> Result<i32> {
         }
         return Ok(1);
     }
-    if changelog_added_entries(&base, head)?.is_empty() {
+    let added = changelog_added_entries(&base, head)?;
+    let skip_desktop =
+        has_marker(pr_title, SKIP_DESKTOP_MARKERS) || commits_skip_desktop(&base, head)?;
+    if skip_desktop && !added.desktop_introduced.is_empty() {
+        eprintln!(
+            "Commits or PR title carry [skip desktop], so changelog entries belong under ### Mobile, not desktop sections:"
+        );
+        for entry in &added.desktop_introduced {
+            eprintln!("- {entry}");
+        }
+        return Ok(1);
+    }
+    if added.desktop_new.is_empty() && added.mobile_new.is_empty() {
         eprintln!("CHANGELOG.md changed, but no new player-facing bullet was added.");
         return Ok(1);
     }
-    println!("Found new CHANGELOG.md entries for user-facing changes.");
+    if added.desktop_new.is_empty() {
+        println!("Found new mobile CHANGELOG.md entries for user-facing changes.");
+    } else {
+        println!("Found new CHANGELOG.md entries for user-facing changes.");
+    }
     Ok(0)
 }
 
@@ -775,6 +934,7 @@ fn should_build_nightly(args: &Args) -> Result<i32> {
     ));
     let sections = sections_added_since(
         &baseline,
+        &head,
         &changelog_text()?,
         &excluded,
         &released_versions(),
@@ -809,7 +969,7 @@ const USAGE: &str = "usage: release-notes <stable|nightly|should-build-nightly|c
   stable --version X.Y.Z --output FILE
   nightly [--previous-tag T] [--exclude-notes F] [--exclude-stable-notes F] [--first-snapshot] --output FILE
   should-build-nightly [--previous-tag T] [--latest-stable-tag T] [--exclude-notes F] [--exclude-stable-notes F] [--head REF]
-  check --base REF|auto [--head REF]
+  check --base REF|auto [--head REF] [--pr-title TEXT]
   check-size --input FILE --max-characters N";
 
 pub fn main(argv: &[String]) -> Result<i32> {
@@ -877,7 +1037,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
             let args = Args::parse(
                 rest,
                 &Spec {
-                    values: &["base", "head"],
+                    values: &["base", "head", "pr-title"],
                     flags: &[],
                 },
             )
@@ -885,6 +1045,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
             check(
                 &args.required("base").map_err(usage)?,
                 &args.string("head", "HEAD"),
+                &args.string("pr-title", ""),
             )
         }
         "check-size" => {
@@ -1021,5 +1182,84 @@ mod tests {
         assert_eq!(kept.len(), 2);
         assert_eq!(kept[0].entries.len(), 1);
         assert_eq!(kept[1].entries.len(), 1);
+    }
+
+    #[test]
+    fn mobile_sections_are_excluded_from_desktop_notes_and_kept_for_gate() {
+        let md = "# Changelog\n\n## Unreleased\n\n\
+            ### Added\n\n- **Desktop feature.**\n\n\
+            ### Mobile\n\n- **On iPhone and iPad, phone calls resume audio.**\n\n\
+            ### iOS\n\n- **VoiceOver reads keys.**\n\n\
+            ### Android\n\n- **Back gesture goes back.**\n\n\
+            ### Fixed\n\n- **Desktop fix.**\n\n\
+            ## 1.9.7 - 2026-11-21\n\n### Fixed\n\n- Old fix.\n";
+        let released: HashSet<String> = ["1.9.7".to_string()].into_iter().collect();
+        let desktop = nightly_candidate_sections(md, &released);
+        assert_eq!(desktop.len(), 2);
+        assert_eq!(desktop[0].title, "Added");
+        assert_eq!(desktop[1].title, "Fixed");
+
+        let mobile = all_mobile_sections(md);
+        assert_eq!(mobile.len(), 3);
+        assert_eq!(mobile[0].title, "Mobile");
+        assert_eq!(mobile[1].title, "iOS");
+        assert_eq!(mobile[2].title, "Android");
+
+        let stripped = strip_mobile_sections(md);
+        assert!(stripped.contains("Desktop feature."));
+        assert!(stripped.contains("Desktop fix."));
+        assert!(stripped.contains("## 1.9.7 - 2026-11-21"));
+        assert!(!stripped.contains("### Mobile"));
+        assert!(!stripped.contains("### iOS"));
+        assert!(!stripped.contains("### Android"));
+        assert!(!stripped.contains("phone calls resume audio"));
+        assert!(!stripped.contains("VoiceOver reads keys"));
+        assert!(!stripped.contains("Back gesture goes back"));
+    }
+
+    #[test]
+    fn strip_mobile_sections_leaves_desktop_only_changelog_unchanged() {
+        assert_eq!(strip_mobile_sections(CHANGELOG), CHANGELOG);
+    }
+
+    #[test]
+    fn strip_mobile_sections_removes_nested_mobile_subheadings() {
+        let doc = "\
+# Changelog
+
+## Unreleased
+
+### Fixed
+
+- **Desktop fix.**
+
+#### Android
+
+- **Android-only fix.**
+
+### Changed
+
+- **Desktop change.**
+";
+        let stripped = strip_mobile_sections(doc);
+        assert!(stripped.contains("Desktop fix."));
+        assert!(stripped.contains("Desktop change."));
+        assert!(!stripped.contains("#### Android"));
+        assert!(!stripped.contains("Android-only fix."));
+    }
+
+    #[test]
+    fn moving_existing_bullet_to_mobile_does_not_count_as_new() {
+        let base = "# Changelog\n\n## Unreleased\n\n### Fixed\n\n- **Existing bullet.**\n";
+        let moved = "# Changelog\n\n## Unreleased\n\n### Mobile\n\n- **Existing bullet.**\n";
+        let diff = diff_changelog_entries(base, moved);
+        assert!(diff.desktop_new.is_empty());
+        assert!(diff.mobile_new.is_empty());
+        assert!(diff.desktop_introduced.is_empty());
+
+        let with_new = "# Changelog\n\n## Unreleased\n\n### Mobile\n\n- **Existing bullet.**\n- **Brand new mobile fix.**\n";
+        let diff = diff_changelog_entries(base, with_new);
+        assert!(diff.desktop_new.is_empty());
+        assert_eq!(diff.mobile_new.len(), 1);
     }
 }
