@@ -26,10 +26,10 @@ impl SoundHold {
         use SoundEvent::*;
         use SoundHold::*;
         let next = match (self, event) {
-            (Free, SessionBegan) | (Both, CallEnded) => Session,
+            (Free, SessionBegan) => Session,
             (Free, CallBegan) | (Both, SessionEnded | BecameActive) => Call,
             (Session, CallBegan) | (Call, SessionBegan) => Both,
-            (Session, SessionEnded | BecameActive) | (Call, CallEnded) => Free,
+            (Session, SessionEnded | BecameActive) | (Call | Both, CallEnded) => Free,
             _ => self,
         };
         let notification = match (self.held(), next.held(), event) {
@@ -76,11 +76,15 @@ mod tests {
     }
 
     #[test]
-    fn a_call_and_session_interruption_cannot_release_each_others_hold() {
+    fn session_recovery_does_not_release_an_ongoing_call() {
         assert_eq!(Call.next(SessionBegan), (Both, None));
         assert_eq!(Session.next(CallBegan), (Both, None));
-        assert_eq!(Both.next(CallEnded), (Session, None));
         assert_eq!(Both.next(SessionEnded), (Call, None));
         assert_eq!(Both.next(BecameActive), (Call, None));
+    }
+
+    #[test]
+    fn the_last_call_ending_recovers_without_a_session_end_or_foreground_event() {
+        assert_eq!(Both.next(CallEnded), (Free, Some(AudioInterruptionEnded)));
     }
 }
