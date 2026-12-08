@@ -251,8 +251,14 @@ bookmarks usable.
       through the shift passes it as time (owner, 2026-10-18): the road,
       fuel and the break are worked out at once, the radio is left alone,
       and the player wakes parked at a stop, in under a second of real time
-      on an agent drive. Only the merge and the receiver's exit and gate
-      still run live, sped up. At any stop the co-driver fuels and takes the
+      on an agent drive. Snow and ice are passed too, at the speed the
+      weather holds the co-driver to, and so are chain law areas with
+      nothing to judge and the run to the receiver's gate when nothing on
+      the way is driven (2026-12-08). The merge still runs live, sped up,
+      and so do a scale that wants the truck in, a customs booth, a line
+      where the hours rules change, a chain law area in force or on a
+      Colorado carry corridor without chains, and chains. The game log
+      notes each slept shift's real seconds and the ticks driven live. At any stop the co-driver fuels and takes the
       break without the stop's menu: the pump sound and a line in the
       message log. The owner's listening pass on ride along and the wake-up
       summary is his to do. Career stats gains a Co-drivers list once a
@@ -1096,6 +1102,9 @@ Everything found before 2026-09-25 moved to
       game has no shoulder pull-over to make it there yet (2026-10-19).
 - [ ] A slept-through stretch judges whether a scale ahead is open at the
       time the jump starts, not when the truck would reach it (2026-10-19).
+- [ ] A slept-through stretch in bad weather is paced by the weather at
+      the start of each jump, for at most an hour of game time at a time,
+      not by the weather the truck would meet along it (2026-12-08).
 - [ ] One player's game stops responding every time they switch to
       another window (player report, 2026-10-21); it does not happen on the
       owner's machine. The game log now notes each focus change and names

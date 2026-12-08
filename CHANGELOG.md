@@ -194,6 +194,7 @@
 
 ### Fixed
 
+- **A slept co-driver shift passes in seconds in snow, on ice and over mountain passes.** The run to the receiver's gate does too.
 - **Company drivers can wait out a CDL suspension from the home-time menu.**
 - **Company drivers who park at home stay on home time until the truck reaches the terminal.**
 - **Local company drivers are paid for the empty drive to pick up a relayed load.**
