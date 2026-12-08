@@ -279,6 +279,10 @@ impl Trip {
             .set_route(&self.route, &self.leg_starts);
         let (_, crossings) = self.compute_timezone_crossings();
         self.timezone_crossings = crossings;
+        // Before anything that reads a limit, as in `Trip::new`.
+        self.town_ends = self.place_town_ends();
+        self.through_towns = self.place_through_towns();
+        self.sync_traffic_held_road();
         self.stops = self.place_stops();
         self.zones = self.place_zones();
         self.traffic_pressures = self.place_traffic_pressures();
@@ -294,6 +298,7 @@ impl Trip {
         self.chain_law_areas = self.place_chain_law_areas();
         self.posts = self.place_enforcement_posts();
         self.curves = self.place_curves();
+        self.drop_through_town_bends();
     }
 
     /// Where live weather reads a wind-rule crossing on this leg: the leg's

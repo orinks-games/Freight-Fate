@@ -336,17 +336,8 @@ impl DrivingState {
         // Speed control does the driving. The co-driver brings the truck up
         // near the posted limit, sets the cruise there, and taps the set
         // speed up when the limit rises.
-        let (posted, zone) = self.trip.speed_limit_at(self.trip.position_mi);
-        // In weather that takes grip or sight, the co-driver brings the
-        // truck up to what the weather allows, not the posted limit, the
-        // same cap the cruise holds: pressing on to the limit only had the
-        // cruise brake it back down.
-        let effects = self.trip.weather.effects();
-        let limit = if effects.is_adverse() {
-            posted.min(effects.safe_speed_mph)
-        } else {
-            posted
-        };
+        let (_, zone) = self.trip.speed_limit_at(self.trip.position_mi);
+        let limit = self.co_driver_hold_mph(self.trip.position_mi);
         let near_limit = speed >= (limit - CRUISE_SET_MARGIN_MPH).max(3.0);
         let armed = self.keeper_mph.is_some() || self.cruise_mph.is_some();
         // A light, sign or yield the assist has taken, or a deceleration
@@ -706,6 +697,20 @@ impl DrivingState {
         self.pilot_drop_plan(pilot);
         if purpose == StopPurpose::ShiftEnd {
             self.team_shift_event(TeamShiftEvent::LotOutOfReach);
+        }
+    }
+
+    /// The speed the co-driver holds at `mile`: the posted limit, or what
+    /// the weather allows where it takes grip or sight, the same cap the
+    /// cruise holds. Pressing on to the limit in weather only had the cruise
+    /// brake the truck back down. A slept shift's jump is paced by it too.
+    pub(crate) fn co_driver_hold_mph(&mut self, mile: f64) -> f64 {
+        let (posted, _) = self.trip.speed_limit_at(mile);
+        let effects = self.trip.weather.effects();
+        if effects.is_adverse() {
+            posted.min(effects.safe_speed_mph)
+        } else {
+            posted
         }
     }
 

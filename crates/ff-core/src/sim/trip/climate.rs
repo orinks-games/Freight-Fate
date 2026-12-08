@@ -1,4 +1,5 @@
-//! Which climate row the simulated temperature reads along the route.
+//! Which climate row the simulated temperature reads along the route, and
+//! putting the weather at the truck.
 
 use super::Trip;
 use crate::data::climate::climate_region;
@@ -35,5 +36,25 @@ impl Trip {
             .and_then(|c| self.world.cities.get(c))
             .map(|c| c.climate().to_string())
             .unwrap_or_else(|| self.region_at(mile))
+    }
+
+    /// Put the weather where the truck is: its region, live service,
+    /// climate and city. The frame update calls it, and so does a slept
+    /// shift's jump before it moves the weather clock.
+    pub fn place_weather(&mut self) {
+        let region = self.region_at(self.position_mi);
+        self.weather.set_region(&region);
+        let service = self.live_weather_service(self.position_mi);
+        self.weather.set_live_service(service);
+        let climate = self.climate_at(self.position_mi);
+        self.weather.set_climate(&climate);
+        if let Some((weather_key, lat, lon)) = self.weather_location() {
+            let previous_weather_key = self.weather.city.clone();
+            let location_changed = previous_weather_key.as_deref() != Some(weather_key.as_str());
+            if location_changed && previous_weather_key.is_some() {
+                self.weather_location_refreshing = true;
+            }
+            self.weather.set_city(&weather_key, lat, lon);
+        }
     }
 }

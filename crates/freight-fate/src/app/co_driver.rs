@@ -38,6 +38,9 @@ pub struct CoDriverHands {
     pub player_depth: Option<usize>,
     beat_s: f64,
     moves: u32,
+    /// A slept shift under way: when it started, in real time, and the
+    /// ticks run live since.
+    slept: Option<(Instant, u64)>,
 }
 
 fn find_drive(states: &[SharedState]) -> Option<SharedState> {
@@ -74,6 +77,7 @@ impl App {
     /// The co-driver's move this tick, if they hold the wheel.
     pub(crate) fn co_driver_step(&mut self, dt: f64) {
         if !self.ctx.co_driver_away {
+            self.log_slept_shift();
             self.co_driver = CoDriverHands::default();
             return;
         }
@@ -176,6 +180,7 @@ impl App {
             return;
         }
         let dt = 1.0 / FPS as f64;
+        self.co_driver.slept.get_or_insert((Instant::now(), 0));
         self.co_driver_sleep_ahead();
         let started = Instant::now();
         for _ in 0..FAST_FORWARD_TICKS {
@@ -186,6 +191,21 @@ impl App {
                 break;
             }
             self.fast_forward_tick(dt);
+        }
+        if !self.ctx.co_driver_fast_forward {
+            self.log_slept_shift();
+        }
+    }
+
+    /// One line for a slept shift that has ended: the real seconds it took
+    /// and the ticks run live, so a tester's log shows at once whether a
+    /// shift was slow and how much of it was driven.
+    fn log_slept_shift(&mut self) {
+        if let Some((started, ticks)) = self.co_driver.slept.take() {
+            log::info!(
+                "[co-driver] slept shift over after {:.1} real seconds, {ticks} ticks driven live",
+                started.elapsed().as_secs_f64()
+            );
         }
     }
 
@@ -212,6 +232,9 @@ impl App {
     /// and none of the frame's other work (controller repeat, speech,
     /// audio fades, presence), which keeps to the real frame.
     fn fast_forward_tick(&mut self, dt: f64) {
+        if let Some((_, ticks)) = self.co_driver.slept.as_mut() {
+            *ticks += 1;
+        }
         self.co_driver_step(dt);
         if let Some(state) = self.ctx.state() {
             state.borrow_mut().update(&mut self.ctx, dt);
