@@ -397,6 +397,10 @@ frameworks it and SDL2 need, plus clang's iOS runtime for `@available` checks.
   Bluetooth device going away, pauses it too. Coming back reads the pause
   menu from its title; any other screen reads its focused row again. The
   rules are `ff_core::app_lifecycle`.
+- VoiceOver's Direct Touch is off while a call or sound interruption is in
+  progress, or while the game is inactive. It is available again when the
+  game is active and neither the interruption nor an open text field or
+  keyboard is in the way. iOS controls focus and gestures on the call screen.
 - Going to the background saves the career, with the drive in progress
   where it was, so iOS ending the app there loses nothing: Continue resumes
   the drive at that spot, parked. When the app comes back the save points at
@@ -438,6 +442,12 @@ frameworks it and SDL2 need, plus clang's iOS runtime for `@available` checks.
   again and Continue: the drive resumes where it was, not at the last stop.
 
 - Test with VoiceOver on and off; on iOS 17 or later, confirm direct touch is silent when the screen is touched.
+- With VoiceOver on and Other apps' audio set to Keeps playing, receive a
+  call while the game is in front. Answer from the banner using VoiceOver,
+  hang up and check that game gestures work again. Repeat with Other apps'
+  audio set to Pauses, and answer with VoiceOver's two-finger double tap.
+  Open Control Center or the app switcher and return; game gestures should
+  work again without taking over system gestures while away.
 - With VoiceOver on, focus the Freight Fate touch area in the main menu and in Settings. It is not announced as adjustable.
 - Help and practice say the core rule first: a flick is one step, a swipe and hold is continuous.
 - At the centre, corners and every edge: swipe up and hold for gas, lift and hear the truck coast; swipe down and hold for brake. Edge strokes must not open Control Center, Notification Center or the app switcher on the first swipe.

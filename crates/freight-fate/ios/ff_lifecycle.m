@@ -53,6 +53,9 @@ enum {
 static int32_t (*ff_sound_event)(int32_t);
 static int32_t (*ff_sound_held)(void);
 
+// ff_touch.m; the sound notifications and CallKit delegate run on main.
+void ff_touch_update_sound_hold(int32_t held);
+
 #define FF_LIFECYCLE_CAPACITY 32
 
 static int32_t ff_lifecycle_queue[FF_LIFECYCLE_CAPACITY];
@@ -77,6 +80,7 @@ static void ff_lifecycle_push(int32_t code) {
 
 static void ff_sound_update(int32_t event) {
     int32_t code = ff_sound_event(event);
+    ff_touch_update_sound_hold(ff_sound_held());
     if (code >= 0) {
         ff_lifecycle_push(code);
     }

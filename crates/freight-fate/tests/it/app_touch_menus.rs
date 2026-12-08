@@ -40,9 +40,8 @@ fn last_line(app: &TestApp) -> String {
 #[test]
 fn ios_touch_surface_allows_direct_touch_without_exposing_a_slider() {
     let bridge = include_str!("../../ios/ff_touch.m");
-    assert!(
-        bridge.contains("self.accessibilityTraits = UIAccessibilityTraitAllowsDirectInteraction;")
-    );
+    assert!(bridge.contains("traits | UIAccessibilityTraitAllowsDirectInteraction"));
+    assert!(bridge.contains("traits & ~UIAccessibilityTraitAllowsDirectInteraction"));
     for symbol in [
         "UIAccessibilityTraitAdjustable",
         "accessibilityIncrement",
