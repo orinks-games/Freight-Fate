@@ -13,6 +13,8 @@ use freight_fate::states::driving_team::overlay::{overlay_move, OverlayMove};
 use freight_fate::states::driving_team::pilot::StopPurpose;
 use freight_fate::states::driving_team::TeamMode;
 
+use crate::states_driving_team_sleep_jump::a_scale_wanting_the_truck_in;
+
 const DT: f64 = 1.0 / 60.0;
 
 const INTRO: &str = "This load is long enough to share with a co-driver.";
@@ -344,7 +346,10 @@ fn taking_the_wheel_back_from_a_slept_shift_reads_the_wake_summary() {
     // have the wheel.", leaving the shift's miles, fuel and customs unsaid.
     let mut harness = quiet_drive("Team Wake Self");
     hand_over_after(&mut harness, 600.0, TeamMode::SleepThrough);
-    harness.with_drive(|d, _| {
+    harness.with_drive(|d, ctx| {
+        // Short of the receiver's gate, where the shift would end.
+        let exit = d.destination_exit_stop(ctx).expect("a receiver's exit");
+        a_scale_wanting_the_truck_in(d, exit.at_mi - 15.0);
         d.truck_mut().start_engine();
         d.truck_mut().set_air_ready(false);
         d.truck_mut().parking_brake = false;

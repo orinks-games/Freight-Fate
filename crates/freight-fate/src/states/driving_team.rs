@@ -35,6 +35,7 @@ pub mod settle;
 pub mod shift;
 pub mod shoulder;
 pub mod sleep_ahead;
+mod sleep_gate;
 pub mod stop_work;
 
 use serde_json::{json, Map, Value};

@@ -198,20 +198,7 @@ impl Trip {
         let game_min = dt * scale / 60.0;
         self.last_frame_game_min = game_min;
         self.game_minutes += game_min;
-        let region = self.region_at(self.position_mi);
-        self.weather.set_region(&region);
-        let service = self.live_weather_service(self.position_mi);
-        self.weather.set_live_service(service);
-        let climate = self.climate_at(self.position_mi);
-        self.weather.set_climate(&climate);
-        if let Some((weather_key, lat, lon)) = self.weather_location() {
-            let previous_weather_key = self.weather.city.clone();
-            let location_changed = previous_weather_key.as_deref() != Some(weather_key.as_str());
-            if location_changed && previous_weather_key.is_some() {
-                self.weather_location_refreshing = true;
-            }
-            self.weather.set_city(&weather_key, lat, lon);
-        }
+        self.place_weather();
         let changed = self.weather.update_paced(game_min, dt / 60.0);
         let source_status = self.weather.source_status();
         let imperial = self.imperial();
