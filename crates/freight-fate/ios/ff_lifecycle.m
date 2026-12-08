@@ -14,8 +14,9 @@
 //   with others, so music or a podcast from another app keeps playing under
 //   the game; off, starting the game stops it. The setting can change while
 //   the game runs (`ff_lifecycle_set_mix`).
-// - An interruption (a call, an alarm, Siri) and a lost output (headphones
-//   out, a Bluetooth device gone) are queued for the game loop as event
+// - Interruptions hold the game's output from the notification itself.
+//   CallKit also watches for calls that don't interrupt a mixing session.
+//   Interruptions and lost outputs are queued for the game loop as event
 //   codes, in the order of `AppEvent::ALL`.
 // - Entering the background asks iOS for extra time, which the game ends
 //   once its background save is written (`ff_lifecycle_background_saved`).
@@ -29,6 +30,7 @@
 //   ended, synchronously, because nothing runs after that notification.
 
 #import <AVFoundation/AVFoundation.h>
+#import <CallKit/CallKit.h>
 #import <UIKit/UIKit.h>
 #import <os/lock.h>
 #import <stdatomic.h>
@@ -36,10 +38,20 @@
 // Codes, matching `AppEvent::ALL`'s order.
 enum {
     FF_DID_BECOME_ACTIVE = 3,
-    FF_AUDIO_INTERRUPTION_BEGAN = 4,
-    FF_AUDIO_INTERRUPTION_ENDED = 5,
     FF_OUTPUT_DEVICE_LOST = 6,
 };
+
+// Codes for the Rust sound hold, separate from the game-loop events.
+enum {
+    FF_SOUND_SESSION_BEGAN,
+    FF_SOUND_SESSION_ENDED,
+    FF_SOUND_CALL_BEGAN,
+    FF_SOUND_CALL_ENDED,
+    FF_SOUND_BECAME_ACTIVE,
+};
+
+static int32_t (*ff_sound_event)(int32_t);
+static int32_t (*ff_sound_held)(void);
 
 #define FF_LIFECYCLE_CAPACITY 32
 
@@ -62,6 +74,47 @@ static void ff_lifecycle_push(int32_t code) {
     }
     os_unfair_lock_unlock(&ff_lifecycle_lock);
 }
+
+static void ff_sound_update(int32_t event) {
+    int32_t code = ff_sound_event(event);
+    if (code >= 0) {
+        ff_lifecycle_push(code);
+    }
+}
+
+static BOOL ff_interruption_was_suspension(NSDictionary *info) {
+    // This notification can arrive after iOS has already made the app active.
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+    if (@available(iOS 16.0, *)) {
+        return NO;
+    } else if (@available(iOS 14.5, *)) {
+        NSNumber *reason = info[AVAudioSessionInterruptionReasonKey];
+        return reason.unsignedIntegerValue == AVAudioSessionInterruptionReasonAppWasSuspended;
+    }
+    return [info[AVAudioSessionInterruptionWasSuspendedKey] boolValue];
+#pragma clang diagnostic pop
+}
+
+@interface FFCallObserver : NSObject <CXCallObserverDelegate>
+- (void)syncCalls:(CXCallObserver *)observer;
+@end
+
+@implementation FFCallObserver
+- (void)syncCalls:(CXCallObserver *)observer {
+    for (CXCall *call in observer.calls) {
+        if (!call.hasEnded) {
+            ff_sound_update(FF_SOUND_CALL_BEGAN);
+            return;
+        }
+    }
+    ff_sound_update(FF_SOUND_CALL_ENDED);
+}
+
+- (void)callObserver:(CXCallObserver *)observer callChanged:(__unused CXCall *)call {
+    [self syncCalls:observer];
+}
+@end
 
 int32_t ff_lifecycle_next(void) {
     int32_t code = -1;
@@ -114,6 +167,9 @@ static void ff_lifecycle_apply_category(int32_t mix) {
                         error:&error]) {
         NSLog(@"Freight Fate: the sound session category was refused: %@", error);
     }
+    if (ff_sound_held()) {
+        return;
+    }
     error = nil;
     if (![session setActive:YES error:&error]) {
         NSLog(@"Freight Fate: the sound session would not start: %@", error);
@@ -128,7 +184,17 @@ void ff_lifecycle_set_mix(int32_t mix) {
     }
 }
 
-void ff_lifecycle_install(void (*terminating)(void), int32_t mix) {
+void ff_lifecycle_install(void (*terminating)(void),
+                          int32_t (*sound_event)(int32_t),
+                          int32_t (*sound_held)(void),
+                          int32_t mix) {
+    ff_sound_event = sound_event;
+    ff_sound_held = sound_held;
+    CXCallObserver *calls = [CXCallObserver new];
+    FFCallObserver *callDelegate = [FFCallObserver new];
+    [calls setDelegate:callDelegate queue:dispatch_get_main_queue()];
+    [callDelegate syncCalls:calls];
+
     AVAudioSession *session = AVAudioSession.sharedInstance;
     ff_lifecycle_apply_category(mix);
 
@@ -143,6 +209,8 @@ void ff_lifecycle_install(void (*terminating)(void), int32_t mix) {
                         object:nil
                          queue:main
                     usingBlock:^(__unused NSNotification *note) {
+                        [callDelegate syncCalls:calls];
+                        ff_sound_update(FF_SOUND_BECAME_ACTIVE);
                         if (atomic_exchange(&ff_seen, 1) == 0) {
                             ff_lifecycle_push(FF_DID_BECOME_ACTIVE);
                         }
@@ -152,10 +220,16 @@ void ff_lifecycle_install(void (*terminating)(void), int32_t mix) {
                          queue:main
                     usingBlock:^(NSNotification *note) {
                         NSNumber *type = note.userInfo[AVAudioSessionInterruptionTypeKey];
+                        if (type == nil) {
+                            return;
+                        }
                         if (type.unsignedIntegerValue == AVAudioSessionInterruptionTypeBegan) {
-                            ff_lifecycle_push(FF_AUDIO_INTERRUPTION_BEGAN);
-                        } else {
-                            ff_lifecycle_push(FF_AUDIO_INTERRUPTION_ENDED);
+                            if (!ff_interruption_was_suspension(note.userInfo)) {
+                                ff_sound_update(FF_SOUND_SESSION_BEGAN);
+                            }
+                        } else if (type.unsignedIntegerValue ==
+                                   AVAudioSessionInterruptionTypeEnded) {
+                            ff_sound_update(FF_SOUND_SESSION_ENDED);
                         }
                     }];
     [center addObserverForName:AVAudioSessionRouteChangeNotification

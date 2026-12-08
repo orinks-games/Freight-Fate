@@ -1,7 +1,7 @@
 //! A phone app leaving and coming back: the actions of
 //! [`ff_core::app_lifecycle`], applied to the game.
 //!
-//! The place lives on [`App`], moved only by [`App::handle_app_event`]. The
+//! The place lives on [`GameContext`], moved only by [`App::handle_app_event`]. The
 //! platform's notifications reach it as [`InputEvent::App`]: SDL's four app
 //! events on both phones (translated in `sdl_shell`), and on iOS the sound
 //! session's interruptions and lost outputs from `ios/ff_lifecycle.m`. The
@@ -14,8 +14,11 @@ use std::time::{Duration, Instant};
 use ff_core::app_lifecycle::{AppAction, AppEvent, AppLifecycle, AppPlace};
 use serde_json::Value;
 
-use super::App;
+use super::{App, GameContext};
 use crate::states::driving::DrivingState;
+
+#[cfg(any(target_os = "ios", test))]
+mod sound_hold;
 
 /// When the app started without being on screen, set once at boot.
 static LAUNCHED_OUT_OF_SIGHT: OnceLock<Instant> = OnceLock::new();
@@ -94,9 +97,13 @@ fn open_when<T>(
 /// should resume; without the wake the output waited out its stall check,
 /// up to 16 s after a long call.
 fn wake_sound() {
+    if native::sound_held() {
+        return;
+    }
     native::wake_audio();
     crate::audio::wake_output();
     crate::speech::wake_builtin_voice_output();
+    native::resume_output();
 }
 
 /// The save put down as the app reached the background, and the one it
@@ -109,33 +116,48 @@ pub(crate) struct BackgroundSave {
     stop: Option<Value>,
 }
 
+impl GameContext {
+    pub(crate) fn sound_held(&self) -> bool {
+        self.app_lifecycle.sound_taken || native::sound_held()
+    }
+}
+
 impl App {
     /// Where the app is, for the agent server's `status`.
     pub fn app_place(&self) -> AppPlace {
-        self.app_lifecycle.place
+        self.ctx.app_lifecycle.place
     }
 
     /// The place and whether the system holds the sound, for `status`.
     pub fn app_lifecycle(&self) -> AppLifecycle {
-        self.app_lifecycle
+        self.ctx.app_lifecycle
     }
 
     /// One platform notification, through the place's transition.
     pub(crate) fn handle_app_event(&mut self, event: AppEvent) {
-        let (next, actions) = self.app_lifecycle.next(event);
+        let (mut next, actions) = self.ctx.app_lifecycle.next(event);
+        let sound_held = native::sound_held();
+        if sound_held {
+            next.sound_taken = true;
+        }
         log::info!(
             "app lifecycle: {} while {} -> {}",
             event.key(),
-            self.app_lifecycle.key(),
+            self.ctx.app_lifecycle.key(),
             next.key()
         );
-        let first_sight = self.app_lifecycle.place == AppPlace::Launching;
-        self.app_lifecycle = next;
+        let first_sight = self.ctx.app_lifecycle.place == AppPlace::Launching;
+        self.ctx.app_lifecycle = next;
+        if event == AppEvent::AudioInterruptionBegan {
+            self.ctx.speech.stop();
+        }
         let since_launch = LAUNCHED_OUT_OF_SIGHT
             .get()
             .map_or(Duration::MAX, Instant::elapsed);
         for &action in actions {
-            if first_sight && !runs_on_first_sight(action, since_launch) {
+            if (sound_held && action == AppAction::ReadScreenAgain)
+                || (first_sight && !runs_on_first_sight(action, since_launch))
+            {
                 continue;
             }
             self.apply_app_action(action);
@@ -256,8 +278,21 @@ fn parked(mut snapshot: Value) -> Value {
 /// The iOS sound session and background time (`ios/ff_lifecycle.m`).
 #[cfg(target_os = "ios")]
 pub(crate) mod native {
+    use std::sync::Mutex;
+
+    use ff_core::app_lifecycle::AppEvent;
+
+    use super::sound_hold::{SoundEvent, SoundHold};
+
+    static SOUND_HOLD: Mutex<SoundHold> = Mutex::new(SoundHold::Free);
+
     extern "C" {
-        fn ff_lifecycle_install(terminating: extern "C" fn(), mix: i32);
+        fn ff_lifecycle_install(
+            terminating: extern "C" fn(),
+            sound_event: extern "C" fn(i32) -> i32,
+            sound_held: extern "C" fn() -> i32,
+            mix: i32,
+        );
         fn ff_lifecycle_set_mix(mix: i32);
         fn ff_lifecycle_next() -> i32;
         fn ff_lifecycle_background_saved();
@@ -271,13 +306,58 @@ pub(crate) mod native {
         crate::problem_reports::end_session();
     }
 
+    extern "C" fn sound_event(code: i32) -> i32 {
+        let event = match code {
+            0 => SoundEvent::SessionBegan,
+            1 => SoundEvent::SessionEnded,
+            2 => SoundEvent::CallBegan,
+            3 => SoundEvent::CallEnded,
+            4 => SoundEvent::BecameActive,
+            _ => return -1,
+        };
+        let mut hold = SOUND_HOLD.lock().expect("iOS sound hold");
+        let (next, notification) = hold.next(event);
+        *hold = next;
+        if next.held() {
+            crate::audio::set_output_suspended(true);
+            crate::speech::set_voice_output_suspended(true);
+        }
+        notification
+            .and_then(|event| {
+                AppEvent::ALL
+                    .iter()
+                    .position(|&candidate| candidate == event)
+            })
+            .map_or(-1, |code| code as i32)
+    }
+
+    pub(super) fn sound_held() -> bool {
+        SOUND_HOLD.lock().expect("iOS sound hold").held()
+    }
+
+    extern "C" fn sound_held_for_native() -> i32 {
+        i32::from(sound_held())
+    }
+
+    pub(super) fn resume_output() {
+        crate::audio::set_output_suspended(false);
+        crate::speech::set_voice_output_suspended(false);
+    }
+
     /// Set the sound session to play through the silent switch, mixed with
     /// other apps' sound when `mix` is set, and watch for interruptions and
     /// lost outputs. Before the audio engine opens.
     pub(crate) fn install(mix: bool) {
         // SAFETY: called once on the main thread before the game loop; UIKit
         // keeps the function pointer for the life of the app.
-        unsafe { ff_lifecycle_install(terminating, i32::from(mix)) };
+        unsafe {
+            ff_lifecycle_install(
+                terminating,
+                sound_event,
+                sound_held_for_native,
+                i32::from(mix),
+            )
+        };
     }
 
     /// Mix with other apps' sound, or stop it, from now on.
@@ -332,6 +412,10 @@ mod native {
     }
     pub(super) fn background_saved() {}
     pub(super) fn wake_audio() {}
+    pub(super) fn sound_held() -> bool {
+        false
+    }
+    pub(super) fn resume_output() {}
     pub(super) fn set_mix(_mix: bool) {}
 }
 

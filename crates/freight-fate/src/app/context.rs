@@ -134,6 +134,7 @@ pub struct AwardedAchievement {
 pub struct GameContext {
     pub speech: Box<dyn SpeechSink>,
     pub audio: Box<dyn Audio>,
+    pub(super) app_lifecycle: ff_core::app_lifecycle::AppLifecycle,
     pub controller: ControllerManager,
     /// Tilt steering: the motion sensor's reading and the machine it feeds.
     pub tilt: super::tilt::TiltInput,
@@ -307,6 +308,7 @@ impl GameContext {
         Self {
             speech: parts.speech,
             audio: parts.audio,
+            app_lifecycle: super::lifecycle::at_launch(),
             controller: parts.controller,
             tilt: super::tilt::TiltInput::default(),
             bindings: KeyBindings::from_settings(&parts.settings),

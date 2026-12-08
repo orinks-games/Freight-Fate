@@ -221,9 +221,6 @@ pub struct App {
     /// The watch that logs a frame part holding the loop (see
     /// `app::loop_watch`); only the windowed loop starts one.
     loop_watch: Option<loop_watch::LoopWatch>,
-    /// Where a phone app is (`ff_core::app_lifecycle`); moved only by
-    /// `handle_app_event`.
-    app_lifecycle: ff_core::app_lifecycle::AppLifecycle,
     /// The drive saved as the app reached the background, until it returns.
     background_save: Option<lifecycle::BackgroundSave>,
 }
@@ -936,7 +933,6 @@ impl App {
             key_probe: None,
             co_driver: co_driver::CoDriverHands::default(),
             loop_watch: None,
-            app_lifecycle: lifecycle::at_launch(),
             background_save: None,
         }
     }

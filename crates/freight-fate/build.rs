@@ -106,6 +106,7 @@ fn link_prism_system_libraries() {
             "UIKit",
             "AVFoundation",
             "AudioToolbox",
+            "CallKit",
             "CoreAudio",
             "CoreBluetooth",
             "CoreFoundation",

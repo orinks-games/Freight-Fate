@@ -305,6 +305,9 @@ impl PauseMenuState {
     }
 
     fn hand_over(&mut self, ctx: &mut GameContext, mode: TeamMode) {
+        if ctx.sound_held() {
+            return;
+        }
         let line = self
             .drive()
             .with(ctx, |d, ctx| {
@@ -319,6 +322,9 @@ impl PauseMenuState {
     }
 
     fn take_the_wheel_back(&mut self, ctx: &mut GameContext) {
+        if ctx.sound_held() {
+            return;
+        }
         self.drive().with(ctx, |d, ctx| d.take_wheel_back(ctx));
         ctx.audio.play("ui/unpause");
         ctx.resume_event_speech();
