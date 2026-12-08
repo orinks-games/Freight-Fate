@@ -97,6 +97,8 @@ pub use hearken::speech::capture::{
     SpokenEntry,
 };
 pub use hearken::speech::live::{Speech, SpeechConfig};
+#[cfg(target_os = "ios")]
+pub(crate) use hearken::speech::set_output_suspended as set_voice_output_suspended;
 pub use hearken::speech::threaded::ThreadedSpeech;
 pub use hearken::speech::{
     PreviewFeature, SpeechEnv, SpeechSink, VoiceReport, BUILTIN_BACKEND, EVENT_BACKEND,

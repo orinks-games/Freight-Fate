@@ -56,6 +56,8 @@ pub use hearken_backend::{headless_requested, HearkenBackend, HearkenEngineBand}
 // The device-free decode check, used by the smoke run and the music picker.
 pub use hearken::audio::{probe_clip, ClipInfo};
 // The system gave the sound back: a silent output reopens at once.
+#[cfg(target_os = "ios")]
+pub(crate) use hearken::audio::set_output_suspended;
 pub use hearken::audio::{output_wakes, wake_output};
 pub use hearken_radio::radio_stream_options;
 pub use null::NullBackend;

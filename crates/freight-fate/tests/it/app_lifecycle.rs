@@ -470,3 +470,13 @@ fn the_sound_is_woken_after_a_call() {
     assert!(freight_fate::audio::output_wakes() > before);
     app.shutdown();
 }
+
+#[test]
+fn an_interruption_stops_an_utterance_even_if_the_app_already_resigned() {
+    let mut app = TestApp::new();
+    send(&mut app, &[AppEvent::WillResignActive]);
+    let before = app.speech().stop_calls();
+    send(&mut app, &[AppEvent::AudioInterruptionBegan]);
+    assert!(app.speech().stop_calls() > before);
+    app.shutdown();
+}
