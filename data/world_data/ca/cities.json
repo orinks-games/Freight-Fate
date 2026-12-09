@@ -4512,6 +4512,26 @@
           "lat": 49.13105,
           "lon": -123.91922,
           "source_note": "Read: Petro-Canada Petro-Pass commercial cardlock at 30 Maki Road, Nanaimo BC, open 24/7, OpenStreetMap way 671303463 in the OpenStreetMap planet file of 2026-11-30 (operator page https://www.petro-canada.ca/en/business/petro-pass-near-me/30-maki-road-nanaimo). Diesel fuel pin for trucks; truck parking spaces not read."
+        },
+        {
+          "name": "Costco Nanaimo (6700 Island Highway North)",
+          "type": "retail_distribution",
+          "lat": 49.23712,
+          "lon": -124.04424,
+          "ships": [],
+          "receives": [
+            "food",
+            "retail",
+            "refrigerated",
+            "general"
+          ],
+          "cargo": [
+            "food",
+            "retail",
+            "refrigerated",
+            "general"
+          ],
+          "source_note": "Read: Costco Wholesale warehouse 155 at 6700 Island Highway North, Nanaimo BC (https://www.costco.ca/w/-/bc/nanaimo/155, read 2026-12-09). Pin is the centre of OpenStreetMap way 169520476 (building=warehouse, brand Costco) in the OpenStreetMap planet file of 2026-11-30. Receive-only big-box retail, as Costco Prince George."
         }
       ]
     },
@@ -4547,6 +4567,26 @@
           "lat": 49.24417,
           "lon": -124.80812,
           "source_note": "Read: Chevron fuel station at 3714 3rd Avenue, Port Alberni BC, diesel, open 24/7, OpenStreetMap way 1264994053 in the OpenStreetMap planet file of 2026-11-30. No cardlock is mapped in Port Alberni; this is the diesel fuel pin. Truck parking spaces not read."
+        },
+        {
+          "name": "Walmart Supercentre Port Alberni (3355 Johnston Road)",
+          "type": "retail_distribution",
+          "lat": 49.26808,
+          "lon": -124.78226,
+          "ships": [],
+          "receives": [
+            "food",
+            "retail",
+            "refrigerated",
+            "general"
+          ],
+          "cargo": [
+            "food",
+            "retail",
+            "refrigerated",
+            "general"
+          ],
+          "source_note": "Read: Walmart Supercentre store 1018 at 3355 Johnston Road, Port Alberni BC (https://www.walmart.ca/en/store/1018, read 2026-12-09). Pin is the centre of OpenStreetMap way 367322072 (shop=supermarket, operator Walmart, ref 1018) in the OpenStreetMap planet file of 2026-11-30. Receive-only big-box retail and grocery."
         }
       ]
     },
