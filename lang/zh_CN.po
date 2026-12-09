@@ -7147,6 +7147,13 @@ msgid ""
 "Apply to a carrier first: a leased-on tractor is leased to a carrier."
 msgstr "请先申请承运商：挂靠的牵引车要租给承运商。"
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid ""
+"Hold a clear {licence}: no lessor puts a suspended or disqualified driver "
+"in a truck."
+msgstr "持有状态良好的{licence}：没有哪个出租方会让被暂扣或被取消资格的司机上车。"
+
 msgid ""
 "Hold a clear CDL: no lessor puts a suspended or disqualified driver in a "
 "truck."
@@ -7447,6 +7454,11 @@ msgid ""
 "You now hold both the tank vehicle and hazmat endorsements, the X "
 "combination on a real license. Bulk fuel freight is open."
 msgstr "你现在同时持有罐式车辆和危险品驾照签注，也就是真实驾照上的X组合签注。散装燃油货物已开放。"
+
+msgid ""
+"You now hold tank training and the dangerous goods certificate. Bulk fuel "
+"freight is open."
+msgstr "你现在已完成罐式车辆培训，并持有危险品培训证书。散装燃油货物已开放。"
 
 #. placeholders: {gate_label}
 msgid "Reminder: you hold a new {gate_label}."
@@ -8112,6 +8124,23 @@ msgstr "公司司机最高职级。"
 msgid "The top of the company-driver ladder."
 msgstr "公司司机路线的最高一级。"
 
+msgid ""
+"Dispatch now lets you choose your own loads from the board, with more "
+"machinery, construction, and bulk opportunities."
+msgstr "调度现在允许你在调度板上自己挑货，机械、建材和散货的机会也更多。"
+
+msgid ""
+"Senior company-driver status, the dispatch board grows to seven offers per "
+"visit, and the dangerous goods course opens under Licenses and training."
+msgstr "资深公司司机身份，调度板每次增加到七个报价，危险品课程在驾照与培训中开放。"
+
+msgid ""
+"The owner-operator buy-in opens once its other requirements are met: you "
+"buy a tractor of your own and haul for the carrier as a leased-on "
+"owner-operator. Port pass enrollment opens under Licenses and training."
+msgstr ""
+"满足其他条件后，车主司机买断就会开放：买一辆自己的牵引车，作为挂靠承运商的车主司机为这家承运商拉货。港口通行证的申请在“驾照与培训”里开放。"
+
 #. one sentence of a longer line
 msgid "Level up!"
 msgstr "升级了！"
@@ -8235,8 +8264,8 @@ msgid ""
 "requires, before you take own authority."
 msgstr "在拿下自有运营资质之前，攒好积蓄和挂车知识，并弄清直接货源需要什么条件。"
 
-msgid "The TWIC port card is open now."
-msgstr ""
+msgid "The port pass is open now."
+msgstr "现在可以申请港口通行证。"
 
 msgid ""
 "The TWIC port card is open now, and LCV training once you hold the doubles "
@@ -8276,6 +8305,11 @@ msgstr "当你的服务、许可证、记录和债务恢复良好信誉时，货
 
 msgid "Run like a senior company driver"
 msgstr "像资深公司司机一样跑车"
+
+msgid ""
+"Premium lanes and specialized freight are open. Under Licenses and "
+"training, the dangerous goods course finishes while you keep driving."
+msgstr "高价线路和特种货物现已开放。在“驾照与培训”中，危险品课程会在你继续驾驶期间完成。"
 
 msgid ""
 "Premium lanes and specialized freight are open. Under Licenses and "
@@ -8461,6 +8495,10 @@ msgid "Trusted company guidance"
 msgstr "可信赖的公司指导"
 
 msgid ""
+"Keep building seniority, clean service, training, and better carrier lanes."
+msgstr "继续积累资历、干净的服务、培训和更好的承运商线路。"
+
+msgid ""
 "Keep building seniority, clean service, endorsements, and better carrier "
 "lanes."
 msgstr "继续积累资历、干净的服务、签注和更好的承运商线路。"
@@ -8571,6 +8609,11 @@ msgstr "保持记录干净，暂扣会在{record_review_clears_text}解除"
 #. placeholders: {clears}
 msgid " until it clears {clears}"
 msgstr " 直到{clears}解除"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {when}
+msgid "your {licence} is suspended{when}"
+msgstr "你的{licence}被暂扣{when}"
 
 #. placeholders: {when}
 msgid "your CDL is suspended{when}"
@@ -8702,6 +8745,14 @@ msgstr "卡车：无。你没有承运商，所以没有给你分配牵引车。
 msgid "working"
 msgstr ""
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid "Hold a clear {licence}."
+msgstr "持有状态良好的{licence}。"
+
+msgid "Hold a clear CDL."
+msgstr "持有状态良好的CDL。"
+
 msgid "Finish your current load before changing carriers."
 msgstr ""
 
@@ -8711,9 +8762,6 @@ msgstr "结清当前这单货物的预支工资。"
 #. placeholders: {MOVE_UP_LEVEL}, {title}
 msgid "Reach level {MOVE_UP_LEVEL}: {title}."
 msgstr "达到{MOVE_UP_LEVEL}级：{title}。"
-
-msgid "Hold a clear CDL."
-msgstr "持有状态良好的CDL。"
 
 msgid "Let your driving record clear the carrier's review."
 msgstr "让你的驾驶记录通过承运商的审查。"
@@ -8912,6 +8960,20 @@ msgstr "{co_driver_name}，从Meridian回来，带着一个故事。"
 msgid "{co_driver_name}, your old trainer, along for one load."
 msgstr "{co_driver_name}，你以前的教练，陪你拉一趟货。"
 
+msgid "on"
+msgstr "开启"
+
+msgid "canada"
+msgstr ""
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+msgid "Class 1 licence"
+msgstr "1类驾照"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+msgid "AZ licence"
+msgstr "AZ驾照"
+
 msgid "training"
 msgstr "培训"
 
@@ -9020,9 +9082,6 @@ msgid ""
 "trailers, legal nationwide, and the rear one wanders."
 msgstr "你通过了双挂车驾照签注的笔试，也就是真实驾照上的字母T。双挂车包裹货物现已开放。两节短挂车，全国合法，后面那节会左右摆。"
 
-msgid "tank"
-msgstr "罐式"
-
 msgid "tank vehicle"
 msgstr "罐式车辆"
 
@@ -9040,9 +9099,6 @@ msgid ""
 "it, and liquid food at level 21."
 msgstr "你获得了罐式车辆驾照签注，也就是真实驾照上的字母N。从现在起开放液体散货，加上危险品驾照签注后开放散装燃油，到21级开放液体食品。"
 
-msgid "hazmat"
-msgstr "危险品"
-
 msgid "hazmat endorsement"
 msgstr "危险品驾照签注"
 
@@ -9057,9 +9113,6 @@ msgid ""
 "Placards mean every scale is watching."
 msgstr ""
 "你的危险品背景调查已通过，危险品驾照签注，也就是字母H，已经加到你的驾照上。需张贴标志的化学品货物现已开放。挂着危险品标志，每个称重站都会盯着你。"
-
-msgid "twic"
-msgstr "twic"
 
 msgid "TWIC port card"
 msgstr "TWIC港口卡"
@@ -9085,9 +9138,169 @@ msgid ""
 "whose networks allow them."
 msgstr "你完成了LCV培训，持有长型组合车辆培训证书。收费公路双挂车现已开放，仅限路网允许的州之间。"
 
+msgid "doubles training"
+msgstr "双挂车培训"
+
+msgid "tank training"
+msgstr "罐式车辆培训"
+
+msgid "dangerous goods certificate"
+msgstr "危险品培训证书"
+
+msgid "port pass"
+msgstr "港口通行证"
+
+msgid "tank"
+msgstr "罐式"
+
+msgid "dangerous goods"
+msgstr "危险品"
+
+#. placeholders: {gate_label}
+msgid "the {gate_label}"
+msgstr "{gate_label}"
+
+msgid ""
+"liquid food products from level 21, and bulk fuel once you also hold the "
+"dangerous goods certificate"
+msgstr "从21级起可运液体食品，再持有危险品培训证书后可运散装燃油"
+
+msgid ""
+"placarded dangerous goods, and bulk fuel once you also have tank training"
+msgstr "需张贴标志的危险品，再完成罐式车辆培训后可运散装燃油"
+
+msgid ""
+"You finished doubles training. Twin-trailer parcel freight is now "
+"available. Two short trailers, and the rear one wanders."
+msgstr "你完成了双挂车培训。双挂车包裹货物现已开放。两节短挂车，后面那节会左右摆。"
+
+msgid ""
+"You finished tank training. Liquid bulk opens from here, bulk fuel once you "
+"also hold the dangerous goods certificate, and liquid food at level 21."
+msgstr "你完成了罐式车辆培训。从现在起开放液体散货，再持有危险品培训证书后开放散装燃油，到21级开放液体食品。"
+
+msgid ""
+"Your dangerous goods training is done, and you hold the dangerous goods "
+"certificate. Placarded chemical freight is now available. Placards mean "
+"every scale is watching."
+msgstr "你的危险品培训已完成，你持有危险品培训证书。需张贴标志的化学品货物现已开放。挂着危险品标志，每个称重站都会盯着你。"
+
+msgid ""
+"Your port pass is approved. Container freight out of the port terminals is "
+"now available."
+msgstr "你的港口通行证已获批准。港口码头的集装箱货物现已开放。"
+
+#. placeholders: {wait_days}
+msgid ""
+" The training takes about {wait_days} days and finishes while you drive."
+msgstr " 培训大约需要{wait_days}天，会在你开车期间完成。"
+
+#. placeholders: {wait_days}
+msgid ""
+" The security clearance takes about {wait_days} days and clears while you "
+"drive."
+msgstr " 安全审查大约需要{wait_days}天，会在你开车期间通过。"
+
+#. placeholders: {wait_days}
+msgid ""
+" The background check takes about {wait_days} days and clears while you "
+"drive."
+msgstr " 背景调查大约需要{wait_days}天，会在你开车期间完成。"
+
+#. placeholders: {py_capitalize}, {days}
+msgid "{py_capitalize}: training in progress, about {days} days left"
+msgstr "{py_capitalize}：培训进行中，大约还剩{days}天"
+
+#. placeholders: {py_capitalize}, {days}
+msgid ""
+"{py_capitalize}: security clearance in progress, about {days} days left"
+msgstr "{py_capitalize}：安全审查进行中，大约还剩{days}天"
+
+#. placeholders: {py_capitalize}, {days}
+msgid ""
+"{py_capitalize}: background check in progress, about {days} days left"
+msgstr "{py_capitalize}：背景调查进行中，大约还剩{days}天"
+
+msgid "Your dangerous goods training finishes while you drive."
+msgstr "你的危险品培训会在你开车期间完成。"
+
+msgid "Your port pass security clearance clears while you drive."
+msgstr "你的港口通行证安全审查会在你开车期间通过。"
+
+#. placeholders: {gate_label}
+msgid "Your {gate_label} background check clears while you drive."
+msgstr "你的{gate_label}背景调查会在你开车期间完成。"
+
+#. placeholders: {grouped}
+#. one sentence of a longer line
+msgid "Course booked: {grouped} dollars."
+msgstr "课程已预订：{grouped}美元。"
+
+#. placeholders: {grouped}, {wait_days}, {grouped2}
+msgid ""
+"Course booked: {grouped} dollars. The training takes about {wait_days} days "
+"and finishes while you drive. You have {grouped2} dollars left."
+msgstr "课程已预订：{grouped}美元。培训大约需要{wait_days}天，会在你开车期间完成。你还剩{grouped2}美元。"
+
+#. placeholders: {wait_days}
+#. one sentence of a longer line
+msgid ""
+"The training takes about {wait_days} days and finishes while you drive."
+msgstr "培训大约需要{wait_days}天，会在你开车期间完成。"
+
+#. placeholders: {grouped2}
+#. one sentence of a longer line
+msgid "You have {grouped2} dollars left."
+msgstr "你还剩{grouped2}美元。"
+
+#. placeholders: {grouped}
+#. one sentence of a longer line
+msgid "Course complete, application submitted: {grouped} dollars."
+msgstr "课程完成，申请已提交：{grouped}美元。"
+
+#. placeholders: {grouped}, {wait_days}, {grouped2}
+msgid ""
+"Course complete, application submitted: {grouped} dollars. The security "
+"clearance takes about {wait_days} days and clears while you drive. You have "
+"{grouped2} dollars left."
+msgstr ""
+"课程完成，申请已提交：{grouped}美元。安全审查大约需要{wait_days}天，会在你开车期间通过。你还剩{grouped2}美元。"
+
+#. placeholders: {wait_days}
+#. one sentence of a longer line
+msgid ""
+"The security clearance takes about {wait_days} days and clears while you "
+"drive."
+msgstr "安全审查大约需要{wait_days}天，会在你开车期间通过。"
+
+#. placeholders: {grouped}, {wait_days}, {grouped2}
+msgid ""
+"Course complete, application submitted: {grouped} dollars. The background "
+"check takes about {wait_days} days and clears while you drive. You have "
+"{grouped2} dollars left."
+msgstr ""
+"课程完成，申请已提交：{grouped}美元。背景调查大约需要{wait_days}天，会在你开车期间完成。你还剩{grouped2}美元。"
+
+#. placeholders: {wait_days}
+#. one sentence of a longer line
+msgid ""
+"The background check takes about {wait_days} days and clears while you "
+"drive."
+msgstr "背景调查大约需要{wait_days}天，会在你开车期间完成。"
+
 #. placeholders: {gate_label}
 msgid "You already hold the {gate_label}."
 msgstr "你已经持有{gate_label}。"
+
+msgid ""
+"Your dangerous goods certificate is already in the works. The training is "
+"not done yet."
+msgstr "你的危险品培训证书已经在办理中。培训还没完成。"
+
+msgid ""
+"Your port pass is already in the works. The security clearance has not "
+"cleared yet."
+msgstr "你的港口通行证已经在办理中。安全审查还没通过。"
 
 #. one sentence of a longer line
 msgid "The background check has not cleared yet."
@@ -9137,22 +9350,12 @@ msgstr "承运商在{level}级时免费资助，你也可以从{min_level}级起
 msgid "Course only: {grouped} dollars from level {min_level}."
 msgstr "仅课程：从{min_level}级起{grouped}美元。"
 
-#. placeholders: {gate_label}
-msgid "the {gate_label}"
-msgstr "{gate_label}"
-
 msgid "a clean recent record"
 msgstr "干净的近期记录"
 
 #. placeholders: {join}
 msgid " Needs {join} first."
 msgstr " 需要先满足{join}。"
-
-#. placeholders: {wait_days}
-msgid ""
-" The background check takes about {wait_days} days and clears while you "
-"drive."
-msgstr " 背景调查大约需要{wait_days}天，会在你开车期间完成。"
 
 msgid " Enter books it."
 msgstr " 按 Enter 预订。"
@@ -9166,6 +9369,24 @@ msgstr "免费"
 #. placeholders: {grouped}
 msgid "{grouped} dollars"
 msgstr "{grouped}美元"
+
+#. placeholders: {wait_days}
+msgid ", training done in about {wait_days} days"
+msgstr "，培训大约{wait_days}天后完成"
+
+#. placeholders: {wait_days}
+#. one clause of a longer line
+msgid "training done in about {wait_days} days"
+msgstr "培训大约{wait_days}天后完成"
+
+#. placeholders: {wait_days}
+msgid ", security clearance clears in about {wait_days} days"
+msgstr "，安全审查大约{wait_days}天后通过"
+
+#. placeholders: {wait_days}
+#. one clause of a longer line
+msgid "security clearance clears in about {wait_days} days"
+msgstr "安全审查大约{wait_days}天后通过"
 
 #. placeholders: {wait_days}
 msgid ", background check clears in about {wait_days} days"
@@ -9371,10 +9592,40 @@ msgstr "一次只分配一单货，不能拒单。"
 msgid "{carrier} will not end your seat over your record or what you owe."
 msgstr "{carrier}不会因为你的记录或欠款让你丢掉位置。"
 
+#. one sentence of a longer line
+msgid "Dispatch trust: none."
+msgstr "调度信任度：无。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid ""
+"Dispatch trust: none. With your {licence} disqualified for life there is no "
+"dispatch."
+msgstr "调度信任度：无。你的{licence}被终身取消资格，就没有调度。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+#. one sentence of a longer line
+msgid "With your {licence} disqualified for life there is no dispatch."
+msgstr "你的{licence}被终身取消资格，就没有调度。"
+
 msgid ""
 "Dispatch trust: none. With a lifetime CDL disqualification there is no "
 "dispatch."
 msgstr "调度信任度：无。CDL被终身取消资格，就没有调度。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_verb}
+msgid ""
+"Dispatch trust: last chance. No loads at all while your {licence} is "
+"{status_verb}."
+msgstr "调度信任度：最后的机会。{licence}被{status_verb}期间，一单货都没有。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_verb}
+#. one sentence of a longer line
+msgid "No loads at all while your {licence} is {status_verb}."
+msgstr "{licence}被{status_verb}期间，一单货都没有。"
 
 #. placeholders: {status_verb}
 msgid ""
@@ -9559,10 +9810,47 @@ msgstr "承运商的记录审查会扣住你的设备，直到{record_review_cle
 msgid "disqualification"
 msgstr "取消资格"
 
+#. one sentence of a longer line
+msgid "Close out this career removes the save."
+msgstr "结束这个生涯会删除存档。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+#. one sentence of a longer line
+msgid ""
+"Your {licence} is disqualified for life, so this career cannot drive again."
+msgstr "你的{licence}已被终身吊销，因此这个生涯无法再驾驶。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid ""
+"Your {licence} is disqualified for life, so this career cannot drive again. "
+"Close out this career removes the save."
+msgstr "你的{licence}已被终身吊销，因此这个生涯无法再驾驶。结束这个生涯会删除存档。"
+
 msgid ""
 "Your CDL is disqualified for life, so this career cannot drive again. Close "
 "out this career removes the save."
 msgstr "你的CDL已被终身吊销，因此这个生涯无法再驾驶。结束这个生涯会删除存档。"
+
+#. one sentence of a longer line
+msgid ""
+"A second major offence disqualifies it for life, and there is no waiting it "
+"out."
+msgstr "第二次重大违法会导致驾照被终身吊销，无法通过等待恢复。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+#. one sentence of a longer line
+msgid "That was the second major offence on your {licence}."
+msgstr "这是你{licence}记录中的第二次重大违法。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid ""
+"That was the second major offence on your {licence}. A second major offence "
+"disqualifies it for life, and there is no waiting it out."
+msgstr "这是你{licence}记录中的第二次重大违法。第二次重大违法会导致驾照被终身吊销，无法通过等待恢复。"
 
 msgid ""
 "That was the second major offense on your CDL. Under the federal rules a "
@@ -9591,8 +9879,21 @@ msgstr ""
 "等你不需要它了，用场站菜单上的“结束这段职业生涯”，就会删除这台电脑上的存档，以及你账户中它的所有云端备份。没有什么会替你做这件事。想重新上路时，就从标"
 "题菜单开始一段新的职业生涯。"
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid ""
+"Your {licence} is disqualified for life, so the seat is not coming back."
+msgstr "你的{licence}被终身取消资格，所以这个位置不会回来了。"
+
 msgid "Your CDL is disqualified for life, so the seat is not coming back."
 msgstr "你的CDL被终身取消资格，所以这个位置不会回来了。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_verb}, {status_noun}, {clears}
+msgid ""
+"Your {licence} is {status_verb}, so the yard holds your seat until the "
+"{status_noun} ends {clears}."
+msgstr "你的{licence}被{status_verb}，所以场站替你保留位置，直到{status_noun}于{clears}结束。"
 
 #. placeholders: {status_verb}, {status_noun}, {clears}
 msgid ""
@@ -9684,6 +9985,23 @@ msgstr "取消资格"
 msgid "suspended"
 msgstr "暂扣"
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+#. one sentence of a longer line
+msgid "Record: your {licence} is disqualified for life."
+msgstr "记录：你的{licence}被终身取消资格。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid ""
+"Record: your {licence} is disqualified for life. You cannot take driving "
+"work."
+msgstr "记录：你的{licence}被终身取消资格。你不能接驾驶工作。"
+
+#. one sentence of a longer line
+msgid "You cannot take driving work."
+msgstr "你不能接驾驶工作。"
+
 msgid ""
 "Record: your CDL is disqualified for life. You cannot take driving work."
 msgstr "记录：你的CDL被终身取消资格。你不能接驾驶工作。"
@@ -9692,6 +10010,17 @@ msgstr "记录：你的CDL被终身取消资格。你不能接驾驶工作。"
 #. one sentence of a longer line
 msgid "It clears {clears_text}."
 msgstr "{clears_text}解除。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {verb}, {left}
+#. one sentence of a longer line
+msgid "Record: {licence} {verb}, {left} remaining."
+msgstr "记录：{licence}被{verb}，还剩{left}。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {verb}, {left}, {clears_text}
+msgid "Record: {licence} {verb}, {left} remaining. It clears {clears_text}."
+msgstr "记录：{licence}被{verb}，还剩{left}。{clears_text}解除。"
 
 #. placeholders: {verb}, {left}
 #. one sentence of a longer line
@@ -9724,6 +10053,16 @@ msgstr "重大违法"
 msgid "major offenses"
 msgstr "重大违法"
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid " One more major offence disqualifies your {licence} for life."
+msgstr " 再有一次重大违法，你的{licence}就会被终身取消资格。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid " One more before your {licence} is suspended for 60 days."
+msgstr " 再有一次，你的{licence}就会被暂扣60天。"
+
 msgid " One more major offense disqualifies your CDL for life."
 msgstr " 再有一次重大违法，你的CDL就会被终身取消资格。"
 
@@ -9734,14 +10073,50 @@ msgstr " 再有一次，你的CDL就会被暂扣60天。"
 msgid "Record: {join}.{tail}{consequence}"
 msgstr "记录：{join}。{tail}{consequence}"
 
+#. one sentence of a longer line
+msgid "Dispatch board."
+msgstr "调度板。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid ""
+"Dispatch board. Your {licence} is disqualified for life, so there is no "
+"driving work here. The board is listed for reference only."
+msgstr "调度板。你的{licence}被终身取消资格，所以这里没有驾驶工作。调度板仅供参考。"
+
+#. one sentence of a longer line
+msgid "The board is listed for reference only."
+msgstr "调度板仅供参考。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+#. one sentence of a longer line
+msgid ""
+"Your {licence} is disqualified for life, so there is no driving work here."
+msgstr "你的{licence}被终身取消资格，所以这里没有驾驶工作。"
+
 msgid ""
 "Dispatch board. Your CDL is disqualified for life, so there is no driving "
 "work here. The board is listed for reference only."
 msgstr "调度板。你的CDL被终身取消资格，所以这里没有驾驶工作。调度板仅供参考。"
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_verb}, {clears_text}
+msgid ""
+"Dispatch board. Your {licence} is {status_verb}. Driving jobs return "
+"{clears_text}."
+msgstr "调度板。你的{licence}被{status_verb}。驾驶任务将在{clears_text}恢复。"
+
+#. placeholders: {clears_text}
 #. one sentence of a longer line
-msgid "Dispatch board."
-msgstr "调度板。"
+msgid "Driving jobs return {clears_text}."
+msgstr "驾驶任务将在{clears_text}恢复。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_verb}
+#. one sentence of a longer line
+msgid "Your {licence} is {status_verb}."
+msgstr "你的{licence}被{status_verb}。"
 
 #. placeholders: {status_verb}, {clears_text}
 msgid ""
@@ -9749,18 +10124,32 @@ msgid ""
 "{clears_text}."
 msgstr "调度板。你的CDL被{status_verb}。驾驶任务将在{clears_text}恢复。"
 
-#. placeholders: {clears_text}
-#. one sentence of a longer line
-msgid "Driving jobs return {clears_text}."
-msgstr "驾驶任务将在{clears_text}恢复。"
-
 #. placeholders: {status_verb}
 #. one sentence of a longer line
 msgid "Your CDL is {status_verb}."
 msgstr "你的CDL被{status_verb}。"
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid ""
+"You cannot take driving work. Your {licence} is disqualified for life."
+msgstr "你不能接驾驶工作。你的{licence}被终身取消资格。"
+
 msgid "You cannot take driving work with a lifetime CDL disqualification."
 msgstr "CDL被终身吊销后，无法承接驾驶任务。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_verb}
+#. one sentence of a longer line
+msgid "You cannot take this job while your {licence} is {status_verb}."
+msgstr "你的{licence}被{status_verb}期间，不能接这个任务。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_verb}, {clears_text}
+msgid ""
+"You cannot take this job while your {licence} is {status_verb}. It clears "
+"{clears_text}."
+msgstr "{licence}处于{status_verb}状态时无法接受此任务。该状态会在{clears_text}解除。"
 
 #. placeholders: {status_verb}
 #. one sentence of a longer line
@@ -9776,9 +10165,25 @@ msgstr "CDL处于{status_verb}状态时无法接受此任务。该状态会在{c
 msgid "suspension"
 msgstr "暂扣"
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_noun}
+msgid "Wait out the {licence} {status_noun}"
+msgstr "等完{licence}{status_noun}期"
+
 #. placeholders: {status_noun}
 msgid "Wait out the CDL {status_noun}"
 msgstr "等完CDL{status_noun}期"
+
+#. one sentence of a longer line
+msgid "You cannot drive, not even without a trailer."
+msgstr "你不能开车，不带挂车也不行。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid ""
+"You cannot drive, not even without a trailer. Your {licence} is "
+"disqualified for life."
+msgstr "你不能开车，不带挂车也不行。你的{licence}被终身取消资格。"
 
 msgid ""
 "You cannot drive with a lifetime CDL disqualification, not even without a "
@@ -9789,6 +10194,29 @@ msgstr "你的 CDL 被终身取消资格，即使不带挂车也不能驾驶。"
 #. one sentence of a longer line
 msgid "The {noun} ends {clears_text}."
 msgstr "{noun}在{clears_text}结束。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_verb}
+#. one sentence of a longer line
+msgid ""
+"You cannot drive, not even without a trailer, while your {licence} is "
+"{status_verb}."
+msgstr "{licence}被{status_verb}期间，你不能开车，不带挂车也不行。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_verb}, {noun}, {clears_text}, {wait_out_label}
+msgid ""
+"You cannot drive, not even without a trailer, while your {licence} is "
+"{status_verb}. The {noun} ends {clears_text}. {wait_out_label} is on the "
+"terminal menu."
+msgstr ""
+"{licence}被{status_verb}期间，你不能开车，不带挂车也不行。{noun}会在{clears_text}结束。场站菜单里有“{wait"
+"_out_label}”。"
+
+#. placeholders: {wait_out_label}
+#. one sentence of a longer line
+msgid "{wait_out_label} is on the terminal menu."
+msgstr "场站菜单里有“{wait_out_label}”。"
 
 #. placeholders: {status_verb}
 #. one sentence of a longer line
@@ -9808,13 +10236,22 @@ msgstr ""
 
 #. placeholders: {wait_out_label}
 #. one sentence of a longer line
-msgid "{wait_out_label} is on the terminal menu."
-msgstr "场站菜单里有“{wait_out_label}”。"
-
-#. placeholders: {wait_out_label}
-#. one sentence of a longer line
 msgid "Choose {wait_out_label} on this menu to skip ahead."
 msgstr "在这个菜单里选“{wait_out_label}”可以直接跳过去。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_noun}, {days_text}
+#. one sentence of a longer line
+msgid "wait out the {licence} {status_noun}, {days_text} remaining."
+msgstr "等完{licence}{status_noun}期，还剩{days_text}。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_noun}, {days_text}, {wait_out_label}
+msgid ""
+"wait out the {licence} {status_noun}, {days_text} remaining. Choose "
+"{wait_out_label} on this menu to skip ahead."
+msgstr ""
+"等完{licence}{status_noun}期，还剩{days_text}。在这个菜单里选“{wait_out_label}”可以直接跳过去。"
 
 #. placeholders: {status_noun}, {days_text}
 #. one sentence of a longer line
@@ -9827,12 +10264,27 @@ msgid ""
 "{wait_out_label} on this menu to skip ahead."
 msgstr "等完CDL{status_noun}期，还剩{days_text}。在这个菜单里选“{wait_out_label}”可以直接跳过去。"
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid "{licence}: disqualified for life"
+msgstr "{licence}：终身取消资格"
+
 msgid "CDL: disqualified for life"
 msgstr "CDL：终身取消资格"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_verb}, {left}
+msgid "{licence}: {status_verb}, {left} remaining"
+msgstr "{licence}：{status_verb}，还剩{left}"
 
 #. placeholders: {status_verb}, {left}
 msgid "CDL: {status_verb}, {left} remaining"
 msgstr "CDL：{status_verb}，还剩{left}"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid "{licence}: clear"
+msgstr "{licence}：正常"
 
 msgid "CDL: clear"
 msgstr "CDL：正常"
@@ -10218,11 +10670,17 @@ msgstr "包装工业化学品"
 msgid "placarded hazardous materials"
 msgstr "需张贴标志的危险品"
 
+msgid "hazmat"
+msgstr "危险品"
+
 msgid "bulk fuel"
 msgstr "散装燃油"
 
 msgid "liquid food products"
 msgstr "液体食品"
+
+msgid "twic"
+msgstr "twic"
 
 msgid "intermodal container chassis"
 msgstr "多式联运集装箱底盘"
@@ -10669,8 +11127,23 @@ msgstr "你在{city}的场站"
 msgid "Have {grouped} dollars for the application."
 msgstr ""
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid "Your {licence} is disqualified for life."
+msgstr "你的{licence}被终身取消资格。"
+
 msgid "Your CDL is disqualified for life."
 msgstr ""
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {clears}
+msgid "Your {licence} is disqualified until {clears}."
+msgstr "你的{licence}被取消资格，直到{clears}。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {clears}
+msgid "Your {licence} is suspended until {clears}."
+msgstr "你的{licence}被暂扣，直到{clears}。"
 
 #. placeholders: {clears}
 msgid "Your CDL is disqualified until {clears}."
@@ -10952,6 +11425,12 @@ msgid ""
 "driving record, and everything else you own. Nothing about your career was "
 "reset and no save was lost."
 msgstr "你的职业等级、经验、驾照签注、驾驶记录，以及你拥有的其他一切都会保留。你的职业生涯没有被重置，也没有丢失任何存档。"
+
+msgid ""
+"You keep your career level, your experience, your training, your driving "
+"record, and everything else you own. Nothing about your career was reset "
+"and no save was lost."
+msgstr "你的职业等级、经验、培训、驾驶记录，以及你拥有的其他一切都会保留。你的职业生涯没有被重置，也没有丢失任何存档。"
 
 #. one sentence of a longer line
 msgid "At the terminal, choose Apply to a carrier when you are ready."
@@ -12258,9 +12737,6 @@ msgstr "你的播放列表文件{file_name}"
 
 msgid "favorite"
 msgstr "收藏"
-
-msgid "on"
-msgstr "开启"
 
 msgid "Favorite"
 msgstr "已收藏"
@@ -15082,14 +15558,20 @@ msgstr "跟车"
 msgid "passing"
 msgstr "超车"
 
+msgid "state trooper"
+msgstr "州警"
+
+msgid "police car"
+msgstr "警车"
+
 msgid "right lane"
 msgstr "右车道"
 
 msgid "your lane"
 msgstr "你的车道"
 
-msgid "state trooper"
-msgstr "州警"
+msgid "police car ahead"
+msgstr "前方有警车"
 
 msgid "state trooper ahead"
 msgstr "前方有州警"
@@ -15746,6 +16228,9 @@ msgstr "{spoken_name}开放中。警察示意你进站接受ELD检查。"
 msgid "hours-of-service violation"
 msgstr "违反工时规定"
 
+msgid "Police in the construction zone clock your speed."
+msgstr "施工区里的警察测到了你的车速。"
+
 msgid "Trooper in the construction zone clocks your speed."
 msgstr "施工区里的州警测到了你的车速。"
 
@@ -15757,8 +16242,17 @@ msgstr "roadcheck"
 
 msgid ""
 "It is Roadcheck week. Inspectors are out in force for three days, scales "
+"are open and police are checking paperwork."
+msgstr "现在是Roadcheck周。检查员三天内全员出动，称重站开放，警察在检查文件。"
+
+msgid ""
+"It is Roadcheck week. Inspectors are out in force for three days, scales "
 "are open and troopers are checking paperwork."
 msgstr "现在是Roadcheck周。检查员三天内全员出动，称重站开放，州警在检查文件。"
+
+msgid ""
+"A police officer pulls in behind you for a routine roadside inspection."
+msgstr "一名警察跟到你后面，要进行例行路检。"
 
 msgid "A trooper pulls in behind you for a routine roadside inspection."
 msgstr "一名州警跟到你后面，要进行例行路检。"
@@ -15770,13 +16264,23 @@ msgid "patrol corridor"
 msgstr "巡逻路段"
 
 #. one sentence of a longer line
-msgid "A trooper stops you for a log check."
-msgstr "一名州警拦下你检查工时日志。"
+msgid "A police officer stops you for a log check."
+msgstr "一名警察拦下你检查工时日志。"
 
 #. placeholders: {context}
 #. one sentence of a longer line
 msgid "CB reports a patrol on this {context}."
 msgstr "CB报告这段{context}上有巡逻。"
+
+#. placeholders: {context}
+msgid ""
+"CB reports a patrol on this {context}. A police officer stops you for a log "
+"check."
+msgstr "CB报告这段{context}上有巡逻。一名警察拦下你检查工时日志。"
+
+#. one sentence of a longer line
+msgid "A trooper stops you for a log check."
+msgstr "一名州警拦下你检查工时日志。"
 
 #. placeholders: {context}
 msgid ""
@@ -16144,6 +16648,18 @@ msgid "up ahead"
 msgstr "在前面"
 
 #. placeholders: {distance}, {side}
+msgid "{distance}: two drivers say police are working {side}."
+msgstr "{distance}：两位司机说警察正{side}执勤。"
+
+#. placeholders: {distance}, {side}
+msgid "{distance}: a driver says police are working {side}."
+msgstr "{distance}：一位司机说警察正{side}执勤。"
+
+#. placeholders: {distance}, {side}
+msgid "{distance}: an old report of police {side}."
+msgstr "{distance}：旧消息，有警察，{side}。"
+
+#. placeholders: {distance}, {side}
 msgid "{distance}: two drivers say troopers are working {side}."
 msgstr "{distance}：两位司机说州警正{side}执勤。"
 
@@ -16193,6 +16709,18 @@ msgstr "{distance}：一位司机说防滑链管制正{side}检查卡车。"
 #. placeholders: {distance}, {side}
 msgid "{distance}: an old report of the chain control checking rigs {side}."
 msgstr "{distance}：旧消息，防滑链检查，{side}。"
+
+#. placeholders: {distance}, {side}
+msgid "{distance}: two drivers call a police car {side}."
+msgstr "{distance}：两位司机报告警车{side}。"
+
+#. placeholders: {distance}, {side}
+msgid "{distance}: a driver reports a police car {side}."
+msgstr "{distance}：一位司机报告警车{side}。"
+
+#. placeholders: {distance}, {side}
+msgid "{distance}: an old report of a police car {side}."
+msgstr "{distance}：旧消息，有警车，{side}。"
 
 #. placeholders: {distance}, {side}
 msgid "{distance}: two drivers call a trooper {side}."
@@ -17919,6 +18447,14 @@ msgstr ""
 msgid ""
 "{key}; driver_city {driver_city}; truck_city {current_city}; terminal_city "
 "{home_terminal_city}"
+msgstr ""
+
+#. placeholders: {home}, {police}
+msgid "; home_words {home}; police_words {police}"
+msgstr ""
+
+#. placeholders: {home}
+msgid "; home_words {home}"
 msgstr ""
 
 #. placeholders: {i}
@@ -20090,6 +20626,9 @@ msgstr "培训证书"
 msgid "none yet"
 msgstr "暂无"
 
+msgid "Training and certificates"
+msgstr "培训和证书"
+
 msgid "Endorsements"
 msgstr "驾照签注"
 
@@ -21114,6 +21653,9 @@ msgstr "目的地：{city}。"
 msgid "Pay for driving empty: {grouped} dollars."
 msgstr "空车行驶报酬：{grouped}美元。"
 
+msgid "No cargo, no trailer program, no training needed."
+msgstr "没有货物，不需要挂车计划，也不需要培训。"
+
 msgid "No cargo, no trailer program, no endorsement needed."
 msgstr "没有货物，不需要挂车计划，也不需要驾照签注。"
 
@@ -21726,6 +22268,21 @@ msgid ""
 "Slept 10 hours. It is {clock_text}, {time_of_day}.{cycle}{board_note}"
 msgstr ""
 
+#. one sentence of a longer line
+msgid "Nothing to wait out."
+msgstr "没有什么要等的。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+#. one sentence of a longer line
+msgid "Your {licence} is clear."
+msgstr "你的{licence}没有问题。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid "Your {licence} is clear. Nothing to wait out."
+msgstr "你的{licence}没有问题。没有什么要等的。"
+
 msgid "Your CDL is clear. Nothing to wait out."
 msgstr "你的CDL没有问题。没有什么要等的。"
 
@@ -21733,6 +22290,18 @@ msgstr "你的CDL没有问题。没有什么要等的。"
 #. one sentence of a longer line
 msgid "It is {clock_text}, {time_of_day}."
 msgstr "现在是{clock_text}，{time_of_day}。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {py_capitalize}, {licence}
+#. one sentence of a longer line
+msgid "{py_capitalize} served, {licence} clear."
+msgstr "{py_capitalize}已服满，{licence}恢复正常。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {py_capitalize}, {licence}, {clock_text}, {time_of_day}
+msgid ""
+"{py_capitalize} served, {licence} clear. It is {clock_text}, {time_of_day}."
+msgstr "{py_capitalize}已服满，{licence}恢复正常。现在是{clock_text}，{time_of_day}。"
 
 #. placeholders: {py_capitalize}
 #. one sentence of a longer line
@@ -21922,6 +22491,11 @@ msgid ""
 msgstr "查看承运商、职级、下一项经营解锁、车主司机购车入股，以及转投其他承运商。"
 
 msgid ""
+"Level, reputation, dispatch trust, driving record and licence, balance and "
+"debt, training and certificates, lifetime numbers, and rest."
+msgstr "等级、声誉、调度信任度、驾驶记录和驾照、余额和债务、培训和证书、累计数据，以及休息。"
+
+msgid ""
 "Level, reputation, dispatch trust, driving record and CDL, balance and "
 "debt, endorsements, lifetime numbers, and rest."
 msgstr "等级、声誉、调度信任度、驾驶记录和CDL、余额和债务、驾照签注、累计数据，以及休息。"
@@ -21931,6 +22505,11 @@ msgstr "成就"
 
 msgid "Licenses and training"
 msgstr "驾照与培训"
+
+msgid ""
+"Carrier certificates, licence training, the dangerous goods certificate and "
+"the port pass. Courses cost money and game time, and some add a wait."
+msgstr "承运商培训证书、驾照培训、危险品培训证书和港口通行证。课程要花钱和游戏时间，有些还要等待。"
 
 msgid ""
 "Carrier certificates, CDL endorsements, the TWIC port card and the LCV "
@@ -22968,6 +23547,11 @@ msgid "The carrier supplies the trailer for every load."
 msgstr "每单货物的挂车都由承运商提供。"
 
 msgid ""
+"Enter books a course. Courses take game time, and some finish while you "
+"drive. Escape returns to the terminal."
+msgstr "按 Enter 预订课程。课程会花费游戏时间，有些会在你开车期间完成。Escape 返回车场。"
+
+msgid ""
 "Enter books a course. Courses take game time, and a background check runs "
 "while you drive. Escape returns to the terminal."
 msgstr "按 Enter 预订课程。课程会花费游戏时间，开车期间会进行背景调查。Escape 返回车场。"
@@ -22993,26 +23577,6 @@ msgstr "课程完成，你拿到了{gate_label}。对应的货物已解锁。"
 #. one sentence of a longer line
 msgid "Matching freight is unlocked."
 msgstr "匹配的货物已解锁。"
-
-#. placeholders: {grouped}
-#. one sentence of a longer line
-msgid "Course complete, application submitted: {grouped} dollars."
-msgstr "课程完成，申请已提交：{grouped}美元。"
-
-#. placeholders: {grouped}, {wait_days}, {grouped2}
-msgid ""
-"Course complete, application submitted: {grouped} dollars. The background "
-"check takes about {wait_days} days and clears while you drive. You have "
-"{grouped2} dollars left."
-msgstr ""
-"课程完成，申请已提交：{grouped}美元。背景调查大约需要{wait_days}天，会在你开车期间完成。你还剩{grouped2}美元。"
-
-#. placeholders: {wait_days}
-#. one sentence of a longer line
-msgid ""
-"The background check takes about {wait_days} days and clears while you "
-"drive."
-msgstr "背景调查大约需要{wait_days}天，会在你开车期间完成。"
 
 #. placeholders: {grouped}, {gate_label}
 #. one sentence of a longer line
@@ -23062,18 +23626,21 @@ msgstr "已经在你的驾照上了。它解锁{unlocks}。"
 msgid "It unlocks {unlocks}."
 msgstr "它解锁{unlocks}。"
 
-#. placeholders: {py_capitalize}, {days}
-msgid ""
-"{py_capitalize}: background check in progress, about {days} days left"
-msgstr "{py_capitalize}：背景调查进行中，大约还剩{days}天"
-
-#. placeholders: {gate_label}
-msgid "Your {gate_label} background check clears while you drive."
-msgstr "你的{gate_label}背景调查会在你开车期间完成。"
-
 #. one sentence of a longer line
 msgid "Course done, paperwork filed."
 msgstr "课程已上完，文件已提交。"
+
+#. placeholders: {unlocks}
+msgid ""
+"Course done, paperwork filed. The credential activates when it comes "
+"through, and unlocks {unlocks}."
+msgstr "课程已上完，文件已提交。手续办好后资质就会生效，并解锁{unlocks}。"
+
+#. placeholders: {unlocks}
+#. one sentence of a longer line
+msgid ""
+"The credential activates when it comes through, and unlocks {unlocks}."
+msgstr "手续办好后资质就会生效，并解锁{unlocks}。"
 
 #. placeholders: {unlocks}
 msgid ""
@@ -23453,11 +24020,6 @@ msgstr "{label}要{grouped}美元，你有{grouped2}美元。"
 #. placeholders: {owned}
 msgid " tier {owned}"
 msgstr " 第{owned}级"
-
-#. placeholders: {grouped2}
-#. one sentence of a longer line
-msgid "You have {grouped2} dollars left."
-msgstr "你还剩{grouped2}美元。"
 
 #. placeholders: {label}, {tier_part}, {grouped}
 #. one sentence of a longer line
@@ -27596,6 +28158,13 @@ msgstr ""
 
 #. placeholders: {grouped}, {construction_zone_fine_clause}, {grouped2}
 msgid ""
+"Police ticketed you for illegal parking, {grouped} "
+"dollars.{construction_zone_fine_clause} You have {grouped2} dollars."
+msgstr ""
+"警察因违规停车给你开了罚单，{grouped}美元。{construction_zone_fine_clause}你有{grouped2}美元。"
+
+#. placeholders: {grouped}, {construction_zone_fine_clause}, {grouped2}
+msgid ""
 "A trooper ticketed you for illegal parking, {grouped} "
 "dollars.{construction_zone_fine_clause} You have {grouped2} dollars."
 msgstr ""
@@ -29007,6 +29576,23 @@ msgstr "select"
 #. placeholders: {reason}, {detail}
 #. one sentence of a longer line
 msgid ""
+"A police officer on this {reason} looked the truck over as they passed and "
+"saw {detail}."
+msgstr "这段{reason}上的一位警察经过时打量了卡车，看到了{detail}。"
+
+#. placeholders: {reason}, {detail}
+msgid ""
+"A police officer on this {reason} looked the truck over as they passed and "
+"saw {detail}. They are pulling you in for a walk-around inspection."
+msgstr "这段{reason}上的一位警察经过时打量了卡车，看到了{detail}。他要把你叫过去做一次绕车检查。"
+
+#. one sentence of a longer line
+msgid "They are pulling you in for a walk-around inspection."
+msgstr "他要把你叫过去做一次绕车检查。"
+
+#. placeholders: {reason}, {detail}
+#. one sentence of a longer line
+msgid ""
 "A trooper on this {reason} looked the truck over as they passed and saw "
 "{detail}."
 msgstr "这段{reason}上的一位州警经过时打量了卡车，看到了{detail}。"
@@ -29017,15 +29603,12 @@ msgid ""
 "{detail}. They are pulling you in for a walk-around inspection."
 msgstr "这段{reason}上的一位州警经过时打量了卡车，看到了{detail}。他要把你叫过去做一次绕车检查。"
 
-#. one sentence of a longer line
-msgid "They are pulling you in for a walk-around inspection."
-msgstr "他要把你叫过去做一次绕车检查。"
-
 #. placeholders: {reason}, {detail}
 #. one sentence of a longer line
 msgid ""
-"A trooper on this {reason} saw {detail} and wants a look at the truck."
-msgstr "这段{reason}上的一位州警看到了{detail}，想检查一下卡车。"
+"A police officer on this {reason} saw {detail} and wants a look at the "
+"truck."
+msgstr "这段{reason}上的一位警察看到了{detail}，想检查一下卡车。"
 
 #. one sentence of a longer line
 msgid "Double tap to signal, then stop on the shoulder."
@@ -29037,9 +29620,30 @@ msgstr "后面有警灯和警笛。"
 
 #. placeholders: {reason}, {detail}
 msgid ""
+"Lights and siren behind you. A police officer on this {reason} saw {detail} "
+"and wants a look at the truck. Double tap to signal, then stop on the "
+"shoulder."
+msgstr "后方警灯闪烁，警笛响起。这段{reason}上的一位警察看到了{detail}，要检查卡车。双击打转向灯，然后停到路肩。"
+
+#. placeholders: {reason}, {detail}
+#. one sentence of a longer line
+msgid ""
+"A trooper on this {reason} saw {detail} and wants a look at the truck."
+msgstr "这段{reason}上的一位州警看到了{detail}，想检查一下卡车。"
+
+#. placeholders: {reason}, {detail}
+msgid ""
 "Lights and siren behind you. A trooper on this {reason} saw {detail} and "
 "wants a look at the truck. Double tap to signal, then stop on the shoulder."
 msgstr "后方警灯闪烁，警笛响起。正在{reason}的巡警看到{detail}，要检查卡车。双击打转向灯，然后停到路肩。"
+
+#. placeholders: {reason}, {detail}, {control_hint}
+msgid ""
+"Lights and siren behind you. A police officer on this {reason} saw {detail} "
+"and wants a look at the truck. Signal with {control_hint} and stop on the "
+"shoulder."
+msgstr ""
+"后面有警灯和警笛。这段{reason}上的一位警察看到了{detail}，想检查一下卡车。用{control_hint}打转向灯，停到路肩上。"
 
 #. placeholders: {reason}, {detail}, {control_hint}
 msgid ""
@@ -29051,13 +29655,30 @@ msgstr ""
 
 #. placeholders: {reason}, {detail}
 msgid ""
-"Lights and siren behind you. A trooper on this {reason} saw {detail} and "
-"wants a look at the truck. Signal and stop on the shoulder."
-msgstr "后方警灯闪烁，警笛响起。正在{reason}的巡警看到{detail}，要检查卡车。打转向灯，停到路肩。"
+"Lights and siren behind you. A police officer on this {reason} saw {detail} "
+"and wants a look at the truck. Signal and stop on the shoulder."
+msgstr "后方警灯闪烁，警笛响起。这段{reason}上的一位警察看到了{detail}，要检查卡车。打转向灯，停到路肩。"
 
 #. one sentence of a longer line
 msgid "Signal and stop on the shoulder."
 msgstr "发出信号并停在路肩上。"
+
+#. placeholders: {reason}, {detail}
+msgid ""
+"Lights and siren behind you. A trooper on this {reason} saw {detail} and "
+"wants a look at the truck. Signal and stop on the shoulder."
+msgstr "后方警灯闪烁，警笛响起。正在{reason}的巡警看到{detail}，要检查卡车。打转向灯，停到路肩。"
+
+#. placeholders: {reason}, {what}
+#. one sentence of a longer line
+msgid "A police officer on this {reason} saw {what}."
+msgstr "这段{reason}上的一位警察看到了{what}。"
+
+#. placeholders: {reason}, {what}
+msgid ""
+"Lights and siren behind you. A police officer on this {reason} saw {what}. "
+"Double tap to signal, then stop on the shoulder."
+msgstr "后方警灯闪烁，警笛响起。这段{reason}上的一位警察看到了{what}。双击打转向灯，然后停到路肩。"
 
 #. placeholders: {reason}, {what}
 #. one sentence of a longer line
@@ -29072,9 +29693,21 @@ msgstr "后方警灯闪烁，警笛响起。正在{reason}的巡警看到{what}�
 
 #. placeholders: {reason}, {what}, {control_hint}
 msgid ""
+"Lights and siren behind you. A police officer on this {reason} saw {what}. "
+"Signal with {control_hint} and stop on the shoulder."
+msgstr "后面有警灯和警笛。这段{reason}上的一位警察看到了{what}。用{control_hint}打转向灯，停到路肩上。"
+
+#. placeholders: {reason}, {what}, {control_hint}
+msgid ""
 "Lights and siren behind you. A trooper on this {reason} saw {what}. Signal "
 "with {control_hint} and stop on the shoulder."
 msgstr "后面有警灯和警笛。这段{reason}上的一位州警看到了{what}。用{control_hint}打转向灯，停到路肩上。"
+
+#. placeholders: {reason}, {what}
+msgid ""
+"Lights and siren behind you. A police officer on this {reason} saw {what}. "
+"Signal and stop on the shoulder."
+msgstr "后方警灯闪烁，警笛响起。这段{reason}上的一位警察看到了{what}。打转向灯，停到路肩。"
 
 #. placeholders: {reason}, {what}
 msgid ""
@@ -29090,12 +29723,24 @@ msgstr "路边拦停"
 
 #. placeholders: {reason}, {damage_pct}
 msgid ""
+"A police officer on this {reason} saw visible truck damage at {damage_pct} "
+"percent and ordered a roadside safety inspection."
+msgstr "这段{reason}上的一位警察看到卡车有明显损坏，损坏百分之{damage_pct}，下令做路边安全检查。"
+
+#. placeholders: {reason}, {damage_pct}
+msgid ""
 "A trooper on this {reason} saw visible truck damage at {damage_pct} percent "
 "and ordered a roadside safety inspection."
 msgstr "这段{reason}上的一位州警看到卡车有明显损坏，损坏百分之{damage_pct}，下令做路边安全检查。"
 
 msgid "Back on the highway. Repair the truck at the next safe stop."
 msgstr "回到公路上了。在下一个安全停靠点修好卡车。"
+
+#. placeholders: {reason}
+msgid ""
+"A police officer on this {reason} saw you running the chain control without "
+"chains on the drives."
+msgstr "这段{reason}上的一位警察看到你驱动轮没装防滑链就闯过了防滑链管制。"
 
 #. placeholders: {reason}
 msgid ""
@@ -29108,6 +29753,12 @@ msgstr "回到公路上了。下一个管制点之前装好防滑链。"
 
 #. placeholders: {reason}
 msgid ""
+"A police officer on this {reason} watched you close right up on the vehicle "
+"ahead."
+msgstr "这段{reason}上的一位警察看到你紧贴着前车开。"
+
+#. placeholders: {reason}
+msgid ""
 "A trooper on this {reason} watched you close right up on the vehicle ahead."
 msgstr "这段{reason}上的一位州警看到你紧贴着前车开。"
 
@@ -29115,11 +29766,19 @@ msgid "Back on the highway. Leave yourself a gap."
 msgstr "回到公路上了。给自己留出间距。"
 
 #. placeholders: {reason}
+msgid "A police officer on this {reason} saw you running dark."
+msgstr "这段{reason}上的一位警察看到你没开车灯。"
+
+#. placeholders: {reason}
 msgid "A trooper on this {reason} saw you running dark."
 msgstr "这段{reason}上的一位州警看到你没开车灯。"
 
 msgid "Back on the highway. Keep your lights on after dark."
 msgstr "回到公路上了。天黑后保持车灯打开。"
+
+#. placeholders: {reason}, {what}
+msgid "A police officer on this {reason} pulled you over for {what}."
+msgstr "这段{reason}上的一位警察因为{what}把你拦了下来。"
 
 #. placeholders: {reason}, {what}
 msgid "A trooper on this {reason} pulled you over for {what}."
@@ -30279,6 +30938,10 @@ msgid ""
 msgstr "路口的巡逻车看到你闯{offense}，给了你一个警告。"
 
 #. placeholders: {reason}
+msgid "A police officer working this {reason} saw it"
+msgstr "在这段{reason}上执勤的一位警察看到了"
+
+#. placeholders: {reason}
 msgid "A trooper working this {reason} saw it"
 msgstr "在这段{reason}上执勤的一位州警看到了"
 
@@ -30616,6 +31279,19 @@ msgstr "续航只剩{range_text}。"
 
 msgid "Rest-stop planning unavailable during a police stop."
 msgstr "警察拦停期间无法规划休息停靠点。"
+
+msgid "Resolve the police stop first. Double tap to signal the police stop."
+msgstr "先处理完警察拦停。双击打转向灯，配合警察拦停。"
+
+#. placeholders: {exit_hint}
+#. one sentence of a longer line
+msgid "Press {exit_hint} to signal the police stop."
+msgstr "按{exit_hint}打转向灯，配合警察拦停。"
+
+#. placeholders: {exit_hint}
+msgid ""
+"Resolve the police stop first. Press {exit_hint} to signal the police stop."
+msgstr "先处理完警察拦停。按{exit_hint}打转向灯，配合警察拦停。"
 
 msgid ""
 "Resolve the police stop first. Double tap to signal the trooper stop."
@@ -33618,6 +34294,26 @@ msgstr "驾驶任务会从调度板上撤下，直到它结束，{clears_text}�
 msgid "Rest, repairs, and the garage are still open."
 msgstr "休息、维修和维修厂仍然开放。"
 
+#. one sentence of a longer line
+msgid "Your money and your truck are safe."
+msgstr "你的钱和卡车都没事。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {verb}, {left}
+#. one sentence of a longer line
+msgid "Your {licence} is {verb} for {left}."
+msgstr "你的{licence}被{verb}{left}。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {verb}, {left}, {clears_text}
+msgid ""
+"Your {licence} is {verb} for {left}. Driving jobs are off the dispatch "
+"board until it ends, {clears_text}. Your money and your truck are safe. "
+"Rest, repairs, and the garage are still open."
+msgstr ""
+"你的{licence}被{verb}，还剩{left}。驾驶任务会从调度板上撤下，直到它结束，{clears_text}。你的钱和卡车都安全。休息、维修"
+"和修理厂仍然开放。"
+
 #. placeholders: {verb}, {left}
 #. one sentence of a longer line
 msgid "Your CDL is {verb} for {left}."
@@ -33632,9 +34328,26 @@ msgstr ""
 "你的CDL被{verb}，还剩{left}。驾驶任务会从调度板上撤下，直到它结束，{clears_text}。你的钱和卡车都安全。休息、维修和修理厂仍然"
 "开放。"
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {SERIOUS_WINDOW_DAYS}, {licence}
 #. one sentence of a longer line
-msgid "Your money and your truck are safe."
-msgstr "你的钱和卡车都没事。"
+msgid ""
+"One more inside {SERIOUS_WINDOW_DAYS} days and your {licence} is suspended "
+"for 60 days, and driving jobs stop until it ends."
+msgstr "在{SERIOUS_WINDOW_DAYS}天内再有一次，你的{licence}就会被暂扣60天，期间不能接驾驶任务。"
+
+#. one sentence of a longer line
+msgid "That is a serious violation on your record."
+msgstr "这会在你的驾驶记录上记一次严重违规。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {SERIOUS_WINDOW_DAYS}, {licence}
+msgid ""
+"That is a serious violation on your record. One more inside "
+"{SERIOUS_WINDOW_DAYS} days and your {licence} is suspended for 60 days, and "
+"driving jobs stop until it ends."
+msgstr ""
+"这是你记录上的一次严重违规。在{SERIOUS_WINDOW_DAYS}天内再有一次，你的{licence}就会被暂扣60天，期间不能接驾驶任务。"
 
 #. placeholders: {SERIOUS_WINDOW_DAYS}
 #. one sentence of a longer line
@@ -33642,10 +34355,6 @@ msgid ""
 "One more inside {SERIOUS_WINDOW_DAYS} days and your CDL is suspended for 60 "
 "days, and driving jobs stop until it ends."
 msgstr "在{SERIOUS_WINDOW_DAYS}天内再有一次，你的CDL就会被暂扣60天，期间不能接驾驶任务。"
-
-#. one sentence of a longer line
-msgid "That is a serious violation on your record."
-msgstr "这会在你的驾驶记录上记一次严重违规。"
 
 #. placeholders: {SERIOUS_WINDOW_DAYS}
 msgid ""
@@ -33670,6 +34379,12 @@ msgid "This driver"
 msgstr "这位司机"
 
 #. one sentence of a longer line
+msgid ""
+"A second major offence disqualifies a commercial licence for life, so this "
+"driver will not drive commercially again."
+msgstr "第二次重大违法会导致商用驾照被终身吊销，因此这名司机不能再从事商业驾驶。"
+
+#. one sentence of a longer line
 msgid "Everything you learned still applies."
 msgstr "你学到的一切仍然有用。"
 
@@ -33685,6 +34400,30 @@ msgid ""
 "Rest, repairs, and the garage still work here, and the dispatch board can "
 "still be read, but there is no driving work and no date this clears."
 msgstr "休息、维修和维修厂在这里仍然可用，调度板也仍然可以查看，但没有驾驶工作，也没有解除的日期。"
+
+#. one sentence of a longer line
+msgid "That is your second major offence."
+msgstr "这是你的第二次重大违法。"
+
+#. placeholders: {name}
+msgid ""
+"That is your second major offence. A second major offence disqualifies a "
+"commercial licence for life, so this driver will not drive commercially "
+"again. Nothing is taken away: {name} keeps every dollar, the truck, and the "
+"whole record, and you can open this career any time to look back over it. "
+"Rest, repairs, and the garage still work here, and the dispatch board can "
+"still be read, but there is no driving work and no date this clears. When "
+"you want the road again, start a new career from the title menu. Everything "
+"you learned still applies."
+msgstr ""
+"这是你的第二次重大违法。第二次重大违法会导致商用驾照被终身吊销，因此这名司机不能再从事商业驾驶。现有内容不会被收走：{name}会保留全部资金、卡车和完"
+"整记录，你可以随时打开这个生涯回顾。休息、维修和车库仍可使用，也能查看调度板，但不会再有驾驶任务，吊销也没有解除日期。想重新上路时，请从主菜单开始新生涯"
+"。你学到的经验依然有用。"
+
+#. one sentence of a longer line
+msgid ""
+"When you want the road again, start a new career from the title menu."
+msgstr "想再上路时，从标题菜单开始一段新的职业生涯。"
 
 #. one sentence of a longer line
 msgid "That is your second major offense."
@@ -33711,10 +34450,30 @@ msgid ""
 "license for life, so this driver will not drive commercially again."
 msgstr "根据联邦规定，第二次重大违法行为将终身取消商业驾照资格，因此该司机将不会再次从事商业驾驶。"
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
 #. one sentence of a longer line
 msgid ""
-"When you want the road again, start a new career from the title menu."
-msgstr "想再上路时，从标题菜单开始一段新的职业生涯。"
+"Running from a police stop in a commercial vehicle is a criminal offence, "
+"and a major offence on your {licence}, which is a one-year disqualification."
+msgstr "驾驶商用车辆逃避警察拦停是刑事犯罪，也是你{licence}上的一次重大违法，会被取消资格一年。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {suspension_text}
+msgid ""
+"Running from a police stop in a commercial vehicle is a criminal offence, "
+"and a major offence on your {licence}, which is a one-year "
+"disqualification. {suspension_text} One more major offence is a lifetime "
+"disqualification."
+msgstr ""
+"驾驶商用车辆逃避警察拦停是刑事犯罪，也是你{licence}上的一次重大违法，会被取消资格一年。{suspension_text}再有一次重大违法就会终"
+"身取消资格。"
+
+#. placeholders: {suspension_text}
+#. one sentence of a longer line
+msgid ""
+"{suspension_text} One more major offence is a lifetime disqualification."
+msgstr "{suspension_text}再有一次重大违法就会终身取消资格。"
 
 #. one sentence of a longer line
 msgid ""
@@ -33746,9 +34505,12 @@ msgstr "已经{count_word}次了"
 msgid "Ran off the road asleep"
 msgstr "睡着后冲出道路"
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
 #. one sentence of a longer line
-msgid "Do it again and it becomes a fatigued-driving violation on your CDL."
-msgstr "再发生一次，就会成为你CDL上的一次疲劳驾驶违规。"
+msgid ""
+"Do it again and it becomes a fatigued-driving violation on your {licence}."
+msgstr "再发生一次，就会成为你{licence}上的一次疲劳驾驶违规。"
 
 #. placeholders: {f}
 #. one sentence of a longer line
@@ -33756,6 +34518,39 @@ msgid ""
 "Running off the road asleep is a preventable safety incident and it goes on "
 "your record: {f} points off your reputation."
 msgstr "睡着后冲出道路是可避免的安全事故，会记入你的记录：声誉扣{f}分。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {f}, {licence}
+msgid ""
+"Running off the road asleep is a preventable safety incident and it goes on "
+"your record: {f} points off your reputation. Do it again and it becomes a "
+"fatigued-driving violation on your {licence}."
+msgstr "睡着后冲出道路是可避免的安全事故，会记入你的记录：声誉扣{f}分。再发生一次，就会成为你{licence}上的一次疲劳驾驶违规。"
+
+#. placeholders: {f}
+#. one sentence of a longer line
+msgid ""
+"Driving impaired by fatigue is a violation, so this one counts against your "
+"licence as well as {f} points off your reputation."
+msgstr "疲劳驾驶属于违规，所以这次除了声誉扣{f}分，还会记在你的驾照上。"
+
+#. placeholders: {times_now_text}
+#. one sentence of a longer line
+msgid "That is {times_now_text} that you have run off the road asleep."
+msgstr "你睡着后冲出道路{times_now_text}。"
+
+#. placeholders: {times_now_text}, {f}, {serious_violation_text}
+msgid ""
+"That is {times_now_text} that you have run off the road asleep. Driving "
+"impaired by fatigue is a violation, so this one counts against your licence "
+"as well as {f} points off your reputation. {serious_violation_text}"
+msgstr ""
+"你睡着后冲出道路{times_now_text}。疲劳驾驶属于违规，所以这次除了声誉扣{f}分，还会记在你的驾照上。{serious_violation"
+"_text}"
+
+#. one sentence of a longer line
+msgid "Do it again and it becomes a fatigued-driving violation on your CDL."
+msgstr "再发生一次，就会成为你CDL上的一次疲劳驾驶违规。"
 
 #. placeholders: {f}
 msgid ""
@@ -33771,11 +34566,6 @@ msgid ""
 "against your license as well as {f} points off your reputation."
 msgstr "疲劳驾驶属于联邦违法行为，因此这会影响你的驾照，并且 {f} 也会影响你的声誉。"
 
-#. placeholders: {times_now_text}
-#. one sentence of a longer line
-msgid "That is {times_now_text} that you have run off the road asleep."
-msgstr "你睡着后冲出道路{times_now_text}。"
-
 #. placeholders: {times_now_text}, {f}, {serious_violation_text}
 msgid ""
 "That is {times_now_text} that you have run off the road asleep. Driving "
@@ -33787,6 +34577,15 @@ msgstr ""
 
 msgid "roadside"
 msgstr "路边"
+
+#. placeholders: {name}
+#. one sentence of a longer line
+msgid "Police pulled {name} over."
+msgstr "警察拦停了{name}。"
+
+#. placeholders: {name}, {outcome}
+msgid "Police pulled {name} over. {outcome}"
+msgstr "警察拦停了{name}。{outcome}"
 
 #. placeholders: {name}
 #. one sentence of a longer line
@@ -35212,14 +36011,30 @@ msgstr "{load}，替班司机把卡车开回{city}。"
 msgid "Enter or Escape pulls back onto the highway."
 msgstr "Enter或Escape开回公路上。"
 
-#. one sentence of a longer line
-msgid "The trooper lets it go with a warning."
-msgstr "巡警只给了警告，放你走了。"
-
 #. placeholders: {over_text}, {limit_text}
 #. one sentence of a longer line
 msgid "{over_text} over the {limit_text} limit."
 msgstr "超过{limit_text}限速{over_text}。"
+
+#. placeholders: {over_text}, {limit_text}
+msgid ""
+"{over_text} over the {limit_text} limit. The officer lets it go with a "
+"warning."
+msgstr "超过{limit_text}的限制{over_text}。警员只给了警告，放你走了。"
+
+#. one sentence of a longer line
+msgid "The officer lets you off with a warning."
+msgstr "警员给了你一个警告就放你走了。"
+
+#. placeholders: {over_text}, {limit_text}
+msgid ""
+"{over_text} over the {limit_text} limit. The officer lets you off with a "
+"warning."
+msgstr "超过{limit_text}限速{over_text}。警员给了你一个警告就放你走了。"
+
+#. one sentence of a longer line
+msgid "The trooper lets it go with a warning."
+msgstr "巡警只给了警告，放你走了。"
 
 #. placeholders: {over_text}, {limit_text}
 msgid ""
@@ -35236,6 +36051,16 @@ msgid ""
 "{over_text} over the {limit_text} limit. The trooper lets you off with a "
 "warning."
 msgstr "超过{limit_text}限速{over_text}。州警给了你一个警告就放你走了。"
+
+#. one sentence of a longer line
+msgid "You pulled over promptly, so the officer lets it go with a warning."
+msgstr "你及时靠边停车，所以警员只给了警告就算了。"
+
+#. placeholders: {over_text}, {limit_text}
+msgid ""
+"{over_text} over the {limit_text} limit. You pulled over promptly, so the "
+"officer lets it go with a warning."
+msgstr "超过{limit_text}限速{over_text}。你及时靠边停车，所以警员只给了警告就算了。"
 
 #. one sentence of a longer line
 msgid "You pulled over promptly, so the trooper lets it go with a warning."
@@ -35374,6 +36199,11 @@ msgid ""
 "Enter or Escape hands the truck to the relief driver and ends the run."
 msgstr "Enter或Escape把卡车交给替班司机，结束这趟行程。"
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid "{licence} disqualified for life"
+msgstr "{licence}被终身取消资格"
+
 msgid "CDL disqualified for life"
 msgstr "CDL被终身取消资格"
 
@@ -35412,10 +36242,32 @@ msgstr ""
 "保释金：{grouped}美元，声誉受到重创。{construction_zone_fine_clause}钉刺带让卡车多损坏了百分之{f}{booki"
 "ng}。"
 
+#. one sentence of a longer line
+msgid ""
+"Police laid spike strips across the lane after you kept driving with lights "
+"and siren behind you."
+msgstr "你在后面有警灯和警笛的情况下继续开，警察在车道上铺了破胎钉带。"
+
+#. placeholders: {grouped}, {construction_zone_fine_clause}, {f}, {booking}, {load_text}, {towed_to}
+msgid ""
+"Police laid spike strips across the lane after you kept driving with lights "
+"and siren behind you. Bond: {grouped} dollars, and a major reputation "
+"hit.{construction_zone_fine_clause} Spike strips added {f} percent truck "
+"damage{booking}. {load_text} You are released after booking. The truck was "
+"towed to {towed_to}."
+msgstr ""
+"你不顾身后的警灯和警笛继续开，警察在车道上铺了钉刺带。保释金：{grouped}美元，声誉受到重创。{construction_zone_fine_cl"
+"ause}钉刺带让卡车多损坏了百分之{f}{booking}。{load_text}登记后你被释放。卡车被拖到了{towed_to}。"
+
 #. placeholders: {towed_to}
 #. one sentence of a longer line
 msgid "The truck was towed to {towed_to}."
 msgstr "卡车被拖到了{towed_to}。"
+
+#. placeholders: {load_text}
+#. one sentence of a longer line
+msgid "{load_text} You are released after booking."
+msgstr "{load_text}登记后你被释放。"
 
 #. one sentence of a longer line
 msgid ""
@@ -35433,11 +36285,6 @@ msgid ""
 msgstr ""
 "你不顾身后的警灯和警笛继续开，警察在车道上铺了钉刺带。保释金：{grouped}美元，声誉受到重创。{construction_zone_fine_cl"
 "ause}钉刺带让卡车多损坏了百分之{f}{booking}。{load_text}登记后你被释放。卡车被拖到了{towed_to}。"
-
-#. placeholders: {load_text}
-#. one sentence of a longer line
-msgid "{load_text} You are released after booking."
-msgstr "{load_text}登记后你被释放。"
 
 msgid "No loaded trailer to lose, but the assignment is canceled."
 msgstr "没有满载的挂车可丢，但指派已取消。"
@@ -36244,6 +37091,14 @@ msgstr "{co_driver_name}开了{distance_text}"
 #. placeholders: {stop}
 msgid " and fueled at {stop}"
 msgstr " 并在{stop}加了油"
+
+#. one sentence of a longer line
+msgid "Police have the truck stopped."
+msgstr "警察拦停了卡车。"
+
+#. placeholders: {co_driver_name}
+msgid "{co_driver_name} needs you. Police have the truck stopped."
+msgstr "{co_driver_name}需要你。警察拦停了卡车。"
 
 #. placeholders: {co_driver_name}, {booth_name}
 msgid "{co_driver_name} cleared customs into Canada at {booth_name}."
@@ -37270,6 +38125,12 @@ msgstr "回到公路上了。留意下一个开放的称重站。"
 
 #. placeholders: {reason}, {damage_pct}
 msgid ""
+"A police officer in this {reason} saw visible truck damage at {damage_pct} "
+"percent and ordered a roadside safety inspection."
+msgstr "这段{reason}上的一位警察看到卡车有明显损坏，损坏百分之{damage_pct}，下令做路边安全检查。"
+
+#. placeholders: {reason}, {damage_pct}
+msgid ""
 "A trooper in this {reason} saw visible truck damage at {damage_pct} percent "
 "and ordered a roadside safety inspection."
 msgstr "这段{reason}上的一位州警看到卡车有明显损坏，损坏百分之{damage_pct}，下令做路边安全检查。"
@@ -37927,6 +38788,20 @@ msgstr "已恢复控制。"
 msgid "Back under control. Damage {damage} percent."
 msgstr "已恢复控制。损伤{damage}%。"
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid ""
+"A second major offence disqualifies your {licence} for life, and this "
+"career will not drive again."
+msgstr "第二次重大违法会终身取消你的{licence}资格，这段职业生涯再也不能开车了。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid ""
+"It is a criminal offence, it cancels this load, and it disqualifies your "
+"{licence} for a year."
+msgstr "这是刑事犯罪，会取消这单货物，并取消你的{licence}资格一年。"
+
 msgid ""
 "A second major offense disqualifies your CDL for life, and this career will "
 "not drive again."
@@ -37973,6 +38848,11 @@ msgstr "未停车警告。打转向灯，停到路肩。"
 
 msgid "Failure-to-stop stop"
 msgstr "拒不停车拦停"
+
+msgid ""
+"Police boxed you in and stopped the truck. Failing to pull over promptly "
+"for an officer is a serious violation."
+msgstr "警察把你围住，逼停了卡车。没有及时为警官靠边停车属于严重违规。"
 
 msgid ""
 "Troopers boxed you in and stopped the truck. Failing to pull over promptly "
@@ -46472,6 +47352,17 @@ msgid ""
 "{days} days."
 msgstr "{credential}课程：{price}美元，背景调查大约{days}天后通过。"
 
+#. A career based in Canada: dangerous goods training has a wait.
+msgid ""
+"{credential} course: {price} dollars, training done in about {days} days."
+msgstr "{credential}课程：{price}美元，培训大约{days}天后完成。"
+
+#. A career based in Canada: the port pass has a security clearance.
+msgid ""
+"{credential} course: {price} dollars, security clearance clears in about "
+"{days} days."
+msgstr "{credential}课程：{price}美元，安全审查大约{days}天后通过。"
+
 msgid "air cargo area {place_name} in {city}"
 msgstr "{city} 航空货运区 {place_name}"
 
@@ -47111,6 +48002,16 @@ msgstr "CDL已暂停"
 
 msgid "CDL disqualified"
 msgstr "CDL资格已取消"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. The same title for a career based in Canada. {licence} is "Class 1
+#. licence" or "AZ licence"; both names take the same gender and article.
+msgid "{licence} suspended"
+msgstr "{licence}已暂停"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+msgid "{licence} disqualified"
+msgstr "{licence}资格已取消"
 
 #. One sentence of the sleep preview, when the stop's effect and legal
 #. notes are both empty.

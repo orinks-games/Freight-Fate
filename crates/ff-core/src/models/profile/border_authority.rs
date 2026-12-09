@@ -111,14 +111,20 @@ pub fn border_authority_eligibility(profile: &Profile) -> (bool, Vec<String>) {
     let record = &profile.driving_record;
     // Whole lines, so each is translated. A lifetime disqualification has no
     // day to name; the dated cases say the verb the record lines use.
+    let licence = profile.home_words().licence();
     if record.lifetime_disqualified {
-        reasons.push("Your CDL is disqualified for life.".to_string());
+        reasons.push(match licence {
+            Some(licence) => format!("Your {licence} is disqualified for life."),
+            None => "Your CDL is disqualified for life.".to_string(),
+        });
     } else if record.suspended(game_hours) {
         let clears = enforcement::clears_text(profile);
-        reasons.push(if enforcement::status_verb(record) == "disqualified" {
-            format!("Your CDL is disqualified until {clears}.")
-        } else {
-            format!("Your CDL is suspended until {clears}.")
+        let disqualified = enforcement::status_verb(record) == "disqualified";
+        reasons.push(match (licence, disqualified) {
+            (Some(licence), true) => format!("Your {licence} is disqualified until {clears}."),
+            (Some(licence), false) => format!("Your {licence} is suspended until {clears}."),
+            (None, true) => format!("Your CDL is disqualified until {clears}."),
+            (None, false) => format!("Your CDL is suspended until {clears}."),
         });
     }
     if enforcement::record_over_review_floor(&profile.driving_record, game_hours) {

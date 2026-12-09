@@ -3,6 +3,8 @@
 
 use serde::Serialize;
 
+use crate::models::country_words::CountryWords;
+
 pub const STARTER_CARRIER_NAME: &str = "Northstar Freight Lines";
 pub const MAX_CAREER_LEVEL: i64 = 40;
 
@@ -682,18 +684,47 @@ pub fn display_rank_for_level(
     }
 }
 
+impl CareerRank {
+    /// What this rank opens, in the career's words. A Canadian career is
+    /// never offered the doubles course, so its level 8 line drops it.
+    pub fn unlock_in(&self, words: CountryWords) -> &'static str {
+        if !words.is_canadian() {
+            return self.unlock;
+        }
+        if self.unlock.contains("doubles endorsement course opens") {
+            "Dispatch now lets you choose your own loads from the board, with more machinery, \
+             construction, and bulk opportunities."
+        } else if self.unlock.contains("hazmat endorsement course opens") {
+            "Senior company-driver status, the dispatch board grows to seven offers per visit, \
+             and the dangerous goods course opens under Licenses and training."
+        } else if self.unlock.contains("TWIC port card enrollment opens") {
+            "The owner-operator buy-in opens once its other requirements are met: you buy a \
+             tractor of your own and haul for the carrier as a leased-on owner-operator. Port \
+             pass enrollment opens under Licenses and training."
+        } else {
+            self.unlock
+        }
+    }
+}
+
 /// The spoken level-up line for one rank. A rank that opens nothing says its
 /// level and title and stops: the game does not invent an unlock sentence.
 pub fn level_up_line(gained_level: i64, rank: &CareerRank) -> String {
-    if rank.unlock.is_empty() {
+    level_up_line_in(gained_level, rank, CountryWords::Us)
+}
+
+/// [`level_up_line`] in the career's words.
+pub fn level_up_line_in(gained_level: i64, rank: &CareerRank, words: CountryWords) -> String {
+    let unlock = rank.unlock_in(words);
+    if unlock.is_empty() {
         format!(
             "Level up! You are now level {gained_level}: {}.",
             rank.title
         )
     } else {
         format!(
-            "Level up! You are now level {gained_level}: {}. Unlock: {}",
-            rank.title, rank.unlock
+            "Level up! You are now level {gained_level}: {}. Unlock: {unlock}",
+            rank.title
         )
     }
 }

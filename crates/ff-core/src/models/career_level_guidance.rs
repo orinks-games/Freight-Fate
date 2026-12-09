@@ -125,8 +125,8 @@ pub fn career_level_guidance<P: CareerProfile + ?Sized>(profile: &P) -> CareerLe
     if level >= 18 {
         // A Canadian career is not offered doubles or LCV
         // (`credentials::course_offered_to`).
-        let text = if profile.base_country() == "CA" {
-            "The TWIC port card is open now."
+        let text = if profile.home_words().is_canadian() {
+            "The port pass is open now."
         } else {
             "The TWIC port card is open now, and LCV training once you hold the doubles \
              endorsement with a clean record."
@@ -157,9 +157,14 @@ pub fn career_level_guidance<P: CareerProfile + ?Sized>(profile: &P) -> CareerLe
     if level >= 10 {
         return CareerLevelGuidance::new(
             "Run like a senior company driver",
-            "Premium lanes and specialized freight are open. Under Licenses and training, the \
-             doubles endorsement opens twin-trailer freight, and the hazmat background check \
-             clears while you keep driving.",
+            if profile.home_words().is_canadian() {
+                "Premium lanes and specialized freight are open. Under Licenses and training, the \
+                 dangerous goods course finishes while you keep driving."
+            } else {
+                "Premium lanes and specialized freight are open. Under Licenses and training, the \
+                 doubles endorsement opens twin-trailer freight, and the hazmat background check \
+                 clears while you keep driving."
+            },
             "senior company lane",
             "",
         );

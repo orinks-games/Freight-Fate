@@ -83,7 +83,8 @@ pub fn career_objective<P: CareerProfile + ?Sized>(profile: &P) -> CareerObjecti
                 None => text,
             };
             if let Some(record) = profile.driving_record() {
-                objective.title = crate::models::enforcement::wait_out_label(record);
+                objective.title =
+                    crate::models::enforcement::wait_out_label(record, profile.home_words());
             }
             return objective;
         }

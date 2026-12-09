@@ -14,8 +14,9 @@ use std::collections::BTreeSet;
 use serde::{Deserialize, Serialize};
 
 use crate::models::career_ladder::{
-    level_up_line, next_rank_for_level, rank_for_level, CareerRank, MAX_CAREER_LEVEL,
+    level_up_line_in, next_rank_for_level, rank_for_level, CareerRank, MAX_CAREER_LEVEL,
 };
+use crate::models::country_words::CountryWords;
 use crate::models::credentials::{credential, CREDENTIALS};
 use crate::models::enforcement::StandingProfile;
 use crate::pyfmt::{fmt_f, fmt_grouped};
@@ -189,6 +190,19 @@ pub const X_COMBINATION_ANNOUNCEMENT: &str =
     "You now hold both the tank vehicle and hazmat endorsements, the X \
      combination on a real license. Bulk fuel freight is open.";
 
+/// [`X_COMBINATION_ANNOUNCEMENT`] for a Canadian career, which has no X.
+pub const CANADIAN_TANK_AND_DANGEROUS_GOODS_ANNOUNCEMENT: &str =
+    "You now hold tank training and the dangerous goods certificate. Bulk fuel freight is open.";
+
+/// The tank-and-hazmat line in this career's words.
+pub fn x_combination_announcement(words: CountryWords) -> &'static str {
+    if words.is_canadian() {
+        CANADIAN_TANK_AND_DANGEROUS_GOODS_ANNOUNCEMENT
+    } else {
+        X_COMBINATION_ANNOUNCEMENT
+    }
+}
+
 /// Experience still owed before the next level, or None at the ceiling.
 ///
 /// The summary said what level you are and what the next RANK is, but never
@@ -327,6 +341,16 @@ impl Career {
     /// delivery chatter, not when it is being spoken at the terminal
     /// itself). `now_h` is the profile's `game_hours`.
     pub fn activate_pending(&mut self, now_h: f64, queue_repeat: bool) -> Vec<String> {
+        self.activate_pending_in(now_h, queue_repeat, CountryWords::Us)
+    }
+
+    /// [`Career::activate_pending`] in the career's words.
+    pub fn activate_pending_in(
+        &mut self,
+        now_h: f64,
+        queue_repeat: bool,
+        words: CountryWords,
+    ) -> Vec<String> {
         let mut messages: Vec<String> = Vec::new();
         let before = self.endorsements();
         let (ready, waiting): (Vec<PendingCredential>, Vec<PendingCredential>) = self
@@ -339,23 +363,28 @@ impl Career {
                 self.purchased_endorsements.push(pending.key.clone());
             }
             if let Some(cred) = credential(&pending.key) {
-                messages.push(cred.announcement.to_string());
+                messages.push(cred.announcement_in(words).to_string());
                 if queue_repeat {
                     self.unacknowledged_grants.push(cred.key.to_string());
                 }
             }
         }
-        self.push_x_combination(&before, &mut messages);
+        self.push_x_combination(&before, &mut messages, words);
         messages
     }
 
     /// The X-combination line, when tank and hazmat just became a pair.
-    fn push_x_combination(&self, before: &BTreeSet<&'static str>, messages: &mut Vec<String>) {
+    fn push_x_combination(
+        &self,
+        before: &BTreeSet<&'static str>,
+        messages: &mut Vec<String>,
+        words: CountryWords,
+    ) {
         let after = self.endorsements();
         let holds_pair = after.contains("tank") && after.contains("hazmat");
         let held_pair = before.contains("tank") && before.contains("hazmat");
         if holds_pair && !held_pair {
-            messages.push(X_COMBINATION_ANNOUNCEMENT.to_string());
+            messages.push(x_combination_announcement(words).to_string());
         }
     }
 
@@ -365,12 +394,19 @@ impl Career {
     /// a clearance heard once through delivery chatter is heard a second
     /// time somewhere quiet.
     pub fn take_unacknowledged_grants(&mut self) -> Vec<String> {
+        self.take_unacknowledged_grants_in(CountryWords::Us)
+    }
+
+    /// [`Career::take_unacknowledged_grants`] in the career's words.
+    pub fn take_unacknowledged_grants_in(&mut self, words: CountryWords) -> Vec<String> {
         let keys = std::mem::take(&mut self.unacknowledged_grants);
         keys.iter()
             .filter_map(|key| {
                 crate::models::border_authority::approval_line_for_grant_key(key).or_else(|| {
-                    credential(key)
-                        .map(|cred| format!("Reminder: you hold a new {}.", cred.gate_label))
+                    credential(key).map(|cred| {
+                        let gate_label = cred.gate_label_in(words);
+                        format!("Reminder: you hold a new {gate_label}.")
+                    })
                 })
             })
             .collect()
@@ -410,6 +446,30 @@ impl Career {
         damage_pct: f64,
         cargo_class_mult: f64,
         standing_rate: f64,
+    ) -> Vec<String> {
+        self.record_delivery_in(
+            miles,
+            pay,
+            on_time,
+            damage_pct,
+            cargo_class_mult,
+            standing_rate,
+            CountryWords::Us,
+        )
+    }
+
+    /// [`Career::record_delivery`] with its level and credential lines in
+    /// the career's words.
+    #[allow(clippy::too_many_arguments)]
+    pub fn record_delivery_in(
+        &mut self,
+        miles: f64,
+        pay: f64,
+        on_time: bool,
+        damage_pct: f64,
+        cargo_class_mult: f64,
+        standing_rate: f64,
+        words: CountryWords,
     ) -> Vec<String> {
         let before_level = self.level();
         let before_endorsements = self.endorsements();
@@ -465,7 +525,11 @@ impl Career {
             // heard, not just the final rank's (single-level phrasing is
             // unchanged: the loop runs once and reads identically).
             for gained_level in (before_level + 1)..=level {
-                messages.push(level_up_line(gained_level, rank_for_level(gained_level)));
+                messages.push(level_up_line_in(
+                    gained_level,
+                    rank_for_level(gained_level),
+                    words,
+                ));
             }
         }
         // `self.endorsements - before_endorsements`: a Python set difference,
@@ -474,11 +538,11 @@ impl Career {
         let after = self.endorsements();
         for cred in CREDENTIALS {
             if after.contains(cred.key) && !before_endorsements.contains(cred.key) {
-                messages.push(cred.announcement.to_string());
+                messages.push(cred.announcement_in(words).to_string());
                 self.unacknowledged_grants.push(cred.key.to_string());
             }
         }
-        self.push_x_combination(&before_endorsements, &mut messages);
+        self.push_x_combination(&before_endorsements, &mut messages, words);
         messages
     }
 

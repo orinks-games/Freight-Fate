@@ -30,6 +30,7 @@
 //! exported to the orinks.net validator, so a new key here is an exporter
 //! regen and a staging deploy in the same change.
 
+use crate::models::country_words::CountryWords;
 use crate::pyfmt::fmt_grouped;
 
 /// Which rung of the ladder a credential sits on. The tier picks the
@@ -299,6 +300,183 @@ pub const CREDENTIALS: &[Credential] = &[
     },
 ];
 
+/// What a credential's wait is called in Canadian words: dangerous goods
+/// training is done, the port pass's security clearance clears.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum CanadianWait {
+    Training,
+    SecurityClearance,
+}
+
+impl Credential {
+    /// The full spoken gate phrase in this career's words ("hazmat
+    /// endorsement" or "dangerous goods certificate").
+    pub fn gate_label_in(&self, words: CountryWords) -> &'static str {
+        if !words.is_canadian() {
+            return self.gate_label;
+        }
+        match self.key {
+            "doubles_triples" => "doubles training",
+            "tank" => "tank training",
+            "hazmat" => "dangerous goods certificate",
+            "twic" => "port pass",
+            _ => self.gate_label,
+        }
+    }
+
+    /// The short label in this career's words.
+    pub fn label_in(&self, words: CountryWords) -> &'static str {
+        if !words.is_canadian() {
+            return self.label;
+        }
+        match self.key {
+            "tank" => "tank",
+            "hazmat" => "dangerous goods",
+            "twic" => "port pass",
+            _ => self.label,
+        }
+    }
+
+    /// The gate phrase as a noun in a clause: "the dangerous goods
+    /// certificate", but bare "tank training".
+    pub fn gate_noun_in(&self, words: CountryWords) -> String {
+        match (words.is_canadian(), self.key) {
+            (true, "doubles_triples" | "tank") => self.gate_label_in(words).to_string(),
+            _ => {
+                let gate_label = self.gate_label_in(words);
+                format!("the {gate_label}")
+            }
+        }
+    }
+
+    /// What the credential opens, in this career's words.
+    pub fn unlocks_in(&self, words: CountryWords) -> &'static str {
+        if !words.is_canadian() {
+            return self.unlocks;
+        }
+        match self.key {
+            "tank" => {
+                "liquid food products from level 21, and bulk fuel once you also hold the \
+                 dangerous goods certificate"
+            }
+            "hazmat" => "placarded dangerous goods, and bulk fuel once you also have tank training",
+            _ => self.unlocks,
+        }
+    }
+
+    /// The line heard when the credential is earned, in this career's words.
+    pub fn announcement_in(&self, words: CountryWords) -> &'static str {
+        if !words.is_canadian() {
+            return self.announcement;
+        }
+        match self.key {
+            "doubles_triples" => {
+                "You finished doubles training. Twin-trailer parcel freight is now available. \
+                 Two short trailers, and the rear one wanders."
+            }
+            "tank" => {
+                "You finished tank training. Liquid bulk opens from here, bulk fuel once you \
+                 also hold the dangerous goods certificate, and liquid food at level 21."
+            }
+            "hazmat" => {
+                "Your dangerous goods training is done, and you hold the dangerous goods \
+                 certificate. Placarded chemical freight is now available. Placards mean every \
+                 scale is watching."
+            }
+            "twic" => {
+                "Your port pass is approved. Container freight out of the port terminals is now \
+                 available."
+            }
+            _ => self.announcement,
+        }
+    }
+
+    /// How a Canadian career's wait is worded; `None` for a US career or a
+    /// credential with no wait.
+    fn canadian_wait(&self, words: CountryWords) -> Option<CanadianWait> {
+        if !words.is_canadian() || self.wait_days <= 0.0 {
+            return None;
+        }
+        Some(if self.key == "twic" {
+            CanadianWait::SecurityClearance
+        } else {
+            CanadianWait::Training
+        })
+    }
+
+    /// The help sentence for the wait, with its leading space.
+    pub fn wait_help_in(&self, words: CountryWords) -> String {
+        let wait_days = self.wait_days as i64;
+        match self.canadian_wait(words) {
+            Some(CanadianWait::Training) => {
+                format!(" The training takes about {wait_days} days and finishes while you drive.")
+            }
+            Some(CanadianWait::SecurityClearance) => format!(
+                " The security clearance takes about {wait_days} days and clears while you drive."
+            ),
+            None => format!(
+                " The background check takes about {wait_days} days and clears while you drive."
+            ),
+        }
+    }
+
+    /// The pending row in the course menu and Career stats.
+    pub fn pending_row_in(&self, words: CountryWords, days: i64) -> String {
+        // Python's capitalize, which the US rows have always used.
+        let py_capitalize = crate::data::world_models::py_capitalize(self.gate_label_in(words));
+        match self.canadian_wait(words) {
+            Some(CanadianWait::Training) => {
+                format!("{py_capitalize}: training in progress, about {days} days left")
+            }
+            Some(CanadianWait::SecurityClearance) => {
+                format!("{py_capitalize}: security clearance in progress, about {days} days left")
+            }
+            None => {
+                format!("{py_capitalize}: background check in progress, about {days} days left")
+            }
+        }
+    }
+
+    /// What Enter says on a pending row.
+    pub fn pending_select_in(&self, words: CountryWords) -> String {
+        match self.canadian_wait(words) {
+            Some(CanadianWait::Training) => {
+                "Your dangerous goods training finishes while you drive.".to_string()
+            }
+            Some(CanadianWait::SecurityClearance) => {
+                "Your port pass security clearance clears while you drive.".to_string()
+            }
+            None => format!(
+                "Your {} background check clears while you drive.",
+                self.gate_label
+            ),
+        }
+    }
+
+    /// The line after booking a course with a wait.
+    pub fn booked_with_wait_in(&self, words: CountryWords, money_left: f64) -> String {
+        let grouped = fmt_grouped(self.course_cost, 0);
+        let wait_days = self.wait_days as i64;
+        let grouped2 = fmt_grouped(money_left, 0);
+        match self.canadian_wait(words) {
+            Some(CanadianWait::Training) => format!(
+                "Course booked: {grouped} dollars. The training takes about {wait_days} days and \
+                 finishes while you drive. You have {grouped2} dollars left."
+            ),
+            Some(CanadianWait::SecurityClearance) => format!(
+                "Course complete, application submitted: {grouped} dollars. The security \
+                 clearance takes about {wait_days} days and clears while you drive. You have \
+                 {grouped2} dollars left."
+            ),
+            None => format!(
+                "Course complete, application submitted: {grouped} dollars. The background check \
+                 takes about {wait_days} days and clears while you drive. You have {grouped2} \
+                 dollars left."
+            ),
+        }
+    }
+}
+
 /// `CREDENTIALS[key]`.
 pub fn credential(key: &str) -> Option<&'static Credential> {
     CREDENTIALS.iter().find(|c| c.key == key)
@@ -350,17 +528,27 @@ pub fn course_eligibility(
     held: &std::collections::BTreeSet<&'static str>,
     pending: &[String],
     clean_record: bool,
+    words: CountryWords,
 ) -> (bool, Vec<String>) {
     let mut reasons: Vec<String> = Vec::new();
     if held.contains(cred.key) {
-        reasons.push(format!("You already hold the {}.", cred.gate_label));
+        let gate_label = cred.gate_label_in(words);
+        reasons.push(format!("You already hold the {gate_label}."));
     }
     if pending.iter().any(|k| k == cred.key) {
-        reasons.push(format!(
-            "Your {} is already in the works. The background check has not \
-             cleared yet.",
-            cred.gate_label
-        ));
+        reasons.push(match cred.canadian_wait(words) {
+            Some(CanadianWait::Training) => "Your dangerous goods certificate is already in the \
+                                             works. The training is not done yet."
+                .to_string(),
+            Some(CanadianWait::SecurityClearance) => "Your port pass is already in the works. \
+                                                      The security clearance has not cleared yet."
+                .to_string(),
+            None => format!(
+                "Your {} is already in the works. The background check has not \
+                 cleared yet.",
+                cred.gate_label
+            ),
+        });
     }
     if level < cred.min_level {
         reasons.push(format!(
@@ -371,7 +559,8 @@ pub fn course_eligibility(
     for prereq in cred.prereqs {
         if !held.contains(prereq) {
             if let Some(needed) = credential(prereq) {
-                reasons.push(format!("Requires the {} first.", needed.gate_label));
+                let gate_label = needed.gate_label_in(words);
+                reasons.push(format!("Requires the {gate_label} first."));
             }
         }
     }
@@ -392,8 +581,9 @@ pub fn course_eligibility(
 /// 2026-09-18: the row's cost and level said nothing about what the
 /// course was FOR). A course-only credential names its level, cost,
 /// prerequisites and any background-check wait.
-pub fn course_help_text(cred: &Credential) -> String {
-    let mut text = format!("Unlocks {}. ", cred.unlocks);
+pub fn course_help_text(cred: &Credential, words: CountryWords) -> String {
+    let unlocks = cred.unlocks_in(words);
+    let mut text = format!("Unlocks {unlocks}. ");
     match cred.grant_level {
         // The real cattle haulers' course is free, and so is this one: the
         // only reason to book it is to start a level early.
@@ -418,7 +608,7 @@ pub fn course_help_text(cred: &Credential) -> String {
         .prereqs
         .iter()
         .filter_map(|key| credential(key))
-        .map(|c| format!("the {}", c.gate_label))
+        .map(|c| c.gate_noun_in(words))
         .chain(
             cred.needs_clean_record
                 .then(|| "a clean recent record".to_string()),
@@ -428,18 +618,15 @@ pub fn course_help_text(cred: &Credential) -> String {
         text.push_str(&format!(" Needs {} first.", needs.join(" and ")));
     }
     if cred.wait_days > 0.0 {
-        text.push_str(&format!(
-            " The background check takes about {} days and clears while you drive.",
-            cred.wait_days as i64
-        ));
+        text.push_str(&cred.wait_help_in(words));
     }
     text.push_str(" Enter books it.");
     text
 }
 
 /// [`course_help_text`] on a touch screen: a double tap books it.
-pub fn course_touch_help_text(cred: &Credential) -> String {
-    let text = course_help_text(cred);
+pub fn course_touch_help_text(cred: &Credential, words: CountryWords) -> String {
+    let text = course_help_text(cred, words);
     let mut touch = text
         .strip_suffix(" Enter books it.")
         .unwrap_or(&text)
@@ -449,17 +636,27 @@ pub fn course_touch_help_text(cred: &Credential) -> String {
 }
 
 /// The one-line menu row for a course: cost, and what makes it activate.
-pub fn course_offer_text(cred: &Credential) -> String {
+pub fn course_offer_text(cred: &Credential, words: CountryWords) -> String {
     let mut text = if cred.course_cost <= 0.0 {
         "free".to_string()
     } else {
         format!("{} dollars", fmt_grouped(cred.course_cost, 0))
     };
-    if cred.wait_days > 0.0 {
-        text.push_str(&format!(
+    let wait_days = cred.wait_days as i64;
+    match cred.canadian_wait(words) {
+        Some(CanadianWait::Training) => {
+            text.push_str(&format!(", training done in about {wait_days} days"));
+        }
+        Some(CanadianWait::SecurityClearance) => {
+            text.push_str(&format!(
+                ", security clearance clears in about {wait_days} days"
+            ));
+        }
+        None if cred.wait_days > 0.0 => text.push_str(&format!(
             ", background check clears in about {} days",
             cred.wait_days as i64
-        ));
+        )),
+        None => {}
     }
     if let Some(level) = cred.grant_level {
         if cred.course_cost <= 0.0 {
@@ -498,10 +695,10 @@ mod tests {
     fn a_free_course_says_free_and_never_zero_dollars() {
         let cred = credential("livestock_handling").unwrap();
         assert_eq!(
-            course_offer_text(cred),
+            course_offer_text(cred, CountryWords::Us),
             "free, carrier-sponsored at level 6"
         );
-        let help = course_help_text(cred);
+        let help = course_help_text(cred, CountryWords::Us);
         assert!(
             help.starts_with(
                 "Unlocks live cattle. The carrier sponsors it at level 6, or you can take the \
@@ -514,14 +711,14 @@ mod tests {
 
     #[test]
     fn the_help_line_says_what_a_course_unlocks_and_both_roads_to_it() {
-        let help = course_help_text(credential("refrigerated").unwrap());
+        let help = course_help_text(credential("refrigerated").unwrap(), CountryWords::Us);
         assert_eq!(
             help,
             "Unlocks fresh food and refrigerated goods. The carrier sponsors it free at \
              level 2, or you can pay 900 dollars for it yourself from level 1. Enter books \
              it."
         );
-        let help = course_help_text(credential("hazmat").unwrap());
+        let help = course_help_text(credential("hazmat").unwrap(), CountryWords::Us);
         assert!(
             help.starts_with("Unlocks placarded hazardous materials"),
             "{help}"
@@ -535,7 +732,7 @@ mod tests {
             "{help}"
         );
         assert!(!help.contains("sponsors"), "{help}");
-        let help = course_help_text(credential("lcv").unwrap());
+        let help = course_help_text(credential("lcv").unwrap(), CountryWords::Us);
         assert!(
             help.contains("Needs the doubles endorsement and a clean recent record first."),
             "{help}"
@@ -580,7 +777,7 @@ mod tests {
         let held = BTreeSet::new();
         let bookable: Vec<&str> = CREDENTIALS
             .iter()
-            .filter(|c| course_eligibility(c, 1, &held, &[], true).0)
+            .filter(|c| course_eligibility(c, 1, &held, &[], true, CountryWords::Us).0)
             .map(|c| c.key)
             .collect();
         assert_eq!(
@@ -625,7 +822,7 @@ mod tests {
     fn eligibility_speaks_every_blocking_reason() {
         let lcv = credential("lcv").unwrap();
         let held = BTreeSet::new();
-        let (ok, reasons) = course_eligibility(lcv, 1, &held, &[], false);
+        let (ok, reasons) = course_eligibility(lcv, 1, &held, &[], false, CountryWords::Us);
         assert!(!ok);
         // level, prereq, and record all block at once, and all are spoken.
         assert_eq!(reasons.len(), 3);
@@ -635,7 +832,7 @@ mod tests {
 
         let mut held = BTreeSet::new();
         held.insert("doubles_triples");
-        let (ok, reasons) = course_eligibility(lcv, 20, &held, &[], true);
+        let (ok, reasons) = course_eligibility(lcv, 20, &held, &[], true, CountryWords::Us);
         assert!(ok, "{reasons:?}");
     }
 
@@ -643,7 +840,14 @@ mod tests {
     fn a_pending_check_blocks_a_second_booking() {
         let hazmat = credential("hazmat").unwrap();
         let held = BTreeSet::new();
-        let (ok, reasons) = course_eligibility(hazmat, 12, &held, &["hazmat".to_string()], true);
+        let (ok, reasons) = course_eligibility(
+            hazmat,
+            12,
+            &held,
+            &["hazmat".to_string()],
+            true,
+            CountryWords::Us,
+        );
         assert!(!ok);
         assert!(reasons[0].contains("in the works"));
     }

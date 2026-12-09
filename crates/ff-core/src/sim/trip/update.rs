@@ -966,7 +966,11 @@ impl Trip {
                 self.announced_enforcement.insert(key.clone());
                 self.emit(
                     TripEventKind::Inspection,
-                    SpokenMessage::new("Trooper in the construction zone clocks your speed."),
+                    SpokenMessage::new(if self.police_words().is_canadian() {
+                        "Police in the construction zone clock your speed."
+                    } else {
+                        "Trooper in the construction zone clocks your speed."
+                    }),
                     TripEventData {
                         key: Some(key),
                         context: Some("construction_zone".to_string()),
@@ -991,10 +995,13 @@ impl Trip {
                 self.announced_enforcement.insert("roadcheck".to_string());
                 self.emit(
                     TripEventKind::Inspection,
-                    SpokenMessage::new(
+                    SpokenMessage::new(if self.police_words().is_canadian() {
                         "It is Roadcheck week. Inspectors are out in force for three days, \
-                         scales are open and troopers are checking paperwork.",
-                    ),
+                         scales are open and police are checking paperwork."
+                    } else {
+                        "It is Roadcheck week. Inspectors are out in force for three days, \
+                         scales are open and troopers are checking paperwork."
+                    }),
                     TripEventData {
                         key: Some("roadcheck".to_string()),
                         context: Some("roadcheck_notice".to_string()),
@@ -1016,9 +1023,11 @@ impl Trip {
                 let key = format!("routine:{}", round_py_int(self.position_mi));
                 self.emit(
                     TripEventKind::Inspection,
-                    SpokenMessage::new(
-                        "A trooper pulls in behind you for a routine roadside inspection.",
-                    ),
+                    SpokenMessage::new(if self.police_words().is_canadian() {
+                        "A police officer pulls in behind you for a routine roadside inspection."
+                    } else {
+                        "A trooper pulls in behind you for a routine roadside inspection."
+                    }),
                     TripEventData {
                         key: Some(key),
                         context: Some("routine_inspection".to_string()),
@@ -1041,9 +1050,16 @@ impl Trip {
             let key = format!("patrol:{leg_index}:{}", round_py_int(self.position_mi));
             self.emit(
                 TripEventKind::Inspection,
-                SpokenMessage::new(format!(
-                    "CB reports a patrol on this {context}. A trooper stops you for a log check."
-                )),
+                SpokenMessage::new(if self.police_words().is_canadian() {
+                    format!(
+                        "CB reports a patrol on this {context}. A police officer stops you for a \
+                         log check."
+                    )
+                } else {
+                    format!(
+                        "CB reports a patrol on this {context}. A trooper stops you for a log check."
+                    )
+                }),
                 TripEventData {
                     key: Some(key),
                     context: Some(context.to_string()),

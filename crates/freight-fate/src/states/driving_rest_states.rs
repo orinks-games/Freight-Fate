@@ -67,16 +67,31 @@ pub fn record_hours(ctx: &GameContext, driving: &DrivingState) -> f64 {
 pub fn suspension_text(ctx: &GameContext, hours: f64, verb: &str) -> String {
     let profile = profile_of(ctx);
     let left = enforcement::days_text(profile.driving_record.days_left(hours));
-    format!(
-        "Your CDL is {verb} for {left}. Driving jobs are off the dispatch board until it ends, \
-         {}. Your money and your truck are safe. Rest, repairs, and the garage are still open.",
-        enforcement::clears_text(profile)
-    )
+    let clears_text = enforcement::clears_text(profile);
+    match profile.home_words().licence() {
+        Some(licence) => format!(
+            "Your {licence} is {verb} for {left}. Driving jobs are off the dispatch board until it \
+             ends, {clears_text}. Your money and your truck are safe. Rest, repairs, and the \
+             garage are still open."
+        ),
+        None => format!(
+            "Your CDL is {verb} for {left}. Driving jobs are off the dispatch board until it ends, \
+             {clears_text}. Your money and your truck are safe. Rest, repairs, and the garage are \
+             still open."
+        ),
+    }
 }
 
 /// Spoken movement on the serious-violation ladder, consequence attached.
 pub fn serious_violation_text(ctx: &GameContext, count: i64, hours: f64) -> String {
     if count <= 1 {
+        if let Some(licence) = profile_of(ctx).home_words().licence() {
+            return format!(
+                "That is a serious violation on your record. One more inside {} days and your \
+                 {licence} is suspended for 60 days, and driving jobs stop until it ends.",
+                enforcement::SERIOUS_WINDOW_DAYS
+            );
+        }
         return format!(
             "That is a serious violation on your record. One more inside {} days and your CDL \
              is suspended for 60 days, and driving jobs stop until it ends.",
@@ -99,6 +114,18 @@ pub fn major_offense_text(ctx: &GameContext, kind: &str, hours: f64) -> String {
     } else {
         raw_name
     };
+    let licence = profile_of(ctx).home_words().licence();
+    if kind == enforcement::SUSPENSION_LIFETIME && licence.is_some() {
+        return format!(
+            "That is your second major offence. A second major offence disqualifies a \
+             commercial licence for life, so this driver will not drive commercially again. \
+             Nothing is taken away: {name} keeps every dollar, the truck, and the whole record, \
+             and you can open this career any time to look back over it. Rest, repairs, and the \
+             garage still work here, and the dispatch board can still be read, but there is no \
+             driving work and no date this clears. When you want the road again, start a new \
+             career from the title menu. Everything you learned still applies."
+        );
+    }
     if kind == enforcement::SUSPENSION_LIFETIME {
         return format!(
             "That is your second major offense. Under federal rules a second major offense \
@@ -109,6 +136,14 @@ pub fn major_offense_text(ctx: &GameContext, kind: &str, hours: f64) -> String {
              board can still be read, but there is no driving work and no date this clears. When \
              you want the road again, start a new career from the title menu. Everything you \
              learned still applies."
+        );
+    }
+    if let Some(licence) = licence {
+        return format!(
+            "Running from a police stop in a commercial vehicle is a criminal offence, and a major \
+             offence on your {licence}, which is a one-year disqualification. {} One more major \
+             offence is a lifetime disqualification.",
+            suspension_text(ctx, hours, "disqualified")
         );
     }
     format!(
@@ -184,7 +219,9 @@ impl DrivingState {
                 // it reads a termination or a repossession.
                 let record = &mut profile_mut_of(ctx).driving_record;
                 record.setback_notice_kind = enforcement::SETBACK_DISQUALIFICATION.to_string();
-                record.setback_notice_lines = enforcement::disqualification_notice_lines();
+                let words = profile_of(ctx).home_words();
+                let record = &mut profile_mut_of(ctx).driving_record;
+                record.setback_notice_lines = enforcement::disqualification_notice_lines(words);
             }
             major_offense_text(ctx, kind, hours)
         } else if serious {
@@ -215,7 +252,26 @@ impl DrivingState {
             record.note(kind, "Ran off the road asleep", 0.0, hours, &place);
             booked
         };
-        let text = if count < enforcement::FATIGUE_EVENTS_BEFORE_SERIOUS {
+        let licence = profile_of(ctx).home_words().licence();
+        let text = if let (Some(licence), true) =
+            (licence, count < enforcement::FATIGUE_EVENTS_BEFORE_SERIOUS)
+        {
+            format!(
+                "Running off the road asleep is a preventable safety incident and it goes on \
+                 your record: {} points off your reputation. Do it again and it becomes a \
+                 fatigued-driving violation on your {licence}.",
+                fmt_f(hit, 0)
+            )
+        } else if licence.is_some() {
+            format!(
+                "That is {} that you have run off the road asleep. Driving impaired by fatigue \
+                 is a violation, so this one counts against your licence as well as {} points \
+                 off your reputation. {}",
+                times_now_text(count),
+                fmt_f(hit, 0),
+                serious_violation_text(ctx, serious, hours)
+            )
+        } else if count < enforcement::FATIGUE_EVENTS_BEFORE_SERIOUS {
             format!(
                 "Running off the road asleep is a preventable safety incident and it goes on \
                  your record: {} points off your reputation. Do it again and it becomes a \
@@ -325,7 +381,12 @@ impl DrivingState {
             return false;
         }
         let outcome = co_driver_outcome(outcome, name);
-        let line = format!("A trooper pulled {name} over. {outcome}");
+        // The country the stop happened in, not where the player wakes.
+        let line = if self.trip.police_words().is_canadian() {
+            format!("Police pulled {name} over. {outcome}")
+        } else {
+            format!("A trooper pulled {name} over. {outcome}")
+        };
         self.co_driver_note(ctx, line.trim_end().to_string(), NoteWeight::Wake);
         true
     }

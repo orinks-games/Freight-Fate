@@ -681,7 +681,17 @@ impl Trip {
         // the city mileposts, so they are placed after all of them.
         trip.posts = trip.place_enforcement_posts();
         let posts = trip.posts.clone();
-        trip.traffic_manager.add_enforcement_traffic(&posts);
+        let police_words: Vec<(f64, crate::models::country_words::CountryWords)> = posts
+            .iter()
+            .map(|post| (post.at_mi, trip.police_words_at(post.at_mi)))
+            .collect();
+        trip.traffic_manager
+            .add_enforcement_traffic_in(&posts, |at_mi| {
+                police_words.iter().find(|(at, _)| *at == at_mi).map_or(
+                    crate::models::country_words::CountryWords::Us,
+                    |(_, words)| *words,
+                )
+            });
         trip.curves = trip.place_curves();
         trip.drop_through_town_bends();
         if trip.outbound {
