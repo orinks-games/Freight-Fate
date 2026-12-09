@@ -16,6 +16,7 @@
 //! across, and [`enrich`] for the layers the second rebuilds and the rule
 //! that refuses to call a leg finished when a layer came back empty or thin.
 
+pub mod audit;
 pub mod carry;
 pub mod enrich;
 pub mod grades;
