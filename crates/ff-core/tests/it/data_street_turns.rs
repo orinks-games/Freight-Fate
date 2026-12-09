@@ -230,6 +230,7 @@ fn test_a_chain_that_begins_on_the_yards_own_road_speaks_it_as_a_service_road() 
     // is exactly the kind of site those families are. 135 after the
     // 2026-11-30 Canadian chain build, which added 14 Canadian yards. 136
     // after the 2026-12-01 matcher words gave ten more Canadian sites a
-    // chain, one of them over its own yard road.
-    assert_eq!(yard_chains, 136, "the 2026-12-01 Canadian matcher words");
+    // chain, one of them over its own yard road. 137 after the 2026-12-09
+    // Alaska chains.
+    assert_eq!(yard_chains, 137, "the 2026-12-09 Alaska chains");
 }

@@ -85620,26 +85620,6 @@
         "Final gate or dock path is not turn-level sourced yet."
       ]
     },
-    "facility:kenora-on-ca:cross_dock:kenora-cross-dock": {
-      "approach_miles": 2.1,
-      "city": "kenora_on_ca",
-      "distance_to_road_mi": 0.0,
-      "estimated": true,
-      "fallback": true,
-      "fallback_reason": "Facility coordinate is representative, so approach is an estimated local road context rather than a real driveway or gate.",
-      "lat": 49.7786,
-      "lon": -94.46424,
-      "name": "Kenora Cross-Dock",
-      "road": "a service road",
-      "role": "cross_dock",
-      "source_note": "Representative cross-dock facility; guided by FAF metro logistics and border/gateway flows. Generated offline as a representative Kenora metro-market facility; not a claim about a specific real-world shipper.",
-      "source_type": "representative_target_generated_context",
-      "target_type": "facility",
-      "turn_segments": [
-        "Use a service road for the local approach.",
-        "Final gate or dock path is not turn-level sourced yet."
-      ]
-    },
     "facility:kenora-on-ca:dry_warehouse:kenora-dry-warehouse": {
       "approach_miles": 2.5,
       "city": "kenora_on_ca",
@@ -149282,7 +149262,7 @@
     }
   },
   "coverage": {
-    "approaches": 7464,
+    "approaches": 7463,
     "by_type": {
       "city_service": {
         "estimated": 695,
@@ -149292,15 +149272,15 @@
         "total": 1869
       },
       "facility": {
-        "estimated": 5129,
-        "fallback": 5129,
+        "estimated": 5128,
+        "fallback": 5128,
         "named_road": 464,
         "osm_road": 466,
-        "total": 5595
+        "total": 5594
       }
     },
-    "estimated": 5824,
-    "fallback": 5824,
+    "estimated": 5823,
+    "fallback": 5823,
     "named_road": 1638,
     "osm_road": 1640
   },
@@ -149309,13 +149289,12 @@
     "canada": {
       "accessed": "2026-12-09",
       "extract_date": "2026-11-30",
-      "extract_file": "cities.osm.pbf",
-      "facilities": 7,
+      "extract_file": "kenora.pbf",
+      "facilities": 1,
       "fallback": 0,
       "family": "OpenStreetMap extract plus checked-in world facilities",
-      "osm_road": 7,
+      "osm_road": 1,
       "provinces": [
-        "Manitoba",
         "Ontario"
       ],
       "search_radius_mi": 1.25
@@ -149753,17 +149732,17 @@
     },
     {
       "available": true,
-      "bytes": 1222362906,
-      "file": "/home/user/cut/x2/cities.osm.pbf",
-      "modified": 1796844333.1847389,
-      "state": "Ontario"
-    },
-    {
-      "available": true,
       "bytes": 388944965,
       "file": "/home/user/cut/x2/alaska.osm.pbf",
       "modified": 1796844333.1287389,
       "state": "Alaska"
+    },
+    {
+      "available": true,
+      "bytes": 1974313,
+      "file": "/home/user/scratch/sites/kenora.pbf",
+      "modified": 1796846105.9622276,
+      "state": "Ontario"
     }
   ],
   "version": 1

@@ -38,10 +38,10 @@
         "total": 75
       },
       "cross_dock": {
-        "fallback": 109,
+        "fallback": 108,
         "screen_passed": 391,
         "source_backed": 526,
-        "total": 635
+        "total": 634
       },
       "distribution": {
         "fallback": 4,
@@ -182,8 +182,8 @@
         "total": 38
       }
     },
-    "facilities": 5578,
-    "fallback": 2222,
+    "facilities": 5577,
+    "fallback": 2221,
     "gate_yard_dock_hints": 0,
     "nearest_road_context": 0,
     "screen": {
@@ -63147,30 +63147,6 @@
       "nearest_road_context": false,
       "source_backed": false,
       "source_note": "Representative fallback for Gardewine Kenora Terminal (912 Fifth Street South) in kenora_on_ca; not a claim about a specific real-world shipper, gate, yard, or dock.",
-      "source_ref": "",
-      "source_type": "representative_fallback",
-      "state": "Ontario",
-      "turn_level_geometry": false,
-      "yard_hint": false
-    },
-    "kenora-on-ca:cross_dock:kenora-cross-dock": {
-      "approach_miles": 0.0,
-      "approach_road": "",
-      "city": "kenora_on_ca",
-      "dock_hint": false,
-      "endpoint_name": "Kenora Cross-Dock",
-      "facility_id": "kenora-on-ca:cross_dock:kenora-cross-dock",
-      "facility_name": "Kenora Cross-Dock",
-      "facility_type": "cross_dock",
-      "fallback": true,
-      "fallback_reason": "No high-confidence source-backed OSM facility endpoint found within 6.4 miles in canada-latest.osm.pbf.",
-      "gate_hint": false,
-      "lat": 49.7786,
-      "lon": -94.46424,
-      "mapping": "",
-      "nearest_road_context": false,
-      "source_backed": false,
-      "source_note": "Representative fallback for Kenora Cross-Dock in kenora_on_ca; not a claim about a specific real-world shipper, gate, yard, or dock.",
       "source_ref": "",
       "source_type": "representative_fallback",
       "state": "Ontario",
@@ -146716,12 +146692,11 @@
     "canada": {
       "accessed": "2026-12-09",
       "extract_date": "2026-11-30",
-      "extract_file": "cities.osm.pbf",
-      "facilities": 7,
-      "fallback": 7,
+      "extract_file": "kenora.pbf",
+      "facilities": 1,
+      "fallback": 1,
       "family": "OpenStreetMap extract plus checked-in world facilities",
       "provinces": [
-        "Manitoba",
         "Ontario"
       ],
       "radius_mi": 6.4,
@@ -146741,13 +146716,9 @@
     "resweep": {
       "accessed": "2026-12-09",
       "last_batch": {
-        "fallback_unfilled": 25,
-        "filled_fallback": 7,
-        "kept_passing": 7,
-        "refused_unreplaced": 16,
-        "replaced": 5,
+        "fallback_unfilled": 1,
         "states": [
-          "Alaska"
+          "Ontario"
         ]
       },
       "matcher": "matcher::match_roles gated by screen::screen_endpoint",
@@ -147248,17 +147219,17 @@
     },
     {
       "available": true,
-      "bytes": 1222362906,
-      "file": "/home/user/cut/x2/cities.osm.pbf",
-      "modified": 1796844333.1847389,
-      "state": "Ontario"
-    },
-    {
-      "available": true,
       "bytes": 388944965,
       "file": "/home/user/cut/x2/alaska.osm.pbf",
       "modified": 1796844333.1287389,
       "state": "Alaska"
+    },
+    {
+      "available": true,
+      "bytes": 1974313,
+      "file": "/home/user/scratch/sites/kenora.pbf",
+      "modified": 1796846105.9622276,
+      "state": "Ontario"
     }
   ],
   "version": 1

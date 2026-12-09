@@ -8,9 +8,9 @@
         "turn_level": 1077
       },
       "facility": {
-        "estimated": 5582,
-        "fallback": 5582,
-        "total": 5582,
+        "estimated": 5581,
+        "fallback": 5581,
+        "total": 5581,
         "turn_level": 0
       }
     },
@@ -18,18 +18,17 @@
     "corners_angle_assumed": 4624,
     "corners_angle_read": 0,
     "corners_angle_read_ratio": 0.0,
-    "estimated": 6374,
-    "fallback": 6374,
-    "targets": 7451,
+    "estimated": 6373,
+    "fallback": 6373,
+    "targets": 7450,
     "turn_level": 1077
   },
   "generated": {
     "accessed": "2026-06-27",
     "canada": {
-      "facilities": 7,
+      "facilities": 1,
       "family": "Facility geometry derived from checked-in local approach rows; no OpenStreetMap read",
       "provinces": [
-        "Manitoba",
         "Ontario"
       ],
       "skipped_no_approach": 0
@@ -129994,29 +129993,6 @@
         }
       ],
       "source_note": "Read: Gardewine's Kenora terminal at 912 Fifth Street South, Kenora ON P9N 1L8 (Gardewine contact page, https://gardewine.com/contact-us/, read 2026-12-09). Pin is OpenStreetMap node 1410097864, the CanVec address for 924 5th Street South, the next lot on the block (OpenStreetMap planet 2026-11-30); 912 itself is not mapped, so the pin is derived from the neighbouring address. General freight and retail only.",
-      "source_type": "nearest_road_context",
-      "target_type": "facility",
-      "total_miles": 2.1,
-      "turn_level": false
-    },
-    "facility:kenora-on-ca:cross_dock:kenora-cross-dock": {
-      "city": "kenora_on_ca",
-      "estimated": true,
-      "fallback": true,
-      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
-      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
-      "name": "Kenora Cross-Dock",
-      "role": "cross_dock",
-      "segments": [
-        {
-          "cue": "Use a service road for the local approach.",
-          "miles": 2.1,
-          "road": "a service road",
-          "speed_mph": 25.0,
-          "turn_deg": 0.0
-        }
-      ],
-      "source_note": "Representative cross-dock facility; guided by FAF metro logistics and border/gateway flows. Generated offline as a representative Kenora metro-market facility; not a claim about a specific real-world shipper.",
       "source_type": "nearest_road_context",
       "target_type": "facility",
       "total_miles": 2.1,

@@ -549154,41 +549154,6 @@
       "turn_level": false,
       "yard_hint": false
     },
-    "kenora-on-ca:cross_dock:kenora-cross-dock": {
-      "approach_road": "a service road",
-      "city": "kenora_on_ca",
-      "dock_hint": false,
-      "endpoint_name": "Kenora Cross-Dock",
-      "endpoint_source_backed": false,
-      "estimated": true,
-      "facility_id": "kenora-on-ca:cross_dock:kenora-cross-dock",
-      "facility_name": "Kenora Cross-Dock",
-      "facility_type": "cross_dock",
-      "fallback": true,
-      "fallback_reason": "Facility endpoint is representative fallback, so source-backed routing is not claimed.",
-      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
-      "gate_hint": false,
-      "nearest_road_context": false,
-      "representative_fallback": true,
-      "road_snapped": false,
-      "route_failure": "",
-      "segments": [
-        {
-          "cue": "Use a service road for the facility approach.",
-          "miles": 2.1,
-          "road": "a service road",
-          "speed_mph": 25.0,
-          "turn_deg": 0.0
-        }
-      ],
-      "source_note": "Representative fallback for Kenora Cross-Dock in kenora_on_ca; not a claim about a specific real-world shipper, gate, yard, or dock.",
-      "source_type": "facility_approach_fallback",
-      "state": "Ontario",
-      "target_type": "facility",
-      "total_miles": 2.1,
-      "turn_level": false,
-      "yard_hint": false
-    },
     "kenora-on-ca:dry_warehouse:kenora-dry-warehouse": {
       "approach_road": "a service road",
       "city": "kenora_on_ca",
@@ -1243248,10 +1243213,10 @@
     "corners_angle_read": 10734,
     "corners_angle_read_ratio": 0.8147,
     "endpoint_screen_refused": 348,
-    "facilities": 5578,
+    "facilities": 5577,
     "gate_yard_dock_hints": 0,
     "nearest_road_fallback": 480,
-    "representative_fallback": 2222,
+    "representative_fallback": 2221,
     "road_snapped": 2876,
     "source_backed_endpoints": 3356,
     "stale_chain_kept": 41,
@@ -1243384,10 +1243349,9 @@
       "accessed": "2026-12-09",
       "attempted": 0,
       "extract_date": "",
-      "facilities": 7,
+      "facilities": 1,
       "family": "Facility street chains and labelled fallbacks, one row per facility with an endpoint row and a local approach row",
       "provinces": [
-        "Manitoba",
         "Ontario"
       ],
       "skipped_no_input_rows": 0,
@@ -1243400,12 +1243364,12 @@
       "accessed": "2026-12-09",
       "added": 0,
       "batch_states": [
-        "Alaska"
+        "Ontario"
       ],
-      "kept": 32,
+      "kept": 1,
       "kept_turn_level": 0,
-      "new_geometry": 21,
-      "refreshed": 7
+      "new_geometry": 0,
+      "refreshed": 0
     },
     "regeocode_far_pins": {
       "accessed": "2026-09-16",
