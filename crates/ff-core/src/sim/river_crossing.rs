@@ -328,7 +328,12 @@ mod tests {
     #[test]
     fn a_lake_is_named_once_and_plays_its_whole_span() {
         let water = vec![
-            lake(10.0, 15.5, "Lake Pontchartrain", "Crossing Lake Pontchartrain."),
+            lake(
+                10.0,
+                15.5,
+                "Lake Pontchartrain",
+                "Crossing Lake Pontchartrain.",
+            ),
             lake(20.0, 20.4, "Turnagain Arm", ""),
             river(30.0, "Pearl River", false),
         ];
@@ -366,7 +371,12 @@ mod tests {
 
     #[test]
     fn placed_inside_a_lake_plays_the_water_and_says_nothing() {
-        let water = vec![lake(10.0, 15.5, "Lake Pontchartrain", "Crossing Lake Pontchartrain.")];
+        let water = vec![lake(
+            10.0,
+            15.5,
+            "Lake Pontchartrain",
+            "Crossing Lake Pontchartrain.",
+        )];
         let (s, call) = RiverCrossing::default().next(
             RiverEvent::Placed {
                 at_mi: 12.0,
@@ -382,7 +392,10 @@ mod tests {
 
     #[test]
     fn inside_a_span_beats_a_point_beside_it() {
-        let water = vec![lake(10.0, 12.0, "A Lake", "Crossing A Lake."), river(12.1, "B River", false)];
+        let water = vec![
+            lake(10.0, 12.0, "A Lake", "Crossing A Lake."),
+            river(12.1, "B River", false),
+        ];
         assert_eq!(river_near(&water, 11.95), Some(0));
         assert_eq!(river_near(&water, 12.1), Some(1));
         assert_eq!(river_near(&water, 9.8), None);

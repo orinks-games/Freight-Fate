@@ -99,9 +99,7 @@ impl Spoken {
 /// Whether `name` holds a French water word as a whole word.
 pub fn is_french(name: &str) -> bool {
     let low = format!(" {} ", name.to_lowercase().replace(['-', '\''], " "));
-    FRENCH_WORDS
-        .iter()
-        .any(|w| low.contains(&format!(" {w} ")))
+    FRENCH_WORDS.iter().any(|w| low.contains(&format!(" {w} ")))
 }
 
 /// "the", "" (no article), or `None` when the name decides nothing.
@@ -159,15 +157,39 @@ mod tests {
             ("Lake Marion", false, "Crossing Lake Marion"),
             ("Bay of Fundy", false, "Crossing the Bay of Fundy"),
             ("Strait of Canso", false, "Crossing the Strait of Canso"),
-            ("Straits of Mackinac", false, "Crossing the Straits of Mackinac"),
+            (
+                "Straits of Mackinac",
+                false,
+                "Crossing the Straits of Mackinac",
+            ),
             ("Gulf of Mexico", false, "Crossing the Gulf of Mexico"),
-            ("Northumberland Strait", false, "Crossing the Northumberland Strait"),
-            ("Ross Barnett Reservoir", false, "Crossing the Ross Barnett Reservoir"),
-            ("Intracoastal Waterway", false, "Crossing the Intracoastal Waterway"),
+            (
+                "Northumberland Strait",
+                false,
+                "Crossing the Northumberland Strait",
+            ),
+            (
+                "Ross Barnett Reservoir",
+                false,
+                "Crossing the Ross Barnett Reservoir",
+            ),
+            (
+                "Intracoastal Waterway",
+                false,
+                "Crossing the Intracoastal Waterway",
+            ),
             ("Tacoma Narrows", false, "Crossing the Tacoma Narrows"),
             ("Inside Passage", false, "Crossing the Inside Passage"),
-            ("Houston Ship Channel", false, "Crossing the Houston Ship Channel"),
-            ("Lake Washington Ship Canal", false, "Crossing the Lake Washington Ship Canal"),
+            (
+                "Houston Ship Channel",
+                false,
+                "Crossing the Houston Ship Channel",
+            ),
+            (
+                "Lake Washington Ship Canal",
+                false,
+                "Crossing the Lake Washington Ship Canal",
+            ),
             ("Lake of the Woods", false, "Crossing Lake of the Woods"),
             ("Bayou Teche", false, "Crossing Bayou Teche"),
             ("Bayou Lafourche", true, "Crossing Bayou Lafourche"),
@@ -207,8 +229,14 @@ mod tests {
         }
         // English names that only look close stay English.
         assert_eq!(line("Lachine Canal", false), "Crossing the Lachine Canal");
-        assert_eq!(line("Lac qui Parle River", true), "Crossing the Lac qui Parle River");
-        assert_eq!(line("Grande Ronde River", true), "Crossing the Grande Ronde River");
+        assert_eq!(
+            line("Lac qui Parle River", true),
+            "Crossing the Lac qui Parle River"
+        );
+        assert_eq!(
+            line("Grande Ronde River", true),
+            "Crossing the Grande Ronde River"
+        );
         assert_eq!(line("Grand River", true), "Crossing the Grand River");
     }
 }
