@@ -7111,13 +7111,31 @@ a carrier slice (owner, 2026-10-26).
       A-20, Highway 8, County Road 31, Regional Road 60. Emergency detour
       refs ("Highway 401 EDR") are dropped, and French directions read in
       English whatever their case.
-- [ ] (Found along the way) 75 Ontario and Quebec exits still sign a bare
-      number, because no road route relation of that number lies within
-      6 km: mostly roads Hamilton, Kingston and Chatham-Kent number
-      without a county name, plus a few roads whose relation is missing
-      from the cut. Hand fix first: Mississauga to Hamilton says "exit 70
-      for 8 toward East" (Hamilton's road 8; "East" is OSM's destination
-      tag).
+- [x] (Found along the way) Ontario and Quebec exits that signed a bare
+      number name their road (2026-12-09, 2026-11-30 planet). Bare numbers
+      left after the load rule fell from 53 to 21. A number no route
+      relation names is read from the nearest road way carrying it within
+      2 km (calibrated: every true crossroad lay within 908 m, every wrong
+      road of that number 6 km or more away). A name that spells the kind
+      gives it ("Highway 38", "County Road 18"); a city-numbered road says
+      its street ("exit 70 for King Street West"); a street the
+      destinations already name keeps the number, so the line still says
+      which road it is. Road codes are said as words on Canadian exits
+      (PTH 75 is Highway 75, PR 200 Provincial Road 200, CR 15 County
+      Road 15), and a place a sign spells twice is said once, keeping
+      its accents (Saint-André-LeBlanc, not St-Andre-LeBlanc too). A bare
+      compass word as a destination ("toward East") joins the exit's one
+      road or is dropped: 8 exits map-wide.
+- [ ] (Found along the way) 21 Ontario exits still sign a bare number:
+      Toronto's 2 at exits 145 and 392 of the 401 (Kingston Road and
+      Finch Avenue run 7 km and more away), Muskoka's 118 West at
+      Bracebridge (the way of that number is King's Highway 118, 6.6 km
+      east), 32 toward Bala, 81 at the Thousand Islands Bridge, 450 on
+      the QEW and Peel's 1 and 19 at exit 342 of the 401 (6 km and more).
+      Five more keep their number because the road is the street the
+      exit already names: Hamilton's 20 (Centennial Parkway), 2 at Paris
+      Road, 88 at Palladium Drive, 32 at Porter Road and 27 at Bloomfield
+      Road. Each needs a look at the sign.
 - [x] (Found along the way) The cruise speed for an exit sat over the
       posted limit where a slow road meets a faster interchange: at the
       Blue Water Bridge approach, posted 50 km/h, cruise set 56 "for the
@@ -7229,15 +7247,18 @@ a carrier slice (owner, 2026-10-26).
       The load rule names only what a number proves: Quebec's A- comes
       from the list of autoroutes in service, Ontario's Highway only for
       400 to 427, Manitoba's below 200, and anything else stays as read.
-- [ ] (Found along the way) `osm-exit-routes` should read Ontario's
-      county and regional road networks. About 60 Ontario exits carry a
-      bare number the relation pass missed (2, 15, 18, 27, 32, 33, 38,
-      88, 450), mostly county and regional roads, so they speak the bare
-      number.
-- [ ] (Found along the way) New Brunswick's bilingual exit signs ("Air
-      Cargo / Fret", "Village of/de Gagetown") were cut to English by
-      hand in 13 exits; a re-run of `osm-exits` brings the sign text back.
-      `osm-exits` should keep one language of a bilingual sign.
+- [x] (Found along the way) `osm-exit-routes` reads Ontario's county,
+      regional and city roads (2026-12-09): where no relation names the
+      number, the numbered road's own name does. Re-reading the relations
+      from the 2026-11-30 planet found no county relation the 2026-11-16
+      cut had missed; the way names did the work.
+- [x] (Found along the way) Bilingual exit signs keep one language
+      (2026-12-09): `osm-exits` reads a sign's `destination:lang:en` or
+      `:lang:fr` half (French in Quebec, English elsewhere), splits joined
+      text ("Air Cargo / Fret", "105 North/Nord"), and drops a town title
+      ("Village of Gagetown" is Gagetown). The 30 New Brunswick legs were
+      re-read from the 2026-11-30 planet and the 13 exits cut by hand came
+      back unchanged.
 - [ ] (Found along the way) The Cobequid Pass announced doubled rates
       for US-plated trucks on 2025-03-04; the map charges the CAD 3 an
       axle rate until that is confirmed in force (checked again
