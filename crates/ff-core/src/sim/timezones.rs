@@ -120,6 +120,12 @@ fn state_zone(state: &str) -> Option<TimeZone> {
         // Quebec west of the Lower North Shore, which is all the map reaches.
         "Quebec" | "QC" => EASTERN,
         "New Brunswick" | "NB" | "Nova Scotia" | "NS" | "Prince Edward Island" | "PE" => ATLANTIC,
+        // Labrador keeps Atlantic time from Black Tickle north and west,
+        // which is every town the map reaches (Labrador City, Churchill
+        // Falls, Happy Valley-Goose Bay). The island of Newfoundland and
+        // Labrador's southeast coast keep UTC-3:30; no road on the map
+        // reaches them, so the half hour is not modelled yet.
+        "Newfoundland and Labrador" | "NL" => ATLANTIC,
         _ => return None,
     })
 }
@@ -505,6 +511,16 @@ mod tests {
             ("Yellowknife", 62.45, -114.37, "NT", MOUNTAIN),
             ("Prince Rupert", 54.32, -130.32, "British Columbia", PACIFIC),
             ("Dease Lake", 58.44, -129.99, "British Columbia", PACIFIC),
+            ("Havre-Saint-Pierre", 50.24, -63.60, "Quebec", EASTERN),
+            ("Fermont", 52.79, -67.09, "Quebec", EASTERN),
+            (
+                "Labrador City",
+                52.94,
+                -66.91,
+                "Newfoundland and Labrador",
+                ATLANTIC,
+            ),
+            ("Happy Valley-Goose Bay", 53.30, -60.33, "NL", ATLANTIC),
         ] {
             assert_eq!(zone_for(lat, lon, state), expected, "{place}");
         }
