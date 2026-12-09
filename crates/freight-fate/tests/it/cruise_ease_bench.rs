@@ -259,6 +259,9 @@ pub fn measure(case: &EaseCase) -> EaseOutcome {
         let lines = spoken(&harness);
         for line in &lines[heard..] {
             if line.contains("easing to") {
+                if dump {
+                    println!("  LINE t {t:.1} mi {pos:.3}: {line}");
+                }
                 out.easing_lines.push((t, line.clone()));
             }
         }

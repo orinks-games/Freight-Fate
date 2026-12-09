@@ -9,7 +9,7 @@
 
 use ff_core::sim::limit_ease::{limit_ease_mi, real_seconds_mi, ClosingTrim, EaseClock};
 use ff_core::sim::vehicle::ASSIST_BRAKE_PEDAL_CAP;
-use ff_core::sim::trip::{is_highway_zone_reason, LIMIT_WARNING_MAX_LEAD_MI};
+use ff_core::sim::trip::LIMIT_WARNING_MAX_LEAD_MI;
 
 use crate::app::GameContext;
 use crate::states::driving::DrivingState;
@@ -73,7 +73,14 @@ impl DrivingState {
         clock: EaseClock,
     ) -> f64 {
         let trim = self.acc_limit_closing_trim();
-        let ease = limit_ease_mi(speed_mph, target_mph, trim, ACC_LIMIT_MARGIN_REAL_S, clock);
+        let mut ease = limit_ease_mi(speed_mph, target_mph, trim, ACC_LIMIT_MARGIN_REAL_S, clock);
+        // Nothing to shed is still not a reason to build toward a lower
+        // number close ahead: a truck climbing out of a town at 44 under a
+        // 45 cap a quarter mile on would wind up past it and have to come
+        // back down, and say so (owner's drive out of Buffalo, 2026-11-04).
+        if self.trip.truck.speed_mph() <= target_mph + trim.settle_over_mph {
+            ease = ease.max(ACC_LIMIT_LOOKAHEAD_MIN_MI);
+        }
         self.acc_limit_lookahead_max_mi().min(ease)
     }
 
@@ -92,7 +99,7 @@ impl DrivingState {
             (CRUISE_CLOSE_MAX_BRAKE * per_dry_pedal).min(ASSIST_BRAKE_PEDAL_CAP) * full_mph_per_s;
         ClosingTrim {
             gain_per_s: per_dry_pedal * full_mph_per_s / CRUISE_CLOSE_FULL_TRIM_MPH,
-            max_mph_per_s: trim_ceiling.min(ACC_LIMIT_COMFORT_DECEL_MPS2 * MPH_PER_MPS),
+            max_mph_per_s: trim_ceiling,
             settle_over_mph: CRUISE_CLOSE_FEATHER_FROM_MPH + 1.0,
         }
     }
@@ -240,38 +247,11 @@ impl DrivingState {
             ));
         }
         if let Some(restricted) = self.restricted_zone_limit_ahead(ctx) {
-            if restricted.0 <= lowest_limit && self.restricted_limit_due(restricted.0, open_mph) {
+            if restricted.0 <= lowest_limit {
                 self.acc_limit_stair_mph = None;
                 return (restricted.0, Some(restricted.1));
             }
         }
         (lowest_limit, lowest_reason)
-    }
-
-    /// Whether a work zone's or a jam's number, which cruise holds exactly,
-    /// is close enough to ease for. The zone is aimed at from its warning
-    /// (`restricted_zone_limit_ahead`), which at real time is two miles out:
-    /// the truck held 45 for two and a half minutes before the barrels on
-    /// the bench. Priced like a hold -- from the open-road speed on the
-    /// hold's clock -- so the window cannot retract as the truck slows.
-    fn restricted_limit_due(&self, limit_mph: f64, open_mph: f64) -> bool {
-        let position = self.trip.position_mi;
-        let Some(meet_at) = self
-            .trip
-            .zones
-            .iter()
-            .filter(|zone| {
-                is_highway_zone_reason(&zone.reason)
-                    && zone.end_mi > position
-                    && (zone.limit_mph - limit_mph).abs() < 0.01
-            })
-            .map(|zone| zone.start_mi)
-            .reduce(f64::min)
-        else {
-            return true;
-        };
-        meet_at <= position
-            || meet_at - position
-                <= self.acc_limit_lookahead_on_mi(open_mph, limit_mph, self.acc_limit_hold_clock())
     }
 }
