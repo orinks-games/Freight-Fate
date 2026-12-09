@@ -4273,6 +4273,36 @@
       ],
       "lat": 49.93189,
       "lon": -74.37927
+    },
+    "fort_erie_on_ca": {
+      "spoken_city": "Fort Erie",
+      "state": "ON",
+      "country": "CA",
+      "region": "great_lakes",
+      "locations": [],
+      "lat": 42.91308,
+      "lon": -78.918611
+    },
+    "prescott_on_ca": {
+      "spoken_city": "Prescott",
+      "state": "ON",
+      "country": "CA",
+      "region": "northeast",
+      "locations": [
+        {
+          "name": "Port of Johnstown",
+          "type": "port",
+          "cargo": [
+            "bulk",
+            "general"
+          ],
+          "lat": 44.731541,
+          "lon": -75.474625,
+          "source_note": "Port of Johnstown, the St. Lawrence Seaway port in Edwardsburgh/Cardinal east of Prescott (grain elevator, bulk and break-bulk docks). Name and position read from OpenStreetMap way 842644125 (\"Port of Johnstown\"), OpenStreetMap planet file of 2026-11-30; the pin is the centroid of its mapped outline. Type and cargo are assigned from the game's facility classes (derived)."
+        }
+      ],
+      "lat": 44.710417,
+      "lon": -75.512898
     }
   }
 }

@@ -26259,6 +26259,84 @@
     },
     {
       "from": "buffalo_ny_us",
+      "to": "fort_erie_on_ca",
+      "miles": 4,
+      "highway": "I-190 / Peace Bridge",
+      "stops": [],
+      "border_crossing": {
+        "id": "peace_bridge",
+        "from_country": "US",
+        "to_country": "CA",
+        "ports": [
+          "peace_bridge"
+        ],
+        "mode": "through_freight",
+        "cabotage": "forbidden"
+      },
+      "corridor": {
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 42.88646,
+            "lon": -78.8788
+          },
+          {
+            "at_mi": 4.0,
+            "lat": 42.913,
+            "lon": -78.91861
+          }
+        ],
+        "checkpoints": [
+          {
+            "name": "Buffalo Peace Bridge Port of Entry",
+            "at_mi": 2.1,
+            "type": "border",
+            "state": "New York",
+            "highway": "I-190 / Peace Bridge",
+            "lat": 42.90387,
+            "lon": -78.899655,
+            "source": "U.S. Customs and Border Protection port 090101 \"Buffalo/Niagara Falls\", Peace Bridge, hours read as 24 hrs/day with 8 commercial vehicle lanes from the CBP border wait times API (https://bwt.cbp.gov/api/bwtnew, read 2026-12-09). Position read from OpenStreetMap way 231895633, the CBP plaza building at the Buffalo end of the bridge (OpenStreetMap planet file of 2026-11-30). Re-placed on the rerouted road by its own coordinates (0.05 mi off-route at closest approach)."
+          },
+          {
+            "name": "Peace Bridge Port of Entry",
+            "at_mi": 3.2,
+            "type": "border",
+            "state": "Ontario",
+            "highway": "I-190 / Peace Bridge",
+            "lat": 42.908399,
+            "lon": -78.910174,
+            "source": "Canada Border Services Agency office \"Fort Erie (Peace Bridge)\", commercial hours 24 hours every day, read from the CBSA Directory of Offices and Services open data (https://www.cbsa-asfc.gc.ca/data/offices-bureaux-en.csv, read 2026-12-09). Position read from OpenStreetMap way 663182743, the CBSA plaza canopy at the Canadian end of the Peace Bridge (OpenStreetMap planet file of 2026-11-30). Re-placed on the rerouted road by its own coordinates (0.00 mi off-route at closest approach)."
+          }
+        ],
+        "source": "New leg for the border crossings pass (Career 2.0, 2026-12-09): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along I-190 / Peace Bridge.",
+        "border_crossing": {
+          "id": "peace_bridge",
+          "from_country": "US",
+          "to_country": "CA",
+          "ports": [
+            "peace_bridge"
+          ],
+          "mode": "through_freight",
+          "cabotage": "forbidden"
+        },
+        "tollway_detected": true,
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 597.1,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 4.0,
+            "elevation_ft": 623.4,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          }
+        ]
+      },
+      "rerouted": true
+    },
+    {
+      "from": "buffalo_ny_us",
       "to": "newburgh_ny_us",
       "miles": 393,
       "highway": "New York State Thruway",
@@ -53231,6 +53309,225 @@
       "lanes": 1
     },
     {
+      "from": "massena_ny_us",
+      "to": "cornwall_on_ca",
+      "miles": 12,
+      "highway": "NY-37 / Seaway International Bridge",
+      "stops": [],
+      "border_crossing": {
+        "id": "seaway_international_bridge",
+        "from_country": "US",
+        "to_country": "CA",
+        "ports": [
+          "seaway_international_bridge"
+        ],
+        "mode": "through_freight",
+        "cabotage": "forbidden"
+      },
+      "route_via": [
+        {
+          "lat": 44.993,
+          "lon": -74.73975,
+          "note": "Seaway International Bridge south span, ref Seaway International Bridge: without it the router crosses at Ogdensburg, because OpenStreetMap tags the Cornwall commercial lanes private (routed with --ignore-access)."
+        }
+      ],
+      "corridor": {
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 44.93007,
+            "lon": -74.89232
+          },
+          {
+            "at_mi": 12.0,
+            "lat": 45.02128,
+            "lon": -74.7303
+          }
+        ],
+        "checkpoints": [
+          {
+            "name": "Massena Port of Entry",
+            "at_mi": 8.6,
+            "type": "border",
+            "state": "New York",
+            "highway": "NY-37 / Seaway International Bridge",
+            "lat": 44.981193,
+            "lon": -74.738803,
+            "source": "U.S. Customs and Border Protection port 070401 \"Massena\", Seaway International Bridge, hours read as 24 hrs/day with 3 commercial vehicle lanes from the CBP border wait times API (https://bwt.cbp.gov/api/bwtnew, read 2026-12-09). Position read from OpenStreetMap way 481083061, the plaza canopy signed \"US Customs and Border Protection Port of Entry\" (OpenStreetMap planet file of 2026-11-30). Re-placed on the rerouted road by its own coordinates (0.02 mi off-route at closest approach)."
+          },
+          {
+            "name": "Cornwall Port of Entry",
+            "at_mi": 10.6,
+            "type": "border",
+            "state": "Ontario",
+            "highway": "NY-37 / Seaway International Bridge",
+            "lat": 45.010667,
+            "lon": -74.737293,
+            "source": "Canada Border Services Agency office \"Cornwall Traffic Office\" (at the north end of the Seaway International Bridge), commercial hours 24 hours every day, read from the CBSA Directory of Offices and Services open data (https://www.cbsa-asfc.gc.ca/data/offices-bureaux-en.csv, read 2026-12-09). Position read from OpenStreetMap way 1155298488 (barrier=border_control), OpenStreetMap planet file of 2026-11-30. Re-placed on the rerouted road by its own coordinates (0.00 mi off-route at closest approach)."
+          }
+        ],
+        "source": "New leg for the border crossings pass (Career 2.0, 2026-12-09): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along NY-37 / Seaway International Bridge.",
+        "border_crossing": {
+          "id": "seaway_international_bridge",
+          "from_country": "US",
+          "to_country": "CA",
+          "ports": [
+            "seaway_international_bridge"
+          ],
+          "mode": "through_freight",
+          "cabotage": "forbidden"
+        },
+        "tollway_detected": true,
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 210.0,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 12.0,
+            "elevation_ft": 187.0,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          }
+        ]
+      },
+      "rerouted": true
+    },
+    {
+      "from": "massena_ny_us",
+      "to": "plattsburgh_ny_us",
+      "miles": 83,
+      "highway": "NY-37 / US-11",
+      "stops": [],
+      "corridor": {
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 44.93005,
+            "lon": -74.89243
+          },
+          {
+            "at_mi": 25.04,
+            "lat": 44.9692,
+            "lon": -74.42393
+          },
+          {
+            "at_mi": 51.61,
+            "lat": 44.91697,
+            "lon": -73.92792
+          },
+          {
+            "at_mi": 76.82,
+            "lat": 44.73127,
+            "lon": -73.54208
+          },
+          {
+            "at_mi": 83.0,
+            "lat": 44.69953,
+            "lon": -73.45291
+          }
+        ],
+        "checkpoints": [],
+        "source": "New leg for the border crossings pass (Career 2.0, 2026-12-09): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along NY-37 / US-11.",
+        "tollway_detected": false,
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 210.0,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 25.04,
+            "elevation_ft": 183.7,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 51.61,
+            "elevation_ft": 1328.7,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 76.82,
+            "elevation_ft": 472.4,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 83.0,
+            "elevation_ft": 137.8,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          }
+        ]
+      },
+      "rerouted": true
+    },
+    {
+      "from": "massena_ny_us",
+      "to": "watertown_ny_us",
+      "miles": 90,
+      "highway": "US-11",
+      "stops": [],
+      "corridor": {
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 44.93005,
+            "lon": -74.89243
+          },
+          {
+            "at_mi": 25.93,
+            "lat": 44.63129,
+            "lon": -75.08521
+          },
+          {
+            "at_mi": 51.15,
+            "lat": 44.37443,
+            "lon": -75.42082
+          },
+          {
+            "at_mi": 79.52,
+            "lat": 44.08486,
+            "lon": -75.79545
+          },
+          {
+            "at_mi": 90.0,
+            "lat": 43.97483,
+            "lon": -75.91075
+          }
+        ],
+        "checkpoints": [],
+        "source": "New leg for the border crossings pass (Career 2.0, 2026-12-09): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along US-11.",
+        "tollway_detected": false,
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 210.0,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 25.93,
+            "elevation_ft": 400.3,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 51.15,
+            "elevation_ft": 449.5,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 79.52,
+            "elevation_ft": 452.8,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 90.0,
+            "elevation_ft": 465.9,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          }
+        ]
+      },
+      "rerouted": true
+    },
+    {
       "from": "new_york_ny_us",
       "to": "boston_ma_us",
       "miles": 205,
@@ -75148,6 +75445,141 @@
       "divided": true
     },
     {
+      "from": "ogdensburg_ny_us",
+      "to": "prescott_on_ca",
+      "miles": 10,
+      "highway": "NY-812 / County Road 2",
+      "stops": [],
+      "border_crossing": {
+        "id": "ogdensburg_prescott",
+        "from_country": "US",
+        "to_country": "CA",
+        "ports": [
+          "ogdensburg_prescott"
+        ],
+        "mode": "through_freight",
+        "cabotage": "forbidden"
+      },
+      "corridor": {
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 44.69745,
+            "lon": -75.49267
+          },
+          {
+            "at_mi": 10.0,
+            "lat": 44.71044,
+            "lon": -75.51289
+          }
+        ],
+        "checkpoints": [
+          {
+            "name": "Ogdensburg Port of Entry",
+            "at_mi": 4.0,
+            "type": "border",
+            "state": "New York",
+            "highway": "NY-812 / County Road 2",
+            "lat": 44.721713,
+            "lon": -75.454843,
+            "source": "U.S. Customs and Border Protection port 070101 \"Ogdensburg\", Ogdensburg-Prescott International Bridge, hours read as 24 hrs/day with 2 commercial vehicle lanes from the CBP border wait times API (https://bwt.cbp.gov/api/bwtnew, read 2026-12-09). Position read from OpenStreetMap way 697670262, the primary inspection canopy (OpenStreetMap planet file of 2026-11-30). Re-placed on the rerouted road by its own coordinates (0.03 mi off-route at closest approach)."
+          },
+          {
+            "name": "Prescott Port of Entry",
+            "at_mi": 6.4,
+            "type": "border",
+            "state": "Ontario",
+            "highway": "NY-812 / County Road 2",
+            "lat": 44.745677,
+            "lon": -75.468474,
+            "source": "Canada Border Services Agency office \"Prescott\", commercial hours 24 hours every day, read from the CBSA Directory of Offices and Services open data (https://www.cbsa-asfc.gc.ca/data/offices-bureaux-en.csv, read 2026-12-09). Position read from OpenStreetMap node 6552027901 at the Canadian plaza on Highway 16, Johnstown (OpenStreetMap planet file of 2026-11-30). Re-placed on the rerouted road by its own coordinates (0.01 mi off-route at closest approach)."
+          }
+        ],
+        "source": "New leg for the border crossings pass (Career 2.0, 2026-12-09): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along NY-812 / County Road 2.",
+        "border_crossing": {
+          "id": "ogdensburg_prescott",
+          "from_country": "US",
+          "to_country": "CA",
+          "ports": [
+            "ogdensburg_prescott"
+          ],
+          "mode": "through_freight",
+          "cabotage": "forbidden"
+        },
+        "tollway_detected": true,
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 275.6,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 10.0,
+            "elevation_ft": 265.7,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          }
+        ]
+      },
+      "rerouted": true
+    },
+    {
+      "from": "ogdensburg_ny_us",
+      "to": "watertown_ny_us",
+      "miles": 59,
+      "highway": "NY-37 / I-81",
+      "stops": [],
+      "corridor": {
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 44.69745,
+            "lon": -75.49267
+          },
+          {
+            "at_mi": 25.07,
+            "lat": 44.39908,
+            "lon": -75.7336
+          },
+          {
+            "at_mi": 50.23,
+            "lat": 44.0916,
+            "lon": -75.91453
+          },
+          {
+            "at_mi": 59.0,
+            "lat": 43.97483,
+            "lon": -75.91075
+          }
+        ],
+        "checkpoints": [],
+        "source": "New leg for the border crossings pass (Career 2.0, 2026-12-09): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along NY-37 / I-81.",
+        "tollway_detected": false,
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 275.6,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 25.07,
+            "elevation_ft": 347.8,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 50.23,
+            "elevation_ft": 390.4,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 59.0,
+            "elevation_ft": 465.9,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          }
+        ]
+      },
+      "rerouted": true
+    },
+    {
       "from": "plattsburgh_ny_us",
       "to": "albany_ny_us",
       "miles": 163,
@@ -78492,6 +78924,73 @@
             "source": "FHWA Highway Performance Monitoring System (HPMS) Surface_Type (Item 49) and Structure_Type (Item 4), codes per the HPMS Field Manual, Chapter 4 (https://www.fhwa.dot.gov/policyinformation/hpms/fieldmanual/page06.cfm and page04.cfm), read from the national ArcGIS Living Atlas layer (Federal User Community hpms_v2_view), accessed 2026-11-22. The class and the structure are READ. Mileage is DERIVED: each section's longest geometry piece projected onto the archived leg road and rescaled to the leg's miles, read in 0.005-mile bins, the highest functional class nearest the road winning where rows overlap. A run marked inventory_side is ASSUMED: the leg drives the non-inventory carriageway there, which HPMS gives no surface of its own, and the inventory carriageway's reading within 250 m is applied to it (meta inventory_share_* gives how much of the leg). A structure's hpms_mi is READ: the milepoint length of the HPMS sections behind it, each once. mile_scale is leg miles per measured mile of the archived road. Each surface entry reads 'from_mi to_mi class', then forward or reverse when it holds one way only, then iri=, faulting= and inventory_side where they apply; each structure reads 'from_mi to_mi kind', the way, then hpms= (its HPMS length). iri (inches per mile) and faulting (inches) are DERIVED: the mean of the section readings inside the run. Where HPMS has no reading nothing is written. HPMS reports bridge-sized culverts as bridges."
           }
         }
+      },
+      "rerouted": true
+    },
+    {
+      "from": "plattsburgh_ny_us",
+      "to": "massena_ny_us",
+      "miles": 84,
+      "highway": "US-11 / NY-37",
+      "stops": [],
+      "corridor": {
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 44.69953,
+            "lon": -73.45291
+          },
+          {
+            "at_mi": 25.03,
+            "lat": 44.88814,
+            "lon": -73.809
+          },
+          {
+            "at_mi": 52.75,
+            "lat": 44.92601,
+            "lon": -74.34798
+          },
+          {
+            "at_mi": 78.05,
+            "lat": 44.95441,
+            "lon": -74.80223
+          },
+          {
+            "at_mi": 84.0,
+            "lat": 44.93005,
+            "lon": -74.89243
+          }
+        ],
+        "checkpoints": [],
+        "source": "New leg for the border crossings pass (Career 2.0, 2026-12-09): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along US-11 / NY-37.",
+        "tollway_detected": false,
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 137.8,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 25.03,
+            "elevation_ft": 931.8,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 52.75,
+            "elevation_ft": 331.4,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 78.05,
+            "elevation_ft": 223.1,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 84.0,
+            "elevation_ft": 210.0,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          }
+        ]
       },
       "rerouted": true
     },
@@ -106208,6 +106707,130 @@
             "curated": true,
             "osm": "way/22777208 way/1073236018 way/1073236019 way/1073236020 way/1073236021",
             "source": "Name read from the curated sheet (Thousand Islands Bridge Authority, tibridge.org (the American and Canadian spans)); span derived by projecting its ways (way/22777208 way/1073236018 way/1073236019 way/1073236020 way/1073236021) onto the leg's archived road, rescaled to leg miles (curated, 3336 ft); what it spans read from the curated sheet. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+          }
+        ]
+      },
+      "rerouted": true
+    },
+    {
+      "from": "watertown_ny_us",
+      "to": "massena_ny_us",
+      "miles": 94,
+      "highway": "NY-37",
+      "stops": [],
+      "corridor": {
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 43.97483,
+            "lon": -75.91075
+          },
+          {
+            "at_mi": 25.47,
+            "lat": 44.29614,
+            "lon": -75.7998
+          },
+          {
+            "at_mi": 50.69,
+            "lat": 44.61304,
+            "lon": -75.60105
+          },
+          {
+            "at_mi": 76.51,
+            "lat": 44.85678,
+            "lon": -75.21826
+          },
+          {
+            "at_mi": 94.0,
+            "lat": 44.93005,
+            "lon": -74.89243
+          }
+        ],
+        "checkpoints": [],
+        "source": "New leg for the border crossings pass (Career 2.0, 2026-12-09): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along NY-37.",
+        "tollway_detected": false,
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 465.9,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 25.47,
+            "elevation_ft": 357.6,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 50.69,
+            "elevation_ft": 301.8,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 76.51,
+            "elevation_ft": 288.7,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 94.0,
+            "elevation_ft": 210.0,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          }
+        ]
+      },
+      "rerouted": true
+    },
+    {
+      "from": "watertown_ny_us",
+      "to": "ogdensburg_ny_us",
+      "miles": 59,
+      "highway": "I-81 / NY-37",
+      "stops": [],
+      "corridor": {
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 43.97483,
+            "lon": -75.91075
+          },
+          {
+            "at_mi": 25.58,
+            "lat": 44.29614,
+            "lon": -75.7998
+          },
+          {
+            "at_mi": 50.89,
+            "lat": 44.61304,
+            "lon": -75.60105
+          },
+          {
+            "at_mi": 59.0,
+            "lat": 44.69745,
+            "lon": -75.49267
+          }
+        ],
+        "checkpoints": [],
+        "source": "New leg for the border crossings pass (Career 2.0, 2026-12-09): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along I-81 / NY-37.",
+        "tollway_detected": false,
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 465.9,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 25.58,
+            "elevation_ft": 357.6,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 50.89,
+            "elevation_ft": 301.8,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 59.0,
+            "elevation_ft": 275.6,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
           }
         ]
       },

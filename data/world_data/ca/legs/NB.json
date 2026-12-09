@@ -1022,6 +1022,84 @@
     },
     {
       "from": "edmundston_nb_ca",
+      "to": "madawaska_me_us",
+      "miles": 2,
+      "highway": "Route 120 / US-1",
+      "stops": [],
+      "border_crossing": {
+        "id": "madawaska_edmundston",
+        "from_country": "CA",
+        "to_country": "US",
+        "ports": [
+          "madawaska_edmundston"
+        ],
+        "mode": "through_freight",
+        "cabotage": "forbidden"
+      },
+      "corridor": {
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 47.37288,
+            "lon": -68.32509
+          },
+          {
+            "at_mi": 2.0,
+            "lat": 47.35509,
+            "lon": -68.32099
+          }
+        ],
+        "checkpoints": [
+          {
+            "name": "Edmundston Port of Entry",
+            "at_mi": 1.0,
+            "type": "border",
+            "state": "New Brunswick",
+            "highway": "Route 120 / US-1",
+            "lat": 47.361894,
+            "lon": -68.328569,
+            "source": "Canada Border Services Agency office \"Edmundston\", commercial hours Monday to Friday 08:00 to 16:00 except holidays, read from the CBSA Directory of Offices and Services open data (https://www.cbsa-asfc.gc.ca/data/offices-bureaux-en.csv, read 2026-12-09). The game does not yet close a booth outside its hours; the gap is on the ROADMAP. Position read from OpenStreetMap way 325744227, the CBSA building (OpenStreetMap planet file of 2026-11-30). Re-placed on the rerouted road by its own coordinates (0.02 mi off-route at closest approach)."
+          },
+          {
+            "name": "Madawaska Port of Entry",
+            "at_mi": 1.4,
+            "type": "border",
+            "state": "Maine",
+            "highway": "Route 120 / US-1",
+            "lat": 47.357173,
+            "lon": -68.334563,
+            "source": "U.S. Customs and Border Protection port L01901 \"Madawaska\", hours read as 24 hrs/day with 3 commercial vehicle lanes from the CBP border wait times API (https://bwt.cbp.gov/api/bwtnew, read 2026-12-09); the new port opened 2024-06-06 with the new bridge (GSA). Position read from OpenStreetMap way 1112413045 (barrier=border_control), OpenStreetMap planet file of 2026-11-30. Re-placed on the rerouted road by its own coordinates (0.03 mi off-route at closest approach)."
+          }
+        ],
+        "source": "New leg for the border crossings pass (Career 2.0, 2026-12-09): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along Route 120 / US-1.",
+        "border_crossing": {
+          "id": "madawaska_edmundston",
+          "from_country": "CA",
+          "to_country": "US",
+          "ports": [
+            "madawaska_edmundston"
+          ],
+          "mode": "through_freight",
+          "cabotage": "forbidden"
+        },
+        "tollway_detected": false,
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 515.1,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 2.0,
+            "elevation_ft": 577.4,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          }
+        ]
+      },
+      "rerouted": true
+    },
+    {
+      "from": "edmundston_nb_ca",
       "to": "riviere_du_loup_qc_ca",
       "miles": 73,
       "highway": "A-85 / Route 2",

@@ -2,6 +2,135 @@
   "legs": [
     {
       "from": "bangor_me_us",
+      "to": "madawaska_me_us",
+      "miles": 220,
+      "highway": "I-95 / US-1",
+      "stops": [],
+      "route_via": [
+        {
+          "lat": 46.048854,
+          "lon": -68.246709,
+          "note": "Interstate 95 northbound north of Oakfield, ref I 95: without it the router runs US 2 and US 2A."
+        },
+        {
+          "lat": 46.6812,
+          "lon": -68.0159,
+          "note": "US 1 through Presque Isle, ref US 1: keeps the leg in Maine."
+        }
+      ],
+      "corridor": {
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 44.80118,
+            "lon": -68.7778
+          },
+          {
+            "at_mi": 26.2,
+            "lat": 45.12162,
+            "lon": -68.69396
+          },
+          {
+            "at_mi": 54.87,
+            "lat": 45.50556,
+            "lon": -68.55483
+          },
+          {
+            "at_mi": 82.15,
+            "lat": 45.87288,
+            "lon": -68.41241
+          },
+          {
+            "at_mi": 109.13,
+            "lat": 46.14449,
+            "lon": -68.0595
+          },
+          {
+            "at_mi": 139.13,
+            "lat": 46.41739,
+            "lon": -67.84362
+          },
+          {
+            "at_mi": 166.2,
+            "lat": 46.75739,
+            "lon": -67.99069
+          },
+          {
+            "at_mi": 194.06,
+            "lat": 47.13845,
+            "lon": -67.95159
+          },
+          {
+            "at_mi": 219.62,
+            "lat": 47.35424,
+            "lon": -68.31293
+          },
+          {
+            "at_mi": 220.0,
+            "lat": 47.35509,
+            "lon": -68.32099
+          }
+        ],
+        "checkpoints": [],
+        "source": "New leg for the border crossings pass (Career 2.0, 2026-12-09): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along I-95 / US-1.",
+        "tollway_detected": false,
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 114.8,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 26.2,
+            "elevation_ft": 167.3,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 54.87,
+            "elevation_ft": 288.7,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 82.15,
+            "elevation_ft": 502.0,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 109.13,
+            "elevation_ft": 620.1,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 139.13,
+            "elevation_ft": 423.2,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 166.2,
+            "elevation_ft": 689.0,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 194.06,
+            "elevation_ft": 803.8,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 219.62,
+            "elevation_ft": 508.5,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 220.0,
+            "elevation_ft": 577.4,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          }
+        ]
+      },
+      "rerouted": true
+    },
+    {
+      "from": "bangor_me_us",
       "to": "manchester_nh_us",
       "miles": 228,
       "highway": "I-95",
@@ -16853,6 +16982,213 @@
       "terrain": "hills",
       "lanes": 1,
       "divided": false
+    },
+    {
+      "from": "madawaska_me_us",
+      "to": "bangor_me_us",
+      "miles": 219,
+      "highway": "US-1 / I-95",
+      "stops": [],
+      "route_via": [
+        {
+          "lat": 46.6812,
+          "lon": -68.0159,
+          "note": "US 1 through Presque Isle, ref US 1: keeps the leg in Maine (the router otherwise runs New Brunswick Route 2 to Houlton)."
+        },
+        {
+          "lat": 46.049168,
+          "lon": -68.247809,
+          "note": "Interstate 95 southbound north of Oakfield, ref I 95: without it the router runs US 2A and US 2."
+        }
+      ],
+      "corridor": {
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 47.35509,
+            "lon": -68.32099
+          },
+          {
+            "at_mi": 25.71,
+            "lat": 47.14076,
+            "lon": -67.94913
+          },
+          {
+            "at_mi": 51.3,
+            "lat": 46.79213,
+            "lon": -67.99125
+          },
+          {
+            "at_mi": 77.24,
+            "lat": 46.46986,
+            "lon": -67.86856
+          },
+          {
+            "at_mi": 103.51,
+            "lat": 46.13729,
+            "lon": -67.90463
+          },
+          {
+            "at_mi": 128.82,
+            "lat": 45.97462,
+            "lon": -68.29541
+          },
+          {
+            "at_mi": 155.27,
+            "lat": 45.63934,
+            "lon": -68.50045
+          },
+          {
+            "at_mi": 181.91,
+            "lat": 45.28779,
+            "lon": -68.66702
+          },
+          {
+            "at_mi": 207.1,
+            "lat": 44.93284,
+            "lon": -68.70646
+          },
+          {
+            "at_mi": 219.0,
+            "lat": 44.80118,
+            "lon": -68.7778
+          }
+        ],
+        "checkpoints": [],
+        "source": "New leg for the border crossings pass (Career 2.0, 2026-12-09): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along US-1 / I-95.",
+        "tollway_detected": false,
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 577.4,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 25.71,
+            "elevation_ft": 734.9,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 51.3,
+            "elevation_ft": 603.7,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 77.24,
+            "elevation_ft": 485.6,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 103.51,
+            "elevation_ft": 442.9,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 128.82,
+            "elevation_ft": 508.5,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 155.27,
+            "elevation_ft": 278.9,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 181.91,
+            "elevation_ft": 246.1,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 207.1,
+            "elevation_ft": 128.0,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 219.0,
+            "elevation_ft": 114.8,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          }
+        ]
+      },
+      "rerouted": true
+    },
+    {
+      "from": "madawaska_me_us",
+      "to": "edmundston_nb_ca",
+      "miles": 2,
+      "highway": "US-1 / Route 120",
+      "stops": [],
+      "border_crossing": {
+        "id": "madawaska_edmundston",
+        "from_country": "US",
+        "to_country": "CA",
+        "ports": [
+          "madawaska_edmundston"
+        ],
+        "mode": "through_freight",
+        "cabotage": "forbidden"
+      },
+      "corridor": {
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 47.35509,
+            "lon": -68.32099
+          },
+          {
+            "at_mi": 2.0,
+            "lat": 47.37288,
+            "lon": -68.32509
+          }
+        ],
+        "checkpoints": [
+          {
+            "name": "Madawaska Port of Entry",
+            "at_mi": 0.7,
+            "type": "border",
+            "state": "Maine",
+            "highway": "US-1 / Route 120",
+            "lat": 47.357173,
+            "lon": -68.334563,
+            "source": "U.S. Customs and Border Protection port L01901 \"Madawaska\", hours read as 24 hrs/day with 3 commercial vehicle lanes from the CBP border wait times API (https://bwt.cbp.gov/api/bwtnew, read 2026-12-09); the new port opened 2024-06-06 with the new bridge (GSA). Position read from OpenStreetMap way 1112413045 (barrier=border_control), OpenStreetMap planet file of 2026-11-30. Re-placed on the rerouted road by its own coordinates (0.01 mi off-route at closest approach)."
+          },
+          {
+            "name": "Edmundston Port of Entry",
+            "at_mi": 1.1,
+            "type": "border",
+            "state": "New Brunswick",
+            "highway": "US-1 / Route 120",
+            "lat": 47.361894,
+            "lon": -68.328569,
+            "source": "Canada Border Services Agency office \"Edmundston\", commercial hours Monday to Friday 08:00 to 16:00 except holidays, read from the CBSA Directory of Offices and Services open data (https://www.cbsa-asfc.gc.ca/data/offices-bureaux-en.csv, read 2026-12-09). The game does not yet close a booth outside its hours; the gap is on the ROADMAP. Position read from OpenStreetMap way 325744227, the CBSA building (OpenStreetMap planet file of 2026-11-30). Re-placed on the rerouted road by its own coordinates (0.01 mi off-route at closest approach)."
+          }
+        ],
+        "source": "New leg for the border crossings pass (Career 2.0, 2026-12-09): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along US-1 / Route 120.",
+        "border_crossing": {
+          "id": "madawaska_edmundston",
+          "from_country": "US",
+          "to_country": "CA",
+          "ports": [
+            "madawaska_edmundston"
+          ],
+          "mode": "through_freight",
+          "cabotage": "forbidden"
+        },
+        "tollway_detected": false,
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 577.4,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 2.0,
+            "elevation_ft": 515.1,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          }
+        ]
+      },
+      "rerouted": true
     },
     {
       "from": "portland_me_us",

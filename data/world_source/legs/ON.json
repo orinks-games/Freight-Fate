@@ -14810,6 +14810,50 @@
       "rerouted": true
     },
     {
+      "from": "brockville_on_ca",
+      "to": "prescott_on_ca",
+      "miles": 14,
+      "highway": "Hwy 401",
+      "stops": [],
+      "corridor": {
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 44.58953,
+            "lon": -75.68425
+          },
+          {
+            "at_mi": 14.0,
+            "lat": 44.71044,
+            "lon": -75.51289
+          }
+        ],
+        "checkpoints": [],
+        "source": "New leg for the border crossings pass (Career 2.0, 2026-12-09): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along Hwy 401.",
+        "tollway_detected": false,
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 285.4,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 14.0,
+            "elevation_ft": 265.7,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          }
+        ]
+      },
+      "route_via": [
+        {
+          "lat": 44.6759365,
+          "lon": -75.5983549,
+          "note": "Highway 401 eastbound west of Prescott, ref 401: without it the router runs King Street West (County Road 2)."
+        }
+      ],
+      "rerouted": true
+    },
+    {
       "from": "chatham_on_ca",
       "to": "london_on_ca",
       "miles": 72,
@@ -20032,6 +20076,84 @@
     },
     {
       "from": "cornwall_on_ca",
+      "to": "massena_ny_us",
+      "miles": 13,
+      "highway": "Seaway International Bridge / NY-37",
+      "stops": [],
+      "border_crossing": {
+        "id": "seaway_international_bridge",
+        "from_country": "CA",
+        "to_country": "US",
+        "ports": [
+          "seaway_international_bridge"
+        ],
+        "mode": "through_freight",
+        "cabotage": "forbidden"
+      },
+      "corridor": {
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 45.02128,
+            "lon": -74.7303
+          },
+          {
+            "at_mi": 13.0,
+            "lat": 44.93005,
+            "lon": -74.89243
+          }
+        ],
+        "checkpoints": [
+          {
+            "name": "Cornwall Port of Entry",
+            "at_mi": 1.6,
+            "type": "border",
+            "state": "Ontario",
+            "highway": "Seaway International Bridge / NY-37",
+            "lat": 45.010667,
+            "lon": -74.737293,
+            "source": "Canada Border Services Agency office \"Cornwall Traffic Office\" (at the north end of the Seaway International Bridge), commercial hours 24 hours every day, read from the CBSA Directory of Offices and Services open data (https://www.cbsa-asfc.gc.ca/data/offices-bureaux-en.csv, read 2026-12-09). Position read from OpenStreetMap way 1155298488 (barrier=border_control), OpenStreetMap planet file of 2026-11-30. Re-placed on the rerouted road by its own coordinates (0.09 mi off-route at closest approach)."
+          },
+          {
+            "name": "Massena Port of Entry",
+            "at_mi": 3.6,
+            "type": "border",
+            "state": "New York",
+            "highway": "Seaway International Bridge / NY-37",
+            "lat": 44.981193,
+            "lon": -74.738803,
+            "source": "U.S. Customs and Border Protection port 070401 \"Massena\", Seaway International Bridge, hours read as 24 hrs/day with 3 commercial vehicle lanes from the CBP border wait times API (https://bwt.cbp.gov/api/bwtnew, read 2026-12-09). Position read from OpenStreetMap way 481083061, the plaza canopy signed \"US Customs and Border Protection Port of Entry\" (OpenStreetMap planet file of 2026-11-30). Re-placed on the rerouted road by its own coordinates (0.00 mi off-route at closest approach)."
+          }
+        ],
+        "source": "New leg for the border crossings pass (Career 2.0, 2026-12-09): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along Seaway International Bridge / NY-37.",
+        "border_crossing": {
+          "id": "seaway_international_bridge",
+          "from_country": "CA",
+          "to_country": "US",
+          "ports": [
+            "seaway_international_bridge"
+          ],
+          "mode": "through_freight",
+          "cabotage": "forbidden"
+        },
+        "tollway_detected": true,
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 187.0,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 13.0,
+            "elevation_ft": 210.0,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          }
+        ]
+      },
+      "rerouted": true
+    },
+    {
+      "from": "cornwall_on_ca",
       "to": "montreal_qc_ca",
       "miles": 71,
       "highway": "Hwy 401 / A-20",
@@ -21648,6 +21770,53 @@
             "state": "Quebec",
             "place": "Ontario-Quebec line on Hwy 401 / A-20",
             "source": "derived 2026-11-05: the leg's archived route geometry intersected with OpenStreetMap state and province boundary relations (boundary=administrative, admin_level=4); at_mi = cumulative geometry distance at each boundary crossing, rescaled to leg miles; state miles = differences of those boundaries. OpenStreetMap, boundary relations read from the OpenStreetMap API on 2026-11-16: https://www.openstreetmap.org/."
+          }
+        ]
+      },
+      "rerouted": true
+    },
+    {
+      "from": "cornwall_on_ca",
+      "to": "prescott_on_ca",
+      "miles": 51,
+      "highway": "Hwy 401",
+      "stops": [],
+      "corridor": {
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 45.02128,
+            "lon": -74.7303
+          },
+          {
+            "at_mi": 26.4,
+            "lat": 44.93478,
+            "lon": -75.15656
+          },
+          {
+            "at_mi": 51.0,
+            "lat": 44.71044,
+            "lon": -75.51289
+          }
+        ],
+        "checkpoints": [],
+        "source": "New leg for the border crossings pass (Career 2.0, 2026-12-09): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along Hwy 401.",
+        "tollway_detected": false,
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 187.0,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 26.4,
+            "elevation_ft": 272.3,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 51.0,
+            "elevation_ft": 265.7,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
           }
         ]
       },
@@ -23528,6 +23697,185 @@
           "sections": 0,
           "source": "DERIVED, not read: Canada has no national inventory like HPMS, so the class is the terrain the leg's own grade profile spends the most miles in (the reroute-enrich rule: sustained grade of 5 percent, or 4 percent with 1,000 ft of relief within 5 miles, is mountain; 1.5 percent or 400 ft of relief is hills; else flat), mapped flat to level, hills to rolling and mountain to mountainous. It reads the same elevation as the grade, so it is no independent check on it."
         }
+      },
+      "rerouted": true
+    },
+    {
+      "from": "fort_erie_on_ca",
+      "to": "buffalo_ny_us",
+      "miles": 5,
+      "highway": "QEW / I-190",
+      "stops": [],
+      "border_crossing": {
+        "id": "peace_bridge",
+        "from_country": "CA",
+        "to_country": "US",
+        "ports": [
+          "peace_bridge"
+        ],
+        "mode": "through_freight",
+        "cabotage": "forbidden"
+      },
+      "corridor": {
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 42.913,
+            "lon": -78.91861
+          },
+          {
+            "at_mi": 5.0,
+            "lat": 42.88646,
+            "lon": -78.8788
+          }
+        ],
+        "checkpoints": [
+          {
+            "name": "Peace Bridge Port of Entry",
+            "at_mi": 2.1,
+            "type": "border",
+            "state": "Ontario",
+            "highway": "QEW / I-190",
+            "lat": 42.908399,
+            "lon": -78.910174,
+            "source": "Canada Border Services Agency office \"Fort Erie (Peace Bridge)\", commercial hours 24 hours every day, read from the CBSA Directory of Offices and Services open data (https://www.cbsa-asfc.gc.ca/data/offices-bureaux-en.csv, read 2026-12-09). Position read from OpenStreetMap way 663182743, the CBSA plaza canopy at the Canadian end of the Peace Bridge (OpenStreetMap planet file of 2026-11-30). Re-placed on the rerouted road by its own coordinates (0.06 mi off-route at closest approach)."
+          },
+          {
+            "name": "Buffalo Peace Bridge Port of Entry",
+            "at_mi": 2.9,
+            "type": "border",
+            "state": "New York",
+            "highway": "QEW / I-190",
+            "lat": 42.90387,
+            "lon": -78.899655,
+            "source": "U.S. Customs and Border Protection port 090101 \"Buffalo/Niagara Falls\", Peace Bridge, hours read as 24 hrs/day with 8 commercial vehicle lanes from the CBP border wait times API (https://bwt.cbp.gov/api/bwtnew, read 2026-12-09). Position read from OpenStreetMap way 231895633, the CBP plaza building at the Buffalo end of the bridge (OpenStreetMap planet file of 2026-11-30). Re-placed on the rerouted road by its own coordinates (0.00 mi off-route at closest approach)."
+          }
+        ],
+        "source": "New leg for the border crossings pass (Career 2.0, 2026-12-09): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along QEW / I-190.",
+        "border_crossing": {
+          "id": "peace_bridge",
+          "from_country": "CA",
+          "to_country": "US",
+          "ports": [
+            "peace_bridge"
+          ],
+          "mode": "through_freight",
+          "cabotage": "forbidden"
+        },
+        "tollway_detected": true,
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 623.4,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 5.0,
+            "elevation_ft": 597.1,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          }
+        ]
+      },
+      "rerouted": true
+    },
+    {
+      "from": "fort_erie_on_ca",
+      "to": "hamilton_on_ca",
+      "miles": 70,
+      "highway": "QEW",
+      "stops": [],
+      "route_via": [
+        {
+          "lat": 43.30063,
+          "lon": -79.798282,
+          "note": "Queen Elizabeth Way on the Burlington Bay Skyway, ref QEW: keeps the truck off the 403 and the 407 ETR."
+        }
+      ],
+      "corridor": {
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 42.913,
+            "lon": -78.91861
+          },
+          {
+            "at_mi": 25.66,
+            "lat": 43.16771,
+            "lon": -79.20771
+          },
+          {
+            "at_mi": 53.4,
+            "lat": 43.24295,
+            "lon": -79.74327
+          },
+          {
+            "at_mi": 70.0,
+            "lat": 43.25572,
+            "lon": -79.87114
+          }
+        ],
+        "checkpoints": [],
+        "source": "New leg for the border crossings pass (Career 2.0, 2026-12-09): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along QEW.",
+        "tollway_detected": true,
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 623.4,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 25.66,
+            "elevation_ft": 341.2,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 53.4,
+            "elevation_ft": 242.8,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 70.0,
+            "elevation_ft": 328.1,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          }
+        ]
+      },
+      "rerouted": true
+    },
+    {
+      "from": "fort_erie_on_ca",
+      "to": "niagara_falls_on_ca",
+      "miles": 20,
+      "highway": "QEW / Hwy 420",
+      "stops": [],
+      "corridor": {
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 42.913,
+            "lon": -78.91861
+          },
+          {
+            "at_mi": 20.0,
+            "lat": 43.0896,
+            "lon": -79.08492
+          }
+        ],
+        "checkpoints": [],
+        "source": "New leg for the border crossings pass (Career 2.0, 2026-12-09): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along QEW / Hwy 420.",
+        "tollway_detected": false,
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 623.4,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 20.0,
+            "elevation_ft": 620.1,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          }
+        ]
       },
       "rerouted": true
     },
@@ -27429,6 +27777,70 @@
             "to_mi": 199.9,
             "name": "Kakabeka Falls Provincial Park",
             "source": "derived 2026-11-22: OpenStreetMap relation 12845549 (Kakabeka Falls Provincial Park) boundary from the planet extract of 2026-11-16; the stretch of the leg's archived route inside the park or within 150 m of its boundary, gaps under 2 miles merged (the right of way is carved out of the park, so the road has no private land beside it to stand a board on)"
+          }
+        ]
+      },
+      "rerouted": true
+    },
+    {
+      "from": "hamilton_on_ca",
+      "to": "fort_erie_on_ca",
+      "miles": 70,
+      "highway": "QEW",
+      "stops": [],
+      "route_via": [
+        {
+          "lat": 43.298514,
+          "lon": -79.797361,
+          "note": "Queen Elizabeth Way on the Burlington Bay Skyway, ref QEW: keeps the truck off the 403 and the 407 ETR."
+        }
+      ],
+      "corridor": {
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 43.25572,
+            "lon": -79.87114
+          },
+          {
+            "at_mi": 26.63,
+            "lat": 43.195,
+            "lon": -79.54642
+          },
+          {
+            "at_mi": 52.62,
+            "lat": 43.08088,
+            "lon": -79.11859
+          },
+          {
+            "at_mi": 70.0,
+            "lat": 42.913,
+            "lon": -78.91861
+          }
+        ],
+        "checkpoints": [],
+        "source": "New leg for the border crossings pass (Career 2.0, 2026-12-09): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along QEW.",
+        "tollway_detected": false,
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 328.1,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 26.63,
+            "elevation_ft": 285.4,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 52.62,
+            "elevation_ft": 616.8,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 70.0,
+            "elevation_ft": 623.4,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
           }
         ]
       },
@@ -58162,6 +58574,43 @@
             "water": true,
             "osm": "way/4374883 way/35209515",
             "source": "Name read from the name of way 4374883, a bridge's name; span derived by projecting its ways (way/4374883 way/35209515) onto the leg's archived road, rescaled to leg miles (over the length bar, 3552 ft); water derived from a waterway or coastline the bridge ways cross. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+          }
+        ]
+      },
+      "rerouted": true
+    },
+    {
+      "from": "niagara_falls_on_ca",
+      "to": "fort_erie_on_ca",
+      "miles": 21,
+      "highway": "Hwy 420 / QEW",
+      "stops": [],
+      "corridor": {
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 43.0896,
+            "lon": -79.08492
+          },
+          {
+            "at_mi": 21.0,
+            "lat": 42.913,
+            "lon": -78.91861
+          }
+        ],
+        "checkpoints": [],
+        "source": "New leg for the border crossings pass (Career 2.0, 2026-12-09): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along Hwy 420 / QEW.",
+        "tollway_detected": false,
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 620.1,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 21.0,
+            "elevation_ft": 623.4,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
           }
         ]
       },
@@ -93811,6 +94260,175 @@
           "note": "Highway 401 at Whitby: keeps the truck off the 407 ETR and 407 East toll roads; ref 401"
         }
       ]
+    },
+    {
+      "from": "prescott_on_ca",
+      "to": "brockville_on_ca",
+      "miles": 15,
+      "highway": "Hwy 401",
+      "stops": [],
+      "route_via": [
+        {
+          "lat": 44.676136,
+          "lon": -75.598577,
+          "note": "Highway 401 west of Prescott, ref 401: without it the router runs King Street."
+        }
+      ],
+      "corridor": {
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 44.71044,
+            "lon": -75.51289
+          },
+          {
+            "at_mi": 15.0,
+            "lat": 44.58953,
+            "lon": -75.68425
+          }
+        ],
+        "checkpoints": [],
+        "source": "New leg for the border crossings pass (Career 2.0, 2026-12-09): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along Hwy 401.",
+        "tollway_detected": false,
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 265.7,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 15.0,
+            "elevation_ft": 285.4,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          }
+        ]
+      },
+      "rerouted": true
+    },
+    {
+      "from": "prescott_on_ca",
+      "to": "cornwall_on_ca",
+      "miles": 50,
+      "highway": "Hwy 401",
+      "stops": [],
+      "corridor": {
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 44.71044,
+            "lon": -75.51289
+          },
+          {
+            "at_mi": 28.58,
+            "lat": 44.96271,
+            "lon": -75.08584
+          },
+          {
+            "at_mi": 50.0,
+            "lat": 45.02128,
+            "lon": -74.7303
+          }
+        ],
+        "checkpoints": [],
+        "source": "New leg for the border crossings pass (Career 2.0, 2026-12-09): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along Hwy 401.",
+        "tollway_detected": false,
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 265.7,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 28.58,
+            "elevation_ft": 269.0,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 50.0,
+            "elevation_ft": 187.0,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          }
+        ]
+      },
+      "rerouted": true
+    },
+    {
+      "from": "prescott_on_ca",
+      "to": "ogdensburg_ny_us",
+      "miles": 10,
+      "highway": "Ogdensburg-Prescott International Bridge / NY-37",
+      "stops": [],
+      "border_crossing": {
+        "id": "ogdensburg_prescott",
+        "from_country": "CA",
+        "to_country": "US",
+        "ports": [
+          "ogdensburg_prescott"
+        ],
+        "mode": "through_freight",
+        "cabotage": "forbidden"
+      },
+      "corridor": {
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 44.71044,
+            "lon": -75.51289
+          },
+          {
+            "at_mi": 10.0,
+            "lat": 44.69745,
+            "lon": -75.49267
+          }
+        ],
+        "checkpoints": [
+          {
+            "name": "Prescott Port of Entry",
+            "at_mi": 3.6,
+            "type": "border",
+            "state": "Ontario",
+            "highway": "Ogdensburg-Prescott International Bridge / NY-37",
+            "lat": 44.745677,
+            "lon": -75.468474,
+            "source": "Canada Border Services Agency office \"Prescott\", commercial hours 24 hours every day, read from the CBSA Directory of Offices and Services open data (https://www.cbsa-asfc.gc.ca/data/offices-bureaux-en.csv, read 2026-12-09). Position read from OpenStreetMap node 6552027901 at the Canadian plaza on Highway 16, Johnstown (OpenStreetMap planet file of 2026-11-30). Re-placed on the rerouted road by its own coordinates (0.02 mi off-route at closest approach)."
+          },
+          {
+            "name": "Ogdensburg Port of Entry",
+            "at_mi": 6.0,
+            "type": "border",
+            "state": "New York",
+            "highway": "Ogdensburg-Prescott International Bridge / NY-37",
+            "lat": 44.721713,
+            "lon": -75.454843,
+            "source": "U.S. Customs and Border Protection port 070101 \"Ogdensburg\", Ogdensburg-Prescott International Bridge, hours read as 24 hrs/day with 2 commercial vehicle lanes from the CBP border wait times API (https://bwt.cbp.gov/api/bwtnew, read 2026-12-09). Position read from OpenStreetMap way 697670262, the primary inspection canopy (OpenStreetMap planet file of 2026-11-30). Re-placed on the rerouted road by its own coordinates (0.00 mi off-route at closest approach)."
+          }
+        ],
+        "source": "New leg for the border crossings pass (Career 2.0, 2026-12-09): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along Ogdensburg-Prescott International Bridge / NY-37.",
+        "border_crossing": {
+          "id": "ogdensburg_prescott",
+          "from_country": "CA",
+          "to_country": "US",
+          "ports": [
+            "ogdensburg_prescott"
+          ],
+          "mode": "through_freight",
+          "cabotage": "forbidden"
+        },
+        "tollway_detected": true,
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 265.7,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 10.0,
+            "elevation_ft": 275.6,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          }
+        ]
+      },
+      "rerouted": true
     },
     {
       "from": "sarnia_on_ca",
