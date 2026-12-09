@@ -233,7 +233,7 @@ impl FerrySailingsState {
             ctx.audio.play("ui/error");
             let line = match offer.fare_cad {
                 Some(cad) => format!(
-                    "The fare is {} Canadian dollars, {} in US dollars. You have {}.",
+                    "The fare is {} Canadian dollars, or {}. You have {}.",
                     fmt_grouped(cad, 0),
                     money_text(offer.fare),
                     money_text(cash)

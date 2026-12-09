@@ -53,7 +53,7 @@ The file has the game truck's two lengths, then one block per operator:
         so a month the operator has not published can be an assumed repeat
         of a read one.
       - `day_patterns` and `calendar`, for an operator that publishes a
-        calendar of pattern days (Cape May to Lewes). A day pattern has a
+        calendar of pattern days (BC Ferries). A day pattern has a
         `name`, its `departs` times, `crossing_minutes` and a vehicle limit.
         A calendar entry gives a pattern to the dates `from` to `to`, on
         every day or the listed `weekdays`, with its own source and kind
