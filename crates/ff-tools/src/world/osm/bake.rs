@@ -452,6 +452,7 @@ mod tests {
         OsmWay {
             id,
             route_ref: route_ref.to_string(),
+            name: String::new(),
             mph: Some(mph),
             hgv: false,
             ca_mph: Some(mph),
@@ -697,6 +698,99 @@ mod tests {
             drop.is_some_and(|p| (p.0 - 5.0).abs() <= SAMPLE_M / M_PER_MI + 0.05),
             "{posted:?}"
         );
+    }
+
+    fn named(name: &str, w: OsmWay) -> OsmWay {
+        OsmWay {
+            name: name.to_string(),
+            ..w
+        }
+    }
+
+    #[test]
+    fn a_chord_past_a_crossing_road_does_not_read_it() {
+        // US 6 bows 330 m north of the stored chord in the middle; a 35
+        // state road crosses the chord there. Only the stored ends are on
+        // US 6.
+        let mut us6 = way(1, "US 6", 65.0, 40.0, lon_at(-0.1), lon_at(10.1));
+        us6.coords = vec![
+            (40.0, lon_at(-0.1)),
+            (40.0, lon_at(0.5)),
+            (40.003, lon_at(5.0)),
+            (40.0, lon_at(9.5)),
+            (40.0, lon_at(10.1)),
+        ];
+        let mut crossing = way(2, "SR 9", 35.0, 40.0, 0.0, 0.0);
+        crossing.coords = vec![(39.99, lon_at(5.0)), (40.01, lon_at(5.0))];
+        let samples = bake_straight(vec![us6, crossing], "US-6");
+        let posted = postings(&samples);
+        assert_eq!(posted, vec![(0.0, Some(65))], "{posted:?}");
+    }
+
+    #[test]
+    fn a_segment_between_two_roads_reads_either_and_not_a_third() {
+        // The leg leaves a 55 state road for a 45 one; a 25 county road
+        // lies on the chord between them. Neither carries the leg's number.
+        let samples = bake_straight(
+            vec![
+                way(1, "SR 20", 55.0, 40.0, lon_at(-0.1), lon_at(4.0)),
+                way(2, "CR 99", 25.0, 40.0, lon_at(4.0), lon_at(6.0)),
+                way(3, "SR 30", 45.0, 40.0, lon_at(6.0), lon_at(10.1)),
+            ],
+            "US-6",
+        );
+        let posted = postings(&samples);
+        assert!(posted.iter().all(|p| p.1 != Some(25)), "{posted:?}");
+        assert_eq!(posted.first(), Some(&(0.0, Some(55))), "{posted:?}");
+        let drop = posted.iter().find(|p| p.1 == Some(45));
+        assert!(
+            drop.is_some_and(|p| p.0 >= 5.9 && p.0 <= 6.5),
+            "the 45 is read where its road starts, not at the next point: {posted:?}"
+        );
+        // A road with no number matches by name: the same street in two
+        // pieces is read; another street is not.
+        let samples = bake_straight(
+            vec![
+                named(
+                    "Main Street",
+                    way(1, "", 55.0, 40.0, lon_at(-0.1), lon_at(4.0)),
+                ),
+                named(
+                    "Main Street",
+                    way(2, "", 30.0, 40.0, lon_at(4.0), lon_at(6.0)),
+                ),
+                named(
+                    "Oak Street",
+                    way(3, "", 20.0, 40.0, lon_at(6.0), lon_at(7.0)),
+                ),
+                named(
+                    "Main Street",
+                    way(4, "", 55.0, 40.0, lon_at(7.0), lon_at(10.1)),
+                ),
+            ],
+            "US-6",
+        );
+        let posted = postings(&samples);
+        assert!(posted.iter().any(|p| p.1 == Some(30)), "{posted:?}");
+        assert!(posted.iter().all(|p| p.1 != Some(20)), "{posted:?}");
+    }
+
+    #[test]
+    fn between_two_unread_ends_only_the_legs_own_route_is_read() {
+        let own = bake_straight(
+            vec![way(1, "US 6", 65.0, 40.0, lon_at(3.0), lon_at(7.0))],
+            "US-6",
+        );
+        assert_eq!(
+            own.iter().filter_map(|s| s.mph).collect::<Vec<_>>(),
+            [65],
+            "{own:?}"
+        );
+        let other = bake_straight(
+            vec![way(1, "SR 9", 65.0, 40.0, lon_at(3.0), lon_at(7.0))],
+            "US-6",
+        );
+        assert!(other.is_empty(), "{other:?}");
     }
 
     #[test]

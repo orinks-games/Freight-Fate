@@ -175,6 +175,8 @@ pub struct OsmWay {
     pub id: i64,
     /// The way's `ref` tag (`"US 19;GA 300"`), or empty.
     pub route_ref: String,
+    /// The way's `name` tag, or empty.
+    pub name: String,
     /// The posted limit in mph, `maxspeed:hgv` before `maxspeed`; `None`
     /// when the tag is there but carries no number ("signals", "none").
     pub mph: Option<f64>,
@@ -310,6 +312,7 @@ mod tests {
         let way = |id, lat: f64| OsmWay {
             id,
             route_ref: String::new(),
+            name: String::new(),
             mph: Some(55.0),
             hgv: false,
             ca_mph: Some(55.0),
