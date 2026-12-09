@@ -1,4 +1,11 @@
-//! The water under the truck and the river's name, in one state.
+//! The water under the truck and its name, in one state.
+//!
+//! Water is every river, lake, reservoir, bay, sound, strait, harbour and
+//! the like the road crosses (the `river` and `water` landmarks). A river is
+//! a point; a lake or bay is a span from shore to shore, and the water plays
+//! the whole span. The name is said once, where the truck reaches the water.
+//! Water the map cannot name in English is kept with no line
+//! ([`Withheld::NoLine`]): the sound plays, nothing is said.
 //!
 //! A player heard the river under the truck with no name at 11 of 18
 //! crossings (2026-11-27): the water played at every river, but the name was
@@ -7,13 +14,17 @@
 //! callout of its own: it comes from the same transition that starts the
 //! water, and the two cannot disagree.
 //!
-//! `Trip` resolves the route's rivers once ([`RouteRiver`]) and moves
+//! `Trip` resolves the route's water once ([`RouteRiver`]) and moves
 //! [`RiverCrossing`] every tick. Its `water` is the [`Water`] state the
-//! river bed follows; `river` is the river that water is for.
+//! river bed follows; `river` is the water that sound is for. "Near" water
+//! `i` means within [`RIVER_SPAN_MI`] of its span.
 //!
 //! | from                  | event                       | to                    | says |
 //! |-----------------------|-----------------------------|-----------------------|------|
 //! | `Away`                | `Tick` near river `i`       | `Over`, river `i`     | `i`'s name, unless a named bridge covers `i` |
+//! | `Away`                | `Tick` near lake or bay `i` | `Over`, water `i`     | `i`'s name, unless a named bridge covers `i` |
+//! | `Away`                | `Tick` near water `i` with no line | `Over`, water `i` | nothing (logged as no line) |
+//! | `Over`, water `i`     | `Tick` inside `i`'s span    | `Over`, water `i`     | nothing: the water lasts the span |
 //! | `Away`                | `Tick` on a water bridge    | `Over`, no river      | nothing (the bridge says its own line) |
 //! | `Away`                | `Tick`, near nothing        | `Away`                | nothing |
 //! | `Over`, river `i`     | `Tick` near `i`             | `Over`, river `i`     | nothing |
@@ -26,13 +37,20 @@
 
 use crate::sim::outside::{Water, WaterEvent, RIVER_HOLD_S, RIVER_SPAN_MI};
 
-/// One river on the route in route miles, resolved for the trip's direction.
-#[derive(Debug, Clone, PartialEq)]
+/// One water crossing on the route in route miles, resolved for the trip's
+/// direction.
+#[derive(Debug, Clone, PartialEq, Default)]
 pub struct RouteRiver {
+    /// Where the truck reaches the water.
     pub at_mi: f64,
-    /// The river's name as the map writes it ("Chalk River").
+    /// Where it leaves: `at_mi` for a river point, the far shore for a span.
+    pub to_mi: f64,
+    /// The water's name as the map writes it ("Chalk River", "Tampa Bay").
     pub name: String,
-    /// The line: the landmark's own words with a full stop ("Chalk River.").
+    /// The kind of water: "river", "lake", "reservoir", "bay"...
+    pub kind: String,
+    /// The line with a full stop ("Crossing Tampa Bay."), or empty when the
+    /// name is not said.
     pub spoken: String,
     /// A named bridge spans this crossing, so the bridge's line (or the
     /// toll line that named it) is the crossing's one name.
@@ -46,6 +64,9 @@ pub enum Withheld {
     Bridge,
     /// The water from the river before it was still playing.
     MergedWater,
+    /// The water has no line: no name, a name with no kind word, or a name
+    /// that waits on a ruling.
+    NoLine,
 }
 
 impl Withheld {
@@ -56,6 +77,7 @@ impl Withheld {
         match self {
             Withheld::Bridge => "named_bridge",
             Withheld::MergedWater => "merged_water",
+            Withheld::NoLine => "no_line",
         }
     }
 }
@@ -80,7 +102,7 @@ pub enum RiverEvent {
     Placed { at_mi: f64, water_bridge: bool },
 }
 
-/// The water under the truck, the river it is for, and the last river named.
+/// The water under the truck, the crossing it is for, and the last one named.
 #[derive(Debug, Clone, Copy, PartialEq, Default)]
 pub struct RiverCrossing {
     pub water: Water,
@@ -90,16 +112,24 @@ pub struct RiverCrossing {
     pub last_named: Option<usize>,
 }
 
-/// The river within [`RIVER_SPAN_MI`] of `at_mi`, nearest first. `rivers`
-/// is sorted by mile.
+/// The water whose span lies within [`RIVER_SPAN_MI`] of `at_mi`, nearest
+/// first (inside a span is distance 0; a tie goes to the one reached first).
+/// `rivers` is sorted by `at_mi`.
 pub fn river_near(rivers: &[RouteRiver], at_mi: f64) -> Option<usize> {
-    let start = rivers.partition_point(|r| r.at_mi < at_mi - RIVER_SPAN_MI);
-    rivers[start..]
+    let gap = |r: &RouteRiver| {
+        if at_mi < r.at_mi {
+            r.at_mi - at_mi
+        } else {
+            (at_mi - r.to_mi.max(r.at_mi)).max(0.0)
+        }
+    };
+    rivers
         .iter()
         .enumerate()
         .take_while(|(_, r)| r.at_mi <= at_mi + RIVER_SPAN_MI)
-        .min_by(|(_, a), (_, b)| (a.at_mi - at_mi).abs().total_cmp(&(b.at_mi - at_mi).abs()))
-        .map(|(i, _)| start + i)
+        .filter(|(_, r)| gap(r) <= RIVER_SPAN_MI)
+        .min_by(|(_, a), (_, b)| gap(a).total_cmp(&gap(b)))
+        .map(|(i, _)| i)
 }
 
 impl RiverCrossing {
@@ -152,6 +182,8 @@ impl RiverCrossing {
                     RiverCall::Withheld(i, Withheld::Bridge)
                 } else if self.water.is_over() {
                     RiverCall::Withheld(i, Withheld::MergedWater)
+                } else if rivers[i].spoken.is_empty() {
+                    RiverCall::Withheld(i, Withheld::NoLine)
                 } else {
                     state.last_named = Some(i);
                     RiverCall::Say(i)
@@ -169,9 +201,22 @@ mod tests {
     fn river(at: f64, name: &str, under_bridge: bool) -> RouteRiver {
         RouteRiver {
             at_mi: at,
+            to_mi: at,
             name: name.into(),
+            kind: "river".into(),
             spoken: format!("{name}."),
             under_bridge,
+        }
+    }
+
+    fn lake(at: f64, to: f64, name: &str, spoken: &str) -> RouteRiver {
+        RouteRiver {
+            at_mi: at,
+            to_mi: to,
+            name: name.into(),
+            kind: "lake".into(),
+            spoken: spoken.into(),
+            under_bridge: false,
         }
     }
 
@@ -278,5 +323,69 @@ mod tests {
         assert_eq!(river_near(&rivers, 10.15), Some(1));
         assert_eq!(river_near(&rivers, 10.5), None);
         assert_eq!(river_near(&[], 10.0), None);
+    }
+
+    #[test]
+    fn a_lake_is_named_once_and_plays_its_whole_span() {
+        let water = vec![
+            lake(10.0, 15.5, "Lake Pontchartrain", "Crossing Lake Pontchartrain."),
+            lake(20.0, 20.4, "Turnagain Arm", ""),
+            river(30.0, "Pearl River", false),
+        ];
+        let s = RiverCrossing::default();
+
+        // Away to Over at the near shore: the lake's name.
+        let (mut s, call) = s.next(tick(0.1, 9.9), &water);
+        assert_eq!(call, Some(RiverCall::Say(0)));
+        // Over the whole span, ticks far apart in real time: still Over,
+        // nothing more said.
+        let mut at = 10.0;
+        while at <= 15.5 {
+            let (next, call) = s.next(tick(RIVER_HOLD_S * 2.0, at), &water);
+            assert!(next.water.is_over(), "water stops at {at}");
+            assert_eq!(call, None, "said again at {at}");
+            s = next;
+            at += 0.25;
+        }
+        // Past the far shore the hold runs out.
+        let (s, _) = s.next(tick(RIVER_HOLD_S + 0.1, 16.0), &water);
+        assert_eq!(s.water, Water::Away);
+
+        // Water with no line: the sound, nothing said, the last named kept.
+        let (s, call) = s.next(tick(0.1, 20.1), &water);
+        assert!(s.water.is_over());
+        assert_eq!(call, Some(RiverCall::Withheld(1, Withheld::NoLine)));
+        assert_eq!(s.last_named, Some(0));
+        let (s, _) = s.next(tick(RIVER_HOLD_S + 0.1, 25.0), &water);
+
+        // A river after it is said as before.
+        let (s, call) = s.next(tick(0.1, 30.0), &water);
+        assert_eq!(call, Some(RiverCall::Say(2)));
+        assert_eq!(s.last_named, Some(2));
+    }
+
+    #[test]
+    fn placed_inside_a_lake_plays_the_water_and_says_nothing() {
+        let water = vec![lake(10.0, 15.5, "Lake Pontchartrain", "Crossing Lake Pontchartrain.")];
+        let (s, call) = RiverCrossing::default().next(
+            RiverEvent::Placed {
+                at_mi: 12.0,
+                water_bridge: false,
+            },
+            &water,
+        );
+        assert!(s.water.is_over());
+        assert_eq!((call, s.river), (None, Some(0)));
+        let (_, call) = s.next(tick(0.1, 12.1), &water);
+        assert_eq!(call, None);
+    }
+
+    #[test]
+    fn inside_a_span_beats_a_point_beside_it() {
+        let water = vec![lake(10.0, 12.0, "A Lake", "Crossing A Lake."), river(12.1, "B River", false)];
+        assert_eq!(river_near(&water, 11.95), Some(0));
+        assert_eq!(river_near(&water, 12.1), Some(1));
+        assert_eq!(river_near(&water, 9.8), None);
+        assert_eq!(river_near(&water, 9.9), Some(0));
     }
 }

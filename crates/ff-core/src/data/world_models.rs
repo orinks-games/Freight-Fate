@@ -742,6 +742,16 @@ impl Default for TrafficVolumeSample {
 /// stops' vocabulary. A billboard faces one way and its copy says "ahead" or
 /// "next exit", so a placed billboard is heard only forward unless the data
 /// says otherwise; everything else is heard both ways. Empty means both.
+///
+/// Water the road crosses is a `river` (the map draws it as a river) or a
+/// `water` record (a lake, reservoir, bay, sound, strait, harbour and the
+/// like). Both carry `water`, the kind of water ("river", "lake",
+/// "reservoir", "bay"...), and `to_mi`, where the road leaves the water:
+/// a long crossing is a span from `at_mi` to `to_mi`, and a point crossing
+/// has `to_mi == at_mi`. `silent` is empty for a crossing whose name is
+/// said, else why it is not (`no_kind_word`, `not_english`, `unnamed`):
+/// such water still plays its sound. Every other landmark leaves the three
+/// at their defaults.
 #[derive(Debug, Clone, PartialEq, Default)]
 pub struct Landmark {
     pub name: String,
@@ -751,11 +761,29 @@ pub struct Landmark {
     pub spoken: String,
     pub off_mi: f64,
     pub directions: Vec<String>,
+    pub to_mi: f64,
+    pub water: String,
+    pub silent: String,
 }
 
 impl Landmark {
     pub fn applies_to_direction(&self, forward: bool) -> bool {
         self.directions.is_empty() || applies_to_direction(&self.directions, forward)
+    }
+
+    /// Whether this is water the road crosses (a river or other water).
+    pub fn is_water(&self) -> bool {
+        matches!(self.category.as_str(), "river" | "water")
+    }
+
+    /// The crossing's span in leg miles, low to high: `(at_mi, to_mi)`, or
+    /// the point twice when the record has no span.
+    pub fn water_span(&self) -> (f64, f64) {
+        if self.to_mi > self.at_mi {
+            (self.at_mi, self.to_mi)
+        } else {
+            (self.at_mi, self.at_mi)
+        }
     }
 }
 
