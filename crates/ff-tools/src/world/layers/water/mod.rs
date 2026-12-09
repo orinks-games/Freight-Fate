@@ -977,7 +977,11 @@ pub fn apply_name_corrections(catalog: &mut Catalog) -> Result<usize> {
         };
         let (from, to) = (get("osm_name"), get("name"));
         if from.is_empty() || to.is_empty() {
-            return Err(format!("{}:{}: needs osm_name and name", path.display(), n + 1).into());
+            return Err(format!(
+                "{}:{}: needs osm_name and name",
+                path.display(),
+                n + 1
+            ));
         }
         let source = format!("{}, {} ({})", get("agency"), get("dataset"), get("url"));
         fixes.insert(from, (to, source));
