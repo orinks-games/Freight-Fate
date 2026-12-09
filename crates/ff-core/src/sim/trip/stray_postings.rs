@@ -7,7 +7,7 @@ use crate::data::curves::{
 };
 use crate::sim::limit_gaps::in_canada_at;
 use crate::sim::stray_posting::{
-    first_costly_bend, low_runs, BendSpan, LeftFor, LowRun, Reading, STRAY_JOIN_GAP_MI,
+    low_runs, min_held_piece_mi, split_run, BendSpan, LeftFor, LowRun, Reading, STRAY_JOIN_GAP_MI,
 };
 use crate::sim::through_town::{ThroughTown, ThroughTownKind};
 
@@ -21,10 +21,15 @@ pub struct StrayRun {
     /// The route leg it is on.
     pub leg: usize,
     pub run: LowRun,
-    /// None where the run is held.
+    /// None where some of the run is held.
     pub left: Option<LeftFor>,
     /// The first bend that costs the truck at the held limit, where one does.
     pub bend: Option<RouteCurve>,
+    /// The pieces held at the held limit: the whole run, or what its costly
+    /// bends leave.
+    pub held: Vec<(f64, f64)>,
+    /// The pieces that keep the run's own posting, each with its bend.
+    pub kept: Vec<(f64, f64, RouteCurve)>,
 }
 
 impl Trip {
@@ -65,6 +70,17 @@ impl Trip {
     /// windows, joined across `join_gap_mi`. A parameter for calibration;
     /// the trip uses [`STRAY_JOIN_GAP_MI`].
     pub fn stray_runs_with_gap(&self, windows: &[ThroughTown], join_gap_mi: f64) -> Vec<StrayRun> {
+        self.stray_runs_split_with(windows, join_gap_mi, &min_held_piece_mi)
+    }
+
+    /// The same with a given shortest held piece, a function of the held
+    /// limit. Calibration.
+    pub fn stray_runs_split_with(
+        &self,
+        windows: &[ThroughTown],
+        join_gap_mi: f64,
+        min_piece: &dyn Fn(f64) -> f64,
+    ) -> Vec<StrayRun> {
         if self.route.legs.is_empty() || self.is_facility_approach_route() {
             return Vec::new();
         }
@@ -117,18 +133,34 @@ impl Trip {
             let start = self.leg_starts[i];
             let end = (start + leg.miles).min(total);
             for run in low_runs(start, end, join_gap_mi, &read) {
-                let (left, bend) = match run.held {
-                    None => (Some(LeftFor::Neighbour), None),
-                    Some((held, _)) => match first_costly_bend(&spans, &run, held) {
-                        Some(k) => (Some(LeftFor::Bend), Some(bends[k])),
-                        None => (None, None),
-                    },
+                let (held, kept) = match run.held {
+                    None => (Vec::new(), Vec::new()),
+                    Some((held_mph, _)) => {
+                        let posting = |m: f64| self.raw_corridor_limit_at(m);
+                        let split = split_run(&run, held_mph, &spans, &posting, min_piece);
+                        let kept: Vec<_> = split
+                            .kept
+                            .iter()
+                            .map(|k| (k.from_mi, k.to_mi, bends[k.bend]))
+                            .collect();
+                        (split.held, kept)
+                    }
                 };
+                let left = if run.held.is_none() {
+                    Some(LeftFor::Neighbour)
+                } else if held.is_empty() {
+                    Some(LeftFor::Bend)
+                } else {
+                    None
+                };
+                let bend = kept.first().map(|k| k.2);
                 out.push(StrayRun {
                     leg: i,
                     run,
                     left,
                     bend,
+                    held,
+                    kept,
                 });
             }
         }
@@ -152,31 +184,32 @@ impl Trip {
     /// The held runs beside the given windows, as stretches the trip reads
     /// at their held limit.
     pub fn place_stray_postings(&self, windows: &[ThroughTown]) -> Vec<ThroughTown> {
-        self.stray_runs_with_gap(windows, STRAY_JOIN_GAP_MI)
-            .into_iter()
-            .filter(|s| s.left.is_none())
-            .filter_map(|s| {
-                let (held_mph, at) = s.run.held?;
-                // Lanes and traffic read the road where the held limit was
-                // read; inside a window or the driven streets, where theirs
-                // was.
-                let source_mi = match (
-                    windows.iter().find(|w| w.contains(at)),
-                    self.town_streets_driven,
-                ) {
-                    (Some(w), _) => w.source_mi,
-                    (None, Some((until_mi, _))) if at < until_mi => until_mi,
-                    _ => at,
-                };
-                Some(ThroughTown {
+        let mut out = Vec::new();
+        for s in self.stray_runs_with_gap(windows, STRAY_JOIN_GAP_MI) {
+            let Some((held_mph, at)) = s.run.held else {
+                continue;
+            };
+            // Lanes and traffic read the road where the held limit was read;
+            // inside a window or the driven streets, where theirs was.
+            let source_mi = match (
+                windows.iter().find(|w| w.contains(at)),
+                self.town_streets_driven,
+            ) {
+                (Some(w), _) => w.source_mi,
+                (None, Some((until_mi, _))) if at < until_mi => until_mi,
+                _ => at,
+            };
+            for (from_mi, to_mi) in s.held {
+                out.push(ThroughTown {
                     kind: ThroughTownKind::StrayPosting,
                     node: s.leg,
-                    from_mi: s.run.from_mi,
-                    to_mi: s.run.to_mi,
+                    from_mi,
+                    to_mi,
                     held_mph,
                     source_mi,
-                })
-            })
-            .collect()
+                });
+            }
+        }
+        out
     }
 }

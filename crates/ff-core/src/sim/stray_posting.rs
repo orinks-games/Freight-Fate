@@ -49,8 +49,11 @@
 //! so a posting of 50 or more in the gap is never lifted. Calibrated on the
 //! data; the measurements are on the constant.
 
+mod split;
+
+pub use split::{bend_governs, min_held_piece_mi, split_run, KeptPiece, Split};
+
 use crate::sim::through_town::THROUGH_TOWN_STREET_MPH;
-use crate::sim::trip_models::approach_shed_mi;
 
 /// The step the runs are sampled at, the windows' step.
 pub const STRAY_STEP_MI: f64 = crate::sim::through_town::THROUGH_TOWN_STEP_MI;
@@ -231,12 +234,7 @@ pub struct BendSpan {
 /// overlaps the run or starts past it closer than the truck needs to shed
 /// `held` to the bend's speed (`approach_shed_mi`).
 pub fn first_costly_bend(bends: &[BendSpan], run: &LowRun, held: f64) -> Option<usize> {
-    bends.iter().position(|b| {
-        b.safe_mph < held
-            && b.to_mi >= run.from_mi
-            && (b.from_mi <= run.to_mi
-                || b.from_mi - run.to_mi < approach_shed_mi(held, b.safe_mph))
-    })
+    bends.iter().position(|b| bend_governs(b, run, held))
 }
 
 /// The point between `out` (not low) and `inside` (low) where the road turns
