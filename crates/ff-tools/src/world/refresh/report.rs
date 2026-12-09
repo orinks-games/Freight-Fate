@@ -17,6 +17,62 @@ pub struct Step {
     pub log: String,
     /// The last lines the tool printed: its own summary.
     pub tail: Vec<String>,
+    /// Lines the report prints in full under the step: for the tests, each
+    /// gate test's outcome and each failing test's own message.
+    pub details: Vec<String>,
+}
+
+/// Most lines of one failing test's message the report keeps.
+const FAILURE_LINES: usize = 25;
+
+/// From a `cargo test` log: each gate test's outcome, then every failing
+/// test with the lines it printed before its backtrace (the counts and
+/// baselines a baseline test prints).
+pub fn test_details(log: &str, gate_tests: &[super::GateTest]) -> Vec<String> {
+    let outcome = |name: &str| {
+        log.lines().find_map(|l| {
+            let rest = l.strip_prefix("test ")?;
+            let (path, result) = rest.split_once(" ... ")?;
+            (path == name).then(|| result.trim().to_string())
+        })
+    };
+    let mut out = vec!["Gate tests (Part 5 counts):".to_string()];
+    for t in gate_tests {
+        let state = match (outcome(t.name), t.arrives_with) {
+            (Some(r), _) => r,
+            (None, Some(by)) => format!("not on this branch yet; arrives with {by}"),
+            (None, None) => "did not run".into(),
+        };
+        out.push(format!("{} ({}): {state}", t.name, t.counts));
+    }
+    let mut failing: Vec<(String, Vec<String>)> = Vec::new();
+    let mut current: Option<(String, Vec<String>)> = None;
+    for line in log.lines() {
+        if let Some(name) = line
+            .strip_prefix("---- ")
+            .and_then(|l| l.strip_suffix(" stdout ----"))
+        {
+            failing.extend(current.take());
+            current = Some((name.to_string(), Vec::new()));
+            continue;
+        }
+        let Some((_, lines)) = current.as_mut() else {
+            continue;
+        };
+        if line.starts_with("stack backtrace:") || line == "failures:" {
+            failing.extend(current.take());
+            continue;
+        }
+        if !line.trim().is_empty() && lines.len() < FAILURE_LINES {
+            lines.push(line.to_string());
+        }
+    }
+    failing.extend(current);
+    for (name, lines) in failing {
+        out.push(format!("FAILED {name}:"));
+        out.extend(lines.into_iter().map(|l| format!("    {l}")));
+    }
+    out
 }
 
 /// How a run was set up, for the report's head.
@@ -90,6 +146,14 @@ pub fn render(head: &Head, steps: &[Step], gate: Option<&GateResult>) -> String 
             );
             for line in &step.tail {
                 let _ = writeln!(s, "  - `{}`", line.replace('`', "'"));
+            }
+            if !step.details.is_empty() {
+                s.push_str("\n```text\n");
+                for line in &step.details {
+                    s.push_str(line);
+                    s.push('\n');
+                }
+                s.push_str("```\n\n");
             }
         }
     }
@@ -242,4 +306,42 @@ pub fn render(head: &Head, steps: &[Step], gate: Option<&GateResult>) -> String 
         None => s.push_str("Nothing changed, so there is no leg to drive.\n"),
     }
     s
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_failing_baseline_test_shows_its_name_and_numbers() {
+        let log = "test sim_limit_baseline::open_road_miles_under_49_hold_their_baseline ... FAILED
+test data_lane_data::test_one_lane_interstate_pieces_do_not_rise ... ok
+
+failures:
+
+---- sim_limit_baseline::open_road_miles_under_49_hold_their_baseline stdout ----
+open_road_miles_under_49:
+  \"US | interstate\": 51.9
+
+thread 'x' panicked at crates/ff-core/tests/it/sim_limit_baseline.rs:176:5:
+open_road_miles_under_49 / US | interstate: 51.9 is above the baseline 47.9
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+
+failures:
+    sim_limit_baseline::open_road_miles_under_49_hold_their_baseline
+";
+        let lines = test_details(log, crate::world::refresh::GATE_TESTS);
+        let text = lines.join("\n");
+        assert!(text.contains("open_road_miles_under_49_hold_their_baseline (low open-road"));
+        assert!(text.contains("hold_their_baseline (low open-road miles by road class, and miles capped by a far first posting): FAILED"));
+        assert!(text.contains(
+            "test_one_lane_interstate_pieces_do_not_rise (short one-lane Interstate pieces): ok"
+        ));
+        assert!(text.contains("arrives with speed limit stage 3"));
+        assert!(text
+            .contains("FAILED sim_limit_baseline::open_road_miles_under_49_hold_their_baseline:"));
+        assert!(text.contains("51.9 is above the baseline 47.9"));
+        assert!(!text.contains("rust_begin_unwind"));
+    }
 }

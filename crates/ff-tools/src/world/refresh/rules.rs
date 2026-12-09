@@ -1,9 +1,12 @@
 //! The gate's flag rules (refresh gate plan, Part 3), each comparing one
 //! leg as the refresh left it with the same leg before.
 //!
-//! A flag is about a change: a reading the last map did not hold. The one
-//! exception is a posting above the legal maximum, which is wrong whether
-//! it is new or not.
+//! A flag is about a change: a reading the last map did not hold.
+//!
+//! A posting above the state's or province's highest legal limit is not a
+//! rule here. Speed limit stage 3 builds that screen, with a cited table and
+//! a count that may not rise, as an `ff-core` test; the refresh runs it with
+//! the other baselines (see `GATE_TESTS` in the module above).
 //!
 //! Two kinds of rule. A **blocking** rule fails the run until its flag is
 //! resolved. A **report-only** rule lists what it would flag and fails
@@ -55,15 +58,6 @@ pub const AGENCY_DIFFERS: Rule = Rule {
     says: "A posting now differs by 10 mph or more from an agency reading the map held.",
     bar: "A hard rule from the plan. The ledger is re-applied after the layer, so a flag \
           here means a pin did not hold.",
-};
-pub const ABOVE_MAX: Rule = Rule {
-    name: "above-legal-maximum",
-    layer: "speed-limits",
-    blocking: true,
-    says: "A posting above the highest limit the state or province posts anywhere.",
-    bar: "US maxima from the IIHS table of maximum posted speed limits, read 2026-12-09. \
-          Canada: 120 km/h, British Columbia's highest; per-province maxima are not in yet. \
-          A posting within 5 miles of a state line is judged by the higher maximum.",
 };
 pub const DROP_10: Rule = Rule {
     name: "drop-10-mph",
@@ -129,7 +123,6 @@ pub const RULES: &[&Rule] = &[
     &INTERSTATE_LOW,
     &TRUCK_LIMIT_LOST,
     &AGENCY_DIFFERS,
-    &ABOVE_MAX,
     &DROP_10,
     &ONE_LANE_INTERSTATE,
     &LANE_DROP_2,
@@ -139,71 +132,6 @@ pub const RULES: &[&Rule] = &[
     &NAME_CHANGED,
     &NAME_UNSAYABLE,
 ];
-
-/// The highest posted limit in each state, any road (IIHS, "Maximum posted
-/// speed limits", read 2026-12-09: <https://www.iihs.org/research-areas/speed/speed-limit-laws>).
-pub const STATE_MAX_MPH: &[(&str, f64)] = &[
-    ("Alabama", 70.0),
-    ("Alaska", 65.0),
-    ("Arizona", 75.0),
-    ("Arkansas", 75.0),
-    ("California", 70.0),
-    ("Colorado", 75.0),
-    ("Connecticut", 65.0),
-    ("Delaware", 65.0),
-    ("District of Columbia", 55.0),
-    ("Florida", 70.0),
-    ("Georgia", 70.0),
-    ("Hawaii", 60.0),
-    ("Idaho", 80.0),
-    ("Illinois", 70.0),
-    ("Indiana", 70.0),
-    ("Iowa", 70.0),
-    ("Kansas", 75.0),
-    ("Kentucky", 70.0),
-    ("Louisiana", 75.0),
-    ("Maine", 75.0),
-    ("Maryland", 70.0),
-    ("Massachusetts", 65.0),
-    ("Michigan", 75.0),
-    ("Minnesota", 70.0),
-    ("Mississippi", 70.0),
-    ("Missouri", 75.0),
-    ("Montana", 80.0),
-    ("Nebraska", 75.0),
-    ("Nevada", 80.0),
-    ("New Hampshire", 70.0),
-    ("New Jersey", 65.0),
-    ("New Mexico", 75.0),
-    ("New York", 65.0),
-    ("North Carolina", 70.0),
-    ("North Dakota", 80.0),
-    ("Ohio", 70.0),
-    ("Oklahoma", 80.0),
-    ("Oregon", 70.0),
-    ("Pennsylvania", 70.0),
-    ("Rhode Island", 65.0),
-    ("South Carolina", 70.0),
-    ("South Dakota", 80.0),
-    ("Tennessee", 70.0),
-    ("Texas", 85.0),
-    ("Utah", 80.0),
-    ("Vermont", 65.0),
-    ("Virginia", 70.0),
-    ("Washington", 75.0),
-    ("West Virginia", 70.0),
-    ("Wisconsin", 70.0),
-    ("Wyoming", 80.0),
-];
-
-/// How far a state line in the map may sit from the real one. The lines
-/// are cut from boundary relations along the archived road and rescaled to
-/// leg miles; the dry run of 2026-12-09 found 80 mph South Dakota postings
-/// read as Minnesota's within 5 miles of the line.
-pub const BOUNDARY_SLIP_MI: f64 = 5.0;
-
-/// British Columbia's highest posted limit, the highest in Canada.
-pub const CANADA_MAX_KMH: f64 = 120.0;
 
 /// One thing the gate found.
 #[derive(Debug, Clone)]
@@ -276,22 +204,6 @@ fn changed(b: Option<&Posting>, n: &Posting) -> bool {
     b.is_none_or(|b| b.sample.mph != n.sample.mph || b.sample.hgv != n.sample.hgv)
 }
 
-fn in_canada(state: &str) -> bool {
-    ff_core::data::province_limits::province_limit(state).is_some()
-}
-
-fn above_max(state: &str, p: &Posting) -> bool {
-    if in_canada(state) {
-        let kmh = p.kmh.or(p.sample.mph.map(|m| m * 1.609_344));
-        return kmh.is_some_and(|k| k > CANADA_MAX_KMH + 0.5);
-    }
-    let max = STATE_MAX_MPH
-        .iter()
-        .find(|(s, _)| *s == state)
-        .map(|(_, m)| *m);
-    matches!((max, p.sample.mph), (Some(max), Some(mph)) if mph > max)
-}
-
 /// The speed limit rules on one leg.
 pub fn speed_limits(base: Option<&Value>, new: &Value, out: &mut Vec<Flag>) {
     let id = lv::leg_id(new);
@@ -350,22 +262,6 @@ pub fn speed_limits(base: Option<&Value>, new: &Value, out: &mut Vec<Flag>) {
                 };
                 (gap >= 10.0).then(|| (was(n), b.reading()))
             }
-            _ => None,
-        }),
-    );
-    // Above the maximum of the state there and of the states 5 miles either
-    // way: a state line in the map can sit a few miles off the real one.
-    let over = |m: f64, n: &Posting| {
-        [m - BOUNDARY_SLIP_MI, m, m + BOUNDARY_SLIP_MI]
-            .iter()
-            .all(|&x| above_max(&lv::state_at(new, x.clamp(0.0, total)), n))
-    };
-    push(
-        out,
-        &ABOVE_MAX,
-        &id,
-        runs(total, 0.1, |m| match at(m) {
-            (b, Some(n)) if over(m, n) => Some((n.reading(), was(b))),
             _ => None,
         }),
     );

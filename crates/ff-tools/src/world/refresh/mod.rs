@@ -70,6 +70,40 @@ const USAGE: &str = "usage: osm-refresh --cut PATH [--extract-date YYYY-MM-DD] \
 /// What the layer tools name the input in their source notes.
 const DEFAULT_SNAPSHOT: &str = "OpenStreetMap planet file";
 
+/// The whole-map counts that hold the line (refresh gate plan, Part 5).
+/// The test step runs every `data_*` and `sim_*` test; the report names
+/// these on their own, with what each one says when it fails.
+pub struct GateTest {
+    /// The test's path in `ff-core`'s `it` binary.
+    pub name: &'static str,
+    pub counts: &'static str,
+    /// For a slot whose test is not on this branch yet: what brings it.
+    pub arrives_with: Option<&'static str>,
+}
+
+pub const GATE_TESTS: &[GateTest] = &[
+    GateTest {
+        name: "sim_limit_baseline::open_road_miles_under_49_hold_their_baseline",
+        counts: "low open-road miles by road class, and miles capped by a far first posting",
+        arrives_with: None,
+    },
+    GateTest {
+        name: "sim_limit_baseline::passed_cities_without_a_window_hold_their_baseline",
+        counts: "passed cities with no through-town window",
+        arrives_with: None,
+    },
+    GateTest {
+        name: "data_lane_data::test_one_lane_interstate_pieces_do_not_rise",
+        counts: "short one-lane Interstate pieces",
+        arrives_with: None,
+    },
+    GateTest {
+        name: "postings above the legal maximum",
+        counts: "postings above the state's or province's highest legal limit, from a cited table",
+        arrives_with: Some("speed limit stage 3"),
+    },
+];
+
 /// How many of a tool's last lines the report keeps: its own summary.
 const TAIL_LINES: usize = 6;
 
@@ -143,6 +177,7 @@ fn run_logged(name: &str, cmd: &mut Command, log: &Path) -> Result<Step> {
         secs,
         log: log.display().to_string(),
         tail,
+        details: Vec::new(),
     })
 }
 
@@ -388,6 +423,7 @@ fn run_main(argv: &[String]) -> Result<i32> {
                     secs: 0.0,
                     log: String::new(),
                     tail: vec![format!("{file} changed; it is hand-curated")],
+                    details: Vec::new(),
                 });
             }
         }
@@ -402,6 +438,9 @@ fn run_main(argv: &[String]) -> Result<i32> {
         failed |= !step.ok;
         steps.push(step);
     }
+    // The gate needs the layers written; a failing test does not stop it,
+    // because its flags say what to look at first.
+    let layers_written = !failed;
     if !failed && !args.flag("skip-tests") {
         let mut cmd = Command::new("cargo");
         cmd.args([
@@ -420,14 +459,16 @@ fn run_main(argv: &[String]) -> Result<i32> {
         if dry {
             cmd.env("FREIGHT_FATE_DATA_ROOT", target.join("data"));
         }
-        let step = run_logged("data_ and sim_ tests", &mut cmd, &work.join("tests.log"))?;
+        let mut step = run_logged("data_ and sim_ tests", &mut cmd, &work.join("tests.log"))?;
+        let log = std::fs::read_to_string(work.join("tests.log")).unwrap_or_default();
+        step.details = report::test_details(&log, GATE_TESTS);
         failed |= !step.ok;
         steps.push(step);
     } else if args.flag("skip-tests") {
         head.mode.push_str("; tests skipped (--skip-tests)");
     }
 
-    let gate = if failed {
+    let gate = if !layers_written {
         None
     } else {
         println!(

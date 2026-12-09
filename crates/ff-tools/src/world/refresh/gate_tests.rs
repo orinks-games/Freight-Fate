@@ -99,7 +99,7 @@ fn an_agency_reading_is_not_a_suspect() {
 }
 
 #[test]
-fn an_interstate_under_45_a_lost_truck_limit_and_an_illegal_limit_are_flagged() {
+fn an_interstate_under_45_and_a_lost_truck_limit_are_flagged() {
     let base = leg("I-75", 60.0, vec![posting(0.0, 65.0, true)]);
     let new = leg(
         "I-75",
@@ -120,11 +120,6 @@ fn an_interstate_under_45_a_lost_truck_limit_and_an_illegal_limit_are_flagged() 
         rule_hits(&flags, "truck-limit-lost").len(),
         3,
         "70, 40, 90 for cars"
-    );
-    // Ohio posts 70 at most.
-    assert_eq!(
-        rule_hits(&flags, "above-legal-maximum"),
-        [(31.0, 60.0, "90 mph".to_string())]
     );
 }
 

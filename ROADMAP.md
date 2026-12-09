@@ -6669,12 +6669,14 @@ and Alaska after the merge.
       `data/world_source/corrections/refresh_flags.jsonl`, so a rejected
       reading does not flag again. The 10 mph drop, the two-lane drop and
       the layer change share report only until three refreshes set their
-      bars. `data/ferries.json` is hand-curated and checked untouched.
+      bars. A failing `data_*` or `sim_*` test fails the run, and the
+      report prints its name and numbers. `data/ferries.json` is
+      hand-curated and checked untouched.
 - [ ] (Found along the way) What the refresh does not do yet: cut the
       planet itself (it takes a cut; each cut's README has the osmium
-      recipe), run `osm-water` (add its row when PR 985 lands), know
-      per-province maximum limits (Canada uses British Columbia's 120
-      km/h), and check a sample of 2 to 5 mile low postings to measure what
+      recipe), run `osm-water` (add its row when PR 985 lands), run the check for
+      postings above the legal maximum (a named slot in its gate tests;
+      speed limit stage 3 brings the test and its cited table), and check a sample of 2 to 5 mile low postings to measure what
       the long-low flag misses (gate plan, Part 3).
 - [ ] Run it once by hand and review the report with the owner, then a
       monthly routine in the project runs it, drives one changed leg on
