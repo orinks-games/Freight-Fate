@@ -6606,8 +6606,9 @@ loudly when mostly assumed.
       The BC and Yukon legs have them (2026-11-21). The Alaska legs got
       theirs when every Alaska road was rebuilt (PR 750, 2026-11-22).
       Checked 2026-12-09: 4,385 bends on 51 of the 52 Alaska legs, and a
-      drive from Seward to Anchorage called them. Bear Valley to Whittier,
-      3 miles through the straight Anton Anderson tunnel, has none.
+      drive from Seward toward Soldotna called a sharp right. Bear Valley
+      to Whittier, 3 miles through the straight Anton Anderson tunnel, has
+      none.
 - [ ] Grades: 3DEP for the US; the Canadian Digital Elevation Model
       elsewhere, labelled.
 - [ ] Lanes, traffic counts (provincial tables for Canada) and landmarks.
