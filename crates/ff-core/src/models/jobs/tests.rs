@@ -1321,23 +1321,32 @@ fn check_whole_board_never_offers_unsupported_route_legs(shard: usize) {
         let city = city.as_str();
         for seed in 0..4 {
             for job in offers(seed, city, ALL, 6) {
-                let key = (job.origin.clone(), job.destination.clone());
-                let route = routes
-                    .entry(key)
-                    .or_insert_with(|| supported(&job))
-                    .clone()
-                    .unwrap_or_else(|| panic!("{} to {}", job.origin, job.destination));
-                assert!(
-                    route.metadata_complete(world()),
-                    "{} to {}",
-                    job.origin,
-                    job.destination
-                );
-                assert!(route
-                    .legs
-                    .iter()
-                    .all(|leg| world().leg_metadata_complete(leg)));
-                assert!(route.stop_details().iter().all(|stop| stop.curated()));
+                // A load that rides a ferry drives two roads, one to each
+                // side of the crossing; an island has no road to the
+                // mainland at all.
+                let roads = match &job.ferry {
+                    Some(f) => vec![
+                        (job.origin.clone(), f.depart_city.clone()),
+                        (f.arrive_city.clone(), job.destination.clone()),
+                    ],
+                    None => vec![(job.origin.clone(), job.destination.clone())],
+                };
+                for (from, to) in roads {
+                    if from == to {
+                        continue;
+                    }
+                    let route = routes
+                        .entry((from.clone(), to.clone()))
+                        .or_insert_with(|| world().supported_route(&from, &to, None).ok().flatten())
+                        .clone()
+                        .unwrap_or_else(|| panic!("{from} to {to}"));
+                    assert!(route.metadata_complete(world()), "{from} to {to}");
+                    assert!(route
+                        .legs
+                        .iter()
+                        .all(|leg| world().leg_metadata_complete(leg)));
+                    assert!(route.stop_details().iter().all(|stop| stop.curated()));
+                }
             }
         }
     }
