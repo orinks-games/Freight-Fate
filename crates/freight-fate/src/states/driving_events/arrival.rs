@@ -234,11 +234,13 @@ impl DrivingState {
             // Rural approaches carry no baked interchange, so the details
             // scan finds nothing -- but the exit the player just missed was
             // the synthetic one _destination_exit_stop places a mile before
-            // route end (or just past a late customs booth), and the loop-back must return to it. Without this
+            // route end, and the loop-back must return to it. Without this
             // the second miss stranded the trip at 0 miles remaining with
             // no exit left to signal for (owner playtest, Sedona to Camp
             // Verde on AZ-260, 2026-07-18).
-            None => ff_core::sim::trip::destination_exit::in_town_at_mi(&self.trip),
+            None => {
+                crate::states::driving_events::destination_exit::in_town_mile(ctx.world, &self.trip)
+            }
         };
         // Every miss loops back. The say-once latch must never swallow
         // this reposition: when it did, the second miss stranded the trip

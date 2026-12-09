@@ -79,8 +79,9 @@ fn test_every_lower_48_city_is_hired_into() {
     // Point Comfort, Port Fourchon and Venice; 660 with Pascagoula,
     // Mississippi and Beaufort, South Carolina; 663 with Morehead City,
     // Pinehurst and Reedville; 664 with Sikeston, Missouri (South Central);
-    // 665 with International Falls, Minnesota (northern Ontario roads).
-    assert_eq!(cities.len(), 665, "the lower-48 map city count moved");
+    // 667 with Massena, Ogdensburg and Madawaska (border crossings); 668
+    // with International Falls, Minnesota (northern Ontario roads).
+    assert_eq!(cities.len(), 668, "the lower-48 map city count moved");
     let mut by_any = 0;
     let mut by_regional = 0;
     let mut missing_regional = Vec::new();
@@ -99,9 +100,9 @@ fn test_every_lower_48_city_is_hired_into() {
             missing_regional.push(city.clone());
         }
     }
-    assert_eq!(by_any, 665);
+    assert_eq!(by_any, 668);
     assert_eq!(
-        by_regional, 665,
+        by_regional, 668,
         "no regional hires in {missing_regional:?}"
     );
 }

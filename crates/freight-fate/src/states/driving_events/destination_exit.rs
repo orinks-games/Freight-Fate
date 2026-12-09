@@ -31,10 +31,7 @@ impl DrivingState {
             // the destination exit" at the gore of exit 286A, seconds before
             // the truck took it (agent drive into Abilene, 2026-09-22).
             None if self.route_has_labeled_destination_exit(ctx) => return None,
-            None => (
-                ff_core::sim::trip::destination_exit::in_town_at_mi(&self.trip),
-                String::new(),
-            ),
+            None => (in_town_mile(ctx.world, &self.trip), String::new()),
             Some((at_mi, exit_label, _)) => (at_mi, exit_label),
         };
         if at_mi <= self.trip.position_mi + 0.05 {
@@ -285,5 +282,5 @@ impl DrivingState {
 }
 
 pub use ff_core::sim::trip::destination_exit::{
-    destination_arrival, scan_destination_exit, DestinationArrival,
+    destination_arrival, in_town_mile, scan_destination_exit, DestinationArrival,
 };
