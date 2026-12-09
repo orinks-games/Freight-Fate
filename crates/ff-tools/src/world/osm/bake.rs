@@ -164,6 +164,41 @@ pub struct Sample {
 /// longer stretch with nothing read is coverage missing, not the border.
 const BORDER_SNAP_MI: f64 = 1.0;
 
+/// Where along `line` to read the limit: `(metres run, (lat, lon))`.
+///
+/// The stored line follows OpenStreetMap's nodes, so its points crowd
+/// together in bends and lie miles apart on straight road. A point is read
+/// when it is [`SAMPLE_M`] or more past the last reading, and the last
+/// point always. Inside a segment longer than [`SAMPLE_M`] a reading is
+/// also taken every [`SAMPLE_M`] from the last one, and the segment's end
+/// point is read too, so no stretch of road goes unread for longer than
+/// that, and a change of limit between two far points lands where the way
+/// changes, not at the next point.
+pub fn sample_points(line: &LegLine) -> Vec<(f64, (f64, f64))> {
+    let n = line.points.len();
+    let mut out: Vec<(f64, (f64, f64))> = Vec::new();
+    let mut last_m = -1e9;
+    for i in 0..n {
+        let at = line.cum_m[i];
+        let long = i > 0 && at - line.cum_m[i - 1] > SAMPLE_M;
+        if long {
+            // The last reading is no further back than the segment's start
+            // less SAMPLE_M, so the first step lands inside this segment.
+            let mut m = last_m + SAMPLE_M;
+            while m < at - 1.0 {
+                out.push((m, line.point_on_segment(i, m)));
+                last_m = m;
+                m += SAMPLE_M;
+            }
+        }
+        if long || at - last_m >= SAMPLE_M || i == n - 1 {
+            out.push((at, line.points[i]));
+            last_m = at;
+        }
+    }
+    out
+}
+
 /// The coverage-aware step function for one leg, before the anchor repair.
 /// `regions` says which samples are in Canada (bare numbers are km/h),
 /// which are in Alaska (no posted way means the 55 mph default), and where
@@ -203,16 +238,9 @@ pub fn bake_leg(
     let total_mi = mile(line.length_m());
 
     let mut samples: Vec<Sample> = Vec::new();
-    let mut last_m = -1e9;
     let mut hole_start: Option<f64> = None;
-    let n = line.points.len();
-    for (i, &(lat, lon)) in line.points.iter().enumerate() {
-        let is_last = i == n - 1;
-        if line.cum_m[i] - last_m < SAMPLE_M && !is_last {
-            continue;
-        }
-        last_m = line.cum_m[i];
-        let at_mi = mile(line.cum_m[i]);
+    for (at_m, (lat, lon)) in sample_points(line) {
+        let at_mi = mile(at_m);
         if regions.near_border(at_mi) {
             continue;
         }
@@ -574,6 +602,35 @@ mod tests {
 
     fn postings(samples: &[Sample]) -> Vec<(f64, Option<i64>)> {
         samples.iter().map(|s| (s.at_mi, s.mph)).collect()
+    }
+
+    #[test]
+    fn a_long_segment_is_read_every_sample_step() {
+        // Dense points, then a 10 mile hop, then dense again.
+        let mut points: Vec<(f64, f64)> = (0..20)
+            .map(|i| (40.0, lon_at(0.05 * f64::from(i))))
+            .collect();
+        points.extend((0..20).map(|i| (40.0, lon_at(11.0 + 0.05 * f64::from(i)))));
+        let line = LegLine::new(points);
+        let at: Vec<f64> = sample_points(&line).iter().map(|p| p.0).collect();
+        assert_eq!(at.first(), Some(&0.0));
+        assert_eq!(at.last(), line.cum_m.last());
+        let (hop_start, hop_end) = (line.cum_m[19], line.cum_m[20]);
+        assert!(at.contains(&hop_end), "the hop's end point is read");
+        for w in at.windows(2) {
+            assert!(w[1] > w[0], "{at:?}");
+            // Between dense points a reading waits for the next point past
+            // the step, as it always has; across the hop it never waits.
+            let limit = if w[0] >= hop_start && w[1] <= hop_end {
+                SAMPLE_M + 1e-6
+            } else {
+                2.0 * SAMPLE_M
+            };
+            assert!(w[1] - w[0] <= limit, "{w:?} in {at:?}");
+        }
+        // Where the points are dense, the stored points are what is read.
+        let on_points = at.iter().filter(|m| line.cum_m.contains(m)).count();
+        assert!(on_points >= 6, "{at:?}");
     }
 
     #[test]
