@@ -21517,40 +21517,17 @@
           {
             "at_mi": 0.0,
             "elevation_ft": 600.4,
-            "source": "Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
           },
           {
-            "at_mi": 25.11,
+            "at_mi": 25.82,
             "elevation_ft": 593.8,
-            "source": "Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
           },
           {
             "at_mi": 32.0,
             "elevation_ft": 593.8,
-            "source": "Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          }
-        ],
-        "grade_segments": [
-          {
-            "start_mi": 0.0,
-            "end_mi": 17.1,
-            "avg_grade_pct": -0.0,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 17.1,
-            "end_mi": 17.4,
-            "avg_grade_pct": -1.57,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 17.4,
-            "end_mi": 32.0,
-            "avg_grade_pct": 0.02,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
           }
         ],
         "checkpoints": [
@@ -21563,27 +21540,6 @@
             "lat": 41.6392,
             "lon": -87.4548,
             "source": "Real town on I-90 between gary_in_us and chicago_il_us; position matched to the nearest point on the leg's checked-in route geometry (1.97 mi off-route at closest approach)."
-          }
-        ],
-        "state_miles": [
-          {
-            "state": "Indiana",
-            "miles": 16.0,
-            "source": "derived 2026-11-05: the leg's archived route geometry intersected with OpenStreetMap U.S. state boundary relations (boundary=administrative, admin_level=4); at_mi = cumulative geometry distance at each boundary crossing, rescaled to leg miles; state miles = differences of those boundaries. OpenStreetMap, OpenStreetMap planet file of 2026-11-03: https://www.openstreetmap.org/."
-          },
-          {
-            "state": "Illinois",
-            "miles": 16.0,
-            "source": "derived 2026-11-05: the leg's archived route geometry intersected with OpenStreetMap U.S. state boundary relations (boundary=administrative, admin_level=4); at_mi = cumulative geometry distance at each boundary crossing, rescaled to leg miles; state miles = differences of those boundaries. OpenStreetMap, OpenStreetMap planet file of 2026-11-03: https://www.openstreetmap.org/."
-          }
-        ],
-        "state_crossings": [
-          {
-            "at_mi": 16.0,
-            "from_state": "Indiana",
-            "state": "Illinois",
-            "place": "Indiana-Illinois line on I-90",
-            "source": "derived 2026-11-05: the leg's archived route geometry intersected with OpenStreetMap U.S. state boundary relations (boundary=administrative, admin_level=4); at_mi = cumulative geometry distance at each boundary crossing, rescaled to leg miles; state miles = differences of those boundaries. OpenStreetMap, OpenStreetMap planet file of 2026-11-03: https://www.openstreetmap.org/."
           }
         ],
         "source": "Development-time OpenRouteService driving-hgv (truck) route geometry and elevation over OpenStreetMap, with Census/OpenStreetMap state context and curated corridor POIs checked in for offline runtime use.",
@@ -22165,65 +22121,6 @@
             "spoken": "Passing Oak Park"
           }
         ],
-        "speed_limits": [
-          {
-            "at_mi": 1.6,
-            "mph": 70,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-03 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
-            "hgv": false
-          },
-          {
-            "at_mi": 14.9,
-            "mph": 45,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-03 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
-            "hgv": false
-          },
-          {
-            "at_mi": 18.8,
-            "mph": null
-          },
-          {
-            "at_mi": 23.0,
-            "mph": 45,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-03 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
-            "hgv": false
-          },
-          {
-            "at_mi": 29.7,
-            "mph": 55,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-03 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
-            "hgv": false
-          },
-          {
-            "at_mi": 30.5,
-            "mph": 45,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-03 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
-            "hgv": false
-          }
-        ],
-        "toll_events": [
-          {
-            "name": "Indiana Toll Road settlement",
-            "at_mi": 14.9,
-            "road": "Indiana Toll Road (I-90)",
-            "authority": "Indiana Toll Road Concession Company",
-            "method": "ezpass",
-            "amount": 11.93,
-            "estimated": false,
-            "source": "Indiana Toll Road Class 5, Gary East to Westpoint; researched 2026-07-19 (tools/toll_rates.py in_gary_illinois): https://www.indianatollroad.org/; at_mi re-placed 2026-11-05 after the re-route: the toll barrier the new road passes (OpenStreetMap barrier=toll_booth, planet file of 2026-11-03) projected onto the leg's archived route (Westpoint mainline barrier)",
-            "amount_plate": 11.93
-          },
-          {
-            "name": "Chicago Skyway toll plaza",
-            "road": "Chicago Skyway (I-90)",
-            "authority": "Skyway Concession Company",
-            "method": "ezpass",
-            "amount": 42.3,
-            "estimated": true,
-            "source": "read 2026-11-05: 5-axle peak (4 a.m. to 8 p.m.) rate from the Chicago Skyway toll table, which carries no effective date (off-peak 30.30): https://www.chicagoskyway.org/toll-information/; at_mi derived: the Chicago Skyway Toll Bridge barrier nodes (OpenStreetMap barrier=toll_booth, planet file of 2026-11-03) projected onto the leg's archived route.",
-            "at_mi": 19.1
-          }
-        ],
         "restrictions": [],
         "lane_segments": [
           {
@@ -22400,106 +22297,6 @@
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
         ],
-        "pavement": {
-          "surface": [
-            "0.615 1.24 asphalt iri=100",
-            "1.385 5.83 asphalt iri=78",
-            "5.83 5.95 jointed_plain_concrete iri=180 improved=1990",
-            "5.95 7.91 asphalt iri=41",
-            "7.91 7.965 jointed_plain_concrete iri=111 built=1930 improved=1990",
-            "7.965 8.935 asphalt iri=60",
-            "8.935 8.975 jointed_plain_concrete iri=75 built=1930 improved=1990",
-            "8.975 9.38 asphalt iri=44",
-            "9.38 9.835 jointed_plain_concrete iri=81 built=1930 improved=1990",
-            "9.835 10.455 asphalt iri=102",
-            "10.455 10.52 jointed_plain_concrete iri=109 improved=1990",
-            "10.52 10.58 asphalt iri=121",
-            "10.58 10.685 jointed_plain_concrete iri=126 improved=1990",
-            "10.685 10.81 asphalt iri=90",
-            "10.81 10.86 jointed_plain_concrete iri=125 improved=1990",
-            "10.86 10.98 asphalt iri=113",
-            "10.98 11.005 jointed_plain_concrete iri=83 improved=1990",
-            "11.005 12.435 asphalt iri=71",
-            "12.435 12.495 jointed_plain_concrete iri=115 improved=1990",
-            "12.495 12.645 asphalt iri=80",
-            "12.645 12.75 jointed_plain_concrete iri=104 improved=1990",
-            "12.75 13.015 asphalt iri=70",
-            "13.015 13.06 jointed_plain_concrete iri=132 improved=1990",
-            "13.06 13.865 asphalt iri=46",
-            "13.865 13.89 continuous_concrete iri=62 improved=1990",
-            "13.89 14.375 asphalt iri=57",
-            "14.375 14.545 continuous_concrete iri=103 improved=1990",
-            "14.545 14.865 asphalt iri=74 faulting=0.01",
-            "14.865 15.05 jointed_plain_concrete iri=153 faulting=0.03 improved=1990",
-            "15.05 15.21 asphalt iri=106",
-            "15.21 15.235 continuous_concrete iri=112 improved=1990",
-            "15.235 15.695 asphalt iri=84",
-            "15.695 15.72 continuous_concrete iri=152 built=1930 improved=1990",
-            "15.72 15.815 asphalt iri=164",
-            "15.815 16.04 continuous_concrete iri=169 built=1930 improved=1990",
-            "16.04 23.57 asphalt_over_jointed_concrete iri=150",
-            "23.675 23.875 continuous_concrete iri=70",
-            "23.875 24.385 continuous_concrete iri=68 built=1962 improved=1962",
-            "24.385 24.55 continuous_concrete iri=74",
-            "24.55 25.1 continuous_concrete iri=70 built=1962 improved=1962",
-            "25.1 25.28 continuous_concrete iri=72",
-            "25.28 26.03 continuous_concrete iri=64 built=1962 improved=1962",
-            "28.405 28.42 asphalt_over_jointed_concrete iri=240",
-            "28.42 28.43 continuous_concrete iri=146 built=1962 improved=1962",
-            "28.43 30.375 continuous_concrete iri=141",
-            "30.375 30.67 continuous_concrete iri=133 built=1989 improved=1989",
-            "30.67 30.765 continuous_concrete iri=124",
-            "30.765 30.955 asphalt_over_jointed_concrete reverse iri=229",
-            "31.07 31.795 asphalt_over_jointed_concrete iri=227"
-          ],
-          "structures": [
-            "1.385 1.435 bridge hpms=0.047",
-            "2.015 2.055 bridge hpms=0.039 deck=asphalt nbi=18-046472",
-            "2.175 2.23 bridge hpms=0.055 deck=asphalt nbi=18-046440",
-            "3.145 3.26 bridge hpms=0.111 deck=asphalt nbi=18-046380",
-            "3.615 3.66 bridge hpms=0.046 deck=asphalt nbi=18-046352",
-            "3.885 4.385 bridge hpms=0.496 deck=asphalt nbi=18-046330",
-            "5.83 5.865 bridge hpms=0.033",
-            "5.885 5.93 bridge hpms=0.043",
-            "7.91 7.965 bridge hpms=0.053 deck=concrete nbi=18-046250",
-            "8.42 8.44 bridge hpms=0.021 deck=concrete nbi=18-046240",
-            "8.935 8.97 bridge hpms=0.035 deck=concrete nbi=18-046220",
-            "9.385 9.83 bridge hpms=0.444 deck=concrete nbi=18-046190",
-            "9.915 9.945 bridge hpms=0.029 deck=concrete nbi=18-046180",
-            "10.055 10.08 bridge hpms=0.025 deck=concrete nbi=18-046160",
-            "10.22 10.255 bridge hpms=0.037 deck=asphalt nbi=18-046140",
-            "10.46 10.515 bridge hpms=0.052 deck=concrete nbi=18-046120",
-            "10.58 10.68 bridge hpms=0.1 deck=concrete nbi=18-046100",
-            "10.815 10.85 bridge hpms=0.038 deck=concrete nbi=18-046080",
-            "10.98 11.005 bridge hpms=0.023 deck=concrete nbi=18-046060",
-            "11.775 11.825 bridge hpms=0.05 deck=concrete nbi=18-046030",
-            "12.445 12.485 bridge hpms=0.039 deck=concrete nbi=18-046010",
-            "12.67 12.74 bridge hpms=0.07 deck=concrete nbi=18-045990",
-            "13.015 13.055 bridge hpms=0.037 deck=concrete nbi=18-045970",
-            "13.865 13.885 bridge hpms=0.016",
-            "14.375 14.54 bridge hpms=0.163 deck=concrete nbi=18-045930",
-            "15.215 15.23 bridge hpms=0.018 deck=concrete nbi=18-045910",
-            "15.695 15.715 bridge hpms=0.019 deck=concrete nbi=18-045890",
-            "15.815 23.57 bridge hpms=7.779",
-            "28.42 29.24 bridge hpms=0.91",
-            "29.26 29.43 bridge hpms=0.18 deck=other nbi=17-016111300000000",
-            "29.56 29.945 bridge hpms=0.46",
-            "29.95 30.225 bridge hpms=0.33",
-            "31.295 31.545 bridge hpms=0.24 deck=concrete nbi=17-016046100000000"
-          ],
-          "meta": {
-            "read_share_forward": 0.883,
-            "read_share_reverse": 0.889,
-            "inventory_share_forward": 0.0,
-            "inventory_share_reverse": 0.0,
-            "sectioned_share": 0.97,
-            "mile_scale": 1.0131,
-            "hpms_year": 2020,
-            "source": "FHWA Highway Performance Monitoring System (HPMS) Surface_Type (Item 49) and Structure_Type (Item 4), codes per the HPMS Field Manual, Chapter 4 (https://www.fhwa.dot.gov/policyinformation/hpms/fieldmanual/page06.cfm and page04.cfm), read from the national ArcGIS Living Atlas layer (Federal User Community hpms_v2_view), accessed 2026-11-22. The class and the structure are READ. Mileage is DERIVED: each section's longest geometry piece projected onto the archived leg road and rescaled to the leg's miles, read in 0.005-mile bins, the highest functional class nearest the road winning where rows overlap. A run marked inventory_side is ASSUMED: the leg drives the non-inventory carriageway there, which HPMS gives no surface of its own, and the inventory carriageway's reading within 250 m is applied to it (meta inventory_share_* gives how much of the leg). A structure's hpms_mi is READ: the milepoint length of the HPMS sections behind it, each once. mile_scale is leg miles per measured mile of the archived road. Each surface entry reads 'from_mi to_mi class', then forward or reverse when it holds one way only, then iri=, faulting= and inventory_side where they apply, and on exposed concrete built= and improved= (HPMS Year_Last_Construction and YEAR_LAST_IMPROVEMENT, READ, the year of each date; a run splits where either changes); each structure reads 'from_mi to_mi kind', the way, then hpms= (its HPMS length). iri (inches per mile) and faulting (inches) are DERIVED: the mean of the section readings inside the run. Where HPMS has no reading nothing is written. HPMS reports bridge-sized culverts as bridges.",
-            "deck_read_share": 0.733,
-            "deck_source": "National Bridge Inventory, NTAD feature service (Bureau of Transportation Statistics, https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0), accessed 2026-11-22; codes per the FHWA Recording and Coding Guide for the Structure Inventory and Appraisal of the Nation's Bridges (1995, https://www.fhwa.dot.gov/bridge/mtguide.pdf): Item 5A record type (page 2), Item 43B structure type (page 24), Items 45, 48 and 49 spans and lengths (pages 26 to 28), Item 107 deck structure type and Item 108A wearing surface (page 70). A structure's deck= is READ: open_grating is Item 107 code 3; concrete is 107 code 1 or 2 under 108A 0 to 4; asphalt is 108A code 6; other is anything else. Which record belongs to which structure is DERIVED: a record carried on the structure whose point projects within 60 m of the archived road, inside the structure or within 0.02 mi of its ends, with an Item 49 length within 0.05 mi of the structure's measured span; the best length fit wins, then the nearer point. nbi= is the record's state FIPS and structure number. grate=from:to on a movable open grating (43B 15, 16 or 17) is DERIVED: Item 45 spans times Item 48, centred on the structure (NBI's point may be the bridge's beginning, Item 16, page 8), clipped to it. A structure with no tag matched no record."
-          }
-        },
         "bridges": [
           {
             "from_mi": 16.776,
@@ -22521,6 +22318,29 @@
             "osm": "way/31449598 way/31449715",
             "source": "Name read from the name of way 31394876, a bridge's name; span derived by projecting its ways (way/31449598 way/31449715) onto the leg's archived road, rescaled to leg miles (over the length bar, 7232 ft); water derived from a waterway or coastline the bridge ways cross. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           }
+        ],
+        "toll_events": [
+          {
+            "name": "Indiana Toll Road settlement",
+            "at_mi": 14.9,
+            "road": "Indiana Toll Road (I-90)",
+            "authority": "Indiana Toll Road Concession Company",
+            "method": "ezpass",
+            "amount": 11.93,
+            "estimated": false,
+            "source": "Indiana Toll Road Class 5, Gary East to Westpoint; researched 2026-07-19 (tools/toll_rates.py in_gary_illinois): https://www.indianatollroad.org/; at_mi re-placed 2026-11-05 after the re-route: the toll barrier the new road passes (OpenStreetMap barrier=toll_booth, planet file of 2026-11-03) projected onto the leg's archived route (Westpoint mainline barrier)",
+            "amount_plate": 11.93
+          },
+          {
+            "name": "Chicago Skyway toll plaza",
+            "road": "Chicago Skyway (I-90)",
+            "authority": "Skyway Concession Company",
+            "method": "ezpass",
+            "amount": 42.3,
+            "estimated": true,
+            "source": "read 2026-11-05: 5-axle peak (4 a.m. to 8 p.m.) rate from the Chicago Skyway toll table, which carries no effective date (off-peak 30.30): https://www.chicagoskyway.org/toll-information/; at_mi derived: the Chicago Skyway Toll Bridge barrier nodes (OpenStreetMap barrier=toll_booth, planet file of 2026-11-03) projected onto the leg's archived route.",
+            "at_mi": 19.1
+          }
         ]
       },
       "stops": [
@@ -22528,7 +22348,7 @@
           "name": "Petro Stopping Center Gary",
           "type": "travel_center",
           "at_mi": 0.1,
-          "source": "OpenStreetMap/Overpass development-time amenity query centered on the gary_in_us endpoint city's own coordinates; curated into a gameplay POI (clean name, normalized category) without raw OSM IDs. Store identity read from OpenStreetMap (Geofabrik Indiana extract dated 2026-06-22, read 2026-09-17): Petro store 0369 at Gary; town read from the mapped site's address; matched by coordinate, 0.04 mi from the mapped site. CAT Scale read from OpenStreetMap (amenity=weighbridge, brand CAT Scale) within 0.25 mi of the store; Overpass snapshot 2026-09-24, tools/cat_scales.py.; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles",
+          "source": "OpenStreetMap/Overpass development-time amenity query centered on the gary_in_us endpoint city's own coordinates; curated into a gameplay POI (clean name, normalized category) without raw OSM IDs. Store identity read from OpenStreetMap (Geofabrik Indiana extract dated 2026-06-22, read 2026-09-17): Petro store 0369 at Gary; town read from the mapped site's address; matched by coordinate, 0.04 mi from the mapped site. CAT Scale read from OpenStreetMap (amenity=weighbridge, brand CAT Scale) within 0.25 mi of the store; Overpass snapshot 2026-09-24, tools/cat_scales.py.; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles",
           "parking": "likely",
           "actions": [
             "park",
@@ -22552,7 +22372,7 @@
           "name": "Road Ranger Chicago",
           "type": "travel_center",
           "at_mi": 29.2,
-          "source": "OpenStreetMap/Overpass development-time corridor amenity query, accessed 2026-06-21; curated into a gameplay POI (clean name, normalized category) without raw OSM IDs. Store identity read from OpenStreetMap (Geofabrik Illinois extract dated 2026-06-22, read 2026-09-17): Road Ranger store at Chicago; town read from the mapped site's address; matched by position, the only Road Ranger within 5 mi of mile 24.8 of this leg (4.9 mi); coordinates read from the mapped site. CAT Scale read from OpenStreetMap (amenity=weighbridge, brand CAT Scale) within 0.25 mi of the store; Overpass snapshot 2026-09-24, tools/cat_scales.py.; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles",
+          "source": "OpenStreetMap/Overpass development-time corridor amenity query, accessed 2026-06-21; curated into a gameplay POI (clean name, normalized category) without raw OSM IDs. Store identity read from OpenStreetMap (Geofabrik Illinois extract dated 2026-06-22, read 2026-09-17): Road Ranger store at Chicago; town read from the mapped site's address; matched by position, the only Road Ranger within 5 mi of mile 24.8 of this leg (4.9 mi); coordinates read from the mapped site. CAT Scale read from OpenStreetMap (amenity=weighbridge, brand CAT Scale) within 0.25 mi of the store; Overpass snapshot 2026-09-24, tools/cat_scales.py.; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles",
           "parking": "likely",
           "actions": [
             "park",
@@ -61701,7 +61521,7 @@
           "name": "William Shaw Travel Plaza WB",
           "type": "service_plaza",
           "at_mi": 23.8,
-          "source": "OpenStreetMap/Overpass development-time corridor amenity query, accessed 2026-06-21; curated into a gameplay POI (clean name, normalized category) without raw OSM IDs. Confirmed a service plaza (read): the OpenStreetMap feature of the same name 0.3 miles away is highway=services operated by Indiana Toll Road Concession Company. Geofabrik extract, accessed 2026-09-17.; at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates)",
+          "source": "OpenStreetMap/Overpass development-time corridor amenity query, accessed 2026-06-21; curated into a gameplay POI (clean name, normalized category) without raw OSM IDs. Confirmed a service plaza (read): the OpenStreetMap feature of the same name 0.3 miles away is highway=services operated by Indiana Toll Road Concession Company. Geofabrik extract, accessed 2026-09-17.; at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates); at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates); at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates); at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates); at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates)",
           "parking": "likely",
           "actions": [
             "park",
@@ -61722,7 +61542,7 @@
           "name": "TA Travel Center Porter",
           "type": "travel_center",
           "at_mi": 51.0,
-          "source": "OpenStreetMap/Overpass development-time corridor amenity query, accessed 2026-06-21; curated into a gameplay POI (clean name, normalized category) without raw OSM IDs. Store identity read from OpenStreetMap (Geofabrik Indiana extract dated 2026-06-22, read 2026-09-17): TA store 0220 at Porter; town read from the store page the mapped site links to; matched by coordinate, 0.06 mi from the mapped site. CAT Scale read from OpenStreetMap (amenity=weighbridge, brand CAT Scale) within 0.25 mi of the store; Overpass snapshot 2026-09-24, tools/cat_scales.py.; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles",
+          "source": "OpenStreetMap/Overpass development-time corridor amenity query, accessed 2026-06-21; curated into a gameplay POI (clean name, normalized category) without raw OSM IDs. Store identity read from OpenStreetMap (Geofabrik Indiana extract dated 2026-06-22, read 2026-09-17): TA store 0220 at Porter; town read from the store page the mapped site links to; matched by coordinate, 0.06 mi from the mapped site. CAT Scale read from OpenStreetMap (amenity=weighbridge, brand CAT Scale) within 0.25 mi of the store; Overpass snapshot 2026-09-24, tools/cat_scales.py.; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles",
           "parking": "likely",
           "actions": [
             "park",
@@ -61746,7 +61566,7 @@
           "name": "Pilot Travel Center Burns Harbor",
           "type": "travel_center",
           "at_mi": 51.9,
-          "source": "OpenStreetMap/Overpass development-time corridor amenity query, accessed 2026-06-21; curated into a gameplay POI (clean name, normalized category) without raw OSM IDs. Opposite-direction copy onto overlapping same-highway partner; curated 2026-09-16. Store identity read from OpenStreetMap (Geofabrik Indiana extract dated 2026-06-22, read 2026-09-17): Pilot store at Burns Harbor; town read from the store page the mapped site links to; matched by position, the only Pilot within 5 mi of mile 50.1 of this leg (2.7 mi); coordinates read from the mapped site. CAT Scale read from OpenStreetMap (amenity=weighbridge, brand CAT Scale) within 0.25 mi of the store; Overpass snapshot 2026-09-24, tools/cat_scales.py.; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles",
+          "source": "OpenStreetMap/Overpass development-time corridor amenity query, accessed 2026-06-21; curated into a gameplay POI (clean name, normalized category) without raw OSM IDs. Opposite-direction copy onto overlapping same-highway partner; curated 2026-09-16. Store identity read from OpenStreetMap (Geofabrik Indiana extract dated 2026-06-22, read 2026-09-17): Pilot store at Burns Harbor; town read from the store page the mapped site links to; matched by position, the only Pilot within 5 mi of mile 50.1 of this leg (2.7 mi); coordinates read from the mapped site. CAT Scale read from OpenStreetMap (amenity=weighbridge, brand CAT Scale) within 0.25 mi of the store; Overpass snapshot 2026-09-24, tools/cat_scales.py.; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles",
           "parking": "likely",
           "actions": [
             "park",
@@ -61773,7 +61593,7 @@
           "name": "Road Ranger Chicago",
           "type": "travel_center",
           "at_mi": 92.2,
-          "source": "OpenStreetMap/Overpass development-time amenity query centered on the chicago_il_us endpoint city's own coordinates; curated into a gameplay POI (clean name, normalized category) without raw OSM IDs. Store identity read from OpenStreetMap (Geofabrik Illinois extract dated 2026-06-22, read 2026-09-17): Road Ranger store at Chicago; town read from the mapped site's address; matched by coordinate, 0.00 mi from the mapped site. CAT Scale read from OpenStreetMap (amenity=weighbridge, brand CAT Scale) within 0.25 mi of the store; Overpass snapshot 2026-09-24, tools/cat_scales.py.; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles",
+          "source": "OpenStreetMap/Overpass development-time amenity query centered on the chicago_il_us endpoint city's own coordinates; curated into a gameplay POI (clean name, normalized category) without raw OSM IDs. Store identity read from OpenStreetMap (Geofabrik Illinois extract dated 2026-06-22, read 2026-09-17): Road Ranger store at Chicago; town read from the mapped site's address; matched by coordinate, 0.00 mi from the mapped site. CAT Scale read from OpenStreetMap (amenity=weighbridge, brand CAT Scale) within 0.25 mi of the store; Overpass snapshot 2026-09-24, tools/cat_scales.py.; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles",
           "parking": "likely",
           "actions": [
             "park",
@@ -61799,7 +61619,7 @@
         "route_points": [
           {
             "at_mi": 0.0,
-            "lat": 41.68316,
+            "lat": 41.68317,
             "lon": -86.25001
           },
           {
@@ -61813,7 +61633,7 @@
             "lon": -87.11403
           },
           {
-            "at_mi": 77.22,
+            "at_mi": 77.21,
             "lat": 41.67412,
             "lon": -87.52195
           },
@@ -61827,302 +61647,27 @@
           {
             "at_mi": 0.0,
             "elevation_ft": 692.3,
-            "source": "Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
           },
           {
             "at_mi": 25.28,
             "elevation_ft": 859.6,
-            "source": "Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
           },
           {
-            "at_mi": 50.37,
+            "at_mi": 51.88,
             "elevation_ft": 639.8,
-            "source": "Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
           },
           {
-            "at_mi": 75.53,
-            "elevation_ft": 593.8,
-            "source": "Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "at_mi": 77.21,
+            "elevation_ft": 587.3,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
           },
           {
             "at_mi": 95.0,
             "elevation_ft": 593.8,
-            "source": "Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          }
-        ],
-        "grade_segments": [
-          {
-            "start_mi": 0.0,
-            "end_mi": 0.3,
-            "avg_grade_pct": -1.21,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 0.3,
-            "end_mi": 0.6,
-            "avg_grade_pct": 1.69,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 0.6,
-            "end_mi": 3.2,
-            "avg_grade_pct": 0.05,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 3.2,
-            "end_mi": 3.9,
-            "avg_grade_pct": -0.22,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 3.9,
-            "end_mi": 4.2,
-            "avg_grade_pct": 1.0,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 4.2,
-            "end_mi": 4.5,
-            "avg_grade_pct": 2.0,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 4.5,
-            "end_mi": 4.8,
-            "avg_grade_pct": 0.2,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 4.8,
-            "end_mi": 5.1,
-            "avg_grade_pct": 1.53,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 5.1,
-            "end_mi": 18.8,
-            "avg_grade_pct": 0.02,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 18.8,
-            "end_mi": 19.1,
-            "avg_grade_pct": 1.68,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 19.1,
-            "end_mi": 22.2,
-            "avg_grade_pct": 0.02,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 22.2,
-            "end_mi": 22.5,
-            "avg_grade_pct": 2.06,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 22.5,
-            "end_mi": 28.7,
-            "avg_grade_pct": -0.1,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 28.7,
-            "end_mi": 29.0,
-            "avg_grade_pct": -1.64,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 29.0,
-            "end_mi": 29.6,
-            "avg_grade_pct": 0.31,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 29.6,
-            "end_mi": 30.2,
-            "avg_grade_pct": 1.94,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 30.2,
-            "end_mi": 32.1,
-            "avg_grade_pct": 0.24,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 32.1,
-            "end_mi": 32.4,
-            "avg_grade_pct": -1.81,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 32.4,
-            "end_mi": 36.7,
-            "avg_grade_pct": 0.06,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 36.7,
-            "end_mi": 37.0,
-            "avg_grade_pct": -2.21,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 37.0,
-            "end_mi": 37.6,
-            "avg_grade_pct": -0.0,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 37.6,
-            "end_mi": 37.9,
-            "avg_grade_pct": -2.56,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 37.9,
-            "end_mi": 38.3,
-            "avg_grade_pct": 0.58,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 38.3,
-            "end_mi": 38.6,
-            "avg_grade_pct": 1.78,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 38.6,
-            "end_mi": 39.6,
-            "avg_grade_pct": 0.13,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 39.6,
-            "end_mi": 40.2,
-            "avg_grade_pct": -1.91,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 40.2,
-            "end_mi": 40.8,
-            "avg_grade_pct": -0.4,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 40.8,
-            "end_mi": 41.4,
-            "avg_grade_pct": -0.5,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 41.4,
-            "end_mi": 43.3,
-            "avg_grade_pct": -0.0,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 43.3,
-            "end_mi": 43.6,
-            "avg_grade_pct": 3.03,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 43.6,
-            "end_mi": 43.9,
-            "avg_grade_pct": 0.2,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 43.9,
-            "end_mi": 44.5,
-            "avg_grade_pct": -0.2,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 44.5,
-            "end_mi": 44.8,
-            "avg_grade_pct": 0.82,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 44.8,
-            "end_mi": 45.4,
-            "avg_grade_pct": -1.64,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 45.4,
-            "end_mi": 46.0,
-            "avg_grade_pct": 0.51,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 46.0,
-            "end_mi": 46.6,
-            "avg_grade_pct": -1.93,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 46.6,
-            "end_mi": 52.4,
-            "avg_grade_pct": -0.12,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 52.4,
-            "end_mi": 52.7,
-            "avg_grade_pct": -1.8,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 52.7,
-            "end_mi": 95.0,
-            "avg_grade_pct": -0.03,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
           }
         ],
         "checkpoints": [
@@ -62155,27 +61700,6 @@
             "lat": 41.6392,
             "lon": -87.4548,
             "source": "Real town on I-90 between south_bend_in_us and chicago_il_us; position matched to the nearest point on the leg's checked-in route geometry (1.97 mi off-route at closest approach)."
-          }
-        ],
-        "state_miles": [
-          {
-            "state": "Indiana",
-            "miles": 79.2,
-            "source": "derived 2026-11-05: the leg's archived route geometry intersected with OpenStreetMap U.S. state boundary relations (boundary=administrative, admin_level=4); at_mi = cumulative geometry distance at each boundary crossing, rescaled to leg miles; state miles = differences of those boundaries. OpenStreetMap, OpenStreetMap planet file of 2026-11-03: https://www.openstreetmap.org/."
-          },
-          {
-            "state": "Illinois",
-            "miles": 15.8,
-            "source": "derived 2026-11-05: the leg's archived route geometry intersected with OpenStreetMap U.S. state boundary relations (boundary=administrative, admin_level=4); at_mi = cumulative geometry distance at each boundary crossing, rescaled to leg miles; state miles = differences of those boundaries. OpenStreetMap, OpenStreetMap planet file of 2026-11-03: https://www.openstreetmap.org/."
-          }
-        ],
-        "state_crossings": [
-          {
-            "at_mi": 79.2,
-            "from_state": "Indiana",
-            "state": "Illinois",
-            "place": "Indiana-Illinois line on I-90",
-            "source": "derived 2026-11-05: the leg's archived route geometry intersected with OpenStreetMap U.S. state boundary relations (boundary=administrative, admin_level=4); at_mi = cumulative geometry distance at each boundary crossing, rescaled to leg miles; state miles = differences of those boundaries. OpenStreetMap, OpenStreetMap planet file of 2026-11-03: https://www.openstreetmap.org/."
           }
         ],
         "source": "Development-time OpenRouteService driving-hgv (truck) route geometry and elevation over OpenStreetMap, with Census/OpenStreetMap state context and curated corridor POIs checked in for offline runtime use.",
@@ -62714,84 +62238,6 @@
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-11-03: https://www.openstreetmap.org/"
           }
         ],
-        "speed_limits": [
-          {
-            "at_mi": 2.9,
-            "mph": 70,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-03 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
-            "hgv": false
-          },
-          {
-            "at_mi": 31.7,
-            "mph": 65,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-03 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
-            "hgv": true
-          },
-          {
-            "at_mi": 54.0,
-            "mph": 55,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-03 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
-            "hgv": false
-          },
-          {
-            "at_mi": 54.5,
-            "mph": 45,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-03 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
-            "hgv": false
-          },
-          {
-            "at_mi": 56.4,
-            "mph": 55,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-03 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
-            "hgv": false
-          },
-          {
-            "at_mi": 57.0,
-            "mph": 60,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-03 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
-            "hgv": true
-          },
-          {
-            "at_mi": 58.4,
-            "mph": 65,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-03 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
-            "hgv": false
-          },
-          {
-            "at_mi": 61.0,
-            "mph": 70,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-03 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
-            "hgv": false
-          },
-          {
-            "at_mi": 78.9,
-            "mph": 45,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-03 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
-            "hgv": false
-          },
-          {
-            "at_mi": 82.0,
-            "mph": null
-          },
-          {
-            "at_mi": 86.1,
-            "mph": 45,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-03 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
-            "hgv": false
-          },
-          {
-            "at_mi": 92.8,
-            "mph": 55,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-03 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
-            "hgv": false
-          },
-          {
-            "at_mi": 93.5,
-            "mph": 45,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-03 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
-            "hgv": false
-          }
-        ],
         "landmarks": [
           {
             "name": "St. Joseph River",
@@ -63154,29 +62600,6 @@
             "spoken": "Passing Cicero"
           }
         ],
-        "toll_events": [
-          {
-            "name": "Indiana Toll Road settlement",
-            "at_mi": 78.9,
-            "road": "Indiana Toll Road (I-90)",
-            "authority": "Indiana Toll Road Concession Company",
-            "method": "ezpass",
-            "amount": 44.8,
-            "estimated": false,
-            "source": "Indiana Toll Road Class 5, South Bend West to Westpoint; researched 2026-07-19 (tools/toll_rates.py in_south_bend_illinois): https://www.indianatollroad.org/; at_mi re-placed 2026-11-05 after the re-route: the toll barrier the new road passes (OpenStreetMap barrier=toll_booth, planet file of 2026-11-03) projected onto the leg's archived route (Westpoint mainline barrier)",
-            "amount_plate": 44.8
-          },
-          {
-            "name": "Chicago Skyway toll plaza",
-            "road": "Chicago Skyway (I-90)",
-            "authority": "Skyway Concession Company",
-            "method": "ezpass",
-            "amount": 42.3,
-            "estimated": true,
-            "source": "read 2026-11-05: 5-axle peak (4 a.m. to 8 p.m.) rate from the Chicago Skyway toll table, which carries no effective date (off-peak 30.30): https://www.chicagoskyway.org/toll-information/; at_mi derived: the Chicago Skyway Toll Bridge barrier nodes (OpenStreetMap barrier=toll_booth, planet file of 2026-11-03) projected onto the leg's archived route.",
-            "at_mi": 82.2
-          }
-        ],
         "restrictions": [],
         "lane_segments": [
           {
@@ -63406,178 +62829,6 @@
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
         ],
-        "pavement": {
-          "surface": [
-            "0.155 0.195 asphalt iri=696",
-            "0.195 0.2 asphalt forward iri=696",
-            "0.44 1.9 asphalt iri=84",
-            "3.205 4.915 asphalt iri=67",
-            "5.295 30.54 asphalt iri=56",
-            "30.7 35.015 asphalt iri=57",
-            "35.585 42.185 asphalt iri=58",
-            "46.85 46.865 continuous_concrete",
-            "46.865 46.875 continuous_concrete iri=156 built=1930 improved=1999",
-            "46.875 52.335 asphalt iri=66",
-            "52.335 52.38 continuous_concrete iri=123 built=1930 improved=1999",
-            "52.38 52.505 asphalt iri=161",
-            "52.505 52.545 continuous_concrete iri=149 built=1930 improved=1999",
-            "52.545 52.85 asphalt iri=81",
-            "52.85 52.885 continuous_concrete iri=136 built=1930 improved=1999",
-            "52.885 54.045 asphalt iri=60",
-            "54.045 54.075 continuous_concrete iri=167 built=1930 improved=1999",
-            "54.075 54.215 asphalt iri=87",
-            "54.215 54.325 continuous_concrete iri=182 built=1930 improved=1999",
-            "54.325 54.995 asphalt iri=110",
-            "54.995 55.005 continuous_concrete iri=136 built=1930 improved=1999",
-            "55.005 55.02 continuous_concrete iri=171 faulting=0",
-            "55.02 55.175 asphalt iri=193 faulting=0",
-            "55.175 55.28 jointed_plain_concrete iri=239 faulting=0.02",
-            "55.28 55.78 asphalt iri=119 faulting=0.02",
-            "55.88 56.505 asphalt iri=53",
-            "56.505 56.53 continuous_concrete iri=88 built=1930 improved=1999",
-            "56.53 56.755 asphalt iri=104",
-            "56.755 56.82 continuous_concrete iri=118 built=1930 improved=1999",
-            "56.82 58 asphalt iri=72",
-            "58 58.015 jointed_plain_concrete iri=151 faulting=0",
-            "58.015 58.9 asphalt iri=94",
-            "58.9 58.935 continuous_concrete iri=100 improved=1990",
-            "58.935 59.305 asphalt iri=59",
-            "59.305 59.35 continuous_concrete iri=104 improved=1990",
-            "59.35 60.9 asphalt iri=56",
-            "60.9 60.925 continuous_concrete iri=115 improved=1990",
-            "60.925 69.18 asphalt iri=89",
-            "69.18 69.295 jointed_plain_concrete iri=184 improved=1990",
-            "69.295 71.23 asphalt iri=41",
-            "71.23 71.285 jointed_plain_concrete iri=111 built=1930 improved=1990",
-            "71.285 72.24 asphalt iri=61",
-            "72.24 72.285 jointed_plain_concrete iri=74 built=1930 improved=1990",
-            "72.285 72.68 asphalt iri=44",
-            "72.68 73.13 jointed_plain_concrete iri=81 built=1930 improved=1990",
-            "73.13 73.745 asphalt iri=102",
-            "73.745 73.81 jointed_plain_concrete iri=109 improved=1990",
-            "73.81 73.865 asphalt iri=121",
-            "73.865 73.97 jointed_plain_concrete iri=126 improved=1990",
-            "73.97 74.095 asphalt iri=90",
-            "74.095 74.14 jointed_plain_concrete iri=120 improved=1990",
-            "74.14 74.26 asphalt iri=118",
-            "74.26 74.29 jointed_plain_concrete iri=93 improved=1990",
-            "74.29 75.695 asphalt iri=71",
-            "75.695 75.755 jointed_plain_concrete iri=110 improved=1990",
-            "75.755 75.905 asphalt iri=80",
-            "75.905 76.01 jointed_plain_concrete iri=104 improved=1990",
-            "76.01 76.27 asphalt iri=70",
-            "76.27 76.31 jointed_plain_concrete iri=126 improved=1990",
-            "76.31 77.105 asphalt iri=47",
-            "77.105 77.13 continuous_concrete iri=52 improved=1990",
-            "77.13 77.61 asphalt iri=58",
-            "77.61 77.775 continuous_concrete iri=103 improved=1990",
-            "77.775 78.095 asphalt iri=75 faulting=0.01",
-            "78.095 78.275 jointed_plain_concrete iri=153 faulting=0.03 improved=1990",
-            "78.275 78.435 asphalt iri=107",
-            "78.435 78.455 continuous_concrete iri=114 improved=1990",
-            "78.455 78.91 asphalt iri=83",
-            "78.91 78.935 continuous_concrete iri=152 built=1930 improved=1990",
-            "78.935 79.025 asphalt iri=164",
-            "79.025 79.25 continuous_concrete iri=169 built=1930 improved=1990",
-            "79.25 86.68 asphalt_over_jointed_concrete iri=150",
-            "86.785 86.98 continuous_concrete iri=71",
-            "86.98 87.485 continuous_concrete iri=68 built=1962 improved=1962",
-            "87.485 87.65 continuous_concrete iri=74",
-            "87.65 88.19 continuous_concrete iri=70 built=1962 improved=1962",
-            "88.19 88.365 continuous_concrete iri=73",
-            "88.365 89.105 continuous_concrete iri=64 built=1962 improved=1962",
-            "91.45 91.47 asphalt_over_jointed_concrete iri=240",
-            "91.47 91.475 continuous_concrete iri=146 built=1962 improved=1962",
-            "91.475 93.395 continuous_concrete iri=141",
-            "93.395 93.685 continuous_concrete iri=133 built=1989 improved=1989",
-            "93.685 93.78 continuous_concrete iri=124",
-            "93.78 93.965 asphalt_over_jointed_concrete reverse iri=229",
-            "94.08 94.8 asphalt_over_jointed_concrete iri=226"
-          ],
-          "structures": [
-            "0.34 0.385 bridge hpms=0.045 deck=other nbi=18-011046",
-            "0.39 0.405 bridge hpms=0.015 deck=other nbi=18-011046",
-            "3.53 3.625 bridge hpms=0.093 deck=concrete nbi=18-047700",
-            "3.725 3.76 bridge hpms=0.034 deck=concrete nbi=18-047680",
-            "17.64 17.65 bridge hpms=0.009 deck=concrete nbi=18-047500",
-            "20.89 20.91 bridge hpms=0.02 deck=concrete nbi=18-047460",
-            "22.515 22.56 bridge hpms=0.043 deck=concrete nbi=18-047440",
-            "28.345 28.365 bridge hpms=0.02 deck=concrete nbi=18-047360",
-            "29.385 29.41 bridge hpms=0.022 deck=concrete nbi=18-047340",
-            "30.505 30.535 bridge hpms=0.03 deck=concrete nbi=18-047320",
-            "31.215 31.26 bridge hpms=0.048 deck=concrete nbi=18-047300",
-            "31.91 31.94 bridge hpms=0.031 deck=concrete nbi=18-047270",
-            "34.36 34.38 bridge hpms=0.02 deck=concrete nbi=18-047250",
-            "36.79 36.815 bridge hpms=0.026 deck=concrete nbi=18-047210",
-            "38.5 38.565 bridge hpms=0.065 deck=concrete nbi=18-047180",
-            "46.85 46.875 bridge hpms=0.022 deck=concrete nbi=18-047020",
-            "47.455 47.47 bridge hpms=0.013 deck=other nbi=18-046992",
-            "51.41 51.435 bridge hpms=0.024 deck=concrete nbi=18-046950",
-            "52.335 52.38 bridge hpms=0.042 deck=concrete nbi=18-046930",
-            "52.51 52.545 bridge hpms=0.033 deck=concrete nbi=18-046910",
-            "52.85 52.88 bridge hpms=0.03 deck=concrete nbi=18-046890",
-            "54.045 54.075 bridge hpms=0.031 deck=concrete nbi=18-046860",
-            "54.215 54.25 bridge hpms=0.032 deck=concrete nbi=18-046840",
-            "54.28 54.315 bridge hpms=0.036 deck=concrete nbi=18-046820",
-            "55 55.015 bridge hpms=0.019 deck=concrete nbi=18-046800",
-            "56.505 56.535 bridge hpms=0.028 deck=concrete nbi=18-046770",
-            "56.725 56.73 bridge hpms=0.005 deck=other nbi=18-046752",
-            "56.76 56.8 bridge hpms=0.039 deck=concrete nbi=18-046750",
-            "58.005 58.015 bridge hpms=0.02 deck=concrete nbi=18-049010",
-            "58.17 58.21 bridge hpms=0.041 deck=concrete nbi=18-045840",
-            "58.9 58.93 bridge hpms=0.027 deck=concrete nbi=18-046670",
-            "59.305 59.345 bridge hpms=0.04 deck=concrete nbi=18-046660",
-            "60.905 60.92 bridge hpms=0.011 deck=concrete nbi=18-046630",
-            "62.725 62.77 bridge hpms=0.045 deck=concrete nbi=18-046570",
-            "62.97 63.065 bridge hpms=0.093 deck=concrete nbi=18-046530",
-            "63.955 63.97 bridge hpms=0.012 deck=asphalt nbi=18-046510",
-            "64.095 64.845 bridge hpms=0.752 deck=asphalt nbi=18-046490",
-            "65.415 65.455 bridge hpms=0.039 deck=asphalt nbi=18-046462",
-            "65.575 65.63 bridge hpms=0.055 deck=asphalt nbi=18-046440",
-            "66.53 66.64 bridge hpms=0.111 deck=asphalt nbi=18-046380",
-            "66.99 67.04 bridge hpms=0.046 deck=asphalt nbi=18-046352",
-            "67.26 67.755 bridge hpms=0.496 deck=asphalt nbi=18-046330",
-            "69.18 69.215 bridge hpms=0.033",
-            "69.235 69.275 bridge hpms=0.043",
-            "71.23 71.285 bridge hpms=0.053 deck=concrete nbi=18-046250",
-            "71.735 71.755 bridge hpms=0.021 deck=concrete nbi=18-046240",
-            "72.245 72.28 bridge hpms=0.035 deck=concrete nbi=18-046220",
-            "72.69 73.125 bridge hpms=0.444 deck=concrete nbi=18-046190",
-            "73.21 73.24 bridge hpms=0.029 deck=concrete nbi=18-046180",
-            "73.35 73.375 bridge hpms=0.025 deck=concrete nbi=18-046160",
-            "73.51 73.545 bridge hpms=0.037 deck=asphalt nbi=18-046140",
-            "73.75 73.8 bridge hpms=0.052 deck=concrete nbi=18-046120",
-            "73.865 73.965 bridge hpms=0.1 deck=concrete nbi=18-046100",
-            "74.095 74.135 bridge hpms=0.038 deck=concrete nbi=18-046080",
-            "74.265 74.285 bridge hpms=0.023 deck=concrete nbi=18-046060",
-            "75.045 75.095 bridge hpms=0.05 deck=concrete nbi=18-046030",
-            "75.705 75.745 bridge hpms=0.043 deck=concrete nbi=18-046010",
-            "75.925 75.995 bridge hpms=0.07 deck=concrete nbi=18-045990",
-            "76.27 76.31 bridge hpms=0.037 deck=concrete nbi=18-045970",
-            "77.11 77.125 bridge hpms=0.016",
-            "77.61 77.77 bridge hpms=0.163 deck=concrete nbi=18-045930",
-            "78.435 78.455 bridge hpms=0.018 deck=concrete nbi=18-045910",
-            "78.91 78.93 bridge hpms=0.019 deck=concrete nbi=18-045890",
-            "79.03 86.68 bridge hpms=7.779",
-            "91.47 92.275 bridge hpms=0.91",
-            "92.295 92.46 bridge hpms=0.18 deck=other nbi=17-016111300000000",
-            "92.59 92.97 bridge hpms=0.46",
-            "92.975 93.245 bridge hpms=0.33",
-            "94.305 94.55 bridge hpms=0.24 deck=concrete nbi=17-016046100000000"
-          ],
-          "meta": {
-            "read_share_forward": 0.889,
-            "read_share_reverse": 0.891,
-            "inventory_share_forward": 0.0,
-            "inventory_share_reverse": 0.0,
-            "sectioned_share": 0.986,
-            "mile_scale": 1.0,
-            "hpms_year": 2020,
-            "source": "FHWA Highway Performance Monitoring System (HPMS) Surface_Type (Item 49) and Structure_Type (Item 4), codes per the HPMS Field Manual, Chapter 4 (https://www.fhwa.dot.gov/policyinformation/hpms/fieldmanual/page06.cfm and page04.cfm), read from the national ArcGIS Living Atlas layer (Federal User Community hpms_v2_view), accessed 2026-11-22. The class and the structure are READ. Mileage is DERIVED: each section's longest geometry piece projected onto the archived leg road and rescaled to the leg's miles, read in 0.005-mile bins, the highest functional class nearest the road winning where rows overlap. A run marked inventory_side is ASSUMED: the leg drives the non-inventory carriageway there, which HPMS gives no surface of its own, and the inventory carriageway's reading within 250 m is applied to it (meta inventory_share_* gives how much of the leg). A structure's hpms_mi is READ: the milepoint length of the HPMS sections behind it, each once. mile_scale is leg miles per measured mile of the archived road. Each surface entry reads 'from_mi to_mi class', then forward or reverse when it holds one way only, then iri=, faulting= and inventory_side where they apply, and on exposed concrete built= and improved= (HPMS Year_Last_Construction and YEAR_LAST_IMPROVEMENT, READ, the year of each date; a run splits where either changes); each structure reads 'from_mi to_mi kind', the way, then hpms= (its HPMS length). iri (inches per mile) and faulting (inches) are DERIVED: the mean of the section readings inside the run. Where HPMS has no reading nothing is written. HPMS reports bridge-sized culverts as bridges.",
-            "deck_read_share": 0.842,
-            "deck_source": "National Bridge Inventory, NTAD feature service (Bureau of Transportation Statistics, https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0), accessed 2026-11-22; codes per the FHWA Recording and Coding Guide for the Structure Inventory and Appraisal of the Nation's Bridges (1995, https://www.fhwa.dot.gov/bridge/mtguide.pdf): Item 5A record type (page 2), Item 43B structure type (page 24), Items 45, 48 and 49 spans and lengths (pages 26 to 28), Item 107 deck structure type and Item 108A wearing surface (page 70). A structure's deck= is READ: open_grating is Item 107 code 3; concrete is 107 code 1 or 2 under 108A 0 to 4; asphalt is 108A code 6; other is anything else. Which record belongs to which structure is DERIVED: a record carried on the structure whose point projects within 60 m of the archived road, inside the structure or within 0.02 mi of its ends, with an Item 49 length within 0.05 mi of the structure's measured span; the best length fit wins, then the nearer point. nbi= is the record's state FIPS and structure number. grate=from:to on a movable open grating (43B 15, 16 or 17) is DERIVED: Item 45 spans times Item 48, centred on the structure (NBI's point may be the bridge's beginning, Item 16, page 8), clipped to it. A structure with no tag matched no record."
-          }
-        },
         "bridges": [
           {
             "from_mi": 79.976,
@@ -63598,6 +62849,29 @@
             "ways": "reverse",
             "osm": "way/31449598 way/31449715",
             "source": "Name read from the name of way 31394876, a bridge's name; span derived by projecting its ways (way/31449598 way/31449715) onto the leg's archived road, rescaled to leg miles (over the length bar, 7187 ft); water derived from a waterway or coastline the bridge ways cross. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+          }
+        ],
+        "toll_events": [
+          {
+            "name": "Indiana Toll Road settlement",
+            "at_mi": 78.9,
+            "road": "Indiana Toll Road (I-90)",
+            "authority": "Indiana Toll Road Concession Company",
+            "method": "ezpass",
+            "amount": 44.8,
+            "estimated": false,
+            "source": "Indiana Toll Road Class 5, South Bend West to Westpoint; researched 2026-07-19 (tools/toll_rates.py in_south_bend_illinois): https://www.indianatollroad.org/; at_mi re-placed 2026-11-05 after the re-route: the toll barrier the new road passes (OpenStreetMap barrier=toll_booth, planet file of 2026-11-03) projected onto the leg's archived route (Westpoint mainline barrier)",
+            "amount_plate": 44.8
+          },
+          {
+            "name": "Chicago Skyway toll plaza",
+            "road": "Chicago Skyway (I-90)",
+            "authority": "Skyway Concession Company",
+            "method": "ezpass",
+            "amount": 42.3,
+            "estimated": true,
+            "source": "read 2026-11-05: 5-axle peak (4 a.m. to 8 p.m.) rate from the Chicago Skyway toll table, which carries no effective date (off-peak 30.30): https://www.chicagoskyway.org/toll-information/; at_mi derived: the Chicago Skyway Toll Bridge barrier nodes (OpenStreetMap barrier=toll_booth, planet file of 2026-11-03) projected onto the leg's archived route.",
+            "at_mi": 82.2
           }
         ]
       },

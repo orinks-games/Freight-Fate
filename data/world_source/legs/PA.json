@@ -81637,1241 +81637,120 @@
     {
       "from": "philadelphia_pa_us",
       "to": "baltimore_md_us",
-      "miles": 102,
+      "miles": 106,
       "highway": "I-95",
       "terrain": "hills",
       "corridor": {
         "route_points": [
           {
             "at_mi": 0.0,
-            "lat": 39.9526,
-            "lon": -75.16521
+            "lat": 39.95258,
+            "lon": -75.16522
           },
           {
-            "at_mi": 25.5,
-            "lat": 39.77551,
-            "lon": -75.52309
+            "at_mi": 25.02,
+            "lat": 39.80505,
+            "lon": -75.46561
           },
           {
-            "at_mi": 51.0,
-            "lat": 39.64385,
-            "lon": -75.93219
+            "at_mi": 51.28,
+            "lat": 39.6419,
+            "lon": -75.86622
           },
           {
-            "at_mi": 76.5,
-            "lat": 39.4513,
-            "lon": -76.32096
+            "at_mi": 76.53,
+            "lat": 39.48184,
+            "lon": -76.25941
           },
           {
-            "at_mi": 102.0,
+            "at_mi": 102.4,
+            "lat": 39.26645,
+            "lon": -76.59784
+          },
+          {
+            "at_mi": 106.0,
             "lat": 39.29041,
-            "lon": -76.6122
+            "lon": -76.61219
           }
         ],
         "elevation_samples": [
           {
             "at_mi": 0.0,
-            "elevation_ft": 82.0,
-            "source": "OpenRouteService driving-hgv route elevation over OpenStreetMap (SRTM/elevation), sampled at development time."
+            "elevation_ft": 42.7,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
           },
           {
-            "at_mi": 25.5,
-            "elevation_ft": 200.1,
-            "source": "OpenRouteService driving-hgv route elevation over OpenStreetMap (SRTM/elevation), sampled at development time."
+            "at_mi": 25.02,
+            "elevation_ft": 88.6,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
           },
           {
-            "at_mi": 51.0,
-            "elevation_ft": 203.4,
-            "source": "OpenRouteService driving-hgv route elevation over OpenStreetMap (SRTM/elevation), sampled at development time."
+            "at_mi": 51.28,
+            "elevation_ft": 95.1,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
           },
           {
-            "at_mi": 76.5,
-            "elevation_ft": 55.8,
-            "source": "OpenRouteService driving-hgv route elevation over OpenStreetMap (SRTM/elevation), sampled at development time."
+            "at_mi": 76.53,
+            "elevation_ft": 59.1,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
           },
           {
-            "at_mi": 102.0,
-            "elevation_ft": 114.8,
-            "source": "OpenRouteService driving-hgv route elevation over OpenStreetMap (SRTM/elevation), sampled at development time."
-          }
-        ],
-        "grade_segments": [
-          {
-            "start_mi": 0.0,
-            "end_mi": 0.3,
-            "avg_grade_pct": 5.6,
-            "terrain": "hills",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 0.3,
-            "end_mi": 0.5,
-            "avg_grade_pct": -0.22,
-            "terrain": "hills",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 0.5,
-            "end_mi": 0.8,
-            "avg_grade_pct": -2.21,
-            "terrain": "hills",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time). Slope re-read at USGS 3DEP: -2.21 percent measured over this span, replacing the -6.88 the OpenRouteService/SRTM profile gave -- READ, not derived (USGS 3DEP, public domain, 1 to 10 m; sampled 2026-09-19 by tools/screen_grades_3dep.py)."
-          },
-          {
-            "start_mi": 0.8,
-            "end_mi": 1.1,
-            "avg_grade_pct": -2.39,
-            "terrain": "hills",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 1.1,
-            "end_mi": 2.2,
-            "avg_grade_pct": -0.1,
-            "terrain": "hills",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 2.2,
-            "end_mi": 2.7,
-            "avg_grade_pct": 0.97,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 2.7,
-            "end_mi": 4.6,
-            "avg_grade_pct": -0.17,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 4.6,
-            "end_mi": 4.9,
-            "avg_grade_pct": -1.35,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 4.9,
-            "end_mi": 8.1,
-            "avg_grade_pct": -0.02,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 8.1,
-            "end_mi": 8.7,
-            "avg_grade_pct": 0.06,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 8.7,
-            "end_mi": 11.5,
-            "avg_grade_pct": -0.12,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 11.5,
-            "end_mi": 12.6,
-            "avg_grade_pct": 0.23,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 12.6,
-            "end_mi": 12.9,
-            "avg_grade_pct": 0.48,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 12.9,
-            "end_mi": 13.1,
-            "avg_grade_pct": 1.29,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 13.1,
-            "end_mi": 15.2,
-            "avg_grade_pct": -0.05,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 15.2,
-            "end_mi": 15.5,
-            "avg_grade_pct": -1.67,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 15.5,
-            "end_mi": 15.8,
-            "avg_grade_pct": 4.23,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 15.8,
-            "end_mi": 16.9,
-            "avg_grade_pct": -0.11,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 16.9,
-            "end_mi": 17.5,
-            "avg_grade_pct": -0.31,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 17.5,
-            "end_mi": 17.7,
-            "avg_grade_pct": 1.29,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 17.7,
-            "end_mi": 19.6,
-            "avg_grade_pct": -0.02,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 19.6,
-            "end_mi": 20.3,
-            "avg_grade_pct": 0.02,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 20.3,
-            "end_mi": 21.6,
-            "avg_grade_pct": 0.19,
-            "terrain": "hills",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 21.6,
-            "end_mi": 21.9,
-            "avg_grade_pct": 1.22,
-            "terrain": "hills",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 21.9,
-            "end_mi": 22.2,
-            "avg_grade_pct": 4.34,
-            "terrain": "hills",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 22.2,
-            "end_mi": 22.7,
-            "avg_grade_pct": 0.98,
-            "terrain": "hills",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 22.7,
-            "end_mi": 22.9,
-            "avg_grade_pct": 0.48,
-            "terrain": "hills",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 22.9,
-            "end_mi": 23.2,
-            "avg_grade_pct": 0.81,
-            "terrain": "hills",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 23.2,
-            "end_mi": 24.3,
-            "avg_grade_pct": 0.03,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 24.3,
-            "end_mi": 24.9,
-            "avg_grade_pct": -1.98,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 24.9,
-            "end_mi": 25.2,
-            "avg_grade_pct": 0.42,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 25.2,
-            "end_mi": 25.7,
-            "avg_grade_pct": 1.21,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 25.7,
-            "end_mi": 26.3,
-            "avg_grade_pct": -0.03,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 26.3,
-            "end_mi": 27.3,
-            "avg_grade_pct": -1.72,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 27.3,
-            "end_mi": 28.4,
-            "avg_grade_pct": -0.23,
-            "terrain": "hills",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 28.4,
-            "end_mi": 28.6,
-            "avg_grade_pct": -3.32,
-            "terrain": "hills",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 28.6,
-            "end_mi": 28.9,
-            "avg_grade_pct": -1.83,
-            "terrain": "hills",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 28.9,
-            "end_mi": 29.2,
-            "avg_grade_pct": -0.6,
-            "terrain": "hills",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 29.2,
-            "end_mi": 29.7,
-            "avg_grade_pct": -0.97,
-            "terrain": "hills",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 29.7,
-            "end_mi": 30.1,
-            "avg_grade_pct": 0.14,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 30.1,
-            "end_mi": 30.7,
-            "avg_grade_pct": 0.02,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 30.7,
-            "end_mi": 32.9,
-            "avg_grade_pct": 0.09,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 32.9,
-            "end_mi": 33.2,
-            "avg_grade_pct": -0.83,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 33.2,
-            "end_mi": 33.5,
-            "avg_grade_pct": -0.73,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 33.5,
-            "end_mi": 34.9,
-            "avg_grade_pct": 1.52,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 34.9,
-            "end_mi": 35.5,
-            "avg_grade_pct": -0.44,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 35.5,
-            "end_mi": 36.0,
-            "avg_grade_pct": -0.46,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 36.0,
-            "end_mi": 36.6,
-            "avg_grade_pct": 0.56,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 36.6,
-            "end_mi": 36.8,
-            "avg_grade_pct": 1.34,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 36.8,
-            "end_mi": 37.1,
-            "avg_grade_pct": -0.78,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 37.1,
-            "end_mi": 37.4,
-            "avg_grade_pct": -1.24,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 37.4,
-            "end_mi": 37.7,
-            "avg_grade_pct": -0.45,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 37.7,
-            "end_mi": 38.6,
-            "avg_grade_pct": 0.58,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 38.6,
-            "end_mi": 41.1,
-            "avg_grade_pct": -0.03,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 41.1,
-            "end_mi": 41.6,
-            "avg_grade_pct": 3.64,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 41.6,
-            "end_mi": 43.6,
-            "avg_grade_pct": -0.07,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 43.6,
-            "end_mi": 43.9,
-            "avg_grade_pct": -3.11,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 43.9,
-            "end_mi": 44.2,
-            "avg_grade_pct": 0.67,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 44.2,
-            "end_mi": 44.5,
-            "avg_grade_pct": -1.05,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 44.5,
-            "end_mi": 44.7,
-            "avg_grade_pct": -0.72,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 44.7,
-            "end_mi": 45.2,
-            "avg_grade_pct": -1.51,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 45.2,
-            "end_mi": 45.5,
-            "avg_grade_pct": 3.7,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 45.5,
-            "end_mi": 46.0,
-            "avg_grade_pct": 2.25,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 46.0,
-            "end_mi": 46.5,
-            "avg_grade_pct": -0.44,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 46.5,
-            "end_mi": 47.7,
-            "avg_grade_pct": -1.7,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 47.7,
-            "end_mi": 48.0,
-            "avg_grade_pct": 4.91,
-            "terrain": "hills",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 48.0,
-            "end_mi": 48.3,
-            "avg_grade_pct": 1.6,
-            "terrain": "hills",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 48.3,
-            "end_mi": 48.5,
-            "avg_grade_pct": 0.76,
-            "terrain": "hills",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 48.5,
-            "end_mi": 48.8,
-            "avg_grade_pct": 1.13,
-            "terrain": "hills",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 48.8,
-            "end_mi": 49.7,
-            "avg_grade_pct": -0.16,
-            "terrain": "hills",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 49.7,
-            "end_mi": 50.5,
-            "avg_grade_pct": 1.8,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 50.5,
-            "end_mi": 50.8,
-            "avg_grade_pct": 0.42,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 50.8,
-            "end_mi": 51.3,
-            "avg_grade_pct": -2.94,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 51.3,
-            "end_mi": 51.6,
-            "avg_grade_pct": 3.51,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 51.6,
-            "end_mi": 51.9,
-            "avg_grade_pct": -0.68,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 51.9,
-            "end_mi": 52.2,
-            "avg_grade_pct": -3.99,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 52.2,
-            "end_mi": 55.9,
-            "avg_grade_pct": 0.72,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 55.9,
-            "end_mi": 56.2,
-            "avg_grade_pct": -4.17,
-            "terrain": "hills",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 56.2,
-            "end_mi": 56.5,
-            "avg_grade_pct": -0.47,
-            "terrain": "hills",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 56.5,
-            "end_mi": 57.6,
-            "avg_grade_pct": 0.15,
-            "terrain": "hills",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 57.6,
-            "end_mi": 58.0,
-            "avg_grade_pct": 4.36,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 58.0,
-            "end_mi": 58.2,
-            "avg_grade_pct": -0.51,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 58.2,
-            "end_mi": 58.9,
-            "avg_grade_pct": -2.28,
-            "terrain": "hills",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 58.9,
-            "end_mi": 59.2,
-            "avg_grade_pct": 4.27,
-            "terrain": "hills",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 59.2,
-            "end_mi": 60.8,
-            "avg_grade_pct": -1.55,
-            "terrain": "hills",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 60.8,
-            "end_mi": 61.1,
-            "avg_grade_pct": -3.69,
-            "terrain": "hills",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 61.1,
-            "end_mi": 61.9,
-            "avg_grade_pct": 0.26,
-            "terrain": "hills",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 61.9,
-            "end_mi": 62.2,
-            "avg_grade_pct": 5.19,
-            "terrain": "hills",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 62.2,
-            "end_mi": 62.7,
-            "avg_grade_pct": 1.82,
-            "terrain": "hills",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 62.7,
-            "end_mi": 63.0,
-            "avg_grade_pct": 3.2,
-            "terrain": "hills",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 63.0,
-            "end_mi": 63.3,
-            "avg_grade_pct": 1.11,
-            "terrain": "hills",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 63.3,
-            "end_mi": 64.3,
-            "avg_grade_pct": 0.04,
-            "terrain": "hills",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 64.3,
-            "end_mi": 65.6,
-            "avg_grade_pct": -1.83,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 65.6,
-            "end_mi": 66.6,
-            "avg_grade_pct": -0.18,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 66.6,
-            "end_mi": 66.9,
-            "avg_grade_pct": -1.25,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 66.9,
-            "end_mi": 67.2,
-            "avg_grade_pct": -0.16,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 67.2,
-            "end_mi": 69.6,
-            "avg_grade_pct": -0.49,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 69.6,
-            "end_mi": 69.8,
-            "avg_grade_pct": -0.51,
-            "terrain": "hills",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 69.8,
-            "end_mi": 70.3,
-            "avg_grade_pct": 2.13,
-            "terrain": "hills",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 70.3,
-            "end_mi": 70.6,
-            "avg_grade_pct": 3.71,
-            "terrain": "hills",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 70.6,
-            "end_mi": 70.9,
-            "avg_grade_pct": 0.19,
-            "terrain": "hills",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 70.9,
-            "end_mi": 71.6,
-            "avg_grade_pct": -2.12,
-            "terrain": "hills",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 71.6,
-            "end_mi": 71.9,
-            "avg_grade_pct": -0.25,
-            "terrain": "hills",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 71.9,
-            "end_mi": 72.2,
-            "avg_grade_pct": -1.81,
-            "terrain": "hills",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 72.2,
-            "end_mi": 72.5,
-            "avg_grade_pct": -3.04,
-            "terrain": "hills",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 72.5,
-            "end_mi": 72.9,
-            "avg_grade_pct": -2.15,
-            "terrain": "hills",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 72.9,
-            "end_mi": 73.4,
-            "avg_grade_pct": -0.39,
-            "terrain": "hills",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 73.4,
-            "end_mi": 74.0,
-            "avg_grade_pct": 1.66,
-            "terrain": "hills",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 74.0,
-            "end_mi": 74.4,
-            "avg_grade_pct": 3.39,
-            "terrain": "hills",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 74.4,
-            "end_mi": 76.3,
-            "avg_grade_pct": -0.9,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 76.3,
-            "end_mi": 76.9,
-            "avg_grade_pct": -0.19,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 76.9,
-            "end_mi": 77.8,
-            "avg_grade_pct": 1.42,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 77.8,
-            "end_mi": 79.6,
-            "avg_grade_pct": 0.26,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 79.6,
-            "end_mi": 79.9,
-            "avg_grade_pct": -5.49,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 79.9,
-            "end_mi": 80.8,
-            "avg_grade_pct": 1.88,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 80.8,
-            "end_mi": 81.1,
-            "avg_grade_pct": -0.54,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 81.1,
-            "end_mi": 82.0,
-            "avg_grade_pct": -0.55,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 82.0,
-            "end_mi": 84.3,
-            "avg_grade_pct": 0.24,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 84.3,
-            "end_mi": 84.5,
-            "avg_grade_pct": -2.37,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 84.5,
-            "end_mi": 85.0,
-            "avg_grade_pct": 0.27,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 85.0,
-            "end_mi": 85.3,
-            "avg_grade_pct": -2.02,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 85.3,
-            "end_mi": 85.6,
-            "avg_grade_pct": -0.77,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 85.6,
-            "end_mi": 85.9,
-            "avg_grade_pct": -0.96,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 85.9,
-            "end_mi": 87.2,
-            "avg_grade_pct": 0.44,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 87.2,
-            "end_mi": 87.5,
-            "avg_grade_pct": 1.17,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 87.5,
-            "end_mi": 88.0,
-            "avg_grade_pct": 0.71,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 88.0,
-            "end_mi": 88.4,
-            "avg_grade_pct": -3.11,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 88.4,
-            "end_mi": 88.6,
-            "avg_grade_pct": -2.06,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 88.6,
-            "end_mi": 89.0,
-            "avg_grade_pct": 3.07,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 89.0,
-            "end_mi": 89.6,
-            "avg_grade_pct": -0.6,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 89.6,
-            "end_mi": 89.8,
-            "avg_grade_pct": -3.29,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 89.8,
-            "end_mi": 90.9,
-            "avg_grade_pct": 1.61,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 90.9,
-            "end_mi": 91.2,
-            "avg_grade_pct": -3.73,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 91.2,
-            "end_mi": 91.6,
-            "avg_grade_pct": -2.63,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 91.6,
-            "end_mi": 92.2,
-            "avg_grade_pct": 0.09,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 92.2,
-            "end_mi": 92.4,
-            "avg_grade_pct": -0.88,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 92.4,
-            "end_mi": 92.7,
-            "avg_grade_pct": 0.64,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 92.7,
-            "end_mi": 94.5,
-            "avg_grade_pct": 0.5,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 94.5,
-            "end_mi": 94.7,
-            "avg_grade_pct": -0.29,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 94.7,
-            "end_mi": 95.0,
-            "avg_grade_pct": -1.94,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 95.0,
-            "end_mi": 100.8,
-            "avg_grade_pct": -0.09,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 100.8,
-            "end_mi": 101.4,
-            "avg_grade_pct": 0.15,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
-          },
-          {
-            "start_mi": 101.4,
-            "end_mi": 101.6,
-            "avg_grade_pct": 0.73,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
+            "at_mi": 102.4,
+            "elevation_ft": 19.7,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
           },
           {
-            "start_mi": 101.6,
-            "end_mi": 102.0,
-            "avg_grade_pct": 3.9,
-            "terrain": "flat",
-            "source": "OpenRouteService route elevation profile segmented by terrain (development-time)."
+            "at_mi": 106.0,
+            "elevation_ft": 32.8,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
           }
         ],
         "checkpoints": [
           {
             "name": "Chester",
-            "at_mi": 15.2,
+            "at_mi": 18.4,
             "type": "place",
             "state": "Pennsylvania",
             "highway": "I-95",
             "lat": 39.8475,
             "lon": -75.3578,
-            "source": "Real town on I-95 between philadelphia_pa_us and baltimore_md_us; position matched to the nearest point on the real ORS driving-hgv route geometry (0.68 mi off-route at closest approach)."
+            "source": "Real town on I-95 between philadelphia_pa_us and baltimore_md_us; position matched to the nearest point on the leg's checked-in route geometry (0.67 mi off-route at closest approach)."
           },
           {
             "name": "Brookside",
-            "at_mi": 39.6,
+            "at_mi": 43.3,
             "type": "place",
             "state": "Delaware",
             "highway": "I-95",
             "lat": 39.6671,
             "lon": -75.7269,
-            "source": "Real town on I-95 between philadelphia_pa_us and baltimore_md_us; position matched to the nearest point on the real ORS driving-hgv route geometry (1.14 mi off-route at closest approach)."
+            "source": "Real town on I-95 between philadelphia_pa_us and baltimore_md_us; position matched to the nearest point on the leg's checked-in route geometry (1.11 mi off-route at closest approach)."
           },
           {
             "name": "Aberdeen",
-            "at_mi": 67.2,
+            "at_mi": 71.0,
             "type": "place",
             "state": "Maryland",
             "highway": "I-95",
             "lat": 39.5096,
             "lon": -76.1641,
-            "source": "Real town on I-95 between philadelphia_pa_us and baltimore_md_us; position matched to the nearest point on the real ORS driving-hgv route geometry (1.75 mi off-route at closest approach)."
+            "source": "Real town on I-95 between philadelphia_pa_us and baltimore_md_us; position matched to the nearest point on the leg's checked-in route geometry (1.78 mi off-route at closest approach)."
           },
           {
             "name": "Rossville",
-            "at_mi": 88.4,
+            "at_mi": 92.4,
             "type": "place",
             "state": "Maryland",
             "highway": "I-95",
             "lat": 39.3384,
             "lon": -76.4797,
-            "source": "Real town on I-95 between philadelphia_pa_us and baltimore_md_us; position matched to the nearest point on the real ORS driving-hgv route geometry (1.24 mi off-route at closest approach)."
-          }
-        ],
-        "state_miles": [
-          {
-            "state": "Pennsylvania",
-            "miles": 20.3,
-            "source": "derived 2026-10-01: the leg's archived dense route geometry intersected with OpenStreetMap U.S. state boundary relations (boundary=administrative, admin_level=4); at_mi = cumulative geometry distance at each boundary crossing, rescaled to leg miles; state miles = differences of those boundaries. OpenStreetMap, Geofabrik us-latest extract 2026-09-29: https://www.openstreetmap.org/."
-          },
-          {
-            "state": "Delaware",
-            "miles": 23.1,
-            "source": "derived 2026-10-01: the leg's archived dense route geometry intersected with OpenStreetMap U.S. state boundary relations (boundary=administrative, admin_level=4); at_mi = cumulative geometry distance at each boundary crossing, rescaled to leg miles; state miles = differences of those boundaries. OpenStreetMap, Geofabrik us-latest extract 2026-09-29: https://www.openstreetmap.org/."
-          },
-          {
-            "state": "Maryland",
-            "miles": 58.6,
-            "source": "derived 2026-10-01: the leg's archived dense route geometry intersected with OpenStreetMap U.S. state boundary relations (boundary=administrative, admin_level=4); at_mi = cumulative geometry distance at each boundary crossing, rescaled to leg miles; state miles = differences of those boundaries. OpenStreetMap, Geofabrik us-latest extract 2026-09-29: https://www.openstreetmap.org/."
-          }
-        ],
-        "state_crossings": [
-          {
-            "at_mi": 20.3,
-            "from_state": "Pennsylvania",
-            "state": "Delaware",
-            "place": "Pennsylvania-Delaware line on I-95",
-            "source": "derived 2026-10-01: the leg's archived dense route geometry intersected with OpenStreetMap U.S. state boundary relations (boundary=administrative, admin_level=4); at_mi = cumulative geometry distance at each boundary crossing, rescaled to leg miles; state miles = differences of those boundaries. OpenStreetMap, Geofabrik us-latest extract 2026-09-29: https://www.openstreetmap.org/."
-          },
-          {
-            "at_mi": 43.4,
-            "from_state": "Delaware",
-            "state": "Maryland",
-            "place": "Delaware-Maryland line on I-95",
-            "source": "derived 2026-10-01: the leg's archived dense route geometry intersected with OpenStreetMap U.S. state boundary relations (boundary=administrative, admin_level=4); at_mi = cumulative geometry distance at each boundary crossing, rescaled to leg miles; state miles = differences of those boundaries. OpenStreetMap, Geofabrik us-latest extract 2026-09-29: https://www.openstreetmap.org/."
+            "source": "Real town on I-95 between philadelphia_pa_us and baltimore_md_us; position matched to the nearest point on the leg's checked-in route geometry (1.27 mi off-route at closest approach)."
           }
         ],
         "source": "Development-time OpenRouteService driving-hgv (truck) route geometry and elevation over OpenStreetMap, with Census/OpenStreetMap state context and curated corridor POIs checked in for offline runtime use.",
-        "toll_events": [
-          {
-            "name": "Delaware Turnpike toll plaza settlement",
-            "at_mi": 30.1,
-            "road": "I-95 Delaware Turnpike",
-            "authority": "Delaware Department of Transportation",
-            "method": "ezpass",
-            "amount": 10.0,
-            "estimated": false,
-            "source": "Delaware Department of Transportation I-95 Newark toll plaza rates, 5 axle, cash and E-ZPass, accessed 2026-10-11: https://deldot.gov/public.ejs?command=PublicTollRateI95",
-            "amount_plate": 10.0
-          },
-          {
-            "name": "JFK Memorial Highway toll settlement",
-            "at_mi": 61.2,
-            "road": "I-95 JFK Memorial Highway",
-            "authority": "Maryland Transportation Authority",
-            "method": "ezpass",
-            "amount": 48.0,
-            "estimated": false,
-            "source": "Maryland Transportation Authority toll rate tables, I-95 John F. Kennedy Memorial Highway, 5 axle E-ZPass and video toll, collected northbound only, accessed 2026-10-11: https://mdta.maryland.gov/TollRatesTables",
-            "amount_plate": 63.0,
-            "directions": [
-              "reverse"
-            ]
-          }
-        ],
         "interchanges": [
           {
-            "at_mi": 1.1,
-            "exit_ref": "345",
-            "name": "",
-            "destinations": [
-              "International Airport",
-              "Sports Complex",
-              "30th Street"
-            ],
-            "via": "I 76 East",
-            "highway": "I-95",
-            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes and motorway_link destination tags, accessed 2026-06-23. at_mi derived: the mean of the exit's junction nodes projected onto the leg's route polyline (its archived geometry; OSRM only where none is archived), rescaled to the leg's miles: https://www.openstreetmap.org/",
-            "ramp_control": "signal",
-            "ramp_control_source": "OpenStreetMap highway=traffic_signals/highway=stop node within 120 m of the walked terminal node where this exit's ramp chain ends (read; the walk supplies the node, the tag supplies the control), from a local Geofabrik extract, accessed 2026-06-23: https://www.openstreetmap.org/",
-            "ramp_far_end": "surface",
-            "ramp_far_end_source": "derived: this exit's motorway_link chains walked from the gore in a local Geofabrik extract, accessed 2026-06-23. 'motorway' means every chain merges onto a highway=motorway way; 'surface' means at least one chain ends off the motorway network: https://www.openstreetmap.org/",
-            "ramp_advisory_forward": 25.0,
-            "ramp_advisory_backward": 25.0,
-            "ramp_advisory_source": "OpenStreetMap maxspeed:advisory on the motorway_link way at this exit (read; directional suffix resolved from OSM way direction into leg direction), from a local Geofabrik extract, accessed 2026-06-23: https://www.openstreetmap.org/",
-            "ramp_length_ft_backward": 616.4,
-            "ramp_terminal_backward": {
-              "node": 4477512908,
-              "lat": 39.9530698,
-              "lon": -75.1817238
-            },
-            "ramp_length_ft_forward": 966.4,
-            "ramp_terminal_forward": {
-              "node": 109761669,
-              "lat": 39.9474917,
-              "lon": -75.1876974
-            },
-            "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included; direction from the ramp's first edge against the leg. Screened: under 300 ft or over 1.5 mi dropped, not clamped. Local Geofabrik extract accessed 2026-06-23: https://www.openstreetmap.org/",
-            "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. Local Geofabrik extract accessed 2026-06-23: https://www.openstreetmap.org/"
-          },
-          {
-            "at_mi": 3.4,
-            "exit_ref": "347B;347A",
-            "name": "",
-            "destinations": [
-              "Penrose Avenue",
-              "International Airport",
-              "Passyunk Avenue"
-            ],
-            "via": "I 76 East",
-            "highway": "I-95",
-            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-10-19. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
-            "ramp_control": "signal",
-            "ramp_control_source": "OpenStreetMap highway=traffic_signals/highway=stop/highway=give_way node within 120 m of the walked terminal node where this exit's ramp chain ends (read; the walk supplies the node, the tag supplies the control), OpenStreetMap planet file of 2026-10-19: https://www.openstreetmap.org/",
-            "ramp_far_end": "surface",
-            "ramp_far_end_source": "derived: this exit's motorway_link chains walked from every gore within 500 m of its junction nodes, both carriageways, in the OpenStreetMap planet file of 2026-10-19. 'motorway' means every chain merges onto a highway=motorway way; 'surface' means at least one chain ends off the motorway network: https://www.openstreetmap.org/",
-            "ramp_advisory_forward": 35.0,
-            "ramp_advisory_source": "OpenStreetMap maxspeed:advisory on the motorway_link ways of this exit's ramp, per direction of travel (read; a directional suffix resolved from the way's drawn direction), the lowest on any branch of the ramp, OpenStreetMap planet file of 2026-10-19: https://www.openstreetmap.org/",
-            "ramp_length_ft_forward": 610.2,
-            "ramp_terminal_forward": {
-              "node": 109774834,
-              "lat": 39.9235226,
-              "lon": -75.1920023
-            },
-            "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-10-19: https://www.openstreetmap.org/",
-            "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-10-19: https://www.openstreetmap.org/"
-          },
-          {
-            "at_mi": 6.7,
+            "at_mi": 10.0,
             "exit_ref": "12A-B",
             "name": "",
             "destinations": [
@@ -82890,7 +81769,7 @@
             "ramp_advisory_source": "OpenStreetMap maxspeed:advisory on the motorway_link ways of this exit's ramp, per direction of travel (read; a directional suffix resolved from the way's drawn direction), the lowest on any branch of the ramp, OpenStreetMap planet file of 2026-10-19: https://www.openstreetmap.org/"
           },
           {
-            "at_mi": 8.9,
+            "at_mi": 12.3,
             "exit_ref": "12",
             "name": "",
             "destinations": [
@@ -82909,7 +81788,7 @@
             "ramp_advisory_source": "OpenStreetMap maxspeed:advisory on the motorway_link ways of this exit's ramp, per direction of travel (read; a directional suffix resolved from the way's drawn direction), the lowest on any branch of the ramp, OpenStreetMap planet file of 2026-10-19: https://www.openstreetmap.org/"
           },
           {
-            "at_mi": 11.3,
+            "at_mi": 14.7,
             "exit_ref": "9B-A",
             "name": "",
             "destinations": [
@@ -82943,7 +81822,7 @@
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-10-19: https://www.openstreetmap.org/"
           },
           {
-            "at_mi": 13.7,
+            "at_mi": 17.1,
             "exit_ref": "7",
             "name": "",
             "destinations": [
@@ -82974,7 +81853,7 @@
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-10-19: https://www.openstreetmap.org/"
           },
           {
-            "at_mi": 15.8,
+            "at_mi": 19.2,
             "exit_ref": "5",
             "name": "",
             "destinations": [
@@ -83002,7 +81881,7 @@
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-10-19: https://www.openstreetmap.org/"
           },
           {
-            "at_mi": 18.6,
+            "at_mi": 22.0,
             "exit_ref": "2",
             "name": "",
             "destinations": [
@@ -83033,71 +81912,7 @@
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-10-19: https://www.openstreetmap.org/"
           },
           {
-            "at_mi": 22.7,
-            "exit_ref": "10",
-            "name": "",
-            "destinations": [
-              "Harvey Road",
-              "The Ardens",
-              "Claymont"
-            ],
-            "via": "",
-            "highway": "I-95",
-            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-10-19. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
-            "ramp_control": "signal",
-            "ramp_control_source": "OpenStreetMap highway=traffic_signals/highway=stop/highway=give_way node within 120 m of the walked terminal node where this exit's ramp chain ends (read; the walk supplies the node, the tag supplies the control), OpenStreetMap planet file of 2026-10-19: https://www.openstreetmap.org/",
-            "ramp_far_end": "surface",
-            "ramp_far_end_source": "derived: this exit's motorway_link chains walked from every gore within 500 m of its junction nodes, both carriageways, in the OpenStreetMap planet file of 2026-10-19. 'motorway' means every chain merges onto a highway=motorway way; 'surface' means at least one chain ends off the motorway network: https://www.openstreetmap.org/",
-            "ramp_length_ft_backward": 1474.1,
-            "ramp_terminal_backward": {
-              "node": 178631173,
-              "lat": 39.8026726,
-              "lon": -75.4793944
-            },
-            "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-10-19: https://www.openstreetmap.org/",
-            "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-10-19: https://www.openstreetmap.org/"
-          },
-          {
-            "at_mi": 27.8,
-            "exit_ref": "7B",
-            "name": "",
-            "destinations": [
-              "Delaware Avenue North",
-              "Delaware Avenue"
-            ],
-            "via": "DE 52 North",
-            "highway": "I-95",
-            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-10-19. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
-            "ramp_control": "signal",
-            "ramp_control_source": "OpenStreetMap highway=traffic_signals/highway=stop/highway=give_way node within 120 m of the walked terminal node where this exit's ramp chain ends (read; the walk supplies the node, the tag supplies the control), OpenStreetMap planet file of 2026-10-19: https://www.openstreetmap.org/",
-            "ramp_far_end": "surface",
-            "ramp_far_end_source": "derived: this exit's motorway_link chains walked from every gore within 500 m of its junction nodes, both carriageways, in the OpenStreetMap planet file of 2026-10-19. 'motorway' means every chain merges onto a highway=motorway way; 'surface' means at least one chain ends off the motorway network: https://www.openstreetmap.org/",
-            "ramp_length_ft_forward": 959.2,
-            "ramp_terminal_forward": {
-              "node": 178663128,
-              "lat": 39.7524298,
-              "lon": -75.5546869
-            },
-            "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-10-19: https://www.openstreetmap.org/",
-            "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-10-19: https://www.openstreetmap.org/"
-          },
-          {
-            "at_mi": 30.9,
-            "exit_ref": "5C",
-            "name": "",
-            "destinations": [
-              "New Castle",
-              "Delaware Memorial Bridge",
-              "Delware Memorial Bridge"
-            ],
-            "via": "I 295 North",
-            "highway": "I-95",
-            "source": "Exit ref, name and destination signs read from OpenStreetMap highway=motorway_junction nodes on a motorway or trunk way running along the leg's archived route, and the destination tags of this exit's own motorway_link ramps, OpenStreetMap planet file of 2026-10-19. at_mi derived: the mean of the exit's junction nodes (one per carriageway) projected onto that route, rescaled to the leg's miles: https://www.openstreetmap.org/",
-            "ramp_far_end": "surface",
-            "ramp_far_end_source": "derived: this exit's motorway_link chains walked from every gore within 500 m of its junction nodes, both carriageways, in the OpenStreetMap planet file of 2026-10-19. 'motorway' means every chain merges onto a highway=motorway way; 'surface' means at least one chain ends off the motorway network: https://www.openstreetmap.org/"
-          },
-          {
-            "at_mi": 32.9,
+            "at_mi": 36.4,
             "exit_ref": "",
             "name": "",
             "destinations": [
@@ -83116,7 +81931,7 @@
             "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-10-19: https://www.openstreetmap.org/"
           },
           {
-            "at_mi": 35.0,
+            "at_mi": 38.5,
             "exit_ref": "4A",
             "name": "",
             "destinations": [
@@ -83141,7 +81956,7 @@
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-10-19: https://www.openstreetmap.org/"
           },
           {
-            "at_mi": 37.1,
+            "at_mi": 40.6,
             "exit_ref": "3A",
             "name": "",
             "destinations": [
@@ -83164,7 +81979,7 @@
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-10-19: https://www.openstreetmap.org/"
           },
           {
-            "at_mi": 40.7,
+            "at_mi": 44.2,
             "exit_ref": "1",
             "name": "",
             "destinations": [
@@ -83195,7 +82010,7 @@
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-10-19: https://www.openstreetmap.org/"
           },
           {
-            "at_mi": 43.9,
+            "at_mi": 47.5,
             "exit_ref": "109B;109A",
             "name": "",
             "destinations": [
@@ -83220,7 +82035,7 @@
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-10-19: https://www.openstreetmap.org/"
           },
           {
-            "at_mi": 53.2,
+            "at_mi": 56.9,
             "exit_ref": "100",
             "name": "",
             "destinations": [
@@ -83247,7 +82062,7 @@
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-10-19: https://www.openstreetmap.org/"
           },
           {
-            "at_mi": 56.5,
+            "at_mi": 60.2,
             "exit_ref": "",
             "name": "",
             "destinations": [
@@ -83269,7 +82084,7 @@
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-10-19: https://www.openstreetmap.org/"
           },
           {
-            "at_mi": 59.1,
+            "at_mi": 62.8,
             "exit_ref": "93",
             "name": "",
             "destinations": [
@@ -83300,7 +82115,7 @@
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-10-19: https://www.openstreetmap.org/"
           },
           {
-            "at_mi": 63.6,
+            "at_mi": 67.3,
             "exit_ref": "89",
             "name": "",
             "destinations": [
@@ -83329,7 +82144,7 @@
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-10-19: https://www.openstreetmap.org/"
           },
           {
-            "at_mi": 67.9,
+            "at_mi": 71.7,
             "exit_ref": "85",
             "name": "",
             "destinations": [
@@ -83363,7 +82178,7 @@
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-10-19: https://www.openstreetmap.org/"
           },
           {
-            "at_mi": 72.3,
+            "at_mi": 76.1,
             "exit_ref": "80",
             "name": "",
             "destinations": [
@@ -83392,7 +82207,7 @@
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-10-19: https://www.openstreetmap.org/"
           },
           {
-            "at_mi": 76.4,
+            "at_mi": 80.3,
             "exit_ref": "77A",
             "name": "",
             "destinations": [
@@ -83419,7 +82234,7 @@
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-10-19: https://www.openstreetmap.org/"
           },
           {
-            "at_mi": 78.8,
+            "at_mi": 82.7,
             "exit_ref": "ExpressExit74",
             "name": "",
             "destinations": [
@@ -83443,7 +82258,7 @@
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-10-19: https://www.openstreetmap.org/"
           },
           {
-            "at_mi": 85.6,
+            "at_mi": 89.5,
             "exit_ref": "67",
             "name": "",
             "destinations": [
@@ -83474,7 +82289,7 @@
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-10-19: https://www.openstreetmap.org/"
           },
           {
-            "at_mi": 88.5,
+            "at_mi": 92.4,
             "exit_ref": "64",
             "name": "",
             "destinations": [
@@ -83493,7 +82308,7 @@
             "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-10-19: https://www.openstreetmap.org/"
           },
           {
-            "at_mi": 92.7,
+            "at_mi": 96.7,
             "exit_ref": "61",
             "name": "",
             "destinations": [
@@ -83516,7 +82331,7 @@
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-10-19: https://www.openstreetmap.org/"
           },
           {
-            "at_mi": 95.2,
+            "at_mi": 99.2,
             "exit_ref": "57",
             "name": "",
             "destinations": [
@@ -83547,7 +82362,7 @@
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-10-19: https://www.openstreetmap.org/ The backward ramp's length and terminal are kept from the previous bake, not the OpenStreetMap planet file of 2026-10-19: a baked street chain starts at that terminal."
           },
           {
-            "at_mi": 98.7,
+            "at_mi": 102.7,
             "exit_ref": "55",
             "name": "",
             "destinations": [
@@ -83578,84 +82393,10 @@
           }
         ],
         "tollway_detected": true,
-        "speed_limits": [
-          {
-            "at_mi": 0.0,
-            "mph": 25,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
-            "hgv": false
-          },
-          {
-            "at_mi": 1.0,
-            "mph": 30,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
-            "hgv": false
-          },
-          {
-            "at_mi": 1.3,
-            "mph": 50,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
-            "hgv": false
-          },
-          {
-            "at_mi": 3.6,
-            "mph": 40,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
-            "hgv": false
-          },
-          {
-            "at_mi": 6.5,
-            "mph": 45,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
-            "hgv": false
-          },
-          {
-            "at_mi": 6.9,
-            "mph": 55,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
-            "hgv": false
-          },
-          {
-            "at_mi": 33.1,
-            "mph": 65,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
-            "hgv": false
-          },
-          {
-            "at_mi": 89.5,
-            "mph": 55,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
-            "hgv": false
-          },
-          {
-            "at_mi": 100.4,
-            "mph": 40,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
-            "hgv": false
-          },
-          {
-            "at_mi": 100.8,
-            "mph": 30,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
-            "hgv": false
-          },
-          {
-            "at_mi": 101.8,
-            "mph": 25,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
-            "hgv": false
-          },
-          {
-            "at_mi": 102.0,
-            "mph": 30,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
-            "hgv": false
-          }
-        ],
         "landmarks": [
           {
             "name": "Folcroft",
-            "at_mi": 10.2,
+            "at_mi": 13.6,
             "off_mi": 1.0,
             "category": "village",
             "kind": "point",
@@ -83664,7 +82405,7 @@
           },
           {
             "name": "Lester",
-            "at_mi": 10.3,
+            "at_mi": 13.7,
             "off_mi": 0.37,
             "category": "village",
             "kind": "point",
@@ -83673,7 +82414,7 @@
           },
           {
             "name": "Norwood",
-            "at_mi": 10.8,
+            "at_mi": 14.2,
             "off_mi": 1.3,
             "category": "village",
             "kind": "point",
@@ -83682,7 +82423,7 @@
           },
           {
             "name": "Essington",
-            "at_mi": 11.4,
+            "at_mi": 14.8,
             "off_mi": 0.29,
             "category": "village",
             "kind": "point",
@@ -83691,7 +82432,7 @@
           },
           {
             "name": "Prospect Park",
-            "at_mi": 11.4,
+            "at_mi": 14.8,
             "off_mi": 1.24,
             "category": "village",
             "kind": "point",
@@ -83700,7 +82441,7 @@
           },
           {
             "name": "Leedom Estates",
-            "at_mi": 12.5,
+            "at_mi": 15.9,
             "off_mi": 0.21,
             "category": "village",
             "kind": "point",
@@ -83709,7 +82450,7 @@
           },
           {
             "name": "Ridley Park",
-            "at_mi": 12.5,
+            "at_mi": 15.9,
             "off_mi": 0.69,
             "category": "village",
             "kind": "point",
@@ -83718,7 +82459,7 @@
           },
           {
             "name": "Folsom",
-            "at_mi": 12.5,
+            "at_mi": 15.9,
             "off_mi": 1.29,
             "category": "village",
             "kind": "point",
@@ -83727,7 +82468,7 @@
           },
           {
             "name": "Woodlyn",
-            "at_mi": 13.4,
+            "at_mi": 16.8,
             "off_mi": 0.3,
             "category": "village",
             "kind": "point",
@@ -83736,7 +82477,7 @@
           },
           {
             "name": "Eddystone",
-            "at_mi": 14.1,
+            "at_mi": 17.5,
             "off_mi": 0.36,
             "category": "village",
             "kind": "point",
@@ -83745,7 +82486,7 @@
           },
           {
             "name": "Garden City",
-            "at_mi": 14.5,
+            "at_mi": 17.9,
             "off_mi": 1.42,
             "category": "village",
             "kind": "point",
@@ -83754,7 +82495,7 @@
           },
           {
             "name": "Parkside",
-            "at_mi": 15.5,
+            "at_mi": 18.9,
             "off_mi": 0.87,
             "category": "village",
             "kind": "point",
@@ -83763,7 +82504,7 @@
           },
           {
             "name": "Brookhaven",
-            "at_mi": 15.5,
+            "at_mi": 18.9,
             "off_mi": 1.26,
             "category": "village",
             "kind": "point",
@@ -83772,7 +82513,7 @@
           },
           {
             "name": "Upland",
-            "at_mi": 16.1,
+            "at_mi": 19.5,
             "off_mi": 0.25,
             "category": "village",
             "kind": "point",
@@ -83781,7 +82522,7 @@
           },
           {
             "name": "Twin Oaks",
-            "at_mi": 18.4,
+            "at_mi": 21.8,
             "off_mi": 0.25,
             "category": "village",
             "kind": "point",
@@ -83790,7 +82531,7 @@
           },
           {
             "name": "Trainer",
-            "at_mi": 18.4,
+            "at_mi": 21.8,
             "off_mi": 0.64,
             "category": "village",
             "kind": "point",
@@ -83799,7 +82540,7 @@
           },
           {
             "name": "Marcus Hook",
-            "at_mi": 19.0,
+            "at_mi": 22.4,
             "off_mi": 0.98,
             "category": "village",
             "kind": "point",
@@ -83808,7 +82549,7 @@
           },
           {
             "name": "Boothwyn",
-            "at_mi": 19.3,
+            "at_mi": 22.7,
             "off_mi": 0.37,
             "category": "village",
             "kind": "point",
@@ -83817,48 +82558,12 @@
           },
           {
             "name": "Ogden",
-            "at_mi": 20.1,
+            "at_mi": 23.5,
             "off_mi": 0.78,
             "category": "village",
             "kind": "point",
             "source": "OpenStreetMap place=village node 158460079, projected onto the leg's OpenRouteService driving-hgv route",
             "spoken": "Passing Ogden"
-          },
-          {
-            "name": "Claymont",
-            "at_mi": 21.6,
-            "off_mi": 0.43,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=town node 158464096, projected onto the leg's OpenRouteService driving-hgv route",
-            "spoken": "Entering Claymont"
-          },
-          {
-            "name": "Ardentown",
-            "at_mi": 22.3,
-            "off_mi": 0.38,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=village node 157616364, projected onto the leg's OpenRouteService driving-hgv route",
-            "spoken": "Entering Ardentown"
-          },
-          {
-            "name": "Arden",
-            "at_mi": 22.4,
-            "off_mi": 0.55,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=village node 158345394, projected onto the leg's OpenRouteService driving-hgv route",
-            "spoken": "Passing Arden"
-          },
-          {
-            "name": "Ardencroft",
-            "at_mi": 22.7,
-            "off_mi": 0.46,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=village node 158477564, projected onto the leg's OpenRouteService driving-hgv route",
-            "spoken": "Entering Ardencroft"
           },
           {
             "name": "Hagley Museum (southbound)",
@@ -83882,7 +82587,7 @@
           },
           {
             "name": "Newport",
-            "at_mi": 32.4,
+            "at_mi": 35.9,
             "off_mi": 0.72,
             "category": "village",
             "kind": "point",
@@ -83891,7 +82596,7 @@
           },
           {
             "name": "Christiana",
-            "at_mi": 36.6,
+            "at_mi": 40.1,
             "off_mi": 0.93,
             "category": "village",
             "kind": "point",
@@ -83902,7 +82607,7 @@
             "name": "Christina River",
             "category": "river",
             "kind": "point",
-            "at_mi": 40.9,
+            "at_mi": 44.5,
             "spoken": "Crossing the Christina River",
             "lat": 39.64707,
             "lon": -75.74249,
@@ -83912,7 +82617,7 @@
             "name": "Susquehanna River",
             "category": "river",
             "kind": "point",
-            "at_mi": 61.6,
+            "at_mi": 65.3,
             "spoken": "Crossing the Susquehanna River",
             "lat": 39.58178,
             "lon": -76.10365,
@@ -83922,12 +82627,12 @@
             "name": "Perryville Railroad Museum",
             "category": "museum",
             "kind": "point",
-            "at_mi": 63.0,
+            "at_mi": 66.7,
             "spoken": "Passing Perryville Railroad Museum"
           },
           {
             "name": "Riverside",
-            "at_mi": 72.1,
+            "at_mi": 75.9,
             "off_mi": 0.88,
             "category": "village",
             "kind": "point",
@@ -83936,7 +82641,7 @@
           },
           {
             "name": "Honeygo",
-            "at_mi": 83.4,
+            "at_mi": 87.3,
             "off_mi": 0.19,
             "category": "village",
             "kind": "point",
@@ -83945,7 +82650,7 @@
           },
           {
             "name": "White Marsh",
-            "at_mi": 85.6,
+            "at_mi": 89.5,
             "off_mi": 0.46,
             "category": "village",
             "kind": "point",
@@ -83954,7 +82659,7 @@
           },
           {
             "name": "Overlea",
-            "at_mi": 89.6,
+            "at_mi": 93.5,
             "off_mi": 1.27,
             "category": "village",
             "kind": "point",
@@ -83963,7 +82668,7 @@
           },
           {
             "name": "Rosedale",
-            "at_mi": 91.1,
+            "at_mi": 95.1,
             "off_mi": 0.72,
             "category": "village",
             "kind": "point",
@@ -83974,13 +82679,13 @@
             "name": "Business and Government Historic District",
             "category": "protected_area",
             "kind": "zone",
-            "at_mi": 102.0,
+            "at_mi": 106.0,
             "spoken": "Entering Business and Government Historic District"
           }
         ],
         "restrictions": [
           {
-            "at_mi": 97.3,
+            "at_mi": 101.3,
             "kind": "low_clearance",
             "source": "OpenStreetMap reading, not confirmed by agency data: a railroad bridge, which the NBI does not inventory. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 14.5
@@ -83988,226 +82693,170 @@
         ],
         "lane_segments": [
           {
-            "start_mi": 0.0,
-            "end_mi": 0.3,
+            "start_mi": 10.8,
+            "end_mi": 11.4,
+            "lanes": 3,
+            "oneway": true,
+            "source": "OpenStreetMap lanes tags on the corridor highway ways (Overpass), development-time; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
+          },
+          {
+            "start_mi": 11.4,
+            "end_mi": 11.8,
             "lanes": 5,
             "oneway": true,
             "source": "OpenStreetMap lanes tags on the corridor highway ways (Overpass), development-time; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
           },
           {
-            "start_mi": 0.3,
-            "end_mi": 7.5,
-            "lanes": 2,
-            "oneway": true,
-            "source": "OpenStreetMap lanes tags on the corridor highway ways (Overpass), development-time; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
-          },
-          {
-            "start_mi": 7.5,
-            "end_mi": 8.1,
-            "lanes": 3,
-            "oneway": true,
-            "source": "OpenStreetMap lanes tags on the corridor highway ways (Overpass), development-time; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
-          },
-          {
-            "start_mi": 8.1,
-            "end_mi": 8.5,
-            "lanes": 5,
-            "oneway": true,
-            "source": "OpenStreetMap lanes tags on the corridor highway ways (Overpass), development-time; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
-          },
-          {
-            "start_mi": 8.5,
-            "end_mi": 11.6,
+            "start_mi": 11.8,
+            "end_mi": 15.0,
             "lanes": 4,
             "oneway": true,
             "source": "OpenStreetMap lanes tags on the corridor highway ways (Overpass), development-time; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
           },
           {
-            "start_mi": 11.6,
-            "end_mi": 11.9,
+            "start_mi": 15.0,
+            "end_mi": 15.3,
             "lanes": 3,
             "oneway": true,
             "source": "OpenStreetMap lanes tags on the corridor highway ways (Overpass), development-time; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
           },
           {
-            "start_mi": 11.9,
-            "end_mi": 13.6,
+            "start_mi": 15.3,
+            "end_mi": 17.0,
             "lanes": 4,
             "oneway": true,
             "source": "OpenStreetMap lanes tags on the corridor highway ways (Overpass), development-time; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
           },
           {
-            "start_mi": 13.6,
-            "end_mi": 14.4,
+            "start_mi": 17.0,
+            "end_mi": 17.8,
             "lanes": 2,
             "oneway": true,
             "source": "OpenStreetMap lanes tags on the corridor highway ways (Overpass), development-time; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
           },
           {
-            "start_mi": 14.4,
-            "end_mi": 20.5,
+            "start_mi": 17.8,
+            "end_mi": 23.9,
             "lanes": 3,
             "oneway": true,
             "source": "OpenStreetMap lanes tags on the corridor highway ways (Overpass), development-time; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
           },
           {
-            "start_mi": 20.5,
-            "end_mi": 27.3,
-            "lanes": 2,
-            "oneway": true,
-            "source": "OpenStreetMap lanes tags on the corridor highway ways (Overpass), development-time; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
-          },
-          {
-            "start_mi": 27.3,
-            "end_mi": 28.1,
-            "lanes": 3,
-            "oneway": true,
-            "source": "OpenStreetMap lanes tags on the corridor highway ways (Overpass), development-time; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
-          },
-          {
-            "start_mi": 28.1,
-            "end_mi": 29.4,
-            "lanes": 2,
-            "oneway": true,
-            "source": "OpenStreetMap lanes tags on the corridor highway ways (Overpass), development-time; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
-          },
-          {
-            "start_mi": 29.4,
-            "end_mi": 31.0,
-            "lanes": 3,
-            "oneway": true,
-            "source": "OpenStreetMap lanes tags on the corridor highway ways (Overpass), development-time; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
-          },
-          {
-            "start_mi": 31.0,
-            "end_mi": 33.1,
-            "lanes": 2,
-            "oneway": true,
-            "source": "OpenStreetMap lanes tags on the corridor highway ways (Overpass), development-time; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
-          },
-          {
-            "start_mi": 33.1,
-            "end_mi": 33.4,
+            "start_mi": 36.6,
+            "end_mi": 36.9,
             "lanes": 7,
             "oneway": true,
             "source": "OpenStreetMap lanes tags on the corridor highway ways (Overpass), development-time; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
           },
           {
-            "start_mi": 33.4,
-            "end_mi": 35.5,
+            "start_mi": 36.9,
+            "end_mi": 39.0,
             "lanes": 5,
             "oneway": true,
             "source": "OpenStreetMap lanes tags on the corridor highway ways (Overpass), development-time; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
           },
           {
-            "start_mi": 35.5,
-            "end_mi": 41.6,
+            "start_mi": 39.0,
+            "end_mi": 45.1,
             "lanes": 4,
             "oneway": true,
             "source": "OpenStreetMap lanes tags on the corridor highway ways (Overpass), development-time; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
           },
           {
-            "start_mi": 41.6,
-            "end_mi": 43.1,
+            "start_mi": 45.1,
+            "end_mi": 46.7,
             "lanes": 2,
             "oneway": true,
             "source": "OpenStreetMap lanes tags on the corridor highway ways (Overpass), development-time; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
           },
           {
-            "start_mi": 43.1,
-            "end_mi": 76.9,
+            "start_mi": 46.7,
+            "end_mi": 80.8,
             "lanes": 3,
             "oneway": true,
             "source": "OpenStreetMap lanes tags on the corridor highway ways (Overpass), development-time; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
           },
           {
-            "start_mi": 76.9,
-            "end_mi": 84.3,
+            "start_mi": 80.8,
+            "end_mi": 88.2,
             "lanes": 4,
             "oneway": true,
             "source": "OpenStreetMap lanes tags on the corridor highway ways (Overpass), development-time; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
           },
           {
-            "start_mi": 84.3,
-            "end_mi": 87.2,
+            "start_mi": 88.2,
+            "end_mi": 91.1,
             "lanes": 5,
             "oneway": true,
             "source": "OpenStreetMap lanes tags on the corridor highway ways (Overpass), development-time; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
           },
           {
-            "start_mi": 87.2,
-            "end_mi": 87.7,
-            "lanes": 4,
-            "oneway": true,
-            "source": "OpenStreetMap lanes tags on the corridor highway ways (Overpass), development-time; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
-          },
-          {
-            "start_mi": 87.7,
+            "start_mi": 91.1,
             "end_mi": 91.6,
-            "lanes": 2,
+            "lanes": 4,
             "oneway": true,
             "source": "OpenStreetMap lanes tags on the corridor highway ways (Overpass), development-time; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
           },
           {
             "start_mi": 91.6,
-            "end_mi": 92.6,
+            "end_mi": 95.6,
+            "lanes": 2,
+            "oneway": true,
+            "source": "OpenStreetMap lanes tags on the corridor highway ways (Overpass), development-time; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
+          },
+          {
+            "start_mi": 95.6,
+            "end_mi": 96.6,
             "lanes": 3,
             "oneway": true,
             "source": "OpenStreetMap lanes tags on the corridor highway ways (Overpass), development-time; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
           },
           {
-            "start_mi": 92.6,
-            "end_mi": 93.3,
+            "start_mi": 96.6,
+            "end_mi": 97.3,
             "lanes": 4,
             "oneway": true,
             "source": "OpenStreetMap lanes tags on the corridor highway ways (Overpass), development-time; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
           },
           {
-            "start_mi": 93.3,
-            "end_mi": 94.0,
+            "start_mi": 97.3,
+            "end_mi": 98.0,
             "lanes": 5,
             "oneway": true,
             "source": "OpenStreetMap lanes tags on the corridor highway ways (Overpass), development-time; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
           },
           {
-            "start_mi": 94.0,
-            "end_mi": 96.5,
+            "start_mi": 98.0,
+            "end_mi": 100.5,
             "lanes": 4,
             "oneway": true,
             "source": "OpenStreetMap lanes tags on the corridor highway ways (Overpass), development-time; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
           },
           {
-            "start_mi": 96.5,
-            "end_mi": 98.7,
+            "start_mi": 100.5,
+            "end_mi": 102.7,
             "lanes": 2,
             "oneway": true,
             "source": "OpenStreetMap lanes tags on the corridor highway ways (Overpass), development-time; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
           },
           {
-            "start_mi": 98.7,
-            "end_mi": 99.5,
+            "start_mi": 102.7,
+            "end_mi": 103.5,
             "lanes": 4,
             "oneway": true,
             "source": "OpenStreetMap lanes tags on the corridor highway ways (Overpass), development-time; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
           },
           {
-            "start_mi": 99.5,
-            "end_mi": 100.4,
+            "start_mi": 103.5,
+            "end_mi": 104.5,
             "lanes": 1,
             "oneway": true,
             "source": "OpenStreetMap lanes tags on the corridor highway ways (Overpass), development-time; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
           },
           {
-            "start_mi": 100.4,
-            "end_mi": 100.8,
+            "start_mi": 104.5,
+            "end_mi": 104.9,
             "lanes": 2,
-            "oneway": true,
-            "source": "OpenStreetMap lanes tags on the corridor highway ways (Overpass), development-time; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
-          },
-          {
-            "start_mi": 101.0,
-            "end_mi": 101.5,
-            "lanes": 4,
             "oneway": true,
             "source": "OpenStreetMap lanes tags on the corridor highway ways (Overpass), development-time; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
           }
@@ -84220,67 +82869,61 @@
             "source": "Derived from FHWA Highway Performance Monitoring System (HPMS) AADT and through-lane counts: median of HPMS sections snapping within 250 m of a 5-mile window of the leg, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Sections queried from the national ArcGIS Living Atlas layer (Federal User Community hpms_v2_view) and snapped to checked-in route geometry, accessed 2026-07-05: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
           },
           {
-            "at_mi": 10.0,
+            "at_mi": 13.4,
             "aadt": 132000.0,
             "lanes": 3,
             "source": "Derived from FHWA Highway Performance Monitoring System (HPMS) AADT and through-lane counts: median of HPMS sections snapping within 250 m of a 5-mile window of the leg, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Sections queried from the national ArcGIS Living Atlas layer (Federal User Community hpms_v2_view) and snapped to checked-in route geometry, accessed 2026-07-05: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
           },
           {
-            "at_mi": 20.0,
+            "at_mi": 23.4,
             "aadt": 48500.0,
             "lanes": 2,
             "source": "Derived from FHWA Highway Performance Monitoring System (HPMS) AADT and through-lane counts: median of HPMS sections snapping within 250 m of a 5-mile window of the leg, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Sections queried from the national ArcGIS Living Atlas layer (Federal User Community hpms_v2_view) and snapped to checked-in route geometry, accessed 2026-07-05: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
           },
           {
-            "at_mi": 25.0,
-            "aadt": 46500.0,
-            "lanes": 2,
-            "source": "Derived from FHWA Highway Performance Monitoring System (HPMS) AADT and through-lane counts: median of HPMS sections snapping within 250 m of a 5-mile window of the leg, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Sections queried from the national ArcGIS Living Atlas layer (Federal User Community hpms_v2_view) and snapped to checked-in route geometry, accessed 2026-07-05: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
-          },
-          {
-            "at_mi": 50.0,
+            "at_mi": 53.7,
             "aadt": 63500.0,
             "lanes": 3,
             "source": "Derived from FHWA Highway Performance Monitoring System (HPMS) AADT and through-lane counts: median of HPMS sections snapping within 250 m of a 5-mile window of the leg, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Sections queried from the national ArcGIS Living Atlas layer (Federal User Community hpms_v2_view) and snapped to checked-in route geometry, accessed 2026-07-05: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
           },
           {
-            "at_mi": 65.0,
+            "at_mi": 68.7,
             "aadt": 88000.0,
             "lanes": 3,
             "source": "Derived from FHWA Highway Performance Monitoring System (HPMS) AADT and through-lane counts: median of HPMS sections snapping within 250 m of a 5-mile window of the leg, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Sections queried from the national ArcGIS Living Atlas layer (Federal User Community hpms_v2_view) and snapped to checked-in route geometry, accessed 2026-07-05: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
           },
           {
-            "at_mi": 70.0,
+            "at_mi": 73.8,
             "aadt": 104500.0,
             "lanes": 3,
             "source": "Derived from FHWA Highway Performance Monitoring System (HPMS) AADT and through-lane counts: median of HPMS sections snapping within 250 m of a 5-mile window of the leg, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Sections queried from the national ArcGIS Living Atlas layer (Federal User Community hpms_v2_view) and snapped to checked-in route geometry, accessed 2026-07-05: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
           },
           {
-            "at_mi": 80.0,
+            "at_mi": 83.9,
             "aadt": 129500.0,
             "lanes": 4,
             "source": "Derived from FHWA Highway Performance Monitoring System (HPMS) AADT and through-lane counts: median of HPMS sections snapping within 250 m of a 5-mile window of the leg, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Sections queried from the national ArcGIS Living Atlas layer (Federal User Community hpms_v2_view) and snapped to checked-in route geometry, accessed 2026-07-05: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
           },
           {
-            "at_mi": 85.0,
+            "at_mi": 88.9,
             "aadt": 7000.0,
             "lanes": 2,
             "source": "Derived from FHWA Highway Performance Monitoring System (HPMS) AADT and through-lane counts: median of HPMS sections snapping within 250 m of a 5-mile window of the leg, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Sections queried from the national ArcGIS Living Atlas layer (Federal User Community hpms_v2_view) and snapped to checked-in route geometry, accessed 2026-07-05: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
           },
           {
-            "at_mi": 90.0,
+            "at_mi": 93.9,
             "aadt": 12500.0,
             "lanes": 2,
             "source": "Derived from FHWA Highway Performance Monitoring System (HPMS) AADT and through-lane counts: median of HPMS sections snapping within 250 m of a 5-mile window of the leg, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Sections queried from the national ArcGIS Living Atlas layer (Federal User Community hpms_v2_view) and snapped to checked-in route geometry, accessed 2026-07-05: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
           },
           {
-            "at_mi": 95.0,
+            "at_mi": 99.0,
             "aadt": 31500.0,
             "lanes": 2,
             "source": "Derived from FHWA Highway Performance Monitoring System (HPMS) AADT and through-lane counts: median of HPMS sections snapping within 250 m of a 5-mile window of the leg, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Sections queried from the national ArcGIS Living Atlas layer (Federal User Community hpms_v2_view) and snapped to checked-in route geometry, accessed 2026-07-05: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
           },
           {
-            "at_mi": 100.0,
+            "at_mi": 104.0,
             "aadt": 50500.0,
             "lanes": 2,
             "source": "Derived from FHWA Highway Performance Monitoring System (HPMS) AADT and through-lane counts: median of HPMS sections snapping within 250 m of a 5-mile window of the leg, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Sections queried from the national ArcGIS Living Atlas layer (Federal User Community hpms_v2_view) and snapped to checked-in route geometry, accessed 2026-07-05: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
@@ -84329,301 +82972,6 @@
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
         ],
-        "pavement": {
-          "surface": [
-            "0.215 0.82 asphalt reverse iri=382",
-            "0.82 0.93 asphalt_over_jointed_concrete reverse iri=340",
-            "0.93 1.12 jointed_plain_concrete reverse iri=207 faulting=0",
-            "1.15 1.91 jointed_plain_concrete iri=175 faulting=0",
-            "1.91 1.95 asphalt_over_jointed_concrete iri=233",
-            "1.95 2.57 jointed_plain_concrete iri=120 faulting=0 built=1956 improved=1998",
-            "2.57 3.585 asphalt_over_jointed_concrete iri=142",
-            "3.595 4.79 asphalt_over_jointed_concrete iri=171",
-            "4.79 4.795 asphalt_over_jointed_concrete iri=158 inventory_side",
-            "4.795 5.045 asphalt iri=241",
-            "5.045 6.55 jointed_plain_concrete iri=120 faulting=0",
-            "6.55 6.56 asphalt forward iri=222",
-            "6.56 6.66 asphalt reverse iri=168",
-            "6.66 6.765 jointed_plain_concrete iri=217 faulting=0 built=1985 improved=2014",
-            "6.765 7.21 asphalt_over_jointed_concrete iri=96",
-            "7.21 7.23 continuous_concrete iri=465 faulting=0.05 built=1985 improved=2014",
-            "7.23 7.27 jointed_plain_concrete iri=235 faulting=0 built=1985 improved=2014",
-            "7.27 7.275 continuous_concrete iri=269 faulting=0 built=1985 improved=2014",
-            "7.275 9.155 asphalt_over_jointed_concrete iri=73",
-            "9.155 9.715 jointed_plain_concrete iri=181 faulting=0",
-            "9.715 12.03 asphalt_over_jointed_concrete iri=84",
-            "12.03 12.09 jointed_plain_concrete iri=162 faulting=0 built=2006 improved=2007",
-            "12.09 12.35 asphalt_over_jointed_concrete iri=137",
-            "12.35 12.405 asphalt iri=138",
-            "12.405 13.145 asphalt_over_jointed_concrete iri=122",
-            "13.145 13.195 jointed_plain_concrete iri=190 faulting=0 built=1975 improved=2007",
-            "13.195 13.435 asphalt_over_jointed_concrete iri=131",
-            "13.435 13.465 jointed_plain_concrete iri=264 faulting=0 built=1968 improved=2005",
-            "13.465 13.575 asphalt_over_jointed_concrete iri=211",
-            "13.575 13.66 jointed_plain_concrete iri=182 faulting=0 built=1968 improved=2005",
-            "13.66 13.695 asphalt_over_jointed_concrete iri=241",
-            "13.695 13.725 jointed_plain_concrete iri=269 faulting=0 built=1968 improved=2005",
-            "13.725 14.02 asphalt_over_jointed_concrete iri=139",
-            "14.02 14.035 jointed_plain_concrete iri=395 faulting=0 built=1975 improved=2007",
-            "14.035 14.06 asphalt_over_jointed_concrete iri=347",
-            "14.06 14.105 jointed_plain_concrete iri=222 faulting=0 built=1975 improved=2007",
-            "14.105 15.48 asphalt_over_jointed_concrete iri=136",
-            "15.48 15.55 jointed_plain_concrete iri=205 faulting=0 built=1968 improved=2007",
-            "15.55 15.645 asphalt_over_jointed_concrete iri=151",
-            "15.645 15.66 jointed_plain_concrete iri=292 faulting=0 built=1968 improved=2007",
-            "15.66 16.135 asphalt_over_jointed_concrete iri=141",
-            "16.135 16.16 jointed_plain_concrete iri=146 faulting=0 built=1968 improved=2007",
-            "16.16 16.405 asphalt_over_jointed_concrete iri=139",
-            "16.405 16.515 asphalt iri=220",
-            "16.515 17.345 asphalt_over_jointed_concrete iri=125",
-            "17.345 17.565 asphalt_over_jointed_concrete iri=119 inventory_side",
-            "17.565 17.575 asphalt iri=456 inventory_side",
-            "17.575 17.735 asphalt_over_jointed_concrete iri=133 inventory_side",
-            "17.735 18.6 asphalt_over_jointed_concrete iri=130",
-            "18.6 18.635 asphalt iri=344",
-            "18.635 18.9 asphalt_over_jointed_concrete iri=148",
-            "18.9 18.905 asphalt iri=550",
-            "18.905 20.095 asphalt_over_jointed_concrete iri=95",
-            "20.095 20.12 asphalt iri=88",
-            "20.12 20.31 asphalt_over_jointed_concrete iri=64",
-            "20.31 26.8 asphalt_over_asphalt iri=62",
-            "26.8 27.25 asphalt_over_jointed_concrete iri=103",
-            "27.25 27.28 jointed_reinforced_concrete iri=247 faulting=0.31",
-            "27.28 27.54 asphalt_over_jointed_concrete iri=123",
-            "27.54 27.89 asphalt_over_asphalt iri=140",
-            "27.89 28.655 asphalt_over_jointed_concrete iri=86 faulting=0",
-            "28.655 29.74 asphalt_over_asphalt iri=175",
-            "29.74 30.385 asphalt_over_jointed_concrete iri=60",
-            "30.385 30.395 asphalt_over_asphalt iri=164",
-            "30.395 30.5 asphalt_over_jointed_concrete iri=164",
-            "30.5 30.6 asphalt_over_asphalt iri=133",
-            "30.6 30.71 asphalt_over_jointed_concrete iri=146",
-            "30.71 30.82 asphalt_over_asphalt iri=124",
-            "30.82 31.05 asphalt_over_jointed_concrete iri=127",
-            "31.05 31.335 asphalt_over_jointed_concrete iri=83 inventory_side",
-            "33.15 33.54 asphalt_over_jointed_concrete iri=102",
-            "33.54 33.615 asphalt_over_asphalt iri=158",
-            "33.615 35.52 asphalt_over_jointed_concrete iri=74",
-            "35.52 35.535 asphalt_over_asphalt iri=101",
-            "35.535 37.53 asphalt_over_jointed_concrete iri=50",
-            "38.28 38.31 asphalt iri=179 faulting=0",
-            "38.31 38.325 asphalt_over_asphalt iri=172 faulting=0",
-            "38.325 41.93 asphalt_over_jointed_concrete iri=87",
-            "41.93 41.97 jointed_reinforced_concrete iri=219 faulting=0.07",
-            "41.97 43.38 asphalt_over_jointed_concrete iri=80",
-            "43.38 43.385 asphalt_over_asphalt iri=89",
-            "43.385 43.85 asphalt_over_asphalt reverse iri=105",
-            "43.85 43.885 asphalt_over_jointed_concrete reverse iri=237",
-            "43.885 44.135 asphalt_over_asphalt reverse iri=113",
-            "44.135 44.195 asphalt_over_jointed_concrete reverse iri=186",
-            "44.195 45.245 asphalt_over_asphalt reverse iri=54",
-            "45.245 45.28 asphalt_over_jointed_concrete reverse iri=208",
-            "45.28 47.66 asphalt_over_asphalt reverse iri=49",
-            "47.66 47.715 asphalt_over_jointed_concrete reverse iri=301",
-            "47.715 48.075 asphalt_over_asphalt reverse iri=91",
-            "48.075 48.105 asphalt_over_jointed_concrete reverse iri=402",
-            "48.105 51.29 asphalt_over_asphalt reverse iri=77",
-            "51.29 51.335 asphalt_over_jointed_concrete reverse iri=224",
-            "51.335 52.18 asphalt_over_asphalt reverse iri=56",
-            "52.18 52.23 asphalt_over_jointed_concrete reverse iri=214",
-            "52.23 54.925 asphalt_over_asphalt reverse iri=73",
-            "54.925 54.945 asphalt_over_jointed_concrete reverse iri=408",
-            "54.945 58.965 asphalt_over_asphalt reverse iri=107",
-            "55.36 55.72 asphalt_over_asphalt forward iri=51 inventory_side",
-            "56.195 56.485 asphalt_over_asphalt forward iri=59 inventory_side",
-            "58.965 58.99 asphalt_over_jointed_concrete reverse iri=350",
-            "58.99 60.24 asphalt_over_asphalt reverse iri=79",
-            "60.24 60.265 asphalt_over_jointed_concrete reverse iri=245",
-            "60.265 61.14 asphalt_over_asphalt reverse iri=68",
-            "61.14 61.665 asphalt_over_jointed_concrete reverse iri=103",
-            "61.665 61.745 jointed_plain_concrete reverse iri=96",
-            "61.745 70.485 asphalt_over_jointed_concrete reverse iri=59",
-            "70.43 70.61 asphalt_over_jointed_concrete forward iri=46 inventory_side",
-            "70.485 70.88 asphalt_over_asphalt reverse iri=50",
-            "70.88 70.975 asphalt_over_jointed_concrete reverse iri=65",
-            "70.975 71.075 asphalt_over_asphalt reverse iri=73",
-            "71.035 71.32 asphalt_over_jointed_concrete forward iri=39 inventory_side",
-            "71.075 84.215 asphalt_over_jointed_concrete reverse iri=73",
-            "84.215 86.115 asphalt_over_asphalt reverse iri=63",
-            "86.115 86.15 asphalt_over_jointed_concrete reverse iri=172",
-            "86.15 88.13 asphalt_over_asphalt reverse iri=73",
-            "88.13 88.54 asphalt_over_jointed_concrete reverse iri=47",
-            "88.4 88.64 asphalt_over_jointed_concrete forward iri=140 inventory_side",
-            "88.54 88.63 asphalt_over_asphalt reverse iri=103",
-            "88.63 88.775 asphalt_over_jointed_concrete reverse iri=195",
-            "88.775 89.08 asphalt_over_continuous_concrete reverse iri=53",
-            "89.08 89.855 asphalt_over_asphalt reverse iri=62",
-            "89.855 91.35 asphalt_over_continuous_concrete reverse iri=51",
-            "91.35 91.385 asphalt_over_asphalt reverse iri=96",
-            "91.385 91.99 asphalt_over_continuous_concrete reverse iri=63",
-            "91.99 92.38 asphalt_over_asphalt reverse iri=71",
-            "92.38 92.44 asphalt_over_jointed_concrete reverse iri=186",
-            "92.44 92.65 asphalt_over_asphalt reverse iri=107",
-            "92.65 92.725 asphalt_over_jointed_concrete reverse iri=211",
-            "92.725 92.79 asphalt_over_asphalt reverse iri=185",
-            "92.79 93.44 asphalt_over_jointed_concrete reverse iri=180",
-            "93.44 94.235 asphalt_over_continuous_concrete reverse iri=65",
-            "94.235 94.465 asphalt_over_jointed_concrete reverse iri=217",
-            "94.465 95.015 asphalt_over_continuous_concrete reverse iri=78",
-            "95.015 96.165 asphalt_over_jointed_concrete reverse iri=149",
-            "96.165 96.41 asphalt_over_asphalt reverse iri=186",
-            "96.41 96.59 asphalt_over_continuous_concrete reverse iri=260",
-            "96.59 96.835 asphalt_over_jointed_concrete reverse iri=155",
-            "96.835 97.04 asphalt_over_jointed_concrete iri=101",
-            "97.04 97.91 asphalt_over_jointed_concrete reverse iri=94",
-            "97.91 98.025 asphalt_over_continuous_concrete reverse iri=165",
-            "98.025 98.265 continuous_concrete reverse iri=128 built=2004 improved=1993",
-            "98.265 98.37 continuous_concrete reverse iri=147",
-            "98.37 99.615 asphalt_over_jointed_concrete reverse iri=146",
-            "99.74 99.815 asphalt_over_jointed_concrete iri=178",
-            "99.815 100.9 asphalt_over_jointed_concrete forward iri=180",
-            "100.9 100.925 asphalt_over_jointed_concrete iri=195",
-            "100.925 101 asphalt_over_asphalt iri=255",
-            "101.005 101.56 jointed_plain_concrete forward iri=285 faulting=0.09",
-            "101.56 101.83 asphalt_over_asphalt forward iri=364"
-          ],
-          "structures": [
-            "0.93 1.12 bridge reverse hpms=0.203",
-            "1.15 1.91 bridge hpms=0.767",
-            "1.91 1.95 bridge reverse hpms=0.62",
-            "1.95 2.57 bridge hpms=0.62",
-            "5.045 6.55 bridge hpms=1.582",
-            "6.66 6.765 bridge hpms=0.105",
-            "7.23 7.27 bridge hpms=0.069 deck=concrete nbi=42-000000000038514",
-            "7.27 7.28 bridge forward hpms=0.034 deck=concrete nbi=42-000000000038514",
-            "9.115 9.155 bridge forward hpms=0.575 deck=concrete nbi=42-000000000014938",
-            "9.155 9.715 bridge hpms=0.683 deck=concrete nbi=42-000000000014936",
-            "12.005 12.03 bridge forward hpms=0.064 deck=concrete nbi=42-000000000014926",
-            "12.03 12.09 bridge hpms=0.128 deck=concrete nbi=42-000000000014926",
-            "12.35 12.405 bridge hpms=0.052 deck=asphalt nbi=42-000000000014921",
-            "12.98 12.985 bridge forward hpms=0.005 deck=other nbi=42-000000000014913",
-            "12.995 13 bridge hpms=0.005 deck=other nbi=42-000000000014913",
-            "13.105 13.145 bridge forward hpms=0.061 deck=concrete nbi=42-000000000014915",
-            "13.145 13.195 bridge hpms=0.112 deck=concrete nbi=42-000000000014912",
-            "13.395 13.43 bridge forward hpms=0.032 deck=concrete nbi=42-000000000014910",
-            "13.435 13.465 bridge forward hpms=0.03 deck=concrete nbi=42-000000000014910",
-            "13.435 13.465 bridge reverse hpms=0.03",
-            "13.575 13.66 bridge hpms=0.156 deck=concrete nbi=42-000000000014905",
-            "13.69 13.695 bridge forward hpms=0.03 deck=concrete nbi=42-000000000015486",
-            "13.695 13.725 bridge hpms=0.034 deck=concrete nbi=42-000000000015486",
-            "14.005 14.02 bridge forward hpms=0.017 deck=concrete nbi=42-000000000014901",
-            "14.02 14.035 bridge hpms=0.031 deck=concrete nbi=42-000000000014901",
-            "14.045 14.06 bridge forward hpms=0.042 deck=concrete nbi=42-000000000014899",
-            "14.06 14.105 bridge hpms=0.084 deck=concrete nbi=42-000000000014899",
-            "15.47 15.48 bridge forward hpms=0.069 deck=concrete nbi=42-000000000014893",
-            "15.48 15.55 bridge hpms=0.138 deck=concrete nbi=42-000000000014893",
-            "15.64 15.645 bridge forward hpms=0.013 deck=concrete nbi=42-000000000014892",
-            "15.645 15.66 bridge hpms=0.025 deck=concrete nbi=42-000000000014892",
-            "16.135 16.16 bridge hpms=0.023 deck=concrete nbi=42-000000000015470",
-            "16.405 16.515 bridge hpms=0.129 deck=asphalt nbi=42-000000000014886",
-            "16.515 16.52 bridge forward hpms=0.11 deck=asphalt nbi=42-000000000014886",
-            "17.555 17.6 bridge forward hpms=0.046",
-            "18.365 18.37 bridge hpms=0.003",
-            "18.595 18.6 bridge forward hpms=0.033 deck=asphalt nbi=42-000000000014867",
-            "18.6 18.635 bridge hpms=0.066 deck=asphalt nbi=42-000000000014867",
-            "18.9 18.905 bridge hpms=0.008 deck=asphalt nbi=42-000000000014865",
-            "18.905 18.91 bridge forward hpms=0.008 deck=asphalt nbi=42-000000000014869",
-            "20.03 20.035 bridge forward hpms=0.006",
-            "20.05 20.055 bridge hpms=0.005",
-            "20.09 20.095 bridge forward hpms=0.026 deck=asphalt nbi=42-000000000014859",
-            "20.095 20.12 bridge hpms=0.037 deck=asphalt nbi=42-000000000014859",
-            "21.095 21.115 bridge hpms=0.02 deck=concrete nbi=10-1791_059",
-            "21.825 21.835 bridge hpms=0.01 deck=other nbi=10-1788_059",
-            "21.88 21.9 bridge hpms=0.02 deck=concrete nbi=10-1786_059",
-            "23.325 23.34 bridge hpms=0.02 deck=concrete nbi=10-1782_059",
-            "24.585 24.605 bridge hpms=0.03 deck=concrete nbi=10-1776_059",
-            "24.67 24.68 bridge hpms=0.01 deck=other nbi=10-1774_059",
-            "25.16 25.2 bridge hpms=0.04 deck=concrete nbi=10-1771_059",
-            "25.555 25.61 bridge hpms=0.05 deck=concrete nbi=10-1768_059",
-            "25.72 25.74 bridge hpms=0.02 deck=concrete nbi=10-1766_059",
-            "27.54 27.88 bridge hpms=0.36 deck=concrete nbi=10-1759_059",
-            "28.655 29.73 bridge hpms=1.07",
-            "30.375 30.42 bridge hpms=0.04 deck=concrete nbi=10-1746_059",
-            "30.51 30.6 bridge hpms=0.08 deck=concrete nbi=10-1745_059",
-            "30.71 30.82 bridge hpms=0.1 deck=concrete nbi=10-1744_059",
-            "33.56 33.605 bridge hpms=0.04 deck=concrete nbi=10-1720_056",
-            "35.52 35.545 bridge hpms=0.03 deck=other nbi=10-1716_056",
-            "38.28 38.325 bridge hpms=0.1",
-            "40.315 40.33 bridge hpms=0.02 deck=concrete nbi=10-1708_056",
-            "40.46 40.47 bridge hpms=0.01 deck=asphalt nbi=10-1706_056",
-            "40.87 40.895 bridge hpms=0.02 deck=concrete nbi=10-1705_056",
-            "43.85 43.885 bridge reverse hpms=0.076 deck=concrete nbi=24-300000CEXA92010",
-            "43.885 43.895 bridge hpms=0.036 deck=concrete nbi=24-300000CEXA92010",
-            "44.135 44.15 bridge hpms=0.016 deck=concrete nbi=24-300000CEXA89010",
-            "44.15 44.21 bridge reverse hpms=0.078 deck=concrete nbi=24-300000CEXA89010",
-            "45.235 45.245 bridge hpms=0.036 deck=concrete nbi=24-300000CEXA78010",
-            "45.245 45.28 bridge reverse hpms=0.054 deck=concrete nbi=24-300000CEXA78010",
-            "47.64 47.66 bridge hpms=0.068 deck=concrete nbi=24-100000070055010",
-            "47.66 47.715 bridge reverse hpms=0.083 deck=concrete nbi=24-300000CEXA51010",
-            "48.06 48.075 bridge hpms=0.036 deck=concrete nbi=24-300000CEXA47010",
-            "48.075 48.105 bridge reverse hpms=0.055 deck=concrete nbi=24-300000CEXA47010",
-            "51.26 51.29 bridge hpms=0.04 deck=concrete nbi=24-300000CEXA15010",
-            "51.29 51.335 bridge reverse hpms=0.084 deck=concrete nbi=24-300000CEXA15010",
-            "52.18 52.23 bridge reverse hpms=0.068 deck=concrete nbi=24-300000CEXA06010",
-            "54.895 54.92 bridge hpms=0.024 deck=concrete nbi=24-300000CEX979011",
-            "54.925 54.945 bridge reverse hpms=0.022 deck=concrete nbi=24-300000CEX979011",
-            "58.94 58.965 bridge forward hpms=0.024 deck=other nbi=24-300000CEX939020",
-            "58.94 58.965 bridge reverse hpms=0.024 deck=concrete nbi=24-300000CEX934010",
-            "58.965 58.99 bridge reverse hpms=0.02 deck=concrete nbi=24-300000CEX934010",
-            "60.205 60.225 bridge hpms=0.02",
-            "60.24 60.265 bridge reverse hpms=0.024 deck=concrete nbi=24-300000CEX925012",
-            "61.12 61.14 bridge hpms=0.046",
-            "61.14 61.665 bridge reverse hpms=0.75",
-            "61.665 61.7 bridge hpms=0.1",
-            "61.745 62.165 bridge reverse hpms=0.626",
-            "62.165 62.18 bridge hpms=0.044",
-            "65.89 65.93 bridge reverse hpms=0.058 deck=concrete nbi=24-300000H-X866010",
-            "65.93 65.94 bridge forward hpms=0.018",
-            "65.93 65.94 bridge reverse hpms=0.018 deck=concrete nbi=24-300000H-X866010",
-            "72.855 72.875 bridge hpms=0.032 deck=concrete nbi=24-300000H-X799010",
-            "72.875 72.905 bridge reverse hpms=0.061 deck=concrete nbi=24-300000H-X799010",
-            "73.325 73.35 bridge hpms=0.028 deck=asphalt nbi=24-300000H-X793011",
-            "73.38 73.405 bridge reverse hpms=0.023 deck=asphalt nbi=24-300000H-X793012",
-            "76.6 76.625 bridge forward hpms=0.046",
-            "76.6 76.625 bridge reverse hpms=0.046 deck=concrete nbi=24-300000H-X758010",
-            "76.625 76.69 bridge reverse hpms=0.132 deck=concrete nbi=24-300000H-X758010",
-            "79.865 79.895 bridge hpms=0.034",
-            "79.895 79.905 bridge reverse hpms=0.045",
-            "79.945 79.985 bridge reverse hpms=0.037 deck=concrete nbi=24-300000B-X726010",
-            "82.125 82.15 bridge forward hpms=0.064 deck=other nbi=24-300000B-X699020",
-            "82.125 82.15 bridge reverse hpms=0.064 deck=concrete nbi=24-300000B-X703010",
-            "82.15 82.21 bridge reverse hpms=0.075 deck=concrete nbi=24-300000B-X703010",
-            "86.09 86.115 bridge hpms=0.032 deck=concrete nbi=24-300000B-X664012",
-            "86.115 86.15 bridge reverse hpms=0.032 deck=concrete nbi=24-300000B-X664012",
-            "88.63 88.775 bridge reverse hpms=0.144 deck=concrete nbi=24-300000B-X638012",
-            "92.38 92.44 bridge reverse hpms=0.059 deck=concrete nbi=24-300000BCW601012",
-            "92.44 92.455 bridge hpms=0.027 deck=concrete nbi=24-300000BCW601012",
-            "92.65 92.725 bridge reverse hpms=0.147 deck=concrete nbi=24-300000BCW598012",
-            "92.725 92.74 bridge forward hpms=0.019",
-            "92.725 92.74 bridge reverse hpms=0.019 deck=concrete nbi=24-300000BCW598012",
-            "92.79 93.44 bridge reverse hpms=0.891 deck=concrete nbi=24-300000BCW596012",
-            "94.21 94.235 bridge hpms=0.044",
-            "94.235 94.465 bridge reverse hpms=0.44",
-            "94.96 95.015 bridge forward hpms=0.056 deck=concrete nbi=24-300000BCW575010",
-            "94.96 95.015 bridge reverse hpms=0.056",
-            "95.015 96.165 bridge reverse hpms=1.978",
-            "96.585 96.59 tunnel hpms=0.068",
-            "96.59 96.835 bridge reverse hpms=0.26",
-            "96.835 97.04 tunnel hpms=0.4",
-            "97.04 97.91 bridge reverse hpms=0.9",
-            "98.335 98.37 bridge hpms=0.064",
-            "98.37 99.615 bridge reverse hpms=1.742",
-            "99.74 99.815 bridge hpms=0.2",
-            "99.815 100.555 bridge forward hpms=1"
-          ],
-          "meta": {
-            "read_share_forward": 0.424,
-            "read_share_reverse": 0.951,
-            "inventory_share_forward": 0.02,
-            "inventory_share_reverse": 0.007,
-            "sectioned_share": 0.987,
-            "mile_scale": 0.998,
-            "hpms_year": 2020,
-            "source": "FHWA Highway Performance Monitoring System (HPMS) Surface_Type (Item 49) and Structure_Type (Item 4), codes per the HPMS Field Manual, Chapter 4 (https://www.fhwa.dot.gov/policyinformation/hpms/fieldmanual/page06.cfm and page04.cfm), read from the national ArcGIS Living Atlas layer (Federal User Community hpms_v2_view), accessed 2026-11-22. The class and the structure are READ. Mileage is DERIVED: each section's longest geometry piece projected onto the archived leg road and rescaled to the leg's miles, read in 0.005-mile bins, the highest functional class nearest the road winning where rows overlap. A run marked inventory_side is ASSUMED: the leg drives the non-inventory carriageway there, which HPMS gives no surface of its own, and the inventory carriageway's reading within 250 m is applied to it (meta inventory_share_* gives how much of the leg). A structure's hpms_mi is READ: the milepoint length of the HPMS sections behind it, each once. mile_scale is leg miles per measured mile of the archived road. Each surface entry reads 'from_mi to_mi class', then forward or reverse when it holds one way only, then iri=, faulting= and inventory_side where they apply, and on exposed concrete built= and improved= (HPMS Year_Last_Construction and YEAR_LAST_IMPROVEMENT, READ, the year of each date; a run splits where either changes); each structure reads 'from_mi to_mi kind', the way, then hpms= (its HPMS length). iri (inches per mile) and faulting (inches) are DERIVED: the mean of the section readings inside the run. Where HPMS has no reading nothing is written. HPMS reports bridge-sized culverts as bridges.",
-            "deck_read_share": 0.655,
-            "deck_source": "National Bridge Inventory, NTAD feature service (Bureau of Transportation Statistics, https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0), accessed 2026-11-22; codes per the FHWA Recording and Coding Guide for the Structure Inventory and Appraisal of the Nation's Bridges (1995, https://www.fhwa.dot.gov/bridge/mtguide.pdf): Item 5A record type (page 2), Item 43B structure type (page 24), Items 45, 48 and 49 spans and lengths (pages 26 to 28), Item 107 deck structure type and Item 108A wearing surface (page 70). A structure's deck= is READ: open_grating is Item 107 code 3; concrete is 107 code 1 or 2 under 108A 0 to 4; asphalt is 108A code 6; other is anything else. Which record belongs to which structure is DERIVED: a record carried on the structure whose point projects within 60 m of the archived road, inside the structure or within 0.02 mi of its ends, with an Item 49 length within 0.05 mi of the structure's measured span; the best length fit wins, then the nearer point. nbi= is the record's state FIPS and structure number. grate=from:to on a movable open grating (43B 15, 16 or 17) is DERIVED: Item 45 spans times Item 48, centred on the structure (NBI's point may be the bridge's beginning, Item 16, page 8), clipped to it. A structure with no tag matched no record."
-          }
-        },
         "bridges": [
           {
             "from_mi": 5.042,
@@ -84648,14 +82996,41 @@
             "osm": "way/41401238 way/50276532",
             "source": "Name read from the bridge:name tag of way 41401238; span derived by projecting its ways (way/41401238 way/50276532) onto the leg's archived road, rescaled to leg miles (over the length bar, 5075 ft); water derived from a waterway or coastline the bridge ways cross. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           }
+        ],
+        "toll_events": [
+          {
+            "name": "Delaware Turnpike toll plaza settlement",
+            "at_mi": 33.6,
+            "road": "I-95 Delaware Turnpike",
+            "authority": "Delaware Department of Transportation",
+            "method": "ezpass",
+            "amount": 10.0,
+            "estimated": false,
+            "source": "Delaware Department of Transportation I-95 Newark toll plaza rates, 5 axle, cash and E-ZPass, accessed 2026-10-11: https://deldot.gov/public.ejs?command=PublicTollRateI95 at_mi re-placed 2026-12-09 by projection onto the re-routed road (was 30.1).",
+            "amount_plate": 10.0
+          },
+          {
+            "name": "JFK Memorial Highway toll settlement",
+            "at_mi": 64.9,
+            "road": "I-95 JFK Memorial Highway",
+            "authority": "Maryland Transportation Authority",
+            "method": "ezpass",
+            "amount": 48.0,
+            "estimated": false,
+            "source": "Maryland Transportation Authority toll rate tables, I-95 John F. Kennedy Memorial Highway, 5 axle E-ZPass and video toll, collected northbound only, accessed 2026-10-11: https://mdta.maryland.gov/TollRatesTables at_mi re-placed 2026-12-09 by projection onto the re-routed road (was 61.2).",
+            "amount_plate": 63.0,
+            "directions": [
+              "reverse"
+            ]
+          }
         ]
       },
       "stops": [
         {
           "name": "I-95N truck parking near Lower Chichester",
           "type": "public_rest_area",
-          "at_mi": 19.7,
-          "source": "FHWA Jason's Law truck parking inventory (NTAD via BTS) lists I-95N truck parking near Lower Chichester on I-95N in Lower Chichester, PA with 11 truck parking spaces, mile post 1; at_mi estimated by projecting source coordinates onto checked-in route geometry (0.2 mi from simplified corridor line), accessed 2026-06-17: https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_Truck_Stop_Parking/FeatureServer/0/query Opposite-direction copy onto overlapping same-highway partner; curated 2026-09-16.",
+          "at_mi": 23.1,
+          "source": "FHWA Jason's Law truck parking inventory (NTAD via BTS) lists I-95N truck parking near Lower Chichester on I-95N in Lower Chichester, PA with 11 truck parking spaces, mile post 1; at_mi estimated by projecting source coordinates onto checked-in route geometry (0.2 mi from simplified corridor line), accessed 2026-06-17: https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_Truck_Stop_Parking/FeatureServer/0/query Opposite-direction copy onto overlapping same-highway partner; curated 2026-09-16.; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles",
           "actions": [
             "park",
             "save",
@@ -84679,8 +83054,8 @@
         {
           "name": "Chesapeake House Travel Plaza",
           "type": "service_plaza",
-          "at_mi": 45.7,
-          "source": "Maryland Transportation Authority travel plaza listing for Chesapeake House on I-95, accessed 2026-06-16: https://mdta.maryland.gov/TravelPlazas Confirmed a service plaza (derived): a curated pass surveyed the truck parking and kept the type. Geofabrik extract, accessed 2026-09-17.",
+          "at_mi": 49.4,
+          "source": "Maryland Transportation Authority travel plaza listing for Chesapeake House on I-95, accessed 2026-06-16: https://mdta.maryland.gov/TravelPlazas Confirmed a service plaza (derived): a curated pass surveyed the truck parking and kept the type. Geofabrik extract, accessed 2026-09-17.; at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates); at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates); at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates); at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates); at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates)",
           "actions": [
             "park",
             "save",
@@ -84704,8 +83079,8 @@
         {
           "name": "White Marsh Truck Stop",
           "type": "travel_center",
-          "at_mi": 76.5,
-          "source": "OpenStreetMap/Overpass development-time corridor amenity query, accessed 2026-06-21; curated into a gameplay POI (clean name, normalized category) without raw OSM IDs.",
+          "at_mi": 80.4,
+          "source": "OpenStreetMap/Overpass development-time corridor amenity query, accessed 2026-06-21; curated into a gameplay POI (clean name, normalized category) without raw OSM IDs.; at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates); at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates); at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates); at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates); at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates)",
           "parking": "likely",
           "actions": [
             "park",
@@ -84725,8 +83100,8 @@
         {
           "name": "TA Travel Center Baltimore",
           "type": "travel_center",
-          "at_mi": 101.0,
-          "source": "OpenStreetMap/Overpass development-time amenity query centered on the baltimore_md_us endpoint city's own coordinates; curated into a gameplay POI (clean name, normalized category) without raw OSM IDs. Store identity read from OpenStreetMap (Geofabrik Maryland extract dated 2026-06-22, read 2026-09-17): TA store 0216 at Baltimore; town read from the mapped site's branch name; matched by coordinate, 0.00 mi from the mapped site. CAT Scale read from OpenStreetMap (amenity=weighbridge, brand CAT Scale) within 0.25 mi of the store; Overpass snapshot 2026-09-24, tools/cat_scales.py.",
+          "at_mi": 99.2,
+          "source": "OpenStreetMap/Overpass development-time amenity query centered on the baltimore_md_us endpoint city's own coordinates; curated into a gameplay POI (clean name, normalized category) without raw OSM IDs. Store identity read from OpenStreetMap (Geofabrik Maryland extract dated 2026-06-22, read 2026-09-17): TA store 0216 at Baltimore; town read from the mapped site's branch name; matched by coordinate, 0.00 mi from the mapped site. CAT Scale read from OpenStreetMap (amenity=weighbridge, brand CAT Scale) within 0.25 mi of the store; Overpass snapshot 2026-09-24, tools/cat_scales.py.; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles",
           "parking": "likely",
           "actions": [
             "park",
@@ -84746,7 +83121,7 @@
           "lon": -76.54885,
           "vehicle_access": "tractor_trailer",
           "exit_ref": "57",
-          "interchange_mi": 95.2,
+          "interchange_mi": 99.2,
           "exit_source": "exit_ref read: ref tag of the nearest OpenStreetMap highway=motorway_junction node on I95, 0.40 mi from the stop's read coordinates (derived snap, cut 0.6 mi), local Geofabrik extract accessed 2026-09-17; interchange_mi derived: this leg's interchange record with that exit number.",
           "approach_chains": [
             {
@@ -84945,6 +83320,86 @@
           "source_url": "https://www.mdta.maryland.gov/TunnelRestrictionsAndVehiclePermits",
           "access_date": "2026-10-11",
           "basis": "Read: the MDTA tunnel restriction page bans placarded and other hazardous materials from the Fort McHenry and Baltimore Harbor tunnels. Derived: the legs are the ones whose archived road geometry passes through the tunnel's FHWA National Tunnel Inventory location. Assumed: unplacarded packaged chemicals are not refused, because the game does not model the propane container limits."
+        }
+      ],
+      "route_via": [
+        {
+          "lat": 39.803923,
+          "lon": -75.46801,
+          "note": "Wilmington Expressway (I 95), on OpenStreetMap way 71122898 (node 4255328043), read from the planet file of 2026-11-30. Pinned so the truck router keeps the leg on its named road through the general-lane re-route of 2026-12-09; ref I 95"
+        },
+        {
+          "lat": 39.7769,
+          "lon": -75.51664,
+          "note": "Wilmington Expressway (I 95), on OpenStreetMap way 71118397 (node 178631187), read from the planet file of 2026-11-30. Pinned so the truck router keeps the leg on its named road through the general-lane re-route of 2026-12-09; ref I 95"
+        },
+        {
+          "lat": 39.728341,
+          "lon": -75.568805,
+          "note": "Wilmington Expressway (I 95;US 202), on OpenStreetMap way 38742794 (node 178680293), read from the planet file of 2026-11-30. Pinned so the truck router keeps the leg on its named road through the general-lane re-route of 2026-12-09; ref I 95"
+        }
+      ],
+      "rerouted": true,
+      "route_avoid": [
+        {
+          "lat": 39.320702,
+          "lon": -76.532114,
+          "note": "Express Toll Lanes (toll=yes), OpenStreetMap way 142624403, read from the planet file of 2026-11-30: a tolled or carpool roadway beside the general lanes, left out of the route (director ruling 2026-12-09: routes ride the general lanes)."
+        },
+        {
+          "lat": 39.364452,
+          "lon": -76.471957,
+          "note": "Express Toll Lanes (toll=yes), OpenStreetMap way 264207143, read from the planet file of 2026-11-30: a tolled or carpool roadway beside the general lanes, left out of the route (director ruling 2026-12-09: routes ride the general lanes)."
+        },
+        {
+          "lat": 39.385819,
+          "lon": -76.442022,
+          "note": "Express Toll Lanes (toll=yes), OpenStreetMap way 312074393, read from the planet file of 2026-11-30: a tolled or carpool roadway beside the general lanes, left out of the route (director ruling 2026-12-09: routes ride the general lanes)."
+        },
+        {
+          "lat": 39.351833,
+          "lon": -76.495586,
+          "note": "Express Toll Lanes (toll=yes), OpenStreetMap way 315802314, read from the planet file of 2026-11-30: a tolled or carpool roadway beside the general lanes, left out of the route (director ruling 2026-12-09: routes ride the general lanes)."
+        },
+        {
+          "lat": 39.347984,
+          "lon": -76.503275,
+          "note": "Express Toll Lanes (toll=yes), OpenStreetMap way 316160543, read from the planet file of 2026-11-30: a tolled or carpool roadway beside the general lanes, left out of the route (director ruling 2026-12-09: routes ride the general lanes)."
+        },
+        {
+          "lat": 39.337651,
+          "lon": -76.515914,
+          "note": "Express Toll Lanes (toll=yes), OpenStreetMap way 730336014, read from the planet file of 2026-11-30: a tolled or carpool roadway beside the general lanes, left out of the route (director ruling 2026-12-09: routes ride the general lanes)."
+        },
+        {
+          "lat": 39.354165,
+          "lon": -76.490917,
+          "note": "Express Toll Lanes (toll=yes), OpenStreetMap way 730416698, read from the planet file of 2026-11-30: a tolled or carpool roadway beside the general lanes, left out of the route (director ruling 2026-12-09: routes ride the general lanes)."
+        },
+        {
+          "lat": 39.380161,
+          "lon": -76.448202,
+          "note": "Express Toll Lanes (toll=yes), OpenStreetMap way 734224557, read from the planet file of 2026-11-30: a tolled or carpool roadway beside the general lanes, left out of the route (director ruling 2026-12-09: routes ride the general lanes)."
+        },
+        {
+          "lat": 39.381519,
+          "lon": -76.446763,
+          "note": "Express Toll Lanes (toll=yes), OpenStreetMap way 734224559, read from the planet file of 2026-11-30: a tolled or carpool roadway beside the general lanes, left out of the route (director ruling 2026-12-09: routes ride the general lanes)."
+        },
+        {
+          "lat": 39.327864,
+          "lon": -76.524716,
+          "note": "Express Toll Lanes (toll=yes), OpenStreetMap way 1130559182, read from the planet file of 2026-11-30: a tolled or carpool roadway beside the general lanes, left out of the route (director ruling 2026-12-09: routes ride the general lanes)."
+        },
+        {
+          "lat": 39.425265,
+          "lon": -76.392839,
+          "note": "Express Toll Lanes (toll=yes), OpenStreetMap way 1301085011, read from the planet file of 2026-11-30: a tolled or carpool roadway beside the general lanes, left out of the route (director ruling 2026-12-09: routes ride the general lanes)."
+        },
+        {
+          "lat": 39.441374,
+          "lon": -76.368742,
+          "note": "Express Toll Lanes (toll=yes), OpenStreetMap way 1343625331, read from the planet file of 2026-11-30: a tolled or carpool roadway beside the general lanes, left out of the route (director ruling 2026-12-09: routes ride the general lanes)."
         }
       ]
     },

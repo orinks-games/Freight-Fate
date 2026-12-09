@@ -36614,7 +36614,7 @@
             "highway": "I-80",
             "lat": 41.3684,
             "lon": -82.1077,
-            "source": "Real town on I-80 between cleveland_oh_us and chicago_il_us; position matched to the nearest point on the leg's checked-in route geometry (2.55 mi off-route at closest approach)."
+            "source": "Real town on I-80 / I-90 between cleveland_oh_us and chicago_il_us; position matched to the nearest point on the leg's checked-in route geometry (2.55 mi off-route at closest approach)."
           },
           {
             "name": "Milan",
@@ -36624,7 +36624,7 @@
             "highway": "I-80",
             "lat": 41.2976,
             "lon": -82.6055,
-            "source": "Real town on I-80 between cleveland_oh_us and chicago_il_us; position matched to the nearest point on the leg's checked-in route geometry (1.80 mi off-route at closest approach)."
+            "source": "Real town on I-80 / I-90 between cleveland_oh_us and chicago_il_us; position matched to the nearest point on the leg's checked-in route geometry (1.80 mi off-route at closest approach)."
           },
           {
             "name": "Perrysburg",
@@ -36634,7 +36634,7 @@
             "highway": "I-80",
             "lat": 41.557,
             "lon": -83.6272,
-            "source": "Real town on I-80 between cleveland_oh_us and chicago_il_us; position matched to the nearest point on the leg's checked-in route geometry (1.93 mi off-route at closest approach)."
+            "source": "Real town on I-80 / I-90 between cleveland_oh_us and chicago_il_us; position matched to the nearest point on the leg's checked-in route geometry (1.93 mi off-route at closest approach)."
           },
           {
             "name": "Swanton",
@@ -36644,7 +36644,7 @@
             "highway": "I-80",
             "lat": 41.5887,
             "lon": -83.8911,
-            "source": "Real town on I-80 between cleveland_oh_us and chicago_il_us; position matched to the nearest point on the leg's checked-in route geometry (0.79 mi off-route at closest approach)."
+            "source": "Real town on I-80 / I-90 between cleveland_oh_us and chicago_il_us; position matched to the nearest point on the leg's checked-in route geometry (0.79 mi off-route at closest approach)."
           },
           {
             "name": "Burlington",
@@ -36654,7 +36654,7 @@
             "highway": "I-80",
             "lat": 41.5723,
             "lon": -84.308,
-            "source": "Real town on I-80 between cleveland_oh_us and chicago_il_us; position matched to the nearest point on the leg's checked-in route geometry (1.33 mi off-route at closest approach)."
+            "source": "Real town on I-80 / I-90 between cleveland_oh_us and chicago_il_us; position matched to the nearest point on the leg's checked-in route geometry (1.33 mi off-route at closest approach)."
           },
           {
             "name": "Fremont",
@@ -36664,7 +36664,7 @@
             "highway": "I-80",
             "lat": 41.7309,
             "lon": -84.9327,
-            "source": "Real town on I-80 between cleveland_oh_us and chicago_il_us; position matched to the nearest point on the leg's checked-in route geometry (1.41 mi off-route at closest approach)."
+            "source": "Real town on I-80 / I-90 between cleveland_oh_us and chicago_il_us; position matched to the nearest point on the leg's checked-in route geometry (1.41 mi off-route at closest approach)."
           },
           {
             "name": "Granger",
@@ -36674,7 +36674,7 @@
             "highway": "I-80",
             "lat": 41.7534,
             "lon": -86.1108,
-            "source": "Real town on I-80 between cleveland_oh_us and chicago_il_us; position matched to the nearest point on the leg's checked-in route geometry (1.35 mi off-route at closest approach)."
+            "source": "Real town on I-80 / I-90 between cleveland_oh_us and chicago_il_us; position matched to the nearest point on the leg's checked-in route geometry (1.35 mi off-route at closest approach)."
           },
           {
             "name": "Hudson Lake",
@@ -36684,7 +36684,7 @@
             "highway": "I-80",
             "lat": 41.7103,
             "lon": -86.5342,
-            "source": "Real town on I-80 between cleveland_oh_us and chicago_il_us; position matched to the nearest point on the leg's checked-in route geometry (1.79 mi off-route at closest approach)."
+            "source": "Real town on I-80 / I-90 between cleveland_oh_us and chicago_il_us; position matched to the nearest point on the leg's checked-in route geometry (1.79 mi off-route at closest approach)."
           },
           {
             "name": "Portage",
@@ -36694,7 +36694,7 @@
             "highway": "I-80",
             "lat": 41.5759,
             "lon": -87.1762,
-            "source": "Real town on I-80 between cleveland_oh_us and chicago_il_us; position matched to the nearest point on the leg's checked-in route geometry (0.31 mi off-route at closest approach)."
+            "source": "Real town on I-80 / I-90 between cleveland_oh_us and chicago_il_us; position matched to the nearest point on the leg's checked-in route geometry (0.31 mi off-route at closest approach)."
           },
           {
             "name": "East Chicago",
@@ -36704,7 +36704,7 @@
             "highway": "I-80",
             "lat": 41.6392,
             "lon": -87.4548,
-            "source": "Real town on I-80 between cleveland_oh_us and chicago_il_us; position matched to the nearest point on the leg's checked-in route geometry (1.97 mi off-route at closest approach)."
+            "source": "Real town on I-80 / I-90 between cleveland_oh_us and chicago_il_us; position matched to the nearest point on the leg's checked-in route geometry (1.97 mi off-route at closest approach)."
           }
         ],
         "source": "Development-time OpenRouteService driving-hgv (truck) route geometry and elevation over OpenStreetMap, with Census/OpenStreetMap state context and curated corridor POIs checked in for offline runtime use.",
@@ -39217,7 +39217,7 @@
           "name": "Middle Ridge Service Plaza",
           "type": "service_plaza",
           "at_mi": 36.1,
-          "source": "Ohio Turnpike Middle Ridge official service plaza page, milepost 139.5 in Amherst; at_mi estimated from Cleveland-to-Amherst/Ohio Turnpike route distance, accessed 2026-06-17: https://www.ohioturnpike.org/truckers/service-plazas/middle-ridge; at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates); at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates)",
+          "source": "Ohio Turnpike Middle Ridge official service plaza page, milepost 139.5 in Amherst; at_mi estimated from Cleveland-to-Amherst/Ohio Turnpike route distance, accessed 2026-06-17: https://www.ohioturnpike.org/truckers/service-plazas/middle-ridge; at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates); at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates); at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates); at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates); at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates); at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates)",
           "actions": [
             "park",
             "save",
@@ -39242,7 +39242,7 @@
           "name": "Blue Heron Service Plaza",
           "type": "service_plaza",
           "at_mi": 87.2,
-          "source": "Ohio Turnpike service plaza listing for Blue Heron, accessed 2026-06-16: https://www.ohioturnpike.org/travelers/service-plazas; at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates); at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates)",
+          "source": "Ohio Turnpike service plaza listing for Blue Heron, accessed 2026-06-16: https://www.ohioturnpike.org/travelers/service-plazas; at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates); at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates); at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates); at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates); at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates); at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates)",
           "actions": [
             "park",
             "save",
@@ -39267,7 +39267,7 @@
           "name": "Love's Travel Stop",
           "type": "travel_center",
           "at_mi": 171.5,
-          "source": "OpenStreetMap/Overpass development-time corridor amenity query, accessed 2026-06-21; curated into a gameplay POI (clean name, normalized category) without raw OSM IDs. Store identity read from OpenStreetMap (Geofabrik Ohio extract dated 2026-06-22, read 2026-09-17): Love's store 748; no town is mapped for it, so the record keeps the chain's name; matched by position, the only Love's within 5 mi of mile 172.5 of this leg (1.4 mi); coordinates read from the mapped site. CAT Scale read from OpenStreetMap (amenity=weighbridge, brand CAT Scale) within 0.25 mi of the store; Overpass snapshot 2026-09-24, tools/cat_scales.py.; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles",
+          "source": "OpenStreetMap/Overpass development-time corridor amenity query, accessed 2026-06-21; curated into a gameplay POI (clean name, normalized category) without raw OSM IDs. Store identity read from OpenStreetMap (Geofabrik Ohio extract dated 2026-06-22, read 2026-09-17): Love's store 748; no town is mapped for it, so the record keeps the chain's name; matched by position, the only Love's within 5 mi of mile 172.5 of this leg (1.4 mi); coordinates read from the mapped site. CAT Scale read from OpenStreetMap (amenity=weighbridge, brand CAT Scale) within 0.25 mi of the store; Overpass snapshot 2026-09-24, tools/cat_scales.py.; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles",
           "parking": "likely",
           "actions": [
             "park",
@@ -39291,7 +39291,7 @@
           "name": "Rolling Prairie Travel Plaza",
           "type": "service_plaza",
           "at_mi": 256.6,
-          "source": "Indiana Toll Road travel plaza listing for Rolling Prairie, accessed 2026-06-16: https://www.indianatollroad.org/travel-plazas/ Confirmed a service plaza (derived): a curated pass surveyed the truck parking and kept the type. Geofabrik extract, accessed 2026-09-17.; at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates); at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates)",
+          "source": "Indiana Toll Road travel plaza listing for Rolling Prairie, accessed 2026-06-16: https://www.indianatollroad.org/travel-plazas/ Confirmed a service plaza (derived): a curated pass surveyed the truck parking and kept the type. Geofabrik extract, accessed 2026-09-17.; at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates); at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates); at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates); at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates); at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates); at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates)",
           "actions": [
             "park",
             "save",
@@ -39316,7 +39316,7 @@
           "name": "Road Ranger Chicago",
           "type": "travel_center",
           "at_mi": 344.2,
-          "source": "OpenStreetMap/Overpass development-time amenity query centered on the chicago_il_us endpoint city's own coordinates; curated into a gameplay POI (clean name, normalized category) without raw OSM IDs. Store identity read from OpenStreetMap (Geofabrik Illinois extract dated 2026-06-22, read 2026-09-17): Road Ranger store at Chicago; town read from the mapped site's address; matched by coordinate, 0.00 mi from the mapped site. CAT Scale read from OpenStreetMap (amenity=weighbridge, brand CAT Scale) within 0.25 mi of the store; Overpass snapshot 2026-09-24, tools/cat_scales.py.; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles",
+          "source": "OpenStreetMap/Overpass development-time amenity query centered on the chicago_il_us endpoint city's own coordinates; curated into a gameplay POI (clean name, normalized category) without raw OSM IDs. Store identity read from OpenStreetMap (Geofabrik Illinois extract dated 2026-06-22, read 2026-09-17): Road Ranger store at Chicago; town read from the mapped site's address; matched by coordinate, 0.00 mi from the mapped site. CAT Scale read from OpenStreetMap (amenity=weighbridge, brand CAT Scale) within 0.25 mi of the store; Overpass snapshot 2026-09-24, tools/cat_scales.py.; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles",
           "parking": "likely",
           "actions": [
             "park",

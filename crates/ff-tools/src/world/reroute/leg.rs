@@ -238,7 +238,14 @@ pub fn main(argv: &[String]) -> Result<i32> {
         weight_t: number("weight-t", "metric tons")?,
         axle_t: number("axle-t", "metric tons")?,
     };
-    let Some(route) = valhalla::route(start, end, &super::route_via(&leg), truck)? else {
+    let Some(route) = valhalla::route(
+        start,
+        end,
+        &super::route_via(&leg),
+        &super::route_avoid(&leg),
+        truck,
+    )?
+    else {
         println!("the router returned no route");
         return Ok(1);
     };

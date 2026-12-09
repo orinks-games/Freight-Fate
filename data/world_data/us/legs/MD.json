@@ -4838,7 +4838,7 @@
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-10-19: https://www.openstreetmap.org/"
           },
           {
-            "at_mi": 134.1,
+            "at_mi": 134.2,
             "exit_ref": "98",
             "name": "",
             "destinations": [
@@ -5578,7 +5578,7 @@
           "name": "TA Travel Center Baltimore South",
           "type": "travel_center",
           "at_mi": 13.8,
-          "source": "OpenStreetMap/Overpass dense in-gap corridor amenity query, accessed 2026-07-19; added to close a stretch with no truck-accessible service after the truck-accessibility sweep. Curated into a gameplay POI (clean name, normalized category) without raw OSM IDs. Store identity read from OpenStreetMap (Geofabrik Maryland extract dated 2026-06-22, read 2026-09-17): TA store 0151 at Baltimore South; town read from the mapped site's branch name; matched by coordinate, 0.07 mi from the mapped site. CAT Scale read from OpenStreetMap (amenity=weighbridge, brand CAT Scale) within 0.25 mi of the store; Overpass snapshot 2026-09-24, tools/cat_scales.py.; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles",
+          "source": "OpenStreetMap/Overpass dense in-gap corridor amenity query, accessed 2026-07-19; added to close a stretch with no truck-accessible service after the truck-accessibility sweep. Curated into a gameplay POI (clean name, normalized category) without raw OSM IDs. Store identity read from OpenStreetMap (Geofabrik Maryland extract dated 2026-06-22, read 2026-09-17): TA store 0151 at Baltimore South; town read from the mapped site's branch name; matched by coordinate, 0.07 mi from the mapped site. CAT Scale read from OpenStreetMap (amenity=weighbridge, brand CAT Scale) within 0.25 mi of the store; Overpass snapshot 2026-09-24, tools/cat_scales.py.; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles",
           "parking": "likely",
           "actions": [
             "park",
@@ -5602,7 +5602,7 @@
           "name": "Dale City Car-Only Safety Rest Area North",
           "type": "public_rest_area",
           "at_mi": 77.9,
-          "source": "OpenStreetMap/Overpass dense in-gap corridor amenity query, accessed 2026-07-19; added to close a stretch with no truck-accessible service after the truck-accessibility sweep. Curated into a gameplay POI (clean name, normalized category) without raw OSM IDs. Truck parking confirmed by the FHWA Jason's Law inventory (USDOT BTS NTAD Truck Stop Parking, compiled 2019), which lists Dale City Truck-Only Safety Rest Area North with 59 truck parking spaces on this corridor, accessed 2026-07-17: https://geodata.bts.gov/datasets/usdot::truck-stop-parking/about; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles",
+          "source": "OpenStreetMap/Overpass dense in-gap corridor amenity query, accessed 2026-07-19; added to close a stretch with no truck-accessible service after the truck-accessibility sweep. Curated into a gameplay POI (clean name, normalized category) without raw OSM IDs. Truck parking confirmed by the FHWA Jason's Law inventory (USDOT BTS NTAD Truck Stop Parking, compiled 2019), which lists Dale City Truck-Only Safety Rest Area North with 59 truck parking spaces on this corridor, accessed 2026-07-17: https://geodata.bts.gov/datasets/usdot::truck-stop-parking/about; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles",
           "parking": "confirmed",
           "actions": [
             "park",
@@ -5623,7 +5623,7 @@
           "name": "Dale City Car-Only Safety Rest Area South",
           "type": "public_rest_area",
           "at_mi": 77.9,
-          "source": "OpenStreetMap/Overpass development-time corridor amenity query, accessed 2026-06-21; curated into a gameplay POI (clean name, normalized category) without raw OSM IDs.; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles",
+          "source": "OpenStreetMap/Overpass development-time corridor amenity query, accessed 2026-06-21; curated into a gameplay POI (clean name, normalized category) without raw OSM IDs.; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles",
           "parking": "limited",
           "actions": [
             "park",
@@ -5643,7 +5643,7 @@
           "name": "Quarles Fleet Fueling",
           "type": "travel_center",
           "at_mi": 102.7,
-          "source": "OpenStreetMap/Overpass dense in-gap corridor amenity query, accessed 2026-07-19; added to close a stretch with no truck-accessible service after the truck-accessibility sweep. Curated into a gameplay POI (clean name, normalized category) without raw OSM IDs.; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles",
+          "source": "OpenStreetMap/Overpass dense in-gap corridor amenity query, accessed 2026-07-19; added to close a stretch with no truck-accessible service after the truck-accessibility sweep. Curated into a gameplay POI (clean name, normalized category) without raw OSM IDs.; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles",
           "parking": "likely",
           "actions": [
             "park",
@@ -5666,7 +5666,7 @@
           "name": "Love's Travel Stop Ruther Glen",
           "type": "travel_center",
           "at_mi": 122.1,
-          "source": "Love's official store feed lists store 945 in Ruther Glen, VA on I-95, exit 104; at_mi estimated by projecting source coordinates onto checked-in route geometry (1.3 mi from simplified corridor line), accessed 2026-06-17: https://www.loves.com/api/fetch_stores; at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates)",
+          "source": "Love's official store feed lists store 945 in Ruther Glen, VA on I-95, exit 104; at_mi estimated by projecting source coordinates onto checked-in route geometry (1.3 mi from simplified corridor line), accessed 2026-06-17: https://www.loves.com/api/fetch_stores; at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates); at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates); at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates); at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates); at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates); at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates)",
           "actions": [
             "park",
             "save",
@@ -5692,7 +5692,7 @@
           "name": "Doswell / Roady's Truck Stop",
           "type": "travel_center",
           "at_mi": 134.1,
-          "source": "OpenStreetMap/Overpass development-time corridor amenity query, accessed 2026-06-21; curated into a gameplay POI (clean name, normalized category) without raw OSM IDs.; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles",
+          "source": "OpenStreetMap/Overpass development-time corridor amenity query, accessed 2026-06-21; curated into a gameplay POI (clean name, normalized category) without raw OSM IDs.; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles; at_mi derived 2026-11-05: the stop's own coordinates projected onto the rerouted Valhalla truck geometry, rescaled to leg miles",
           "parking": "likely",
           "actions": [
             "park",
@@ -5711,7 +5711,7 @@
           "lon": -77.44977,
           "vehicle_access": "tractor_trailer",
           "exit_ref": "98",
-          "interchange_mi": 134.1,
+          "interchange_mi": 134.2,
           "exit_source": "exit_ref read: ref tag of the nearest OpenStreetMap highway=motorway_junction node on I95, 0.36 mi from the stop's read coordinates (derived snap, cut 0.6 mi), local Geofabrik extract accessed 2026-09-17; interchange_mi derived: this leg's interchange record with that exit number.",
           "approach_chains_failed": [
             {
@@ -5730,7 +5730,79 @@
           "note": "Capital Beltway (Local) (I 95;I 495), on OpenStreetMap way 50601702 (node 1080388443), read from the planet file of 2026-11-30. Pinned so the truck router keeps the leg on its named road: the route audit of 2026-12-09 found it on I 495; I 495 EXPR here; ref I 95;I 495"
         }
       ],
-      "rerouted": true
+      "rerouted": true,
+      "route_avoid": [
+        {
+          "lat": 38.590163,
+          "lon": -77.317712,
+          "note": "95 Express Lanes (toll=yes, hov=designated), OpenStreetMap way 20444994, read from the planet file of 2026-11-30: a tolled or carpool roadway beside the general lanes, left out of the route (director ruling 2026-12-09: routes ride the general lanes)."
+        },
+        {
+          "lat": 38.710235,
+          "lon": -77.22172,
+          "note": "95 Express Lanes (toll=yes, hov=designated), OpenStreetMap way 51830200, read from the planet file of 2026-11-30: a tolled or carpool roadway beside the general lanes, left out of the route (director ruling 2026-12-09: routes ride the general lanes)."
+        },
+        {
+          "lat": 38.507385,
+          "lon": -77.378075,
+          "note": "95 Express Lanes (toll=yes, hov=designated), OpenStreetMap way 141387687, read from the planet file of 2026-11-30: a tolled or carpool roadway beside the general lanes, left out of the route (director ruling 2026-12-09: routes ride the general lanes)."
+        },
+        {
+          "lat": 38.571692,
+          "lon": -77.331675,
+          "note": "95 Express Lanes (toll=yes, hov=designated), OpenStreetMap way 141387703, read from the planet file of 2026-11-30: a tolled or carpool roadway beside the general lanes, left out of the route (director ruling 2026-12-09: routes ride the general lanes)."
+        },
+        {
+          "lat": 38.769542,
+          "lon": -77.182841,
+          "note": "95 Express Lanes (toll=yes, hov=designated), OpenStreetMap way 436339937, read from the planet file of 2026-11-30: a tolled or carpool roadway beside the general lanes, left out of the route (director ruling 2026-12-09: routes ride the general lanes)."
+        },
+        {
+          "lat": 38.719413,
+          "lon": -77.210693,
+          "note": "95 Express Lanes (toll=yes, hov=designated), OpenStreetMap way 477898095, read from the planet file of 2026-11-30: a tolled or carpool roadway beside the general lanes, left out of the route (director ruling 2026-12-09: routes ride the general lanes)."
+        },
+        {
+          "lat": 38.786248,
+          "lon": -77.17792,
+          "note": "95 Express Lanes (toll=yes, hov=designated), OpenStreetMap way 514081190, read from the planet file of 2026-11-30: a tolled or carpool roadway beside the general lanes, left out of the route (director ruling 2026-12-09: routes ride the general lanes)."
+        },
+        {
+          "lat": 38.484519,
+          "lon": -77.392921,
+          "note": "95 Express Lanes (toll=yes, hov=designated), OpenStreetMap way 519669642, read from the planet file of 2026-11-30: a tolled or carpool roadway beside the general lanes, left out of the route (director ruling 2026-12-09: routes ride the general lanes)."
+        },
+        {
+          "lat": 38.473791,
+          "lon": -77.401825,
+          "note": "95 Express Lanes (toll=yes, hov=designated), OpenStreetMap way 537514309, read from the planet file of 2026-11-30: a tolled or carpool roadway beside the general lanes, left out of the route (director ruling 2026-12-09: routes ride the general lanes)."
+        },
+        {
+          "lat": 38.48871,
+          "lon": -77.389151,
+          "note": "95 Express Lanes (toll=yes, hov=designated), OpenStreetMap way 537521895, read from the planet file of 2026-11-30: a tolled or carpool roadway beside the general lanes, left out of the route (director ruling 2026-12-09: routes ride the general lanes)."
+        },
+        {
+          "lat": 38.776276,
+          "lon": -77.181444,
+          "note": "95 Express Lanes (toll=yes, hov=designated), OpenStreetMap way 636701126, read from the planet file of 2026-11-30: a tolled or carpool roadway beside the general lanes, left out of the route (director ruling 2026-12-09: routes ride the general lanes)."
+        },
+        {
+          "lat": 38.780937,
+          "lon": -77.180038,
+          "note": "95 Express Lanes (toll=yes, hov=designated), OpenStreetMap way 636701135, read from the planet file of 2026-11-30: a tolled or carpool roadway beside the general lanes, left out of the route (director ruling 2026-12-09: routes ride the general lanes)."
+        },
+        {
+          "lat": 38.608013,
+          "lon": -77.306929,
+          "note": "95 Express Lanes (toll=yes, hov=designated), OpenStreetMap way 636701146, read from the planet file of 2026-11-30: a tolled or carpool roadway beside the general lanes, left out of the route (director ruling 2026-12-09: routes ride the general lanes)."
+        },
+        {
+          "lat": 38.567016,
+          "lon": -77.33625,
+          "note": "95 Express Lanes (toll=yes, hov=designated), OpenStreetMap way 636701147, read from the planet file of 2026-11-30: a tolled or carpool roadway beside the general lanes, left out of the route (director ruling 2026-12-09: routes ride the general lanes)."
+        }
+      ]
     },
     {
       "from": "baltimore_md_us",
@@ -7474,19 +7546,19 @@
             "lon": -76.61219
           },
           {
-            "at_mi": 25.0,
-            "lat": 39.38419,
-            "lon": -76.44309
+            "at_mi": 26.16,
+            "lat": 39.3976,
+            "lon": -76.43016
           },
           {
-            "at_mi": 50.03,
-            "lat": 39.58615,
-            "lon": -76.07736
+            "at_mi": 52.0,
+            "lat": 39.59975,
+            "lon": -76.04591
           },
           {
-            "at_mi": 75.06,
-            "lat": 39.6852,
-            "lon": -75.65165
+            "at_mi": 77.27,
+            "lat": 39.69737,
+            "lon": -75.6132
           },
           {
             "at_mi": 83.0,
@@ -7498,71 +7570,27 @@
           {
             "at_mi": 0.0,
             "elevation_ft": 32.8,
-            "source": "Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
           },
           {
-            "at_mi": 25.13,
-            "elevation_ft": 75.5,
-            "source": "Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "at_mi": 26.16,
+            "elevation_ft": 121.4,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
           },
           {
-            "at_mi": 50.22,
-            "elevation_ft": 288.7,
-            "source": "Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "at_mi": 52.0,
+            "elevation_ft": 344.5,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
           },
           {
-            "at_mi": 75.39,
-            "elevation_ft": 62.3,
-            "source": "Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "at_mi": 77.27,
+            "elevation_ft": 6.6,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
           },
           {
             "at_mi": 83.0,
             "elevation_ft": 88.6,
-            "source": "Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          }
-        ],
-        "speed_limits": [
-          {
-            "at_mi": 0.0,
-            "mph": 30,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
-            "hgv": false
-          },
-          {
-            "at_mi": 0.5,
-            "mph": 25,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
-            "hgv": false
-          },
-          {
-            "at_mi": 0.8,
-            "mph": 50,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
-            "hgv": false
-          },
-          {
-            "at_mi": 7.3,
-            "mph": 55,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
-            "hgv": false
-          },
-          {
-            "at_mi": 21.7,
-            "mph": 65,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
-            "hgv": false
-          },
-          {
-            "at_mi": 79.5,
-            "mph": 55,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
-            "hgv": false
-          },
-          {
-            "at_mi": 82.7,
-            "mph": 25,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
-            "hgv": false
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
           }
         ],
         "interchanges": [
@@ -8654,7 +8682,7 @@
             "source": "Derived from FHWA Highway Performance Monitoring System (HPMS) AADT and through-lane counts: median of HPMS sections snapping within 250 m of a 5-mile window of the leg, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Sections queried from the national ArcGIS Living Atlas layer (Federal User Community hpms_v2_view) and snapped to checked-in route geometry, accessed 2026-07-05: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
           },
           {
-            "at_mi": 60.0,
+            "at_mi": 59.9,
             "aadt": 63500.0,
             "lanes": 3,
             "source": "Derived from FHWA Highway Performance Monitoring System (HPMS) AADT and through-lane counts: median of HPMS sections snapping within 250 m of a 5-mile window of the leg, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Sections queried from the national ArcGIS Living Atlas layer (Federal User Community hpms_v2_view) and snapped to checked-in route geometry, accessed 2026-07-05: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
@@ -8684,832 +8712,6 @@
           "sections": 800,
           "source": "FHWA Highway Performance Monitoring System (HPMS) Terrain_Type, read from the national ArcGIS Living Atlas layer (Federal User Community hpms_v2_view). The class is HPMS's own; DERIVED here only in that one value stands for a whole leg -- the modal class over the HPMS sections intersecting the leg's bounding box, since HPMS classifies sections and a leg crosses many. Accessed 2026-08-19: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
         },
-        "grade_segments": [
-          {
-            "start_mi": 0.0,
-            "end_mi": 0.8,
-            "avg_grade_pct": -0.41,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 0.8,
-            "end_mi": 1.1,
-            "avg_grade_pct": 1.52,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 1.1,
-            "end_mi": 1.9,
-            "avg_grade_pct": 0.57,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 1.9,
-            "end_mi": 2.5,
-            "avg_grade_pct": 2.25,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 2.5,
-            "end_mi": 3.1,
-            "avg_grade_pct": -0.09,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 3.1,
-            "end_mi": 3.4,
-            "avg_grade_pct": 3.37,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 3.4,
-            "end_mi": 3.6,
-            "avg_grade_pct": -0.49,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 3.6,
-            "end_mi": 3.9,
-            "avg_grade_pct": -1.95,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 3.9,
-            "end_mi": 4.6,
-            "avg_grade_pct": 0.1,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 4.6,
-            "end_mi": 5.1,
-            "avg_grade_pct": 1.46,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 5.1,
-            "end_mi": 6.8,
-            "avg_grade_pct": 0.26,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 6.8,
-            "end_mi": 8.3,
-            "avg_grade_pct": 1.71,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 8.3,
-            "end_mi": 8.6,
-            "avg_grade_pct": 0.0,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 8.6,
-            "end_mi": 9.1,
-            "avg_grade_pct": -3.28,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 9.1,
-            "end_mi": 10.2,
-            "avg_grade_pct": 0.18,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 10.2,
-            "end_mi": 10.6,
-            "avg_grade_pct": 1.72,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 10.6,
-            "end_mi": 12.1,
-            "avg_grade_pct": 0.01,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 12.1,
-            "end_mi": 12.9,
-            "avg_grade_pct": 1.81,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 12.9,
-            "end_mi": 13.1,
-            "avg_grade_pct": -0.24,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 13.1,
-            "end_mi": 15.5,
-            "avg_grade_pct": -0.45,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 15.5,
-            "end_mi": 15.7,
-            "avg_grade_pct": -0.48,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 15.7,
-            "end_mi": 16.0,
-            "avg_grade_pct": 5.63,
-            "terrain": "mountain",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 16.0,
-            "end_mi": 16.9,
-            "avg_grade_pct": 0.06,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 16.9,
-            "end_mi": 17.2,
-            "avg_grade_pct": -2.19,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 17.2,
-            "end_mi": 17.4,
-            "avg_grade_pct": -1.21,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 17.4,
-            "end_mi": 18.1,
-            "avg_grade_pct": -2.4,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 18.1,
-            "end_mi": 18.9,
-            "avg_grade_pct": -0.18,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 18.9,
-            "end_mi": 19.5,
-            "avg_grade_pct": -3.05,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 19.5,
-            "end_mi": 19.7,
-            "avg_grade_pct": 0.0,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 19.7,
-            "end_mi": 20.0,
-            "avg_grade_pct": -2.07,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 20.0,
-            "end_mi": 20.6,
-            "avg_grade_pct": -0.73,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 20.6,
-            "end_mi": 21.1,
-            "avg_grade_pct": -2.3,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 21.1,
-            "end_mi": 21.7,
-            "avg_grade_pct": 0.73,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 21.7,
-            "end_mi": 22.2,
-            "avg_grade_pct": 1.0,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 22.2,
-            "end_mi": 22.5,
-            "avg_grade_pct": 0.0,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 22.5,
-            "end_mi": 22.8,
-            "avg_grade_pct": -1.61,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 22.8,
-            "end_mi": 23.7,
-            "avg_grade_pct": -0.04,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 23.7,
-            "end_mi": 24.0,
-            "avg_grade_pct": -1.56,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 24.0,
-            "end_mi": 24.8,
-            "avg_grade_pct": 1.08,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 24.8,
-            "end_mi": 25.4,
-            "avg_grade_pct": 0.28,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 25.4,
-            "end_mi": 25.7,
-            "avg_grade_pct": 0.0,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 25.7,
-            "end_mi": 26.2,
-            "avg_grade_pct": 0.29,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 26.2,
-            "end_mi": 27.2,
-            "avg_grade_pct": 0.12,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 27.2,
-            "end_mi": 28.1,
-            "avg_grade_pct": 0.05,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 28.1,
-            "end_mi": 28.4,
-            "avg_grade_pct": 1.38,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 28.4,
-            "end_mi": 28.7,
-            "avg_grade_pct": -2.01,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 28.7,
-            "end_mi": 29.6,
-            "avg_grade_pct": 0.31,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 29.6,
-            "end_mi": 29.8,
-            "avg_grade_pct": -2.91,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 29.8,
-            "end_mi": 30.1,
-            "avg_grade_pct": -1.41,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 30.1,
-            "end_mi": 30.4,
-            "avg_grade_pct": 3.4,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 30.4,
-            "end_mi": 32.1,
-            "avg_grade_pct": -0.24,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 32.1,
-            "end_mi": 32.4,
-            "avg_grade_pct": -1.93,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 32.4,
-            "end_mi": 33.6,
-            "avg_grade_pct": -0.25,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 33.6,
-            "end_mi": 34.3,
-            "avg_grade_pct": 2.0,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 34.3,
-            "end_mi": 34.9,
-            "avg_grade_pct": -0.98,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 34.9,
-            "end_mi": 35.2,
-            "avg_grade_pct": 2.37,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 35.2,
-            "end_mi": 35.6,
-            "avg_grade_pct": 0.84,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 35.6,
-            "end_mi": 36.7,
-            "avg_grade_pct": -2.2,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 36.7,
-            "end_mi": 37.3,
-            "avg_grade_pct": 0.8,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 37.3,
-            "end_mi": 38.0,
-            "avg_grade_pct": 2.74,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 38.0,
-            "end_mi": 38.5,
-            "avg_grade_pct": 0.22,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 38.5,
-            "end_mi": 39.1,
-            "avg_grade_pct": 2.24,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 39.1,
-            "end_mi": 39.4,
-            "avg_grade_pct": -0.46,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 39.4,
-            "end_mi": 40.7,
-            "avg_grade_pct": -0.56,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 40.7,
-            "end_mi": 41.6,
-            "avg_grade_pct": -0.02,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 41.6,
-            "end_mi": 42.2,
-            "avg_grade_pct": 1.93,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 42.2,
-            "end_mi": 42.5,
-            "avg_grade_pct": -0.22,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 42.5,
-            "end_mi": 42.8,
-            "avg_grade_pct": -1.59,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 42.8,
-            "end_mi": 45.0,
-            "avg_grade_pct": 0.44,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 45.0,
-            "end_mi": 45.7,
-            "avg_grade_pct": 2.59,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 45.7,
-            "end_mi": 46.8,
-            "avg_grade_pct": 0.0,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 46.8,
-            "end_mi": 48.5,
-            "avg_grade_pct": -1.99,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 48.5,
-            "end_mi": 49.1,
-            "avg_grade_pct": 1.61,
-            "terrain": "mountain",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 49.1,
-            "end_mi": 49.4,
-            "avg_grade_pct": 2.4,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 49.4,
-            "end_mi": 49.7,
-            "avg_grade_pct": 0.69,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 49.7,
-            "end_mi": 50.2,
-            "avg_grade_pct": 2.3,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 50.2,
-            "end_mi": 50.5,
-            "avg_grade_pct": 1.03,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 50.5,
-            "end_mi": 50.8,
-            "avg_grade_pct": 2.42,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 50.8,
-            "end_mi": 51.1,
-            "avg_grade_pct": -1.4,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 51.1,
-            "end_mi": 51.7,
-            "avg_grade_pct": 0.06,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 51.7,
-            "end_mi": 52.0,
-            "avg_grade_pct": 1.21,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 52.0,
-            "end_mi": 54.0,
-            "avg_grade_pct": -0.18,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 54.0,
-            "end_mi": 54.6,
-            "avg_grade_pct": 0.41,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 54.6,
-            "end_mi": 54.8,
-            "avg_grade_pct": 1.9,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 54.8,
-            "end_mi": 55.1,
-            "avg_grade_pct": -0.7,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 55.1,
-            "end_mi": 56.3,
-            "avg_grade_pct": -2.31,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 56.3,
-            "end_mi": 56.5,
-            "avg_grade_pct": 0.96,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 56.5,
-            "end_mi": 57.1,
-            "avg_grade_pct": 2.25,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 57.1,
-            "end_mi": 57.4,
-            "avg_grade_pct": 0.0,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 57.4,
-            "end_mi": 58.3,
-            "avg_grade_pct": -0.53,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 58.3,
-            "end_mi": 58.6,
-            "avg_grade_pct": 0.21,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 58.6,
-            "end_mi": 58.9,
-            "avg_grade_pct": -2.12,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 58.9,
-            "end_mi": 59.1,
-            "avg_grade_pct": -0.66,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 59.1,
-            "end_mi": 59.4,
-            "avg_grade_pct": 2.9,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 59.4,
-            "end_mi": 62.1,
-            "avg_grade_pct": -0.63,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 62.1,
-            "end_mi": 62.4,
-            "avg_grade_pct": -3.91,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 62.4,
-            "end_mi": 62.6,
-            "avg_grade_pct": -1.47,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 62.6,
-            "end_mi": 63.3,
-            "avg_grade_pct": 1.75,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 63.3,
-            "end_mi": 64.7,
-            "avg_grade_pct": -0.51,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 64.7,
-            "end_mi": 65.0,
-            "avg_grade_pct": -2.49,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 65.0,
-            "end_mi": 65.2,
-            "avg_grade_pct": -0.45,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 65.2,
-            "end_mi": 66.1,
-            "avg_grade_pct": 1.68,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 66.1,
-            "end_mi": 68.8,
-            "avg_grade_pct": -0.15,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 68.8,
-            "end_mi": 69.1,
-            "avg_grade_pct": -2.95,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 69.1,
-            "end_mi": 72.2,
-            "avg_grade_pct": -0.09,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 72.2,
-            "end_mi": 72.5,
-            "avg_grade_pct": -2.17,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 72.5,
-            "end_mi": 74.3,
-            "avg_grade_pct": 0.14,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 74.3,
-            "end_mi": 74.6,
-            "avg_grade_pct": 1.65,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 74.6,
-            "end_mi": 75.7,
-            "avg_grade_pct": -0.43,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 75.7,
-            "end_mi": 75.9,
-            "avg_grade_pct": -1.79,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 75.9,
-            "end_mi": 81.4,
-            "avg_grade_pct": -0.03,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 81.4,
-            "end_mi": 81.6,
-            "avg_grade_pct": 1.67,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 81.6,
-            "end_mi": 81.9,
-            "avg_grade_pct": 0.0,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 81.9,
-            "end_mi": 82.4,
-            "avg_grade_pct": 2.36,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 82.4,
-            "end_mi": 83.0,
-            "avg_grade_pct": -0.27,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          }
-        ],
-        "state_miles": [
-          {
-            "state": "Maryland",
-            "miles": 67.3
-          },
-          {
-            "state": "Delaware",
-            "miles": 15.7
-          }
-        ],
-        "state_crossings": [
-          {
-            "at_mi": 67.3,
-            "from_state": "Maryland",
-            "state": "Delaware",
-            "place": "Maryland-Delaware line on I-95",
-            "source": "Computed from OSRM route geometry and public U.S. state boundary GeoJSON."
-          }
-        ],
         "lane_segments": [
           {
             "start_mi": 0.0,
@@ -9592,13 +8794,6 @@
             "start_mi": 20.0,
             "end_mi": 20.9,
             "lanes": 3,
-            "oneway": true,
-            "source": "OpenStreetMap lanes tags on the corridor highway ways (Overpass), development-time; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
-          },
-          {
-            "start_mi": 20.9,
-            "end_mi": 21.4,
-            "lanes": 1,
             "oneway": true,
             "source": "OpenStreetMap lanes tags on the corridor highway ways (Overpass), development-time; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
           },
@@ -9750,33 +8945,6 @@
             "source": "OpenStreetMap lanes tags on the corridor highway ways (Overpass), development-time; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
           }
         ],
-        "toll_events": [
-          {
-            "name": "JFK Memorial Highway toll settlement",
-            "at_mi": 49.2,
-            "road": "I-95 JFK Memorial Highway",
-            "authority": "Maryland Transportation Authority",
-            "method": "ezpass",
-            "amount": 48.0,
-            "estimated": false,
-            "source": "Maryland Transportation Authority toll rate tables, I-95 John F. Kennedy Memorial Highway, 5 axle E-ZPass and video toll, collected northbound only, accessed 2026-10-11: https://mdta.maryland.gov/TollRatesTables",
-            "amount_plate": 63.0,
-            "directions": [
-              "forward"
-            ]
-          },
-          {
-            "name": "Delaware Turnpike toll plaza settlement",
-            "at_mi": 68.5,
-            "road": "I-95 Delaware Turnpike",
-            "authority": "Delaware Department of Transportation",
-            "method": "ezpass",
-            "amount": 10.0,
-            "estimated": false,
-            "source": "Delaware Department of Transportation I-95 Newark toll plaza rates, 5 axle, cash and E-ZPass, accessed 2026-10-11: https://deldot.gov/public.ejs?command=PublicTollRateI95",
-            "amount_plate": 10.0
-          }
-        ],
         "counties": [
           {
             "at_mi": 0.0,
@@ -9821,6 +8989,33 @@
             "osm": "way/38742895 way/43532346 way/71359317 way/628168531 way/628713987 way/1169524853 way/1169524854 way/1169524855 way/1217779398",
             "source": "Name read from the name of bridge outline way 1238892083; span derived by projecting its ways (way/38742895 way/43532346 way/71359317 way/628168531 way/628713987 way/1169524853 way/1169524854 way/1169524855 way/1217779398) onto the leg's archived road, rescaled to leg miles (over the length bar, 5469 ft); no waterway or coastline found under it (assumed dry). OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           }
+        ],
+        "toll_events": [
+          {
+            "name": "JFK Memorial Highway toll settlement",
+            "at_mi": 49.2,
+            "road": "I-95 JFK Memorial Highway",
+            "authority": "Maryland Transportation Authority",
+            "method": "ezpass",
+            "amount": 48.0,
+            "estimated": false,
+            "source": "Maryland Transportation Authority toll rate tables, I-95 John F. Kennedy Memorial Highway, 5 axle E-ZPass and video toll, collected northbound only, accessed 2026-10-11: https://mdta.maryland.gov/TollRatesTables",
+            "amount_plate": 63.0,
+            "directions": [
+              "forward"
+            ]
+          },
+          {
+            "name": "Delaware Turnpike toll plaza settlement",
+            "at_mi": 68.5,
+            "road": "I-95 Delaware Turnpike",
+            "authority": "Delaware Department of Transportation",
+            "method": "ezpass",
+            "amount": 10.0,
+            "estimated": false,
+            "source": "Delaware Department of Transportation I-95 Newark toll plaza rates, 5 axle, cash and E-ZPass, accessed 2026-10-11: https://deldot.gov/public.ejs?command=PublicTollRateI95",
+            "amount_plate": 10.0
+          }
         ]
       },
       "stops": [
@@ -9841,7 +9036,7 @@
           "vehicle_access": "bobtail_only",
           "curation": "curated",
           "vehicle_access_basis": "assumed",
-          "source": "Read: OpenStreetMap node 6765092811 (fuel, name Sunoco, fuel:diesel=yes), OpenStreetMap planet file of 2026-11-16. Type and services derived from those tags; truck access assumed. Leg mile projected onto the leg's archived road.",
+          "source": "Read: OpenStreetMap node 6765092811 (fuel, name Sunoco, fuel:diesel=yes), OpenStreetMap planet file of 2026-11-16. Type and services derived from those tags; truck access assumed. Leg mile projected onto the leg's archived road.; at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates); at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates); at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates); at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates); at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates)",
           "at_mi": 39.3
         },
         {
@@ -9864,7 +9059,7 @@
           "vehicle_access": "tractor_trailer",
           "curation": "curated",
           "vehicle_access_basis": "read",
-          "source": "Read: OpenStreetMap way 220630029 (services, name ONE9 Travel Center, brand=ONE9, hgv=yes), OpenStreetMap planet file of 2026-11-16. Type and services derived from those tags; truck access read from the hgv tag. Leg mile projected onto the leg's archived road.",
+          "source": "Read: OpenStreetMap way 220630029 (services, name ONE9 Travel Center, brand=ONE9, hgv=yes), OpenStreetMap planet file of 2026-11-16. Type and services derived from those tags; truck access read from the hgv tag. Leg mile projected onto the leg's archived road.; at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates); at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates); at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates); at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates); at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates)",
           "at_mi": 50.7
         },
         {
@@ -9883,7 +9078,7 @@
           "vehicle_access": "tractor_trailer",
           "curation": "curated",
           "vehicle_access_basis": "read",
-          "source": "Read: OpenStreetMap way 599092279 (truck parking, hgv=designated), OpenStreetMap planet file of 2026-11-16. Type and services derived from those tags; truck access read from the hgv tag; side derived from the leg's road (it lies right of the eastbound carriageway). Leg mile projected onto the leg's archived road.",
+          "source": "Read: OpenStreetMap way 599092279 (truck parking, hgv=designated), OpenStreetMap planet file of 2026-11-16. Type and services derived from those tags; truck access read from the hgv tag; side derived from the leg's road (it lies right of the eastbound carriageway). Leg mile projected onto the leg's archived road.; at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates); at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates); at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates); at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates); at_mi derived 2026-11-05: the old mile's point on the old road, projected onto the rerouted Valhalla truck geometry (the stop has no coordinates)",
           "at_mi": 54.0
         }
       ],
@@ -9907,7 +9102,64 @@
         }
       ],
       "rerouted": true,
-      "detour_for": "Fort McHenry Tunnel"
+      "detour_for": "Fort McHenry Tunnel",
+      "route_avoid": [
+        {
+          "lat": 39.339077,
+          "lon": -76.515009,
+          "note": "Express Toll Lanes (toll=yes), OpenStreetMap way 50813946, read from the planet file of 2026-11-30: a tolled or carpool roadway beside the general lanes, left out of the route (director ruling 2026-12-09: routes ride the general lanes)."
+        },
+        {
+          "lat": 39.375646,
+          "lon": -76.452443,
+          "note": "Express Toll Lanes (toll=yes), OpenStreetMap way 264207140, read from the planet file of 2026-11-30: a tolled or carpool roadway beside the general lanes, left out of the route (director ruling 2026-12-09: routes ride the general lanes)."
+        },
+        {
+          "lat": 39.385819,
+          "lon": -76.442022,
+          "note": "Express Toll Lanes (toll=yes), OpenStreetMap way 312074393, read from the planet file of 2026-11-30: a tolled or carpool roadway beside the general lanes, left out of the route (director ruling 2026-12-09: routes ride the general lanes)."
+        },
+        {
+          "lat": 39.373137,
+          "lon": -76.455372,
+          "note": "Express Toll Lanes (toll=yes), OpenStreetMap way 400084807, read from the planet file of 2026-11-30: a tolled or carpool roadway beside the general lanes, left out of the route (director ruling 2026-12-09: routes ride the general lanes)."
+        },
+        {
+          "lat": 39.351323,
+          "lon": -76.496263,
+          "note": "Express Toll Lanes (toll=yes), OpenStreetMap way 730415648, read from the planet file of 2026-11-30: a tolled or carpool roadway beside the general lanes, left out of the route (director ruling 2026-12-09: routes ride the general lanes)."
+        },
+        {
+          "lat": 39.351409,
+          "lon": -76.496444,
+          "note": "Express Toll Lanes (toll=yes), OpenStreetMap way 730415651, read from the planet file of 2026-11-30: a tolled or carpool roadway beside the general lanes, left out of the route (director ruling 2026-12-09: routes ride the general lanes)."
+        },
+        {
+          "lat": 39.364348,
+          "lon": -76.471844,
+          "note": "Express Toll Lanes (toll=yes), OpenStreetMap way 730416703, read from the planet file of 2026-11-30: a tolled or carpool roadway beside the general lanes, left out of the route (director ruling 2026-12-09: routes ride the general lanes)."
+        },
+        {
+          "lat": 39.3784,
+          "lon": -76.450062,
+          "note": "Express Toll Lanes (toll=yes), OpenStreetMap way 732184053, read from the planet file of 2026-11-30: a tolled or carpool roadway beside the general lanes, left out of the route (director ruling 2026-12-09: routes ride the general lanes)."
+        },
+        {
+          "lat": 39.380161,
+          "lon": -76.448202,
+          "note": "Express Toll Lanes (toll=yes), OpenStreetMap way 734224557, read from the planet file of 2026-11-30: a tolled or carpool roadway beside the general lanes, left out of the route (director ruling 2026-12-09: routes ride the general lanes)."
+        },
+        {
+          "lat": 39.441966,
+          "lon": -76.344085,
+          "note": "Express Toll Lanes (toll=yes), OpenStreetMap way 1301085008, read from the planet file of 2026-11-30: a tolled or carpool roadway beside the general lanes, left out of the route (director ruling 2026-12-09: routes ride the general lanes)."
+        },
+        {
+          "lat": 39.425265,
+          "lon": -76.392839,
+          "note": "Express Toll Lanes (toll=yes), OpenStreetMap way 1301085011, read from the planet file of 2026-11-30: a tolled or carpool roadway beside the general lanes, left out of the route (director ruling 2026-12-09: routes ride the general lanes)."
+        }
+      ]
     },
     {
       "from": "baltimore_md_us",

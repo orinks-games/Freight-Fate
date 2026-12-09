@@ -27,6 +27,17 @@
 //! `--check` compares the Interstate-named detours of 5 miles or more with a
 //! baseline file (one `leg from_mi to_mi miles` line each) and fails when
 //! their miles grow or a new one appears; see [`check`].
+//!
+//! A second pass finds where a leg rides an optional tolled or carpool
+//! roadway beside its road's free general lanes (I 30 TEXpress, the Katy
+//! Freeway's toll lanes): a way the line is on, within 20 m, that is one by
+//! its tags (see [`managed_road`]), carrying the leg's number or none, with
+//! a free way of the leg's road of the same class (freeway or not) within
+//! 60 m. These ways carry the leg's
+//! number, so the first rule never sees them. The game's routes ride the
+//! general lanes (director ruling, 2026-12-09): the check fails on a leg
+//! with such a stretch that the baseline does not list as `managed leg
+//! from_mi to_mi miles`, or on more miles than it lists.
 
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::path::PathBuf;
@@ -58,6 +69,11 @@ const ALONG_REACH: i64 = 3;
 pub const ALONGSIDE_SHARE: f64 = 0.8;
 /// A run that starts or ends this close to a leg end is a city approach.
 const END_MI: f64 = 1.0;
+/// The managed-roadway pass: the way the line rides is the nearest one
+/// within this distance (express lanes run 10 to 30 m from the general
+/// lanes), and a stretch needs this many samples in a row.
+const MANAGED_NEAR_M: f64 = 20.0;
+const MANAGED_MIN_SAMPLES: usize = 2;
 
 pub const BASELINE: &str = "crates/ff-tools/data/audit_routes_baseline.txt";
 
@@ -118,8 +134,91 @@ pub fn name_parts(highway: &str) -> Vec<String> {
         .collect()
 }
 
+/// Motorway and trunk ways are one class for the managed pass: a toll
+/// road's free frontage roads (Austin's 290 Toll, the Tomball Tollway) are
+/// not general lanes beside it.
+fn freeway(highway: &str) -> bool {
+    matches!(highway.trim_end_matches("_link"), "motorway" | "trunk")
+}
+
+/// What a way's tags say about it being a managed roadway.
+#[derive(Debug, Clone, Copy, Default)]
+pub struct WayTags<'a> {
+    pub route_ref: &'a str,
+    pub name: &'a str,
+    pub toll: &'a str,
+    pub hov: &'a str,
+    /// `access`, `motor_vehicle` and `hgv`: "no" on a roadway open only by
+    /// permit, pass or time of day.
+    pub closed: bool,
+}
+
+/// Whether a way is an optional tolled or carpool roadway beside free
+/// general lanes of the same road (director ruling, 2026-12-09).
+///
+/// It must look like one: a `ref` with a word after the route number
+/// ("I 30 TEXpress", "I 10 Toll", "I 25 EXPR"), a name with "Express",
+/// "TEXpress", "HOV", "HOT", "Toll Lanes" or "Managed Lanes", or
+/// `hov=designated`. And it must be one: tolled (`toll=yes`), a carpool way
+/// (`hov` designated or a lane), closed to plain traffic (`access`,
+/// `motor_vehicle` or `hgv` no), or named for its toll or carpool rule
+/// ("Toll", "HOV", "HOT"). A suffix alone is not enough: Iowa's I-80
+/// express lanes at Council Bluffs and New Jersey's I-78 and I-80 express
+/// roadways are free and open to trucks. "Expressway", "Tollway" and a
+/// "Roadway" (the New Jersey Turnpike's inner and outer roadways) never
+/// count.
+pub fn managed_road(t: WayTags) -> bool {
+    const SUFFIX: &[&str] = &[
+        "express",
+        "texpress",
+        "texp",
+        "expr",
+        "toll",
+        "hov",
+        "hot",
+        "managed",
+        "expresslanes",
+    ];
+    let words = |text: &str| -> Vec<String> {
+        text.split(|c: char| !c.is_ascii_alphanumeric())
+            .filter(|w| !w.is_empty())
+            .map(str::to_lowercase)
+            .collect()
+    };
+    let suffixes: Vec<String> = t
+        .route_ref
+        .split(';')
+        .flat_map(|part| {
+            let w = words(part);
+            match w.iter().position(|x| x.chars().any(|c| c.is_ascii_digit())) {
+                Some(num) => w[num + 1..].to_vec(),
+                None => Vec::new(),
+            }
+        })
+        .filter(|x| SUFFIX.contains(&x.as_str()))
+        .collect();
+    let n = words(t.name);
+    let named = |list: &[&str]| n.iter().any(|x| list.contains(&x.as_str()));
+    let lanes = n
+        .windows(2)
+        .any(|p| p[1] == "lanes" && matches!(p[0].as_str(), "toll" | "managed" | "express"));
+    let hov = matches!(t.hov, "designated" | "lane");
+    let looks = !suffixes.is_empty()
+        || named(&["express", "texpress", "expresslanes", "hov", "hot"])
+        || lanes
+        || hov;
+    let rule_in_name = named(&["toll", "hov", "hot"])
+        || suffixes
+            .iter()
+            .any(|x| matches!(x.as_str(), "toll" | "hov" | "hot"));
+    let is = t.toll == "yes" || hov || t.closed || rule_in_name;
+    !named(&["roadway"]) && looks && is
+}
+
 struct Road {
     id: i64,
+    /// An express or managed roadway (see [`managed_road`]).
+    managed: bool,
     route_ref: String,
     name: String,
     highway: String,
@@ -230,6 +329,44 @@ impl Index {
         (false, best.map(|b| b.1))
     }
 
+    /// The nearest way within 20 m, if it is an express or managed roadway
+    /// of the leg's own road (its number, or no number at all) with a way of
+    /// the leg's road that is not one within 60 m: the general lanes the
+    /// leg should be on.
+    fn managed_at(&self, lat: f64, lon: f64, shield: &[&str], names: &[String]) -> Option<u32> {
+        let coslat = lat.to_radians().cos();
+        let mut best: Option<(f64, u32)> = None;
+        for c in geo::around(geo::cell(lat, lon)) {
+            for &(ri, si) in self.grid.get(&c).into_iter().flatten() {
+                let road = &self.roads[ri as usize];
+                let si = si as usize;
+                let d = geo::seg_dist_m(lat, lon, road.coords[si], road.coords[si + 1], coslat);
+                if d <= MANAGED_NEAR_M && best.is_none_or(|(bd, bi)| d < bd || (d == bd && ri < bi))
+                {
+                    best = Some((d, ri));
+                }
+            }
+        }
+        let ri = best?.1;
+        let road = &self.roads[ri as usize];
+        if !road.managed || !(road.route_ref.is_empty() || road.carries(shield, names)) {
+            return None;
+        }
+        let general = geo::around(geo::cell(lat, lon)).into_iter().any(|c| {
+            self.grid.get(&c).into_iter().flatten().any(|&(rj, sj)| {
+                let other = &self.roads[rj as usize];
+                let sj = sj as usize;
+                !other.managed
+                    && freeway(&other.highway) == freeway(&road.highway)
+                    && !other.highway.ends_with("_link")
+                    && other.carries(shield, names)
+                    && geo::seg_dist_m(lat, lon, other.coords[sj], other.coords[sj + 1], coslat)
+                        <= NEAR_M
+            })
+        });
+        general.then_some(ri)
+    }
+
     /// A way of the leg's own road within about 3 km, if there is one.
     fn alongside(&self, tokens: &[Token], lat: f64, lon: f64) -> Option<i64> {
         let (cy, cx) = along_cell(lat, lon);
@@ -289,6 +426,9 @@ pub struct RunOff {
     pub at_leg_end: bool,
     /// Matched by name, the leg's highway holding no number.
     pub by_name: bool,
+    /// A stretch on an express or managed roadway that carries the leg's
+    /// number, not a stretch off the road.
+    pub managed: bool,
 }
 
 impl RunOff {
@@ -299,7 +439,7 @@ impl RunOff {
 
     /// Off a named road that runs alongside, away from the leg's ends.
     pub fn detour(&self) -> bool {
-        self.alongside >= ALONGSIDE_SHARE && !self.at_leg_end
+        !self.managed && self.alongside >= ALONGSIDE_SHARE && !self.at_leg_end
     }
 
     fn json(&self) -> serde_json::Value {
@@ -315,6 +455,7 @@ impl RunOff {
             "named_ways": self.named_ways,
             "at_leg_end": self.at_leg_end,
             "by_name": self.by_name,
+            "managed": self.managed,
         })
     }
 }
@@ -392,6 +533,69 @@ fn audit_leg(index: &Index, id: &str, hw: &str, miles: f64, line: &LegLine) -> V
             named_ways,
             at_leg_end: from_mi < END_MI || to_mi > miles - END_MI,
             by_name: shield.is_empty(),
+            managed: false,
+        });
+    }
+    runs.extend(managed_runs(index, id, hw, miles, &samples));
+    runs
+}
+
+/// Stretches whose samples ride an express or managed roadway.
+fn managed_runs(
+    index: &Index,
+    id: &str,
+    hw: &str,
+    miles: f64,
+    samples: &[(f64, f64, f64, bool, Option<u32>)],
+) -> Vec<RunOff> {
+    let shield = digit_groups(hw);
+    let names = name_parts(hw);
+    let on: Vec<Option<u32>> = samples
+        .iter()
+        .map(|s| index.managed_at(s.1, s.2, &shield, &names))
+        .collect();
+    let mut runs = Vec::new();
+    let mut i = 0;
+    while i < on.len() {
+        if on[i].is_none() {
+            i += 1;
+            continue;
+        }
+        let s = i;
+        while i < on.len() && on[i].is_some() {
+            i += 1;
+        }
+        if i - s < MANAGED_MIN_SAMPLES {
+            continue;
+        }
+        let mut ways: BTreeMap<u32, usize> = BTreeMap::new();
+        for ri in on[s..i].iter().flatten() {
+            *ways.entry(*ri).or_default() += 1;
+        }
+        let mut rides: Vec<(u32, usize)> = ways.into_iter().collect();
+        rides.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));
+        let (from_mi, to_mi) = (samples[s].0, samples[i - 1].0);
+        runs.push(RunOff {
+            leg: id.to_string(),
+            highway: hw.to_string(),
+            from_mi,
+            to_mi,
+            miles: to_mi - from_mi,
+            nearest: rides
+                .iter()
+                .take(3)
+                .map(|&(ri, n)| (index.roads[ri as usize].label(), n))
+                .collect(),
+            alongside: 1.0,
+            rides_ways: rides
+                .iter()
+                .take(5)
+                .map(|&(ri, _)| index.roads[ri as usize].id)
+                .collect(),
+            named_ways: Vec::new(),
+            at_leg_end: from_mi < END_MI || to_mi > miles - END_MI,
+            by_name: false,
+            managed: true,
         });
     }
     runs
@@ -431,6 +635,15 @@ fn read_roads(pbfs: &[PathBuf]) -> Result<Vec<Road>> {
                 .join(" | ");
             Road {
                 id: w.id,
+                managed: managed_road(WayTags {
+                    route_ref: &route_ref,
+                    name: &get("name"),
+                    toll: &get("toll"),
+                    hov: &get("hov"),
+                    closed: ["access", "motor_vehicle", "hgv"]
+                        .iter()
+                        .any(|k| get(k) == "no"),
+                }),
                 digits: digit_groups(&route_ref)
                     .into_iter()
                     .map(str::to_string)
@@ -481,16 +694,18 @@ pub fn audit(run: &Run, pbfs: &[PathBuf], only: &Only) -> Result<Vec<RunOff>> {
     Ok(runs)
 }
 
-/// The check's subject: Interstate-named detours of 5 miles or more.
+/// The check's subject: Interstate-named detours of 5 miles or more, and
+/// every stretch on an express or managed roadway.
 pub fn held(runs: &[RunOff]) -> Vec<&RunOff> {
     runs.iter()
-        .filter(|r| r.interstate() && r.detour() && r.miles >= REPORT_MI)
+        .filter(|r| r.managed || (r.interstate() && r.detour() && r.miles >= REPORT_MI))
         .collect()
 }
 
 pub fn baseline_line(r: &RunOff) -> String {
     format!(
-        "{} {:.1} {:.1} {:.1}",
+        "{}{} {:.1} {:.1} {:.1}",
+        if r.managed { "managed " } else { "" },
         r.leg,
         round(r.from_mi, 1),
         round(r.to_mi, 1),
@@ -508,14 +723,25 @@ pub fn check(runs: &[RunOff], baseline: &str) -> (Vec<String>, bool) {
             continue;
         }
         let mut parts = line.split_whitespace();
-        let (Some(leg), Some(mi)) = (parts.next(), parts.last()) else {
+        let (Some(mut leg), Some(mi)) = (parts.next(), parts.clone().last()) else {
             continue;
         };
-        *base.entry(leg.to_string()).or_default() += mi.parse::<f64>().unwrap_or(0.0);
+        let mut key = leg.to_string();
+        if leg == "managed" {
+            let Some(l) = parts.next() else { continue };
+            leg = l;
+            key = format!("managed {leg}");
+        }
+        *base.entry(key).or_default() += mi.parse::<f64>().unwrap_or(0.0);
     }
     let mut now: BTreeMap<String, f64> = BTreeMap::new();
     for r in held(runs) {
-        *now.entry(r.leg.clone()).or_default() += round(r.miles, 1);
+        let key = if r.managed {
+            format!("managed {}", r.leg)
+        } else {
+            r.leg.clone()
+        };
+        *now.entry(key).or_default() += round(r.miles, 1);
     }
     let mut out = Vec::new();
     let mut ok = true;
@@ -523,7 +749,10 @@ pub fn check(runs: &[RunOff], baseline: &str) -> (Vec<String>, bool) {
         match base.get(leg) {
             None => {
                 ok = false;
-                out.push(format!("NEW  {leg}: {mi:.1} miles off its named road"));
+                out.push(match leg.strip_prefix("managed ") {
+                    Some(l) => format!("NEW  {l}: {mi:.1} miles on an express or managed roadway"),
+                    None => format!("NEW  {leg}: {mi:.1} miles off its named road"),
+                });
             }
             Some(b) if *mi > b + 0.5 => {
                 ok = false;
@@ -539,12 +768,22 @@ pub fn check(runs: &[RunOff], baseline: &str) -> (Vec<String>, bool) {
             ));
         }
     }
-    let (n, b) = (now.values().sum::<f64>(), base.values().sum::<f64>());
+    let sum = |m: &BTreeMap<String, f64>, managed: bool| -> (usize, f64) {
+        let v: Vec<f64> = m
+            .iter()
+            .filter(|(k, _)| k.starts_with("managed ") == managed)
+            .map(|(_, v)| *v)
+            .collect();
+        (v.len(), v.iter().sum())
+    };
+    let ((nl, n), (bl, b)) = (sum(&now, false), sum(&base, false));
     out.push(format!(
-        "{} Interstate-named legs, {n:.1} miles off their road in detours of {REPORT_MI} miles \
-         or more (baseline {b:.1} on {} legs).",
-        now.len(),
-        base.len()
+        "{nl} Interstate-named legs, {n:.1} miles off their road in detours of {REPORT_MI} miles \
+         or more (baseline {b:.1} on {bl} legs)."
+    ));
+    let ((nl, n), (bl, b)) = (sum(&now, true), sum(&base, true));
+    out.push(format!(
+        "{nl} legs, {n:.1} miles on express or managed roadways (baseline {b:.1} on {bl} legs)."
     ));
     (out, ok)
 }
@@ -624,6 +863,24 @@ pub fn main(argv: &[String]) -> Result<i32> {
             if r.by_name { "  [by name]" } else { "" }
         );
     }
+    let managed: Vec<&RunOff> = runs.iter().filter(|r| r.managed).collect();
+    println!(
+        "{} stretches on express or managed roadways:",
+        managed.len()
+    );
+    for r in managed {
+        let on: Vec<&str> = r.nearest.iter().map(|(n, _)| n.as_str()).collect();
+        println!(
+            "{}  {}  {:.1} to {:.1} ({:.1} mi)  on {}  ways {:?}",
+            r.leg,
+            r.highway,
+            r.from_mi,
+            r.to_mi,
+            r.miles,
+            on.join("; "),
+            r.rides_ways
+        );
+    }
     println!("(dry run: audit-routes writes nothing to the map)");
     Ok(0)
 }
@@ -652,6 +909,15 @@ mod tests {
     fn road(route_ref: &str, coords: Vec<(f64, f64)>) -> Road {
         Road {
             id: 0,
+            managed: managed_road(WayTags {
+                route_ref,
+                toll: if route_ref.contains("TEXpress") {
+                    "yes"
+                } else {
+                    ""
+                },
+                ..WayTags::default()
+            }),
             route_ref: route_ref.into(),
             name: String::new(),
             highway: "motorway".into(),
@@ -665,14 +931,105 @@ mod tests {
     }
 
     #[test]
+    fn express_and_toll_lanes_are_managed_roadways() {
+        let m = |route_ref: &str, name: &str, hov: &str, toll: &str| {
+            managed_road(WayTags {
+                route_ref,
+                name,
+                hov,
+                toll,
+                closed: false,
+            })
+        };
+        assert!(m("I 30 TEXpress", "I 30 TEXpress", "", "yes"));
+        assert!(m("I 35E TEXP", "35Express", "", "yes"));
+        assert!(m("I 10 Toll", "Katy Tollway", "", "yes"));
+        assert!(m("I 25 EXPR", "", "", "yes"));
+        assert!(m("I 10 HOV", "", "", ""));
+        assert!(m("", "LBJ TEXpress", "", "yes"));
+        assert!(m("", "", "designated", ""));
+        assert!(m("", "US 59 (Eastex Freeway) HOV/HOT lane", "", ""));
+        assert!(m("", "Express Toll Lanes", "", ""));
+        // A suffix or a name alone: free express roadways open to trucks.
+        assert!(!m("I 80 Expr", "", "", ""));
+        assert!(!m("I 78 EXPR", "", "", ""));
+        assert!(!m("401", "Highway 401 Express", "", ""));
+        assert!(!m("I 86;NY 17", "Southern Tier Expressway", "", ""));
+        assert!(!m(
+            "I 88;IL 110",
+            "Ronald Reagan Memorial Tollway",
+            "",
+            "yes"
+        ));
+        assert!(!m("I 90", "New York State Thruway", "", "yes"));
+        assert!(!m("I 35E", "Stemmons Freeway", "", ""));
+        assert!(!m(
+            "I 95;NJTP",
+            "New Jersey Turnpike Express Roadway",
+            "",
+            "yes"
+        ));
+        assert!(managed_road(WayTags {
+            route_ref: "I 5 Express",
+            closed: true,
+            ..WayTags::default()
+        }));
+    }
+
+    #[test]
+    fn a_leg_on_express_lanes_is_held() {
+        // I-30's general lanes and its TEXpress lanes 15 m apart; the line
+        // rides the express lanes from mile 4 to mile 6.
+        let mi = |m: f64| 32.7 + m / 69.05;
+        let off = 15.0 / 111_320.0 / 32.7f64.to_radians().cos();
+        let line = LegLine::new(
+            (0..=100)
+                .map(|i| {
+                    let m = i as f64 / 10.0;
+                    let lon = if (4.0..=6.0).contains(&m) {
+                        -97.0 + off
+                    } else {
+                        -97.0
+                    };
+                    (mi(m), lon)
+                })
+                .collect(),
+        );
+        let roads = vec![
+            road("I 30", vec![(mi(0.0), -97.0), (mi(10.0), -97.0)]),
+            road(
+                "I 30 TEXpress",
+                vec![(mi(3.9), -97.0 + off), (mi(6.1), -97.0 + off)],
+            ),
+        ];
+        let cells = geo::corridor_cells(std::iter::once(&line));
+        let tokens: HashSet<Token> = ref_tokens("I-30").into_iter().collect();
+        let index = Index::build(roads, &cells, &tokens);
+        let runs = audit_leg(&index, "a:b", "I-30", 10.0, &line);
+        let managed: Vec<&RunOff> = runs.iter().filter(|r| r.managed).collect();
+        assert_eq!(managed.len(), 1, "{runs:?}");
+        assert!((managed[0].from_mi - 4.0).abs() < 0.3, "{runs:?}");
+        assert!(!runs.iter().any(|r| r.detour()), "{runs:?}");
+        let (lines, ok) = check(&runs, "");
+        assert!(!ok, "{lines:?}");
+        let (lines, ok) = check(&runs, &baseline_line(managed[0]));
+        assert!(ok, "{lines:?}");
+    }
+
+    #[test]
     fn a_parallel_road_is_a_detour_run() {
         // A 20-mile road due north. I-94 runs beside it 40 m off for the
         // first and last five miles; the middle ten miles ride US 41 with
         // I-94 2 km away.
         let mi = |m: f64| 42.0 + m / 69.05;
         let line = LegLine::new((0..=200).map(|i| (mi(i as f64 / 10.0), -88.0)).collect());
+        // Ways carry a node every few hundred metres, as mapped roads do.
         let i94 = |a: f64, b: f64, off: f64| {
-            road("I 94", vec![(mi(a), -88.0 + off), (mi(b), -88.0 + off)])
+            let n = ((b - a) * 5.0) as usize;
+            let pts = (0..=n)
+                .map(|k| (mi(a + (b - a) * k as f64 / n as f64), -88.0 + off))
+                .collect();
+            road("I 94", pts)
         };
         let roads = vec![
             i94(0.0, 5.0, 0.0005),
@@ -691,7 +1048,7 @@ mod tests {
             "{r:?}"
         );
         assert_eq!(r.nearest[0].0, "US 41");
-        assert!(r.detour() && r.interstate());
+        assert!(r.detour() && r.interstate(), "{r:?}");
         let (lines, ok) = check(&runs, "");
         assert!(!ok, "{lines:?}");
         let (_, ok) = check(&runs, &baseline_line(r));

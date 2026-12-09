@@ -204,6 +204,18 @@ pub fn route_via(leg: &Value) -> Vec<(f64, f64)> {
         .collect()
 }
 
+/// The curated `route_avoid` points, as `(lat, lon)`: each lies on a
+/// roadway the leg must not use (an express or carpool lane beside the
+/// general lanes), and the router leaves out the road nearest it.
+pub fn route_avoid(leg: &Value) -> Vec<(f64, f64)> {
+    leg.get("route_avoid")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+        .filter_map(|p| Some((p.get("lat")?.as_f64()?, p.get("lon")?.as_f64()?)))
+        .collect()
+}
+
 /// The legs named on the command line, `;`-separated or repeated.
 pub fn wanted_legs(values: &[String]) -> Vec<String> {
     let mut out: Vec<String> = Vec::new();
