@@ -306,10 +306,12 @@ fn town_drive(a: &str, b: &str, from_mi: f64, to_mi: f64) {
     println!("  END damage {damage:.2} cargo {cargo:.2}");
 }
 
-/// Brief 8's two town drives, through the towns the agency zones serve.
+/// The town drives of briefs 8 and 8b, through the towns the agency zones
+/// serve: Hamilton, La Crosse, and China on I-10.
 #[test]
 #[ignore = "measurement: run by name with --ignored --nocapture"]
 fn ledger_town_drives() {
     town_drive("lampasas_tx_us", "stephenville_tx_us", 38.0, 47.0);
     town_drive("great_bend_ks_us", "hays_ks_us", 30.0, 41.0);
+    town_drive("new_orleans_la_us", "houston_tx_us", 272.0, 280.0);
 }
