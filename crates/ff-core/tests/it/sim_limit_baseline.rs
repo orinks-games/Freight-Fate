@@ -13,6 +13,7 @@ use std::collections::BTreeMap;
 use std::sync::Arc;
 
 use ff_core::data::world_models::Route;
+use ff_core::data::world_parsing::is_agency_read;
 use ff_core::sim::through_town::ThroughTownKind;
 use ff_core::sim::trip::{Trip, TripOptions};
 use ff_core::sim::trip_models::highway_class;
@@ -108,7 +109,10 @@ fn report(section: &str, measured: &BTreeMap<String, f64>) {
 /// Over every leg, driven alone: the open-road miles under 49 mph by
 /// country and road class, and the open-road miles under 49 that lie
 /// before a leg's first posting when that posting is under 49 (stage 1's
-/// cause A). The definitions are the map cause probe's, unchanged.
+/// cause A). The definitions are the map cause probe's, with one change
+/// (brief 8b, 2026-12-09): a mile whose posting is an agency reading, or a
+/// zone derived from agency readings, is not counted. An agency vouched for
+/// that number, so it is not a suspect.
 #[test]
 #[cfg_attr(
     not(feature = "slow-tests"),
@@ -138,7 +142,11 @@ fn open_road_miles_under_49_hold_their_baseline() {
         let key = format!("{country} | {class}");
         let mut m = OPEN_ROAD_MI + STEP_MI / 2.0;
         while m < total - OPEN_ROAD_MI {
-            if trip.corridor_limit_at(m) < LOW_MPH {
+            let vouched = samples
+                .iter()
+                .rfind(|s| s.at_mi <= m)
+                .is_some_and(is_agency_read);
+            if !vouched && trip.corridor_limit_at(m) < LOW_MPH {
                 *by_class.entry(key.clone()).or_default() += STEP_MI;
                 let first_is_low = samples
                     .first()
