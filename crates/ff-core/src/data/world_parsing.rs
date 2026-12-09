@@ -30,9 +30,11 @@ mod advisory;
 mod limits;
 mod pyval;
 mod records;
+mod volume_screen;
 pub use limits::*;
 pub use pyval::*;
 pub use records::*;
+pub use volume_screen::{screen_lone_dips, LONE_DIP_RATIO, NEIGHBOURS_AGREE};
 
 fn contains_marker(lowered: &str, markers: &[&str]) -> bool {
     markers.iter().any(|marker| lowered.contains(marker))

@@ -136,6 +136,8 @@
 
 ### Changed
 
+- **Ontario, Quebec, New Brunswick and Prince Edward Island traffic now follows real counts.** Highway 401 near Toronto is busy, and northern roads are quiet.
+- **Two-lane highways in Canada and Alaska now have one lane each way.** Twinned highways like Calgary to Edmonton no longer drop to one lane.
 - **The Thousand Islands Bridge toll is now 18.50 dollars for five axles.** The Ivy Lea booth in Canada says the Canadian price, 23.75 dollars.
 - **Knik-Goose Bay Road now has Alaska's spring weight limit.** From April 20 to June 8, heavy loads cannot take it to Port MacKenzie.
 - **Carrier dispatch boards now honor their minimum haul distance.**
@@ -205,6 +207,10 @@
 
 - **Port container loads now name the flatbed trailer you hook up.** The load card no longer lists a container chassis.
 - **A refused career now says why.** You hear that it was saved by version 1.9.5 or earlier, or was edited.
+- **Canadian streets now say Route or Highway before a route number, as exits do.** A regional road number the game cannot confirm is left out.
+- **Many Ontario exits now name the road instead of a bare number.** Hamilton's exit 70 says King Street West.
+- **Exit lines no longer give a compass direction as a place.** "Toward East" is gone, and the direction stays with its road.
+- **New Brunswick exits say a road's direction once.** Route 105 North Nord is now Route 105 North.
 - **The nearest town key no longer names a town across wide water with no bridge.** It names the nearest town on your side.
 - **Manitoba Highway 6 no longer offers fuel at Ponton.** The station burned in 2018; Wabowden has the only diesel between Grand Rapids and Thompson.
 - **Unnamed truck lots are named for the nearest town.** Lots near Pembina and Nanton no longer carry the name of a distant city.
