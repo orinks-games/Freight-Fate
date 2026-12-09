@@ -7141,7 +7141,9 @@ a carrier slice (owner, 2026-10-26).
       Dauphin on the truck routes (Highways 6, 68 and 5; 10, 16 and 5),
       because Highway 10 through Riding Mountain National Park is closed
       to trucks; Ashern reaches The Pas on 6, 60 and 10; The Pas and Flin
-      Flon each reach Thompson on Highway 39.
+      Flon each reach Thompson on Highway 39. Thompson has no named freight
+      site in OpenStreetMap (its pins are unnamed industrial land and the
+      CN yard).
 - [ ] (Found along the way) Northern Manitoba after brief 1: Highways 39,
       60 and 6/68 have no 10-hour stop with a source (the longest stretch
       without diesel is The Pas to Thompson, about 145 miles, Wanless to
