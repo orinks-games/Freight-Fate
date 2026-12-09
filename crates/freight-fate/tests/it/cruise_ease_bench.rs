@@ -102,6 +102,9 @@ pub struct EaseOutcome {
     pub warning_lead_mi: Option<f64>,
     pub signs: Vec<SignArrival>,
     pub overspeed_warned: bool,
+    /// The most cruise held from the start of the ease to the first sign:
+    /// over the first sign's hold speed means the cap let go on the way.
+    pub max_held_after_ease_mph: f64,
     pub over_limit_accrued: bool,
     /// Real seconds into the run of each "easing" line.
     pub easing_lines: Vec<(f64, String)>,
@@ -242,6 +245,10 @@ pub fn measure(case: &EaseCase) -> EaseOutcome {
                     d.trip.facility_approach_start_mi(),
                 )
             });
+        }
+        if out.ease_mi.is_some() && arrived[0].is_none() {
+            let held = harness.read_drive(|d| d.cruise_held_mph.unwrap_or(0.0));
+            out.max_held_after_ease_mph = out.max_held_after_ease_mph.max(held);
         }
         if capped && out.ease_mi.is_none() {
             out.ease_mi = Some(pos);
