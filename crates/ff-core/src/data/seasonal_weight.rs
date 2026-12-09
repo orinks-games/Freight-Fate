@@ -322,7 +322,10 @@ mod tests {
             ("skagway_ak_us", "whitehorse_yt_ca"),
             ("haines_ak_us", "haines_junction_yt_ca"),
         ] {
-            assert!(active_restriction(a, b, hours(5, 1, 12.0)).is_none(), "{a} {b}");
+            assert!(
+                active_restriction(a, b, hours(5, 1, 12.0)).is_none(),
+                "{a} {b}"
+            );
         }
     }
 

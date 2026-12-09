@@ -41,7 +41,8 @@ use crate::util::{self, Result};
 use crate::world::layers::pbf_paths;
 use crate::world::osm::pbf::extract_date;
 
-const USAGE: &str = "usage: facility-endpoints --pbf FILE --country CA [--province ON;QC] \
+const USAGE: &str =
+    "usage: facility-endpoints --pbf FILE --country CA|US [--province ON;QC] [--city KEY;KEY] \
                      [--radius-mi 6.4] [--accessed YYYY-MM-DD] [--extract-date YYYY-MM-DD] \
                      [--only ID;ID] [--output FILE] [--rebuild] [--unmatched-report FILE] \
                      [--write]";
@@ -611,6 +612,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
                 "pbf",
                 "country",
                 "province",
+                "city",
                 "radius-mi",
                 "accessed",
                 "extract-date",
@@ -638,6 +640,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
         countries: split_list(args.all("country")),
         provinces: split_list(args.all("province")),
         only_ids: split_list(args.all("only")),
+        cities: split_list(args.all("city")),
     };
     if sel.countries.is_empty() && sel.provinces.is_empty() {
         return Err(format!("--country or --province is required\n{USAGE}"));
@@ -772,7 +775,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
             "accessed" => accessed.as_str(),
             "extract_file" => extract_name.as_str(),
             "extract_date" => extract_day.as_str(),
-            "family" => "OpenStreetMap Geofabrik Canada extract plus checked-in world facilities",
+            "family" => "OpenStreetMap extract plus checked-in world facilities",
             "radius_mi" => radius_mi,
             "provinces" => str_values(provinces.iter().cloned()),
             "facilities" => count("facilities"),

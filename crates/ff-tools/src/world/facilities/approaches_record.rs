@@ -142,6 +142,13 @@ pub trait Router {
     fn exit_fields(&self, _t: &ApproachTarget) -> Object {
         Object::new()
     }
+
+    /// The street detail of a chain baked before the street detail was,
+    /// read back off the map (`chain_match.rs`): `segments`, `driveway` and
+    /// `street_counts`, or `failure`. `None` when this router has no map.
+    fn match_chain(&self, _t: &ApproachTarget, _recorded: &[Value]) -> Option<Value> {
+        None
+    }
 }
 
 /// The router with no road graph behind it: every target is left unattempted
