@@ -207,6 +207,9 @@
 - **Forty-two legs move out of express toll lanes and carpool lanes.** They use the regular lanes beside them.
 - **Seven legs near Indianapolis, Spokane and Texarkana no longer pass under a bridge too low for the truck.**
 - **Three legs are renamed for the roads they follow.** Cleveland to Chicago is I-80 / I-90 and pays the Chicago Skyway toll, New York to Boston is I-95 / I-84 / I-90, and Coral Springs to Palm Bay is Florida's Turnpike / I-95.
+- **Many Ontario exits now name the road instead of a bare number.** Hamilton's exit 70 says King Street West.
+- **Exit lines no longer give a compass direction as a place.** "Toward East" is gone, and the direction stays with its road.
+- **New Brunswick exits say a road's direction once.** Route 105 North Nord is now Route 105 North.
 - **The nearest town key no longer names a town across wide water with no bridge.** It names the nearest town on your side.
 - **Manitoba Highway 6 no longer offers fuel at Ponton.** The station burned in 2018; Wabowden has the only diesel between Grand Rapids and Thompson.
 - **Unnamed truck lots are named for the nearest town.** Lots near Pembina and Nanton no longer carry the name of a distant city.
