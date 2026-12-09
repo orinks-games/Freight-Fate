@@ -45078,6 +45078,16 @@
             "to_mi": 1.03
           },
           {
+            "name": "North Fork Payette River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 1.0,
+            "spoken": "Crossing the North Fork Payette River",
+            "lat": 44.91219,
+            "lon": -116.11888,
+            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 1526487642 (North Fork Payette River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Little Salmon River",
             "category": "river",
             "kind": "point",

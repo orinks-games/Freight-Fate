@@ -894,17 +894,48 @@ impl Catalog {
     }
 }
 
-/// Replace a leg's water records, keeping every other landmark.
-pub fn merge(corridor: &mut Object, water: Vec<Value>) -> bool {
+/// Whether a landmark record is one this tool wrote.
+fn written_here(lm: &Value) -> bool {
+    lm.get("source")
+        .and_then(Value::as_str)
+        .is_some_and(|s| s.contains("read from the OpenStreetMap tags of"))
+}
+
+/// Replace a leg's water records, keeping every other landmark. A river
+/// record an earlier tool placed (`osm-landmarks`) whose name this run never
+/// met on the leg (`judged`: every candidate's name, any verdict) stays as
+/// it was: the water cut holds no line for it, so this run has nothing to
+/// say against it. Returns whether the leg changed and how many such
+/// records stayed.
+pub fn merge(
+    corridor: &mut Object,
+    water: Vec<Value>,
+    judged: &std::collections::BTreeSet<String>,
+) -> (bool, usize) {
+    let name_of = |lm: &Value| {
+        water_name(&clean_name(
+            lm.get("name").and_then(Value::as_str).unwrap_or(""),
+        ))
+    };
+    let mut kept = 0;
     let mut rows: Vec<Value> = corridor
         .get("landmarks")
         .and_then(Value::as_array)
         .into_iter()
         .flatten()
         .filter(|lm| {
-            lm.get("category")
-                .and_then(Value::as_str)
-                .is_none_or(|c| !OWNED.contains(&c))
+            let cat = lm.get("category").and_then(Value::as_str);
+            if cat.is_none_or(|c| !OWNED.contains(&c)) {
+                return true;
+            }
+            let stays = cat == Some("river")
+                && !written_here(lm)
+                && !judged.contains(&name_of(lm))
+                && !water.iter().any(|w| name_of(w) == name_of(lm));
+            if stays {
+                kept += 1;
+            }
+            stays
         })
         .cloned()
         .collect();
@@ -913,10 +944,10 @@ pub fn merge(corridor: &mut Object, water: Vec<Value>) -> bool {
     rows.sort_by(|a, b| at(a).total_cmp(&at(b)));
     let rows = Value::Array(rows);
     if corridor.get("landmarks") == Some(&rows) {
-        return false;
+        return (false, kept);
     }
     corridor.insert("landmarks", rows);
-    true
+    (true, kept)
 }
 
 /// The pinned name corrections, under the world source tree.
@@ -1058,6 +1089,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
     let archive = std::mem::take(&mut run.archive);
     let mut table = String::from(TABLE_HEADER);
     let (mut changed, mut same, mut placed, mut no_archive) = (0, 0, 0, 0);
+    let mut kept_unseen = 0;
     for leg in run.legs_mut()?.iter_mut() {
         let id = leg_id(leg);
         if !only.wants(&id) {
@@ -1088,7 +1120,21 @@ pub fn main(argv: &[String]) -> Result<i32> {
                 );
             }
         }
-        if merge(corridor_mut(leg)?, records) {
+        let mut judged: std::collections::BTreeSet<String> = cands
+            .iter()
+            .flat_map(|c| {
+                let f = &catalog.water[c.water];
+                [f.name.clone(), water_name(&clean_name(&f.raw_name))]
+            })
+            .collect();
+        for v in &verdicts {
+            if let Verdict::Replaced(n) | Verdict::SpanOf(n) = v {
+                judged.insert(n.clone());
+            }
+        }
+        let (moved, stayed) = merge(corridor_mut(leg)?, records, &judged);
+        kept_unseen += stayed;
+        if moved {
             changed += 1;
         } else {
             same += 1;
@@ -1102,6 +1148,10 @@ pub fn main(argv: &[String]) -> Result<i32> {
     println!(
         "{placed} water records placed; {changed} legs changed, {same} the same, {no_archive} \
          with no archived road kept."
+    );
+    println!(
+        "{kept_unseen} earlier river records kept: the water cut has no line or area by that name \
+         on their leg."
     );
     run.finish(args.flag("write"))
 }

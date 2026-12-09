@@ -11141,6 +11141,16 @@
             "spoken": "Passing Rocheport"
           },
           {
+            "name": "Missouri River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 14.0,
+            "spoken": "Crossing the Missouri River",
+            "lat": 38.95973,
+            "lon": -92.54514,
+            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 178570746 (Missouri River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "",
             "category": "water",
             "kind": "point",
@@ -16220,6 +16230,16 @@
             "kind": "point",
             "source": "OpenStreetMap place=village node 151611723, projected onto the leg's OpenRouteService driving-hgv route",
             "spoken": "Passing Holts Summit"
+          },
+          {
+            "name": "Missouri River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 30.1,
+            "spoken": "Crossing the Missouri River",
+            "lat": 38.58758,
+            "lon": -92.17931,
+            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 178570746 (Missouri River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Lohman",
@@ -72628,6 +72648,16 @@
             "silent": "unnamed"
           },
           {
+            "name": "Missouri River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 56.0,
+            "spoken": "Crossing the Missouri River",
+            "lat": 38.95962,
+            "lon": -92.54502,
+            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 178570746 (Missouri River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Rocheport",
             "at_mi": 56.17,
             "off_mi": 1.73,
@@ -92926,6 +92956,16 @@
             "osm": "relation 1610024",
             "source": "derived: name and kind read from the OpenStreetMap tags of relation 1610024 (Lake Decatur); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 4.9 times the road over the water, and 100 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
             "to_mi": 117.89
+          },
+          {
+            "name": "Sangamon River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 117.9,
+            "spoken": "Crossing the Sangamon River",
+            "lat": 39.82567,
+            "lon": -88.95521,
+            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 1302898091 (Sangamon River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
           }
         ],
         "speed_limits": [

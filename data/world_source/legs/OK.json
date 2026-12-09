@@ -33726,6 +33726,16 @@
             "spoken": "Passing Billings"
           },
           {
+            "name": "Salt Fork Arkansas River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 50.6,
+            "spoken": "Crossing the Salt Fork Arkansas River",
+            "lat": 36.67645,
+            "lon": -97.34547,
+            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 144885556 (Salt Fork Arkansas River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Deer Creek",
             "at_mi": 58.7,
             "off_mi": 9.68,
@@ -56994,6 +57004,16 @@
             "kind": "point",
             "source": "OpenStreetMap place=village node 151687320, projected onto the leg's OpenRouteService driving-hgv route",
             "spoken": "Passing Billings"
+          },
+          {
+            "name": "Salt Fork Arkansas River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 88.7,
+            "spoken": "Crossing the Salt Fork Arkansas River",
+            "lat": 36.67645,
+            "lon": -97.34547,
+            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 144885556 (Salt Fork Arkansas River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Blackwell",

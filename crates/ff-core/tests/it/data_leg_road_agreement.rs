@@ -652,13 +652,16 @@ fn river_callouts_sit_on_the_crossing() {
             };
             let (projected_mi, off_mi) = project(geometry, lat, lon);
             let at_mi = number(landmark, "at_mi").expect("river mile");
+            // A long crossing's point is where the road meets the water's
+            // line, anywhere on its span.
+            let to_mi = number(landmark, "to_mi").unwrap_or(at_mi);
             assert!(
                 off_mi <= 0.3,
                 "{id}: {} is {off_mi:.2} mi off the road",
                 text(landmark, "name").unwrap_or_default()
             );
             assert!(
-                (projected_mi - at_mi).abs() <= 0.5,
+                projected_mi >= at_mi - 0.5 && projected_mi <= to_mi + 0.5,
                 "{id}: {} at {at_mi:.2}, projected {projected_mi:.2}",
                 text(landmark, "name").unwrap_or_default()
             );
