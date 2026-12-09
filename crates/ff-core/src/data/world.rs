@@ -24,6 +24,7 @@ use super::ferries::ferries_at;
 use super::legacy_aliases::LEGACY_CITY_SLUGS;
 use super::stop_bounds::screen_stop_bounds;
 use super::stop_twins::screen_twin_stops;
+use super::street_route_refs;
 use super::world_constants::{
     ALTERNATE_ROUTE_EXTRA_RATIO, ALTERNATE_ROUTE_MAX_EXTRA_MILES, ALTERNATE_ROUTE_MIN_EXTRA_MILES,
 };
@@ -88,6 +89,9 @@ pub type Penalties = HashMap<usize, f64>;
 
 type Lazy<T> = OnceCell<Result<T, DataError>>;
 
+#[path = "world_road_parts.rs"]
+mod road_parts;
+
 /// The loaded world: every city and leg, the alias tables that keep old
 /// saves resolving, and the route graph. Immutable once built; the lazy
 /// local-driving data and the supported-route cache are interior.
@@ -105,6 +109,8 @@ pub struct World {
     /// Each carrier's home states, derived once per world
     /// (`models::carrier_home::home_states`), by carrier key.
     home_states_memo: Mutex<HashMap<String, Arc<crate::models::carrier_home::HomeStates>>>,
+    /// The road parts, derived once (`road_part`).
+    road_parts_memo: once_cell::sync::OnceCell<road_parts::RoadParts>,
     /// Where the loose runtime data files live (`city_services.json`, ...).
     data_dir: PathBuf,
     // The nationwide local-driving data (city services, facility endpoints
@@ -341,6 +347,7 @@ impl World {
             adjacency,
             supported_route_cache: Mutex::new(HashMap::new()),
             home_states_memo: Mutex::new(HashMap::new()),
+            road_parts_memo: once_cell::sync::OnceCell::new(),
             data_dir,
             city_service_data_cache: OnceCell::new(),
             facility_approaches_cache: OnceCell::new(),
@@ -476,6 +483,7 @@ impl World {
             adjacency,
             supported_route_cache: Mutex::new(HashMap::new()),
             home_states_memo: Mutex::new(HashMap::new()),
+            road_parts_memo: once_cell::sync::OnceCell::new(),
             data_dir,
             city_service_data_cache: OnceCell::new(),
             facility_approaches_cache: OnceCell::new(),
@@ -567,7 +575,9 @@ impl World {
                         load_facility_approaches(&self.data_dir.join("facility_approaches.json"))?
                     }
                 };
-                Ok(self.remap_facility_ids(raw))
+                let mut approaches = self.remap_facility_ids(raw);
+                street_route_refs::name_facility_approaches(&mut approaches);
+                Ok(approaches)
             })
             .as_ref()
             .map_err(Clone::clone)
@@ -595,7 +605,9 @@ impl World {
                     Some(container) => container.local_approaches()?,
                     None => load_local_approaches(&self.data_dir.join("local_approaches.json"))?,
                 };
-                Ok(self.remap_local_ids(raw))
+                let mut approaches = self.remap_local_ids(raw);
+                street_route_refs::name_local_approaches(&mut approaches);
+                Ok(approaches)
             })
             .as_ref()
             .map_err(Clone::clone)
@@ -608,7 +620,9 @@ impl World {
                     Some(container) => container.local_geometries()?,
                     None => load_local_geometries(&self.data_dir.join("local_geometry.json"))?,
                 };
-                Ok(self.remap_local_ids(raw))
+                let mut geometries = self.remap_local_ids(raw);
+                street_route_refs::name_local_geometries(&mut geometries);
+                Ok(geometries)
             })
             .as_ref()
             .map_err(Clone::clone)

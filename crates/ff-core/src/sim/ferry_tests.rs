@@ -127,7 +127,7 @@ fn the_menu_page_moves_between_list_and_confirm() {
 #[test]
 fn the_file_loads_and_every_port_is_a_map_city() {
     let data = data();
-    assert_eq!(data.operator, "Alaska Marine Highway");
+    assert_eq!(data.operators[0].operator, "Alaska Marine Highway");
     assert_eq!(data.routes.len(), 22);
     let world = get_world();
     data.validate_cities(|key| world.cities.contains_key(key))
@@ -138,25 +138,25 @@ fn the_file_loads_and_every_port_is_a_map_city() {
 fn a_broken_copy_fails_naming_the_route() {
     let text = crate::data::data_resources::read_data_text(FERRIES_FILE).unwrap();
     let mut value: serde_json::Value = serde_json::from_str(&text).unwrap();
-    value["routes"][0]["sailings"][0]["departs"] = "25:00".into();
+    value["operators"][0]["routes"][0]["sailings"][0]["departs"] = "25:00".into();
     let err = parse_ferries(&value.to_string()).unwrap_err().to_string();
     assert!(err.contains("route BEL to HNS"), "{err}");
 
     let mut value: serde_json::Value = serde_json::from_str(&text).unwrap();
-    value["routes"][2]["fare"]["source_url"] = "".into();
+    value["operators"][0]["routes"][2]["fare"]["source_url"] = "".into();
     let err = parse_ferries(&value.to_string()).unwrap_err().to_string();
     assert!(err.contains("route BEL to SGY fare"), "{err}");
 
     // A route that stops sailing for a month with no note.
     let mut value: serde_json::Value = serde_json::from_str(&text).unwrap();
     for pattern in [2, 3] {
-        value["routes"][0]["sailings"][pattern]["valid_to"] = "2026-06-30".into();
+        value["operators"][0]["routes"][0]["sailings"][pattern]["valid_to"] = "2026-06-30".into();
     }
     let err = parse_ferries(&value.to_string()).unwrap_err().to_string();
     assert!(err.contains("route BEL to HNS has no sailing"), "{err}");
 
     let mut value: serde_json::Value = serde_json::from_str(&text).unwrap();
-    value["ports"][0]["city"] = "nowhere_wa_us".into();
+    value["operators"][0]["ports"][0]["city"] = "nowhere_wa_us".into();
     let data = parse_ferries(&value.to_string()).unwrap();
     let world = get_world();
     let err = data
@@ -449,4 +449,26 @@ fn every_week_has_one_bellingham_ship_each_way_on_any_weekday_alignment() {
             }
         }
     }
+}
+
+#[test]
+fn a_crossing_over_five_hours_under_canadian_rules_is_sleeper_berth() {
+    // (rules at boarding, crossing minutes, logged as)
+    let rows = [
+        (HosRules::Us, 3_000.0, PassageDuty::OffDuty),
+        (HosRules::Alaska, 3_000.0, PassageDuty::OffDuty),
+        (HosRules::CanadaSouth60, 300.0, PassageDuty::OffDuty),
+        (HosRules::CanadaSouth60, 301.0, PassageDuty::SleeperBerth),
+        (HosRules::CanadaNorth60, 420.0, PassageDuty::SleeperBerth),
+        (HosRules::CanadaSouth60, 135.0, PassageDuty::OffDuty),
+    ];
+    for (rules, minutes, expected) in rows {
+        assert_eq!(
+            passage_duty_status(rules, minutes),
+            expected,
+            "{rules:?} {minutes}"
+        );
+    }
+    assert_eq!(PassageDuty::SleeperBerth.key(), "sleeper_berth");
+    assert_eq!(PassageDuty::OffDuty.key(), "off_duty");
 }
