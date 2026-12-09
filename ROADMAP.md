@@ -7135,24 +7135,32 @@ a carrier slice (owner, 2026-10-26).
       truck access on this corridor is assumed.
 - [ ] (Found along the way) Not built in the first pass: Route 138 east of
       Sept-Îles to Havre-Saint-Pierre; Route 155 through La Tuque to Lac
-      Saint-Jean. Highway 10 to The Pas and Flin Flon and Highway 39 to
-      Thompson were built 2026-12-09 (map roadmap brief 1): Dauphin, Swan
-      River, The Pas and Flin Flon are cities; Winnipeg and Brandon reach
-      Dauphin on the truck routes (Highways 6, 68 and 5; 10, 16 and 5),
-      because Highway 10 through Riding Mountain National Park is closed
-      to trucks; Ashern reaches The Pas on 6, 60 and 10; The Pas and Flin
-      Flon each reach Thompson on Highway 39. Thompson has no named freight
-      site in OpenStreetMap (its pins are unnamed industrial land and the
-      CN yard).
-- [ ] (Found along the way) Northern Manitoba after brief 1: Highways 39,
-      60 and 6/68 have no 10-hour stop with a source (the longest stretch
-      without diesel is The Pas to Thompson, about 145 miles, Wanless to
-      Wabowden); every new Manitoba stop's truck access is assumed; The
-      Pas to Flin Flon has no posted limit in OpenStreetMap; three short
-      low postings were left as gaps for want of Manitoba agency data
-      (60 km/h at St. Laurent on Highway 6, 50 km/h through Neepawa, 70
-      km/h north of Brandon); the Canadian Kraft Paper mill at The Pas is
-      not mapped in OpenStreetMap, so The Pas has no mill site.
+      Saint-Jean; Highway 39 to Thompson. Highway 10 to The Pas and Flin
+      Flon was built 2026-12-09 (map roadmap brief 1): Dauphin, Swan River,
+      The Pas and Flin Flon are cities, and Brandon reaches Dauphin on
+      Highways 10, 16 and 5, because Highway 10 through Riding Mountain
+      National Park is closed to trucks. Thompson has no named freight site
+      in OpenStreetMap (its pins are unnamed industrial land and the CN
+      yard).
+- [ ] (Found along the way) Parked from brief 1 (2026-12-09, owner: keep
+      the map to a few key highways for now): Winnipeg to Dauphin
+      (Highways 6, 68 and 5), Ashern to The Pas (6, 60 and 10), and The
+      Pas and Flin Flon to Thompson (10, 39 and 6). They were routed with
+      every layer; the data and how to restore it are in the project files
+      under map-roadmap/brief-1/parked-legs.
+- [ ] (Found along the way) Northern Manitoba after brief 1: Highway 10
+      from Dauphin to The Pas and Flin Flon has no 10-hour stop with a
+      source, and every new Manitoba stop's truck access is assumed; The
+      Pas to Flin Flon has no posted limit in OpenStreetMap; the Canadian
+      Kraft Paper mill at The Pas is not mapped in OpenStreetMap, so The
+      Pas has no mill site.
+- [ ] (Found along the way) `osm-speed-limits` samples only at the
+      archived road's vertices, which are miles apart on straight rural
+      road, so a change of limit lands at the next vertex and a short
+      posting between two vertices is lost (found 2026-12-09: 60 km/h at
+      St. Laurent read to mile 157.6 where OpenStreetMap ends it at 149.8;
+      the same at Neepawa and north of Brandon). Sampling every 402 m
+      along each segment, then a map-wide re-read, fixes it.
 - [ ] (Found along the way) Neepawa (the HyLife plant) as a city on Highway
       16 needs the Portage la Prairie to Yorkton leg split, with a retired
       leg entry; left for a pass when no other thread edits that leg.

@@ -58,7 +58,7 @@
 - **The map now joins Winnipeg to Thunder Bay, Sault Ste. Marie, Timmins and North Bay** on Highways 17 and 11.
 - **The map now reaches Ontario and Quebec,** from Windsor and Sarnia through Toronto, Ottawa and Montreal to Quebec City.
 - **The map now reaches Thompson, Baie-Comeau, Sept-Îles and Chibougamau,** on Manitoba's Highway 6 and Quebec's northern routes.
-- **The map now reaches The Pas, Flin Flon, Dauphin, Chapleau and International Falls,** with the toll bridge at Fort Frances and Highway 39 to Thompson.
+- **The map now reaches The Pas, Flin Flon, Dauphin, Chapleau and International Falls,** with the toll bridge at Fort Frances and Highway 10 from Brandon to Flin Flon.
 - **The map now reaches New Brunswick, Nova Scotia and Prince Edward Island,** through Houlton and Calais, with the Cobequid Pass and Confederation Bridge tolls.
 - **Big bridges are on the map by name.** You hear the bridge under the wheels for its whole length, and its name as you drive onto it.
 - **Loads now leave Alaska from Anchorage, Fairbanks and Haines.** Seafood plants and Alaska West Express ship to Canada and the lower 48, and Haines has a board.
