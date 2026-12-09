@@ -11326,7 +11326,47 @@
       "state": "MN",
       "country": "US",
       "region": "upper_midwest",
-      "locations": [],
+      "locations": [
+        {
+          "name": "PCA International Falls Mill",
+          "type": "lumber_paper",
+          "lat": 48.60509,
+          "lon": -93.40721,
+          "ships": [
+            "lumber_paper"
+          ],
+          "receives": [
+            "chemicals",
+            "machinery",
+            "bulk"
+          ],
+          "cargo": [
+            "lumber_paper",
+            "chemicals",
+            "machinery",
+            "bulk"
+          ],
+          "source_note": "Packaging Corporation of America's white paper mill at International Falls (the former Boise Paper mill beside the Rainy River bridge). Position read from OpenStreetMap way 148585649 in the OpenStreetMap planet file of 2026-11-30 (https://www.openstreetmap.org/way/148585649) (landuse=industrial, man_made=works, name Boise Paper Mill). Operating read from a PCA job posting for the International Falls white paper mill, posted 2026-08-07 (career.com). What it ships and receives is assumed from the kind of plant."
+        },
+        {
+          "name": "Menards International Falls (1985 Valley Pine Circle)",
+          "type": "retail_distribution",
+          "lat": 48.58687,
+          "lon": -93.44198,
+          "ships": [],
+          "receives": [
+            "retail",
+            "construction",
+            "general"
+          ],
+          "cargo": [
+            "retail",
+            "construction",
+            "general"
+          ],
+          "source_note": "Menards store 3507 at 1985 Valley Pine Circle, International Falls. Pin is the centre of OpenStreetMap way 774679099 in the OpenStreetMap planet file of 2026-11-30 (https://www.openstreetmap.org/way/774679099) (shop=doityourself, brand Menards, ref 3507, https://www.menards.com/store-details/store.html?store=3507). Receive-only big-box retail."
+        }
+      ],
       "lat": 48.6011,
       "lon": -93.4108
     }

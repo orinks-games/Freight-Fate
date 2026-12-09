@@ -2988,10 +2988,12 @@ fn test_legs_are_sane_and_unique() {
         // freight lanes; only ban truly trivial or cross-country single legs.
         // Twin cities facing each other across a river and a state or
         // province line (Port Huron and Sarnia, Ottawa and Gatineau) are a
-        // bridge apart, so they may sit closer.
+        // bridge apart, so they may sit closer: Fort Frances and
+        // International Falls face each other across the Rainy River, 3 miles
+        // pin to pin.
         let state = |key: &str| world.cities[key].state.as_str();
         let floor = if state(&leg.a) != state(&leg.b) {
-            5.0
+            3.0
         } else {
             10.0
         };
