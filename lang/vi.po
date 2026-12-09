@@ -5377,17 +5377,56 @@ msgstr ""
 msgid "{context} has an invalid date {text}"
 msgstr ""
 
-msgid "the operator needs a plain spoken name"
+#. placeholders: {code}, {city}
+msgid "port {code} names {city}, which is not a map city"
 msgstr ""
 
-msgid "the file"
+msgid "no operators"
 msgstr ""
 
-msgid "no ports or no routes"
+msgid "an operator needs a plain spoken name"
+msgstr ""
+
+#. placeholders: {name}
+msgid "operator {name} is listed twice"
+msgstr ""
+
+#. placeholders: {name}
+msgid "operator {name}"
+msgstr ""
+
+#. placeholders: {name}
+msgid "operator {name} has no ports or no routes"
+msgstr ""
+
+msgid "trailer limit"
+msgstr ""
+
+msgid "gross limit"
+msgstr ""
+
+#. placeholders: {name}, {what}
+msgid "operator {name} {what}"
+msgstr ""
+
+#. placeholders: {name}, {what}
+msgid "operator {name} {what} must be positive"
 msgstr ""
 
 #. placeholders: {code}
 msgid "port {code}"
+msgstr ""
+
+#. placeholders: {context}
+msgid "{context} is listed twice"
+msgstr ""
+
+#. placeholders: {context}
+msgid "{context} position"
+msgstr ""
+
+#. placeholders: {context}
+msgid "{context} position is not on the globe"
 msgstr ""
 
 #. placeholders: {context}
@@ -5404,17 +5443,10 @@ msgstr ""
 msgid "tractor lengths must be positive"
 msgstr ""
 
-msgid "the trailer limit"
-msgstr ""
-
-msgid "the gross limit"
-msgstr ""
-
 msgid "the loaded length"
 msgstr ""
 
-#. placeholders: {name}
-msgid "{name} must be positive"
+msgid "the loaded length must be positive"
 msgstr ""
 
 #. placeholders: {from}, {to}
@@ -5422,7 +5454,7 @@ msgid "route {from} to {to}"
 msgstr ""
 
 #. placeholders: {name}
-msgid "{name} names a port the file does not list"
+msgid "{name} names a port its operator does not list"
 msgstr ""
 
 #. placeholders: {name}
@@ -5435,6 +5467,28 @@ msgstr ""
 
 #. placeholders: {name}
 msgid "{name} fare"
+msgstr ""
+
+#. placeholders: {name}
+msgid ""
+"{name} fare needs a driver fare, or says the vehicle fare includes the "
+"driver"
+msgstr ""
+
+#. placeholders: {name}
+msgid "{name} fare surcharge"
+msgstr ""
+
+#. placeholders: {name}
+msgid "{name} has a surcharge out of range"
+msgstr ""
+
+#. placeholders: {name}
+msgid "{name} fare has both a length rate and length bands"
+msgstr ""
+
+#. placeholders: {name}
+msgid "{name} has a length rate that is not positive"
 msgstr ""
 
 #. placeholders: {name}
@@ -5495,8 +5549,28 @@ msgstr ""
 msgid "{name} has no fare for a tractor"
 msgstr ""
 
-#. placeholders: {code}, {city}
-msgid "port {code} names {city}, which is not a map city"
+#. placeholders: {name}
+msgid "{name} needs both day patterns and a calendar, or neither"
+msgstr ""
+
+#. placeholders: {name}, {name2}
+msgid "{name} day pattern {name2}"
+msgstr ""
+
+#. placeholders: {context}
+msgid "{context} needs a name of its own"
+msgstr ""
+
+#. placeholders: {context}
+msgid "{context} has an invalid departure time"
+msgstr ""
+
+#. placeholders: {name}, {from}
+msgid "{name} calendar from {from}"
+msgstr ""
+
+#. placeholders: {context}, {pattern}
+msgid "{context} names day pattern {pattern}, which the route does not list"
 msgstr ""
 
 msgid "interstate"
@@ -11636,9 +11710,6 @@ msgstr "nhiên liệu rời"
 msgid "liquid food products"
 msgstr "thực phẩm lỏng"
 
-msgid "intermodal container chassis"
-msgstr "rơ-moóc khung chở container"
-
 msgid "48-foot turnpike doubles freight"
 msgstr "hàng rơ-moóc đôi cao tốc 48 foot"
 
@@ -12270,29 +12341,27 @@ msgstr ""
 "Bản game này không mở được hồ sơ sự nghiệp này. Hãy dùng phiên bản phát "
 "hành chính thức của Freight Fate."
 
-#. placeholders: {reason}
-#. one sentence of a longer line
-msgid "The career file could not be verified: {reason}."
-msgstr "Không thể xác minh tệp hồ sơ sự nghiệp: {reason}."
-
-#. placeholders: {reason}
-msgid ""
-"The career file could not be verified: {reason}. Under Online, restore a "
-"cloud backup."
-msgstr ""
-"Không thể xác minh tệp hồ sơ sự nghiệp: {reason}. Vào mục Trực tuyến để "
-"khôi phục bản sao lưu đám mây."
-
-#. one sentence of a longer line
-msgid "Under Online, restore a cloud backup."
-msgstr "Vào mục Trực tuyến để khôi phục bản sao lưu đám mây."
-
 msgid ""
 "The career file was left unchanged. Try again; if it still fails, use "
 "Report a problem."
 msgstr ""
 "Tệp hồ sơ sự nghiệp được giữ nguyên. Hãy thử lại; nếu vẫn lỗi, hãy dùng mục "
 "Báo lỗi."
+
+msgid ""
+"This career was saved by version 1.9.5 or earlier, or was edited, and "
+"cannot be verified. Under Online, restore a cloud backup."
+msgstr ""
+"Hồ sơ sự nghiệp này được lưu bằng phiên bản 1.9.5 trở về trước, hoặc đã bị "
+"chỉnh sửa, nên không thể xác minh. Vào mục Trực tuyến để khôi phục bản sao "
+"lưu đám mây."
+
+msgid ""
+"This career file does not match what the game saved and cannot be verified. "
+"Under Online, restore a cloud backup."
+msgstr ""
+"Tệp hồ sơ sự nghiệp này không khớp với những gì trò chơi đã lưu nên không "
+"thể xác minh. Vào mục Trực tuyến để khôi phục bản sao lưu đám mây."
 
 msgid "This build cannot replace a sealed career. Use the released game."
 msgstr ""
@@ -19859,16 +19928,20 @@ msgstr ""
 msgid "state none; no port here"
 msgstr ""
 
-#. placeholders: {from}, {to}, {departs_h}, {arrives_h}, {fare}
+#. placeholders: {from}, {to}, {operator}, {departs_h}, {arrives_h}, {fare}
 msgid ""
-"{from} to {to} departs_h {departs_h} arrives_h {arrives_h} fare {fare}"
+"{from} to {to} operator {operator} departs_h {departs_h} arrives_h "
+"{arrives_h} fare {fare}"
 msgstr ""
 
-#. placeholders: {from}, {to}
-msgid "{from} to {to} no sailing"
+#. placeholders: {from}, {to}, {operator}
+msgid "{from} to {to} operator {operator} no sailing"
 msgstr ""
 
 msgid "no road reaches this town"
+msgstr ""
+
+msgid "a road reaches this town; off the mainland"
 msgstr ""
 
 msgid "a road reaches this town"
@@ -23726,6 +23799,17 @@ msgstr ""
 msgid "Ferry to {city}"
 msgstr ""
 
+#. placeholders: {grouped}, {money_text}
+#. one sentence of a longer line
+msgid "The fare is {grouped} Canadian dollars, or {money_text}."
+msgstr ""
+
+#. placeholders: {grouped}, {money_text}, {money_text2}
+msgid ""
+"The fare is {grouped} Canadian dollars, or {money_text}. You have "
+"{money_text2}."
+msgstr ""
+
 #. placeholders: {money_text}
 #. one sentence of a longer line
 msgid "The fare is {money_text}."
@@ -23749,6 +23833,16 @@ msgstr ""
 msgid "{span_text} off duty."
 msgstr ""
 
+#. placeholders: {city}, {weekday}, {time}, {span_text}
+msgid ""
+"Docked in {city}. {weekday}, {time}. {span_text} in the sleeper berth."
+msgstr ""
+
+#. placeholders: {span_text}
+#. one sentence of a longer line
+msgid "{span_text} in the sleeper berth."
+msgstr ""
+
 msgid " Cycle clock reset."
 msgstr " Đã đặt lại đồng hồ chu kỳ."
 
@@ -23762,6 +23856,10 @@ msgid "The rest of the fare goes on what you owe."
 msgstr ""
 
 msgid " The fare goes on what you owe."
+msgstr ""
+
+#. placeholders: {grouped}
+msgid "Board for {grouped} Canadian dollars"
 msgstr ""
 
 #. placeholders: {grouped}
@@ -23780,6 +23878,20 @@ msgstr ""
 #. placeholders: {span_text}, {owed}
 #. one sentence of a longer line
 msgid "{span_text} off duty.{owed}"
+msgstr ""
+
+#. placeholders: {sails}, {arrives}, {span_text}, {owed}
+msgid ""
+"Sails {sails}. You arrive {arrives}. {span_text} in the sleeper berth.{owed}"
+msgstr ""
+
+#. placeholders: {span_text}, {owed}
+#. one sentence of a longer line
+msgid "{span_text} in the sleeper berth.{owed}"
+msgstr ""
+
+#. placeholders: {city}, {sails}, {arrives}, {grouped}
+msgid "{city}: sails {sails}, arrives {arrives}, {grouped} Canadian dollars"
 msgstr ""
 
 #. placeholders: {city}, {sails}, {arrives}, {grouped}
@@ -23821,6 +23933,13 @@ msgstr ""
 #. placeholders: {destination}
 #. one sentence of a longer line
 msgid "The carrier pays your ferry to {destination}."
+msgstr ""
+
+#. placeholders: {destination}, {sails}, {arrives}, {span_text}
+msgid ""
+"Dispatch has no load for you here. The carrier pays your ferry to "
+"{destination}. Sails {sails}. You arrive {arrives}. {span_text} in the "
+"sleeper berth."
 msgstr ""
 
 #. placeholders: {sails}
@@ -35652,9 +35771,6 @@ msgstr ""
 msgid "The ferry to {city} sailed {sailed}. Rebooked for {sails}."
 msgstr ""
 
-msgid "Board the ferry"
-msgstr ""
-
 #. placeholders: {sails}, {arrives}, {span_text}, {fare}
 msgid "Sails {sails}. You arrive {arrives}. {span_text} off duty.{fare}"
 msgstr ""
@@ -35662,6 +35778,19 @@ msgstr ""
 #. placeholders: {span_text}, {fare}
 #. one sentence of a longer line
 msgid "{span_text} off duty.{fare}"
+msgstr ""
+
+#. placeholders: {sails}, {arrives}, {span_text}, {fare}
+msgid ""
+"Sails {sails}. You arrive {arrives}. {span_text} in the sleeper berth.{fare}"
+msgstr ""
+
+#. placeholders: {span_text}, {fare}
+#. one sentence of a longer line
+msgid "{span_text} in the sleeper berth.{fare}"
+msgstr ""
+
+msgid "Board the ferry"
 msgstr ""
 
 msgid "Saves the drive at this stop."
@@ -52597,6 +52726,22 @@ msgstr "{count} xen-ti-mét"
 
 msgid "{count} centimeter"
 msgstr "{count} xen-ti-mét"
+
+#~ msgid "intermodal container chassis"
+#~ msgstr "rơ-moóc khung chở container"
+
+#~ msgid "The career file could not be verified: {reason}."
+#~ msgstr "Không thể xác minh tệp hồ sơ sự nghiệp: {reason}."
+
+#~ msgid ""
+#~ "The career file could not be verified: {reason}. Under Online, restore a "
+#~ "cloud backup."
+#~ msgstr ""
+#~ "Không thể xác minh tệp hồ sơ sự nghiệp: {reason}. Vào mục Trực tuyến để "
+#~ "khôi phục bản sao lưu đám mây."
+
+#~ msgid "Under Online, restore a cloud backup."
+#~ msgstr "Vào mục Trực tuyến để khôi phục bản sao lưu đám mây."
 
 # same as English
 #~ msgid "inert"

@@ -187,7 +187,8 @@ bookmarks usable.
 - [x] (Found along the way, 2026-11-29; landed 2026-12-01) The facility endpoint re-sweep is ported: `cargo tools facility-endpoints` re-judges the rows already kept (a passing row stays and its object is reserved, a failing one is replaced or labelled refused, a fallback takes a candidate, an estimated row is never touched), and `--rebuild` assigns afresh. Its first Canadian run kept 434 rows, filled 12, and caught wrong ones: the Ottawa intermodal ramp stood on Belfast Yard, the OC Transpo light-rail shop, and now stands on CN Walkley Yard; the Abbotsford ramp stood on the West Coast Express commuter layover yard, has no freight yard within reach, and is labelled refused, so it keeps the made-up approach.
 - [x] (Found along the way, 2026-12-01, driven by Daniel) A facility no longer stands on another city's site across a provincial or state line. A load for the Gatineau intermodal ramp crossed into Quebec, left the highway in Gatineau, was sent over nine kilometres of downtown Ottawa streets and was told it had arrived in Gatineau, at CN Walkley Yard in Ottawa. The endpoint run now refuses a site that is across the line from its city AND nearer a map city on the far side (both, because the line runs through Lloydminster and Sarnia's plants are nearer Port Huron's centre), and the approach merge drops a chain whose endpoint is refused instead of keeping it. Five Gatineau rows stood on Ottawa sites and one Ottawa row on a Gatineau site: the Gatineau company yard and plant moved to Gatineau sites (Kruger Products, La Soyarie), the Ottawa warehouse to Canada Post's Ottawa centre (its roads do not join the city's streets, so it has no chain and its old chain over Gatineau streets is dropped), and the Gatineau ramp, cross-dock and steel works are refused and keep the made-up approach. Measured over the US rows with the nearer-city half alone, three would be candidates (two piers at Sault Ste. Marie, Michigan, and Wilmington's Amazon PHL1 in New Jersey); the rule applies to them when the US endpoint run is ported.
 - [ ] (Found along the way, 2026-12-01) The site matcher is no longer what keeps the other 791 Canadian facilities off a real site: of the warehouse-named objects still unmatched in a city with a warehouse fallback, about 25 fail on their map tags (`building=commercial`, `office=company`, `building=yes`), and the rest of the cities have no named freight site of the right type within 6.4 miles. Closing that gap means the hand-placed sites (the bullet above) or mapping, not more words.
-- [ ] (Found along the way, 2026-11-29) Canadian road labels carry the bare route number, for example "Boulevard Pierre-Ouellet (138)". Owner, 2026-12-09: "Route 138" in Quebec, "Highway 138" elsewhere.
+- [x] (Found along the way, 2026-11-29; landed 2026-12-09) A Canadian street says its route number the way the province signs it, by the exit lines' table: "Boulevard Pierre-Ouellet (Route 138)" in Quebec, "1st Avenue Southeast (Highway 2)" in Saskatchewan, and Route in Newfoundland and Labrador. A number the table cannot name is dropped from a named street ("Stevenson Road South"), since most are county and regional roads; a number the street's name already says is said once ("Highway 2"). The labels are named at load and the stored data stays as read. Of 1,028 bare numbers, 12 Ontario labels that are only a number (37, 2, 58, 101) stay as read.
+- [ ] (Found along the way, 2026-12-09) Canadian street labels with the province's letters on the number, such as "Roy Avenue (NB 144)", "Southampton Road (NS 6)", "Klondike Highway (YK 2)" and "Trans-Canada Highway (TCH 1)", are left as read, so a screen reader spells the letters. Several hundred labels; the exit lines already name "NS 102" as "Highway 102". Halifax refs such as "Bell Road (102 IN)" are left too.
 - [ ] (Found along the way, 2026-11-25) Elmira to Ithaca on NY 13 goes through the real roundabout at Newfield (OpenStreetMap way 909624721), about mile 23 of 31, and the GPS calls it as a bend: "Sharp left, too fast. Slow to 28 miles per hour." It has no roundabout call of its own.
 - [ ] (Found along the way) A whole-map run of the new layer builders (2026-11-05, dry run) would change most legs: lane counts and landmarks mostly by their source notes, and villages by about 160 places. Decide whether to apply those. Low clearances and weight limits were written on 2026-12-09 from the planet of 2026-11-30, after a check of each reading against the National Bridge Inventory and the National Tunnel Inventory: 1,022 confirmed, 318 rejected and pinned in `data/world_source/corrections/restrictions.jsonl`, and 350 kept as unconfirmed readings (210 railroad bridges, 30 road weight classes, 110 in Canada). Still open: no clearance list was read for Canada (Alberta, Saskatchewan and Manitoba publish one; Quebec's structure data may hold one), nor any state's railroad underpass or road weight class list. The game does not speak these records.
 - [ ] (Found along the way, 2026-12-09) Routes that pass under a bridge lower than a truck: 23 legs still drive under a structure lower than 13 ft 6 in, most of them a railroad underpass on a city street in the first or last mile. Re-route them; `data_low_clearance_reroutes.txt` lists them and the whole-map test keeps the list from growing.
@@ -5019,9 +5020,10 @@ Each release after 2.0 carries one feature.
   dangerous goods, port and police terms (money stays in US dollars)
   ([ALCAN and Alaska](#alcan-and-alaska-b3-road-graph-international-systems-partial)).
 - Real bends on the Alaska legs, as the BC and Yukon legs have
-  ([map audit](#map-audit-seven-layers-one-planet-cut-rust-tools)).
+  ([map audit](#map-audit-seven-layers-one-planet-cut-rust-tools)). Done:
+  they came with the Alaska rebuild of 2026-11-22 (checked 2026-12-09).
 - Fixes: the container load card stops naming a chassis the truck does
-  not pull ([Canada](#canada-all-routes-in-and-baked)); cattle loads stay
+  not pull (done 2026-12-09; [Canada](#canada-all-routes-in-and-baked)); cattle loads stay
   short enough that the 28-hour limit cannot be reached
   ([freight review](#november-22-freight-review-doubles-laredo-cattle-reefer-hazmat));
   a lane change is a sideswipe only when a vehicle is alongside
@@ -5539,9 +5541,21 @@ branch. The older Phase A/B plan checklists are not a live completion list.
 - [ ] (Found along the way) Stored elevation samples on rebuilt legs are
       about 25 miles apart, so a pass summit is not among them; the radio's
       elevation reading misses Atigun and Thompson passes.
-- [ ] (Found along the way) The Watson Lake legs in Yukon still say two lanes
-      each way on a two-lane road; with no HPMS in Canada the leg-level lane
-      count needs a rule from the OSM lane tags.
+- [x] (Found along the way) The Watson Lake legs in Yukon said two lanes
+      each way on a two-lane road. `cargo tools leg-lanes` now derives a
+      leg's lanes and divided from its lane record (read miles only) for
+      every leg touching Canada and every Alaska leg: 294 legs changed, the
+      Watson Lake legs are one lane each way (2026-12-09).
+- [ ] (Found along the way) After any `osm-lanes` re-read, run `leg-lanes`
+      and then `ca-traffic` again: the leg values come from the lane record,
+      and the count rows fall back to the leg's lanes. `osm-refresh` does not
+      run them yet, because its layer table takes only tools that read a cut
+      file.
+- [ ] (Found along the way) 39 legs keep their old leg-level lanes because
+      under half their miles carry an OSM lanes tag (Yellowhead and
+      Highway 16 west of Prince George, Glenn Highway to Delta Junction,
+      Regina to Yorkton, the Sault bridge and others; `leg-lanes` lists
+      them). They need lane tags read or a published lane count.
 - [x] **Alaska's 2026 spring-breakup weight limits.** DOT&PF notices apply
       85% limits to listed corridors by leg; dispatch derives each truck's
       axle cap, filters overweight restricted routes from the route menu, and
@@ -5901,6 +5915,16 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       lumber since 2026-12-09.
 - [ ] **Newfoundland ferry** (Marine Atlantic, North Sydney to Port aux
       Basques).
+- [x] **Ferries for more than one operator** (2026-12-09). `data/ferries.json`
+      holds a list of operators, each with its own ports, currency, limits,
+      freight rule and routes. Fares may be length bands or a base plus a
+      per-metre or per-foot rate, with a driver charge or the driver
+      included, and a surcharge. A Canadian fare is spoken in Canadian
+      dollars and paid in US dollars. Timetables may be weekly seasons or a
+      calendar of day patterns. Under Canadian rules a crossing over 5 hours
+      is logged as sleeper berth (SOR/2005-313 s.17). Road parts of the map
+      are derived once, and no carrier hires off the mainland. The Alaska
+      routes behave as before; `docs/ferry-design.md` has the format.
 - [ ] **Vancouver Island and Quebec ferries.** Vancouver Island keeps
       only the towns with a real shipper (owner, 2026-12-09); the Quebec
       ferries are paused.
@@ -6607,11 +6631,18 @@ loudly when mostly assumed.
       The Alaska legs on this branch have no exits yet; they come with the
       route geometry above. The BC and Yukon legs have theirs (41, on
       Highway 1), since a leg touching Canada is read whatever its label.
-- [ ] Curves: the archive builder, so detour and Alcan legs get real bends.
-      The BC and Yukon legs have them (2026-11-21); the Alaska legs not yet.
+- [x] Curves: the archive builder, so detour and Alcan legs get real bends.
+      The BC and Yukon legs have them (2026-11-21). The Alaska legs got
+      theirs when every Alaska road was rebuilt (PR 750, 2026-11-22).
+      Checked 2026-12-09: 4,385 bends on 51 of the 52 Alaska legs, and a
+      drive from Seward toward Soldotna called a sharp right. Bear Valley
+      to Whittier, 3 miles through the straight Anton Anderson tunnel, has
+      none.
 - [ ] Grades: 3DEP for the US; the Canadian Digital Elevation Model
       elsewhere, labelled.
-- [ ] Lanes, traffic counts (provincial tables for Canada) and landmarks.
+- [ ] Lanes and landmarks. (Canadian traffic counts are read from the
+      provincial tables where one can be placed: see the ca-traffic bullet
+      below.)
 - [ ] Street chains, endpoints, facility and stop approaches from the same
       OSM set, so chains, terminals and ramp ends agree. The streets work
       below needs this one.
@@ -6720,9 +6751,23 @@ a carrier slice (owner, 2026-10-26).
       readout all use that value. Canadian ramp advisories keep their km/h
       (the US bare-number screen is skipped there). The visual speed sign in
       the drive scene still draws whole mph.
-- [ ] (Found along the way) Provincial traffic counts: no table is read,
-      so Canadian legs take the game's road-class estimate. BC publishes
-      counts in TRADAS; Alberta and Ontario have their own.
+- [x] (Found along the way) Provincial traffic counts: `cargo tools
+      ca-traffic` reads Ontario (MTO 2015 to 2019 AADT), Quebec (MTMD
+      DJMA), New Brunswick (2023 stations) and PEI (2018) onto 204 legs,
+      40% of Canadian miles; the share is in `meta.ca_traffic_bake`. A lone
+      dip between agreeing neighbours is screened at load (2026-12-09).
+- [ ] (Found along the way) Seven provinces and territories publish no
+      count table that can be placed on a road, so their traffic stays
+      assumed from road class: British Columbia (TDP is access only),
+      Alberta and Nova Scotia (tables name sections by place, no
+      geometry), Saskatchewan and Manitoba (PDF only), Yukon (none) and
+      the Northwest Territories (counters by highway kilometre).
+- [ ] (Found along the way) Canadian traffic follow-ups: the Sault Ste.
+      Marie bridge reads HPMS 2020 (1,355 AADT, a border-closure year);
+      Mont-Laurier to Montreal keeps one dip at mile 125 (23,000 between
+      120,000 and 174,000) the load screen lets through; Ontario's truck
+      counts (AADTT) are read but not stored, because the rows hold no
+      truck share.
 - [ ] (Found along the way) Canadian terrain is derived from the leg's own
       grades (no HPMS north of the border), so it cannot catch a bad grade
       profile; a relief class from the Canadian Digital Elevation Model
@@ -6984,14 +7029,14 @@ a carrier slice (owner, 2026-10-26).
       Marie, Michigan, to Sault Ste. Marie, Ontario, said "Cleared.
       Welcome to Canada." and "Delivery complete." Transcripts in
       `map-roadmap/brief-3/drives/`.
-- [ ] (Found along the way) Shipping containers are hooked on a flatbed or
+- [x] (Found along the way) Shipping containers are hooked on a flatbed or
       a dry van at the Surrey and Bellingham terminals. The cause, found
       2026-12-09: the game has no chassis trailer, so container cargo hitches
       a dry van or a flatbed at every site that handles it (72 sites in 59
-      cities by name, plus every port and intermodal yard by its kind), and
-      the load card's equipment for port containers says "intermodal
-      container chassis" while the trailer hitched is a flatbed. A chassis
-      trailer is a new feature for the owner to decide.
+      cities by name, plus every port and intermodal yard by its kind).
+      Fixed 2026-12-09: the load card for port containers now names the
+      flatbed trailer it is hooked on, not a container chassis. A chassis
+      trailer stays a later feature (owner, 2026-12-09).
 - [x] Canadian carriers and home bases, and loads inside Canada for them:
       the next dispatch slice after loads across the border. Carriers, home
       bases and their boards built 2026-11-25 on the shared lane table, with
@@ -7088,13 +7133,31 @@ a carrier slice (owner, 2026-10-26).
       A-20, Highway 8, County Road 31, Regional Road 60. Emergency detour
       refs ("Highway 401 EDR") are dropped, and French directions read in
       English whatever their case.
-- [ ] (Found along the way) 75 Ontario and Quebec exits still sign a bare
-      number, because no road route relation of that number lies within
-      6 km: mostly roads Hamilton, Kingston and Chatham-Kent number
-      without a county name, plus a few roads whose relation is missing
-      from the cut. Hand fix first: Mississauga to Hamilton says "exit 70
-      for 8 toward East" (Hamilton's road 8; "East" is OSM's destination
-      tag).
+- [x] (Found along the way) Ontario and Quebec exits that signed a bare
+      number name their road (2026-12-09, 2026-11-30 planet). Bare numbers
+      left after the load rule fell from 53 to 21. A number no route
+      relation names is read from the nearest road way carrying it within
+      2 km (calibrated: every true crossroad lay within 908 m, every wrong
+      road of that number 6 km or more away). A name that spells the kind
+      gives it ("Highway 38", "County Road 18"); a city-numbered road says
+      its street ("exit 70 for King Street West"); a street the
+      destinations already name keeps the number, so the line still says
+      which road it is. Road codes are said as words on Canadian exits
+      (PTH 75 is Highway 75, PR 200 Provincial Road 200, CR 15 County
+      Road 15), and a place a sign spells twice is said once, keeping
+      its accents (Saint-André-LeBlanc, not St-Andre-LeBlanc too). A bare
+      compass word as a destination ("toward East") joins the exit's one
+      road or is dropped: 8 exits map-wide.
+- [ ] (Found along the way) 21 Ontario exits still sign a bare number:
+      Toronto's 2 at exits 145 and 392 of the 401 (Kingston Road and
+      Finch Avenue run 7 km and more away), Muskoka's 118 West at
+      Bracebridge (the way of that number is King's Highway 118, 6.6 km
+      east), 32 toward Bala, 81 at the Thousand Islands Bridge, 450 on
+      the QEW and Peel's 1 and 19 at exit 342 of the 401 (6 km and more).
+      Five more keep their number because the road is the street the
+      exit already names: Hamilton's 20 (Centennial Parkway), 2 at Paris
+      Road, 88 at Palladium Drive, 32 at Porter Road and 27 at Bloomfield
+      Road. Each needs a look at the sign.
 - [x] (Found along the way) The cruise speed for an exit sat over the
       posted limit where a slow road meets a faster interchange: at the
       Blue Water Bridge approach, posted 50 km/h, cruise set 56 "for the
@@ -7109,9 +7172,9 @@ a carrier slice (owner, 2026-10-26).
       the Canadian price (2026-12-09): CAD 23.75 for five axles, from the
       bridge authority's schedule of 2025-03-01. The US price went from
       USD 14.00 (the 2021 rate) to USD 18.50, both ways.
-- [ ] (Found along the way) A provincial traffic table for Ontario (MTO
-      AADT) and Quebec (MTMD DJMA); traffic on the Ontario and Quebec legs
-      is assumed until then.
+- [x] (Found along the way) A provincial traffic table for Ontario (MTO
+      AADT) and Quebec (MTMD DJMA): both read by `ca-traffic`, 99% and 100%
+      of their miles (2026-12-09).
 - [ ] (Found along the way) Highway 407 ETR as an electronic toll road;
       the Kitchener and Hamilton legs into Mississauga are pinned to 401,
       403 and the QEW to stay off it. What it needs (a per-kilometre rate
@@ -7206,15 +7269,18 @@ a carrier slice (owner, 2026-10-26).
       The load rule names only what a number proves: Quebec's A- comes
       from the list of autoroutes in service, Ontario's Highway only for
       400 to 427, Manitoba's below 200, and anything else stays as read.
-- [ ] (Found along the way) `osm-exit-routes` should read Ontario's
-      county and regional road networks. About 60 Ontario exits carry a
-      bare number the relation pass missed (2, 15, 18, 27, 32, 33, 38,
-      88, 450), mostly county and regional roads, so they speak the bare
-      number.
-- [ ] (Found along the way) New Brunswick's bilingual exit signs ("Air
-      Cargo / Fret", "Village of/de Gagetown") were cut to English by
-      hand in 13 exits; a re-run of `osm-exits` brings the sign text back.
-      `osm-exits` should keep one language of a bilingual sign.
+- [x] (Found along the way) `osm-exit-routes` reads Ontario's county,
+      regional and city roads (2026-12-09): where no relation names the
+      number, the numbered road's own name does. Re-reading the relations
+      from the 2026-11-30 planet found no county relation the 2026-11-16
+      cut had missed; the way names did the work.
+- [x] (Found along the way) Bilingual exit signs keep one language
+      (2026-12-09): `osm-exits` reads a sign's `destination:lang:en` or
+      `:lang:fr` half (French in Quebec, English elsewhere), splits joined
+      text ("Air Cargo / Fret", "105 North/Nord"), and drops a town title
+      ("Village of Gagetown" is Gagetown). The 30 New Brunswick legs were
+      re-read from the 2026-11-30 planet and the 13 exits cut by hand came
+      back unchanged.
 - [ ] (Found along the way) The Cobequid Pass announced doubled rates
       for US-plated trucks on 2025-03-04; the map charges the CAD 3 an
       axle rate until that is confirmed in force (checked again
@@ -8484,4 +8550,4 @@ a public build leaks.
 - [x] Verify packaged migration before release. Checked 2026-11-13 on the Linux x64 packages: a career made in the 1.9.5 release opened in the beta snapshot of 2026-11-12, was sealed, saved and reopened, and its backup matched the 1.9.5 file byte for byte.
 - [x] Verify a production cloud backup and restore from a sealed release build. See [release integration](docs/updater-and-sealed-saves.md). Run on production with the desktop tester build on 2026-11-18; it led to PRs 682 and 690.
 - [x] Careers an older release set aside come back. 1.9.5 cannot read a sealed career and renames it on its save scan, so one start of 1.9.5 on a 1.9.6 saves folder left 1.9.6 with no careers to list (found in the packaged check of 2026-11-13). The save listing now puts a set-aside sealed career back under its own name when no career holds that name and the file opens there.
-- [ ] A career made by 1.9.5 or earlier in a saves folder that a sealed release has already used is refused as unverified, because it cannot be told from a hand-edited file. A cloud restore is the way back; the message says why, in one line (owner, 2026-12-09).
+- [x] A career made by 1.9.5 or earlier in a saves folder that a sealed release has already used is refused as unverified, because it cannot be told from a hand-edited file. A cloud restore is the way back; the message says why, in one line (owner, 2026-12-09). Done 2026-12-09: the refusal says the career was saved by version 1.9.5 or earlier, or was edited.
