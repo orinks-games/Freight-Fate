@@ -23,10 +23,25 @@
 //! In Canada the open-road number is not the road-class heuristic but the
 //! province's statutory default (`data::province_limits`), so an unposted
 //! Canadian mile speaks a round kilometers-per-hour figure.
+//!
+//! ## Short of the first posting
+//!
+//! A leg's profile often starts some way out of town, and the miles before
+//! its first posting were read as nothing. The first posting caps them only
+//! where it plausibly is the same road ([`first_posting_caps`]): a highway
+//! number, a posting that begins inside the start town (that town's own
+//! limit, Marshalltown's 65 at mile 3.3), or a 45 or more within the short
+//! gap. The same two thresholds as a coverage gap, and the same calibration.
+//! Anywhere else the unposted rule answers alone. Without this, US-54 from
+//! Liberal read 30 for 83 miles because its one posting, at mile 82.7, is
+//! Dodge City's.
 
 use crate::data::province_limits::province_limit;
 use crate::data::world_models::{Leg, SpeedLimitSample};
-use crate::sim::trip_models::{corridor_speed_limit, leg_state_at, statutory_truck_caps};
+use crate::sim::town_limits::CANADIAN_HIGHWAY_TAIL_MPH;
+use crate::sim::trip_models::{
+    corridor_speed_limit, leg_state_at, statutory_truck_caps, URBAN_RADIUS_MI,
+};
 
 /// Both postings around a gap at or above this: the gap is highway between
 /// them, whatever its length.
@@ -66,6 +81,42 @@ pub fn gap_ceiling_mph(leg: &Leg, offset_mi: f64) -> Option<f64> {
     let held = low >= GAP_HOLD_HIGHWAY_MPH
         || (low >= GAP_HOLD_SHORT_MIN_MPH && length <= GAP_HOLD_SHORT_MAX_MI);
     held.then(|| before.max(after_mph))
+}
+
+/// Whether the leg's first posting caps an unposted offset short of it.
+///
+/// The first posting, `v` from leg offset `s`, caps an offset `o < s` only
+/// where one of these holds:
+///
+/// 1. `v` is at least [`GAP_HOLD_HIGHWAY_MPH`]: a highway number, which the
+///    module's calibration covers at any length. In Canada the floor is
+///    [`CANADIAN_HIGHWAY_TAIL_MPH`], so 80 km/h counts as a highway number,
+///    as it does for a highway posting carried into town.
+/// 2. `s` is within [`URBAN_RADIUS_MI`] of the leg's start: the posting
+///    begins in the start town, so it is that town's own.
+/// 3. `v` is at least [`GAP_HOLD_SHORT_MIN_MPH`] and `s - o` is at most
+///    [`GAP_HOLD_SHORT_MAX_MI`]: the short-gap rule.
+///
+/// Anywhere else nothing was read and the unposted rule answers, ASSUMED.
+pub fn first_posting_caps(leg: &Leg, offset_mi: f64) -> bool {
+    let Some(first) = leg.speed_limits().first() else {
+        return false;
+    };
+    let Some(v) = first.mph else {
+        return false;
+    };
+    let s = first.at_mi;
+    if offset_mi >= s {
+        return false;
+    }
+    let highway = if in_canada_at(leg, s) {
+        CANADIAN_HIGHWAY_TAIL_MPH
+    } else {
+        GAP_HOLD_HIGHWAY_MPH
+    };
+    v >= highway
+        || s <= URBAN_RADIUS_MI
+        || (v >= GAP_HOLD_SHORT_MIN_MPH && s - offset_mi <= GAP_HOLD_SHORT_MAX_MI)
 }
 
 /// The open-road limit where a leg has no posting, before the gap ceiling:
@@ -114,4 +165,78 @@ pub fn is_unposted(leg: &Leg, offset_mi: f64) -> bool {
     let samples = leg.speed_limits();
     before_first_posting(leg, offset_mi)
         || posting_index(samples, offset_mi).is_none_or(|i| samples[i].mph.is_none())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::data::world_models::{CorridorDetail, StateMileage};
+
+    fn leg(state: &str, first_at: f64, first_mph: f64) -> Leg {
+        Leg::new("A", "B", 90.0, "US-54", "flat", Vec::new()).with_detail(CorridorDetail {
+            speed_limits: vec![
+                SpeedLimitSample {
+                    at_mi: first_at,
+                    mph: Some(first_mph),
+                    source: String::new(),
+                    hgv: false,
+                },
+                SpeedLimitSample {
+                    at_mi: 89.0,
+                    mph: Some(30.0),
+                    source: String::new(),
+                    hgv: false,
+                },
+            ],
+            state_miles: vec![StateMileage::new(state, 90.0)],
+            ..Default::default()
+        })
+    }
+
+    #[test]
+    fn a_highway_number_caps_the_road_before_it_at_any_length() {
+        let leg = leg("Kansas", 60.0, 55.0);
+        assert!(first_posting_caps(&leg, 1.0));
+        assert!(first_posting_caps(&leg, 59.9));
+    }
+
+    #[test]
+    fn a_posting_inside_the_start_town_caps_the_streets_before_it() {
+        // Marshalltown's shape, and a town 30 at the radius.
+        assert!(first_posting_caps(&leg("Iowa", 3.3, 65.0), 0.5));
+        assert!(first_posting_caps(
+            &leg("Kansas", URBAN_RADIUS_MI, 30.0),
+            0.1
+        ));
+    }
+
+    #[test]
+    fn a_45_caps_only_the_short_gap_before_it() {
+        let leg = leg("Kansas", 40.0, 45.0);
+        assert!(first_posting_caps(&leg, 30.0));
+        assert!(!first_posting_caps(&leg, 29.9));
+    }
+
+    #[test]
+    fn a_far_town_posting_leaves_the_road_before_it_to_the_unposted_rule() {
+        // US-54 out of Liberal: Dodge City's 30 at mile 82.7.
+        let leg = leg("Kansas", 82.7, 30.0);
+        assert!(!first_posting_caps(&leg, 40.0));
+        assert!(!first_posting_caps(&leg, 75.0), "a 30 is not the short gap");
+        assert!(is_unposted(&leg, 40.0));
+        // At and past the posting the rule has nothing to say.
+        assert!(!first_posting_caps(&leg, 82.7));
+    }
+
+    #[test]
+    fn in_canada_80_kmh_is_a_highway_number_and_70_is_not() {
+        let kmh = |k: f64| k / crate::units::MILES_TO_KM;
+        assert!(first_posting_caps(&leg("Quebec", 60.0, kmh(80.0)), 1.0));
+        assert!(first_posting_caps(&leg("Quebec", 60.0, kmh(90.0)), 1.0));
+        assert!(!first_posting_caps(&leg("Quebec", 60.0, kmh(70.0)), 1.0));
+        // 70 km/h is 43.5 mph, under the short gap's 45 too.
+        assert!(!first_posting_caps(&leg("Quebec", 60.0, kmh(70.0)), 55.0));
+        // In the United States a 49.7 is not.
+        assert!(!first_posting_caps(&leg("Kansas", 60.0, kmh(80.0)), 1.0));
+    }
 }

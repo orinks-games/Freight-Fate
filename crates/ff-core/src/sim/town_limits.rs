@@ -61,7 +61,7 @@ use crate::sim::trip_models::{leg_state_at, URBAN_RADIUS_MI};
 /// Canadian rural highways are often posted at 80 km/h (~49.7 mph), below the
 /// 55 mph US highway-tail threshold. Screen down to 49 mph on Canadian legs so
 /// an 80 km/h highway posting carried into town is capped to the town limit.
-const CANADIAN_HIGHWAY_TAIL_MPH: f64 = 49.0;
+pub const CANADIAN_HIGHWAY_TAIL_MPH: f64 = 49.0;
 
 /// A bend advised at this or less is a street corner, not a highway curve.
 /// It is the threshold the defect was measured with; of the mainline bends

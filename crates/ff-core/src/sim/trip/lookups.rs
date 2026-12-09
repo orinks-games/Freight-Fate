@@ -8,8 +8,8 @@ use crate::data::street_limits::load_street_limits;
 use crate::data::world_models::{lane_word, py_capitalize, Interchange, Leg, Stop};
 use crate::pyfmt::{fmt_f, round_py_int};
 use crate::sim::limit_gaps::{
-    before_first_posting, in_canada_at, is_unposted, open_road_mph, unposted_limit,
-    unposted_truck_cap, GAP_HOLD_HIGHWAY_MPH,
+    before_first_posting, first_posting_caps, in_canada_at, is_unposted, open_road_mph,
+    unposted_limit, unposted_truck_cap, GAP_HOLD_HIGHWAY_MPH,
 };
 use crate::sim::traffic_manager::{
     TrafficVehicle, DODGE_CLEARANCE_AHEAD_MI, DODGE_CLEARANCE_BEHIND_MI, LANE_GAP_ACT_REAL_S,
@@ -450,9 +450,13 @@ impl Trip {
             Some((cap, _)) => limit.min(cap),
             None => limit,
         };
-        // Short of the first posting nothing was read, so the road out of
-        // town never runs faster than the first number it does post.
-        in_town(baked.map_or(limit, |first| limit.min(first)))
+        // Short of the first posting nothing was read. The first number
+        // caps the road before it only where it is that road's own
+        // (`first_posting_caps`); elsewhere the unposted rule answers.
+        let capped = baked
+            .filter(|_| first_posting_caps(leg, leg_offset))
+            .map_or(limit, |first| limit.min(first));
+        in_town(capped)
     }
 
     /// The limit just past the town the truck is in, in travel order: past

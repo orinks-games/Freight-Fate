@@ -4,6 +4,10 @@
 //! leaving etc, not on the interstate"). It used to slow to 35 from mile 42
 //! to mile 49.5 for a 40 and an assumed 30 read off Joliet's streets.
 //!
+//! Springfield, Missouri to Muskogee past Joplin, where I-44 becomes US-69:
+//! a city the route only passes holds highway speed on any highway. It
+//! used to read 25 for eight miles off Joplin's streets.
+//!
 //! And Chicago to Indianapolis on I-65 past the on-ramp, over a stray 45
 //! with no bend to slow for (`sim::stray_posting`). With the held run taken
 //! out the truck slows under 50 at mile 5 and hears "Speed limit drops to
@@ -186,4 +190,99 @@ fn cruise_holds_the_interstate_posting_over_a_stray_45() {
     assert_eq!(cargo, 0.0, "{text}");
     assert!(!text.contains(ROLLED), "{text}");
     assert!(!text.contains("Speed limit drops to 45"), "{text}");
+}
+
+/// Springfield, Missouri toward Muskogee, staged on I-44 at mile 68 with a
+/// 20-ton load, cruise at 65, Facility streets off. Joplin's node is at
+/// mile 75, where the route changes to US-69.
+fn past_joplin() -> PlaytestHarness {
+    let opts = RoadOptions {
+        origin: Some("springfield_mo_us".to_string()),
+        destination: Some("muskogee_ok_us".to_string()),
+        seed: Some(7),
+        trip_seed: Some(7),
+        cargo: 20.0,
+        cargo_type: "general".to_string(),
+        lead: Some(2.0),
+        cruise: 65.0,
+        speed: 65.0,
+        sandbox: false,
+        ..Default::default()
+    };
+    let hit = Hit {
+        origin: "springfield_mo_us".to_string(),
+        destination: "muskogee_ok_us".to_string(),
+        at_mi: 70.0,
+        total_mi: 193.0,
+        magnitude: 0.0,
+        run_mi: 0.0,
+        limit_mph: 70.0,
+        label: "Joplin".to_string(),
+        trip_seed: Some(7),
+        origin_location: None,
+    };
+    let mut harness = PlaytestHarness::new();
+    {
+        let s = &mut harness.app.ctx.settings;
+        s.facility_streets = false;
+        s.lane_keeping = "full".to_string();
+    }
+    harness.start_road_feature(&hit, &opts);
+    harness.with_drive(|d, _| {
+        d.trip
+            .zones
+            .retain(|z| z.end_mi < 67.0 || z.start_mi > 83.0);
+        assert!(d.truck().cargo_kg >= 19.0 * KG_PER_TON);
+    });
+    harness.clear_speech();
+    harness
+}
+
+#[test]
+fn cruise_holds_highway_speed_past_joplin_onto_us_69() {
+    let mut harness = past_joplin();
+    let (start, node, raw) = harness.read_drive(|d| {
+        let node = d.trip.leg_starts[1];
+        (d.trip.position_mi, node, d.trip.raw_corridor_limit_at(node))
+    });
+    assert!((start - 68.0).abs() < 0.1, "{start}");
+    assert_eq!(
+        harness.read_drive(|d| d.trip.route.legs[1].highway.clone()),
+        "US-69"
+    );
+    // The leg's own reading at the node is Joplin's streets.
+    assert!(raw < 45.0, "{raw}");
+    let end = node + 7.0;
+    let mut slowest = f64::INFINITY;
+    let mut slowest_at = start;
+    for _ in 0..(FRAMES_PER_S * 60 * 20) {
+        frame(&mut harness);
+        let (mile, mph) = harness.read_drive(|d| (d.trip.position_mi, d.truck().speed_mph()));
+        if mph < slowest {
+            slowest = mph;
+            slowest_at = mile;
+        }
+        if mile >= end {
+            break;
+        }
+    }
+    let (mile, damage, cargo) = harness.read_drive(|d| {
+        (
+            d.trip.position_mi,
+            d.truck().damage_pct,
+            d.truck().cargo_damage_pct,
+        )
+    });
+    let text = harness.transcript_text();
+    assert!(mile >= end, "stopped short at {mile:.2}\n{text}");
+    assert!(
+        slowest >= 55.0,
+        "slowed to {slowest:.1} mph at mile {slowest_at:.2}\n{text}"
+    );
+    assert_eq!(damage, 0.0, "{text}");
+    assert_eq!(cargo, 0.0, "{text}");
+    assert!(!text.contains(ROLLED), "{text}");
+    assert!(text.contains("Passing Joplin, Missouri."), "{text}");
+    assert!(text.contains("US-69"), "the cue for US-69\n{text}");
+    assert!(!text.contains("Speed limit drops to 25"), "{text}");
 }
