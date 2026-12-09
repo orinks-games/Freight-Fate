@@ -243,8 +243,12 @@ type Reading<'a> = (
 /// A stored point is a node of the road and reads the nearest posted way,
 /// preferring the leg's own route. A sample between two stored points lies
 /// on a straight chord that can cut a corner of the road, so it reads only
-/// the road its segment is on: a way that is the same road as the way read
-/// at either end, or that carries the leg's route number. Finding none, it
+/// the road its segment is on. When the ways read at both ends carry the
+/// leg's route number, that is a way carrying the route number. Otherwise
+/// it is a way that is the same road as the ways read at both ends (a route
+/// number or a name in common), or one carrying the leg's route number; an
+/// unread end takes the other end's road, and with both ends unread only
+/// the route number qualifies. Finding none, it
 /// is skipped, and the last limit holds as it did when nothing was read
 /// there at all (director's ruling, 2026-12-09).
 pub fn bake_leg(
@@ -370,9 +374,18 @@ pub fn bake_leg(
                 let end_ways: Vec<&OsmWay> =
                     end_reads.iter().flatten().filter_map(|r| r.4).collect();
                 let default_ok = end_reads.iter().flatten().any(|r| r.2.is_some());
+                // An unread end takes the other end's road. Both ends on the
+                // leg's route: only the route. Otherwise a road both ends
+                // are on, or the route.
+                let on_route = !end_ways.is_empty()
+                    && end_ways
+                        .iter()
+                        .all(|e| ref_matches_shield(&e.route_ref, &shield));
                 let allow = |way: &OsmWay| {
                     ref_matches_shield(&way.route_ref, &shield)
-                        || end_ways.iter().any(|e| same_road(way, e))
+                        || (!on_route
+                            && !end_ways.is_empty()
+                            && end_ways.iter().all(|e| same_road(way, e)))
                 };
                 // Unread between two points: the last limit holds.
                 let Some(read) = read_at(lat, lon, at_mi, &allow, default_ok) else {
