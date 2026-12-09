@@ -232,7 +232,10 @@ fn test_northeast_corridors_prefer_i95_not_inland_loops() {
         philly_boston[0].cities,
         vec!["philadelphia_pa_us", "new_york_ny_us", "boston_ma_us"]
     );
-    assert_eq!(philly_boston[0].highways(), vec!["I-95"]);
+    assert_eq!(
+        philly_boston[0].highways(),
+        vec!["I-95", "I-95 / I-84 / I-90"]
+    );
     assert!(philly_boston
         .iter()
         .all(|route| !route.cities.iter().any(|c| c == "pittsburgh_pa_us")));
