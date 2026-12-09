@@ -15752,7 +15752,53 @@
       "lat": 49.0846258,
       "lon": -123.057938,
       "source_note": "Place name and coordinates read from the OpenStreetMap node 256800790 for Delta (place=city, population 108455), the admin centre of the City of Delta boundary relation 2153174. The city pin sits in Ladner, at the civic centre. BC Ferries' Tsawwassen terminal, at the southwest end of Highway 17, is in Delta (https://www.bcferries.com/routes-fares/schedules/seasonal/TSA-DUK, read 2026-12-09). OpenStreetMap API read 2026-12-09; region pacific_northwest (Vancouver Island by ferry, map roadmap brief 12).",
-      "locations": []
+      "locations": [
+        {
+          "name": "GCT Deltaport (2 Roberts Bank Way)",
+          "type": "port_terminal",
+          "lat": 49.02355,
+          "lon": -123.158,
+          "ships": [
+            "container",
+            "port_container"
+          ],
+          "receives": [
+            "container",
+            "port_container"
+          ],
+          "cargo": [
+            "container",
+            "port_container"
+          ],
+          "source_note": "Read: GCT Deltaport, the Global Container Terminals container terminal at Roberts Bank, Delta BC (Port of Vancouver). Name, operator (Global Container Terminals) and address 2 Roberts Bank Way read from OpenStreetMap way 1308709923 (industrial=port) in the OpenStreetMap planet file of 2026-11-30; pin is that way's centre. Operating: GCT's project updates for Deltaport (https://globalterminals.com/projectupdates/, read 2026-12-09). Ships and receives set by hand from what the site does (containers)."
+        },
+        {
+          "name": "Lineage Delta (1588 Cliveden Avenue)",
+          "type": "cold_storage",
+          "lat": 49.16369,
+          "lon": -122.9679,
+          "ships": [
+            "refrigerated",
+            "food"
+          ],
+          "receives": [
+            "refrigerated",
+            "food"
+          ],
+          "cargo": [
+            "refrigerated",
+            "food"
+          ],
+          "source_note": "Read: Lineage cold storage at 1588 Cliveden Avenue, Delta BC V3M 6P1, 88,199 sq ft, 24/7, railcar siding (https://www.onelineage.com/facilities/delta-1588-cliveden, read 2026-12-09). Pin is the centre of OpenStreetMap way 461588124 (building=warehouse at 1588 Cliveden Avenue, still named VersaCold, the earlier operator) in the OpenStreetMap planet file of 2026-11-30. Ships and receives set by hand from what the site does."
+        },
+        {
+          "name": "Chevron Cardlock (2859 41B Street)",
+          "type": "travel_center",
+          "lat": 49.054548,
+          "lon": -123.1110569,
+          "source_note": "Read: Chevron commercial cardlock at 2859 41B Street, Delta BC, OpenStreetMap node 4412507426 (amenity=fuel, name Chevron Cardlock) in the OpenStreetMap planet file of 2026-11-30. Diesel fuel pin for trucks; truck parking spaces not read. The Nordel truck parking (BC rest area R0012, commercial vehicles only) is on the Delta to Vancouver leg."
+        }
+      ]
     },
     "nanaimo_bc_ca": {
       "spoken_city": "Nanaimo",
@@ -15762,7 +15808,49 @@
       "lat": 49.163877,
       "lon": -123.938122,
       "source_note": "Place name and coordinates read from the OpenStreetMap the label position of the City of Nanaimo boundary relation 2221210 (Nominatim). BC Ferries' Duke Point terminal is in Nanaimo. OpenStreetMap API read 2026-12-09; region pacific_northwest (Vancouver Island by ferry, map roadmap brief 12).",
-      "locations": []
+      "locations": [
+        {
+          "name": "Harmac Pacific pulp mill (1000 Wave Place)",
+          "type": "lumber_paper",
+          "lat": 49.13843,
+          "lon": -123.85634,
+          "ships": [
+            "lumber_paper"
+          ],
+          "receives": [
+            "chemicals"
+          ],
+          "cargo": [
+            "lumber_paper",
+            "chemicals"
+          ],
+          "source_note": "Read: Harmac Pacific northern bleached softwood kraft pulp mill at 1000 Wave Place, Nanaimo BC, near Duke Point. Name, address and kind read from OpenStreetMap way 567880087 (industrial=paper) in the OpenStreetMap planet file of 2026-11-30; pin is its centre. Operating in 2026 (Harmac Pacific media page https://harmacpacific.com/media/ and federal funding news https://www.paperadvance.com/news/industry-news/canada-invests-c-5-5m-in-harmac-pacific-mill.html, read 2026-12-09). Ships pulp; receives process chemicals, set by hand."
+        },
+        {
+          "name": "WFP Duke Point Sawmill (500 Duke Point Highway)",
+          "type": "lumber_paper",
+          "lat": 49.1538216,
+          "lon": -123.8884853,
+          "ships": [
+            "lumber_paper"
+          ],
+          "receives": [
+            "machinery"
+          ],
+          "cargo": [
+            "lumber_paper",
+            "machinery"
+          ],
+          "source_note": "Read: Western Forest Products' Duke Point sawmill at 500 Duke Point Highway, Nanaimo BC V9X 1J2, OpenStreetMap node 4892470664 (craft=sawmill, operator WFP) in the OpenStreetMap planet file of 2026-11-30. Operating: Western's third quarter 2026 results (https://www.morningstar.com/news/globe-newswire/9871818/western-announces-third-quarter-2026-results, read 2026-12-09). Ships lumber; receives mill machinery, set by hand."
+        },
+        {
+          "name": "Petro-Pass Cardlock (30 Maki Road)",
+          "type": "travel_center",
+          "lat": 49.13105,
+          "lon": -123.91922,
+          "source_note": "Read: Petro-Canada Petro-Pass commercial cardlock at 30 Maki Road, Nanaimo BC, open 24/7, OpenStreetMap way 671303463 in the OpenStreetMap planet file of 2026-11-30 (operator page https://www.petro-canada.ca/en/business/petro-pass-near-me/30-maki-road-nanaimo). Diesel fuel pin for trucks; truck parking spaces not read."
+        }
+      ]
     },
     "port_alberni_bc_ca": {
       "spoken_city": "Port Alberni",
@@ -15772,7 +15860,32 @@
       "lat": 49.2343668,
       "lon": -124.8056517,
       "source_note": "Place name and coordinates read from the OpenStreetMap node 33541136 for Port Alberni (place=city, population 17743), the admin centre of the City of Port Alberni boundary relation 2221211. OpenStreetMap API read 2026-12-09; region pacific_northwest (Vancouver Island by ferry, map roadmap brief 12).",
-      "locations": []
+      "locations": [
+        {
+          "name": "Domtar Port Alberni paper mill (4000 Stamp Avenue)",
+          "type": "lumber_paper",
+          "lat": 49.2478,
+          "lon": -124.81113,
+          "ships": [
+            "lumber_paper"
+          ],
+          "receives": [
+            "chemicals"
+          ],
+          "cargo": [
+            "lumber_paper",
+            "chemicals"
+          ],
+          "source_note": "Read: Domtar's Port Alberni paper mill (formerly Catalyst Paper) at 4000 Stamp Avenue, Port Alberni BC. Pin is the centre of OpenStreetMap way 156416295 (Catalyst Paper - Port Alberni Mill) in the OpenStreetMap planet file of 2026-11-30. Operating: Domtar's mill page (https://www.domtar.com/our-location/port-albernimill/) and 'Port Alberni paper mill remains operational' (https://treefrogcreative.ca/?p=358693), read 2026-12-09. Ships paper; receives process chemicals, set by hand."
+        },
+        {
+          "name": "Chevron (3714 3rd Avenue)",
+          "type": "travel_center",
+          "lat": 49.24417,
+          "lon": -124.80812,
+          "source_note": "Read: Chevron fuel station at 3714 3rd Avenue, Port Alberni BC, diesel, open 24/7, OpenStreetMap way 1264994053 in the OpenStreetMap planet file of 2026-11-30. No cardlock is mapped in Port Alberni; this is the diesel fuel pin. Truck parking spaces not read."
+        }
+      ]
     }
   }
 }

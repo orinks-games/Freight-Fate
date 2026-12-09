@@ -4414,6 +4414,909 @@
           ]
         }
       ]
+    },
+    {
+      "operator": "BC Ferries",
+      "source_url": "https://www.bcferries.com/",
+      "access_date": "2026-12-09",
+      "kind": "read",
+      "currency": "CAD",
+      "freight": "all_but_placarded",
+      "ports": [
+        {
+          "code": "TSA",
+          "city": "delta_bc_ca",
+          "terminal": "Tsawwassen Ferry Terminal",
+          "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/TSA-DUK",
+          "access_date": "2026-12-09",
+          "kind": "read",
+          "note": "'Tsawwassen terminal is a 36 km drive from downtown Vancouver and is located at the southwest end of Highway 17 in Delta.'",
+          "position": {
+            "lat": 49.00794,
+            "lon": -123.12909,
+            "source_url": "https://www.openstreetmap.org/way/515296862",
+            "access_date": "2026-12-09",
+            "kind": "read",
+            "note": "Centre of OSM way 515296862 (amenity=ferry_terminal, Tsawwassen Ferry Terminal, 1 Ferry Causeway), Nominatim read 2026-12-09."
+          }
+        },
+        {
+          "code": "DUK",
+          "city": "nanaimo_bc_ca",
+          "terminal": "Duke Point Ferry Terminal",
+          "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/TSA-DUK",
+          "access_date": "2026-12-09",
+          "kind": "read",
+          "note": "The operator's route name: 'Vancouver (Tsawwassen) to Nanaimo (Duke Point)'.",
+          "position": {
+            "lat": 49.15886,
+            "lon": -123.89177,
+            "source_url": "https://www.openstreetmap.org/way/151563060",
+            "access_date": "2026-12-09",
+            "kind": "read",
+            "note": "A point of OSM way 151563060 (Duke Point Ferry Terminal), Nominatim read 2026-12-09."
+          }
+        }
+      ],
+      "load_limits": {
+        "max_trailer_ft": {
+          "value": 53,
+          "source_url": "https://www.bcferries.com/book-sailings/business-account-commercial-travel-services",
+          "access_date": "2026-12-09",
+          "kind": "derived",
+          "note": "The operator limits overall length, not trailer length: up to 99 feet books as a regular commercial vehicle, and 'Semi' and 'Semi A/B train' book online. The game's longest trailer, 53 feet, fits inside 99 feet overall."
+        },
+        "max_gross_lb": {
+          "value": 80000,
+          "source_url": "https://www.bcferries.com/book-sailings/business-account-commercial-travel-services",
+          "access_date": "2026-12-09",
+          "kind": "assumed",
+          "note": "The commercial page lists ramp load limits only for seven minor terminals (39,500 kg) and Otter Bay (56,500 kg); Tsawwassen and Duke Point are not on it, so a load legal on BC highways is taken as carried. 80,000 lb is the game truck's own gross limit."
+        }
+      },
+      "routes": [
+        {
+          "from": "TSA",
+          "to": "DUK",
+          "check_in_minutes": 30,
+          "check_in": {
+            "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/TSA-DUK",
+            "access_date": "2026-12-09",
+            "kind": "read",
+            "note": "'To Victoria (Swartz Bay) and Nanaimo (Duke Point or Departure Bay): Booking check-in opens 60 minutes prior to the scheduled departure and closes 30 minutes prior to the scheduled departure for foot passengers and vehicles.'"
+          },
+          "fare": {
+            "driver": 21.0,
+            "length_rate": {
+              "base": 0.0,
+              "per_unit": 8.0,
+              "unit": "ft",
+              "up_to": 99
+            },
+            "surcharge_percent": {
+              "value": 5,
+              "source_url": "https://www.bcferries.com/web_image/h90/h4b/9089486028830.pdf",
+              "access_date": "2026-12-09",
+              "kind": "read",
+              "note": "'A 5% Fuel Surcharge will be applied at time of payment to the Net Fares listed above except on Stowage fare.'"
+            },
+            "source_url": "https://www.bcferries.com/web_image/h90/h4b/9089486028830.pdf",
+            "access_date": "2026-12-09",
+            "kind": "read",
+            "note": "BC Ferries' fares effective 16 June 2026 (version 26-05), Route 30, Vancouver (Tsawwassen) - Nanaimo (Duke Point), one way, at the terminal: 'COMMERCIAL - per foot (vehicles over 5,500 kg registered GVW) Up to and including 11ft (3.35m) wide 8.00'; the driver pays the passenger fare, '12 years or older 21.00'. Canadian dollars, taxes included."
+          },
+          "day_patterns": [
+            {
+              "name": "daily",
+              "departs": [
+                "05:15",
+                "07:45",
+                "10:15",
+                "12:45",
+                "15:15",
+                "17:45",
+                "20:15",
+                "22:45"
+              ],
+              "crossing_minutes": 120,
+              "vessel": "Coastal Inspiration and Queen of Alberni",
+              "vehicle_limit": {
+                "max_length_ft": 99,
+                "source_url": "https://www.bcferries.com/book-sailings/business-account-commercial-travel-services",
+                "access_date": "2026-12-09",
+                "kind": "read",
+                "note": "'An oversize load is defined as having an: Overall width greater than 9 feet (2.74m), Overall length greater than 99 feet (30.18m)'. Semis and A/B trains up to 99 feet book online."
+              },
+              "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/TSA-DUK",
+              "access_date": "2026-12-09",
+              "kind": "read"
+            },
+            {
+              "name": "saturday",
+              "departs": [
+                "05:15",
+                "07:45",
+                "10:15",
+                "12:45",
+                "15:15",
+                "17:45"
+              ],
+              "crossing_minutes": 120,
+              "vessel": "Coastal Inspiration and Queen of Alberni",
+              "vehicle_limit": {
+                "max_length_ft": 99,
+                "source_url": "https://www.bcferries.com/book-sailings/business-account-commercial-travel-services",
+                "access_date": "2026-12-09",
+                "kind": "read",
+                "note": "'An oversize load is defined as having an: Overall width greater than 9 feet (2.74m), Overall length greater than 99 feet (30.18m)'. Semis and A/B trains up to 99 feet book online."
+              },
+              "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/TSA-DUK",
+              "access_date": "2026-12-09",
+              "kind": "derived",
+              "note": "The 17:45 Saturday and 10:05 Sunday sailings are timed at 2 hours 10 minutes; a day pattern holds one crossing time, so they are stored at 2 hours."
+            },
+            {
+              "name": "sunday",
+              "departs": [
+                "10:05",
+                "12:45",
+                "15:15",
+                "17:45",
+                "20:15",
+                "22:45"
+              ],
+              "crossing_minutes": 120,
+              "vessel": "Coastal Inspiration and Queen of Alberni",
+              "vehicle_limit": {
+                "max_length_ft": 99,
+                "source_url": "https://www.bcferries.com/book-sailings/business-account-commercial-travel-services",
+                "access_date": "2026-12-09",
+                "kind": "read",
+                "note": "'An oversize load is defined as having an: Overall width greater than 9 feet (2.74m), Overall length greater than 99 feet (30.18m)'. Semis and A/B trains up to 99 feet book online."
+              },
+              "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/TSA-DUK",
+              "access_date": "2026-12-09",
+              "kind": "derived",
+              "note": "The 17:45 Saturday and 10:05 Sunday sailings are timed at 2 hours 10 minutes; a day pattern holds one crossing time, so they are stored at 2 hours."
+            },
+            {
+              "name": "holiday_weekday",
+              "departs": [
+                "05:15",
+                "07:45",
+                "10:15",
+                "11:30",
+                "12:45",
+                "15:15",
+                "17:45",
+                "20:15",
+                "22:45"
+              ],
+              "crossing_minutes": 120,
+              "vessel": "Coastal Inspiration and Queen of Alberni",
+              "vehicle_limit": {
+                "max_length_ft": 99,
+                "source_url": "https://www.bcferries.com/book-sailings/business-account-commercial-travel-services",
+                "access_date": "2026-12-09",
+                "kind": "read",
+                "note": "'An oversize load is defined as having an: Overall width greater than 9 feet (2.74m), Overall length greater than 99 feet (30.18m)'. Semis and A/B trains up to 99 feet book online."
+              },
+              "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/TSA-DUK?departureDate=20261217-20261228",
+              "access_date": "2026-12-09",
+              "kind": "derived",
+              "note": "The weekday sailings plus the holiday extras (11:30), as published for 17 to 28 December 2026."
+            },
+            {
+              "name": "holiday_saturday",
+              "departs": [
+                "05:15",
+                "07:45",
+                "10:15",
+                "11:30",
+                "12:45",
+                "15:15",
+                "17:45"
+              ],
+              "crossing_minutes": 120,
+              "vessel": "Coastal Inspiration and Queen of Alberni",
+              "vehicle_limit": {
+                "max_length_ft": 99,
+                "source_url": "https://www.bcferries.com/book-sailings/business-account-commercial-travel-services",
+                "access_date": "2026-12-09",
+                "kind": "read",
+                "note": "'An oversize load is defined as having an: Overall width greater than 9 feet (2.74m), Overall length greater than 99 feet (30.18m)'. Semis and A/B trains up to 99 feet book online."
+              },
+              "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/TSA-DUK?departureDate=20261217-20261228",
+              "access_date": "2026-12-09",
+              "kind": "derived",
+              "note": "The Saturday sailings plus the holiday extras (11:30). The 17:45 Saturday and 10:05 Sunday sailings are timed at 2 hours 10 minutes; a day pattern holds one crossing time, so they are stored at 2 hours."
+            },
+            {
+              "name": "holiday_sunday",
+              "departs": [
+                "10:05",
+                "11:30",
+                "12:45",
+                "15:15",
+                "17:45",
+                "20:15",
+                "22:45"
+              ],
+              "crossing_minutes": 120,
+              "vessel": "Coastal Inspiration and Queen of Alberni",
+              "vehicle_limit": {
+                "max_length_ft": 99,
+                "source_url": "https://www.bcferries.com/book-sailings/business-account-commercial-travel-services",
+                "access_date": "2026-12-09",
+                "kind": "read",
+                "note": "'An oversize load is defined as having an: Overall width greater than 9 feet (2.74m), Overall length greater than 99 feet (30.18m)'. Semis and A/B trains up to 99 feet book online."
+              },
+              "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/TSA-DUK?departureDate=20261217-20261228",
+              "access_date": "2026-12-09",
+              "kind": "derived",
+              "note": "The Sunday sailings plus the holiday extras (11:30). The 17:45 Saturday and 10:05 Sunday sailings are timed at 2 hours 10 minutes; a day pattern holds one crossing time, so they are stored at 2 hours."
+            },
+            {
+              "name": "christmas",
+              "departs": [
+                "10:15",
+                "12:45",
+                "15:15",
+                "17:45"
+              ],
+              "crossing_minutes": 120,
+              "vessel": "Coastal Inspiration and Queen of Alberni",
+              "vehicle_limit": {
+                "max_length_ft": 99,
+                "source_url": "https://www.bcferries.com/book-sailings/business-account-commercial-travel-services",
+                "access_date": "2026-12-09",
+                "kind": "read",
+                "note": "'An oversize load is defined as having an: Overall width greater than 9 feet (2.74m), Overall length greater than 99 feet (30.18m)'. Semis and A/B trains up to 99 feet book online."
+              },
+              "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/TSA-DUK?departureDate=20261217-20261228",
+              "access_date": "2026-12-09",
+              "kind": "derived",
+              "note": "Friday 25 December 2026: the Friday column marks the 05:15, 07:45, 20:15 and 22:45 sailings (and the extras) 'Only on: 18 Dec', so Christmas Day keeps the four sailings between."
+            }
+          ],
+          "calendar": [
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "pattern": "christmas",
+              "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/TSA-DUK?departureDate=20261217-20261228",
+              "access_date": "2026-12-09",
+              "kind": "read"
+            },
+            {
+              "from": "2026-12-17",
+              "to": "2026-12-28",
+              "weekdays": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Friday"
+              ],
+              "pattern": "holiday_weekday",
+              "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/TSA-DUK?departureDate=20261217-20261228",
+              "access_date": "2026-12-09",
+              "kind": "read"
+            },
+            {
+              "from": "2026-12-17",
+              "to": "2026-12-28",
+              "weekdays": [
+                "Thursday"
+              ],
+              "pattern": "daily",
+              "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/TSA-DUK?departureDate=20261217-20261228",
+              "access_date": "2026-12-09",
+              "kind": "read"
+            },
+            {
+              "from": "2026-12-17",
+              "to": "2026-12-28",
+              "weekdays": [
+                "Saturday"
+              ],
+              "pattern": "holiday_saturday",
+              "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/TSA-DUK?departureDate=20261217-20261228",
+              "access_date": "2026-12-09",
+              "kind": "read"
+            },
+            {
+              "from": "2026-12-17",
+              "to": "2026-12-28",
+              "weekdays": [
+                "Sunday"
+              ],
+              "pattern": "holiday_sunday",
+              "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/TSA-DUK?departureDate=20261217-20261228",
+              "access_date": "2026-12-09",
+              "kind": "read"
+            },
+            {
+              "from": "2026-01-01",
+              "to": "2026-03-31",
+              "weekdays": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday"
+              ],
+              "pattern": "daily",
+              "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/TSA-DUK?departureDate=20261229-20270331",
+              "access_date": "2026-12-09",
+              "kind": "read",
+              "note": "The game's calendar is 2026's, met by month and day; the operator's season of 29 December 2026 to 31 March 2027 is stored on 1 January to 31 March and 29 to 31 December."
+            },
+            {
+              "from": "2026-01-01",
+              "to": "2026-03-31",
+              "weekdays": [
+                "Saturday"
+              ],
+              "pattern": "saturday",
+              "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/TSA-DUK?departureDate=20261229-20270331",
+              "access_date": "2026-12-09",
+              "kind": "read",
+              "note": "The game's calendar is 2026's, met by month and day; the operator's season of 29 December 2026 to 31 March 2027 is stored on 1 January to 31 March and 29 to 31 December."
+            },
+            {
+              "from": "2026-01-01",
+              "to": "2026-03-31",
+              "weekdays": [
+                "Sunday"
+              ],
+              "pattern": "sunday",
+              "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/TSA-DUK?departureDate=20261229-20270331",
+              "access_date": "2026-12-09",
+              "kind": "read",
+              "note": "The game's calendar is 2026's, met by month and day; the operator's season of 29 December 2026 to 31 March 2027 is stored on 1 January to 31 March and 29 to 31 December."
+            },
+            {
+              "from": "2026-04-01",
+              "to": "2026-10-12",
+              "weekdays": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday"
+              ],
+              "pattern": "daily",
+              "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/TSA-DUK",
+              "access_date": "2026-12-09",
+              "kind": "assumed",
+              "note": "BC Ferries publishes only current and coming seasons; on 2026-12-09 the schedule pages began on 13 October 2026, and the summer 2026 pages and timetable PDFs were no longer online (the Wayback Machine did not answer). The operator's Q2 FY2027 sailing statistics show the route running all summer. Assumed: the October to December weekly pattern, the lowest the route ran in the seasons read."
+            },
+            {
+              "from": "2026-04-01",
+              "to": "2026-10-12",
+              "weekdays": [
+                "Saturday"
+              ],
+              "pattern": "saturday",
+              "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/TSA-DUK",
+              "access_date": "2026-12-09",
+              "kind": "assumed",
+              "note": "BC Ferries publishes only current and coming seasons; on 2026-12-09 the schedule pages began on 13 October 2026, and the summer 2026 pages and timetable PDFs were no longer online (the Wayback Machine did not answer). The operator's Q2 FY2027 sailing statistics show the route running all summer. Assumed: the October to December weekly pattern, the lowest the route ran in the seasons read."
+            },
+            {
+              "from": "2026-04-01",
+              "to": "2026-10-12",
+              "weekdays": [
+                "Sunday"
+              ],
+              "pattern": "sunday",
+              "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/TSA-DUK",
+              "access_date": "2026-12-09",
+              "kind": "assumed",
+              "note": "BC Ferries publishes only current and coming seasons; on 2026-12-09 the schedule pages began on 13 October 2026, and the summer 2026 pages and timetable PDFs were no longer online (the Wayback Machine did not answer). The operator's Q2 FY2027 sailing statistics show the route running all summer. Assumed: the October to December weekly pattern, the lowest the route ran in the seasons read."
+            },
+            {
+              "from": "2026-10-13",
+              "to": "2026-12-16",
+              "weekdays": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday"
+              ],
+              "pattern": "daily",
+              "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/TSA-DUK",
+              "access_date": "2026-12-09",
+              "kind": "read"
+            },
+            {
+              "from": "2026-10-13",
+              "to": "2026-12-16",
+              "weekdays": [
+                "Saturday"
+              ],
+              "pattern": "saturday",
+              "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/TSA-DUK",
+              "access_date": "2026-12-09",
+              "kind": "read"
+            },
+            {
+              "from": "2026-10-13",
+              "to": "2026-12-16",
+              "weekdays": [
+                "Sunday"
+              ],
+              "pattern": "sunday",
+              "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/TSA-DUK",
+              "access_date": "2026-12-09",
+              "kind": "read"
+            },
+            {
+              "from": "2026-12-29",
+              "to": "2026-12-31",
+              "weekdays": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday"
+              ],
+              "pattern": "daily",
+              "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/TSA-DUK?departureDate=20261229-20270331",
+              "access_date": "2026-12-09",
+              "kind": "read",
+              "note": "The game's calendar is 2026's, met by month and day; the operator's season of 29 December 2026 to 31 March 2027 is stored on 1 January to 31 March and 29 to 31 December."
+            },
+            {
+              "from": "2026-12-29",
+              "to": "2026-12-31",
+              "weekdays": [
+                "Saturday"
+              ],
+              "pattern": "saturday",
+              "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/TSA-DUK?departureDate=20261229-20270331",
+              "access_date": "2026-12-09",
+              "kind": "read",
+              "note": "The game's calendar is 2026's, met by month and day; the operator's season of 29 December 2026 to 31 March 2027 is stored on 1 January to 31 March and 29 to 31 December."
+            },
+            {
+              "from": "2026-12-29",
+              "to": "2026-12-31",
+              "weekdays": [
+                "Sunday"
+              ],
+              "pattern": "sunday",
+              "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/TSA-DUK?departureDate=20261229-20270331",
+              "access_date": "2026-12-09",
+              "kind": "read",
+              "note": "The game's calendar is 2026's, met by month and day; the operator's season of 29 December 2026 to 31 March 2027 is stored on 1 January to 31 March and 29 to 31 December."
+            }
+          ]
+        },
+        {
+          "from": "DUK",
+          "to": "TSA",
+          "check_in_minutes": 30,
+          "check_in": {
+            "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/DUK-TSA",
+            "access_date": "2026-12-09",
+            "kind": "read",
+            "note": "'To Victoria (Swartz Bay) and Nanaimo (Duke Point or Departure Bay): Booking check-in opens 60 minutes prior to the scheduled departure and closes 30 minutes prior to the scheduled departure for foot passengers and vehicles.'"
+          },
+          "fare": {
+            "driver": 21.0,
+            "length_rate": {
+              "base": 0.0,
+              "per_unit": 8.0,
+              "unit": "ft",
+              "up_to": 99
+            },
+            "surcharge_percent": {
+              "value": 5,
+              "source_url": "https://www.bcferries.com/web_image/h90/h4b/9089486028830.pdf",
+              "access_date": "2026-12-09",
+              "kind": "read",
+              "note": "'A 5% Fuel Surcharge will be applied at time of payment to the Net Fares listed above except on Stowage fare.'"
+            },
+            "source_url": "https://www.bcferries.com/web_image/h90/h4b/9089486028830.pdf",
+            "access_date": "2026-12-09",
+            "kind": "read",
+            "note": "BC Ferries' fares effective 16 June 2026 (version 26-05), Route 30, Vancouver (Tsawwassen) - Nanaimo (Duke Point), one way, at the terminal: 'COMMERCIAL - per foot (vehicles over 5,500 kg registered GVW) Up to and including 11ft (3.35m) wide 8.00'; the driver pays the passenger fare, '12 years or older 21.00'. Canadian dollars, taxes included."
+          },
+          "day_patterns": [
+            {
+              "name": "daily",
+              "departs": [
+                "05:15",
+                "07:45",
+                "10:15",
+                "12:45",
+                "15:15",
+                "17:45",
+                "20:15",
+                "22:45"
+              ],
+              "crossing_minutes": 120,
+              "vessel": "Coastal Inspiration and Queen of Alberni",
+              "vehicle_limit": {
+                "max_length_ft": 99,
+                "source_url": "https://www.bcferries.com/book-sailings/business-account-commercial-travel-services",
+                "access_date": "2026-12-09",
+                "kind": "read",
+                "note": "'An oversize load is defined as having an: Overall width greater than 9 feet (2.74m), Overall length greater than 99 feet (30.18m)'. Semis and A/B trains up to 99 feet book online."
+              },
+              "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/DUK-TSA",
+              "access_date": "2026-12-09",
+              "kind": "read"
+            },
+            {
+              "name": "saturday",
+              "departs": [
+                "05:15",
+                "07:45",
+                "10:15",
+                "12:45",
+                "15:15",
+                "17:45"
+              ],
+              "crossing_minutes": 120,
+              "vessel": "Coastal Inspiration and Queen of Alberni",
+              "vehicle_limit": {
+                "max_length_ft": 99,
+                "source_url": "https://www.bcferries.com/book-sailings/business-account-commercial-travel-services",
+                "access_date": "2026-12-09",
+                "kind": "read",
+                "note": "'An oversize load is defined as having an: Overall width greater than 9 feet (2.74m), Overall length greater than 99 feet (30.18m)'. Semis and A/B trains up to 99 feet book online."
+              },
+              "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/DUK-TSA",
+              "access_date": "2026-12-09",
+              "kind": "derived",
+              "note": "The 17:45 Saturday and 10:05 Sunday sailings are timed at 2 hours 10 minutes; a day pattern holds one crossing time, so they are stored at 2 hours."
+            },
+            {
+              "name": "sunday",
+              "departs": [
+                "10:05",
+                "12:45",
+                "15:15",
+                "17:45",
+                "20:15",
+                "22:45"
+              ],
+              "crossing_minutes": 120,
+              "vessel": "Coastal Inspiration and Queen of Alberni",
+              "vehicle_limit": {
+                "max_length_ft": 99,
+                "source_url": "https://www.bcferries.com/book-sailings/business-account-commercial-travel-services",
+                "access_date": "2026-12-09",
+                "kind": "read",
+                "note": "'An oversize load is defined as having an: Overall width greater than 9 feet (2.74m), Overall length greater than 99 feet (30.18m)'. Semis and A/B trains up to 99 feet book online."
+              },
+              "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/DUK-TSA",
+              "access_date": "2026-12-09",
+              "kind": "derived",
+              "note": "The 17:45 Saturday and 10:05 Sunday sailings are timed at 2 hours 10 minutes; a day pattern holds one crossing time, so they are stored at 2 hours."
+            },
+            {
+              "name": "holiday_weekday",
+              "departs": [
+                "05:15",
+                "07:45",
+                "09:00",
+                "10:15",
+                "12:45",
+                "14:00",
+                "15:15",
+                "17:45",
+                "20:15",
+                "22:45"
+              ],
+              "crossing_minutes": 120,
+              "vessel": "Coastal Inspiration and Queen of Alberni",
+              "vehicle_limit": {
+                "max_length_ft": 99,
+                "source_url": "https://www.bcferries.com/book-sailings/business-account-commercial-travel-services",
+                "access_date": "2026-12-09",
+                "kind": "read",
+                "note": "'An oversize load is defined as having an: Overall width greater than 9 feet (2.74m), Overall length greater than 99 feet (30.18m)'. Semis and A/B trains up to 99 feet book online."
+              },
+              "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/DUK-TSA?departureDate=20261217-20261228",
+              "access_date": "2026-12-09",
+              "kind": "derived",
+              "note": "The weekday sailings plus the holiday extras (09:00, 14:00), as published for 17 to 28 December 2026."
+            },
+            {
+              "name": "holiday_saturday",
+              "departs": [
+                "05:15",
+                "07:45",
+                "09:00",
+                "10:15",
+                "12:45",
+                "14:00",
+                "15:15",
+                "17:45"
+              ],
+              "crossing_minutes": 120,
+              "vessel": "Coastal Inspiration and Queen of Alberni",
+              "vehicle_limit": {
+                "max_length_ft": 99,
+                "source_url": "https://www.bcferries.com/book-sailings/business-account-commercial-travel-services",
+                "access_date": "2026-12-09",
+                "kind": "read",
+                "note": "'An oversize load is defined as having an: Overall width greater than 9 feet (2.74m), Overall length greater than 99 feet (30.18m)'. Semis and A/B trains up to 99 feet book online."
+              },
+              "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/DUK-TSA?departureDate=20261217-20261228",
+              "access_date": "2026-12-09",
+              "kind": "derived",
+              "note": "The Saturday sailings plus the holiday extras (09:00, 14:00). The 17:45 Saturday and 10:05 Sunday sailings are timed at 2 hours 10 minutes; a day pattern holds one crossing time, so they are stored at 2 hours."
+            },
+            {
+              "name": "holiday_sunday",
+              "departs": [
+                "09:00",
+                "10:05",
+                "12:45",
+                "14:00",
+                "15:15",
+                "17:45",
+                "20:15",
+                "22:45"
+              ],
+              "crossing_minutes": 120,
+              "vessel": "Coastal Inspiration and Queen of Alberni",
+              "vehicle_limit": {
+                "max_length_ft": 99,
+                "source_url": "https://www.bcferries.com/book-sailings/business-account-commercial-travel-services",
+                "access_date": "2026-12-09",
+                "kind": "read",
+                "note": "'An oversize load is defined as having an: Overall width greater than 9 feet (2.74m), Overall length greater than 99 feet (30.18m)'. Semis and A/B trains up to 99 feet book online."
+              },
+              "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/DUK-TSA?departureDate=20261217-20261228",
+              "access_date": "2026-12-09",
+              "kind": "derived",
+              "note": "The Sunday sailings plus the holiday extras (09:00, 14:00). The 17:45 Saturday and 10:05 Sunday sailings are timed at 2 hours 10 minutes; a day pattern holds one crossing time, so they are stored at 2 hours."
+            },
+            {
+              "name": "christmas",
+              "departs": [
+                "10:15",
+                "12:45",
+                "15:15",
+                "17:45"
+              ],
+              "crossing_minutes": 120,
+              "vessel": "Coastal Inspiration and Queen of Alberni",
+              "vehicle_limit": {
+                "max_length_ft": 99,
+                "source_url": "https://www.bcferries.com/book-sailings/business-account-commercial-travel-services",
+                "access_date": "2026-12-09",
+                "kind": "read",
+                "note": "'An oversize load is defined as having an: Overall width greater than 9 feet (2.74m), Overall length greater than 99 feet (30.18m)'. Semis and A/B trains up to 99 feet book online."
+              },
+              "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/DUK-TSA?departureDate=20261217-20261228",
+              "access_date": "2026-12-09",
+              "kind": "derived",
+              "note": "Friday 25 December 2026: the Friday column marks the 05:15, 07:45, 20:15 and 22:45 sailings (and the extras) 'Only on: 18 Dec', so Christmas Day keeps the four sailings between."
+            }
+          ],
+          "calendar": [
+            {
+              "from": "2026-12-25",
+              "to": "2026-12-25",
+              "pattern": "christmas",
+              "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/DUK-TSA?departureDate=20261217-20261228",
+              "access_date": "2026-12-09",
+              "kind": "read"
+            },
+            {
+              "from": "2026-12-17",
+              "to": "2026-12-28",
+              "weekdays": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Friday"
+              ],
+              "pattern": "holiday_weekday",
+              "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/DUK-TSA?departureDate=20261217-20261228",
+              "access_date": "2026-12-09",
+              "kind": "read"
+            },
+            {
+              "from": "2026-12-17",
+              "to": "2026-12-28",
+              "weekdays": [
+                "Thursday"
+              ],
+              "pattern": "daily",
+              "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/DUK-TSA?departureDate=20261217-20261228",
+              "access_date": "2026-12-09",
+              "kind": "read"
+            },
+            {
+              "from": "2026-12-17",
+              "to": "2026-12-28",
+              "weekdays": [
+                "Saturday"
+              ],
+              "pattern": "holiday_saturday",
+              "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/DUK-TSA?departureDate=20261217-20261228",
+              "access_date": "2026-12-09",
+              "kind": "read"
+            },
+            {
+              "from": "2026-12-17",
+              "to": "2026-12-28",
+              "weekdays": [
+                "Sunday"
+              ],
+              "pattern": "holiday_sunday",
+              "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/DUK-TSA?departureDate=20261217-20261228",
+              "access_date": "2026-12-09",
+              "kind": "read"
+            },
+            {
+              "from": "2026-01-01",
+              "to": "2026-03-31",
+              "weekdays": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday"
+              ],
+              "pattern": "daily",
+              "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/DUK-TSA?departureDate=20261229-20270331",
+              "access_date": "2026-12-09",
+              "kind": "read",
+              "note": "The game's calendar is 2026's, met by month and day; the operator's season of 29 December 2026 to 31 March 2027 is stored on 1 January to 31 March and 29 to 31 December."
+            },
+            {
+              "from": "2026-01-01",
+              "to": "2026-03-31",
+              "weekdays": [
+                "Saturday"
+              ],
+              "pattern": "saturday",
+              "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/DUK-TSA?departureDate=20261229-20270331",
+              "access_date": "2026-12-09",
+              "kind": "read",
+              "note": "The game's calendar is 2026's, met by month and day; the operator's season of 29 December 2026 to 31 March 2027 is stored on 1 January to 31 March and 29 to 31 December."
+            },
+            {
+              "from": "2026-01-01",
+              "to": "2026-03-31",
+              "weekdays": [
+                "Sunday"
+              ],
+              "pattern": "sunday",
+              "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/DUK-TSA?departureDate=20261229-20270331",
+              "access_date": "2026-12-09",
+              "kind": "read",
+              "note": "The game's calendar is 2026's, met by month and day; the operator's season of 29 December 2026 to 31 March 2027 is stored on 1 January to 31 March and 29 to 31 December."
+            },
+            {
+              "from": "2026-04-01",
+              "to": "2026-10-12",
+              "weekdays": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday"
+              ],
+              "pattern": "daily",
+              "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/DUK-TSA",
+              "access_date": "2026-12-09",
+              "kind": "assumed",
+              "note": "BC Ferries publishes only current and coming seasons; on 2026-12-09 the schedule pages began on 13 October 2026, and the summer 2026 pages and timetable PDFs were no longer online (the Wayback Machine did not answer). The operator's Q2 FY2027 sailing statistics show the route running all summer. Assumed: the October to December weekly pattern, the lowest the route ran in the seasons read."
+            },
+            {
+              "from": "2026-04-01",
+              "to": "2026-10-12",
+              "weekdays": [
+                "Saturday"
+              ],
+              "pattern": "saturday",
+              "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/DUK-TSA",
+              "access_date": "2026-12-09",
+              "kind": "assumed",
+              "note": "BC Ferries publishes only current and coming seasons; on 2026-12-09 the schedule pages began on 13 October 2026, and the summer 2026 pages and timetable PDFs were no longer online (the Wayback Machine did not answer). The operator's Q2 FY2027 sailing statistics show the route running all summer. Assumed: the October to December weekly pattern, the lowest the route ran in the seasons read."
+            },
+            {
+              "from": "2026-04-01",
+              "to": "2026-10-12",
+              "weekdays": [
+                "Sunday"
+              ],
+              "pattern": "sunday",
+              "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/DUK-TSA",
+              "access_date": "2026-12-09",
+              "kind": "assumed",
+              "note": "BC Ferries publishes only current and coming seasons; on 2026-12-09 the schedule pages began on 13 October 2026, and the summer 2026 pages and timetable PDFs were no longer online (the Wayback Machine did not answer). The operator's Q2 FY2027 sailing statistics show the route running all summer. Assumed: the October to December weekly pattern, the lowest the route ran in the seasons read."
+            },
+            {
+              "from": "2026-10-13",
+              "to": "2026-12-16",
+              "weekdays": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday"
+              ],
+              "pattern": "daily",
+              "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/DUK-TSA",
+              "access_date": "2026-12-09",
+              "kind": "read"
+            },
+            {
+              "from": "2026-10-13",
+              "to": "2026-12-16",
+              "weekdays": [
+                "Saturday"
+              ],
+              "pattern": "saturday",
+              "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/DUK-TSA",
+              "access_date": "2026-12-09",
+              "kind": "read"
+            },
+            {
+              "from": "2026-10-13",
+              "to": "2026-12-16",
+              "weekdays": [
+                "Sunday"
+              ],
+              "pattern": "sunday",
+              "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/DUK-TSA",
+              "access_date": "2026-12-09",
+              "kind": "read"
+            },
+            {
+              "from": "2026-12-29",
+              "to": "2026-12-31",
+              "weekdays": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday"
+              ],
+              "pattern": "daily",
+              "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/DUK-TSA?departureDate=20261229-20270331",
+              "access_date": "2026-12-09",
+              "kind": "read",
+              "note": "The game's calendar is 2026's, met by month and day; the operator's season of 29 December 2026 to 31 March 2027 is stored on 1 January to 31 March and 29 to 31 December."
+            },
+            {
+              "from": "2026-12-29",
+              "to": "2026-12-31",
+              "weekdays": [
+                "Saturday"
+              ],
+              "pattern": "saturday",
+              "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/DUK-TSA?departureDate=20261229-20270331",
+              "access_date": "2026-12-09",
+              "kind": "read",
+              "note": "The game's calendar is 2026's, met by month and day; the operator's season of 29 December 2026 to 31 March 2027 is stored on 1 January to 31 March and 29 to 31 December."
+            },
+            {
+              "from": "2026-12-29",
+              "to": "2026-12-31",
+              "weekdays": [
+                "Sunday"
+              ],
+              "pattern": "sunday",
+              "source_url": "https://www.bcferries.com/routes-fares/schedules/seasonal/DUK-TSA?departureDate=20261229-20270331",
+              "access_date": "2026-12-09",
+              "kind": "read",
+              "note": "The game's calendar is 2026's, met by month and day; the operator's season of 29 December 2026 to 31 March 2027 is stored on 1 January to 31 March and 29 to 31 December."
+            }
+          ]
+        }
+      ]
     }
   ]
 }
