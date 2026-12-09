@@ -140,6 +140,8 @@
 
 ### Changed
 
+- **Ontario, Quebec, New Brunswick and Prince Edward Island traffic now follows real counts.** Highway 401 near Toronto is busy, and northern roads are quiet.
+- **Two-lane highways in Canada and Alaska now have one lane each way.** Twinned highways like Calgary to Edmonton no longer drop to one lane.
 - **The Thousand Islands Bridge toll is now 18.50 dollars for five axles.** The Ivy Lea booth in Canada says the Canadian price, 23.75 dollars.
 - **Knik-Goose Bay Road now has Alaska's spring weight limit.** From April 20 to June 8, heavy loads cannot take it to Port MacKenzie.
 - **Carrier dispatch boards now honor their minimum haul distance.**
