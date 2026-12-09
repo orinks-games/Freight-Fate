@@ -300,6 +300,12 @@ const COMMANDS: &[(&str, &str, Command)] = &[
     ),
     #[cfg(feature = "world")]
     (
+        "dem-terrain",
+        "class Canadian legs' terrain from elevation-model relief, calibrated on HPMS (dry run unless --write)",
+        world::dem::terrain::main,
+    ),
+    #[cfg(feature = "world")]
+    (
         "hpms-terrain",
         "re-read every leg's terrain class from FHWA HPMS",
         world::layers::hpms::terrain::main,

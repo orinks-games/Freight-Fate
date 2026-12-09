@@ -84,12 +84,12 @@ impl Structures {
     /// For each `(lat, lon)` road point: 1 on a bridge, 2 in a tunnel, 0
     /// on the ground.
     pub fn mask(&self, road: &[(f64, f64)]) -> Vec<u8> {
-        let near = self.grid.along(road, 1);
         let mut out = vec![0u8; road.len()];
-        if near.is_empty() {
+        if self.grid.along(road, 1).is_empty() {
             return out;
         }
         for (i, &(lat, lon)) in road.iter().enumerate() {
+            let near = self.grid.along(&[(lat, lon), (lat, lon)], 1);
             let a = road[i.saturating_sub(1)];
             let b = road[(i + 1).min(road.len() - 1)];
             let road_heading = heading(a, b);

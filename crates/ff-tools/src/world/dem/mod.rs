@@ -18,7 +18,9 @@
 //! so the two can be compared. `--compare` writes a table of every leg: the
 //! total climb and the steepest one-mile grade each profile gives, and the
 //! miles where their one-mile grades differ by more than `--margin` points.
-//! It never changes the map.
+//! It changes the map only with `--write`, which stores the model's grade
+//! segments and elevation samples ([`samples`]) on the legs it read,
+//! labelled with the model and the date, then runs `index-world`.
 //!
 //! Without `--only` it reads every leg that starts in Canada or Alaska.
 
@@ -27,6 +29,8 @@ pub mod lcc;
 pub mod mask;
 pub mod model;
 pub mod profile;
+pub mod samples;
+pub mod terrain;
 
 use std::collections::BTreeMap;
 use std::path::PathBuf;
@@ -43,7 +47,7 @@ use model::{Models, Source, Usgs};
 use profile::{disagreement, measures, tenths, Measures, Profile};
 
 const USAGE: &str = "usage: dem-profile [--only from:to;from:to] [--pbf FILE] [--usgs third|one] \
-                     [--margin POINTS] [--out DIR] [--compare FILE.md] [--threads N]";
+                     [--margin POINTS] [--out DIR] [--compare FILE.md] [--threads N] [--write]";
 
 /// Default disagreement margin: two percentage points of grade, held over
 /// a mile. A loaded truck feels a two-point change on a mile-long pull (it
@@ -134,7 +138,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
         argv,
         &Spec {
             values: &["only", "pbf", "usgs", "margin", "out", "compare", "threads"],
-            flags: &[],
+            flags: &["write"],
         },
     )
     .map_err(|e| format!("{e}\n{USAGE}"))?;
@@ -159,7 +163,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
     let cache = root.join(".route-cache/dem/tiles");
     std::fs::create_dir_all(&out).map_err(|e| format!("{}: {e}", out.display()))?;
 
-    let run = Run::load()?;
+    let mut run = Run::load()?;
     let legs: Vec<&Value> = run
         .world
         .get("legs")
@@ -193,13 +197,14 @@ pub fn main(argv: &[String]) -> Result<i32> {
     };
     let models = Models::open(&cache, canada, usgs)?;
     let done = AtomicUsize::new(0);
+    let today = super::layers::hpms::today();
     let pool = rayon::ThreadPoolBuilder::new()
         .num_threads(threads)
         .build()
         .map_err(|e| e.to_string())?;
-    let rows: Vec<Result<Option<Row>>> = pool.install(|| {
+    let rows: Vec<Result<Option<(Row, Update)>>> = pool.install(|| {
         legs.par_iter()
-            .map(|leg| -> Result<Option<Row>> {
+            .map(|leg| -> Result<Option<(Row, Update)>> {
                 let id = leg_id(leg);
                 let Some(line) = run.archive.get(&id) else {
                     println!("  {id}: no archived road, skipped");
@@ -226,38 +231,46 @@ pub fn main(argv: &[String]) -> Result<i32> {
                 if n % 25 == 0 {
                     println!("  {n} of {} read", legs.len());
                 }
-                Ok(Some(Row {
-                    id,
-                    miles,
-                    stored: measures(&stored_t),
-                    model: measures(&model_t),
-                    disagree_mi,
-                    worst,
-                    worst_at,
-                    bridge_mi,
-                    tunnel_mi,
-                    holes: p.sources.get(&None).copied().unwrap_or(0),
-                    sources: p
-                        .sources
-                        .iter()
-                        .filter(|(k, _)| k.is_some())
-                        .map(|(k, _)| source_word(k))
-                        .collect::<Vec<_>>()
-                        .join("+"),
-                    stored_terrain: leg
-                        .get("corridor")
-                        .and_then(|c| c.get("hpms_terrain"))
-                        .and_then(|t| t.get("name"))
-                        .map(Value::py_str)
-                        .unwrap_or_default(),
-                }))
+                let update = update_for(leg, &p, &segs, today.as_str());
+                Ok(Some((
+                    Row {
+                        id,
+                        miles,
+                        stored: measures(&stored_t),
+                        model: measures(&model_t),
+                        disagree_mi,
+                        worst,
+                        worst_at,
+                        bridge_mi,
+                        tunnel_mi,
+                        holes: p.sources.get(&None).copied().unwrap_or(0),
+                        sources: p
+                            .sources
+                            .iter()
+                            .filter(|(k, _)| k.is_some())
+                            .map(|(k, _)| source_word(k))
+                            .collect::<Vec<_>>()
+                            .join("+"),
+                        stored_terrain: leg
+                            .get("corridor")
+                            .and_then(|c| c.get("hpms_terrain"))
+                            .and_then(|t| t.get("name"))
+                            .map(Value::py_str)
+                            .unwrap_or_default(),
+                    },
+                    update,
+                )))
             })
             .collect()
     });
     let mut table = Vec::new();
+    let mut updates: BTreeMap<String, Update> = BTreeMap::new();
     for r in rows {
         match r {
-            Ok(Some(row)) => table.push(row),
+            Ok(Some((row, update))) => {
+                updates.insert(row.id.clone(), update);
+                table.push(row);
+            }
             Ok(None) => {}
             Err(e) => println!("  FAILED {e}"),
         }
@@ -276,7 +289,93 @@ pub fn main(argv: &[String]) -> Result<i32> {
             .map_err(|e| format!("{path}: {e}"))?;
         println!("Comparison written to {path}.");
     }
-    Ok(0)
+    let mut added = 0usize;
+    for leg in run.legs_mut()?.iter_mut() {
+        let id = leg_id(leg);
+        let Some(u) = updates.remove(&id) else {
+            continue;
+        };
+        added += u.samples.len();
+        let corridor = super::layers::corridor_mut(leg)?;
+        corridor.insert("grade_segments", Value::Array(u.grades));
+        corridor.insert("elevation_samples", Value::Array(u.samples));
+    }
+    println!("{added} elevation samples on the legs read.");
+    run.finish(args.flag("write"))
+}
+
+/// What `--write` stores on one leg.
+pub struct Update {
+    pub grades: Vec<Value>,
+    pub samples: Vec<Value>,
+}
+
+/// The model's name for a leg read wholly or partly from it.
+fn dataset_label(p: &Profile) -> String {
+    let mut parts = Vec::new();
+    if p.sources.contains_key(&Some(Source::Mrdem)) {
+        parts.push(
+            "Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open \
+             Government Licence - Canada)",
+        );
+    }
+    if p.sources.contains_key(&Some(Source::Usgs)) {
+        parts.push("USGS 3DEP 1/3 arc-second (public domain)");
+    }
+    parts.join(" and ")
+}
+
+fn update_for(leg: &Value, p: &Profile, segs: &[grades::Segment], today: &str) -> Update {
+    let dataset = dataset_label(p);
+    let heights = format!(
+        "Heights read from {dataset} on {today}, every {} mi along the leg's archived road; \
+         stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel are bridged \
+         by a straight line between the ground either side.",
+        grades::ELEVATION_STEP_MI
+    );
+    let grade_source =
+        format!("Derived: rise over run between elevation samples 0.25 mi apart. {heights}");
+    let grades = segs
+        .iter()
+        .map(|s| {
+            Value::Object(crate::pyobj! {
+                "start_mi" => s.start_mi, "end_mi" => s.end_mi,
+                "avg_grade_pct" => s.avg_grade_pct, "terrain" => s.terrain,
+                "source" => grade_source.as_str(),
+            })
+        })
+        .collect();
+    let passes = samples::passes_of(leg);
+    let samples = samples::pick(&p.at_mi, &p.heights, &passes)
+        .into_iter()
+        .map(|(i, why)| {
+            let reason = match why {
+                samples::Why::Grid => "kept on the 25-mile grid".to_string(),
+                samples::Why::Pass(n) => format!(
+                    "the highest reading within {} mi of {n}",
+                    samples::PASS_REACH_MI
+                ),
+                samples::Why::Turn => format!(
+                    "a high or low point more than {} ft off the line between its neighbours",
+                    samples::TOLERANCE_FT
+                ),
+            };
+            let source = if p.mask[i] == 0 {
+                format!("Read: {heights} This one is {reason}.")
+            } else {
+                format!(
+                    "Derived: on a bridge or in a tunnel, so the straight line between the \
+                     ground either side. {heights} This one is {reason}."
+                )
+            };
+            Value::Object(crate::pyobj! {
+                "at_mi" => ff_core::pyfmt::round_py_n(p.at_mi[i], 2),
+                "elevation_ft" => ff_core::pyfmt::round_py_n(p.heights[i], 1),
+                "source" => source.as_str(),
+            })
+        })
+        .collect();
+    Update { grades, samples }
 }
 
 fn compare_md(rows: &[Row], margin: f64, usgs: Usgs) -> String {

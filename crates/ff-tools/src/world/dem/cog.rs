@@ -263,7 +263,9 @@ impl Cog {
                         body = body[(offset as usize).min(end)..end].to_vec();
                     }
                     std::fs::create_dir_all(&self.cache).map_err(|e| e.to_string())?;
-                    let tmp = path.with_extension("part");
+                    let tmp = path.with_extension(
+                        format!("part{:?}", std::thread::current().id()).replace(['(', ')'], ""),
+                    );
                     std::fs::write(&tmp, &body).map_err(|e| e.to_string())?;
                     std::fs::rename(&tmp, &path).map_err(|e| e.to_string())?;
                     return Ok(Some(body));
