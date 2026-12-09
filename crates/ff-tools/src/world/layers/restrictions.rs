@@ -23,6 +23,10 @@ use crate::cli::{Args, Spec};
 use crate::pyjson::{Object, Value};
 use crate::util::Result;
 use crate::world::osm::geo;
+use crate::world::osm::region::{canadian_states, LegRegions};
+
+pub mod ledger;
+use ledger::{Entry, Verdict};
 
 const USAGE: &str = "usage: osm-restrictions --pbf FILE [--pbf FILE ...] \
                      [--only from:to;from:to] [--extract-date YYYY-MM-DD] [--snapshot NAME] \
@@ -77,6 +81,79 @@ fn source_note(snapshot: &str, date: &str) -> String {
          {snapshot} of {date} and snapped to the archived route geometry. \
          https://www.openstreetmap.org/"
     )
+}
+
+/// The `source` of a reading no agency data could check (Canada).
+fn unchecked_source(osm_note: &str) -> String {
+    format!(
+        "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list \
+         from the road's owner was read for this place. {osm_note}"
+    )
+}
+
+/// What becomes of one fresh reading.
+#[derive(Debug, Clone, PartialEq)]
+pub enum Disposition<'a> {
+    /// The ledger confirms it: written with the agency record.
+    Confirmed(&'a Entry),
+    /// The ledger rejected this reading before: not written.
+    Rejected(&'a Entry),
+    /// Outside the United States, where no agency list is read: written as
+    /// an OpenStreetMap reading.
+    Unchecked,
+    /// In the United States with no verdict yet: not written until the
+    /// reading is checked and added to the ledger.
+    NeedsVerdict,
+}
+
+impl Disposition<'_> {
+    pub fn name(&self) -> &'static str {
+        match self {
+            Disposition::Confirmed(_) => "confirmed",
+            Disposition::Rejected(_) => "rejected",
+            Disposition::Unchecked => "not checked",
+            Disposition::NeedsVerdict => "needs a verdict",
+        }
+    }
+}
+
+/// Each reading's fate under the ledger; `in_canada(mile)` says which side
+/// of the border the reading lies.
+pub fn judge<'a>(
+    found: &[Advisory],
+    leg: &str,
+    ledger: &'a [Entry],
+    in_canada: impl Fn(f64) -> bool,
+) -> Vec<Disposition<'a>> {
+    found
+        .iter()
+        .map(|a| match ledger::find(ledger, leg, a) {
+            Some(e) if e.verdict == Verdict::Confirmed => Disposition::Confirmed(e),
+            Some(e) => Disposition::Rejected(e),
+            None if in_canada(a.at_mi) => Disposition::Unchecked,
+            None => Disposition::NeedsVerdict,
+        })
+        .collect()
+}
+
+/// The record written for a reading the ledger lets through.
+fn written_row(a: &Advisory, d: &Disposition, osm_note: &str) -> Option<Value> {
+    match d {
+        Disposition::Confirmed(e) => {
+            let mut row = advisory_row(a, &ledger::confirmed_source(e, osm_note));
+            if let (Value::Object(o), Some(r)) = (&mut row, &e.record) {
+                o.insert("agency_record", Value::Str(r.structure.clone()));
+                let key = match a.kind {
+                    Kind::LowClearance => "agency_feet",
+                    Kind::WeightLimit => "agency_tons",
+                };
+                o.insert(key, Value::Float(round(r.value, 2)));
+            }
+            Some(row)
+        }
+        Disposition::Unchecked => Some(advisory_row(a, &unchecked_source(osm_note))),
+        Disposition::Rejected(_) | Disposition::NeedsVerdict => None,
+    }
 }
 
 fn normal(raw: &str) -> Option<String> {
@@ -371,6 +448,7 @@ fn evidence_rows(
     line: &geo::LegLine,
     near: &[&RestrictionWay],
     found: &[Advisory],
+    fates: &[Disposition],
 ) -> Vec<serde_json::Value> {
     let miles = leg_miles(leg);
     let mut out = Vec::new();
@@ -393,7 +471,7 @@ fn evidence_rows(
             "source": r.get("source").map(Value::py_str).unwrap_or_default(),
         }));
     }
-    for a in found {
+    for (a, fate) in found.iter().zip(fates) {
         let w = near[a.way];
         let (rlat, rlon) = line.point_at(a.at_mi, miles);
         out.push(serde_json::json!({
@@ -401,7 +479,7 @@ fn evidence_rows(
             "kind": a.kind.name(), "value": a.value, "lat": a.lat, "lon": a.lon,
             "road_lat": rlat, "road_lon": rlon, "off_m": a.off_m, "osm_id": w.osm_id,
             "class": w.class, "ref": w.route_ref, "name": w.name, "tunnel": w.tunnel,
-            "bridge": w.bridge, "coords": w.coords,
+            "bridge": w.bridge, "coords": w.coords, "fate": fate.name(),
         }));
     }
     out
@@ -430,6 +508,16 @@ pub fn main(argv: &[String]) -> Result<i32> {
         grid.insert_point(lat, lon, i as u32);
     }
     let note = source_note(&snapshot, &date);
+    let ledger_path = ledger::path();
+    let entries = ledger::load(&ledger_path)?;
+    println!(
+        "{} ledger records read from {}",
+        entries.len(),
+        ledger_path.display()
+    );
+    let canadian = canadian_states(&run.world);
+    let mut tally: std::collections::BTreeMap<&'static str, usize> = Default::default();
+    let mut waiting: Vec<String> = Vec::new();
     let archive = std::mem::take(&mut run.archive);
     let (mut changed, mut same, mut no_archive, mut with) = (0, 0, 0, 0);
     let mut report: Vec<serde_json::Value> = Vec::new();
@@ -450,8 +538,30 @@ pub fn main(argv: &[String]) -> Result<i32> {
             .collect();
         let road = highway(leg);
         let found = assemble(&near, &route, &road);
+        let regions = LegRegions::of(leg, line, &canadian);
+        let fates = judge(&found, &id, &entries, |mi| regions.in_canada(mi));
         if args.value("report").is_some() {
-            report.extend(evidence_rows(&id, &road, leg, line, &near, &found));
+            report.extend(evidence_rows(&id, &road, leg, line, &near, &found, &fates));
+        }
+        for (a, d) in found.iter().zip(&fates) {
+            *tally.entry(d.name()).or_default() += 1;
+            match d {
+                Disposition::Rejected(e) => println!(
+                    "  skipped a rejected reading ({}, ledger line {}): {id} {} {} at mile {}",
+                    e.reason,
+                    e.line,
+                    a.kind.name(),
+                    a.value,
+                    a.at_mi
+                ),
+                Disposition::NeedsVerdict => waiting.push(format!(
+                    "  {id} {} {} at mile {}",
+                    a.kind.name(),
+                    a.value,
+                    a.at_mi
+                )),
+                _ => {}
+            }
         }
         if !found.is_empty() {
             with += 1;
@@ -461,7 +571,13 @@ pub fn main(argv: &[String]) -> Result<i32> {
                 }
             }
         }
-        let rows = Value::Array(found.iter().map(|a| advisory_row(a, &note)).collect());
+        let rows = Value::Array(
+            found
+                .iter()
+                .zip(&fates)
+                .filter_map(|(a, d)| written_row(a, d, &note))
+                .collect(),
+        );
         let corridor = corridor_mut(leg)?;
         if corridor.get("restrictions") == Some(&rows) {
             same += 1;
@@ -476,8 +592,16 @@ pub fn main(argv: &[String]) -> Result<i32> {
         std::fs::write(path, text).map_err(|e| format!("{path}: {e}"))?;
         println!("{} evidence rows written to {path}", report.len());
     }
+    if !waiting.is_empty() {
+        println!(
+            "{} United States readings have no verdict and are not written:",
+            waiting.len()
+        );
+        waiting.iter().for_each(|w| println!("{w}"));
+    }
+    println!("Readings by verdict: {tally:?}");
     println!(
-        "{changed} legs changed, {same} the same, {with} carry an advisory, {no_archive} with no \
+        "{changed} legs changed, {same} the same, {with} have a reading, {no_archive} with no \
          archived road kept."
     );
     run.finish(args.flag("write"))
