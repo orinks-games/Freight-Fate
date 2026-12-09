@@ -36,6 +36,13 @@ pub struct LinkWay {
     pub oneway: Oneway,
     pub destination: String,
     pub destination_ref: String,
+    /// A bilingual sign's halves, from `destination:lang:en` and
+    /// `destination:lang:fr` (and the same for `destination:ref`), empty
+    /// when the sign carries no such tag.
+    pub destination_en: String,
+    pub destination_fr: String,
+    pub destination_ref_en: String,
+    pub destination_ref_fr: String,
     /// `maxspeed:advisory` resolved for travel along the way's node order,
     /// and against it.
     pub advisory_along: Option<f64>,
@@ -207,6 +214,10 @@ fn motorway_ways_of(block: &PrimitiveBlock) -> Vec<MotorwayWay> {
                             Some(get("destination:en")),
                         ),
                         destination_ref: get("destination:ref").trim().to_string(),
+                        destination_en: get("destination:lang:en").trim().to_string(),
+                        destination_fr: get("destination:lang:fr").trim().to_string(),
+                        destination_ref_en: get("destination:ref:lang:en").trim().to_string(),
+                        destination_ref_fr: get("destination:ref:lang:fr").trim().to_string(),
                         advisory_along: advisory("forward"),
                         advisory_against: advisory("backward"),
                     }));
