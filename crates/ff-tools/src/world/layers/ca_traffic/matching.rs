@@ -92,7 +92,7 @@ pub fn leg_routes(highway: &str) -> Option<HashSet<String>> {
             continue;
         }
         let number = part
-            .rsplit(|c: char| c == ' ' || c == '-')
+            .rsplit([' ', '-'])
             .next()
             .filter(|n| n.chars().next().is_some_and(|c| c.is_ascii_digit()))?;
         out.insert(normalise_route(number));
