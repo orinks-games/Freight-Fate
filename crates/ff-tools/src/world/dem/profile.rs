@@ -189,3 +189,96 @@ mod tests {
         assert!((worst + 4.0).abs() < 1e-9);
     }
 }
+
+/// Grade segments by the grade builder's rule ([`grades::segments`]), with
+/// one change: a run of hills or mountain intervals also ends where the
+/// grade turns from up to down. The builder groups same-terrain intervals
+/// and averages them, so a climb and the descent beyond its crest averaged
+/// to nothing: Atigun Pass, 9.5 percent up and 9.4 down, stored as 4.4
+/// miles at 1.4 percent. Flat runs still merge, up or down.
+pub fn crest_segments(samples: &[(f64, f64)], leg_miles: f64) -> Vec<grades::Segment> {
+    let base = grades::segments(samples, leg_miles);
+    if samples.len() < 3 {
+        return base;
+    }
+    // Re-run the builder's intervals, keyed on terrain and direction.
+    let relief = |lo: f64, hi: f64| {
+        let (mut min, mut max) = (f64::INFINITY, f64::NEG_INFINITY);
+        for &(at, e) in samples {
+            if lo <= at && at <= hi {
+                min = min.min(e);
+                max = max.max(e);
+            }
+        }
+        if min.is_finite() {
+            max - min
+        } else {
+            0.0
+        }
+    };
+    let intervals: Vec<(f64, f64, f64, &'static str)> = samples
+        .windows(2)
+        .map(|w| {
+            let run = (w[1].0 - w[0].0).max(0.1);
+            let grade = (w[1].1 - w[0].1) / (run * 5280.0) * 100.0;
+            let r = relief(w[0].0 - RELIEF_WINDOW_MI, w[1].0 + RELIEF_WINDOW_MI);
+            (w[0].0, w[1].0, grade, grades::terrain_for(grade, r))
+        })
+        .collect();
+    let key = |g: f64, t: &str| {
+        (
+            t.to_string(),
+            if t == "flat" { 0 } else { g.signum() as i8 },
+        )
+    };
+    let mut out = Vec::new();
+    let mut run: Vec<(f64, f64, f64, &'static str)> = vec![intervals[0]];
+    for &iv in &intervals[1..] {
+        let last = run[run.len() - 1];
+        if key(iv.2, iv.3) == key(last.2, last.3) {
+            run.push(iv);
+        } else {
+            out.push(close(&run));
+            run = vec![iv];
+        }
+    }
+    out.push(close(&run));
+    out
+}
+
+/// The builder's relief window, either side of an interval (miles).
+const RELIEF_WINDOW_MI: f64 = 5.0;
+
+fn close(run: &[(f64, f64, f64, &'static str)]) -> grades::Segment {
+    let mean = run.iter().map(|r| r.2).sum::<f64>() / run.len() as f64;
+    grades::Segment {
+        start_mi: ff_core::pyfmt::round_py_n(run[0].0, 1),
+        end_mi: ff_core::pyfmt::round_py_n(run[run.len() - 1].1, 1),
+        avg_grade_pct: ff_core::pyfmt::round_py_n(mean, 2).clamp(-14.0, 14.0),
+        terrain: run[0].3,
+    }
+}
+
+#[cfg(test)]
+mod crest_tests {
+    use super::*;
+
+    #[test]
+    fn a_pass_keeps_its_climb_and_its_descent() {
+        // Two miles up at 9 percent, two miles down at 9 percent.
+        let mut samples = Vec::new();
+        for i in 0..=16 {
+            let at = i as f64 * 0.25;
+            let up = at.min(2.0);
+            let down = (at - 2.0).max(0.0);
+            samples.push((at, 3000.0 + (up - down) * 5280.0 * 0.09));
+        }
+        let old = grades::segments(&samples, 4.0);
+        assert!(old.iter().all(|s| s.avg_grade_pct.abs() < 1.0), "{old:?}");
+        let new = crest_segments(&samples, 4.0);
+        assert_eq!(new.len(), 2, "{new:?}");
+        assert!(
+            (new[0].avg_grade_pct - 9.0).abs() < 0.1 && (new[1].avg_grade_pct + 9.0).abs() < 0.1
+        );
+    }
+}

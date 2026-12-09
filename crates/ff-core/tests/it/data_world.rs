@@ -2690,7 +2690,7 @@ fn test_alaska_curated_freight_towns_get_no_template_businesses() {
 }
 
 #[test]
-fn test_dalton_highway_data_follows_the_blm_guide() {
+fn test_dalton_highway_speeds_grades_and_fuel() {
     let world = world();
     let leg = |a: &str, b: &str| {
         world
@@ -2735,30 +2735,45 @@ fn test_dalton_highway_data_follows_the_blm_guide() {
             .map(|g| g.avg_grade_pct.abs())
             .fold(0.0, f64::max);
         assert!(steepest <= 12.0, "{a}->{b} grade {steepest}");
+        // A grade past the 12 percent ceiling for a mountain state road is a
+        // measured one (USGS 5 m IfSAR reads 12.5 over a quarter mile north
+        // of Coldfoot), held to the ceiling at load and saying so.
         assert!(leg
             .grade_segments()
             .iter()
             .filter(|g| g.avg_grade_pct.abs() == 12.0)
-            .all(
-                |g| g.source.contains("BLM 2024 Dalton Highway Visitor Guide")
-                    && !g.source.contains("ASSUMED")
-            ));
-        // The stored elevation samples are every 25 miles or so; the pass is
-        // a checkpoint read from OpenStreetMap, and the climb beside it is
-        // one of the capped 12% grades.
+            .all(|g| g.source.contains("USGS 3DEP") && g.source.contains("clamped at load")));
+        // Atigun Pass is a checkpoint read from OpenStreetMap; the climb to
+        // it and the descent from it are read from 3DEP, not averaged away
+        // across the crest, and a stored elevation sample sits at its top
+        // (OpenStreetMap gives the pass 1,444 m, 4,738 ft).
         let pass = leg
             .checkpoints()
             .iter()
             .find(|c| c.name == "Atigun Pass")
             .unwrap_or_else(|| panic!("{a}->{b} Atigun Pass checkpoint"));
+        let near = |g: &&ff_core::data::world_models::GradeSegment| {
+            g.start_mi <= pass.at_mi + 3.0 && g.end_mi >= pass.at_mi - 3.0
+        };
+        for side in [1.0, -1.0] {
+            assert!(
+                leg.grade_segments()
+                    .iter()
+                    .filter(near)
+                    .any(|g| g.avg_grade_pct * side >= 8.0 && g.source.contains("USGS 3DEP")),
+                "{a}->{b} has no {side:+} grade of 8 percent or more at Atigun Pass ({})",
+                pass.at_mi
+            );
+        }
+        let summit = leg
+            .elevation_samples()
+            .iter()
+            .filter(|s| (s.at_mi - pass.at_mi).abs() <= 1.0)
+            .map(|s| s.elevation_ft)
+            .fold(0.0, f64::max);
         assert!(
-            leg.grade_segments()
-                .iter()
-                .any(|g| g.avg_grade_pct.abs() == 12.0
-                    && g.start_mi <= pass.at_mi + 3.0
-                    && g.end_mi >= pass.at_mi - 3.0),
-            "{a}->{b} has no capped grade at Atigun Pass ({})",
-            pass.at_mi
+            (4_600.0..4_900.0).contains(&summit),
+            "{a}->{b} Atigun summit sample {summit}"
         );
         let fuel: Vec<_> = leg
             .stops

@@ -131,6 +131,7 @@
 
 ### Changed
 
+- **Climbs and descents in Canada and Alaska now follow Canadian and US government elevation models.** Bridges no longer read as short dips, and the radio's reach rises at pass summits.
 - **Carrier dispatch boards now honor their minimum haul distance.**
 - **Relaxed hours of service is now the default, with hours planning hints turned on.** It enforces daily driving limits and the 30-minute break without a duty window or 70-hour cycle.
 - **Road hazards now have their own setting under Difficulty and hours of service.** Existing Relaxed profiles keep rare hazards, while new profiles start on normal.

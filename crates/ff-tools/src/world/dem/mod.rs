@@ -126,11 +126,11 @@ fn profile_json(id: &str, miles: f64, p: &Profile, segs: &[grades::Segment]) -> 
     })
 }
 
-/// The model's grade segments for a read profile, by the same rule the
-/// map's own grades were built with.
+/// The model's grade segments for a read profile, by the rule the map's
+/// own grades were built with, split at crests ([`profile::crest_segments`]).
 pub fn model_segments(p: &Profile, miles: f64) -> Vec<grades::Segment> {
     let samples = grades::fine_samples(&p.dense, &p.heights, miles);
-    grades::segments(&samples, miles)
+    profile::crest_segments(&samples, miles)
 }
 
 pub fn main(argv: &[String]) -> Result<i32> {

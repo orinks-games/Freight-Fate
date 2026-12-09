@@ -251,7 +251,6 @@ pub fn main(argv: &[String]) -> Result<i32> {
         };
         let relief = median_relief_ft(&r.at_mi, &r.heights);
         let (kind, name) = class_for(relief, rolling, mountain);
-        *tally.entry(name).or_default() += 1;
         let canadian = crate::world::country::leg_touches(&world, leg, "CA");
         if only.is_some() {
             println!("  {id}: relief {relief:.0} ft, {name}");
@@ -267,6 +266,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
             }
             continue;
         }
+        *tally.entry(name).or_default() += 1;
         let before = leg.clone();
         {
             let row = Value::Object(crate::pyobj! {

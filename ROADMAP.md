@@ -5013,8 +5013,9 @@ in the sections below stay open and do not block 2.0.
   and police terms
   ([ALCAN and Alaska](#alcan-and-alaska-b3-road-graph-international-systems-partial)).
 - Canada and the ALCAN complete on the map: the open corridors and passes
-  ([Canada](#canada-all-routes-in-and-baked)), the Alaska legs' route
-  geometry, curves and grades
+  ([Canada](#canada-all-routes-in-and-baked)), the Bear Valley to Whittier
+  tunnel leg's road, curves and grades (every other Alaska leg has its
+  archived road, curves and model grades since 2026-12-09)
   ([map audit](#map-audit-seven-layers-one-planet-cut-rust-tools)), and the
   open ALCAN and Alaska items
   ([ALCAN and Alaska](#alcan-and-alaska-b3-road-graph-international-systems-partial)).
@@ -5480,9 +5481,14 @@ branch. The older Phase A/B plan checklists are not a live completion list.
 - [ ] (Found along the way) Alaska pays the driven road length now, a mile
       or two off the milepost reckoning on most roads (Glennallen–Palmer is
       140, mileposts say 145). Decide whether any leg should pay mileposts.
-- [ ] (Found along the way) Stored elevation samples on rebuilt legs are
-      about 25 miles apart, so a pass summit is not among them; the radio's
-      elevation reading misses Atigun and Thompson passes.
+- [x] (Found along the way) Stored elevation samples on rebuilt legs were
+      about 25 miles apart, so a pass summit was not among them and the
+      radio's elevation reading missed Atigun and Thompson passes. Fixed
+      2026-12-09 (`cargo tools dem-profile`): each Canadian and Alaska leg
+      keeps the 25-mile grid, the highest reading within a mile of each
+      named pass or summit, and every high or low point more than 200 ft
+      (the storage tolerance) off the line between its neighbours; 2,448
+      samples became 4,738.
 - [ ] (Found along the way) The Watson Lake legs in Yukon still say two lanes
       each way on a two-lane road; with no HPMS in Canada the leg-level lane
       count needs a rule from the OSM lane tags.
@@ -5996,9 +6002,15 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       (Valdez, Kenai, Seward, Homer, Soldotna, Delta Junction, Coldfoot,
       Deadhorse) have no `facility_approaches.json` chains yet; the last
       approach bake predates them. Re-route them from the Alaska extract.
-- [ ] (Found along the way) The Dalton's 12% grade cap cites the BLM guide's
-      "10% to 12%" steep grades; a surveyed profile should still replace the
-      DEM-derived Atigun and mi 149 segments.
+- [x] (Found along the way) The Dalton's 12% grade cap cited the BLM guide's
+      "10% to 12%" steep grades in place of a surveyed profile. Replaced
+      2026-12-09 by a measurement: USGS's 5 m IfSAR model (the Alaska
+      Mid-Accuracy DEM) reads Atigun's steepest quarter mile at 10.9
+      percent (half mile 10.5) and the mile 150 pitch north of Coldfoot at
+      12.5 percent over a quarter mile (7.7 over a half). The grades now come
+      from the 3DEP 1/3 arc-second layer, which agrees with the IfSAR to a
+      tenth of a point at both; the load screen's 12 percent ceiling for a
+      state road in mountain terrain still holds the mile 150 pitch to 12.
 - [ ] (Found along the way) Kenai's seafood plant carries its operating name,
       Inlet Fish Producers; North Pacific Seafoods' current parent company is
       unverified. Seward and Valdez seafood plant owners were verified as
@@ -6566,7 +6578,9 @@ loudly when mostly assumed.
       the planet cut with truck costing, points every quarter mile; re-sweep
       the US legs baked against straight chords. The British Columbia and
       Yukon legs, Blaine to Surrey and Tok to Whitehorse are done
-      (2026-11-21, Canada tools pilot below); the other Alaska legs are not.
+      (2026-11-21, Canada tools pilot below), and the Alaska legs since the
+      rebuild of 2026-11-22 (checked 2026-12-09: all but Bear Valley to
+      Whittier, the tunnel leg).
 - [x] The Python Alcan speed bake, ported into `osm-speed-limits`: a leg
       with no geometry archive is read along the Valhalla truck route
       through its route points (`--valhalla`, cached outside the repo), a
@@ -6609,10 +6623,34 @@ loudly when mostly assumed.
       The Alaska legs on this branch have no exits yet; they come with the
       route geometry above. The BC and Yukon legs have theirs (41, on
       Highway 1), since a leg touching Canada is read whatever its label.
-- [ ] Curves: the archive builder, so detour and Alcan legs get real bends.
-      The BC and Yukon legs have them (2026-11-21); the Alaska legs not yet.
-- [ ] Grades: 3DEP for the US; the Canadian Digital Elevation Model
-      elsewhere, labelled.
+- [x] Curves: the archive builder, so detour and Alcan legs get real bends.
+      The BC and Yukon legs have them (2026-11-21), and so does every Alaska
+      leg with an archived road (checked 2026-12-09: 51 of 52; Bear Valley
+      to Whittier, the tunnel, has no archive).
+- [x] Grades: Canada and Alaska read from a real elevation model, labelled
+      (2026-12-09, `cargo tools dem-profile`): Natural Resources Canada's
+      MRDEM-30 terrain model in Canada, USGS 3DEP 1/3 arc-second in Alaska,
+      every 0.1 mile along the archived road, with OpenStreetMap bridges and
+      tunnels bridged by a straight line. The lower 48 keep their screened
+      profile (the 3DEP screen of September 19).
+- [ ] (Found along the way) Legs added after 2026-12-09 come with Valhalla
+      grades. After each such leg merges, run
+      `cargo tools dem-profile --only "a:b;c:d" --pbf roads.osm.pbf --write`
+      on it (and `cargo tools dem-terrain --profiles DIR --only ... --write`
+      for a Canadian leg).
+- [ ] (Found along the way) No grade a road agency publishes was found for
+      a Quebec or Maritime road on the map, so the model is checked there
+      only against Valhalla; the BC ministry's six pass profiles and the BLM
+      Dalton guide are the published checks (report:
+      `/mnt/project-files/map-roadmap/brief-7/report.md`).
+- [ ] (Found along the way) Alaska keeps HPMS for its terrain class, but on
+      24 Alaska legs the relief class reads otherwise (the Anchorage area
+      legs read rolling where HPMS says level; the Dalton north of Coldfoot
+      reads rolling where HPMS says mountainous; Fairbanks to Coldfoot,
+      Fort Knox and Glennallen to Palmer read mountainous where HPMS says
+      rolling). Listed by `cargo tools dem-terrain`; HPMS's leg class is a
+      modal vote over a bounding box (see the Harrisburg item), so a check
+      of the sections on the road itself decides which is wrong.
 - [ ] Lanes, traffic counts (provincial tables for Canada) and landmarks.
 - [ ] Street chains, endpoints, facility and stop approaches from the same
       OSM set, so chains, terminals and ramp ends agree. The streets work
@@ -6707,11 +6745,24 @@ a carrier slice (owner, 2026-10-26).
 - [ ] (Found along the way) Provincial traffic counts: no table is read,
       so Canadian legs take the game's road-class estimate. BC publishes
       counts in TRADAS; Alberta and Ontario have their own.
-- [ ] (Found along the way) Canadian terrain is derived from the leg's own
-      grades (no HPMS north of the border), so it cannot catch a bad grade
-      profile; a relief class from the Canadian Digital Elevation Model
-      would. It also reads level one way and rolling the other between
-      Watson Lake and Whitehorse, a near tie.
+- [x] (Found along the way) Canadian terrain was derived from the leg's own
+      grades (no HPMS north of the border), so it could not catch a bad
+      grade profile, and it read level one way and rolling the other between
+      Watson Lake and Whitehorse. Fixed 2026-12-09 (`cargo tools
+      dem-terrain`): the class is now the median height range of the ground
+      within a mile either side of each tenth of a mile, read from MRDEM-30,
+      with rolling from 40 ft and mountainous from 100 ft. The boundaries
+      were fitted on 238 US legs profiled from 3DEP 1 arc-second against
+      their HPMS class: 67 percent mean recall (64 on held-out halves),
+      against 33 percent for the old grade-derived rule on the same legs.
+      Relief reads the same both ways, so Watson Lake to Whitehorse is one
+      class each way. 394 legs (the 390 that start in Canada and four
+      Alaska legs that cross into it): 121 level, 193 rolling, 80
+      mountainous; the leg's terrain word follows.
+- [ ] (Found along the way) The 18 legs filed in US shards that cross into
+      Canada (Blaine, Sweetgrass, Detroit and the like) still take the old
+      grade-derived class and Valhalla grades; brief 7 covered the Canadian
+      and Alaska shards only. Run `dem-profile` and `dem-terrain` on them.
 - [ ] (Found along the way) Census divisions for Canadian county lines.
 - [x] Stops on the BC, Yukon and Alaska legs (2026-11-22): 108 stops on 32
       legs from a curated list (`docs/stops/canada-alaska.json`) placed by
