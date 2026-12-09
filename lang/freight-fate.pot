@@ -9421,6 +9421,18 @@ msgid ""
 "freight is open."
 msgstr ""
 
+#: crates/ff-core/src/models/career.rs
+msgid "Reminder: your tank training is done."
+msgstr ""
+
+#: crates/ff-core/src/models/career.rs crates/ff-core/src/models/credentials.rs crates/ff-core/src/models/jobs/catalog.rs crates/ff-core/src/models/trailers.rs
+msgid "tank"
+msgstr ""
+
+#: crates/ff-core/src/models/career.rs
+msgid "Reminder: your doubles training is done."
+msgstr ""
+
 #. placeholders: {gate_label}
 #: crates/ff-core/src/models/career.rs
 msgid "Reminder: you hold a new {gate_label}."
@@ -11567,10 +11579,6 @@ msgstr ""
 
 #: crates/ff-core/src/models/credentials.rs
 msgid "port pass"
-msgstr ""
-
-#: crates/ff-core/src/models/credentials.rs crates/ff-core/src/models/jobs/catalog.rs crates/ff-core/src/models/trailers.rs
-msgid "tank"
 msgstr ""
 
 #: crates/ff-core/src/models/credentials.rs

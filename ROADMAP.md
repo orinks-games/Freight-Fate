@@ -5010,7 +5010,8 @@ Each release after 2.0 carries one feature.
   local carriers paid by the hour or the move, with their own short-haul
   board and run-band minimum ([career carriers](#career-carriers-slices-24)).
 - Canadian words for a Canadian career: the provincial licence,
-  dangerous goods, port and police terms (money stays in US dollars)
+  dangerous goods, port and police terms (money stays in US dollars).
+  Built 2026-12-09
   ([ALCAN and Alaska](#alcan-and-alaska-b3-road-graph-international-systems-partial)).
 - Real bends on the Alaska legs, as the BC and Yukon legs have
   ([map audit](#map-audit-seven-layers-one-planet-cut-rust-tools)).
@@ -5381,21 +5382,18 @@ in the audited Windows run.
       level 1 for each city: `has_first_load` reads curated sites, and some
       of these towns (Reading, Lancaster, Denton) may fill their boards from
       template markets.
-- [ ] **A Canadian career still hears US license, endorsement and police
-      words (Found along the way).** The license is a CDL with the US
-      suspension ladder (49 CFR 383.51: "suspended for 60 days",
-      "disqualifies your CDL for life"); a Canadian holds a provincial Class 1
-      (AZ in Ontario) under demerit points and the carrier's National Safety
-      Code rating. The hazmat endorsement waits 30 days on a background
-      check, where Canada's dangerous goods training certificate is issued by
-      the employer after training; the tank endorsement is "the letter N",
-      which no Canadian licence carries; the port card is TWIC, where
-      Canadian ports use the Marine Transportation Security Clearance and,
-      at Vancouver, a truck licence and port pass; and the police are
-      troopers, where Canada has the provincial police, the RCMP and
-      provincial commercial vehicle officers. None misleads the driver about
-      what to do, and about forty CDL and twenty trooper lines are pinned in
-      eleven languages, so they stay for now (director ruling, 2026-11-25).
+- [x] **A Canadian career hears Canadian licence, training, port and
+      police words (Found along the way).** Built 2026-12-09. One enum,
+      `ff_core::models::country_words::CountryWords`, chooses the words on
+      two axes. The career's home country chooses the licence, training and
+      port words: a Class 1 licence, or an AZ licence when the home terminal
+      is in Ontario; the dangerous goods certificate after training; tank
+      and doubles training; and a port pass after a security clearance. The
+      country the truck is in chooses the police words: police, police
+      officer and police car in Canada, troopers in the US. A US career
+      hears every line as before. The rules, waits and prices are the same
+      in both countries. The agent server's status names both axes
+      (`home_words`, `police_words`).
 - [ ] **A second Alaska regional waits for new Alaska lanes (Found along
       the way).** Chatanika covers every hirable Alaska city today; add a
       second only when the map adds Alaska freight a second carrier would

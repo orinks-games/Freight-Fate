@@ -403,9 +403,15 @@ impl Career {
         keys.iter()
             .filter_map(|key| {
                 crate::models::border_authority::approval_line_for_grant_key(key).or_else(|| {
-                    credential(key).map(|cred| {
-                        let gate_label = cred.gate_label_in(words);
-                        format!("Reminder: you hold a new {gate_label}.")
+                    credential(key).map(|cred| match (words.is_canadian(), cred.key) {
+                        (true, "tank") => "Reminder: your tank training is done.".to_string(),
+                        (true, "doubles_triples") => {
+                            "Reminder: your doubles training is done.".to_string()
+                        }
+                        _ => {
+                            let gate_label = cred.gate_label_in(words);
+                            format!("Reminder: you hold a new {gate_label}.")
+                        }
                     })
                 })
             })

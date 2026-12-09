@@ -135,6 +135,7 @@
 
 ### Changed
 
+- **A career based in Canada now hears a Class 1 or AZ licence, dangerous goods, training and port pass words.** On Canadian roads, police stop you instead of troopers.
 - **Knik-Goose Bay Road now has Alaska's spring weight limit.** From April 20 to June 8, heavy loads cannot take it to Port MacKenzie.
 - **Carrier dispatch boards now honor their minimum haul distance.**
 - **Relaxed hours of service is now the default, with hours planning hints turned on.** It enforces daily driving limits and the 30-minute break without a duty window or 70-hour cycle.
