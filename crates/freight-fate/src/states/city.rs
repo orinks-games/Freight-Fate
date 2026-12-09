@@ -1058,6 +1058,7 @@ pub fn launch_driving(ctx: &mut GameContext, launch: DrivingLaunch) {
     // The line needs the route, and the drive takes it by value, so build
     // what the summary reads before handing the route over.
     let route_for_line = route.clone();
+    let trip_seed = trip_seed.or(ctx.drive_seed);
     let mut driving = DrivingState::new(ctx, job, route, trip_seed, phase, start_hour);
     if let Some(carry) = ferry_carry {
         carry.apply(&mut driving);

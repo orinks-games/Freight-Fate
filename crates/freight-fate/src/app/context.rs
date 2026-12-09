@@ -211,6 +211,12 @@ pub struct GameContext {
     /// advances it by one, so a career that comes back to the board is not
     /// offered the identical set again.
     pub dispatch_board_seed: Option<i64>,
+    /// Seed for every drive dispatch launches without one of its own;
+    /// `None` in the shipped game, where each drive rolls its wind gusts,
+    /// lane wander and traffic from OS entropy. A test that plays a whole
+    /// delivery through the menus sets it so the drive is the same on every
+    /// run (the by-sight pass test passed or failed on the roll, 2026-12-08).
+    pub drive_seed: Option<i64>,
     /// The agent server's `board_load_to`: a city or a facility the next
     /// dispatch board adds a load to, the way the destination lever does.
     pub playtest_board_load_to: Option<String>,
@@ -370,6 +376,7 @@ impl GameContext {
             playtest_co_driver_hos: None,
             crash_offer_pending: crate::problem_reports::take_crash_offer(),
             dispatch_board_seed: None,
+            drive_seed: None,
             playtest_board_load_to: None,
             playtest_force_tour_offer: false,
             school_sandbox: false,
