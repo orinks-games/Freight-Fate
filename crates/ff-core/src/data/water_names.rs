@@ -11,8 +11,9 @@
 //! The rule (director, brief 5 and its two rulings, 2026-12-09). A kind
 //! word matches anywhere in the name, as a whole word, case aside:
 //!
-//! 1. A name that starts with The, Le, La, Les or L' takes no added article
-//!    ("Crossing Le Petit Bras").
+//! 1. A name that starts with The takes no added article. One that starts
+//!    with Le, La, Les or L' takes none unless it holds an English kind word
+//!    from rule 4 ("Crossing Le Petit Bras", "Crossing the La Plata River").
 //! 2. A name that starts with Lake or Lac takes none ("Crossing Lake of the
 //!    Woods", "Crossing Lake Washington Ship Canal").
 //! 3. A name that begins "Bay of", "Gulf of", "Strait of" or "Straits of"
@@ -96,8 +97,24 @@ const BARE_WORDS: &[&str] = &[
 ];
 /// Phrases that take no article (more than one word).
 const BARE_PHRASES: &[&str] = &["cours d'eau"];
-/// Openings that bring their own article.
-const OWN_ARTICLE: &[&str] = &["the ", "le ", "la ", "les ", "l'", "l\u{2019}"];
+/// French openings that bring their own article, unless an English "the"
+/// word follows ("the La Plata River").
+const FRENCH_ARTICLE: &[&str] = &["le ", "la ", "les ", "l'", "l\u{2019}"];
+/// English kind words that take "the" even after a French opening.
+const ENGLISH_THE_WORDS: &[&str] = &[
+    "river",
+    "canal",
+    "channel",
+    "strait",
+    "straits",
+    "reservoir",
+    "waterway",
+    "narrows",
+    "passage",
+    "cut",
+    "cutoff",
+    "overflow",
+];
 /// Openings that take no article whatever follows.
 const BARE_FIRST: &[&str] = &["lake ", "lac "];
 /// Openings that take "the".
@@ -152,10 +169,12 @@ fn words(low: &str) -> Vec<&str> {
 /// and the map's kind must decide.
 pub fn article_from_name(name: &str) -> Option<&'static str> {
     let low = name.trim().to_lowercase();
-    if OWN_ARTICLE.iter().any(|p| low.starts_with(p))
-        || BARE_FIRST.iter().any(|p| low.starts_with(p))
-    {
+    if low.starts_with("the ") || BARE_FIRST.iter().any(|p| low.starts_with(p)) {
         return Some("");
+    }
+    if FRENCH_ARTICLE.iter().any(|p| low.starts_with(p)) {
+        let english = words(&low).iter().any(|w| ENGLISH_THE_WORDS.contains(w));
+        return Some(if english { "the " } else { "" });
     }
     if THE_FIRST.iter().any(|p| low.starts_with(p)) {
         return Some("the ");
@@ -289,6 +308,14 @@ mod tests {
             "Crossing La Belle Rivière"
         );
         assert_eq!(line("L'Acadie", "river"), "Crossing L'Acadie");
+        assert_eq!(
+            line("La Plata River", "river"),
+            "Crossing the La Plata River"
+        );
+        assert_eq!(
+            line("La Crosse River", "river"),
+            "Crossing the La Crosse River"
+        );
     }
 
     #[test]
