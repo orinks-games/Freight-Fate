@@ -6775,8 +6775,8 @@ a carrier slice (owner, 2026-10-26).
       miles without a 10-hour stop. Sasquatch Crossing Lodge (historic mile
       147) is open year round by Bell's Alaska Highway log, and
       OpenStreetMap tags a large truck lot at the work camp beside it, but
-      no source says trucks may park at the lodge overnight. It is in the
-      list, left out until one does.
+      no source says trucks may park at the lodge overnight, so it is not
+      on the map. A lodge page or listing that says so would add it.
 - [ ] (Found along the way) Legs still without a 10-hour stop inside 150
       miles, longest first: Fairbanks to Coldfoot (Yukon River Camp, brief
       4), Fort St. John to Fort Nelson, Grand Rapids to Thompson, Portage la Prairie to Yorkton, Thunder
