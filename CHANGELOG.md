@@ -204,7 +204,7 @@
 ### Fixed
 
 - **Port container loads now name the flatbed trailer you hook up.** The load card no longer lists a container chassis.
-- **An old career refused in a sealed saves folder now says why.** You hear that it was saved by version 1.9.5 or earlier, or was edited.
+- **A refused career now says why.** You hear that it was saved by version 1.9.5 or earlier, or was edited.
 - **The nearest town key no longer names a town across wide water with no bridge.** It names the nearest town on your side.
 - **Manitoba Highway 6 no longer offers fuel at Ponton.** The station burned in 2018; Wabowden has the only diesel between Grand Rapids and Thompson.
 - **Unnamed truck lots are named for the nearest town.** Lots near Pembina and Nanton no longer carry the name of a distant city.
