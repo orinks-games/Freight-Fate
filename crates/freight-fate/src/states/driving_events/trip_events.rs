@@ -1351,6 +1351,14 @@ impl DrivingState {
         ) {
             return EventPriority::Important;
         }
+        // A city the route reaches is where the driver is, said once per
+        // leg end. At highway speed it lands on the same node as the change
+        // of highway, behind the turn cue, and as chatter it aged out: past
+        // Joplin onto US-69 the truck kept 70 and "Passing Joplin, Missouri."
+        // was dropped as stale (agent drive, 2026-12-09).
+        if event.kind == TripEventKind::CityReached {
+            return EventPriority::Important;
+        }
         if event.kind == TripEventKind::GpsCue {
             if event.data.zone.is_some() {
                 return EventPriority::Important;

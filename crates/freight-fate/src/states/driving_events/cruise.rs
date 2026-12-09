@@ -749,9 +749,7 @@ impl DrivingState {
         } else {
             0.0
         };
-        let jake_warranted_or_steep = self.retarder_warranted()
-            || self.descent_safe_mph.is_some()
-            || descent_ahead <= -ff_core::sim::predictive_cruise::JAKE_ANTICIPATE_STEEP_GRADE;
+        let jake_warranted_or_steep = self.retarder_staging_warranted(descent_ahead);
         if self.cruise_mph.is_none() {
             if ctx.settings.predictive_cruise {
                 self.predictive_cruise = self.predictive_cruise.next(

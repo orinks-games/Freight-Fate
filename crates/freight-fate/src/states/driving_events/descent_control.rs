@@ -103,13 +103,26 @@ impl DrivingState {
 
     /// The steepest grade (a fraction, negative) under the truck and inside
     /// the grade advisory's look-ahead, when it is a descent-control grade.
+    ///
+    /// Only a stretch that starts a descent lasting `GRADE_WARN_MIN_RUN_MI`
+    /// counts, the run the grade advisory and `retarder_warranted` already
+    /// ask for. A quarter-mile pitch that is steep for a moment between two
+    /// level stretches is not a hill to set a speed for: read as one, it
+    /// gave the steepest number a safe descent speed and cruise set the
+    /// retarder at full stage over nearly level road (player report and its
+    /// log, 2026-12-09: stage three at 6.5 percent, released a third of a
+    /// mile later on a 1.2 percent rise). A short pitch inside a long
+    /// descent still counts, because the descent around it carries the run.
     pub fn steep_descent_ahead(&self) -> Option<f64> {
         let here = self.trip.position_mi;
         let end = self.trip.total_miles().min(here + GRADE_WARN_LOOKAHEAD_MI);
-        let mut steepest = self.trip.grade_at(here);
-        let mut probe = here + GRADE_WARN_STEP_MI / 2.0;
+        let mut steepest = 0.0f64;
+        let mut probe = here;
         while probe <= end {
-            steepest = steepest.min(self.trip.grade_at(probe));
+            let grade = self.trip.grade_at(probe);
+            if grade < steepest && self.descent_runs_from(probe, GRADE_WARN_MIN_RUN_MI) {
+                steepest = grade;
+            }
             probe += GRADE_WARN_STEP_MI / 2.0;
         }
         // The same entry line the control itself engages at: shallower than
