@@ -1052,11 +1052,24 @@ impl World {
         walls: &Penalties,
         load: Option<&CrossingLoad>,
     ) -> Option<Route> {
+        self.route_around_with(start, end, walls, load, true)
+    }
+
+    /// [`Self::route_around`] over the full graph too (`require_metadata`
+    /// false), as a map check or a fixture asks.
+    pub fn route_around_with(
+        &self,
+        start: &str,
+        end: &str,
+        walls: &Penalties,
+        load: Option<&CrossingLoad>,
+        require_metadata: bool,
+    ) -> Option<Route> {
         let mut blocks = load
             .map(|load| self.crossing_blocks(load))
             .unwrap_or_default();
         blocks.extend(walls.iter().map(|(id, p)| (*id, *p)));
-        self.shortest_route(start, end, Some(&blocks), true)
+        self.shortest_route(start, end, Some(&blocks), require_metadata)
             .ok()
             .flatten()
     }

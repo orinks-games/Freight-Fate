@@ -164,6 +164,7 @@ fn baked_legs_carry_the_same_eager_fields() {
         assert_eq!(got.highway, want.highway, "leg {index} highway");
         assert_eq!(got.terrain, want.terrain, "leg {index} terrain");
         assert_eq!(got.stops, want.stops, "leg {index} stops");
+        assert_eq!(got.season, want.season, "leg {index} season");
         assert_eq!(got.lanes, want.lanes, "leg {index} lanes");
         assert_eq!(got.divided, want.divided, "leg {index} divided");
         assert_eq!(

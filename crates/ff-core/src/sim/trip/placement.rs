@@ -74,11 +74,23 @@ fn surface_tail_text(miles: f64, imperial: bool) -> String {
 
 impl Trip {
     pub fn place_stops(&self) -> Vec<RoadStop> {
-        Self::route_stops(&self.route, self.bobtail)
+        let calendar = self.career_hours.map(|hours| hours + self.calendar_shift_h);
+        Self::route_stops_on(&self.route, self.bobtail, calendar)
     }
 
     /// The same direction and access filtering for dispatch and active trips.
     pub fn route_stops(route: &crate::data::world_models::Route, bobtail: bool) -> Vec<RoadStop> {
+        Self::route_stops_on(route, bobtail, None)
+    }
+
+    /// [`Self::route_stops`] on a day (calendar hours, the date the player
+    /// hears): a stop closed for the season that day is left out
+    /// (`data::road_season`). With no day, every stop stands.
+    pub fn route_stops_on(
+        route: &crate::data::world_models::Route,
+        bobtail: bool,
+        calendar_hours: Option<f64>,
+    ) -> Vec<RoadStop> {
         let mut out = Vec::new();
         let mut start = 0.0;
         for (i, leg) in route.legs.iter().enumerate() {
@@ -90,9 +102,14 @@ impl Trip {
                     .expect("finite mileposts")
             });
             for stop in leg_stops {
+                let in_season = match (&stop.season, calendar_hours) {
+                    (Some(season), Some(hours)) => season.passable_on(hours),
+                    _ => true,
+                };
                 if !(stop.curated()
                     && stop.applies_to_direction(forward)
-                    && stop.accessible_to(bobtail))
+                    && stop.accessible_to(bobtail)
+                    && in_season)
                 {
                     continue;
                 }

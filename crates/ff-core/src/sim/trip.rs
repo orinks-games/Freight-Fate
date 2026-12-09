@@ -32,7 +32,9 @@ use crate::units::{distance_unit, spoken_distance, spoken_gap, to_distance};
 mod bridges;
 mod climate;
 pub mod destination_exit;
+pub use landings::{RouteLanding, LANDING_NOTICE_MI};
 mod exit_ramps;
+mod landings;
 mod limits;
 mod lookups;
 mod pavement;
@@ -432,6 +434,16 @@ pub struct Trip {
     /// Tunnel gates already reached in this run.  A refused gate remains
     /// closed rather than replaying its refusal every frame.
     pub processed_tunnel_gates: HashSet<usize>,
+    /// Rivers crossed by ferry or on the ice (`trip::landings`), the
+    /// landings whose notice was said, and those already crossed.
+    pub landings: Vec<landings::RouteLanding>,
+    pub landing_notices: HashSet<usize>,
+    pub crossed_landings: HashSet<usize>,
+    /// The calendar day (calendar hours) the load was dispatched on, so a
+    /// trip keeps a seasonal crossing that has closed since. None for an
+    /// empty move and for a trip saved before seasons existed, which reads
+    /// the day it is resumed.
+    pub season_day_h: Option<f64>,
     /// Crossings the truck is held at until the wind drops.
     pub wind_held_gates: HashSet<usize>,
     pub refused_tunnel_gates: HashSet<usize>,
@@ -624,6 +636,10 @@ impl Trip {
             announced_navigation: HashSet::new(),
             charged_tolls: HashSet::new(),
             processed_tunnel_gates: HashSet::new(),
+            landings: Vec::new(),
+            landing_notices: HashSet::new(),
+            crossed_landings: HashSet::new(),
+            season_day_h: None,
             wind_held_gates: HashSet::new(),
             refused_tunnel_gates: HashSet::new(),
             entered_zone: None,
@@ -674,6 +690,7 @@ impl Trip {
         trip.bond = crate::sim::bond::BondState::for_route(&trip.route, !trip.bobtail);
         trip.bridges = trip.place_bridges();
         trip.rivers = trip.place_rivers();
+        trip.landings = trip.place_landings();
         trip.landmarks = trip.place_landmarks();
         trip.billboards = trip.place_billboards();
         trip.chain_law_areas = trip.place_chain_law_areas();

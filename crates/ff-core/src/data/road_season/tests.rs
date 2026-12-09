@@ -141,6 +141,7 @@ fn daily_hours_wait_until_opening_and_read_past_midnight() {
     let peel = DailyHours {
         opens: "09:15".to_string(),
         closes: "00:45".to_string(),
+        zone: "mountain".to_string(),
         source: "test".to_string(),
         kind: SeasonValueKind::Read,
     };
@@ -151,6 +152,7 @@ fn daily_hours_wait_until_opening_and_read_past_midnight() {
     let port = DailyHours {
         opens: "08:00".to_string(),
         closes: "18:00".to_string(),
+        zone: "mountain".to_string(),
         source: "test".to_string(),
         kind: SeasonValueKind::Read,
     };
@@ -165,7 +167,7 @@ fn a_leg_passes_only_when_road_port_and_rivers_all_pass() {
         port: None,
         rivers: vec![RiverCrossingSeason {
             river: "Peel River".to_string(),
-            ferry: "the Peel River ferry".to_string(),
+            name: "Peel River".to_string(),
             at_mi: 1.0,
             crossing_minutes: 5,
             crossing_source: "test".to_string(),
@@ -197,4 +199,57 @@ fn a_window_wraps_the_year_end() {
     assert!(!spring.contains(midnight(4, 13) + 7.9, 8.0));
     assert!(spring.contains(midnight(4, 13) + 8.0, 8.0));
     assert!(!spring.contains(midnight(5, 29) + 8.0, 8.0));
+}
+
+#[test]
+fn a_ferry_all_year_is_one_edge_and_always_passes() {
+    let tadoussac = record(vec![edge("01-01", SeasonState::Ferry)]);
+    assert!(tadoussac.check("ferry").is_ok());
+    for (m, d) in [(1, 1), (4, 30), (11, 15), (12, 31)] {
+        assert_eq!(tadoussac.phase_on(noon(m, d)), SeasonState::Ferry);
+    }
+    assert_eq!(
+        SeasonState::Ferry.next(&tadoussac, SeasonEvent::Day(noon(11, 1))),
+        SeasonState::Ferry
+    );
+    let closed = record(vec![edge("01-01", SeasonState::Closed)]);
+    assert!(closed.check("closed").is_err());
+}
+
+#[test]
+fn a_trip_keeps_the_crossing_it_was_dispatched_on() {
+    let peel = RiverCrossingSeason {
+        river: "Peel River".to_string(),
+        name: "Peel River".to_string(),
+        at_mi: 1.0,
+        crossing_minutes: 5,
+        crossing_source: "test".to_string(),
+        ferry_hours: None,
+        season: river(),
+    };
+    assert_eq!(peel.phase_for_trip(noon(7, 1), None), SeasonState::Ferry);
+    assert_eq!(
+        peel.phase_for_trip(noon(10, 26), Some(noon(10, 20))),
+        SeasonState::Ferry
+    );
+    assert_eq!(peel.phase_for_trip(noon(5, 2), None), SeasonState::Ferry);
+    assert_eq!(
+        peel.phase_for_trip(noon(2, 1), None),
+        SeasonState::IceCrossing
+    );
+}
+
+#[test]
+fn opening_times_are_spoken_on_the_twelve_hour_clock() {
+    let hours = |opens: &str| DailyHours {
+        opens: opens.to_string(),
+        closes: "18:00".to_string(),
+        zone: "alaska".to_string(),
+        source: "test".to_string(),
+        kind: SeasonValueKind::Read,
+    };
+    assert_eq!(hours("08:00").opens_spoken(), "8 AM");
+    assert_eq!(hours("09:15").opens_spoken(), "9:15 AM");
+    assert_eq!(hours("00:00").opens_spoken(), "12 AM");
+    assert!(hours("08:00").check("port").is_ok());
 }

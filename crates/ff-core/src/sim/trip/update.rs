@@ -318,9 +318,23 @@ impl Trip {
                 break;
             }
         }
+        // A ferry landing holds the truck while the ferry's wait and the
+        // crossing move the clock; the drive goes on from there.
+        if !held_at_gate {
+            if let Some(i) = self.landing_between(old_position, proposed_position) {
+                let at = self.landings[i].at_mi;
+                self.position_mi = at;
+                self.last_moved_mi = (at - old_position).max(0.0);
+                self.truck.velocity_mps = 0.0;
+                self.truck.throttle = 0.0;
+                self.board_ferry(i);
+                held_at_gate = true;
+            }
+        }
         if !held_at_gate {
             self.position_mi = proposed_position;
         }
+        self.check_landing_notices();
         if self.position_mi < 0.0 {
             self.position_mi = 0.0;
         } else if self.position_mi > self.total_miles() {

@@ -1528,6 +1528,7 @@ impl<'w> JobBoard<'w> {
             );
         }
         job.seasonal_weight_limit = seasonal_weight_limit;
+        job.season_day_h = self.calendar_hours;
         job.hazmat = material;
         Some(job)
     }

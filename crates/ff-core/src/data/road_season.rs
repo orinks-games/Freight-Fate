@@ -246,8 +246,11 @@ impl SeasonRecord {
         if self.kind == SeasonValueKind::Derived && self.years.trim().is_empty() {
             return Err(format!("{context}: a derived season names its years"));
         }
-        if self.edges.len() < 2 {
-            return Err(format!("{context}: a season needs at least two edges"));
+        if self.edges.is_empty() {
+            return Err(format!("{context}: a season needs an edge"));
+        }
+        if self.edges.len() == 1 && !self.edges[0].to.passable() {
+            return Err(format!("{context}: a season closed all year is no road"));
         }
         let mut previous_day = 0.0;
         for edge in &self.edges {
@@ -260,7 +263,11 @@ impl SeasonRecord {
             previous_day = day;
         }
         // Each edge leads to the next by the table, and the last back to
-        // the first, so a lap of the year follows the table exactly.
+        // the first, so a lap of the year follows the table exactly. One
+        // edge is a phase that holds all year (a ferry with no ice season).
+        if self.edges.len() == 1 {
+            return Ok(());
+        }
         for (i, edge) in self.edges.iter().enumerate() {
             let next = &self.edges[(i + 1) % self.edges.len()];
             if edge.to.successor() != next.to {
@@ -276,16 +283,60 @@ impl SeasonRecord {
     }
 }
 
-/// Daily opening hours on a place's own clock (`"HH:MM"`).
+/// Daily opening hours on a place's own clock (`"HH:MM"`), as the place
+/// publishes them. `zone` is the game clock they are judged on
+/// (`sim::timezones::zone_by_key`). The game keeps fixed standard offsets,
+/// so hours published in summer time are judged an hour off the real one;
+/// the record's source says so.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct DailyHours {
     pub opens: String,
     pub closes: String,
+    pub zone: String,
     pub source: String,
     pub kind: SeasonValueKind,
 }
 
 impl DailyHours {
+    pub fn check(&self, context: &str) -> Result<(), String> {
+        if self.span().is_none() {
+            return Err(format!(
+                "{context}: bad hours {}-{}",
+                self.opens, self.closes
+            ));
+        }
+        if crate::sim::timezones::zone_by_key(&self.zone).is_none() {
+            return Err(format!("{context}: unknown clock {:?}", self.zone));
+        }
+        if self.source.trim().is_empty() {
+            return Err(format!("{context}: hours need a source"));
+        }
+        Ok(())
+    }
+
+    pub fn time_zone(&self) -> crate::sim::timezones::TimeZone {
+        crate::sim::timezones::zone_by_key(&self.zone).unwrap_or(crate::sim::timezones::EASTERN)
+    }
+
+    /// The opening time as spoken ("8 AM", "9:15 AM").
+    pub fn opens_spoken(&self) -> String {
+        let Some((opens, _)) = self.span() else {
+            return self.opens.clone();
+        };
+        let (h, m) = (opens / 60 % 24, opens % 60);
+        let (h12, ampm) = match h {
+            0 => (12, "AM"),
+            1..=11 => (h, "AM"),
+            12 => (12, "PM"),
+            _ => (h - 12, "PM"),
+        };
+        if m == 0 {
+            format!("{h12} {ampm}")
+        } else {
+            format!("{h12}:{m:02} {ampm}")
+        }
+    }
+
     fn minutes(text: &str) -> Option<u32> {
         let (h, m) = text.split_once(':')?;
         let (h, m): (u32, u32) = (h.parse().ok()?, m.parse().ok()?);
@@ -328,16 +379,20 @@ pub struct PortSeason {
     /// country the truck is entering ("CA", "US").
     pub names: std::collections::BTreeMap<String, String>,
     pub season: SeasonRecord,
-    pub hours: Option<DailyHours>,
+    /// Each booth's daily hours, keyed like `names`: only the booth the
+    /// truck stops at is judged, on its own country's game clock.
+    #[serde(default)]
+    pub hours: std::collections::BTreeMap<String, DailyHours>,
 }
 
 /// A river the road crosses by ferry or on the ice.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct RiverCrossingSeason {
-    /// The river ("Peel River").
+    /// The river ("Peel River"), named on the ice as any river is.
     pub river: String,
-    /// The ferry's spoken name ("the Peel River ferry").
-    pub ferry: String,
+    /// The ferry's name as "Boarding the {name} ferry." says it
+    /// ("Peel River", "Tadoussac").
+    pub name: String,
     /// Where the landing is, in the leg's own miles from `a`.
     pub at_mi: f64,
     /// The time on the ferry, loading to landing.
@@ -345,8 +400,25 @@ pub struct RiverCrossingSeason {
     pub crossing_source: String,
     /// The ferry's daily hours; None for a ferry that runs round the clock.
     pub ferry_hours: Option<DailyHours>,
-    /// Ferry, freeze-up, ice crossing and break-up.
+    /// Ferry, freeze-up, ice crossing and break-up; or one `ferry` edge
+    /// for a crossing that is a ferry all year.
     pub season: SeasonRecord,
+}
+
+impl RiverCrossingSeason {
+    /// The phase on a day, for a trip that keeps its road: a crossing
+    /// closed today but open on the day the load was dispatched is crossed
+    /// as it was then, and one closed both days is crossed by ferry.
+    pub fn phase_for_trip(&self, today_h: f64, dispatched_h: Option<f64>) -> SeasonState {
+        let today = self.season.phase_on(today_h);
+        if today.passable() {
+            return today;
+        }
+        match dispatched_h.map(|h| self.season.phase_on(h)) {
+            Some(then) if then.passable() => then,
+            _ => SeasonState::Ferry,
+        }
+    }
 }
 
 /// A leg's seasonal rules: the road itself, a port on it, the rivers it
@@ -415,12 +487,39 @@ impl LegSeason {
             if port.names.is_empty() {
                 return Err(format!("{context}: a seasonal port needs its names"));
             }
+            for (country, hours) in &port.hours {
+                hours.check(&format!("{context} port hours {country}"))?;
+            }
+            if port
+                .season
+                .edges
+                .iter()
+                .any(|e| !matches!(e.to, SeasonState::Open | SeasonState::Closed))
+            {
+                return Err(format!("{context}: a port season is open or closed"));
+            }
         }
         for river in &self.rivers {
             let here = format!("{context} {}", river.river);
             river.season.check(&here)?;
-            if river.season.edges.len() != 4 {
-                return Err(format!("{here}: a river crossing has four phases"));
+            let one_ferry =
+                river.season.edges.len() == 1 && river.season.edges[0].to == SeasonState::Ferry;
+            let cycle = river.season.edges.len() == 4
+                && river
+                    .season
+                    .edges
+                    .iter()
+                    .all(|e| !matches!(e.to, SeasonState::Open | SeasonState::Closed));
+            if !(one_ferry || cycle) {
+                return Err(format!(
+                    "{here}: a river crossing is a ferry all year or the four phases"
+                ));
+            }
+            if let Some(hours) = &river.ferry_hours {
+                hours.check(&format!("{here} ferry hours"))?;
+            }
+            if river.name.trim().is_empty() {
+                return Err(format!("{here}: the ferry needs a name"));
             }
             if !(0.0..=leg_miles).contains(&river.at_mi) {
                 return Err(format!("{here}: the landing is off the leg"));
