@@ -284,7 +284,7 @@
 - **The delivery screen now reads deductibles, an uncovered balance, road tickets and any freight claim.** They had only reached the spoken summary.
 - **A team load's deadline no longer leaves room for a 10-hour sleep,** at any urgency.
 - **A refused load's settlement no longer reads a pay figure or an on-time bonus.** It says the receiver refused it.
-- **The hours of service countdown plays a chime again.** The alarm tone is still kept for a violation.
+- **The hours of service countdown plays its old warning tone again.** It no longer sounds like a menu notice.
 - **Lines that were said twice or late are now said once, in order.** This covers the first drive, stop arrivals and leaving Settings.
 - **An open weigh station is announced once, then its exit signal.** The stop callout that repeated it is gone.
 - **Report a problem now says plainly when orinks.net cannot be reached.** It used to read the error text aloud.
