@@ -12809,14 +12809,7 @@
             "source": "OpenStreetMap lanes tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
           }
         ],
-        "restrictions": [
-          {
-            "at_mi": 95.8,
-            "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
-            "feet": 13.58
-          }
-        ],
+        "restrictions": [],
         "landmarks": [
           {
             "name": "Swannanoa",
@@ -28812,13 +28805,13 @@
           {
             "at_mi": 42.0,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: a railroad bridge, which the NBI does not inventory. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 13.83
           },
           {
             "at_mi": 110.2,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: a railroad bridge, which the NBI does not inventory. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 13.75
           }
         ],
@@ -36917,26 +36910,7 @@
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-10-19: https://www.openstreetmap.org/"
           }
         ],
-        "restrictions": [
-          {
-            "at_mi": 108.5,
-            "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from a local Geofabrik extract and snapped to checked-in route geometry, accessed 2026-06-23. https://www.openstreetmap.org/",
-            "feet": 16.0
-          },
-          {
-            "at_mi": 111.4,
-            "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from a local Geofabrik extract and snapped to checked-in route geometry, accessed 2026-06-23. https://www.openstreetmap.org/",
-            "feet": 15.83
-          },
-          {
-            "at_mi": 132.2,
-            "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from a local Geofabrik extract and snapped to checked-in route geometry, accessed 2026-06-23. https://www.openstreetmap.org/",
-            "feet": 16.0
-          }
-        ],
+        "restrictions": [],
         "landmarks": [
           {
             "name": "Carowinds (southbound)",
@@ -43796,7 +43770,14 @@
             "miles": 78.0
           }
         ],
-        "restrictions": [],
+        "restrictions": [
+          {
+            "at_mi": 0.8,
+            "kind": "low_clearance",
+            "source": "OpenStreetMap reading, not confirmed by agency data: a railroad bridge, which the NBI does not inventory. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 13.67
+          }
+        ],
         "lane_segments": [
           {
             "start_mi": 0.0,
@@ -45783,7 +45764,14 @@
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-10-19: https://www.openstreetmap.org/"
           }
         ],
-        "restrictions": [],
+        "restrictions": [
+          {
+            "at_mi": 55.3,
+            "kind": "low_clearance",
+            "source": "OpenStreetMap reading, not confirmed by agency data: a railroad bridge, which the NBI does not inventory. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.67
+          }
+        ],
         "lane_segments": [
           {
             "start_mi": 0.0,
@@ -60328,14 +60316,7 @@
             "spoken": "Passing Knightdale"
           }
         ],
-        "restrictions": [
-          {
-            "at_mi": 0.5,
-            "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from a local Geofabrik extract and snapped to checked-in route geometry, accessed 2026-06-23. https://www.openstreetmap.org/",
-            "feet": 10.33
-          }
-        ],
+        "restrictions": [],
         "lane_segments": [
           {
             "start_mi": 1.5,
@@ -65411,14 +65392,7 @@
             "hgv": false
           }
         ],
-        "restrictions": [
-          {
-            "at_mi": 59.5,
-            "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from a local Geofabrik extract and snapped to checked-in route geometry, accessed 2026-06-23. https://www.openstreetmap.org/",
-            "feet": 13.5
-          }
-        ],
+        "restrictions": [],
         "lane_segments": [
           {
             "start_mi": 3.4,
@@ -76188,7 +76162,14 @@
             "hgv": false
           }
         ],
-        "restrictions": [],
+        "restrictions": [
+          {
+            "at_mi": 55.1,
+            "kind": "weight_limit",
+            "source": "OpenStreetMap reading, not confirmed by agency data: a road weight limit, not a bridge posting; the state's weight class list was not read. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "tons": 5.0
+          }
+        ],
         "lane_segments": [
           {
             "start_mi": 0.0,
@@ -79873,14 +79854,7 @@
             "source": "OpenStreetMap lanes tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
           }
         ],
-        "restrictions": [
-          {
-            "at_mi": 47.1,
-            "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
-            "feet": 14.75
-          }
-        ],
+        "restrictions": [],
         "landmarks": [
           {
             "name": "Pinebluff",
@@ -86406,14 +86380,7 @@
             "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-10-19: https://www.openstreetmap.org/"
           }
         ],
-        "restrictions": [
-          {
-            "at_mi": 0.8,
-            "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from a local Geofabrik extract and snapped to checked-in route geometry, accessed 2026-06-23. https://www.openstreetmap.org/",
-            "feet": 15.17
-          }
-        ],
+        "restrictions": [],
         "landmarks": [
           {
             "name": "Garner",
@@ -103426,7 +103393,20 @@
             "spoken": "Passing Morrisville"
           }
         ],
-        "restrictions": [],
+        "restrictions": [
+          {
+            "at_mi": 0.5,
+            "kind": "weight_limit",
+            "source": "OpenStreetMap reading, not confirmed by agency data: a road weight limit, not a bridge posting; the state's weight class list was not read. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "tons": 5.0
+          },
+          {
+            "at_mi": 0.9,
+            "kind": "weight_limit",
+            "source": "OpenStreetMap reading, not confirmed by agency data: a road weight limit, not a bridge posting; the state's weight class list was not read. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "tons": 5.0
+          }
+        ],
         "lane_segments": [
           {
             "start_mi": 0.0,
@@ -107068,14 +107048,7 @@
             "source": "OpenStreetMap lanes tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
           }
         ],
-        "restrictions": [
-          {
-            "at_mi": 26.6,
-            "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
-            "feet": 14.17
-          }
-        ],
+        "restrictions": [],
         "landmarks": [
           {
             "name": "Clemmons",

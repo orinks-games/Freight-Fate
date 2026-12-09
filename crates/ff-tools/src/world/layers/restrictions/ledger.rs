@@ -190,7 +190,7 @@ pub fn find<'a>(ledger: &'a [Entry], leg: &str, a: &Advisory) -> Option<&'a Entr
 pub fn confirmed_source(e: &Entry, osm_note: &str) -> String {
     let r = e.record.as_ref();
     format!(
-        "Agency read: {} {} structure {} (data as of the dataset's date), read {}, confirms \
+        "Agency read: {} {}, structure {}, read {}; the agency's measured value agrees with \
          this OpenStreetMap reading within the ledger tolerance. {osm_note}",
         e.agency,
         e.dataset,
