@@ -99,9 +99,9 @@ fn test_every_lower_48_city_is_hired_into() {
             missing_regional.push(city.clone());
         }
     }
-    assert_eq!(by_any, 664);
+    assert_eq!(by_any, 665);
     assert_eq!(
-        by_regional, 664,
+        by_regional, 665,
         "no regional hires in {missing_regional:?}"
     );
 }
