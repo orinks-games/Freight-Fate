@@ -551,6 +551,11 @@ fn drive_every_bend(
 ) -> (usize, f64, Vec<String>) {
     let clock = app.fake_pacer_clock();
     let mut d = drive(app, "parcel_doubles", origin, destination, 10.0);
+    // Bends only. A coned-off lane is a merge this no-key driver never
+    // makes: since the 2026-12-09 lane re-read gave I-70 near Silver Plume
+    // its second lane, the trip's seeded closure there closes the lane the
+    // truck rides, and it plowed the barrels.
+    d.trip.zones.clear();
     let mut bends: Vec<_> = d
         .trip
         .curves
