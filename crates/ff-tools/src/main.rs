@@ -204,6 +204,12 @@ const COMMANDS: &[(&str, &str, Command)] = &[
     ),
     #[cfg(feature = "world")]
     (
+        "speed-limit-corrections",
+        "apply the checked speed limit corrections ledger to the map (--write, --check)",
+        world::corrections::main,
+    ),
+    #[cfg(feature = "world")]
+    (
         "census-counties",
         "write the county each stretch of every leg runs through, from Census county lines",
         world::counties::main,

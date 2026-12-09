@@ -1,0 +1,80 @@
+# How a wrong map value gets fixed
+
+The map's speed limits come from OpenStreetMap. Most are right. Some are
+wrong: a town posting tagged on miles of open highway, or a limit that
+changed years ago. This page says how we fix one in our copy of the map
+and keep it fixed.
+
+We fix our own copy only. Nothing is sent back to OpenStreetMap.
+
+## Where a report comes from
+
+- A player's "Report a problem" message names a road that reads a wrong
+  limit.
+- An audit of the map turns up a suspect posting, such as a long low
+  posting on open road.
+- The monthly map refresh flags a value that changed in a way we do not
+  trust.
+
+A report is a question about one spot. It is not yet a correction.
+
+## Check it against the owning agency
+
+1. Find the agency that owns the road: the state highway department, or
+   the province in Canada.
+2. Read the limit from that agency's own data: its speed zone inventory,
+   its posted-limit layer, or its regulation.
+3. Write down the agency, the dataset, the link and the day you read it.
+4. Compare the agency's value with the map's over the whole posting.
+
+When the agency agrees with the map, the map stays as it is. When no agency
+publishes the value, use the statute default and mark the record
+`assumed`. FHWA's national layer only points at suspects. It is never the
+source of a value.
+
+## Add the ledger record
+
+Corrections live in `data/world_source/corrections/speed_limits.jsonl`. Each
+line is one span of one leg. The README beside the file lists every field.
+
+1. Find the leg and the posting in `data/world_source/legs/`.
+2. Copy the postings the span covers into `replaced`, as they stand.
+3. Set `from_mi`, `to_mi`, `start` and `end` from the leg's road.
+4. Set `mph` (and `kmh` in Canada), `hgv`, `kind` and the source fields.
+5. Set `origin` to where the report came from, and `verdict` to
+   `corrected`.
+6. Keep the file sorted by leg, then `from_mi`.
+
+For a reviewed list of spans, run `cargo tools speed-limit-corrections --draft FILE --out FILE`. It fills `start`, `end` and `replaced` from the leg's road and the map, sets `verdict` to `corrected`, and refuses any span that fails a check or changes no mile. A span that carries `"verdict": "confirmed"` is one where the agency reads the map's own number: it is drafted as confirmed, changes no number and makes the posting's source the agency reading. Read its output, then copy the file over the ledger.
+
+## Run the command
+
+1. Run `cargo tools speed-limit-corrections`. It prints each record and how
+   many miles would change.
+2. Read the output. Fix any record it refuses.
+3. Run `cargo tools speed-limit-corrections --write`. It writes the map and
+   runs `index-world`.
+4. Run `cargo tools index-world --check` and the `data_*` and `sim_*` tests.
+5. Drive the road on the agent server and listen to the limit.
+
+The applied posting's source starts "Agency read: " or "Assumed (statute
+default): " and names the agency, the dataset and the day read.
+
+When `osm-speed-limits` re-reads the map, it re-reads a corrected leg like
+any other, then applies the ledger again. It reports, per record, whether
+OpenStreetMap now agrees with our value. The ledger wins either way.
+
+## A rejected reading
+
+When a refresh offers a new value and the check refuses it, add a record
+with `verdict` set to `rejected`. Our value stays in `mph`. The refused
+reading goes in `replaced`. The command keeps our value on that span.
+
+## What is never done
+
+- No limit is raised on a guess. A value goes up only on the agency's data.
+- No car value goes over a truck limit. The command refuses a record that
+  would do it.
+- No limit goes down on OpenStreetMap's word alone.
+- No tool sends an edit to OpenStreetMap. Fixing the tag there is optional,
+  done by hand, under OpenStreetMap's own rules.
