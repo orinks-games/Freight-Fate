@@ -32750,6 +32750,43 @@
           "vehicle_access": "tractor_trailer",
           "vehicle_access_basis": "assumed",
           "at_mi": 32.9
+        },
+        {
+          "name": "Olson rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: BC provincial rest area R0070 Olson, 12.5km west of sparwood, from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09): accommodates commercial trucks (field ACCOM_COMMERCIAL_TRUCKS_IND), open seasonally, 2 toilets. Sleep read from the ministry's TranBC answer (https://www.tranbc.ca/?p=28073): \"You are free to use any BC Rest Area to catch some zzzz's\", though it asks stays under eight hours. Leg mile projected onto the leg's road.",
+          "season": {
+            "edges": [
+              {
+                "on": "04-01",
+                "to": "open"
+              },
+              {
+                "on": "10-16",
+                "to": "closed"
+              }
+            ],
+            "source": "Read: open 04-01 to 10-15 (month-day, fields OPEN_DATE and CLOSE_DATE, OPEN_YEAR_ROUND_IND No) from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09); closed from the day after the close date.",
+            "kind": "read"
+          },
+          "at_mi": 120.4
         }
       ],
       "corridor": {

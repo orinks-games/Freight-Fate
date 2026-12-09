@@ -717,6 +717,17 @@ pub fn parse_stop(
             let record: crate::data::road_season::SeasonRecord = serde_json::from_value(v.clone())
                 .map_err(|e| err(format!("stop {rname} has an invalid season: {e}")))?;
             record.check(&format!("stop {rname}")).map_err(&err)?;
+            if record.edges.iter().any(|e| {
+                !matches!(
+                    e.to,
+                    crate::data::road_season::SeasonState::Open
+                        | crate::data::road_season::SeasonState::Closed
+                )
+            }) {
+                return Err(err(format!(
+                    "stop {rname}: a stop's season is open or closed"
+                )));
+            }
             Some(record)
         }
     };

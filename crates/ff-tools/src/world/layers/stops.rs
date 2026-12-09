@@ -16,9 +16,11 @@
 //! are kept.
 //! The road is the leg's archived geometry, or its stored route points when
 //! it has none; a stop placed on coarse route points says so in its source.
-//! A stop whose `season` is not year round is left out and reported: the
-//! game has no closed season for a stop, and offering a shut pump strands a
-//! driver.
+//! A stop's `season` is either a season record (`{"edges": [...], "source",
+//! "kind"}`, as `ff_core::data::road_season::SeasonRecord` reads it), which
+//! is written onto the stop so the game leaves it out while it is closed, or
+//! a note. A stop with a note that is not "year round" is left out and
+//! reported: offering a shut pump strands a driver.
 //!
 //! ```text
 //! cargo tools osm-stops --pbf FILE --only "$L" [--near-mi 1.0]
@@ -44,6 +46,16 @@ pub const PLACE_REACH_MI: f64 = 0.5;
 /// coarse line, and a mile measured on it is approximate.
 const COARSE_POINTS_PER_10_MI: f64 = 1.0;
 const CELL_DEG: f64 = 0.1;
+/// `Curated::season` for a stop that carries a season record.
+pub const SEASON_RECORD: &str = "season record";
+
+impl Curated {
+    /// Whether the stop goes on a leg: open all year, or carrying the
+    /// season record that keeps it off the drive while it is closed.
+    pub fn placed(&self) -> bool {
+        self.season == "year round" || self.season == SEASON_RECORD
+    }
+}
 
 /// The leg's road as `(lat, lon)` and whether it is coarse route points.
 pub fn leg_road(
@@ -222,6 +234,8 @@ pub struct Curated {
     pub lat: f64,
     pub lon: f64,
     pub reach_mi: f64,
+    /// "year round", "season record" when the stop carries one, or the
+    /// list's note on why it is left out.
     pub season: String,
     /// The one way of travel that can turn in ("Northbound"), for a stop on
     /// one side of a divided road; `None` when both ways can.
@@ -230,7 +244,8 @@ pub struct Curated {
 
 /// The list file: `{"stops": [{"name", "lat", "lon", "type", "source", ...}]}`.
 /// `lat`, `lon`, `reach_mi`, `season` and `heading` steer placement and are not written
-/// to the leg; every other key is the stop record as the game reads it.
+/// to the leg, except a `season` that is a season record; every other key is
+/// the stop record as the game reads it.
 pub fn parse_curated(text: &str) -> Result<Vec<Curated>> {
     let root = crate::pyjson::loads(text).map_err(|e| format!("stop list: {e}"))?;
     let stops = root
@@ -270,15 +285,29 @@ pub fn parse_curated(text: &str) -> Result<Vec<Curated>> {
         if spoken != name {
             record.insert("name", Value::Str(spoken));
         }
+        let season = match obj.get("season") {
+            None => "year round".to_string(),
+            Some(record) if record.as_object().is_some() => {
+                if record.get("source").is_none() || record.get("edges").is_none() {
+                    return Err(format!(
+                        "stop {name:?} has a season with no edges or source"
+                    ));
+                }
+                SEASON_RECORD.to_string()
+            }
+            Some(note) => note.py_str(),
+        };
+        if season == SEASON_RECORD {
+            if let Some(v) = obj.get("season") {
+                record.insert("season", v.clone());
+            }
+        }
         out.push(Curated {
             record,
             lat,
             lon,
             reach_mi: num("reach_mi").unwrap_or(PLACE_REACH_MI),
-            season: obj
-                .get("season")
-                .map(Value::py_str)
-                .unwrap_or_else(|| "year round".to_string()),
+            season,
             heading: obj.get("heading").map(Value::py_str),
         });
     }
@@ -382,11 +411,7 @@ fn placed_on_leg(
     list: &[Curated],
 ) -> Vec<(usize, Object)> {
     let mut out: Vec<(usize, Object)> = Vec::new();
-    for (k, c) in list
-        .iter()
-        .enumerate()
-        .filter(|(_, c)| c.season == "year round")
-    {
+    for (k, c) in list.iter().enumerate().filter(|(_, c)| c.placed()) {
         let (at, off, _, _) = route.project(c.lat, c.lon);
         if off > c.reach_mi {
             continue;
@@ -425,7 +450,7 @@ fn placed_on_leg(
 
 fn place(args: &Args, run: &mut Run, only: &Only, path: &str) -> Result<i32> {
     let list = parse_curated(&crate::util::read_text(std::path::Path::new(path))?)?;
-    for c in list.iter().filter(|c| c.season != "year round") {
+    for c in list.iter().filter(|c| !c.placed()) {
         let name = c.record.get("name").map(Value::py_str).unwrap_or_default();
         println!("left out, open {}: {name}", c.season);
     }
@@ -487,7 +512,7 @@ fn place(args: &Args, run: &mut Run, only: &Only, path: &str) -> Result<i32> {
     }
     run.archive = archive;
     for (c, used) in list.iter().zip(&used) {
-        if !*used && c.season == "year round" {
+        if !*used && c.placed() {
             let name = c.record.get("name").map(Value::py_str).unwrap_or_default();
             println!("on no leg in --only: {name}");
         }
@@ -596,6 +621,32 @@ mod tests {
         assert_eq!(names, vec!["Near"], "far and seasonal stops stay off");
         assert_eq!(placed[0].get("at_mi").and_then(Value::as_f64), Some(50.0));
         assert!(placed[0].get("lat").is_none() && placed[0].get("season").is_none());
+    }
+
+    #[test]
+    fn a_stop_with_a_season_record_is_placed_and_keeps_it() {
+        let list = parse_curated(
+            r#"{"stops": [
+                {"name": "Camp", "lat": 30.5, "lon": -97.003, "type": "travel_center",
+                 "season": {"edges": [{"on": "05-15", "to": "open"},
+                                      {"on": "09-15", "to": "closed"}],
+                            "source": "Operator page.", "kind": "read"},
+                 "source": "Operator page.", "actions": ["fuel"], "services": ["diesel"]}
+            ]}"#,
+        )
+        .unwrap();
+        assert!(list[0].placed());
+        let line = LegLine::new(vec![(30.0, -97.0), (31.0, -97.0)]);
+        let placed = place_on_leg(&Route::new(&line, 100.0), 100.0, false, &list);
+        assert_eq!(placed.len(), 1);
+        let season = placed[0].get("season").expect("the season rides along");
+        assert!(season.get("edges").is_some());
+        assert!(parse_curated(
+            r#"{"stops": [{"name": "X", "lat": 1, "lon": 1, "type": "travel_center",
+                "season": {"kind": "read"}, "source": "s", "actions": ["fuel"],
+                "services": ["diesel"]}]}"#
+        )
+        .is_err());
     }
 
     #[test]

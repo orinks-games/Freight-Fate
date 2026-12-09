@@ -7567,7 +7567,82 @@
       "terrain": "mountain",
       "divided": false,
       "lanes": 2,
-      "stops": [],
+      "stops": [
+        {
+          "name": "Erie Lake rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: BC provincial rest area R0044 Erie Lake on Highway 3, 4.7km west of jct  3/6 at salmo, from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09): accommodates commercial trucks (field ACCOM_COMMERCIAL_TRUCKS_IND), open seasonally, 1 toilets. Side read: on the right of the eastbound lane. Sleep read from the ministry's TranBC answer (https://www.tranbc.ca/?p=28073): \"You are free to use any BC Rest Area to catch some zzzz's\", though it asks stays under eight hours. Leg mile projected onto the leg's road.",
+          "season": {
+            "edges": [
+              {
+                "on": "04-16",
+                "to": "open"
+              },
+              {
+                "on": "10-16",
+                "to": "closed"
+              }
+            ],
+            "source": "Read: open 04-16 to 10-15 (month-day, fields OPEN_DATE and CLOSE_DATE, OPEN_YEAR_ROUND_IND No) from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09); closed from the day after the close date.",
+            "kind": "read"
+          },
+          "at_mi": 25.6
+        },
+        {
+          "name": "Lost Creek rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: BC provincial rest area R0048 Lost Creek on Highway 3, 2.0km e. of rte 3/6 jct at nelway, from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09): accommodates commercial trucks (field ACCOM_COMMERCIAL_TRUCKS_IND), open seasonally, 1 toilets. Side read: on the right of the eastbound lane. Sleep read from the ministry's TranBC answer (https://www.tranbc.ca/?p=28073): \"You are free to use any BC Rest Area to catch some zzzz's\", though it asks stays under eight hours. Leg mile projected onto the leg's road.",
+          "season": {
+            "edges": [
+              {
+                "on": "04-16",
+                "to": "open"
+              },
+              {
+                "on": "10-16",
+                "to": "closed"
+              }
+            ],
+            "source": "Read: open 04-16 to 10-15 (month-day, fields OPEN_DATE and CLOSE_DATE, OPEN_YEAR_ROUND_IND No) from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09); closed from the day after the close date.",
+            "kind": "read"
+          },
+          "at_mi": 38.6
+        }
+      ],
       "corridor": {
         "tollway_detected": false,
         "route_points": [
@@ -12429,6 +12504,80 @@
       "lanes": 2,
       "stops": [
         {
+          "name": "Wasa rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: BC provincial rest area R0071 Wasa, 29.0km north of kimberley, from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09): accommodates commercial trucks (field ACCOM_COMMERCIAL_TRUCKS_IND), open seasonally, 2 toilets. Sleep read from the ministry's TranBC answer (https://www.tranbc.ca/?p=28073): \"You are free to use any BC Rest Area to catch some zzzz's\", though it asks stays under eight hours. Leg mile projected onto the leg's road.",
+          "season": {
+            "edges": [
+              {
+                "on": "05-01",
+                "to": "open"
+              },
+              {
+                "on": "10-16",
+                "to": "closed"
+              }
+            ],
+            "source": "Read: open 05-01 to 10-15 (month-day, fields OPEN_DATE and CLOSE_DATE, OPEN_YEAR_ROUND_IND No) from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09); closed from the day after the close date.",
+            "kind": "read"
+          },
+          "at_mi": 26.5
+        },
+        {
+          "name": "Braisher Creek rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: BC provincial rest area R0079 Braisher Creek on Highway 95, 30 km south of golden, from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09): accommodates commercial trucks (field ACCOM_COMMERCIAL_TRUCKS_IND), open seasonally, 2 toilets. Side read: on the right of the northbound lane. Sleep read from the ministry's TranBC answer (https://www.tranbc.ca/?p=28073): \"You are free to use any BC Rest Area to catch some zzzz's\", though it asks stays under eight hours. Leg mile projected onto the leg's road.",
+          "season": {
+            "edges": [
+              {
+                "on": "04-15",
+                "to": "open"
+              },
+              {
+                "on": "10-16",
+                "to": "closed"
+              }
+            ],
+            "source": "Read: open 04-15 to 10-15 (month-day, fields OPEN_DATE and CLOSE_DATE, OPEN_YEAR_ROUND_IND No) from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09); closed from the day after the close date.",
+            "kind": "read"
+          },
+          "at_mi": 136.0
+        },
+        {
           "name": "Esso Commercial Cardlock",
           "type": "fuel_station",
           "actions": [
@@ -14035,6 +14184,43 @@
       "divided": false,
       "lanes": 2,
       "stops": [
+        {
+          "name": "Olson rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: BC provincial rest area R0070 Olson, 12.5km west of sparwood, from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09): accommodates commercial trucks (field ACCOM_COMMERCIAL_TRUCKS_IND), open seasonally, 2 toilets. Sleep read from the ministry's TranBC answer (https://www.tranbc.ca/?p=28073): \"You are free to use any BC Rest Area to catch some zzzz's\", though it asks stays under eight hours. Leg mile projected onto the leg's road.",
+          "season": {
+            "edges": [
+              {
+                "on": "04-01",
+                "to": "open"
+              },
+              {
+                "on": "10-16",
+                "to": "closed"
+              }
+            ],
+            "source": "Read: open 04-01 to 10-15 (month-day, fields OPEN_DATE and CLOSE_DATE, OPEN_YEAR_ROUND_IND No) from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09); closed from the day after the close date.",
+            "kind": "read"
+          },
+          "at_mi": 70.5
+        },
         {
           "name": "UFA Cardlock",
           "type": "fuel_station",
@@ -17668,7 +17854,45 @@
       "terrain": "mountain",
       "divided": false,
       "lanes": 2,
-      "stops": [],
+      "stops": [
+        {
+          "name": "Ootischenia rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: BC provincial rest area R0004 Ootischenia on Highway 3, 7.0km east of castelgar, from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09): accommodates commercial trucks (field ACCOM_COMMERCIAL_TRUCKS_IND), open seasonally, 1 toilets. Side read: on the right of the eastbound lane. Sleep read from the ministry's TranBC answer (https://www.tranbc.ca/?p=28073): \"You are free to use any BC Rest Area to catch some zzzz's\", though it asks stays under eight hours. Leg mile projected onto the leg's road.",
+          "season": {
+            "edges": [
+              {
+                "on": "04-16",
+                "to": "open"
+              },
+              {
+                "on": "10-16",
+                "to": "closed"
+              }
+            ],
+            "source": "Read: open 04-16 to 10-15 (month-day, fields OPEN_DATE and CLOSE_DATE, OPEN_YEAR_ROUND_IND No) from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09); closed from the day after the close date.",
+            "kind": "read"
+          },
+          "at_mi": 69.6
+        }
+      ],
       "corridor": {
         "tollway_detected": false,
         "route_points": [
@@ -27063,6 +27287,38 @@
       "lanes": 2,
       "stops": [
         {
+          "name": "Buckinghorse River Lodge",
+          "type": "travel_center",
+          "actions": [
+            "fuel"
+          ],
+          "services": [
+            "diesel"
+          ],
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "assumed",
+          "source": "Position from the stop list's earlier OpenStreetMap reading (planet extract 2026-11-16). Diesel read from Bell's Alaska listing (https://www.bellsalaska.com/listing/buckinghorse-river-lodge, \"Gas, diesel & propane\", read 2026-12-09). Tractor-trailer access is assumed, because no source found says either way: freight on this highway moves by tractor-trailer, and its few diesel stations between the towns are where those trucks fuel. Leg mile projected onto the leg's road.",
+          "season": {
+            "edges": [
+              {
+                "on": "05-15",
+                "to": "open"
+              },
+              {
+                "on": "09-16",
+                "to": "closed"
+              }
+            ],
+            "source": "Assumed: Public Services and Procurement Canada's Alaska Highway page (https://www.canada.ca/en/public-services-procurement/services/infrastructure-buildings/bridges-docks-dams/alaska-highway/information-motorists-trucking-traffic.html, read 2026-12-09) lists Buckinghorse River (km 278) for summer fuel only and gives no dates. May 15 to September 15 is assumed, the same window as Coal River Lodge, whose operator gives one.",
+            "kind": "assumed"
+          },
+          "at_mi": 109.6
+        },
+        {
           "name": "Smith Fuels Sasquatch Crossing cardlock",
           "type": "fuel_station",
           "actions": [
@@ -29128,6 +29384,56 @@
           "vehicle_access_basis": "assumed",
           "source": "Position and diesel read from OSM node 12173889431 (operator Liard Hot Springs Lodge, fuel:diesel=yes, opening_hours=08:00-20:00), OpenStreetMap planet extract 2026-11-16. Year round read from Public Services and Procurement Canada's Alaska Highway page (https://www.canada.ca/en/public-services-procurement/services/infrastructure-buildings/bridges-docks-dams/alaska-highway/information-motorists-trucking-traffic.html), which lists it for both summer and winter fuel as of July 2025. Tractor-trailer access is assumed, because no source found says either way: freight on this highway moves by tractor-trailer, and its few diesel stations between the towns are where those trucks fuel. Parking capacity is not claimed. Leg mile projected onto the leg's road.",
           "at_mi": 189.7
+        },
+        {
+          "name": "Coal River Lodge",
+          "type": "travel_center",
+          "actions": [
+            "fuel"
+          ],
+          "services": [
+            "diesel"
+          ],
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "assumed",
+          "source": "Position from the stop list's earlier OpenStreetMap reading (planet extract 2026-11-16). Diesel read from Tourism Northern Rockies (\"a gas station offering regular, premium, diesel and boat fuel\"). Tractor-trailer access is assumed, because no source found says either way: freight on this highway moves by tractor-trailer, and its few diesel stations between the towns are where those trucks fuel. Leg mile projected onto the leg's road.",
+          "season": {
+            "edges": [
+              {
+                "on": "05-15",
+                "to": "open"
+              },
+              {
+                "on": "09-16",
+                "to": "closed"
+              }
+            ],
+            "source": "Assumed inside the operator's season: Tourism Northern Rockies (https://www.tourismnorthernrockies.ca/node/1148, read 2026-12-09) says it is \"open from early May to late September each year\", and Public Services and Procurement Canada's Alaska Highway page (https://www.canada.ca/en/public-services-procurement/services/infrastructure-buildings/bridges-docks-dams/alaska-highway/information-motorists-trucking-traffic.html, read 2026-12-09) lists it for summer fuel only. Opening May 15 and closing after September 15 keeps the game inside those words.",
+            "kind": "assumed"
+          },
+          "at_mi": 225.6
+        },
+        {
+          "name": "Contact Creek Lodge",
+          "type": "travel_center",
+          "actions": [
+            "fuel"
+          ],
+          "services": [
+            "diesel"
+          ],
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "assumed",
+          "source": "Position from the stop list's earlier OpenStreetMap reading (planet extract 2026-11-16). Year round read from Public Services and Procurement Canada's Alaska Highway page (https://www.canada.ca/en/public-services-procurement/services/infrastructure-buildings/bridges-docks-dams/alaska-highway/information-motorists-trucking-traffic.html, read 2026-12-09), which lists Contact Creek (km 908) for summer and winter fuel. Diesel read from Bell's Alaska Highway log (https://www.bellsalaska.com/roadlogs/alaska-highway-log.pdf, \"Gas, diesel and towing\", read 2026-12-09). Tractor-trailer access is assumed, because no source found says either way: freight on this highway moves by tractor-trailer, and its few diesel stations between the towns are where those trucks fuel. Leg mile projected onto the leg's road.",
+          "at_mi": 278.1
         },
         {
           "name": "Watson Lake rest area",
@@ -32856,6 +33162,38 @@
           "vehicle_access": "tractor_trailer",
           "source": "Position and diesel read from OSM node 13568501095 (fuel:diesel=yes, opening_hours=24/7, website smithfuelservices.com remote cardlock locations), OpenStreetMap planet extract 2026-11-16. Open around the clock and commercial truck access read from the operator's page https://www.smithfuelservices.com/services/remote-cardlock-locations: \"easy access to all types of commercial trucks\", 18-wheelers included. A cardlock sells to account holders only. No parking is claimed. Leg mile projected onto the leg's road.",
           "at_mi": 99.6
+        },
+        {
+          "name": "Buckinghorse River Lodge",
+          "type": "travel_center",
+          "actions": [
+            "fuel"
+          ],
+          "services": [
+            "diesel"
+          ],
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "assumed",
+          "source": "Position from the stop list's earlier OpenStreetMap reading (planet extract 2026-11-16). Diesel read from Bell's Alaska listing (https://www.bellsalaska.com/listing/buckinghorse-river-lodge, \"Gas, diesel & propane\", read 2026-12-09). Tractor-trailer access is assumed, because no source found says either way: freight on this highway moves by tractor-trailer, and its few diesel stations between the towns are where those trucks fuel. Leg mile projected onto the leg's road.",
+          "season": {
+            "edges": [
+              {
+                "on": "05-15",
+                "to": "open"
+              },
+              {
+                "on": "09-16",
+                "to": "closed"
+              }
+            ],
+            "source": "Assumed: Public Services and Procurement Canada's Alaska Highway page (https://www.canada.ca/en/public-services-procurement/services/infrastructure-buildings/bridges-docks-dams/alaska-highway/information-motorists-trucking-traffic.html, read 2026-12-09) lists Buckinghorse River (km 278) for summer fuel only and gives no dates. May 15 to September 15 is assumed, the same window as Coal River Lodge, whose operator gives one.",
+            "kind": "assumed"
+          },
+          "at_mi": 128.4
         }
       ],
       "corridor": {
@@ -37152,6 +37490,43 @@
           "vehicle_access": "tractor_trailer",
           "vehicle_access_basis": "assumed",
           "at_mi": 0.3
+        },
+        {
+          "name": "Wasa rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: BC provincial rest area R0071 Wasa, 29.0km north of kimberley, from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09): accommodates commercial trucks (field ACCOM_COMMERCIAL_TRUCKS_IND), open seasonally, 2 toilets. Sleep read from the ministry's TranBC answer (https://www.tranbc.ca/?p=28073): \"You are free to use any BC Rest Area to catch some zzzz's\", though it asks stays under eight hours. Leg mile projected onto the leg's road.",
+          "season": {
+            "edges": [
+              {
+                "on": "05-01",
+                "to": "open"
+              },
+              {
+                "on": "10-16",
+                "to": "closed"
+              }
+            ],
+            "source": "Read: open 05-01 to 10-15 (month-day, fields OPEN_DATE and CLOSE_DATE, OPEN_YEAR_ROUND_IND No) from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09); closed from the day after the close date.",
+            "kind": "read"
+          },
+          "at_mi": 128.6
         }
       ],
       "corridor": {
@@ -59893,6 +60268,43 @@
           "at_mi": 57.5
         },
         {
+          "name": "Red Flats Memorial rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: BC provincial rest area R0201 Red Flats Memorial on Highway 37, 106 km north of meziadin junction, from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09): accommodates commercial trucks (field ACCOM_COMMERCIAL_TRUCKS_IND), open seasonally, 1 toilets. Side read: on the right of the northbound lane. Sleep read from the ministry's TranBC answer (https://www.tranbc.ca/?p=28073): \"You are free to use any BC Rest Area to catch some zzzz's\", though it asks stays under eight hours. Leg mile projected onto the leg's road.",
+          "season": {
+            "edges": [
+              {
+                "on": "04-15",
+                "to": "open"
+              },
+              {
+                "on": "10-15",
+                "to": "closed"
+              }
+            ],
+            "source": "Read: open 04-15 to 10-14 (month-day, fields OPEN_DATE and CLOSE_DATE, OPEN_YEAR_ROUND_IND No) from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09); closed from the day after the close date.",
+            "kind": "read"
+          },
+          "at_mi": 65.4
+        },
+        {
           "name": "Bob Quinn Airstrip rest area",
           "type": "public_rest_area",
           "actions": [
@@ -63777,6 +64189,43 @@
           "vehicle_access": "tractor_trailer",
           "vehicle_access_basis": "assumed",
           "at_mi": 76.9
+        },
+        {
+          "name": "Big Sheep Creek rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: BC provincial rest area R0003 Big Sheep Creek on Highway 3, 5.6km west of nancy green junction, from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09): accommodates commercial trucks (field ACCOM_COMMERCIAL_TRUCKS_IND), open seasonally, 1 toilets. Side derived: on the left of the westbound lane, so it serves eastbound traffic. Sleep read from the ministry's TranBC answer (https://www.tranbc.ca/?p=28073): \"You are free to use any BC Rest Area to catch some zzzz's\", though it asks stays under eight hours. Leg mile projected onto the leg's road.",
+          "season": {
+            "edges": [
+              {
+                "on": "04-16",
+                "to": "open"
+              },
+              {
+                "on": "10-16",
+                "to": "closed"
+              }
+            ],
+            "source": "Read: open 04-16 to 10-15 (month-day, fields OPEN_DATE and CLOSE_DATE, OPEN_YEAR_ROUND_IND No) from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09); closed from the day after the close date.",
+            "kind": "read"
+          },
+          "at_mi": 116.4
         }
       ],
       "corridor": {

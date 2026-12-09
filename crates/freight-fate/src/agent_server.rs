@@ -380,6 +380,17 @@ fn fatigue_state_line(
     let gate = o
         .gate
         .map_or(String::new(), |gate| format!("; gate {}", gate.key()));
+    // The season of the leg under the truck, where it keeps one.
+    let season = if o.season.is_empty() {
+        String::new()
+    } else {
+        let parts: Vec<String> = o
+            .season
+            .iter()
+            .map(|(part, state)| format!("{part} {}", state.as_str()))
+            .collect();
+        format!("; season {}", parts.join(", "))
+    };
     // Where the delivery leaves the road, while the highway still leads there.
     let arrival = o.arrival.map_or(String::new(), |(kind, at_mi)| {
         format!("; arrival {kind} at {at_mi:.1} mi")
@@ -406,7 +417,7 @@ fn fatigue_state_line(
     });
     format!(
         "STATE: alertness {}; nod {} ({timer:.2} {unit}); nod_misses {}; lift_owed {lift}; \
-         rest_call {rest_call}; runaway {}{gate}{arrival}{co_driver}; jake_zone {}; touch_mode {}; recognizer {recognizer}; road_offer {}; \
+         rest_call {rest_call}; runaway {}{gate}{season}{arrival}{co_driver}; jake_zone {}; touch_mode {}; recognizer {recognizer}; road_offer {}; \
          touch_clutch {}; lane {}; lane_push {}; window {}; wipers {}; fan {} ({}); glass {} ({:.2}, issue {}, frost {:.2}, fog {:.2}); outside {} ({}, {}); water {} (last river named: {}); bridge {}; road_surface {}, {}; \
          tire song {}; structure {}; chain_control {}; bond {}; full_night {}; chains {}; abs {}; drive_traction {}; trailer_sway {}; mirror_glance {}; \
          predictive_cruise {}; assisted_lane_change {}; lane_keep_availability {}; driving_physics {}; chain_worker {}; chain_stop {}; chain_wear {:.3} at {:.2} mph; \

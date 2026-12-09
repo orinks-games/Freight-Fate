@@ -330,6 +330,9 @@ pub struct DrivingObservation {
     /// "Barrie-Oro, 6.1 mi, code, station 6151064" ("none" with no live
     /// report or no station).
     pub weather_station: String,
+    /// The season of each part of the leg under the truck that keeps one
+    /// ("road open", "Peel River ferry"); empty on a leg with no season.
+    pub season: Vec<(String, ff_core::data::road_season::SeasonState)>,
     /// What is alive outside, and the bed playing for it ("none" if quiet).
     pub outside: ff_core::sim::outside::OutsideScene,
     pub outside_bed: &'static str,
@@ -1497,6 +1500,7 @@ impl App {
                 || "none".to_string(),
                 ff_core::sim::weather_report::describe_station,
             ),
+            season: drive.trip.season_status(),
             outside: drive.outside.scene,
             outside_bed: drive.outside.nature.bed.map_or("none", |bed| bed.name),
             outside_temperature_c: drive.outside.temperature_c(),

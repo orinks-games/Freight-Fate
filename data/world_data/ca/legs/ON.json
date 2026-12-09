@@ -28364,6 +28364,44 @@
           "vehicle_access_basis": "read",
           "source": "Read: 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-11-28), Ryland Rest Area, Rest Area on Highway 11, westbound, 15.6 km East of Highway 663: truck parking Y, fuel N, lavatory Y, food not available, open year-round. Position read from the 511 map. Sleep derived: the ministry lists it among its truck rest areas, with truck parking, open year round; no posted time limit was read. Leg mile projected onto the leg's road.",
           "at_mi": 11.6
+        },
+        {
+          "name": "Klotz Lake rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read from 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-12-09) (record 1468, Klotz Lake, Picnic Park on Highway 11 westbound, 34.8 km east of the junction of Highways 625 and 11: truck parking Y, lavatory Y, fuel N, open Victoria Day to Thanksgiving Day). Position read from OSM way 1297222191 (highway=rest_area, Klotz Lake rest Area, live OpenStreetMap database 2026-12-09). Sleep derived from its being on the truck rest area list, which calls these \"safe places for truck and bus drivers to stop and rest\"; no posted time limit was read. Leg mile projected onto the leg's road.",
+          "season": {
+            "edges": [
+              {
+                "on": "05-22",
+                "to": "open"
+              },
+              {
+                "on": "10-10",
+                "to": "closed"
+              }
+            ],
+            "source": "Derived from 511 Ontario's \"Victoria Day to Thanksgiving Day\": opens on the latest Victoria Day of 2023 to 2026 (May 22, 2023) and closes the day after the earliest Thanksgiving of those years (October 9, 2023), so the game never offers it on a day it may be shut.",
+            "kind": "derived",
+            "years": "2023-2026"
+          },
+          "at_mi": 100.2
         }
       ],
       "corridor": {
@@ -44770,6 +44808,44 @@
       "lanes": 2,
       "stops": [
         {
+          "name": "Klotz Lake rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read from 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-12-09) (record 1468, Klotz Lake, Picnic Park on Highway 11 westbound, 34.8 km east of the junction of Highways 625 and 11: truck parking Y, lavatory Y, fuel N, open Victoria Day to Thanksgiving Day). Position read from OSM way 1297222191 (highway=rest_area, Klotz Lake rest Area, live OpenStreetMap database 2026-12-09). Sleep derived from its being on the truck rest area list, which calls these \"safe places for truck and bus drivers to stop and rest\"; no posted time limit was read. Leg mile projected onto the leg's road.",
+          "season": {
+            "edges": [
+              {
+                "on": "05-22",
+                "to": "open"
+              },
+              {
+                "on": "10-10",
+                "to": "closed"
+              }
+            ],
+            "source": "Derived from 511 Ontario's \"Victoria Day to Thanksgiving Day\": opens on the latest Victoria Day of 2023 to 2026 (May 22, 2023) and closes the day after the earliest Thanksgiving of those years (October 9, 2023), so the game never offers it on a day it may be shut.",
+            "kind": "derived",
+            "years": "2023-2026"
+          },
+          "at_mi": 30.8
+        },
+        {
           "name": "Hearst Ryland rest area",
           "type": "public_rest_area",
           "actions": [
@@ -45724,7 +45800,83 @@
       "terrain": "flat",
       "divided": false,
       "lanes": 2,
-      "stops": [],
+      "stops": [
+        {
+          "name": "Wild Goose rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read from 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-12-09) (record 1603, Wild Goose, Picnic Park on Highway 11 westbound, 26 km west of the junction of former Highway 584 and 11: truck parking Y, lavatory Y, fuel N, open Victoria Day to Thanksgiving Day). Position read from OSM way 1297256315 (highway=rest_area, live OpenStreetMap database 2026-12-09), the only rest area on Highway 11 near that distance. Sleep derived from its being on the truck rest area list, which calls these \"safe places for truck and bus drivers to stop and rest\"; no posted time limit was read. Leg mile projected onto the leg's road.",
+          "season": {
+            "edges": [
+              {
+                "on": "05-22",
+                "to": "open"
+              },
+              {
+                "on": "10-10",
+                "to": "closed"
+              }
+            ],
+            "source": "Derived from 511 Ontario's \"Victoria Day to Thanksgiving Day\": opens on the latest Victoria Day of 2023 to 2026 (May 22, 2023) and closes the day after the earliest Thanksgiving of those years (October 9, 2023), so the game never offers it on a day it may be shut.",
+            "kind": "derived",
+            "years": "2023-2026"
+          },
+          "at_mi": 37.0
+        },
+        {
+          "name": "Leonard Lake rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read from 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-12-09) (record 1471, Leonard Lake, Picnic Park on Highway 11 eastbound, 21 km west of the Beardmore patrol yard: truck parking Y, lavatory Y, fuel N, open May 15 to November 15). Position read from OSM way 408759556 (tourism=picnic_site, with seasonal toilets, live OpenStreetMap database 2026-12-09) at Leonard Lake. Sleep derived from its being on the truck rest area list, which calls these \"safe places for truck and bus drivers to stop and rest\"; no posted time limit was read. Leg mile projected onto the leg's road.",
+          "season": {
+            "edges": [
+              {
+                "on": "05-15",
+                "to": "open"
+              },
+              {
+                "on": "11-16",
+                "to": "closed"
+              }
+            ],
+            "source": "Read: 511 Ontario gives \"May 15 to November 15\"; closed from November 16.",
+            "kind": "read"
+          },
+          "at_mi": 82.5
+        }
+      ],
       "corridor": {
         "tollway_detected": false,
         "route_points": [
@@ -54665,7 +54817,83 @@
       "terrain": "flat",
       "divided": false,
       "lanes": 2,
-      "stops": [],
+      "stops": [
+        {
+          "name": "Leonard Lake rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read from 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-12-09) (record 1471, Leonard Lake, Picnic Park on Highway 11 eastbound, 21 km west of the Beardmore patrol yard: truck parking Y, lavatory Y, fuel N, open May 15 to November 15). Position read from OSM way 408759556 (tourism=picnic_site, with seasonal toilets, live OpenStreetMap database 2026-12-09) at Leonard Lake. Sleep derived from its being on the truck rest area list, which calls these \"safe places for truck and bus drivers to stop and rest\"; no posted time limit was read. Leg mile projected onto the leg's road.",
+          "season": {
+            "edges": [
+              {
+                "on": "05-15",
+                "to": "open"
+              },
+              {
+                "on": "11-16",
+                "to": "closed"
+              }
+            ],
+            "source": "Read: 511 Ontario gives \"May 15 to November 15\"; closed from November 16.",
+            "kind": "read"
+          },
+          "at_mi": 38.5
+        },
+        {
+          "name": "Wild Goose rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read from 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-12-09) (record 1603, Wild Goose, Picnic Park on Highway 11 westbound, 26 km west of the junction of former Highway 584 and 11: truck parking Y, lavatory Y, fuel N, open Victoria Day to Thanksgiving Day). Position read from OSM way 1297256315 (highway=rest_area, live OpenStreetMap database 2026-12-09), the only rest area on Highway 11 near that distance. Sleep derived from its being on the truck rest area list, which calls these \"safe places for truck and bus drivers to stop and rest\"; no posted time limit was read. Leg mile projected onto the leg's road.",
+          "season": {
+            "edges": [
+              {
+                "on": "05-22",
+                "to": "open"
+              },
+              {
+                "on": "10-10",
+                "to": "closed"
+              }
+            ],
+            "source": "Derived from 511 Ontario's \"Victoria Day to Thanksgiving Day\": opens on the latest Victoria Day of 2023 to 2026 (May 22, 2023) and closes the day after the earliest Thanksgiving of those years (October 9, 2023), so the game never offers it on a day it may be shut.",
+            "kind": "derived",
+            "years": "2023-2026"
+          },
+          "at_mi": 84.0
+        }
+      ],
       "corridor": {
         "tollway_detected": false,
         "route_points": [
@@ -61582,6 +61810,44 @@
           "vehicle_access_basis": "assumed",
           "source": "Position read from OSM node 1394961940 (OpenStreetMap Canada extract (Geofabrik) 2026-11-28). Highway 17 at Deep River. Diesel (fuel:diesel=yes in OSM); year-round opening, 6 a.m. to 10 p.m. most days, read by a contributor from map listings and driver reviews, 2026-11-28, not from an operator page. Tractor-trailer access assumed, not verified: it is the diesel on this stretch. Fuel only: no parking, food or sleep is claimed. Leg mile projected onto the leg's road.",
           "at_mi": 102.8
+        },
+        {
+          "name": "Petawawa rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read from 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-12-09) (record 1547, Petawawa, Picnic Park on Highway 17 northbound, west of Black Bay Road: truck parking Y, lavatory Y, fuel N, open Victoria Day to Thanksgiving Day). Position read from OpenStreetMap's picnic site on Highway 17 at Petawawa (Nominatim search of the live database 2026-12-09), west of Black Bay Road as 511 says. Sleep derived from its being on the truck rest area list, which calls these \"safe places for truck and bus drivers to stop and rest\"; no posted time limit was read. Leg mile projected onto the leg's road.",
+          "season": {
+            "edges": [
+              {
+                "on": "05-22",
+                "to": "open"
+              },
+              {
+                "on": "10-10",
+                "to": "closed"
+              }
+            ],
+            "source": "Derived from 511 Ontario's \"Victoria Day to Thanksgiving Day\": opens on the latest Victoria Day of 2023 to 2026 (May 22, 2023) and closes the day after the earliest Thanksgiving of those years (October 9, 2023), so the game never offers it on a day it may be shut.",
+            "kind": "derived",
+            "years": "2023-2026"
+          },
+          "at_mi": 123.7
         }
       ],
       "corridor": {
@@ -79778,6 +80044,44 @@
       "divided": false,
       "lanes": 2,
       "stops": [
+        {
+          "name": "Petawawa rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read from 511 Ontario's Truck Rest Areas list (https://511on.ca/list/truckrestareas, the Ministry of Transportation's rest area records, read 2026-12-09) (record 1547, Petawawa, Picnic Park on Highway 17 northbound, west of Black Bay Road: truck parking Y, lavatory Y, fuel N, open Victoria Day to Thanksgiving Day). Position read from OpenStreetMap's picnic site on Highway 17 at Petawawa (Nominatim search of the live database 2026-12-09), west of Black Bay Road as 511 says. Sleep derived from its being on the truck rest area list, which calls these \"safe places for truck and bus drivers to stop and rest\"; no posted time limit was read. Leg mile projected onto the leg's road.",
+          "season": {
+            "edges": [
+              {
+                "on": "05-22",
+                "to": "open"
+              },
+              {
+                "on": "10-10",
+                "to": "closed"
+              }
+            ],
+            "source": "Derived from 511 Ontario's \"Victoria Day to Thanksgiving Day\": opens on the latest Victoria Day of 2023 to 2026 (May 22, 2023) and closes the day after the earliest Thanksgiving of those years (October 9, 2023), so the game never offers it on a day it may be shut.",
+            "kind": "derived",
+            "years": "2023-2026"
+          },
+          "at_mi": 12.3
+        },
         {
           "name": "Canadian Tire Gas+ Deep River",
           "type": "fuel_station",

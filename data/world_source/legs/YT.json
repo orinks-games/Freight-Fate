@@ -11796,6 +11796,56 @@
           "at_mi": 6.8
         },
         {
+          "name": "Contact Creek Lodge",
+          "type": "travel_center",
+          "actions": [
+            "fuel"
+          ],
+          "services": [
+            "diesel"
+          ],
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "assumed",
+          "source": "Position from the stop list's earlier OpenStreetMap reading (planet extract 2026-11-16). Year round read from Public Services and Procurement Canada's Alaska Highway page (https://www.canada.ca/en/public-services-procurement/services/infrastructure-buildings/bridges-docks-dams/alaska-highway/information-motorists-trucking-traffic.html, read 2026-12-09), which lists Contact Creek (km 908) for summer and winter fuel. Diesel read from Bell's Alaska Highway log (https://www.bellsalaska.com/roadlogs/alaska-highway-log.pdf, \"Gas, diesel and towing\", read 2026-12-09). Tractor-trailer access is assumed, because no source found says either way: freight on this highway moves by tractor-trailer, and its few diesel stations between the towns are where those trucks fuel. Leg mile projected onto the leg's road.",
+          "at_mi": 40.9
+        },
+        {
+          "name": "Coal River Lodge",
+          "type": "travel_center",
+          "actions": [
+            "fuel"
+          ],
+          "services": [
+            "diesel"
+          ],
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "assumed",
+          "source": "Position from the stop list's earlier OpenStreetMap reading (planet extract 2026-11-16). Diesel read from Tourism Northern Rockies (\"a gas station offering regular, premium, diesel and boat fuel\"). Tractor-trailer access is assumed, because no source found says either way: freight on this highway moves by tractor-trailer, and its few diesel stations between the towns are where those trucks fuel. Leg mile projected onto the leg's road.",
+          "season": {
+            "edges": [
+              {
+                "on": "05-15",
+                "to": "open"
+              },
+              {
+                "on": "09-16",
+                "to": "closed"
+              }
+            ],
+            "source": "Assumed inside the operator's season: Tourism Northern Rockies (https://www.tourismnorthernrockies.ca/node/1148, read 2026-12-09) says it is \"open from early May to late September each year\", and Public Services and Procurement Canada's Alaska Highway page (https://www.canada.ca/en/public-services-procurement/services/infrastructure-buildings/bridges-docks-dams/alaska-highway/information-motorists-trucking-traffic.html, read 2026-12-09) lists it for summer fuel only. Opening May 15 and closing after September 15 keeps the game inside those words.",
+            "kind": "assumed"
+          },
+          "at_mi": 93.4
+        },
+        {
           "name": "Liard Hot Springs Lodge",
           "type": "travel_center",
           "actions": [

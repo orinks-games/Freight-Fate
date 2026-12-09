@@ -1,5 +1,5 @@
 {
-  "about": "Curated stops for the BC, Yukon and Alaska legs, placed by cargo tools osm-stops --stops. lat, lon, reach_mi, season and heading steer placement; every other key is the stop as the game reads it. A stop whose season is not 'year round' is left out.",
+  "about": "Curated stops for the BC, Yukon and Alaska legs, placed by cargo tools osm-stops --stops. lat, lon, reach_mi, season and heading steer placement; every other key is the stop as the game reads it. Stops open only part of the year are in seasonal-north.json.",
   "truck_access": {
     "read": 4,
     "assumed": 24,
@@ -102,32 +102,6 @@
       "curation": "curated",
       "vehicle_access": "tractor_trailer",
       "source": "Read: BC provincial rest area R0137 Mile 80 on Highway 97, 60.0km north of fort st john, from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-11-22): accommodates commercial trucks (field ACCOM_COMMERCIAL_TRUCKS_IND), open year round, 4 toilets, on the southbound side, access restriction no restriction. Sleep read from the ministry's TranBC answer (https://www.tranbc.ca/?p=28073): \"You are free to use any BC Rest Area to catch some zzzz's\", though it asks stays under eight hours. Leg mile projected onto the leg's archived road."
-    },
-    {
-      "name": "Malahat Summit rest area",
-      "type": "public_rest_area",
-      "lat": 48.567812,
-      "lon": -123.548682,
-      "reach_mi": 0.3,
-      "heading": "Northbound",
-      "season": "seasonal, dates not given",
-      "actions": [
-        "park",
-        "save",
-        "break",
-        "sleep"
-      ],
-      "services": [
-        "parking",
-        "restrooms"
-      ],
-      "parking": "confirmed",
-      "directions": [
-        "both"
-      ],
-      "curation": "curated",
-      "vehicle_access": "tractor_trailer",
-      "source": "Read: BC provincial rest area R0170 Malahat Summit on Highway 1, 28.7km north of victoria, from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-11-22): accommodates commercial trucks (field ACCOM_COMMERCIAL_TRUCKS_IND), open year round, 2 toilets, on the northbound side, access restriction southbound. Sleep read from the ministry's TranBC answer (https://www.tranbc.ca/?p=28073): \"You are free to use any BC Rest Area to catch some zzzz's\", though it asks stays under eight hours. Leg mile projected onto the leg's archived road."
     },
     {
       "name": "Arbutus rest area",
@@ -1371,31 +1345,6 @@
       "curation": "curated",
       "vehicle_access": "tractor_trailer",
       "source": "Read: BC provincial rest area R0193 Bob Quinn Airstrip on Highway 37, 140 km north of meziadin junction, from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-11-22): accommodates commercial trucks (field ACCOM_COMMERCIAL_TRUCKS_IND), open year round, 1 toilets, on the southbound side, access restriction no restriction. Sleep read from the ministry's TranBC answer (https://www.tranbc.ca/?p=28073): \"You are free to use any BC Rest Area to catch some zzzz's\", though it asks stays under eight hours. Leg mile projected onto the leg's archived road."
-    },
-    {
-      "name": "Red Flats Memorial rest area",
-      "type": "public_rest_area",
-      "lat": 56.779146,
-      "lon": -129.952151,
-      "reach_mi": 0.3,
-      "season": "04-15 to 10-14 (month-day)",
-      "actions": [
-        "park",
-        "save",
-        "break",
-        "sleep"
-      ],
-      "services": [
-        "parking",
-        "restrooms"
-      ],
-      "parking": "confirmed",
-      "directions": [
-        "both"
-      ],
-      "curation": "curated",
-      "vehicle_access": "tractor_trailer",
-      "source": "Read: BC provincial rest area R0201 Red Flats Memorial on Highway 37, 106 km north of meziadin junction, from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-11-22): accommodates commercial trucks (field ACCOM_COMMERCIAL_TRUCKS_IND), open year round, 1 toilets, on the northbound side, access restriction no restriction. Sleep read from the ministry's TranBC answer (https://www.tranbc.ca/?p=28073): \"You are free to use any BC Rest Area to catch some zzzz's\", though it asks stays under eight hours. Leg mile projected onto the leg's archived road."
     },
     {
       "name": "Mehan (Hodder) Lake rest area",
@@ -2878,76 +2827,6 @@
       "curation": "curated",
       "vehicle_access": "tractor_trailer",
       "source": "Position read from OSM way 305369410 (highway=rest_area, operator=Government of Yukon, opening_hours=24/7), OpenStreetMap planet extract 2026-11-16. Year round is derived from the 24/7 tag; tractor-trailer access is assumed. Leg mile projected onto the leg's road."
-    },
-    {
-      "name": "Contact Creek Lodge",
-      "lat": 60.00636,
-      "lon": -127.77548,
-      "season": "year round but diesel unconfirmed (PSPC lists winter fuel, OSM does not tag diesel)",
-      "type": "travel_center",
-      "actions": [
-        "fuel"
-      ],
-      "services": [
-        "diesel"
-      ],
-      "source": "Left out until its season is confirmed."
-    },
-    {
-      "name": "Coal River Lodge",
-      "lat": 59.65799,
-      "lon": -126.95276,
-      "season": "summer only (PSPC lists it for summer fuel, not winter)",
-      "type": "travel_center",
-      "actions": [
-        "fuel"
-      ],
-      "services": [
-        "diesel"
-      ],
-      "source": "Left out until its season is confirmed."
-    },
-    {
-      "name": "Buckinghorse River Lodge",
-      "lat": 57.38826,
-      "lon": -122.85383,
-      "season": "unconfirmed (diesel listed by Bell's Alaska, season not stated)",
-      "type": "travel_center",
-      "actions": [
-        "fuel"
-      ],
-      "services": [
-        "diesel"
-      ],
-      "source": "Left out until its season is confirmed."
-    },
-    {
-      "name": "Yukon River Camp",
-      "lat": 65.88081,
-      "lon": -149.72019,
-      "season": "unconfirmed",
-      "type": "travel_center",
-      "actions": [
-        "fuel"
-      ],
-      "services": [
-        "diesel"
-      ],
-      "source": "Left out until its season is confirmed."
-    },
-    {
-      "name": "Continental Divide Lodge",
-      "lat": 60.07941,
-      "lon": -130.91352,
-      "season": "unconfirmed",
-      "type": "travel_center",
-      "actions": [
-        "fuel"
-      ],
-      "services": [
-        "diesel"
-      ],
-      "source": "Left out until its season is confirmed."
     }
   ]
 }
