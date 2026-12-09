@@ -5898,6 +5898,16 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       lumber since 2026-12-09.
 - [ ] **Newfoundland ferry** (Marine Atlantic, North Sydney to Port aux
       Basques).
+- [x] **Ferries for more than one operator** (2026-12-09). `data/ferries.json`
+      holds a list of operators, each with its own ports, currency, limits,
+      freight rule and routes. Fares may be length bands or a base plus a
+      per-metre or per-foot rate, with a driver charge or the driver
+      included, and a surcharge. A Canadian fare is spoken in Canadian
+      dollars and paid in US dollars. Timetables may be weekly seasons or a
+      calendar of day patterns. Under Canadian rules a crossing over 5 hours
+      is logged as sleeper berth (SOR/2005-313 s.17). Road parts of the map
+      are derived once, and no carrier hires off the mainland. The Alaska
+      routes behave as before; `docs/ferry-design.md` has the format.
 - [ ] **Vancouver Island and Quebec ferries.** Vancouver Island keeps
       only the towns with a real shipper (owner, 2026-12-09); the Quebec
       ferries are paused.

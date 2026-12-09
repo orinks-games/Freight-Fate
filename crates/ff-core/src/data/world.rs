@@ -88,6 +88,9 @@ pub type Penalties = HashMap<usize, f64>;
 
 type Lazy<T> = OnceCell<Result<T, DataError>>;
 
+#[path = "world_road_parts.rs"]
+mod road_parts;
+
 /// The loaded world: every city and leg, the alias tables that keep old
 /// saves resolving, and the route graph. Immutable once built; the lazy
 /// local-driving data and the supported-route cache are interior.
@@ -105,6 +108,8 @@ pub struct World {
     /// Each carrier's home states, derived once per world
     /// (`models::carrier_home::home_states`), by carrier key.
     home_states_memo: Mutex<HashMap<String, Arc<crate::models::carrier_home::HomeStates>>>,
+    /// The road parts, derived once (`road_part`).
+    road_parts_memo: once_cell::sync::OnceCell<road_parts::RoadParts>,
     /// Where the loose runtime data files live (`city_services.json`, ...).
     data_dir: PathBuf,
     // The nationwide local-driving data (city services, facility endpoints
@@ -341,6 +346,7 @@ impl World {
             adjacency,
             supported_route_cache: Mutex::new(HashMap::new()),
             home_states_memo: Mutex::new(HashMap::new()),
+            road_parts_memo: once_cell::sync::OnceCell::new(),
             data_dir,
             city_service_data_cache: OnceCell::new(),
             facility_approaches_cache: OnceCell::new(),
@@ -476,6 +482,7 @@ impl World {
             adjacency,
             supported_route_cache: Mutex::new(HashMap::new()),
             home_states_memo: Mutex::new(HashMap::new()),
+            road_parts_memo: once_cell::sync::OnceCell::new(),
             data_dir,
             city_service_data_cache: OnceCell::new(),
             facility_approaches_cache: OnceCell::new(),
