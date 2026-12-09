@@ -321,7 +321,10 @@ fn the_continue_cue_follows_the_window_and_says_the_miles_left() {
         .iter()
         .find(|c| c.key == "continue:1")
         .expect("the continue cue toward Springfield");
-    assert!((cue.at_mi - (bloomington.to_mi + 0.1)).abs() < 1e-9, "{cue:?}");
+    assert!(
+        (cue.at_mi - (bloomington.to_mi + 0.1)).abs() < 1e-9,
+        "{cue:?}"
+    );
     let left = trip.leg_starts[2] - cue.at_mi;
     assert!(
         cue.text.contains(&format!(
@@ -430,7 +433,10 @@ fn an_in_town_arrival_keeps_its_town_limit() {
 #[test]
 fn a_town_between_two_us_routes_keeps_its_limit() {
     // Clovis, New Mexico, between US-70 and US-60.
-    let route = route_from_cities(world(), &["roswell_nm_us", "clovis_nm_us", "amarillo_tx_us"]);
+    let route = route_from_cities(
+        world(),
+        &["roswell_nm_us", "clovis_nm_us", "amarillo_tx_us"],
+    );
     assert_ne!(highway_class(&route.legs[0].highway), "interstate");
     assert_ne!(highway_class(&route.legs[1].highway), "interstate");
     let trip = Trip::new(
