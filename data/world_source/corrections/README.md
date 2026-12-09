@@ -1,11 +1,11 @@
-# Map corrections
+# Map corrections ledgers
 
-This folder holds corrections to our copy of the map. Each one was checked
-against the agency that owns the road. A correction is pinned: a later
-OpenStreetMap re-read cannot undo it.
+Each file here pins what a check against the road's owner decided about a
+value in our copy of the map. A later map refresh reads OpenStreetMap again,
+then applies the ledger, so a checked value is not lost.
 
 `docs/map-corrections.md` says how a wrong value is found and checked.
-This file says what a record holds.
+This file says what a record holds. Each ledger has its own section.
 
 ## speed_limits.jsonl
 
@@ -33,7 +33,7 @@ Two records on one leg may not overlap.
 
 A `read` record must have `agency`, `dataset`, `url` and `date_read`.
 
-## The source an applied posting carries
+### The source an applied posting carries
 
 The command writes each span into the map as one posting. Its `source`
 starts with one of two prefixes, then names the agency, the dataset and the
@@ -45,7 +45,7 @@ day read:
 `osm-speed-limits` re-reads a leg with these postings like any other leg,
 then applies the ledger again.
 
-## Adding a record
+### Adding a record
 
 For many spans at once, `cargo tools speed-limit-corrections --draft FILE --out FILE` takes one line per span (the fields above without `start`, `end`, `replaced` and `verdict`), fills those four from the leg's road and the map as it stands, refuses any span that fails a check or changes nothing, and writes the whole ledger to the `--out` file for review.
 
