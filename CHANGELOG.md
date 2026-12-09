@@ -49,7 +49,7 @@
 - **Cruise now keeps the truck at chain speed downhill.** It used to drift over and wear the chains faster.
 - **"Too fast for chains" is now spoken every time you go over, not once per drive.**
 - **Left curve calls say "left" again in every language.** They are spoken in English for now.
-- **The hours of service countdown plays a chime again.** The alarm tone is still kept for a violation.
+- **The hours of service countdown plays its old warning tone again.** It no longer sounds like a menu notice.
 - **Lines that were said twice or late are now said once, in order.** This covers the first drive, stop arrivals and leaving Settings.
 - **An open weigh station is announced once, then its exit signal.** The stop callout that repeated it is gone.
 - **Report a problem now says plainly when orinks.net cannot be reached.** It used to read the error text aloud.
