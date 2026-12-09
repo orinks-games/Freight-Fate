@@ -53,7 +53,8 @@ impl EaseClock {
                 let full = full.max(1.0);
                 let floor = LOW_SPEED_TIME_SCALE.min(full);
                 let knee = FULL_COMPRESSION_MPH;
-                let ramped = |u: f64| floor * u * u / 2.0 + (full - floor) * u * u * u / (3.0 * knee);
+                let ramped =
+                    |u: f64| floor * u * u / 2.0 + (full - floor) * u * u * u / (3.0 * knee);
                 if v <= knee {
                     ramped(v)
                 } else {
@@ -109,7 +110,12 @@ impl ClosingTrim {
 
 /// Map miles covered slowing from `from_mph` onto `hold_mph` under `trim`,
 /// until within its settle band, the compression following the speed.
-pub fn trimmed_slowdown_mi(from_mph: f64, hold_mph: f64, trim: ClosingTrim, clock: EaseClock) -> f64 {
+pub fn trimmed_slowdown_mi(
+    from_mph: f64,
+    hold_mph: f64,
+    trim: ClosingTrim,
+    clock: EaseClock,
+) -> f64 {
     let settled = hold_mph.max(0.0) + trim.settle_over_mph.max(0.0);
     let mut v = from_mph.max(0.0);
     if v <= settled || trim.max_mph_per_s <= 0.0 || trim.gain_per_s <= 0.0 {
@@ -247,10 +253,17 @@ mod tests {
             max_mph_per_s: 2.237,
             settle_over_mph: 0.0,
         };
-        for clock in [EaseClock::Paced(20.0), EaseClock::Paced(1.0), EaseClock::Fixed(10.0)] {
+        for clock in [
+            EaseClock::Paced(20.0),
+            EaseClock::Paced(1.0),
+            EaseClock::Fixed(10.0),
+        ] {
             let law = trimmed_slowdown_mi(70.0, 35.0, steep, clock);
             let steady = slowdown_mi(70.0, 35.0, 2.237, clock);
-            assert!((law - steady).abs() < 1e-4, "{clock:?}: {law} against {steady}");
+            assert!(
+                (law - steady).abs() < 1e-4,
+                "{clock:?}: {law} against {steady}"
+            );
         }
     }
 

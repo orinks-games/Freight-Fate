@@ -8,8 +8,8 @@
 //! never arrive late on the bench (`cruise_ease_bench` in the tests).
 
 use ff_core::sim::limit_ease::{limit_ease_mi, real_seconds_mi, ClosingTrim, EaseClock};
-use ff_core::sim::vehicle::ASSIST_BRAKE_PEDAL_CAP;
 use ff_core::sim::trip::LIMIT_WARNING_MAX_LEAD_MI;
+use ff_core::sim::vehicle::ASSIST_BRAKE_PEDAL_CAP;
 
 use crate::app::GameContext;
 use crate::states::driving::DrivingState;

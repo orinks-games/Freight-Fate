@@ -219,8 +219,7 @@ pub fn measure(case: &EaseCase) -> EaseOutcome {
                 d.acc_limit_capped,
                 d.overspeed_active,
                 d.over_limit_mi > 0.0,
-                !d.trip.warned_limit_drops.is_empty()
-                    || !d.trip.announced_zone_warnings.is_empty(),
+                !d.trip.warned_limit_drops.is_empty() || !d.trip.announced_zone_warnings.is_empty(),
             )
         });
         if dump && (t * 2.0).fract() < DT * 2.0 {
@@ -382,7 +381,10 @@ fn cruise_ease_matrix() {
     let mut rows = Vec::new();
     let only = std::env::var("FREIGHT_FATE_EASE_ONLY").ok();
     for case in matrix() {
-        if only.as_ref().is_some_and(|want| !case.label().contains(want.as_str())) {
+        if only
+            .as_ref()
+            .is_some_and(|want| !case.label().contains(want.as_str()))
+        {
             continue;
         }
         let outcome = measure(&case);

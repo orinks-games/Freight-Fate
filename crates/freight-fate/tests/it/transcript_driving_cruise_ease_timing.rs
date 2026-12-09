@@ -24,7 +24,10 @@ fn assert_on_time(case: EaseCase) {
     for sign in &outcome.signs {
         assert!(sign.over_mph <= OVER_MAX_MPH, "{row}");
     }
-    assert!(!outcome.overspeed_warned && !outcome.over_limit_accrued, "{row}");
+    assert!(
+        !outcome.overspeed_warned && !outcome.over_limit_accrued,
+        "{row}"
+    );
 }
 
 #[test]
@@ -34,10 +37,7 @@ fn a_dry_level_drop_is_on_its_number_a_few_seconds_early_at_every_pacing() {
         let outcome = measure(&case);
         let row = outcome.row(&case);
         let sign = &outcome.signs[0];
-        assert!(
-            (EARLY_MIN_S..=EARLY_MAX_S).contains(&sign.early_s),
-            "{row}"
-        );
+        assert!((EARLY_MIN_S..=EARLY_MAX_S).contains(&sign.early_s), "{row}");
         assert!(sign.over_mph <= OVER_MAX_MPH, "{row}");
         // Told before it eases: the pacenote comes first or with it.
         let warned = outcome.warning_lead_mi.expect("the drop was announced");

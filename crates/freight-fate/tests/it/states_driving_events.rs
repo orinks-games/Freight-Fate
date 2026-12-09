@@ -1507,7 +1507,11 @@ fn test_the_limit_lookahead_grows_with_the_speed_to_shed() {
     // Nothing to shed: the margin's seconds at the speed already held.
     assert_eq!(
         d.acc_limit_lookahead_mi(30.0, 45.0),
-        ACC_LIMIT_LOOKAHEAD_MIN_MI.max(real_seconds_mi(ACC_LIMIT_MARGIN_REAL_S, 30.0, d.acc_limit_clock()))
+        ACC_LIMIT_LOOKAHEAD_MIN_MI.max(real_seconds_mi(
+            ACC_LIMIT_MARGIN_REAL_S,
+            30.0,
+            d.acc_limit_clock()
+        ))
     );
 }
 
@@ -1534,7 +1538,11 @@ fn test_the_limit_lookahead_opens_up_with_time_compression() {
     // Nothing to shed: still only the margin.
     assert_eq!(
         d.acc_limit_lookahead_mi(30.0, 45.0),
-        ACC_LIMIT_LOOKAHEAD_MIN_MI.max(real_seconds_mi(ACC_LIMIT_MARGIN_REAL_S, 30.0, d.acc_limit_clock()))
+        ACC_LIMIT_LOOKAHEAD_MIN_MI.max(real_seconds_mi(
+            ACC_LIMIT_MARGIN_REAL_S,
+            30.0,
+            d.acc_limit_clock()
+        ))
     );
 }
 
