@@ -532,6 +532,20 @@ mod tests {
     }
 
     #[test]
+    fn truck_limit_stands_is_false_unless_set_and_must_be_a_flag() {
+        assert!(!parse_limit_ledger(GOOD).unwrap()[0].truck_limit_stands);
+        let set = parse_limit_ledger(&with("truck_limit_stands", "true")).unwrap();
+        assert!(set[0].truck_limit_stands);
+        let err = parse_limit_ledger(&with("truck_limit_stands", r#""yes""#))
+            .unwrap_err()
+            .join("\n");
+        assert!(
+            err.contains("`truck_limit_stands` must be true or false"),
+            "{err}"
+        );
+    }
+
+    #[test]
     fn the_checked_in_ledger_is_valid() {
         let root = crate::util::repo_root().join("data").join("world_source");
         let got = load_limit_ledger(&root).unwrap();

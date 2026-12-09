@@ -313,9 +313,12 @@ fn a_chord_past_a_crossing_road_does_not_read_it() {
 }
 
 #[test]
-fn a_segment_between_two_roads_reads_either_and_not_a_third() {
+fn a_segment_between_two_roads_reads_neither_between_them() {
     // The leg leaves a 55 state road for a 45 one; a 25 county road
-    // lies on the chord between them. Neither carries the leg's number.
+    // lies on the chord between them. Neither carries the leg's number,
+    // and each is a road only one end is on, so between the two points
+    // nothing is read and the 45 starts at the far point (director's
+    // ruling, 2026-12-09).
     let samples = bake_straight(
         vec![
             way(1, "SR 20", 55.0, 40.0, lon_at(-0.1), lon_at(4.0)),
@@ -325,15 +328,13 @@ fn a_segment_between_two_roads_reads_either_and_not_a_third() {
         "US-6",
     );
     let posted = postings(&samples);
-    assert!(posted.iter().all(|p| p.1 != Some(25)), "{posted:?}");
-    assert_eq!(posted.first(), Some(&(0.0, Some(55))), "{posted:?}");
-    let drop = posted.iter().find(|p| p.1 == Some(45));
-    assert!(
-        drop.is_some_and(|p| p.0 >= 5.9 && p.0 <= 6.5),
-        "the 45 is read where its road starts, not at the next point: {posted:?}"
+    assert_eq!(
+        posted,
+        vec![(0.0, Some(55)), (10.0, Some(45))],
+        "{posted:?}"
     );
-    // A road with no number matches by name: the same street in two
-    // pieces is read; another street is not.
+    // A road with no number matches by name: when both ends are on the
+    // same street, another piece of it is read; another street is not.
     let samples = bake_straight(
         vec![
             named(
@@ -358,6 +359,23 @@ fn a_segment_between_two_roads_reads_either_and_not_a_third() {
     let posted = postings(&samples);
     assert!(posted.iter().any(|p| p.1 == Some(30)), "{posted:?}");
     assert!(posted.iter().all(|p| p.1 != Some(20)), "{posted:?}");
+}
+
+#[test]
+fn between_two_ends_on_the_legs_route_only_the_route_is_read() {
+    // An I-70 leg on the I-70 and US 40 overlap at both ends; US 40 leaves
+    // the freeway for a 50 mph stretch close beside the chord.
+    let samples = bake_straight(
+        vec![
+            way(1, "I 70;US 40", 65.0, 40.0, lon_at(-0.1), lon_at(3.0)),
+            way(2, "US 40", 50.0, 40.0003, lon_at(3.0), lon_at(7.0)),
+            way(3, "I 70", 65.0, 40.0012, lon_at(3.0), lon_at(7.0)),
+            way(4, "I 70;US 40", 65.0, 40.0, lon_at(7.0), lon_at(10.1)),
+        ],
+        "I-70",
+    );
+    let posted = postings(&samples);
+    assert_eq!(posted, vec![(0.0, Some(65))], "{posted:?}");
 }
 
 #[test]
