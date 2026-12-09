@@ -134,7 +134,7 @@ fn loaded_truck() -> TruckState {
 }
 
 /// The record's leg alone, driven a to b, as a loaded trip.
-fn leg_trip(a: &str, b: &str) -> Option<Trip> {
+pub(crate) fn leg_trip(a: &str, b: &str) -> Option<Trip> {
     let world = get_world();
     let leg = world
         .neighbors(a)

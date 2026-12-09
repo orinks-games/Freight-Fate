@@ -501,11 +501,15 @@ pub fn fold_limit_artifacts(
         if let (Some(before), Some(after)) = (out.last(), kept.get(i + 1)) {
             // A flagged row stores the posting's mph rounded to 5; a km/h
             // sign is driven at its own conversion (100 is 62.14), so the two
-            // name the same posting within half a step.
+            // name the same posting within half a step. The screen names the
+            // row it saw; a kept posting stands for the same-number rows
+            // after it too (`run_end`), so the named row may be one of those.
             let named = sample.mph.is_some_and(|mph| {
-                flagged
-                    .iter()
-                    .any(|f| (f.mph - mph).abs() < 2.5 && (f.at_mi - sample.at_mi).abs() < 0.005)
+                flagged.iter().any(|f| {
+                    (f.mph - mph).abs() < 2.5
+                        && f.at_mi > sample.at_mi - 0.005
+                        && f.at_mi < after.at_mi
+                })
             });
             let returns = before.mph.is_some()
                 && before.mph == after.mph
@@ -692,6 +696,26 @@ mod tests {
         // The first posting has nothing before it to return to.
         let first = vec![sample(0.0, Some(45.0)), sample(0.9, Some(65.0))];
         assert_eq!(fold_limit_artifacts(first, &[flag(0.0, 45.0)], &[]).1, 0);
+    }
+
+    #[test]
+    fn a_named_row_inside_a_same_number_run_still_folds() {
+        // Richardson Highway at 137: the screen named the assumed 55 at
+        // 137.3; the map's own 55 at 137.0 now starts the run it belongs to.
+        let rows = vec![
+            sample(97.8, Some(65.0)),
+            sample(137.0, Some(55.0)),
+            sample(137.3, Some(55.0)),
+            sample(139.4, Some(65.0)),
+        ];
+        let kept = dwell_filter_speed_limits(&rows, 151.0, &[]);
+        assert_eq!(kept[1].at_mi, 137.0);
+        let (kept, folded) = fold_limit_artifacts(kept, &[flag(137.3, 55.0)], &[]);
+        assert_eq!(folded, 1);
+        assert_eq!(mphs(&kept), vec![Some(65.0)]);
+        // A named row past the posting's end is another posting.
+        let (_, folded) = fold_limit_artifacts(reno_ramp(), &[flag(12.9, 45.0)], &[]);
+        assert_eq!(folded, 0);
     }
 
     #[test]

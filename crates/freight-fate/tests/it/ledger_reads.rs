@@ -148,3 +148,34 @@ fn map_kept_postings() {
         derived as f64 / kept.max(1) as f64
     );
 }
+
+/// The baseline's open-road measure (`sim_limit_baseline`: more than 10
+/// miles from both ends, 0.1-mile steps, `corridor_limit_at` under 49) per
+/// leg, for the legs whose kept postings a change moved. Every leg, or the
+/// `a:b` ids in `FF_LEGS` (comma separated).
+#[test]
+#[ignore = "measurement: run by name with --ignored --nocapture"]
+fn open_road_low_miles_by_leg() {
+    use ff_core::sim::trip_models::highway_class;
+    let only: Option<HashSet<String>> = std::env::var("FF_LEGS")
+        .ok()
+        .map(|v| v.split(',').map(str::to_string).collect());
+    for leg in &get_world().legs {
+        let id = format!("{}:{}", leg.a, leg.b);
+        if leg.a == leg.b || only.as_ref().is_some_and(|o| !o.contains(&id)) {
+            continue;
+        }
+        let Some(trip) = crate::ledger_bends::leg_trip(&leg.a, &leg.b) else {
+            continue;
+        };
+        let total = trip.total_miles();
+        let (mut low, mut m) = (0.0, 10.05);
+        while m < total - 10.0 {
+            if trip.corridor_limit_at(m) < 49.0 {
+                low += 0.1;
+            }
+            m += 0.1;
+        }
+        println!("LOW {id} | {} | {low:.1}", highway_class(&leg.highway));
+    }
+}
