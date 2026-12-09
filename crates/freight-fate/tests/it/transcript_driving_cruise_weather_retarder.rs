@@ -299,6 +299,55 @@ fn test_auto_jake_works_to_the_number_cruise_is_set_to() {
 }
 
 #[test]
+fn test_auto_jake_arms_without_retarding_at_target_on_a_mild_grade() {
+    let mut harness = cruising(
+        "Auto Jake Mild Grade",
+        55.0,
+        65.0,
+        &[(0.0, BENCH_MILES, -3.0)],
+    );
+    harness.app.ctx.settings.descent_speed_control = "realistic".to_string();
+    harness.with_drive(|d, ctx| {
+        d.auto_jake_enabled = true;
+        d.truck_mut().grade = -0.03;
+        d.truck_mut().throttle = 0.0;
+        assert!(d.on_downgrade());
+        assert!(!d.retarder_warranted());
+        d.toggle_engine_brake(ctx);
+        assert!(d.auto_jake);
+        d.update_auto_jake(ctx, DT);
+        assert_eq!(d.truck().engine_brake_stage, 0);
+    });
+    assert!(said_any(&harness, "Jake on, automatic."));
+}
+
+#[test]
+fn test_auto_jake_leaves_a_lower_limit_on_flat_road_to_service_brakes() {
+    let mut harness = cruising(
+        "Auto Jake Posted Limit",
+        65.0,
+        45.0,
+        &[(0.0, BENCH_MILES, 0.0)],
+    );
+    harness.app.ctx.settings.descent_speed_control = "realistic".to_string();
+    harness.with_drive(|d, ctx| {
+        d.auto_jake_enabled = true;
+        d.truck_mut().velocity_mps = 60.0 * MPS_PER_MPH;
+        d.truck_mut().throttle = 0.0;
+        d.toggle_engine_brake(ctx);
+        assert!(d.auto_jake);
+        d.update_cruise(ctx, DT, false, false, false);
+        assert_eq!(d.cruise_mph, Some(65.0));
+        assert!(!d.descent_control_active);
+        assert_eq!(d.descent_posted_cap_mph, Some(50.0));
+        assert!(d.truck().throttle <= 0.05);
+        assert!(d.truck().brake > 0.0);
+        d.update_auto_jake(ctx, DT);
+        assert_eq!(d.truck().engine_brake_stage, 0);
+    });
+}
+
+#[test]
 fn test_auto_jake_still_holds_a_downgrade() {
     // The control. Everything above is about giving the retarder back where
     // there is nothing to hold; a real grade is the one place there IS, and

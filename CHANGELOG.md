@@ -195,6 +195,7 @@
 
 ### Fixed
 
+- **The automatic engine brake stays off when armed at cruising speed on mild grades or when cruise slows for lower limits on flats.**
 - **Interstate routes hold highway speed past towns.** The limit no longer drops to 25 or 30 at a city, before the receiver's exit, or mid-route.
 - **A slept co-driver shift passes in seconds in snow, on ice and over mountain passes.** The run to the receiver's gate does too.
 - **A driver based in Canada no longer hears that LCV training opens at level 20.** Doubles and LCV are not offered there.

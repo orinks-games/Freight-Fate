@@ -47,7 +47,6 @@ impl DrivingState {
             self.auto_jake = true;
             self.auto_jake_hold_mph = Some(5.0f64.max(self.trip.truck.speed_mph()));
             self.auto_jake_cooldown_s = 0.0;
-            self.trip.truck.engine_brake_stage = 1; // the controller climbs from here
             ctx.say("Jake on, automatic.");
             return;
         }
