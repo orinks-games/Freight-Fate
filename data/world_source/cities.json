@@ -15824,6 +15824,276 @@
       "locations": [],
       "lat": 47.355108,
       "lon": -68.320987
+    },
+    "port_aux_basques_nl_ca": {
+      "spoken_city": "Port aux Basques",
+      "state": "NL",
+      "country": "CA",
+      "region": "northeast",
+      "locations": [
+        {
+          "name": "Marine Atlantic Port aux Basques Terminal",
+          "type": "terminal",
+          "cargo": [
+            "general",
+            "food"
+          ],
+          "lat": 47.581227,
+          "lon": -59.139066,
+          "source_note": "Ferry terminal for the North Sydney crossing. Name and position read from OSM way 215300568 in the OpenStreetMap planet file of 2026-11-30 (\"Port aux Basques Ferry Terminal\"); the pin is the centroid of its mapped outline. Type and cargo are assigned from the game's facility classes (derived)."
+        }
+      ],
+      "lat": 47.577663,
+      "lon": -59.142419
+    },
+    "corner_brook_nl_ca": {
+      "spoken_city": "Corner Brook",
+      "state": "NL",
+      "country": "CA",
+      "region": "northeast",
+      "locations": [
+        {
+          "name": "Corner Brook Pulp and Paper",
+          "type": "lumber_paper",
+          "lat": 48.955459,
+          "lon": -57.948451,
+          "ships": [
+            "lumber_paper"
+          ],
+          "receives": [
+            "chemicals",
+            "general"
+          ],
+          "cargo": [
+            "lumber_paper",
+            "chemicals",
+            "general"
+          ],
+          "source_note": "Kruger's newsprint mill, Corner Brook Pulp and Paper Limited. Position read from OSM way 128365124 in the OpenStreetMap planet file of 2026-11-30 (industrial=factory, operator Kruger). Operating with one paper machine: Government of Newfoundland and Labrador release of 2026-05-21 (https://www.gov.nl.ca/releases/2026/fal/0521n02/, read 2026-12-09). Derived: ships paper; receives mill chemicals and supplies from its trade, not a shipment record."
+        },
+        {
+          "name": "Port of Corner Brook",
+          "type": "port_terminal",
+          "lat": 48.960624,
+          "lon": -57.939957,
+          "ships": [
+            "container",
+            "lumber_paper",
+            "general"
+          ],
+          "receives": [
+            "container",
+            "general",
+            "construction"
+          ],
+          "cargo": [
+            "container",
+            "lumber_paper",
+            "general",
+            "construction"
+          ],
+          "source_note": "Corner Brook Port Corporation's marine terminal. Position read from OSM way 843545528 in the OpenStreetMap planet file of 2026-11-30 (industrial=port). Container crane and warehouse funded 2019, with Logistec and Corner Brook Pulp and Paper as partners (Transport Canada news release, 2019-08, https://www.canada.ca/en/transport-canada/news/2019/08/government-of-canada-invests-in-transportation-infrastructure-at-the-port-of-corner-brook-in-newfoundland-and-labrador-to-move-goods-to-market.html, read 2026-12-09). CBSA Corner Brook Marine Terminal office, 61 Riverside Drive (https://cbsa-asfc.gc.ca/do-rb/offices-bureaux/136544256-eng.html). Derived: ships and receives from the terminal's role."
+        },
+        {
+          "name": "Dominion Corner Brook",
+          "type": "retail_distribution",
+          "lat": 48.957635,
+          "lon": -57.923863,
+          "ships": [],
+          "receives": [
+            "food",
+            "retail",
+            "refrigerated",
+            "general"
+          ],
+          "cargo": [
+            "food",
+            "retail",
+            "refrigerated",
+            "general"
+          ],
+          "source_note": "Dominion supermarket (Loblaw). Position read from OSM node 3412758497 in the OpenStreetMap planet file of 2026-11-30 (shop=supermarket, opening hours checked 2024-07-20). Receive-only grocery and retail."
+        }
+      ],
+      "lat": 48.95317,
+      "lon": -57.947388
+    },
+    "deer_lake_nl_ca": {
+      "spoken_city": "Deer Lake",
+      "state": "NL",
+      "country": "CA",
+      "region": "northeast",
+      "locations": [],
+      "lat": 49.183037,
+      "lon": -57.432
+    },
+    "grand_falls_windsor_nl_ca": {
+      "spoken_city": "Grand Falls-Windsor",
+      "state": "NL",
+      "country": "CA",
+      "region": "northeast",
+      "locations": [
+        {
+          "name": "Dominion Grand Falls-Windsor",
+          "type": "retail_distribution",
+          "lat": 48.946416,
+          "lon": -55.653027,
+          "ships": [],
+          "receives": [
+            "food",
+            "retail",
+            "refrigerated",
+            "general"
+          ],
+          "cargo": [
+            "food",
+            "retail",
+            "refrigerated",
+            "general"
+          ],
+          "source_note": "Dominion supermarket (Loblaw). Position read from OSM way 334240296 in the OpenStreetMap planet file of 2026-11-30 (shop=supermarket); the pin is the centroid of its outline. Receive-only grocery and retail."
+        }
+      ],
+      "lat": 48.944151,
+      "lon": -55.652618
+    },
+    "gander_nl_ca": {
+      "spoken_city": "Gander",
+      "state": "NL",
+      "country": "CA",
+      "region": "northeast",
+      "locations": [
+        {
+          "name": "Dominion Gander",
+          "type": "retail_distribution",
+          "lat": 48.949831,
+          "lon": -54.600501,
+          "ships": [],
+          "receives": [
+            "food",
+            "retail",
+            "refrigerated",
+            "general"
+          ],
+          "cargo": [
+            "food",
+            "retail",
+            "refrigerated",
+            "general"
+          ],
+          "source_note": "Dominion supermarket (Loblaw). Position read from OSM way 334238664 in the OpenStreetMap planet file of 2026-11-30 (shop=supermarket); the pin is the centroid of its outline. Receive-only grocery and retail."
+        }
+      ],
+      "lat": 48.959229,
+      "lon": -54.618788
+    },
+    "clarenville_nl_ca": {
+      "spoken_city": "Clarenville",
+      "state": "NL",
+      "country": "CA",
+      "region": "northeast",
+      "locations": [],
+      "lat": 48.16799,
+      "lon": -53.964641
+    },
+    "st_johns_nl_ca": {
+      "spoken_city": "St. John's",
+      "state": "NL",
+      "country": "CA",
+      "region": "northeast",
+      "locations": [
+        {
+          "name": "Oceanex St. John's Terminal",
+          "type": "port_terminal",
+          "lat": 47.558589,
+          "lon": -52.711412,
+          "ships": [
+            "container",
+            "general"
+          ],
+          "receives": [
+            "container",
+            "general",
+            "food",
+            "refrigerated",
+            "retail",
+            "automotive",
+            "construction"
+          ],
+          "cargo": [
+            "container",
+            "general",
+            "food",
+            "refrigerated",
+            "retail",
+            "automotive",
+            "construction"
+          ],
+          "source_note": "Oceanex container and ro-ro terminal on the St. John's harbour. Position read from OSM way 1234760933 in the OpenStreetMap planet file of 2026-11-30 (\"Oceanex Inc.\" building; the bus stop \"Water Street Opposite Oceanex\", node 1331080191, is beside it). Oceanex runs two ice-class ro-ro ships and one container ship, weekly from Montreal and Halifax, and carries about half the cargo that reaches the island (St. John's Port Authority port profile, https://sjpa-apsj.com/uploads/documents/SJPA_PortProfile_ENG.pdf, and https://sjpa-apsj.com/industries/container-shipping/, read 2026-12-09). Derived: the island imports far more than it ships, so it receives most kinds and ships containers and general freight."
+        },
+        {
+          "name": "Saputo Foodservice Mount Pearl",
+          "type": "distribution",
+          "lat": 47.530691,
+          "lon": -52.834303,
+          "ships": [
+            "food",
+            "refrigerated"
+          ],
+          "receives": [
+            "food",
+            "refrigerated"
+          ],
+          "cargo": [
+            "food",
+            "refrigerated"
+          ],
+          "source_note": "Saputo Foodservice distribution centre at 1279 Topsail Road, Mount Pearl NL A1N 5G3, beside the Donovans Industrial Park; delivers dairy and grocery across Newfoundland and Labrador (https://www.saputofoodservice.ca/en/contact-us/mount-pearl, read 2026-12-09). Pin is the centroid of OSM way 327761001 in the OpenStreetMap planet file of 2026-11-30 (addr 1279 Topsail Road)."
+        },
+        {
+          "name": "Dominion Topsail Road",
+          "type": "retail_distribution",
+          "lat": 47.503559,
+          "lon": -52.813398,
+          "ships": [],
+          "receives": [
+            "food",
+            "retail",
+            "refrigerated",
+            "general"
+          ],
+          "cargo": [
+            "food",
+            "retail",
+            "refrigerated",
+            "general"
+          ],
+          "source_note": "Dominion supermarket (Loblaw). Position read from OSM way 120689533 in the OpenStreetMap planet file of 2026-11-30 (shop=supermarket); the pin is the centroid of its outline. Receive-only grocery and retail."
+        }
+      ],
+      "lat": 47.564679,
+      "lon": -52.706696
+    },
+    "argentia_nl_ca": {
+      "spoken_city": "Argentia",
+      "state": "NL",
+      "country": "CA",
+      "region": "northeast",
+      "locations": [
+        {
+          "name": "Marine Atlantic Argentia Terminal",
+          "type": "terminal",
+          "cargo": [
+            "general",
+            "food"
+          ],
+          "lat": 47.290224,
+          "lon": -53.991765,
+          "source_note": "Ferry terminal for the summer North Sydney crossing. Name and position read from OSM node 605220569 in the OpenStreetMap planet file of 2026-11-30 (amenity=ferry_terminal). Type and cargo are assigned from the game's facility classes (derived)."
+        }
+      ],
+      "lat": 47.290224,
+      "lon": -53.991765
     }
   }
 }

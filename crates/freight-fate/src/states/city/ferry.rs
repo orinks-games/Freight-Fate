@@ -8,9 +8,9 @@ use ff_core::models::jobs::Job;
 use ff_core::models::solvency::money_text;
 use ff_core::pyfmt::fmt_grouped;
 use ff_core::sim::ferry::{
-    apply_passage, apply_passage_paid_by, day_and_time_text, fare_for, next_sailing,
-    passage_duty_status, port_zone, span_text, truck_length_ft, FarePayer, FerryClock, FerryEvent,
-    FerryMenuEvent, FerryMenuPage, FerryPassage, PassageDuty, PassageOutcome, Sailing,
+    apply_passage, apply_passage_paid_by, day_and_time_text, fare_for, next_sailing, port_zone,
+    sailing_duty, span_text, truck_length_ft, FarePayer, FerryClock, FerryEvent, FerryMenuEvent,
+    FerryMenuPage, FerryPassage, PassageDuty, PassageOutcome, Sailing,
 };
 use ff_core::sim::hos::{self, clock_text};
 use ff_core::sim::timezones::to_local;
@@ -376,10 +376,7 @@ impl Menu for FerrySailingsState {
             };
             return vec![
                 MenuItem::new(board_label, |s: &mut Self, ctx| s.board(ctx)).help(
-                    match passage_duty_status(
-                        profile(ctx).hos.rules,
-                        offer.sailing.crossing_minutes(),
-                    ) {
+                    match duty_of(ctx, &offer.sailing) {
                         PassageDuty::OffDuty => format!(
                             "Sails {sails}. You arrive {arrives}. {} off duty.{owed}",
                             span_text(span)
@@ -479,6 +476,13 @@ pub(crate) fn ferry_route_lead(ctx: &GameContext, job: &Job) -> Option<String> {
     ))
 }
 
+/// How a sailing's passage is logged, by the rules where it boards.
+pub(crate) fn duty_of(ctx: &GameContext, sailing: &Sailing) -> PassageDuty {
+    ferries()
+        .map(|data| sailing_duty(ctx.world, data, sailing))
+        .unwrap_or(PassageDuty::OffDuty)
+}
+
 /// The help on a reposition by ferry: who pays, the sailing, the arrival
 /// and the time off duty.
 pub(crate) fn reposition_help(ctx: &mut GameContext, job: &Job) -> Option<String> {
@@ -486,22 +490,20 @@ pub(crate) fn reposition_help(ctx: &mut GameContext, job: &Job) -> Option<String
     let now = profile(ctx).game_hours;
     let (sails, arrives) = sail_and_arrive_at(ctx, &sailing, now);
     let span = (sailing.arrives_h - now) * 60.0;
-    Some(
-        match passage_duty_status(profile(ctx).hos.rules, sailing.crossing_minutes()) {
-            PassageDuty::OffDuty => format!(
-                "Dispatch has no load for you here. The carrier pays your ferry to {}. Sails \
+    Some(match duty_of(ctx, &sailing) {
+        PassageDuty::OffDuty => format!(
+            "Dispatch has no load for you here. The carrier pays your ferry to {}. Sails \
                  {sails}. You arrive {arrives}. {} off duty.",
-                job.spoken_destination(),
-                span_text(span)
-            ),
-            PassageDuty::SleeperBerth => format!(
-                "Dispatch has no load for you here. The carrier pays your ferry to {}. Sails \
+            job.spoken_destination(),
+            span_text(span)
+        ),
+        PassageDuty::SleeperBerth => format!(
+            "Dispatch has no load for you here. The carrier pays your ferry to {}. Sails \
                  {sails}. You arrive {arrives}. {} in the sleeper berth.",
-                job.spoken_destination(),
-                span_text(span)
-            ),
-        },
-    )
+            job.spoken_destination(),
+            span_text(span)
+        ),
+    })
 }
 
 /// Accept a reposition by ferry: board the booked sailing, the carrier

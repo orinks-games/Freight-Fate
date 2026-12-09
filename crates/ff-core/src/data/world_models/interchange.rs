@@ -237,7 +237,8 @@ const QUEBEC_AUTOROUTES: &[u32] = &[
 /// rule cannot name for certain.
 ///
 /// - Quebec: Route for 100 to 399, A- for a number on [`QUEBEC_AUTOROUTES`].
-/// - New Brunswick and Prince Edward Island: Route.
+/// - New Brunswick, Prince Edward Island and Newfoundland and Labrador:
+///   Route (Labrador's Route 500).
 /// - Nova Scotia: Highway for 100 to 199, Trunk below 100, Route from 200.
 /// - Ontario: Highway for the 400-series, 400 to 427, or behind its own
 ///   "ON" code. Other bare numbers are mostly county and regional roads the
@@ -266,7 +267,7 @@ pub fn provincial_route(province: &str, via: &str) -> Option<String> {
     let word = match code {
         "QC" if (100..400).contains(&number) => "Route ",
         "QC" if QUEBEC_AUTOROUTES.contains(&number) => "A-",
-        "NB" | "PE" => "Route ",
+        "NB" | "PE" | "NL" => "Route ",
         "NS" => match number {
             100..=199 => "Highway ",
             0..=99 => "Trunk ",
