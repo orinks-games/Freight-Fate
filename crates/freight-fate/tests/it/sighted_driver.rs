@@ -75,6 +75,11 @@ impl SightedDriver {
         let speed = hud.speed_mph;
         let speed_fps = (speed * 1.4667) as f32;
         let lane = lanes.truck_lane;
+        // A lane the road no longer has is not one to steer for: where the
+        // road narrows under the truck it is in the lanes that are left.
+        if self.target_lane.is_some_and(|t| t >= lanes.count) {
+            self.target_lane = Some(lane);
+        }
         let target_lane = *self.target_lane.get_or_insert(lane);
 
         // Speed: the posted limit on the sign, a little under.
