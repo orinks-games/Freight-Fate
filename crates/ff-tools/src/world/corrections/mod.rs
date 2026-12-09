@@ -286,10 +286,10 @@ pub fn main(argv: &[String]) -> Result<i32> {
                             Kind::Assumed => "assumed",
                         },
                         rec.span.origin.as_str(),
-                        if rec.span.verdict == Verdict::Rejected {
-                            ", a refused re-read"
-                        } else {
-                            ""
+                        match rec.span.verdict {
+                            Verdict::Rejected => ", a refused re-read",
+                            Verdict::Confirmed => ", confirms the map's number",
+                            Verdict::Corrected => "",
                         },
                         if rec.span.url.is_empty() {
                             "no link"
@@ -333,13 +333,21 @@ pub fn main(argv: &[String]) -> Result<i32> {
 
     let read = ledger.iter().filter(|r| r.span.kind == Kind::Read).count();
     let assumed = ledger.len() - read;
+    let (confirmed, confirmed_mi) = ledger
+        .iter()
+        .filter(|r| r.span.verdict == Verdict::Confirmed)
+        .fold((0, 0.0), |(n, m), r| {
+            (n + 1, m + r.span.to_mi - r.span.from_mi)
+        });
     println!(
         "{} records: {} legs and {:.1} miles change; {} gameplay legs change. Read {read}, \
-         assumed {assumed}.",
+         assumed {assumed}. Corrected or rejected {}; confirmed {confirmed}, \
+         {confirmed_mi:.1} miles.",
         ledger.len(),
         corridor_changed,
         miles_changed,
-        changed_legs.len()
+        changed_legs.len(),
+        ledger.len() - confirmed
     );
     if assumed > read {
         println!(

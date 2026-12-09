@@ -28,7 +28,7 @@ Two records on one leg may not overlap.
 | `date_read` | The day it was read, as `YYYY-MM-DD`. |
 | `replaced` | What the span replaced, each entry as it stood in the map: `at_mi`, `mph`, `kmh` if any, `hgv`, `source`. |
 | `origin` | `"audit"`, `"player report"` or `"refresh flag"`. |
-| `verdict` | `"corrected"`: our map was wrong and this value replaces it. `"rejected"`: a re-read offered another value and it was refused. Our value stays, and `replaced` holds the refused reading. |
+| `verdict` | `"corrected"`: our map was wrong and this value replaces it. `"rejected"`: a re-read offered another value and it was refused. Our value stays, and `replaced` holds the refused reading. `"confirmed"`: the agency reads the map's own number. The number stays, the posting's source becomes the agency reading, and `replaced` holds the rows as they stood. Only a `read` record can be confirmed. |
 | `note` | Optional. Anything a later reader needs: the road's name, a gap in the agency data, how old the data is. |
 
 A `read` record must have `agency`, `dataset`, `url` and `date_read`.
@@ -47,7 +47,7 @@ then applies the ledger again.
 
 ### Adding a record
 
-For many spans at once, `cargo tools speed-limit-corrections --draft FILE --out FILE` takes one line per span (the fields above without `start`, `end`, `replaced` and `verdict`), fills those four from the leg's road and the map as it stands, refuses any span that fails a check or changes nothing, and writes the whole ledger to the `--out` file for review.
+For many spans at once, `cargo tools speed-limit-corrections --draft FILE --out FILE` takes one line per span (the fields above without `start`, `end`, `replaced` and `verdict`), fills those four from the leg's road and the map as it stands, refuses any span that fails a check or changes nothing, and writes the whole ledger to the `--out` file for review. A span may carry `"verdict": "confirmed"` when the map already reads its number all the way: it is drafted as a confirmed record, and refused if it would change a number.
 
 By hand:
 

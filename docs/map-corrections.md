@@ -45,7 +45,7 @@ line is one span of one leg. The README beside the file lists every field.
    `corrected`.
 6. Keep the file sorted by leg, then `from_mi`.
 
-For a reviewed list of spans, run `cargo tools speed-limit-corrections --draft FILE --out FILE`. It fills `start`, `end` and `replaced` from the leg's road and the map, sets `verdict` to `corrected`, and refuses any span that fails a check or changes no mile. Read its output, then copy the file over the ledger.
+For a reviewed list of spans, run `cargo tools speed-limit-corrections --draft FILE --out FILE`. It fills `start`, `end` and `replaced` from the leg's road and the map, sets `verdict` to `corrected`, and refuses any span that fails a check or changes no mile. A span that carries `"verdict": "confirmed"` is one where the agency reads the map's own number: it is drafted as confirmed, changes no number and makes the posting's source the agency reading. Read its output, then copy the file over the ledger.
 
 ## Run the command
 

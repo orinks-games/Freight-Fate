@@ -297,3 +297,36 @@ fn agreement_compares_the_truck_flag_too() {
     let car = rows(&[(0.0, Some(65), false)]);
     assert_eq!(agreement(&car, &rec), Agreement::Agrees);
 }
+
+#[test]
+fn a_confirmed_record_rewrites_the_source_and_leaves_the_number() {
+    let before = rows(&[
+        (0.0, Some(35), false),
+        (2.0, Some(65), false),
+        (5.0, Some(65), false),
+        (10.0, Some(55), false),
+    ]);
+    let mut rec = record(3.0, 8.0, "");
+    rec.span.verdict = super::super::ledger::Verdict::Confirmed;
+    assert_eq!(miles_changed(&before, &rec, miles()), 0.0);
+    let after = apply(&before, &rec, miles(), RowShape::World);
+    // The same number all the way; the agency's reading from 3 to 8.
+    assert_eq!(
+        steps(&after),
+        vec![
+            (0.0, Some(35)),
+            (2.0, Some(65)),
+            (3.0, Some(65)),
+            (8.0, Some(65)),
+            (10.0, Some(55)),
+        ]
+    );
+    let source = |i: usize| after[i].get("source").map(Value::py_str).unwrap();
+    assert!(source(2).starts_with(READ_PREFIX), "{}", source(2));
+    assert!(source(3).starts_with("OpenStreetMap"), "{}", source(3));
+    // Applying it again changes nothing.
+    assert_eq!(
+        text(&after),
+        text(&apply(&after, &rec, miles(), RowShape::World))
+    );
+}

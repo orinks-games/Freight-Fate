@@ -11,7 +11,10 @@
 //! `url`, `date_read`, `origin`, optional `note`). The draft fills `start`
 //! and `end` from the leg's road at those miles (the line and mile scaling
 //! the placement check uses), `replaced` from the postings the span covers
-//! in the tree as it stands, and `verdict` "corrected". Every check the
+//! in the tree as it stands, and `verdict` "corrected". A candidate may
+//! carry `"verdict": "confirmed"` instead, for a span where the agency reads
+//! the map's own number: it is drafted only when every posting it covers
+//! already reads that number (car limits on both sides). Every check the
 //! apply step runs is run on each draft; a candidate that fails one, or
 //! that would change no mile, is reported and left out, and the rest are
 //! drafted. `--out` gets the whole ledger, existing records and drafts
@@ -23,7 +26,7 @@ use std::path::{Path, PathBuf};
 use ff_core::pyfmt::round_py_n;
 
 use super::apply;
-use super::ledger::{self, Kind, LimitRecord};
+use super::ledger::{self, Kind, LimitRecord, Verdict};
 use crate::pyjson::{self, Object, Options, Value};
 use crate::world::osm::geo::LegLine;
 
@@ -42,6 +45,7 @@ const CANDIDATE_KEYS: &[&str] = &[
     "date_read",
     "origin",
     "note",
+    "verdict",
 ];
 
 /// What the map holds that the draft reads: each leg by id, its road, and
@@ -59,7 +63,8 @@ pub struct Drafted {
     pub record: LimitRecord,
     /// The record as it goes in the ledger.
     pub raw: Value,
-    /// Miles of the span the tree does not already read at the record's value.
+    /// Miles of the span the tree does not already read at the record's
+    /// value; for a confirmed record, the span's miles.
     pub miles: f64,
 }
 
@@ -87,7 +92,13 @@ fn corridor_rows(leg: &Value) -> Vec<Value> {
 }
 
 /// The full record for a candidate, in the ledger's key order.
-fn full_record(cand: &Object, start: (f64, f64), end: (f64, f64), replaced: Vec<Value>) -> Value {
+fn full_record(
+    cand: &Object,
+    start: (f64, f64),
+    end: (f64, f64),
+    replaced: Vec<Value>,
+    verdict: Verdict,
+) -> Value {
     let point = |(lat, lon): (f64, f64)| {
         Value::Array(vec![
             Value::Float(round_py_n(lat, 5)),
@@ -119,7 +130,7 @@ fn full_record(cand: &Object, start: (f64, f64), end: (f64, f64), replaced: Vec<
     }
     out.insert("replaced", Value::Array(replaced));
     copy(&mut out, "origin");
-    out.insert("verdict", Value::Str("corrected".into()));
+    out.insert("verdict", Value::Str(verdict.as_str().into()));
     copy(&mut out, "note");
     Value::Object(out)
 }
@@ -153,6 +164,18 @@ fn draft_one(
     }
     let id = cand.get("leg").map(Value::py_str).unwrap_or_default();
     let at = format!("{at} ({id})");
+    // A draft fills the verdict; a candidate may only ask for "confirmed".
+    let verdict = match cand.get("verdict") {
+        None => Verdict::Corrected,
+        Some(Value::Str(v)) if v == "confirmed" => Verdict::Confirmed,
+        Some(other) => {
+            return Err(format!(
+                "{at}: fields a draft fills or does not know: verdict {} (a candidate may \
+                 only carry \"confirmed\")",
+                other.py_str()
+            ))
+        }
+    };
     let Some(leg) = map.legs.get(&id) else {
         let reversed = id
             .split_once(':')
@@ -192,7 +215,7 @@ fn draft_one(
         gap.insert("mph", Value::Null);
         replaced.push(Value::Object(gap));
     }
-    let raw = full_record(cand, start, end, replaced);
+    let raw = full_record(cand, start, end, replaced, verdict);
     let record = ledger::parse_limit(&raw, line_no).map_err(|e| format!("{at}: {e}"))?;
     let mut problems = apply::check_on_leg(&record, leg, Some(line), map.canadian);
     problems.extend(apply::truck_guard(&rows, &record));
@@ -208,6 +231,21 @@ fn draft_one(
         return Err(format!("{at}: {}", problems.join("; ")));
     }
     let changed = apply::miles_changed(&rows, &record, miles);
+    if verdict == Verdict::Confirmed {
+        if changed > 1e-9 || record.hgv {
+            return Err(format!(
+                "{at}: confirmed, but the map does not read {}{} across miles {from}-{to}; a \
+                 confirmed span changes no number",
+                record.mph,
+                if record.hgv { " (truck)" } else { "" }
+            ));
+        }
+        return Ok(Drafted {
+            miles: record.span.to_mi.min(miles) - record.span.from_mi,
+            record,
+            raw,
+        });
+    }
     if changed <= 1e-9 {
         return Err(format!(
             "{at}: the map already reads {} across miles {from}-{to}; nothing would change",
@@ -276,17 +314,24 @@ pub fn ledger_text(existing_text: &str, drafted: &[Drafted]) -> Result<String, S
 
 /// Print the run's summary.
 pub fn summary(d: &Draft) -> String {
+    let confirmed = |x: &&Drafted| x.record.span.verdict == Verdict::Confirmed;
     let miles = |kind: Kind| -> f64 {
         d.drafted
             .iter()
-            .filter(|x| x.record.span.kind == kind)
+            .filter(|x| x.record.span.kind == kind && !confirmed(x))
             .map(|x| x.miles)
             .fold(0.0, |a, b| a + b)
     };
     let (read, assumed) = (miles(Kind::Read), miles(Kind::Assumed));
+    let (n_confirmed, confirmed_mi) = d
+        .drafted
+        .iter()
+        .filter(confirmed)
+        .fold((0, 0.0), |(n, m), x| (n + 1, m + x.miles));
     let mut out = format!(
         "{} candidates read: {} drafted, {} refused. {:.1} miles would change: {:.1} read, \
-         {:.1} assumed.",
+         {:.1} assumed. {n_confirmed} confirmed spans, {confirmed_mi:.1} miles, change no \
+         number.",
         d.read,
         d.drafted.len(),
         d.refused.len(),

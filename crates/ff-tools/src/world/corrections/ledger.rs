@@ -51,6 +51,19 @@ pub enum Verdict {
     /// A re-read offered a different value and it was refused; the record's
     /// value is ours and stays, and `replaced` holds the refused reading.
     Rejected,
+    /// The agency reads the map's own number; the record changes no limit
+    /// and pins the number to the agency. Always a "read" record.
+    Confirmed,
+}
+
+impl Verdict {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Verdict::Corrected => "corrected",
+            Verdict::Rejected => "rejected",
+            Verdict::Confirmed => "confirmed",
+        }
+    }
 }
 
 /// The fields every ledger record carries, whatever the layer.
@@ -193,9 +206,10 @@ pub fn parse_span(raw: &Value, line: usize, layer_keys: &[&str]) -> Result<SpanR
     let verdict = match text(raw, "verdict").as_deref() {
         Some("corrected") => Verdict::Corrected,
         Some("rejected") => Verdict::Rejected,
+        Some("confirmed") => Verdict::Confirmed,
         other => {
             errors.push(format!(
-                "`verdict` must be \"corrected\" or \"rejected\", not {other:?}"
+                "`verdict` must be \"corrected\", \"rejected\" or \"confirmed\", not {other:?}"
             ));
             Verdict::Corrected
         }
@@ -224,6 +238,12 @@ pub fn parse_span(raw: &Value, line: usize, layer_keys: &[&str]) -> Result<SpanR
                 errors.push(format!("a \"read\" record needs `{key}`"));
             }
         }
+    }
+    if verdict == Verdict::Confirmed && kind != Kind::Read {
+        errors.push(
+            "a \"confirmed\" record must be \"read\": only an agency reading confirms a number"
+                .into(),
+        );
     }
     if !date_read.is_empty() && !is_date(&date_read) {
         errors.push(format!("`date_read` must be YYYY-MM-DD, not {date_read:?}"));
@@ -498,6 +518,17 @@ mod tests {
     fn a_rejected_record_reads() {
         let got = parse_limit_ledger(&with("verdict", r#""rejected""#)).unwrap();
         assert_eq!(got[0].span.verdict, Verdict::Rejected);
+    }
+
+    #[test]
+    fn a_confirmed_record_reads_and_must_be_an_agency_reading() {
+        let got = parse_limit_ledger(&with("verdict", r#""confirmed""#)).unwrap();
+        assert_eq!(got[0].span.verdict, Verdict::Confirmed);
+        assert_eq!(got[0].span.verdict.as_str(), "confirmed");
+        let assumed =
+            with("verdict", r#""confirmed""#).replace(r#""kind": "read""#, r#""kind": "assumed""#);
+        let err = parse_limit_ledger(&assumed).unwrap_err().join("\n");
+        assert!(err.contains("must be \"read\""), "{err}");
     }
 
     #[test]

@@ -222,3 +222,63 @@ fn the_whole_ledger_is_sorted_and_loads_back() {
     let got = draft(&candidate("a:b", 16.0, 19.0, ""), &existing, &f.view()).unwrap();
     assert!(got.refused[0].contains("overlaps"), "{:?}", got.refused);
 }
+
+#[test]
+fn a_confirmed_candidate_is_drafted_where_the_map_reads_its_number() {
+    let f = Fixture::new(TOWN);
+    let confirmed = r#", "verdict": "confirmed""#;
+    let got = draft(&candidate("a:b", 2.5, 7.5, confirmed), &[], &f.view()).unwrap();
+    assert!(got.refused.is_empty(), "{:?}", got.refused);
+    let d = &got.drafted[0];
+    assert_eq!(d.record.span.verdict, ledger::Verdict::Confirmed);
+    assert_eq!(
+        d.raw.get("verdict").and_then(Value::as_str),
+        Some("confirmed")
+    );
+    assert!((d.miles - 5.0).abs() < 1e-9, "{}", d.miles);
+    assert_eq!(d.record.span.replaced.len(), 1);
+    let said = summary(&got);
+    assert!(
+        said.contains("0.0 miles would change")
+            && said.contains("1 confirmed spans, 5.0 miles, change no number"),
+        "{said}"
+    );
+    // A confirmed span loads back from the whole ledger.
+    let text = ledger_text("", &got.drafted).unwrap();
+    assert_eq!(ledger::parse_limit_ledger(&text).unwrap().len(), 1);
+}
+
+#[test]
+fn a_confirmed_candidate_that_would_change_a_number_is_refused() {
+    let f = Fixture::new(TOWN);
+    let confirmed = r#", "verdict": "confirmed""#;
+    // 65 over 2 to 8, then the 25: the span would change miles 8 to 9.
+    let got = draft(&candidate("a:b", 2.5, 9.0, confirmed), &[], &f.view()).unwrap();
+    assert!(got.drafted.is_empty());
+    assert!(
+        got.refused[0].contains("a confirmed span changes no number"),
+        "{:?}",
+        got.refused
+    );
+    // A truck value over the map's car 65 changes the posting too.
+    let truck = candidate("a:b", 2.5, 7.5, confirmed).replace(r#""hgv": false"#, r#""hgv": true"#);
+    let got = draft(&truck, &[], &f.view()).unwrap();
+    assert!(got.drafted.is_empty(), "{:?}", got.drafted.len());
+    // Only an agency reading confirms a number.
+    let assumed =
+        candidate("a:b", 2.5, 7.5, confirmed).replace(r#""kind": "read""#, r#""kind": "assumed""#);
+    let got = draft(&assumed, &[], &f.view()).unwrap();
+    assert!(
+        got.refused[0].contains("must be \"read\""),
+        "{:?}",
+        got.refused
+    );
+    // A candidate may not ask for any other verdict.
+    let got = draft(
+        &candidate("a:b", 8.0, 12.0, r#", "verdict": "rejected""#),
+        &[],
+        &f.view(),
+    )
+    .unwrap();
+    assert!(got.refused[0].contains("verdict"), "{:?}", got.refused);
+}
