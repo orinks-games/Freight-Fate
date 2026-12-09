@@ -51,13 +51,16 @@ use crate::world::osm::geo::seg_dist_m;
 
 const USAGE: &str = "usage: osm-water --pbf FILE [--pbf FILE ...] [--only from:to;from:to] \
                      [--extract-date YYYY-MM-DD] [--snapshot NAME] [--table FILE] \
-                     [--shore-ratio R] [--small-min-mi W] [--merge-gap-mi G] [--write]";
+                     [--shore-ratio R] [--both-sides S] [--small-min-mi W] [--merge-gap-mi G] [--write]";
 
 /// The landmark categories this command owns.
 pub const OWNED: &[&str] = &["river", "water"];
 
 /// A road sample this close to a bridge or tunnel way is on it.
 pub const ON_STRUCTURE_M: f64 = 40.0;
+
+/// The shortest run the both-sides test speaks for: four 20 m samples.
+pub const BOTH_SIDES_MIN_RUN_MI: f64 = 0.05;
 
 /// The crossing rule's numbers.
 #[derive(Debug, Clone, Copy)]
@@ -66,6 +69,11 @@ pub struct Rule {
     /// where the road enters and leaves is at least this many times the
     /// road's length over the water.
     pub shore_ratio_min: f64,
+    /// Or when at least this share of the run has water on both sides,
+    /// for a run at least [`BOTH_SIDES_MIN_RUN_MI`] long (a shorter one is
+    /// a few samples, where the side points land in a creek mouth or a
+    /// pond's edge as often as in the water crossed).
+    pub both_sides_min: f64,
     /// Small water counts only at least this wide, in road miles.
     pub small_min_mi: f64,
     /// Runs over one area this close together are one crossing.
@@ -76,6 +84,7 @@ impl Default for Rule {
     fn default() -> Self {
         Self {
             shore_ratio_min: 2.0,
+            both_sides_min: 0.5,
             small_min_mi: 0.25,
             merge_gap_mi: 0.5,
         }
@@ -100,10 +109,10 @@ impl WaterFeature {
     fn from_tags(osm: String, tags: &Tags) -> Self {
         let raw_name = tag(tags, "name").unwrap_or("").to_string();
         let name_en = tag(tags, "name:en").unwrap_or("").to_string();
-        let name = clean_name(&crate::world::spoken_name::spoken_name(
+        let name = water_name(&clean_name(&crate::world::spoken_name::spoken_name(
             &raw_name,
             Some(name_en.as_str()).filter(|n| !n.is_empty()),
-        ));
+        )));
         let (kind, kind_assumed) = match kind_from_name(&name) {
             Some(k) => (k, false),
             None => kind_from_tags(tags),
@@ -126,6 +135,20 @@ impl WaterFeature {
         }
         class_of(self.kind)
     }
+}
+
+/// A map name as a voice should read it: a mapper's note in brackets
+/// dropped ("San Francisco Bay (estuarial)"), and a name signed in two
+/// languages ("Shemogue Harbour / Havre de Shemogue") read in the first.
+pub fn water_name(name: &str) -> String {
+    let mut name = name.to_string();
+    if let (Some(open), true) = (name.find(" ("), name.ends_with(')')) {
+        name.truncate(open);
+    }
+    if let Some((first, _)) = name.split_once(" / ") {
+        name = first.to_string();
+    }
+    name.trim().to_string()
 }
 
 fn is_area_tags(t: &[(&str, &str)]) -> bool {
@@ -241,6 +264,9 @@ pub struct Candidate {
     pub shore_ratio: f64,
     /// Share of the run's samples on a bridge or in a tunnel.
     pub structure_share: f64,
+    /// Share of the run's samples with mapped water on both sides of the
+    /// road (see `geom::both_sides_wet`).
+    pub both_sides: f64,
     /// For a line crossing: the road miles over the widest area run that
     /// holds it, 0 when no mapped area holds it.
     pub width_mi: f64,
@@ -327,7 +353,12 @@ impl Catalog {
         let samples = sample_route(&route.points, &route.cum_mi);
         let mut areas: Vec<Candidate> = Vec::new();
         let mut lines: Vec<Candidate> = Vec::new();
-        for i in self.grid.along(&route.points, 1) {
+        let near = self.grid.along(&route.points, 1);
+        let leg_areas: Vec<&Area> = near
+            .iter()
+            .filter_map(|&i| self.water[i as usize].area.as_ref())
+            .collect();
+        for i in near {
             let f = &self.water[i as usize];
             if let Some(area) = &f.area {
                 for run in runs_over(area, &samples, rule.merge_gap_mi) {
@@ -347,6 +378,7 @@ impl Catalog {
                         how: "area",
                         shore_ratio,
                         structure_share: self.structure_share(&samples, from_mi, to_mi),
+                        both_sides: geom::both_sides_wet(&leg_areas, &samples, from_mi, to_mi),
                         width_mi: to_mi - from_mi,
                         inside: None,
                         joined: Vec::new(),
@@ -364,6 +396,7 @@ impl Catalog {
                         how: "line",
                         shore_ratio: f64::INFINITY,
                         structure_share: self.structure_share(&samples, at - 0.02, at + 0.02),
+                        both_sides: 0.0,
                         width_mi: 0.0,
                         inside: None,
                         joined: Vec::new(),
@@ -430,11 +463,18 @@ impl Catalog {
         areas
     }
 
-    /// The rule's verdict on each candidate (same order).
-    pub fn judge(&self, cands: &[Candidate], rule: &Rule) -> Vec<Verdict> {
+    /// The rule's verdict on each candidate, and each kept one's span
+    /// (same order).
+    pub fn judge(&self, cands: &[Candidate], rule: &Rule) -> (Vec<Verdict>, Vec<(f64, f64)>) {
         let n_areas = cands.iter().filter(|c| c.how == "area").count();
         let mut out: Vec<Verdict> = vec![Verdict::Kept; cands.len()];
-        let shore_ok = |c: &Candidate| c.shore_ratio >= rule.shore_ratio_min;
+        let mut spans: Vec<(f64, f64)> = cands.iter().map(|c| (c.from_mi, c.to_mi)).collect();
+        let shore_ok = |c: &Candidate| {
+            c.shore_ratio >= rule.shore_ratio_min
+                || (c.both_sides >= rule.both_sides_min
+                    && c.to_mi - c.from_mi >= BOTH_SIDES_MIN_RUN_MI)
+        };
+        let tol = 2.0 * geom::STEP_M / crate::world::osm::geo::M_PER_MI;
         // Areas first.
         for (k, c) in cands.iter().enumerate().take(n_areas) {
             let f = &self.water[c.water];
@@ -447,6 +487,37 @@ impl Catalog {
                     _ => Verdict::Kept,
                 }
             };
+        }
+        // A named lake, reservoir or bay is often mapped as several areas
+        // that meet under the road (a bay closed off along the bridge, the
+        // delta beside it). Its crossing runs on over every touching area
+        // with no name of its own, where the road is over water.
+        for k in 0..n_areas {
+            let f = &self.water[cands[k].water];
+            if out[k] != Verdict::Kept || f.class() != Class::Big {
+                continue;
+            }
+            let (mut lo, mut hi) = spans[k];
+            loop {
+                let more: Vec<usize> = (0..n_areas)
+                    .filter(|&j| j != k && !matches!(out[j], Verdict::SpanOf(_)))
+                    .filter(|&j| {
+                        let g = &self.water[cands[j].water];
+                        g.name.is_empty() || g.name == f.name
+                    })
+                    .filter(|&j| shore_ok(&cands[j]))
+                    .filter(|&j| cands[j].from_mi <= hi + tol && lo - tol <= cands[j].to_mi)
+                    .collect();
+                if more.is_empty() {
+                    break;
+                }
+                for j in more {
+                    lo = lo.min(cands[j].from_mi);
+                    hi = hi.max(cands[j].to_mi);
+                    out[j] = Verdict::SpanOf(f.name.clone());
+                }
+            }
+            spans[k] = (lo, hi);
         }
         // Lines: rivers always (unless a named lake holds them), small water
         // when wide.
@@ -474,6 +545,7 @@ impl Catalog {
                             out[j] = Verdict::SpanOf(f.name.clone());
                         }
                     }
+                    spans[k] = c.span;
                 }
             }
         }
@@ -490,7 +562,7 @@ impl Catalog {
                     && out[j] == Verdict::Kept
                     && !self.water[cands[j].water].name.is_empty()
                     && {
-                        let (b0, b1) = span_of(cands, &out, j);
+                        let (b0, b1) = spans[j];
                         (a1.min(b1) - a0.max(b0)).max(0.0) >= 0.5 * (a1 - a0)
                     }
             });
@@ -517,36 +589,56 @@ impl Catalog {
                 seen.insert(name.clone(), cands[k].from_mi);
             }
         }
-        out
+        (out, spans)
     }
 
-    /// The leg's water records, in mile order.
-    pub fn records(&self, cands: &[Candidate], verdicts: &[Verdict], note: &str) -> Vec<Value> {
+    /// The leg's water records, in mile order. A later crossing of water
+    /// already named on the leg plays its sound and is not named again
+    /// (`silent: named_before`); a line crossed again counts only on a
+    /// bridge or in a tunnel, since a river drawn beside the road meets its
+    /// line where no bridge is.
+    pub fn records(
+        &self,
+        cands: &[Candidate],
+        verdicts: &[Verdict],
+        spans: &[(f64, f64)],
+        note: &str,
+    ) -> Vec<Value> {
         let mut rows: Vec<(f64, Value)> = Vec::new();
         for (k, c) in cands.iter().enumerate() {
-            if verdicts[k] != Verdict::Kept {
-                continue;
-            }
-            let (from, to) = span_of(cands, verdicts, k);
-            rows.push((from, self.record(c, from, to, note)));
+            let again = match verdicts[k] {
+                Verdict::Kept => false,
+                Verdict::Repeat if c.how == "area" || c.structure_share > 0.0 => true,
+                _ => continue,
+            };
+            let (from, to) = spans[k];
+            rows.push((from, self.record(c, from, to, again, note)));
         }
         rows.sort_by(|a, b| a.0.total_cmp(&b.0));
         rows.into_iter().map(|(_, v)| v).collect()
     }
 
-    fn record(&self, c: &Candidate, from: f64, to: f64, note: &str) -> Value {
+    fn record(&self, c: &Candidate, from: f64, to: f64, again: bool, note: &str) -> Value {
         let f = &self.water[c.water];
         let is_river = f.kind == "river";
         let spoken = crossing_line(&f.name, is_river);
+        let silent = if again {
+            Some("named_before")
+        } else {
+            spoken.reason()
+        };
         let mut how = String::new();
         if c.how == "area" {
             let _ = write!(
                 how,
-                "span is where the leg's archived road runs inside the area's outline, sampled \
-                 every {} m; shore to shore (the way round the shore is {:.1} times the road over \
-                 the water)",
+                "span is where the leg's archived road runs inside the area's outline (and any \
+                 touching unnamed water), sampled every {} m; shore to shore: the way round the \
+                 shore is {:.1} times the road over the water, and {:.0} percent of it has water \
+                 {} m to both sides",
                 geom::STEP_M,
-                c.shore_ratio.min(999.0)
+                c.shore_ratio.min(999.0),
+                c.both_sides * 100.0,
+                geom::SIDE_M
             );
         } else if to > from {
             let _ = write!(
@@ -581,7 +673,7 @@ impl Catalog {
             "at_mi" => round(from, 2),
             "lat" => round(c.lat, 5),
             "lon" => round(c.lon, 5),
-            "spoken" => spoken.line().unwrap_or(""),
+            "spoken" => if silent.is_some() { "" } else { spoken.line().unwrap_or("") },
             "water" => f.kind,
             "osm" => f.osm.as_str(),
             "source" => source.as_str(),
@@ -589,20 +681,10 @@ impl Catalog {
         if to - from >= 0.01 {
             obj.insert("to_mi", Value::from(round(to, 2)));
         }
-        if let Some(reason) = spoken.reason() {
+        if let Some(reason) = silent {
             obj.insert("silent", Value::from(reason));
         }
         Value::Object(obj)
-    }
-}
-
-/// A kept candidate's span: a line keeps the span of the area that holds it
-/// when that area became its span.
-fn span_of(cands: &[Candidate], verdicts: &[Verdict], k: usize) -> (f64, f64) {
-    let c = &cands[k];
-    match (c.how, c.inside) {
-        ("line", Some(a)) if matches!(verdicts[a], Verdict::SpanOf(_)) => c.span,
-        _ => (c.from_mi, c.to_mi),
     }
 }
 
@@ -636,7 +718,7 @@ fn table_row(id: &str, cat: &Catalog, c: &Candidate, v: &Verdict) -> String {
     let field = |s: &str| format!("\"{}\"", s.replace('"', "'"));
     let spoken = crossing_line(&f.name, f.kind == "river");
     format!(
-        "{},{},{},{},{},{},{},{},{:.3},{:.3},{:.3},{:.2},{:.2},{:.3},{},{},{},{},{:.5},{:.5}\n",
+        "{},{},{},{},{},{},{},{},{:.3},{:.3},{:.3},{:.2},{:.2},{:.2},{:.3},{},{},{},{},{:.5},{:.5}\n",
         field(id),
         f.kind,
         f.class().name(),
@@ -650,6 +732,7 @@ fn table_row(id: &str, cat: &Catalog, c: &Candidate, v: &Verdict) -> String {
         c.len_mi(),
         c.shore_ratio.min(999.0),
         c.structure_share,
+        c.both_sides,
         c.width_mi,
         v.key(),
         field(match v {
@@ -664,7 +747,7 @@ fn table_row(id: &str, cat: &Catalog, c: &Candidate, v: &Verdict) -> String {
 }
 
 pub const TABLE_HEADER: &str = "leg,kind,class,name,raw_name,name_en,osm,how,from_mi,to_mi,len_mi,\
-                                shore_ratio,structure_share,width_mi,verdict,other,kind_assumed,\
+                                shore_ratio,structure_share,both_sides,width_mi,verdict,other,kind_assumed,\
                                 spoken,lat,lon\n";
 
 pub fn main(argv: &[String]) -> Result<i32> {
@@ -678,6 +761,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
                 "snapshot",
                 "table",
                 "shore-ratio",
+                "both-sides",
                 "small-min-mi",
                 "merge-gap-mi",
             ],
@@ -692,6 +776,9 @@ pub fn main(argv: &[String]) -> Result<i32> {
     let rule = Rule {
         shore_ratio_min: args
             .number("shore-ratio", defaults.shore_ratio_min)
+            .map_err(|e| e.to_string())?,
+        both_sides_min: args
+            .number("both-sides", defaults.both_sides_min)
             .map_err(|e| e.to_string())?,
         small_min_mi: args
             .number("small-min-mi", defaults.small_min_mi)
@@ -723,11 +810,11 @@ pub fn main(argv: &[String]) -> Result<i32> {
         };
         let route = Route::new(line, leg_miles(leg));
         let cands = catalog.candidates(&route, &rule);
-        let verdicts = catalog.judge(&cands, &rule);
+        let (verdicts, spans) = catalog.judge(&cands, &rule);
         for (c, v) in cands.iter().zip(&verdicts) {
             table.push_str(&table_row(&id, &catalog, c, v));
         }
-        let records = catalog.records(&cands, &verdicts, &note);
+        let records = catalog.records(&cands, &verdicts, &spans, &note);
         placed += records.len();
         if only.is_some() {
             for r in &records {

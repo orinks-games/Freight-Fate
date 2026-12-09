@@ -38,8 +38,8 @@ const THE_LAST: &[&str] = &[
 ];
 /// Last words that take no article.
 const BARE_LAST: &[&str] = &[
-    "lake", "bay", "sound", "harbor", "harbour", "inlet", "creek", "bayou", "lagoon", "pond",
-    "cove",
+    "lake", "lakes", "bay", "sound", "harbor", "harbour", "inlet", "creek", "bayou", "lagoon",
+    "pond", "cove",
 ];
 /// Openings that take "the".
 const THE_FIRST: &[&str] = &["bay of ", "gulf of ", "strait of ", "straits of "];

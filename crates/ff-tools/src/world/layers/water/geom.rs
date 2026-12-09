@@ -222,6 +222,50 @@ pub fn runs_over(area: &Area, samples: &[Sample], merge_gap_mi: f64) -> Vec<Shor
         .collect()
 }
 
+/// How far to each side of the road the wet test looks.
+pub const SIDE_M: f64 = 60.0;
+
+/// The share of samples from `from_mi` to `to_mi` with water on both sides:
+/// the points [`SIDE_M`] left and right of the road each lie inside one of
+/// `areas`. A road over a lake, or on a causeway across it, has water on
+/// both sides; a road along the shore has land on one. This holds where
+/// the outline cannot: a bay closed off along the bridge itself (the road
+/// then runs along the outline, with the bay on one side and the next
+/// water on the other).
+pub fn both_sides_wet(areas: &[&Area], samples: &[Sample], from_mi: f64, to_mi: f64) -> f64 {
+    let wet = |lat: f64, lon: f64| areas.iter().any(|a| a.contains(lat, lon));
+    let (mut yes, mut all) = (0usize, 0usize);
+    for k in 0..samples.len() {
+        let s = samples[k];
+        if s.mi < from_mi || s.mi > to_mi {
+            continue;
+        }
+        let a = samples[k.saturating_sub(1)];
+        let b = samples[(k + 1).min(samples.len() - 1)];
+        let coslat = s.lat.to_radians().cos();
+        let (dx, dy) = (
+            (b.lon - a.lon) * coslat * 111_320.0,
+            (b.lat - a.lat) * 110_540.0,
+        );
+        let len = (dx * dx + dy * dy).sqrt();
+        if len == 0.0 {
+            continue;
+        }
+        // Unit normal, back to degrees.
+        let (nx, ny) = (-dy / len * SIDE_M, dx / len * SIDE_M);
+        let (dlon, dlat) = (nx / (coslat * 111_320.0), ny / 110_540.0);
+        all += 1;
+        if wet(s.lat + dlat, s.lon + dlon) && wet(s.lat - dlat, s.lon - dlon) {
+            yes += 1;
+        }
+    }
+    if all == 0 {
+        0.0
+    } else {
+        yes as f64 / all as f64
+    }
+}
+
 /// Where the road crosses a line, every time: leg miles and position.
 pub fn line_crossings(
     points: &[(f64, f64)],

@@ -58,7 +58,8 @@ pub fn kind_from_name(name: &str) -> Option<&'static str> {
         "cove" => "cove",
         "passage" => "passage",
         "pond" => "pond",
-        "creek" | "brook" | "run" | "kill" => "creek",
+        "creek" | "brook" | "run" | "kill" | "branch" | "slough" | "draw" | "wash" | "arroyo"
+        | "ditch" | "drain" => "creek",
         "bayou" => "bayou",
         "canal" => "canal",
         "channel" => "channel",
