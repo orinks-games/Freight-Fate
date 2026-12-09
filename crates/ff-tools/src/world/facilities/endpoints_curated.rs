@@ -445,4 +445,35 @@ mod tests {
         );
         assert_eq!(row.get("source_ref").and_then(Value::as_str), Some("way/4"));
     }
+
+    #[test]
+    fn sourdough_express_is_never_moved_onto_sourdough_fuel() {
+        let mut t = target("Sourdough Express Fairbanks Terminal");
+        t.city = "fairbanks_ak_us".into();
+        t.lat = 64.84;
+        t.lon = -147.75;
+        let swept = Value::Object(crate::pyobj! {
+            "endpoint_name" => "Sourdough Bulk Fuel Depot", "source_backed" => true,
+        });
+        let obj = |r: &str, name: &str, lat: f64| NamedObject {
+            source_ref: r.into(),
+            name: name.into(),
+            owner: String::new(),
+            lat,
+            lon: -147.75,
+        };
+        let fuel = vec![
+            obj("way/1", "Sourdough Bulk Fuel Depot", 64.841),
+            obj("node/2", "Sourdough Fuel", 64.842),
+        ];
+        let row = curated_row(&t, &swept, &fuel, "2026-12-09");
+        assert_eq!(row.get("fallback"), Some(&Value::Bool(true)));
+        let why = row.get("fallback_reason").and_then(Value::as_str).unwrap();
+        assert!(why.contains("Sourdough Bulk Fuel Depot"), "{why}");
+        // Its own object, once mapped, is the one used.
+        let mut both = fuel.clone();
+        both.push(obj("way/3", "Sourdough Express", 64.845));
+        let row = curated_row(&t, &swept, &both, "2026-12-09");
+        assert_eq!(row.get("source_ref").and_then(Value::as_str), Some("way/3"));
+    }
 }

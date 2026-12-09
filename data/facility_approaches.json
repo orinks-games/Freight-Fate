@@ -484267,6 +484267,76 @@
       "turn_level": false,
       "yard_hint": false
     },
+    "hearst-on-ca:lumber_paper:columbia-forest-products-hearst-plywood-mill-225-prince-street-east": {
+      "approach_road": "3 Street",
+      "city": "hearst_on_ca",
+      "dock_hint": false,
+      "endpoint_name": "Columbia Forest Products Hearst Plywood Mill (225 Prince Street East)",
+      "endpoint_source_backed": false,
+      "estimated": true,
+      "facility_id": "hearst-on-ca:lumber_paper:columbia-forest-products-hearst-plywood-mill-225-prince-street-east",
+      "facility_name": "Columbia Forest Products Hearst Plywood Mill (225 Prince Street East)",
+      "facility_type": "lumber_paper",
+      "fallback": true,
+      "fallback_reason": "Facility endpoint is representative fallback, so source-backed routing is not claimed.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": false,
+      "representative_fallback": true,
+      "road_snapped": false,
+      "route_failure": "",
+      "segments": [
+        {
+          "cue": "Use 3 Street for the facility approach.",
+          "miles": 2.1,
+          "road": "3 Street",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Representative fallback for Columbia Forest Products Hearst Plywood Mill (225 Prince Street East) in hearst_on_ca; not a claim about a specific real-world shipper, gate, yard, or dock.",
+      "source_type": "facility_approach_fallback",
+      "state": "Ontario",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false,
+      "yard_hint": false
+    },
+    "hearst-on-ca:lumber_paper:greenfirst-hearst-sawmill-67-fontaine-drive": {
+      "approach_road": "Fontaine Drive",
+      "city": "hearst_on_ca",
+      "dock_hint": false,
+      "endpoint_name": "GreenFirst Hearst Sawmill (67 Fontaine Drive)",
+      "endpoint_source_backed": false,
+      "estimated": true,
+      "facility_id": "hearst-on-ca:lumber_paper:greenfirst-hearst-sawmill-67-fontaine-drive",
+      "facility_name": "GreenFirst Hearst Sawmill (67 Fontaine Drive)",
+      "facility_type": "lumber_paper",
+      "fallback": true,
+      "fallback_reason": "Facility endpoint is representative fallback, so source-backed routing is not claimed.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": false,
+      "representative_fallback": true,
+      "road_snapped": false,
+      "route_failure": "",
+      "segments": [
+        {
+          "cue": "Use Fontaine Drive for the facility approach.",
+          "miles": 2.1,
+          "road": "Fontaine Drive",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Representative fallback for GreenFirst Hearst Sawmill (67 Fontaine Drive) in hearst_on_ca; not a claim about a specific real-world shipper, gate, yard, or dock.",
+      "source_type": "facility_approach_fallback",
+      "state": "Ontario",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false,
+      "yard_hint": false
+    },
     "hearst-on-ca:manufacturing_plant:hearst-manufacturing-plant": {
       "approach_road": "a service road",
       "city": "hearst_on_ca",
@@ -535309,6 +535379,143 @@
       "turn_level": false,
       "yard_hint": false
     },
+    "juneau-ak-us:construction_materials_yard:the-home-depot-juneau-5201-commercial-boulevard": {
+      "approach_road": "West 9th Street",
+      "city": "juneau_ak_us",
+      "dock_hint": false,
+      "driveway": {
+        "at_mi": 5.75,
+        "kind": "service_road",
+        "lat": 58.3577744,
+        "lon": -134.4789228,
+        "node": 11381378672,
+        "source": "derived from OpenStreetMap road class: the first node of the chain's final run of highway=service or access=private ways; no property line is mapped"
+      },
+      "endpoint_name": "The Home Depot",
+      "endpoint_source_backed": true,
+      "estimated": false,
+      "exit_chains": [],
+      "exit_chains_failed": [],
+      "facility_id": "juneau-ak-us:construction_materials_yard:the-home-depot-juneau-5201-commercial-boulevard",
+      "facility_name": "The Home Depot Juneau (5201 Commercial Boulevard)",
+      "facility_type": "construction_materials_yard",
+      "fallback": false,
+      "fallback_reason": "",
+      "final_hint": "Route reaches the sourced facility vicinity; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": true,
+      "representative_fallback": false,
+      "road_snapped": true,
+      "route_failure": "",
+      "segments": [
+        {
+          "controls": [],
+          "cue": "Start on West 9th Street.",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.07,
+          "road": "West 9th Street",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        },
+        {
+          "controls": [],
+          "cue": "Turn right onto Glacier Avenue.",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.89,
+          "road": "Glacier Avenue",
+          "speed_mph": 25.0,
+          "turn_deg": 89.0
+        },
+        {
+          "controls": [],
+          "cue": "Continue onto Glacier Highway.",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.94,
+          "road": "Glacier Highway",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        },
+        {
+          "controls": [],
+          "cue": "Continue onto Egan Drive (AK 7).",
+          "limit_mph": 55.0,
+          "limit_source": "read",
+          "miles": 0.94,
+          "road": "Egan Drive (AK 7)",
+          "speed_mph": 55.0,
+          "turn_deg": 0.0
+        },
+        {
+          "controls": [],
+          "cue": "Turn right onto Glacier Highway.",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 2.25,
+          "road": "Glacier Highway",
+          "speed_mph": 25.0,
+          "turn_deg": 42.9
+        },
+        {
+          "controls": [
+            {
+              "at_mi": 0.0,
+              "kind": "signal"
+            }
+          ],
+          "cue": "Turn right onto Anka Street.",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.13,
+          "road": "Anka Street",
+          "speed_mph": 25.0,
+          "turn_deg": 56.9
+        },
+        {
+          "controls": [],
+          "cue": "Turn right onto Commercial Boulevard.",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.53,
+          "road": "Commercial Boulevard",
+          "speed_mph": 25.0,
+          "turn_deg": 56.8
+        },
+        {
+          "controls": [],
+          "cue": "Turn left onto a service road.",
+          "limit_mph": 15.0,
+          "limit_source": "assumed",
+          "miles": 0.17,
+          "road": "a service road",
+          "speed_mph": 15.0,
+          "turn_deg": 45.0
+        }
+      ],
+      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for juneau_ak_us, Alaska; matched to construction_materials_yard by the object the curated site's own source note cites (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-12-09.",
+      "source_type": "osm_local_road_graph",
+      "state": "Alaska",
+      "street_counts": {
+        "ambiguous": 0,
+        "conflicts": 0,
+        "controlled": 1,
+        "crosses_town_line": 3,
+        "intersections": 36,
+        "street_edges": 316
+      },
+      "target_type": "facility",
+      "total_miles": 5.92,
+      "turn_level": true,
+      "yard_hint": false
+    },
     "juneau-ak-us:food_processor:alaska-glacier-seafoods-juneau": {
       "approach_road": "Glacier Highway",
       "city": "juneau_ak_us",
@@ -546472,6 +546679,76 @@
       "turn_level": false,
       "yard_hint": false
     },
+    "kapuskasing-on-ca:lumber_paper:greenfirst-kapuskasing-sawmill-1-government-road": {
+      "approach_road": "Millview Road",
+      "city": "kapuskasing_on_ca",
+      "dock_hint": false,
+      "endpoint_name": "GreenFirst Kapuskasing Sawmill (1 Government Road)",
+      "endpoint_source_backed": false,
+      "estimated": true,
+      "facility_id": "kapuskasing-on-ca:lumber_paper:greenfirst-kapuskasing-sawmill-1-government-road",
+      "facility_name": "GreenFirst Kapuskasing Sawmill (1 Government Road)",
+      "facility_type": "lumber_paper",
+      "fallback": true,
+      "fallback_reason": "Facility endpoint is representative fallback, so source-backed routing is not claimed.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": false,
+      "representative_fallback": true,
+      "road_snapped": false,
+      "route_failure": "",
+      "segments": [
+        {
+          "cue": "Use Millview Road for the facility approach.",
+          "miles": 2.1,
+          "road": "Millview Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Representative fallback for GreenFirst Kapuskasing Sawmill (1 Government Road) in kapuskasing_on_ca; not a claim about a specific real-world shipper, gate, yard, or dock.",
+      "source_type": "facility_approach_fallback",
+      "state": "Ontario",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false,
+      "yard_hint": false
+    },
+    "kapuskasing-on-ca:lumber_paper:kap-paper-mill-1-government-road": {
+      "approach_road": "Millview Road",
+      "city": "kapuskasing_on_ca",
+      "dock_hint": false,
+      "endpoint_name": "Kap Paper Mill (1 Government Road)",
+      "endpoint_source_backed": false,
+      "estimated": true,
+      "facility_id": "kapuskasing-on-ca:lumber_paper:kap-paper-mill-1-government-road",
+      "facility_name": "Kap Paper Mill (1 Government Road)",
+      "facility_type": "lumber_paper",
+      "fallback": true,
+      "fallback_reason": "Facility endpoint is representative fallback, so source-backed routing is not claimed.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": false,
+      "representative_fallback": true,
+      "road_snapped": false,
+      "route_failure": "",
+      "segments": [
+        {
+          "cue": "Use Millview Road for the facility approach.",
+          "miles": 2.1,
+          "road": "Millview Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Representative fallback for Kap Paper Mill (1 Government Road) in kapuskasing_on_ca; not a claim about a specific real-world shipper, gate, yard, or dock.",
+      "source_type": "facility_approach_fallback",
+      "state": "Ontario",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false,
+      "yard_hint": false
+    },
     "kapuskasing-on-ca:manufacturing_plant:kapuskasing-manufacturing-plant": {
       "approach_road": "a service road",
       "city": "kapuskasing_on_ca",
@@ -548668,6 +548945,41 @@
       "turn_level": false,
       "yard_hint": false
     },
+    "kenora-on-ca:cross_dock:gardewine-kenora-terminal-912-fifth-street-south": {
+      "approach_road": "Highway 17 (17)",
+      "city": "kenora_on_ca",
+      "dock_hint": false,
+      "endpoint_name": "Gardewine Kenora Terminal (912 Fifth Street South)",
+      "endpoint_source_backed": false,
+      "estimated": true,
+      "facility_id": "kenora-on-ca:cross_dock:gardewine-kenora-terminal-912-fifth-street-south",
+      "facility_name": "Gardewine Kenora Terminal (912 Fifth Street South)",
+      "facility_type": "cross_dock",
+      "fallback": true,
+      "fallback_reason": "Facility endpoint is representative fallback, so source-backed routing is not claimed.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": false,
+      "representative_fallback": true,
+      "road_snapped": false,
+      "route_failure": "",
+      "segments": [
+        {
+          "cue": "Use Highway 17 (17) for the facility approach.",
+          "miles": 2.1,
+          "road": "Highway 17 (17)",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Representative fallback for Gardewine Kenora Terminal (912 Fifth Street South) in kenora_on_ca; not a claim about a specific real-world shipper, gate, yard, or dock.",
+      "source_type": "facility_approach_fallback",
+      "state": "Ontario",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false,
+      "yard_hint": false
+    },
     "kenora-on-ca:cross_dock:kenora-cross-dock": {
       "approach_road": "a service road",
       "city": "kenora_on_ca",
@@ -548910,6 +549222,41 @@
       "state": "Ontario",
       "target_type": "facility",
       "total_miles": 2.5,
+      "turn_level": false,
+      "yard_hint": false
+    },
+    "kenora-on-ca:lumber_paper:weyerhaeuser-kenora-timberstrand-mill-1000-jones-road": {
+      "approach_road": "Jones Road",
+      "city": "kenora_on_ca",
+      "dock_hint": false,
+      "endpoint_name": "Weyerhaeuser Kenora TimberStrand Mill (1000 Jones Road)",
+      "endpoint_source_backed": false,
+      "estimated": true,
+      "facility_id": "kenora-on-ca:lumber_paper:weyerhaeuser-kenora-timberstrand-mill-1000-jones-road",
+      "facility_name": "Weyerhaeuser Kenora TimberStrand Mill (1000 Jones Road)",
+      "facility_type": "lumber_paper",
+      "fallback": true,
+      "fallback_reason": "Facility endpoint is representative fallback, so source-backed routing is not claimed.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": false,
+      "representative_fallback": true,
+      "road_snapped": false,
+      "route_failure": "",
+      "segments": [
+        {
+          "cue": "Use Jones Road for the facility approach.",
+          "miles": 6.9,
+          "road": "Jones Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Representative fallback for Weyerhaeuser Kenora TimberStrand Mill (1000 Jones Road) in kenora_on_ca; not a claim about a specific real-world shipper, gate, yard, or dock.",
+      "source_type": "facility_approach_fallback",
+      "state": "Ontario",
+      "target_type": "facility",
+      "total_miles": 6.9,
       "turn_level": false,
       "yard_hint": false
     },
@@ -1134867,6 +1135214,41 @@
       "turn_level": true,
       "yard_hint": false
     },
+    "thompson-mb-ca:cross_dock:gardewine-thompson-terminal-136-hayes-road": {
+      "approach_road": "Hayes Road",
+      "city": "thompson_mb_ca",
+      "dock_hint": false,
+      "endpoint_name": "Gardewine Thompson Terminal (136 Hayes Road)",
+      "endpoint_source_backed": false,
+      "estimated": true,
+      "facility_id": "thompson-mb-ca:cross_dock:gardewine-thompson-terminal-136-hayes-road",
+      "facility_name": "Gardewine Thompson Terminal (136 Hayes Road)",
+      "facility_type": "cross_dock",
+      "fallback": true,
+      "fallback_reason": "Facility endpoint is representative fallback, so source-backed routing is not claimed.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": false,
+      "representative_fallback": true,
+      "road_snapped": false,
+      "route_failure": "",
+      "segments": [
+        {
+          "cue": "Use Hayes Road for the facility approach.",
+          "miles": 2.1,
+          "road": "Hayes Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Representative fallback for Gardewine Thompson Terminal (136 Hayes Road) in thompson_mb_ca; not a claim about a specific real-world shipper, gate, yard, or dock.",
+      "source_type": "facility_approach_fallback",
+      "state": "Manitoba",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false,
+      "yard_hint": false
+    },
     "thompson-mb-ca:intermodal:cn-thompson-yard": {
       "approach_road": "Station Road",
       "city": "thompson_mb_ca",
@@ -1242655,48 +1243037,48 @@
     }
   },
   "coverage": {
-    "corners": 13160,
+    "corners": 13165,
     "corners_angle_assumed": 2441,
-    "corners_angle_read": 10719,
-    "corners_angle_read_ratio": 0.8145,
+    "corners_angle_read": 10724,
+    "corners_angle_read_ratio": 0.8146,
     "endpoint_screen_refused": 348,
-    "facilities": 5570,
+    "facilities": 5578,
     "gate_yard_dock_hints": 0,
     "nearest_road_fallback": 478,
-    "representative_fallback": 2220,
-    "road_snapped": 2872,
-    "source_backed_endpoints": 3350,
+    "representative_fallback": 2227,
+    "road_snapped": 2873,
+    "source_backed_endpoints": 3351,
     "stale_chain_kept": 41,
     "streets": {
       "default_chains": {
-        "chains": 2800,
+        "chains": 2801,
         "chains_matched_to_osm": 277,
         "chains_unmeasured": 394,
         "controls_by_kind": {
           "all_way_stop": 343,
           "give_way": 66,
-          "signal": 14230,
+          "signal": 14231,
           "stop": 659
         },
-        "driveways": 1469,
+        "driveways": 1470,
         "fill_miles_by_basis": {
-          "assumed_past_driveway": 254.51,
+          "assumed_past_driveway": 254.68,
           "assumed_rural": 17.34,
           "assumed_town": 560.34,
           "statutory_rural": 486.01,
-          "statutory_town": 2441.46
+          "statutory_town": 2446.27
         },
-        "intersections": 86504,
-        "intersections_with_control": 20935,
+        "intersections": 86540,
+        "intersections_with_control": 20936,
         "limit_miles": {
-          "assumed": 832.19,
-          "read": 3351.32,
-          "statutory": 2927.47
+          "assumed": 832.36,
+          "read": 3352.26,
+          "statutory": 2932.28
         },
         "limit_mph_miles": {
           "10.0": 3.45,
-          "15.0": 268.06,
-          "20.0": 192.91,
+          "15.0": 268.23,
+          "20.0": 197.72,
           "25.0": 1685.02,
           "30.0": 1914.42,
           "31.07": 217.13,
@@ -1242706,19 +1243088,19 @@
           "49.71": 130.55,
           "5.0": 1.04,
           "50.0": 154.96,
-          "55.0": 464.86,
+          "55.0": 465.8,
           "60.0": 45.81,
           "65.0": 65.75,
           "70.0": 28.35,
           "75.0": 8.69
         },
-        "limit_read_ratio": 0.4713,
+        "limit_read_ratio": 0.471,
         "screen_ambiguous_stop_on_intersection_node": 373,
         "screen_read_limit_not_multiple_of_5": 0,
         "screen_signal_and_sign_at_one_intersection": 36,
-        "segments_crossing_town_line": 525,
-        "turns": 11195,
-        "turns_with_control": 2860,
+        "segments_crossing_town_line": 528,
+        "turns": 11200,
+        "turns_with_control": 2861,
         "unmeasured_why": {
           "no_path_with_these_streets": 270,
           "stale_endpoint": 41,
@@ -1242788,21 +1243170,21 @@
         "unmeasured_why": {}
       }
     },
-    "turn_level": 2800
+    "turn_level": 2801
   },
   "generated": {
     "accessed": "2026-06-27",
     "canada": {
-      "accessed": "2026-12-01",
-      "attempted": 1,
-      "extract_date": "2026-11-27",
-      "facilities": 1,
+      "accessed": "2026-12-09",
+      "attempted": 0,
+      "extract_date": "",
+      "facilities": 7,
       "family": "Facility street chains and labelled fallbacks, one row per facility with an endpoint row and a local approach row",
       "provinces": [
+        "Manitoba",
         "Ontario"
       ],
       "skipped_no_input_rows": 0,
-      "town_boundary": "Statistics Canada 2021 Census Population Centres (digital boundary file lpc_000a21a_e) as the stand-in for a built-up district",
       "turn_level": 0
     },
     "family": "OpenStreetMap local Geofabrik extracts plus checked-in facility endpoints",
@@ -1242810,7 +1243192,7 @@
     "max_route_mi": 18.0,
     "merge": {
       "accessed": "2026-12-09",
-      "added": 59,
+      "added": 1,
       "batch_states": [
         "Alaska"
       ],
@@ -1242900,16 +1243282,16 @@
     },
     "us": {
       "accessed": "2026-12-09",
-      "attempted": 22,
-      "extract_date": "2026-11-30",
-      "facilities": 59,
+      "attempted": 1,
+      "extract_date": "",
+      "facilities": 1,
       "family": "Facility street chains and labelled fallbacks, one row per facility with an endpoint row and a local approach row",
       "provinces": [
         "Alaska"
       ],
       "skipped_no_input_rows": 0,
       "town_boundary": "the boundary the state's code keys on: Census 2020 Urban Areas (TIGER/Line 2023 UAC20) as the stand-in for a built-up district, or the incorporated places of the Census 2023 cartographic boundary file (1:500,000) as the corporate limits",
-      "turn_level": 17
+      "turn_level": 1
     }
   },
   "sources": [
@@ -1242923,7 +1243305,7 @@
     {
       "available": true,
       "bytes": 388944965,
-      "extract_date": "2026-11-30",
+      "extract_date": "",
       "file": "/home/user/cut/x2/alaska.osm.pbf",
       "modified": 1796844333.1287389,
       "state": "Alaska"

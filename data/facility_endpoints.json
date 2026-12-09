@@ -33,15 +33,15 @@
       },
       "construction_materials_yard": {
         "fallback": 48,
-        "screen_passed": 26,
-        "source_backed": 26,
-        "total": 74
+        "screen_passed": 27,
+        "source_backed": 27,
+        "total": 75
       },
       "cross_dock": {
-        "fallback": 108,
+        "fallback": 110,
         "screen_passed": 390,
         "source_backed": 525,
-        "total": 633
+        "total": 635
       },
       "distribution": {
         "fallback": 4,
@@ -98,10 +98,10 @@
         "total": 280
       },
       "lumber_paper": {
-        "fallback": 60,
+        "fallback": 65,
         "screen_passed": 49,
         "source_backed": 49,
-        "total": 109
+        "total": 114
       },
       "manufacturing": {
         "fallback": 0,
@@ -182,17 +182,17 @@
         "total": 38
       }
     },
-    "facilities": 5570,
-    "fallback": 2220,
+    "facilities": 5578,
+    "fallback": 2227,
     "gate_yard_dock_hints": 0,
     "nearest_road_context": 0,
     "screen": {
       "not_screened": 0,
-      "passed": 2521,
+      "passed": 2522,
       "refused": 829,
       "trade_assumed": 216
     },
-    "source_backed": 3350,
+    "source_backed": 3351,
     "turn_level_geometry": 0
   },
   "endpoints": {
@@ -53814,6 +53814,54 @@
       "turn_level_geometry": false,
       "yard_hint": false
     },
+    "hearst-on-ca:lumber_paper:columbia-forest-products-hearst-plywood-mill-225-prince-street-east": {
+      "approach_miles": 0.0,
+      "approach_road": "",
+      "city": "hearst_on_ca",
+      "dock_hint": false,
+      "endpoint_name": "Columbia Forest Products Hearst Plywood Mill (225 Prince Street East)",
+      "facility_id": "hearst-on-ca:lumber_paper:columbia-forest-products-hearst-plywood-mill-225-prince-street-east",
+      "facility_name": "Columbia Forest Products Hearst Plywood Mill (225 Prince Street East)",
+      "facility_type": "lumber_paper",
+      "fallback": true,
+      "fallback_reason": "Curated site: no mapped object within 1 mile of the pin carries its name.",
+      "gate_hint": false,
+      "lat": 49.68502,
+      "lon": -83.64989,
+      "mapping": "",
+      "nearest_road_context": false,
+      "source_backed": false,
+      "source_note": "Representative fallback for Columbia Forest Products Hearst Plywood Mill (225 Prince Street East) in hearst_on_ca; not a claim about a specific real-world shipper, gate, yard, or dock.",
+      "source_ref": "",
+      "source_type": "representative_fallback",
+      "state": "Ontario",
+      "turn_level_geometry": false,
+      "yard_hint": false
+    },
+    "hearst-on-ca:lumber_paper:greenfirst-hearst-sawmill-67-fontaine-drive": {
+      "approach_miles": 0.0,
+      "approach_road": "",
+      "city": "hearst_on_ca",
+      "dock_hint": false,
+      "endpoint_name": "GreenFirst Hearst Sawmill (67 Fontaine Drive)",
+      "facility_id": "hearst-on-ca:lumber_paper:greenfirst-hearst-sawmill-67-fontaine-drive",
+      "facility_name": "GreenFirst Hearst Sawmill (67 Fontaine Drive)",
+      "facility_type": "lumber_paper",
+      "fallback": true,
+      "fallback_reason": "Curated site: no mapped object within 1 mile of the pin carries its name.",
+      "gate_hint": false,
+      "lat": 49.69252,
+      "lon": -83.6667,
+      "mapping": "",
+      "nearest_road_context": false,
+      "source_backed": false,
+      "source_note": "Representative fallback for GreenFirst Hearst Sawmill (67 Fontaine Drive) in hearst_on_ca; not a claim about a specific real-world shipper, gate, yard, or dock.",
+      "source_ref": "",
+      "source_type": "representative_fallback",
+      "state": "Ontario",
+      "turn_level_geometry": false,
+      "yard_hint": false
+    },
     "hearst-on-ca:manufacturing_plant:hearst-manufacturing-plant": {
       "approach_miles": 0.0,
       "approach_road": "",
@@ -60943,6 +60991,32 @@
       "turn_level_geometry": false,
       "yard_hint": false
     },
+    "juneau-ak-us:construction_materials_yard:the-home-depot-juneau-5201-commercial-boulevard": {
+      "approach_miles": 2.1,
+      "approach_road": "local facility access road",
+      "city": "juneau_ak_us",
+      "dock_hint": false,
+      "endpoint_name": "The Home Depot",
+      "endpoint_screen": "passed",
+      "facility_id": "juneau-ak-us:construction_materials_yard:the-home-depot-juneau-5201-commercial-boulevard",
+      "facility_name": "The Home Depot Juneau (5201 Commercial Boulevard)",
+      "facility_type": "construction_materials_yard",
+      "fallback": false,
+      "fallback_reason": "",
+      "gate_hint": false,
+      "lat": 58.359174,
+      "lon": -134.478856,
+      "mapping": "the object the curated site's own source note cites",
+      "match_kind": "read",
+      "nearest_road_context": false,
+      "source_backed": true,
+      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for juneau_ak_us, Alaska; matched to construction_materials_yard by the object the curated site's own source note cites (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-12-09.",
+      "source_ref": "way/450914935",
+      "source_type": "osm_facility_endpoint",
+      "state": "Alaska",
+      "turn_level_geometry": false,
+      "yard_hint": false
+    },
     "juneau-ak-us:food_processor:alaska-glacier-seafoods-juneau": {
       "approach_miles": 2.1,
       "approach_road": "local facility access road",
@@ -62257,6 +62331,54 @@
       "turn_level_geometry": false,
       "yard_hint": false
     },
+    "kapuskasing-on-ca:lumber_paper:greenfirst-kapuskasing-sawmill-1-government-road": {
+      "approach_miles": 0.0,
+      "approach_road": "",
+      "city": "kapuskasing_on_ca",
+      "dock_hint": false,
+      "endpoint_name": "GreenFirst Kapuskasing Sawmill (1 Government Road)",
+      "facility_id": "kapuskasing-on-ca:lumber_paper:greenfirst-kapuskasing-sawmill-1-government-road",
+      "facility_name": "GreenFirst Kapuskasing Sawmill (1 Government Road)",
+      "facility_type": "lumber_paper",
+      "fallback": true,
+      "fallback_reason": "Curated site: no mapped object within 1 mile of the pin carries its name.",
+      "gate_hint": false,
+      "lat": 49.40688,
+      "lon": -82.42415,
+      "mapping": "",
+      "nearest_road_context": false,
+      "source_backed": false,
+      "source_note": "Representative fallback for GreenFirst Kapuskasing Sawmill (1 Government Road) in kapuskasing_on_ca; not a claim about a specific real-world shipper, gate, yard, or dock.",
+      "source_ref": "",
+      "source_type": "representative_fallback",
+      "state": "Ontario",
+      "turn_level_geometry": false,
+      "yard_hint": false
+    },
+    "kapuskasing-on-ca:lumber_paper:kap-paper-mill-1-government-road": {
+      "approach_miles": 0.0,
+      "approach_road": "",
+      "city": "kapuskasing_on_ca",
+      "dock_hint": false,
+      "endpoint_name": "Kap Paper Mill (1 Government Road)",
+      "facility_id": "kapuskasing-on-ca:lumber_paper:kap-paper-mill-1-government-road",
+      "facility_name": "Kap Paper Mill (1 Government Road)",
+      "facility_type": "lumber_paper",
+      "fallback": true,
+      "fallback_reason": "Curated site: no mapped object within 1 mile of the pin carries its name.",
+      "gate_hint": false,
+      "lat": 49.40895,
+      "lon": -82.42462,
+      "mapping": "",
+      "nearest_road_context": false,
+      "source_backed": false,
+      "source_note": "Representative fallback for Kap Paper Mill (1 Government Road) in kapuskasing_on_ca; not a claim about a specific real-world shipper, gate, yard, or dock.",
+      "source_ref": "",
+      "source_type": "representative_fallback",
+      "state": "Ontario",
+      "turn_level_geometry": false,
+      "yard_hint": false
+    },
     "kapuskasing-on-ca:manufacturing_plant:kapuskasing-manufacturing-plant": {
       "approach_miles": 0.0,
       "approach_road": "",
@@ -63001,6 +63123,30 @@
       "turn_level_geometry": false,
       "yard_hint": false
     },
+    "kenora-on-ca:cross_dock:gardewine-kenora-terminal-912-fifth-street-south": {
+      "approach_miles": 0.0,
+      "approach_road": "",
+      "city": "kenora_on_ca",
+      "dock_hint": false,
+      "endpoint_name": "Gardewine Kenora Terminal (912 Fifth Street South)",
+      "facility_id": "kenora-on-ca:cross_dock:gardewine-kenora-terminal-912-fifth-street-south",
+      "facility_name": "Gardewine Kenora Terminal (912 Fifth Street South)",
+      "facility_type": "cross_dock",
+      "fallback": true,
+      "fallback_reason": "Curated site: no mapped object within 1 mile of the pin carries its name.",
+      "gate_hint": false,
+      "lat": 49.76042,
+      "lon": -94.47598,
+      "mapping": "",
+      "nearest_road_context": false,
+      "source_backed": false,
+      "source_note": "Representative fallback for Gardewine Kenora Terminal (912 Fifth Street South) in kenora_on_ca; not a claim about a specific real-world shipper, gate, yard, or dock.",
+      "source_ref": "",
+      "source_type": "representative_fallback",
+      "state": "Ontario",
+      "turn_level_geometry": false,
+      "yard_hint": false
+    },
     "kenora-on-ca:cross_dock:kenora-cross-dock": {
       "approach_miles": 0.0,
       "approach_road": "",
@@ -63163,6 +63309,30 @@
       "nearest_road_context": false,
       "source_backed": false,
       "source_note": "Representative fallback for Kenora Intermodal Ramp in kenora_on_ca; not a claim about a specific real-world shipper, gate, yard, or dock.",
+      "source_ref": "",
+      "source_type": "representative_fallback",
+      "state": "Ontario",
+      "turn_level_geometry": false,
+      "yard_hint": false
+    },
+    "kenora-on-ca:lumber_paper:weyerhaeuser-kenora-timberstrand-mill-1000-jones-road": {
+      "approach_miles": 0.0,
+      "approach_road": "",
+      "city": "kenora_on_ca",
+      "dock_hint": false,
+      "endpoint_name": "Weyerhaeuser Kenora TimberStrand Mill (1000 Jones Road)",
+      "facility_id": "kenora-on-ca:lumber_paper:weyerhaeuser-kenora-timberstrand-mill-1000-jones-road",
+      "facility_name": "Weyerhaeuser Kenora TimberStrand Mill (1000 Jones Road)",
+      "facility_type": "lumber_paper",
+      "fallback": true,
+      "fallback_reason": "Curated site: no mapped object within 1 mile of the pin carries its name.",
+      "gate_hint": false,
+      "lat": 49.77938,
+      "lon": -94.36211,
+      "mapping": "",
+      "nearest_road_context": false,
+      "source_backed": false,
+      "source_note": "Representative fallback for Weyerhaeuser Kenora TimberStrand Mill (1000 Jones Road) in kenora_on_ca; not a claim about a specific real-world shipper, gate, yard, or dock.",
       "source_ref": "",
       "source_type": "representative_fallback",
       "state": "Ontario",
@@ -129537,6 +129707,30 @@
       "turn_level_geometry": false,
       "yard_hint": false
     },
+    "thompson-mb-ca:cross_dock:gardewine-thompson-terminal-136-hayes-road": {
+      "approach_miles": 0.0,
+      "approach_road": "",
+      "city": "thompson_mb_ca",
+      "dock_hint": false,
+      "endpoint_name": "Gardewine Thompson Terminal (136 Hayes Road)",
+      "facility_id": "thompson-mb-ca:cross_dock:gardewine-thompson-terminal-136-hayes-road",
+      "facility_name": "Gardewine Thompson Terminal (136 Hayes Road)",
+      "facility_type": "cross_dock",
+      "fallback": true,
+      "fallback_reason": "Curated site: no mapped object within 1 mile of the pin carries its name.",
+      "gate_hint": false,
+      "lat": 55.72975,
+      "lon": -97.86913,
+      "mapping": "",
+      "nearest_road_context": false,
+      "source_backed": false,
+      "source_note": "Representative fallback for Gardewine Thompson Terminal (136 Hayes Road) in thompson_mb_ca; not a claim about a specific real-world shipper, gate, yard, or dock.",
+      "source_ref": "",
+      "source_type": "representative_fallback",
+      "state": "Manitoba",
+      "turn_level_geometry": false,
+      "yard_hint": false
+    },
     "thompson-mb-ca:intermodal:cn-thompson-yard": {
       "approach_miles": 0.0,
       "approach_road": "",
@@ -146510,27 +146704,18 @@
   "generated": {
     "accessed": "2026-06-27",
     "canada": {
-      "accessed": "2026-12-01",
-      "extract_date": "2026-11-27",
-      "extract_file": "canada-latest.osm.pbf",
-      "facilities": 1240,
-      "fallback": 791,
-      "family": "OpenStreetMap Geofabrik Canada extract plus checked-in world facilities",
+      "accessed": "2026-12-09",
+      "extract_date": "2026-11-30",
+      "extract_file": "cities.osm.pbf",
+      "facilities": 7,
+      "fallback": 7,
+      "family": "OpenStreetMap extract plus checked-in world facilities",
       "provinces": [
-        "Alberta",
-        "British Columbia",
         "Manitoba",
-        "New Brunswick",
-        "Northwest Territories",
-        "Nova Scotia",
-        "Ontario",
-        "Prince Edward Island",
-        "Quebec",
-        "Saskatchewan",
-        "Yukon"
+        "Ontario"
       ],
       "radius_mi": 6.4,
-      "source_backed": 449
+      "source_backed": 0
     },
     "family": "OpenStreetMap local Geofabrik extracts plus checked-in world facilities",
     "gate_policy": "OSM facility polygons/points are endpoint evidence. Gate, yard, driveway, and dock hints stay false unless a future source explicitly provides them.",
@@ -146546,9 +146731,7 @@
     "resweep": {
       "accessed": "2026-12-09",
       "last_batch": {
-        "fallback_unfilled": 40,
-        "filled_fallback": 15,
-        "kept_passing": 4,
+        "fallback_unfilled": 1,
         "states": [
           "Alaska"
         ]
@@ -146625,14 +146808,14 @@
       "accessed": "2026-12-09",
       "extract_date": "2026-11-30",
       "extract_file": "alaska.osm.pbf",
-      "facilities": 59,
-      "fallback": 32,
+      "facilities": 1,
+      "fallback": 0,
       "family": "OpenStreetMap extract plus checked-in world facilities",
       "provinces": [
         "Alaska"
       ],
       "radius_mi": 6.4,
-      "source_backed": 27
+      "source_backed": 1
     }
   },
   "sources": [
@@ -146998,13 +147181,6 @@
       "bytes": 6501309050,
       "file": "E:/osm/canada-latest.osm.pbf",
       "modified": 1795894178.0958617,
-      "state": "Manitoba"
-    },
-    {
-      "available": true,
-      "bytes": 6501309050,
-      "file": "E:/osm/canada-latest.osm.pbf",
-      "modified": 1795894178.0958617,
       "state": "New Brunswick"
     },
     {
@@ -147020,13 +147196,6 @@
       "file": "E:/osm/canada-latest.osm.pbf",
       "modified": 1795894178.0958617,
       "state": "Nova Scotia"
-    },
-    {
-      "available": true,
-      "bytes": 6501309050,
-      "file": "E:/osm/canada-latest.osm.pbf",
-      "modified": 1795894178.0958617,
-      "state": "Ontario"
     },
     {
       "available": true,
@@ -147055,6 +147224,20 @@
       "file": "E:/osm/canada-latest.osm.pbf",
       "modified": 1795894178.0958617,
       "state": "Yukon"
+    },
+    {
+      "available": true,
+      "bytes": 1222362906,
+      "file": "/home/user/cut/x2/cities.osm.pbf",
+      "modified": 1796844333.1847389,
+      "state": "Manitoba"
+    },
+    {
+      "available": true,
+      "bytes": 1222362906,
+      "file": "/home/user/cut/x2/cities.osm.pbf",
+      "modified": 1796844333.1847389,
+      "state": "Ontario"
     },
     {
       "available": true,
