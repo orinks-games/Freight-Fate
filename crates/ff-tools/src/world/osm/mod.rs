@@ -32,8 +32,15 @@
 //! A leg is left as it is when it has no road to read along, when the
 //! extract has no posted way along it (the sweep never regresses a leg to
 //! the bare heuristic), or when a posting on it was set by hand (a `source`
-//! this tool, the Python bakes before it, or the Alcan scaffold's labelled
-//! placeholders did not write). Every such leg is counted in the report.
+//! this tool, the Python bakes before it, the Alcan scaffold's labelled
+//! placeholders or the corrections ledger did not write). Every such leg is
+//! counted in the report.
+//!
+//! A leg with a span in the corrections ledger
+//! (`world_source/corrections/speed_limits.jsonl`) is re-read like any
+//! other, then the ledger is applied again (see [`super::corrections`]), so
+//! a pin covers its span and never freezes the rest of the leg. The report
+//! says, per record, whether the fresh reading now agrees with the pin.
 //! Re-bake `world.ffdata` afterwards.
 
 pub mod bake;
@@ -49,6 +56,7 @@ use std::path::{Path, PathBuf};
 
 use sha2::{Digest, Sha256};
 
+use super::corrections::{self, apply as pin};
 use super::{load_world, save_world, source_root};
 use crate::cli::{Args, Spec};
 use crate::pyjson::{self, Object, Options, Value};
@@ -66,13 +74,16 @@ const DEFAULT_SNAPSHOT: &str = "Geofabrik extract";
 const OSM_SOURCE_PREFIX: &str = "OpenStreetMap maxspeed tags";
 
 /// Sources a re-read replaces: this tool's, the Python Alcan bake's (its
-/// read and its Alaska default), and the Alcan scaffold's placeholders,
-/// which all begin "Coarse". Anything else on a leg was set by hand.
+/// read and its Alaska default), the Alcan scaffold's placeholders, which
+/// all begin "Coarse", and the corrections ledger's, which the ledger
+/// writes back after the re-read. Anything else on a leg was set by hand.
 const REPLACEABLE_SOURCES: &[&str] = &[
     OSM_SOURCE_PREFIX,
     "Read from OpenStreetMap maxspeed",
     "Assumed 55 mph where no",
     "Coarse ",
+    pin::READ_PREFIX,
+    pin::ASSUMED_PREFIX,
 ];
 
 fn world_source_note(snapshot: &str, date: &str, road: &str) -> String {
@@ -99,7 +110,7 @@ fn selected(only: Option<&HashSet<String>>, id: &str) -> bool {
     only.is_none_or(|o| o.contains(id) || o.contains(&format!("{b}:{a}")))
 }
 
-fn leg_id(leg: &Value) -> String {
+pub(crate) fn leg_id(leg: &Value) -> String {
     let end = |k| leg.get(k).map(Value::py_str).unwrap_or_default();
     format!("{}:{}", end("from"), end("to"))
 }
@@ -126,7 +137,7 @@ fn short_hash(payload: &str) -> String {
     format!("sha256:{}", &hex::encode(digest)[..12])
 }
 
-fn jsonl(meta: Object, rows: &[Value]) -> String {
+pub(crate) fn jsonl(meta: Object, rows: &[Value]) -> String {
     let sorted = Options::compact().sorted();
     let payload: Vec<String> = rows.iter().map(|r| pyjson::dumps(r, &sorted)).collect();
     let payload = payload.join("\n");
@@ -141,7 +152,7 @@ fn jsonl(meta: Object, rows: &[Value]) -> String {
 }
 
 /// The `meta` object of an existing shard, without its `data_version`.
-fn existing_meta(path: &Path) -> Option<Object> {
+pub(crate) fn existing_meta(path: &Path) -> Option<Object> {
     let text = util::read_text_lf(path)?;
     let first = text.lines().next()?;
     let mut meta = pyjson::loads(first).ok()?.get("meta")?.as_object()?.clone();
@@ -150,7 +161,7 @@ fn existing_meta(path: &Path) -> Option<Object> {
 }
 
 /// Existing shard rows by leg id, so a partial run keeps the others.
-fn shard_rows(path: &Path) -> Result<BTreeMap<String, Vec<Value>>> {
+pub(crate) fn shard_rows(path: &Path) -> Result<BTreeMap<String, Vec<Value>>> {
     let mut out: BTreeMap<String, Vec<Value>> = BTreeMap::new();
     let Some(text) = util::read_text_lf(path) else {
         return Ok(out);
@@ -200,6 +211,8 @@ struct Tally {
     gaps: usize,
     hgv: usize,
     postings: usize,
+    pins: usize,
+    pins_agree: usize,
 }
 
 pub fn main(argv: &[String]) -> Result<i32> {
@@ -240,6 +253,9 @@ pub fn main(argv: &[String]) -> Result<i32> {
     let source = source_root();
     let gameplay_dirs = super::country::gameplay_dirs();
     let mut world = load_world(&source)?;
+    // Checked before the extract is read: a bad ledger stops the run early.
+    let ledger = corrections::ledger::load_limit_ledger(&source)?;
+    let pins = corrections::by_leg(&ledger);
     let lines = crate::world::country::load_archives()?;
     println!(
         "{} archived leg lines; reading {} extract(s) dated {date}",
@@ -297,6 +313,8 @@ pub fn main(argv: &[String]) -> Result<i32> {
     let note = world_source_note(&snapshot, &date, "the archived route");
     let valhalla_note = world_source_note(&snapshot, &date, route::SOURCE);
     let mut tally = Tally::default();
+    let mut pin_report: Vec<String> = Vec::new();
+    let mut pin_errors: Vec<String> = Vec::new();
     let mut full: BTreeMap<String, Vec<Value>> = BTreeMap::new();
     for (_, dir) in &gameplay_dirs {
         full.extend(shard_rows(&dir.join("speed_limits.jsonl"))?);
@@ -356,7 +374,26 @@ pub fn main(argv: &[String]) -> Result<i32> {
         tally.gaps += profile.iter().filter(|s| s.mph.is_none()).count();
         tally.hgv += profile.iter().filter(|s| s.hgv).count();
         tally.assumed += profile.iter().filter(|s| s.assumed.is_some()).count();
-        let rows = Value::Array(bake::world_rows(&profile, note));
+        let mut rows = bake::world_rows(&profile, note);
+        if let Some(recs) = pins.get(id.as_str()) {
+            for rec in recs {
+                let (agrees, text) = corrections::agreement_line(rec, &rows);
+                tally.pins += 1;
+                tally.pins_agree += usize::from(agrees);
+                pin_report.push(text);
+            }
+            if let Err(e) = corrections::apply_leg(
+                leg,
+                &mut rows,
+                full.get_mut(&id),
+                recs,
+                Some(line),
+                &canadian,
+            ) {
+                pin_errors.extend(e);
+            }
+        }
+        let rows = Value::Array(rows);
         let corridor = leg
             .as_object_mut()
             .ok_or_else(|| format!("{id} is not an object"))?
@@ -385,6 +422,24 @@ pub fn main(argv: &[String]) -> Result<i32> {
          coverage gaps; the anchor repair dropped {}. {} legs read along the Valhalla route.",
         tally.postings, tally.hgv, tally.assumed, tally.gaps, tally.repaired, tally.from_valhalla
     );
+    if tally.pins > 0 {
+        println!(
+            "Corrections ledger: {} pinned spans re-applied on re-read legs; OpenStreetMap now \
+             agrees with {} and still disagrees with {}.",
+            tally.pins,
+            tally.pins_agree,
+            tally.pins - tally.pins_agree
+        );
+        for line in &pin_report {
+            println!("{line}");
+        }
+    }
+    if !pin_errors.is_empty() {
+        return Err(format!(
+            "the corrections ledger does not fit the fresh reading; nothing was written:\n  {}",
+            pin_errors.join("\n  ")
+        ));
+    }
 
     // The screen reads the profiles just baked, on every leg.
     let views: Vec<screen::LegView> = world
@@ -610,4 +665,39 @@ pub fn main(argv: &[String]) -> Result<i32> {
         "Wrote the world source, world_data/ and the gameplay layers. Re-bake world.ffdata next."
     );
     Ok(0)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn leg(sources: &[&str]) -> Value {
+        let rows: Vec<String> = sources
+            .iter()
+            .enumerate()
+            .map(|(i, s)| {
+                format!(r#"{{"at_mi": {i}.0, "mph": 55, "source": "{s}", "hgv": false}}"#)
+            })
+            .collect();
+        pyjson::loads(&format!(
+            r#"{{"from": "a", "to": "b", "corridor": {{"speed_limits": [{}]}}}}"#,
+            rows.join(", ")
+        ))
+        .unwrap()
+    }
+
+    #[test]
+    fn a_ledger_posting_does_not_freeze_its_leg_and_a_hand_set_one_does() {
+        let osm = "OpenStreetMap maxspeed tags on the corridor highway ways";
+        assert!(!hand_set(&leg(&[osm])));
+        assert!(!hand_set(&leg(&[
+            osm,
+            "Agency read: ADOT, SpeedLimit_2025, read 2026-12-09."
+        ])));
+        assert!(!hand_set(&leg(&[
+            osm,
+            "Assumed (statute default): Arizona Revised Statutes, read 2026-12-09."
+        ])));
+        assert!(hand_set(&leg(&[osm, "Hand-set from a site survey"])));
+    }
 }

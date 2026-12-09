@@ -1,0 +1,30 @@
+# Legs that pass under a structure lower than a legal truck (13 ft 6 in),
+# waiting for a re-route. One line each: leg, mile, clearance in feet.
+# Checked 2026-12-09 against the National Bridge Inventory and the National
+# Tunnel Inventory; see data/world_source/corrections/restrictions.jsonl.
+# data_low_clearances fails when a record under 13.5 ft is missing here, and
+# when a line here no longer has its record: delete the line then. The list
+# only shrinks.
+albany_ga_us:tallahassee_fl_us 1.0 11.0
+albany_ga_us:tifton_ga_us 1.0 11.0
+albany_ga_us:valdosta_ga_us 1.0 11.0
+billings_mt_us:miles_city_mt_us 143.9 11.42
+bridgeport_ct_us:hartford_ct_us 17.5 13.42
+cedar_rapids_ia_us:davenport_ia_us 84.9 11.67
+champaign_il_us:indianapolis_in_us 126.4 12.92
+cincinnati_oh_us:indianapolis_in_us 111.1 13.42
+columbus_in_us:indianapolis_in_us 45.1 13.42
+columbus_oh_us:zanesville_oh_us 54.9 9.58
+cordele_ga_us:albany_ga_us 38.0 11.0
+davenport_ia_us:dubuque_ia_us 0.7 11.67
+emporia_ks_us:wichita_ks_us 89.8 12.75
+huntington_wv_us:charleston_wv_us 0.3 12.0
+indianapolis_in_us:bloomington_in_us 0.4 12.92
+indianapolis_in_us:st_louis_mo_us 0.4 12.92
+indianapolis_in_us:terre_haute_in_us 0.4 12.92
+longview_tx_us:texarkana_ar_us 89.1 13.33
+portland_me_us:montpelier_vt_us 111.9 13.42
+spokane_wa_us:coeur_d_alene_id_us 0.5 11.5
+springfield_ma_us:worcester_ma_us 0.7 12.17
+stillwater_ok_us:oklahoma_city_ok_us 67.2 11.92
+tyler_tx_us:texarkana_ar_us 115.1 13.33
