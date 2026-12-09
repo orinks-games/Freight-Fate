@@ -6477,18 +6477,22 @@
           "at_mi": 0.8
         },
         {
-          "name": "Fas Gas, Destruction Bay",
-          "type": "fuel_station",
+          "name": "Talbot Arm Motel, Destruction Bay",
+          "type": "travel_center",
           "actions": [
             "park",
             "save",
             "fuel",
-            "break"
+            "food",
+            "break",
+            "sleep"
           ],
           "services": [
             "parking",
             "diesel",
-            "gasoline"
+            "gasoline",
+            "food",
+            "restrooms"
           ],
           "parking": "limited",
           "directions": [
@@ -6496,8 +6500,8 @@
           ],
           "curation": "curated",
           "vehicle_access": "tractor_trailer",
-          "vehicle_access_basis": "assumed",
-          "source": "Position and diesel read from OSM way 376013233 (Fas Gas, fuel:diesel=yes, opening_hours=07:00-23:00), OpenStreetMap planet extract 2026-11-16. Year-round diesel in Destruction Bay: read from the Government of Yukon fuel price survey, which prices diesel there in February 2025 (https://yukon.ca/sites/default/files/2025-02/fin-yukon-fuel-price-survey-february-2025_0.pdf), April 2026 and July 2026; the survey names no station, so which station is derived from the OSM tags. Tractor-trailer access is assumed, because no source found says either way: freight on this highway moves by tractor-trailer, and its few diesel stations between the towns are where those trucks fuel. Parking capacity is not claimed. Leg mile projected onto the leg's road.",
+          "vehicle_access_basis": "read",
+          "source": "Position and diesel read from OSM way 376013233 (Fas Gas, fuel:diesel=yes, large_vehicles=yes, OpenStreetMap live API, read 2026-12-09), beside the Talbot Arm Motel (OSM way 376013245, rooms=32). Read from Bell's Alaska listing (https://www.bellsalaska.com/listing/talbot-arm-motel) and its Alaska Highway log (https://www.bellsalaska.com/roadlogs/alaska-highway-log.pdf), both read 2026-12-09: open year-round, 32 motel units, Fas Gas, diesel and propane, km 1684.5. Year-round diesel in Destruction Bay also read from the Government of Yukon fuel price survey. Tractor-trailer access read from the large_vehicles tag. The 10-hour stop is the motel, open all winter; truck parking capacity is not claimed. Leg mile projected onto the leg's road.",
           "at_mi": 65.7
         },
         {
@@ -6520,23 +6524,27 @@
           ],
           "curation": "curated",
           "vehicle_access": "tractor_trailer",
-          "vehicle_access_basis": "assumed",
-          "source": "Position and diesel read from OSM node 12007478131 (fuel:diesel=yes, opening_hours=24/7), OpenStreetMap planet extract 2026-11-16. Year-round diesel in Burwash Landing: read from the Government of Yukon fuel price survey, which prices diesel there in February 2025 (https://yukon.ca/sites/default/files/2025-02/fin-yukon-fuel-price-survey-february-2025_0.pdf), April 2026 and July 2026; the survey names no station, so which station is derived from the OSM tags. Tractor-trailer access is assumed, because no source found says either way: freight on this highway moves by tractor-trailer, and its few diesel stations between the towns are where those trucks fuel. Parking capacity is not claimed. Leg mile projected onto the leg's road.",
+          "vehicle_access_basis": "read",
+          "source": "Position and diesel read from OSM node 12007478131 (fuel:diesel=yes, opening_hours=24/7), OpenStreetMap planet extract 2026-11-16. Year-round diesel in Burwash Landing: read from the Government of Yukon fuel price survey, which prices diesel there in February 2025 (https://yukon.ca/sites/default/files/2025-02/fin-yukon-fuel-price-survey-february-2025_0.pdf), April 2026 and July 2026; the survey names no station, so which station is derived from the OSM tags. Tractor-trailer access read from its large_vehicles=yes tag (OSM node 12007478131, OpenStreetMap live API, read 2026-12-09). Parking capacity is not claimed. Leg mile projected onto the leg's road.",
           "at_mi": 75.7
         },
         {
-          "name": "Fas Gas, Beaver Creek",
-          "type": "fuel_station",
+          "name": "1202 Motor Inn, Beaver Creek",
+          "type": "travel_center",
           "actions": [
             "park",
             "save",
             "fuel",
-            "break"
+            "food",
+            "break",
+            "sleep"
           ],
           "services": [
             "parking",
             "diesel",
-            "gasoline"
+            "gasoline",
+            "food",
+            "restrooms"
           ],
           "parking": "limited",
           "directions": [
@@ -6544,8 +6552,8 @@
           ],
           "curation": "curated",
           "vehicle_access": "tractor_trailer",
-          "vehicle_access_basis": "assumed",
-          "source": "Position and diesel read from OSM node 12010033873 (Fas Gas, fuel:diesel=yes), OpenStreetMap planet extract 2026-11-16. Year-round diesel in Beaver Creek: read from the Government of Yukon fuel price survey, which prices diesel there in February 2025 (https://yukon.ca/sites/default/files/2025-02/fin-yukon-fuel-price-survey-february-2025_0.pdf), April 2026 and July 2026; the survey names no station, so which station is derived from the OSM tags. Tractor-trailer access is assumed, because no source found says either way: freight on this highway moves by tractor-trailer, and its few diesel stations between the towns are where those trucks fuel. Parking capacity is not claimed. Leg mile projected onto the leg's road.",
+          "vehicle_access_basis": "read",
+          "source": "Position and diesel read from OSM node 12010033873 (Fas Gas Beaver Creek, fuel:diesel=yes, large_vehicles=yes, OpenStreetMap live API, read 2026-12-09), at the 1202 Motor Inn (OSM way 159005243). Read from Travel Yukon's listing (https://www.travelyukon.com/en/see-and-do/experience-providers/1202-motor-inn, read 2026-12-09): open year round, diesel, motel rooms and a restaurant, at Alaska Highway mile 1202, and \"an institution for truckers\". Year-round diesel in Beaver Creek also read from the Government of Yukon fuel price survey (February 2025, April 2026, July 2026). Tractor-trailer access read from the listing and the large_vehicles tag. The 10-hour stop is the motel, open all winter; truck parking capacity is not claimed. Leg mile projected onto the leg's road.",
           "at_mi": 181.5
         },
         {
@@ -6568,8 +6576,8 @@
           ],
           "curation": "curated",
           "vehicle_access": "tractor_trailer",
-          "vehicle_access_basis": "assumed",
-          "source": "Position and diesel read from OSM way 455287948 (fuel:diesel=yes, opening_hours=24/7), OpenStreetMap planet extract 2026-11-16. Open 24/7 read from OSM; year round is assumed. Tractor-trailer access is assumed, because no source found says either way: freight on this highway moves by tractor-trailer, and its few diesel stations between the towns are where those trucks fuel. Parking capacity is not claimed. Leg mile projected onto the leg's road.",
+          "vehicle_access_basis": "read",
+          "source": "Position and diesel read from OSM way 455287948 (fuel:diesel=yes, opening_hours=24/7), OpenStreetMap planet extract 2026-11-16. Open 24/7 read from OSM; year round is assumed. Tractor-trailer access read from its large_vehicles=yes tag (OSM way 455287948, OpenStreetMap live API, read 2026-12-09). Parking capacity is not claimed. Leg mile projected onto the leg's road.",
           "at_mi": 242.0
         },
         {
@@ -11819,8 +11827,8 @@
           ],
           "curation": "curated",
           "vehicle_access": "tractor_trailer",
-          "vehicle_access_basis": "assumed",
-          "source": "Position and diesel read from OSM node 12173889431 (operator Liard Hot Springs Lodge, fuel:diesel=yes, opening_hours=08:00-20:00), OpenStreetMap planet extract 2026-11-16. Year round read from Public Services and Procurement Canada's Alaska Highway page (https://www.canada.ca/en/public-services-procurement/services/infrastructure-buildings/bridges-docks-dams/alaska-highway/information-motorists-trucking-traffic.html), which lists it for both summer and winter fuel as of July 2025. Tractor-trailer access is assumed, because no source found says either way: freight on this highway moves by tractor-trailer, and its few diesel stations between the towns are where those trucks fuel. Parking capacity is not claimed. Leg mile projected onto the leg's road.",
+          "vehicle_access_basis": "read",
+          "source": "Position and diesel read from OSM node 12173889431 (operator Liard Hot Springs Lodge, fuel:diesel=yes, opening_hours=08:00-20:00), OpenStreetMap planet extract 2026-11-16. Year round read from Public Services and Procurement Canada's Alaska Highway page (https://www.canada.ca/en/public-services-procurement/services/infrastructure-buildings/bridges-docks-dams/alaska-highway/information-motorists-trucking-traffic.html), which lists it for both summer and winter fuel as of July 2025. Tractor-trailer access read from its large_vehicles=yes tag (OSM node 12173889431, OpenStreetMap live API, read 2026-12-09). Parking capacity is not claimed. Leg mile projected onto the leg's road.",
           "at_mi": 129.2
         },
         {
@@ -11847,8 +11855,8 @@
           ],
           "curation": "curated",
           "vehicle_access": "tractor_trailer",
-          "vehicle_access_basis": "assumed",
-          "source": "Position and diesel read from OSM node 11380729463 (fuel:diesel=yes, opening_hours=07:00-23:00), OpenStreetMap planet extract 2026-11-16. Listed for winter fuel by Public Services and Procurement Canada's Alaska Highway page (as of July 2025). Year round read from the operator's pages: \"both gas stations are opened year-round\" (https://northernrockieslodge.squarespace.com/toadriver) and \"The hotel is open year round\" (https://northernrockieslodge.squarespace.com/hotelrooms). Tractor-trailer access is assumed, because no source found says either way: freight on this highway moves by tractor-trailer, and its few diesel stations between the towns are where those trucks fuel. Parking capacity is not claimed. Leg mile projected onto the leg's road.",
+          "vehicle_access_basis": "read",
+          "source": "Position and diesel read from OSM node 11380729463 (fuel:diesel=yes, opening_hours=07:00-23:00), OpenStreetMap planet extract 2026-11-16. Listed for winter fuel by Public Services and Procurement Canada's Alaska Highway page (as of July 2025). Year round read from the operator's pages: \"both gas stations are opened year-round\" (https://northernrockieslodge.squarespace.com/toadriver) and \"The hotel is open year round\" (https://northernrockieslodge.squarespace.com/hotelrooms). Tractor-trailer access read from its large_vehicles=yes tag (OSM node 11380729463, OpenStreetMap live API, read 2026-12-09). Parking capacity is not claimed. Leg mile projected onto the leg's road.",
           "at_mi": 164.3
         },
         {
@@ -14950,8 +14958,8 @@
           ],
           "curation": "curated",
           "vehicle_access": "tractor_trailer",
-          "vehicle_access_basis": "assumed",
-          "source": "Position and diesel read from OSM way 531709934 (fuel:diesel=yes, opening_hours=24/7, website nisutlintradingpost.ca), OpenStreetMap planet extract 2026-11-16. Year-round diesel in Teslin: read from the Government of Yukon fuel price survey, which prices diesel there in February 2025 (https://yukon.ca/sites/default/files/2025-02/fin-yukon-fuel-price-survey-february-2025_0.pdf), April 2026 and July 2026; the survey names no station, so which station is derived from the OSM tags. Tractor-trailer access is assumed, because no source found says either way: freight on this highway moves by tractor-trailer, and its few diesel stations between the towns are where those trucks fuel. Parking capacity is not claimed. Leg mile projected onto the leg's road.",
+          "vehicle_access_basis": "read",
+          "source": "Position and diesel read from OSM way 531709934 (fuel:diesel=yes, opening_hours=24/7, website nisutlintradingpost.ca), OpenStreetMap planet extract 2026-11-16. Year-round diesel in Teslin: read from the Government of Yukon fuel price survey, which prices diesel there in February 2025 (https://yukon.ca/sites/default/files/2025-02/fin-yukon-fuel-price-survey-february-2025_0.pdf), April 2026 and July 2026; the survey names no station, so which station is derived from the OSM tags. Tractor-trailer access read from its large_vehicles=yes tag (OSM way 531709934, OpenStreetMap live API, read 2026-12-09). Parking capacity is not claimed. Leg mile projected onto the leg's road.",
           "at_mi": 162.0
         },
         {
@@ -21626,8 +21634,8 @@
           ],
           "curation": "curated",
           "vehicle_access": "tractor_trailer",
-          "vehicle_access_basis": "assumed",
-          "source": "Position and diesel read from OSM way 531709934 (fuel:diesel=yes, opening_hours=24/7, website nisutlintradingpost.ca), OpenStreetMap planet extract 2026-11-16. Year-round diesel in Teslin: read from the Government of Yukon fuel price survey, which prices diesel there in February 2025 (https://yukon.ca/sites/default/files/2025-02/fin-yukon-fuel-price-survey-february-2025_0.pdf), April 2026 and July 2026; the survey names no station, so which station is derived from the OSM tags. Tractor-trailer access is assumed, because no source found says either way: freight on this highway moves by tractor-trailer, and its few diesel stations between the towns are where those trucks fuel. Parking capacity is not claimed. Leg mile projected onto the leg's road.",
+          "vehicle_access_basis": "read",
+          "source": "Position and diesel read from OSM way 531709934 (fuel:diesel=yes, opening_hours=24/7, website nisutlintradingpost.ca), OpenStreetMap planet extract 2026-11-16. Year-round diesel in Teslin: read from the Government of Yukon fuel price survey, which prices diesel there in February 2025 (https://yukon.ca/sites/default/files/2025-02/fin-yukon-fuel-price-survey-february-2025_0.pdf), April 2026 and July 2026; the survey names no station, so which station is derived from the OSM tags. Tractor-trailer access read from its large_vehicles=yes tag (OSM way 531709934, OpenStreetMap live API, read 2026-12-09). Parking capacity is not claimed. Leg mile projected onto the leg's road.",
           "at_mi": 111.0
         },
         {

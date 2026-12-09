@@ -88,6 +88,7 @@
 - **The clock now keeps Atlantic Time in the Maritimes and Mountain Time in the Yukon and the Northwest Territories.**
 - **Fuel stops, lodges and rest areas now line the northern roads.** Loaded trucks fuel at the lodges, and only year-round stops are offered.
 - **Ontario and Quebec highways now have their service centres, truck laybys and rest areas.** Long runs like Marathon to Wawa and Parry Sound to Sudbury have places to fuel and sleep.
+- **More places to sleep on western and northern Canadian highways.** British Columbia rest areas, a Moosomin truck rest area, and Alaska Highway motels at Beaver Creek and Destruction Bay.
 - **Fifty-six carriers now hire across the map, including Alaska.** Regional carriers serve every lower-48 city, and local carriers work 18 big cities and ports.
 - **Pennsauken Creek Drayage hires at the Port of Philadelphia and South Jersey, and Colgate Creek Drayage at the Port of Baltimore.**
 - **Kittatinny Crossroads Freight now covers the Mid-Atlantic from Newark through Philadelphia, Harrisburg and Baltimore to Pittsburgh.** It no longer covers Worcester.
@@ -195,6 +196,8 @@
 
 ### Fixed
 
+- **Highway 6 no longer offers fuel at Ponton,** whose station burned down in 2018. Wabowden is the one diesel between Grand Rapids and Thompson.
+- **Unnamed truck lots are named for the nearest town,** such as Pembina or Nanton, not a city 60 miles away.
 - **Cruise no longer turns the engine brake on for short dips on gentle or level road.** It still comes on for long descents. (Reported by Armstrong25)
 - **The automatic engine brake stays off when armed at cruising speed on mild grades or when cruise slows for lower limits on flats.**
 - **Interstate routes hold highway speed past towns.** The limit no longer drops to 25 or 30 at a city, before the receiver's exit, or mid-route.
