@@ -13,11 +13,12 @@ use std::sync::Arc;
 
 use ff_core::data::world_models::{CorridorDetail, Leg, Route, SpeedLimitSample, StateMileage};
 use ff_core::sim::stray_posting::{
-    first_costly_bend, low_runs, BendSpan, LeftFor, LowRun, Reading, STRAY_JOIN_GAP_MI,
+    first_costly_bend, low_runs, min_held_piece_mi, split_run, BendSpan, LeftFor, LowRun, Reading,
+    Split, STRAY_JOIN_GAP_MI,
 };
 use ff_core::sim::through_town::{ThroughTownKind, THROUGH_TOWN_STREET_MPH};
 use ff_core::sim::trip::{StrayRun, Trip, TripOptions};
-use ff_core::sim::trip_models::highway_class;
+use ff_core::sim::trip_models::{approach_shed_mi, highway_class};
 use ff_core::sim::vehicle::{TruckState, KG_PER_TON};
 
 use crate::sim_support::*;
@@ -182,6 +183,116 @@ fn a_run_with_a_costly_bend_is_left_and_a_gentle_one_is_not() {
     assert_eq!(first_costly_bend(&[bend(25.0, 40.0)], &run, 65.0), None);
     // One behind the run is the truck's at the posting before it.
     assert_eq!(first_costly_bend(&[bend(18.0, 40.0)], &run, 65.0), None);
+}
+
+// -- Splitting a run at its costly bends ---------------------------------------
+
+fn low_run(from_mi: f64, to_mi: f64) -> LowRun {
+    LowRun {
+        from_mi,
+        to_mi,
+        lowest_mph: 45.0,
+        held: Some((65.0, from_mi - 0.05)),
+    }
+}
+
+fn ramp(from_mi: f64, safe_mph: f64) -> BendSpan {
+    BendSpan {
+        from_mi,
+        to_mi: from_mi + 0.1,
+        safe_mph,
+    }
+}
+
+/// A run posted 45 throughout, held at 65, split with the game's minimum.
+fn split(run: &LowRun, bends: &[BendSpan]) -> Split {
+    split_run(run, 65.0, bends, &|_| 45.0, &min_held_piece_mi)
+}
+
+/// The road a truck at 65 needs to come down to the run's 45.
+fn shed() -> f64 {
+    approach_shed_mi(65.0, 45.0)
+}
+
+#[test]
+fn a_ramp_at_the_start_keeps_the_start_and_the_rest_is_held() {
+    let run = low_run(20.0, 36.0);
+    // The ramp's approach reaches back past the run's start.
+    let got = split(&run, &[ramp(20.2, 40.0)]);
+    assert_eq!(got.kept.len(), 1, "{got:?}");
+    assert!(near(got.kept[0].from_mi, 20.0) && near(got.kept[0].to_mi, 20.3));
+    assert_eq!(got.held.len(), 1);
+    assert!(near(got.held[0].0, 20.3) && near(got.held[0].1, 36.0));
+}
+
+#[test]
+fn a_ramp_at_the_end_keeps_its_approach_and_the_rest_is_held() {
+    let run = low_run(20.0, 36.0);
+    let got = split(&run, &[ramp(35.8, 40.0)]);
+    assert_eq!(got.kept.len(), 1, "{got:?}");
+    assert!(near(got.kept[0].from_mi, 35.8 - shed()), "{got:?}");
+    assert!(near(got.kept[0].to_mi, 35.9));
+    assert_eq!(got.held.len(), 2, "{got:?}");
+    assert_eq!(got.held[0], (20.0, got.kept[0].from_mi));
+    assert_eq!(got.held[1], (got.kept[0].to_mi, 36.0));
+}
+
+#[test]
+fn a_ramp_in_the_middle_leaves_two_held_pieces() {
+    let run = low_run(20.0, 40.0);
+    let got = split(&run, &[ramp(30.0, 40.0)]);
+    assert_eq!(got.held.len(), 2, "{got:?}");
+    assert!(near(got.held[0].1, 30.0 - shed()));
+    assert!(near(got.held[1].0, 30.1));
+    // A gentle bend changes nothing.
+    let got = split(&run, &[ramp(30.0, 80.0)]);
+    assert_eq!(got.held, vec![(20.0, 40.0)]);
+    assert!(got.kept.is_empty());
+}
+
+#[test]
+fn two_ramps_whose_kept_pieces_touch_are_one() {
+    let run = low_run(20.0, 40.0);
+    // The second ramp's approach reaches back over the first.
+    let got = split(&run, &[ramp(30.0, 40.0), ramp(30.2, 40.0)]);
+    assert_eq!(got.kept.len(), 1, "{got:?}");
+    assert!(near(got.kept[0].from_mi, 30.0 - shed()));
+    assert!(near(got.kept[0].to_mi, 30.3));
+    assert_eq!(got.kept[0].bend, 0);
+}
+
+#[test]
+fn a_held_piece_too_short_for_its_two_lines_stays_low() {
+    // Two ramps three miles apart: the piece between them is under the
+    // minimum, so the truck stays at 45 from the first to the second.
+    let run = low_run(20.0, 40.0);
+    assert!(min_held_piece_mi(65.0) > 5.0 && min_held_piece_mi(65.0) < 6.0);
+    let got = split(&run, &[ramp(25.0, 40.0), ramp(28.0, 40.0)]);
+    assert_eq!(got.kept.len(), 1, "{got:?}");
+    assert!(near(got.kept[0].from_mi, 25.0 - shed()) && near(got.kept[0].to_mi, 28.1));
+    // Ten miles apart, the piece between is held.
+    let got = split(&run, &[ramp(25.0, 40.0), ramp(35.0, 40.0)]);
+    assert_eq!(got.held.len(), 3, "{got:?}");
+    // A short piece at either end of the run is held: it has one line.
+    let got = split(&run, &[ramp(39.0, 40.0)]);
+    assert!(
+        near(got.held[1].0, 39.1) && near(got.held[1].1, 40.0),
+        "{got:?}"
+    );
+}
+
+#[test]
+fn a_ramp_past_the_run_keeps_the_runs_end() {
+    let run = low_run(20.0, 30.0);
+    let got = split(&run, &[ramp(30.1, 30.0)]);
+    assert_eq!(got.kept.len(), 1, "{got:?}");
+    let reach = approach_shed_mi(65.0, 30.0).max(shed());
+    assert!(near(got.kept[0].from_mi, 30.1 - reach), "{got:?}");
+    assert!(near(got.kept[0].to_mi, 30.0));
+    assert_eq!(got.held, vec![(20.0, got.kept[0].from_mi)]);
+    // Far enough past, it is the road's business after the run.
+    let got = split(&run, &[ramp(33.0, 30.0)]);
+    assert!(got.kept.is_empty());
 }
 
 // -- Routes, synthetic -------------------------------------------------------
@@ -394,6 +505,33 @@ fn past_grand_junction_the_business_route_reads_the_interstates_50() {
     assert_eq!(held.held_mph, 50.0);
 }
 
+#[test]
+fn new_orleans_to_houston_holds_its_long_45_up_to_the_ramp() {
+    // I-10 reads 45 from leg mile 268.1 to 281.4, and a ramp (466 ft) starts
+    // at 281.44, just past the run. The run was left whole for it; now it
+    // reads the leg's 55 from 268.1 to 281.26 and keeps the 45 over the last
+    // 0.14 mile, the road a truck needs to come down from 55 for the ramp.
+    let trip = loaded("new_orleans_la_us", "houston_tx_us");
+    assert_eq!(trip.route.cities.len(), 2);
+    let run = stray_runs(&trip)
+        .into_iter()
+        .find(|s| s.run.from_mi < 270.0 && s.run.to_mi > 280.0)
+        .expect("the run");
+    assert!(near(run.run.from_mi, 268.1) && (run.run.to_mi - 281.4).abs() < 0.06);
+    assert_eq!(run.left, None, "{run:?}");
+    assert_eq!(run.kept.len(), 1, "{run:?}");
+    let (kept_from, kept_to, ramp) = run.kept[0];
+    assert!(ramp.connector && ramp.start_mi > 281.4, "{ramp:?}");
+    assert!((kept_from - 281.26).abs() < 0.02, "{kept_from}");
+    assert_eq!(kept_to, run.run.to_mi);
+    for mile in [268.2, 272.0, 276.0, 280.0, 281.2] {
+        assert_eq!(trip.corridor_limit_at(mile), 55.0, "{mile}");
+    }
+    assert_eq!(trip.corridor_limit_at(281.35), 45.0);
+    // The ramp stays on the road.
+    assert!(trip.curves.contains(&ramp));
+}
+
 // -- The sweep ---------------------------------------------------------------
 
 /// Long Interstate routes across the map: the through-town sweep's 24 and
@@ -458,10 +596,11 @@ const LONG_ROUTES: &[(&str, &str)] = &[
 #[derive(Default)]
 struct Tally {
     runs: usize,
-    held: usize,
-    held_mi: f64,
+    held_whole: usize,
+    split: usize,
     bend: usize,
     neighbour: usize,
+    held_mi: f64,
     /// Interstate miles still read under 50, and those more than 10 miles
     /// from a leg end.
     low_mi: f64,
@@ -474,71 +613,102 @@ impl Tally {
     fn add(&mut self, label: &str, trip: &mut Trip) {
         for s in stray_runs(trip) {
             self.runs += 1;
-            let len = s.run.to_mi - s.run.from_mi;
-            let why = match s.left {
-                None => {
-                    self.held += 1;
-                    self.held_mi += len;
-                    continue;
-                }
-                Some(LeftFor::Bend) => {
-                    self.bend += 1;
-                    let c = s.bend.expect("the bend");
-                    format!(
-                        "a bend at {:.2} (radius {} ft{}) costs above {:.0}, held would be {}",
-                        c.start_mi,
-                        c.min_radius_ft,
-                        if c.connector { ", a ramp" } else { "" },
-                        trip.stray_bend_safe_mph(&c),
-                        s.run.held.map_or(0.0, |h| h.0)
-                    )
-                }
-                Some(LeftFor::Neighbour) => {
-                    self.neighbour += 1;
-                    "no neighbour at 50 or more".to_string()
-                }
+            match (s.left, s.kept.is_empty()) {
+                (None, true) => self.held_whole += 1,
+                (None, false) => self.split += 1,
+                (Some(LeftFor::Bend), _) => self.bend += 1,
+                (Some(LeftFor::Neighbour), _) => self.neighbour += 1,
+            }
+            self.held_mi += s.held.iter().map(|(a, b)| b - a).sum::<f64>();
+            let held = s.run.held.map_or(0.0, |h| h.0);
+            // What still reads under 50: the kept pieces, or the whole run.
+            let low: Vec<(f64, f64, String)> = if s.run.held.is_none() {
+                vec![(
+                    s.run.from_mi,
+                    s.run.to_mi,
+                    "no neighbour at 50 or more".to_string(),
+                )]
+            } else {
+                s.kept
+                    .iter()
+                    .map(|(a, b, c)| {
+                        (
+                            *a,
+                            *b,
+                            format!(
+                                "a bend at {:.2} (radius {} ft{}) costs above {:.0}, held {held}",
+                                c.start_mi,
+                                c.min_radius_ft,
+                                if c.connector { ", a ramp" } else { "" },
+                                trip.stray_bend_safe_mph(c),
+                            ),
+                        )
+                    })
+                    .collect()
             };
             let start = trip.leg_starts[s.leg];
             let end = start + trip.route.legs[s.leg].miles;
-            self.low_mi += len;
-            if s.run.from_mi - start > 10.0 && end - s.run.to_mi > 10.0 {
-                self.mid_leg_low_mi += len;
-                self.longest.push((
-                    len,
-                    format!(
-                        "{label}, {} to {} on {}: {} from leg mile {:.1} to {:.1}: {why}",
-                        trip.route.cities[s.leg],
-                        trip.route.cities[s.leg + 1],
-                        trip.route.legs[s.leg].highway,
-                        s.run.lowest_mph,
-                        s.run.from_mi - start,
-                        s.run.to_mi - start
-                    ),
-                ));
+            for (a, b, why) in low {
+                self.low_mi += b - a;
+                if a - start > 10.0 && end - b > 10.0 {
+                    self.mid_leg_low_mi += b - a;
+                    self.longest.push((
+                        b - a,
+                        format!(
+                            "{label}, {} to {} on {}: {} from leg mile {:.2} to {:.2}: {why}",
+                            trip.route.cities[s.leg],
+                            trip.route.cities[s.leg + 1],
+                            trip.route.legs[s.leg].highway,
+                            s.run.lowest_mph,
+                            a - start,
+                            b - start
+                        ),
+                    ));
+                }
+            }
+            // A truck entering a kept piece from the held limit has the road
+            // to shed to the kept posting before the bend.
+            for (a, _, c) in &s.kept {
+                let bend_at = c.start_mi.min(c.end_mi);
+                if *a <= s.run.from_mi + 1e-9 {
+                    continue; // entered from the neighbour, as the map has it
+                }
+                let kept_mph = trip.raw_corridor_limit_at(bend_at.min(s.run.to_mi));
+                let need = approach_shed_mi(held, kept_mph);
+                if bend_at - a < need - 1e-6 {
+                    self.costly.push(format!(
+                        "{label}: kept piece from {a:.2} gives {:.2} miles to shed {held} to {kept_mph} for {c:?}, needs {need:.2}",
+                        bend_at - a
+                    ));
+                }
             }
         }
-        // Nothing left on the road inside a held run costs the truck at the
-        // held limit, read the way the game reads it on that leg.
+        // Nothing left on the road inside a held piece costs the truck at the
+        // held limit, read the way the game reads it on that leg. Inside: a
+        // bend that ends where a held piece starts only touches it.
         let held: Vec<_> = trip
             .through_towns
             .iter()
             .filter(|w| w.kind == ThroughTownKind::StrayPosting)
             .cloned()
             .collect();
-        for run in held {
+        for piece in held {
             let inside: Vec<_> = trip
                 .curves
                 .iter()
-                .filter(|c| run.overlaps(c.start_mi, c.end_mi))
+                .filter(|c| {
+                    let (lo, hi) = (c.start_mi.min(c.end_mi), c.start_mi.max(c.end_mi));
+                    hi > piece.from_mi + 1e-6 && lo < piece.to_mi - 1e-6
+                })
                 .copied()
                 .collect();
             for curve in inside {
                 trip.position_mi = curve.start_mi.min(curve.end_mi).max(0.0);
                 let safe = trip.bend_costs_above_mph(&curve);
-                if safe < run.held_mph {
+                if safe < piece.held_mph {
                     self.costly.push(format!(
                         "{label}: {curve:?} costs above {safe:.0}, held {}",
-                        run.held_mph
+                        piece.held_mph
                     ));
                 }
             }
@@ -548,20 +718,21 @@ impl Tally {
 
     fn print(&mut self, what: &str) {
         println!(
-            "{what}: {} runs under 50; {} held ({:.1} miles), {} left for a bend, \
-             {} left for a neighbour; {:.1} Interstate miles still under 50, \
-             {:.1} of them more than 10 miles from a leg end",
+            "{what}: {} runs under 50; {} held whole, {} split, {} left for a bend, \
+             {} left for a neighbour; {:.1} miles held; {:.1} Interstate miles still \
+             under 50, {:.1} of them more than 10 miles from a leg end",
             self.runs,
-            self.held,
-            self.held_mi,
+            self.held_whole,
+            self.split,
             self.bend,
             self.neighbour,
+            self.held_mi,
             self.low_mi,
             self.mid_leg_low_mi
         );
         self.longest.sort_by(|a, b| b.0.total_cmp(&a.0));
         for (len, line) in self.longest.iter().take(5) {
-            println!("  {len:.1} miles: {line}");
+            println!("  {len:.2} miles: {line}");
         }
     }
 }
@@ -593,7 +764,7 @@ fn no_bend_inside_a_held_run_costs_the_truck_at_the_held_limit() {
         legs.add("one leg", &mut trip);
     }
     legs.print(&format!("{count} Interstate legs"));
-    assert!(routes.held > 0 && legs.held > 0);
+    assert!(routes.held_whole + routes.split > 0 && legs.split > 0);
     let costly: Vec<&str> = routes
         .costly
         .iter()
