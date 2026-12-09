@@ -81,6 +81,7 @@ mod browser_guard;
 mod carrier_carryover;
 mod cloud_backup_review;
 mod cloud_saves;
+mod cruise_ease_bench;
 mod discord_presence;
 mod duty_watch;
 mod l10n_spanish_listen;
