@@ -14,9 +14,10 @@ use super::approaches_record::{
     clean_segment, routed_approach_miles, ApproachTarget, Chain, RouteFailure, RouteOutcome,
     Router, MAX_YARD_STRETCH_MI, OWNER_ALLOWED_LONG_YARD_ROADS,
 };
+use super::chain_match::{match_path, same_chain, MATCH_SHAPE};
 use super::clip::{read_clip, BBox};
-use super::router::{route, target_bounds, GraphOpts, RoadNet, RouteGraph, Routed, Start};
-use super::segments::{Segment, MAX_SPOKEN_SEGMENTS};
+use super::router::{nearest, route, target_bounds, GraphOpts, RoadNet, RouteGraph, Routed, Start};
+use super::segments::{collapse_segments, Segment, MAX_SPOKEN_SEGMENTS};
 use super::street_chain::{annotate, exit_budget_mi, ExitTerminal, LimitTable};
 use super::town::TownJudge;
 use crate::pyjson::{Object, Value};
@@ -227,6 +228,45 @@ impl Router for OsmRouter {
                 })
             }
         }
+    }
+
+    fn match_chain(&self, t: &ApproachTarget, recorded: &[Value]) -> Option<Value> {
+        let none = Vec::new();
+        let terminals = self.inputs.terminals.get(&t.city).unwrap_or(&none);
+        let g = self
+            .net
+            .graph(&bounds_of(t, terminals, self.inputs.max_route_mi));
+        let failure = |code: &str| Some(Value::Object(pyobj! { "failure" => code }));
+        let mut every = g.nodes.clone();
+        every.extend(g.yard_nodes.iter().map(|(k, v)| (*k, *v)));
+        let Some((end, _)) = nearest(&every, t.lat, t.lon) else {
+            return failure(super::chain_match::MATCH_NO_END);
+        };
+        let path = match match_path(&g, end, recorded) {
+            Ok(path) => path,
+            Err(code) => return failure(code),
+        };
+        let mut segments = collapse_segments(&path.edges, Some(&path.coords), None);
+        let (driveway, counts) = annotate(
+            &mut segments,
+            &path,
+            &g,
+            self.inputs.judge.as_ref(),
+            &self.inputs.limits,
+            &t.state,
+        );
+        let fresh = written(&segments);
+        if !same_chain(&fresh, recorded) {
+            return failure(MATCH_SHAPE);
+        }
+        let mut found = pyobj! {
+            "segments" => fresh,
+            "street_counts" => counts.to_value(),
+        };
+        if let Some(driveway) = driveway {
+            found.insert("driveway", driveway.to_value());
+        }
+        Some(Value::Object(found))
     }
 
     fn exit_fields(&self, t: &ApproachTarget) -> Object {

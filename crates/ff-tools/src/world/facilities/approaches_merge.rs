@@ -3,6 +3,7 @@
 
 use std::collections::{BTreeSet, HashMap};
 
+use super::chain_match::apply_match;
 use super::screen::SCREEN_REFUSAL_PREFIX;
 use crate::pyjson::{Object, Value};
 use crate::pyobj;
@@ -17,6 +18,10 @@ pub struct FreshRow {
     /// The endpoint the re-sweep replaced for lying across a border or a
     /// provincial or state line (`ApproachTarget::left_across_a_line`).
     pub left_across_a_line: Option<String>,
+    /// The street detail recovered for the committed chain of a facility
+    /// whose chain predates the street detail (`chain_match.rs`), applied
+    /// when the merge keeps that chain.
+    pub matched: Option<Value>,
 }
 
 /// What a merge did, for the `generated.merge` block.
@@ -33,6 +38,10 @@ pub struct MergeSummary {
     /// Chains dropped because the endpoint they led to is now refused, or
     /// was replaced for lying across a border or a state line.
     pub refused: i64,
+    /// Kept chains given street detail read back off the map, and kept
+    /// chains whose streets could not be found again.
+    pub matched: i64,
+    pub match_failed: i64,
 }
 
 impl MergeSummary {
@@ -64,6 +73,10 @@ impl MergeSummary {
         }
         if self.refused > 0 {
             o.insert("chain_dropped_endpoint_refused", self.refused.into());
+        }
+        if self.matched > 0 || self.match_failed > 0 {
+            o.insert("kept_chain_street_detail_matched", self.matched.into());
+            o.insert("kept_chain_street_match_failed", self.match_failed.into());
         }
         Value::Object(o)
     }
@@ -122,8 +135,9 @@ fn with_fields(old: &Value, fields: Vec<(&str, Value)>) -> Value {
 ///    inside the batch's provinces: the fresh row is taken;
 /// 7. otherwise the old row is kept.
 ///
-/// `chain_match` (recovering street detail of legacy chains) is not ported:
-/// Canada has no legacy chains.
+/// In step 5 a chain baked before the street detail takes the detail the
+/// router read back off the map for it (`FreshRow::matched`, see
+/// `chain_match.rs`); the chain's streets and miles never change.
 pub fn merge_existing(
     old: &Object,
     fresh: &[FreshRow],
@@ -187,6 +201,14 @@ pub fn merge_existing(
                         ("exit_chains_failed", failed),
                     ],
                 );
+            }
+            if let Some(found) = &f.matched {
+                if found.get("failure").is_some() {
+                    summary.match_failed += 1;
+                } else {
+                    summary.matched += 1;
+                }
+                row = apply_match(&row, found);
             }
             summary.kept_turn_level += 1;
             row
