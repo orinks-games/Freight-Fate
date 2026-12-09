@@ -7185,12 +7185,6 @@ a carrier slice (owner, 2026-10-26).
       National Park is closed to trucks. Thompson has no named freight site
       in OpenStreetMap (its pins are unnamed industrial land and the CN
       yard).
-- [ ] (Found along the way) Parked from brief 1 (2026-12-09, owner: keep
-      the map to a few key highways for now): Winnipeg to Dauphin
-      (Highways 6, 68 and 5), Ashern to The Pas (6, 60 and 10), and The
-      Pas and Flin Flon to Thompson (10, 39 and 6). They were routed with
-      every layer; the data and how to restore it are in the project files
-      under map-roadmap/brief-1/parked-legs.
 - [ ] (Found along the way) Northern Manitoba after brief 1: Highway 10
       from Dauphin to The Pas and Flin Flon has no 10-hour stop with a
       source, and every new Manitoba stop's truck access is assumed; The

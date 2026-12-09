@@ -1321,6 +1321,12 @@ fn check_whole_board_never_offers_unsupported_route_legs(shard: usize) {
         let city = city.as_str();
         for seed in 0..4 {
             for job in offers(seed, city, ALL, 6) {
+                // A ferry load has no road between its ends: the ship carries
+                // part of it (Ketchikan to Williston, Seward to Juneau). The
+                // ferry lane tests check its driven road.
+                if job.ferry.is_some() {
+                    continue;
+                }
                 let key = (job.origin.clone(), job.destination.clone());
                 let route = routes
                     .entry(key)
