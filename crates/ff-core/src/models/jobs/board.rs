@@ -1477,9 +1477,9 @@ impl<'w> JobBoard<'w> {
         job.origin_spoken = self.world.spoken_city(origin, Some(true));
         job.destination_spoken = self.world.spoken_city(destination, Some(true));
         if livestock {
-            // The 28-hour limit plans a cattle run, not the dice: a run a
-            // solo driver could not make without a 10-hour break is a team
-            // load, and one that does not fit is no load at all.
+            // The 28-hour limit plans a cattle run, not the dice: a run that
+            // would not arrive inside it after one full 10-hour rest is no
+            // load at all, so no cattle load is long enough for a team.
             if !self.plan_cattle_run(
                 &mut job,
                 route.as_ref(),

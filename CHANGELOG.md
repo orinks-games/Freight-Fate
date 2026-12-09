@@ -135,6 +135,7 @@
 
 ### Changed
 
+- **Cattle loads are now short enough to deliver inside the 28-hour limit, even after a full 10-hour rest.** The longest run is about 800 miles, and none needs a team.
 - **Knik-Goose Bay Road now has Alaska's spring weight limit.** From April 20 to June 8, heavy loads cannot take it to Port MacKenzie.
 - **Carrier dispatch boards now honor their minimum haul distance.**
 - **Relaxed hours of service is now the default, with hours planning hints turned on.** It enforces daily driving limits and the 30-minute break without a duty window or 70-hour cycle.
