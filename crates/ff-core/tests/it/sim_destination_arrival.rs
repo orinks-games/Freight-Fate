@@ -133,3 +133,42 @@ fn a_passed_exit_hands_the_arrival_on() {
     // As planned, the passed exit still answers.
     assert_eq!(destination_arrival(world(), &trip, true).at_mi(), at_mi);
 }
+
+/// Fort Frances to International Falls is 3 miles over the Rainy River, and
+/// the United States booth stands 0.8 miles from the end. One mile short of
+/// the end is still in Canada, before the bridge: the trip used to turn off
+/// there and reach the freight market without crossing (2026-12-09). The
+/// arrival now comes past the booth. Northbound the Canadian booth is early
+/// in the leg, so the usual mile stands.
+#[test]
+fn a_twin_city_trip_turns_off_past_the_last_customs_booth() {
+    for (from, to) in [
+        ("fort_frances_on_ca", "international_falls_mn_us"),
+        ("international_falls_mn_us", "fort_frances_on_ca"),
+    ] {
+        let trip = single_leg_trip(from, to);
+        let total = trip.total_miles();
+        let leg = &trip.route.legs[0];
+        let forward = leg.a == from;
+        let last_booth = leg
+            .checkpoints()
+            .iter()
+            .filter(|cp| cp.checkpoint_type == "border")
+            .map(|cp| if forward { cp.at_mi } else { leg.miles - cp.at_mi })
+            .fold(0.0, f64::max);
+        let arrival = destination_arrival(world(), &trip, true);
+        assert!(
+            matches!(arrival, DestinationArrival::InTown { .. }),
+            "{from} to {to}: {arrival:?}"
+        );
+        assert!(
+            arrival.at_mi() > last_booth,
+            "{from} to {to}: turns off at {} before the booth at {last_booth}",
+            arrival.at_mi()
+        );
+        assert!(arrival.at_mi() < total, "{from} to {to}: {arrival:?}");
+        if last_booth + 0.1 <= total - DESTINATION_LOCAL_APPROACH_MI {
+            assert_eq!(arrival.at_mi(), total - DESTINATION_LOCAL_APPROACH_MI);
+        }
+    }
+}

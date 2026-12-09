@@ -59,9 +59,51 @@ pub fn destination_arrival(world: &World, trip: &Trip, include_past: bool) -> De
             phrase,
         },
         None => DestinationArrival::InTown {
-            at_mi: (trip.total_miles() - DESTINATION_LOCAL_APPROACH_MI).max(0.0),
+            at_mi: in_town_at_mi(trip),
         },
     }
+}
+
+/// How far past a customs booth the in-town arrival may come at the
+/// soonest: room to pull away from the booth before the town road.
+const PAST_BOOTH_MI: f64 = 0.1;
+
+/// Where a trip with no destination exit leaves the road: the local
+/// approach before its end, but never before the last customs booth.
+///
+/// A twin city across a bridge is a short leg: Fort Frances to
+/// International Falls is 3 miles, and the United States booth stands 0.8
+/// miles from its end. One mile short of the end the truck would turn off in
+/// Canada, before the bridge and the booth (2026-12-09).
+fn in_town_at_mi(trip: &Trip) -> f64 {
+    let total = trip.total_miles();
+    let approach = (total - DESTINATION_LOCAL_APPROACH_MI).max(0.0);
+    let last_booth = last_border_checkpoint_mi(trip);
+    match last_booth {
+        Some(booth) if booth + PAST_BOOTH_MI > approach => (booth + PAST_BOOTH_MI).min(total),
+        _ => approach,
+    }
+}
+
+/// The route mile of the trip's last port of entry, if it crosses a border.
+fn last_border_checkpoint_mi(trip: &Trip) -> Option<f64> {
+    let route = &trip.route;
+    let mut last: Option<f64> = None;
+    for (i, leg) in route.legs.iter().enumerate() {
+        let Some(start) = trip.leg_starts.get(i) else {
+            break;
+        };
+        let forward = route.cities.get(i).map(String::as_str) == Some(leg.a.as_str());
+        for cp in leg.checkpoints() {
+            if cp.checkpoint_type != "border" {
+                continue;
+            }
+            let along = if forward { cp.at_mi } else { leg.miles - cp.at_mi };
+            let mile = start + along;
+            last = Some(last.map_or(mile, |m: f64| m.max(mile)));
+        }
+    }
+    last
 }
 
 /// The winning destination exit on a trip, off the trip alone.
