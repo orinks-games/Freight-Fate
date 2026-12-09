@@ -203,6 +203,7 @@
 
 ### Fixed
 
+- **Canadian streets now say Route or Highway before a route number, as exits do.** A regional road number the game cannot confirm is left out.
 - **Many Ontario exits now name the road instead of a bare number.** Hamilton's exit 70 says King Street West.
 - **Exit lines no longer give a compass direction as a place.** "Toward East" is gone, and the direction stays with its road.
 - **New Brunswick exits say a road's direction once.** Route 105 North Nord is now Route 105 North.

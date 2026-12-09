@@ -24,6 +24,7 @@ use super::ferries::ferries_at;
 use super::legacy_aliases::LEGACY_CITY_SLUGS;
 use super::stop_bounds::screen_stop_bounds;
 use super::stop_twins::screen_twin_stops;
+use super::street_route_refs;
 use super::world_constants::{
     ALTERNATE_ROUTE_EXTRA_RATIO, ALTERNATE_ROUTE_MAX_EXTRA_MILES, ALTERNATE_ROUTE_MIN_EXTRA_MILES,
 };
@@ -574,7 +575,9 @@ impl World {
                         load_facility_approaches(&self.data_dir.join("facility_approaches.json"))?
                     }
                 };
-                Ok(self.remap_facility_ids(raw))
+                let mut approaches = self.remap_facility_ids(raw);
+                street_route_refs::name_facility_approaches(&mut approaches);
+                Ok(approaches)
             })
             .as_ref()
             .map_err(Clone::clone)
@@ -602,7 +605,9 @@ impl World {
                     Some(container) => container.local_approaches()?,
                     None => load_local_approaches(&self.data_dir.join("local_approaches.json"))?,
                 };
-                Ok(self.remap_local_ids(raw))
+                let mut approaches = self.remap_local_ids(raw);
+                street_route_refs::name_local_approaches(&mut approaches);
+                Ok(approaches)
             })
             .as_ref()
             .map_err(Clone::clone)
@@ -615,7 +620,9 @@ impl World {
                     Some(container) => container.local_geometries()?,
                     None => load_local_geometries(&self.data_dir.join("local_geometry.json"))?,
                 };
-                Ok(self.remap_local_ids(raw))
+                let mut geometries = self.remap_local_ids(raw);
+                street_route_refs::name_local_geometries(&mut geometries);
+                Ok(geometries)
             })
             .as_ref()
             .map_err(Clone::clone)
