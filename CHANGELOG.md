@@ -201,6 +201,8 @@
 
 ### Fixed
 
+- **Lumber and paper mills post loads again.** A load now goes to a town in reach that takes its freight.
+- **A dispatch board is empty only when no load can be built.** Docks and remote towns that showed "No jobs available" now post loads.
 - **Manitoba Highway 6 no longer offers fuel at Ponton.** The station burned in 2018; Wabowden has the only diesel between Grand Rapids and Thompson.
 - **Unnamed truck lots are named for the nearest town.** Lots near Pembina and Nanton no longer carry the name of a distant city.
 - **Two Yukon fuel stops carry their real names.** They are 1202 Motor Inn at Beaver Creek and Talbot Arm Motel at Destruction Bay.
