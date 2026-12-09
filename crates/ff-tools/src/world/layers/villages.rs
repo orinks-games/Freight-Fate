@@ -28,7 +28,8 @@ use std::collections::{BTreeMap, HashMap, HashSet};
 use super::border::Provinces;
 use super::features::{self, tag, Select};
 use super::landmarks::clean_name;
-use super::town_water::{Kind, Water};
+use super::town_water::Water;
+use super::water_drops::{self, Drop, Ledger};
 use super::{corridor_mut, leg_id, leg_miles, pbf_paths, round, Grid, Only, Route, Run};
 use crate::cli::{Args, Spec};
 use crate::pyjson::{Object, Value};
@@ -220,9 +221,10 @@ pub struct Counts {
     pub unspeakable: usize,
     pub across_border: usize,
     pub unjudged: usize,
-    /// Places dropped as across water: `(name, the water's kind, its name,
-    /// miles of water on the line)`, in the order found.
-    pub across_water: Vec<(String, Kind, String, f64)>,
+    /// Places dropped as across water, in the order found.
+    pub across_water: Vec<Drop>,
+    /// Villages left out because the across-water ledger holds them.
+    pub pinned: usize,
 }
 
 /// The places read from the extracts, their grid, and the dispatch cities.
@@ -318,9 +320,15 @@ pub fn bake_leg(
         if let Some(span) =
             water.and_then(|w| w.separating((foot_lat, foot_lon), (place.lat, place.lon)))
         {
-            counts
-                .across_water
-                .push((name.clone(), span.kind, span.name, span.span_mi));
+            counts.across_water.push(Drop {
+                leg: leg_id(leg),
+                name: name.clone(),
+                node: place.id,
+                kind: span.kind,
+                water: span.name,
+                span_mi: span.span_mi,
+                crossing_mi: span.crossing_mi,
+            });
             continue;
         }
         best.insert(
@@ -410,6 +418,38 @@ fn report_line(
     .to_string()
 }
 
+/// Prints each village a run dropped as across water.
+fn print_drops(drops: &[Drop]) {
+    for d in drops {
+        println!(
+            "  across water: {}: {} ({} {}, {:.2} mi of water)",
+            d.leg,
+            d.name,
+            d.kind.word(),
+            d.water,
+            d.span_mi
+        );
+    }
+}
+
+/// Leaves out the leg's village records whose node the across-water ledger
+/// holds, so a run without the water files keeps the towns it dropped.
+/// Returns how many it left out.
+fn leave_out_pinned(leg: &str, records: &mut Vec<Object>, ledger: &Ledger) -> usize {
+    let before = records.len();
+    records.retain(|r| {
+        r.get("source")
+            .and_then(Value::as_str)
+            .and_then(|s| s.split(" node ").nth(1))
+            .and_then(|rest| {
+                let digits: String = rest.chars().take_while(char::is_ascii_digit).collect();
+                digits.parse::<i64>().ok()
+            })
+            .is_none_or(|node| !ledger.holds(leg, node))
+    });
+    before - records.len()
+}
+
 /// `--stored`: judge the leg's stored village records against the water
 /// and drop the ones across it, leaving every other record as it is. This
 /// applies the water rule without re-reading the places, so a newer extract
@@ -487,9 +527,15 @@ fn prune_stored(
         }
         if let Some(span) = water.separating((foot_lat, foot_lon), (place.lat, place.lon)) {
             let name = row.get("name").map(Value::py_str).unwrap_or_default();
-            counts
-                .across_water
-                .push((name, span.kind, span.name, span.span_mi));
+            counts.across_water.push(Drop {
+                leg: id.clone(),
+                name,
+                node: place.id,
+                kind: span.kind,
+                water: span.name,
+                span_mi: span.span_mi,
+                crossing_mi: span.crossing_mi,
+            });
             dropped = true;
             continue;
         }
@@ -660,6 +706,9 @@ pub fn main(argv: &[String]) -> Result<i32> {
     let mut report: Option<Vec<String>> = args.value("report").map(|_| Vec::new());
     let archive = std::mem::take(&mut run.archive);
     let mut counts = Counts::default();
+    let ledger_path = water_drops::path();
+    let ledger = Ledger::read(&ledger_path)?;
+    let mut ran: HashSet<String> = HashSet::new();
     let (mut changed, mut same, mut total, mut no_archive) = (0, 0, 0, 0);
     for leg in run.legs_mut()?.iter_mut() {
         let id = leg_id(leg);
@@ -675,6 +724,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
             let Some(water) = water.as_ref() else {
                 return Err(format!("--stored needs --water\n{USAGE}"));
             };
+            ran.insert(id.clone());
             let before = counts.across_water.len();
             let kept = prune_stored(
                 leg,
@@ -685,12 +735,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
                 &mut unresolved,
                 &mut report,
             )?;
-            for (name, kind, water_name, span_mi) in &counts.across_water[before..] {
-                println!(
-                    "  across water: {id}: {name} ({} {water_name}, {span_mi:.2} mi of water)",
-                    kind.word()
-                );
-            }
+            print_drops(&counts.across_water[before..]);
             total += kept;
             if counts.across_water.len() > before {
                 changed += 1;
@@ -713,12 +758,12 @@ pub fn main(argv: &[String]) -> Result<i32> {
             water.as_ref(),
             &mut counts,
         );
-        for (name, kind, water_name, span_mi) in &counts.across_water[before..] {
-            println!(
-                "  across water: {id}: {name} ({} {water_name}, {span_mi:.2} mi of water)",
-                kind.word()
-            );
+        print_drops(&counts.across_water[before..]);
+        let mut records = records;
+        if water.is_none() {
+            counts.pinned += leave_out_pinned(&id, &mut records, &ledger);
         }
+        ran.insert(id.clone());
         total += records.len();
         if only.is_some() {
             let list: Vec<String> = records
@@ -758,6 +803,26 @@ pub fn main(argv: &[String]) -> Result<i32> {
         std::fs::write(path, lines.join("\n") + "\n").map_err(|e| format!("{path}: {e}"))?;
         println!("Wrote {} places to the report {path}", lines.len());
     }
+    if water.is_some() {
+        if args.flag("write") {
+            let planet = args.value("extract-date").unwrap_or("unknown");
+            let text = ledger.rewritten(&ran, &counts.across_water, planet);
+            std::fs::write(&ledger_path, text)
+                .map_err(|e| format!("{}: {e}", ledger_path.display()))?;
+            println!(
+                "Wrote the across-water ledger {} ({} records from this run).",
+                ledger_path.display(),
+                counts.across_water.len()
+            );
+        }
+    } else if !ledger.is_empty() {
+        println!(
+            "{} villages left out as across water by the ledger ({} records); run with \
+             --water to judge new ones.",
+            counts.pinned,
+            ledger.len()
+        );
+    }
     if args.flag("stored") {
         println!(
             "Judged the stored village records only; {unresolved} records whose node is not \
@@ -781,6 +846,49 @@ pub fn main(argv: &[String]) -> Result<i32> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_reread_without_water_does_not_bring_a_ledger_town_back() {
+        let dir = tempfile::tempdir().unwrap();
+        let file = dir.path().join("villages_across_water.jsonl");
+        let hope = Drop {
+            leg: "anchorage_ak_us:seward_ak_us".into(),
+            name: "Hope".into(),
+            node: 150936432,
+            kind: super::super::town_water::Kind::Bay,
+            water: "Turnagain Arm".into(),
+            span_mi: 4.43,
+            crossing_mi: Some(5.16),
+        };
+        let text = Ledger::default().rewritten(
+            &HashSet::from([hope.leg.clone()]),
+            std::slice::from_ref(&hope),
+            "2026-11-16",
+        );
+        std::fs::write(&file, text).unwrap();
+        let ledger = Ledger::read(&file).unwrap();
+        let record = |name: &str, node: i64| -> Object {
+            crate::pyobj! {
+                "name" => name,
+                "category" => "village",
+                "source" => format!("OpenStreetMap place=village node {node}, projected"),
+            }
+        };
+        let mut records = vec![record("Hope", 150936432), record("Girdwood", 150940000)];
+        let left_out = leave_out_pinned(&hope.leg, &mut records, &ledger);
+        assert_eq!(left_out, 1);
+        let names: Vec<_> = records
+            .iter()
+            .map(|r| r.get("name").map(Value::py_str))
+            .collect();
+        assert_eq!(names, [Some("Girdwood".to_string())]);
+        // The same town on another leg is not the ledger's to drop.
+        let mut other = vec![record("Hope", 150936432)];
+        assert_eq!(
+            leave_out_pinned("seward_ak_us:soldotna_ak_us", &mut other, &ledger),
+            0
+        );
+    }
 
     #[test]
     fn cities_are_named_on_canadian_legs_only() {

@@ -6907,10 +6907,11 @@ a carrier slice (owner, 2026-10-26).
 - [ ] (Found along the way) Prue, Oklahoma, a place checkpoint on Tulsa to
       Enid, sits across Keystone Lake with the nearest bridge 4.1 miles
       off. Checkpoints were left as they are.
-- [ ] (Found along the way) The monthly refresh (`refresh` LAYERS) runs
-      `osm-villages` without `--water`, so a re-read of villages would bring
-      back the 92 towns across water. It needs the water cut as an input
-      and `--water` passed before villages is made monthly.
+- [ ] (Found along the way) The towns dropped as across water are pinned in
+      `corrections/villages_across_water.jsonl`, which every `osm-villages`
+      run applies, so a refresh keeps them out. A new town across water is
+      only caught when villages runs with the water cut (`--water`); the
+      refresh does not pass it yet.
 - [x] (Found along the way) Simonson Travel Center (Grand Forks) is placed
       on Devils Lake to Grand Forks and Grand Forks to Fargo (2026-12-09),
       the two North Dakota legs it was within reach of.
