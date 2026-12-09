@@ -54,7 +54,7 @@ use serde_json::{json, Map, Value};
 
 use crate::cli::{Args, Spec};
 use crate::util::{self, Result};
-use layers::{Apply, Layer, RESOLUTIONS_FILE};
+use layers::{Apply, Layer, HAND_CURATED, RESOLUTIONS_FILE};
 use report::{Head, Step};
 use resolution::{FlagEvent, FlagState};
 use tree::Tree;
@@ -97,12 +97,7 @@ fn latest_flags(root: &Path) -> PathBuf {
 
 /// Run one `cargo tools` command as a child of this binary, its output to
 /// `log`. `tools_root` points it at a scratch copy (a dry run).
-fn tool_step(
-    name: &str,
-    args: &[String],
-    log: &Path,
-    tools_root: Option<&Path>,
-) -> Result<Step> {
+fn tool_step(name: &str, args: &[String], log: &Path, tools_root: Option<&Path>) -> Result<Step> {
     let exe = std::env::current_exe().map_err(|e| format!("cannot find this binary: {e}"))?;
     let mut cmd = Command::new(exe);
     cmd.args(args);
@@ -235,7 +230,14 @@ fn run_main(argv: &[String]) -> Result<i32> {
     let args = Args::parse(
         argv,
         &Spec {
-            values: &["cut", "extract-date", "layers", "work", "report", "snapshot"],
+            values: &[
+                "cut",
+                "extract-date",
+                "layers",
+                "work",
+                "report",
+                "snapshot",
+            ],
             flags: &["dry-run", "skip-tests"],
         },
     )
@@ -283,7 +285,13 @@ fn run_main(argv: &[String]) -> Result<i32> {
             );
         }
         let rev = util::git(&root, &["rev-parse", "HEAD"])?;
-        (root.clone(), Tree::Git { root: root.clone(), rev })
+        (
+            root.clone(),
+            Tree::Git {
+                root: root.clone(),
+                rev,
+            },
+        )
     };
     let tools_root = dry.then_some(target.as_path());
     let corrections = target.join("data").join("world_source").join("corrections");
@@ -300,7 +308,12 @@ fn run_main(argv: &[String]) -> Result<i32> {
         },
         layers: selected.iter().map(|l| l.name.to_string()).collect(),
         ledgers: ledgers.iter().map(|l| l.file.to_string()).collect(),
+        left_alone: HAND_CURATED
+            .iter()
+            .map(|(f, why)| format!("`{f}` ({why})"))
+            .collect(),
     };
+    let curated_before = curated_digests(&target)?;
     let mut steps: Vec<Step> = Vec::new();
     let mut failed = false;
     'layers: for (i, layer) in selected.iter().enumerate() {
@@ -363,6 +376,23 @@ fn run_main(argv: &[String]) -> Result<i32> {
         }
     }
     if !failed {
+        let after = curated_digests(&target)?;
+        for ((file, _), (before, now)) in HAND_CURATED.iter().zip(curated_before.iter().zip(&after))
+        {
+            if before != now {
+                failed = true;
+                println!("{file} changed during the refresh; no layer may touch it");
+                steps.push(Step {
+                    name: format!("{file} left alone"),
+                    ok: false,
+                    secs: 0.0,
+                    log: String::new(),
+                    tail: vec![format!("{file} changed; it is hand-curated")],
+                });
+            }
+        }
+    }
+    if !failed {
         let step = tool_step(
             "index-world --check",
             &["index-world".into(), "--check".into()],
@@ -375,7 +405,15 @@ fn run_main(argv: &[String]) -> Result<i32> {
     if !failed && !args.flag("skip-tests") {
         let mut cmd = Command::new("cargo");
         cmd.args([
-            "test", "-p", "ff-core", "--features", "slow-tests", "--test", "it", "--", "data_",
+            "test",
+            "-p",
+            "ff-core",
+            "--features",
+            "slow-tests",
+            "--test",
+            "it",
+            "--",
+            "data_",
             "sim_",
         ])
         .current_dir(&root);
@@ -392,20 +430,49 @@ fn run_main(argv: &[String]) -> Result<i32> {
     let gate = if failed {
         None
     } else {
-        println!("gate: comparing the refreshed map with {}", base_tree.describe());
+        println!(
+            "gate: comparing the refreshed map with {}",
+            base_tree.describe()
+        );
         Some(gate::compare(
             &base_tree,
             &Tree::Dir(target.join("data").join("world_source")),
         )?)
     };
-    finish(&root, &work, &head, &steps, gate.as_ref(), args.path("report"))?;
+    finish(
+        &root,
+        &work,
+        &head,
+        &steps,
+        gate.as_ref(),
+        args.path("report"),
+    )?;
     let ok = !failed && gate.as_ref().is_some_and(|g| g.failing() == 0);
     Ok(if ok { 0 } else { 1 })
 }
 
+/// A digest of each hand-curated file under `root` (empty when absent).
+fn curated_digests(root: &Path) -> Result<Vec<String>> {
+    HAND_CURATED
+        .iter()
+        .map(|(file, _)| {
+            let path = root.join(file);
+            if path.is_file() {
+                util::file_sha256(&path)
+            } else {
+                Ok(String::new())
+            }
+        })
+        .collect()
+}
+
 /// Commit one layer's data on its own.
 fn commit_layer(root: &Path, layer: &Layer, date: &str) -> Result<()> {
-    util::run(Command::new("git").args(["add", "--", "data"]).current_dir(root))?;
+    util::run(
+        Command::new("git")
+            .args(["add", "--", "data"])
+            .current_dir(root),
+    )?;
     if util::git_ok(root, &["diff", "--cached", "--quiet"]) {
         println!("{}: nothing changed, nothing to commit", layer.name);
         return Ok(());
@@ -515,7 +582,12 @@ fn resolve_main(argv: &[String]) -> Result<i32> {
         .filter_map(|l| serde_json::from_str::<Value>(l).ok())
         .find(|f| f.get("id").and_then(Value::as_str) == Some(id.as_str()))
         .ok_or_else(|| format!("no flag {id} in {}", flags_path.display()))?;
-    let text = |k: &str| flag.get(k).and_then(Value::as_str).unwrap_or("").to_string();
+    let text = |k: &str| {
+        flag.get(k)
+            .and_then(Value::as_str)
+            .unwrap_or("")
+            .to_string()
+    };
     let num = |k: &str| flag.get(k).and_then(Value::as_f64).unwrap_or(0.0);
 
     let path = root
@@ -525,7 +597,13 @@ fn resolve_main(argv: &[String]) -> Result<i32> {
         .join(RESOLUTIONS_FILE);
     let existing = resolution::load(&path)?;
     let at = existing.iter().position(|r| {
-        r.covers(&text("rule"), &text("leg"), &text("reading"), num("from_mi"), num("to_mi"))
+        r.covers(
+            &text("rule"),
+            &text("leg"),
+            &text("reading"),
+            num("from_mi"),
+            num("to_mi"),
+        )
     });
     let state = at.map_or(FlagState::Open, |i| existing[i].state);
     let new_state = resolution::next(state, event)?;

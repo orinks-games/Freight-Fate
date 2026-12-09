@@ -28,6 +28,8 @@ pub struct Head {
     pub mode: String,
     pub layers: Vec<String>,
     pub ledgers: Vec<String>,
+    /// Hand-curated files the refresh does not touch.
+    pub left_alone: Vec<String>,
 }
 
 /// Most flags of one rule listed in the report; `flags.jsonl` has them all.
@@ -57,6 +59,13 @@ pub fn render(head: &Head, steps: &[Step], gate: Option<&GateResult>) -> String 
     }
     if !head.ledgers.is_empty() {
         let _ = writeln!(s, "- Ledgers kept: {}", head.ledgers.join(", "));
+    }
+    if !head.left_alone.is_empty() {
+        let _ = writeln!(
+            s,
+            "- Left alone, curated by hand: {}",
+            head.left_alone.join("; ")
+        );
     }
     if let Some(g) = gate {
         let verdict = if g.failing() == 0 && steps.iter().all(|s| s.ok) {
@@ -102,20 +111,29 @@ pub fn render(head: &Head, steps: &[Step], gate: Option<&GateResult>) -> String 
          `cargo tools osm-refresh resolve ID --as confirm|reject|no-source ...`.\n",
     );
     for rule in RULES {
-        let of_rule: Vec<_> = g.found.iter().filter(|f| f.flag.rule.name == rule.name).collect();
+        let of_rule: Vec<_> = g
+            .found
+            .iter()
+            .filter(|f| f.flag.rule.name == rule.name)
+            .collect();
         let open = of_rule
             .iter()
             .filter(|f| f.status == Status::State(FlagState::Open))
             .count();
         let _ = writeln!(
             s,
-            "\n### {} ({}, {})\n\n{} {}\n\n{} flags, {open} open.",
+            "\n### {} ({}, {})\n\n{} {}\n\n{} {}, {open} open.",
             rule.name,
             rule.layer,
-            if rule.blocking { "blocking" } else { "report only" },
+            if rule.blocking {
+                "blocking"
+            } else {
+                "report only"
+            },
             rule.says,
             rule.bar,
-            of_rule.len()
+            of_rule.len(),
+            if of_rule.len() == 1 { "flag" } else { "flags" }
         );
         if !of_rule.is_empty() {
             s.push('\n');
@@ -173,7 +191,7 @@ pub fn render(head: &Head, steps: &[Step], gate: Option<&GateResult>) -> String 
     for (key, n) in &st.legs_changed {
         let _ = writeln!(
             s,
-            "- Legs whose `{key}` changed: {n} ({}).",
+            "- Legs whose `{key}` values changed (source notes aside): {n} ({}).",
             pct(*n as f64, st.legs as f64)
         );
     }

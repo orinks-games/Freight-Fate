@@ -38,7 +38,11 @@ fn a_new_long_low_posting_on_open_road_is_flagged() {
     let new = leg(
         "US-23",
         60.0,
-        vec![posting(0.0, 65.0, false), posting(20.0, 35.0, false), posting(27.0, 65.0, false)],
+        vec![
+            posting(0.0, 65.0, false),
+            posting(20.0, 35.0, false),
+            posting(27.0, 65.0, false),
+        ],
     );
     let mut flags = Vec::new();
     rules::speed_limits(Some(&base), &new, &mut flags);
@@ -72,7 +76,7 @@ fn a_short_or_town_end_low_posting_is_not_a_long_low_one() {
     // The 25 mph drop is reported, not blocking.
     let drops = rule_hits(&flags, "drop-10-mph");
     assert_eq!(drops, [(30.0, 34.0, "40 mph".to_string())]);
-    assert!(!rules::DROP_10.blocking);
+    const { assert!(!rules::DROP_10.blocking) };
 }
 
 #[test]
@@ -80,7 +84,15 @@ fn an_agency_reading_is_not_a_suspect() {
     let agency = json!({"at_mi": 20.0, "mph": 35, "hgv": false,
         "source": "Agency read: Ohio DOT speed zones, read 2026-12-09"});
     let base = leg("US-23", 60.0, vec![posting(0.0, 65.0, false)]);
-    let new = leg("US-23", 60.0, vec![posting(0.0, 65.0, false), agency, posting(30.0, 65.0, false)]);
+    let new = leg(
+        "US-23",
+        60.0,
+        vec![
+            posting(0.0, 65.0, false),
+            agency,
+            posting(30.0, 65.0, false),
+        ],
+    );
     let mut flags = Vec::new();
     rules::speed_limits(Some(&base), &new, &mut flags);
     assert!(rule_hits(&flags, "long-low-posting").is_empty());
@@ -92,7 +104,11 @@ fn an_interstate_under_45_a_lost_truck_limit_and_an_illegal_limit_are_flagged() 
     let new = leg(
         "I-75",
         60.0,
-        vec![posting(0.0, 70.0, false), posting(30.0, 40.0, false), posting(31.0, 90.0, false)],
+        vec![
+            posting(0.0, 70.0, false),
+            posting(30.0, 40.0, false),
+            posting(31.0, 90.0, false),
+        ],
     );
     let mut flags = Vec::new();
     rules::speed_limits(Some(&base), &new, &mut flags);
@@ -100,7 +116,11 @@ fn an_interstate_under_45_a_lost_truck_limit_and_an_illegal_limit_are_flagged() 
         rule_hits(&flags, "interstate-under-45"),
         [(30.0, 31.0, "40 mph".to_string())]
     );
-    assert_eq!(rule_hits(&flags, "truck-limit-lost").len(), 3, "70, 40, 90 for cars");
+    assert_eq!(
+        rule_hits(&flags, "truck-limit-lost").len(),
+        3,
+        "70, 40, 90 for cars"
+    );
     // Ohio posts 70 at most.
     assert_eq!(
         rule_hits(&flags, "above-legal-maximum"),
@@ -110,14 +130,15 @@ fn an_interstate_under_45_a_lost_truck_limit_and_an_illegal_limit_are_flagged() 
 
 #[test]
 fn a_new_one_lane_interstate_piece_and_a_two_lane_drop_are_flagged() {
-    let piece = |a: f64, b: f64, lanes: i64| {
-        json!({"start_mi": a, "end_mi": b, "lanes": lanes, "oneway": true})
-    };
+    let piece = |a: f64, b: f64, lanes: i64| json!({"start_mi": a, "end_mi": b, "lanes": lanes, "oneway": true});
     let mut base = leg("I-90", 30.0, vec![]);
     base["corridor"]["lane_segments"] = json!([piece(0.0, 30.0, 3)]);
     let mut new = base.clone();
-    new["corridor"]["lane_segments"] =
-        json!([piece(0.0, 10.0, 3), piece(10.0, 10.5, 1), piece(10.5, 30.0, 3)]);
+    new["corridor"]["lane_segments"] = json!([
+        piece(0.0, 10.0, 3),
+        piece(10.0, 10.5, 1),
+        piece(10.5, 30.0, 3)
+    ]);
     let mut flags = Vec::new();
     rules::lanes(Some(&base), &new, &mut flags);
     assert_eq!(
@@ -130,7 +151,8 @@ fn a_new_one_lane_interstate_piece_and_a_two_lane_drop_are_flagged() {
 #[test]
 fn a_new_low_bridge_on_an_interstate_is_flagged_and_a_legal_one_is_not() {
     let mut base = leg("I-80", 30.0, vec![]);
-    base["corridor"]["restrictions"] = json!([{"at_mi": 5.0, "kind": "low_clearance", "feet": 12.0}]);
+    base["corridor"]["restrictions"] =
+        json!([{"at_mi": 5.0, "kind": "low_clearance", "feet": 12.0}]);
     let mut new = base.clone();
     new["corridor"]["restrictions"] = json!([
         {"at_mi": 5.0, "kind": "low_clearance", "feet": 12.0},
@@ -172,7 +194,11 @@ fn a_lost_exit_a_renamed_sign_a_lost_stop_and_an_unsayable_name_are_flagged() {
     let mut flags = Vec::new();
     rules::exits_stops_names(Some(&base), &new, &mut flags);
     assert_eq!(rule_hits(&flags, "exit-gone").len(), 1);
-    assert_eq!(rule_hits(&flags, "name-changed").len(), 2, "exit 12 and the river");
+    assert_eq!(
+        rule_hits(&flags, "name-changed").len(),
+        2,
+        "exit 12 and the river"
+    );
     assert_eq!(rule_hits(&flags, "stop-gone").len(), 1);
     assert_eq!(rule_hits(&flags, "name-unsayable").len(), 1);
 }
@@ -197,12 +223,21 @@ fn a_pin_covers_a_flag_inside_its_span_only() {
         to_mi: 27.0,
     }];
     let inside = flag(&rules::LONG_LOW, 20.0, 27.0, "35 mph");
-    assert_eq!(gate::status(&inside, &pins, &[]), Status::Pinned("speed_limits.jsonl"));
+    assert_eq!(
+        gate::status(&inside, &pins, &[]),
+        Status::Pinned("speed_limits.jsonl")
+    );
     let wider = flag(&rules::LONG_LOW, 15.0, 27.0, "35 mph");
-    assert_eq!(gate::status(&wider, &pins, &[]), Status::State(FlagState::Open));
+    assert_eq!(
+        gate::status(&wider, &pins, &[]),
+        Status::State(FlagState::Open)
+    );
     // A pin never excuses its own loss.
     let lost = flag(&rules::AGENCY_DIFFERS, 21.0, 22.0, "55 mph");
-    assert_eq!(gate::status(&lost, &pins, &[]), Status::State(FlagState::Open));
+    assert_eq!(
+        gate::status(&lost, &pins, &[]),
+        Status::State(FlagState::Open)
+    );
 }
 
 #[test]
@@ -217,9 +252,15 @@ fn a_rejected_reading_stays_rejected_and_a_new_one_flags() {
         raw: Default::default(),
     };
     let same = flag(&rules::LONG_LOW, 20.2, 27.1, "35 mph");
-    assert_eq!(gate::status(&same, &[], &[res.clone()]), Status::State(FlagState::Rejected));
+    assert_eq!(
+        gate::status(&same, &[], std::slice::from_ref(&res)),
+        Status::State(FlagState::Rejected)
+    );
     let other = flag(&rules::LONG_LOW, 20.2, 27.1, "30 mph");
-    assert_eq!(gate::status(&other, &[], &[res]), Status::State(FlagState::Open));
+    assert_eq!(
+        gate::status(&other, &[], &[res]),
+        Status::State(FlagState::Open)
+    );
 }
 
 #[test]
@@ -234,7 +275,11 @@ fn a_compare_over_two_trees_reads_pins_and_resolutions_from_the_new_one() {
     let after = leg(
         "US-23",
         60.0,
-        vec![posting(0.0, 65.0, false), posting(20.0, 35.0, false), posting(27.0, 65.0, false)],
+        vec![
+            posting(0.0, 65.0, false),
+            posting(20.0, 35.0, false),
+            posting(27.0, 65.0, false),
+        ],
     );
     let write = |root: &std::path::Path, l: &Value| {
         std::fs::write(root.join("legs/OH.json"), json!({"legs": [l]}).to_string()).unwrap();
@@ -249,14 +294,22 @@ fn a_compare_over_two_trees_reads_pins_and_resolutions_from_the_new_one() {
     let line = json!({"rule": "long-low-posting", "leg": "a_oh_us:b_oh_us", "from_mi": 20.0,
         "to_mi": 27.0, "reading": "35 mph", "state": "rejected",
         "reason": "Ohio DOT posts 65 here", "reader": "one", "second_reader": "two"});
-    std::fs::write(new.join("corrections/refresh_flags.jsonl"), format!("{line}\n")).unwrap();
+    std::fs::write(
+        new.join("corrections/refresh_flags.jsonl"),
+        format!("{line}\n"),
+    )
+    .unwrap();
     let result = gate::compare(&Tree::Dir(old.clone()), &Tree::Dir(new.clone())).unwrap();
     assert_eq!(result.failing(), 0);
 
     // A ledger record on the span pins it instead.
     std::fs::remove_file(new.join("corrections/refresh_flags.jsonl")).unwrap();
     let pin = json!({"leg": "a_oh_us:b_oh_us", "from_mi": 19.9, "to_mi": 27.0, "mph": 35, "kind": "derived"});
-    std::fs::write(new.join("corrections/speed_limits.jsonl"), format!("{pin}\n")).unwrap();
+    std::fs::write(
+        new.join("corrections/speed_limits.jsonl"),
+        format!("{pin}\n"),
+    )
+    .unwrap();
     let result = gate::compare(&Tree::Dir(old), &Tree::Dir(new)).unwrap();
     assert_eq!(result.failing(), 0);
     assert_eq!(result.pins, 1);

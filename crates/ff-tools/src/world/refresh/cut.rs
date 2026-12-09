@@ -50,9 +50,7 @@ static README_DATE: LazyLock<Regex> = LazyLock::new(|| {
 
 /// The planet date a cut's README states.
 pub fn readme_date(text: &str) -> Option<String> {
-    README_DATE
-        .captures(text)
-        .map(|c| c[1].to_string())
+    README_DATE.captures(text).map(|c| c[1].to_string())
 }
 
 /// Join `NAME.part-00`, `-01`, ... in `dir` into `out`, and check the
@@ -72,7 +70,11 @@ fn join_parts(dir: &Path, name: &str, out: &Path, sha_file: Option<&Path>) -> Re
     }
     parts.sort();
     if !out.is_file() {
-        println!("joining {} parts of {name} into {}", parts.len(), out.display());
+        println!(
+            "joining {} parts of {name} into {}",
+            parts.len(),
+            out.display()
+        );
         let tmp = out.with_extension("joining");
         let mut sink =
             std::fs::File::create(&tmp).map_err(|e| format!("{}: {e}", tmp.display()))?;
@@ -120,7 +122,12 @@ pub fn open(path: &Path, work: &Path) -> Result<Cut> {
     let mut roads = Some(path.join("roads.osm.pbf")).filter(|p| p.is_file());
     if roads.is_none() {
         let joined = work.join("roads.osm.pbf");
-        if join_parts(path, "roads.osm.pbf", &joined, Some(&path.join("roads.sha256")))? {
+        if join_parts(
+            path,
+            "roads.osm.pbf",
+            &joined,
+            Some(&path.join("roads.sha256")),
+        )? {
             roads = Some(joined);
         }
     }

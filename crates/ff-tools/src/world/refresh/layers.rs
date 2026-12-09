@@ -141,6 +141,14 @@ pub const LEDGERS: &[Ledger] = &[
     },
 ];
 
+/// Files under `data/` that are curated by hand from other sources and
+/// that no layer tool may change. The refresh checks each is byte for byte
+/// the same after the layers ran, and the report says it left them alone.
+pub const HAND_CURATED: &[(&str, &str)] = &[(
+    "data/ferries.json",
+    "ferry routes and sailings, curated from the operators' own timetables",
+)];
+
 /// The gate's own file in the corrections folder: how each flag ended.
 pub const RESOLUTIONS_FILE: &str = "refresh_flags.jsonl";
 

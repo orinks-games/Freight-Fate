@@ -65,7 +65,12 @@ impl Tree {
                 .collect(),
             Tree::Git { root, rev } => util::git(
                 root,
-                &["ls-tree", "--name-only", rev, &format!("{GIT_SOURCE}/legs/")],
+                &[
+                    "ls-tree",
+                    "--name-only",
+                    rev,
+                    &format!("{GIT_SOURCE}/legs/"),
+                ],
             )?
             .lines()
             .filter_map(|l| l.rsplit('/').next())
@@ -82,8 +87,7 @@ impl Tree {
         let Some(text) = self.read(&format!("legs/{shard}"))? else {
             return Ok(Vec::new());
         };
-        let value: Value =
-            serde_json::from_str(&text).map_err(|e| format!("legs/{shard}: {e}"))?;
+        let value: Value = serde_json::from_str(&text).map_err(|e| format!("legs/{shard}: {e}"))?;
         match value.get("legs") {
             Some(Value::Array(legs)) => Ok(legs.clone()),
             _ => Ok(Vec::new()),

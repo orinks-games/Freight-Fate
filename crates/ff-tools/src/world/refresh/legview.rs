@@ -177,7 +177,12 @@ pub fn spoken_names(leg: &Value) -> Vec<(f64, &'static str, String)> {
             }
         }
     }
-    for s in leg.get("stops").and_then(Value::as_array).into_iter().flatten() {
+    for s in leg
+        .get("stops")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+    {
         let at = s.get("at_mi").and_then(Value::as_f64).unwrap_or(0.0);
         if let Some(n) = s.get("name").and_then(Value::as_str) {
             out.push((at, "stop", n.to_string()));
@@ -193,7 +198,22 @@ pub fn spoken_names(leg: &Value) -> Vec<(f64, &'static str, String)> {
 pub fn sayable(text: &str) -> bool {
     text.chars().all(|c| {
         c.is_ascii_alphanumeric()
-            || matches!(c, ' ' | '\'' | '\u{2019}' | '-' | '.' | ',' | '&' | '/' | '(' | ')' | '#' | ':' | ';' | '!')
+            || matches!(
+                c,
+                ' ' | '\''
+                    | '\u{2019}'
+                    | '-'
+                    | '.'
+                    | ','
+                    | '&'
+                    | '/'
+                    | '('
+                    | ')'
+                    | '#'
+                    | ':'
+                    | ';'
+                    | '!'
+            )
             || (('\u{00C0}'..='\u{024F}').contains(&c) && c != '\u{00D7}' && c != '\u{00F7}')
     })
 }

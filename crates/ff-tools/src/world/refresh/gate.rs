@@ -116,10 +116,7 @@ impl Found {
 }
 
 pub fn flag_id(f: &Flag) -> String {
-    let key = format!(
-        "{}|{}|{}|{:.1}",
-        f.rule.name, f.leg, f.reading, f.from_mi
-    );
+    let key = format!("{}|{}|{}|{:.1}", f.rule.name, f.leg, f.reading, f.from_mi);
     let digest = Sha256::digest(key.as_bytes());
     digest.iter().take(5).map(|b| format!("{b:02x}")).collect()
 }
@@ -173,6 +170,24 @@ const SHARE_KEYS: &[&str] = &[
     "landmarks",
 ];
 
+/// A layer's records with their `source` notes dropped: a re-read restamps
+/// every note with the new planet date, which is not a change of value.
+fn values(rows: &[Value]) -> Vec<Value> {
+    fn strip(v: &Value) -> Value {
+        match v {
+            Value::Object(m) => Value::Object(
+                m.iter()
+                    .filter(|(k, _)| k.as_str() != "source")
+                    .map(|(k, v)| (k.clone(), strip(v)))
+                    .collect(),
+            ),
+            Value::Array(a) => Value::Array(a.iter().map(strip).collect()),
+            other => other.clone(),
+        }
+    }
+    rows.iter().map(strip).collect()
+}
+
 fn changed_miles(base: &Value, new: &Value) -> (f64, f64) {
     let total = lv::miles(new);
     let (bp, np) = (lv::postings(base), lv::postings(new));
@@ -217,7 +232,9 @@ pub fn compare(base: &Tree, new: &Tree) -> Result<GateResult> {
             .collect();
         let legs = new.legs(&shard)?;
         let ids: std::collections::HashSet<String> = legs.iter().map(lv::leg_id).collect();
-        stats.gone_legs.extend(old.keys().filter(|k| !ids.contains(*k)).cloned());
+        stats
+            .gone_legs
+            .extend(old.keys().filter(|k| !ids.contains(*k)).cloned());
         for leg in &legs {
             let id = lv::leg_id(leg);
             let prior = old.get(&id);
@@ -241,7 +258,7 @@ pub fn compare(base: &Tree, new: &Tree) -> Result<GateResult> {
                 continue;
             };
             for key in SHARE_KEYS {
-                if lv::corridor(prior, key) != lv::corridor(leg, key) {
+                if values(lv::corridor(prior, key)) != values(lv::corridor(leg, key)) {
                     *stats.legs_changed.entry(key.to_string()).or_default() += 1;
                 }
             }
@@ -285,7 +302,13 @@ pub fn compare(base: &Tree, new: &Tree) -> Result<GateResult> {
 /// A flag's standing: a resolution decides it first, then a pin.
 pub fn status(flag: &Flag, pins: &[Pin], resolutions: &[Resolution]) -> Status {
     if let Some(r) = resolutions.iter().find(|r| {
-        r.covers(flag.rule.name, &flag.leg, &flag.reading, flag.from_mi, flag.to_mi)
+        r.covers(
+            flag.rule.name,
+            &flag.leg,
+            &flag.reading,
+            flag.from_mi,
+            flag.to_mi,
+        )
     }) {
         return Status::State(r.state);
     }

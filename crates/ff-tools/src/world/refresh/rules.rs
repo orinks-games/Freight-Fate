@@ -62,7 +62,8 @@ pub const ABOVE_MAX: Rule = Rule {
     blocking: true,
     says: "A posting above the highest limit the state or province posts anywhere.",
     bar: "US maxima from the IIHS table of maximum posted speed limits, read 2026-12-09. \
-          Canada: 120 km/h, British Columbia's highest; per-province maxima are not in yet.",
+          Canada: 120 km/h, British Columbia's highest; per-province maxima are not in yet. \
+          A posting within 5 miles of a state line is judged by the higher maximum.",
 };
 pub const DROP_10: Rule = Rule {
     name: "drop-10-mph",
@@ -195,6 +196,12 @@ pub const STATE_MAX_MPH: &[(&str, f64)] = &[
     ("Wyoming", 80.0),
 ];
 
+/// How far a state line in the map may sit from the real one. The lines
+/// are cut from boundary relations along the archived road and rescaled to
+/// leg miles; the dry run of 2026-12-09 found 80 mph South Dakota postings
+/// read as Minnesota's within 5 miles of the line.
+pub const BOUNDARY_SLIP_MI: f64 = 5.0;
+
 /// British Columbia's highest posted limit, the highest in Canada.
 pub const CANADA_MAX_KMH: f64 = 120.0;
 
@@ -247,14 +254,18 @@ fn push(
     leg: &str,
     found: Vec<(f64, f64, String, String)>,
 ) {
-    out.extend(found.into_iter().map(|(from_mi, to_mi, reading, was)| Flag {
-        rule,
-        leg: leg.to_string(),
-        from_mi,
-        to_mi,
-        reading,
-        was,
-    }));
+    out.extend(
+        found
+            .into_iter()
+            .map(|(from_mi, to_mi, reading, was)| Flag {
+                rule,
+                leg: leg.to_string(),
+                from_mi,
+                to_mi,
+                reading,
+                was,
+            }),
+    );
 }
 
 fn was(p: Option<&Posting>) -> String {
@@ -274,7 +285,10 @@ fn above_max(state: &str, p: &Posting) -> bool {
         let kmh = p.kmh.or(p.sample.mph.map(|m| m * 1.609_344));
         return kmh.is_some_and(|k| k > CANADA_MAX_KMH + 0.5);
     }
-    let max = STATE_MAX_MPH.iter().find(|(s, _)| *s == state).map(|(_, m)| *m);
+    let max = STATE_MAX_MPH
+        .iter()
+        .find(|(s, _)| *s == state)
+        .map(|(_, m)| *m);
     matches!((max, p.sample.mph), (Some(max), Some(mph)) if mph > max)
 }
 
@@ -288,48 +302,85 @@ pub fn speed_limits(base: Option<&Value>, new: &Value, out: &mut Vec<Flag>) {
     let at = |m: f64| (lv::posting_at(&bp, m), lv::posting_at(&np, m));
     let low = |n: &Posting, bar: f64| n.sample.mph.is_some_and(|x| x < bar) && !n.agency();
 
-    push(out, &LONG_LOW, &id, runs(total, 5.0, |m| match at(m) {
-        (b, Some(n)) if lv::open_road(m, total) && low(n, 50.0) && changed(b, n) => {
-            Some((n.reading(), was(b)))
-        }
-        _ => None,
-    }));
-    if interstate {
-        push(out, &INTERSTATE_LOW, &id, runs(total, 0.2, |m| match at(m) {
-            (b, Some(n)) if lv::open_road(m, total) && low(n, 45.0) && changed(b, n) => {
+    push(
+        out,
+        &LONG_LOW,
+        &id,
+        runs(total, 5.0, |m| match at(m) {
+            (b, Some(n)) if lv::open_road(m, total) && low(n, 50.0) && changed(b, n) => {
                 Some((n.reading(), was(b)))
             }
             _ => None,
-        }));
+        }),
+    );
+    if interstate {
+        push(
+            out,
+            &INTERSTATE_LOW,
+            &id,
+            runs(total, 0.2, |m| match at(m) {
+                (b, Some(n)) if lv::open_road(m, total) && low(n, 45.0) && changed(b, n) => {
+                    Some((n.reading(), was(b)))
+                }
+                _ => None,
+            }),
+        );
     }
-    push(out, &TRUCK_LIMIT_LOST, &id, runs(total, 0.2, |m| match at(m) {
-        (Some(b), n) if b.sample.hgv && b.sample.mph.is_some() => {
-            let kept = n.is_some_and(|n| n.sample.hgv && n.sample.mph.is_some());
-            (!kept).then(|| (was(n), b.reading()))
-        }
-        _ => None,
-    }));
-    push(out, &AGENCY_DIFFERS, &id, runs(total, 0.1, |m| match at(m) {
-        (Some(b), n) if b.agency() => {
-            let gap = match (b.sample.mph, n.and_then(|n| n.sample.mph)) {
-                (Some(x), Some(y)) => (x - y).abs(),
-                _ => f64::INFINITY,
-            };
-            (gap >= 10.0).then(|| (was(n), b.reading()))
-        }
-        _ => None,
-    }));
-    push(out, &ABOVE_MAX, &id, runs(total, 0.1, |m| match at(m) {
-        (b, Some(n)) if above_max(&lv::state_at(new, m), n) => Some((n.reading(), was(b))),
-        _ => None,
-    }));
-    push(out, &DROP_10, &id, runs(total, 0.5, |m| match at(m) {
-        (Some(b), Some(n)) if lv::open_road(m, total) => match (b.sample.mph, n.sample.mph) {
-            (Some(x), Some(y)) if x - y >= 10.0 => Some((n.reading(), b.reading())),
+    push(
+        out,
+        &TRUCK_LIMIT_LOST,
+        &id,
+        runs(total, 0.2, |m| match at(m) {
+            (Some(b), n) if b.sample.hgv && b.sample.mph.is_some() => {
+                let kept = n.is_some_and(|n| n.sample.hgv && n.sample.mph.is_some());
+                (!kept).then(|| (was(n), b.reading()))
+            }
             _ => None,
-        },
-        _ => None,
-    }));
+        }),
+    );
+    push(
+        out,
+        &AGENCY_DIFFERS,
+        &id,
+        runs(total, 0.1, |m| match at(m) {
+            (Some(b), n) if b.agency() => {
+                let gap = match (b.sample.mph, n.and_then(|n| n.sample.mph)) {
+                    (Some(x), Some(y)) => (x - y).abs(),
+                    _ => f64::INFINITY,
+                };
+                (gap >= 10.0).then(|| (was(n), b.reading()))
+            }
+            _ => None,
+        }),
+    );
+    // Above the maximum of the state there and of the states 5 miles either
+    // way: a state line in the map can sit a few miles off the real one.
+    let over = |m: f64, n: &Posting| {
+        [m - BOUNDARY_SLIP_MI, m, m + BOUNDARY_SLIP_MI]
+            .iter()
+            .all(|&x| above_max(&lv::state_at(new, x.clamp(0.0, total)), n))
+    };
+    push(
+        out,
+        &ABOVE_MAX,
+        &id,
+        runs(total, 0.1, |m| match at(m) {
+            (b, Some(n)) if over(m, n) => Some((n.reading(), was(b))),
+            _ => None,
+        }),
+    );
+    push(
+        out,
+        &DROP_10,
+        &id,
+        runs(total, 0.5, |m| match at(m) {
+            (Some(b), Some(n)) if lv::open_road(m, total) => match (b.sample.mph, n.sample.mph) {
+                (Some(x), Some(y)) if x - y >= 10.0 => Some((n.reading(), b.reading())),
+                _ => None,
+            },
+            _ => None,
+        }),
+    );
 }
 
 /// The lane rules on one leg.
@@ -340,17 +391,27 @@ pub fn lanes(base: Option<&Value>, new: &Value, out: &mut Vec<Flag>) {
     let bl = base.map(lv::lanes).unwrap_or_default();
     let word = |n: Option<i64>| n.map_or_else(|| "no lane count".into(), |n| format!("{n} lanes"));
     if road_class(lv::highway(new)) == "interstate" {
-        push(out, &ONE_LANE_INTERSTATE, &id, runs(total, 0.1, |m| {
-            let (b, n) = (lv::lanes_at(&bl, m), lv::lanes_at(&nl, m));
-            (n == Some(1) && b != Some(1)).then(|| ("1 lane".to_string(), word(b)))
-        }));
+        push(
+            out,
+            &ONE_LANE_INTERSTATE,
+            &id,
+            runs(total, 0.1, |m| {
+                let (b, n) = (lv::lanes_at(&bl, m), lv::lanes_at(&nl, m));
+                (n == Some(1) && b != Some(1)).then(|| ("1 lane".to_string(), word(b)))
+            }),
+        );
     }
-    push(out, &LANE_DROP_2, &id, runs(total, 0.1, |m| {
-        match (lv::lanes_at(&bl, m), lv::lanes_at(&nl, m)) {
-            (Some(b), Some(n)) if b - n >= 2 => Some((word(Some(n)), word(Some(b)))),
-            _ => None,
-        }
-    }));
+    push(
+        out,
+        &LANE_DROP_2,
+        &id,
+        runs(total, 0.1, |m| {
+            match (lv::lanes_at(&bl, m), lv::lanes_at(&nl, m)) {
+                (Some(b), Some(n)) if b - n >= 2 => Some((word(Some(n)), word(Some(b)))),
+                _ => None,
+            }
+        }),
+    );
 }
 
 /// `(kind, value, unit word)` of a restriction record.
@@ -359,7 +420,9 @@ fn restriction(r: &Value) -> Option<(String, f64, &'static str)> {
     if let Some(ft) = r.get("feet").and_then(Value::as_f64) {
         return Some((kind, ft, "ft"));
     }
-    r.get("tons").and_then(Value::as_f64).map(|t| (kind, t, "tons"))
+    r.get("tons")
+        .and_then(Value::as_f64)
+        .map(|t| (kind, t, "tons"))
 }
 
 /// The lowest clearance and weight an Interstate can carry without closing
@@ -443,7 +506,11 @@ pub fn exits_stops_names(base: Option<&Value>, new: &Value, out: &mut Vec<Flag>)
         let matched = new_exits
             .iter()
             .filter(|n| exit_key(n).as_deref() == Some(&key) && (at_mi(n) - at_mi(x)).abs() <= 2.0)
-            .min_by(|a, b| (at_mi(a) - at_mi(x)).abs().total_cmp(&(at_mi(b) - at_mi(x)).abs()));
+            .min_by(|a, b| {
+                (at_mi(a) - at_mi(x))
+                    .abs()
+                    .total_cmp(&(at_mi(b) - at_mi(x)).abs())
+            });
         match matched {
             None => out.push(Flag {
                 rule: &EXIT_GONE,
@@ -514,8 +581,10 @@ pub fn exits_stops_names(base: Option<&Value>, new: &Value, out: &mut Vec<Flag>)
             });
         }
     }
-    let old_names: std::collections::HashSet<String> =
-        lv::spoken_names(base).into_iter().map(|(_, _, n)| n).collect();
+    let old_names: std::collections::HashSet<String> = lv::spoken_names(base)
+        .into_iter()
+        .map(|(_, _, n)| n)
+        .collect();
     for (at, what, name) in lv::spoken_names(new) {
         if !old_names.contains(&name) && !lv::sayable(&name) {
             out.push(name_flag(&id, at, what, &name));

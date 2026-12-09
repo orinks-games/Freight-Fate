@@ -176,8 +176,12 @@ pub fn parse(text: &str, label: &str) -> Result<Vec<Resolution>> {
         };
         let text = |k: &str| raw.get(k).and_then(Value::as_str).unwrap_or("").to_string();
         let num = |k: &str| raw.get(k).and_then(Value::as_f64);
-        let state = FlagState::parse(&text("state"))
-            .ok_or_else(|| format!("{}: state must be open, confirmed, rejected or \"kept, no source\"", at()))?;
+        let state = FlagState::parse(&text("state")).ok_or_else(|| {
+            format!(
+                "{}: state must be open, confirmed, rejected or \"kept, no source\"",
+                at()
+            )
+        })?;
         check_fields(state, &raw).map_err(|e| format!("{}: {e}", at()))?;
         let (Some(from_mi), Some(to_mi)) = (num("from_mi"), num("to_mi")) else {
             return Err(format!("{}: needs from_mi and to_mi", at()));
@@ -216,9 +220,15 @@ pub fn save(path: &Path, records: &[Map<String, Value>]) -> Result<()> {
     let mut rows: Vec<&Map<String, Value>> = records.iter().collect();
     let key = |r: &Map<String, Value>| {
         (
-            r.get("leg").and_then(Value::as_str).unwrap_or("").to_string(),
+            r.get("leg")
+                .and_then(Value::as_str)
+                .unwrap_or("")
+                .to_string(),
             (r.get("from_mi").and_then(Value::as_f64).unwrap_or(0.0) * 10.0).round() as i64,
-            r.get("rule").and_then(Value::as_str).unwrap_or("").to_string(),
+            r.get("rule")
+                .and_then(Value::as_str)
+                .unwrap_or("")
+                .to_string(),
         )
     };
     rows.sort_by_key(|r| key(r));
@@ -281,10 +291,16 @@ mod tests {
         r.insert("reader".into(), json!("thread A"));
         assert!(check_fields(S::Confirmed, &r).is_err());
         r.insert("second_reader".into(), json!("thread A"));
-        assert!(check_fields(S::Confirmed, &r).is_err(), "the same reader twice");
+        assert!(
+            check_fields(S::Confirmed, &r).is_err(),
+            "the same reader twice"
+        );
         r.insert("second_reader".into(), json!("thread B"));
         assert!(check_fields(S::Confirmed, &r).is_ok());
-        assert!(check_fields(S::Rejected, &r).is_err(), "a rejection needs a reason");
+        assert!(
+            check_fields(S::Rejected, &r).is_err(),
+            "a rejection needs a reason"
+        );
     }
 
     #[test]
