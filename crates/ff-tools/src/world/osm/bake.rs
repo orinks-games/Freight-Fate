@@ -548,6 +548,100 @@ mod tests {
         assert_eq!(samples[0].at_mi, 0.0);
     }
 
+    /// Degrees of longitude per mile at latitude 40.
+    fn lon_per_mi() -> f64 {
+        M_PER_MI / (EARTH_M_PER_DEG * 40f64.to_radians().cos())
+    }
+
+    const EARTH_M_PER_DEG: f64 = 6_371_000.0 * std::f64::consts::PI / 180.0;
+
+    /// Longitude of a mile along the two-point line.
+    fn lon_at(mile: f64) -> f64 {
+        -100.0 + mile * lon_per_mi()
+    }
+
+    /// Bake a leg whose stored line is only its two ends, 10 miles apart:
+    /// the shape of a straight rural road in the archive.
+    fn bake_straight(ways: Vec<OsmWay>, highway: &str) -> Vec<Sample> {
+        let line = LegLine::new(vec![(40.0, -100.0), (40.0, lon_at(10.0))]);
+        let index = WayIndex::build(ways, &corridor_cells(std::iter::once(&line)));
+        let miles = line.length_m() / M_PER_MI;
+        let leg =
+            crate::pyjson::loads(&format!(r#"{{"miles": {miles}, "corridor": {{}}}}"#)).unwrap();
+        let regions = LegRegions::of(&leg, &line, &std::collections::HashSet::new());
+        bake_leg(highway, &line, miles, &index, &regions)
+    }
+
+    fn postings(samples: &[Sample]) -> Vec<(f64, Option<i64>)> {
+        samples.iter().map(|s| (s.at_mi, s.mph)).collect()
+    }
+
+    #[test]
+    fn a_limit_change_inside_a_long_segment_lands_where_the_way_changes() {
+        // A 30 town way on the first mile, then 65 on the rest; the stored
+        // line has no point between its two ends.
+        let samples = bake_straight(
+            vec![
+                way(1, "US 6", 30.0, 40.0, lon_at(-0.1), lon_at(1.0)),
+                way(2, "US 6", 65.0, 40.0, lon_at(1.0), lon_at(10.1)),
+            ],
+            "US-6",
+        );
+        let posted = postings(&samples);
+        assert_eq!(posted.first(), Some(&(0.0, Some(30))), "{posted:?}");
+        let rise = posted.iter().find(|p| p.1 == Some(65));
+        assert!(
+            rise.is_some_and(|p| (p.0 - 1.0).abs() <= SAMPLE_M / M_PER_MI + 0.05),
+            "the 65 starts at mile 1, not at the next point: {posted:?}"
+        );
+    }
+
+    #[test]
+    fn a_short_zone_inside_a_long_segment_is_read() {
+        // A half-mile 30 zone in the middle of a 65 road, no point near it.
+        let samples = bake_straight(
+            vec![
+                way(1, "US 6", 65.0, 40.0, lon_at(-0.1), lon_at(5.0)),
+                way(2, "US 6", 30.0, 40.0, lon_at(5.0), lon_at(5.5)),
+                way(3, "US 6", 65.0, 40.0, lon_at(5.5), lon_at(10.1)),
+            ],
+            "US-6",
+        );
+        let posted = postings(&samples);
+        let zone = posted.iter().position(|p| p.1 == Some(30));
+        assert!(
+            zone.is_some_and(|i| posted[i].0 >= 4.9 && posted[i].0 <= 5.6),
+            "{posted:?}"
+        );
+        let after = zone.and_then(|i| posted.get(i + 1));
+        assert!(
+            after.is_some_and(|p| p.1 == Some(65) && p.0 <= 5.9),
+            "{posted:?}"
+        );
+    }
+
+    #[test]
+    fn a_sample_between_points_still_prefers_the_legs_own_route() {
+        // US 6 runs 60 m off the stored line: 65 to mile 5, 55 after. An
+        // unnumbered 35 street hugs the line from mile 3 to mile 7.
+        let samples = bake_straight(
+            vec![
+                way(1, "", 35.0, 40.0001, lon_at(3.0), lon_at(7.0)),
+                way(2, "US 6", 65.0, 40.00055, lon_at(-0.1), lon_at(5.0)),
+                way(3, "US 6", 55.0, 40.00055, lon_at(5.0), lon_at(10.1)),
+            ],
+            "US-6",
+        );
+        let posted = postings(&samples);
+        assert!(posted.iter().all(|p| p.1 != Some(35)), "{posted:?}");
+        assert_eq!(posted.first(), Some(&(0.0, Some(65))), "{posted:?}");
+        let drop = posted.iter().find(|p| p.1 == Some(55));
+        assert!(
+            drop.is_some_and(|p| (p.0 - 5.0).abs() <= SAMPLE_M / M_PER_MI + 0.05),
+            "{posted:?}"
+        );
+    }
+
     #[test]
     fn a_long_untagged_run_becomes_a_gap_and_a_short_one_does_not() {
         // Posted from mile 0 to ~5 and again from ~15; nothing between.
