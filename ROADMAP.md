@@ -85,7 +85,7 @@ bookmarks usable.
   - [ ] Cruise slows for a lower limit as soon as the limit is announced, up to 5 miles out, and reaches the lower speed miles before the sign (measured 2026-12-09, older than stage 2). Great Bend toward Hays: the truck is at 25 from mile 32.5 for La Crosse's zone at mile 35.25, 2.7 miles of open 65. With more real town zones read, this costs more road than before. Time the ease so the truck reaches the lower speed at the sign. On the same drives two "Cruise easing" lines for two zones close together came 2 seconds apart and the first was cut off, and "Speed limit raised to 65" came about 3 seconds late.
   - [ ] Left for later passes: Canada's unposted stretches (14 records; Saskatchewan Highway 39, Quebec village zones); confirmed spans for the 24 postings where the agency agreed with the map throughout; truck postings (US-395 Sherwin Grade, where Caltrans posts 45 for southbound trucks and the map has 35; I-5 Grapevine; I-90 in Montana); postings with no agency data (Nevada, Caltrans District 10, British Columbia, Alberta, Manitoba, Yukon); about 17,300 United States miles with no posting where the FHWA layer has one. Seen outside the checked postings: US-82 west of Gordo, Alabama reads 65 where ALDOT has 45, and the leg still follows the old road past the Gordo Bypass opened 2026-07-28; US-17 at Murrells Inlet reads 55 where SCDOT signs 45 from mile 79.6 to 83.8; the Green Bay to Grand Rapids and Hanover to Lancaster leg lines leave their highway for a short loop.
 - [ ] (Found along the way) Stage 3: trip starts and ends on US, state and Canadian highways, with the Bismarck and Great Falls bridges.
-- [ ] (Found along the way) Whether cruise and the speed keeper should brake for an advised bend with Curve assistance off, or only stop pushing as now, is the owner's call; written up with a recommendation in the project files, `missing-roads/false-limit/cruise-braking-question.md`.
+- [x] (Found along the way; owner, 2026-12-09: no, cruise lets go and the driver brakes) Whether cruise and the speed keeper should brake for an advised bend with Curve assistance off, or only stop pushing as now, is the owner's call; written up with a recommendation in the project files, `missing-roads/false-limit/cruise-braking-question.md`.
 - [ ] (Found along the way) A co-driver with no chains aboard still drives into a staffed chain control and is cited before waking the player.
 - [x] (Found along the way) Chains used right cost the base rate (owner report, 2026-11-23: chains put on for a posted law still wore out and damaged the truck). Measured on Donner: one clean use (8 miles of snow at the cruise cap, then the assist taking them off 0.9 mile into bare road) cost 15 to 17 percent of a set. Cruise holding 30 sat a hair over and paid the overspeed rate, and bare road paid 40 times the base rate from the first foot. Now the overspeed rate starts over 32, the same number as "Too fast for chains.", and each bare stretch has a 2 mile grace at the base rate, counted on the truck (`TruckState::chain_bare_mi`); `ChainSet` reads it and reports `on_bare_wearing` past the grace. The same use now costs under 2 percent; chains left on bare road at chain speed still slap at about 12.6 miles and snap at about 14.5. Fixed 2026-11-23.
 - [ ] (Found along the way) The 2 mile bare-road grace for chains is a first figure, for the owner's feel.
@@ -181,7 +181,7 @@ bookmarks usable.
 - [x] (Found along the way, 2026-11-29; landed 2026-12-01) The facility endpoint re-sweep is ported: `cargo tools facility-endpoints` re-judges the rows already kept (a passing row stays and its object is reserved, a failing one is replaced or labelled refused, a fallback takes a candidate, an estimated row is never touched), and `--rebuild` assigns afresh. Its first Canadian run kept 434 rows, filled 12, and caught wrong ones: the Ottawa intermodal ramp stood on Belfast Yard, the OC Transpo light-rail shop, and now stands on CN Walkley Yard; the Abbotsford ramp stood on the West Coast Express commuter layover yard, has no freight yard within reach, and is labelled refused, so it keeps the made-up approach.
 - [x] (Found along the way, 2026-12-01, driven by Daniel) A facility no longer stands on another city's site across a provincial or state line. A load for the Gatineau intermodal ramp crossed into Quebec, left the highway in Gatineau, was sent over nine kilometres of downtown Ottawa streets and was told it had arrived in Gatineau, at CN Walkley Yard in Ottawa. The endpoint run now refuses a site that is across the line from its city AND nearer a map city on the far side (both, because the line runs through Lloydminster and Sarnia's plants are nearer Port Huron's centre), and the approach merge drops a chain whose endpoint is refused instead of keeping it. Five Gatineau rows stood on Ottawa sites and one Ottawa row on a Gatineau site: the Gatineau company yard and plant moved to Gatineau sites (Kruger Products, La Soyarie), the Ottawa warehouse to Canada Post's Ottawa centre (its roads do not join the city's streets, so it has no chain and its old chain over Gatineau streets is dropped), and the Gatineau ramp, cross-dock and steel works are refused and keep the made-up approach. Measured over the US rows with the nearer-city half alone, three would be candidates (two piers at Sault Ste. Marie, Michigan, and Wilmington's Amazon PHL1 in New Jersey); the rule applies to them when the US endpoint run is ported.
 - [ ] (Found along the way, 2026-12-01) The site matcher is no longer what keeps the other 791 Canadian facilities off a real site: of the warehouse-named objects still unmatched in a city with a warehouse fallback, about 25 fail on their map tags (`building=commercial`, `office=company`, `building=yes`), and the rest of the cities have no named freight site of the right type within 6.4 miles. Closing that gap means the hand-placed sites (the bullet above) or mapping, not more words.
-- [ ] (Found along the way, 2026-11-29) Canadian road labels carry the bare route number, for example "Boulevard Pierre-Ouellet (138)". Decide whether the number reads aloud as "Route 138" or "Highway 138".
+- [ ] (Found along the way, 2026-11-29) Canadian road labels carry the bare route number, for example "Boulevard Pierre-Ouellet (138)". Owner, 2026-12-09: "Route 138" in Quebec, "Highway 138" elsewhere.
 - [ ] (Found along the way, 2026-11-25) Elmira to Ithaca on NY 13 goes through the real roundabout at Newfield (OpenStreetMap way 909624721), about mile 23 of 31, and the GPS calls it as a bend: "Sharp left, too fast. Slow to 28 miles per hour." It has no roundabout call of its own.
 - [ ] (Found along the way) A whole-map run of the new layer builders (2026-11-05, dry run) would change most legs: lane counts and landmarks mostly by their source notes, and villages by about 160 places. Decide whether to apply those. Low clearances and weight limits were written on 2026-12-09 from the planet of 2026-11-30, after a check of each reading against the National Bridge Inventory and the National Tunnel Inventory: 1,022 confirmed, 318 rejected and pinned in `data/world_source/corrections/restrictions.jsonl`, and 350 kept as unconfirmed readings (210 railroad bridges, 30 road weight classes, 110 in Canada). Still open: no clearance list was read for Canada (Alberta, Saskatchewan and Manitoba publish one; Quebec's structure data may hold one), nor any state's railroad underpass or road weight class list. The game does not speak these records.
 - [ ] (Found along the way, 2026-12-09) Routes that pass under a bridge lower than a truck: 23 legs still drive under a structure lower than 13 ft 6 in, most of them a railroad underpass on a city street in the first or last mile. Re-route them; `data_low_clearance_reroutes.txt` lists them and the whole-map test keeps the list from growing.
@@ -4994,31 +4994,63 @@ in the sections below stay open and do not block 2.0.
       carrier-terminal start, one Alcan leg and one street arrival, and the
       owner's listening pass ([first nightly](#the-first-20-nightly)).
 
-**Kept for 2.0**
+**Where 2.0 ends** (owner, 2026-12-09). 2.0 is the work below. Then
+features freeze: the alphas become betas, and betas take bug fixes only.
+Each release after 2.0 carries one feature.
 
+**In 2.0**
+
+- The map work already running: speed limits, the map cleanup, legs back
+  on their named roads, water names, Newfoundland, Vancouver Island (Delta,
+  Nanaimo and Port Alberni), the four border crossings, northern Ontario
+  and Manitoba, Canadian grades, Canadian exit names and traffic counts,
+  and lumber and paper loads reaching a board.
 - Home time: the truck parks at the terminal, or at home where the
   carrier allows it, while the driver goes home and comes back to work;
   local carriers paid by the hour or the move, with their own short-haul
   board and run-band minimum ([career carriers](#career-carriers-slices-24)).
-- Winter cab: resting in the cold, step 4
-  ([winter cab](#winter-cab-wipers-and-ice-roads-designed-november-22)).
-- Headlights as a control, on the cab's clarity model
-  ([winter cab](#winter-cab-wipers-and-ice-roads-designed-november-22)).
-- Trucks that drive differently: each model's own gearing, power curve
-  and top speed, on the engine recordings the game has
-  ([trucks](#trucks-that-drive-differently)).
-- Driving School reopened and finished: `DRIVING_SCHOOL_ENABLED` on, the
-  terminal entry and the rest of the curriculum
-  ([career, dispatch and business](#career-dispatch-and-business)).
 - Canadian words for a Canadian career: the provincial licence,
   dangerous goods, port and police terms (money stays in US dollars)
   ([ALCAN and Alaska](#alcan-and-alaska-b3-road-graph-international-systems-partial)).
-- Canada and the ALCAN complete on the map: the open corridors and passes
-  ([Canada](#canada-all-routes-in-and-baked)), the Alaska legs' route
-  geometry, curves and grades
-  ([map audit](#map-audit-seven-layers-one-planet-cut-rust-tools)), and the
-  open ALCAN and Alaska items
+- Real bends on the Alaska legs, as the BC and Yukon legs have
+  ([map audit](#map-audit-seven-layers-one-planet-cut-rust-tools)).
+- Fixes: the container load card stops naming a chassis the truck does
+  not pull ([Canada](#canada-all-routes-in-and-baked)); cattle loads stay
+  short enough that the 28-hour limit cannot be reached
+  ([freight review](#november-22-freight-review-doubles-laredo-cattle-reefer-hazmat));
+  a lane change is a sideswipe only when a vehicle is alongside
+  ([moved to 2.0](#found-along-the-way-in-19-moved-to-20)).
+
+**After 2.0** (owner, 2026-12-09)
+
+- 2.1: the local short-haul board
+  ([working week](#working-week-and-home-terminal)).
+- 2.2: each truck's own engine sound, gearing, power curve and top speed
+  ([trucks](#trucks-that-drive-differently)).
+- 2.3: ice roads and more winter roads, resting in the cold, and the two
+  northern catalog trucks
+  ([winter cab](#winter-cab-wipers-and-ice-roads-designed-november-22);
+  ice roads are in the [detailed roadmap](docs/roadmap-details.md#not-for-20-owner-2026-12-09)).
+- 2.4: hours of service, Canadian cycle 2 and the US 7-day cycles
   ([ALCAN and Alaska](#alcan-and-alaska-b3-road-graph-international-systems-partial)).
+  Cycle 1 and 70 hours in 8 days are legal on their own.
+- Later: Driving School finished, headlights as a control, realistic
+  hiring and probation (the 11 decisions in its plan wait until then), city
+  streets slices 2 to 4, and a chassis trailer. 3.0 holds nothing yet.
+
+**Owner decisions** (2026-12-09)
+
+- Cruise and the speed keeper do not brake for a bend when Curve
+  assistance is off; they let go and the driver brakes.
+- A Canadian route number reads "Route 138" in Quebec and "Highway 138"
+  elsewhere.
+- A handover from a parked truck with the engine off keeps the off-duty
+  count, so "Your cycle restarted." can be true.
+- Alaska pays the driven miles, not the mileposts.
+- Loads into Canada from Seattle and Bellingham stay as they are.
+- The refusal of a career made by 1.9.5 or earlier says why, in one line.
+- No personal road trips for company drivers.
+- The winter cab questions of 2026-11-22 are closed on what was built.
 
 **Deferred past 2.0** (owner, 2026-12-07). The full text of each cut item
 is in the [detailed roadmap](docs/roadmap-details.md#deferred-past-20-owner-2026-12-07).
@@ -5077,7 +5109,7 @@ is in the [detailed roadmap](docs/roadmap-details.md#not-for-20-owner-2026-12-09
 - [x] (Found along the way) A slept shift skips the customs booth (agent drive, 2026-11-28: a team load out of Seattle handed over 5 miles before Abbotsford-Huntingdon woke 531 miles into British Columbia with no stop, no clearance and no police). Owner ruling changed 2026-11-28 13:00 UTC, replacing that morning's hand-back short of the border: the co-driver clears customs alone. On All assists the truck stops at the booth as it does for a solo driver, and the clearance's effects follow with no menu (one shared function with the officer's menu: the primary minutes, plus 45 on a secondary referral, on duty on the co-driver's logbook with the player's berth time running). One note says it, heard riding along and in the wake summary: "Dan cleared customs into Canada at Abbotsford-Huntingdon Port of Entry.", or "... after a 45-minute secondary inspection." The officer's lines and the booth's notice are not said for the co-driver's crossing, and `first_customs` is not earned by it. A co-driver who reaches a booth moving is stopped there and cleared, never charged with running it. A slept shift's jump ends short of the booth's stop and of any line where the hours rules change (60 north has no booth), so both are driven live and jumped time is always counted under one rule set; once the booth is cleared the next jump starts (Beaver Creek, Fraser and Skagway, miles past their lines, included). The units and hours rules lines wait for the player to have the wheel. `driving_team::customs`; the agent server's `status` reports `off_wheel_rules` and `hos_rules`. Regression: `states_driving_team_customs`. Fixed 2026-11-28.
 - [x] (Found along the way) A player who wakes themselves from a slept shift (pause, Take the wheel back) heard only "You have the wheel.": the shift's wake notes, including a customs clearance, were in the message review but not read. Owner's call 2026-12-07, on the recommendation: the same wake summary a hand-back gives comes first, then "You have the wheel.", the rest still owed and a finished restart (`DrivingState::wake_and_take_wheel_back`). Regression: `taking_the_wheel_back_from_a_slept_shift_reads_the_wake_summary`.
 - [x] (Found along the way) A co-driver driving across a line that changes only the hours rules (British Columbia into the Yukon or the Northwest Territories) said the new rules to nobody, and a player who cleared customs at a booth on the line and handed the wheel straight back lost the units and hours rules lines the same way (agent drive, 2026-11-28, Abbotsford-Huntingdon). The units and hours rules lines now wait while a co-driver has the wheel and are said once the player is driving again; the crossing call and the clock change pass with the shift (`driving_updates::after_crossing`). Regression: `what_changed_at_a_line_waits_for_the_player_to_have_the_wheel`. Fixed 2026-11-28.
-- [ ] (Found along the way) "Your cycle restarted." is not reachable in play (agent drive, 2026-11-28). Every handover is made from the wheel, and taking the wheel, even parked with the engine off, starts the off-duty count over, so the berth time that reaches the handback is one shift's 10 to 11 hours; the restart is finished at the stop's row instead. The owner's call: let a straight handover from a parked truck keep the count, or keep the line for staged tests only.
+- [ ] (Found along the way) "Your cycle restarted." is not reachable in play (agent drive, 2026-11-28). Every handover is made from the wheel, and taking the wheel, even parked with the engine off, starts the off-duty count over, so the berth time that reaches the handback is one shift's 10 to 11 hours; the restart is finished at the stop's row instead. The owner's call: let a straight handover from a parked truck keep the count, or keep the line for staged tests only. Owner, 2026-12-09: a straight handover from a parked truck with the engine off keeps the count.
 - [ ] (Found along the way) The committed pack carries the recut idle, low, mid and upper-mid loops, the trimmed cab shutdown, the 2.75 second starter, and the high pull (52,848 frames) and high coast (16,372 frames) loops (owner, 2026-11-25). With pull and coast in the pack the game no longer plays the earlier high loop: it carries a steady 596 Hz tone, heard as a dirt-bike whine on every run-up to a shift in the first full drive recording. The newer high on the owner's PC (52,648 frames) is a piece of the same recording with the same tone. The earlier high stays in the pack only because packaging requires the entry. Still owed: a clean high loop for a pack without pull and coast, the owner's ear on the pull loop (its firing line at 2,160 RPM is weak next to a 139 Hz tone, and its right channel is 5.6 dB louder), and a ruling on the 6.7 second starter in the owner's copy.
 - [x] Career level cap 40 (owner, 2026-11-27; plan in the project files, `career-level-cap/plan.md`). Levels 31 to 40 cost 25,000 experience each (412,000 to 637,000; 1 to 30 unchanged), with new titles on both ladders. A level that opens nothing speaks its level and title only. The board grows to nine offers at 31; company drivers get experience pay (1, 2, 3 percent of the load at 33, 36, 39, `business::experience_pay`); owner-operator settlement service and billing fees drop half a point at the same levels (`business::owner_fee_discount_share`). Experience already past level 30 counts, with one terminal line (`Career::banked_levels_heard`). Seven achievements for levels 35 and 40, 300 and 500 deliveries, and 250,000, 500,000 and 1,000,000 miles. The pay and fee steps are starting values for the owner's ear.
 - [x] (Found along the way) Levels 19 to 30 still speak unlock lines that open nothing, such as "Owner-operator settlements are now routine." Each now keeps a line only for what opens there: LCV training at 20, liquid food loads (and authority prep on the owner-operator ladder) at 21, own authority at 25; the rest say their level and title (2026-11-28). The LCV line is untrue for a Canadian-based driver, who cannot take doubles or LCV; still open, below.
@@ -5497,7 +5529,7 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       holds one rate per leg.
 - [ ] (Found along the way) Alaska pays the driven road length now, a mile
       or two off the milepost reckoning on most roads (Glennallen–Palmer is
-      140, mileposts say 145). Decide whether any leg should pay mileposts.
+      140, mileposts say 145). Owner, 2026-12-09: keep the driven miles.
 - [ ] (Found along the way) Stored elevation samples on rebuilt legs are
       about 25 miles apart, so a pass summit is not among them; the radio's
       elevation reading misses Atigun and Thompson passes.
@@ -5699,13 +5731,13 @@ branch. The older Phase A/B plan checklists are not a live completion list.
 - [ ] **Canadian daily rules.** Daily limits and daily off-duty
       requirements, Canadian split sleeper, adverse-driving extensions, and
       deferral are not modeled.
-- [ ] **Canadian cycle 2, for stable 2.0** (owner approved 2026-11-28; not
-      in the alpha). 120 hours on duty in 14 days, 24 hours off in a row
+- [ ] **Canadian cycle 2, for 2.4** (owner approved 2026-11-28; moved to 2.4
+      on 2026-12-09). 120 hours on duty in 14 days, 24 hours off in a row
       before passing 70 hours on duty (80 north of 60), 72 hours off in a
       row to reset, 36 hours off to switch from cycle 1 to cycle 2 and 72
       to switch back (SOR/2005-313 ss. 24 to 29 and 49 to 54).
-- [ ] **US 7-day cycles, for stable 2.0** (approved by the owner
-      2026-11-28, for stable 2.0, not in the alpha). The lower 48 runs
+- [ ] **US 7-day cycles, for 2.4** (approved by the owner
+      2026-11-28; moved to 2.4 on 2026-12-09). The lower 48 runs
       only 70 hours in 8 days and Alaska only 80 hours in 8 days. Missing: 60 hours in 7
       days (49 CFR 395.3(b)(1), for a carrier that does not run every day
       of the week) and Alaska's 70 hours in 7 days (395.1(h)). The carrier's
@@ -6368,9 +6400,8 @@ Honesty debts for this v1 slice (do not paper over):
 - [ ] Trucks that drive differently (player report, 2026-10-14): models
       already differ in torque, weight, drag, tank and thirst, but every one
       shares the same gearbox, RPM band, governed speed and engine recording,
-      so they feel alike. Give each its own gearing, power curve and top
-      speed, on the engine recordings the game already has; a new engine
-      recording per model is not for 2.0 (owner, 2026-12-09).
+      so they feel alike. Give each its own gearing, power curve, top
+      speed and engine sound. This is 2.2 (owner, 2026-12-09).
 
 ### Achievements for 2.0 (waves 1 and 2 built)
 
@@ -6424,7 +6455,9 @@ with Facility streets off (transcripts in the project's
 - [ ] *(Found along the way)* Past the 28-hour limit the game only says
       "The cattle have been aboard 28 hours." and keeps costing condition;
       there is no way to unload, feed and water for 5 hours as the law
-      requires. A feed-and-water stop comes after the alpha.
+      requires. For 2.0, cattle loads stay short enough that the limit
+      cannot be reached; a feed-and-water stop is not planned (owner,
+      2026-12-09).
 - [x] The Load row of the status readout says the cattle's state in the
       words their events use ("Load: 19 tons of live cattle, gross 33
       tons. Cattle restless, 12 percent"), and the cattle row after it
@@ -6887,7 +6920,7 @@ a carrier slice (owner, 2026-10-26).
 - [ ] (Found along the way) Border loads near the line are frequent: about
       28 percent of Seattle's and half of Bellingham's posted loads go to
       Canada once the West opened. A weight on loads that cross (0.4 would
-      roughly halve it) is a balance call for the owner.
+      roughly halve it). Owner, 2026-12-09: leave it as it is.
 - [x] (Found along the way) The crossing call and the hours rules line at
       a border are spoken a second time when a status readout, a customs
       booth or a police stop cuts them. The lines queued after a crossing
@@ -8081,8 +8114,8 @@ Open work found during the 1.9 gate that does not cost the drive, moved
 here 2026-09-25. Details stay in the linked dated sections.
 
 - [ ] A lane change is called a sideswipe when a vehicle in the new lane is
-      anywhere within a third of a mile ahead, not only alongside; owner's
-      call whether contact should need overlap
+      anywhere within a third of a mile ahead, not only alongside. Contact
+      needs a vehicle alongside (owner, 2026-12-09)
       ([September 24](#september-24-realistic-interstate-exit)).
 - [ ] Price curve signs by the MUTCD's ball-bank criteria, once the bake's
       minimum radii are re-measured
@@ -8379,4 +8412,4 @@ a public build leaks.
 - [x] Verify packaged migration before release. Checked 2026-11-13 on the Linux x64 packages: a career made in the 1.9.5 release opened in the beta snapshot of 2026-11-12, was sealed, saved and reopened, and its backup matched the 1.9.5 file byte for byte.
 - [x] Verify a production cloud backup and restore from a sealed release build. See [release integration](docs/updater-and-sealed-saves.md). Run on production with the desktop tester build on 2026-11-18; it led to PRs 682 and 690.
 - [x] Careers an older release set aside come back. 1.9.5 cannot read a sealed career and renames it on its save scan, so one start of 1.9.5 on a 1.9.6 saves folder left 1.9.6 with no careers to list (found in the packaged check of 2026-11-13). The save listing now puts a set-aside sealed career back under its own name when no career holds that name and the file opens there.
-- [ ] A career made by 1.9.5 or earlier in a saves folder that a sealed release has already used is refused as unverified, because it cannot be told from a hand-edited file. A cloud restore is the way back; decide whether the message should say why.
+- [ ] A career made by 1.9.5 or earlier in a saves folder that a sealed release has already used is refused as unverified, because it cannot be told from a hand-edited file. A cloud restore is the way back; the message says why, in one line (owner, 2026-12-09).
