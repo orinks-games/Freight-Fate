@@ -348,6 +348,35 @@ fn test_auto_jake_leaves_a_lower_limit_on_flat_road_to_service_brakes() {
 }
 
 #[test]
+fn test_auto_jake_uses_the_safe_speed_on_a_mild_approach_to_a_steep_grade() {
+    let mut harness = cruising(
+        "Auto Jake Steep Grade Ahead",
+        65.0,
+        75.0,
+        &[
+            (0.0, START_MI + 0.25, -2.4),
+            (START_MI + 0.25, BENCH_MILES, -7.0),
+        ],
+    );
+    harness.app.ctx.settings.descent_speed_control = "realistic".to_string();
+    harness.with_drive(|d, ctx| {
+        d.auto_jake_enabled = true;
+        d.truck_mut().grade = -0.024;
+        d.truck_mut().throttle = 0.0;
+        assert!(d.on_downgrade());
+        assert!(!d.retarder_warranted());
+        d.toggle_engine_brake(ctx);
+        assert!(d.auto_jake);
+        d.update_cruise(ctx, DT, false, false, false);
+        assert!(!d.descent_control_active);
+        assert!(d.descent_safe_mph.is_some_and(|safe| safe < 60.0));
+        assert_eq!(d.truck().engine_brake_stage, 0);
+        d.update_auto_jake(ctx, DT);
+        assert!(d.truck().engine_brake_stage > 0);
+    });
+}
+
+#[test]
 fn test_auto_jake_still_holds_a_downgrade() {
     // The control. Everything above is about giving the retarder back where
     // there is nothing to hold; a real grade is the one place there IS, and

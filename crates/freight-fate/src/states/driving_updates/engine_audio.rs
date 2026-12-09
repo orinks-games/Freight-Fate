@@ -107,12 +107,16 @@ impl DrivingState {
         // held the truck at 68 on the drums alone (bench of the owner's run
         // into Denver, 2026-09-24). So it works to what descent control
         // holds -- the set speed under the posted cap and the hill's safe
-        // descent speed -- only while descent control is active.
+        // descent speed. On an easier downhill approach, use the hill's
+        // safe speed without letting the posted limit set the Jake target.
         if let Some(keeper) = self.keeper_mph {
             target = keeper;
         } else if let Some(set_mph) = self.cruise_mph {
             target = if self.descent_control_active {
                 self.descent_hold_mph()
+            } else if self.on_downgrade() {
+                self.descent_safe_mph
+                    .map_or(set_mph, |safe| set_mph.min(safe))
             } else {
                 set_mph
             };
