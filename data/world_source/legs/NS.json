@@ -2073,19 +2073,6 @@
             "spoken": "Passing Oxford Junction"
           },
           {
-            "name": "River Philip",
-            "category": "water",
-            "kind": "point",
-            "at_mi": 20.45,
-            "lat": 45.72184,
-            "lon": -63.86889,
-            "spoken": "Crossing the River Philip",
-            "water": "lake",
-            "osm": "relation 3252735",
-            "source": "derived: name and kind read from the OpenStreetMap tags of relation 3252735 (River Philip); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 296.7 times the road over the water, and 0 percent of it has water 60 m to both sides; kind assumed lake: the area carries no water=* tag and its name no kind word; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
-            "to_mi": 20.48
-          },
-          {
             "name": "Oxford",
             "at_mi": 20.8,
             "off_mi": 0.79,
@@ -3966,17 +3953,16 @@
         "restrictions": [],
         "landmarks": [
           {
-            "name": "LaHave River Estuary",
-            "category": "water",
+            "name": "LaHave River",
+            "category": "river",
             "kind": "point",
-            "at_mi": 0.28,
-            "lat": 44.38094,
-            "lon": -64.52143,
-            "spoken": "Crossing the LaHave River Estuary",
-            "water": "bay",
-            "osm": "relation 13344767",
-            "source": "derived: name and kind read from the OpenStreetMap tags of relation 13344767 (LaHave River Estuary); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 17.6 times the road over the water, and 100 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
-            "to_mi": 0.34
+            "at_mi": 0.31,
+            "lat": 44.38105,
+            "lon": -64.52115,
+            "spoken": "Crossing the LaHave River",
+            "water": "river",
+            "osm": "way 1120602936",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1120602936 (LaHave River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Oak Island (Bridgewater to Halifax)",
@@ -6404,17 +6390,16 @@
             "spoken": "Entering Maitland"
           },
           {
-            "name": "LaHave River Estuary",
-            "category": "water",
+            "name": "LaHave River",
+            "category": "river",
             "kind": "point",
-            "at_mi": 61.86,
-            "lat": 44.37809,
-            "lon": -64.51781,
-            "spoken": "Crossing the LaHave River Estuary",
-            "water": "bay",
-            "osm": "relation 13344767",
-            "source": "derived: name and kind read from the OpenStreetMap tags of relation 13344767 (LaHave River Estuary); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 32.5 times the road over the water, and 100 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
-            "to_mi": 61.91
+            "at_mi": 61.88,
+            "lat": 44.37796,
+            "lon": -64.51801,
+            "spoken": "Crossing the LaHave River",
+            "water": "river",
+            "osm": "way 1120602936",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1120602936 (LaHave River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           }
         ],
         "hpms_terrain": {
@@ -22041,19 +22026,6 @@
             "kind": "point",
             "source": "OpenStreetMap place=town node 2484330584, projected onto the leg's checked-in route geometry",
             "spoken": "Passing Oxford"
-          },
-          {
-            "name": "River Philip",
-            "category": "water",
-            "kind": "point",
-            "at_mi": 44.66,
-            "lat": 45.72215,
-            "lon": -63.86881,
-            "spoken": "Crossing the River Philip",
-            "water": "lake",
-            "osm": "relation 3252735",
-            "source": "derived: name and kind read from the OpenStreetMap tags of relation 3252735 (River Philip); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 298.7 times the road over the water, and 50 percent of it has water 60 m to both sides; kind assumed lake: the area carries no water=* tag and its name no kind word; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
-            "to_mi": 44.68
           },
           {
             "name": "Oxford Junction",

@@ -43,7 +43,7 @@ use std::fmt::Write as _;
 use ff_core::data::water_names::{article_from_name, crossing_line};
 
 use self::geom::{line_crossings, runs_over, sample_route, Area, Sample, ShoreRun};
-use self::kind::{class_of, kind_from_name, kind_from_tags, Class};
+use self::kind::{class_of, kind_from_name, kind_from_tags, names_a_river, Class};
 use self::names::{is_landform, is_works, reads_french, sayable, water_name};
 use self::write::{apply_name_corrections, merge, table_row, NAME_LEDGER, TABLE_HEADER};
 use super::features::{self, tag, Select, Tags};
@@ -206,6 +206,15 @@ impl WaterFeature {
         }
     }
 
+    /// An area whose name holds a river word and no other kind word is a
+    /// river, whatever its tag.
+    fn river_named_area(&mut self) {
+        if kind_from_name(&self.name).is_none() && names_a_river(&self.name) {
+            self.kind = "river";
+            self.kind_assumed = false;
+        }
+    }
+
     pub fn class(&self) -> Class {
         if self.name.is_empty() {
             return Class::Small;
@@ -281,6 +290,7 @@ pub fn read_catalog(pbfs: &[std::path::PathBuf]) -> Result<Catalog> {
         if is_area_tags(&pairs) && closed {
             let mut f = WaterFeature::from_tags(format!("way {}", w.id), &w.tags);
             f.area = Some(Area::new(vec![w.coords]));
+            f.river_named_area();
             water.push(f);
         } else if is_line_tags(&pairs) {
             named_lines.insert(w.id);
@@ -320,6 +330,7 @@ pub fn read_catalog(pbfs: &[std::path::PathBuf]) -> Result<Catalog> {
         }
         let mut f = WaterFeature::from_tags(format!("relation {}", r.id), &r.tags);
         f.area = Some(area);
+        f.river_named_area();
         water.push(f);
     }
     let mut grid = Grid::new(0.05);
@@ -723,31 +734,104 @@ impl Catalog {
         spans: &[(f64, f64)],
         note: &str,
     ) -> Vec<Value> {
-        let mut rows: Vec<(f64, Value)> = Vec::new();
+        let mut kept: Vec<(usize, Option<&'static str>)> = Vec::new();
         for (k, c) in cands.iter().enumerate() {
             let again = match verdicts[k] {
                 Verdict::Kept => false,
                 Verdict::Repeat if c.how == "area" || c.structure_share > 0.0 => true,
                 _ => continue,
             };
-            let (from, to) = spans[k];
-            rows.push((from, self.record(c, from, to, again, note)));
+            let f = &self.water[c.water];
+            let silent = if again {
+                Some("named_before")
+            } else if crossing_line(&f.name, f.kind).is_none() {
+                Some("unnamed")
+            } else if matches!(f.kind, "gulf" | "sea" | "ocean") {
+                Some("open_sea")
+            } else {
+                None
+            };
+            kept.push((k, silent));
         }
+        self.one_name_per_stretch(cands, spans, &mut kept);
+        let mut rows: Vec<(f64, Value)> = kept
+            .into_iter()
+            .map(|(k, silent)| {
+                let (from, to) = spans[k];
+                (from, self.record(&cands[k], from, to, silent, note))
+            })
+            .collect();
         rows.sort_by(|a, b| a.0.total_cmp(&b.0));
         rows.into_iter().map(|(_, v)| v).collect()
     }
 
-    fn record(&self, c: &Candidate, from: f64, to: f64, again: bool, note: &str) -> Value {
+    /// Where named water spans cover the same stretch of road (overlapping
+    /// by half the shorter or more), one says its name (director,
+    /// 2026-12-09). Two names for one water (French and English) keep the
+    /// English. Otherwise the smallest mapped area speaks and the waters
+    /// round it play silent (`enclosing`): Casco Bay over the Gulf of Maine.
+    /// A point inside a span (a tributary at a bridge) is not a span and
+    /// keeps its own line.
+    fn one_name_per_stretch(
+        &self,
+        cands: &[Candidate],
+        spans: &[(f64, f64)],
+        kept: &mut [(usize, Option<&'static str>)],
+    ) {
+        let overlap = |a: usize, b: usize| {
+            let (af, at) = spans[a];
+            let (bf, bt) = spans[b];
+            let shorter = (at - af).min(bt - bf);
+            shorter > 0.0 && at.min(bt) - af.max(bf) >= 0.5 * shorter
+        };
+        let size = |k: usize| {
+            let f = &self.water[cands[k].water];
+            match (&f.area, cands[k].how) {
+                (Some(a), "area") => a.size(),
+                _ => 0.0,
+            }
+        };
+        let mut speaking: Vec<usize> = (0..kept.len())
+            .filter(|&i| kept[i].1.is_none() && spans[kept[i].0].1 > spans[kept[i].0].0)
+            .collect();
+        speaking.sort_by(|&a, &b| size(kept[a].0).total_cmp(&size(kept[b].0)));
+        let mut said: Vec<usize> = Vec::new();
+        for i in speaking {
+            let k = kept[i].0;
+            let Some(&j) = said.iter().find(|&&j| overlap(kept[j].0, k)) else {
+                said.push(i);
+                continue;
+            };
+            let (here, there) = (
+                &self.water[cands[k].water],
+                &self.water[cands[kept[j].0].water],
+            );
+            if same_water(&here.name, &there.name) {
+                // One water twice: the English name speaks.
+                if reads_french(&there.name) && !reads_french(&here.name) {
+                    kept[j].1 = Some("named_before");
+                    said.retain(|&s| s != j);
+                    said.push(i);
+                } else {
+                    kept[i].1 = Some("named_before");
+                }
+            } else {
+                kept[i].1 = Some("enclosing");
+            }
+        }
+    }
+
+    fn record(
+        &self,
+        c: &Candidate,
+        from: f64,
+        to: f64,
+        silent: Option<&'static str>,
+        note: &str,
+    ) -> Value {
         let f = &self.water[c.water];
         let is_river = f.kind == "river";
         let spoken = crossing_line(&f.name, f.kind);
-        let silent = if again {
-            Some("named_before")
-        } else if spoken.is_none() {
-            Some("unnamed")
-        } else {
-            None
-        };
         let mut how = String::new();
         if c.how == "area" {
             let _ = write!(
@@ -814,6 +898,25 @@ impl Catalog {
         }
         Value::Object(obj)
     }
+}
+
+/// Whether two names are one water's: the same words once kind words and
+/// French joining words are set aside ("Rivière Kouchibouguacis" and
+/// "Kouchibouguacis River").
+fn same_water(a: &str, b: &str) -> bool {
+    const SET_ASIDE: &[&str] = &[
+        "river", "rivière", "riviere", "lake", "lac", "the", "of", "de", "la", "le", "les", "du",
+        "des", "l'", "d'",
+    ];
+    let core = |n: &str| -> Vec<String> {
+        n.to_lowercase()
+            .split(|c: char| c.is_whitespace() || c == '-')
+            .filter(|w| !w.is_empty() && !SET_ASIDE.contains(w))
+            .map(str::to_string)
+            .collect()
+    };
+    let (a, b) = (core(a), core(b));
+    !a.is_empty() && a == b
 }
 
 pub fn main(argv: &[String]) -> Result<i32> {

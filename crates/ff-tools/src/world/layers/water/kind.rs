@@ -65,6 +65,8 @@ pub fn kind_from_name(name: &str) -> Option<&'static str> {
         "channel" => "channel",
         "waterway" => "waterway",
         "river" => "river",
+        "sea" => "sea",
+        "ocean" => "ocean",
         _ => {
             if low.starts_with("lake ") {
                 "lake"
@@ -76,6 +78,15 @@ pub fn kind_from_name(name: &str) -> Option<&'static str> {
         }
     };
     Some(kind)
+}
+
+/// Whether a name holds a river word anywhere ("Estuaire de la Rivière
+/// Portneuf", "Rivière Kouchibouguacis"). An AREA so named is that river,
+/// whatever its tag (director, 2026-12-09); a line keeps its tag's kind.
+pub fn names_a_river(name: &str) -> bool {
+    name.to_lowercase()
+        .split(|c: char| c.is_whitespace() || c == '-')
+        .any(|w| matches!(w, "river" | "rivière" | "riviere"))
 }
 
 /// The kind the tags give an area or line, and whether it was assumed
@@ -115,7 +126,7 @@ pub fn kind_from_tags(tags: &Tags) -> (&'static str, bool) {
 pub fn class_of(kind: &str) -> Class {
     match kind {
         "lake" | "reservoir" | "bay" | "sound" | "strait" | "harbour" | "inlet" | "lagoon"
-        | "cove" | "gulf" | "passage" => Class::Big,
+        | "cove" | "gulf" | "sea" | "ocean" | "passage" => Class::Big,
         "river" => Class::River,
         _ => Class::Small,
     }
@@ -138,6 +149,12 @@ mod tests {
         assert_eq!(kind_from_name("Kentucky Lake"), Some("lake"));
         assert_eq!(kind_from_name("Ross Barnett Reservoir"), Some("reservoir"));
         assert_eq!(kind_from_name("Bay of Fundy"), Some("bay"));
+        assert!(names_a_river("Rivière Kouchibouguacis"));
+        assert!(names_a_river("Estuaire de la Rivière Portneuf"));
+        assert!(!names_a_river("Riverside Lake"));
+        assert_eq!(kind_from_name("Rivière Kouchibouguacis"), None);
+        assert_eq!(kind_from_name("Gulf of Maine"), Some("gulf"));
+        assert_eq!(kind_from_name("Labrador Sea"), Some("sea"));
         assert_eq!(kind_from_name("Tacoma Narrows"), Some("strait"));
         assert_eq!(kind_from_name("Bayou Teche"), Some("bayou"));
         assert_eq!(kind_from_name("Rio Grande"), None);

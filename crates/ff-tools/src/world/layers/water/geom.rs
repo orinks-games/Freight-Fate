@@ -66,6 +66,22 @@ impl Area {
         }
     }
 
+    /// The rings' area, in square degrees of latitude with longitude
+    /// scaled to it: for ranking areas against each other, not a survey.
+    pub fn size(&self) -> f64 {
+        self.rings
+            .iter()
+            .map(|r| {
+                let k = r[0].0.to_radians().cos();
+                let twice: f64 = r
+                    .windows(2)
+                    .map(|w| (w[0].1 * k) * w[1].0 - (w[1].1 * k) * w[0].0)
+                    .sum();
+                (twice / 2.0).abs()
+            })
+            .sum()
+    }
+
     pub fn is_empty(&self) -> bool {
         self.rings.is_empty()
     }

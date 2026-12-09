@@ -7,11 +7,20 @@ use ff_core::data::water_names::{article_from_name, is_french};
 /// dropped ("San Francisco Bay (estuarial)"), and a name signed in two
 /// languages ("Shemogue Harbour / Havre de Shemogue") read in the half with
 /// an English kind word, else the first.
-pub fn water_name(name: &str) -> String {
-    let mut name = name.to_string();
-    if let (Some(open), true) = (name.find(" ("), name.ends_with(')')) {
-        name.truncate(open);
+pub fn water_name(name_in: &str) -> String {
+    // Bracketed text anywhere is a mapper's note ("Leith (Little Burnt)
+    // River", "San Francisco Bay (estuarial)").
+    let mut name = String::with_capacity(name_in.len());
+    let mut depth = 0usize;
+    for ch in name_in.chars() {
+        match ch {
+            '(' => depth += 1,
+            ')' if depth > 0 => depth -= 1,
+            _ if depth == 0 => name.push(ch),
+            _ => {}
+        }
     }
+    let mut name = name.split_whitespace().collect::<Vec<_>>().join(" ");
     // Two names in one tag ("Kerr Lake;Buggs Island Lake", "Shemogue
     // Harbour / Havre de Shemogue"): the first with an English kind word,
     // else the first.
@@ -135,6 +144,8 @@ mod tests {
         );
         assert_eq!(water_name("Lac Unique / Lac Seul"), "Lac Unique");
         assert_eq!(water_name("Kerr Lake;Buggs Island Lake"), "Kerr Lake");
+        assert_eq!(water_name("Leith (Little Burnt) River"), "Leith River");
+        assert_eq!(water_name("Saddle (Burnt) River"), "Saddle River");
         assert_eq!(water_name("Á:gùntà:vàu; Washita River"), "Washita River");
     }
 

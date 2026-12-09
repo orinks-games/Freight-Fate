@@ -749,8 +749,10 @@ impl Default for TrafficVolumeSample {
 /// "reservoir", "bay"...), and `to_mi`, where the road leaves the water:
 /// a long crossing is a span from `at_mi` to `to_mi`, and a point crossing
 /// has `to_mi == at_mi`. `silent` is empty for a crossing whose name is
-/// said, else why it is not (`unnamed`, or `named_before`: a later
-/// crossing of water already named on the leg):
+/// said, else why it is not (`unnamed`; `named_before`: a later
+/// crossing of water already named on the leg, or a second name for the
+/// same water; `enclosing`: a smaller named water on the same stretch says
+/// the name; `open_sea`: a gulf, sea or ocean, which is never named):
 /// such water still plays its sound. Every other landmark leaves the three
 /// at their defaults.
 #[derive(Debug, Clone, PartialEq, Default)]

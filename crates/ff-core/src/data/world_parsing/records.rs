@@ -491,7 +491,7 @@ pub const LANDMARK_CATEGORIES: &[&str] = &[
 ];
 
 /// Why water keeps a record with no line: see `Landmark::silent`.
-pub const WATER_SILENT: &[&str] = &["unnamed", "named_before"];
+pub const WATER_SILENT: &[&str] = &["unnamed", "named_before", "enclosing", "open_sea"];
 
 pub fn parse_landmark(
     raw: &Value,
