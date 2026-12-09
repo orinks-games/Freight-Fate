@@ -25317,142 +25317,240 @@
         ],
         "lane_segments": [
           {
-            "start_mi": 0.0,
-            "end_mi": 0.4,
-            "lanes": 3,
-            "lanes_forward": 1,
-            "lanes_backward": 1,
-            "source": "OpenStreetMap lanes tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
-          },
-          {
-            "start_mi": 0.4,
-            "end_mi": 0.8,
+            "start_mi": 0.2,
+            "end_mi": 0.5,
             "lanes": 2,
             "oneway": true,
-            "source": "OpenStreetMap lanes tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
+            "osm_way": 84271862,
+            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
           },
           {
-            "start_mi": 0.8,
-            "end_mi": 1.3,
+            "start_mi": 0.7,
+            "end_mi": 1.2,
             "lanes": 4,
-            "source": "OpenStreetMap lanes tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
+            "osm_way": 906211269,
+            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
           },
           {
-            "start_mi": 1.8,
-            "end_mi": 22.3,
+            "start_mi": 1.2,
+            "end_mi": 1.5,
+            "lanes": 5,
+            "lanes_forward": 2,
+            "lanes_backward": 3,
+            "lanes_sides": "leg",
+            "osm_way": 1213182421,
+            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
+          },
+          {
+            "start_mi": 1.5,
+            "end_mi": 1.7,
             "lanes": 2,
             "oneway": true,
-            "source": "OpenStreetMap lanes tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
+            "osm_way": 80670885,
+            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
           },
           {
-            "start_mi": 22.3,
-            "end_mi": 25.6,
-            "lanes": 3,
-            "oneway": true,
-            "source": "OpenStreetMap lanes tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
-          },
-          {
-            "start_mi": 25.6,
-            "end_mi": 27.2,
-            "lanes": 2,
-            "oneway": true,
-            "source": "OpenStreetMap lanes tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
-          },
-          {
-            "start_mi": 27.2,
-            "end_mi": 29.2,
-            "lanes": 3,
-            "oneway": true,
-            "source": "OpenStreetMap lanes tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
-          },
-          {
-            "start_mi": 29.2,
-            "end_mi": 30.2,
-            "lanes": 4,
-            "oneway": true,
-            "source": "OpenStreetMap lanes tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
-          },
-          {
-            "start_mi": 30.2,
-            "end_mi": 33.4,
-            "lanes": 3,
-            "oneway": true,
-            "source": "OpenStreetMap lanes tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
-          },
-          {
-            "start_mi": 33.4,
-            "end_mi": 35.6,
-            "lanes": 4,
-            "oneway": true,
-            "source": "OpenStreetMap lanes tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
-          },
-          {
-            "start_mi": 35.6,
-            "end_mi": 36.8,
-            "lanes": 2,
-            "oneway": true,
-            "source": "OpenStreetMap lanes tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
-          },
-          {
-            "start_mi": 36.8,
-            "end_mi": 37.3,
-            "lanes": 4,
-            "oneway": true,
-            "source": "OpenStreetMap lanes tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
-          },
-          {
-            "start_mi": 37.3,
-            "end_mi": 37.8,
+            "start_mi": 1.7,
+            "end_mi": 2.0,
             "lanes": 1,
             "oneway": true,
-            "source": "OpenStreetMap lanes tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
+            "osm_way": 36866458,
+            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
           },
           {
-            "start_mi": 37.8,
-            "end_mi": 38.8,
-            "lanes": 4,
-            "oneway": true,
-            "source": "OpenStreetMap lanes tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
-          },
-          {
-            "start_mi": 38.8,
-            "end_mi": 39.4,
+            "start_mi": 2.0,
+            "end_mi": 21.1,
             "lanes": 2,
             "oneway": true,
-            "source": "OpenStreetMap lanes tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
+            "osm_way": 36866451,
+            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
+          },
+          {
+            "start_mi": 21.1,
+            "end_mi": 21.3,
+            "lanes": 3,
+            "oneway": true,
+            "osm_way": 1192869728,
+            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
+          },
+          {
+            "start_mi": 21.3,
+            "end_mi": 21.8,
+            "lanes": 2,
+            "oneway": true,
+            "osm_way": 38669198,
+            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
+          },
+          {
+            "start_mi": 21.8,
+            "end_mi": 22.1,
+            "lanes": 4,
+            "oneway": true,
+            "osm_way": 545595747,
+            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
+          },
+          {
+            "start_mi": 22.1,
+            "end_mi": 24.1,
+            "lanes": 3,
+            "oneway": true,
+            "osm_way": 47405743,
+            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
+          },
+          {
+            "start_mi": 24.3,
+            "end_mi": 25.3,
+            "lanes": 3,
+            "oneway": true,
+            "osm_way": 598227827,
+            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
+          },
+          {
+            "start_mi": 25.3,
+            "end_mi": 26.5,
+            "lanes": 2,
+            "oneway": true,
+            "osm_way": 386289126,
+            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
+          },
+          {
+            "start_mi": 26.5,
+            "end_mi": 28.8,
+            "lanes": 3,
+            "oneway": true,
+            "osm_way": 99409016,
+            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
+          },
+          {
+            "start_mi": 29.0,
+            "end_mi": 29.3,
+            "lanes": 3,
+            "oneway": true,
+            "osm_way": 845875935,
+            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
+          },
+          {
+            "start_mi": 29.3,
+            "end_mi": 29.5,
+            "lanes": 4,
+            "oneway": true,
+            "osm_way": 1506418512,
+            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
+          },
+          {
+            "start_mi": 29.5,
+            "end_mi": 29.8,
+            "lanes": 3,
+            "oneway": true,
+            "osm_way": 845875937,
+            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
+          },
+          {
+            "start_mi": 29.8,
+            "end_mi": 30.0,
+            "lanes": 4,
+            "oneway": true,
+            "osm_way": 845875938,
+            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
+          },
+          {
+            "start_mi": 30.0,
+            "end_mi": 32.5,
+            "lanes": 3,
+            "oneway": true,
+            "osm_way": 1192844766,
+            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
+          },
+          {
+            "start_mi": 32.7,
+            "end_mi": 33.2,
+            "lanes": 3,
+            "oneway": true,
+            "osm_way": 31250770,
+            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
+          },
+          {
+            "start_mi": 33.2,
+            "end_mi": 35.5,
+            "lanes": 4,
+            "oneway": true,
+            "osm_way": 118297047,
+            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
+          },
+          {
+            "start_mi": 35.5,
+            "end_mi": 36.7,
+            "lanes": 2,
+            "oneway": true,
+            "osm_way": 562940361,
+            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
+          },
+          {
+            "start_mi": 36.7,
+            "end_mi": 37.0,
+            "lanes": 4,
+            "oneway": true,
+            "osm_way": 1192795754,
+            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
+          },
+          {
+            "start_mi": 37.2,
+            "end_mi": 37.7,
+            "lanes": 1,
+            "oneway": true,
+            "osm_way": 562940380,
+            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
+          },
+          {
+            "start_mi": 37.7,
+            "end_mi": 38.7,
+            "lanes": 4,
+            "oneway": true,
+            "osm_way": 562940391,
+            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
+          },
+          {
+            "start_mi": 38.7,
+            "end_mi": 38.9,
+            "lanes": 3,
+            "oneway": true,
+            "osm_way": 1377068801,
+            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
+          },
+          {
+            "start_mi": 38.9,
+            "end_mi": 39.2,
+            "lanes": 2,
+            "oneway": true,
+            "osm_way": 562145243,
+            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
           }
         ],
         "traffic_aadt": [
           {
             "at_mi": 0.0,
-            "aadt": 20500.0,
+            "aadt": 13000.0,
             "lanes": 2,
-            "source": "Derived from FHWA Highway Performance Monitoring System (HPMS) AADT and through-lane counts: median of HPMS sections snapping within 250 m of a 5-mile window of the leg, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Sections queried from the national ArcGIS Living Atlas layer (Federal User Community hpms_v2_view) and snapped to checked-in route geometry, accessed 2026-07-05: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
+            "source": "Derived from FHWA Highway Performance Monitoring System (HPMS) AADT and through-lane counts: median of HPMS sections snapping within 250 m of a 5-mile window of the leg, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Sections queried from the national ArcGIS Living Atlas layer (Federal User Community hpms_v2_view) and snapped to checked-in route geometry, accessed 2026-12-09: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
           },
           {
-            "at_mi": 17.2,
-            "aadt": 22500.0,
+            "at_mi": 25.0,
+            "aadt": 14500.0,
             "lanes": 2,
-            "source": "Derived from FHWA Highway Performance Monitoring System (HPMS) AADT and through-lane counts: median of HPMS sections snapping within 250 m of a 5-mile window of the leg, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Sections queried from the national ArcGIS Living Atlas layer (Federal User Community hpms_v2_view) and snapped to checked-in route geometry, accessed 2026-07-05: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
+            "source": "Derived from FHWA Highway Performance Monitoring System (HPMS) AADT and through-lane counts: median of HPMS sections snapping within 250 m of a 5-mile window of the leg, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Sections queried from the national ArcGIS Living Atlas layer (Federal User Community hpms_v2_view) and snapped to checked-in route geometry, accessed 2026-12-09: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
           },
           {
-            "at_mi": 22.8,
-            "aadt": 2000.0,
-            "lanes": 1,
-            "source": "Derived from FHWA Highway Performance Monitoring System (HPMS) AADT and through-lane counts: median of HPMS sections snapping within 250 m of a 5-mile window of the leg, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Sections queried from the national ArcGIS Living Atlas layer (Federal User Community hpms_v2_view) and snapped to checked-in route geometry, accessed 2026-07-05: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
-          },
-          {
-            "at_mi": 28.5,
-            "aadt": 5000.0,
+            "at_mi": 35.0,
+            "aadt": 10000.0,
             "lanes": 2,
-            "source": "Derived from FHWA Highway Performance Monitoring System (HPMS) AADT and through-lane counts: median of HPMS sections snapping within 250 m of a 5-mile window of the leg, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Sections queried from the national ArcGIS Living Atlas layer (Federal User Community hpms_v2_view) and snapped to checked-in route geometry, accessed 2026-07-05: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
+            "source": "Derived from FHWA Highway Performance Monitoring System (HPMS) AADT and through-lane counts: median of HPMS sections snapping within 250 m of a 5-mile window of the leg, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Sections queried from the national ArcGIS Living Atlas layer (Federal User Community hpms_v2_view) and snapped to checked-in route geometry, accessed 2026-12-09: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
           }
         ],
         "hpms_terrain": {
           "type": 2,
           "name": "rolling",
-          "sections": 218,
-          "source": "FHWA Highway Performance Monitoring System (HPMS) Terrain_Type, read from the national ArcGIS Living Atlas layer (Federal User Community hpms_v2_view). The class is HPMS's own; DERIVED here only in that one value stands for a whole leg -- the modal class over the HPMS sections intersecting the leg's bounding box, since HPMS classifies sections and a leg crosses many. Accessed 2026-08-19: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
+          "sections": 243,
+          "source": "FHWA Highway Performance Monitoring System (HPMS) Terrain_Type, read from the national ArcGIS Living Atlas layer (Federal User Community hpms_v2_view). The class is HPMS's own; DERIVED here only in that one value stands for a whole leg -- the modal class over the HPMS sections intersecting the leg's bounding box, since HPMS classifies sections and a leg crosses many. Accessed 2026-12-09: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
         },
         "counties": [
           {
@@ -25471,7 +25569,7 @@
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           },
           {
-            "at_mi": 43.2,
+            "at_mi": 38.0,
             "name": "Jackson County",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
@@ -26199,7 +26297,109 @@
             "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           }
-        ]
+        ],
+        "pavement": {
+          "surface": [
+            "0.035 0.06 asphalt iri=173",
+            "0.06 0.135 asphalt_over_jointed_concrete iri=173",
+            "0.135 0.375 asphalt iri=132",
+            "0.375 0.455 jointed_plain_concrete iri=218 faulting=0.05",
+            "0.455 0.555 jointed_plain_concrete iri=237 faulting=0.04 built=1938 improved=1985",
+            "0.555 1.405 asphalt_over_jointed_concrete iri=216",
+            "1.78 8.845 asphalt iri=49",
+            "8.845 22.12 asphalt_over_asphalt iri=48",
+            "22.12 22.125 asphalt_over_asphalt forward iri=55",
+            "22.12 22.125 asphalt_over_jointed_concrete reverse iri=50",
+            "22.125 22.135 asphalt_over_jointed_concrete iri=55",
+            "22.135 24.17 jointed_plain_concrete forward iri=80 faulting=0.02 built=2017",
+            "22.135 24.165 jointed_plain_concrete reverse iri=91 faulting=0.03",
+            "24.165 24.17 asphalt_over_jointed_concrete reverse iri=92",
+            "24.17 25.675 asphalt_over_jointed_concrete iri=67",
+            "25.675 25.705 bonded_concrete_overlay forward iri=54 faulting=0.02 built=1956 improved=2014",
+            "25.675 25.68 asphalt_over_jointed_concrete reverse iri=30",
+            "25.68 25.705 bonded_concrete_overlay reverse iri=30 faulting=0.02",
+            "25.705 25.71 bonded_concrete_overlay iri=54 faulting=0.02",
+            "25.71 25.715 jointed_reinforced_concrete forward iri=48 faulting=0.02",
+            "25.71 25.715 bonded_concrete_overlay reverse iri=33 faulting=0.02",
+            "25.715 26.44 jointed_reinforced_concrete iri=59 faulting=0.02",
+            "26.44 26.92 jointed_reinforced_concrete forward iri=88 faulting=0.05 built=1987 improved=2005",
+            "26.44 26.925 jointed_reinforced_concrete reverse iri=101 faulting=0.04",
+            "26.92 28.155 jointed_plain_concrete forward iri=71 faulting=0.02 built=1987 improved=2005",
+            "26.925 28.155 jointed_plain_concrete reverse iri=64 faulting=0.03",
+            "28.155 28.425 jointed_plain_concrete iri=83 faulting=0",
+            "28.425 32.33 asphalt_over_jointed_concrete iri=52",
+            "32.33 33.76 jointed_plain_concrete iri=82 faulting=0.02",
+            "33.76 33.785 jointed_reinforced_concrete iri=43 faulting=0.02",
+            "33.785 35.825 asphalt_over_jointed_concrete iri=63",
+            "35.825 36.345 jointed_reinforced_concrete forward iri=98 faulting=0 built=1993",
+            "35.825 35.85 asphalt_over_jointed_concrete reverse iri=132",
+            "35.85 36.345 jointed_reinforced_concrete reverse iri=51 faulting=0.02",
+            "36.345 36.795 jointed_reinforced_concrete iri=63 faulting=0",
+            "36.795 37.96 jointed_reinforced_concrete reverse iri=160 faulting=0.03",
+            "36.8 37.42 jointed_reinforced_concrete forward iri=126 faulting=0 built=1993",
+            "37.42 37.96 jointed_reinforced_concrete forward iri=133 faulting=0 built=1960",
+            "37.96 38.8 jointed_reinforced_concrete iri=150 faulting=0.03",
+            "38.8 39.54 asphalt_over_jointed_concrete iri=77 faulting=0",
+            "39.54 39.55 asphalt forward",
+            "39.59 39.745 asphalt forward",
+            "39.745 39.995 asphalt"
+          ],
+          "structures": [
+            "0.17 0.375 bridge hpms=0.208 deck=concrete nbi=20-999904000230821",
+            "0.885 0.89 bridge hpms=0.005",
+            "1.89 1.925 bridge reverse hpms=0.035 deck=concrete nbi=20-999907000231493",
+            "1.925 1.955 bridge hpms=0.03 deck=concrete nbi=20-999907000231493",
+            "2.49 2.535 bridge hpms=0.043 deck=other nbi=20-999907000231503",
+            "2.89 2.915 bridge reverse hpms=0.023",
+            "2.93 2.95 bridge hpms=0.022 deck=other nbi=20-999907000230533",
+            "3.49 3.525 bridge reverse hpms=0.047 deck=other nbi=20-999907000230553",
+            "3.525 3.575 bridge hpms=0.051 deck=other nbi=20-999907000230553",
+            "3.835 3.875 bridge hpms=0.043 deck=other nbi=20-999907000230573",
+            "3.875 3.88 bridge reverse hpms=0.02 deck=other nbi=20-999907000230573",
+            "4.185 4.215 bridge hpms=0.032 deck=other nbi=20-999907000520303",
+            "8.805 8.84 bridge hpms=0.035 deck=other nbi=20-999907000520353",
+            "10.19 10.195 bridge hpms=0.004 deck=asphalt nbi=20-999907000520653",
+            "13.96 14.035 bridge hpms=0.074 deck=other nbi=20-999907000520403",
+            "19.8 19.84 bridge hpms=0.039 deck=other nbi=20-999907000520483",
+            "19.945 19.97 bridge hpms=0.024 deck=other nbi=20-999907000520493",
+            "20.26 20.265 bridge hpms=0.006 deck=asphalt nbi=20-999907000520663",
+            "20.265 20.27 bridge reverse hpms=0.006 deck=asphalt nbi=20-999907000520663",
+            "21.345 21.37 bridge hpms=0.022 deck=concrete nbi=20-999907001051123",
+            "25.48 25.55 bridge hpms=0.075 deck=concrete nbi=20-999907001052113",
+            "25.925 25.95 bridge hpms=0.028 deck=concrete nbi=20-999907001052103",
+            "26.425 26.45 bridge hpms=0.028 deck=other nbi=20-999907001052701",
+            "28.405 28.41 bridge reverse hpms=0.019 deck=concrete nbi=20-999907001052553",
+            "28.41 28.44 bridge hpms=0.034 deck=concrete nbi=20-999907001052553",
+            "31.11 31.24 bridge hpms=0.131 deck=concrete nbi=20-999907001051283",
+            "32.285 32.32 bridge hpms=0.031 deck=concrete nbi=20-999907001051723",
+            "32.68 32.745 bridge hpms=0.066 deck=other nbi=20-999907001053003",
+            "32.8 32.865 bridge hpms=0.065 deck=other nbi=20-999907001052983",
+            "33.185 33.34 bridge hpms=0.155 deck=other nbi=20-999907001050961",
+            "34.455 34.46 bridge reverse hpms=0.017 deck=concrete nbi=20-999907001052393",
+            "34.46 34.505 bridge hpms=0.044 deck=concrete nbi=20-999907001052393",
+            "34.865 34.87 bridge reverse hpms=0.004 deck=concrete nbi=20-999907001050201",
+            "35.845 35.905 bridge reverse hpms=0.052",
+            "36.07 36.08 bridge hpms=0.009 deck=concrete nbi=20-999907001050251",
+            "36.09 36.095 bridge reverse hpms=0.007 deck=concrete nbi=20-999907001050251",
+            "36.255 36.265 bridge hpms=0.007 deck=concrete nbi=20-999907001050261",
+            "36.86 36.91 bridge reverse hpms=0.052",
+            "37.3 37.31 bridge reverse hpms=0.078",
+            "37.31 38.78 bridge hpms=1.483",
+            "38.785 38.8 bridge hpms=0.015"
+          ],
+          "meta": {
+            "read_share_forward": 0.989,
+            "read_share_reverse": 0.985,
+            "inventory_share_forward": 0.0,
+            "inventory_share_reverse": 0.0,
+            "sectioned_share": 0.989,
+            "mile_scale": 0.9928,
+            "hpms_year": 2020,
+            "source": "FHWA Highway Performance Monitoring System (HPMS) Surface_Type (Item 49) and Structure_Type (Item 4), codes per the HPMS Field Manual, Chapter 4 (https://www.fhwa.dot.gov/policyinformation/hpms/fieldmanual/page06.cfm and page04.cfm), read from the national ArcGIS Living Atlas layer (Federal User Community hpms_v2_view), accessed 2026-12-09. The class and the structure are READ. Mileage is DERIVED: each section's longest geometry piece projected onto the archived leg road and rescaled to the leg's miles, read in 0.005-mile bins, the highest functional class nearest the road winning where rows overlap. A run marked inventory_side is ASSUMED: the leg drives the non-inventory carriageway there, which HPMS gives no surface of its own, and the inventory carriageway's reading within 250 m is applied to it (meta inventory_share_* gives how much of the leg). A structure's hpms_mi is READ: the milepoint length of the HPMS sections behind it, each once. mile_scale is leg miles per measured mile of the archived road. Each surface entry reads 'from_mi to_mi class', then forward or reverse when it holds one way only, then iri=, faulting= and inventory_side where they apply, and on exposed concrete built= and improved= (HPMS Year_Last_Construction and YEAR_LAST_IMPROVEMENT, READ, the year of each date; a run splits where either changes); each structure reads 'from_mi to_mi kind', the way, then hpms= (its HPMS length). iri (inches per mile) and faulting (inches) are DERIVED: the mean of the section readings inside the run. Where HPMS has no reading nothing is written. HPMS reports bridge-sized culverts as bridges.",
+            "deck_read_share": 0.857,
+            "deck_source": "National Bridge Inventory, NTAD feature service (Bureau of Transportation Statistics, https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0), accessed 2026-12-09; codes per the FHWA Recording and Coding Guide for the Structure Inventory and Appraisal of the Nation's Bridges (1995, https://www.fhwa.dot.gov/bridge/mtguide.pdf): Item 5A record type (page 2), Item 43B structure type (page 24), Items 45, 48 and 49 spans and lengths (pages 26 to 28), Item 107 deck structure type and Item 108A wearing surface (page 70). A structure's deck= is READ: open_grating is Item 107 code 3; concrete is 107 code 1 or 2 under 108A 0 to 4; asphalt is 108A code 6; other is anything else. Which record belongs to which structure is DERIVED: a record carried on the structure whose point projects within 60 m of the archived road, inside the structure or within 0.02 mi of its ends, with an Item 49 length within 0.05 mi of the structure's measured span; the best length fit wins, then the nearer point. nbi= is the record's state FIPS and structure number. grate=from:to on a movable open grating (43B 15, 16 or 17) is DERIVED: Item 45 spans times Item 48, centred on the structure (NBI's point may be the bridge's beginning, Item 16, page 8), clipped to it. A structure with no tag matched no record."
+          }
+        }
       },
       "stops": [
         {
