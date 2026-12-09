@@ -294,6 +294,12 @@ const COMMANDS: &[(&str, &str, Command)] = &[
     ),
     #[cfg(feature = "world")]
     (
+        "ca-traffic",
+        "read Canadian legs' traffic volumes from the provinces' count tables",
+        world::layers::ca_traffic::main,
+    ),
+    #[cfg(feature = "world")]
+    (
         "hpms-terrain",
         "re-read every leg's terrain class from FHWA HPMS",
         world::layers::hpms::terrain::main,
