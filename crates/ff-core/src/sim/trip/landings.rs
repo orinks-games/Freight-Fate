@@ -24,7 +24,11 @@ pub const LANDING_NOTICE_MI: f64 = 0.5;
 /// One river crossing on the route, in route miles.
 #[derive(Debug, Clone, PartialEq)]
 pub struct RouteLanding {
+    /// The landing the truck reaches first, in this trip's direction.
     pub at_mi: f64,
+    /// The far bank the truck is set down on: `at_mi` when the leg's line
+    /// has no water span.
+    pub far_at_mi: f64,
     pub leg_index: usize,
     pub crossing: RiverCrossingSeason,
 }
@@ -41,8 +45,17 @@ impl Trip {
         {
             let forward = self.route.cities[i] == leg.a;
             for crossing in &leg.season.rivers {
+                let near = stop_offset_for_direction(crossing.at_mi, leg.miles, forward);
+                let far = stop_offset_for_direction(
+                    crossing.far_mi.unwrap_or(crossing.at_mi),
+                    leg.miles,
+                    forward,
+                );
+                // Driven the other way, the far bank is met first.
+                let (first, last) = (near.min(far), near.max(far));
                 out.push(RouteLanding {
-                    at_mi: start + stop_offset_for_direction(crossing.at_mi, leg.miles, forward),
+                    at_mi: start + first,
+                    far_at_mi: start + last,
                     leg_index: i,
                     crossing: crossing.clone(),
                 });
@@ -105,10 +118,57 @@ impl Trip {
     /// span of `at_mi`: its boarding line names the crossing, so the river
     /// is not named over it.
     pub(crate) fn ferry_landing_covers(&self, at_mi: f64) -> bool {
+        let span = crate::sim::outside::RIVER_SPAN_MI;
         self.landings.iter().any(|landing| {
-            (landing.at_mi - at_mi).abs() <= crate::sim::outside::RIVER_SPAN_MI
+            at_mi >= landing.at_mi - span
+                && at_mi <= landing.far_at_mi + span
                 && self.landing_phase(landing) == SeasonState::Ferry
         })
+    }
+
+    /// The next ferry landing ahead of `here` that will hold the truck, in
+    /// route miles: a jump while the player sleeps ends short of it, so the
+    /// landing is driven live.
+    pub fn ferry_landing_ahead(&self, here: f64) -> Option<f64> {
+        self.landings
+            .iter()
+            .enumerate()
+            .filter(|(i, landing)| {
+                landing.at_mi > here
+                    && !self.crossed_landings.contains(i)
+                    && self.landing_phase(landing) == SeasonState::Ferry
+            })
+            .map(|(_, landing)| landing.at_mi)
+            .next()
+    }
+
+    /// Set the truck down on the far bank of landing `i` after its
+    /// crossing. The water between the two miles is never driven: what
+    /// stands on it (landmarks, billboards, curves, posts, a toll, a river
+    /// name) is latched as passed, as a restore latches what is behind it.
+    /// A posted limit at the far bank that differs from the last one heard
+    /// is still said, as the first sign off the boat.
+    pub(crate) fn land_on_far_bank(&mut self, i: usize) {
+        let Some(landing) = self.landings.get(i) else {
+            return;
+        };
+        let (near, far) = (landing.at_mi, landing.far_at_mi);
+        if far <= near {
+            return;
+        }
+        self.position_mi = far;
+        for callout in self.landmarks.iter().chain(self.billboards.iter()) {
+            if callout.at_mi > near && callout.at_mi <= far {
+                if callout.category == "billboard" {
+                    self.announced_billboards.insert(callout.key.clone());
+                } else {
+                    self.announced_landmarks.insert(callout.key.clone());
+                }
+            }
+        }
+        self.latch_passed_roadside();
+        self.settle_bridge();
+        self.settle_rivers();
     }
 
     /// The half-mile notice for a ferry landing ahead, once each. From the

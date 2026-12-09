@@ -328,6 +328,7 @@ impl Trip {
                 self.truck.velocity_mps = 0.0;
                 self.truck.throttle = 0.0;
                 self.board_ferry(i);
+                self.land_on_far_bank(i);
                 held_at_gate = true;
             }
         }

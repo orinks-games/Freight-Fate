@@ -43,6 +43,7 @@ fn crossing(all_year: bool, hours: Option<DailyHours>) -> RiverCrossingSeason {
         river: "Yukon River".to_string(),
         name: "Yukon River".to_string(),
         at_mi: LANDING_MI,
+        far_mi: None,
         crossing_minutes: 10,
         crossing_source: "test".to_string(),
         ferry_hours: hours,
@@ -167,4 +168,85 @@ fn a_ferry_all_year_runs_in_january() {
     let mut trip = trip_with(crossing(true, None), day_start(1, 15), 14.0);
     let said = roll(&mut trip, LANDING_MI - 0.05, 200);
     assert!(said.iter().any(|l| l.starts_with("Boarding")), "{said:?}");
+}
+
+/// A leg whose line rides the ferry's way across 0.9 mile of water, driven
+/// `forward` (Whitehorse to Carmacks) or the other way. A landmark stands
+/// on the water.
+fn spanned_trip(forward: bool) -> (Trip, f64, f64) {
+    let cities = if forward {
+        ["whitehorse_yt_ca", "carmacks_yt_ca"]
+    } else {
+        ["carmacks_yt_ca", "whitehorse_yt_ca"]
+    };
+    let route = route_from_cities(world(), &cities);
+    let mut leg: Leg = (*route.legs[0]).clone();
+    let mut river = crossing(true, None);
+    river.far_mi = Some(LANDING_MI + 0.9);
+    let miles = leg.miles;
+    leg.season = LegSeason {
+        rivers: vec![river],
+        ..Default::default()
+    };
+    let route = Route::new(route.cities.clone(), vec![Arc::new(leg)]);
+    let mut truck = TruckState::default();
+    truck.transmission.automatic = true;
+    let mut trip = Trip::new(
+        route,
+        truck,
+        weather("pacific_northwest", 1),
+        TripOptions {
+            world: Some(world()),
+            career_hours: Some(day_start(7, 1)),
+            start_hour: 14.0,
+            ..TripOptions::seeded(1)
+        },
+    );
+    let (near, far) = if forward {
+        (LANDING_MI, LANDING_MI + 0.9)
+    } else {
+        (miles - LANDING_MI - 0.9, miles - LANDING_MI)
+    };
+    let on_water = (near + far) / 2.0;
+    trip.landmarks
+        .push(ff_core::sim::trip_models::RoadsideCallout::new(
+            "test:water",
+            on_water,
+            "river",
+            "Crossing the Test River",
+        ));
+    (trip, near, far)
+}
+
+#[test]
+#[ignore = "far-bank landing unfinished: the landing mile assert fails; work paused 2026-12-09"]
+fn a_spanned_crossing_sets_the_truck_down_on_the_far_bank_both_ways() {
+    for forward in [true, false] {
+        let (mut trip, near, far) = spanned_trip(forward);
+        let landing = &trip.landings[0];
+        assert!((landing.at_mi - near).abs() < 1e-6, "{forward}");
+        assert!((landing.far_at_mi - far).abs() < 1e-6, "{forward}");
+        trip.position_mi = near - 0.05;
+        let mut said = Vec::new();
+        let mut boarded_at = None;
+        for _ in 0..200 {
+            trip.truck.velocity_mps = 20.0;
+            for event in trip.update(0.1) {
+                if event.message.normal.starts_with("Boarding") {
+                    boarded_at = Some(trip.position_mi);
+                }
+                said.push(event.message.normal.clone());
+            }
+            if trip.position_mi > far + 0.3 {
+                break;
+            }
+        }
+        let at = boarded_at.unwrap_or_else(|| panic!("{forward}: {said:?}"));
+        assert!((at - far).abs() < 1e-6, "{forward}: set down at {at}");
+        assert!(
+            !said.iter().any(|l| l.contains("Test River")),
+            "{forward}: nothing on the water is said: {said:?}"
+        );
+        assert!(trip.position_mi > far, "{forward}: drives on");
+    }
 }

@@ -395,6 +395,12 @@ pub struct RiverCrossingSeason {
     pub name: String,
     /// Where the landing is, in the leg's own miles from `a`.
     pub at_mi: f64,
+    /// The far bank, in the leg's own miles from `a`, where the leg's line
+    /// crosses the water (the router rode the ferry's way). The truck is
+    /// set down there and the water between is never driven. None when the
+    /// line has no water span: the truck goes on from `at_mi`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub far_mi: Option<f64>,
     /// The time on the ferry, loading to landing.
     pub crossing_minutes: u32,
     pub crossing_source: String,
@@ -523,6 +529,13 @@ impl LegSeason {
             }
             if !(0.0..=leg_miles).contains(&river.at_mi) {
                 return Err(format!("{here}: the landing is off the leg"));
+            }
+            if let Some(far) = river.far_mi {
+                if !(far > river.at_mi && far <= leg_miles) {
+                    return Err(format!(
+                        "{here}: the far bank must lie past the landing, on the leg"
+                    ));
+                }
             }
             if river.crossing_source.trim().is_empty() {
                 return Err(format!("{here}: the crossing time needs a source"));

@@ -193,6 +193,12 @@ impl DrivingState {
             limit = limit.min(booth.at_mi - BOOTH_ASSIST_LOOKAHEAD_MI - STOP_LEAD_MI);
             held |= booth.at_mi < exit.at_mi;
         }
+        // A river ferry is boarded live: the jump ends short of the
+        // landing's notice, and the next jump starts from the far bank.
+        if let Some(landing) = self.trip.ferry_landing_ahead(here) {
+            limit = limit.min(landing - ff_core::sim::trip::LANDING_NOTICE_MI - STOP_LEAD_MI);
+            held |= landing < exit.at_mi;
+        }
         // Never across a line where the hours rules change, booth or none
         // (60 north has none): the time jumped is counted under one rule
         // set, and the line is crossed live. The line into a booth's
