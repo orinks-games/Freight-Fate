@@ -324,8 +324,9 @@ pub fn main(argv: &[String]) -> Result<i32> {
                     or Alaska, from Natural Resources Canada MRDEM-30 (Canada) and USGS 3DEP 1/3 \
                     arc-second (elsewhere), read every 0.1 mi along each archived road. A point \
                     no model answered is filled from its neighbours (1 - read_share of points); \
-                    bridge and tunnel spans from OpenStreetMap are a straight line between the \
-                    ground either side.",
+                    bridge and tunnel spans from OpenStreetMap, and lone readings more than \
+                    20 percent off both neighbours, are a straight line between the ground \
+                    either side.",
             }),
         );
     }
