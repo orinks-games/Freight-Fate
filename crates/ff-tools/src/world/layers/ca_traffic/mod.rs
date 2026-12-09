@@ -31,6 +31,10 @@ use crate::util::Result;
 use crate::world::layers::hpms::{today, Client};
 use crate::world::layers::{corridor_mut, highway, leg_id, leg_miles, Only, Route, Run};
 
+/// Miles of a leg that may lie in a province no table reached before the
+/// leg is left to the estimate (a border approach, a bridge end).
+pub const UNREAD_TOLERANCE_MI: f64 = 10.0;
+
 const USAGE: &str = "usage: ca-traffic [--only from:to;from:to] [--refresh] [--write]";
 
 /// A province that publishes no placeable table, and why, for the report.
@@ -45,10 +49,7 @@ pub const UNREAD: &[(&str, &str)] = &[
     ),
     ("Saskatchewan", "PDF traffic volume map only"),
     ("Manitoba", "PDF traffic reports only"),
-    (
-        "Nova Scotia",
-        "table names sections by place, no geometry",
-    ),
+    ("Nova Scotia", "table names sections by place, no geometry"),
     ("Yukon", "no count table published"),
     (
         "Northwest Territories",
@@ -88,7 +89,9 @@ fn lanes_at(leg: &Value, mile: f64) -> i64 {
         })
         .filter_map(|s| {
             let lanes = s.get("lanes").and_then(Value::as_i64)?;
-            let oneway = s.get("oneway").is_some_and(|v| matches!(v, Value::Bool(true)));
+            let oneway = s
+                .get("oneway")
+                .is_some_and(|v| matches!(v, Value::Bool(true)));
             Some(if oneway { lanes } else { (lanes / 2).max(1) })
         })
         .collect();
@@ -132,7 +135,10 @@ pub fn main(argv: &[String]) -> Result<i32> {
     println!("Reading the provincial count tables...");
     let mut counts: Vec<Count> = Vec::new();
     for (name, read) in [
-        ("Ontario (MTO)", sources::ontario as fn(bool) -> Result<Vec<Count>>),
+        (
+            "Ontario (MTO)",
+            sources::ontario as fn(bool) -> Result<Vec<Count>>,
+        ),
         ("Quebec (MTMD)", sources::quebec),
         ("New Brunswick (DTI)", sources::new_brunswick),
         ("Prince Edward Island", sources::pei),
@@ -180,7 +186,28 @@ pub fn main(argv: &[String]) -> Result<i32> {
         let profile = assemble(&votes, miles, divided, |m| lanes_at(leg, m));
 
         // Province miles, read where the province's own table voted here.
+        // A leg with more than a few miles in a province no table reached
+        // is left to the estimate whole: a step profile holds its nearest
+        // value across a gap, so a US or neighbouring province's count
+        // would stand in for those miles unlabelled.
         let voted: BTreeSet<&str> = votes.iter().map(|v| v.agency.region()).collect();
+        let unread_mi: f64 = leg
+            .get("corridor")
+            .and_then(|c| c.get("state_miles"))
+            .and_then(Value::as_array)
+            .into_iter()
+            .flatten()
+            .filter(|p| {
+                let state = p.get("state").map(Value::py_str).unwrap_or_default();
+                is_province(&state) && !voted.contains(state.as_str())
+            })
+            .filter_map(|p| p.get("miles").and_then(Value::as_f64))
+            .sum();
+        let profile = if unread_mi > UNREAD_TOLERANCE_MI {
+            Vec::new()
+        } else {
+            profile
+        };
         for part in leg
             .get("corridor")
             .and_then(|c| c.get("state_miles"))
@@ -220,8 +247,11 @@ pub fn main(argv: &[String]) -> Result<i32> {
                         .filter(|v| (v.at_mi - s.at_mi).abs() <= matching::WINDOW_MI)
                         .collect();
                     let agency = dominant(&window).unwrap_or(Agency::Hpms);
-                    let mine: Vec<&Vote> =
-                        window.iter().copied().filter(|v| v.agency == agency).collect();
+                    let mine: Vec<&Vote> = window
+                        .iter()
+                        .copied()
+                        .filter(|v| v.agency == agency)
+                        .collect();
                     let note = sources::source(agency, &years_of(&mine), &accessed);
                     Value::Object(crate::pyobj! {
                         "at_mi" => s.at_mi,

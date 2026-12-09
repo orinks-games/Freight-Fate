@@ -184,5 +184,56 @@
         "stops": 87
       }
     }
+  },
+  "ca_traffic_bake": {
+    "kind": "read where a province publishes a placeable count table, assumed elsewhere",
+    "read_share": 0.393,
+    "provinces": {
+      "Alberta": {
+        "read_mi": 0.0,
+        "assumed_mi": 5892.6
+      },
+      "British Columbia": {
+        "read_mi": 0.0,
+        "assumed_mi": 9200.7
+      },
+      "Manitoba": {
+        "read_mi": 0.0,
+        "assumed_mi": 2100.2
+      },
+      "New Brunswick": {
+        "read_mi": 1918.5,
+        "assumed_mi": 0.0
+      },
+      "Northwest Territories": {
+        "read_mi": 0.0,
+        "assumed_mi": 734.8
+      },
+      "Nova Scotia": {
+        "read_mi": 0.0,
+        "assumed_mi": 918.6
+      },
+      "Ontario": {
+        "read_mi": 8427.8,
+        "assumed_mi": 95.6
+      },
+      "Prince Edward Island": {
+        "read_mi": 199.1,
+        "assumed_mi": 0.0
+      },
+      "Quebec": {
+        "read_mi": 4999.5,
+        "assumed_mi": 0.0
+      },
+      "Saskatchewan": {
+        "read_mi": 0.0,
+        "assumed_mi": 3074.9
+      },
+      "Yukon": {
+        "read_mi": 0.0,
+        "assumed_mi": 2022.8
+      }
+    },
+    "accessed": "2026-12-09"
   }
 }

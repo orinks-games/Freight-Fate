@@ -129,7 +129,7 @@ fn paths(feature: &serde_json::Value) -> Vec<(f64, f64)> {
 }
 
 /// Every feature of an ArcGIS layer, paged.
-fn arcgis_all(client: &Client, fields: &str) -> Result<Vec<serde_json::Value>> {
+fn arcgis_all(client: &Client, fields: &str, order: &str) -> Result<Vec<serde_json::Value>> {
     let mut out = Vec::new();
     let mut offset = 0;
     loop {
@@ -139,7 +139,7 @@ fn arcgis_all(client: &Client, fields: &str) -> Result<Vec<serde_json::Value>> {
             ("returnGeometry", "true".into()),
             ("outSR", "4326".into()),
             ("geometryPrecision", "6".into()),
-            ("orderByFields", "FID".into()),
+            ("orderByFields", order.into()),
             ("resultOffset", offset.to_string()),
             ("resultRecordCount", PAGE.to_string()),
             ("f", "json".into()),
@@ -168,7 +168,7 @@ pub fn ontario(refresh: bool) -> Result<Vec<Count>> {
         .collect::<Vec<_>>()
         .join(",");
     let mut out = Vec::new();
-    for f in arcgis_all(&client, &fields)? {
+    for f in arcgis_all(&client, &fields, "FID")? {
         let route = f
             .pointer("/attributes/HIGHWAY")
             .and_then(|h| h.as_str())
@@ -198,7 +198,8 @@ pub fn pei(refresh: bool) -> Result<Vec<Count>> {
     let mut out = Vec::new();
     for f in arcgis_all(
         &client,
-        "ObjectId,Route_Number,Annual_Average_Daily_Traffic",
+        "ObjectId,Route_Number,Annual_Average_Daily_Traffic,the_geom",
+        "ObjectId",
     )? {
         let attr = |k: &str| f.pointer(&format!("/attributes/{k}")).cloned();
         let aadt = attr("Annual_Average_Daily_Traffic")
@@ -207,13 +208,19 @@ pub fn pei(refresh: bool) -> Result<Vec<Count>> {
         let route = attr("Route_Number")
             .and_then(|v| v.as_str().map(normalise_route))
             .filter(|r| r != "0");
-        out.push(Count {
-            agency: Agency::PrinceEdwardIsland,
-            aadt,
-            year: 2018,
-            route,
-            vertices: paths(&f),
-        });
+        // The layer is a table: its lines are WKT text in `the_geom`.
+        let wkt = attr("the_geom")
+            .and_then(|v| v.as_str().map(str::to_string))
+            .unwrap_or_default();
+        for line in wkt_lines(&wkt) {
+            out.push(Count {
+                agency: Agency::PrinceEdwardIsland,
+                aadt,
+                year: 2018,
+                route: route.clone(),
+                vertices: line,
+            });
+        }
     }
     Ok(out)
 }
@@ -297,8 +304,12 @@ pub fn new_brunswick(refresh: bool) -> Result<Vec<Count>> {
             .position(|h| h.trim() == name)
             .ok_or_else(|| format!("DTI table has no {name} column"))
     };
-    let (c_geom, c_nid, c_aadt, c_year) =
-        (col("the_geom")?, col("RCS_NID")?, col("AADT")?, col("VALID_YEAR")?);
+    let (c_geom, c_nid, c_aadt, c_year) = (
+        col("the_geom")?,
+        col("RCS_NID")?,
+        col("AADT")?,
+        col("VALID_YEAR")?,
+    );
     let mut out = Vec::new();
     for row in lines {
         // The point is the only quoted field with commas in it: none.
@@ -323,6 +334,28 @@ pub fn new_brunswick(refresh: bool) -> Result<Vec<Count>> {
     Ok(out)
 }
 
+/// The lines of a WKT `LINESTRING` or `MULTILINESTRING`, as `(lat, lon)`.
+fn wkt_lines(wkt: &str) -> Vec<Vec<(f64, f64)>> {
+    let body = wkt
+        .trim_start_matches(|c: char| c.is_ascii_alphabetic() || c.is_whitespace())
+        .trim();
+    body.split(['(', ')'])
+        .map(str::trim)
+        .filter(|part| part.chars().any(|c| c.is_ascii_digit()))
+        .map(|part| {
+            part.split(',')
+                .filter_map(|pt| {
+                    let mut it = pt.split_whitespace();
+                    let lon: f64 = it.next()?.parse().ok()?;
+                    let lat: f64 = it.next()?.parse().ok()?;
+                    Some((lat, lon))
+                })
+                .collect::<Vec<_>>()
+        })
+        .filter(|line| line.len() >= 2)
+        .collect()
+}
+
 /// `POINT (lon lat)` as `(lat, lon)`.
 fn parse_point(wkt: &str) -> Option<(f64, f64)> {
     let inner = wkt.trim().strip_prefix("POINT")?.trim();
@@ -335,10 +368,13 @@ fn parse_point(wkt: &str) -> Option<(f64, f64)> {
 
 /// "R0133001" or "Canada Street/Rue (R0008)" -> "133" / "8".
 fn route_from_nid(nid: &str) -> Option<String> {
-    let at = nid.find('R')?;
-    let digits: String = nid[at + 1..].chars().take(4).collect();
-    (digits.len() == 4 && digits.chars().all(|c| c.is_ascii_digit()))
-        .then(|| normalise_route(&digits))
+    nid.match_indices('R').find_map(|(at, _)| {
+        let digits = nid.get(at + 1..at + 5)?;
+        digits
+            .chars()
+            .all(|c| c.is_ascii_digit())
+            .then(|| normalise_route(digits))
+    })
 }
 
 /// HPMS sections (functional systems 1 to 4) along a road, with their route
@@ -376,9 +412,7 @@ pub fn hpms_along(client: &Client, route: &Route) -> Result<Vec<Count>> {
                     out.push(Count {
                         agency: Agency::Hpms,
                         aadt: attr("AADT").and_then(|v| v.as_f64()).unwrap_or(0.0),
-                        year: attr("Year_Record")
-                            .and_then(|v| v.as_i64())
-                            .unwrap_or(0) as i32,
+                        year: attr("Year_Record").and_then(|v| v.as_i64()).unwrap_or(0) as i32,
                         route: attr("ROUTE_NUMBER")
                             .and_then(|v| v.as_f64())
                             .map(|n| (n as i64).to_string()),
@@ -403,12 +437,24 @@ mod tests {
     #[test]
     fn new_brunswick_ids_and_points_parse() {
         assert_eq!(route_from_nid("R0133001").as_deref(), Some("133"));
-        assert_eq!(route_from_nid("Canada Street/Rue (R0008)").as_deref(), Some("8"));
+        assert_eq!(
+            route_from_nid("Canada Street/Rue (R0008)").as_deref(),
+            Some("8")
+        );
         assert_eq!(route_from_nid("Wasis Road/Chemin"), None);
         assert_eq!(
             parse_point("POINT (-64.5088 46.2253)"),
             Some((46.2253, -64.5088))
         );
+    }
+
+    #[test]
+    fn wkt_multilines_split() {
+        let lines =
+            wkt_lines("MULTILINESTRING ((-63.4 46.4, -63.5 46.5), (-63.6 46.6, -63.7 46.7))");
+        assert_eq!(lines.len(), 2);
+        assert_eq!(lines[0][1], (46.5, -63.5));
+        assert_eq!(wkt_lines("LINESTRING (-63.4 46.4, -63.5 46.5)").len(), 1);
     }
 
     #[test]
