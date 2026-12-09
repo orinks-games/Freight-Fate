@@ -5928,6 +5928,16 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       06:30 and 17:45 sailings take commercial or dangerous-goods traffic
       only, and December 24 to 26 run fewer sailings; the game treats every
       stored sailing as open to any truck.
+- [ ] (Found along the way) **Read real shippers in Gander, Grand
+      Falls-Windsor and Port aux Basques.** Their only read site is a
+      grocery store that ships nothing, so their boards post from template
+      sites (a company yard, a cross-dock, a warehouse, a plant). The rail
+      ramp template is switched off on the island, which has had no railway
+      since 1988.
+- [ ] (Found along the way) **`leg-lanes` can split one road's two
+      directions.** It judges `divided` on each direction's own read share,
+      so St. John's to Clarenville reads undivided while Clarenville to St.
+      John's reads divided.
 - [x] **Ferries for more than one operator** (2026-12-09). `data/ferries.json`
       holds a list of operators, each with its own ports, currency, limits,
       freight rule and routes. Fares may be length bands or a base plus a
@@ -7079,9 +7089,10 @@ a carrier slice (owner, 2026-10-26).
 - [ ] (Found along the way) The load card's hours plan does not say it
       counts customs time; a border load's plan reads the same as a home
       one. Wording for the director.
-- [ ] (Found along the way) Atlantic and Newfoundland time zones: the
+- [x] (Found along the way) Atlantic and Newfoundland time zones: the
       clock knows Pacific to Central in Canada; the Atlantic provinces and
-      Newfoundland's half hour arrive with their corridors.
+      Newfoundland's half hour arrive with their corridors. Newfoundland
+      Time (UTC-3:30) landed with the Newfoundland ferry, 2026-12-09.
 - [x] The Ontario and Quebec trunk (401, 400, 11, 17, 20, 40), Windsor to
       Quebec City and Thunder Bay, with the Detroit, Sarnia, Niagara,
       Lansdowne, Cornwall, Lacolle and Stanstead crossings: the first pass
