@@ -28,7 +28,7 @@ use std::collections::{BTreeMap, HashMap, HashSet};
 use super::border::Provinces;
 use super::features::{self, tag, Select};
 use super::landmarks::clean_name;
-use super::water::{Kind, Water};
+use super::town_water::{Kind, Water};
 use super::{corridor_mut, leg_id, leg_miles, pbf_paths, round, Grid, Only, Route, Run};
 use crate::cli::{Args, Spec};
 use crate::pyjson::{Object, Value};
@@ -388,7 +388,7 @@ fn report_line(
     kind: &str,
     node: Option<i64>,
     off_mi: f64,
-    spans: &[super::water::Span],
+    spans: &[super::town_water::Span],
 ) -> String {
     let spans: Vec<serde_json::Value> = spans
         .iter()
