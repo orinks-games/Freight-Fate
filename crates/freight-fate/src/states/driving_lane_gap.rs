@@ -15,11 +15,11 @@
 //! So the pass gets its closing half: one line, when the lane behind the
 //! manoeuvre is genuinely open again.
 //!
-//! * **The same authority that judges the collision.** `_finish_lane_change`
-//!   asks the traffic manager whether the lane it arrived in is occupied. This
-//!   asks the same question of the lane the driver came from, through the same
-//!   `vehicle_in_lane` call, over a window a margin WIDER than the collision
-//!   test uses -- and swept forward over the real seconds a driver spends
+//! * **Wider than the collision test.** `finish_lane_change` calls an
+//!   arrival contact only when a vehicle is alongside the truck
+//!   (`vehicle_alongside`). This reads the mirror check instead, through
+//!   `vehicle_in_lane`: a third of a mile ahead and a sixth behind, plus a
+//!   margin -- and swept forward over the real seconds a driver spends
 //!   acting on the answer. A static margin was not enough: traffic moves on
 //!   compressed game time, so at highway compression a cruise closing on
 //!   slowed traffic ate half a mile between "Right lane open" and the drift
@@ -106,14 +106,14 @@ pub use ff_core::sim::traffic_manager::{LANE_GAP_ACT_REAL_S, LANE_GAP_MARGIN_MI}
 pub const LANE_GAP_CUE_MIN_GAP_S: f64 = 4.0;
 
 impl DrivingState {
-    // -- clearance, read through the collision logic's own authority ----------
+    // -- clearance: the mirror check, wider than the collision test ----------
 
     /// The vehicle holding `lane_index` beside the truck, or None.
     ///
-    /// The window is the sideswipe test's, widened by `LANE_GAP_MARGIN_MI` at
+    /// The window is the mirror check's, widened by `LANE_GAP_MARGIN_MI` at
     /// both ends and swept `LANE_GAP_ACT_REAL_S` real seconds forward through
     /// the traffic's relative motion: whatever this call misses, the collision
-    /// check misses too, so "open" can never be the more optimistic of the two
+    /// check, which needs a vehicle alongside, misses too, so "open" can never be the more optimistic of the two
     /// answers -- not now, and not by the time the driver acting on it arrives
     /// in the lane. The reading is the trip's, shared with the hazard call
     /// that names the open side, so the two can never disagree.
@@ -690,8 +690,8 @@ impl DrivingState {
     }
 
     /// Start a lane change lane keeping chose: the tap change's own drift,
-    /// signal and arrival, which runs the same sideswipe check the
-    /// clearance reading has already passed.
+    /// signal and arrival. The arrival's sideswipe test is narrower than
+    /// the clearance reading that has already passed.
     fn begin_lane_change(&mut self, target: i64) {
         self.lane_change_target = Some(target);
         self.keeping_lane_change = true;

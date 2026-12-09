@@ -201,6 +201,7 @@
 
 ### Fixed
 
+- **A lane change hits a vehicle only when it is beside the truck.** Moving over a few hundred feet behind a car no longer counts as a sideswipe.
 - **Manitoba Highway 6 no longer offers fuel at Ponton.** The station burned in 2018; Wabowden has the only diesel between Grand Rapids and Thompson.
 - **Unnamed truck lots are named for the nearest town.** Lots near Pembina and Nanton no longer carry the name of a distant city.
 - **Two Yukon fuel stops carry their real names.** They are 1202 Motor Inn at Beaver Creek and Talbot Arm Motel at Destruction Bay.
