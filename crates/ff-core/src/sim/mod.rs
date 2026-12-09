@@ -22,6 +22,7 @@ pub mod lane_change_assist;
 pub mod lane_guidance;
 pub mod lane_keep_status;
 pub mod lane_push;
+pub mod limit_ease;
 pub mod limit_gaps;
 pub mod livestock;
 pub mod mirror_glance;

@@ -82,7 +82,10 @@ bookmarks usable.
   - [x] The game reads short agency zones (2026-12-09). The load-time dwell filter drops a posting that lasts under six real seconds, because an OpenStreetMap posting that short is usually a way boundary. An agency reading is a sign, so three rules were added (`dwell_filter_with_signs`): a posting's run goes on through rows that post the same number; an agency reading is judged against the three-second place bar at any number; and short agency steps on one side of the last kept posting read as one zone at the number held longest, with a source that says it is derived. No constant changed. Without these the game skipped half the ledger and read 75 through Hamilton, Texas. Now it reads 376 of the 547 spans. The 171 it skips, 53 miles, are steps that last under three real seconds; none reads 30 mph or more above the agency. The map holds 21 derived zones among 17,521 kept postings. Four legs with no ledger record changed: on three Alaska legs a 55 starts 0.3 to 1.7 miles earlier, and Minot to Estevan keeps an unposted stretch at mile 94.4. Measure with `ledger_records_the_game_reads` (run by name with `--ignored`).
   - [x] The baseline counts what no agency vouched for (2026-12-09): `sim_limit_baseline` leaves out a mile whose posting is an agency reading or a zone derived from them. Open road under 49 mph that nobody has checked: 2,746 miles on US highways (3,521 before stage 2), 1,236 on state routes (1,502), 808 in Canada (892), 48 on Interstates (71).
   - [x] Bends a raised limit brings the truck to faster (2026-12-09): 16 bends, each driven clean with All assists; the slow test `ledger_bends_are_taken_cleanly_with_all_assists` drives them on every run of the ledger. With Curve assistance off and cruise held at the posted 55, the truck rolls on WV-97 between Beckley and Pikeville at the bends at miles 34.96 and 36.18, where it stayed upright at the old 40. The same road already has a 35 mph bend at mile 31.4 under the map's own 60, and both bends carry an advised 35. West Virginia's 55 is kept.
-  - [ ] Cruise slows for a lower limit as soon as the limit is announced, up to 5 miles out, and reaches the lower speed miles before the sign (measured 2026-12-09, older than stage 2). Great Bend toward Hays: the truck is at 25 from mile 32.5 for La Crosse's zone at mile 35.25, 2.7 miles of open 65. With more real town zones read, this costs more road than before. Time the ease so the truck reaches the lower speed at the sign. On the same drives two "Cruise easing" lines for two zones close together came 2 seconds apart and the first was cut off, and "Speed limit raised to 65" came about 3 seconds late.
+  - [x] Cruise slows for a lower limit as soon as the limit is announced, up to 5 miles out, and reaches the lower speed miles before the sign (measured 2026-12-09, older than stage 2). Great Bend toward Hays: the truck is at 25 from mile 32.5 for La Crosse's zone at mile 35.25, 2.7 miles of open 65. With more real town zones read, this costs more road than before. Time the ease so the truck reaches the lower speed at the sign. On the same drives two "Cruise easing" lines for two zones close together came 2 seconds apart and the first was cut off, and "Speed limit raised to 65" came about 3 seconds late. Fixed 2026-12-09: the window is priced in real seconds on the clock the truck slows on (`ff_core::sim::limit_ease`), planned on the brake trim cruise really uses, with a 7 second margin calibrated on a 63-case bench (`cruise_ease_bench`, slow). Measured after: on the number 4.5 to 10 real seconds before the sign at pacing 1, 10 and 20, never more than 0.8 mph over, and the spoken drop warning comes before the ease. Two zones whose eases start within 4 real seconds get one easing line, naming the lower number. "Speed limit raised" was not late: the 3 seconds was the earlier drive script's sampling.
+  - [ ] Work zones and heavy traffic still ease from their spoken warning, 2 miles out: 150 real seconds early at pacing 1, 19 at pacing 10, 15 at pacing 20 (measured 2026-12-09). Pricing the zone from its own start broke five tests that pin the cap from the warning, so it needs its own change.
+  - [ ] After the lane closure near mile 20 on Great Bend to Hays, cruise came back at 55 in a 65 ("Cruise resuming, 55.") and held 55 (agent drives, 2026-12-09). Not yet looked at.
+  - [ ] `cruise_loop.rs` is 1,230 lines after the limit lookahead moved to `cruise_limit_ahead.rs`; split it under the 1,000 line rule.
   - [ ] Left for later passes: Canada's unposted stretches (14 records; Saskatchewan Highway 39, Quebec village zones); confirmed spans for the 24 postings where the agency agreed with the map throughout; truck postings (US-395 Sherwin Grade, where Caltrans posts 45 for southbound trucks and the map has 35; I-5 Grapevine; I-90 in Montana); postings with no agency data (Nevada, Caltrans District 10, British Columbia, Alberta, Manitoba, Yukon); about 17,300 United States miles with no posting where the FHWA layer has one. Seen outside the checked postings: US-82 west of Gordo, Alabama reads 65 where ALDOT has 45, and the leg still follows the old road past the Gordo Bypass opened 2026-07-28; US-17 at Murrells Inlet reads 55 where SCDOT signs 45 from mile 79.6 to 83.8; the Green Bay to Grand Rapids and Hanover to Lancaster leg lines leave their highway for a short loop.
 - [ ] (Found along the way) Stage 3: trip starts and ends on US, state and Canadian highways, with the Bismarck and Great Falls bridges.
 - [x] (Found along the way; owner, 2026-12-09: no, cruise lets go and the driver brakes) Whether cruise and the speed keeper should brake for an advised bend with Curve assistance off, or only stop pushing as now, is the owner's call; written up with a recommendation in the project files, `missing-roads/false-limit/cruise-braking-question.md`.
@@ -6873,12 +6876,31 @@ a carrier slice (owner, 2026-10-26).
       circle round each end city would have dropped 1,516 records, most
       of them real towns beside small cities (Muscle Shoals, Pouce Coupe),
       so they are a named list (`CITY_NEIGHBOURHOODS`).
-- [ ] (Found along the way) A village across water from the road on the
-      same side of the border is still named for Alt+3: Hope (across the
-      Fraser) and Waddington (across the St. Lawrence) were the reports.
-      Needs coastline and water areas in the extract the village tool
-      reads, and a check that the line from the road to the place crosses
-      water.
+- [x] (Found along the way) A village across wide water from the road is not
+      named for Alt+3 (2026-12-09): `osm-villages --water` floods the land
+      between the road and the place on a 50 m grid, with road bridges as
+      links, and drops the place only when the flood finds no way across
+      and no road bridge over that water lies within 4 miles. Water under
+      a quarter mile is ignored. Applied to the stored records with
+      `--stored` from the 2026-11-30 planet: 92 of 44,490 dropped on 75
+      legs, none of the 6,265 within half a mile of the road. Hope,
+      Alaska (4.4 miles across Turnagain Arm) is gone from the Anchorage
+      legs; Waddington was already gone by the border rule. No Hope on any
+      leg sat across the Fraser.
+- [ ] (Found along the way) Towns across water that a bridge to an island
+      or a tributary still keeps: the bridge distance counts a bridge
+      that never reaches the far bank (Chilo and New Richmond, Ohio;
+      Waddington before the border rule). The land flood already sees
+      them; trusting it alone needs bridge ends placed better on the grid
+      (it dropped Cocoa and Key Biscayne, which have bridges).
+- [ ] (Found along the way) Prue, Oklahoma, a place checkpoint on Tulsa to
+      Enid, sits across Keystone Lake with the nearest bridge 4.1 miles
+      off. Checkpoints were left as they are.
+- [ ] (Found along the way) The towns dropped as across water are pinned in
+      `corrections/villages_across_water.jsonl`, which every `osm-villages`
+      run applies, so a refresh keeps them out. A new town across water is
+      only caught when villages runs with the water cut (`--water`); the
+      refresh does not pass it yet.
 - [x] (Found along the way) Simonson Travel Center (Grand Forks) is placed
       on Devils Lake to Grand Forks and Grand Forks to Fargo (2026-12-09),
       the two North Dakota legs it was within reach of.
@@ -6927,11 +6949,19 @@ a carrier slice (owner, 2026-10-26).
 - [ ] (Found along the way) Three West stops are assumed, not read:
       Churchbridge and Foam Lake rest areas as overnight stops, and the
       position of the Whitewood Co-op cardlock. Each says so in its source.
-- [ ] (Found along the way) US port hours for Eastport, Pembina, Sumas and
-      Oroville: the CBP pages did not load from the cloud.
+- [x] (Found along the way) US port hours for Eastport, Pembina, Sumas and
+      Oroville (2026-12-09): all four take trucks 24 hours a day. Pembina
+      and Sumas read from CBP's border wait times feed, Eastport and
+      Oroville from CBP's 2024 report on land port hours; each booth's
+      source says which.
 - [ ] (Found along the way) Huntingdon is closed to commercial traffic at
       weekends (CBSA); the hours are stored on the crossing, but on a
       Saturday the booth still clears a truck as on a weekday.
+- [ ] (Found along the way) Edmundston takes trucks into Canada Monday to
+      Friday, 8 AM to 4 PM, not on holidays (CBSA office list, read
+      2026-12-09); the hours are in the booth's source, but the booth
+      clears a truck at any hour. The design for this booth and
+      Huntingdon is in `map-roadmap/brief-3/report.md`.
 - [x] Loads across the border (2026-11-22, brief 7): a US carrier's board
       offers loads from the United States into Canada and from Canada back
       to the United States, never between two Canadian points (cabotage).
@@ -6973,8 +7003,13 @@ a carrier slice (owner, 2026-10-26).
       screen's title and announcement, and "is behind you" now start with
       a capital (2026-11-28); the toll line was already fixed on
       2026-11-22.
-- [ ] (Found along the way) Pigeon River and the Sault Ste. Marie bridge
-      take loads but were not driven for loads across the border.
+- [x] (Found along the way) Pigeon River and the Sault Ste. Marie bridge
+      take loads across the border (agent drives, 2026-12-09): Duluth to
+      Thunder Bay cleared the Pigeon River booth after a 45-minute
+      secondary inspection and reached the Thunder Bay dock; Sault Ste.
+      Marie, Michigan, to Sault Ste. Marie, Ontario, said "Cleared.
+      Welcome to Canada." and "Delivery complete." Transcripts in
+      `map-roadmap/brief-3/drives/`.
 - [ ] (Found along the way) Shipping containers are hooked on a flatbed or
       a dry van at the Surrey and Bellingham terminals. The cause, found
       2026-12-09: the game has no chassis trailer, so container cargo hitches
@@ -7020,9 +7055,11 @@ a carrier slice (owner, 2026-10-26).
 - [ ] (Found along the way) Atlantic and Newfoundland time zones: the
       clock knows Pacific to Central in Canada; the Atlantic provinces and
       Newfoundland's half hour arrive with their corridors.
-- [ ] The Ontario and Quebec trunk (401, 400, 11, 17, 20, 40), Windsor to
+- [x] The Ontario and Quebec trunk (401, 400, 11, 17, 20, 40), Windsor to
       Quebec City and Thunder Bay, with the Detroit, Sarnia, Niagara,
-      Lansdowne, Cornwall, Lacolle and Stanstead crossings.
+      Lansdowne, Cornwall, Lacolle and Stanstead crossings: the first pass
+      below, Thunder Bay with the Winnipeg corridor, and Cornwall with the
+      border crossings pass (2026-12-09).
 - [x] The Ontario and Quebec trunk, first pass (2026-11-22): 36 cities
       from Windsor to Rivière-du-Loup, Saguenay and Rouyn-Noranda over the
       401, 400, 11, 17, 417, 20, 40 and 117, plus Plattsburgh and St.
@@ -7094,17 +7131,43 @@ a carrier slice (owner, 2026-10-26).
       (Orinks, 2026-11-22): Blue Water into the US CAD 35, Gordie Howe
       CAD 60 both ways, Lewiston-Queenston CAD 48.50. The settlement stays
       in US dollars.
-- [ ] (Found along the way) The Thousand Islands booth at Ivy Lea, on the
-      Canadian side, still says US dollars: no Canadian rate is sourced.
+- [x] (Found along the way) The Thousand Islands booth at Ivy Lea says
+      the Canadian price (2026-12-09): CAD 23.75 for five axles, from the
+      bridge authority's schedule of 2025-03-01. The US price went from
+      USD 14.00 (the 2021 rate) to USD 18.50, both ways.
 - [ ] (Found along the way) A provincial traffic table for Ontario (MTO
       AADT) and Quebec (MTMD DJMA); traffic on the Ontario and Quebec legs
       is assumed until then.
 - [ ] (Found along the way) Highway 407 ETR as an electronic toll road;
       the Kitchener and Hamilton legs into Mississauga are pinned to 401,
-      403 and the QEW to stay off it.
-- [ ] (Found along the way) The Ambassador Bridge, the Peace Bridge (with a
-      Fort Erie city), Cornwall to Massena and Ogdensburg to Prescott are
-      not on the map; each city pair has one crossing.
+      403 and the QEW to stay off it. What it needs (a per-kilometre rate
+      by zone and hour, a trip toll, a transponder rule, and which road a
+      city pair takes) is in `map-roadmap/brief-3/report.md`.
+- [x] (Found along the way) The border crossings pass (2026-12-09): the
+      Peace Bridge (Buffalo to Fort Erie), the Seaway International Bridge
+      (Cornwall to Massena), Ogdensburg to Prescott and Edmundston to
+      Madawaska. Five new cities (Fort Erie, Prescott, Massena, Ogdensburg,
+      Madawaska) and 22 legs, both directions: Fort Erie to Buffalo and
+      Niagara Falls, Massena to Cornwall, Watertown and Plattsburgh,
+      Ogdensburg to Prescott and Watertown, Prescott to Brockville and
+      Cornwall, Madawaska to Edmundston and Bangor. Each crossing carries
+      its two ports with CBSA and CBP hours read, and its bridge toll at
+      the published five-axle rate (Peace CAD 56 into Canada, Seaway CAD
+      24.75 both ways, Ogdensburg USD 12 both ways). Every layer the
+      recipe builds, counties on the US side. Massena to Cornwall was
+      routed with `reroute-leg --ignore-access`, because OpenStreetMap
+      tags the Cornwall commercial lanes private. Report:
+      `map-roadmap/brief-3/report.md`.
+- [ ] (Found along the way) The Ambassador Bridge is not on the map: a
+      leg is known by its two cities, so Detroit to Windsor holds one
+      crossing (Gordie Howe). A second needs a leg id past the city pair.
+- [ ] (Found along the way) Two long low postings on the border legs, as
+      read from OpenStreetMap: 30 mph for 9 miles on Madawaska to Bangor
+      (US 1 south of Presque Isle, mile 81 to 90) and 30 mph for 6 miles
+      on Plattsburgh to Massena (mile 39 to 45). Neither shows in the
+      other direction; the speed limit work checks them.
+- [ ] (Found along the way) Massena, Ogdensburg and Watertown legs have no
+      placed stops (59 to 94 miles each).
 - [ ] (Found along the way) In-bond transit through the other country:
       a route between two cities of one country stays in it when a road
       that does exists (2026-11-22), so Detroit to Buffalo does not take
@@ -7180,13 +7243,18 @@ a carrier slice (owner, 2026-10-26).
       `osm-exits` should keep one language of a bilingual sign.
 - [ ] (Found along the way) The Cobequid Pass announced doubled rates
       for US-plated trucks on 2025-03-04; the map charges the CAD 3 an
-      axle rate until that is confirmed in force. New Brunswick's planned
+      axle rate until that is confirmed in force (checked again
+      2026-12-09: no source says it took effect, and the operator's page
+      shows no rates to a plain fetch). New Brunswick's planned
       Aulac toll (by 2028) is not modelled.
-- [ ] (Found along the way) A second Atlantic pass: the St. Stephen
-      Ferry Point bridge and the Edmundston-Madawaska crossing, rest
-      areas from New Brunswick and Nova Scotia (no open list read yet),
-      and a 10-hour stop on Woodstock to Bangor (132 miles, the Irving at
-      Hogan Road the only placed stop).
+- [ ] (Found along the way) A second Atlantic pass: rest areas from New
+      Brunswick and Nova Scotia (no open list read yet), and a 10-hour
+      stop on Woodstock to Bangor (132 miles, the Irving at Hogan Road the
+      only placed stop). Edmundston to Madawaska was built in the border
+      crossings pass (2026-12-09). The St. Stephen Ferry Point bridge
+      takes no trucks: CBP ended commercial traffic there on 2014-11-16
+      when the International Avenue port opened, which the map already
+      drives.
 - [x] The north: 63 to Fort McMurray, 16 to Prince Rupert, 37 to the
       Yukon, 3 to Yellowknife, freight nodes only. Built in two halves,
       west and east (below).
@@ -7371,11 +7439,12 @@ a carrier slice (owner, 2026-10-26).
       lake or bay (Nisutlin Bay, the W. R. Bennett floating bridge) plays
       no water unless the sheet says so. Reading `natural=water` areas
       would catch them.
-- [ ] (Found along the way) No leg drives the Seaway International,
-      Ogdensburg-Prescott, Baudette-Rainy River, International
-      Falls-Fort Frances, Ambassador, Peace, Alex Fraser or Angus L.
-      Macdonald bridges, so they are not on the sheet; a leg over any of
-      them gets its bridge from the next `osm-bridges` run.
+- [ ] (Found along the way) No leg drives the Baudette-Rainy River,
+      International Falls-Fort Frances, Ambassador, Alex Fraser or Angus
+      L. Macdonald bridges, so they are not on the sheet; a leg over any
+      of them gets its bridge from the next `osm-bridges` run. The Peace,
+      Seaway International and Ogdensburg-Prescott bridges were placed on
+      2026-12-09.
 
 ### South Jersey roads (missing roads brief 1, November 22)
 

@@ -238,7 +238,9 @@ impl DrivingState {
             // the second miss stranded the trip at 0 miles remaining with
             // no exit left to signal for (owner playtest, Sedona to Camp
             // Verde on AZ-260, 2026-07-18).
-            None => 0.0f64.max(self.trip.total_miles() - DESTINATION_EXIT_BEFORE_END_MI),
+            None => {
+                crate::states::driving_events::destination_exit::in_town_mile(ctx.world, &self.trip)
+            }
         };
         // Every miss loops back. The say-once latch must never swallow
         // this reposition: when it did, the second miss stranded the trip
