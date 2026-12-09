@@ -5473,10 +5473,18 @@ branch. The older Phase A/B plan checklists are not a live completion list.
 - [ ] (Found along the way) The Alaska Highway sign sheet's six Tok-leg
       signs were renamed to the split legs at Haines Junction; the sheet is
       still not baked (placeholder copy).
-- [ ] (Found along the way) Spring weight notices were checked only for the
-      roads already listed. The Kenai Spur to Nikiski, the Steese to Fort
-      Knox, the Klondike and Haines highways and Knik-Goose Bay Road to Port
-      MacKenzie need the 2026 DOT&PF notices read.
+- [x] (Found along the way) Spring weight notices were checked only for the
+      roads already listed. Read 2026-12-09 from every 2026 Central, Northern
+      and Southcoast notice: Knik-Goose Bay Road to Port MacKenzie takes the
+      Mat-Su area-wide paved rate, 75 percent from 20 April to 8 June (CR
+      223441, CR 224048). The others get no window: the Kenai Spur past MP 5
+      is held at 100 percent, the Fort Knox leg leaves the Steese before the
+      85 percent stretch at MP 21, and the Southcoast notices restrict only
+      Kodiak roads, so the Klondike and Haines highways are never restricted.
+- [ ] (Found along the way) The Soldotna to Kenai leg carries the Kenai
+      Spur's 85 percent window for its whole length, but the notices restrict
+      only MP 0 to 5 at 85 percent; MP 5 onward is 100 percent. The model
+      holds one rate per leg.
 - [ ] (Found along the way) Alaska pays the driven road length now, a mile
       or two off the milepost reckoning on most roads (Glennallen–Palmer is
       140, mileposts say 145). Decide whether any leg should pay mileposts.

@@ -1,7 +1,20 @@
 //! Alaska's 2026 spring-breakup axle restrictions.
 //!
 //! The leg windows are transcribed from DOT&PF Public Notices NR 223348,
-//! NR 223422, NR 224009, CR 223273, CR 224048, and CR 224160. Restrictions
+//! NR 223422, NR 224009, CR 223273, CR 224048, and CR 224160 (the numbers
+//! are the notices' ids on the state's Online Public Notices site), and the
+//! Mat-Su window from CR 223441 and CR 224048.
+//!
+//! Checked 2026-12-09 and given no window, because no 2026 notice restricts
+//! them below the legal axle load: the Kenai Spur from Kenai to Nikiski
+//! (MP 5 to 38.4 is held at 100 percent, no overloads, in every Central
+//! Region notice from CR 223273 on); the Steese to Fort Knox (the 85 percent
+//! stretch is MP 21 to 81, and the leg leaves the Steese for the mine road
+//! about 19.5 miles out of Fairbanks, measured on the leg's own geometry
+//! against OpenStreetMap; the rest of the borough's roads are at 100
+//! percent); and the Klondike and Haines highways (every 2026 Southcoast
+//! notice, SR 222602, 222996, 223502, 223894, 223970 and 224039, restricts
+//! Kodiak roads only). Restrictions
 //! are percentages of legal axle load under 17 AAC 25.013(e), effective at
 //! 08:00 local and lifted at 08:00 on the end date. Every career year replays
 //! these 2026 month/day dates.
@@ -164,6 +177,21 @@ pub const ALASKA_2026_SPRING_BREAKUP: &[SeasonalWeightRestriction] = &[
         start: (4, 6),
         end: (6, 15),
     },
+    // Knik-Goose Bay and Point MacKenzie roads are not listed by name, so
+    // they take the Mat-Su area-wide rate for state-maintained paved roads:
+    // 75 percent from CR 223441 (effective 20 April 2026) until CR 224048
+    // returns the area to summer permitting (8 June 2026). Knik-Goose Bay
+    // Road and West Point MacKenzie Road read surface=asphalt in
+    // OpenStreetMap; the last miles of Point MacKenzie Road carry no surface
+    // tag, so the paved rate there is assumed (gravel would be 50 percent).
+    SeasonalWeightRestriction {
+        a: "wasilla_ak_us",
+        b: "port_mackenzie_ak_us",
+        highway: "Knik-Goose Bay Road",
+        percent: 75,
+        start: (4, 20),
+        end: (6, 8),
+    },
 ];
 
 fn ordinal((month, day): (u32, u32)) -> f64 {
@@ -276,6 +304,26 @@ mod tests {
         assert!(
             active_restriction("anchorage_ak_us", "soldotna_ak_us", hours(6, 15, 9.0)).is_none()
         );
+    }
+
+    #[test]
+    fn port_mackenzie_takes_the_mat_su_area_wide_rate() {
+        let (a, b) = ("port_mackenzie_ak_us", "wasilla_ak_us");
+        assert!(active_restriction(a, b, hours(4, 20, 7.9)).is_none());
+        assert_eq!(
+            active_restriction(a, b, hours(4, 20, 8.0)).unwrap().percent,
+            75
+        );
+        assert!(active_restriction(a, b, hours(6, 8, 8.0)).is_none());
+        // Checked and found unrestricted below the legal load in 2026.
+        for (a, b) in [
+            ("kenai_ak_us", "nikiski_ak_us"),
+            ("fairbanks_ak_us", "fort_knox_ak_us"),
+            ("skagway_ak_us", "whitehorse_yt_ca"),
+            ("haines_ak_us", "haines_junction_yt_ca"),
+        ] {
+            assert!(active_restriction(a, b, hours(5, 1, 12.0)).is_none(), "{a} {b}");
+        }
     }
 
     #[test]
