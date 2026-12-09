@@ -1378,7 +1378,10 @@
         }
       },
       "source": "Leg scaffold for the island of Newfoundland (brief 11, 2026-12-09); miles a placeholder until routed.",
-      "rerouted": true
+      "rerouted": true,
+      "lanes": 1,
+      "divided": false,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "argentia_nl_ca",
@@ -2883,7 +2886,10 @@
         }
       },
       "source": "Leg scaffold for the island of Newfoundland (brief 11, 2026-12-09); miles a placeholder until routed.",
-      "rerouted": true
+      "rerouted": true,
+      "lanes": 2,
+      "divided": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "clarenville_nl_ca",
@@ -4275,7 +4281,10 @@
         }
       },
       "source": "Leg scaffold for the island of Newfoundland (brief 11, 2026-12-09); miles a placeholder until routed.",
-      "rerouted": true
+      "rerouted": true,
+      "lanes": 1,
+      "divided": false,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "clarenville_nl_ca",
@@ -7749,7 +7758,10 @@
         }
       },
       "source": "Leg scaffold for the island of Newfoundland (brief 11, 2026-12-09); miles a placeholder until routed.",
-      "rerouted": true
+      "rerouted": true,
+      "lanes": 2,
+      "divided": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "corner_brook_nl_ca",
@@ -8490,7 +8502,10 @@
         }
       },
       "source": "Leg scaffold for the island of Newfoundland (brief 11, 2026-12-09); miles a placeholder until routed.",
-      "rerouted": true
+      "rerouted": true,
+      "lanes": 2,
+      "divided": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "corner_brook_nl_ca",
@@ -10929,7 +10944,10 @@
         }
       },
       "source": "Leg scaffold for the island of Newfoundland (brief 11, 2026-12-09); miles a placeholder until routed.",
-      "rerouted": true
+      "rerouted": true,
+      "lanes": 2,
+      "divided": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "deer_lake_nl_ca",
@@ -12034,7 +12052,10 @@
         }
       },
       "source": "Leg scaffold for the island of Newfoundland (brief 11, 2026-12-09); miles a placeholder until routed.",
-      "rerouted": true
+      "rerouted": true,
+      "lanes": 1,
+      "divided": false,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "gander_nl_ca",
@@ -15358,7 +15379,10 @@
         }
       },
       "source": "Leg scaffold for the island of Newfoundland (brief 11, 2026-12-09); miles a placeholder until routed.",
-      "rerouted": true
+      "rerouted": true,
+      "lanes": 1,
+      "divided": false,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "grand_falls_windsor_nl_ca",
@@ -19607,7 +19631,10 @@
         }
       },
       "source": "Leg scaffold for the island of Newfoundland (brief 11, 2026-12-09); miles a placeholder until routed.",
-      "rerouted": true
+      "rerouted": true,
+      "lanes": 2,
+      "divided": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "st_johns_nl_ca",
@@ -22008,7 +22035,10 @@
         }
       },
       "source": "Leg scaffold for the island of Newfoundland (brief 11, 2026-12-09); miles a placeholder until routed.",
-      "rerouted": true
+      "rerouted": true,
+      "lanes": 2,
+      "divided": false,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     }
   ]
 }
