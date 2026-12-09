@@ -510,7 +510,7 @@ fn new_orleans_to_houston_reads_txdot_limits_up_to_the_ramp() {
     // I-10 read 45 from leg mile 268.1 to 281.4, a stray run held at the
     // leg's 55 up to a ramp (466 ft) at 281.44. TxDOT's readings replaced it
     // (the ledger records for new_orleans_la_us:houston_tx_us): 55, 65,
-    // 75, a 50 through China from 276.57 to 277.32, 55, 65, then 75 from
+    // 75, a 60, 50, 55 and 65 through China from 276.57, then 75 from
     // 278.43 to 281.4. They are postings, not a stray run, so nothing is
     // held.
     let trip = loaded("new_orleans_la_us", "houston_tx_us");
@@ -526,14 +526,16 @@ fn new_orleans_to_houston_reads_txdot_limits_up_to_the_ramp() {
         assert_eq!(trip.raw_corridor_limit_at(mile), mph, "raw {mile}");
         assert_eq!(trip.corridor_limit_at(mile), mph, "{mile}");
     }
-    // China's 50 (0.75 mi), and the 55 and 65 after it (0.56 and 0.55 mi),
-    // are shorter than the load-time dwell floor (`limit_dwell_floor_mi`:
-    // 1.67 mi at 50), so the leg drops them and the 75 from 271.68 carries
-    // through China. Pinned as it reads today; the ledger's short spans and
-    // the dwell filter are a question for the owner (brief 7 report).
-    for mile in [277.0, 277.6, 278.2] {
-        assert_eq!(trip.raw_corridor_limit_at(mile), 75.0, "raw {mile}");
+    // Through China TxDOT posts 60, 50, 55 and 65 (0.20, 0.55, 0.56 and
+    // 0.55 mi). Each is under its place bar alone, and all are below the
+    // 75 kept before them, so they read as one zone from 276.57 at the
+    // number held longest: the 50 (brief 8b, rule C2). The 75 returns at
+    // 278.43.
+    for mile in [276.6, 277.0, 277.6, 278.2] {
+        assert_eq!(trip.raw_corridor_limit_at(mile), 50.0, "raw {mile}");
+        assert_eq!(trip.corridor_limit_at(mile), 50.0, "{mile}");
     }
+    assert_eq!(trip.raw_corridor_limit_at(276.5), 75.0);
     // The ramp stays on the road.
     let ramp = trip
         .curves
