@@ -235,7 +235,7 @@ impl DrivingState {
             ctx.reset_event_condition("air_brake_lockout");
         }
         if key_up && !backing && !self.trip.truck.transmission.in_reverse() {
-            if self.trip.truck.engine_brake() {
+            if self.trip.truck.engine_brake() || self.auto_jake {
                 self.trip.truck.set_engine_brake(false);
                 // And the AMT manager with it, or "Jake off" is a lie: auto
                 // mode is allowed to sit at stage zero now, so an armed
@@ -263,7 +263,7 @@ impl DrivingState {
             t.throttle = 0.0f64.max(t.throttle - ramp * 2.0);
         }
         if pad_throttle > 0.05 && !backing && !self.trip.truck.transmission.in_reverse() {
-            if self.trip.truck.engine_brake() {
+            if self.trip.truck.engine_brake() || self.auto_jake {
                 self.trip.truck.set_engine_brake(false);
                 self.auto_jake = false; // see the keyboard branch above
                                         // ROUTE, not the ambient default: same as the keyboard branch
