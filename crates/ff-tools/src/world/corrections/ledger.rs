@@ -338,9 +338,13 @@ pub struct LimitRecord {
     pub kmh: Option<i64>,
     /// The value is a truck limit.
     pub hgv: bool,
+    /// A truck posting read inside the span stands: the car value applies
+    /// only around it. Set only once the collision has been reviewed; without
+    /// it a car record over a truck posting is refused.
+    pub truck_limit_stands: bool,
 }
 
-const LIMIT_KEYS: &[&str] = &["mph", "kmh", "hgv"];
+const LIMIT_KEYS: &[&str] = &["mph", "kmh", "hgv", "truck_limit_stands"];
 
 /// A km/h sign's mph, as the bake writes it: the nearest 5, half to even.
 pub fn kmh_to_mph(kmh: i64) -> i64 {
@@ -385,6 +389,14 @@ pub fn parse_limit(raw: &Value, line: usize) -> Result<LimitRecord, String> {
             false
         }
     };
+    let truck_limit_stands = match raw.get("truck_limit_stands") {
+        None => false,
+        Some(Value::Bool(b)) => *b,
+        Some(_) => {
+            errors.push("`truck_limit_stands` must be true or false".into());
+            false
+        }
+    };
     if !errors.is_empty() {
         return Err(format!("{}: {}", span.name(), errors.join("; ")));
     }
@@ -393,6 +405,7 @@ pub fn parse_limit(raw: &Value, line: usize) -> Result<LimitRecord, String> {
         mph,
         kmh,
         hgv,
+        truck_limit_stands,
     })
 }
 
