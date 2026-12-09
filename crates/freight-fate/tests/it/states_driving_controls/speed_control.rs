@@ -487,6 +487,23 @@ fn toggle_pedals_selects_automatic_direction_without_a_hold_at_a_stop() {
 }
 
 #[test]
+fn ios_custom_actions_toggle_gas_releases_the_parking_brake_when_air_is_ready() {
+    use ff_core::sim::pedal_latch::TogglePedal;
+    use freight_fate::app::ios_actions::CustomAction::ToggleGas;
+
+    let mut app = TestApp::new();
+    app.ctx.settings.toggle_pedals = true;
+    let mut drive = a_drive(&mut app);
+    drive.trip.truck.start_engine();
+    drive.trip.truck.set_air_ready(true);
+    assert!(drive.trip.truck.parking_brake);
+
+    drive.handle_ios_custom_action(&mut app.ctx, ToggleGas);
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Gas);
+    assert!(!drive.trip.truck.parking_brake);
+}
+
+#[test]
 fn ios_custom_actions_use_toggle_pedals_only_at_the_active_wheel() {
     use ff_core::sim::pedal_latch::TogglePedal;
     use freight_fate::app::ios_actions::CustomAction::*;

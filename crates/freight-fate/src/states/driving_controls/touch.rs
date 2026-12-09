@@ -14,7 +14,7 @@ use crate::states::base::{InputEvent, Key, Mods};
 use crate::states::driving::DrivingState;
 use crate::states::driving_updates::live;
 use crate::touch::{Gesture, RoadOffer};
-use ff_core::sim::pedal_latch::TogglePedalEvent;
+use ff_core::sim::pedal_latch::{TogglePedal, TogglePedalEvent};
 use ff_core::sim::touch_clutch::TouchClutchEvent;
 use ff_core::speech_pacing::SpeechCategory;
 use ff_core::touch_holds::{Deep, HeldControl, HoldEvent, HoldStep};
@@ -44,7 +44,14 @@ impl DrivingState {
                 self.horn_scare_animals(ctx);
             }
             ToggleGas => {
-                self.press_toggle_pedal(ctx, TogglePedalEvent::PressGas, TogglePedalSource::Touch)
+                let pedal_before = ctx.toggle_pedal;
+                self.press_toggle_pedal(ctx, TogglePedalEvent::PressGas, TogglePedalSource::Touch);
+                if pedal_before != TogglePedal::Gas
+                    && ctx.toggle_pedal == TogglePedal::Gas
+                    && self.trip.truck.parking_brake
+                {
+                    self.toggle_parking_brake(ctx);
+                }
             }
             ToggleBrake => {
                 self.press_toggle_pedal(ctx, TogglePedalEvent::PressBrake, TogglePedalSource::Touch)
