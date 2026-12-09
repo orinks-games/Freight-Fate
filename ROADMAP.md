@@ -6791,6 +6791,10 @@ a carrier slice (owner, 2026-10-26).
       Saskatchewan, Manitoba, Yukon and Quebec publish no rule that lets a
       truck stay the night at a rest area, and the town stations and
       lodges on those roads name no truck parking or winter season.
+- [ ] (Found along the way) A stop that is a motel, such as the Talbot
+      Arm Motel at Destruction Bay, offers a night in the lot, not a room:
+      the motel row appears only when the lot is full or has no sleeper
+      spot. A `motel` action would let these stops sell the room.
 - [ ] (Found along the way) Yukon rest areas come from OSM: 511 Yukon's
       rest-area feed needs a developer key. They are short stops only:
       Yukon does not allow camping in the highway right-of-way
