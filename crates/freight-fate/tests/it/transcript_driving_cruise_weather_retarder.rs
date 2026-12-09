@@ -377,6 +377,47 @@ fn test_auto_jake_uses_the_safe_speed_on_a_mild_approach_to_a_steep_grade() {
 }
 
 #[test]
+fn test_auto_jake_disarms_at_stage_zero_when_the_driver_accelerates() {
+    let mut harness = cruising(
+        "Auto Jake Accelerator",
+        55.0,
+        65.0,
+        &[(0.0, BENCH_MILES, 0.0)],
+    );
+    harness.with_drive(|d, ctx| {
+        d.auto_jake_enabled = true;
+        d.toggle_engine_brake(ctx);
+        assert!(d.auto_jake);
+        assert_eq!(d.truck().engine_brake_stage, 0);
+    });
+    hold(&mut harness, &[Key::Up]);
+    frame(&mut harness, DT);
+    assert!(!harness.read_drive(|d| d.auto_jake));
+}
+
+#[test]
+fn test_auto_jake_can_be_switched_off_at_stage_zero_with_the_accelerator_held() {
+    let mut harness = cruising(
+        "Auto Jake Stalk Off",
+        55.0,
+        65.0,
+        &[(0.0, BENCH_MILES, 0.0)],
+    );
+    harness.with_drive(|d, ctx| {
+        d.auto_jake_enabled = true;
+        d.toggle_engine_brake(ctx);
+        assert!(d.auto_jake);
+        assert_eq!(d.truck().engine_brake_stage, 0);
+    });
+    hold(&mut harness, &[Key::Up]);
+    harness.with_drive(|d, ctx| {
+        d.toggle_engine_brake(ctx);
+        assert!(!d.auto_jake);
+    });
+    assert!(said_any(&harness, "Jake off."));
+}
+
+#[test]
 fn test_auto_jake_still_holds_a_downgrade() {
     // The control. Everything above is about giving the retarder back where
     // there is nothing to hold; a real grade is the one place there IS, and

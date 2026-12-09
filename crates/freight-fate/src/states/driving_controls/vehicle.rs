@@ -27,7 +27,7 @@ impl DrivingState {
     pub fn toggle_engine_brake(&mut self, ctx: &mut GameContext) {
         let foot_on_it = self.held(ctx, Action::Accelerate)
             || (self.pad_live(ctx) && ctx.controller.throttle_target() > 0.05);
-        if foot_on_it && !self.trip.truck.engine_brake() {
+        if foot_on_it && !self.trip.truck.engine_brake() && !self.auto_jake {
             ctx.say("Release the accelerator before turning the jake on.");
             return;
         }
