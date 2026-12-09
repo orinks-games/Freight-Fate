@@ -17,6 +17,7 @@ use crate::pyfmt::fmt_f;
 use crate::pyrandom::PyRandom;
 use crate::sim::enforcement_posts::{seed_text, EnforcementPost};
 use crate::sim::hos::is_night;
+use crate::sim::through_town::held_road_mile;
 use crate::sim::trip_models::{
     corridor_speed_limit, hourly_volume_fraction, leg_aadt_at, leg_lane_count, leg_speed_limit_at,
     TrafficContext, DEFAULT_LEG_LANES, DIRECTIONAL_SPLIT, MAX_DRIVABLE_LANES, RUSH_HOUR_WINDOWS,
@@ -352,6 +353,10 @@ pub struct TrafficManager {
     /// The lane roadwork has coned off where the truck is, in the truck's
     /// lane numbering, mirrored by the trip each frame (`work_zone.rs`).
     pub closed_lane: Option<i64>,
+    /// Where the truck is on the Interstate though the route's own road is a
+    /// town street: traffic there reads the posting and the lanes of the
+    /// Interstate, set by the trip (`sim::through_town`).
+    pub held_road: Vec<crate::sim::through_town::HeldRoad>,
     /// Real seconds for which a 1x rolling bubble has contained no vehicles.
     empty_real_time_s: f64,
     /// Keeps successive boundary arrivals deterministic but distinct.
@@ -390,6 +395,7 @@ impl TrafficManager {
             player_lane: 0,
             player_lane_target: None,
             closed_lane: None,
+            held_road: Vec::new(),
             empty_real_time_s: 0.0,
             real_time_arrival_seq: 0,
         }
@@ -890,6 +896,7 @@ impl TrafficManager {
     /// exist, where it could never be the lead the driver has to deal with
     /// and where its pass-by whoosh panned to a side of a road with no side.
     pub fn lane_count_at(&self, mile: f64) -> i64 {
+        let mile = held_road_mile(&self.held_road, mile);
         match self.leg_offset_forward_at(mile) {
             Some((leg, offset, _)) => Self::lane_count_on(leg, offset),
             None => DEFAULT_LEG_LANES,
@@ -950,6 +957,7 @@ impl TrafficManager {
     /// The posted limit for a car here -- the posted number rather than the
     /// truck cap, because the cars going by a rig held to 55 are doing 65.
     pub fn posted_limit_at(&self, mile: f64) -> f64 {
+        let mile = held_road_mile(&self.held_road, mile);
         match self.leg_and_offset_at(mile) {
             Some((leg, offset)) => Self::posted_limit_on(leg, offset),
             None => DEFAULT_LIMIT_MPH,
@@ -1371,11 +1379,18 @@ impl TrafficManager {
             // Every road question below is asked of the road under the
             // vehicle where this frame found it, so resolve that leg once.
             let road = self.leg_offset_forward_at(vehicle.position_mi);
-            let lanes_here = match road {
+            // Past a town on the Interstate: its lanes and its posting.
+            let held_mi = held_road_mile(&self.held_road, vehicle.position_mi);
+            let lane_road = if held_mi == vehicle.position_mi {
+                road
+            } else {
+                self.leg_offset_forward_at(held_mi)
+            };
+            let lanes_here = match lane_road {
                 Some((leg, offset, _)) => Self::lane_count_on(leg, offset),
                 None => DEFAULT_LEG_LANES,
             };
-            let posted_here = match road {
+            let posted_here = match lane_road {
                 Some((leg, offset, _)) => Self::posted_limit_on(leg, offset),
                 None => DEFAULT_LIMIT_MPH,
             };

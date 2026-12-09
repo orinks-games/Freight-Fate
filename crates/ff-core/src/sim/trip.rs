@@ -37,16 +37,20 @@ mod pavement;
 mod place_time;
 mod placement;
 mod rivers;
+mod stray_postings;
 mod streets;
+mod through_towns;
 mod update;
 mod zones;
 pub use zones::keep_exits_open;
 
 pub use lookups::LaneRun;
+pub use stray_postings::StrayRun;
 pub use streets::{
     is_gate_zone_reason, is_highway_zone_reason, is_street_zone_reason, spoken_zone, LOT_ZONE,
     STOP_STREET_ZONE, STREET_ZONE, YARD_ZONE,
 };
+pub use through_towns::is_town_bend;
 
 /// A stop is announced ("stop ahead") when it first comes within this many
 /// miles ahead; `restore` seeds this SAME window as already-announced so a
@@ -313,6 +317,10 @@ pub struct Trip {
     /// from then on. See [`Trip::join_highway_after_streets`].
     pub town_streets_driven: Option<(f64, f64)>,
     pub town_ends: Vec<crate::sim::town_limits::TownEnds>,
+    /// Where an Interstate route passes a town, and the town miles before
+    /// the receiver's exit and past the origin's on-ramp: the truck is on
+    /// the Interstate there. See `sim::through_town`.
+    pub through_towns: Vec<crate::sim::through_town::ThroughTown>,
     /// True while the player is on an exit ramp that ends in a light or a
     /// stop sign; pins the clock to real time.
     pub controlled_ramp: bool,
@@ -524,6 +532,7 @@ impl Trip {
             posts: Vec::new(),
             curves: Vec::new(),
             town_ends: Vec::new(),
+            through_towns: Vec::new(),
             town_streets_driven: None,
             controlled_ramp: false,
             dock_run_in: false,
@@ -582,6 +591,10 @@ impl Trip {
         };
         // Before anything reads a limit: the zones, posts and stops do.
         trip.town_ends = trip.place_town_ends();
+        // Read from the town ends, and read by everything below that reads
+        // a limit, traffic included.
+        trip.through_towns = trip.place_through_towns();
+        trip.sync_traffic_held_road();
         // The same order as the Python constructor: every seeded draw below
         // happens in this sequence.
         let (start_timezone, crossings) = trip.compute_timezone_crossings();
@@ -602,6 +615,7 @@ impl Trip {
         let posts = trip.posts.clone();
         trip.traffic_manager.add_enforcement_traffic(&posts);
         trip.curves = trip.place_curves();
+        trip.drop_through_town_bends();
         if trip.outbound {
             // Pulling OUT of a yard starts the truck already standing inside
             // the gate zone, and you do not "enter" a zone you begin in
