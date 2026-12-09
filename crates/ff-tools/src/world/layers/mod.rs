@@ -33,6 +33,7 @@
 
 pub mod border;
 pub mod bridges;
+pub mod exit_route_ways;
 pub mod exit_routes;
 pub mod features;
 pub mod hpms;
