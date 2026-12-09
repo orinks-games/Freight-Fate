@@ -407,7 +407,7 @@
       "highway": "Hwy 6",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Esso Eriksdale",
@@ -1060,7 +1060,8 @@
           "source": "DERIVED, not read: Canada has no national inventory like HPMS, so the class is the terrain the leg's own grade profile spends the most miles in (the reroute-enrich rule: sustained grade of 5 percent, or 4 percent with 1,000 ft of relief within 5 miles, is mountain; 1.5 percent or 400 ft of relief is hills; else flat), mapped flat to level, hills to rolling and mountain to mountainous. It reads the same elevation as the grade, so it is no independent check on it."
         }
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "brandon_mb_ca",
@@ -1792,7 +1793,7 @@
       "miles": 81,
       "highway": "Hwy 1 / Trans-Canada Highway",
       "terrain": "flat",
-      "divided": false,
+      "divided": true,
       "lanes": 2,
       "stops": [],
       "corridor": {
@@ -2281,7 +2282,8 @@
         }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "brandon_mb_ca",
@@ -2289,7 +2291,7 @@
       "miles": 228,
       "highway": "Hwy 1 / Trans-Canada Highway",
       "terrain": "flat",
-      "divided": false,
+      "divided": true,
       "lanes": 2,
       "stops": [
         {
@@ -3377,7 +3379,8 @@
         }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "dauphin_mb_ca",
@@ -5555,7 +5558,7 @@
       "highway": "Hwy 6",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Penner Oil Cardlock Wabowden",
@@ -6253,7 +6256,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "portage_la_prairie_mb_ca",
@@ -6261,7 +6265,7 @@
       "miles": 81,
       "highway": "Hwy 1 / Trans-Canada Highway",
       "terrain": "flat",
-      "divided": false,
+      "divided": true,
       "lanes": 2,
       "stops": [],
       "corridor": {
@@ -6765,7 +6769,8 @@
         }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "portage_la_prairie_mb_ca",
@@ -6773,7 +6778,7 @@
       "miles": 71,
       "highway": "Hwy 1 / Trans-Canada Highway",
       "terrain": "flat",
-      "divided": false,
+      "divided": true,
       "lanes": 2,
       "stops": [
         {
@@ -7636,7 +7641,8 @@
         ]
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "portage_la_prairie_mb_ca",
@@ -7645,7 +7651,7 @@
       "highway": "Hwy 16 / Yellowhead Highway",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Co-op Cardlock",
@@ -9140,7 +9146,8 @@
         }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "swan_river_mb_ca",
@@ -10823,7 +10830,7 @@
       "highway": "Hwy 6",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Penner Oil Cardlock Wabowden",
@@ -11564,7 +11571,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "winnipeg_mb_ca",
@@ -11573,7 +11581,7 @@
       "highway": "Hwy 6",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Esso Lundar",
@@ -12248,7 +12256,8 @@
           "source": "DERIVED, not read: Canada has no national inventory like HPMS, so the class is the terrain the leg's own grade profile spends the most miles in (the reroute-enrich rule: sustained grade of 5 percent, or 4 percent with 1,000 ft of relief within 5 miles, is mountain; 1.5 percent or 400 ft of relief is hills; else flat), mapped flat to level, hills to rolling and mountain to mountainous. It reads the same elevation as the grade, so it is no independent check on it."
         }
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "winnipeg_mb_ca",
@@ -12256,7 +12265,7 @@
       "miles": 148,
       "highway": "Hwy 75 / I-29",
       "terrain": "flat",
-      "divided": false,
+      "divided": true,
       "lanes": 2,
       "stops": [
         {
@@ -13834,7 +13843,8 @@
           "note": "Emerson and Pembina port just past the line in the direction of travel, ref MB 75; the commercial crossing on I-29."
         }
       ],
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "winnipeg_mb_ca",
@@ -13842,7 +13852,7 @@
       "miles": 128,
       "highway": "Hwy 1 / Hwy 17",
       "terrain": "flat",
-      "divided": false,
+      "divided": true,
       "lanes": 2,
       "stops": [
         {
@@ -14827,7 +14837,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "winnipeg_mb_ca",
@@ -14835,7 +14846,7 @@
       "miles": 70,
       "highway": "Hwy 1 / Trans-Canada Highway",
       "terrain": "flat",
-      "divided": false,
+      "divided": true,
       "lanes": 2,
       "stops": [
         {
@@ -15647,7 +15658,8 @@
         }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     }
   ]
 }

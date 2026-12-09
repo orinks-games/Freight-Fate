@@ -468,7 +468,7 @@ pub fn parse_traffic_volumes(
         .collect::<Result<_, _>>()?;
     let mut samples = screen_lane_contradictions(samples, from_city, to_city);
     samples.sort_by(|a, b| a.at_mi.partial_cmp(&b.at_mi).expect("finite at_mi"));
-    Ok(samples)
+    Ok(super::screen_lone_dips(samples, from_city, to_city))
 }
 
 /// Mirrors the bake-side filter in tools/enrich_routes_landmarks.py, plus the
