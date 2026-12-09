@@ -1183,7 +1183,56 @@
             "hgv": false
           }
         ],
-        "restrictions": [],
+        "restrictions": [
+          {
+            "at_mi": 46.0,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 25-N240054A6DOTNBI, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 13.92,
+            "agency_record": "25-N240054A6DOTNBI",
+            "agency_feet": 14.07
+          },
+          {
+            "at_mi": 53.3,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 25-H1501249JDOTNBI, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.08,
+            "agency_record": "25-H1501249JDOTNBI",
+            "agency_feet": 14.3
+          },
+          {
+            "at_mi": 55.0,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 25-W3202436GDOTNBI, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 13.83,
+            "agency_record": "25-W3202436GDOTNBI",
+            "agency_feet": 14.07
+          },
+          {
+            "at_mi": 55.5,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 25-W32023348DOTNBI, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.42,
+            "agency_record": "25-W32023348DOTNBI",
+            "agency_feet": 14.4
+          },
+          {
+            "at_mi": 59.0,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 25-B2102736EDOTNBI, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 13.83,
+            "agency_record": "25-B2102736EDOTNBI",
+            "agency_feet": 13.98
+          },
+          {
+            "at_mi": 68.0,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 25-B1664392ADOTNBI, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 13.83,
+            "agency_record": "25-B1664392ADOTNBI",
+            "agency_feet": 14.9
+          }
+        ],
         "lane_segments": [
           {
             "start_mi": 1.9,
@@ -3147,14 +3196,18 @@
           {
             "at_mi": 5.1,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
-            "feet": 13.75
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 25-B010124APDOTNBI, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 13.75,
+            "agency_record": "25-B010124APDOTNBI",
+            "agency_feet": 14.07
           },
           {
             "at_mi": 10.9,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
-            "feet": 13.58
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 25-S040074BBDOTNBI, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 13.58,
+            "agency_record": "25-S040074BBDOTNBI",
+            "agency_feet": 13.75
           }
         ],
         "landmarks": [
@@ -5118,10 +5171,28 @@
         ],
         "restrictions": [
           {
-            "at_mi": 74.0,
-            "kind": "weight_limit",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from a local Geofabrik extract and snapped to checked-in route geometry, accessed 2026-06-23. https://www.openstreetmap.org/",
-            "tons": 15.0
+            "at_mi": 72.8,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 44-000000000010830, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 16.0,
+            "agency_record": "44-000000000010830",
+            "agency_feet": 16.24
+          },
+          {
+            "at_mi": 73.8,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 44-000000000010800, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.83,
+            "agency_record": "44-000000000010800",
+            "agency_feet": 14.76
+          },
+          {
+            "at_mi": 74.2,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 44-000000000005730, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.08,
+            "agency_record": "44-000000000005730",
+            "agency_feet": 14.17
           }
         ],
         "lane_segments": [
@@ -7810,7 +7881,32 @@
             "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 397546785 (Connecticut River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
           }
         ],
-        "restrictions": [],
+        "restrictions": [
+          {
+            "at_mi": 0.8,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Tunnel Inventory (NTAD, compiled 2025-09-02), structure 25-B16T12TONDOTJF3, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 13.75,
+            "agency_record": "25-B16T12TONDOTJF3",
+            "agency_feet": 13.9
+          },
+          {
+            "at_mi": 4.9,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 25-B160564REDOTNBI, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.08,
+            "agency_record": "25-B160564REDOTNBI",
+            "agency_feet": 14.4
+          },
+          {
+            "at_mi": 6.1,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 25-B160594TTDOTNBI, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.08,
+            "agency_record": "25-B160594TTDOTNBI",
+            "agency_feet": 14.14
+          }
+        ],
         "lane_segments": [
           {
             "start_mi": 0.5,
@@ -10075,7 +10171,30 @@
             "source": "derived 2026-10-01: the leg's archived dense route geometry intersected with OpenStreetMap U.S. state boundary relations (boundary=administrative, admin_level=4); at_mi = cumulative geometry distance at each boundary crossing, rescaled to leg miles; state miles = differences of those boundaries. OpenStreetMap, Geofabrik us-latest extract 2026-09-29: https://www.openstreetmap.org/."
           }
         ],
-        "restrictions": [],
+        "restrictions": [
+          {
+            "at_mi": 0.6,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Tunnel Inventory (NTAD, compiled 2025-09-02), structure 25-B16T17TONDOTJF6, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 13.75,
+            "agency_record": "25-B16T17TONDOTJF6",
+            "agency_feet": 14.2
+          },
+          {
+            "at_mi": 2.3,
+            "kind": "low_clearance",
+            "source": "OpenStreetMap reading, not confirmed by agency data: a railroad bridge, which the NBI does not inventory. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 13.75
+          },
+          {
+            "at_mi": 3.8,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 25-M120443FCDOTNBI, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.0,
+            "agency_record": "25-M120443FCDOTNBI",
+            "agency_feet": 14.14
+          }
+        ],
         "lane_segments": [
           {
             "start_mi": 0.0,
@@ -11009,8 +11128,10 @@
           {
             "at_mi": 0.5,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
-            "feet": 13.75
+            "source": "Agency read: FHWA National Tunnel Inventory (NTAD, compiled 2025-09-02), structure 25-B16T17TONDOTJF6, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 13.75,
+            "agency_record": "25-B16T17TONDOTJF6",
+            "agency_feet": 14.2
           }
         ],
         "landmarks": [
@@ -13659,7 +13780,88 @@
             "spoken": "Passing Pawtuxet"
           }
         ],
-        "restrictions": [],
+        "restrictions": [
+          {
+            "at_mi": 0.8,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Tunnel Inventory (NTAD, compiled 2025-09-02), structure 25-B16T12TONDOTJF3, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 13.75,
+            "agency_record": "25-B16T12TONDOTJF3",
+            "agency_feet": 13.9
+          },
+          {
+            "at_mi": 2.3,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 25-B1664392ADOTNBI, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 13.83,
+            "agency_record": "25-B1664392ADOTNBI",
+            "agency_feet": 14.9
+          },
+          {
+            "at_mi": 17.4,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 25-C0203635HDOTNBI, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.25,
+            "agency_record": "25-C0203635HDOTNBI",
+            "agency_feet": 14.4
+          },
+          {
+            "at_mi": 44.5,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 44-000000000005570, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 15.67,
+            "agency_record": "44-000000000005570",
+            "agency_feet": 16.17
+          },
+          {
+            "at_mi": 45.0,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 44-000000000005550, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.0,
+            "agency_record": "44-000000000005550",
+            "agency_feet": 14.07
+          },
+          {
+            "at_mi": 45.5,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 44-000000000005490, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.33,
+            "agency_record": "44-000000000005490",
+            "agency_feet": 14.57
+          },
+          {
+            "at_mi": 46.0,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 44-000000000005440, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.5,
+            "agency_record": "44-000000000005440",
+            "agency_feet": 14.24
+          },
+          {
+            "at_mi": 47.2,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 44-000000000007130, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.25,
+            "agency_record": "44-000000000007130",
+            "agency_feet": 13.98
+          },
+          {
+            "at_mi": 48.3,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 44-000000000007090, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.67,
+            "agency_record": "44-000000000007090",
+            "agency_feet": 14.3
+          },
+          {
+            "at_mi": 48.7,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 44-000000000007035, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.58,
+            "agency_record": "44-000000000007035",
+            "agency_feet": 14.67
+          }
+        ],
         "lane_segments": [
           {
             "start_mi": 0.5,
@@ -15173,7 +15375,38 @@
             "amount_plate": 12.95
           }
         ],
-        "restrictions": [],
+        "restrictions": [
+          {
+            "at_mi": 0.8,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Tunnel Inventory (NTAD, compiled 2025-09-02), structure 25-B16T12TONDOTJF3, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 13.75,
+            "agency_record": "25-B16T12TONDOTJF3",
+            "agency_feet": 13.9
+          },
+          {
+            "at_mi": 4.9,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 25-B160564REDOTNBI, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.08,
+            "agency_record": "25-B160564REDOTNBI",
+            "agency_feet": 14.4
+          },
+          {
+            "at_mi": 6.0,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 25-B160594TTDOTNBI, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.08,
+            "agency_record": "25-B160594TTDOTNBI",
+            "agency_feet": 14.14
+          },
+          {
+            "at_mi": 43.5,
+            "kind": "low_clearance",
+            "source": "OpenStreetMap reading, not confirmed by agency data: a railroad bridge, which the NBI does not inventory. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.0
+          }
+        ],
         "lane_segments": [
           {
             "start_mi": 0.5,
@@ -16078,44 +16311,48 @@
           {
             "at_mi": 9.6,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
-            "feet": 14.25
-          },
-          {
-            "at_mi": 10.0,
-            "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
-            "feet": 14.25
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 25-W1600331QDOTNBI, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.25,
+            "agency_record": "25-W1600331QDOTNBI",
+            "agency_feet": 14.3
           },
           {
             "at_mi": 27.1,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
-            "feet": 14.25
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 25-W010212MFDOTNBI, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.25,
+            "agency_record": "25-W010212MFDOTNBI",
+            "agency_feet": 14.4
           },
           {
             "at_mi": 28.3,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
-            "feet": 14.17
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 25-R030112HKDOTNBI, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.17,
+            "agency_record": "25-R030112HKDOTNBI",
+            "agency_feet": 14.4
           },
           {
             "at_mi": 34.0,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
-            "feet": 14.42
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 25-M120313EMDOTNBI, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.42,
+            "agency_record": "25-M120313EMDOTNBI",
+            "agency_feet": 14.57
           },
           {
             "at_mi": 37.7,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: a railroad bridge, which the NBI does not inventory. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 13.75
           },
           {
             "at_mi": 39.5,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
-            "feet": 13.75
+            "source": "Agency read: FHWA National Tunnel Inventory (NTAD, compiled 2025-09-02), structure 25-B16T15TONDOTNB4, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 13.75,
+            "agency_record": "25-B16T15TONDOTNB4",
+            "agency_feet": 14.1
           }
         ],
         "landmarks": [
@@ -18369,14 +18606,10 @@
           {
             "at_mi": 9.6,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
-            "feet": 14.25
-          },
-          {
-            "at_mi": 10.1,
-            "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
-            "feet": 14.25
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 25-W1600331QDOTNBI, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.25,
+            "agency_record": "25-W1600331QDOTNBI",
+            "agency_feet": 14.3
           }
         ],
         "landmarks": [
@@ -19549,7 +19782,7 @@
           {
             "at_mi": 1.1,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: a railroad bridge, which the NBI does not inventory. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 14.17
           }
         ],
@@ -22533,20 +22766,18 @@
           {
             "at_mi": 40.1,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
-            "feet": 14.0
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 25-W250454JYDOTNBI, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.0,
+            "agency_record": "25-W250454JYDOTNBI",
+            "agency_feet": 14.24
           },
           {
             "at_mi": 51.9,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
-            "feet": 14.0
-          },
-          {
-            "at_mi": 52.6,
-            "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
-            "feet": 13.67
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 25-W210270U9DOTNBI, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.0,
+            "agency_record": "25-W210270U9DOTNBI",
+            "agency_feet": 14.14
           }
         ],
         "landmarks": [
@@ -25053,7 +25284,32 @@
             "amount_plate": 18.34
           }
         ],
-        "restrictions": [],
+        "restrictions": [
+          {
+            "at_mi": 14.1,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 25-W250454JYDOTNBI, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.0,
+            "agency_record": "25-W250454JYDOTNBI",
+            "agency_feet": 14.24
+          },
+          {
+            "at_mi": 19.0,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 25-R130204GWDOTNBI, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.08,
+            "agency_record": "25-R130204GWDOTNBI",
+            "agency_feet": 14.21
+          },
+          {
+            "at_mi": 50.4,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 25-W220204H9DOTNBI, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.25,
+            "agency_record": "25-W220204H9DOTNBI",
+            "agency_feet": 14.47
+          }
+        ],
         "lane_segments": [
           {
             "start_mi": 0.0,
@@ -26545,14 +26801,7 @@
             "spoken": "Passing South Glastonbury"
           }
         ],
-        "restrictions": [
-          {
-            "at_mi": 12.5,
-            "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from a local Geofabrik extract and snapped to checked-in route geometry, accessed 2026-06-23. https://www.openstreetmap.org/",
-            "feet": 14.08
-          }
-        ],
+        "restrictions": [],
         "lane_segments": [
           {
             "start_mi": 0.0,
@@ -29479,7 +29728,36 @@
             "spoken": "Passing Shrewsbury"
           }
         ],
-        "restrictions": [],
+        "restrictions": [
+          {
+            "at_mi": 0.7,
+            "kind": "low_clearance",
+            "source": "OpenStreetMap reading, not confirmed by agency data: a railroad bridge, which the NBI does not inventory. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 12.17
+          },
+          {
+            "at_mi": 16.5,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 25-P010454MPDOTNBI, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.25,
+            "agency_record": "25-P010454MPDOTNBI",
+            "agency_feet": 14.57
+          },
+          {
+            "at_mi": 44.8,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 25-A170444KQDOTNBI, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 13.92,
+            "agency_record": "25-A170444KQDOTNBI",
+            "agency_feet": 14.24
+          },
+          {
+            "at_mi": 51.7,
+            "kind": "low_clearance",
+            "source": "OpenStreetMap reading, not confirmed by agency data: a railroad bridge, which the NBI does not inventory. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.83
+          }
+        ],
         "lane_segments": [
           {
             "start_mi": 0.0,
@@ -30292,20 +30570,24 @@
           {
             "at_mi": 0.3,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from a local Geofabrik extract and snapped to checked-in route geometry, accessed 2026-06-23. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: a railroad bridge, which the NBI does not inventory. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 14.83
           },
           {
             "at_mi": 23.9,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from a local Geofabrik extract and snapped to checked-in route geometry, accessed 2026-06-23. https://www.openstreetmap.org/",
-            "feet": 14.0
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 25-F070534PEDOTNBI, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.0,
+            "agency_record": "25-F070534PEDOTNBI",
+            "agency_feet": 14.24
           },
           {
             "at_mi": 38.8,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from a local Geofabrik extract and snapped to checked-in route geometry, accessed 2026-06-23. https://www.openstreetmap.org/",
-            "feet": 13.67
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 25-N120532LGDOTNBI, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 13.67,
+            "agency_record": "25-N120532LGDOTNBI",
+            "agency_feet": 13.65
           }
         ],
         "landmarks": [
@@ -32942,7 +33224,14 @@
             "spoken": "Passing Bishop's Corner"
           }
         ],
-        "restrictions": [],
+        "restrictions": [
+          {
+            "at_mi": 0.3,
+            "kind": "low_clearance",
+            "source": "OpenStreetMap reading, not confirmed by agency data: a railroad bridge, which the NBI does not inventory. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.83
+          }
+        ],
         "lane_segments": [
           {
             "start_mi": 0.0,
@@ -37849,7 +38138,62 @@
             "spoken": "Entering Pelham Manor"
           }
         ],
-        "restrictions": [],
+        "restrictions": [
+          {
+            "at_mi": 0.3,
+            "kind": "low_clearance",
+            "source": "OpenStreetMap reading, not confirmed by agency data: a railroad bridge, which the NBI does not inventory. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.83
+          },
+          {
+            "at_mi": 14.5,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 25-C060394L3DOTNBI, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 13.92,
+            "agency_record": "25-C060394L3DOTNBI",
+            "agency_feet": 14.24
+          },
+          {
+            "at_mi": 109.2,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 09-00153, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.0,
+            "agency_record": "09-00153",
+            "agency_feet": 14.24
+          },
+          {
+            "at_mi": 112.6,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 09-00142, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 13.83,
+            "agency_record": "09-00142",
+            "agency_feet": 14.07
+          },
+          {
+            "at_mi": 134.2,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 09-00060, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 13.92,
+            "agency_record": "09-00060",
+            "agency_feet": 14.07
+          },
+          {
+            "at_mi": 143.9,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 09-00024, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.17,
+            "agency_record": "09-00024",
+            "agency_feet": 14.4
+          },
+          {
+            "at_mi": 145.1,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 09-00019, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 13.92,
+            "agency_record": "09-00019",
+            "agency_feet": 14.01
+          }
+        ],
         "lane_segments": [
           {
             "start_mi": 0.0,
@@ -40906,14 +41250,7 @@
             "source": "OpenStreetMap lanes tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
           }
         ],
-        "restrictions": [
-          {
-            "at_mi": 54.2,
-            "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
-            "feet": 13.83
-          }
-        ],
+        "restrictions": [],
         "landmarks": [
           {
             "name": "Shrewsbury",
