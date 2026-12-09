@@ -252,6 +252,16 @@ pub fn dwell_filter_speed_limits(
 
 /// [`dwell_filter_speed_limits`], keeping the postings at `signs` (miles)
 /// however short: a country line's first sign (see [`border_signs`]).
+///
+/// Three rules serve the agency readings the corrections ledger writes
+/// (`source` starting [`AGENCY_READ_PREFIX`]), which are signs however short:
+///
+/// - A posting's run goes on through the rows after it that post the same
+///   number ([`run_end`]), for every posting: a ledger span ends where the
+///   old posting ended, and the same number often carries on past it.
+/// - An agency reading explains a drop to a town speed the way a nearby
+///   village does, so it takes the place bar ([`dwell_bar_s`]).
+/// - A town's short agency steps read as one zone ([`town_zone`]).
 pub fn dwell_filter_with_signs(
     samples: &[SpeedLimitSample],
     leg_miles: f64,
@@ -262,36 +272,171 @@ pub fn dwell_filter_with_signs(
         return Vec::new();
     };
     let mut kept: Vec<SpeedLimitSample> = vec![first.clone()];
-    for (i, sample) in samples.iter().enumerate().skip(1) {
-        let run_end = samples.get(i + 1).map(|s| s.at_mi).unwrap_or(leg_miles);
+    let mut i = 1;
+    while i < samples.len() {
+        let sample = &samples[i];
         if signs.contains(&sample.at_mi) {
             kept.push(sample.clone());
+            i += 1;
             continue;
         }
-        // A place explains a REDUCTION TO A TOWN SPEED and nothing else.
-        // Passing through Strawberry is why the number drops to 35; it is never
-        // why the road briefly allows more, and never why an 80 becomes a 75.
         let last = kept.last().expect("kept starts non-empty");
-        let lowers = matches!((sample.mph, last.mph), (Some(s), Some(k)) if s < k);
-        let town = lowers && sample.mph.is_some_and(|m| m <= LIMIT_PLACE_TOWN_MPH);
-        let explained = town
-            && places
-                .iter()
-                .any(|at| (sample.at_mi - at).abs() <= LIMIT_PLACE_NEAR_MI);
-        let dwell_s = if explained {
-            LIMIT_PLACE_DWELL_REAL_S
-        } else {
-            LIMIT_DWELL_REAL_S
-        };
-        if run_end - sample.at_mi < limit_dwell_floor_mi(dwell_s, sample.mph) {
-            continue; // gone before it can be a sign; the last one kept carries on
+        if !holds_alone(samples, i, last, leg_miles, places) {
+            if let Some((zone, next)) = town_zone(samples, i, last, leg_miles, places, signs) {
+                kept.push(zone);
+                i = next;
+                continue;
+            }
+            i += 1; // gone before it can be a sign; the last one kept carries on
+            continue;
         }
-        if sample.mph == last.mph {
-            continue; // a way boundary that changed nothing else
-        }
-        kept.push(sample.clone());
+        if sample.mph != last.mph {
+            kept.push(sample.clone());
+        } // else a way boundary that changed nothing else
+        i += 1;
     }
     kept
+}
+
+/// Where the posting at `i` stops reading: the next row that posts a
+/// different number (`mph` or `hgv`), or the leg's end. A row that repeats
+/// the number is a boundary in the data, not a new sign.
+fn run_end(samples: &[SpeedLimitSample], i: usize, leg_miles: f64) -> f64 {
+    let sample = &samples[i];
+    samples[i + 1..]
+        .iter()
+        .find(|s| s.mph != sample.mph || s.hgv != sample.hgv)
+        .map_or(leg_miles, |s| s.at_mi)
+}
+
+fn is_agency_read(sample: &SpeedLimitSample) -> bool {
+    sample.source.starts_with(AGENCY_READ_PREFIX)
+}
+
+/// Whether `sample` lowers the limit from `last` (the posting kept before
+/// it) to a town speed.
+fn drops_to_town(sample: &SpeedLimitSample, last: &SpeedLimitSample) -> bool {
+    matches!((sample.mph, last.mph), (Some(s), Some(k)) if s < k && s <= LIMIT_PLACE_TOWN_MPH)
+}
+
+/// The real seconds a posting must hold to be read on its own.
+///
+/// A place explains a REDUCTION TO A TOWN SPEED and nothing else. Passing
+/// through Strawberry is why the number drops to 35; it is never why the
+/// road briefly allows more, and never why an 80 becomes a 75. An agency
+/// reading explains the same drop: the source vouches that the sign exists.
+fn dwell_bar_s(sample: &SpeedLimitSample, last: &SpeedLimitSample, places: &[f64]) -> f64 {
+    let explained = drops_to_town(sample, last)
+        && (is_agency_read(sample)
+            || places
+                .iter()
+                .any(|at| (sample.at_mi - at).abs() <= LIMIT_PLACE_NEAR_MI));
+    if explained {
+        LIMIT_PLACE_DWELL_REAL_S
+    } else {
+        LIMIT_DWELL_REAL_S
+    }
+}
+
+/// Whether the posting at `i` lasts long enough to be read alone, after
+/// `last`.
+fn holds_alone(
+    samples: &[SpeedLimitSample],
+    i: usize,
+    last: &SpeedLimitSample,
+    leg_miles: f64,
+    places: &[f64],
+) -> bool {
+    let sample = &samples[i];
+    let bar = dwell_bar_s(sample, last, places);
+    run_end(samples, i, leg_miles) - sample.at_mi >= limit_dwell_floor_mi(bar, sample.mph)
+}
+
+/// A town's short agency steps, read as one zone.
+///
+/// Each step into a town is short, so each fails alone and the highway
+/// number carried through the town: on US-281 into Hamilton, Texas, TxDOT
+/// posts 70, 50, 35 and 30 over under three miles and the game read 75 all
+/// the way. The run starts at `i` and takes consecutive rows that are agency
+/// reads, not truck postings, not signs, post a town speed lower than `last`
+/// (the posting kept before the run), and fail the bar alone. A step above
+/// town speed is never part of a run.
+///
+/// The run is read when the real seconds its rows hold (each row's length to
+/// the next row, at one second's floor for its own speed) reach the place
+/// bar. It becomes one posting at the run's start, at the number that holds
+/// the most real seconds (a tie goes to the lower number). Returns the zone
+/// and the index of the first row after the run.
+fn town_zone(
+    samples: &[SpeedLimitSample],
+    i: usize,
+    last: &SpeedLimitSample,
+    leg_miles: f64,
+    places: &[f64],
+    signs: &[f64],
+) -> Option<(SpeedLimitSample, usize)> {
+    let member = |j: usize| {
+        let s = &samples[j];
+        is_agency_read(s)
+            && !s.hgv
+            && !signs.contains(&s.at_mi)
+            && drops_to_town(s, last)
+            && !holds_alone(samples, j, last, leg_miles, places)
+    };
+    let mut held: Vec<(f64, f64)> = Vec::new(); // (mph, real seconds), in run order
+    let mut j = i;
+    while j < samples.len() && member(j) {
+        let s = &samples[j];
+        let mph = s.mph.expect("a member posts a number");
+        let end = samples.get(j + 1).map_or(leg_miles, |n| n.at_mi);
+        let seconds = (end - s.at_mi) / limit_dwell_floor_mi(1.0, Some(mph));
+        match held.iter_mut().find(|(m, _)| *m == mph) {
+            Some((_, total)) => *total += seconds,
+            None => held.push((mph, seconds)),
+        }
+        j += 1;
+    }
+    let total: f64 = held.iter().map(|(_, s)| s).sum();
+    if held.is_empty() || total < LIMIT_PLACE_DWELL_REAL_S {
+        return None;
+    }
+    let (mph, _) = held.iter().copied().fold(held[0], |best, (m, s)| {
+        if s > best.1 || (s == best.1 && m < best.0) {
+            (m, s)
+        } else {
+            best
+        }
+    });
+    let numbers: Vec<String> = held.iter().map(|(m, _)| py_str_mph(*m)).collect();
+    let numbers = match numbers.as_slice() {
+        [one] => one.clone(),
+        [rest @ .., tail] => format!("{} and {tail}", rest.join(", ")),
+        [] => unreachable!("held is not empty"),
+    };
+    let first = &samples[i];
+    Some((
+        SpeedLimitSample {
+            at_mi: first.at_mi,
+            mph: Some(mph),
+            source: format!(
+                "{DERIVED_ZONE_PREFIX}of {numbers} mph, each too short to read alone, \
+                 read as one zone at {}. First: {}",
+                py_str_mph(mph),
+                first.source
+            ),
+            hgv: false,
+        },
+        j,
+    ))
+}
+
+/// A posted number as a sign shows it: whole numbers without a decimal.
+fn py_str_mph(mph: f64) -> String {
+    if mph.fract() == 0.0 {
+        format!("{mph:.0}")
+    } else {
+        format!("{mph:.1}")
+    }
 }
 
 /// One posting `tools/screen_limit_artifacts.py` named: the route geometry
@@ -568,3 +713,7 @@ mod tests {
         );
     }
 }
+
+#[cfg(test)]
+#[path = "limits_zone_tests.rs"]
+mod zone_tests;
