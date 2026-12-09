@@ -6657,7 +6657,8 @@ and Alaska after the merge.
       pieces), and `osm-restrictions` keeps pins only through its ledger.
 - [x] `cargo tools osm-refresh` (2026-12-09): each layer tool dry-run then
       `--write` over a given cut (`--cut`, a file or a cut folder whose
-      split parts it joins and checks), the planet date from
+      split parts it joins and checks; `osm-water` reads the folder's
+      `water.osm.pbf` and re-applies `landmark_names.jsonl`), the planet date from
       `--extract-date`, the cut's header or its README, one commit per
       layer, `--layers` (monthly by default, `all`, or a list), each
       corrections ledger re-applied and checked after its layer (a table,
@@ -6677,7 +6678,7 @@ and Alaska after the merge.
       hand-curated and checked untouched.
 - [ ] (Found along the way) What the refresh does not do yet: cut the
       planet itself (it takes a cut; each cut's README has the osmium
-      recipe), run `osm-water` (add its row when PR 985 lands), run the check for
+      recipe), run the check for
       postings above the legal maximum (a named slot in its gate tests;
       speed limit stage 3 brings the test and its cited table), run exits and restrictions through the command on a fresh cut (the
       first dry run, 2026-12-09, covered speed limits and lanes only), and
