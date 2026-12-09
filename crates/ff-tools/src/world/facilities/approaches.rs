@@ -5,11 +5,12 @@
 //! router found one, otherwise a labelled fallback that says why. With an
 //! extract (`--pbf`) and without `--no-route`, the streets are routed over
 //! the extract's roads (`osm_router.rs`), which needs the town boundaries
-//! (`--statcan DIR`, see `town.rs`); otherwise every row of a run is a
-//! fallback.
+//! (Canada: `--statcan DIR`, see `town.rs`; the United States: `--census
+//! DIR`, see `town_census.rs`); otherwise every row of a run is a fallback.
 //!
-//! cargo tools facility-approaches --country CA [--province ON;QC]
-//!     [--pbf FILE] [--statcan DIR] [--extract-date YYYY-MM-DD] [--max-route-mi 18]
+//! cargo tools facility-approaches --country CA|US [--province ON;QC] [--city KEY;KEY]
+//!     [--pbf FILE] [--statcan DIR] [--census DIR] [--extract-date YYYY-MM-DD]
+//!     [--max-route-mi 18]
 //!     [--only-ids ID;ID] [--no-route] [--output FILE] [--write]
 //!
 //! A dry run by default. Only the rows of the selected cities (and ids) are
@@ -26,21 +27,24 @@ pub use super::approaches_record::{
     approach_record, build_targets, routed_approach_miles, type_eligible, ApproachTarget, NoRouter,
     RouteFailure, RouteOutcome, Router, MAX_ROUTE_MI,
 };
+use super::chain_match::legacy_chains;
 use super::clip::read_object_tags;
 use super::common::{self, run_key, Selection};
 use super::endpoints::{source_record, split_list, str_values};
+use super::endpoints_curated::placed_by_name;
 use super::osm_router::{OsmRouter, RouterInputs};
 use super::screen::screen_endpoint;
 use super::street_chain::{exit_terminals, LimitTable};
 use super::town::{StatCanCentres, TownJudge};
+use super::town_census::{self, CensusTowns};
 use crate::cli::{Args, Spec};
 use crate::pyjson::{self, Object, Options, Value};
 use crate::pyobj;
 use crate::util::{self, Result};
 use crate::world::osm::pbf::extract_date;
 
-const USAGE: &str = "usage: facility-approaches --country CA [--province ON;QC] [--pbf FILE] \
-                     [--statcan DIR] [--max-route-mi 18] [--only-ids ID;ID] [--no-route] [--endpoints FILE] \
+const USAGE: &str = "usage: facility-approaches --country CA|US [--province ON;QC] [--city KEY;KEY] \
+                     [--pbf FILE] [--statcan DIR] [--census DIR] [--max-route-mi 18] [--only-ids ID;ID] [--no-route] [--endpoints FILE] \
                      [--local-approaches FILE] [--output FILE] [--accessed DATE] [--write]";
 
 const FAMILY: &str = "OpenStreetMap local Geofabrik extracts plus checked-in facility endpoints";
@@ -71,6 +75,46 @@ fn load_object(path: &std::path::Path) -> Result<Object> {
     match pyjson::load_path(path)? {
         Value::Object(o) => Ok(o),
         _ => Err(format!("{} is not a JSON object", path.display())),
+    }
+}
+
+/// How the merge moved the committed rows.
+#[derive(Debug, Default, PartialEq)]
+pub struct RowChanges {
+    pub kept: usize,
+    pub added: usize,
+    pub changed: usize,
+    pub dropped: usize,
+    /// Rows of cities the run does not own that differ: always a fault.
+    pub changed_elsewhere: usize,
+}
+
+/// Compare the committed rows with the merged ones, row by row.
+pub fn row_changes(
+    old: &Object,
+    merged: &Object,
+    owned: &dyn Fn(&str, &Value) -> bool,
+) -> RowChanges {
+    let mut out = RowChanges::default();
+    for (key, row) in old.iter() {
+        let mine = owned(key, row);
+        match merged.get(key) {
+            Some(now) if now == row => out.kept += usize::from(mine),
+            Some(_) if mine => out.changed += 1,
+            None if mine => out.dropped += 1,
+            _ => out.changed_elsewhere += 1,
+        }
+    }
+    out.added = merged.iter().filter(|(k, _)| !old.contains_key(k)).count();
+    out
+}
+
+/// The committed file, or a fresh payload when there is none yet.
+fn load_object_or_empty(path: &std::path::Path) -> Result<Object> {
+    if path.is_file() {
+        load_object(path)
+    } else {
+        Ok(pyobj! { "version" => 1i64 })
     }
 }
 
@@ -133,6 +177,8 @@ pub fn main(argv: &[String]) -> Result<i32> {
                 "accessed",
                 "extract-date",
                 "statcan",
+                "census",
+                "city",
             ],
             flags: &["write", "no-route"],
         },
@@ -156,6 +202,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
         countries: split_list(args.all("country")),
         provinces: split_list(args.all("province")),
         only_ids: split_list(args.all("only-ids")),
+        cities: split_list(args.all("city")),
     };
     if sel.countries.is_empty() && sel.provinces.is_empty() {
         return Err(format!("--country or --province is required\n{USAGE}"));
@@ -222,40 +269,52 @@ pub fn main(argv: &[String]) -> Result<i32> {
     let mut town_boundary = String::new();
     let router: Box<dyn Router> = if route && !pbfs.is_empty() {
         // A bare maxspeed number is km/h in Canada and mph in the United
-        // States, so one run reads one country.
+        // States, and the town boundaries are each country's census, so one
+        // run reads one country.
         let canada = targets.iter().all(|t| t.country.eq_ignore_ascii_case("CA"));
-        if !canada {
+        let usa = targets.iter().all(|t| t.country.eq_ignore_ascii_case("US"));
+        let judge: Box<dyn TownJudge> = if canada {
+            let statcan = args.path("statcan").ok_or_else(|| {
+                format!("routing needs the town boundaries: --statcan DIR (see town.rs)\n{USAGE}")
+            })?;
+            Box::new(StatCanCentres::load(&statcan)?)
+        } else if usa {
+            let dir = args.path("census").unwrap_or_else(town_census::default_dir);
+            Box::new(CensusTowns::load(&dir, &data.join("street_limits.json"))?)
+        } else {
             return Err(
-                "street chains are routed for Canadian cities only: the town boundaries                  and the bare km/h reading are Canada's. Select --country CA."
+                "street chains are routed one country at a time: the town boundaries and \
+                 the bare maxspeed unit differ. Select --country CA or --country US."
                     .into(),
             );
-        }
-        let statcan = args.path("statcan").ok_or_else(|| {
-            format!(
-                "routing needs the town boundaries: --statcan DIR (see town.rs)
-{USAGE}"
-            )
-        })?;
-        let judge = StatCanCentres::load(&statcan)?;
+        };
         town_boundary = judge.source_text().to_string();
         let shards = leg_shards(&data)?;
         let inputs = RouterInputs {
-            judge: Box::new(judge),
+            judge,
             limits: LimitTable::load(&data.join("street_limits.json"))?,
             terminals: exit_terminals(shards.iter().flat_map(shard_legs)),
             max_route_mi,
             accessed: accessed.clone(),
-            bare_kmh: true,
+            bare_kmh: canada,
         };
         Box::new(OsmRouter::read(&pbfs, &routable, inputs)?)
     } else {
         Box::new(NoRouter)
     };
+    // Chains baked before the street detail, in the cities this run owns:
+    // their streets are read back off the map so a kept chain gains limits,
+    // controls and a driveway without changing.
+    let old_rows = block(&load_object_or_empty(&output)?, "approaches");
+    let legacy = legacy_chains(&old_rows);
     let mut fresh: Vec<FreshRow> = Vec::new();
     for t in &atargets {
         let mut outcome = RouteOutcome::NotAttempted;
         if routable_ids.contains(t.facility_id.as_str()) {
-            let refusal = if pbfs.is_empty() {
+            // A curated site held to its own business by name is known to
+            // be that business; the tag screen asks a question already
+            // answered (`endpoints_curated.rs`).
+            let refusal = if pbfs.is_empty() || placed_by_name(&t.endpoint_source_note) {
                 None
             } else {
                 let found = tags.get(&t.endpoint_source_ref);
@@ -276,11 +335,16 @@ pub fn main(argv: &[String]) -> Result<i32> {
                 row.insert(key.clone(), value.clone());
             }
         }
+        let matched = legacy
+            .get(&t.facility_id)
+            .filter(|_| route)
+            .and_then(|recorded| router.match_chain(t, recorded));
         fresh.push(FreshRow {
             id: t.facility_id.clone(),
             row,
             attempted: outcome != RouteOutcome::NotAttempted,
             left_across_a_line: t.left_across_a_line.clone(),
+            matched,
         });
     }
     let mut batch = Object::new();
@@ -289,12 +353,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
     }
     let batch_coverage = approach_coverage(&batch);
 
-    let mut payload = if output.is_file() {
-        load_object(&output)?
-    } else {
-        pyobj! { "version" => 1i64 }
-    };
-    let old_rows = block(&payload, "approaches");
+    let mut payload = load_object_or_empty(&output)?;
     let owned = |key: &str, row: &Value| {
         let city = row.get("city").and_then(Value::as_str).unwrap_or("");
         sel.owns_city(&world, city)
@@ -302,6 +361,18 @@ pub fn main(argv: &[String]) -> Result<i32> {
     };
     let (merged, summary) = merge_existing(&old_rows, &fresh, &owned, &accessed, &provinces);
     shared_turn_level_guard(&old_rows, &merged, summary.dropped_on_purpose())?;
+    let rows_moved = row_changes(&old_rows, &merged, &owned);
+    println!(
+        "Rows of the cities this run owns: {} kept as they were, {} added, {} changed, {} dropped.",
+        rows_moved.kept, rows_moved.added, rows_moved.changed, rows_moved.dropped
+    );
+    println!(
+        "Rows of every other city: {} changed (must be 0).",
+        rows_moved.changed_elsewhere
+    );
+    if rows_moved.changed_elsewhere > 0 {
+        return Err("refusing to write: a row of a city this run does not own changed".into());
+    }
 
     let mut generated = block(&payload, "generated");
     for (k, v) in [
