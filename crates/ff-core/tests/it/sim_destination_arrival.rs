@@ -154,7 +154,13 @@ fn a_twin_city_trip_turns_off_past_the_last_customs_booth() {
             .checkpoints()
             .iter()
             .filter(|cp| cp.checkpoint_type == "border")
-            .map(|cp| if forward { cp.at_mi } else { leg.miles - cp.at_mi })
+            .map(|cp| {
+                if forward {
+                    cp.at_mi
+                } else {
+                    leg.miles - cp.at_mi
+                }
+            })
             .fold(0.0, f64::max);
         let arrival = destination_arrival(world(), &trip, true);
         assert!(

@@ -32,7 +32,7 @@ impl DrivingState {
             // the truck took it (agent drive into Abilene, 2026-09-22).
             None if self.route_has_labeled_destination_exit(ctx) => return None,
             None => (
-                0.0f64.max(self.trip.total_miles() - DESTINATION_EXIT_BEFORE_END_MI),
+                ff_core::sim::trip::destination_exit::in_town_at_mi(&self.trip),
                 String::new(),
             ),
             Some((at_mi, exit_label, _)) => (at_mi, exit_label),

@@ -75,7 +75,7 @@ const PAST_BOOTH_MI: f64 = 0.1;
 /// International Falls is 3 miles, and the United States booth stands 0.8
 /// miles from its end. One mile short of the end the truck would turn off in
 /// Canada, before the bridge and the booth (2026-12-09).
-fn in_town_at_mi(trip: &Trip) -> f64 {
+pub fn in_town_at_mi(trip: &Trip) -> f64 {
     let total = trip.total_miles();
     let approach = (total - DESTINATION_LOCAL_APPROACH_MI).max(0.0);
     let last_booth = last_border_checkpoint_mi(trip);
@@ -98,7 +98,11 @@ fn last_border_checkpoint_mi(trip: &Trip) -> Option<f64> {
             if cp.checkpoint_type != "border" {
                 continue;
             }
-            let along = if forward { cp.at_mi } else { leg.miles - cp.at_mi };
+            let along = if forward {
+                cp.at_mi
+            } else {
+                leg.miles - cp.at_mi
+            };
             let mile = start + along;
             last = Some(last.map_or(mile, |m: f64| m.max(mile)));
         }
