@@ -6029,6 +6029,11 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       from the 3DEP 1/3 arc-second layer, which agrees with the IfSAR to a
       tenth of a point at both; the load screen's 12 percent ceiling for a
       state road in mountain terrain still holds the mile 150 pitch to 12.
+- [ ] (Found along the way) The load screen's 12 percent ceiling clamps the
+      Dalton's measured 12.5 percent quarter mile at mile 150 north of
+      Coldfoot. The stored grade stays 12.5. Decide whether a measured grade
+      from a 5 m model should pass the ceiling, or the ceiling should rise
+      for a state road in mountain terrain.
 - [ ] (Found along the way) Kenai's seafood plant carries its operating name,
       Inlet Fish Producers; North Pacific Seafoods' current parent company is
       unverified. Seward and Valdez seafood plant owners were verified as

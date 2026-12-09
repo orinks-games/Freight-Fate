@@ -357,9 +357,11 @@ fn update_for(leg: &Value, p: &Profile, segs: &[grades::Segment], today: &str) -
     let dataset = dataset_label(p);
     let heights = format!(
         "Heights read from {dataset} on {today}, every {} mi along the leg's archived road; \
-         stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel are bridged \
-         by a straight line between the ground either side.",
-        grades::ELEVATION_STEP_MI
+         stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone \
+         readings more than {} percent off both neighbours, are bridged by a straight line \
+         between the ground either side.",
+        grades::ELEVATION_STEP_MI,
+        profile::SPIKE_PCT
     );
     let grade_source =
         format!("Derived: rise over run between elevation samples 0.25 mi apart. {heights}");
@@ -388,13 +390,17 @@ fn update_for(leg: &Value, p: &Profile, segs: &[grades::Segment], today: &str) -
                     samples::TOLERANCE_FT
                 ),
             };
-            let source = if p.mask[i] == 0 {
-                format!("Read: {heights} This one is {reason}.")
-            } else {
-                format!(
+            let source = match p.mask[i] {
+                0 => format!("Read: {heights} This one is {reason}."),
+                3 => format!(
+                    "Derived: a lone reading more than {} percent off both neighbours, so the \
+                     straight line between them. {heights} This one is {reason}.",
+                    profile::SPIKE_PCT
+                ),
+                _ => format!(
                     "Derived: on a bridge or in a tunnel, so the straight line between the \
                      ground either side. {heights} This one is {reason}."
-                )
+                ),
             };
             Value::Object(crate::pyobj! {
                 "at_mi" => ff_core::pyfmt::round_py_n(p.at_mi[i], 2),

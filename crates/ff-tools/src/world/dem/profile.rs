@@ -19,7 +19,8 @@ pub struct Profile {
     pub heights: Vec<f64>,
     /// The heights as read, before structures were bridged.
     pub raw: Vec<f64>,
-    /// 0 ground, 1 bridge, 2 tunnel.
+    /// 0 ground, 1 bridge, 2 tunnel, 3 a lone reading no road holds
+    /// ([`SPIKE_PCT`]).
     pub mask: Vec<u8>,
     /// How many points each model answered; `None` counts holes filled from
     /// their neighbours.
@@ -52,7 +53,8 @@ impl Profile {
         }
         let raw = fill_holes(&read, &cum);
         let latlon: Vec<(f64, f64)> = dense.iter().map(|&(lon, lat)| (lat, lon)).collect();
-        let mask = structures.mask(&latlon);
+        let mut mask = structures.mask(&latlon);
+        mark_spikes(&raw, &mut mask, &cum);
         let heights = mask::bridge_over(&raw, &mask, &cum);
         Ok(Self {
             dense,
@@ -78,6 +80,36 @@ impl Profile {
         out
     }
 }
+
+/// A lone reading is not the road when the slope to each neighbour exceeds
+/// this, in opposite directions: no public highway in Canada or Alaska is
+/// built anywhere near it (the steepest published grades are 10 to 13
+/// percent, on the Dalton), so a reading that rises and falls this much
+/// between two tenth-of-a-mile neighbours is the model catching a cut, a
+/// gully or a structure beside the road.
+pub const SPIKE_PCT: f64 = 20.0;
+
+/// Mark lone spikes and pits ([`SPIKE_PCT`]) as 3, to be bridged over like a
+/// structure. Points already masked, and the ends, are left alone.
+fn mark_spikes(raw: &[f64], mask: &mut [u8], cum_m: &[f64]) {
+    for i in 1..raw.len().saturating_sub(1) {
+        if mask[i] != 0 {
+            continue;
+        }
+        let run_in = (cum_m[i] - cum_m[i - 1]) / FT_TO_M;
+        let run_out = (cum_m[i + 1] - cum_m[i]) / FT_TO_M;
+        if run_in <= 0.0 || run_out <= 0.0 {
+            continue;
+        }
+        let slope_in = (raw[i] - raw[i - 1]) / run_in * 100.0;
+        let slope_out = (raw[i + 1] - raw[i]) / run_out * 100.0;
+        if slope_in * slope_out < 0.0 && slope_in.abs().min(slope_out.abs()) > SPIKE_PCT {
+            mask[i] = 3;
+        }
+    }
+}
+
+const FT_TO_M: f64 = 0.3048;
 
 /// Holes (no model answered) filled along the road from the nearest
 /// readings either side; a profile with no reading at all stays zero.
@@ -165,6 +197,21 @@ pub fn disagreement(a: &[f64], b: &[f64], margin: f64) -> (f64, f64, f64) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_lone_spike_is_bridged_and_a_steep_road_is_not() {
+        let cum: Vec<f64> = (0..6).map(|i| f64::from(i) * 160.9).collect();
+        // A 226 ft pit one reading wide, as near Coquihalla Summit.
+        let raw = [3880.0, 3864.0, 3815.0, 3589.0, 3771.0, 3788.0];
+        let mut mask = vec![0u8; raw.len()];
+        mark_spikes(&raw, &mut mask, &cum);
+        assert_eq!(mask, [0, 0, 0, 3, 0, 0]);
+        // A steady 12 percent climb is road.
+        let climb: Vec<f64> = (0..6).map(|i| f64::from(i) * 63.4).collect();
+        let mut mask = vec![0u8; climb.len()];
+        mark_spikes(&climb, &mut mask, &cum);
+        assert!(mask.iter().all(|&m| m == 0));
+    }
 
     #[test]
     fn tenths_and_measures_read_a_climb_and_a_drop() {

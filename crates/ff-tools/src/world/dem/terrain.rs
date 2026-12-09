@@ -74,16 +74,20 @@ pub fn load(path: &Path) -> Result<Read> {
     })
 }
 
+const WINDOW_EPS_MI: f64 = 1e-6;
+
 /// The median height range within [`WINDOW_MI`] of each point.
 pub fn median_relief_ft(at_mi: &[f64], heights: &[f64]) -> f64 {
     let n = at_mi.len();
     let mut ranges = Vec::with_capacity(n);
     let (mut lo, mut hi) = (0usize, 0usize);
     for i in 0..n {
-        while at_mi[lo] < at_mi[i] - WINDOW_MI {
+        // The tolerance keeps a point exactly a window away in the window
+        // both ways, whatever rounding the leg's miles carry.
+        while at_mi[lo] < at_mi[i] - WINDOW_MI - WINDOW_EPS_MI {
             lo += 1;
         }
-        while hi + 1 < n && at_mi[hi + 1] <= at_mi[i] + WINDOW_MI {
+        while hi + 1 < n && at_mi[hi + 1] <= at_mi[i] + WINDOW_MI + WINDOW_EPS_MI {
             hi += 1;
         }
         let w = &heights[lo..=hi];
@@ -433,6 +437,6 @@ mod tests {
             s > 0.99 && a > 80.0 && a <= 300.0 && b > 350.0 && b <= 900.0,
             "{a} {b} {s}"
         );
-        assert_eq!(class_for(400.0, a, b).1, "rolling");
+        assert_eq!(class_for(340.0, a, b).1, "rolling");
     }
 }
