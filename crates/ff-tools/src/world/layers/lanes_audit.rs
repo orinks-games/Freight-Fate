@@ -8,13 +8,19 @@
 //! difference between its drawn bearing and the route's, and its distance
 //! from points 50 m apart along the route either side of the sample (`-1`
 //! where the nearest point of the way is one of its ends). `ways.jsonl` has
-//! each such way once, with its tags.
+//! each such way once, with its tags. Each sample also says which way
+//! `osm-lanes` reads there (`pick`) and what it made of each way open to
+//! trucks (`v`: verdict, distance, angle to the route, mean distance over
+//! the stretch).
 
 use std::collections::{BTreeSet, HashMap};
 use std::fmt::Write as _;
 use std::io::Write as _;
 
 use super::features::{self, Select, Way};
+use super::lanes_match::{
+    angle_between, bearing, nearest_on, point_at_m, RoadIndex, RoadWay, Verdict, ROAD_CLASSES,
+};
 use super::{highway, leg_id, leg_miles, pbf_paths, Only, Run};
 use crate::cli::{Args, Spec};
 use crate::pyjson::Value;
@@ -24,83 +30,10 @@ use crate::world::osm::geo::{self, Cell, LegLine, M_PER_MI};
 const USAGE: &str =
     "usage: osm-lanes-audit --pbf FILE [--only from:to;...] [--all-legs] [--step-m M] --out DIR";
 
-/// Every road class a truck route can run on, ramps included.
-pub const ROAD_CLASSES: &[&str] = &[
-    "motorway",
-    "trunk",
-    "primary",
-    "secondary",
-    "tertiary",
-    "motorway_link",
-    "trunk_link",
-    "primary_link",
-    "secondary_link",
-    "tertiary_link",
-];
-
 /// Points along the route, either side of a sample, where a way's distance
 /// is measured.
 const FOLLOW_STEP_M: f64 = 50.0;
 const FOLLOW_REACH_M: f64 = 200.0;
-
-/// The point `at_m` metres along the line.
-pub fn point_at_m(line: &LegLine, at_m: f64) -> (f64, f64) {
-    let at = at_m.clamp(0.0, line.length_m());
-    let i = line.cum_m.partition_point(|&m| m < at).max(1);
-    if i >= line.points.len() {
-        return *line.points.last().unwrap_or(&(0.0, 0.0));
-    }
-    let (a, b) = (line.points[i - 1], line.points[i]);
-    let span = line.cum_m[i] - line.cum_m[i - 1];
-    let t = if span > 0.0 {
-        (at - line.cum_m[i - 1]) / span
-    } else {
-        0.0
-    };
-    (a.0 + t * (b.0 - a.0), a.1 + t * (b.1 - a.1))
-}
-
-/// Compass bearing from `a` to `b`, degrees.
-pub fn bearing(a: (f64, f64), b: (f64, f64)) -> f64 {
-    let coslat = ((a.0 + b.0) / 2.0).to_radians().cos();
-    let dx = (b.1 - a.1) * coslat;
-    let dy = b.0 - a.0;
-    (dx.atan2(dy).to_degrees() + 360.0) % 360.0
-}
-
-/// The smallest angle between two bearings, 0 to 180.
-pub fn angle_between(a: f64, b: f64) -> f64 {
-    let d = (a - b).rem_euclid(360.0);
-    d.min(360.0 - d)
-}
-
-/// The nearest segment of `coords` to the point: `(distance m, segment,
-/// whether the foot is one of the way's two ends)`.
-pub fn nearest_on(coords: &[(f64, f64)], p: (f64, f64), coslat: f64) -> (f64, usize, bool) {
-    let mut best = (f64::INFINITY, 0, false);
-    let last = coords.len().saturating_sub(2);
-    for (i, pair) in coords.windows(2).enumerate() {
-        let d = geo::seg_dist_m(p.0, p.1, pair[0], pair[1], coslat);
-        if d < best.0 {
-            let at_start = i == 0 && foot_t(p, pair[0], pair[1], coslat) <= 0.0;
-            let at_end = i == last && foot_t(p, pair[0], pair[1], coslat) >= 1.0;
-            best = (d, i, at_start || at_end);
-        }
-    }
-    best
-}
-
-fn foot_t(p: (f64, f64), a: (f64, f64), b: (f64, f64), coslat: f64) -> f64 {
-    let (ax, ay) = (a.1 * coslat, a.0);
-    let (bx, by) = (b.1 * coslat, b.0);
-    let (px, py) = (p.1 * coslat, p.0);
-    let (dx, dy) = (bx - ax, by - ay);
-    let seg2 = dx * dx + dy * dy;
-    if seg2 <= 0.0 {
-        return 0.0;
-    }
-    ((px - ax) * dx + (py - ay) * dy) / seg2
-}
 
 struct Index<'a> {
     ways: Vec<&'a Way>,
@@ -208,6 +141,14 @@ pub fn main(argv: &[String]) -> Result<i32> {
     )?;
     let cells = geo::corridor_cells(lines.iter().copied());
     let index = Index::build(&found.ways, &cells);
+    let roads = RoadIndex::build(
+        found
+            .ways
+            .iter()
+            .filter_map(|w| RoadWay::from_tags(w.id, &w.tags, w.coords.clone()))
+            .collect(),
+        &cells,
+    );
     println!("{} road ways along {} legs", index.ways.len(), legs.len());
 
     let file = |name: &str| {
@@ -229,6 +170,8 @@ pub fn main(argv: &[String]) -> Result<i32> {
         } else {
             1.0
         };
+        let hw = highway(leg);
+        let shield = super::lanes::digit_groups(&hw);
         let mean_lat = line.points.iter().map(|p| p.0).sum::<f64>() / line.points.len() as f64;
         let coslat = mean_lat.to_radians().cos();
         let total_m = line.length_m();
@@ -279,7 +222,35 @@ pub fn main(argv: &[String]) -> Result<i32> {
                     angle_between(wb, route_brg)
                 );
             }
-            row.push_str("]}\n");
+            // What `osm-lanes` makes of the same sample.
+            let cands = roads.candidates(line, at, coslat);
+            let picked = roads.pick(&cands, &shield).map(|c| roads.way(c).id);
+            row.push_str("],\"pick\":");
+            match picked {
+                Some(id) => {
+                    let _ = write!(row, "{id}");
+                }
+                None => row.push_str("null"),
+            }
+            row.push_str(",\"v\":{");
+            for (i, c) in cands.iter().enumerate() {
+                let v = match c.verdict {
+                    Verdict::Read => "read",
+                    Verdict::Opposite => "opposite",
+                    Verdict::Crossing => "crossing",
+                    Verdict::LeavesRoute => "leaves",
+                };
+                let _ = write!(
+                    row,
+                    "{}\"{}\":[\"{v}\",{:.0},{:.0},{:.0}]",
+                    if i > 0 { "," } else { "" },
+                    roads.way(c).id,
+                    c.dist_m,
+                    c.angle,
+                    c.mean_m
+                );
+            }
+            row.push_str("}}\n");
             samples
                 .write_all(row.as_bytes())
                 .map_err(|e| e.to_string())?;

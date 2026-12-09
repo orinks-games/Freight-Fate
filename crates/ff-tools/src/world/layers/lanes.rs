@@ -1,24 +1,31 @@
 //! `osm-lanes`: how many lanes the road carries along each leg
 //! (`corridor.lane_segments`), from the OpenStreetMap `lanes` tags.
 //!
-//! A port of the deleted `tools/bake_lane_segments.py`. Every quarter mile
-//! along the archived road the nearest highway way within 90 m that carries
-//! a clean `lanes` tag gives the sample its value, preferring a way that
-//! carries the leg's route number. Samples collapse to a step function. An
-//! untagged stretch is a gap, never a guess: the open segment closes at its
-//! last matched sample. Segments under 0.3 mile are dropped unless they sit
-//! within 0.4 mile of an exit, where lanes really do change fast, and equal
-//! neighbours the drop left behind are merged. A leg with no tagged way
-//! loses its `lane_segments` key altogether.
-
-use std::collections::{HashMap, HashSet};
+//! A sample every quarter mile along the archived road reads the `lanes` tag
+//! of the way the route is on there, chosen by the rules in
+//! [`super::lanes_match`]: a road a truck may drive, running the route's
+//! way, staying beside the route over the sample's stretch, a main road over
+//! a ramp, the leg's route number first. Where that way has no `lanes` tag
+//! the sample is a gap, never a neighbour's count. Samples collapse to a step
+//! function. An untagged stretch is a gap, never a guess: the open segment
+//! closes at its last matched sample. Segments under 0.3 mile are dropped
+//! unless they sit within 0.4 mile of an exit, where lanes really do change
+//! fast, and equal neighbours the drop left behind are merged. A leg with no
+//! matched way loses its `lane_segments` key altogether.
+//!
+//! Each segment keeps the id of its first matched way (`osm_way`), so a
+//! reviewer can check a reading. `lanes_forward` and `lanes_backward` are
+//! stored in the leg's own direction, from its `from` city to its `to`
+//! city, whichever way the OSM way is drawn; such a row says so with
+//! `"lanes_sides": "leg"`.
 
 use super::features::{self, tag, Select, Tags};
+use super::lanes_match::{ref_matches, RoadIndex, RoadWay, ROAD_CLASSES};
 use super::{corridor_mut, highway, leg_id, leg_miles, pbf_paths, round, Only, Run};
 use crate::cli::{Args, Spec};
 use crate::pyjson::{Object, Value};
 use crate::util::Result;
-use crate::world::osm::geo::{self, Cell, LegLine, M_PER_MI};
+use crate::world::osm::geo::{self, LegLine, M_PER_MI};
 
 const USAGE: &str = "usage: osm-lanes --pbf FILE [--pbf FILE ...] [--only from:to;from:to] \
                      [--extract-date YYYY-MM-DD] [--snapshot NAME] [--write]";
@@ -29,13 +36,13 @@ pub const MIN_SEG_MI: f64 = 0.3;
 pub const INTERCHANGE_TOL_MI: f64 = 0.4;
 const LANES_MIN: i64 = 1;
 const LANES_MAX: i64 = 10;
-const CLASSES: &[&str] = &["motorway", "trunk", "primary", "secondary", "tertiary"];
 
 fn source_note(snapshot: &str, date: &str) -> String {
     format!(
-        "OpenStreetMap lanes tags on the corridor highway ways, read from the {snapshot} of \
-         {date} and matched within 90 m of the archived route; total per the OSM lanes \
-         semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
+        "OpenStreetMap lanes tags on the road way the archived route follows, read from the \
+         {snapshot} of {date}; total per the OSM lanes semantics (directional on oneway \
+         carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap \
+         contributors."
     )
 }
 
@@ -57,6 +64,18 @@ pub struct LaneValue {
     pub oneway: bool,
 }
 
+impl LaneValue {
+    /// The value seen from the other end of the way: forward and backward
+    /// swap.
+    pub fn reversed(&self) -> Self {
+        Self {
+            forward: self.backward,
+            backward: self.forward,
+            ..self.clone()
+        }
+    }
+}
+
 pub fn lanes_from_tags(tags: &Tags) -> Option<LaneValue> {
     let ok = |n: &i64| (LANES_MIN..=LANES_MAX).contains(n);
     let lanes = clean_int(tag(tags, "lanes")).filter(ok)?;
@@ -69,76 +88,6 @@ pub fn lanes_from_tags(tags: &Tags) -> Option<LaneValue> {
         backward: clean_int(tag(tags, "lanes:backward")).filter(ok),
         oneway,
     })
-}
-
-/// A lane-tagged way: its value, its `ref`, its line.
-pub struct LaneWay {
-    pub value: LaneValue,
-    pub route_ref: String,
-    pub coords: Vec<(f64, f64)>,
-}
-
-/// Lane ways bucketed by the fine grid of `osm::geo`.
-pub struct LaneIndex {
-    ways: Vec<LaneWay>,
-    grid: HashMap<Cell, Vec<(u32, u32)>>,
-}
-
-impl LaneIndex {
-    pub fn build(ways: Vec<LaneWay>, wanted: &HashSet<Cell>) -> Self {
-        let mut index = LaneIndex {
-            ways: Vec::new(),
-            grid: HashMap::new(),
-        };
-        for way in ways {
-            let wi = index.ways.len() as u32;
-            let mut kept = false;
-            for (si, pair) in way.coords.windows(2).enumerate() {
-                let mut seen: Vec<Cell> = Vec::new();
-                for c in geo::segment_cells(pair[0], pair[1]) {
-                    if !seen.contains(&c) && wanted.contains(&c) {
-                        seen.push(c);
-                        index.grid.entry(c).or_default().push((wi, si as u32));
-                        kept = true;
-                    }
-                }
-            }
-            if kept {
-                index.ways.push(way);
-            }
-        }
-        index
-    }
-
-    pub fn len(&self) -> usize {
-        self.ways.len()
-    }
-
-    /// The nearest way's value within the corridor, a way carrying one of
-    /// `shield`'s numbers first.
-    fn value_at(&self, lat: f64, lon: f64, shield: &[&str], coslat: f64) -> Option<&LaneValue> {
-        let mut nearest: HashMap<u32, f64> = HashMap::new();
-        for c in geo::around(geo::cell(lat, lon)) {
-            for &(wi, si) in self.grid.get(&c).into_iter().flatten() {
-                let coords = &self.ways[wi as usize].coords;
-                let si = si as usize;
-                let d = geo::seg_dist_m(lat, lon, coords[si], coords[si + 1], coslat);
-                if d <= MATCH_CORRIDOR_M {
-                    let slot = nearest.entry(wi).or_insert(f64::INFINITY);
-                    *slot = slot.min(d);
-                }
-            }
-        }
-        let mut ranked: Vec<(bool, f64, u32)> = nearest
-            .into_iter()
-            .map(|(wi, d)| {
-                let on = ref_matches(&self.ways[wi as usize].route_ref, shield);
-                (on, d, wi)
-            })
-            .collect();
-        ranked.sort_by(|a, b| b.0.cmp(&a.0).then(a.1.total_cmp(&b.1)).then(a.2.cmp(&b.2)));
-        ranked.first().map(|r| &self.ways[r.2 as usize].value)
-    }
 }
 
 pub fn digit_groups(text: &str) -> Vec<&str> {
@@ -160,8 +109,72 @@ pub fn digit_groups(text: &str) -> Vec<&str> {
     out
 }
 
-fn ref_matches(route_ref: &str, shield: &[&str]) -> bool {
-    !shield.is_empty() && digit_groups(route_ref).iter().any(|d| shield.contains(d))
+/// One sample along the road, as the matcher read it.
+struct Sample {
+    at_mi: f64,
+    /// Some way passed the rules here (it may still have no `lanes` tag).
+    picked: bool,
+    read: Option<(LaneValue, i64)>,
+    /// The `ref` of the way read, when it is a main road carrying one of the
+    /// leg's route numbers.
+    main_ref: Option<String>,
+    /// The main road with the leg's route number beside the sample, same
+    /// direction, whether or not the route stays beside it: its reading.
+    beside: Option<Option<(LaneValue, i64)>>,
+}
+
+/// The longest dip off the road read as an off-and-on: Interstate
+/// interchanges stand at least a mile apart (AASHTO, *A Policy on Geometric
+/// Design of Highways and Streets*, minimum interchange spacing of 1 mile in
+/// urban areas and 2 in rural), so a route that leaves its road and rejoins
+/// it within a mile went through a single interchange.
+pub const OFF_AND_ON_MAX_MI: f64 = 1.0;
+
+/// Read an off-and-on through an interchange as the road it leaves and
+/// rejoins. Where the archived route drops off the main road carrying the
+/// leg's route number (onto a ramp, a ramp terminal or a frontage road) and
+/// is back on that road, under the same `ref`, within
+/// [`OFF_AND_ON_MAX_MI`], the truck never leaves the road in the game. Each
+/// sample of the dip reads the main road where it lies beside the sample
+/// within the corridor, and is a gap where it does not. Samples where no
+/// way passed the rules are passed over to find the road either side. A
+/// route that takes a ramp onto another road (a different `ref` after it,
+/// or none), or stays off for longer, is read as the road it takes.
+fn read_through_off_and_on(samples: &mut [Sample]) {
+    let off = |s: &Sample| s.picked && s.main_ref.is_none();
+    let mut i = 0;
+    while i < samples.len() {
+        if !off(&samples[i]) {
+            i += 1;
+            continue;
+        }
+        let mut j = i;
+        while j < samples.len() && (off(&samples[j]) || !samples[j].picked) {
+            j += 1;
+        }
+        let last_off = samples[i..j]
+            .iter()
+            .rev()
+            .find(|s| off(s))
+            .map_or(0.0, |s| s.at_mi);
+        let dip_mi = last_off - samples[i].at_mi;
+        let before = samples[..i].iter().rev().find(|s| s.picked);
+        let after = samples[j..].iter().find(|s| s.picked);
+        let rejoins = match (before, after) {
+            (Some(b), Some(a)) => {
+                b.main_ref.is_some() && b.main_ref == a.main_ref && dip_mi <= OFF_AND_ON_MAX_MI
+            }
+            _ => false,
+        };
+        if rejoins {
+            for s in &mut samples[i..j] {
+                if off(s) {
+                    s.read = s.beside.take().flatten();
+                }
+            }
+        }
+        i = j;
+    }
 }
 
 /// One baked lane segment.
@@ -169,7 +182,10 @@ fn ref_matches(route_ref: &str, shield: &[&str]) -> bool {
 pub struct Segment {
     pub start_mi: f64,
     pub end_mi: f64,
+    /// In the leg's direction.
     pub value: LaneValue,
+    /// The OSM id of the segment's first matched way.
+    pub way: i64,
 }
 
 /// Sample, step, drop slivers, merge. Returns the segments and the miles
@@ -177,7 +193,7 @@ pub struct Segment {
 pub fn build_segments(
     line: &LegLine,
     leg_miles: f64,
-    index: &LaneIndex,
+    index: &RoadIndex,
     highway: &str,
     interchange_mi: &[f64],
 ) -> (Vec<Segment>, f64) {
@@ -188,31 +204,46 @@ pub fn build_segments(
         1.0
     };
     let mile = |m: f64| round(m / M_PER_MI * scale, 1);
-    let total_mi = mile(line.length_m());
+    let total_m = line.length_m();
+    let total_mi = mile(total_m);
     let shield = digit_groups(highway);
     let mean_lat = line.points.iter().map(|p| p.0).sum::<f64>() / line.points.len() as f64;
     let coslat = mean_lat.to_radians().cos();
 
-    let mut samples: Vec<(f64, Option<&LaneValue>)> = Vec::new();
-    let mut last_m = -1e9;
-    let n = line.points.len();
-    for (i, &(lat, lon)) in line.points.iter().enumerate() {
-        if line.cum_m[i] - last_m < SAMPLE_STEP_M && i != n - 1 {
-            continue;
-        }
-        last_m = line.cum_m[i];
-        samples.push((
-            mile(line.cum_m[i]),
-            index.value_at(lat, lon, &shield, coslat),
-        ));
+    // A sample every SAMPLE_STEP_M along the road, the last at its end. The
+    // archive keeps few vertices on a straight, so the road is walked, not
+    // its vertices.
+    let steps = (total_m / SAMPLE_STEP_M).ceil() as usize;
+    let mut samples: Vec<Sample> = Vec::with_capacity(steps + 1);
+    for k in 0..=steps {
+        let at = (k as f64 * SAMPLE_STEP_M).min(total_m);
+        let cands = index.candidates(line, at, coslat);
+        let picked = index.pick(&cands, &shield);
+
+        let main_ref = picked.and_then(|c| {
+            let way = index.way(c);
+            (!way.link && ref_matches(&way.route_ref, &shield)).then(|| way.route_ref.clone())
+        });
+        samples.push(Sample {
+            at_mi: mile(at),
+            picked: picked.is_some(),
+            read: picked.and_then(|c| index.read(c)),
+            main_ref,
+            beside: index
+                .mainline_beside(&cands, &shield)
+                .map(|c| index.read(c)),
+        });
     }
+    read_through_off_and_on(&mut samples);
+    let samples: Vec<(f64, Option<(LaneValue, i64)>)> =
+        samples.into_iter().map(|s| (s.at_mi, s.read)).collect();
 
     // Step function: a gap closes the open segment at its last matched
     // sample; a change closes it at the transition.
     let mut segs: Vec<Segment> = Vec::new();
     let mut cur: Option<(Segment, f64)> = None; // (segment, last matched mile)
-    for (at_mi, val) in samples {
-        let Some(val) = val else {
+    for (at_mi, read) in samples {
+        let Some((val, way)) = read else {
             if let Some((mut s, last)) = cur.take() {
                 s.end_mi = last;
                 segs.push(s);
@@ -220,7 +251,7 @@ pub fn build_segments(
             continue;
         };
         if let Some((s, last)) = cur.as_mut() {
-            if &s.value == val {
+            if s.value == val {
                 *last = at_mi;
                 continue;
             }
@@ -233,7 +264,8 @@ pub fn build_segments(
             Segment {
                 start_mi: at_mi,
                 end_mi: at_mi,
-                value: val.clone(),
+                value: val,
+                way,
             },
             at_mi,
         ));
@@ -286,9 +318,13 @@ pub fn segment_row(s: &Segment, source: &str) -> Value {
     if let Some(b) = s.value.backward {
         row.insert("lanes_backward", Value::Int(i128::from(b)));
     }
+    if s.value.forward.is_some() || s.value.backward.is_some() {
+        row.insert("lanes_sides", Value::Str("leg".into()));
+    }
     if s.value.oneway {
         row.insert("oneway", Value::Bool(true));
     }
+    row.insert("osm_way", Value::Int(i128::from(s.way)));
     row.insert("source", Value::Str(source.to_string()));
     Value::Object(row)
 }
@@ -303,10 +339,10 @@ fn interchange_miles(leg: &Value) -> Vec<f64> {
         .collect()
 }
 
-pub fn read_index(pbfs: &[std::path::PathBuf], lines: &[&LegLine]) -> Result<LaneIndex> {
+pub fn read_index(pbfs: &[std::path::PathBuf], lines: &[&LegLine]) -> Result<RoadIndex> {
     let keep = |t: &[(&str, &str)]| {
-        let has = |k: &str| t.iter().find(|(tk, _)| *tk == k).map(|(_, v)| *v);
-        has("highway").is_some_and(|h| CLASSES.contains(&h)) && has("lanes").is_some()
+        t.iter()
+            .any(|(k, v)| *k == "highway" && ROAD_CLASSES.contains(v))
     };
     let found = features::read(
         pbfs,
@@ -319,16 +355,10 @@ pub fn read_index(pbfs: &[std::path::PathBuf], lines: &[&LegLine]) -> Result<Lan
     let ways = found
         .ways
         .into_iter()
-        .filter_map(|w| {
-            Some(LaneWay {
-                value: lanes_from_tags(&w.tags)?,
-                route_ref: tag(&w.tags, "ref").unwrap_or("").trim().to_string(),
-                coords: w.coords,
-            })
-        })
+        .filter_map(|w| RoadWay::from_tags(w.id, &w.tags, w.coords))
         .collect();
     let cells = geo::corridor_cells(lines.iter().copied());
-    Ok(LaneIndex::build(ways, &cells))
+    Ok(RoadIndex::build(ways, &cells))
 }
 
 pub fn main(argv: &[String]) -> Result<i32> {
@@ -356,7 +386,10 @@ pub fn main(argv: &[String]) -> Result<i32> {
         .collect();
     let lines: Vec<&LegLine> = ids.iter().filter_map(|id| run.archive.get(id)).collect();
     let index = read_index(&pbfs, &lines)?;
-    println!("{} lane-tagged ways along the selected legs", index.len());
+    println!(
+        "{} road ways open to trucks along the selected legs",
+        index.len()
+    );
     let note = source_note(&snapshot, &date);
 
     let archive = std::mem::take(&mut run.archive);
@@ -398,7 +431,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
         0.0
     };
     println!(
-        "{changed} legs changed, {same} the same, {cleared} lost a lane profile with no tagged \
+        "{changed} legs changed, {same} the same, {cleared} lost a lane profile with no matched \
          way left, {no_archive} with no archived road kept. Lane tags cover {covered:.0} of \
          {total:.0} miles ({pct:.0}%)."
     );
@@ -447,25 +480,287 @@ mod tests {
             pts.push((30.0 + (10.0 / 69.09) * i as f64 / n as f64, -97.0));
         }
         let line = LegLine::new(pts);
-        let way = |lanes, from: f64, to: f64| LaneWay {
-            value: LaneValue {
-                lanes,
-                forward: None,
-                backward: None,
-                oneway: true,
-            },
-            route_ref: "I 35".into(),
-            coords: vec![
-                (30.0 + from / 69.09, -97.0003),
-                (30.0 + to / 69.09, -97.0003),
-            ],
+        let way = |id, lanes: &str, from: f64, to: f64| {
+            RoadWay::from_tags(
+                id,
+                &tags(&[
+                    ("highway", "motorway"),
+                    ("lanes", lanes),
+                    ("oneway", "yes"),
+                    ("ref", "I 35"),
+                ]),
+                vec![
+                    (30.0 + from / 69.09, -97.0003),
+                    (30.0 + to / 69.09, -97.0003),
+                ],
+            )
+            .unwrap()
         };
         let cells = geo::corridor_cells(std::iter::once(&line));
-        let index = LaneIndex::build(vec![way(2, 0.0, 4.0), way(3, 5.0, 10.0)], &cells);
+        let index = RoadIndex::build(vec![way(1, "2", 0.0, 4.0), way(2, "3", 5.0, 10.0)], &cells);
         let (segs, _) = build_segments(&line, 10.0, &index, "I-35", &[]);
         assert_eq!(segs.len(), 2, "{segs:?}");
         assert_eq!(segs[0].value.lanes, 2);
         assert!(segs[0].end_mi <= 4.1 && segs[1].start_mi >= 4.9, "{segs:?}");
         assert_eq!(segs[1].end_mi, 10.0);
+    }
+
+    // The matcher rules (`lanes_match`), each on a ten-mile road due north
+    // at 30 degrees north. `east(m)` is a longitude `m` metres east of it.
+    const LAT0: f64 = 30.0;
+    const LON0: f64 = -97.0;
+
+    fn north_line() -> LegLine {
+        LegLine::new(
+            (0..=100)
+                .map(|i| (LAT0 + (10.0 / 69.09) * i as f64 / 100.0, LON0))
+                .collect(),
+        )
+    }
+
+    fn east(m: f64) -> f64 {
+        LON0 + m / (111_320.0 * LAT0.to_radians().cos())
+    }
+
+    fn mi_lat(mi: f64) -> f64 {
+        LAT0 + mi / 69.09
+    }
+
+    /// A way from mile `from` to mile `to` (drawn in that order), `m`
+    /// metres east of the route.
+    fn way_at(id: i64, pairs: &[(&str, &str)], from: f64, to: f64, m: f64) -> RoadWay {
+        RoadWay::from_tags(
+            id,
+            &tags(pairs),
+            vec![(mi_lat(from), east(m)), (mi_lat(to), east(m))],
+        )
+        .unwrap()
+    }
+
+    fn read(ways: Vec<RoadWay>, highway: &str) -> Vec<Segment> {
+        let line = north_line();
+        let cells = geo::corridor_cells(std::iter::once(&line));
+        let index = RoadIndex::build(ways, &cells);
+        build_segments(&line, 10.0, &index, highway, &[]).0
+    }
+
+    const MAIN2: &[(&str, &str)] = &[
+        ("highway", "motorway"),
+        ("lanes", "2"),
+        ("oneway", "yes"),
+        ("ref", "I 35"),
+    ];
+
+    #[test]
+    fn a_ramp_beside_the_road_is_not_read() {
+        let ramp = [
+            ("highway", "motorway_link"),
+            ("lanes", "1"),
+            ("oneway", "yes"),
+        ];
+        let segs = read(
+            vec![
+                way_at(1, MAIN2, 0.0, 10.0, 30.0),
+                way_at(2, &ramp, 4.0, 5.0, 5.0),
+            ],
+            "I-35",
+        );
+        assert_eq!(segs.len(), 1, "{segs:?}");
+        assert_eq!((segs[0].value.lanes, segs[0].way), (2, 1));
+    }
+
+    #[test]
+    fn a_link_is_read_where_no_main_road_follows_the_route() {
+        let ramp = [
+            ("highway", "motorway_link"),
+            ("lanes", "1"),
+            ("oneway", "yes"),
+        ];
+        let segs = read(vec![way_at(2, &ramp, 0.0, 10.0, 5.0)], "I-35");
+        assert_eq!(segs.len(), 1, "{segs:?}");
+        assert_eq!(segs[0].value.lanes, 1);
+    }
+
+    #[test]
+    fn the_opposite_carriageway_is_not_read() {
+        // The other roadway, drawn south, is nearer the line than ours.
+        let other = [
+            ("highway", "motorway"),
+            ("lanes", "3"),
+            ("oneway", "yes"),
+            ("ref", "I 35"),
+        ];
+        let segs = read(
+            vec![
+                way_at(1, MAIN2, 0.0, 10.0, 40.0),
+                way_at(2, &other, 10.0, 0.0, 5.0),
+            ],
+            "I-35",
+        );
+        assert_eq!(segs.len(), 1, "{segs:?}");
+        assert_eq!(segs[0].value.lanes, 2);
+        // A one-way drawn against its traffic (`oneway=-1`) runs our way.
+        let reversed = [
+            ("highway", "primary"),
+            ("lanes", "3"),
+            ("oneway", "-1"),
+            ("ref", "I 35"),
+        ];
+        let segs = read(vec![way_at(3, &reversed, 10.0, 0.0, 5.0)], "I-35");
+        assert_eq!(segs[0].value.lanes, 3, "{segs:?}");
+    }
+
+    #[test]
+    fn a_way_closed_to_trucks_is_not_read() {
+        for closed in [
+            [("hov", "designated"), ("lanes", "1")],
+            [("hgv", "no"), ("lanes", "1")],
+            [("access", "no"), ("lanes", "1")],
+        ] {
+            let mut pairs = vec![("highway", "motorway"), ("oneway", "yes"), ("ref", "I 35")];
+            pairs.extend(closed);
+            let way = RoadWay::from_tags(2, &tags(&pairs), vec![(30.0, -97.0), (30.1, -97.0)]);
+            assert!(way.is_none(), "{closed:?}");
+        }
+        let open = [
+            ("highway", "motorway"),
+            ("access", "no"),
+            ("hgv", "designated"),
+            ("lanes", "2"),
+        ];
+        assert!(RoadWay::from_tags(3, &tags(&open), vec![(30.0, -97.0), (30.1, -97.0)]).is_some());
+        // A reversible express roadway runs our way only by the clock.
+        let reversible = [
+            ("highway", "motorway"),
+            ("oneway", "reversible"),
+            ("lanes", "1"),
+        ];
+        assert!(
+            RoadWay::from_tags(5, &tags(&reversible), vec![(30.0, -97.0), (30.1, -97.0)]).is_none()
+        );
+        // A carpool lane tagged on the open road keeps the road.
+        let hov_lane = [
+            ("highway", "motorway"),
+            ("hov:lanes", "designated|yes"),
+            ("lanes", "2"),
+        ];
+        assert!(
+            RoadWay::from_tags(4, &tags(&hov_lane), vec![(30.0, -97.0), (30.1, -97.0)]).is_some()
+        );
+    }
+
+    #[test]
+    fn a_crossing_road_is_not_read() {
+        let line = north_line();
+        let cells = geo::corridor_cells(std::iter::once(&line));
+        let cross = RoadWay::from_tags(
+            9,
+            &tags(&[("highway", "tertiary"), ("lanes", "2")]),
+            vec![(mi_lat(5.0), east(-500.0)), (mi_lat(5.0), east(500.0))],
+        )
+        .unwrap();
+        let index = RoadIndex::build(vec![cross], &cells);
+        let (segs, _) = build_segments(&line, 10.0, &index, "I-35", &[]);
+        assert!(segs.is_empty(), "{segs:?}");
+    }
+
+    #[test]
+    fn an_untagged_main_road_is_a_gap_not_its_neighbours_count() {
+        let untagged = [("highway", "motorway"), ("oneway", "yes"), ("ref", "I 35")];
+        let street = [("highway", "tertiary"), ("lanes", "2")];
+        let segs = read(
+            vec![
+                way_at(1, &untagged, 0.0, 10.0, 5.0),
+                way_at(2, &street, 0.0, 10.0, 60.0),
+            ],
+            "I-35",
+        );
+        assert!(segs.is_empty(), "{segs:?}");
+    }
+
+    #[test]
+    fn forward_and_backward_are_stored_in_the_legs_direction() {
+        // A two-way road drawn south: its forward side is the leg's backward.
+        let pairs = [
+            ("highway", "primary"),
+            ("lanes", "3"),
+            ("lanes:forward", "2"),
+            ("lanes:backward", "1"),
+        ];
+        let segs = read(vec![way_at(7, &pairs, 10.0, 0.0, 5.0)], "US-77");
+        assert_eq!(segs.len(), 1, "{segs:?}");
+        let v = &segs[0].value;
+        assert_eq!((v.forward, v.backward), (Some(1), Some(2)));
+        let row = segment_row(&segs[0], "x");
+        assert_eq!(row.get("lanes_sides"), Some(&Value::Str("leg".into())));
+        assert_eq!(row.get("osm_way"), Some(&Value::Int(7)));
+    }
+
+    #[test]
+    fn an_off_and_on_through_an_interchange_reads_the_road() {
+        // The route line dips onto a ramp 70 m east from mile 4.6 to 5.4
+        // and climbs back onto the same road.
+        let mut pts: Vec<(f64, f64)> = Vec::new();
+        for i in 0..=100 {
+            let mi = 10.0 * i as f64 / 100.0;
+            let off = if (4.6..=5.4).contains(&mi) {
+                120.0
+            } else {
+                0.0
+            };
+            pts.push((mi_lat(mi), east(off)));
+        }
+        let line = LegLine::new(pts);
+        let cells = geo::corridor_cells(std::iter::once(&line));
+        let ramp = [
+            ("highway", "motorway_link"),
+            ("lanes", "1"),
+            ("oneway", "yes"),
+        ];
+        let index = RoadIndex::build(
+            vec![
+                way_at(1, MAIN2, 0.0, 10.0, 0.0),
+                way_at(2, &ramp, 4.5, 5.5, 120.0),
+            ],
+            &cells,
+        );
+        let (segs, _) = build_segments(&line, 10.0, &index, "I-35", &[5.0]);
+        assert!(segs.iter().all(|s| s.value.lanes == 2), "{segs:?}");
+        // Where the road is out of reach of the line, the dip is a gap.
+        assert!(
+            segs.len() == 2 && segs[0].end_mi < 5.0 && segs[1].start_mi > 5.0,
+            "{segs:?}"
+        );
+        // The same dip onto a ramp toward another road is read as the ramp.
+        let other = [
+            ("highway", "motorway"),
+            ("lanes", "2"),
+            ("oneway", "yes"),
+            ("ref", "I 80"),
+        ];
+        let mut pts: Vec<(f64, f64)> = Vec::new();
+        for i in 0..=100 {
+            let mi = 10.0 * i as f64 / 100.0;
+            let off = if mi < 4.6 {
+                0.0
+            } else if mi <= 5.4 {
+                120.0
+            } else {
+                300.0
+            };
+            pts.push((mi_lat(mi), east(off)));
+        }
+        let line = LegLine::new(pts);
+        let cells = geo::corridor_cells(std::iter::once(&line));
+        let index = RoadIndex::build(
+            vec![
+                way_at(1, MAIN2, 0.0, 10.0, 0.0),
+                way_at(2, &ramp, 4.5, 5.5, 120.0),
+                way_at(3, &other, 5.5, 10.0, 300.0),
+            ],
+            &cells,
+        );
+        let (segs, _) = build_segments(&line, 10.0, &index, "I-35", &[5.0]);
+        assert!(segs.iter().any(|s| s.value.lanes == 1), "{segs:?}");
     }
 }
