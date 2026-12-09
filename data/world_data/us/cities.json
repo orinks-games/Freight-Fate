@@ -9337,6 +9337,22 @@
             "general"
           ],
           "source_note": "Alaska Glacier Seafoods, 13555 Glacier Highway, Juneau. READ: AIDEA's account of the plant (https://aidea.org/Programs/Loan-Participation/Success-Stories/Alaska-Glacier-Seafoods-Juneau: 'a processing plant that is owned and operated by the Erickson Family in Juneau', 'a waterfront processing plant', product in 'container vans being shipped around the world'), the ADF&G 2026 map of Southeast shore-based processors (registered at Juneau), and the street address from its MapQuest listing, all read 2026-12-03. Position: READ, the centroid of OSM way 641884556 (building, name Alaska Glacier Seafoods), OpenStreetMap API read 2026-12-03. DERIVED: its product leaves Juneau by ship, so it ships out of state; not ships_in_state."
+        },
+        {
+          "name": "The Home Depot Juneau (5201 Commercial Boulevard)",
+          "type": "construction_materials_yard",
+          "lat": 58.35966,
+          "lon": -134.47945,
+          "ships": [],
+          "receives": [
+            "construction",
+            "lumber_paper"
+          ],
+          "cargo": [
+            "construction",
+            "lumber_paper"
+          ],
+          "source_note": "The Home Depot store 8939 at 5201 Commercial Boulevard, Juneau AK 99801. READ: Andersen Windows dealer locator https://locations.andersenwindows.com/united-states/ak/juneau/8939-home-depot/90632 (the address), read 2026-12-09. Position: READ, the centroid of OpenStreetMap way 450914935 (shop=doityourself, name The Home Depot), OpenStreetMap planet 2026-11-30. Receives building materials and lumber; ships nothing. Valley Lumber (now owned by Don Abel Building Supply, Juneau Empire 2018-09-19) is mapped too (OSM way 336469511) but no current page gives its address beyond a dealer listing, so it is left out."
         }
       ]
     },
@@ -11320,6 +11336,57 @@
           "source_note": "Read: OpenStreetMap building tagged shop=supermarket, brand Walmart, Walmart Supercenter, 1303 South Main Street, Sikeston, OpenStreetMap planet file of 2026-11-16. Roles derived: store deliveries of dry and chilled freight, as the store type receives; it ships nothing."
         }
       ]
+    },
+    "massena_ny_us": {
+      "spoken_city": "Massena",
+      "state": "NY",
+      "country": "US",
+      "region": "northeast",
+      "locations": [
+        {
+          "name": "Arconic Massena Operations",
+          "type": "manufacturing_plant",
+          "cargo": [
+            "machinery",
+            "general"
+          ],
+          "lat": 44.951943,
+          "lon": -74.887062,
+          "source_note": "Aluminum rolling and casting works in Massena. Name and position read from OpenStreetMap way 615570020 (\"Arconic Massena Operations\", industrial=metal_processing), OpenStreetMap planet file of 2026-11-30; the pin is the centroid of its mapped outline. Type and cargo are assigned from the game's facility classes (derived)."
+        }
+      ],
+      "lat": 44.930082,
+      "lon": -74.892242
+    },
+    "ogdensburg_ny_us": {
+      "spoken_city": "Ogdensburg",
+      "state": "NY",
+      "country": "US",
+      "region": "northeast",
+      "locations": [
+        {
+          "name": "Port of Ogdensburg",
+          "type": "port",
+          "cargo": [
+            "bulk",
+            "general"
+          ],
+          "lat": 44.70597,
+          "lon": -75.483686,
+          "source_note": "Port of Ogdensburg, the Ogdensburg Bridge and Port Authority's St. Lawrence River port beside the bridge. Name and position read from OpenStreetMap way 251866505 (\"Port of Ogdensburg\", industrial=port), OpenStreetMap planet file of 2026-11-30; the pin is the centroid of its mapped outline. Type and cargo are assigned from the game's facility classes (derived)."
+        }
+      ],
+      "lat": 44.697526,
+      "lon": -75.492494
+    },
+    "madawaska_me_us": {
+      "spoken_city": "Madawaska",
+      "state": "ME",
+      "country": "US",
+      "region": "northeast",
+      "locations": [],
+      "lat": 47.355108,
+      "lon": -68.320987
     }
   }
 }

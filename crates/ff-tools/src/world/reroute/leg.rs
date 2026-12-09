@@ -40,7 +40,7 @@ use crate::world::{load_world, save_world, source_root};
 
 const USAGE: &str =
     "usage: reroute-leg --leg from:to [--accept-miles] [--height-m M] [--weight-t T] \
-                     [--axle-t T] [--write] \
+                     [--axle-t T] [--ignore-access] [--write] \
                      | reroute-leg --check";
 
 /// A reroute must put at least this share of the leg on its own shield,
@@ -194,7 +194,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
         argv,
         &Spec {
             values: &["leg", "height-m", "weight-t", "axle-t"],
-            flags: &["write", "check", "accept-miles"],
+            flags: &["write", "check", "accept-miles", "ignore-access"],
         },
     )
     .map_err(|e| format!("{e}\n{USAGE}"))?;
@@ -233,10 +233,16 @@ pub fn main(argv: &[String]) -> Result<i32> {
             })
             .transpose()
     };
+    // `--ignore-access`: OpenStreetMap tags the commercial inspection lanes
+    // at some ports `access=private` (the Cornwall plaza of the Seaway
+    // International Bridge, northbound), which leaves the router no way
+    // across. Pin the leg tightly when using it: the router then ignores
+    // every access tag on the way.
     let truck = valhalla::Truck {
         height_m: number("height-m", "metres")?,
         weight_t: number("weight-t", "metric tons")?,
         axle_t: number("axle-t", "metric tons")?,
+        ignore_access: args.flag("ignore-access"),
     };
     let Some(route) = valhalla::route(
         start,

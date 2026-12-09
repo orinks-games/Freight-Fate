@@ -4827,15 +4827,6 @@
             "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 1218673869 (Old River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
           },
           {
-            "name": "Montgomery",
-            "at_mi": 38.9,
-            "off_mi": 8.91,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=village node 151686442, projected onto the leg's OpenRouteService driving-hgv route",
-            "spoken": "Passing Montgomery"
-          },
-          {
             "name": "Natchitoches (northbound)",
             "category": "billboard_sign",
             "kind": "point",
@@ -39721,15 +39712,6 @@
             "spoken": "Passing Mont Belvieu"
           },
           {
-            "name": "Highlands",
-            "at_mi": 329.6,
-            "off_mi": 1.68,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=village node 151806313, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing Highlands"
-          },
-          {
             "name": "Channelview",
             "at_mi": 332.8,
             "off_mi": 0.36,
@@ -53366,24 +53348,6 @@
             "kind": "point",
             "source": "OpenStreetMap place=town node 153690882, projected onto the leg's checked-in route geometry",
             "spoken": "Entering Port Sulphur"
-          },
-          {
-            "name": "Pointe \u00e0 la Hache",
-            "at_mi": 37.5,
-            "off_mi": 0.7,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=village node 153449088, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing Pointe \u00e0 la Hache"
-          },
-          {
-            "name": "Lafitte",
-            "at_mi": 57.4,
-            "off_mi": 7.54,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=village node 151828310, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing Lafitte"
           },
           {
             "name": "Jean Lafitte",

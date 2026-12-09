@@ -8,9 +8,9 @@
         "turn_level": 1077
       },
       "facility": {
-        "estimated": 5515,
-        "fallback": 5515,
-        "total": 5515,
+        "estimated": 5581,
+        "fallback": 5581,
+        "total": 5581,
         "turn_level": 0
       }
     },
@@ -18,28 +18,18 @@
     "corners_angle_assumed": 4624,
     "corners_angle_read": 0,
     "corners_angle_read_ratio": 0.0,
-    "estimated": 6307,
-    "fallback": 6307,
-    "targets": 7384,
+    "estimated": 6373,
+    "fallback": 6373,
+    "targets": 7450,
     "turn_level": 1077
   },
   "generated": {
     "accessed": "2026-06-27",
     "canada": {
-      "facilities": 1240,
+      "facilities": 1,
       "family": "Facility geometry derived from checked-in local approach rows; no OpenStreetMap read",
       "provinces": [
-        "Alberta",
-        "British Columbia",
-        "Manitoba",
-        "New Brunswick",
-        "Northwest Territories",
-        "Nova Scotia",
-        "Ontario",
-        "Prince Edward Island",
-        "Quebec",
-        "Saskatchewan",
-        "Yukon"
+        "Ontario"
       ],
       "skipped_no_approach": 0
     },
@@ -47,7 +37,15 @@
     "family": "OpenStreetMap local Geofabrik extracts plus checked-in local approach data",
     "ors_hgv_status": "Feasible as a credential-gated future refinement for selected sourced service endpoints; not used for this checked-in local geometry bake.",
     "routing_decision": "OpenRouteService driving-hgv is already used by the highway corridor pipeline, but this local batch uses a local OSM PBF road graph so it can rebuild without hundreds of live directions calls. These records are source-backed local street geometry, not ORS-certified HGV routes.",
-    "source_policy": "Build-time only; runtime reads this compact checked-in file."
+    "source_policy": "Build-time only; runtime reads this compact checked-in file.",
+    "us": {
+      "facilities": 60,
+      "family": "Facility geometry derived from checked-in local approach rows; no OpenStreetMap read",
+      "provinces": [
+        "Alaska"
+      ],
+      "skipped_no_approach": 0
+    }
   },
   "geometries": {
     "city_service:aberdeen_sd_us:freight_market": {
@@ -80146,6 +80144,236 @@
       "total_miles": 2.1,
       "turn_level": false
     },
+    "facility:anchorage-ak-us:construction_materials_yard:spenard-builders-supply-anchorage-distribution-center": {
+      "city": "anchorage_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Spenard Builders Supply Anchorage Distribution Center",
+      "role": "construction_materials_yard",
+      "segments": [
+        {
+          "cue": "Use Old Seward Highway for the local approach.",
+          "miles": 7.8,
+          "road": "Old Seward Highway",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Spenard Builders Supply (Builders FirstSource) Anchorage AK DC (Galco), 10010 Old Seward Hwy, Anchorage AK 99515. READ: https://bldr.com/location/spenard-builders-supply-anchorage-ak-dc-galco/ANCHALDC (\"Our Anchorage, AK distribution center\", lumber and building materials). Position: OSM way 651634727, the building at that address (address geocode), accessed 2026-11-25. Receive-only.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 7.8,
+      "turn_level": false
+    },
+    "facility:anchorage-ak-us:cross_dock:carlile-anchorage-shipping-terminal": {
+      "city": "anchorage_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Carlile Anchorage Shipping Terminal",
+      "role": "cross_dock",
+      "segments": [
+        {
+          "cue": "Use East 1st Avenue for the local approach.",
+          "miles": 2.3,
+          "road": "East 1st Avenue",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Carlile Transportation Anchorage Shipping Terminal, 1800 East 1st Avenue, Anchorage AK 99501. READ: https://www.carlile.biz/contact-and-terminals/ . Position: OSM way 772277851 \"Carlile Enterprises\" (OSM object), accessed 2026-11-25. ships_in_state: distribution inside Alaska (Anchorage to Fairbanks and the Slope).",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.3,
+      "turn_level": false
+    },
+    "facility:anchorage-ak-us:cross_dock:lynden-transport-anchorage-service-center": {
+      "city": "anchorage_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Lynden Transport Anchorage Service Center",
+      "role": "cross_dock",
+      "segments": [
+        {
+          "cue": "Use Porcupine Drive for the local approach.",
+          "miles": 3.2,
+          "road": "Porcupine Drive",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Lynden Transport Anchorage Service Center, 3027 Rampart Drive, Anchorage AK 99501. READ: https://www.lynden.com/ltia/about/locations/ and the Anchorage departures schedule (Anchorage to Fairbanks nightly, next-day delivery). Position: OSM way 765800926 \"Lynden Transport\" (OSM object), accessed 2026-11-25. ships_in_state: distribution inside Alaska.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 3.2,
+      "turn_level": false
+    },
+    "facility:anchorage-ak-us:food_processor:copper-river-seafoods-anchorage": {
+      "city": "anchorage_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Copper River Seafoods Anchorage",
+      "role": "food_processor",
+      "segments": [
+        {
+          "cue": "Use North Orca Street for the local approach.",
+          "miles": 2.1,
+          "road": "North Orca Street",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Copper River Seafoods, Inc., 1400 E. 1st Avenue, Anchorage AK 99501. READ: the company page https://www.copperriverseafoods.com/ (address, read 2026-11-30) and NOAA Fisheries' federal processor permit list https://www.fisheries.noaa.gov/sites/default/files/akro/24ffp_current_processor.htm (Copper River Seafoods, Inc., Anchorage, shoreside processor permits, read 2026-11-30). Position: READ OSM way 772277853, a building named Copper River Seafoods on East 1st Avenue (Nominatim, 2026-11-30); the Census geocoder puts the address 60 m away. ASSUMED: its frozen and fresh product leaves Anchorage by road as well as by sea; no page read gives a share. Not ships_in_state, like the Kenai, Seward and Valdez plants.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:anchorage-ak-us:port_terminal:matson-anchorage-terminal": {
+      "city": "anchorage_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Matson Anchorage Terminal",
+      "role": "port_terminal",
+      "segments": [
+        {
+          "cue": "Use Arnold Avenue for the local approach.",
+          "miles": 2.2,
+          "road": "Arnold Avenue",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Matson, 1717 Tidewater Road, Anchorage AK 99501, at the Port of Alaska. READ: Anchorage Chamber member listing https://business.anchoragechamber.org/list/member/matson-1888 (containership Tacoma-Anchorage-Kodiak-Dutch Harbor, statewide trucking) and the Port of Alaska fact sheet as for TOTE. Position: OSM node 5900610301 \"Matson Navigation Company\" on Tidewater Road (OSM object), accessed 2026-11-25. ships_in_state as for TOTE.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.2,
+      "turn_level": false
+    },
+    "facility:anchorage-ak-us:port_terminal:tote-maritime-anchorage-terminal": {
+      "city": "anchorage_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "TOTE Maritime Anchorage Terminal",
+      "role": "port_terminal",
+      "segments": [
+        {
+          "cue": "Use Arnold Avenue for the local approach.",
+          "miles": 2.6,
+          "road": "Arnold Avenue",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "TOTE Maritime Anchorage terminal, 2511 Tidewater Road, Anchorage AK 99501, at the Port of Alaska. READ: TOTE contact page https://www.totemaritime.com/alaska/tote-alaska-contact-us ; Port of Alaska fact sheet https://www.portofalaska.com/wp-content/uploads/port_fact_sheet_April_2025.pdf (TOTE and Matson each twice-weekly container ships from Tacoma; the port handles half of Alaska's inbound freight, half of it delivered outside Anchorage). Position: OSM node 12115994873 \"Tote Maritime Anchorage Terminal\" (OSM object), accessed 2026-11-25. ships_in_state: what comes off the ship is handed to Alaska carriers for Alaska.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.6,
+      "turn_level": false
+    },
+    "facility:anchorage-ak-us:retail_distribution:costco-anchorage-dimond": {
+      "city": "anchorage_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Costco Anchorage Dimond",
+      "role": "retail_distribution",
+      "segments": [
+        {
+          "cue": "Use C Street for the local approach.",
+          "miles": 6.6,
+          "road": "C Street",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Costco Wholesale, 330 West Dimond Blvd, Anchorage AK 99515. READ: OSM way 183107551 (shop=wholesale, Costco), accessed 2026-11-25; no Costco page read. Receive-only big-box retail, like the Fairbanks Costco.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 6.6,
+      "turn_level": false
+    },
+    "facility:anchorage-ak-us:steel_industrial:alaska-west-express-anchorage": {
+      "city": "anchorage_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Alaska West Express Anchorage",
+      "role": "steel_industrial",
+      "segments": [
+        {
+          "cue": "Use Carl Brady Drive for the local approach.",
+          "miles": 5.9,
+          "road": "Carl Brady Drive",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Alaska West Express (Lynden), 6520 Kulis Drive, Anchorage AK 99502. READ: https://www.lynden.com/awe/about/contact-us/ (address, read 2026-11-30) and https://www.lynden.com/awe/ (read 2026-11-30): \"heavy haul and bulk trucking throughout the United States and Canada, specializing in shipments to and from Alaska\". Position: DERIVED, the centroid of OSM way 1043256985 (Kulis Business Park, the former Kulis Air National Guard Base, landuse=commercial) that Kulis Drive runs through; no OSM object or geocoder match carries the address, so the building is not identified. ASSUMED: machinery, steel and construction freight, as the Fairbanks yard. Not ships_in_state: the page says the company trucks between Alaska, Canada and the lower 48.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 5.9,
+      "turn_level": false
+    },
+    "facility:anchorage-ak-us:terminal:port-of-alaska-ship-creek-industrial-drop": {
+      "city": "anchorage_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Port of Alaska / Ship Creek industrial drop",
+      "role": "terminal",
+      "segments": [
+        {
+          "cue": "Use Arnold Avenue for the local approach.",
+          "miles": 2.8,
+          "road": "Arnold Avenue",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Port of Alaska (Anchorage) industrial / consignee delivery end near the port complex north of downtown / Ship Creek industrial area. Nominatim 'Port of Alaska, Anchorage' 2026-09-24. Delivery end for Anchorage \u2014 not a public truck stop; fuel/parking remains Essential One (~3 spaces).",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.8,
+      "turn_level": false
+    },
+    "facility:anchorage-ak-us:travel_center:essential-one-9250-king-street": {
+      "city": "anchorage_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Essential One (9250 King Street)",
+      "role": "travel_center",
+      "segments": [
+        {
+          "cue": "Use King Street for the local approach.",
+          "miles": 7.1,
+          "road": "King Street",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Essential One / Petro 49 / Shoreside high-flow diesel and cardlock at 9250 King Street, Anchorage AK 99515. Nominatim address geocode 2026-09-24. AllStays lists ~3 truck parking spaces in a dirt lot \u2014 capacity debt recorded honestly; not a large travel center. Anchorage fuel pin for ALCAN Phase B1. company_yard type per FREIGHT_LOCATION_TYPES (no travel_center city location class). Retyped from company_yard to travel_center (ALCAN public lot class).",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 7.1,
+      "turn_level": false
+    },
     "facility:anderson-in-us:company_yard:anderson-company-yard": {
       "city": "anderson_in_us",
       "estimated": true,
@@ -97405,6 +97633,29 @@
       "total_miles": 2.2,
       "turn_level": false
     },
+    "facility:coldfoot-ak-us:travel_center:coldfoot-camp-fuel": {
+      "city": "coldfoot_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Coldfoot Camp Fuel",
+      "role": "travel_center",
+      "segments": [
+        {
+          "cue": "Use Coldfoot Road for the local approach.",
+          "miles": 2.1,
+          "road": "Coldfoot Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Coldfoot Camp amenities page https://www.coldfootcamp.com/amenities confirms gasoline and diesel 24/7. Local Geofabrik Alaska OSM fuel node 410734041 is tagged for diesel/gasoline and large-vehicle access; Overture found the camp nearby, not the exact pump. Parking/capacity are not verified and are not claimed; no cargo roles.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
     "facility:college-station-tx-us:chemical_petroleum_terminal:college-station-energy-terminal": {
       "city": "college_station_tx_us",
       "estimated": true,
@@ -102233,6 +102484,52 @@
       "total_miles": 2.1,
       "turn_level": false
     },
+    "facility:deadhorse-ak-us:cross_dock:carlile-prudhoe-bay-shipping-terminal": {
+      "city": "deadhorse_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Carlile Prudhoe Bay Shipping Terminal",
+      "role": "cross_dock",
+      "segments": [
+        {
+          "cue": "Use Airport Way for the local approach.",
+          "miles": 2.1,
+          "road": "Airport Way",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Carlile Transportation Prudhoe Bay Shipping Terminal, Deadhorse Airport, 500 Airport Way, Prudhoe Bay AK 99734. READ: https://www.carlile.biz/contact-and-terminals/prudhoe-bay/ (FTL, LTL from Fairbanks, heavy haul, laydown yard). Position ASSUMED: the Deadhorse Airport centroid, OSM relation 12543930 (accessed 2026-11-25); no OSM object for the terminal. Ships little, and what it ships goes back down the Dalton: thin_outbound and ships_in_state.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:deadhorse-ak-us:cross_dock:lynden-prudhoe-bay-service-center": {
+      "city": "deadhorse_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Lynden Prudhoe Bay Service Center",
+      "role": "cross_dock",
+      "segments": [
+        {
+          "cue": "Use Airport Way for the local approach.",
+          "miles": 2.1,
+          "road": "Airport Way",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Lynden Transport and Alaska West Express Prudhoe Bay Service Center. READ: https://www.lynden.com/ltia/about/locations/prudhoe-bay/ (mail pouch 340071, Prudhoe Bay AK 99734; no street address). Position ASSUMED: the Deadhorse place centroid, OSM node 150918086 (accessed 2026-11-25). Ships little: thin_outbound and ships_in_state.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
     "facility:dease-lake-bc-ca:company_yard:dease-lake-company-yard": {
       "city": "dease_lake_bc_ca",
       "estimated": true,
@@ -102699,6 +102996,29 @@
         }
       ],
       "source_note": "Representative company terminal or yard for the metro service area. Generated offline as a representative Delta metro-market facility; not a claim about a specific real-world shipper.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:delta-junction-ak-us:travel_center:three-bears-delta-junction": {
+      "city": "delta_junction_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Three Bears Delta Junction",
+      "role": "travel_center",
+      "segments": [
+        {
+          "cue": "Use Richardson Highway for the local approach.",
+          "miles": 2.1,
+          "road": "Richardson Highway",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Three Bears operator page https://threebearsalaska.com/stores/three-bears-delta-junction-2/ confirms public diesel and 24/7 pumps at 2340 Nistler Road. Local Geofabrik Alaska OSM fuel feature 479382014 is nearby but does not tag diesel; Overture did not identify the exact station. Parking/capacity are not verified and are not claimed; no cargo roles.",
       "source_type": "nearest_road_context",
       "target_type": "facility",
       "total_miles": 2.1,
@@ -110084,6 +110404,190 @@
       "total_miles": 2.1,
       "turn_level": false
     },
+    "facility:fairbanks-ak-us:construction_materials_yard:spenard-builders-supply-fairbanks": {
+      "city": "fairbanks_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Spenard Builders Supply Fairbanks",
+      "role": "construction_materials_yard",
+      "segments": [
+        {
+          "cue": "Use Phillips Field Road for the local approach.",
+          "miles": 2.4,
+          "road": "Phillips Field Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Spenard Builders Supply (Builders FirstSource) Fairbanks lumber yard at 2460 Phillips Field Road, Fairbanks AK 99701. Operator: https://www.sbsalaska.com/locations/fairbanks/. Receive-only construction materials (no bulk). ESRI World Imagery export 2026-09-24: large materials yard with stacked wrapped lumber/sheet goods and wide truck aisles at Peger Road / Phillips Field Road.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.4,
+      "turn_level": false
+    },
+    "facility:fairbanks-ak-us:cross_dock:carlile-fairbanks-shipping-terminal": {
+      "city": "fairbanks_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Carlile Fairbanks Shipping Terminal",
+      "role": "cross_dock",
+      "segments": [
+        {
+          "cue": "Use Aurora Drive for the local approach.",
+          "miles": 2.1,
+          "road": "Aurora Drive",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Carlile Transportation Fairbanks Shipping Terminal at 900 Aurora Drive, Fairbanks AK 99709. Operator: https://www.carlile.biz/contact-and-terminals/fairbanks/ (LTL/FTL; Anchorage\u2194Fairbanks 5 days/week). Cross-dock receive+ship; thin_outbound trait keeps ship/origin weight low so inbound outweighs outbound. ESRI World Imagery export 2026-09-24: multi-building terminal yard with dozens of staged vans/containers and trailers at building faces.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:fairbanks-ak-us:cross_dock:lynden-transport-fairbanks-service-center": {
+      "city": "fairbanks_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Lynden Transport Fairbanks Service Center",
+      "role": "cross_dock",
+      "segments": [
+        {
+          "cue": "Use Peger Road for the local approach.",
+          "miles": 2.8,
+          "road": "Peger Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Lynden Transport Fairbanks Service Center, 3001 Peger Road, Fairbanks AK 99709. READ: https://www.lynden.com/ltia/about/locations/fairbanks/ and the Fairbanks departures schedule (Fairbanks to Prudhoe Bay daily, Monday to Friday). Position: OSM way 293807309, the building at that address (address geocode), accessed 2026-11-25. ships_in_state: Fairbanks freight goes on to the Slope and the Interior.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.8,
+      "turn_level": false
+    },
+    "facility:fairbanks-ak-us:cross_dock:sourdough-express-fairbanks-terminal": {
+      "city": "fairbanks_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Sourdough Express Fairbanks Terminal",
+      "role": "cross_dock",
+      "segments": [
+        {
+          "cue": "Use Phillips Field Road for the local approach.",
+          "miles": 2.1,
+          "road": "Phillips Field Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Sourdough Express Fairbanks terminal, 600 Driveway Street, Fairbanks AK 99701. READ: https://sourdoughexpress.com/contact/ and https://sourdoughexpress.com/ (\"From Fairbanks to Anchorage, Homer to Prudhoe Bay\"). Position: OSM way 8961890, the building at that address (address geocode), accessed 2026-11-25. ships_in_state: freight inside Alaska.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:fairbanks-ak-us:retail_distribution:costco-fairbanks-warehouse-1342": {
+      "city": "fairbanks_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Costco Fairbanks Warehouse (#1342)",
+      "role": "retail_distribution",
+      "segments": [
+        {
+          "cue": "Use Bentley Trust Road for the local approach.",
+          "miles": 2.1,
+          "road": "Bentley Trust Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Costco Wholesale warehouse #1342 at 48 College Road, Fairbanks AK 99701-1706. Operator: https://www.costco.com/w/-/ak/fairbanks/1342. Receive-only big-box retail (no outbound ship role). ESRI World Imagery export 2026-09-24: large retail roof with multiple dry vans backed to east loading docks and staged tractors on the north service alley.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:fairbanks-ak-us:retail_distribution:fred-meyer-west-fairbanks": {
+      "city": "fairbanks_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Fred Meyer West Fairbanks",
+      "role": "retail_distribution",
+      "segments": [
+        {
+          "cue": "Use Mitchell Avenue for the local approach.",
+          "miles": 3.8,
+          "road": "Mitchell Avenue",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Fred Meyer West Fairbanks (Kroger) at 3755 Airport Way, Fairbanks AK 99709. Operator store page: https://www.fredmeyer.com/stores/grocery/ak/fairbanks/west-fairbanks/701/00485 (OSM way/116072940 website tag; branch West Fairbanks). Receive-only grocery/retail. ESRI World Imagery export 2026-09-24: roof lettering \"Fred Meyer - Welcome to Fairbanks\"; multiple dry vans at south and west loading docks with truck staging.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 3.8,
+      "turn_level": false
+    },
+    "facility:fairbanks-ak-us:steel_industrial:alaska-west-express-fairbanks": {
+      "city": "fairbanks_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Alaska West Express Fairbanks",
+      "role": "steel_industrial",
+      "segments": [
+        {
+          "cue": "Use Sanduri Street for the local approach.",
+          "miles": 3.0,
+          "road": "Sanduri Street",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Alaska West Express (Lynden), 1095 Sanduri Street, Fairbanks AK 99701. READ: https://www.lynden.com/awe/about/contact-us/ . Position: OSM way 8958852, the building at that address (address geocode), accessed 2026-11-25. ASSUMED: the yard handles flatbed and heavy freight for the oil fields (the type is a stand-in; the page lists the terminal, not its freight). Not ships_in_state since 2026-11-30: READ https://www.lynden.com/awe/ (read 2026-11-30): \"Alaska West Express provides heavy haul and bulk trucking throughout the United States and Canada, specializing in shipments to and from Alaska\", so its freight may leave Alaska by road.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 3.0,
+      "turn_level": false
+    },
+    "facility:fairbanks-ak-us:travel_center:sourdough-fuel-1688-airport-way": {
+      "city": "fairbanks_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Sourdough Fuel (1688 Airport Way)",
+      "role": "travel_center",
+      "segments": [
+        {
+          "cue": "Use Airport Way Frontage Road for the local approach.",
+          "miles": 2.1,
+          "road": "Airport Way Frontage Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Sourdough Fuel at 1688 Airport Way, Fairbanks AK (Slaterville). OSM amenity=fuel pin on the Richardson / Airport Way approach. Stand-in fuel/parking for ALCAN Phase A Fairbanks terminus (through-freight only; Anchorage deferred to Phase B). Retyped from company_yard to travel_center (ALCAN public lot class).",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
     "facility:fairfield-ca-us:cold_storage:fairfield-cold-storage": {
       "city": "fairfield_ca_us",
       "estimated": true,
@@ -112490,6 +112994,29 @@
       "source_type": "nearest_road_context",
       "target_type": "facility",
       "total_miles": 2.3,
+      "turn_level": false
+    },
+    "facility:fort-knox-ak-us:mine_quarry:kinross-fort-knox-mine": {
+      "city": "fort_knox_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Kinross Fort Knox Mine",
+      "role": "mine_quarry",
+      "segments": [
+        {
+          "cue": "Use Fish Creek Road for the local approach.",
+          "miles": 2.1,
+          "road": "Fish Creek Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 599467167 (industrial=mine, resource=gold, operator Kinross Gold Corporation, name Fort Knox Mine) at the end of the Fort Knox Mine Access Road off the Steese Highway, OpenStreetMap planet file of 2026-11-16. Roles assumed for a working open-pit mine and mill: fuel, process chemicals and equipment in; the gold does not leave by truck, so nothing ships.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
       "turn_level": false
     },
     "facility:fort-mcmurray-ab-ca:chemical_petroleum_terminal:suncor-base-plant": {
@@ -115534,6 +116061,52 @@
         }
       ],
       "source_note": "Representative company terminal or yard for the metro service area. Generated offline as a representative Glendive metro-market facility; not a claim about a specific real-world shipper.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:glennallen-ak-us:travel_center:glennallen-fuel-service-glenn-highway": {
+      "city": "glennallen_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Glennallen Fuel & Service (Glenn Highway)",
+      "role": "travel_center",
+      "segments": [
+        {
+          "cue": "Use Glenn Highway (AK 1) for the local approach.",
+          "miles": 2.4,
+          "road": "Glenn Highway (AK 1)",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Glennallen Fuel & Service on the Glenn Highway, Glennallen AK. Nominatim geocode 2026-09-24. Public directories list diesel and ~10 truck parking spaces. Verified alternate Glennallen lot (Hub of Alaska remains primary). Retyped from company_yard to travel_center (ALCAN public lot class).",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.4,
+      "turn_level": false
+    },
+    "facility:glennallen-ak-us:travel_center:hub-of-alaska-glenn-hwy-richardson-hwy": {
+      "city": "glennallen_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Hub of Alaska (Glenn Hwy / Richardson Hwy)",
+      "role": "travel_center",
+      "segments": [
+        {
+          "cue": "Use Glenn Highway (AK 1) for the local approach.",
+          "miles": 2.1,
+          "road": "Glenn Highway (AK 1)",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Hub of Alaska travel center at the Glenn Highway / Richardson Highway junction, Glennallen AK (Unorganized Borough). Nominatim geocode 2026-09-24 (Hub of Alaska, Glenn Highway, Glennallen). Public directories (AllStays / truckstopsandservices) list diesel and ~20\u201325 truck parking spaces. Primary Glennallen fuel/parking pin for ALCAN Phase B1. City location type is company_yard because FREIGHT_LOCATION_TYPES has no travel_center/parking class (same soft type debt as Phase A corridor pins). Retyped from company_yard to travel_center (ALCAN public lot class).",
       "source_type": "nearest_road_context",
       "target_type": "facility",
       "total_miles": 2.1,
@@ -119063,6 +119636,98 @@
       "total_miles": 2.1,
       "turn_level": false
     },
+    "facility:haines-ak-us:cross_dock:alaska-marine-lines-haines": {
+      "city": "haines_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Alaska Marine Lines Haines",
+      "role": "cross_dock",
+      "segments": [
+        {
+          "cue": "Use Union Street for the local approach.",
+          "miles": 2.1,
+          "road": "Union Street",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Alaska Marine Lines (Lynden) Haines Service Center, 758 Union Street, Haines AK 99827. READ: https://www.lynden.com/aml/about/locations/haines/ (address, hours, weekly barge to Seattle, read 2026-11-30; the locations list gives 790 Union Street) and https://www.lynden.com/aml/solutions/southeast-alaska/ (Haines among the barge stops, read 2026-11-30). Position: DERIVED, the centroid of OSM way 8966240 (Union Street, Port Chilkoot); no OSM object or geocoder match carries the address, so the building is not identified. General freight only, as at Skagway. Not ships_in_state: the hinterland of Haines is the Yukon (2026-11-25 ruling).",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:haines-ak-us:food_processor:haines-packing-company": {
+      "city": "haines_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Haines Packing Company",
+      "role": "food_processor",
+      "segments": [
+        {
+          "cue": "Use Mud Bay Road for the local approach.",
+          "miles": 5.9,
+          "road": "Mud Bay Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Haines Packing Company, production at 5 Mile Mud Bay Road, Haines AK 99827. READ: the company page https://www.hainespacking.com/about (a seafood processor in Haines, stores in Haines and Whitehorse, read 2026-11-30); Chilkat Valley News 2016-07-14 (https://www.chilkatvalleynews.com/2016/07/14/cannery-canning-again-on-eve-of-centennial/) puts the Haines Packing plant at Letnikof Cove; Edible Alaska 2025-05-22 on its Whitehorse store. Position: READ OSM way 233001316, the pier at Letnikof Cove (OSM names neither the pier nor the plant). DERIVED: its fish reaches Whitehorse by the Haines Highway, the only road out of Haines. Not ships_in_state: the hinterland of Haines is the Yukon (2026-11-25 ruling). ASSUMED: its fish also reaches the Juneau and Ketchikan stores by the Bellingham ship (2026-12-03); no source says it ships there.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 5.9,
+      "turn_level": false
+    },
+    "facility:haines-ak-us:retail_distribution:howser-s-iga-haines": {
+      "city": "haines_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Howser's IGA Haines",
+      "role": "retail_distribution",
+      "segments": [
+        {
+          "cue": "Use Main Street (AK 7) for the local approach.",
+          "miles": 2.1,
+          "road": "Main Street (AK 7)",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Howser's IGA, the Haines grocery on Main Street. READ: the Haines Convention and Visitors Bureau guides list it, \"Howser's IGA: groceries, produce, dairy, meats, household items\" (Shopping in Haines, https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/hainesak/Shopping_In_Haines_8acf288f-5719-4c7c-a66c-95770a377fc7.pdf) and \"Howsers IGA ... (907) 766-2040\" (Haines Business Hours, https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/hainesak/Haines_Business_Hours_v6_3_24_e501ae33-d1f4-47e2-a9cf-c981260c0eb7.pdf), both read 2026-12-01; no page of the store's own was found. Position: READ, the centroid of OSM way 711548281 (shop=supermarket, name Howsers Iga Supermarket, addr:street Main Street), OpenStreetMap API read 2026-12-01. ASSUMED: it takes groceries and chilled loads by truck off the ferry and the barge; no source says how its freight arrives. Receive-only (no outbound ship role).",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:haines-ak-us:travel_center:delta-western-haines": {
+      "city": "haines_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Delta Western Haines",
+      "role": "travel_center",
+      "segments": [
+        {
+          "cue": "Use Spruce Grove Road for the local approach.",
+          "miles": 2.1,
+          "road": "Spruce Grove Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap node 2058194642 (amenity=fuel, fuel:diesel=yes, name Delta Western, checked 2026-07-10), OpenStreetMap planet file of 2026-11-16. Diesel is read; truck parking and tractor-trailer access are not claimed.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
     "facility:haines-junction-yt-ca:travel_center:north-60-petro-express": {
       "city": "haines_junction_yt_ca",
       "estimated": true,
@@ -121140,6 +121805,29 @@
       "total_miles": 2.4,
       "turn_level": false
     },
+    "facility:healy-ak-us:travel_center:fisher-fuel-parks-highway-mm-249-5": {
+      "city": "healy_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Fisher Fuel (Parks Highway MM 249.5)",
+      "role": "travel_center",
+      "segments": [
+        {
+          "cue": "Use Dry Creek Road for the local approach.",
+          "miles": 2.1,
+          "road": "Dry Creek Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Fisher Fuel at Parks Highway MM 249.5, Healy AK 99743. Coordinates from truckstopsandservices.com directory map pin (63.875976, -149.01869), cross-checked to MM 249.5 / AllStays / GasBuddy listings 2026-09-24. Diesel; AllStays lists ~3 truck parking spaces \u2014 capacity recorded honestly, not inflated. Thin pass-through fuel pin only; Healy is not a job-board market. company_yard type per FREIGHT_LOCATION_TYPES (no travel_center city location class). Retyped from company_yard to travel_center (ALCAN public lot class).",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
     "facility:hearst-on-ca:cold_storage:hearst-cold-storage": {
       "city": "hearst_on_ca",
       "estimated": true,
@@ -121342,6 +122030,52 @@
         }
       ],
       "source_note": "Representative rail/intermodal ramp; guided by FAF all-mode freight flow framing. Generated offline as a representative Hearst metro-market facility; not a claim about a specific real-world shipper.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:hearst-on-ca:lumber_paper:columbia-forest-products-hearst-plywood-mill-225-prince-street-east": {
+      "city": "hearst_on_ca",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Columbia Forest Products Hearst Plywood Mill (225 Prince Street East)",
+      "role": "lumber_paper",
+      "segments": [
+        {
+          "cue": "Use 3 Street for the local approach.",
+          "miles": 2.1,
+          "road": "3 Street",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: Columbia Forest Products' Hearst mill (Levesque Plywood Limited) at 225 Prince Street, Hearst ON, decorative hardwood plywood (https://www.columbiaforestproducts.com/mills/hearst-mill, read 2026-12-09; Environmental Registry of Ontario, Levesque Plywood Limited air approval at 225 Prince Street East, decision 2023-01-25, https://ero.ontario.ca/node/9141). Listed as licensed facility 3404, Levesque Plywood Limited, Hearst, veneer, in the Ontario Ministry of Natural Resources, Ontario forest industry at a glance map (licensed facilities, 2026-09-09, https://ontario.ca/files/2026-09/mnr-ontario-forest-industry-at-a-glance-map-en-2026-09-09.pdf). Pin is the centre of OpenStreetMap way 240207952 (landuse=industrial, 17.6 ha, no name) on Prince Street east of the CanVec address node for 300 Prince Street, OpenStreetMap planet 2026-11-30. Receives resin and coatings as chemicals: assumed.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:hearst-on-ca:lumber_paper:greenfirst-hearst-sawmill-67-fontaine-drive": {
+      "city": "hearst_on_ca",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "GreenFirst Hearst Sawmill (67 Fontaine Drive)",
+      "role": "lumber_paper",
+      "segments": [
+        {
+          "cue": "Use Fontaine Drive for the local approach.",
+          "miles": 2.1,
+          "road": "Fontaine Drive",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: GreenFirst Forest Products' Hearst sawmill at 67 Fontaine Drive, Hearst ON P0L 1N0 (GreenFirst contact page, https://greenfirst.ca/about-us/contact-us/, read 2026-12-09; Environmental Registry of Ontario notice 019-5127, a sawmill producing dimensional softwood lumber, decision 2023-11-28, https://ero.ontario.ca/notice/019-5127). Listed as licensed facility 3406, GreenFirst Forest Products (QC) Inc., Hearst, large sawmill, in the Ontario Ministry of Natural Resources, Ontario forest industry at a glance map (licensed facilities, 2026-09-09, https://ontario.ca/files/2026-09/mnr-ontario-forest-industry-at-a-glance-map-en-2026-09-09.pdf). Status: GreenFirst curtailed the mill from 22 December 2025 to 9 January 2026 (GreenFirst release, Business Wire, 2025-12-19); no later closure was found on 2026-12-09. Pin is the centre of OpenStreetMap way 240207699 (landuse=industrial, 51 ha, no name) on Fontaine Drive between the CanVec address nodes for 34 and 148 Fontaine Drive, OpenStreetMap planet 2026-11-30.",
       "source_type": "nearest_road_context",
       "target_type": "facility",
       "total_miles": 2.1,
@@ -122543,6 +123277,52 @@
         }
       ],
       "source_note": "Representative company terminal or yard for the metro service area. Generated offline as a representative Holbrook metro-market facility; not a claim about a specific real-world shipper.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:homer-ak-us:terminal:port-of-homer-deep-water-freight-dock": {
+      "city": "homer_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Port of Homer Deep Water Freight Dock",
+      "role": "terminal",
+      "segments": [
+        {
+          "cue": "Use Freight Dock Road for the local approach.",
+          "miles": 6.2,
+          "road": "Freight Dock Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "City of Homer page https://www.cityofhomer-ak.gov/port/deep-water-dock-scheduling identifies the Deep Water Dock as the Freight Dock at 4667 Freight Dock Road and publishes dockage, berth, depth, and crane details; official city dock material gives 59\u00b036\u203225\u2033N, 151\u00b025\u203240\u2033W. Local OSM contains Freight Dock Road but no exact berth feature; Overture returned Port & Harbor records but no exact freight dock. General freight only, from the official Freight Dock designation; no commodity classes inferred. ships_in_state: DERIVED from the site's kind (a freight dock in Alaska ships what was landed or made for Alaska; director ruling 2026-11-25).",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 6.2,
+      "turn_level": false
+    },
+    "facility:homer-ak-us:travel_center:essential-one-homer": {
+      "city": "homer_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Essential One Homer",
+      "role": "travel_center",
+      "segments": [
+        {
+          "cue": "Use Poopdeck Street for the local approach.",
+          "miles": 2.1,
+          "road": "Poopdeck Street",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Shoreside Petroleum operator page https://www.shoresidepetroleum.com/fuel-stations/essential-one-homer confirms gasoline and diesel at 94 Sterling Highway; coordinates are read from the operator page\u2019s embedded map. Local OSM and the filtered Overture search did not identify the exact fuel point. Parking/capacity are not verified and are not claimed; no cargo roles.",
       "source_type": "nearest_road_context",
       "target_type": "facility",
       "total_miles": 2.1,
@@ -127349,6 +128129,121 @@
       "total_miles": 2.1,
       "turn_level": false
     },
+    "facility:juneau-ak-us:construction_materials_yard:the-home-depot-juneau-5201-commercial-boulevard": {
+      "city": "juneau_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "The Home Depot Juneau (5201 Commercial Boulevard)",
+      "role": "construction_materials_yard",
+      "segments": [
+        {
+          "cue": "Use Anka Street for the local approach.",
+          "miles": 5.8,
+          "road": "Anka Street",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "The Home Depot store 8939 at 5201 Commercial Boulevard, Juneau AK 99801. READ: Andersen Windows dealer locator https://locations.andersenwindows.com/united-states/ak/juneau/8939-home-depot/90632 (the address), read 2026-12-09. Position: READ, the centroid of OpenStreetMap way 450914935 (shop=doityourself, name The Home Depot), OpenStreetMap planet 2026-11-30. Receives building materials and lumber; ships nothing. Valley Lumber (now owned by Don Abel Building Supply, Juneau Empire 2018-09-19) is mapped too (OSM way 336469511) but no current page gives its address beyond a dealer listing, so it is left out.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 5.8,
+      "turn_level": false
+    },
+    "facility:juneau-ak-us:food_processor:alaska-glacier-seafoods-juneau": {
+      "city": "juneau_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Alaska Glacier Seafoods Juneau",
+      "role": "food_processor",
+      "segments": [
+        {
+          "cue": "Use Glacier Highway (AK 7) for the local approach.",
+          "miles": 14.1,
+          "road": "Glacier Highway (AK 7)",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Alaska Glacier Seafoods, 13555 Glacier Highway, Juneau. READ: AIDEA's account of the plant (https://aidea.org/Programs/Loan-Participation/Success-Stories/Alaska-Glacier-Seafoods-Juneau: 'a processing plant that is owned and operated by the Erickson Family in Juneau', 'a waterfront processing plant', product in 'container vans being shipped around the world'), the ADF&G 2026 map of Southeast shore-based processors (registered at Juneau), and the street address from its MapQuest listing, all read 2026-12-03. Position: READ, the centroid of OSM way 641884556 (building, name Alaska Glacier Seafoods), OpenStreetMap API read 2026-12-03. DERIVED: its product leaves Juneau by ship, so it ships out of state; not ships_in_state.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 14.1,
+      "turn_level": false
+    },
+    "facility:juneau-ak-us:retail_distribution:fred-meyer-juneau": {
+      "city": "juneau_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Fred Meyer Juneau",
+      "role": "retail_distribution",
+      "segments": [
+        {
+          "cue": "Use Glacier Highway for the local approach.",
+          "miles": 8.2,
+          "road": "Glacier Highway",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Fred Meyer, 8181 Glacier Highway, Juneau. READ: OSM way 336469524 (shop=supermarket, brand Fred Meyer, 8181 Glacier Highway, website https://www.fredmeyer.com/stores/grocery/ak/juneau/juneau/701/00158), OpenStreetMap API read 2026-12-03; position the way's centroid. ASSUMED: it takes groceries and chilled loads by truck off the ferry and the barge. Receive-only.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 8.2,
+      "turn_level": false
+    },
+    "facility:juneau-ak-us:retail_distribution:safeway-juneau": {
+      "city": "juneau_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Safeway Juneau",
+      "role": "retail_distribution",
+      "segments": [
+        {
+          "cue": "Use Riverside Drive for the local approach.",
+          "miles": 10.0,
+          "road": "Riverside Drive",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Safeway, 3033 Vintage Boulevard, Juneau. READ: the store page https://local.safeway.com/safeway/ak/juneau/3033-vintage-blvd.html (grocery, near Vintage Boulevard and Riverside Drive, read 2026-12-03). Position: READ, the centroid of OSM way 132188813 (shop=supermarket, brand Safeway, 3033 Vintage Boulevard), OpenStreetMap API read 2026-12-03. ASSUMED: it takes groceries and chilled loads by truck off the ferry and the barge; no source says how its freight arrives. Receive-only.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 10.0,
+      "turn_level": false
+    },
+    "facility:juneau-ak-us:travel_center:safeway-fuel-station-juneau": {
+      "city": "juneau_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Safeway Fuel Station Juneau",
+      "role": "travel_center",
+      "segments": [
+        {
+          "cue": "Use Vintage Boulevard for the local approach.",
+          "miles": 10.0,
+          "road": "Vintage Boulevard",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: the station's page https://local.fuel.safeway.com/safeway/ak/juneau/3037-vintage-blvd.html lists Diesel among its fuel services (read 2026-12-03). Position: READ, the centroid of OSM way 132188812 (amenity=fuel, brand Safeway, 3033 Vintage Boulevard), OpenStreetMap API read 2026-12-03. Diesel is read; truck parking and tractor-trailer access are not claimed.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 10.0,
+      "turn_level": false
+    },
     "facility:kalamazoo-mi-us:automotive_plant:kalamazoo-auto-assembly-supplier-park": {
       "city": "kalamazoo_mi_us",
       "estimated": true,
@@ -128381,6 +129276,52 @@
       "total_miles": 2.8,
       "turn_level": false
     },
+    "facility:kapuskasing-on-ca:lumber_paper:greenfirst-kapuskasing-sawmill-1-government-road": {
+      "city": "kapuskasing_on_ca",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "GreenFirst Kapuskasing Sawmill (1 Government Road)",
+      "role": "lumber_paper",
+      "segments": [
+        {
+          "cue": "Use Millview Road for the local approach.",
+          "miles": 2.1,
+          "road": "Millview Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: GreenFirst Forest Products' Kapuskasing sawmill at 1 Government Road, Kapuskasing ON P5N 2Y2 (GreenFirst contact page, https://greenfirst.ca/about-us/contact-us/, read 2026-12-09; Environmental Registry of Ontario, a sawmill producing dimensional softwood lumber, proposal posted 2026-02-17, https://ero.ontario.ca/node/15488). Listed as licensed facility 3521, GreenFirst Forest Products (QC) Inc., Kapuskasing, large sawmill, in the Ontario Ministry of Natural Resources, Ontario forest industry at a glance map (licensed facilities, 2026-09-09, https://ontario.ca/files/2026-09/mnr-ontario-forest-industry-at-a-glance-map-en-2026-09-09.pdf). Pin is the centre of OpenStreetMap way 653890623 (landuse=industrial, 254 ha, no name), the mill complex the sawmill shares with Kap Paper, OpenStreetMap planet 2026-11-30.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:kapuskasing-on-ca:lumber_paper:kap-paper-mill-1-government-road": {
+      "city": "kapuskasing_on_ca",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Kap Paper Mill (1 Government Road)",
+      "role": "lumber_paper",
+      "segments": [
+        {
+          "cue": "Use Millview Road for the local approach.",
+          "miles": 2.1,
+          "road": "Millview Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: Kap Paper Inc., a thermo-mechanical pulping newsprint mill at 1 Government Road, Kapuskasing ON (Environmental Registry of Ontario notice, decision posted 2026-10-13, https://ero.ontario.ca/node/15485). Listed as licensed facility 3506, Kap Paper Inc., Kapuskasing, paper, in the Ontario Ministry of Natural Resources, Ontario forest industry at a glance map (licensed facilities, 2026-09-09, https://ontario.ca/files/2026-09/mnr-ontario-forest-industry-at-a-glance-map-en-2026-09-09.pdf). Status: the mill idled in late 2025 and was running and cash-positive in July 2026 (CTV News Northern Ontario, 2026-07-20, https://www.ctvnews.ca/northern-ontario/video/2026/07/20/kap-paper-mill-now-cashpositive-eyes-mdf-pivot/). Pin is the centre of OpenStreetMap way 313142419 (building=industrial, 55,100 square metres, no name) inside the mill complex, OpenStreetMap planet 2026-11-30. Receives lime and process chemicals: read from the same notice's list of emission sources (lime handling, liquid storage).",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
     "facility:kapuskasing-on-ca:manufacturing_plant:kapuskasing-manufacturing-plant": {
       "city": "kapuskasing_on_ca",
       "estimated": true,
@@ -128942,6 +129883,52 @@
       "total_miles": 3.8,
       "turn_level": false
     },
+    "facility:kenai-ak-us:cross_dock:carlile-kenai-shipping-terminal": {
+      "city": "kenai_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Carlile Kenai Shipping Terminal",
+      "role": "cross_dock",
+      "segments": [
+        {
+          "cue": "Use Bridge Access Road for the local approach.",
+          "miles": 2.1,
+          "road": "Bridge Access Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Carlile operator page https://www.carlile.biz/contact-and-terminals/kenai/ confirms 1216 Bridge Access Road and freight receiving, storage, distribution, FTL and LTL service. Local Geofabrik Alaska OSM building way 424614663 matches the address/name; Overture also returned Carlile at that address. General freight only; no unsupported cargo classes inferred. ships_in_state: DERIVED from the site's kind (a carrier terminal in Alaska ships what was landed or made for Alaska; director ruling 2026-11-25).",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:kenai-ak-us:food_processor:inlet-fish-producers-kenai": {
+      "city": "kenai_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Inlet Fish Producers Kenai",
+      "role": "food_processor",
+      "segments": [
+        {
+          "cue": "Use Cannery Road for the local approach.",
+          "miles": 2.1,
+          "road": "Cannery Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "North Pacific Seafoods operator page https://www.northpacificseafoods.com/inlet-fish-producers.html (accessed 2026-10-07) runs its Kenai River salmon plant as Inlet Fish Producers, bought in 2015 (Marubeni release https://www.marubeni.com/en/news/2015/release/20150701e.pdf, 2000 Columbia Street). Position read from the screened local Geofabrik Alaska OSM endpoint way 428367909. The parent company's current ownership is unverified, so the plant carries its operating name. Roles derived: a salmon plant ships chilled and canned product and receives general supplies; no farm or grain roles.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
     "facility:kenora-on-ca:cold_storage:kenora-cold-storage": {
       "city": "kenora_on_ca",
       "estimated": true,
@@ -128988,24 +129975,24 @@
       "total_miles": 2.4,
       "turn_level": false
     },
-    "facility:kenora-on-ca:cross_dock:kenora-cross-dock": {
+    "facility:kenora-on-ca:cross_dock:gardewine-kenora-terminal-912-fifth-street-south": {
       "city": "kenora_on_ca",
       "estimated": true,
       "fallback": true,
       "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
       "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
-      "name": "Kenora Cross-Dock",
+      "name": "Gardewine Kenora Terminal (912 Fifth Street South)",
       "role": "cross_dock",
       "segments": [
         {
-          "cue": "Use a service road for the local approach.",
+          "cue": "Use Highway 17 (17) for the local approach.",
           "miles": 2.1,
-          "road": "a service road",
+          "road": "Highway 17 (17)",
           "speed_mph": 25.0,
           "turn_deg": 0.0
         }
       ],
-      "source_note": "Representative cross-dock facility; guided by FAF metro logistics and border/gateway flows. Generated offline as a representative Kenora metro-market facility; not a claim about a specific real-world shipper.",
+      "source_note": "Read: Gardewine's Kenora terminal at 912 Fifth Street South, Kenora ON P9N 1L8 (Gardewine contact page, https://gardewine.com/contact-us/, read 2026-12-09). Pin is OpenStreetMap node 1410097864, the CanVec address for 924 5th Street South, the next lot on the block (OpenStreetMap planet 2026-11-30); 912 itself is not mapped, so the pin is derived from the neighbouring address. General freight and retail only.",
       "source_type": "nearest_road_context",
       "target_type": "facility",
       "total_miles": 2.1,
@@ -129147,6 +130134,29 @@
       "source_type": "nearest_road_context",
       "target_type": "facility",
       "total_miles": 2.5,
+      "turn_level": false
+    },
+    "facility:kenora-on-ca:lumber_paper:weyerhaeuser-kenora-timberstrand-mill-1000-jones-road": {
+      "city": "kenora_on_ca",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Weyerhaeuser Kenora TimberStrand Mill (1000 Jones Road)",
+      "role": "lumber_paper",
+      "segments": [
+        {
+          "cue": "Use Jones Road for the local approach.",
+          "miles": 6.9,
+          "road": "Jones Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: Weyerhaeuser's TimberStrand laminated strand lumber mill at 1000 Jones Road, Kenora ON (Weyerhaeuser, 'Kenora, Ontario, TimberStrand LSL Mill Celebrates 10th Anniversary', https://www.weyerhaeuser.com/blog/weyerhaeusers-kenora-ontario-timberstrand-lsl-mill-celebrates-10-th-anniversary/, read 2026-12-09); listed as licensed facility 1422, Weyerhaeuser Company Ltd., Kenora, laminated strand board, in the Ontario Ministry of Natural Resources, Ontario forest industry at a glance map (licensed facilities, 2026-09-09, https://ontario.ca/files/2026-09/mnr-ontario-forest-industry-at-a-glance-map-en-2026-09-09.pdf). Pin is the centre of OpenStreetMap way 246374111 (building=industrial, 37,600 square metres, no name), 560 m from the CanVec address node 1412371503 for 1000 Jones Road, OpenStreetMap planet 2026-11-30. Derived: the building is taken as the mill because it is the only large industrial building at that address. Receives resin as chemicals: assumed.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 6.9,
       "turn_level": false
     },
     "facility:kenora-on-ca:manufacturing_plant:kenora-manufacturing-plant": {
@@ -129792,6 +130802,98 @@
         }
       ],
       "source_note": "Representative grocery and retail DC; guided by FAF commodity and metro-market framing. Generated offline as a representative Kerrville metro-market facility; not a claim about a specific real-world shipper.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:ketchikan-ak-us:construction_materials_yard:madison-lumber-and-hardware": {
+      "city": "ketchikan_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Madison Lumber and Hardware",
+      "role": "construction_materials_yard",
+      "segments": [
+        {
+          "cue": "Use Madison Street for the local approach.",
+          "miles": 2.1,
+          "road": "Madison Street",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Madison Lumber & Hardware, Inc., 2557 Tongass Avenue, Ketchikan. READ: its contact page https://www.madisonlumber.com/contact (the address) and home page ('the premier building material dealer in southeast Alaska'), read 2026-12-03. Position: READ, the centroid of OSM way 893659452 (shop=hardware, 2557 Tongass Avenue), OpenStreetMap API read 2026-12-03. Receives building materials and lumber; ships nothing.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:ketchikan-ak-us:food_processor:silver-bay-seafoods-ketchikan": {
+      "city": "ketchikan_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Silver Bay Seafoods Ketchikan",
+      "role": "food_processor",
+      "segments": [
+        {
+          "cue": "Use Stedman Street (AK 7) for the local approach.",
+          "miles": 2.1,
+          "road": "Stedman Street (AK 7)",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Silver Bay Seafoods' Ketchikan plant, bought from Trident Seafoods. READ: Trident's release of 24 April 2024 (https://tridentseafoods.com/about-us/news/silver-bay-seafoods-finalizes-acquisition-of-tridents-ketchikan-plant: 'officially closed Silver Bay Seafoods' acquisition of Trident's Ketchikan processing facility'), KRBD 2024-04-25 ('entirely dedicated to processing salmon'), and the ADF&G 2026 map of Southeast shore-based processors (Silver Bay Seafoods registered at Ketchikan), all read 2026-12-03. Position: READ, the centroid of OSM way 180970103, the plant's pier, still named Trident Seafoods in OSM, on Stedman Street, OpenStreetMap API read 2026-12-03. DERIVED: its frozen salmon leaves Ketchikan by ship; not ships_in_state.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:ketchikan-ak-us:retail_distribution:safeway-ketchikan": {
+      "city": "ketchikan_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Safeway Ketchikan",
+      "role": "retail_distribution",
+      "segments": [
+        {
+          "cue": "Use Sea Level Drive for the local approach.",
+          "miles": 2.1,
+          "road": "Sea Level Drive",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Safeway, 2417 Tongass Avenue, Ketchikan. READ: the store page https://local.safeway.com/safeway/ak/ketchikan/2417-tongass-ave.html (grocery, read 2026-12-03). Position: READ, the centroid of OSM way 132190459 (shop=supermarket, brand Safeway, 2417 Tongass Avenue), OpenStreetMap API read 2026-12-03. ASSUMED: it takes groceries and chilled loads by truck off the ferry and the barge. Receive-only.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:ketchikan-ak-us:travel_center:safeway-fuel-station-ketchikan": {
+      "city": "ketchikan_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Safeway Fuel Station Ketchikan",
+      "role": "travel_center",
+      "segments": [
+        {
+          "cue": "Use Harbor Parking Road for the local approach.",
+          "miles": 2.1,
+          "road": "Harbor Parking Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: the station's page https://local.fuel.safeway.com/safeway/ak/ketchikan/2465-tongass-ave.html, 'Safeway Fuel Station Tongass Ave', 2465 Tongass Ave, lists Diesel among its fuel services (read 2026-12-03). Position: READ, the centroid of OSM way 132190458 (amenity=fuel, brand Safeway), OpenStreetMap API read 2026-12-03. Diesel is read; truck parking and tractor-trailer access are not claimed.",
       "source_type": "nearest_road_context",
       "target_type": "facility",
       "total_miles": 2.1,
@@ -150007,6 +151109,29 @@
       "total_miles": 2.1,
       "turn_level": false
     },
+    "facility:nenana-ak-us:company_yard:nenana-parks-highway-pass-through-stand-in": {
+      "city": "nenana_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Nenana Parks Highway pass-through stand-in",
+      "role": "company_yard",
+      "segments": [
+        {
+          "cue": "Use A Street for the local approach.",
+          "miles": 2.1,
+          "road": "A Street",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Nenana AK Parks Highway pass-through stand-in. No verified public tractor-stop pin: A-Frame SVC / Parks fuel remains unverified for diesel AND tractor parking (ALCAN Phase B plan). Do not invent parking capacity. Not a job-board market. ships_in_state: DERIVED from the site's kind (a company yard in Alaska ships what was landed or made for Alaska; director ruling 2026-11-25).",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
     "facility:nephi-ut-us:company_yard:nephi-company-yard": {
       "city": "nephi_ut_us",
       "estimated": true,
@@ -152246,6 +153371,29 @@
       "total_miles": 2.3,
       "turn_level": false
     },
+    "facility:nikiski-ak-us:chemical_petroleum_terminal:marathon-kenai-refinery": {
+      "city": "nikiski_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Marathon Kenai Refinery",
+      "role": "chemical_petroleum_terminal",
+      "segments": [
+        {
+          "cue": "Use Tesoro Road for the local approach.",
+          "miles": 3.6,
+          "road": "Tesoro Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 573930303 (industrial=refinery, name Kenai Refinery, operator Marathon Petroleum) at Port Nikiski on the Kenai Spur Highway, OpenStreetMap planet file of 2026-11-16; Marathon Petroleum lists Kenai, Alaska among its refineries at 68,000 barrels a day (https://www.marathonpetroleum.com/Operations/Refining/, read 2026-11-22). Position is the centre of the mapped site. Roles derived: bulk fuel out by truck, general supplies in. ships_in_state: DERIVED from the site's kind (a refinery in Alaska ships what was landed or made for Alaska; director ruling 2026-11-25).",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 3.6,
+      "turn_level": false
+    },
     "facility:nipigon-on-ca:cold_storage:nipigon-cold-storage": {
       "city": "nipigon_on_ca",
       "estimated": true,
@@ -153633,6 +154781,29 @@
         }
       ],
       "source_note": "Union Pacific Bailey Yard, the world's largest railroad classification yard (~2,850 acres, 10,000 cars/day).",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:north-pole-ak-us:chemical_petroleum_terminal:petro-star-north-pole-refinery": {
+      "city": "north_pole_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Petro Star North Pole Refinery",
+      "role": "chemical_petroleum_terminal",
+      "segments": [
+        {
+          "cue": "Use Energy Way for the local approach.",
+          "miles": 2.1,
+          "road": "Energy Way",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 743711655 (industrial=refinery, name Petro Star Refinery) south of North Pole, OpenStreetMap planet file of 2026-11-16; Petro Star names its refineries in North Pole and Valdez and says the North Pole refinery makes heating oil, jet fuel and diesel (https://www.petrostar.com/locations, read 2026-11-22). Position is the centre of the mapped site. Roles derived: bulk fuel out by truck, general supplies in; crude arrives by pipeline, so no crude role. ships_in_state: DERIVED from the site's kind (a refinery in Alaska ships what was landed or made for Alaska; director ruling 2026-11-25).",
       "source_type": "nearest_road_context",
       "target_type": "facility",
       "total_miles": 2.1,
@@ -157825,6 +158996,29 @@
         }
       ],
       "source_note": "Representative company terminal or yard for the metro service area. Generated offline as a representative Palm Coast metro-market facility; not a claim about a specific real-world shipper.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:palmer-ak-us:company_yard:mat-su-valley-freight-stand-in-palmer": {
+      "city": "palmer_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Mat-Su Valley freight stand-in (Palmer)",
+      "role": "company_yard",
+      "segments": [
+        {
+          "cue": "Use South Valley Way for the local approach.",
+          "miles": 2.1,
+          "road": "South Valley Way",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Palmer AK Mat-Su market stand-in yard. No verified public tractor-stop pin: Palmer Chevron on Glenn (~MP 42) remains unverified for diesel AND tractor parking (ALCAN Phase B plan). Do not invent parking capacity. City is the sole Mat-Su market node on B1. ships_in_state: DERIVED from the site's kind (a company yard in Alaska ships what was landed or made for Alaska; director ruling 2026-11-25).",
       "source_type": "nearest_road_context",
       "target_type": "facility",
       "total_miles": 2.1,
@@ -162120,6 +163314,29 @@
         }
       ],
       "source_note": "Representative manufacturing plant; guided by FAF manufacturing-sector freight framing. Generated offline as a representative Port Huron metro-market facility; not a claim about a specific real-world shipper.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:port-mackenzie-ak-us:port:port-mackenzie": {
+      "city": "port_mackenzie_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Port MacKenzie",
+      "role": "port",
+      "segments": [
+        {
+          "cue": "Use Don Young Road for the local approach.",
+          "miles": 2.1,
+          "road": "Don Young Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap relation 16916230 (industrial=port, port=cargo, port:type=deep_water, name Port Mackenzie) on Knik Arm, OpenStreetMap planet file of 2026-11-16. Roles assumed from a deep-water bulk port with no published cargo list read: aggregate and construction material both ways, steel and pipe in; no container or food roles claimed. ships_in_state: DERIVED from the site's kind (a port in Alaska ships what was landed or made for Alaska; director ruling 2026-11-25).",
       "source_type": "nearest_road_context",
       "target_type": "facility",
       "total_miles": 2.1,
@@ -176698,6 +177915,98 @@
       "total_miles": 2.1,
       "turn_level": false
     },
+    "facility:seward-ak-us:food_processor:silver-bay-seafoods-seward": {
+      "city": "seward_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Silver Bay Seafoods Seward",
+      "role": "food_processor",
+      "segments": [
+        {
+          "cue": "Use Port Avenue for the local approach.",
+          "miles": 2.1,
+          "road": "Port Avenue",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Silver Bay Seafoods operator page https://www.silverbayseafoods.com/operations/southcentral (accessed 2026-10-07) lists its Seward salmon plant at 601 Port Avenue. The plant passed from Icicle Seafoods to OBI Seafoods in 2020, and Silver Bay bought out OBI in March 2025 (SeafoodSource, 2025-03-19, https://www.seafoodsource.com/news/business-finance/silver-bay-seafoods-acquires-remaining-stake-in-obi-from-cooke-subsidiary). Position read from the screened local Geofabrik Alaska OSM endpoint way 438353031, still tagged with the former Icicle name. Roles derived: a salmon plant ships chilled and canned product and receives general supplies; no farm or grain roles.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:seward-ak-us:intermodal_ramp:alaska-railroad-seward-yard": {
+      "city": "seward_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Alaska Railroad Seward Yard",
+      "role": "intermodal_ramp",
+      "segments": [
+        {
+          "cue": "Use Leirer Road for the local approach.",
+          "miles": 2.4,
+          "road": "Leirer Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Alaska Railroad Seward rail yard behind the freight dock: position read from the screened local Geofabrik Alaska OSM railway-land endpoint way 464455056 (\"Seward Yard\"); the Alaska Railroad 2024 Seward Freight Dock Expansion fact sheet https://www.alaskarailroad.com/sites/default/files/FCTSHT_2024_Seward_Freight_Dock_Expansion_FactSheet.pdf documents rail cargo transfer there. Container and general roles only; automotive, retail and parcel template roles are not claimed. ships_in_state: DERIVED from the site's kind (a rail yard in Alaska ships what was landed or made for Alaska; director ruling 2026-11-25).",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.4,
+      "turn_level": false
+    },
+    "facility:seward-ak-us:terminal:alaska-railroad-seward-freight-dock": {
+      "city": "seward_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Alaska Railroad Seward Freight Dock",
+      "role": "terminal",
+      "segments": [
+        {
+          "cue": "Use Port Avenue for the local approach.",
+          "miles": 2.1,
+          "road": "Port Avenue",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Alaska Railroad 2024 Seward Freight Dock Expansion fact sheet https://www.alaskarailroad.com/sites/default/files/FCTSHT_2024_Seward_Freight_Dock_Expansion_FactSheet.pdf documents cargo staging/transfer and roll-on/roll-off freight operations. The berth location is matched to local Geofabrik Alaska OSM freight-dock track features 1157424039 and 1157424040; Overture did not return an exact dock. General freight roles only. ships_in_state: DERIVED from the site's kind (a freight dock in Alaska ships what was landed or made for Alaska; director ruling 2026-11-25).",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:seward-ak-us:travel_center:essential-one-seward": {
+      "city": "seward_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Essential One Seward",
+      "role": "travel_center",
+      "segments": [
+        {
+          "cue": "Use Bear Drive for the local approach.",
+          "miles": 2.1,
+          "road": "Bear Drive",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Shoreside Petroleum operator page https://www.shoresidepetroleum.com/fuel-stations/essential-one-seward confirms gasoline and diesel at 1801 Seward Highway. Local Geofabrik Alaska OSM way 1306965054 matches the diesel/gasoline station and large-vehicle access; Overture did not return an exact fuel point. Parking/capacity are not verified and are not claimed; no cargo roles.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
     "facility:sheboygan-wi-us:cold_storage:sheboygan-cold-storage": {
       "city": "sheboygan_wi_us",
       "estimated": true,
@@ -178157,6 +179466,75 @@
       "total_miles": 2.1,
       "turn_level": false
     },
+    "facility:skagway-ak-us:chemical_petroleum_terminal:petro-marine-services-skagway": {
+      "city": "skagway_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Petro Marine Services Skagway",
+      "role": "chemical_petroleum_terminal",
+      "segments": [
+        {
+          "cue": "Use Terminal Way for the local approach.",
+          "miles": 2.1,
+          "road": "Terminal Way",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 280302361 (building=industrial, name Petro Marine Services) beside the waterfront tank farm (storage tank ways 280302366 to 280302369), OpenStreetMap planet file of 2026-11-16; Petro Marine Services lists its Skagway Plant and Marina at 10 Terminal Road (https://petromarineservices.com/plants-marinas, read 2026-11-22). Roles derived: bulk fuel comes in by sea and leaves by truck.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:skagway-ak-us:cross_dock:alaska-marine-lines-skagway": {
+      "city": "skagway_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Alaska Marine Lines Skagway",
+      "role": "cross_dock",
+      "segments": [
+        {
+          "cue": "Use Terminal Way for the local approach.",
+          "miles": 2.1,
+          "road": "Terminal Way",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: OpenStreetMap way 244181925 (building=industrial, name Alaska Marine Lines) at the Skagway waterfront, OpenStreetMap planet file of 2026-11-16; Alaska Marine Lines, a Lynden company, names Skagway among its Southeast Alaska barge stops (https://www.lynden.com/aml/solutions/southeast-alaska/, read 2026-11-22). General freight only.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:skagway-ak-us:retail_distribution:fairway-skagway": {
+      "city": "skagway_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Fairway Skagway",
+      "role": "retail_distribution",
+      "segments": [
+        {
+          "cue": "Use 4th Avenue for the local approach.",
+          "miles": 2.1,
+          "road": "4th Avenue",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Fairway, 377 State Street, Skagway AK 99840, run by the Alaska Commercial Company since 2021. READ: the company's store page https://alaskacommercial.com/stores/skagway/ (name and address, read 2026-12-01). Position: READ, the centroid of OSM way 175945227 (shop=supermarket, name Alaska Commercial Company, addr:street State Street), OpenStreetMap API read 2026-12-01. ASSUMED: it takes groceries and chilled loads by truck off the ferry and the barge; no source says how its freight arrives. Receive-only (no outbound ship role).",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
     "facility:slave-lake-ab-ca:company_yard:slave-lake-company-yard": {
       "city": "slave_lake_ab_ca",
       "estimated": true,
@@ -178453,6 +179831,29 @@
       "source_type": "nearest_road_context",
       "target_type": "facility",
       "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:soldotna-ak-us:travel_center:essential-one-soldotna": {
+      "city": "soldotna_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Essential One Soldotna",
+      "role": "travel_center",
+      "segments": [
+        {
+          "cue": "Use Bye Way for the local approach.",
+          "miles": 4.0,
+          "road": "Bye Way",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Shoreside Petroleum operator page https://www.shoresidepetroleum.com/fuel-stations/essential-one-soldotna confirms gasoline and diesel at 43442 K Beach Road; coordinates are read from the operator page\u2019s embedded map. Local OSM and the filtered Overture search did not identify the exact fuel point. Parking/capacity are not verified and are not claimed; no cargo roles.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 4.0,
       "turn_level": false
     },
     "facility:south-bend-in-us:automotive_plant:am-general-mishawaka-plant": {
@@ -184828,6 +186229,29 @@
       "total_miles": 2.4,
       "turn_level": false
     },
+    "facility:thompson-mb-ca:cross_dock:gardewine-thompson-terminal-136-hayes-road": {
+      "city": "thompson_mb_ca",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Gardewine Thompson Terminal (136 Hayes Road)",
+      "role": "cross_dock",
+      "segments": [
+        {
+          "cue": "Use Hayes Road for the local approach.",
+          "miles": 2.1,
+          "road": "Hayes Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Read: Gardewine's Thompson terminal at 136 Hayes Road, Thompson MB R8N 1M4 (Gardewine contact page, https://gardewine.com/contact-us/, read 2026-12-09). The address is not mapped. Pin is the centre of OpenStreetMap way 594828379 (building=transportation, 1,700 square metres, no name) on Hayes Road in the town's mixed industrial area, OpenStreetMap planet 2026-11-30; that this building is Gardewine's is ASSUMED from its kind and street. General freight and retail only.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
     "facility:thompson-mb-ca:intermodal:cn-thompson-yard": {
       "city": "thompson_mb_ca",
       "estimated": true,
@@ -185554,6 +186978,29 @@
       "source_type": "nearest_road_context",
       "target_type": "facility",
       "total_miles": 7.1,
+      "turn_level": false
+    },
+    "facility:tok-ak-us:travel_center:young-s-chevron-alaska-highway": {
+      "city": "tok_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Young's Chevron (Alaska Highway)",
+      "role": "travel_center",
+      "segments": [
+        {
+          "cue": "Use Alaska Highway (AK 2) for the local approach.",
+          "miles": 2.1,
+          "road": "Alaska Highway (AK 2)",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Young's Chevron fuel on the Alaska Highway in Tok AK (Unorganized Borough). OSM amenity=fuel pin; stand-in fuel/parking for ALCAN Phase A Alaska entry (through-freight only; no Anchorage / Phase B graph). Retyped from company_yard to travel_center (ALCAN public lot class).",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
       "turn_level": false
     },
     "facility:toledo-oh-us:automotive_plant:toledo-auto-assembly-supplier-park": {
@@ -189312,6 +190759,52 @@
       "total_miles": 3.2,
       "turn_level": false
     },
+    "facility:valdez-ak-us:food_processor:silver-bay-seafoods-valdez-south": {
+      "city": "valdez_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Silver Bay Seafoods Valdez South",
+      "role": "food_processor",
+      "segments": [
+        {
+          "cue": "Use South Harbor Drive for the local approach.",
+          "miles": 2.1,
+          "road": "South Harbor Drive",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Silver Bay Seafoods operator page https://www.silverbayseafoods.com/operations/southcentral (accessed 2026-10-07) lists Valdez South at 210 S Harbor Drive, the former Peter Pan Seafoods plant; Silver Bay and Peter Pan announced the sale on 2024-04-04 (http://www.aebfish.org/sbsppsf040424.pdf). Position read from the screened local Geofabrik Alaska OSM endpoint way 516449502, still tagged with the Peter Pan name. Roles derived: a salmon plant ships chilled and canned product and receives general supplies; no farm or grain roles.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:valdez-ak-us:terminal:ryan-j-sontag-valdez-container-terminal": {
+      "city": "valdez_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Ryan J. Sontag Valdez Container Terminal",
+      "role": "terminal",
+      "segments": [
+        {
+          "cue": "Use Mineral Creek Loop Road for the local approach.",
+          "miles": 2.5,
+          "road": "Mineral Creek Loop Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "City of Valdez terminal page https://www.valdezak.gov/296/Ryan-J-Sontag-Valdez-Container-Terminal and its official terminal brochure (1460 Container Terminal Road; published coordinates 61.1271,-146.2972; floating freight pier). The local Geofabrik Alaska OSM extract identifies terminal relation 11301693; Overture did not identify the exact terminal. Container, general, and construction freight roles follow the official terminal description. ships_in_state: DERIVED from the site's kind (a container terminal in Alaska ships what was landed or made for Alaska; director ruling 2026-11-25).",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.5,
+      "turn_level": false
+    },
     "facility:valdosta-ga-us:cold_storage:valdosta-cold-storage": {
       "city": "valdosta_ga_us",
       "estimated": true,
@@ -192456,6 +193949,29 @@
         }
       ],
       "source_note": "Representative steel or industrial facility; guided by FAF commodity framing. Generated offline as a representative Washington metro-market facility; not a claim about a specific real-world shipper.",
+      "source_type": "nearest_road_context",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false
+    },
+    "facility:wasilla-ak-us:company_yard:wasilla-parks-highway-pass-through-stand-in": {
+      "city": "wasilla_ak_us",
+      "estimated": true,
+      "fallback": true,
+      "fallback_reason": "Facility target uses representative freight-market coordinates, so turn-level gate, yard, or dock routing is not claimed yet.",
+      "final_hint": "Final driveway, yard, gate, or dock path is not source-backed yet.",
+      "name": "Wasilla Parks Highway pass-through stand-in",
+      "role": "company_yard",
+      "segments": [
+        {
+          "cue": "Use East Herning Avenue for the local approach.",
+          "miles": 2.1,
+          "road": "East Herning Avenue",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Wasilla AK Parks Highway pass-through stand-in. Not a Mat-Su job-board market \u2014 Palmer remains the sole Mat-Su market. Holiday / Three Bears / Fishers Big Lake lots remain unverified for diesel AND tractor parking (ALCAN Phase B plan). Do not invent parking capacity. No fuel pin. ships_in_state: DERIVED from the site's kind (a company yard in Alaska ships what was landed or made for Alaska; director ruling 2026-11-25).",
       "source_type": "nearest_road_context",
       "target_type": "facility",
       "total_miles": 2.1,

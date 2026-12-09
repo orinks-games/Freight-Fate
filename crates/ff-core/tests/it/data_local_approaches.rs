@@ -21,22 +21,23 @@ fn test_local_approach_data_covers_supported_map() {
     let coverage = &data["coverage"];
 
     // The 1240 Canadian facilities (2.0) added 1240 rows: 258 road-snapped,
-    // 982 fallback. The rest is the US file.
-    assert_eq!(coverage["approaches"], 7405);
-    assert_eq!(coverage["osm_road"], 1581);
+    // 982 fallback. The rest is the US file. The 2026-12-09 Alaska run and
+    // the eight sourced northern sites added 58 rows, all road-snapped.
+    assert_eq!(coverage["approaches"], 7463);
+    assert_eq!(coverage["osm_road"], 1640);
     // Every road-snapped target carries a real road name where OSM has one:
     // the snap prefers the nearest *named* road, so "unnamed public road"
     // only survives where OSM truly has no named street inside the radius.
-    assert_eq!(coverage["named_road"], 1579);
-    assert_eq!(coverage["fallback"], 5824);
-    assert_eq!(coverage["estimated"], 5824);
+    assert_eq!(coverage["named_road"], 1638);
+    assert_eq!(coverage["fallback"], 5823);
+    assert_eq!(coverage["estimated"], 5823);
     assert_eq!(
         coverage["by_type"]["city_service"],
         serde_json::json!({"estimated": 695, "fallback": 695, "named_road": 1174, "osm_road": 1174, "total": 1869})
     );
     assert_eq!(
         coverage["by_type"]["facility"],
-        serde_json::json!({"estimated": 5129, "fallback": 5129, "named_road": 405, "osm_road": 407, "total": 5536})
+        serde_json::json!({"estimated": 5128, "fallback": 5128, "named_road": 464, "osm_road": 466, "total": 5594})
     );
 
     // The coverage block records the sweep's own inventory. The map has grown

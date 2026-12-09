@@ -51,11 +51,14 @@ pub struct Truck {
     /// `maxweight:hgv_articulated=80000 lbs`, which the router does not read).
     pub weight_t: Option<f64>,
     pub axle_t: Option<f64>,
+    /// Route through ways whose access tags would refuse the truck.
+    pub ignore_access: bool,
 }
 
 fn truck_options(truck: Truck) -> serde_json::Value {
     serde_json::json!({
         "height": truck.height_m.unwrap_or(4.11),
+        "ignore_access": truck.ignore_access,
         "width": 2.59,
         "length": 21.64,
         // 80,000 lb is 36.287 t, and a bridge tagged maxweight=40 st (40

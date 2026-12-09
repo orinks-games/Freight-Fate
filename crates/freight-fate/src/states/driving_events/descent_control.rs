@@ -112,7 +112,9 @@ impl DrivingState {
     /// retarder at full stage over nearly level road (player report and its
     /// log, 2026-12-09: stage three at 6.5 percent, released a third of a
     /// mile later on a 1.2 percent rise). A short pitch inside a long
-    /// descent still counts, because the descent around it carries the run.
+    /// descent still counts, because the descent around it carries the run,
+    /// and so does the bottom of a long one: the run is the whole descent a
+    /// stretch sits in, behind it as well as past it.
     pub fn steep_descent_ahead(&self) -> Option<f64> {
         let here = self.trip.position_mi;
         let end = self.trip.total_miles().min(here + GRADE_WARN_LOOKAHEAD_MI);
@@ -120,7 +122,7 @@ impl DrivingState {
         let mut probe = here;
         while probe <= end {
             let grade = self.trip.grade_at(probe);
-            if grade < steepest && self.descent_runs_from(probe, GRADE_WARN_MIN_RUN_MI) {
+            if grade < steepest && self.descent_spans(probe, GRADE_WARN_MIN_RUN_MI) {
                 steepest = grade;
             }
             probe += GRADE_WARN_STEP_MI / 2.0;
