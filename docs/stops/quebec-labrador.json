@@ -1,0 +1,437 @@
+{
+  "about": "Curated stops for Quebec's north and Labrador (Route 155, Route 138 east of Sept-Îles, Routes 111 and 109, the James Bay Road, Route 389), placed by cargo tools osm-stops --stops. lat, lon, reach_mi, season and heading steer placement; every other key is the stop as the game reads it. A stop whose season is not 'year round' is left out. Labrador's Route 500 has no stop with fuel between the towns; its two rest areas in OpenStreetMap carry no name and are left out.",
+  "truck_access": {
+    "read": 1,
+    "assumed": 16,
+    "about": "Stops whose tractor-trailer access was read from a source, and those where it is assumed with the reason in source. These are remote fuel stops and provincial rest areas with no truck source either way."
+  },
+  "stops": [
+    {
+      "name": "Relais routier du km 381",
+      "type": "travel_center",
+      "lat": 52.22838,
+      "lon": -77.05998,
+      "actions": [
+        "park",
+        "save",
+        "fuel",
+        "food",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking",
+        "diesel",
+        "gasoline",
+        "food",
+        "restrooms"
+      ],
+      "parking": "limited",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "assumed",
+      "source": "The only services on the 620 km from Matagami to Radisson: fuel, a cafeteria and rooms, run by the Société de développement de la Baie-James, open 24 hours a day, 7 days a week (sdbj.gouv.qc.ca, Roadstop km 381, Our services; SDBJ release 2021-07-16). Position read from OSM node 547557657 (amenity=fuel, opening_hours=24/7) and way 172064605, OpenStreetMap planet extract 2026-11-30. Diesel is assumed: the operator lists fuel without naming it, and the Hydro-Québec freight to Radisson fuels here. Rooms are listed but often full with contract crews, so the sleep is the lot. Tractor-trailer access is assumed, because no source found says either way: freight on this road moves by tractor-trailer, and this is its only diesel between the towns. Parking capacity is not claimed. Leg mile projected onto the leg's road.",
+      "reach_mi": 0.5
+    },
+    {
+      "name": "Halte de la rivière Waswanipi",
+      "type": "public_rest_area",
+      "lat": 49.88787,
+      "lon": -77.24902,
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking",
+        "restrooms"
+      ],
+      "parking": "limited",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "assumed",
+      "source": "Name, operator (Gouvernement régional d'Eeyou Istchee Baie-James) and position read from OSM node 14084558437 (highway=rest_area), OpenStreetMap planet extract 2026-11-30. Quebec's government rest areas are the 10-hour stops on these roads; truck parking and an overnight stay are assumed, as at the province's other rest areas on the north corridors (no Ministère des Transports page says either way). Year round assumed. Leg mile projected onto the leg's road.",
+      "reach_mi": 0.5
+    },
+    {
+      "name": "Halte de la rivière Broadback",
+      "type": "public_rest_area",
+      "lat": 51.18779,
+      "lon": -77.46504,
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking",
+        "restrooms"
+      ],
+      "parking": "limited",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "assumed",
+      "source": "Name, operator and position read from OSM way 1011839585 (highway=rest_area, toilets=yes), OpenStreetMap planet extract 2026-11-30. Quebec's government rest areas are the 10-hour stops on these roads; truck parking and an overnight stay are assumed, as at the province's other rest areas on the north corridors (no Ministère des Transports page says either way). Year round assumed. Leg mile projected onto the leg's road.",
+      "reach_mi": 0.5
+    },
+    {
+      "name": "Halte de la Rivière Eastmain",
+      "type": "public_rest_area",
+      "lat": 52.32099,
+      "lon": -77.10534,
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking",
+        "restrooms"
+      ],
+      "parking": "limited",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "assumed",
+      "source": "Name, operator and position read from OSM node 1830094255 (highway=rest_area, toilets=yes), OpenStreetMap planet extract 2026-11-30. Quebec's government rest areas are the 10-hour stops on these roads; truck parking and an overnight stay are assumed, as at the province's other rest areas on the north corridors (no Ministère des Transports page says either way). Year round assumed. The rest area sits 0.55 mile off the road on its access lane, so it is placed within 0.7 mile. Leg mile projected onto the leg's road.",
+      "reach_mi": 0.7
+    },
+    {
+      "name": "Halte de la rivière du Vieux Comptoir",
+      "type": "public_rest_area",
+      "lat": 52.75734,
+      "lon": -77.34569,
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking",
+        "restrooms"
+      ],
+      "parking": "limited",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "assumed",
+      "source": "Name, operator and position read from OSM way 1012808725 (highway=rest_area, toilets=yes), OpenStreetMap planet extract 2026-11-30. Quebec's government rest areas are the 10-hour stops on these roads; truck parking and an overnight stay are assumed, as at the province's other rest areas on the north corridors (no Ministère des Transports page says either way). Year round assumed. Leg mile projected onto the leg's road.",
+      "reach_mi": 0.5
+    },
+    {
+      "name": "Halte de la Rivière Castor",
+      "type": "public_rest_area",
+      "lat": 53.42525,
+      "lon": -77.59284,
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking",
+        "restrooms"
+      ],
+      "parking": "limited",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "assumed",
+      "source": "Name, operator and position read from OSM way 1012774349 (highway=rest_area, toilets=yes), OpenStreetMap planet extract 2026-11-30. Quebec's government rest areas are the 10-hour stops on these roads; truck parking and an overnight stay are assumed, as at the province's other rest areas on the north corridors (no Ministère des Transports page says either way). Year round assumed. Leg mile projected onto the leg's road.",
+      "reach_mi": 0.5
+    },
+    {
+      "name": "Halte des Collines Cartwright",
+      "type": "public_rest_area",
+      "lat": 49.44923,
+      "lon": -78.12291,
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking",
+        "restrooms"
+      ],
+      "parking": "limited",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "assumed",
+      "source": "Name and position read from OSM way 461403515 (highway=rest_area, toilets=yes), OpenStreetMap planet extract 2026-11-30. Quebec's government rest areas are the 10-hour stops on these roads; truck parking and an overnight stay are assumed, as at the province's other rest areas on the north corridors (no Ministère des Transports page says either way). Year round assumed. Leg mile projected onto the leg's road.",
+      "reach_mi": 0.5
+    },
+    {
+      "name": "Halte de Manic-Deux",
+      "type": "public_rest_area",
+      "lat": 49.31857,
+      "lon": -68.34708,
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking",
+        "restrooms"
+      ],
+      "parking": "limited",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "assumed",
+      "source": "Name and position read from OSM node 1844296632 (highway=rest_area, toilets=yes), OpenStreetMap planet extract 2026-11-30. Quebec's government rest areas are the 10-hour stops on these roads; truck parking and an overnight stay are assumed, as at the province's other rest areas on the north corridors (no Ministère des Transports page says either way). Year round assumed. Leg mile projected onto the leg's road.",
+      "reach_mi": 0.5
+    },
+    {
+      "name": "Motel de l'Énergie",
+      "type": "travel_center",
+      "lat": 50.62557,
+      "lon": -68.7142,
+      "actions": [
+        "park",
+        "save",
+        "fuel",
+        "food",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking",
+        "diesel",
+        "gasoline",
+        "food",
+        "restrooms"
+      ],
+      "parking": "limited",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "assumed",
+      "source": "Fuel, restaurant and motel at Manic-5, km 212 of Route 389 (tourismecote-nord.com, Motel de l'Énergie; Wikivoyage, Quebec Route 389). Fuel position read from OSM node 5308378764 (amenity=fuel, name Axco), OpenStreetMap planet extract 2026-11-30; the stop takes the motel's name, which is what the place is known by. Diesel and year-round opening assumed. Tractor-trailer access is assumed, because no source found says either way: freight on this road moves by tractor-trailer, and this is its only diesel between the towns. Parking capacity is not claimed. Leg mile projected onto the leg's road.",
+      "reach_mi": 0.5
+    },
+    {
+      "name": "Relais Gabriel",
+      "type": "travel_center",
+      "lat": 51.32565,
+      "lon": -68.12241,
+      "actions": [
+        "park",
+        "save",
+        "fuel",
+        "food",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking",
+        "diesel",
+        "gasoline",
+        "food",
+        "restrooms"
+      ],
+      "parking": "limited",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "assumed",
+      "source": "Fuel open 24 hours, a small restaurant and outfitter's rooms at about km 316 of Route 389 (Wikivoyage, Quebec Route 389; tourismecote-nord.com, Relais Gabriel). Position read from OSM node 5305109802 (amenity=fuel, \"Station-service Relais-Gabriel\"), OpenStreetMap planet extract 2026-11-30. Diesel and year-round opening assumed; Wikivoyage says the business is for sale. The last fuel for about 250 km, to Fermont. Tractor-trailer access is assumed, because no source found says either way: freight on this road moves by tractor-trailer, and this is its only diesel between the towns. Parking capacity is not claimed. Leg mile projected onto the leg's road.",
+      "reach_mi": 0.5
+    },
+    {
+      "name": "Aire de repos de la Rivière-Mouchalagane",
+      "type": "truck_parking",
+      "lat": 51.8939,
+      "lon": -68.16589,
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking"
+      ],
+      "parking": "limited",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Truck rest area: name and position read from OSM way 1557946277 (\"Aire de repos pour camionneurs de Rivière-Mouchalagane\", highway=rest_area, toilets=no), OpenStreetMap planet extract 2026-11-30; the name says it is for truck drivers (read). Overnight stay and year round assumed. Leg mile projected onto the leg's road.",
+      "reach_mi": 0.5
+    },
+    {
+      "name": "Esso Maliotenam",
+      "type": "fuel_station",
+      "lat": 50.22018,
+      "lon": -66.20676,
+      "actions": [
+        "fuel"
+      ],
+      "services": [
+        "diesel"
+      ],
+      "parking": "unknown",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "assumed",
+      "source": "Position, brand and diesel read from OSM way 548788535 (fuel:diesel=yes), OpenStreetMap planet extract 2026-11-30. Year round assumed. Tractor-trailer access is assumed, because no source found says either way: freight on this road moves by tractor-trailer, and this is its only diesel between the towns. Parking capacity is not claimed. Leg mile projected onto the leg's road.",
+      "reach_mi": 0.5
+    },
+    {
+      "name": "Halte de la Rivière Manitou",
+      "type": "public_rest_area",
+      "lat": 50.31684,
+      "lon": -65.2444,
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking",
+        "restrooms"
+      ],
+      "parking": "limited",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "assumed",
+      "source": "Name and position read from OSM node 851614635 (highway=rest_area, toilets=yes), OpenStreetMap planet extract 2026-11-30. Quebec's government rest areas are the 10-hour stops on these roads; truck parking and an overnight stay are assumed, as at the province's other rest areas on the north corridors (no Ministère des Transports page says either way). Year round assumed. Leg mile projected onto the leg's road.",
+      "reach_mi": 0.5
+    },
+    {
+      "name": "Longue-Pointe-de-Mingan fuel",
+      "type": "fuel_station",
+      "lat": 50.2709,
+      "lon": -64.14078,
+      "actions": [
+        "fuel"
+      ],
+      "services": [
+        "diesel"
+      ],
+      "parking": "unknown",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "assumed",
+      "source": "Position read from OSM node 10057111285 (amenity=fuel, no name), OpenStreetMap planet extract 2026-11-30; named for the village it stands in (derived). Diesel and year-round opening assumed. Tractor-trailer access is assumed, because no source found says either way: freight on this road moves by tractor-trailer, and this is its only diesel between the towns. Parking capacity is not claimed. Leg mile projected onto the leg's road.",
+      "reach_mi": 0.5
+    },
+    {
+      "name": "Halte des Grès",
+      "type": "public_rest_area",
+      "lat": 46.46755,
+      "lon": -72.79047,
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking",
+        "restrooms"
+      ],
+      "parking": "limited",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "assumed",
+      "source": "Name and position read from OSM way 1525919469 (highway=rest_area, toilets=yes) beside truck parking way 1525919471 (hgv=designated), OpenStreetMap planet extract 2026-11-30. Quebec's government rest areas are the 10-hour stops on these roads; truck parking and an overnight stay are assumed, as at the province's other rest areas on the north corridors (no Ministère des Transports page says either way). Year round assumed. Leg mile projected onto the leg's road.",
+      "reach_mi": 0.5
+    },
+    {
+      "name": "Libre-Service Mattawin",
+      "type": "fuel_station",
+      "lat": 46.89925,
+      "lon": -72.92752,
+      "actions": [
+        "fuel"
+      ],
+      "services": [
+        "diesel"
+      ],
+      "parking": "unknown",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "assumed",
+      "source": "Esso station at Trois-Rives on Route 155. Position, name and brand read from OSM way 550438394, OpenStreetMap planet extract 2026-11-30. Diesel and year-round opening assumed. Tractor-trailer access is assumed, because no source found says either way: freight on this road moves by tractor-trailer, and this is its only diesel between the towns. Parking capacity is not claimed. Leg mile projected onto the leg's road.",
+      "reach_mi": 0.5
+    },
+    {
+      "name": "Halte du Curé-Normandin",
+      "type": "public_rest_area",
+      "lat": 47.67475,
+      "lon": -72.57281,
+      "actions": [
+        "park",
+        "save",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking",
+        "restrooms"
+      ],
+      "parking": "limited",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "assumed",
+      "source": "Name and position read from OSM node 5846677012 (highway=rest_area, toilets=yes), OpenStreetMap planet extract 2026-11-30. Quebec's government rest areas are the 10-hour stops on these roads; truck parking and an overnight stay are assumed, as at the province's other rest areas on the north corridors (no Ministère des Transports page says either way). Year round assumed. Leg mile projected onto the leg's road.",
+      "reach_mi": 0.5
+    }
+  ]
+}

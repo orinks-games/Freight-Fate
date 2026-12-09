@@ -424,6 +424,18 @@ pub const CURATED_COMPLETE_MARKET_CITY_KEYS: &[&str] = &[
     "thompson_mb_ca",
     "baie_comeau_qc_ca",
     "sept_iles_qc_ca",
+    // Quebec's north and Labrador (map roadmap brief 2, 2026-12-09): towns
+    // with named sites. Matagami has none that can be placed yet and keeps
+    // the template market.
+    "la_tuque_qc_ca",
+    "alma_qc_ca",
+    "havre_saint_pierre_qc_ca",
+    "amos_qc_ca",
+    "radisson_qc_ca",
+    "fermont_qc_ca",
+    "labrador_city_nl_ca",
+    "churchill_falls_nl_ca",
+    "happy_valley_goose_bay_nl_ca",
     // The north, west half (corridor 5, 2026-11-22): towns with named sites.
     "fort_mcmurray_ab_ca",
     "peace_river_ab_ca",

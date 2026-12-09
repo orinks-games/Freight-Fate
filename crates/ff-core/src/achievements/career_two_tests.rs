@@ -454,7 +454,7 @@ fn northwest_passage_takes_both_coasts() {
 fn this_land_takes_every_province_with_freight() {
     let world = get_world();
     let provinces = provinces_with_freight(world);
-    for province in ["AB", "BC", "MB", "NB", "NS", "ON", "PE", "QC", "SK"] {
+    for province in ["AB", "BC", "MB", "NB", "NL", "NS", "ON", "PE", "QC", "SK"] {
         assert!(provinces.contains(province), "{province}: {provinces:?}");
     }
     assert!(!provinces.contains("YT"));
@@ -481,6 +481,30 @@ fn this_land_takes_every_province_with_freight() {
     let mut end = delivery(&r, "summer");
     end.destination = last;
     assert!(drive_end_badges(&mut profile, world, &end).contains(&"every_province"));
+}
+
+/// Labrador joined the map on 2026-12-09, so Newfoundland and Labrador is
+/// now one of the provinces This Land Is Your Land asks for. A career that
+/// earned it before then, with no Labrador delivery, keeps it.
+#[test]
+fn this_land_earned_before_labrador_is_kept() {
+    let world = get_world();
+    assert!(provinces_with_freight(world).contains("NL"));
+    let mut profile = TestProfile::default();
+    profile.achievements.push("every_province".to_string());
+    profile.achievement_stats.insert(
+        PROVINCES_STAT.to_string(),
+        Value::Array(
+            ["AB", "BC", "MB", "NB", "NS", "ON", "PE", "QC", "SK"]
+                .iter()
+                .map(|p| Value::String(p.to_string()))
+                .collect(),
+        ),
+    );
+    let r = route("detroit_mi_us", "windsor_on_ca");
+    let ids = drive_end_badges(&mut profile, world, &delivery(&r, "summer"));
+    assert!(!ids.contains(&"every_province"));
+    assert!(profile.achievements.iter().any(|a| a == "every_province"));
 }
 
 #[test]

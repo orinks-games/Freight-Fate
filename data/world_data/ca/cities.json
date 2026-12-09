@@ -4273,6 +4273,280 @@
       ],
       "lat": 49.93189,
       "lon": -74.37927
+    },
+    "la_tuque_qc_ca": {
+      "spoken_city": "La Tuque",
+      "state": "QC",
+      "country": "CA",
+      "region": "northeast",
+      "locations": [
+        {
+          "name": "Smurfit Westrock La Tuque Mill",
+          "type": "lumber_paper",
+          "lat": 47.44656,
+          "lon": -72.79041,
+          "ships": [
+            "lumber_paper"
+          ],
+          "receives": [
+            "chemicals",
+            "bulk"
+          ],
+          "cargo": [
+            "lumber_paper",
+            "chemicals",
+            "bulk"
+          ],
+          "source_note": "Kraft paperboard mill. Position read from OpenStreetMap way 502205481 (\"WestRock Company\", industrial=timber) in the OpenStreetMap planet file of 2026-11-30 (https://www.openstreetmap.org/way/502205481); the name follows the operator's 2026-02-09 release (Smurfit Westrock closed one of the mill's paper machines; the mill runs on). The type is assigned from the game's facility classes, and ships and receives are derived from it."
+        }
+      ],
+      "lat": 47.44109,
+      "lon": -72.78511
+    },
+    "alma_qc_ca": {
+      "spoken_city": "Alma",
+      "state": "QC",
+      "country": "CA",
+      "region": "northeast",
+      "locations": [
+        {
+          "name": "Rio Tinto Alma Smelter",
+          "type": "steel_industrial",
+          "lat": 48.58517,
+          "lon": -71.69137,
+          "ships": [
+            "steel"
+          ],
+          "receives": [
+            "bulk",
+            "chemicals"
+          ],
+          "cargo": [
+            "steel",
+            "bulk",
+            "chemicals"
+          ],
+          "source_note": "Aluminium smelter. Position read from OpenStreetMap way 172444449 (\"RTA - Usine Alma\") in the OpenStreetMap planet file of 2026-11-30 (https://www.openstreetmap.org/way/172444449); operator Rio Tinto read from the name. Aluminium ships as the game's steel class, as at the Alouette smelter (derived)."
+        }
+      ],
+      "lat": 48.54889,
+      "lon": -71.65146
+    },
+    "havre_saint_pierre_qc_ca": {
+      "spoken_city": "Havre-Saint-Pierre",
+      "state": "QC",
+      "country": "CA",
+      "region": "northeast",
+      "locations": [
+        {
+          "name": "Rio Tinto Havre-Saint-Pierre Port",
+          "type": "port",
+          "lat": 50.24295,
+          "lon": -63.6079,
+          "ships": [
+            "bulk"
+          ],
+          "receives": [
+            "fuel_bulk",
+            "machinery"
+          ],
+          "cargo": [
+            "bulk",
+            "fuel_bulk",
+            "machinery"
+          ],
+          "source_note": "Ore terminal where Rio Tinto Fer et Titane ships Lac Tio ilmenite (riotinto.com, Rio Tinto Fer et Titane). Position read from OpenStreetMap way 571335957 (unnamed industrial land at the end of the railway tagged operator \"Rio Tinto, Fer et Titane\") in the OpenStreetMap planet file of 2026-11-30 (https://www.openstreetmap.org/way/571335957); the name is descriptive (derived), the kind assigned from the game's facility classes."
+        }
+      ],
+      "lat": 50.24636,
+      "lon": -63.6004
+    },
+    "amos_qc_ca": {
+      "spoken_city": "Amos",
+      "state": "QC",
+      "country": "CA",
+      "region": "upper_midwest",
+      "locations": [
+        {
+          "name": "Scierie Landrienne",
+          "type": "lumber_paper",
+          "lat": 48.55694,
+          "lon": -77.94829,
+          "ships": [
+            "lumber_paper"
+          ],
+          "receives": [
+            "machinery",
+            "fuel_bulk"
+          ],
+          "cargo": [
+            "lumber_paper",
+            "machinery",
+            "fuel_bulk"
+          ],
+          "source_note": "Sawmill east of Amos on Route 111. Name and position read from OpenStreetMap relation 20332498 (\"Scierie Landrienne Inc\", industrial=sawmill) in the OpenStreetMap planet file of 2026-11-30 (https://www.openstreetmap.org/relation/20332498). The Arbec mill in Amos closed for good (Ville d'Amos release, 2026-05-28) and is left out."
+        }
+      ],
+      "lat": 48.57185,
+      "lon": -78.11609
+    },
+    "matagami_qc_ca": {
+      "spoken_city": "Matagami",
+      "state": "QC",
+      "country": "CA",
+      "region": "upper_midwest",
+      "locations": [],
+      "lat": 49.75759,
+      "lon": -77.63003
+    },
+    "radisson_qc_ca": {
+      "spoken_city": "Radisson",
+      "state": "QC",
+      "country": "CA",
+      "region": "upper_midwest",
+      "locations": [
+        {
+          "name": "Hydro-Qu\u00e9bec Robert-Bourassa Generating Station",
+          "type": "industrial_park",
+          "lat": 53.78142,
+          "lon": -77.53265,
+          "ships": [],
+          "receives": [
+            "machinery",
+            "construction",
+            "fuel_bulk"
+          ],
+          "cargo": [
+            "machinery",
+            "construction",
+            "fuel_bulk"
+          ],
+          "source_note": "The La Grande hydro complex that Radisson serves. Name, operator and position read from OpenStreetMap way 184454881 (\"Centrale Robert-Bourassa\", operator Hydro-Qu\u00e9bec, power=plant) in the OpenStreetMap planet file of 2026-11-30 (https://www.openstreetmap.org/way/184454881). Receives only: what it takes in is assumed from its kind."
+        }
+      ],
+      "lat": 53.79302,
+      "lon": -77.61824
+    },
+    "fermont_qc_ca": {
+      "spoken_city": "Fermont",
+      "state": "QC",
+      "country": "CA",
+      "region": "northeast",
+      "locations": [
+        {
+          "name": "ArcelorMittal Mont-Wright Mine",
+          "type": "mine_quarry",
+          "lat": 52.78059,
+          "lon": -67.34973,
+          "ships": [
+            "bulk"
+          ],
+          "receives": [
+            "machinery",
+            "fuel_bulk",
+            "chemicals"
+          ],
+          "cargo": [
+            "bulk",
+            "machinery",
+            "fuel_bulk",
+            "chemicals"
+          ],
+          "source_note": "Iron ore mine. Name, operator and position read from OpenStreetMap way 177919725 (\"Mine du Mont Wright\", operator ArcelorMittal, industrial=mine) in the OpenStreetMap planet file of 2026-11-30 (https://www.openstreetmap.org/way/177919725). Concentrate leaves by rail; the truck freight is assumed from the kind."
+        }
+      ],
+      "lat": 52.786,
+      "lon": -67.085
+    },
+    "labrador_city_nl_ca": {
+      "spoken_city": "Labrador City",
+      "state": "NL",
+      "country": "CA",
+      "region": "northeast",
+      "locations": [
+        {
+          "name": "IOC Carol Lake Mine",
+          "type": "mine_quarry",
+          "lat": 53.02804,
+          "lon": -66.95112,
+          "ships": [
+            "bulk"
+          ],
+          "receives": [
+            "machinery",
+            "fuel_bulk",
+            "chemicals"
+          ],
+          "cargo": [
+            "bulk",
+            "machinery",
+            "fuel_bulk",
+            "chemicals"
+          ],
+          "source_note": "Iron Ore Company of Canada (Rio Tinto) mine and concentrator north of Labrador City, operating (Global Energy Monitor, IOC Carol Lake Mine, 53.0393, -66.9586). Position read from OpenStreetMap relation 2424820 (unnamed quarry at the mine) in the OpenStreetMap planet file of 2026-11-30 (https://www.openstreetmap.org/relation/2424820); the name is the operator's."
+        }
+      ],
+      "lat": 52.94229,
+      "lon": -66.91773
+    },
+    "churchill_falls_nl_ca": {
+      "spoken_city": "Churchill Falls",
+      "state": "NL",
+      "country": "CA",
+      "region": "northeast",
+      "locations": [
+        {
+          "name": "Churchill Falls Generating Station",
+          "type": "industrial_park",
+          "lat": 53.53082,
+          "lon": -63.96826,
+          "ships": [],
+          "receives": [
+            "machinery",
+            "construction",
+            "fuel_bulk"
+          ],
+          "cargo": [
+            "machinery",
+            "construction",
+            "fuel_bulk"
+          ],
+          "source_note": "Hydro station run by Newfoundland and Labrador Hydro. Name, operator and position read from OpenStreetMap way 218607387 (power=plant) in the OpenStreetMap planet file of 2026-11-30 (https://www.openstreetmap.org/way/218607387). Receives only: what it takes in is assumed from its kind."
+        }
+      ],
+      "lat": 53.5329,
+      "lon": -64.00996
+    },
+    "happy_valley_goose_bay_nl_ca": {
+      "spoken_city": "Happy Valley-Goose Bay",
+      "state": "NL",
+      "country": "CA",
+      "region": "northeast",
+      "locations": [
+        {
+          "name": "Port of Goose Bay",
+          "type": "port",
+          "lat": 53.34292,
+          "lon": -60.40051,
+          "ships": [
+            "general",
+            "fuel_bulk"
+          ],
+          "receives": [
+            "general",
+            "machinery",
+            "fuel_bulk"
+          ],
+          "cargo": [
+            "general",
+            "fuel_bulk",
+            "machinery"
+          ],
+          "source_note": "Marine terminal run by QSL with Integrated Nunatsiavut Logistics: project and mining cargo, fuel and asphalt tanks, a transshipment warehouse; navigation April to December (qsl.com, Goose Bay; terminal at 53 20 37 N, 60 23 58 W). Position read from OpenStreetMap way 494468859 (industrial land at the terminal) in the OpenStreetMap planet file of 2026-11-30 (https://www.openstreetmap.org/way/494468859)."
+        }
+      ],
+      "lat": 53.29644,
+      "lon": -60.31119
     }
   }
 }
