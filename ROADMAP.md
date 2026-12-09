@@ -5541,6 +5541,11 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       leg's lanes and divided from its lane record (read miles only) for
       every leg touching Canada and every Alaska leg: 294 legs changed, the
       Watson Lake legs are one lane each way (2026-12-09).
+- [ ] (Found along the way) After any `osm-lanes` re-read, run `leg-lanes`
+      and then `ca-traffic` again: the leg values come from the lane record,
+      and the count rows fall back to the leg's lanes. `osm-refresh` does not
+      run them yet, because its layer table takes only tools that read a cut
+      file.
 - [ ] (Found along the way) 39 legs keep their old leg-level lanes because
       under half their miles carry an OSM lanes tag (Yellowhead and
       Highway 16 west of Prince George, Glenn Highway to Delta Junction,
