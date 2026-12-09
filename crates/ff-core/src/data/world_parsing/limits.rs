@@ -20,6 +20,15 @@ use crate::data::world_constants::{
 /// geometry and the postings from way geometry, both rescaled to leg miles,
 /// so they disagree by a tenth or two; a sign more than a mile and a half in
 /// is another posting, not the border's.
+/// A posting the corrections ledger wrote from an agency's own reading: the
+/// `source` of every such row starts with this (`cargo tools
+/// speed-limit-corrections`). The source vouches that the sign exists.
+pub const AGENCY_READ_PREFIX: &str = "Agency read: ";
+
+/// The `source` of a posting the dwell filter derived from a town's short
+/// agency steps, read as one zone.
+pub const DERIVED_ZONE_PREFIX: &str = "Derived: agency zones ";
+
 const BORDER_SIGN_BEFORE_MI: f64 = 0.3;
 const BORDER_SIGN_REACH_MI: f64 = 1.5;
 

@@ -17,8 +17,10 @@ use crate::world::osm::region::LegRegions;
 /// mile before the record is refused as misplaced.
 pub const PLACEMENT_M: f64 = 150.0;
 
-/// Every applied posting's `source` starts with one of these.
-pub const READ_PREFIX: &str = "Agency read: ";
+/// Every applied posting's `source` starts with one of these. The read
+/// prefix is the one the game's load-time filter checks, so the two cannot
+/// drift.
+pub use ff_core::data::world_parsing::AGENCY_READ_PREFIX as READ_PREFIX;
 pub const ASSUMED_PREFIX: &str = "Assumed (statute default): ";
 
 const EPS: f64 = 1e-6;

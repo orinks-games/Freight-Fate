@@ -1,0 +1,150 @@
+//! What the game reads over the speed-limit corrections ledger's spans, and
+//! the postings the load-time filter keeps on every leg. Measurements, run by
+//! name with `--ignored --nocapture`.
+
+use std::collections::{HashMap, HashSet};
+use std::fmt::Write as _;
+
+use ff_core::data::world::get_world;
+use ff_core::data::world_models::Leg;
+use ff_core::data::world_parsing::DERIVED_ZONE_PREFIX;
+use ff_core::sim::trip_models::posted_sample_at;
+
+use crate::ledger_bends::{ledger, Record};
+
+const KMH_PER_MPH: f64 = 1.609344;
+
+fn leg_of(r: &Record) -> &'static Leg {
+    get_world()
+        .legs
+        .iter()
+        .find(|l| l.a == r.a && l.b == r.b && l.detour_for.is_empty())
+        .unwrap_or_else(|| panic!("{} is on the map", r.leg()))
+}
+
+/// The postings the game keeps near a record's span, for the listing.
+fn kept_near(leg: &Leg, from: f64, to: f64) -> String {
+    leg.speed_limits()
+        .iter()
+        .filter(|s| s.at_mi >= from - 2.0 && s.at_mi <= to + 1.0)
+        .map(|s| {
+            format!(
+                "{:.2}:{}",
+                s.at_mi,
+                s.mph.map_or("gap".to_string(), |m| format!("{:.0}", m))
+            )
+        })
+        .collect::<Vec<_>>()
+        .join(" ")
+}
+
+/// Whether the game reads the record's own limit in the middle of its span.
+/// The load-time dwell filter (`dwell_filter_with_signs`) drops a posting too
+/// short to last six real seconds at the reference time scale, so a short
+/// span can be in the ledger and the map and never be driven.
+#[test]
+#[ignore = "measurement: run by name with --ignored --nocapture"]
+fn ledger_records_the_game_reads() {
+    let records = ledger();
+    let (mut unread, mut unread_mi) = (0, 0.0);
+    let (mut above, mut below, mut unposted) = (0, 0, 0);
+    // Above by under 10, 10 to 19, 20 to 29, 30 or more.
+    let mut by = [0usize; 4];
+    let mut far_above = Vec::new();
+    for r in &records {
+        let leg = leg_of(r);
+        let mid = (r.from_mi + r.to_mi) / 2.0;
+        let Some(sample) = posted_sample_at(leg, mid) else {
+            continue;
+        };
+        let wanted = r.kmh.map_or(r.mph, |kmh| kmh / KMH_PER_MPH);
+        if sample.mph.is_some_and(|m| (m - wanted).abs() < 0.5) {
+            continue;
+        }
+        unread += 1;
+        unread_mi += r.to_mi - r.from_mi;
+        let line = format!(
+            "line {} | {} | {:.2}-{:.2} ({:.2} mi) | ledger {:.0} | game reads {:?} from {:.2} ({}) | kept {}",
+            r.line,
+            r.leg(),
+            r.from_mi,
+            r.to_mi,
+            r.to_mi - r.from_mi,
+            r.mph,
+            sample.mph.map(|m| m.round()),
+            sample.at_mi,
+            sample.source.split(':').next().unwrap_or(""),
+            kept_near(leg, r.from_mi, r.to_mi),
+        );
+        println!("UNREAD {line}");
+        match sample.mph {
+            None => unposted += 1,
+            Some(m) if m > wanted => {
+                above += 1;
+                let d = m - wanted;
+                by[((d / 10.0).floor() as usize).min(3)] += 1;
+                if d >= 9.5 {
+                    far_above.push(format!("+{d:.0} {line}"));
+                }
+            }
+            Some(_) => below += 1,
+        }
+    }
+    for l in &far_above {
+        println!("ABOVE10 {l}");
+    }
+    println!(
+        "records {}, not read in the game {unread} ({unread_mi:.1} mi): above {above} \
+         (under 10: {}, 10-19: {}, 20-29: {}, 30 or more: {}), below {below}, unposted {unposted}",
+        records.len(),
+        by[0],
+        by[1],
+        by[2],
+        by[3],
+    );
+}
+
+/// Every leg's kept postings, and how many are derived zones. With
+/// `FF_KEPT_DUMP=path` set, writes one line per leg (`a:b|detour at:mph:hgv
+/// ...`) so two runs can be compared; legs the ledger touches are marked.
+#[test]
+#[ignore = "measurement: run by name with --ignored --nocapture"]
+fn map_kept_postings() {
+    let ledger_legs: HashSet<String> = ledger().iter().map(Record::leg).collect();
+    let (mut kept, mut derived) = (0usize, 0usize);
+    let mut derived_by_leg: HashMap<String, usize> = HashMap::new();
+    let mut dump = String::new();
+    for leg in &get_world().legs {
+        let id = format!("{}:{}", leg.a, leg.b);
+        let rows = leg.speed_limits();
+        kept += rows.len();
+        for s in rows {
+            if s.source.starts_with(DERIVED_ZONE_PREFIX) {
+                derived += 1;
+                *derived_by_leg.entry(id.clone()).or_default() += 1;
+                println!("DERIVED {id} {:.2} {:?} | {}", s.at_mi, s.mph, s.source);
+            }
+        }
+        let mark = if ledger_legs.contains(&id) { "L" } else { "-" };
+        let _ = write!(dump, "{mark} {id}|{}", leg.detour_for);
+        for s in rows {
+            let _ = write!(
+                dump,
+                " {:.3}:{}:{}",
+                s.at_mi,
+                s.mph.map_or("gap".to_string(), |m| format!("{m:.2}")),
+                u8::from(s.hgv)
+            );
+        }
+        dump.push('\n');
+    }
+    if let Ok(path) = std::env::var("FF_KEPT_DUMP") {
+        std::fs::write(&path, dump).expect("write the dump");
+    }
+    println!(
+        "legs {}, kept postings {kept}, derived zones {derived} on {} legs ({:.4} of kept)",
+        get_world().legs.len(),
+        derived_by_leg.len(),
+        derived as f64 / kept.max(1) as f64
+    );
+}
