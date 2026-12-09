@@ -2,7 +2,10 @@
 //! the truck holds highway speed, because it never leaves the Interstate
 //! there (owner, 2026-12-08: "I shouldn't be approaching a town going 25, or
 //! leaving etc, not on the interstate"). It used to slow to 35 from mile 42
-//! to mile 49.5 for a 40 and an assumed 30 read off Joliet's streets.
+//! to mile 49.5 for a 40 and an assumed 30 read off Joliet's streets. On
+//! this map Joliet is not a city and the one I-55 leg reads 65 there, so the
+//! same drive past Bloomington, a city the route to Springfield passes,
+//! carries the check: its own legs read 45 and 30 off Bloomington's streets.
 //!
 //! And Chicago to Indianapolis on I-65 past the on-ramp, over a stray 45
 //! with no bend to slow for (`sim::stray_posting`). With the held run taken
@@ -18,13 +21,13 @@ use crate::states_driving_decel_lane::frame;
 const ROLLED: &str = "rolled over";
 const FRAMES_PER_S: usize = 30;
 
-/// Staged at mile 38 with a 20-ton load, cruise at 65, Facility streets off.
-/// Traffic and random friction are off, so the limit is the only thing that
-/// could slow the truck.
-fn past_joliet() -> PlaytestHarness {
+/// Staged two miles short of `at_mi` on I-55 out of Chicago with a 20-ton
+/// load, cruise at 65, Facility streets off. Traffic and random friction are
+/// off, so the limit is the only thing that could slow the truck.
+fn on_i55(destination: &str, at_mi: f64, total_mi: f64, label: &str) -> PlaytestHarness {
     let opts = RoadOptions {
         origin: Some("chicago_il_us".to_string()),
-        destination: Some("st_louis_mo_us".to_string()),
+        destination: Some(destination.to_string()),
         seed: Some(7),
         trip_seed: Some(7),
         cargo: 20.0,
@@ -37,13 +40,13 @@ fn past_joliet() -> PlaytestHarness {
     };
     let hit = Hit {
         origin: "chicago_il_us".to_string(),
-        destination: "st_louis_mo_us".to_string(),
-        at_mi: 40.0,
-        total_mi: 303.0,
+        destination: destination.to_string(),
+        at_mi,
+        total_mi,
         magnitude: 0.0,
         run_mi: 0.0,
         limit_mph: 65.0,
-        label: "Joliet".to_string(),
+        label: label.to_string(),
         trip_seed: Some(7),
         origin_location: None,
     };
@@ -55,22 +58,23 @@ fn past_joliet() -> PlaytestHarness {
     }
     harness.start_road_feature(&hit, &opts);
     harness.with_drive(|d, _| {
-        // No work zone between here and mile 56 either: a zone's limit is
-        // the zone's, not the town's.
+        // No work zone on the stretch driven either: a zone's limit is the
+        // zone's, not the town's.
         d.trip
             .zones
-            .retain(|z| z.end_mi < 37.0 || z.start_mi > 57.0);
+            .retain(|z| z.end_mi < at_mi - 3.0 || z.start_mi > at_mi + 17.0);
         assert!(d.truck().cargo_kg >= 19.0 * KG_PER_TON);
     });
     harness.clear_speech();
     harness
 }
 
-#[test]
-fn cruise_holds_highway_speed_past_joliet() {
-    let mut harness = past_joliet();
+/// Drives from two miles short of `at_mi` to 16 miles past it on cruise:
+/// never under 55, no damage, no roll, no drop to 40.
+fn holds_highway_speed(mut harness: PlaytestHarness, at_mi: f64) {
     let start = harness.read_drive(|d| d.trip.position_mi);
-    assert!((start - 38.0).abs() < 0.1, "{start}");
+    assert!((start - (at_mi - 2.0)).abs() < 0.1, "{start}");
+    let until = at_mi + 16.0;
     let mut slowest = f64::INFINITY;
     let mut slowest_at = start;
     for _ in 0..(FRAMES_PER_S * 60 * 20) {
@@ -80,7 +84,7 @@ fn cruise_holds_highway_speed_past_joliet() {
             slowest = mph;
             slowest_at = mile;
         }
-        if mile >= 56.0 {
+        if mile >= until {
             break;
         }
     }
@@ -92,7 +96,7 @@ fn cruise_holds_highway_speed_past_joliet() {
         )
     });
     let text = harness.transcript_text();
-    assert!(mile >= 56.0, "stopped short at {mile:.2}\n{text}");
+    assert!(mile >= until, "stopped short at {mile:.2}\n{text}");
     assert!(
         slowest >= 55.0,
         "slowed to {slowest:.1} mph at mile {slowest_at:.2}\n{text}"
@@ -101,6 +105,20 @@ fn cruise_holds_highway_speed_past_joliet() {
     assert_eq!(cargo, 0.0, "{text}");
     assert!(!text.contains(ROLLED), "{text}");
     assert!(!text.contains("Speed limit drops to 40"), "{text}");
+}
+
+#[test]
+fn cruise_holds_highway_speed_past_joliet() {
+    holds_highway_speed(on_i55("st_louis_mo_us", 40.0, 298.0, "Joliet"), 40.0);
+}
+
+#[test]
+fn cruise_holds_highway_speed_past_bloomington() {
+    let harness = on_i55("springfield_il_us", 126.0, 202.0, "Bloomington");
+    let raw = harness.read_drive(|d| d.trip.raw_corridor_limit_at(132.0));
+    // The legs' own reading off Bloomington's streets; the trip reads 70.
+    assert!(raw < 45.0, "{raw}");
+    holds_highway_speed(harness, 126.0);
 }
 
 /// Chicago to Indianapolis, staged on I-65 at mile 2.5 past the on-ramp
