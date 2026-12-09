@@ -373,6 +373,14 @@ fn test_auto_jake_uses_the_safe_speed_on_a_mild_approach_to_a_steep_grade() {
         assert_eq!(d.truck().engine_brake_stage, 0);
         d.update_auto_jake(ctx, DT);
         assert!(d.truck().engine_brake_stage > 0);
+
+        let safe = d.descent_safe_mph.unwrap();
+        d.truck_mut().velocity_mps = (safe - 0.5) * MPS_PER_MPH;
+        d.update_cruise(ctx, DT, false, false, false);
+        assert!(d.truck().throttle <= 0.05);
+        assert_eq!(d.descent_safe_mph, Some(safe));
+        d.update_auto_jake(ctx, DT);
+        assert_eq!(d.truck().engine_brake_stage, 0);
     });
 }
 
