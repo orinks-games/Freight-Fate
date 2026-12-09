@@ -2,9 +2,9 @@
 //! posting over the bend and the road the truck needs to shed the held limit
 //! down to that posting before it; every other mile is held.
 //!
-//! The coordinator's review, 2026-12-08: the runs left whole for one ramp
-//! at one end kept the truck under 50 for miles (Albany to Hartford on I-90,
-//! 45 for 16.6 miles behind a ramp at its start).
+//! Measured 2026-12-08: a run left whole for one ramp at one end kept the
+//! truck under 50 for miles (New Orleans to Houston on I-10, 45 for 13.3
+//! miles ahead of a ramp just past its end).
 
 use crate::settings::TIME_SCALE_FALLBACK;
 use crate::sim::road_event_pacing::SPOKEN_CHARS_PER_REAL_S;
