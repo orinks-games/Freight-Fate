@@ -261,9 +261,9 @@ fn a_rejected_record_keeps_our_value_over_a_re_read() {
     ]);
     assert_eq!(
         agreement(&fresh, &rejected),
-        Agreement::Disagrees(vec![Some(25)])
+        Agreement::Disagrees(vec![(Some(25), false)])
     );
-    assert_eq!(replaced_values(&rejected), vec![Some(25)]);
+    assert_eq!(replaced_values(&rejected), vec![(Some(25), false)]);
     let after = apply(&fresh, &rejected, miles(), RowShape::World);
     assert_eq!(
         steps(&after),
@@ -283,4 +283,17 @@ fn an_assumed_record_says_so_in_its_source() {
         source_of(&rec.span),
         "Assumed (statute default): Arizona Revised Statutes 28-702.04, read 2026-12-09."
     );
+}
+
+#[test]
+fn agreement_compares_the_truck_flag_too() {
+    let rec = record(4.0, 8.0, "");
+    // The right number as a truck limit is not the pinned car value.
+    let truck = rows(&[(0.0, Some(65), true)]);
+    assert_eq!(
+        agreement(&truck, &rec),
+        Agreement::Disagrees(vec![(Some(65), true)])
+    );
+    let car = rows(&[(0.0, Some(65), false)]);
+    assert_eq!(agreement(&car, &rec), Agreement::Agrees);
 }

@@ -328,7 +328,8 @@ pub fn kmh_to_mph(kmh: i64) -> i64 {
     ((mph / 5.0).round_ties_even() * 5.0).min(85.0) as i64
 }
 
-fn parse_limit(raw: &Value, line: usize) -> Result<LimitRecord, String> {
+/// One speed limit record, checked on its own (not against its neighbours).
+pub fn parse_limit(raw: &Value, line: usize) -> Result<LimitRecord, String> {
     let span = parse_span(raw, line, LIMIT_KEYS)?;
     let mut errors = Vec::new();
     let mph = raw.get("mph").and_then(Value::as_i64);

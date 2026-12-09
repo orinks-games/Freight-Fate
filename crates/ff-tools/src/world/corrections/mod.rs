@@ -5,7 +5,11 @@
 //! cargo tools speed-limit-corrections            # dry run: what would change
 //! cargo tools speed-limit-corrections --write    # write it
 //! cargo tools speed-limit-corrections --check    # exit 1 if the map does not match
+//! cargo tools speed-limit-corrections --draft spans.jsonl [--out ledger.jsonl]
 //! ```
+//!
+//! `--draft` turns reviewed spans into full ledger records (see [`draft`]);
+//! it writes neither the ledger in the tree nor the map.
 //!
 //! Each ledger record is one span of one leg, checked against the agency
 //! that owns the road (see `docs/map-corrections.md` and the README beside
@@ -22,6 +26,7 @@
 //! [`apply_leg`] again, so a later OpenStreetMap read cannot undo a pin.
 
 pub mod apply;
+pub mod draft;
 pub mod ledger;
 
 use std::collections::{BTreeMap, HashSet};
@@ -36,7 +41,8 @@ use crate::cli::{Args, Spec};
 use crate::pyjson::{Object, Value};
 use crate::util::{self, Result};
 
-const USAGE: &str = "usage: speed-limit-corrections [--write | --check]";
+const USAGE: &str =
+    "usage: speed-limit-corrections [--write | --check | --draft FILE [--out FILE]]";
 
 /// The records of the ledger, by leg id.
 pub fn by_leg(ledger: &[LimitRecord]) -> BTreeMap<&str, Vec<&LimitRecord>> {
@@ -92,19 +98,21 @@ pub fn apply_leg(
 /// One line for a record's fresh-reading comparison in `osm-speed-limits`.
 pub fn agreement_line(rec: &LimitRecord, fresh: &[Value]) -> (bool, String) {
     let name = rec.span.name();
-    let show = |v: &[Option<i64>]| {
+    let show = |v: &[apply::Reading]| {
         v.iter()
-            .map(|m| m.map_or("unposted".to_string(), |m| m.to_string()))
+            .map(|(m, hgv)| match (m, hgv) {
+                (None, _) => "unposted".to_string(),
+                (Some(m), true) => format!("{m} (truck)"),
+                (Some(m), false) => m.to_string(),
+            })
             .collect::<Vec<_>>()
             .join(", ")
     };
+    let pinned = format!("{}{}", rec.mph, if rec.hgv { " (truck)" } else { "" });
     match apply::agreement(fresh, rec) {
         Agreement::Agrees => (
             true,
-            format!(
-                "  {name}: OpenStreetMap now agrees with the pinned {}",
-                rec.mph
-            ),
+            format!("  {name}: OpenStreetMap now agrees with the pinned {pinned}"),
         ),
         Agreement::Disagrees(values) => {
             let what =
@@ -116,9 +124,8 @@ pub fn agreement_line(rec: &LimitRecord, fresh: &[Value]) -> (bool, String) {
             (
                 false,
                 format!(
-                    "  {name}: OpenStreetMap reads {} against the pinned {}: {what}; the ledger wins",
-                    show(&values),
-                    rec.mph
+                    "  {name}: OpenStreetMap reads {} against the pinned {pinned}: {what}; the ledger wins",
+                    show(&values)
                 ),
             )
         }
@@ -185,14 +192,20 @@ pub fn main(argv: &[String]) -> Result<i32> {
     let args = Args::parse(
         argv,
         &Spec {
-            values: &[],
+            values: &["draft", "out"],
             flags: &["write", "check"],
         },
     )
     .map_err(|e| format!("{e}\n{USAGE}"))?;
     let (write, check) = (args.flag("write"), args.flag("check"));
-    if write && check {
-        return Err(format!("--write and --check do not go together\n{USAGE}"));
+    let draft_from = args.value("draft").map(std::path::PathBuf::from);
+    if usize::from(write) + usize::from(check) + usize::from(draft_from.is_some()) > 1 {
+        return Err(format!(
+            "--write, --check and --draft do not go together\n{USAGE}"
+        ));
+    }
+    if args.value("out").is_some() && draft_from.is_none() {
+        return Err(format!("--out goes with --draft\n{USAGE}"));
     }
     let source = source_root();
     let ledger = ledger::load_limit_ledger(&source)?;
@@ -204,6 +217,32 @@ pub fn main(argv: &[String]) -> Result<i32> {
     let mut gameplay: BTreeMap<String, Vec<Value>> = BTreeMap::new();
     for (_, dir) in &gameplay_dirs {
         gameplay.extend(osm::shard_rows(&dir.join("speed_limits.jsonl"))?);
+    }
+
+    if let Some(candidates) = draft_from {
+        let mut legs: BTreeMap<String, Value> = BTreeMap::new();
+        let mut lines: std::collections::HashMap<String, LegLine> =
+            std::collections::HashMap::new();
+        for leg in world
+            .get("legs")
+            .and_then(Value::as_array)
+            .into_iter()
+            .flatten()
+        {
+            let id = osm::leg_id(leg);
+            if let Some(line) = line_for(&id, leg, &archives, &mut shapes) {
+                lines.insert(id.clone(), line);
+            }
+            legs.insert(id, leg.clone());
+        }
+        let map = draft::MapView {
+            legs: &legs,
+            lines: &lines,
+            gameplay: &gameplay,
+            canadian: &canadian,
+        };
+        let out = args.value("out").map(Path::new);
+        return draft::run(&candidates, out, &source, &ledger, &map);
     }
 
     let records = by_leg(&ledger);

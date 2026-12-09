@@ -47,6 +47,10 @@ then applies the ledger again.
 
 ## Adding a record
 
+For many spans at once, `cargo tools speed-limit-corrections --draft FILE --out FILE` takes one line per span (the fields above without `start`, `end`, `replaced` and `verdict`), fills those four from the leg's road and the map as it stands, refuses any span that fails a check or changes nothing, and writes the whole ledger to the `--out` file for review.
+
+By hand:
+
 1. Check the value against the agency that owns the road. Write down the
    agency, the dataset, its link and the day you read it.
 2. Find the leg and the posting in `data/world_source/legs/`. Copy the

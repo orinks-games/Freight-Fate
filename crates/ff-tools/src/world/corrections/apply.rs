@@ -109,8 +109,8 @@ fn in_force(rows: &[Value], mile: f64) -> Option<&Value> {
 }
 
 /// The rows whose run overlaps `[from, to)`: the one in force at `from`,
-/// and every one that starts inside.
-fn covered(rows: &[Value], from: f64, to: f64) -> Vec<&Value> {
+/// and every one that starts inside. `rows` must be sorted by `at_mi`.
+pub fn covered(rows: &[Value], from: f64, to: f64) -> Vec<&Value> {
     let first = rows.iter().rposition(|r| at(r) <= from + EPS);
     rows.iter()
         .enumerate()
@@ -199,32 +199,40 @@ pub fn miles_changed(rows: &[Value], rec: &LimitRecord, leg_miles: f64) -> f64 {
         .sum()
 }
 
+/// One posting's value and whether it is a truck limit.
+pub type Reading = (Option<i64>, bool);
+
+fn reading(row: &Value) -> Reading {
+    (mph_of(row), hgv_of(row))
+}
+
 /// What a fresh reading says over a record's span.
 #[derive(Debug, Clone, PartialEq)]
 pub enum Agreement {
     /// Every posting over the span reads the record's value.
     Agrees,
-    /// Something else; the values read, in order.
-    Disagrees(Vec<Option<i64>>),
+    /// Something else; the values read, in order, each with its truck flag.
+    Disagrees(Vec<Reading>),
 }
 
-/// Compare a fresh profile with a record over its span.
+/// Compare a fresh profile with a record over its span. A posting agrees
+/// only when both its value and its truck flag match the record.
 pub fn agreement(rows: &[Value], rec: &LimitRecord) -> Agreement {
     let mut sorted: Vec<Value> = rows.to_vec();
     sorted.sort_by(|a, b| at(a).total_cmp(&at(b)));
     let covered = covered(&sorted, rec.span.from_mi, rec.span.to_mi);
-    let values: Vec<Option<i64>> = covered.iter().map(|r| mph_of(r)).collect();
-    if !covered.is_empty() && values.iter().all(|v| *v == Some(rec.mph)) {
+    let values: Vec<Reading> = covered.iter().map(|r| reading(r)).collect();
+    if !covered.is_empty() && values.iter().all(|v| *v == (Some(rec.mph), rec.hgv)) {
         Agreement::Agrees
     } else {
         Agreement::Disagrees(values)
     }
 }
 
-/// The value(s) a record's `replaced` list holds, for comparing a fresh
+/// The readings a record's `replaced` list holds, for comparing a fresh
 /// reading with what was refused or corrected before.
-pub fn replaced_values(rec: &LimitRecord) -> Vec<Option<i64>> {
-    rec.span.replaced.iter().map(mph_of).collect()
+pub fn replaced_values(rec: &LimitRecord) -> Vec<Reading> {
+    rec.span.replaced.iter().map(reading).collect()
 }
 
 /// Checks that need the leg: the span lies on it, its ends sit on its road,
