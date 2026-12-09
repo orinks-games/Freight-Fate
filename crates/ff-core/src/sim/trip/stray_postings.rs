@@ -5,7 +5,6 @@
 use crate::data::curves::{
     bend_bank, leg_design_speed, route_curves, superelevation_at, RouteCurve,
 };
-use crate::sim::limit_gaps::in_canada_at;
 use crate::sim::stray_posting::{
     low_runs, min_held_piece_mi, split_run, BendSpan, LeftFor, LowRun, Reading, STRAY_JOIN_GAP_MI,
 };
@@ -101,7 +100,7 @@ impl Trip {
             if let Some(w) = windows.iter().find(|w| w.contains(m)) {
                 return Reading::Held(w.held_mph);
             }
-            if m >= off_from || self.in_canada_at_mile(m) {
+            if m >= off_from {
                 return Reading::Off;
             }
             Reading::Road(self.raw_corridor_limit_at(m))
@@ -165,20 +164,6 @@ impl Trip {
             }
         }
         out
-    }
-
-    /// Whether the route is in Canada here: the design standard the rule
-    /// rests on is the United States'.
-    fn in_canada_at_mile(&self, mile: f64) -> bool {
-        let (leg_i, leg_start) = self.leg_at_mile(mile);
-        let leg = &self.route.legs[leg_i];
-        let offset = (mile - leg_start).clamp(0.0, leg.miles.max(0.0));
-        let leg_offset = if self.route.cities[leg_i] == leg.a {
-            offset
-        } else {
-            leg.miles - offset
-        };
-        in_canada_at(leg, leg_offset)
     }
 
     /// The held runs beside the given windows, as stretches the trip reads

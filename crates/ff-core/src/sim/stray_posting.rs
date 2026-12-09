@@ -30,8 +30,8 @@
 //!
 //! What is skipped: miles inside a through-town window or on the origin's
 //! driven streets (they answer as a neighbour at their held limit), and
-//! miles past the receiver's exit gore, in an in-town arrival's town miles
-//! or in Canada (no neighbour there). Only legs whose highway is an
+//! miles past the receiver's exit gore or in an in-town arrival's town
+//! miles (no neighbour there). Only legs whose highway is an
 //! Interstate are read; a US route or a state route keeps every limit.
 //!
 //! ## The bend

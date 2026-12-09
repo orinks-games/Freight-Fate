@@ -4,9 +4,46 @@
 //! off the lane the destination exit is taken from (`Trip::exit_windows`).
 
 use crate::data::world::World;
-use crate::sim::trip_models::DESTINATION_EXIT_SCAN_WINDOW_MI;
+use crate::sim::trip_models::{DESTINATION_EXIT_SCAN_WINDOW_MI, DESTINATION_LOCAL_APPROACH_MI};
 
 use super::Trip;
+
+/// Where a delivery leaves the road, decided off the trip and the world.
+///
+/// The same answer the drive gives: its destination exit is the scan's
+/// winner ([`scan_destination_exit`]), and a route with none places a
+/// synthetic exit [`DESTINATION_LOCAL_APPROACH_MI`] before its end
+/// (`DESTINATION_EXIT_BEFORE_END_MI` in the driving state).
+#[derive(Debug, Clone, PartialEq)]
+pub enum DestinationArrival {
+    /// A signed exit inside the last [`DESTINATION_EXIT_SCAN_WINDOW_MI`] of
+    /// the trip: the delivery leaves the road at its gore.
+    Exit {
+        at_mi: f64,
+        label: String,
+        phrase: String,
+    },
+    /// No signed exit that close: the trip runs on to town and leaves the
+    /// road [`DESTINATION_LOCAL_APPROACH_MI`] before its end.
+    InTown { at_mi: f64 },
+}
+
+/// Where this trip's delivery leaves the road (see [`DestinationArrival`]).
+///
+/// `include_past` keeps an exit the truck has passed in the running, for the
+/// questions that are about the trip as planned rather than the road ahead.
+pub fn destination_arrival(world: &World, trip: &Trip, include_past: bool) -> DestinationArrival {
+    match scan_destination_exit(world, trip, include_past) {
+        Some((at_mi, label, phrase)) => DestinationArrival::Exit {
+            at_mi,
+            label,
+            phrase,
+        },
+        None => DestinationArrival::InTown {
+            at_mi: (trip.total_miles() - DESTINATION_LOCAL_APPROACH_MI).max(0.0),
+        },
+    }
+}
 
 /// The winning destination exit on a trip, off the trip alone.
 ///
