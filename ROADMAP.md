@@ -7084,22 +7084,29 @@ a carrier slice (owner, 2026-10-26).
       English whatever their case.
 - [x] (Found along the way) Ontario and Quebec exits that signed a bare
       number name their road (2026-12-09, 2026-11-30 planet). Bare numbers
-      left after the load rule fell from 53 to 16. A number no route
+      left after the load rule fell from 53 to 21. A number no route
       relation names is read from the nearest road way carrying it within
       2 km (calibrated: every true crossroad lay within 908 m, every wrong
       road of that number 6 km or more away). A name that spells the kind
       gives it ("Highway 38", "County Road 18"); a city-numbered road says
       its street ("exit 70 for King Street West"); a street the
-      destinations already name is said once. A bare compass word as a
-      destination ("toward East") joins the exit's one road or is
-      dropped: 8 exits map-wide.
-- [ ] (Found along the way) 16 Ontario exits still sign a bare number:
+      destinations already name keeps the number, so the line still says
+      which road it is. Road codes are said as words on Canadian exits
+      (PTH 75 is Highway 75, PR 200 Provincial Road 200, CR 15 County
+      Road 15), and a place a sign spells twice is said once, keeping
+      its accents (Saint-André-LeBlanc, not St-Andre-LeBlanc too). A bare
+      compass word as a destination ("toward East") joins the exit's one
+      road or is dropped: 8 exits map-wide.
+- [ ] (Found along the way) 21 Ontario exits still sign a bare number:
       Toronto's 2 at exits 145 and 392 of the 401 (Kingston Road and
       Finch Avenue run 7 km and more away), Muskoka's 118 West at
       Bracebridge (the way of that number is King's Highway 118, 6.6 km
       east), 32 toward Bala, 81 at the Thousand Islands Bridge, 450 on
       the QEW and Peel's 1 and 19 at exit 342 of the 401 (6 km and more).
-      Each needs a look at the sign.
+      Five more keep their number because the road is the street the
+      exit already names: Hamilton's 20 (Centennial Parkway), 2 at Paris
+      Road, 88 at Palladium Drive, 32 at Porter Road and 27 at Bloomfield
+      Road. Each needs a look at the sign.
 - [x] (Found along the way) The cruise speed for an exit sat over the
       posted limit where a slow road meets a faster interchange: at the
       Blue Water Bridge approach, posted 50 km/h, cruise set 56 "for the

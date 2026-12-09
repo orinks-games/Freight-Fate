@@ -1,6 +1,7 @@
 //! Sign text rules shared by `osm-exits` (which reads the signs) and
 //! `osm-exit-routes` (which re-reads stored exits): a compass word is a
-//! direction, not a place, and a bilingual sign is said in one language.
+//! direction, not a place, a bilingual sign is said in one language, and a
+//! place spelled twice is said once.
 
 /// The English compass word a destination is made of alone ("East",
 /// "nord", "Westbound"), or `None` when it names a place.
@@ -37,6 +38,72 @@ pub fn fold_compass(dests: &mut Vec<String>, via: &mut String) -> bool {
     if words.len() == 1 && !road.is_empty() && !road.contains(';') && !has_direction(road) {
         *via = format!("{road} {}", words[0]);
     }
+    true
+}
+
+/// A destination with accents set aside, "St" read as Saint and "Ste" as
+/// Sainte, case and punctuation dropped: two places that compare equal
+/// here are one place written twice.
+fn place_key(place: &str) -> String {
+    let folded: String = place
+        .chars()
+        .filter(|c| !matches!(c, '\u{200B}' | '\u{200C}' | '\u{200D}' | '\u{FEFF}'))
+        .map(|c| match c {
+            'à' | 'á' | 'â' | 'ä' | 'À' | 'Á' | 'Â' | 'Ä' => 'a',
+            'é' | 'è' | 'ê' | 'ë' | 'É' | 'È' | 'Ê' | 'Ë' => 'e',
+            'í' | 'ì' | 'î' | 'ï' | 'Î' | 'Ï' => 'i',
+            'ó' | 'ò' | 'ô' | 'ö' | 'Ô' | 'Ö' => 'o',
+            'ú' | 'ù' | 'û' | 'ü' | 'Û' | 'Ü' => 'u',
+            'ç' | 'Ç' => 'c',
+            other => other,
+        })
+        .collect::<String>()
+        .to_lowercase();
+    folded
+        .split(|c: char| !c.is_alphanumeric())
+        .filter(|w| !w.is_empty())
+        .map(|w| match w {
+            "st" => "saint",
+            "ste" => "sainte",
+            other => other,
+        })
+        .collect::<Vec<_>>()
+        .join(" ")
+}
+
+/// Which of two spellings of one place to keep: the accented one, then the
+/// one without brackets, then "Saint" written out (the longer), then the
+/// one with its capitals.
+fn spelling_rank(place: &str) -> (usize, bool, usize, usize) {
+    (
+        place.chars().filter(|c| !c.is_ascii()).count(),
+        !place.contains('('),
+        place.chars().count(),
+        place.chars().filter(|c| c.is_uppercase()).count(),
+    )
+}
+
+/// Drop a destination that repeats an earlier one ("St-Andre-LeBlanc" and
+/// "Saint-André-LeBlanc", "Rosemere" and "Rosemère"), so a sign that
+/// carries a place in two spellings says it once. The kept spelling takes
+/// the first one's place in the list. Returns whether anything changed.
+pub fn drop_repeated(dests: &mut Vec<String>) -> bool {
+    let mut kept: Vec<(String, String)> = Vec::new();
+    for place in dests.iter() {
+        let key = place_key(place);
+        match kept.iter_mut().find(|(k, _)| *k == key) {
+            Some((_, have)) => {
+                if spelling_rank(place) > spelling_rank(have) {
+                    *have = place.clone();
+                }
+            }
+            None => kept.push((key, place.clone())),
+        }
+    }
+    if kept.len() == dests.len() {
+        return false;
+    }
+    *dests = kept.into_iter().map(|(_, p)| p).collect();
     true
 }
 
@@ -267,5 +334,26 @@ mod tests {
             one_language("Dallas/Fort Worth", English),
             "Dallas/Fort Worth"
         );
+    }
+
+    #[test]
+    fn a_place_spelled_twice_is_said_once_with_its_accents() {
+        let mut dests: Vec<String> = ["Cap-Pele", "St-Andre-LeBlanc", "Saint-André-LeBlanc"]
+            .map(String::from)
+            .to_vec();
+        assert!(drop_repeated(&mut dests));
+        assert_eq!(dests, ["Cap-Pele", "Saint-André-LeBlanc"]);
+        let mut dests: Vec<String> = ["Boisbriand", "Rosemere", "Rosemère"]
+            .map(String::from)
+            .to_vec();
+        assert!(drop_repeated(&mut dests));
+        assert_eq!(dests, ["Boisbriand", "Rosemère"]);
+        let mut dests: Vec<String> = ["Alexandria", "St Bernardin", "Saint Bernardin"]
+            .map(String::from)
+            .to_vec();
+        assert!(drop_repeated(&mut dests));
+        assert_eq!(dests, ["Alexandria", "Saint Bernardin"]);
+        let mut dests: Vec<String> = ["Sainte-Agathe", "Saint-Agathe"].map(String::from).to_vec();
+        assert!(!drop_repeated(&mut dests));
     }
 }

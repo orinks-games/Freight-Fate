@@ -17,7 +17,7 @@ use std::sync::LazyLock;
 use regex::Regex;
 
 use super::read::{Junction, Neighbours};
-use super::sign_text::{fold_compass, one_language, plain_place, SignLanguage};
+use super::sign_text::{drop_repeated, fold_compass, one_language, plain_place, SignLanguage};
 use super::topo::Topo;
 use crate::world::osm::geo::{haversine_m, LegLine, M_PER_MI};
 
@@ -425,6 +425,7 @@ pub fn signs(topo: &Topo, exit: &ExitNodes, lang: SignLanguage) -> (Vec<String>,
         }
     }
     fold_compass(&mut dests, &mut via);
+    drop_repeated(&mut dests);
     dests.truncate(MAX_DESTINATIONS);
     (dests, via)
 }

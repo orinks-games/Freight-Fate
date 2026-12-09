@@ -14,7 +14,7 @@
 //!   direction read beside the number is dropped, since the street name
 //!   carries its own;
 //! - a street the exit's destinations already name ("Centennial Parkway
-//!   North") is said once, by them;
+//!   North") keeps the number, so the line still says which road it is;
 //! - an unnamed road, or none of that number within [`WAY_MATCH_M`], keeps
 //!   the number as read.
 
@@ -137,18 +137,10 @@ pub fn nearest_way<'a>(ways: &'a [RefWay], number: &str, lat: f64, lon: f64) -> 
         .map(|(_, w)| w)
 }
 
-/// What a bare number becomes when read from its own road.
-#[derive(Debug, Clone, PartialEq)]
-pub enum WayReading {
-    /// Spoken as this ("Highway 38 North", "King Street West"), read from
-    /// the way with this id.
-    Named(String, i64),
-    /// Already said by the exit's destinations; the chunk goes.
-    Dropped(i64),
-}
-
 /// Read bare `number` (with `rest`, the words read after it, such as a
-/// direction) from the nearest way that carries it.
+/// direction) from the nearest way that carries it: what it is spoken as
+/// ("Highway 38 North", "King Street West") and the way's id. `None` keeps
+/// the number.
 pub fn read_from_way(
     ways: &[RefWay],
     number: &str,
@@ -156,7 +148,7 @@ pub fn read_from_way(
     destinations: &[String],
     lat: f64,
     lon: f64,
-) -> Option<WayReading> {
+) -> Option<(String, i64)> {
     let way = nearest_way(ways, number, lat, lon)?;
     if let Some(kind) = kind_in_name(&way.name, number) {
         let spoken = [kind.as_str(), rest]
@@ -164,19 +156,22 @@ pub fn read_from_way(
             .filter(|s| !s.is_empty())
             .collect::<Vec<_>>()
             .join(" ");
-        return Some(WayReading::Named(spoken, way.id));
+        return Some((spoken, way.id));
     }
     if way.name.is_empty() || way.name.chars().any(|c| c.is_ascii_digit()) {
         return None;
     }
+    // A street the destinations already say would leave the line with no
+    // road of its own ("exit 88 toward Centennial Parkway"): the number
+    // stays, and the street is said once, by them.
     let lower = way.name.to_lowercase();
     if destinations
         .iter()
         .any(|d| d.to_lowercase().starts_with(&lower))
     {
-        return Some(WayReading::Dropped(way.id));
+        return None;
     }
-    Some(WayReading::Named(way.name.clone(), way.id))
+    Some((way.name.clone(), way.id))
 }
 
 #[cfg(test)]
@@ -207,7 +202,7 @@ mod tests {
     }
 
     #[test]
-    fn a_street_is_spoken_by_name_once() {
+    fn a_street_is_spoken_by_name_and_a_named_one_keeps_its_number() {
         let ways = [
             way("8", "Main Street West", (43.25, -79.90)),
             way("20", "Centennial Parkway North", (43.23, -79.76)),
@@ -216,7 +211,7 @@ mod tests {
         ];
         assert_eq!(
             read_from_way(&ways, "8", "East", &[], 43.25, -79.90),
-            Some(WayReading::Named("Main Street West".into(), 7))
+            Some(("Main Street West".into(), 7))
         );
         assert_eq!(
             read_from_way(
@@ -227,11 +222,11 @@ mod tests {
                 43.23,
                 -79.76
             ),
-            Some(WayReading::Dropped(7))
+            None
         );
         assert_eq!(
             read_from_way(&ways, "38", "North", &[], 44.27, -76.55),
-            Some(WayReading::Named("Highway 38 North".into(), 7))
+            Some(("Highway 38 North".into(), 7))
         );
         assert_eq!(read_from_way(&ways, "2", "", &[], 43.2, -80.3), None);
     }
