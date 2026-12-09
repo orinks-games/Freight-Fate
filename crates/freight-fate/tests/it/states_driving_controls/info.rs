@@ -951,6 +951,23 @@ fn test_alt_j_toggles_whether_j_arms_the_automatic_jake() {
 }
 
 #[test]
+fn test_alt_j_hands_an_idle_automatic_jake_over_at_manual_stage_one() {
+    let mut app = TestApp::new();
+    let mut d = a_drive(&mut app);
+    d.truck_mut().transmission.automatic = true;
+    d.handle_key_event(&mut app.ctx, &key(Key::J));
+    assert!(d.auto_jake);
+    assert_eq!(d.truck().engine_brake_stage, 0);
+
+    d.handle_key_event(&mut app.ctx, &alt(Key::J));
+    assert!(!d.auto_jake);
+    assert_eq!(d.truck().engine_brake_stage, 1);
+    assert_eq!(last(&app), "Automatic jake off. Holding stage one.");
+    d.select_jake_stage(&mut app.ctx, 2);
+    assert_eq!(d.truck().engine_brake_stage, 2);
+}
+
+#[test]
 fn test_automatic_jake_off_carries_into_the_next_drive() {
     let mut app = TestApp::new();
     let mut d = a_drive(&mut app);

@@ -67,6 +67,7 @@ impl DrivingState {
             // Managing right now: hand the current stage over to the driver.
             self.auto_jake = false;
             let stage = 1.max(self.trip.truck.engine_brake_stage);
+            self.trip.truck.engine_brake_stage = stage;
             self.jake_selected_stage = stage;
             ctx.say(&format!(
                 "Automatic jake off. Holding stage {}.",
