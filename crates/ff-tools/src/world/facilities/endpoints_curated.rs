@@ -93,6 +93,7 @@ const GENERIC_WORDS: &[&str] = &[
     "bulk",
     "sales",
     "market",
+    "travel",
 ];
 
 /// The words of a name that can say whose a site is: lower case, at least
@@ -126,7 +127,7 @@ pub fn city_words(city: &str) -> Vec<String> {
 
 /// Words that say what a business sells, not whose it is: they count only
 /// beside a word that names the business.
-const WEAK_WORDS: &[&str] = &["fuel", "camp", "lumber"];
+const WEAK_WORDS: &[&str] = &["fuel", "camp", "lumber", "express"];
 
 /// Whether two names name the same business: the brand words of one are all
 /// in the other (Costco and Costco Dimond; Carlile and Carlile Enterprises),
@@ -220,19 +221,36 @@ pub fn curated_row(target: &Target, swept: &Value, named: &[NamedObject], access
     if backed && same_business(&target.name, swept_name, &city) {
         return swept.clone();
     }
+    // An object named for the business beats one only operated by it (the
+    // Pilot lot, not its CAT scale), the fuller name beats a partial one
+    // (BJ's Wholesale Club, not BJ's Gas), then the nearer one.
+    let site_words = brand_words(&target.name, &city);
+    let shared = |name: &str| {
+        let words = brand_words(name, &city);
+        site_words.iter().filter(|w| words.contains(w)).count()
+    };
     let best = named
         .iter()
-        .map(|o| (haversine_mi(target.lat, target.lon, o.lat, o.lon), o))
-        .filter(|(d, o)| {
-            *d <= NAME_REACH_MI
-                && (same_business(&target.name, &o.name, &city)
-                    || same_business(&target.name, &o.owner, &city))
+        .filter_map(|o| {
+            let d = haversine_mi(target.lat, target.lon, o.lat, o.lon);
+            if d > NAME_REACH_MI {
+                return None;
+            }
+            if same_business(&target.name, &o.name, &city) {
+                Some((0u8, usize::MAX - shared(&o.name), d, o))
+            } else if same_business(&target.name, &o.owner, &city) {
+                Some((1u8, usize::MAX - shared(&o.owner), d, o))
+            } else {
+                None
+            }
         })
         .min_by(|a, b| {
-            a.0.total_cmp(&b.0)
-                .then_with(|| a.1.source_ref.cmp(&b.1.source_ref))
+            a.0.cmp(&b.0)
+                .then(a.1.cmp(&b.1))
+                .then_with(|| a.2.total_cmp(&b.2))
+                .then_with(|| a.3.source_ref.cmp(&b.3.source_ref))
         });
-    if let Some((_, o)) = best {
+    if let Some((_, _, _, o)) = best {
         return as_endpoint(
             o,
             "the object's name or operator names the curated site's business",
@@ -388,5 +406,43 @@ mod tests {
         assert_eq!(row.get("fallback"), Some(&Value::Bool(true)));
         let why = row.get("fallback_reason").and_then(Value::as_str).unwrap();
         assert!(why.contains("Greatlands Food"), "{why}");
+    }
+
+    #[test]
+    fn the_fuller_name_wins_and_a_named_object_beats_an_operated_one() {
+        let mut t = target("BJ's Wholesale Club");
+        t.city = "pinehurst_nc_us".into();
+        let obj = |r: &str, name: &str, owner: &str, lat: f64| NamedObject {
+            source_ref: r.into(),
+            name: name.into(),
+            owner: owner.into(),
+            lat,
+            lon: t.lon,
+        };
+        let named = vec![
+            obj("node/1", "BJ's Gas", "", t.lat),
+            obj("way/2", "BJ's Wholesale Club", "", t.lat + 0.002),
+        ];
+        let row = curated_row(
+            &t,
+            &Value::Object(crate::pyobj! { "endpoint_name" => "" }),
+            &named,
+            "2026-12-09",
+        );
+        assert_eq!(row.get("source_ref").and_then(Value::as_str), Some("way/2"));
+
+        let mut t = target("Pilot Travel Center Laraway Road");
+        t.city = "joliet_il_us".into();
+        let named = vec![
+            obj("node/3", "CAT Scale", "Pilot", t.lat),
+            obj("way/4", "Pilot", "", t.lat + 0.002),
+        ];
+        let row = curated_row(
+            &t,
+            &Value::Object(crate::pyobj! { "endpoint_name" => "" }),
+            &named,
+            "2026-12-09",
+        );
+        assert_eq!(row.get("source_ref").and_then(Value::as_str), Some("way/4"));
     }
 }
