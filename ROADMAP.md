@@ -6914,7 +6914,7 @@ a carrier slice (owner, 2026-10-26).
       links, and drops the place only when the flood finds no way across
       and no road bridge over that water lies within 4 miles. Water under
       a quarter mile is ignored. Applied to the stored records with
-      `--stored` from the 2026-11-16 planet: 92 of 44,490 dropped on 75
+      `--stored` from the 2026-11-30 planet: 92 of 44,490 dropped on 75
       legs, none of the 6,265 within half a mile of the road. Hope,
       Alaska (4.4 miles across Turnagain Arm) is gone from the Anchorage
       legs; Waddington was already gone by the border rule. No Hope on any
