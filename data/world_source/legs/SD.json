@@ -974,6 +974,12 @@
             "hgv": false
           },
           {
+            "at_mi": 2.0,
+            "mph": 45,
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "hgv": false
+          },
+          {
             "at_mi": 2.19,
             "mph": 55,
             "source": "Agency read: South Dakota Department of Transportation (SDDOT), sign inventory, Sign Assemblies (points, HwyNbr, MRM mileage) joined to Signs table by AssemblyGlobalID; SignCode R2-1* only, read 2026-12-09.",
