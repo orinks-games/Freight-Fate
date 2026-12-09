@@ -1,0 +1,191 @@
+//! One leg's ground profile from an elevation model, and the measures the
+//! comparison reads off a grade profile.
+
+use std::collections::BTreeMap;
+
+use super::super::osm::geo::{LegLine, M_PER_MI};
+use super::super::reroute::grades;
+use super::mask::{self, Structures};
+use super::model::{Models, Source};
+use crate::util::Result;
+
+/// A leg's profile read from the models.
+pub struct Profile {
+    /// `(lon, lat)` road points, at most [`grades::ELEVATION_STEP_MI`] apart.
+    pub dense: Vec<(f64, f64)>,
+    /// Leg miles at each point.
+    pub at_mi: Vec<f64>,
+    /// Ground heights in feet, structures bridged over.
+    pub heights: Vec<f64>,
+    /// The heights as read, before structures were bridged.
+    pub raw: Vec<f64>,
+    /// 0 ground, 1 bridge, 2 tunnel.
+    pub mask: Vec<u8>,
+    /// How many points each model answered; `None` counts holes filled from
+    /// their neighbours.
+    pub sources: BTreeMap<Option<Source>, usize>,
+}
+
+impl Profile {
+    pub fn read(
+        line: &LegLine,
+        miles: f64,
+        models: &Models,
+        structures: &Structures,
+    ) -> Result<Self> {
+        let coords: Vec<(f64, f64)> = line.points.iter().map(|&(lat, lon)| (lon, lat)).collect();
+        let dense = grades::densify(&coords, grades::ELEVATION_STEP_MI);
+        let cum = super::super::reroute::shape::cumulative_m(&dense);
+        let total_mi = cum.last().copied().unwrap_or(0.0) / M_PER_MI;
+        let scale = if total_mi > 0.0 && miles > 0.0 {
+            miles / total_mi
+        } else {
+            1.0
+        };
+        let at_mi: Vec<f64> = cum.iter().map(|m| m / M_PER_MI * scale).collect();
+        let mut sources = BTreeMap::new();
+        let mut read: Vec<Option<f64>> = Vec::with_capacity(dense.len());
+        for &(lon, lat) in &dense {
+            let h = models.height_ft(lat, lon)?;
+            *sources.entry(h.map(|x| x.1)).or_insert(0) += 1;
+            read.push(h.map(|x| x.0));
+        }
+        let raw = fill_holes(&read, &cum);
+        let latlon: Vec<(f64, f64)> = dense.iter().map(|&(lon, lat)| (lat, lon)).collect();
+        let mask = structures.mask(&latlon);
+        let heights = mask::bridge_over(&raw, &mask, &cum);
+        Ok(Self {
+            dense,
+            at_mi,
+            heights,
+            raw,
+            mask,
+            sources,
+        })
+    }
+
+    /// Miles of the leg on a bridge and in a tunnel.
+    pub fn structure_miles(&self) -> (f64, f64) {
+        let mut out = (0.0, 0.0);
+        for i in 1..self.at_mi.len() {
+            let run = self.at_mi[i] - self.at_mi[i - 1];
+            match self.mask[i] {
+                1 => out.0 += run,
+                2 => out.1 += run,
+                _ => {}
+            }
+        }
+        out
+    }
+}
+
+/// Holes (no model answered) filled along the road from the nearest
+/// readings either side; a profile with no reading at all stays zero.
+fn fill_holes(read: &[Option<f64>], cum: &[f64]) -> Vec<f64> {
+    let mask: Vec<u8> = read.iter().map(|h| u8::from(h.is_none())).collect();
+    let base: Vec<f64> = read.iter().map(|h| h.unwrap_or(0.0)).collect();
+    mask::bridge_over(&base, &mask, cum)
+}
+
+/// A grade profile as a grade every tenth of a mile.
+pub fn tenths(segments: &[(f64, f64, f64)], miles: f64) -> Vec<f64> {
+    let n = (miles / 0.1).round().max(1.0) as usize;
+    (0..n)
+        .map(|i| {
+            let m = (i as f64 + 0.5) * 0.1;
+            segments
+                .iter()
+                .find(|s| s.0 <= m && m < s.1)
+                .or_else(|| segments.last().filter(|s| m >= s.1))
+                .map_or(0.0, |s| s.2)
+        })
+        .collect()
+}
+
+/// The mean grade over each one-mile window, centred on every tenth.
+pub fn mile_means(t: &[f64]) -> Vec<f64> {
+    let n = t.len();
+    (0..n)
+        .map(|i| {
+            let lo = i.saturating_sub(5);
+            let hi = (i + 5).min(n);
+            t[lo..hi].iter().sum::<f64>() / (hi - lo) as f64
+        })
+        .collect()
+}
+
+/// What the comparison reports for one profile.
+#[derive(Debug, Clone, Copy, Default)]
+pub struct Measures {
+    pub climb_ft: f64,
+    pub descent_ft: f64,
+    /// The steepest one-mile mean grade, signed (a->b).
+    pub steepest_mile: f64,
+    pub steepest_at: f64,
+}
+
+pub fn measures(t: &[f64]) -> Measures {
+    let mut m = Measures::default();
+    for g in t {
+        let rise = g / 100.0 * 0.1 * 5280.0;
+        if rise > 0.0 {
+            m.climb_ft += rise;
+        } else {
+            m.descent_ft -= rise;
+        }
+    }
+    for (i, g) in mile_means(t).into_iter().enumerate() {
+        if g.abs() > m.steepest_mile.abs() {
+            m.steepest_mile = g;
+            m.steepest_at = i as f64 * 0.1;
+        }
+    }
+    m
+}
+
+/// Where two profiles part: miles whose one-mile mean grades differ by
+/// more than `margin` points, and the worst such place.
+pub fn disagreement(a: &[f64], b: &[f64], margin: f64) -> (f64, f64, f64) {
+    let (ma, mb) = (mile_means(a), mile_means(b));
+    let mut miles = 0.0;
+    let (mut worst, mut worst_at) = (0.0f64, 0.0);
+    for i in 0..ma.len().min(mb.len()) {
+        let d = ma[i] - mb[i];
+        if d.abs() > margin {
+            miles += 0.1;
+        }
+        if d.abs() > worst.abs() {
+            worst = d;
+            worst_at = i as f64 * 0.1;
+        }
+    }
+    (miles, worst, worst_at)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn tenths_and_measures_read_a_climb_and_a_drop() {
+        let segs = [(0.0, 1.0, 5.0), (1.0, 3.0, 0.0), (3.0, 4.0, -6.0)];
+        let t = tenths(&segs, 4.0);
+        assert_eq!(t.len(), 40);
+        let m = measures(&t);
+        assert!((m.climb_ft - 264.0).abs() < 0.01, "{m:?}");
+        assert!((m.descent_ft - 316.8).abs() < 0.01, "{m:?}");
+        assert!((m.steepest_mile + 6.0).abs() < 0.01, "{m:?}");
+    }
+
+    #[test]
+    fn disagreement_counts_only_past_the_margin() {
+        let a = vec![0.0; 50];
+        let mut b = vec![0.0; 50];
+        for g in b.iter_mut().skip(20).take(20) {
+            *g = 4.0;
+        }
+        let (miles, worst, _) = disagreement(&a, &b, 2.0);
+        assert!(miles > 1.0 && miles < 2.5, "{miles}");
+        assert!((worst + 4.0).abs() < 1e-9);
+    }
+}

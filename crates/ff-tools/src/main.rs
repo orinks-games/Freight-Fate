@@ -294,6 +294,12 @@ const COMMANDS: &[(&str, &str, Command)] = &[
     ),
     #[cfg(feature = "world")]
     (
+        "dem-profile",
+        "read Canadian and Alaska ground profiles from NRCan MRDEM and USGS 3DEP and compare the stored grades",
+        world::dem::main,
+    ),
+    #[cfg(feature = "world")]
+    (
         "hpms-terrain",
         "re-read every leg's terrain class from FHWA HPMS",
         world::layers::hpms::terrain::main,
