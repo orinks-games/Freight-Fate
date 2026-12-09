@@ -7,7 +7,7 @@ pub mod audit_streams;
 mod canada_join;
 pub mod check_streams;
 #[cfg(feature = "world")]
-mod dbf;
+pub(crate) mod dbf;
 pub mod fold_community;
 #[cfg(feature = "world")]
 pub mod import_canada;
