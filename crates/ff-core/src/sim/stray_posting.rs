@@ -18,8 +18,10 @@
 //! Interstate leg is not the Interstate's posting unless the road gives the
 //! truck a reason to slow there. A reason is a bend: a leg's route does take
 //! real ramps from one Interstate to another, and a ramp posted 35 is posted
-//! for its bend. So a low run is held only where no bend left on the road
-//! costs the truck at the held limit (`Trip::place_stray_postings`).
+//! for its bend. So a low run is held except where a bend left on the road
+//! costs the truck at the held limit (`Trip::place_stray_postings`): each
+//! such bend keeps the run's own posting over the bend and the road the
+//! truck needs to shed the held limit down to it (`split`).
 //!
 //! The held limit is DERIVED: the lower of the postings just before and just
 //! after the run, and of any posting in a gap it joins across. A run whose
@@ -41,6 +43,23 @@
 //! speed. Bends in a held run stay on the road. DERIVED from the truck's
 //! roll and lane models; the reason the lane answer is the road's steering
 //! and not the keyboard's is measured on that function.
+//!
+//! ## The split
+//!
+//! DERIVED. A costly bend inside the run keeps the run's posting from
+//! `approach_shed_mi(held, posting)` before the bend to its end; one past
+//! the run keeps the run's end from where the truck must start shedding for
+//! it. Kept pieces that touch are one. A held piece between two kept ones
+//! shorter than [`min_held_piece_mi`] stays low: it is derived from the
+//! speech timing at Standard pace (the raise, then the drop warning's
+//! 5-mile lead), 5.53 miles at 50 and 5.80 at 75. Measured 2026-12-09 over
+//! the 841 Interstate legs with no minimum: 44 runs split into 86 held
+//! pieces, 26 of them between two kept pieces, the longest of those 5.09
+//! miles. Albany to Hartford's 16.6 miles of I-90 at 45 would have seven
+//! held pieces between ramps, from 0.01 to 2.88 miles. At
+//! Relaxed (10x) the same rule gives 3.6 miles at 65, still over every
+//! piece Albany to Hartford has. So the pieces held are the ones at the
+//! ends of a run, up to its first ramp's approach and past its last.
 //!
 //! ## The join gap
 //!

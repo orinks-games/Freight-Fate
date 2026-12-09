@@ -13,6 +13,9 @@ use crate::sim::trip_models::approach_shed_mi;
 
 use super::{BendSpan, LowRun};
 
+/// The raise line's characters without its number (`Trip::check_speed_limit`).
+const RAISE_LINE_CHARS: usize = 23;
+
 /// A stretch of a run that keeps its own posting, for the bend at `bend`
 /// (an index into the bends given; the first, where kept pieces merged).
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -55,8 +58,10 @@ pub fn min_held_piece_mi(held_mph: f64) -> f64 {
     let mi_per_real_s = held_mph * TIME_SCALE_FALLBACK / 3600.0;
     let lead = PACENOTE_MIN_LEAD_MI
         .max((LIMIT_WARNING_REAL_S * mi_per_real_s).min(LIMIT_WARNING_MAX_LEAD_MI));
-    let raise = format!("Speed limit raised to {}.", held_mph.round());
-    let speaking_s = raise.chars().count() as f64 / SPOKEN_CHARS_PER_REAL_S;
+    // The raise line, "Speed limit raised to 65.": 23 characters and the
+    // number's digits.
+    let digits = held_mph.round().to_string().len();
+    let speaking_s = (RAISE_LINE_CHARS + digits) as f64 / SPOKEN_CHARS_PER_REAL_S;
     lead + speaking_s * mi_per_real_s
 }
 
