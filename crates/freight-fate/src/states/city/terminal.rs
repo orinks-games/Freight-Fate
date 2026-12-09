@@ -1029,6 +1029,7 @@ impl Menu for CityMenuState {
     }
 
     fn build_items(&mut self, ctx: &mut GameContext) -> Vec<MenuItem<Self>> {
+        let road_out = crate::states::city::travel::road_out_row_label(ctx);
         let p = profile(ctx);
         if p.carrier_home_time() != CarrierHomeTime::Working {
             return Self::home_time_items(ctx);
@@ -1114,6 +1115,17 @@ impl Menu for CityMenuState {
                     .help(crate::states::city::ferry_row_help(ctx)),
                 );
             }
+        }
+        // Every road out closed for the season (a break-up at Inuvik, a
+        // winter at Eagle): the one way on is to wait for it to open.
+        if let Some((label, hours)) = road_out {
+            items.push(
+                MenuItem::new(label, move |s: &mut Self, ctx| {
+                    let msg = crate::states::city::travel::wait_for_road_out(ctx, hours);
+                    ctx.say_result_then(&msg, |ctx| s.refresh(ctx, false));
+                })
+                .help("Every road out of town is closed for the season. Wait here off duty until one opens."),
+            );
         }
         if !no_carrier {
             let here_key = ctx.world.resolve_city_key(&p.current_city);

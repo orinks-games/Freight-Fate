@@ -96,6 +96,15 @@ impl Trip {
                     self.rivers[i].name
                 );
             }
+            // A ferry landing at the river says its own line ("Boarding
+            // the ... ferry."); on the ice the river is named as any river.
+            Some(RiverCall::Say(i)) if self.ferry_landing_covers(self.rivers[i].at_mi) => {
+                log::info!(
+                    target: TRANSCRIPT_TARGET,
+                    "[river] withheld: {} (ferry line)",
+                    self.rivers[i].name
+                );
+            }
             Some(RiverCall::Say(i)) => {
                 let line = self.rivers[i].spoken.clone();
                 self.emit(

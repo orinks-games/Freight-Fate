@@ -101,7 +101,20 @@ impl Trip {
             .unwrap_or(0)
     }
 
-    /// The half-mile notice for a ferry landing ahead, once each.
+    /// Whether a landing crossed by ferry on this trip lies within a river's
+    /// span of `at_mi`: its boarding line names the crossing, so the river
+    /// is not named over it.
+    pub(crate) fn ferry_landing_covers(&self, at_mi: f64) -> bool {
+        self.landings.iter().any(|landing| {
+            (landing.at_mi - at_mi).abs() <= crate::sim::outside::RIVER_SPAN_MI
+                && self.landing_phase(landing) == SeasonState::Ferry
+        })
+    }
+
+    /// The half-mile notice for a ferry landing ahead, once each. From the
+    /// notice to the landing the clock runs real above the bypass speed,
+    /// the customs booth's law (`Trip::border_reminder_hold_mi`), so half a
+    /// mile is half a mile of stopping room at any pacing.
     pub(crate) fn check_landing_notices(&mut self) {
         let position = self.position_mi;
         let due: Vec<usize> = self
@@ -119,6 +132,7 @@ impl Trip {
             .collect();
         for i in due {
             self.landing_notices.insert(i);
+            self.border_reminder_hold_mi = Some(self.landings[i].at_mi);
             self.emit(
                 TripEventKind::GpsCue,
                 SpokenMessage::new("Stop at the ferry landing."),

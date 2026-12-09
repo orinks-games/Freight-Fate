@@ -120,3 +120,41 @@ fn a_closed_stop_is_left_out_of_the_drive() {
     assert!(names(noon(1, 1)).is_empty());
     assert_eq!(Trip::route_stops(&route, false).len(), 1);
 }
+
+/// D hangs off A by a summer road alone; E has the summer road and an
+/// all-year one. The terminal's "Wait for the road out to open" row reads
+/// `road_out_opens`, so it shows in D in winter and never in E.
+#[test]
+fn the_road_out_wait_shows_only_where_every_road_out_is_closed() {
+    let mut value = fixture(json!({"road": summer_only()}), Value::Null);
+    value["cities"]["D"] = city(64.5, -138.0);
+    value["cities"]["E"] = city(63.5, -138.0);
+    let legs = value["legs"].as_array_mut().expect("legs");
+    legs.push(
+        json!({"from": "A", "to": "D", "miles": 60, "highway": "Summer Rd",
+                     "terrain": "flat", "season": {"road": summer_only()}}),
+    );
+    legs.push(
+        json!({"from": "A", "to": "E", "miles": 60, "highway": "Summer Rd 2",
+                     "terrain": "flat", "season": {"road": summer_only()}}),
+    );
+    legs.push(
+        json!({"from": "C", "to": "E", "miles": 60, "highway": "Hwy 3",
+                     "terrain": "flat"}),
+    );
+    let world = World::from_value(value).expect("the fixture loads");
+
+    let opens = world
+        .road_out_opens("D", noon(1, 10))
+        .expect("D is shut in");
+    // The first midnight the summer road is open: May 22, in the game year
+    // after the January wait began (the calendar runs from the equinox).
+    assert_eq!(opens, noon(5, 22) - 12.0 + 365.0 * 24.0);
+    assert!(world.road_out_opens("D", noon(7, 1)).is_none());
+    // Every winter day of the year in E keeps a road out.
+    for day in 0..365 {
+        let hours = f64::from(day) * 24.0 + 12.0;
+        assert!(world.road_out_opens("E", hours).is_none(), "day {day}");
+        assert!(world.road_out_opens("A", hours).is_none(), "day {day}");
+    }
+}

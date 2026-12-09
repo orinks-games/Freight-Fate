@@ -1038,6 +1038,27 @@ impl World {
         }
     }
 
+    /// When every road out of `city` is closed for the season at `hours`
+    /// (calendar hours): the first midnight, within a year, on which one of
+    /// them opens. None while any road out is open, and for a town with no
+    /// road at all (a ferry-only town) or no seasonal road out.
+    pub fn road_out_opens(&self, city: &str, hours: f64) -> Option<f64> {
+        let city = self.resolve_city_key(city);
+        let legs: Vec<&Arc<Leg>> = self
+            .adjacency
+            .get(&city)?
+            .iter()
+            .filter(|leg| leg.a == city || leg.b == city)
+            .collect();
+        if legs.is_empty() || legs.iter().any(|leg| leg.season.passable_on(hours)) {
+            return None;
+        }
+        let midnight = (hours / 24.0).floor() * 24.0;
+        (1..=366)
+            .map(|day| midnight + f64::from(day) * 24.0)
+            .find(|at| legs.iter().any(|leg| leg.season.passable_on(*at)))
+    }
+
     /// Whether any leg of `route` keeps a season at all.
     pub fn route_is_seasonal(route: &Route) -> bool {
         route.legs.iter().any(|leg| !leg.season.is_empty())

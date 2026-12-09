@@ -406,6 +406,70 @@ impl Menu for DestinationCityPickerState {
 
 impl_state_for_menu!(DestinationCityPickerState);
 
+/// Time off here, as "Take time off here" and "Wait for the road out to
+/// open" both spend it: the clock moves `hours` off duty, the driver is
+/// rested and the board redrawn. Returns the line that says so.
+pub(crate) fn spend_time_off(ctx: &mut GameContext, hours: f64) -> String {
+    let days = (hours / 24.0).round().max(1.0) as u32;
+    let world = ctx.world;
+    let (was_blocked, cycle_before, before_fatigue, start, end, city_key) = {
+        let p = profile_mut(ctx);
+        let was_blocked = p.hos.personal_travel.blocks_dispatch();
+        let cycle_before = p.hos.cycle_used_min();
+        let before_fatigue = p.fatigue;
+        let start = p.game_hours;
+        p.game_hours += hours;
+        (
+            was_blocked,
+            cycle_before,
+            before_fatigue,
+            start,
+            p.game_hours,
+            world.resolve_city_key(&p.current_city),
+        )
+    };
+    record_city_duty(ctx, "off_duty", start, end, "time off");
+    let cycle_restarted = {
+        let p = profile_mut(ctx);
+        p.hos.take_time_off(hours);
+        p.fatigue = 0.0;
+        let restarted = p.hos.cycle_restarted_since(cycle_before);
+        p.hos
+            .apply_destination_goal_event(DestinationGoalEvent::TimeOffFinished);
+        p.dispatch_board_cache = None;
+        let market_day = p.market_day();
+        p.market.advance_to(market_day);
+        restarted
+    };
+    ctx.save_profile();
+    ctx.audio.play("ui/notify");
+    if ff_core::sim::alertness::Alertness::from_fatigue(before_fatigue)
+        < ff_core::sim::alertness::Alertness::Severe
+    {
+        ctx.award_achievement("sleep_before_exhaustion");
+    }
+    let zone = city_local_zone(ctx);
+    let local_hour = to_local(profile(ctx).game_hours, zone).rem_euclid(24.0);
+    let city_spoken = ctx.world.spoken_city(&city_key, None);
+    let day_word = if days == 1 { "day" } else { "days" };
+    let cycle_note = if cycle_restarted {
+        " Weekly cycle reset."
+    } else {
+        ""
+    };
+    let board_note = if was_blocked {
+        " Dispatch board open."
+    } else {
+        ""
+    };
+    let msg = format!(
+        "Took {days} {day_word} off in {city_spoken}. It is {}, {}. Fully rested.{cycle_note}{board_note}",
+        clock_text(local_hour),
+        time_of_day(local_hour)
+    );
+    msg
+}
+
 // -- Take time off here -------------------------------------------------------------------
 
 /// Multi-day time off in a destination city, with optional own-authority
@@ -433,63 +497,7 @@ impl TimeOffState {
 
     fn take_days(&mut self, ctx: &mut GameContext, days: u32) {
         self.relocate_armed = false;
-        let hours = f64::from(days) * 24.0;
-        let world = ctx.world;
-        let (was_blocked, cycle_before, before_fatigue, start, end, city_key) = {
-            let p = profile_mut(ctx);
-            let was_blocked = p.hos.personal_travel.blocks_dispatch();
-            let cycle_before = p.hos.cycle_used_min();
-            let before_fatigue = p.fatigue;
-            let start = p.game_hours;
-            p.game_hours += hours;
-            (
-                was_blocked,
-                cycle_before,
-                before_fatigue,
-                start,
-                p.game_hours,
-                world.resolve_city_key(&p.current_city),
-            )
-        };
-        record_city_duty(ctx, "off_duty", start, end, "time off");
-        let cycle_restarted = {
-            let p = profile_mut(ctx);
-            p.hos.take_time_off(hours);
-            p.fatigue = 0.0;
-            let restarted = p.hos.cycle_restarted_since(cycle_before);
-            p.hos
-                .apply_destination_goal_event(DestinationGoalEvent::TimeOffFinished);
-            p.dispatch_board_cache = None;
-            let market_day = p.market_day();
-            p.market.advance_to(market_day);
-            restarted
-        };
-        ctx.save_profile();
-        ctx.audio.play("ui/notify");
-        if ff_core::sim::alertness::Alertness::from_fatigue(before_fatigue)
-            < ff_core::sim::alertness::Alertness::Severe
-        {
-            ctx.award_achievement("sleep_before_exhaustion");
-        }
-        let zone = city_local_zone(ctx);
-        let local_hour = to_local(profile(ctx).game_hours, zone).rem_euclid(24.0);
-        let city_spoken = ctx.world.spoken_city(&city_key, None);
-        let day_word = if days == 1 { "day" } else { "days" };
-        let cycle_note = if cycle_restarted {
-            " Weekly cycle reset."
-        } else {
-            ""
-        };
-        let board_note = if was_blocked {
-            " Dispatch board open."
-        } else {
-            ""
-        };
-        let msg = format!(
-            "Took {days} {day_word} off in {city_spoken}. It is {}, {}. Fully rested.{cycle_note}{board_note}",
-            clock_text(local_hour),
-            time_of_day(local_hour)
-        );
+        let msg = spend_time_off(ctx, f64::from(days) * 24.0);
         ctx.say_result_then(&msg, |ctx| ctx.pop_state());
     }
 
@@ -803,3 +811,22 @@ impl Menu for BobtailModeState {
 }
 
 impl_state_for_menu!(BobtailModeState);
+
+/// "Wait for the road out to open, {date}": shown only in a town whose
+/// every road out is closed for the season (`World::road_out_opens`). The
+/// clock moves to the day one opens, as time off.
+pub(crate) fn road_out_row_label(ctx: &mut GameContext) -> Option<(String, f64)> {
+    let hours = crate::states::city::dispatch_calendar_hours(ctx);
+    let here = profile(ctx).current_city.clone();
+    let opens = ctx.world.road_out_opens(&here, hours)?;
+    let date = ff_core::sim::season::date_text(opens);
+    Some((
+        format!("Wait for the road out to open, {date}"),
+        opens - hours,
+    ))
+}
+
+/// Spend the wait for the road out as time off, and say so.
+pub(crate) fn wait_for_road_out(ctx: &mut GameContext, hours: f64) -> String {
+    spend_time_off(ctx, hours)
+}
