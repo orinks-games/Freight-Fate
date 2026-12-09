@@ -30,7 +30,7 @@ use super::clip::{
     border_segments, boundary_segments, read_clip, read_object_tags, way_centroid, BBox,
 };
 use super::common::{self, clean_text, haversine_mi, merge_rows, Selection, Target};
-use super::endpoints_curated::{curated_row, is_stand_in, NamedObject};
+use super::endpoints_curated::{curated_row, is_stand_in, placed_by_name, NamedObject};
 use super::endpoints_record::{endpoint_coverage, fallback_record, sourced_record};
 use super::endpoints_resweep::{resweep_block, resweep_city, CityInput, Summary};
 use super::matcher::match_roles;
@@ -770,7 +770,21 @@ pub fn main(argv: &[String]) -> Result<i32> {
                 };
                 // A row the re-sweep kept as it was has been read before;
                 // only a row this run chose is held to the name.
-                if existing.get(&t.facility_id) == Some(&slot.1) {
+                // A stand-in is always looked at again: the business may be
+                // mapped by now, and if not, its note says it is a stand-in.
+                let old = existing.get(&t.facility_id);
+                let stand_in = slot.1.get("fallback") == Some(&Value::Bool(true));
+                if old == Some(&slot.1) && !stand_in {
+                    continue;
+                }
+                // A row an earlier run placed by name stays: the trade screen
+                // does not judge a business found by its own name.
+                if let Some(old) = old.filter(|o| {
+                    o.get("source_note")
+                        .and_then(Value::as_str)
+                        .is_some_and(placed_by_name)
+                }) {
+                    slot.1 = old.clone();
                     continue;
                 }
                 let row = curated_row(t, &slot.1, &b.named, &accessed);

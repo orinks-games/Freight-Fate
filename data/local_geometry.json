@@ -40,7 +40,7 @@
     "routing_decision": "OpenRouteService driving-hgv is already used by the highway corridor pipeline, but this local batch uses a local OSM PBF road graph so it can rebuild without hundreds of live directions calls. These records are source-backed local street geometry, not ORS-certified HGV routes.",
     "source_policy": "Build-time only; runtime reads this compact checked-in file.",
     "us": {
-      "facilities": 1,
+      "facilities": 60,
       "family": "Facility geometry derived from checked-in local approach rows; no OpenStreetMap read",
       "provinces": [
         "Alaska"

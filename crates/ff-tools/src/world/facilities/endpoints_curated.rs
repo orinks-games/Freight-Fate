@@ -265,7 +265,19 @@ pub fn curated_row(target: &Target, swept: &Value, named: &[NamedObject], access
     } else {
         format!("Curated site: no mapped object within {NAME_REACH_MI} mile of the pin carries its name.")
     };
-    Value::Object(fallback_record(target, &reason))
+    let mut row = fallback_record(target, &reason);
+    // The player still hears the curated name; the record says plainly that
+    // the approach ends at a stand-in on the curated pin.
+    row.insert(
+        "source_note",
+        format!(
+            "Stand-in: the approach ends at the curated pin for {}, not at a mapped \
+             object; the site's kind there is assumed.",
+            target.name
+        )
+        .into(),
+    );
+    Value::Object(row)
 }
 
 #[cfg(test)]
@@ -470,6 +482,11 @@ mod tests {
         assert_eq!(row.get("fallback"), Some(&Value::Bool(true)));
         let why = row.get("fallback_reason").and_then(Value::as_str).unwrap();
         assert!(why.contains("Sourdough Bulk Fuel Depot"), "{why}");
+        let note = row.get("source_note").and_then(Value::as_str).unwrap();
+        assert!(
+            note.starts_with("Stand-in:") && note.contains("assumed"),
+            "{note}"
+        );
         // Its own object, once mapped, is the one used.
         let mut both = fuel.clone();
         both.push(obj("way/3", "Sourdough Express", 64.845));

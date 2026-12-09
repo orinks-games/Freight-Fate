@@ -297573,18 +297573,18 @@
       "approach_road": "Richardson Highway",
       "city": "delta_junction_ak_us",
       "dock_hint": false,
-      "endpoint_name": "Three Bears Delta Junction",
-      "endpoint_source_backed": false,
+      "endpoint_name": "Three Bears Alaska",
+      "endpoint_source_backed": true,
       "estimated": true,
       "facility_id": "delta-junction-ak-us:travel_center:three-bears-delta-junction",
       "facility_name": "Three Bears Delta Junction",
       "facility_type": "travel_center",
       "fallback": true,
-      "fallback_reason": "Facility endpoint is representative fallback, so source-backed routing is not claimed.",
+      "fallback_reason": "Facility type was outside the high-confidence road-snap category set.",
       "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
       "gate_hint": false,
       "nearest_road_context": false,
-      "representative_fallback": true,
+      "representative_fallback": false,
       "road_snapped": false,
       "route_failure": "",
       "segments": [
@@ -297596,7 +297596,7 @@
           "turn_deg": 0.0
         }
       ],
-      "source_note": "Representative fallback for Three Bears Delta Junction in delta_junction_ak_us; not a claim about a specific real-world shipper, gate, yard, or dock.",
+      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for delta_junction_ak_us, Alaska; matched to travel_center by the object's name or operator names the curated site's business (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-12-09.",
       "source_type": "facility_approach_fallback",
       "state": "Alaska",
       "target_type": "facility",
@@ -490224,38 +490224,139 @@
       "yard_hint": false
     },
     "homer-ak-us:terminal:port-of-homer-deep-water-freight-dock": {
-      "approach_road": "Freight Dock Road",
+      "approach_road": "Main Street",
       "city": "homer_ak_us",
       "dock_hint": false,
-      "endpoint_name": "Port of Homer Deep Water Freight Dock",
-      "endpoint_source_backed": false,
-      "estimated": true,
+      "driveway": {
+        "at_mi": 6.02,
+        "kind": "service_road",
+        "lat": 59.6053076,
+        "lon": -151.4176743,
+        "node": 2267120302,
+        "source": "derived from OpenStreetMap road class: the first node of the chain's final run of highway=service or access=private ways; no property line is mapped"
+      },
+      "endpoint_name": "Deep Water Dock",
+      "endpoint_source_backed": true,
+      "estimated": false,
+      "exit_chains": [],
+      "exit_chains_failed": [],
       "facility_id": "homer-ak-us:terminal:port-of-homer-deep-water-freight-dock",
       "facility_name": "Port of Homer Deep Water Freight Dock",
       "facility_type": "terminal",
-      "fallback": true,
-      "fallback_reason": "Facility endpoint is representative fallback, so source-backed routing is not claimed.",
-      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "fallback": false,
+      "fallback_reason": "",
+      "final_hint": "Route reaches the sourced facility vicinity; final gate, yard, dock, and driveway are not source-backed.",
       "gate_hint": false,
-      "nearest_road_context": false,
-      "representative_fallback": true,
-      "road_snapped": false,
+      "nearest_road_context": true,
+      "representative_fallback": false,
+      "road_snapped": true,
       "route_failure": "",
       "segments": [
         {
-          "cue": "Use Freight Dock Road for the facility approach.",
-          "miles": 6.2,
+          "controls": [],
+          "cue": "Start on Main Street.",
+          "limit_mph": 25.0,
+          "limit_source": "read",
+          "miles": 0.27,
+          "road": "Main Street",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        },
+        {
+          "controls": [
+            {
+              "at_mi": 0.0,
+              "kind": "signal"
+            }
+          ],
+          "cue": "Turn left onto Homer Bypass Road (AK 1).",
+          "limit_mph": 35.0,
+          "limit_source": "read",
+          "miles": 0.69,
+          "road": "Homer Bypass Road (AK 1)",
+          "speed_mph": 35.0,
+          "turn_deg": 90.7
+        },
+        {
+          "controls": [
+            {
+              "at_mi": 0.0,
+              "kind": "signal"
+            }
+          ],
+          "cue": "Continue onto Lake Street (AK 1).",
+          "limit_mph": 35.0,
+          "limit_source": "read",
+          "miles": 0.42,
+          "road": "Lake Street (AK 1)",
+          "speed_mph": 35.0,
+          "turn_deg": 0.0
+        },
+        {
+          "controls": [],
+          "cue": "Turn left onto Ocean Drive (AK 1).",
+          "limit_mph": 35.0,
+          "limit_source": "read",
+          "miles": 0.53,
+          "road": "Ocean Drive (AK 1)",
+          "speed_mph": 35.0,
+          "turn_deg": 40.0
+        },
+        {
+          "controls": [],
+          "cue": "Turn right onto Homer Spit Road (AK 1).",
+          "limit_mph": 45.0,
+          "limit_source": "read",
+          "miles": 3.35,
+          "road": "Homer Spit Road (AK 1)",
+          "speed_mph": 45.0,
+          "turn_deg": 49.6
+        },
+        {
+          "controls": [],
+          "cue": "Turn left onto Outer Dock Road.",
+          "limit_mph": 20.0,
+          "limit_source": "read",
+          "miles": 0.22,
+          "road": "Outer Dock Road",
+          "speed_mph": 20.0,
+          "turn_deg": 94.5
+        },
+        {
+          "controls": [],
+          "cue": "Turn right onto Freight Dock Road.",
+          "limit_mph": 25.0,
+          "limit_source": "read",
+          "miles": 0.54,
           "road": "Freight Dock Road",
           "speed_mph": 25.0,
+          "turn_deg": 79.3
+        },
+        {
+          "controls": [],
+          "cue": "Continue onto a service road.",
+          "limit_mph": 15.0,
+          "limit_source": "assumed",
+          "miles": 0.12,
+          "road": "a service road",
+          "speed_mph": 15.0,
           "turn_deg": 0.0
         }
       ],
-      "source_note": "Representative fallback for Port of Homer Deep Water Freight Dock in homer_ak_us; not a claim about a specific real-world shipper, gate, yard, or dock.",
-      "source_type": "facility_approach_fallback",
+      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for homer_ak_us, Alaska; matched to terminal by the object's name or operator names the curated site's business (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-12-09.",
+      "source_type": "osm_local_road_graph",
       "state": "Alaska",
+      "street_counts": {
+        "ambiguous": 0,
+        "conflicts": 0,
+        "controlled": 2,
+        "crosses_town_line": 0,
+        "intersections": 23,
+        "street_edges": 177
+      },
       "target_type": "facility",
-      "total_miles": 6.2,
-      "turn_level": false,
+      "total_miles": 6.14,
+      "turn_level": true,
       "yard_hint": false
     },
     "homer-ak-us:travel_center:essential-one-homer": {
@@ -548804,38 +548905,111 @@
       "yard_hint": false
     },
     "kenai-ak-us:cross_dock:carlile-kenai-shipping-terminal": {
-      "approach_road": "Bridge Access Road",
+      "approach_road": "Kenai Spur Highway",
       "city": "kenai_ak_us",
       "dock_hint": false,
-      "endpoint_name": "Carlile Kenai Shipping Terminal",
-      "endpoint_source_backed": false,
-      "estimated": true,
+      "driveway": {
+        "at_mi": 1.81,
+        "kind": "service_road",
+        "lat": 60.5471123,
+        "lon": -151.2154786,
+        "node": 12089606253,
+        "source": "derived from OpenStreetMap road class: the first node of the chain's final run of highway=service or access=private ways; no property line is mapped"
+      },
+      "endpoint_name": "Carlile Transportation",
+      "endpoint_source_backed": true,
+      "estimated": false,
+      "exit_chains": [],
+      "exit_chains_failed": [],
       "facility_id": "kenai-ak-us:cross_dock:carlile-kenai-shipping-terminal",
       "facility_name": "Carlile Kenai Shipping Terminal",
       "facility_type": "cross_dock",
-      "fallback": true,
-      "fallback_reason": "Facility endpoint is representative fallback, so source-backed routing is not claimed.",
-      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "fallback": false,
+      "fallback_reason": "",
+      "final_hint": "Route reaches the sourced facility vicinity; final gate, yard, dock, and driveway are not source-backed.",
       "gate_hint": false,
-      "nearest_road_context": false,
-      "representative_fallback": true,
-      "road_snapped": false,
+      "nearest_road_context": true,
+      "representative_fallback": false,
+      "road_snapped": true,
       "route_failure": "",
       "segments": [
         {
-          "cue": "Use Bridge Access Road for the facility approach.",
-          "miles": 2.1,
-          "road": "Bridge Access Road",
-          "speed_mph": 25.0,
+          "controls": [],
+          "cue": "Start on Kenai Spur Highway.",
+          "limit_mph": 35.0,
+          "limit_source": "read",
+          "miles": 0.26,
+          "road": "Kenai Spur Highway",
+          "speed_mph": 35.0,
           "turn_deg": 0.0
+        },
+        {
+          "controls": [
+            {
+              "at_mi": 0.0,
+              "kind": "signal"
+            }
+          ],
+          "cue": "Turn right onto South Willow Street.",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.05,
+          "road": "South Willow Street",
+          "speed_mph": 25.0,
+          "turn_deg": 90.6
+        },
+        {
+          "controls": [
+            {
+              "at_mi": 0.0,
+              "kind": "signal"
+            }
+          ],
+          "cue": "Turn left onto Frontage Road.",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.41,
+          "road": "Frontage Road",
+          "speed_mph": 25.0,
+          "turn_deg": 91.2
+        },
+        {
+          "controls": [],
+          "cue": "Turn right onto Bridge Access Road.",
+          "limit_mph": 45.0,
+          "limit_source": "read",
+          "miles": 1.09,
+          "road": "Bridge Access Road",
+          "speed_mph": 45.0,
+          "turn_deg": 93.4
+        },
+        {
+          "controls": [],
+          "cue": "Turn right onto a service road.",
+          "limit_mph": 15.0,
+          "limit_source": "assumed",
+          "miles": 0.05,
+          "road": "a service road",
+          "speed_mph": 15.0,
+          "turn_deg": 58.8
         }
       ],
-      "source_note": "Representative fallback for Carlile Kenai Shipping Terminal in kenai_ak_us; not a claim about a specific real-world shipper, gate, yard, or dock.",
-      "source_type": "facility_approach_fallback",
+      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for kenai_ak_us, Alaska; matched to cross_dock by the object's name or operator names the curated site's business (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-12-09.",
+      "source_type": "osm_local_road_graph",
       "state": "Alaska",
+      "street_counts": {
+        "ambiguous": 0,
+        "conflicts": 0,
+        "controlled": 2,
+        "crosses_town_line": 0,
+        "intersections": 10,
+        "street_edges": 35
+      },
       "target_type": "facility",
-      "total_miles": 2.1,
-      "turn_level": false,
+      "total_miles": 1.86,
+      "turn_level": true,
       "yard_hint": false
     },
     "kenai-ak-us:food_processor:inlet-fish-producers-kenai": {
@@ -1057624,56 +1057798,88 @@
       "yard_hint": false
     },
     "seward-ak-us:terminal:alaska-railroad-seward-freight-dock": {
-      "approach_road": "Port Avenue",
+      "approach_road": "Fourth Avenue",
       "city": "seward_ak_us",
       "dock_hint": false,
-      "endpoint_name": "Alaska Railroad Seward Freight Dock",
-      "endpoint_source_backed": false,
-      "estimated": true,
+      "driveway": {
+        "at_mi": 1.75,
+        "kind": "service_road",
+        "lat": 60.1225694,
+        "lon": -149.4291639,
+        "node": 65734665,
+        "source": "derived from OpenStreetMap road class: the first node of the chain's final run of highway=service or access=private ways; no property line is mapped"
+      },
+      "endpoint_name": "Alaska Railroad Corporation",
+      "endpoint_source_backed": true,
+      "estimated": false,
+      "exit_chains": [],
+      "exit_chains_failed": [],
       "facility_id": "seward-ak-us:terminal:alaska-railroad-seward-freight-dock",
       "facility_name": "Alaska Railroad Seward Freight Dock",
       "facility_type": "terminal",
-      "fallback": true,
-      "fallback_reason": "Facility endpoint is representative fallback, so source-backed routing is not claimed.",
-      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "fallback": false,
+      "fallback_reason": "",
+      "final_hint": "Route reaches the sourced facility vicinity; final gate, yard, dock, and driveway are not source-backed.",
       "gate_hint": false,
-      "nearest_road_context": false,
-      "representative_fallback": true,
-      "road_snapped": false,
+      "nearest_road_context": true,
+      "representative_fallback": false,
+      "road_snapped": true,
       "route_failure": "",
       "segments": [
         {
-          "cue": "Use Port Avenue for the facility approach.",
-          "miles": 2.1,
-          "road": "Port Avenue",
+          "controls": [],
+          "cue": "Start on Fourth Avenue.",
+          "limit_mph": 25.0,
+          "limit_source": "read",
+          "miles": 1.39,
+          "road": "Fourth Avenue",
           "speed_mph": 25.0,
           "turn_deg": 0.0
+        },
+        {
+          "controls": [],
+          "cue": "Turn right onto Port Avenue.",
+          "limit_basis": "rural",
+          "limit_mph": 55.0,
+          "limit_source": "statutory",
+          "miles": 0.47,
+          "road": "Port Avenue",
+          "speed_mph": 25.0,
+          "turn_deg": 56.9
         }
       ],
-      "source_note": "Representative fallback for Alaska Railroad Seward Freight Dock in seward_ak_us; not a claim about a specific real-world shipper, gate, yard, or dock.",
-      "source_type": "facility_approach_fallback",
+      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for seward_ak_us, Alaska; matched to terminal by the object's name or operator names the curated site's business (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-12-09.",
+      "source_type": "osm_local_road_graph",
       "state": "Alaska",
+      "street_counts": {
+        "ambiguous": 0,
+        "conflicts": 0,
+        "controlled": 0,
+        "crosses_town_line": 0,
+        "intersections": 17,
+        "street_edges": 69
+      },
       "target_type": "facility",
-      "total_miles": 2.1,
-      "turn_level": false,
+      "total_miles": 1.86,
+      "turn_level": true,
       "yard_hint": false
     },
     "seward-ak-us:travel_center:essential-one-seward": {
       "approach_road": "Bear Drive",
       "city": "seward_ak_us",
       "dock_hint": false,
-      "endpoint_name": "Essential One Seward",
-      "endpoint_source_backed": false,
+      "endpoint_name": "Essential One",
+      "endpoint_source_backed": true,
       "estimated": true,
       "facility_id": "seward-ak-us:travel_center:essential-one-seward",
       "facility_name": "Essential One Seward",
       "facility_type": "travel_center",
       "fallback": true,
-      "fallback_reason": "Facility endpoint is representative fallback, so source-backed routing is not claimed.",
+      "fallback_reason": "Facility type was outside the high-confidence road-snap category set.",
       "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
       "gate_hint": false,
       "nearest_road_context": false,
-      "representative_fallback": true,
+      "representative_fallback": false,
       "road_snapped": false,
       "route_failure": "",
       "segments": [
@@ -1057685,7 +1057891,7 @@
           "turn_deg": 0.0
         }
       ],
-      "source_note": "Representative fallback for Essential One Seward in seward_ak_us; not a claim about a specific real-world shipper, gate, yard, or dock.",
+      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for seward_ak_us, Alaska; matched to travel_center by the object's name or operator names the curated site's business (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-12-09.",
       "source_type": "facility_approach_fallback",
       "state": "Alaska",
       "target_type": "facility",
@@ -1243037,70 +1243243,70 @@
     }
   },
   "coverage": {
-    "corners": 13165,
+    "corners": 13175,
     "corners_angle_assumed": 2441,
-    "corners_angle_read": 10724,
-    "corners_angle_read_ratio": 0.8146,
+    "corners_angle_read": 10734,
+    "corners_angle_read_ratio": 0.8147,
     "endpoint_screen_refused": 348,
     "facilities": 5578,
     "gate_yard_dock_hints": 0,
-    "nearest_road_fallback": 478,
-    "representative_fallback": 2227,
-    "road_snapped": 2873,
-    "source_backed_endpoints": 3351,
+    "nearest_road_fallback": 480,
+    "representative_fallback": 2222,
+    "road_snapped": 2876,
+    "source_backed_endpoints": 3356,
     "stale_chain_kept": 41,
     "streets": {
       "default_chains": {
-        "chains": 2801,
+        "chains": 2804,
         "chains_matched_to_osm": 277,
         "chains_unmeasured": 394,
         "controls_by_kind": {
           "all_way_stop": 343,
           "give_way": 66,
-          "signal": 14231,
+          "signal": 14235,
           "stop": 659
         },
-        "driveways": 1470,
+        "driveways": 1473,
         "fill_miles_by_basis": {
-          "assumed_past_driveway": 254.68,
+          "assumed_past_driveway": 254.85,
           "assumed_rural": 17.34,
           "assumed_town": 560.34,
-          "statutory_rural": 486.01,
-          "statutory_town": 2446.27
+          "statutory_rural": 486.48,
+          "statutory_town": 2446.73
         },
-        "intersections": 86540,
-        "intersections_with_control": 20936,
+        "intersections": 86590,
+        "intersections_with_control": 20940,
         "limit_miles": {
-          "assumed": 832.36,
-          "read": 3352.26,
-          "statutory": 2932.28
+          "assumed": 832.53,
+          "read": 3361.02,
+          "statutory": 2933.21
         },
         "limit_mph_miles": {
           "10.0": 3.45,
-          "15.0": 268.23,
-          "20.0": 197.72,
-          "25.0": 1685.02,
+          "15.0": 268.4,
+          "20.0": 198.4,
+          "25.0": 1687.22,
           "30.0": 1914.42,
           "31.07": 217.13,
-          "35.0": 1052.27,
+          "35.0": 1054.17,
           "40.0": 331.43,
-          "45.0": 546.28,
+          "45.0": 550.72,
           "49.71": 130.55,
           "5.0": 1.04,
           "50.0": 154.96,
-          "55.0": 465.8,
+          "55.0": 466.27,
           "60.0": 45.81,
           "65.0": 65.75,
           "70.0": 28.35,
           "75.0": 8.69
         },
-        "limit_read_ratio": 0.471,
+        "limit_read_ratio": 0.4716,
         "screen_ambiguous_stop_on_intersection_node": 373,
         "screen_read_limit_not_multiple_of_5": 0,
         "screen_signal_and_sign_at_one_intersection": 36,
         "segments_crossing_town_line": 528,
-        "turns": 11200,
-        "turns_with_control": 2861,
+        "turns": 11210,
+        "turns_with_control": 2864,
         "unmeasured_why": {
           "no_path_with_these_streets": 270,
           "stale_endpoint": 41,
@@ -1243170,7 +1243376,7 @@
         "unmeasured_why": {}
       }
     },
-    "turn_level": 2801
+    "turn_level": 2804
   },
   "generated": {
     "accessed": "2026-06-27",
@@ -1243192,14 +1243398,14 @@
     "max_route_mi": 18.0,
     "merge": {
       "accessed": "2026-12-09",
-      "added": 1,
+      "added": 0,
       "batch_states": [
         "Alaska"
       ],
-      "kept": 0,
+      "kept": 32,
       "kept_turn_level": 0,
-      "new_geometry": 0,
-      "refreshed": 0
+      "new_geometry": 21,
+      "refreshed": 7
     },
     "regeocode_far_pins": {
       "accessed": "2026-09-16",
@@ -1243282,16 +1243488,16 @@
     },
     "us": {
       "accessed": "2026-12-09",
-      "attempted": 1,
+      "attempted": 26,
       "extract_date": "",
-      "facilities": 1,
+      "facilities": 60,
       "family": "Facility street chains and labelled fallbacks, one row per facility with an endpoint row and a local approach row",
       "provinces": [
         "Alaska"
       ],
       "skipped_no_input_rows": 0,
       "town_boundary": "the boundary the state's code keys on: Census 2020 Urban Areas (TIGER/Line 2023 UAC20) as the stand-in for a built-up district, or the incorporated places of the Census 2023 cartographic boundary file (1:500,000) as the corporate limits",
-      "turn_level": 1
+      "turn_level": 21
     }
   },
   "sources": [
