@@ -522,5 +522,8 @@ fn a_shipper_beside_the_terminal_is_a_quarter_mile_not_zero() {
         .expect("the plant's approach from the terminal");
     let line =
         freight_fate::states::city_pickup::route_departure_summary(&route, &app.ctx.settings);
-    assert_eq!(line, "Loaded trip is a quarter mile via Glacier Highway.");
+    // The plant has had a street chain since 2026-12-09, so the trip is the
+    // chain's last stretch on Glacier Highway, no longer the quarter-mile floor.
+    assert_eq!(line, "Loaded trip is 2 miles via Glacier Highway (AK 7).");
+    assert!(!line.contains(" 0 miles"));
 }

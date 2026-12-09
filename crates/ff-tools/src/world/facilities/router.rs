@@ -475,7 +475,7 @@ fn budget(approach_miles: f64) -> f64 {
     (approach_miles * 1.8).max(3.0)
 }
 
-fn nearest(nodes: &HashMap<i64, (f64, f64)>, lat: f64, lon: f64) -> Option<(i64, f64)> {
+pub(super) fn nearest(nodes: &HashMap<i64, (f64, f64)>, lat: f64, lon: f64) -> Option<(i64, f64)> {
     nodes
         .iter()
         .map(|(&id, &(nlat, nlon))| (Miles(haversine_mi(lat, lon, nlat, nlon)), id))

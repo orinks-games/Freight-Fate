@@ -16,6 +16,9 @@
 
 ### Added
 
+- **Mills in Kenora, Hearst and Kapuskasing now ship loads.** Lumber and building materials leave the real sawmills, the plywood mill and Kap Paper.
+- **Gardewine's terminals in Kenora and Thompson now post general freight.**
+- **The Home Depot in Juneau now takes building materials and lumber.**
 - **Company drivers can go home without moving their truck from the terminal.** When your carrier allows home parking, bring the truck back when work resumes.
 - **Company drivers can wait out a CDL suspension from the home-time menu.**
 - **Local carriers pay per move and favor shorter runs on their dispatch boards.** The empty drive to pick up a relayed load is paid too.
@@ -88,6 +91,7 @@
 - **The clock now keeps Atlantic Time in the Maritimes and Mountain Time in the Yukon and the Northwest Territories.**
 - **Fuel stops, lodges and rest areas now line the northern roads.** Loaded trucks fuel at the lodges, and only year-round stops are offered.
 - **Ontario and Quebec highways now have their service centres, truck laybys and rest areas.** Long runs like Marathon to Wawa and Parry Sound to Sudbury have places to fuel and sleep.
+- **More places to rest on British Columbia and prairie highways.** Eighteen British Columbia rest areas and a Moosomin truck rest area are new stops.
 - **Fifty-six carriers now hire across the map, including Alaska.** Regional carriers serve every lower-48 city, and local carriers work 18 big cities and ports.
 - **Pennsauken Creek Drayage hires at the Port of Philadelphia and South Jersey, and Colgate Creek Drayage at the Port of Baltimore.**
 - **Kittatinny Crossroads Freight now covers the Mid-Atlantic from Newark through Philadelphia, Harrisburg and Baltimore to Pittsburgh.** It no longer covers Worcester.
@@ -131,6 +135,7 @@
 
 ### Changed
 
+- **Knik-Goose Bay Road to Port MacKenzie now has Alaska's spring weight limit.** From 20 April to 8 June, an overweight load cannot route over it.
 - **Carrier dispatch boards now honor their minimum haul distance.**
 - **Relaxed hours of service is now the default, with hours planning hints turned on.** It enforces daily driving limits and the 30-minute break without a duty window or 70-hour cycle.
 - **Road hazards now have their own setting under Difficulty and hours of service.** Existing Relaxed profiles keep rare hazards, while new profiles start on normal.
@@ -185,6 +190,7 @@
 
 ### Improved
 
+- **Facility streets now cover sites in Alaska, Juneau and Ketchikan included.** With Facility streets on, leaving or reaching a site there names the real streets.
 - **Sound effects, weather sounds and cab alerts no longer clip, and their levels now match.** Every gear shift plays at the same level, and the assist chimes and cab sounds were remade.
 - **Menu music and internal radio stations now crossfade smoothly between tracks.** Dead silence between songs is gone, and DJ breaks, jingles, and ads enter cleanly.
 - **The dispatch board opens at once in a new city.** It used to take two to three seconds the first time in each city.
@@ -195,6 +201,9 @@
 
 ### Fixed
 
+- **Manitoba Highway 6 no longer offers fuel at Ponton.** The station burned in 2018; Wabowden has the only diesel between Grand Rapids and Thompson.
+- **Unnamed truck lots are named for the nearest town.** Lots near Pembina and Nanton no longer carry the name of a distant city.
+- **Two Yukon fuel stops carry their real names.** They are 1202 Motor Inn at Beaver Creek and Talbot Arm Motel at Destruction Bay.
 - **Interstates no longer narrow to one lane where the real road keeps two.** The truck stays in its lane there.
 - **Cruise no longer turns the engine brake on for short dips on gentle or level road.** It still comes on for long descents. (Reported by Armstrong25)
 - **The automatic engine brake stays off when armed at cruising speed on mild grades or when cruise slows for lower limits on flats.**
