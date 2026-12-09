@@ -5863,9 +5863,25 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       lumber since 2026-12-09.
 - [ ] **Newfoundland ferry** (Marine Atlantic, North Sydney to Port aux
       Basques).
-- [ ] **Vancouver Island and Quebec ferries.** Vancouver Island keeps
-      only the towns with a real shipper (owner, 2026-12-09); the Quebec
-      ferries are paused.
+- [x] **Vancouver Island ferry.** BC Ferries' Tsawwassen to Duke Point
+      route, a two-hour crossing, carries the truck between Delta and
+      Nanaimo. Only towns with a real shipper were added (owner,
+      2026-12-09): Delta (GCT Deltaport, a Lineage cold store), Nanaimo
+      (Harmac Pacific, the Duke Point sawmill) and Port Alberni (the Domtar
+      paper mill), with legs Delta to Surrey and to Vancouver and Nanaimo to
+      Port Alberni. Fares are read in Canadian dollars (8 dollars a foot, 21
+      for the driver, a 5 percent fuel surcharge); no placarded load rides
+      (BC Ferries sends those by barge); check-in closes 30 minutes before
+      a sailing. No carrier hires in Nanaimo or Port Alberni.
+- [ ] (Found along the way) **Tsawwassen to Duke Point summer sailings are
+      assumed.** BC Ferries publishes only October 2026 to March 2027; April
+      to mid-October repeats the October pattern, labelled assumed, until
+      the 2027 summer timetable is out.
+- [ ] (Found along the way) **The Delta, Nanaimo and Port Alberni legs
+      wait for two re-runs:** `osm-speed-limits` after the sampler fix, and
+      river and lake names from `osm-water` once it lands (their river
+      crossings were left out until then).
+- [ ] **Quebec ferries** are paused (owner, 2026-12-09).
 - [ ] **Cape May–Lewes ferry.** Cape May is on the map since 2026-11-22 and
       the ferry carries trucks across Delaware Bay to Lewes; it waits for
       ferries, and Lewes is not a city yet.
