@@ -5857,8 +5857,11 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       same Bellingham ship as Juneau and Ketchikan and are the next towns to
       add the same way.
 - [ ] (Found along the way) **Whitehorse to Juneau through Skagway.** A
-      real run (road to Skagway, ship to Juneau), but ferry lanes join only
-      US towns, so a Canadian town is never an end of one.
+      real run (road to Skagway, ship to Juneau). Ferry lanes can now join
+      Canadian towns, and US and Canadian towns where the operator takes
+      border loads (2026-12-09), but the Alaska Marine Highway is still
+      marked as taking none, so a Canadian town is never an end of one of
+      its lanes.
 - [ ] (Found along the way) **Facility streets for Juneau and Ketchikan.**
       `cargo tools facility-approaches` routes Canadian towns only, so their
       sites have a plain approach from the ferry terminal: the miles measured
@@ -5870,6 +5873,16 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       into Juneau has no dock.
 - [ ] **Newfoundland ferry** (Marine Atlantic, North Sydney to Port aux
       Basques).
+- [x] **Ferries for more than one operator** (2026-12-09). `data/ferries.json`
+      holds a list of operators, each with its own ports, currency, limits,
+      freight rule and routes. Fares may be length bands or a base plus a
+      per-metre or per-foot rate, with a driver charge or the driver
+      included, and a surcharge. A Canadian fare is spoken in Canadian
+      dollars and paid in US dollars. Timetables may be weekly seasons or a
+      calendar of day patterns. Under Canadian rules a crossing over 5 hours
+      is logged as sleeper berth (SOR/2005-313 s.17). Road parts of the map
+      are derived once, and no carrier hires off the mainland. The Alaska
+      routes behave as before; `docs/ferry-design.md` has the format.
 - [ ] **Vancouver Island and Quebec ferries.**
 - [ ] **Cape May–Lewes ferry.** Cape May is on the map since 2026-11-22 and
       the ferry carries trucks across Delaware Bay to Lewes; it waits for
