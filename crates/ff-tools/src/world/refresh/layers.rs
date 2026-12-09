@@ -142,6 +142,14 @@ pub const LEDGERS: &[Ledger] = &[
         apply: Apply::ByLayer,
         check: None,
     },
+    // Villages across wide water: `osm-villages` leaves these out on every
+    // run, with or without `--water`, and a `--water` run rewrites them.
+    Ledger {
+        file: "villages_across_water.jsonl",
+        layer: "villages",
+        apply: Apply::ByLayer,
+        check: None,
+    },
     // Misspelt water names: `osm-water` reads it on every run.
     Ledger {
         file: "landmark_names.jsonl",

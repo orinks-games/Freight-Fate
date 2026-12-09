@@ -22265,15 +22265,6 @@
             "source": "derived: name and kind read from the OpenStreetMap tags of way 135063654 (Portneuf River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
-            "name": "Aberdeen",
-            "at_mi": 63.7,
-            "off_mi": 7.75,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=village node 150961512, projected onto the leg's OpenRouteService driving-hgv route",
-            "spoken": "Passing Aberdeen"
-          },
-          {
             "name": "Rockland",
             "at_mi": 82.1,
             "off_mi": 8.75,
@@ -30383,15 +30374,6 @@
             "water": "river",
             "osm": "way 135063654",
             "source": "derived: name and kind read from the OpenStreetMap tags of way 135063654 (Portneuf River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
-          },
-          {
-            "name": "Aberdeen",
-            "at_mi": 63.7,
-            "off_mi": 7.75,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=village node 150961512, projected onto the leg's OpenRouteService driving-hgv route",
-            "spoken": "Passing Aberdeen"
           },
           {
             "name": "Rockland",
@@ -56869,15 +56851,6 @@
             "source": "derived: name and kind read from the OpenStreetMap tags of way 135063654 (Portneuf River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
-            "name": "Aberdeen",
-            "at_mi": 19.7,
-            "off_mi": 7.75,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=village node 150961512, projected onto the leg's OpenRouteService driving-hgv route",
-            "spoken": "Passing Aberdeen"
-          },
-          {
             "name": "Rockland",
             "at_mi": 38.1,
             "off_mi": 8.75,
@@ -57336,7 +57309,7 @@
             "highway": "Hwy 3 / Hwy 95 / US 95",
             "lat": 49.000114,
             "lon": -116.181724,
-            "source": "U.S. Customs and Border Protection Eastport, Idaho (3302); the CBP port page did not load from the cloud (https://www.cbp.gov/about/contact/ports/eastport-id-idaho-3302, tried 2026-11-22). Position read from OpenStreetMap node 9252146733 (Port of Entry - Eastport), OpenStreetMap planet file of 2026-11-16. Re-placed on the rerouted road by its own coordinates (0.03 mi off-route at closest approach)."
+            "source": "U.S. Customs and Border Protection Eastport, Idaho (3302); commercial hours 24 hours, 7 days a week, read from the DHS report \"Land Ports of Entry Hours of Operation\" (CBP, 2024-01-16), read 2026-12-09; the CBP port page says \"open 24-hours each day\". Position read from OpenStreetMap node 9252146733 (Port of Entry - Eastport), OpenStreetMap planet file of 2026-11-16. Re-placed on the rerouted road by its own coordinates (0.03 mi off-route at closest approach)."
           },
           {
             "name": "Kingsgate Port of Entry",
