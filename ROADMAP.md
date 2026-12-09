@@ -7035,10 +7035,14 @@ a carrier slice (owner, 2026-10-26).
       at Gogama but no 10-hour stop with a source; eight northern Ontario
       stops are town stations or unnamed rest areas with truck access
       assumed. Ontario's rest area rules and operator pages would read them.
-- [ ] (Found along the way) Not built in the first pass: Fort Frances to
+- [x] (Found along the way) Not built in the first pass: Fort Frances to
       International Falls (CBSA and CBP both 24 hours), and Highway 101
       from Wawa through Chapleau to Timmins, which needs Chapleau as a
-      fuel town.
+      fuel town. Built 2026-12-09 (map roadmap brief 1): International
+      Falls is a Minnesota city (the PCA mill, Menards) with US-53 to
+      Duluth and US-71 to Bemidji; the toll bridge (USD 22 for five axles,
+      northbound only) and both ports, 24 hours; Chapleau is a fuel town
+      (Esso, 7 AM to 9 PM) on Wawa to Timmins.
 - [x] Atlantic Canada, Rivière-du-Loup to Halifax, Charlottetown and
       Sydney (2026-11-22): 19 cities in New Brunswick, Nova Scotia and
       Prince Edward Island (Kentville and Bridgewater added for the
@@ -7130,10 +7134,26 @@ a carrier slice (owner, 2026-10-26).
       stops, with truck parking and overnight stays assumed. Every stop's
       truck access on this corridor is assumed.
 - [ ] (Found along the way) Not built in the first pass: Route 138 east of
-      Sept-Îles to Havre-Saint-Pierre; Highway 10 to The Pas and Flin Flon
-      and Highway 39 to Thompson; Route 155 through La Tuque to Lac
-      Saint-Jean. Thompson has no named freight site in OpenStreetMap (its
-      pins are unnamed industrial land and the CN yard).
+      Sept-Îles to Havre-Saint-Pierre; Route 155 through La Tuque to Lac
+      Saint-Jean. Highway 10 to The Pas and Flin Flon and Highway 39 to
+      Thompson were built 2026-12-09 (map roadmap brief 1): Dauphin, Swan
+      River, The Pas and Flin Flon are cities; Winnipeg and Brandon reach
+      Dauphin on the truck routes (Highways 6, 68 and 5; 10, 16 and 5),
+      because Highway 10 through Riding Mountain National Park is closed
+      to trucks; Ashern reaches The Pas on 6, 60 and 10; The Pas and Flin
+      Flon each reach Thompson on Highway 39.
+- [ ] (Found along the way) Northern Manitoba after brief 1: Highways 39,
+      60 and 6/68 have no 10-hour stop with a source (the longest stretch
+      without diesel is The Pas to Thompson, about 145 miles, Wanless to
+      Wabowden); every new Manitoba stop's truck access is assumed; The
+      Pas to Flin Flon has no posted limit in OpenStreetMap; three short
+      low postings were left as gaps for want of Manitoba agency data
+      (60 km/h at St. Laurent on Highway 6, 50 km/h through Neepawa, 70
+      km/h north of Brandon); the Canadian Kraft Paper mill at The Pas is
+      not mapped in OpenStreetMap, so The Pas has no mill site.
+- [ ] (Found along the way) Neepawa (the HyLife plant) as a city on Highway
+      16 needs the Portage la Prairie to Yorkton leg split, with a retired
+      leg entry; left for a pass when no other thread edits that leg.
 - [ ] Held for a pass after the ferry work (director, 2026-11-22): Route
       389 and the Trans-Labrador Highway, and the James Bay Road (Route 109
       and the Billy Diamond Highway).
@@ -7281,10 +7301,10 @@ a carrier slice (owner, 2026-10-26).
       no water unless the sheet says so. Reading `natural=water` areas
       would catch them.
 - [ ] (Found along the way) No leg drives the Seaway International,
-      Ogdensburg-Prescott, Baudette-Rainy River, International
-      Falls-Fort Frances, Ambassador, Peace, Alex Fraser or Angus L.
-      Macdonald bridges, so they are not on the sheet; a leg over any of
-      them gets its bridge from the next `osm-bridges` run.
+      Ogdensburg-Prescott, Baudette-Rainy River, Ambassador, Peace, Alex
+      Fraser or Angus L. Macdonald bridges, so they are not on the sheet; a leg over any of
+      them gets its bridge from the next `osm-bridges` run. The Fort
+      Frances-International Falls bridge is on the sheet since 2026-12-09.
 
 ### South Jersey roads (missing roads brief 1, November 22)
 
