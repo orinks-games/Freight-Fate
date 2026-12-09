@@ -306,6 +306,12 @@ const COMMANDS: &[(&str, &str, Command)] = &[
     ),
     #[cfg(feature = "world")]
     (
+        "leg-lanes",
+        "derive Canadian and Alaska legs' lanes and divided from their lane record",
+        world::layers::leg_lanes::main,
+    ),
+    #[cfg(feature = "world")]
+    (
         "hpms-terrain",
         "re-read every leg's terrain class from FHWA HPMS",
         world::layers::hpms::terrain::main,

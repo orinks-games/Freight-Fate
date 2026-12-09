@@ -11688,7 +11688,7 @@
       "highway": "Hwy 61 / MN 61",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Truck parking Two Harbors",
@@ -14418,7 +14418,8 @@
         },
         "fast_lane": false,
         "source": "Canadian side: CBSA office Pigeon River, 7690 Highway 61, Neebing, Ontario, US port Grand Portage MN; commercial hours read from the CBSA Directory of Offices and Services open data (https://www.cbsa-asfc.gc.ca/data/offices-bureaux-en.csv, read 2026-11-22). US side: CBP port Grand Portage, Minnesota; hours not read (see commercial_hours). Booth positions read from OpenStreetMap (OpenStreetMap planet file of 2026-11-16)."
-      }
+      },
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "grand_rapids_mn_us",

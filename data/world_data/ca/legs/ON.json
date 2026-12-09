@@ -6,7 +6,7 @@
       "miles": 156,
       "highway": "Hwy 11",
       "terrain": "flat",
-      "divided": false,
+      "divided": true,
       "lanes": 2,
       "stops": [
         {
@@ -3298,7 +3298,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "barrie_on_ca",
@@ -5399,7 +5400,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "barrie_on_ca",
@@ -5408,7 +5410,7 @@
       "highway": "Hwy 400",
       "terrain": "flat",
       "divided": true,
-      "lanes": 2,
+      "lanes": 3,
       "stops": [
         {
           "name": "ONroute Innisfil",
@@ -7159,7 +7161,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "belleville_on_ca",
@@ -8344,7 +8347,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "belleville_on_ca",
@@ -10378,7 +10382,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "brampton_on_ca",
@@ -10387,7 +10392,7 @@
       "highway": "Hwy 410",
       "terrain": "flat",
       "divided": true,
-      "lanes": 2,
+      "lanes": 3,
       "stops": [],
       "corridor": {
         "tollway_detected": false,
@@ -10979,7 +10984,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "brampton_on_ca",
@@ -10988,7 +10994,7 @@
       "highway": "Hwy 410 / Hwy 427",
       "terrain": "flat",
       "divided": true,
-      "lanes": 2,
+      "lanes": 4,
       "stops": [
         {
           "name": "Flying J Travel Center Mississauga",
@@ -11848,7 +11854,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "brockville_on_ca",
@@ -12792,7 +12799,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "brockville_on_ca",
@@ -13769,7 +13777,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "brockville_on_ca",
@@ -15391,7 +15400,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "chatham_on_ca",
@@ -16448,7 +16458,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "chatham_on_ca",
@@ -17291,7 +17302,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "cochrane_on_ca",
@@ -17300,7 +17312,7 @@
       "highway": "Hwy 11",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Highway 11 and 655 rest area",
@@ -17812,7 +17824,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "cochrane_on_ca",
@@ -17821,7 +17834,7 @@
       "highway": "Hwy 11",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Butler Lake Truck Stop",
@@ -19338,7 +19351,8 @@
           "note": "Highway 11 south of Matheson; ref 11"
         }
       ],
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "cochrane_on_ca",
@@ -19347,7 +19361,7 @@
       "highway": "Hwy 11 / Hwy 655",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Nighthawk Layby",
@@ -19900,7 +19914,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "cornwall_on_ca",
@@ -20900,7 +20915,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "cornwall_on_ca",
@@ -22609,7 +22625,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "dryden_on_ca",
@@ -22618,7 +22635,7 @@
       "highway": "Hwy 17",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [],
       "corridor": {
         "tollway_detected": false,
@@ -23266,7 +23283,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "dryden_on_ca",
@@ -23275,7 +23293,7 @@
       "highway": "Hwy 17",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [],
       "corridor": {
         "tollway_detected": false,
@@ -24551,7 +24569,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "fort_frances_on_ca",
@@ -24560,7 +24579,7 @@
       "highway": "Hwy 71",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Fort Frances Layby",
@@ -26176,7 +26195,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "fort_frances_on_ca",
@@ -26185,7 +26205,7 @@
       "highway": "Hwy 11",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Quetico North Atikokan",
@@ -28536,7 +28556,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "hamilton_on_ca",
@@ -28545,7 +28566,7 @@
       "highway": "Hwy 403 / QEW",
       "terrain": "flat",
       "divided": true,
-      "lanes": 2,
+      "lanes": 4,
       "stops": [],
       "route_via": [
         {
@@ -29597,7 +29618,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "hamilton_on_ca",
@@ -29606,7 +29628,7 @@
       "highway": "QEW",
       "terrain": "flat",
       "divided": true,
-      "lanes": 2,
+      "lanes": 3,
       "stops": [],
       "route_via": [
         {
@@ -30627,7 +30649,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "hamilton_on_ca",
@@ -31630,7 +31653,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "hearst_on_ca",
@@ -31639,7 +31663,7 @@
       "highway": "Hwy 11",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [],
       "corridor": {
         "tollway_detected": false,
@@ -32001,7 +32025,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "hearst_on_ca",
@@ -32010,7 +32035,7 @@
       "highway": "Hwy 11",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Hearst Ryland rest area",
@@ -33052,7 +33077,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "ignace_on_ca",
@@ -33061,7 +33087,7 @@
       "highway": "Hwy 17",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [],
       "corridor": {
         "tollway_detected": false,
@@ -33829,7 +33855,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "ignace_on_ca",
@@ -33838,7 +33865,7 @@
       "highway": "Hwy 17",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Lodge Lake rest area",
@@ -35222,7 +35249,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "kapuskasing_on_ca",
@@ -35231,7 +35259,7 @@
       "highway": "Hwy 11",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Flying J Travel Center Kapuskasing",
@@ -35725,7 +35753,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "kapuskasing_on_ca",
@@ -35734,7 +35763,7 @@
       "highway": "Hwy 11",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [],
       "corridor": {
         "tollway_detected": false,
@@ -36072,7 +36101,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "kenora_on_ca",
@@ -36081,7 +36111,7 @@
       "highway": "Hwy 17",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Little Joe Lake rest area",
@@ -37432,7 +37462,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "kenora_on_ca",
@@ -37441,7 +37472,7 @@
       "highway": "Hwy 71",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Fort Frances Layby",
@@ -38963,7 +38994,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "kenora_on_ca",
@@ -38971,7 +39003,7 @@
       "miles": 127,
       "highway": "Hwy 1 / Hwy 17",
       "terrain": "flat",
-      "divided": false,
+      "divided": true,
       "lanes": 2,
       "stops": [
         {
@@ -39856,7 +39888,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "kingston_on_ca",
@@ -41000,7 +41033,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "kingston_on_ca",
@@ -41997,7 +42031,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "kingston_on_ca",
@@ -43572,7 +43607,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "kitchener_on_ca",
@@ -43581,7 +43617,7 @@
       "highway": "Hwy 401",
       "terrain": "flat",
       "divided": true,
-      "lanes": 2,
+      "lanes": 3,
       "stops": [
         {
           "name": "ONroute Cambridge South",
@@ -45517,7 +45553,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "kitchener_on_ca",
@@ -45526,7 +45563,7 @@
       "highway": "Hwy 401",
       "terrain": "flat",
       "divided": true,
-      "lanes": 2,
+      "lanes": 3,
       "stops": [
         {
           "name": "Flying J Travel Center Ayr",
@@ -46567,7 +46604,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "london_on_ca",
@@ -47641,7 +47679,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "london_on_ca",
@@ -48834,7 +48873,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "london_on_ca",
@@ -48843,7 +48883,7 @@
       "highway": "Hwy 401",
       "terrain": "flat",
       "divided": true,
-      "lanes": 2,
+      "lanes": 3,
       "stops": [
         {
           "name": "Flying J Travel Center London",
@@ -49795,7 +49835,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "longlac_on_ca",
@@ -49804,7 +49845,7 @@
       "highway": "Hwy 11",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Hearst Ryland rest area",
@@ -50788,7 +50829,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "longlac_on_ca",
@@ -50797,7 +50839,7 @@
       "highway": "Hwy 11",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [],
       "corridor": {
         "tollway_detected": false,
@@ -52057,7 +52099,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "marathon_on_ca",
@@ -52066,7 +52109,7 @@
       "highway": "Hwy 17",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Bluewave Cardlock Schreiber",
@@ -53958,7 +54001,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "marathon_on_ca",
@@ -53967,7 +54011,7 @@
       "highway": "Hwy 17",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Marathon Layby",
@@ -55505,7 +55549,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "mississauga_on_ca",
@@ -55514,7 +55559,7 @@
       "highway": "Hwy 410",
       "terrain": "flat",
       "divided": true,
-      "lanes": 2,
+      "lanes": 4,
       "stops": [],
       "corridor": {
         "tollway_detected": false,
@@ -56073,7 +56118,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "mississauga_on_ca",
@@ -56082,7 +56128,7 @@
       "highway": "Hwy 403 / QEW",
       "terrain": "flat",
       "divided": true,
-      "lanes": 2,
+      "lanes": 4,
       "stops": [],
       "route_via": [
         {
@@ -57127,7 +57173,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "mississauga_on_ca",
@@ -57136,7 +57183,7 @@
       "highway": "Hwy 401",
       "terrain": "flat",
       "divided": true,
-      "lanes": 2,
+      "lanes": 3,
       "stops": [
         {
           "name": "ONroute Cambridge North",
@@ -58821,7 +58868,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "mississauga_on_ca",
@@ -58830,7 +58878,7 @@
       "highway": "QEW / Gardiner Expressway",
       "terrain": "flat",
       "divided": true,
-      "lanes": 2,
+      "lanes": 3,
       "stops": [],
       "corridor": {
         "tollway_detected": false,
@@ -59249,7 +59297,8 @@
           "note": "Queen Elizabeth Way at the Humber, eastbound; ref QEW"
         }
       ],
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "niagara_falls_on_ca",
@@ -60309,7 +60358,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "niagara_falls_on_ca",
@@ -60813,7 +60863,8 @@
           "note": "Queen Elizabeth Way east of Highway 406; ref QEW"
         }
       ],
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "nipigon_on_ca",
@@ -60822,7 +60873,7 @@
       "highway": "Hwy 11",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [],
       "corridor": {
         "tollway_detected": false,
@@ -62237,7 +62288,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "nipigon_on_ca",
@@ -62246,7 +62298,7 @@
       "highway": "Hwy 17",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Bluewave Cardlock Schreiber",
@@ -63981,7 +64033,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "nipigon_on_ca",
@@ -63989,7 +64042,7 @@
       "miles": 73,
       "highway": "Hwy 11 / Hwy 17",
       "terrain": "flat",
-      "divided": false,
+      "divided": true,
       "lanes": 2,
       "stops": [
         {
@@ -64900,28 +64953,10 @@
             "source": "Read: Ontario Ministry of Transportation, Historical AADT & AADTT (provincial highway traffic sections, iCorridor), AADT for 2019. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://icorridor-mto-on-ca.hub.arcgis.com/"
           },
           {
-            "at_mi": 5.0,
-            "aadt": 4500.0,
-            "lanes": 1,
-            "source": "Read: Ontario Ministry of Transportation, Historical AADT & AADTT (provincial highway traffic sections, iCorridor), AADT for 2019. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://icorridor-mto-on-ca.hub.arcgis.com/"
-          },
-          {
             "at_mi": 10.0,
             "aadt": 4000.0,
             "lanes": 2,
             "source": "Read: Ontario Ministry of Transportation, Historical AADT & AADTT (provincial highway traffic sections, iCorridor), AADT for 2019. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://icorridor-mto-on-ca.hub.arcgis.com/"
-          },
-          {
-            "at_mi": 25.0,
-            "aadt": 4000.0,
-            "lanes": 1,
-            "source": "Read: Ontario Ministry of Transportation, Historical AADT & AADTT (provincial highway traffic sections, iCorridor), AADT for 2016 to 2019. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://icorridor-mto-on-ca.hub.arcgis.com/"
-          },
-          {
-            "at_mi": 30.0,
-            "aadt": 4000.0,
-            "lanes": 2,
-            "source": "Read: Ontario Ministry of Transportation, Historical AADT & AADTT (provincial highway traffic sections, iCorridor), AADT for 2016. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://icorridor-mto-on-ca.hub.arcgis.com/"
           },
           {
             "at_mi": 45.0,
@@ -64949,7 +64984,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "north_bay_on_ca",
@@ -64957,7 +64993,7 @@
       "miles": 155,
       "highway": "Hwy 11",
       "terrain": "flat",
-      "divided": false,
+      "divided": true,
       "lanes": 2,
       "stops": [
         {
@@ -68065,7 +68101,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "north_bay_on_ca",
@@ -68074,7 +68111,7 @@
       "highway": "Hwy 17",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Canadian Tire Gas+ Deep River",
@@ -69858,7 +69895,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "north_bay_on_ca",
@@ -69867,7 +69905,7 @@
       "highway": "Hwy 17",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [],
       "corridor": {
         "tollway_detected": false,
@@ -70922,12 +70960,6 @@
           {
             "at_mi": 35.0,
             "aadt": 6000.0,
-            "lanes": 2,
-            "source": "Read: Ontario Ministry of Transportation, Historical AADT & AADTT (provincial highway traffic sections, iCorridor), AADT for 2019. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://icorridor-mto-on-ca.hub.arcgis.com/"
-          },
-          {
-            "at_mi": 45.0,
-            "aadt": 6000.0,
             "lanes": 1,
             "source": "Read: Ontario Ministry of Transportation, Historical AADT & AADTT (provincial highway traffic sections, iCorridor), AADT for 2019. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://icorridor-mto-on-ca.hub.arcgis.com/"
           },
@@ -70964,7 +70996,8 @@
           "lon": -80.095484,
           "note": "Highway 17 near Markstay; ref 17"
         }
-      ]
+      ],
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "north_bay_on_ca",
@@ -70973,7 +71006,7 @@
       "highway": "Hwy 11",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Esso Cardlock North Bay",
@@ -72504,7 +72537,8 @@
           "note": "Highway 11 near Temagami; ref 11"
         }
       ],
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "oshawa_on_ca",
@@ -74461,7 +74495,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "oshawa_on_ca",
@@ -74470,7 +74505,7 @@
       "highway": "Hwy 401",
       "terrain": "flat",
       "divided": true,
-      "lanes": 2,
+      "lanes": 3,
       "stops": [],
       "corridor": {
         "tollway_detected": false,
@@ -75920,7 +75955,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "ottawa_on_ca",
@@ -77378,7 +77414,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "ottawa_on_ca",
@@ -77387,7 +77424,7 @@
       "highway": "Route 148 / A-5",
       "terrain": "flat",
       "divided": true,
-      "lanes": 2,
+      "lanes": 3,
       "stops": [],
       "corridor": {
         "tollway_detected": false,
@@ -77686,7 +77723,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "ottawa_on_ca",
@@ -80360,7 +80398,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "ottawa_on_ca",
@@ -80368,7 +80407,7 @@
       "miles": 92,
       "highway": "Hwy 417 / Hwy 17",
       "terrain": "flat",
-      "divided": false,
+      "divided": true,
       "lanes": 2,
       "stops": [],
       "corridor": {
@@ -82276,36 +82315,37 @@
           {
             "at_mi": 50.0,
             "aadt": 14500.0,
-            "lanes": 1,
+            "lanes": 2,
             "source": "Read: Ontario Ministry of Transportation, Historical AADT & AADTT (provincial highway traffic sections, iCorridor), AADT for 2019. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://icorridor-mto-on-ca.hub.arcgis.com/"
           },
           {
             "at_mi": 60.0,
             "aadt": 13000.0,
-            "lanes": 1,
+            "lanes": 2,
             "source": "Read: Ontario Ministry of Transportation, Historical AADT & AADTT (provincial highway traffic sections, iCorridor), AADT for 2019. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://icorridor-mto-on-ca.hub.arcgis.com/"
           },
           {
             "at_mi": 65.0,
             "aadt": 9500.0,
-            "lanes": 1,
+            "lanes": 2,
             "source": "Read: Ontario Ministry of Transportation, Historical AADT & AADTT (provincial highway traffic sections, iCorridor), AADT for 2019. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://icorridor-mto-on-ca.hub.arcgis.com/"
           },
           {
             "at_mi": 70.0,
             "aadt": 9000.0,
-            "lanes": 1,
+            "lanes": 2,
             "source": "Read: Ontario Ministry of Transportation, Historical AADT & AADTT (provincial highway traffic sections, iCorridor), AADT for 2019. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://icorridor-mto-on-ca.hub.arcgis.com/"
           },
           {
             "at_mi": 85.0,
             "aadt": 7000.0,
-            "lanes": 1,
+            "lanes": 2,
             "source": "Read: Ontario Ministry of Transportation, Historical AADT & AADTT (provincial highway traffic sections, iCorridor), AADT for 2019. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://icorridor-mto-on-ca.hub.arcgis.com/"
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "ottawa_on_ca",
@@ -82314,7 +82354,7 @@
       "highway": "Hwy 7",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Esso Sharbot Lake",
@@ -84636,7 +84676,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "parry_sound_on_ca",
@@ -86679,7 +86720,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "parry_sound_on_ca",
@@ -88720,7 +88762,8 @@
           "lon": -80.580569,
           "note": "Highway 69 near Britt, northbound; ref 69"
         }
-      ]
+      ],
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "pembroke_on_ca",
@@ -88729,7 +88772,7 @@
       "highway": "Hwy 17",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Canadian Tire Gas+ Deep River",
@@ -90612,7 +90655,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "pembroke_on_ca",
@@ -90620,7 +90664,7 @@
       "miles": 93,
       "highway": "Hwy 417 / Hwy 17",
       "terrain": "flat",
-      "divided": false,
+      "divided": true,
       "lanes": 2,
       "stops": [],
       "corridor": {
@@ -92507,31 +92551,31 @@
           {
             "at_mi": 0.0,
             "aadt": 7000.0,
-            "lanes": 1,
+            "lanes": 2,
             "source": "Read: Ontario Ministry of Transportation, Historical AADT & AADTT (provincial highway traffic sections, iCorridor), AADT for 2019. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://icorridor-mto-on-ca.hub.arcgis.com/"
           },
           {
             "at_mi": 10.0,
             "aadt": 9000.0,
-            "lanes": 1,
+            "lanes": 2,
             "source": "Read: Ontario Ministry of Transportation, Historical AADT & AADTT (provincial highway traffic sections, iCorridor), AADT for 2019. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://icorridor-mto-on-ca.hub.arcgis.com/"
           },
           {
             "at_mi": 30.0,
             "aadt": 9500.0,
-            "lanes": 1,
+            "lanes": 2,
             "source": "Read: Ontario Ministry of Transportation, Historical AADT & AADTT (provincial highway traffic sections, iCorridor), AADT for 2019. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://icorridor-mto-on-ca.hub.arcgis.com/"
           },
           {
             "at_mi": 35.0,
             "aadt": 13000.0,
-            "lanes": 1,
+            "lanes": 2,
             "source": "Read: Ontario Ministry of Transportation, Historical AADT & AADTT (provincial highway traffic sections, iCorridor), AADT for 2019. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://icorridor-mto-on-ca.hub.arcgis.com/"
           },
           {
             "at_mi": 40.0,
             "aadt": 14500.0,
-            "lanes": 1,
+            "lanes": 2,
             "source": "Read: Ontario Ministry of Transportation, Historical AADT & AADTT (provincial highway traffic sections, iCorridor), AADT for 2019. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://icorridor-mto-on-ca.hub.arcgis.com/"
           },
           {
@@ -92584,7 +92628,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "peterborough_on_ca",
@@ -92593,7 +92638,7 @@
       "highway": "Hwy 7",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Ultramar Kaladar",
@@ -94937,7 +94982,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "peterborough_on_ca",
@@ -94946,7 +94992,7 @@
       "highway": "Hwy 115 / Hwy 401",
       "terrain": "flat",
       "divided": true,
-      "lanes": 2,
+      "lanes": 3,
       "stops": [
         {
           "name": "Orono Petro-Pass",
@@ -97382,7 +97428,8 @@
           "lon": -78.970466,
           "note": "Highway 401 at Whitby: keeps the truck off the 407 ETR and 407 East toll roads; ref 401"
         }
-      ]
+      ],
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "sarnia_on_ca",
@@ -98456,7 +98503,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "sarnia_on_ca",
@@ -99163,7 +99211,7 @@
       "highway": "Hwy 17",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Esso Blind River",
@@ -101960,7 +102008,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "sault_ste_marie_on_ca",
@@ -101969,7 +102018,7 @@
       "highway": "Hwy 17",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Flying J Travel Center Sault Ste. Marie",
@@ -103752,7 +103801,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "st_catharines_on_ca",
@@ -103761,7 +103811,7 @@
       "highway": "QEW",
       "terrain": "flat",
       "divided": true,
-      "lanes": 2,
+      "lanes": 3,
       "stops": [],
       "route_via": [
         {
@@ -104858,7 +104908,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "st_catharines_on_ca",
@@ -104867,7 +104918,7 @@
       "highway": "QEW / Hwy 420",
       "terrain": "flat",
       "divided": true,
-      "lanes": 2,
+      "lanes": 3,
       "stops": [],
       "corridor": {
         "tollway_detected": false,
@@ -105574,7 +105625,8 @@
           "note": "Queen Elizabeth Way east of Highway 406, toward Highway 420; ref QEW"
         }
       ],
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "sudbury_on_ca",
@@ -105583,7 +105635,7 @@
       "highway": "Hwy 17",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [],
       "corridor": {
         "tollway_detected": false,
@@ -106703,12 +106755,6 @@
             "source": "Read: Ontario Ministry of Transportation, Historical AADT & AADTT (provincial highway traffic sections, iCorridor), AADT for 2019. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://icorridor-mto-on-ca.hub.arcgis.com/"
           },
           {
-            "at_mi": 40.0,
-            "aadt": 6000.0,
-            "lanes": 2,
-            "source": "Read: Ontario Ministry of Transportation, Historical AADT & AADTT (provincial highway traffic sections, iCorridor), AADT for 2019. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://icorridor-mto-on-ca.hub.arcgis.com/"
-          },
-          {
             "at_mi": 45.0,
             "aadt": 7000.0,
             "lanes": 1,
@@ -106735,7 +106781,8 @@
           "note": "Highway 17 near Markstay; ref 17"
         }
       ],
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "sudbury_on_ca",
@@ -108713,7 +108760,8 @@
           "note": "Highway 69 near Britt, southbound; ref 69"
         }
       ],
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "sudbury_on_ca",
@@ -108722,7 +108770,7 @@
       "highway": "Hwy 17",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Serpent River rest stop",
@@ -111627,7 +111675,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "sudbury_on_ca",
@@ -111636,7 +111685,7 @@
       "highway": "Hwy 144",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Watershed Truck Rest",
@@ -113726,7 +113775,8 @@
           "note": "Highway 144 south of Gogama; ref 144"
         }
       ],
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "temiskaming_shores_on_ca",
@@ -113735,7 +113785,7 @@
       "highway": "Hwy 11",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Fire Memorial rest area",
@@ -115302,7 +115352,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "temiskaming_shores_on_ca",
@@ -115311,7 +115362,7 @@
       "highway": "Hwy 11",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Cobalt Truck Stop",
@@ -116850,7 +116901,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "temiskaming_shores_on_ca",
@@ -116859,7 +116911,7 @@
       "highway": "Hwy 65 / Route 101",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [],
       "corridor": {
         "tollway_detected": false,
@@ -117878,7 +117930,8 @@
           "note": "Highway 65 east of New Liskeard, the provincial route to Route 101 rather than the Highway 624 secondary road the router prefers; ref 65"
         }
       ],
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "thunder_bay_on_ca",
@@ -117887,7 +117940,7 @@
       "highway": "Hwy 61 / MN 61",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Marathon Grand Marais",
@@ -120540,7 +120593,8 @@
         },
         "fast_lane": false,
         "source": "Canadian side: CBSA office Pigeon River, 7690 Highway 61, Neebing, Ontario, US port Grand Portage MN; commercial hours read from the CBSA Directory of Offices and Services open data (https://www.cbsa-asfc.gc.ca/data/offices-bureaux-en.csv, read 2026-11-22). US side: CBP port Grand Portage, Minnesota; hours not read (see commercial_hours). Booth positions read from OpenStreetMap (OpenStreetMap planet file of 2026-11-16)."
-      }
+      },
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "thunder_bay_on_ca",
@@ -120549,7 +120603,7 @@
       "highway": "Hwy 11",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Thunder Bay South Layby",
@@ -122886,7 +122940,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "thunder_bay_on_ca",
@@ -122895,7 +122950,7 @@
       "highway": "Hwy 17",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Thunder Bay South Layby",
@@ -124254,7 +124309,8 @@
           "note": "Highway 17 west of Shabaqua Corners; ref 17"
         }
       ],
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "thunder_bay_on_ca",
@@ -124262,7 +124318,7 @@
       "miles": 73,
       "highway": "Hwy 11 / Hwy 17",
       "terrain": "flat",
-      "divided": false,
+      "divided": true,
       "lanes": 2,
       "stops": [
         {
@@ -125243,21 +125299,9 @@
             "source": "Read: Ontario Ministry of Transportation, Historical AADT & AADTT (provincial highway traffic sections, iCorridor), AADT for 2016 to 2019. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://icorridor-mto-on-ca.hub.arcgis.com/"
           },
           {
-            "at_mi": 40.0,
-            "aadt": 4000.0,
-            "lanes": 1,
-            "source": "Read: Ontario Ministry of Transportation, Historical AADT & AADTT (provincial highway traffic sections, iCorridor), AADT for 2016. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://icorridor-mto-on-ca.hub.arcgis.com/"
-          },
-          {
-            "at_mi": 55.0,
-            "aadt": 4000.0,
-            "lanes": 2,
-            "source": "Read: Ontario Ministry of Transportation, Historical AADT & AADTT (provincial highway traffic sections, iCorridor), AADT for 2016 to 2019. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://icorridor-mto-on-ca.hub.arcgis.com/"
-          },
-          {
             "at_mi": 70.0,
             "aadt": 4500.0,
-            "lanes": 1,
+            "lanes": 2,
             "source": "Read: Ontario Ministry of Transportation, Historical AADT & AADTT (provincial highway traffic sections, iCorridor), AADT for 2019. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://icorridor-mto-on-ca.hub.arcgis.com/"
           }
         ]
@@ -125269,7 +125313,8 @@
           "note": "Highways 11 and 17 east of Pass Lake, northbound carriageway; ref 11"
         }
       ],
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "timmins_on_ca",
@@ -125278,7 +125323,7 @@
       "highway": "Hwy 11 / Hwy 655",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Airport Park rest area",
@@ -125829,7 +125874,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "timmins_on_ca",
@@ -125838,7 +125884,7 @@
       "highway": "Hwy 144",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Highway 144 Layby",
@@ -127997,7 +128043,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "toronto_on_ca",
@@ -128006,7 +128053,7 @@
       "highway": "Hwy 400",
       "terrain": "flat",
       "divided": true,
-      "lanes": 2,
+      "lanes": 3,
       "stops": [
         {
           "name": "ONroute King City",
@@ -129926,7 +129973,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "toronto_on_ca",
@@ -129935,7 +129983,7 @@
       "highway": "Hwy 410 / Hwy 427",
       "terrain": "flat",
       "divided": true,
-      "lanes": 2,
+      "lanes": 4,
       "stops": [
         {
           "name": "Flying J Travel Center Mississauga",
@@ -130734,7 +130782,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "toronto_on_ca",
@@ -130743,7 +130792,7 @@
       "highway": "QEW / Gardiner Expressway",
       "terrain": "flat",
       "divided": true,
-      "lanes": 2,
+      "lanes": 3,
       "stops": [],
       "corridor": {
         "tollway_detected": false,
@@ -131150,7 +131199,8 @@
           "note": "Queen Elizabeth Way at the Humber, westbound; ref QEW"
         }
       ],
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "toronto_on_ca",
@@ -131159,7 +131209,7 @@
       "highway": "Hwy 401",
       "terrain": "flat",
       "divided": true,
-      "lanes": 2,
+      "lanes": 3,
       "stops": [],
       "corridor": {
         "tollway_detected": false,
@@ -132816,7 +132866,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "toronto_on_ca",
@@ -132825,7 +132876,7 @@
       "highway": "Hwy 115 / Hwy 401",
       "terrain": "flat",
       "divided": true,
-      "lanes": 2,
+      "lanes": 3,
       "stops": [
         {
           "name": "Orono Petro-Pass",
@@ -135552,7 +135603,8 @@
           "lon": -78.562764,
           "note": "Highway 115 north of the 401; ref 115"
         }
-      ]
+      ],
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "wawa_on_ca",
@@ -135561,7 +135613,7 @@
       "highway": "Hwy 17",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Esso White River",
@@ -136978,7 +137030,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "wawa_on_ca",
@@ -136987,7 +137040,7 @@
       "highway": "Hwy 17",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Batchawana rest area",
@@ -138696,7 +138749,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "windsor_on_ca",
@@ -139579,7 +139633,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "windsor_on_ca",
@@ -139588,7 +139643,7 @@
       "highway": "Hwy 401 / I-75",
       "terrain": "flat",
       "divided": true,
-      "lanes": 2,
+      "lanes": 3,
       "stops": [],
       "border_crossing": {
         "id": "windsor_gordie_howe",
@@ -140359,7 +140414,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "woodstock_on_ca",
@@ -141359,7 +141415,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "woodstock_on_ca",
@@ -141368,7 +141425,7 @@
       "highway": "Hwy 401",
       "terrain": "flat",
       "divided": true,
-      "lanes": 2,
+      "lanes": 3,
       "stops": [
         {
           "name": "Flying J Travel Center Ayr",
@@ -142402,7 +142459,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "woodstock_on_ca",
@@ -142411,7 +142469,7 @@
       "highway": "Hwy 401",
       "terrain": "flat",
       "divided": true,
-      "lanes": 2,
+      "lanes": 3,
       "stops": [
         {
           "name": "Flying J Travel Center London",
@@ -143282,7 +143340,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     }
   ]
 }
