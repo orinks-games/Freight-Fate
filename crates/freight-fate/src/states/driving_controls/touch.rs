@@ -33,6 +33,9 @@ impl DrivingState {
 
         let previous = ctx.player_asked_begin();
         match action {
+            SteerLeft | SteerRight if self.nod.demands_driver() => {
+                self.catch_microsleep_with_steering(ctx);
+            }
             SteerLeft => self.run_touch_command(ctx, TouchCommand::Action(Action::SteerLeft)),
             SteerRight => self.run_touch_command(ctx, TouchCommand::Action(Action::SteerRight)),
             Pause => self.run_touch_command(ctx, TouchCommand::Pause),

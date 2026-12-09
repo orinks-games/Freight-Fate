@@ -490,6 +490,7 @@ fn toggle_pedals_selects_automatic_direction_without_a_hold_at_a_stop() {
 fn ios_custom_actions_toggle_gas_releases_the_parking_brake_when_air_is_ready() {
     use ff_core::sim::pedal_latch::TogglePedal;
     use freight_fate::app::ios_actions::CustomAction::ToggleGas;
+    use freight_fate::states::base::State;
 
     let mut app = TestApp::new();
     app.ctx.settings.toggle_pedals = true;
