@@ -93,7 +93,7 @@
 - **On iPhone and iPad, game sounds come back as soon as a phone call ends.** They could stay silent for up to 16 seconds.
 - **Leaving the app at the wheel now shows you as paused on the drivers list.** You used to go off duty a few minutes into a call.
 - **On iPhone and iPad, the game no longer reports a crash after iOS starts it in the background before you open it.** Game sounds start once the game is on screen.
-- **On iPhone and iPad, leaving the game for a call or switching apps no longer triggers a false crash report when you reopen it.**
+- **On iPhone and iPad, reopening after a normal closure or TestFlight update no longer triggers a crash report.**
 - **On Android, letters typed on a keyboard now reach the driver name and other text fields.** Each letter is spoken as you type it.
 - **On Android, the Back gesture goes back in the game instead of leaving it,** the same as a two-finger scrub.
 - **On a phone or tablet, a gesture given a radio tuning, volume or category command now works.**

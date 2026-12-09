@@ -23,10 +23,9 @@
 //!   being said when the player left was cut off.
 //! - Sound that the system took (a call, an alarm, Siri) or the output that
 //!   went away (headphones out) pauses the drive as leaving does.
-//! - A run is tracked for problem reports only while the app is active.
-//!   iOS can suspend a prewarmed launch out of sight, and an app starting
-//!   to return can stop before it becomes active. Ending either run must
-//!   not read as a crash the next time the player opens the game.
+//! - On platforms using a running marker for problem reports, a run is
+//!   tracked only while the app is active. iOS instead records explicit
+//!   crash evidence, regardless of whether the app is active.
 //! - Once the system says the app is ending, nothing after it is a return.
 //!   Android ends an app swiped out of its recent apps screen by waking it
 //!   to quit: SDL queues the quit and "terminating", then the four
@@ -92,9 +91,9 @@ pub enum AppAction {
     SaveForBackground,
     /// Put the save back at the drive's last stop once the app is back.
     RestoreStopSave,
-    /// The run counts as ended cleanly while it is away (problem reports).
+    /// Clear the running marker on platforms that use it for problem reports.
     EndReportSession,
-    /// The run is tracked again (problem reports).
+    /// Restore the running marker on platforms that use it.
     ResumeReportSession,
     /// Ask the system for the sound again.
     WakeAudio,

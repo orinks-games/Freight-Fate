@@ -12,9 +12,9 @@
 //!   to the network, gzipped, on its own tier with a minute to get through.
 //!   The relay's address follows [`crate::online_presence::base_url`], so a
 //!   sandbox that points Orinks calls nowhere sends its reports nowhere too.
-//! * [`begin_session`] and [`end_session`] keep the crash marker. A marker
-//!   still set when the game starts means the last run never exited
-//!   normally, and the main menu offers to report it once.
+//! * [`begin_session`] checks for a previous crash and the main menu offers
+//!   to report it once. iOS requires explicit crash evidence; other targets
+//!   clear a running marker on an orderly exit.
 //!
 //! The screens are in `states::problem_report`.
 
@@ -23,14 +23,22 @@ use std::fs;
 use std::io::Write;
 use std::path::Path;
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::{Arc, Mutex};
+use std::sync::Arc;
+#[cfg(any(not(target_os = "ios"), test))]
+use std::sync::Mutex;
 
 use flate2::write::GzEncoder;
 use flate2::Compression;
+#[cfg(any(not(target_os = "ios"), test))]
 use hearken_report::Session;
 pub use hearken_report::{Answer, Opened, Report, SendError, Sender};
 
 use crate::net::{self, NetError, Tier};
+
+#[cfg(any(target_os = "ios", test))]
+mod ios_crash_evidence;
+#[cfg(target_os = "ios")]
+pub(crate) use ios_crash_evidence::{native::record as record_ios_crash, Crash as IosCrash};
 
 /// The name the relay knows the game by.
 pub const APP_NAME: &str = "Freight Fate";
@@ -144,9 +152,10 @@ pub fn set_sender_override(sender: Option<Arc<dyn Sender>>) {
 
 // -- the crash marker --------------------------------------------------------------
 
+#[cfg(not(target_os = "ios"))]
 static SESSION: Mutex<Option<Session>> = Mutex::new(None);
 
-/// Set by [`begin_session`] when the last run never ended; taken once by
+/// Set by [`begin_session`] when it finds crash evidence; taken once by
 /// the app, which carries it to the main menu.
 static CRASH_OFFER: AtomicBool = AtomicBool::new(false);
 
@@ -154,6 +163,7 @@ static CRASH_OFFER: AtomicBool = AtomicBool::new(false);
 /// without quitting. Called once, by the game's entry, as soon as the data
 /// folder is known; a second copy of the game finds the marker locked and
 /// never reads the first copy as a crash.
+#[cfg(not(target_os = "ios"))]
 pub fn begin_session(data_dir: &Path) {
     let session = Session::begin(&data_dir.join(SESSION_MARKER));
     if session.ended_unexpectedly() {
@@ -163,8 +173,15 @@ pub fn begin_session(data_dir: &Path) {
     *SESSION.lock().unwrap_or_else(|e| e.into_inner()) = Some(session);
 }
 
+#[cfg(target_os = "ios")]
+pub fn begin_session(data_dir: &Path) {
+    let pending = ios_crash_evidence::native::begin(data_dir);
+    CRASH_OFFER.store(pending, Ordering::SeqCst);
+}
+
 /// Record that this run exited normally. Idempotent; nothing to do when no
 /// session was begun.
+#[cfg(not(target_os = "ios"))]
 pub fn end_session() {
     if let Some(session) = SESSION.lock().unwrap_or_else(|e| e.into_inner()).take() {
         session.end();
@@ -224,6 +241,7 @@ fn finish_with_budget(
 
 /// Track the run again after the app comes back from the background
 /// (`ff_core::app_lifecycle`), unless a session is already running.
+#[cfg(not(target_os = "ios"))]
 pub fn resume_session(data_dir: &Path) {
     let mut session = SESSION.lock().unwrap_or_else(|e| e.into_inner());
     if session.is_none() {
@@ -231,9 +249,15 @@ pub fn resume_session(data_dir: &Path) {
     }
 }
 
-/// Whether the last run crashed and the offer has not been taken yet.
-pub fn crash_offer_pending() -> bool {
-    CRASH_OFFER.load(Ordering::SeqCst)
+/// iOS may run the menu before the player sees it. Leave the offer intact
+/// until they open the app, even if iOS discards this prewarmed process.
+pub(crate) fn ready_to_offer_crash_report() -> bool {
+    #[cfg(target_os = "ios")]
+    {
+        ios_crash_evidence::native::acknowledge_when_active()
+    }
+    #[cfg(not(target_os = "ios"))]
+    true
 }
 
 /// Whether the last run crashed and nobody has been offered a report yet.
@@ -328,6 +352,7 @@ mod tests {
         assert!(report.validate_sent_ahead().is_ok(), "{report:?}");
     }
 
+    #[cfg(not(target_os = "ios"))]
     #[test]
     fn the_crash_marker_is_read_once_and_cleared_by_a_clean_exit() {
         let dir = tempfile::tempdir().unwrap();
