@@ -44,16 +44,20 @@ fn an_unlocked_job(app: &TestApp, level: i64) -> Job {
     let profile = app.ctx.profile.as_ref().expect("a career");
     let endorsements: Vec<&str> = profile.career.endorsements().into_iter().collect();
     let career_level = profile.career.level();
-    let jobs = JobBoard::new(app.ctx.world, None, None).offers(
-        &profile.current_city,
-        &endorsements,
-        OfferOptions {
-            level,
-            market: Some(&profile.market),
-            ..OfferOptions::default()
-        },
-    );
-    jobs.into_iter()
+    // Seeded boards, tried in turn: an unseeded board now and then held no
+    // load this career could take, and the test failed on the draw.
+    (0..40)
+        .flat_map(|seed| {
+            JobBoard::new(app.ctx.world, Some(seed), None).offers(
+                &profile.current_city,
+                &endorsements,
+                OfferOptions {
+                    level,
+                    market: Some(&profile.market),
+                    ..OfferOptions::default()
+                },
+            )
+        })
         .find(|job| {
             job.locked_reason(&endorsements, career_level, None, false)
                 .is_empty()
