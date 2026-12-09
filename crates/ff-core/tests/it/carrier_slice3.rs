@@ -78,8 +78,9 @@ fn test_every_lower_48_city_is_hired_into() {
     // (Mountain and Northwest roads); 658 with Denton, Galveston, Freeport,
     // Point Comfort, Port Fourchon and Venice; 660 with Pascagoula,
     // Mississippi and Beaufort, South Carolina; 663 with Morehead City,
-    // Pinehurst and Reedville; 664 with Sikeston, Missouri (South Central).
-    assert_eq!(cities.len(), 664, "the lower-48 map city count moved");
+    // Pinehurst and Reedville; 664 with Sikeston, Missouri (South Central);
+    // 665 with International Falls, Minnesota (northern Ontario roads).
+    assert_eq!(cities.len(), 665, "the lower-48 map city count moved");
     let mut by_any = 0;
     let mut by_regional = 0;
     let mut missing_regional = Vec::new();

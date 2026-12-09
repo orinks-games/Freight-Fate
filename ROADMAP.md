@@ -5334,9 +5334,10 @@ in the audited Windows run.
       `alaska-canada-freight/canadian-carriers-proposed.md`.
 - [ ] **Canadian homes waiting for freight sites (Found along the way).**
       Watson Lake, Haines Junction, Fort St. John, Dawson Creek, Fort Nelson,
-      Terrace, Smithers, Kitimat and Sept-Îles wait for real freight sites:
-      none ships a load a new driver can take (the last four ship only
-      flatbed lumber or steel).
+      Terrace, Smithers, Kitimat, Sept-Îles and Flin Flon wait for real
+      freight sites: none ships a load a new driver can take (Terrace,
+      Smithers, Kitimat and Sept-Îles ship only flatbed lumber or steel;
+      Flin Flon's one site, the Co-op food store, only receives).
 - [ ] **The first-load rule in the United States (Found along the way).**
       Run over the United States, the home rule would close 27 homes offered
       today: Blaine, Cape May, Coldfoot, Delta Junction, Denton, Elmira, Fort

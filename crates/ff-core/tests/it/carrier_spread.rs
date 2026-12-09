@@ -12,8 +12,10 @@ use crate::data_support::world;
 /// About 400 air miles was the target. Terminals sit at real freight hubs
 /// rather than wherever closes the last gap, so remote towns (Shelby and
 /// Havre, Montana, the Upper Peninsula, northern Minnesota, Bangor) sit past
-/// it; the worst is about 512 miles.
-const NATIONAL_REACH_MI: f64 = 520.0;
+/// it. The worst was about 512 miles until International Falls, Minnesota
+/// joined the map (2026-12-09): it sits about 562 miles from Open Hearth
+/// Flatbed's nearest terminal, Gary.
+const NATIONAL_REACH_MI: f64 = 570.0;
 
 fn lower_48_freight_cities(world: &World) -> Vec<String> {
     let mut keys: Vec<String> = world

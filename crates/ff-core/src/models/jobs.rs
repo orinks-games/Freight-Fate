@@ -1053,7 +1053,12 @@ pub const PREMIUM_LANE_LONG_HAUL_BIAS: f64 = 0.5;
 /// recomputes the fleet share and fails outside 19.0 to 21.5%, the table's
 /// 2014 to 2018 range; the ignored `calibrate_the_canadian_border_weight`
 /// in the same file reproduces w.
-pub const CANADIAN_BORDER_WEIGHT: f64 = 0.15;
+///
+/// Recalibrated 2026-12-09, when International Falls, Fort Frances's bridge,
+/// Chapleau and Highway 10 to The Pas and Flin Flon joined the map: 0.15 then
+/// gave 18.99%, just under the range, and the bisection settled at 0.153
+/// (19.17%). Three significant figures, because two round back to 0.15.
+pub const CANADIAN_BORDER_WEIGHT: f64 = 0.153;
 
 /// Canonical from:to lane for dispatch-variety memory.
 pub fn lane_key(world: &World, job: &Job) -> String {
