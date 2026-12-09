@@ -30,6 +30,7 @@ use super::clip::{
     border_segments, boundary_segments, read_clip, read_object_tags, way_centroid, BBox,
 };
 use super::common::{self, clean_text, haversine_mi, merge_rows, Selection, Target};
+use super::endpoints_curated::{curated_row, is_stand_in, placed_by_name, NamedObject};
 use super::endpoints_record::{endpoint_coverage, fallback_record, sourced_record};
 use super::endpoints_resweep::{resweep_block, resweep_city, CityInput, Summary};
 use super::matcher::match_roles;
@@ -41,9 +42,10 @@ use crate::util::{self, Result};
 use crate::world::layers::pbf_paths;
 use crate::world::osm::pbf::extract_date;
 
-const USAGE: &str = "usage: facility-endpoints --pbf FILE --country CA [--province ON;QC] \
+const USAGE: &str =
+    "usage: facility-endpoints --pbf FILE --country CA|US [--province ON;QC] [--city KEY;KEY] \
                      [--radius-mi 6.4] [--accessed YYYY-MM-DD] [--extract-date YYYY-MM-DD] \
-                     [--only ID;ID] [--output FILE] [--rebuild] [--unmatched-report FILE] \
+                     [--only ID;ID] [--output FILE] [--rebuild] [--curated-by-name] [--unmatched-report FILE] \
                      [--write]";
 
 /// The city bound `regeocode_far_facility_pins` has enforced since 2026-09-16.
@@ -335,6 +337,8 @@ struct CityBucket {
     /// `(source_ref, name, tags)` of the named site objects in reach that
     /// the matcher read no trade from; filled only for the report.
     unmatched: Vec<Unmatched>,
+    /// Every named site object in reach, for `--curated-by-name`.
+    named: Vec<NamedObject>,
 }
 
 fn buckets_for(targets: Vec<Target>, radius_mi: f64, world: &World) -> Vec<CityBucket> {
@@ -369,6 +373,7 @@ fn buckets_for(targets: Vec<Target>, radius_mi: f64, world: &World) -> Vec<CityB
                 rivals,
                 border: Vec::new(),
                 unmatched: Vec::new(),
+                named: Vec::new(),
             }
         })
         .collect()
@@ -466,14 +471,30 @@ fn collect_candidates(
             continue;
         }
         let cand = candidate_from_tags(tags, lat, lon, &source_ref);
-        if cand.is_none() && !keep_unmatched {
-            continue;
-        }
         for i in near {
             let b = &buckets[i];
             if crosses_border(b.anchor, (lat, lon), &city_border[i])
                 || another_citys_site(b.anchor, (lat, lon), &b.state_line, &b.rivals)
             {
+                continue;
+            }
+            let name = object_name(tags);
+            if !name.is_empty() {
+                let owner = ["operator", "brand"]
+                    .iter()
+                    .map(|k| tag_value(tags, k))
+                    .filter(|v| !v.is_empty())
+                    .collect::<Vec<_>>()
+                    .join("; ");
+                buckets[i].named.push(NamedObject {
+                    source_ref: source_ref.clone(),
+                    name,
+                    owner: clean_text(&owner),
+                    lat,
+                    lon,
+                });
+            }
+            if cand.is_none() && !keep_unmatched {
                 continue;
             }
             match &cand {
@@ -611,6 +632,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
                 "pbf",
                 "country",
                 "province",
+                "city",
                 "radius-mi",
                 "accessed",
                 "extract-date",
@@ -618,7 +640,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
                 "output",
                 "unmatched-report",
             ],
-            flags: &["write", "rebuild"],
+            flags: &["write", "rebuild", "curated-by-name"],
         },
     )
     .map_err(|e| format!("{e}\n{USAGE}"))?;
@@ -638,6 +660,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
         countries: split_list(args.all("country")),
         provinces: split_list(args.all("province")),
         only_ids: split_list(args.all("only")),
+        cities: split_list(args.all("city")),
     };
     if sel.countries.is_empty() && sel.provinces.is_empty() {
         return Err(format!("--country or --province is required\n{USAGE}"));
@@ -734,6 +757,58 @@ pub fn main(argv: &[String]) -> Result<i32> {
             ));
         }
     }
+    if args.flag("curated-by-name") {
+        let mut moved = 0usize;
+        for b in &buckets {
+            for t in b
+                .targets
+                .iter()
+                .filter(|t| !t.estimated && !is_stand_in(&t.name))
+            {
+                let Some(slot) = fresh.iter_mut().find(|(id, _)| *id == t.facility_id) else {
+                    continue;
+                };
+                // A row the re-sweep kept as it was has been read before;
+                // only a row this run chose is held to the name.
+                // A stand-in is always looked at again: the business may be
+                // mapped by now, and if not, its note says it is a stand-in.
+                let old = existing.get(&t.facility_id);
+                let stand_in = slot.1.get("fallback") == Some(&Value::Bool(true));
+                if old == Some(&slot.1) && !stand_in {
+                    continue;
+                }
+                // A row an earlier run placed by name stays: the trade screen
+                // does not judge a business found by its own name.
+                if let Some(old) = old.filter(|o| {
+                    o.get("source_note")
+                        .and_then(Value::as_str)
+                        .is_some_and(placed_by_name)
+                }) {
+                    slot.1 = old.clone();
+                    continue;
+                }
+                let row = curated_row(t, &slot.1, &b.named, &accessed);
+                if row != slot.1 {
+                    moved += 1;
+                    println!(
+                        "  curated {}: {} -> {}",
+                        t.facility_id,
+                        slot.1
+                            .get("endpoint_name")
+                            .map_or(String::new(), Value::py_str),
+                        if row.get("fallback") == Some(&Value::Bool(true)) {
+                            "fallback".to_string()
+                        } else {
+                            row.get("endpoint_name")
+                                .map_or(String::new(), Value::py_str)
+                        }
+                    );
+                    slot.1 = row;
+                }
+            }
+        }
+        println!("Curated sites held to their own business: {moved} rows changed by name.");
+    }
     if let Some(path) = &report {
         let text = unmatched_report(&buckets, &fresh);
         std::fs::write(path, &text).map_err(|e| format!("{}: {e}", path.display()))?;
@@ -772,7 +847,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
             "accessed" => accessed.as_str(),
             "extract_file" => extract_name.as_str(),
             "extract_date" => extract_day.as_str(),
-            "family" => "OpenStreetMap Geofabrik Canada extract plus checked-in world facilities",
+            "family" => "OpenStreetMap extract plus checked-in world facilities",
             "radius_mi" => radius_mi,
             "provinces" => str_values(provinces.iter().cloned()),
             "facilities" => count("facilities"),

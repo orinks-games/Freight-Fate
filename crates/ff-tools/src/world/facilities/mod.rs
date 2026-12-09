@@ -10,10 +10,14 @@ pub mod approaches_record;
 #[cfg(test)]
 mod approaches_tests;
 // Later stages (the re-screen, the street chains) still need items here.
+pub mod chain_match;
+#[cfg(test)]
+mod chain_match_tests;
 #[allow(dead_code)]
 pub mod clip;
 pub mod common;
 pub mod endpoints;
+pub mod endpoints_curated;
 pub mod endpoints_record;
 pub mod endpoints_resweep;
 #[cfg(test)]
@@ -48,5 +52,6 @@ pub mod street_chain;
 mod street_chain_tests;
 #[allow(dead_code)]
 pub mod town;
+pub mod town_census;
 #[allow(dead_code)]
 pub mod yard_roads;
