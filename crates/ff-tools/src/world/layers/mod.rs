@@ -41,6 +41,7 @@ pub mod nbi;
 pub mod restrictions;
 pub mod stops;
 pub mod villages;
+pub mod water;
 
 use std::collections::{HashMap, HashSet};
 use std::path::PathBuf;

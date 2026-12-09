@@ -28,6 +28,7 @@ use std::collections::{BTreeMap, HashSet};
 use super::border::Provinces;
 use super::features::{self, tag, Select};
 use super::landmarks::clean_name;
+use super::water::{Kind, Water};
 use super::{corridor_mut, leg_id, leg_miles, pbf_paths, round, Grid, Only, Route, Run};
 use crate::cli::{Args, Spec};
 use crate::pyjson::{Object, Value};
@@ -36,7 +37,7 @@ use crate::world::osm::geo::{haversine_m, M_PER_MI};
 use crate::world::osm::region::{canadian_states, LegRegions};
 
 const USAGE: &str = "usage: osm-villages --pbf FILE [--pbf FILE ...] [--boundaries FILE] \
-                     [--only from:to;from:to] [--extract-date YYYY-MM-DD] [--snapshot NAME] [--write]";
+                     [--water FILE ...] [--only from:to;from:to] [--extract-date YYYY-MM-DD] [--snapshot NAME] [--write]";
 
 pub const CATCHMENT_MI: f64 = 12.0;
 pub const CITY_DEDUPE_MI: f64 = 4.0;
@@ -219,6 +220,9 @@ pub struct Counts {
     pub unspeakable: usize,
     pub across_border: usize,
     pub unjudged: usize,
+    /// Places dropped as across water: `(name, the water's kind, its name,
+    /// miles of water on the line)`, in the order found.
+    pub across_water: Vec<(String, Kind, String, f64)>,
 }
 
 /// The places read from the extracts, their grid, and the dispatch cities.
@@ -241,6 +245,7 @@ pub fn bake_leg(
     route: &Route,
     found: &Found,
     sides: Option<&Sides>,
+    water: Option<&Water>,
     counts: &mut Counts,
 ) -> Vec<Object> {
     let Found {
@@ -270,7 +275,7 @@ pub fn bake_leg(
         if taken.contains(&key) {
             continue;
         }
-        let (at_mi, off_mi, _, _) = route.project(place.lat, place.lon);
+        let (at_mi, off_mi, foot_lat, foot_lon) = route.project(place.lat, place.lon);
         if off_mi > CATCHMENT_MI {
             continue;
         }
@@ -308,6 +313,14 @@ pub fn bake_leg(
             .and_then(Value::as_f64)
             .is_some_and(|prev| prev <= off)
         {
+            continue;
+        }
+        if let Some(span) =
+            water.and_then(|w| w.separating((foot_lat, foot_lon), (place.lat, place.lon)))
+        {
+            counts
+                .across_water
+                .push((name.clone(), span.kind, span.name, span.span_mi));
             continue;
         }
         best.insert(
@@ -424,7 +437,14 @@ pub fn main(argv: &[String]) -> Result<i32> {
     let args = Args::parse(
         argv,
         &Spec {
-            values: &["pbf", "boundaries", "only", "extract-date", "snapshot"],
+            values: &[
+                "pbf",
+                "boundaries",
+                "water",
+                "only",
+                "extract-date",
+                "snapshot",
+            ],
             flags: &["write"],
         },
     )
@@ -469,6 +489,26 @@ pub fn main(argv: &[String]) -> Result<i32> {
             None
         }
     };
+    let water_paths: Vec<std::path::PathBuf> = args
+        .all("water")
+        .iter()
+        .map(std::path::PathBuf::from)
+        .collect();
+    let water = if water_paths.is_empty() {
+        println!(
+            "WARNING: no --water file, so places across wide water from the road are not dropped."
+        );
+        None
+    } else {
+        let w = Water::read(&water_paths)?;
+        println!(
+            "Water check from {} bodies of water ({} edges) and {} road bridges and tunnels over them",
+            w.bodies.len(),
+            w.edge_count(),
+            w.crossing_count()
+        );
+        Some(w)
+    };
     let archive = std::mem::take(&mut run.archive);
     let mut counts = Counts::default();
     let (mut changed, mut same, mut total, mut no_archive) = (0, 0, 0, 0);
@@ -486,7 +526,22 @@ pub fn main(argv: &[String]) -> Result<i32> {
             provinces,
             regions: LegRegions::of(leg, line, &canadian),
         });
-        let records = bake_leg(leg, &world, &route, &found, sides.as_ref(), &mut counts);
+        let before = counts.across_water.len();
+        let records = bake_leg(
+            leg,
+            &world,
+            &route,
+            &found,
+            sides.as_ref(),
+            water.as_ref(),
+            &mut counts,
+        );
+        for (name, kind, water_name, span_mi) in &counts.across_water[before..] {
+            println!(
+                "  across water: {id}: {name} ({} {water_name}, {span_mi:.2} mi of water)",
+                kind.word()
+            );
+        }
         total += records.len();
         if only.is_some() {
             let list: Vec<String> = records
@@ -524,9 +579,14 @@ pub fn main(argv: &[String]) -> Result<i32> {
     run.archive = archive;
     println!(
         "{total} villages; {} placed ahead of a speed zone, {} names refused as unspeakable, \
-         {} across the border from the road dropped, {} not judged by side; \
+         {} across the border from the road dropped, {} not judged by side, \
+         {} across water from the road dropped; \
          {changed} legs changed, {same} the same, {no_archive} with no archived road kept.",
-        counts.paired, counts.unspeakable, counts.across_border, counts.unjudged
+        counts.paired,
+        counts.unspeakable,
+        counts.across_border,
+        counts.unjudged,
+        counts.across_water.len()
     );
     run.finish(args.flag("write"))
 }
