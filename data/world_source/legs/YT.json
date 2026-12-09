@@ -1715,18 +1715,17 @@
         "restrictions": [],
         "landmarks": [
           {
-            "name": "",
+            "name": "Yukon River",
             "category": "river",
             "kind": "point",
             "at_mi": 0.52,
-            "lat": 62.09436,
-            "lon": -136.27175,
-            "spoken": "",
+            "lat": 62.09559,
+            "lon": -136.27255,
+            "spoken": "Crossing the Yukon River",
             "water": "river",
-            "osm": "relation 3552818",
-            "source": "derived: name and kind read from the OpenStreetMap tags of relation 3552818 (unnamed); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 44.2 times the road over the water, and 100 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
-            "to_mi": 0.65,
-            "silent": "unnamed"
+            "osm": "way 29700266",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 29700266 (Yukon River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 0.65
           },
           {
             "name": "Five Finger Rapids (Carmacks to Dawson City)",
@@ -1748,7 +1747,7 @@
             "spoken": "Crossing the Tatchun River",
             "water": "river",
             "osm": "way 262489944",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 262489944 (Tatchun River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 262489944 (Tatchun River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Pelly Crossing",
@@ -1769,7 +1768,7 @@
             "spoken": "Crossing the Pelly River",
             "water": "river",
             "osm": "way 638040483",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 638040483 (Pelly River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 638040483 (Pelly River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
             "to_mi": 66.22
           },
           {
@@ -1782,18 +1781,17 @@
             "spoken": "Entering Stewart Crossing"
           },
           {
-            "name": "",
+            "name": "Stewart River",
             "category": "river",
             "kind": "point",
             "at_mi": 109.81,
-            "lat": 63.38062,
-            "lon": -136.68234,
-            "spoken": "",
+            "lat": 63.38136,
+            "lon": -136.68199,
+            "spoken": "Crossing the Stewart River",
             "water": "river",
-            "osm": "relation 3598854",
-            "source": "derived: name and kind read from the OpenStreetMap tags of relation 3598854 (unnamed); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 37.6 times the road over the water, and 100 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
-            "to_mi": 109.93,
-            "silent": "unnamed"
+            "osm": "way 199042357",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 199042357 (Stewart River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 109.93
           },
           {
             "name": "McQuesten River",
@@ -1805,7 +1803,7 @@
             "spoken": "Crossing the McQuesten River",
             "water": "river",
             "osm": "way 1125701862",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 1125701862 (McQuesten River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1125701862 (McQuesten River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Tintina Trench (Carmacks to Dawson City)",
@@ -1816,6 +1814,18 @@
             "directions": [
               "forward"
             ]
+          },
+          {
+            "name": "Klondike River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 218.73,
+            "lat": 64.04265,
+            "lon": -139.40993,
+            "spoken": "Crossing the Klondike River",
+            "water": "river",
+            "osm": "way 126336474",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 126336474 (Klondike River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           }
         ],
         "hpms_terrain": {
@@ -3067,7 +3077,7 @@
             "spoken": "Crossing the Takhini River",
             "water": "river",
             "osm": "way 1292173286",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 1292173286 (Takhini River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1292173286 (Takhini River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           }
         ],
         "hpms_terrain": {
@@ -4767,6 +4777,18 @@
         "restrictions": [],
         "landmarks": [
           {
+            "name": "Klondike River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 0.27,
+            "lat": 64.04265,
+            "lon": -139.40992,
+            "spoken": "Crossing the Klondike River",
+            "water": "river",
+            "osm": "way 126336474",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 126336474 (Klondike River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Tintina Trench (Dawson City to Carmacks)",
             "category": "billboard_sign",
             "kind": "point",
@@ -4786,21 +4808,20 @@
             "spoken": "Crossing the McQuesten River",
             "water": "river",
             "osm": "way 1125701862",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 1125701862 (McQuesten River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1125701862 (McQuesten River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
-            "name": "",
+            "name": "Stewart River",
             "category": "river",
             "kind": "point",
             "at_mi": 109.06,
-            "lat": 63.38214,
-            "lon": -136.68161,
-            "spoken": "",
+            "lat": 63.38136,
+            "lon": -136.68199,
+            "spoken": "Crossing the Stewart River",
             "water": "river",
-            "osm": "relation 3598854",
-            "source": "derived: name and kind read from the OpenStreetMap tags of relation 3598854 (unnamed); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 37.6 times the road over the water, and 100 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
-            "to_mi": 109.18,
-            "silent": "unnamed"
+            "osm": "way 199042357",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 199042357 (Stewart River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 109.18
           },
           {
             "name": "Stewart Crossing",
@@ -4821,7 +4842,7 @@
             "spoken": "Crossing the Pelly River",
             "water": "river",
             "osm": "way 638040483",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 638040483 (Pelly River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 638040483 (Pelly River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
             "to_mi": 152.94
           },
           {
@@ -4853,21 +4874,20 @@
             "spoken": "Crossing the Tatchun River",
             "water": "river",
             "osm": "way 262489944",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 262489944 (Tatchun River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 262489944 (Tatchun River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
-            "name": "",
+            "name": "Yukon River",
             "category": "river",
             "kind": "point",
             "at_mi": 218.35,
-            "lat": 62.09596,
-            "lon": -136.27279,
-            "spoken": "",
+            "lat": 62.09559,
+            "lon": -136.27255,
+            "spoken": "Crossing the Yukon River",
             "water": "river",
-            "osm": "relation 3552818",
-            "source": "derived: name and kind read from the OpenStreetMap tags of relation 3552818 (unnamed); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 44.2 times the road over the water, and 100 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
-            "to_mi": 218.48,
-            "silent": "unnamed"
+            "osm": "way 29700266",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 29700266 (Yukon River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 218.48
           }
         ],
         "hpms_terrain": {
@@ -5024,7 +5044,7 @@
             "spoken": "Crossing the Dezadeash River",
             "water": "river",
             "osm": "way 1205621198",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 1205621198 (Dezadeash River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1205621198 (Dezadeash River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Kluane National Park and Reserve",
@@ -5046,7 +5066,7 @@
             "spoken": "Crossing the Kathleen River",
             "water": "river",
             "osm": "way 207975679",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 207975679 (Kathleen River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 207975679 (Kathleen River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Dezadeash Lake (Haines Junction to Haines)",
@@ -5068,7 +5088,7 @@
             "spoken": "Crossing the Klukshu River",
             "water": "river",
             "osm": "way 207947785",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 207947785 (Klukshu River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 207947785 (Klukshu River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Million Dollar Falls (Haines Junction to Haines)",
@@ -5090,7 +5110,7 @@
             "spoken": "Crossing the Takhanne River",
             "water": "river",
             "osm": "way 207928985",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 207928985 (Takhanne River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 207928985 (Takhanne River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Blanchard River",
@@ -5102,7 +5122,7 @@
             "spoken": "Crossing the Blanchard River",
             "water": "river",
             "osm": "way 936136347",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 936136347 (Blanchard River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 936136347 (Blanchard River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Tatshenshini-Alsek Provincial Park",
@@ -5124,7 +5144,7 @@
             "spoken": "Crossing the Tatshenshini River",
             "water": "river",
             "osm": "way 1260437038",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 1260437038 (Tatshenshini River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1260437038 (Tatshenshini River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Chilkat Pass",
@@ -5164,7 +5184,7 @@
             "spoken": "Crossing the Chilkat River",
             "water": "river",
             "osm": "way 151451976",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 151451976 (Chilkat River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 151451976 (Chilkat River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Klukwan",
@@ -6895,7 +6915,7 @@
             "spoken": "Crossing the Jarvis River",
             "water": "river",
             "osm": "way 159418687",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 159418687 (Jarvis River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 159418687 (Jarvis River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Kluane Museum of History (westbound, Whitehorse to Tok)",
@@ -6917,20 +6937,20 @@
             "spoken": "Crossing the Duke River",
             "water": "river",
             "osm": "way 1336609087",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 1336609087 (Duke River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1336609087 (Duke River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Donjek River",
             "category": "river",
             "kind": "point",
             "at_mi": 113.37,
-            "lat": 61.67738,
-            "lon": -139.74809,
+            "lat": 61.67863,
+            "lon": -139.75308,
             "spoken": "Crossing the Donjek River",
             "water": "river",
-            "osm": "way 159276662",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 159276662 (Donjek River); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 21.3 times the road over the water, and 0 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
-            "to_mi": 113.49
+            "osm": "way 159127303",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 159127303 (Donjek River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 113.64
           },
           {
             "name": "Koidern River",
@@ -6942,7 +6962,19 @@
             "spoken": "Crossing the Koidern River",
             "water": "river",
             "osm": "way 159119947",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 159119947 (Koidern River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 159119947 (Koidern River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "White River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 148.88,
+            "lat": 61.98799,
+            "lon": -140.55677,
+            "spoken": "Crossing the White River",
+            "water": "river",
+            "osm": "way 23465481",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 23465481 (White River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Tanana River",
@@ -6954,7 +6986,7 @@
             "spoken": "Crossing the Tanana River",
             "water": "river",
             "osm": "way 303456292",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 303456292 (Tanana River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 303456292 (Tanana River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
             "to_mi": 280.2
           },
           {
@@ -6967,7 +6999,7 @@
             "spoken": "Crossing the Tok River",
             "water": "river",
             "osm": "way 455704468",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 455704468 (Tok River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 455704468 (Tok River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           }
         ],
         "interchanges": [],
@@ -9601,7 +9633,7 @@
             "spoken": "Crossing the Aishihik River",
             "water": "river",
             "osm": "way 1205733082",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 1205733082 (Aishihik River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1205733082 (Aishihik River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Mendenhall River",
@@ -9613,7 +9645,7 @@
             "spoken": "Crossing the Mendenhall River",
             "water": "river",
             "osm": "way 159281801",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 159281801 (Mendenhall River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 159281801 (Mendenhall River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Takhini River",
@@ -9625,7 +9657,7 @@
             "spoken": "Crossing the Takhini River",
             "water": "river",
             "osm": "way 1292173286",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 1292173286 (Takhini River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1292173286 (Takhini River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Yukon Beringia Interpretive Centre (eastbound, Tok to Whitehorse)",
@@ -11923,7 +11955,7 @@
             "spoken": "Crossing the Liard River",
             "water": "river",
             "osm": "way 28918723",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 28918723 (Liard River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 28918723 (Liard River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Upper Liard",
@@ -11944,7 +11976,7 @@
             "spoken": "Crossing the Blue River",
             "water": "river",
             "osm": "way 1178693234",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 1178693234 (Blue River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1178693234 (Blue River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "T\u0101 Ch\u2019il\u0101 Provincial Park",
@@ -11966,7 +11998,7 @@
             "spoken": "Crossing the Cottonwood River",
             "water": "river",
             "osm": "way 222580056",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 222580056 (Cottonwood River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 222580056 (Cottonwood River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Dease River",
@@ -11978,7 +12010,7 @@
             "spoken": "Crossing the Dease River",
             "water": "river",
             "osm": "way 754702252",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 754702252 (Dease River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 754702252 (Dease River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Dease River",
@@ -11990,7 +12022,7 @@
             "spoken": "",
             "water": "river",
             "osm": "way 754702252",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 754702252 (Dease River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 754702252 (Dease River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
             "silent": "named_before"
           }
         ],
@@ -12299,6 +12331,18 @@
             "spoken": "Passing Lower Post"
           },
           {
+            "name": "Hyland River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 26.11,
+            "lat": 59.95832,
+            "lon": -128.14601,
+            "spoken": "Crossing the Hyland River",
+            "water": "river",
+            "osm": "way 1125025497",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1125025497 (Hyland River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Coal River",
             "category": "river",
             "kind": "point",
@@ -12308,7 +12352,19 @@
             "spoken": "Crossing the Coal River",
             "water": "river",
             "osm": "way 222179302",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 222179302 (Coal River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 222179302 (Coal River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Smith River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 112.3,
+            "lat": 59.5536,
+            "lon": -126.47935,
+            "spoken": "Crossing the Smith River",
+            "water": "river",
+            "osm": "way 222171892",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 222171892 (Smith River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Liard River Hot Springs (eastbound, Watson Lake to Fort Nelson)",
@@ -12330,7 +12386,7 @@
             "spoken": "Crossing the Liard River",
             "water": "river",
             "osm": "way 28929985",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 28929985 (Liard River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 28929985 (Liard River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
             "to_mi": 130.37
           },
           {
@@ -12353,7 +12409,7 @@
             "spoken": "Crossing the Trout River",
             "water": "river",
             "osm": "way 222000550",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 222000550 (Trout River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 222000550 (Trout River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Muncho Lake Provincial Park",
@@ -12375,7 +12431,7 @@
             "spoken": "Crossing the Toad River",
             "water": "river",
             "osm": "way 221687965",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 221687965 (Toad River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 221687965 (Toad River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Toad River",
@@ -12387,7 +12443,7 @@
             "spoken": "",
             "water": "river",
             "osm": "way 221687965",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 221687965 (Toad River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 221687965 (Toad River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
             "silent": "named_before"
           },
           {
@@ -12410,7 +12466,7 @@
             "spoken": "Crossing the Racing River",
             "water": "river",
             "osm": "way 221920841",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 221920841 (Racing River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 221920841 (Racing River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Tetsa River Lodge (eastbound, Watson Lake to Fort Nelson)",
@@ -12431,6 +12487,57 @@
             "lon": -124.7015,
             "spoken": "Approaching Summit Pass",
             "source": "derived: name and category read from the OpenStreetMap tags of node 10209732259 (Summit Pass); placed at the nearest projection of it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "North Tetsa River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 238.98,
+            "lat": 58.66115,
+            "lon": -124.48786,
+            "spoken": "Crossing the North Tetsa River",
+            "water": "river",
+            "osm": "relation 19592074 (way 155099850)",
+            "source": "derived: name and kind read from the OpenStreetMap tags of relation 19592074 (way 155099850) (North Tetsa River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "North Tetsa River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 239.02,
+            "lat": 58.66128,
+            "lon": -124.48696,
+            "spoken": "",
+            "water": "river",
+            "osm": "relation 19592074 (way 155099850)",
+            "source": "derived: name and kind read from the OpenStreetMap tags of relation 19592074 (way 155099850) (North Tetsa River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "North Tetsa River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 240.64,
+            "lat": 58.66559,
+            "lon": -124.44531,
+            "spoken": "",
+            "water": "river",
+            "osm": "relation 19592074 (way 155099850)",
+            "source": "derived: name and kind read from the OpenStreetMap tags of relation 19592074 (way 155099850) (North Tetsa River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "North Tetsa River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 240.72,
+            "lat": 58.66655,
+            "lon": -124.444,
+            "spoken": "",
+            "water": "river",
+            "osm": "relation 19592074 (way 155099850)",
+            "source": "derived: name and kind read from the OpenStreetMap tags of relation 19592074 (way 155099850) (North Tetsa River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
           },
           {
             "name": "Fort Nelson Heritage Museum (southbound, Watson Lake to Fort Nelson)",
@@ -15409,7 +15516,7 @@
             "spoken": "Crossing the Liard River",
             "water": "river",
             "osm": "way 28918723",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 28918723 (Liard River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 28918723 (Liard River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Upper Liard",
@@ -15430,7 +15537,7 @@
             "spoken": "Crossing the Little Rancheria River",
             "water": "river",
             "osm": "way 933052234",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 933052234 (Little Rancheria River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 933052234 (Little Rancheria River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Rancheria River",
@@ -15442,7 +15549,7 @@
             "spoken": "Crossing the Rancheria River",
             "water": "river",
             "osm": "way 1125263313",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 1125263313 (Rancheria River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1125263313 (Rancheria River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Rancheria",
@@ -15463,7 +15570,7 @@
             "spoken": "",
             "water": "river",
             "osm": "way 1125263313",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 1125263313 (Rancheria River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1125263313 (Rancheria River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
             "silent": "named_before"
           },
           {
@@ -15486,7 +15593,7 @@
             "spoken": "Crossing the Swift River",
             "water": "river",
             "osm": "way 157612786",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 157612786 (Swift River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 157612786 (Swift River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Smart River",
@@ -15498,7 +15605,19 @@
             "spoken": "Crossing the Smart River",
             "water": "river",
             "osm": "way 1223600908",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 1223600908 (Smart River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1223600908 (Smart River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Morley River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 137.89,
+            "lat": 60.00692,
+            "lon": -132.14388,
+            "spoken": "Crossing the Morley River",
+            "water": "river",
+            "osm": "way 1334869741",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1334869741 (Morley River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "George Johnston Museum (westbound, Watson Lake to Whitehorse)",
@@ -15511,6 +15630,19 @@
             ]
           },
           {
+            "name": "Teslin Lake",
+            "category": "water",
+            "kind": "point",
+            "at_mi": 161.39,
+            "lat": 60.16205,
+            "lon": -132.70271,
+            "spoken": "Crossing Teslin Lake",
+            "water": "lake",
+            "osm": "relation 2910555",
+            "source": "derived: name and kind read from the OpenStreetMap tags of relation 2910555 (Teslin Lake); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 117.8 times the road over the water, and 100 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 161.75
+          },
+          {
             "name": "Teslin",
             "at_mi": 162.4,
             "off_mi": 0.18,
@@ -15520,18 +15652,17 @@
             "spoken": "Entering Teslin"
           },
           {
-            "name": "",
+            "name": "Teslin River",
             "category": "river",
             "kind": "point",
             "at_mi": 193.84,
-            "lat": 60.48589,
-            "lon": -133.30117,
-            "spoken": "",
+            "lat": 60.4853,
+            "lon": -133.3019,
+            "spoken": "Crossing the Teslin River",
             "water": "river",
-            "osm": "relation 10441170",
-            "source": "derived: name and kind read from the OpenStreetMap tags of relation 10441170 (unnamed); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 51.5 times the road over the water, and 100 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
-            "to_mi": 193.96,
-            "silent": "unnamed"
+            "osm": "way 23387061",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 23387061 (Teslin River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 193.96
           },
           {
             "name": "M'Clintock River",
@@ -15543,7 +15674,7 @@
             "spoken": "Crossing the M'Clintock River",
             "water": "river",
             "osm": "way 938473778",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 938473778 (M'Clintock River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 938473778 (M'Clintock River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Yukon Beringia Interpretive Centre (westbound, Watson Lake to Whitehorse)",
@@ -15565,7 +15696,7 @@
             "spoken": "Crossing the Yukon River",
             "water": "river",
             "osm": "way 245523033",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 245523033 (Yukon River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 245523033 (Yukon River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "SS Klondike (westbound, Watson Lake to Whitehorse)",
@@ -19602,7 +19733,7 @@
             "spoken": "Crossing the Takhini River",
             "water": "river",
             "osm": "way 1292173286",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 1292173286 (Takhini River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1292173286 (Takhini River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Montague Roadhouse (Whitehorse to Carmacks)",
@@ -19777,7 +19908,7 @@
             "spoken": "Crossing the Takhini River",
             "water": "river",
             "osm": "way 1292173286",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 1292173286 (Takhini River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1292173286 (Takhini River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Mendenhall River",
@@ -19789,7 +19920,7 @@
             "spoken": "Crossing the Mendenhall River",
             "water": "river",
             "osm": "way 159281801",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 159281801 (Mendenhall River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 159281801 (Mendenhall River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Aishihik River",
@@ -19801,7 +19932,7 @@
             "spoken": "Crossing the Aishihik River",
             "water": "river",
             "osm": "way 1205733082",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 1205733082 (Aishihik River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1205733082 (Aishihik River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Da Ku Cultural Centre (westbound, Whitehorse to Tok)",
@@ -20791,7 +20922,7 @@
             "spoken": "Crossing the Nares River",
             "water": "river",
             "osm": "way 938635542",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 938635542 (Nares River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 938635542 (Nares River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Yukon Suspension Bridge (Whitehorse to Skagway)",
@@ -20823,7 +20954,7 @@
             "spoken": "Crossing the Skagway River",
             "water": "river",
             "osm": "way 151443810",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 151443810 (Skagway River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 151443810 (Skagway River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           }
         ],
         "interchanges": [
@@ -22326,7 +22457,7 @@
             "spoken": "Crossing the Yukon River",
             "water": "river",
             "osm": "way 245523033",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 245523033 (Yukon River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 245523033 (Yukon River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "M'Clintock River",
@@ -22338,21 +22469,20 @@
             "spoken": "Crossing the M'Clintock River",
             "water": "river",
             "osm": "way 938473778",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 938473778 (M'Clintock River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 938473778 (M'Clintock River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
-            "name": "",
+            "name": "Teslin River",
             "category": "river",
             "kind": "point",
             "at_mi": 79.06,
-            "lat": 60.48458,
-            "lon": -133.3028,
-            "spoken": "",
+            "lat": 60.48531,
+            "lon": -133.30193,
+            "spoken": "Crossing the Teslin River",
             "water": "river",
-            "osm": "relation 10441170",
-            "source": "derived: name and kind read from the OpenStreetMap tags of relation 10441170 (unnamed); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 50.2 times the road over the water, and 100 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
-            "to_mi": 79.18,
-            "silent": "unnamed"
+            "osm": "way 23387061",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 23387061 (Teslin River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 79.18
           },
           {
             "name": "George Johnston Museum (eastbound, Whitehorse to Watson Lake)",
@@ -22374,6 +22504,31 @@
             "spoken": "Entering Teslin"
           },
           {
+            "name": "Teslin Lake",
+            "category": "water",
+            "kind": "point",
+            "at_mi": 111.26,
+            "lat": 60.16629,
+            "lon": -132.70796,
+            "spoken": "Crossing Teslin Lake",
+            "water": "lake",
+            "osm": "relation 2910555",
+            "source": "derived: name and kind read from the OpenStreetMap tags of relation 2910555 (Teslin Lake); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 117.8 times the road over the water, and 100 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 111.62
+          },
+          {
+            "name": "Morley River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 135.12,
+            "lat": 60.00712,
+            "lon": -132.14384,
+            "spoken": "Crossing the Morley River",
+            "water": "river",
+            "osm": "way 1334869741",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1334869741 (Morley River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Smart River",
             "category": "river",
             "kind": "point",
@@ -22383,7 +22538,7 @@
             "spoken": "Crossing the Smart River",
             "water": "river",
             "osm": "way 1223600908",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 1223600908 (Smart River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1223600908 (Smart River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Swift River",
@@ -22395,7 +22550,7 @@
             "spoken": "Crossing the Swift River",
             "water": "river",
             "osm": "way 1223592071",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 1223592071 (Swift River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1223592071 (Swift River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Alaska Highway crossing the Continental Divide",
@@ -22417,7 +22572,7 @@
             "spoken": "Crossing the Rancheria River",
             "water": "river",
             "osm": "way 1125263313",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 1125263313 (Rancheria River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1125263313 (Rancheria River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Rancheria",
@@ -22438,7 +22593,7 @@
             "spoken": "",
             "water": "river",
             "osm": "way 1125263313",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 1125263313 (Rancheria River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1125263313 (Rancheria River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
             "silent": "named_before"
           },
           {
@@ -22451,7 +22606,7 @@
             "spoken": "Crossing the Little Rancheria River",
             "water": "river",
             "osm": "way 933052234",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 933052234 (Little Rancheria River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 933052234 (Little Rancheria River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Sign Post Forest (eastbound, Whitehorse to Watson Lake)",
@@ -22482,7 +22637,7 @@
             "spoken": "Crossing the Liard River",
             "water": "river",
             "osm": "way 28918723",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 28918723 (Liard River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 28918723 (Liard River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           }
         ],
         "interchanges": [

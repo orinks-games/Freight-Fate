@@ -5,54 +5,22 @@ use std::collections::BTreeMap;
 
 use ff_core::data::water_names::crossing_line;
 
-use super::names::water_name;
 use super::{Candidate, Catalog, Verdict, OWNED};
 use crate::pyjson::{Object, Value};
 use crate::util::Result;
-use crate::world::layers::landmarks::clean_name;
 
-/// Whether a landmark record is one this tool wrote.
-fn written_here(lm: &Value) -> bool {
-    lm.get("source")
-        .and_then(Value::as_str)
-        .is_some_and(|s| s.contains("read from the OpenStreetMap tags of"))
-}
-
-/// Replace a leg's water records, keeping every other landmark. A river
-/// record an earlier tool placed (`osm-landmarks`) whose name this run never
-/// met on the leg (`judged`: every candidate's name, any verdict) stays as
-/// it was: the water cut holds no line for it, so this run has nothing to
-/// say against it. Returns whether the leg changed and how many such
-/// records stayed.
-pub fn merge(
-    corridor: &mut Object,
-    water: Vec<Value>,
-    judged: &std::collections::BTreeSet<String>,
-) -> (bool, usize) {
-    let name_of = |lm: &Value| {
-        water_name(&clean_name(
-            lm.get("name").and_then(Value::as_str).unwrap_or(""),
-        ))
-    };
-    let mut kept = 0;
+/// Replace a leg's water records, keeping every other landmark. Returns
+/// whether the leg changed.
+pub fn merge(corridor: &mut Object, water: Vec<Value>) -> bool {
     let mut rows: Vec<Value> = corridor
         .get("landmarks")
         .and_then(Value::as_array)
         .into_iter()
         .flatten()
         .filter(|lm| {
-            let cat = lm.get("category").and_then(Value::as_str);
-            if cat.is_none_or(|c| !OWNED.contains(&c)) {
-                return true;
-            }
-            let stays = cat == Some("river")
-                && !written_here(lm)
-                && !judged.contains(&name_of(lm))
-                && !water.iter().any(|w| name_of(w) == name_of(lm));
-            if stays {
-                kept += 1;
-            }
-            stays
+            lm.get("category")
+                .and_then(Value::as_str)
+                .is_none_or(|c| !OWNED.contains(&c))
         })
         .cloned()
         .collect();
@@ -61,10 +29,10 @@ pub fn merge(
     rows.sort_by(|a, b| at(a).total_cmp(&at(b)));
     let rows = Value::Array(rows);
     if corridor.get("landmarks") == Some(&rows) {
-        return (false, kept);
+        return false;
     }
     corridor.insert("landmarks", rows);
-    (true, kept)
+    true
 }
 
 /// The pinned name corrections, under the world source tree.

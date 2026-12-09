@@ -83,7 +83,7 @@ pub fn kind_from_name(name: &str) -> Option<&'static str> {
 pub fn kind_from_tags(tags: &Tags) -> (&'static str, bool) {
     if let Some(ww) = tag(tags, "waterway") {
         return match ww {
-            "river" | "riverbank" => ("river", false),
+            "river" | "riverbank" | "flowline" => ("river", false),
             "canal" => ("canal", false),
             "stream" | "tidal_channel" => ("creek", false),
             "dock" => ("harbour", false),

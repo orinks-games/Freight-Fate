@@ -530,13 +530,14 @@
             "name": "Mackenzie River",
             "category": "river",
             "kind": "point",
-            "at_mi": 4.25,
+            "at_mi": 3.96,
             "lat": 61.26482,
             "lon": -117.52551,
             "spoken": "Crossing the Mackenzie River",
             "water": "river",
             "osm": "way 970461598",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 970461598 (Mackenzie River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 970461598 (Mackenzie River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 4.57
           },
           {
             "name": "Kakisa River",
@@ -548,7 +549,7 @@
             "spoken": "Crossing the Kakisa River",
             "water": "river",
             "osm": "way 254894213",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 254894213 (Kakisa River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 254894213 (Kakisa River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           }
         ],
         "hpms_terrain": {
@@ -980,7 +981,7 @@
             "spoken": "Crossing the Bluefish River",
             "water": "river",
             "osm": "way 1287457741",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 1287457741 (Bluefish River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1287457741 (Bluefish River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Behchok\u01eb\u0300",
@@ -992,16 +993,29 @@
             "spoken": "Entering Behchok\u01eb\u0300"
           },
           {
+            "name": "Great Slave Lake",
+            "category": "water",
+            "kind": "point",
+            "at_mi": 131.98,
+            "lat": 62.78387,
+            "lon": -115.94787,
+            "spoken": "Crossing Great Slave Lake",
+            "water": "lake",
+            "osm": "relation 1834172",
+            "source": "derived: name and kind read from the OpenStreetMap tags of relation 1834172 (Great Slave Lake); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 138.8 times the road over the water, and 89 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 132.09
+          },
+          {
             "name": "Frank Channel",
             "category": "water",
             "kind": "point",
             "at_mi": 131.98,
-            "lat": 62.78404,
-            "lon": -115.94716,
+            "lat": 62.78387,
+            "lon": -115.94787,
             "spoken": "Crossing the Frank Channel",
             "water": "channel",
-            "osm": "way 1435830359",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 1435830359 (Frank Channel); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
+            "osm": "relation 13107953",
+            "source": "derived: name and kind read from the OpenStreetMap tags of relation 13107953 (Frank Channel); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 26.1 times the road over the water, and 89 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
             "to_mi": 132.09
           },
           {
@@ -1014,7 +1028,7 @@
             "spoken": "Crossing the Stagg River",
             "water": "river",
             "osm": "way 106851977",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 106851977 (Stagg River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 106851977 (Stagg River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           }
         ],
         "hpms_terrain": {
@@ -1545,19 +1559,20 @@
             "spoken": "Crossing the Kakisa River",
             "water": "river",
             "osm": "way 254894213",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 254894213 (Kakisa River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 254894213 (Kakisa River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Mackenzie River",
             "category": "river",
             "kind": "point",
-            "at_mi": 99.75,
+            "at_mi": 99.42,
             "lat": 61.26482,
             "lon": -117.52551,
             "spoken": "Crossing the Mackenzie River",
             "water": "river",
             "osm": "way 970461598",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 970461598 (Mackenzie River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 970461598 (Mackenzie River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 100.04
           },
           {
             "name": "Mackenzie Bison Sanctuary",
@@ -2337,7 +2352,7 @@
             "spoken": "Crossing the Steen River",
             "water": "river",
             "osm": "way 1269137174",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 1269137174 (Steen River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1269137174 (Steen River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Hay River",
@@ -2349,7 +2364,7 @@
             "spoken": "Crossing the Hay River",
             "water": "river",
             "osm": "way 801706022",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 801706022 (Hay River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 801706022 (Hay River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           }
         ],
         "hpms_terrain": {
@@ -2685,19 +2700,32 @@
             "spoken": "Crossing the Stagg River",
             "water": "river",
             "osm": "way 106851977",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 106851977 (Stagg River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 106851977 (Stagg River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Great Slave Lake",
+            "category": "water",
+            "kind": "point",
+            "at_mi": 58.92,
+            "lat": 62.78441,
+            "lon": -115.94509,
+            "spoken": "Crossing Great Slave Lake",
+            "water": "lake",
+            "osm": "relation 1834172",
+            "source": "derived: name and kind read from the OpenStreetMap tags of relation 1834172 (Great Slave Lake); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 139.5 times the road over the water, and 78 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 59.03
           },
           {
             "name": "Frank Channel",
             "category": "water",
             "kind": "point",
             "at_mi": 58.92,
-            "lat": 62.78396,
-            "lon": -115.94706,
+            "lat": 62.78441,
+            "lon": -115.94509,
             "spoken": "Crossing the Frank Channel",
             "water": "channel",
-            "osm": "way 1435830359",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 1435830359 (Frank Channel); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
+            "osm": "relation 13107953",
+            "source": "derived: name and kind read from the OpenStreetMap tags of relation 13107953 (Frank Channel); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 26.0 times the road over the water, and 78 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
             "to_mi": 59.03
           },
           {
@@ -2729,7 +2757,7 @@
             "spoken": "Crossing the Bluefish River",
             "water": "river",
             "osm": "way 1287457741",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 1287457741 (Bluefish River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1287457741 (Bluefish River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           }
         ],
         "hpms_terrain": {

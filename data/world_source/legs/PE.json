@@ -1483,7 +1483,7 @@
             "spoken": "Crossing the North River",
             "water": "river",
             "osm": "way 968253735",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 968253735 (North River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 968253735 (North River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Milton Station",
@@ -1520,6 +1520,18 @@
             "kind": "point",
             "source": "OpenStreetMap place=town node 6966534894, projected onto the leg's checked-in route geometry",
             "spoken": "Passing Cornwall"
+          },
+          {
+            "name": "Clyde River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 7.89,
+            "lat": 46.23549,
+            "lon": -63.2494,
+            "spoken": "Crossing the Clyde River",
+            "water": "river",
+            "osm": "relation 19818778 (way 199757637)",
+            "source": "derived: name and kind read from the OpenStreetMap tags of relation 19818778 (way 199757637) (Clyde River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Meadow Bank",
@@ -1594,7 +1606,7 @@
             "spoken": "Crossing the West River",
             "water": "river",
             "osm": "way 385834753",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 385834753 (West River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 385834753 (West River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "New Argyle",
@@ -1642,7 +1654,7 @@
             "spoken": "Crossing Victoria Harbour",
             "water": "harbour",
             "osm": "relation 13477889",
-            "source": "derived: name and kind read from the OpenStreetMap tags of relation 13477889 (Victoria Harbour); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 62.1 times the road over the water, and 75 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
+            "source": "derived: name and kind read from the OpenStreetMap tags of relation 13477889 (Victoria Harbour); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 62.1 times the road over the water, and 75 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
             "to_mi": 22.05
           },
           {
@@ -1682,7 +1694,7 @@
             "spoken": "Crossing the East Branch Tryon River",
             "water": "river",
             "osm": "way 880002648",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 880002648 (East Branch Tryon River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 880002648 (East Branch Tryon River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "North Tryon",
@@ -1721,7 +1733,7 @@
             "spoken": "Crossing the Cape Traverse River",
             "water": "river",
             "osm": "way 150700815",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 150700815 (Cape Traverse River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 150700815 (Cape Traverse River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Cape Traverse",
@@ -1742,6 +1754,19 @@
             "spoken": "Entering Borden-Carleton"
           },
           {
+            "name": "Northumberland Strait",
+            "category": "water",
+            "kind": "point",
+            "at_mi": 35.01,
+            "lat": 46.25008,
+            "lon": -63.70659,
+            "spoken": "Crossing the Northumberland Strait",
+            "water": "strait",
+            "osm": "relation 13471417",
+            "source": "derived: name and kind read from the OpenStreetMap tags of relation 13471417 (Northumberland Strait); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 36.3 times the road over the water, and 100 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 42.87
+          },
+          {
             "name": "Abegweit Passage",
             "category": "water",
             "kind": "point",
@@ -1751,7 +1776,7 @@
             "spoken": "Crossing the Abegweit Passage",
             "water": "passage",
             "osm": "way 1006880266",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 1006880266 (Abegweit Passage); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 1.1 times the road over the water, and 98 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1006880266 (Abegweit Passage); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 1.1 times the road over the water, and 100 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
             "to_mi": 42.77
           },
           {
@@ -1774,7 +1799,7 @@
             "spoken": "Crossing the Timber River",
             "water": "river",
             "osm": "way 150559654",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 150559654 (Timber River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 150559654 (Timber River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Port Elgin",
@@ -1795,7 +1820,7 @@
             "spoken": "Crossing Shemogue Harbour",
             "water": "harbour",
             "osm": "relation 13487122",
-            "source": "derived: name and kind read from the OpenStreetMap tags of relation 13487122 (Shemogue Harbour); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 9.3 times the road over the water, and 50 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
+            "source": "derived: name and kind read from the OpenStreetMap tags of relation 13487122 (Shemogue Harbour); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 9.3 times the road over the water, and 50 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
             "to_mi": 67.14
           },
           {
@@ -1826,7 +1851,7 @@
             "spoken": "Crossing the Tedish River",
             "water": "river",
             "osm": "way 150430216",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 150430216 (Tedish River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 150430216 (Tedish River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Shediac (Charlottetown to Moncton)",
@@ -1848,7 +1873,7 @@
             "spoken": "Crossing the Kouchibouguac River",
             "water": "river",
             "osm": "way 150431105",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 150431105 (Kouchibouguac River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 150431105 (Kouchibouguac River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
             "to_mi": 77.54
           },
           {
@@ -1870,7 +1895,7 @@
             "spoken": "Crossing the Aboujagane River",
             "water": "river",
             "osm": "way 150285173",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 150285173 (Aboujagane River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 150285173 (Aboujagane River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Glaude",
@@ -1900,7 +1925,7 @@
             "spoken": "Crossing the Scoudouc River",
             "water": "river",
             "osm": "way 70887400",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 70887400 (Scoudouc River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 70887400 (Scoudouc River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Gilberts Corner",
@@ -2897,7 +2922,7 @@
             "spoken": "Crossing the Hunter River",
             "water": "river",
             "osm": "way 163653164",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 163653164 (Hunter River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 163653164 (Hunter River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Rennies Road",
@@ -3080,7 +3105,7 @@
             "spoken": "Crossing the Barbara Weit River",
             "water": "river",
             "osm": "way 181689289",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 181689289 (Barbara Weit River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 181689289 (Barbara Weit River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Platte River",
@@ -3092,7 +3117,7 @@
             "spoken": "Crossing the Platte River",
             "water": "river",
             "osm": "way 1569887127",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 1569887127 (Platte River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1569887127 (Platte River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           }
         ],
         "hpms_terrain": {
@@ -3979,7 +4004,7 @@
             "spoken": "Crossing the Platte River",
             "water": "river",
             "osm": "way 1569887129",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 1569887129 (Platte River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1569887129 (Platte River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Barbara Weit River",
@@ -3991,7 +4016,7 @@
             "spoken": "Crossing the Barbara Weit River",
             "water": "river",
             "osm": "way 181689289",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 181689289 (Barbara Weit River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 181689289 (Barbara Weit River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Clermont",
@@ -4183,7 +4208,7 @@
             "spoken": "Crossing the Hunter River",
             "water": "river",
             "osm": "way 163653164",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 163653164 (Hunter River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 163653164 (Hunter River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "North Wiltshire",
@@ -5520,7 +5545,7 @@
             "spoken": "Crossing the Wilmot River",
             "water": "river",
             "osm": "way 1449503963",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 1449503963 (Wilmot River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1449503963 (Wilmot River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Kelvin Grove",
@@ -5541,7 +5566,7 @@
             "spoken": "Crossing the Dunk River",
             "water": "river",
             "osm": "way 181940568",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 181940568 (Dunk River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 181940568 (Dunk River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Freetown",
@@ -5589,7 +5614,7 @@
             "spoken": "Crossing the Bradshaw River",
             "water": "river",
             "osm": "way 181944002",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 181944002 (Bradshaw River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 181944002 (Bradshaw River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Chelton",
@@ -5637,6 +5662,19 @@
             "spoken": "Entering Borden-Carleton"
           },
           {
+            "name": "Northumberland Strait",
+            "category": "water",
+            "kind": "point",
+            "at_mi": 16.88,
+            "lat": 46.25008,
+            "lon": -63.70659,
+            "spoken": "Crossing the Northumberland Strait",
+            "water": "strait",
+            "osm": "relation 13471417",
+            "source": "derived: name and kind read from the OpenStreetMap tags of relation 13471417 (Northumberland Strait); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 36.3 times the road over the water, and 100 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 24.76
+          },
+          {
             "name": "Abegweit Passage",
             "category": "water",
             "kind": "point",
@@ -5646,7 +5684,7 @@
             "spoken": "Crossing the Abegweit Passage",
             "water": "passage",
             "osm": "way 1006880266",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 1006880266 (Abegweit Passage); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 1.1 times the road over the water, and 98 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1006880266 (Abegweit Passage); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 1.1 times the road over the water, and 100 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
             "to_mi": 24.66
           },
           {
@@ -5678,7 +5716,7 @@
             "spoken": "Crossing the Timber River",
             "water": "river",
             "osm": "way 150559654",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 150559654 (Timber River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 150559654 (Timber River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Tidnish Cross Roads",
@@ -5717,7 +5755,7 @@
             "spoken": "Crossing Shemogue Harbour",
             "water": "harbour",
             "osm": "relation 13487122",
-            "source": "derived: name and kind read from the OpenStreetMap tags of relation 13487122 (Shemogue Harbour); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 9.3 times the road over the water, and 50 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
+            "source": "derived: name and kind read from the OpenStreetMap tags of relation 13487122 (Shemogue Harbour); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 9.3 times the road over the water, and 50 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
             "to_mi": 49.07
           },
           {
@@ -5748,7 +5786,7 @@
             "spoken": "Crossing the Tedish River",
             "water": "river",
             "osm": "way 150430216",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 150430216 (Tedish River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 150430216 (Tedish River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Shediac (Summerside to Moncton)",
@@ -5770,7 +5808,7 @@
             "spoken": "Crossing the Kouchibouguac River",
             "water": "river",
             "osm": "way 150431105",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 150431105 (Kouchibouguac River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 150431105 (Kouchibouguac River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
             "to_mi": 59.49
           },
           {
@@ -5792,7 +5830,7 @@
             "spoken": "Crossing the Aboujagane River",
             "water": "river",
             "osm": "way 150285173",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 150285173 (Aboujagane River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 150285173 (Aboujagane River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Glaude",
@@ -5822,7 +5860,7 @@
             "spoken": "Crossing the Scoudouc River",
             "water": "river",
             "osm": "way 70887400",
-            "source": "derived: name and kind read from the OpenStreetMap tags of way 70887400 (Scoudouc River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 70887400 (Scoudouc River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Grande-Digue",

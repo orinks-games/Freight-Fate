@@ -4,7 +4,8 @@
 //! What it reads from an OpenStreetMap extract: water areas (closed ways
 //! and multipolygons tagged `natural=water|bay|strait`, `water=*`,
 //! `waterway=riverbank|dock`), named water lines (`waterway=river|canal|
-//! stream|tidal_channel`), and road ways on a bridge or in a tunnel.
+//! stream|tidal_channel|flowline`, or unnamed ones a named `type=waterway`
+//! relation holds), and road ways on a bridge or in a tunnel.
 //!
 //! What counts as a crossing (director, brief 5, 2026-12-09):
 //!
@@ -225,8 +226,15 @@ fn is_line_tags(t: &[(&str, &str)]) -> bool {
     has("name").is_some()
         && matches!(
             has("waterway"),
-            Some("river" | "canal" | "stream" | "tidal_channel")
+            Some("river" | "canal" | "stream" | "tidal_channel" | "flowline")
         )
+}
+
+/// A waterway relation (`type=waterway`) that names its member lines: a
+/// river whose ways carry no name of their own ("Big Black River",
+/// "Hockanum River") is named only here.
+fn is_waterway_relation(t: &[(&str, &str)]) -> bool {
+    t.iter().any(|(k, v)| *k == "type" && *v == "waterway") && is_line_tags(t)
 }
 
 fn is_structure_tags(t: &[(&str, &str)]) -> bool {
@@ -246,7 +254,8 @@ pub struct Catalog {
 pub fn read_catalog(pbfs: &[std::path::PathBuf]) -> Result<Catalog> {
     let way = |t: &[(&str, &str)]| is_area_tags(t) || is_line_tags(t) || is_structure_tags(t);
     let relation = |t: &[(&str, &str)]| {
-        t.iter().any(|(k, v)| *k == "type" && *v == "multipolygon") && is_area_tags(t)
+        (t.iter().any(|(k, v)| *k == "type" && *v == "multipolygon") && is_area_tags(t))
+            || is_waterway_relation(t)
     };
     let found = features::read(
         pbfs,
@@ -258,6 +267,7 @@ pub fn read_catalog(pbfs: &[std::path::PathBuf]) -> Result<Catalog> {
     )?;
     let mut water = Vec::new();
     let mut structures = Vec::new();
+    let mut named_lines = std::collections::BTreeSet::new();
     for w in found.ways {
         let pairs: Vec<(&str, &str)> = w
             .tags
@@ -273,12 +283,32 @@ pub fn read_catalog(pbfs: &[std::path::PathBuf]) -> Result<Catalog> {
             f.area = Some(Area::new(vec![w.coords]));
             water.push(f);
         } else if is_line_tags(&pairs) {
+            named_lines.insert(w.id);
             let mut f = WaterFeature::from_tags(format!("way {}", w.id), &w.tags);
             f.line = Some(w.coords);
             water.push(f);
         }
     }
     for r in found.relations {
+        let pairs: Vec<(&str, &str)> = r
+            .tags
+            .iter()
+            .map(|(k, v)| (k.as_str(), v.as_str()))
+            .collect();
+        if is_waterway_relation(&pairs) {
+            // Each member line the relation alone names; a member with a
+            // name of its own is already a line above.
+            for (id, (_, coords)) in r.member_found_ids.iter().zip(r.members) {
+                if named_lines.contains(id) {
+                    continue;
+                }
+                let mut f =
+                    WaterFeature::from_tags(format!("relation {} (way {id})", r.id), &r.tags);
+                f.line = Some(coords);
+                water.push(f);
+            }
+            continue;
+        }
         let arcs = r.members.into_iter().map(|(_, c)| c).collect();
         let rings: Vec<Vec<(f64, f64)>> = assemble_rings(arcs)
             .into_iter()
@@ -844,7 +874,6 @@ pub fn main(argv: &[String]) -> Result<i32> {
     let archive = std::mem::take(&mut run.archive);
     let mut table = String::from(TABLE_HEADER);
     let (mut changed, mut same, mut placed, mut no_archive) = (0, 0, 0, 0);
-    let mut kept_unseen = 0;
     for leg in run.legs_mut()?.iter_mut() {
         let id = leg_id(leg);
         if !only.wants(&id) {
@@ -875,21 +904,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
                 );
             }
         }
-        let mut judged: std::collections::BTreeSet<String> = cands
-            .iter()
-            .flat_map(|c| {
-                let f = &catalog.water[c.water];
-                [f.name.clone(), water_name(&clean_name(&f.raw_name))]
-            })
-            .collect();
-        for v in &verdicts {
-            if let Verdict::Replaced(n) | Verdict::SpanOf(n) = v {
-                judged.insert(n.clone());
-            }
-        }
-        let (moved, stayed) = merge(corridor_mut(leg)?, records, &judged);
-        kept_unseen += stayed;
-        if moved {
+        if merge(corridor_mut(leg)?, records) {
             changed += 1;
         } else {
             same += 1;
@@ -904,9 +919,9 @@ pub fn main(argv: &[String]) -> Result<i32> {
         "{placed} water records placed; {changed} legs changed, {same} the same, {no_archive} \
          with no archived road kept."
     );
-    println!(
-        "{kept_unseen} earlier river records kept: the water cut has no line or area by that name \
-         on their leg."
-    );
+    // The catalog holds every water element's geometry: free it before the
+    // shards are written, which needs its own memory.
+    drop(catalog);
+    drop(table);
     run.finish(args.flag("write"))
 }
