@@ -591,8 +591,12 @@ fn test_hos_violation_speech_interrupts_but_threshold_warning_does_not() {
         .find(|(text, _)| text.starts_with("Hours of service: 30 minutes"))
         .unwrap_or_else(|| panic!("the countdown was never spoken: {calls:?}"));
     assert!(!warning.1, "the countdown must not cut the driver off");
-    assert!(played("ui/notify"), "the countdown plays its chime");
-    assert!(!played("ui/warning"), "the alarm is for a violation only");
+    assert!(
+        played("ui/warning"),
+        "the countdown sounds the warning tone, as it did through 1.9.4"
+    );
+    assert!(!played("ui/notify"), "not the menu notice chime");
+    audio.borrow_mut().played.clear();
 
     {
         let p = harness.app.ctx.profile.as_mut().expect("a career");
