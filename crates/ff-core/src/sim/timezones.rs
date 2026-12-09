@@ -120,12 +120,6 @@ fn state_zone(state: &str) -> Option<TimeZone> {
         // Quebec west of the Lower North Shore, which is all the map reaches.
         "Quebec" | "QC" => EASTERN,
         "New Brunswick" | "NB" | "Nova Scotia" | "NS" | "Prince Edward Island" | "PE" => ATLANTIC,
-        // Labrador keeps Atlantic time from Black Tickle north and west,
-        // which is every town the map reaches (Labrador City, Churchill
-        // Falls, Happy Valley-Goose Bay). The island of Newfoundland and
-        // Labrador's southeast coast keep UTC-3:30; no road on the map
-        // reaches them, so the half hour is not modelled yet.
-        "Newfoundland and Labrador" | "NL" => ATLANTIC,
         _ => return None,
     })
 }
@@ -276,9 +270,20 @@ fn ontario(_lat: f64, lon: f64) -> TimeZone {
     }
 }
 
+/// Newfoundland and Labrador: Labrador keeps Atlantic time from Black
+/// Tickle north and west, which is every town the map reaches (Labrador
+/// City, Churchill Falls, Happy Valley-Goose Bay). The island of
+/// Newfoundland and Labrador's southeast coast keep UTC-3:30; no road on
+/// the map reaches them yet, so the half hour is not modelled. When one
+/// does, it is a position test here.
+fn newfoundland_and_labrador(_lat: f64, _lon: f64) -> TimeZone {
+    ATLANTIC
+}
+
 fn split_state_zone(state: &str) -> Option<fn(f64, f64) -> TimeZone> {
     Some(match state {
         "British Columbia" | "BC" => british_columbia,
+        "Newfoundland and Labrador" | "NL" => newfoundland_and_labrador,
         "Ontario" | "ON" => ontario,
         "Florida" => florida,
         "Indiana" => indiana,
