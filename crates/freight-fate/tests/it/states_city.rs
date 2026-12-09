@@ -1455,6 +1455,7 @@ fn find_relay(
             &key,
             local,
             (0.0, ff_core::sim::ferry::FerryClock::CAREER),
+            0.0,
         )
         .filter(|j| !j.bobtail)
         {
@@ -1570,7 +1571,8 @@ fn test_a_new_hires_first_dispatch_is_never_a_relay() {
                 &app.ctx,
                 &key,
                 &[],
-                (0.0, ff_core::sim::ferry::FerryClock::CAREER)
+                (0.0, ff_core::sim::ferry::FerryClock::CAREER),
+                0.0
             )
             .is_none(),
             "seed {i}: a first dispatch relayed a load"

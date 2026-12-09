@@ -173,6 +173,10 @@ pub struct Leg {
     /// Truck rules at real tunnels and bridges on this leg. Eager, so the
     /// route graph plans around them without parsing the corridor.
     pub crossings: Vec<super::RoadCrossing>,
+    /// The road's season, a seasonal border port on it and the rivers it
+    /// crosses by ferry or ice. Empty on a road open all year. Eager, so a
+    /// closed leg is walled out of the route search without the corridor.
+    pub season: crate::data::road_season::LegSeason,
     /// The bypassed crossing's name when this leg is the real legal road
     /// around it: a second road between the same two cities, not the other
     /// direction of the leg it bypasses. Empty on every ordinary leg.
@@ -217,6 +221,7 @@ impl Leg {
             local_yard: false,
             divided: None,
             crossings: Vec::new(),
+            season: Default::default(),
             detour_for: String::new(),
             meta_complete: None,
             corridor: OnceCell::new(),
@@ -506,6 +511,7 @@ impl Clone for Leg {
             local_yard: self.local_yard,
             divided: self.divided,
             crossings: self.crossings.clone(),
+            season: self.season.clone(),
             detour_for: self.detour_for.clone(),
             meta_complete: self.meta_complete,
             corridor,

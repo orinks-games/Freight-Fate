@@ -281,6 +281,7 @@ pub fn bake_bytes(data_dir: &Path) -> Result<(Vec<u8>, BakeReport), DataError> {
             stops: leg.stops.iter().map(BakedStop::from).collect(),
             truck_advisory: leg.truck_advisory.clone(),
             crossings: leg.crossings.clone(),
+            season: leg.season.clone(),
             detour_for: leg.detour_for.clone(),
             lanes: leg.lanes,
             local_cue: leg.local_cue.clone(),

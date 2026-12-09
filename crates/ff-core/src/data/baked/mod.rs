@@ -140,7 +140,10 @@ pub const MAGIC: &[u8; 8] = b"FFDATA\0\0";
 /// structure its National Bridge Inventory deck, record and grating span.
 ///
 /// 19: a corridor carries its named bridges (`bridges`).
-pub const FORMAT_VERSION: u32 = 19;
+///
+/// 20: a leg carries its season, a seasonal port and its river crossings,
+/// and a stop its open months (`season`).
+pub const FORMAT_VERSION: u32 = 20;
 
 const HEADER_LEN: usize = 32;
 

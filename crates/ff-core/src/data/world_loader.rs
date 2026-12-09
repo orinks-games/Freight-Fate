@@ -75,6 +75,10 @@ pub struct RawLeg {
     pub crossings: Value,
     #[serde(default)]
     pub detour_for: Value,
+    /// The leg's seasonal rules (`data::road_season::LegSeason`); absent on
+    /// a road open all year.
+    #[serde(default)]
+    pub season: Value,
     #[serde(default)]
     pub route_via: Value,
 }

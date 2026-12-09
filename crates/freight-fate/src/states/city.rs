@@ -567,7 +567,7 @@ pub(crate) fn dispatch_board_jobs(ctx: &mut GameContext) -> (Vec<Job>, String) {
                 )
             };
             ctx.playtest_force_tour_offer = false;
-            let relay = relay_load_for_board(ctx, &key, &fresh, (now_h, ferry_clock));
+            let relay = relay_load_for_board(ctx, &key, &fresh, (now_h, ferry_clock), cal_hours);
             if let Some(relay) = relay {
                 if !fresh.is_empty() {
                     // Replaces a slot rather than adding one: the board still shows
@@ -711,6 +711,7 @@ pub fn relay_load_for_board(
     key: &Value,
     local: &[Job],
     when: (f64, ff_core::sim::ferry::FerryClock),
+    cal_hours: f64,
 ) -> Option<Job> {
     let p = profile(ctx);
     let status = if p.business_status.is_empty() {
@@ -730,6 +731,8 @@ pub fn relay_load_for_board(
     let world = ctx.world;
     let seed = i64::from(crc32(py_repr_sorted_items(key).as_bytes()));
     let mut nearby = board_candidates(world, &p.current_city);
+    // A town past a road closed for the season is no place to send a truck.
+    nearby.retain(|(city, _, _)| world.open_for_empty_move(&p.current_city, city, cal_hours));
     nearby.sort_by(|a, b| a.1.total_cmp(&b.1));
     let endorsements: Vec<&str> = p.career.endorsements().into_iter().collect();
     let request = RelayRequest {
