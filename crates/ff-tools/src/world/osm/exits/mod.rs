@@ -42,6 +42,7 @@ pub mod discover;
 pub mod ramps;
 pub mod read;
 pub mod record;
+pub mod sign_text;
 pub mod topo;
 
 use std::collections::HashSet;
@@ -81,6 +82,45 @@ fn reads_exits(highway: &str, has_exits: bool, canadian: bool, any_label: bool) 
         || has_exits
         || canadian
         || any_label
+}
+
+/// The state or province (its English name, as `state_miles` spells it)
+/// at a mile of the leg, from the leg's own crossings
+/// (`corridor.state_crossings`), starting from its first state.
+pub fn state_at(leg: &Value, mi: f64) -> String {
+    let corridor = leg.get("corridor");
+    let mut state = corridor
+        .and_then(|c| c.get("state_miles"))
+        .and_then(Value::as_array)
+        .and_then(|a| a.first())
+        .and_then(|s| s.get("state"))
+        .map(Value::py_str)
+        .unwrap_or_default();
+    for crossing in corridor
+        .and_then(|c| c.get("state_crossings"))
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+    {
+        let at = crossing
+            .get("at_mi")
+            .and_then(Value::as_f64)
+            .unwrap_or(f64::MAX);
+        if at <= mi {
+            state = crossing.get("state").map(Value::py_str).unwrap_or_default();
+        }
+    }
+    state
+}
+
+/// French on a stretch of the leg inside Quebec, as signed there; English
+/// elsewhere.
+fn sign_language_at(leg: &Value, mi: f64) -> sign_text::SignLanguage {
+    if state_at(leg, mi) == "Quebec" {
+        sign_text::SignLanguage::French
+    } else {
+        sign_text::SignLanguage::English
+    }
 }
 
 fn leg_id(leg: &Value) -> String {
@@ -275,6 +315,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
             &known,
             &sources,
             &mut ramp_counts,
+            &|mi| sign_language_at(leg, mi),
         );
         let merged = record::merge(
             &old,

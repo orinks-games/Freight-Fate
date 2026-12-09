@@ -17,6 +17,7 @@ use std::sync::LazyLock;
 use regex::Regex;
 
 use super::read::{Junction, Neighbours};
+use super::sign_text::{fold_compass, one_language, plain_place, SignLanguage};
 use super::topo::Topo;
 use crate::world::osm::geo::{haversine_m, LegLine, M_PER_MI};
 
@@ -377,11 +378,23 @@ pub fn gores_near(topo: &Topo, exit: &ExitNodes, radius_m: f64) -> Vec<(f64, i64
 }
 
 /// The exit's signs: places from the `destination` tags of the ramps its
-/// own gores lead onto, and the first `destination:ref`.
-pub fn signs(topo: &Topo, exit: &ExitNodes) -> (Vec<String>, String) {
+/// own gores lead onto, and the first `destination:ref`, each in `lang`
+/// where the sign is bilingual.
+pub fn signs(topo: &Topo, exit: &ExitNodes, lang: SignLanguage) -> (Vec<String>, String) {
     let mut dests: Vec<String> = Vec::new();
     let mut via = String::new();
     let mut seen_ways: HashSet<u32> = HashSet::new();
+    let pick = |en: &str, fr: &str, joined: &str| -> String {
+        let tagged = match lang {
+            SignLanguage::English => en,
+            SignLanguage::French => fr,
+        };
+        if tagged.is_empty() {
+            joined.to_string()
+        } else {
+            tagged.to_string()
+        }
+    };
     for (_, gore) in gores_near(topo, exit, SIGN_GORE_M) {
         let walk = topo.walk_far_ends(gore);
         for (way, _) in walk.ways {
@@ -389,17 +402,29 @@ pub fn signs(topo: &Topo, exit: &ExitNodes) -> (Vec<String>, String) {
                 continue;
             }
             let link = &topo.links[way as usize];
-            for place in split_destinations(&link.destination) {
-                add_place(&mut dests, place);
+            let raw = pick(
+                &link.destination_en,
+                &link.destination_fr,
+                &link.destination,
+            );
+            for place in split_destinations(&raw) {
+                add_place(&mut dests, plain_place(&one_language(&place, lang)));
             }
-            if via.is_empty()
-                && !link.destination_ref.is_empty()
-                && !names_an_exit(&link.destination_ref)
-            {
-                via = link.destination_ref.clone();
+            let reference = pick(
+                &link.destination_ref_en,
+                &link.destination_ref_fr,
+                &link.destination_ref,
+            );
+            if via.is_empty() && !reference.is_empty() && !names_an_exit(&reference) {
+                via = reference
+                    .split(';')
+                    .map(|chunk| one_language(chunk.trim(), lang))
+                    .collect::<Vec<_>>()
+                    .join(";");
             }
         }
     }
+    fold_compass(&mut dests, &mut via);
     dests.truncate(MAX_DESTINATIONS);
     (dests, via)
 }

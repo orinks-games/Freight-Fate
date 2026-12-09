@@ -8,6 +8,7 @@ use ff_core::pyfmt::round_py_n;
 
 use super::discover::{self, signs, space_out, ExitNodes, Snapper, MIN_EXIT_SPACING_MI};
 use super::ramps::{self, ramp_facts, ControlRead, Direction, RampCounts, RampFacts};
+use super::sign_text::SignLanguage;
 use super::topo::Topo;
 use crate::pyjson::{Object, Value};
 
@@ -261,11 +262,12 @@ pub fn read_leg(
     known: &[(String, f64, usize)],
     sources: &Sources,
     counts: &mut RampCounts,
+    lang_at: &dyn Fn(f64) -> SignLanguage,
 ) -> Vec<Fresh> {
     let signed: Vec<(ExitNodes, Vec<String>, String)> = exits
         .into_iter()
         .map(|e| {
-            let (dests, via) = signs(topo, &e);
+            let (dests, via) = signs(topo, &e, lang_at(e.at_mi));
             (e, dests, via)
         })
         .filter(|(e, d, _)| !(e.exit_ref.is_empty() && d.is_empty() && e.name.is_empty()))

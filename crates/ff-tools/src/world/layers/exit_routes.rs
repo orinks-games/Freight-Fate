@@ -27,11 +27,14 @@
 //! copy of a road ("15 Sud;15 South") is dropped. Each rewritten exit's `source`
 //! says the road kind was derived and from what.
 
+use super::exit_route_ways::{read_from_way, read_ref_ways, RefWay, WayReading};
 use super::features::{self, tag, Select};
 use super::{corridor_mut, leg_id, leg_miles, pbf_paths, Only, Run};
 use crate::cli::{Args, Spec};
 use crate::pyjson::Value;
 use crate::util::Result;
+use crate::world::osm::exits::sign_text::fold_compass;
+use crate::world::osm::exits::state_at;
 use crate::world::osm::geo::seg_dist_m;
 
 const USAGE: &str = "usage: osm-exit-routes --pbf FILE [--pbf FILE ...] [--only from:to;from:to] \
@@ -42,6 +45,14 @@ const USAGE: &str = "usage: osm-exit-routes --pbf FILE [--pbf FILE ...] [--only 
 pub const MATCH_M: f64 = 6000.0;
 
 const NOTE_MARK: &str = "Road kind in via derived";
+
+/// The tally key for a number read from its own road, not a relation.
+const WAY_NETWORK: &str = "the numbered road's own name";
+
+const WAY_NOTE: &str = "A bare number no route relation names was read from the nearest \
+     OpenStreetMap road way carrying that ref within 2 km of the exit: a name that spells \
+     its kind (Highway 38, County Road 18) gives the kind, a street name is spoken in \
+     place of the number, and a street the destinations already name is said once";
 
 /// One numbered road route, with the lines of its member ways.
 pub struct RouteRel {
@@ -199,6 +210,8 @@ pub fn match_road<'a>(
 pub fn rewrite_via(
     via: &str,
     rels: &[RouteRel],
+    ways: &[RefWay],
+    destinations: &[String],
     lat: f64,
     lon: f64,
 ) -> Option<(String, Vec<String>)> {
@@ -219,11 +232,21 @@ pub fn rewrite_via(
                         .collect::<Vec<_>>()
                         .join(" ")
                 }
-                None => [number, rest]
-                    .into_iter()
-                    .filter(|s| !s.is_empty())
-                    .collect::<Vec<_>>()
-                    .join(" "),
+                None => match read_from_way(ways, &number, &rest, destinations, lat, lon) {
+                    Some(WayReading::Named(spoken)) => {
+                        networks.push(WAY_NETWORK.to_string());
+                        spoken
+                    }
+                    Some(WayReading::Dropped) => {
+                        networks.push(WAY_NETWORK.to_string());
+                        continue;
+                    }
+                    None => [number, rest]
+                        .into_iter()
+                        .filter(|s| !s.is_empty())
+                        .collect::<Vec<_>>()
+                        .join(" "),
+                },
             },
             None => chunk
                 .split_whitespace()
@@ -239,6 +262,47 @@ pub fn rewrite_via(
     }
     let joined = out.join(";");
     (joined != via).then_some((joined, networks))
+}
+
+const COMPASS_NOTE: &str = "A destination that was only a compass word was moved onto the \
+     signed road, or dropped where the exit signs no single road: a direction is not a place";
+
+/// [`fold_compass`] on a stored exit, noting it in the exit's `source`.
+fn fold_stored_compass(obj: &mut crate::pyjson::Object) -> bool {
+    let mut dests: Vec<String> = obj
+        .get("destinations")
+        .and_then(Value::as_array)
+        .map(|a| {
+            a.iter()
+                .filter_map(|v| v.as_str().map(str::to_string))
+                .collect()
+        })
+        .unwrap_or_default();
+    let mut via = obj
+        .get("via")
+        .and_then(Value::as_str)
+        .unwrap_or("")
+        .to_string();
+    if !fold_compass(&mut dests, &mut via) {
+        return false;
+    }
+    obj.insert(
+        "destinations",
+        Value::Array(dests.into_iter().map(Value::from).collect()),
+    );
+    obj.insert("via", Value::from(via));
+    let source = obj
+        .get("source")
+        .and_then(Value::as_str)
+        .unwrap_or("")
+        .to_string();
+    if !source.contains(COMPASS_NOTE) {
+        obj.insert(
+            "source",
+            Value::from(format!("{source} {COMPASS_NOTE}.").trim().to_string()),
+        );
+    }
+    true
 }
 
 fn read_routes(pbfs: &[std::path::PathBuf]) -> Result<Vec<RouteRel>> {
@@ -284,9 +348,11 @@ pub fn main(argv: &[String]) -> Result<i32> {
     let only = Only::parse(&args);
     let rels = read_routes(&pbfs)?;
     println!("{} Canadian road route relations", rels.len());
+    let ways = read_ref_ways(&pbfs)?;
+    println!("{} numbered road ways", ways.len());
     let mut run = Run::load()?;
     let archive = std::mem::take(&mut run.archive);
-    let (mut rewritten, mut left_bare, mut no_archive) = (0, 0, 0);
+    let (mut rewritten, mut left_bare, mut no_archive, mut compass) = (0, 0, 0, 0);
     let mut by_network: std::collections::BTreeMap<String, usize> = Default::default();
     for leg in run.legs_mut()?.iter_mut() {
         let id = leg_id(leg);
@@ -298,6 +364,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
             continue;
         };
         let miles = leg_miles(leg);
+        let leg_view = leg.clone();
         let corridor = corridor_mut(leg)?;
         let Some(exits) = corridor
             .get_mut("interchanges")
@@ -309,13 +376,30 @@ pub fn main(argv: &[String]) -> Result<i32> {
             let Some(obj) = exit.as_object_mut() else {
                 continue;
             };
+            if fold_stored_compass(obj) {
+                compass += 1;
+            }
             let via = obj.get("via").and_then(Value::as_str).unwrap_or("");
             if via.is_empty() {
                 continue;
             }
             let at_mi = obj.get("at_mi").and_then(Value::as_f64).unwrap_or(0.0);
             let (lat, lon) = line.point_at(at_mi, miles);
-            match rewrite_via(via, &rels, lat, lon) {
+            let dests: Vec<String> = obj
+                .get("destinations")
+                .and_then(Value::as_array)
+                .map(|a| {
+                    a.iter()
+                        .filter_map(|v| v.as_str().map(str::to_string))
+                        .collect()
+                })
+                .unwrap_or_default();
+            // The numbered road's own name is read only in Canada, where
+            // the bare numbers are; a United States exit signs its shield.
+            let canadian = ff_core::data::billboard_law::country_of(&state_at(&leg_view, at_mi))
+                == ff_core::data::billboard_law::Country::Canada;
+            let way_pool: &[RefWay] = if canadian { &ways } else { &[] };
+            match rewrite_via(via, &rels, way_pool, &dests, lat, lon) {
                 Some((new_via, networks)) => {
                     rewritten += 1;
                     for n in &networks {
@@ -335,6 +419,9 @@ pub fn main(argv: &[String]) -> Result<i32> {
                              (within 6 km), its network or name giving the kind of road, from \
                              the {snapshot} of {date}; French cardinals in English."
                         );
+                    }
+                    if networks.iter().any(|n| n == WAY_NETWORK) && !source.contains(WAY_NOTE) {
+                        source = format!("{source} {WAY_NOTE}.");
                     }
                     if detour && !source.contains(DETOUR_NOTE) {
                         source = format!("{source} {DETOUR_NOTE}.");
@@ -357,6 +444,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
     for (network, n) in &by_network {
         println!("  {network}: {n}");
     }
+    println!("{compass} exits had a bare compass word as a destination.");
     run.finish(args.flag("write"))
 }
 
@@ -380,15 +468,19 @@ mod tests {
             rel("CA:QC:A", "20", "Autoroute 20", (45.85, -72.48)),
         ];
         assert_eq!(
-            rewrite_via("255", &rels, 45.85, -72.48).unwrap().0,
+            rewrite_via("255", &rels, &[], &[], 45.85, -72.48)
+                .unwrap()
+                .0,
             "Route 255"
         );
         assert_eq!(
-            rewrite_via("20 Est;255", &rels, 45.85, -72.48).unwrap().0,
+            rewrite_via("20 Est;255", &rels, &[], &[], 45.85, -72.48)
+                .unwrap()
+                .0,
             "A-20 East;Route 255"
         );
         assert_eq!(
-            rewrite_via("20 Est;20 East;255", &rels, 45.85, -72.48)
+            rewrite_via("20 Est;20 East;255", &rels, &[], &[], 45.85, -72.48)
                 .unwrap()
                 .0,
             "A-20 East;Route 255"
@@ -399,19 +491,19 @@ mod tests {
     fn detour_refs_are_dropped_and_lower_case_directions_read_in_english() {
         let rels = [rel("CA:QC:A", "55", "Autoroute 55", (45.9, -72.5))];
         assert_eq!(
-            rewrite_via("Route 161;A-55 nord;A-955", &rels, 45.9, -72.5)
+            rewrite_via("Route 161;A-55 nord;A-955", &rels, &[], &[], 45.9, -72.5)
                 .unwrap()
                 .0,
             "Route 161;A-55 North;A-955"
         );
         assert_eq!(
-            rewrite_via("Highway 3;Highway 401 EDR", &rels, 45.9, -72.5)
+            rewrite_via("Highway 3;Highway 401 EDR", &rels, &[], &[], 45.9, -72.5)
                 .unwrap()
                 .0,
             "Highway 3"
         );
         assert_eq!(
-            rewrite_via("County Road 11 EDR", &rels, 45.9, -72.5)
+            rewrite_via("County Road 11 EDR", &rels, &[], &[], 45.9, -72.5)
                 .unwrap()
                 .0,
             ""
@@ -438,17 +530,22 @@ mod tests {
             rel("CA:ON:Essex", "50", "", (42.1, -83.0)),
             rel("CA:ON:Hamilton", "20", "", (43.2, -79.9)),
         ];
-        assert_eq!(rewrite_via("8", &rels, 43.4, -80.4).unwrap().0, "Highway 8");
         assert_eq!(
-            rewrite_via("31 North", &rels, 42.9, -82.2).unwrap().0,
+            rewrite_via("8", &rels, &[], &[], 43.4, -80.4).unwrap().0,
+            "Highway 8"
+        );
+        assert_eq!(
+            rewrite_via("31 North", &rels, &[], &[], 42.9, -82.2)
+                .unwrap()
+                .0,
             "County Road 31 North"
         );
-        assert_eq!(rewrite_via("10", &rels, 44.3, -79.6), None);
+        assert_eq!(rewrite_via("10", &rels, &[], &[], 44.3, -79.6), None);
         assert_eq!(
-            rewrite_via("50", &rels, 42.1, -83.0).unwrap().0,
+            rewrite_via("50", &rels, &[], &[], 42.1, -83.0).unwrap().0,
             "County Road 50"
         );
-        assert_eq!(rewrite_via("20", &rels, 43.2, -79.9), None);
+        assert_eq!(rewrite_via("20", &rels, &[], &[], 43.2, -79.9), None);
     }
 
     #[test]
@@ -460,25 +557,35 @@ mod tests {
             rel("CA:PE", "2", "Route 2", (46.3, -63.4)),
         ];
         assert_eq!(
-            rewrite_via("126", &rels, 46.1, -64.8).unwrap().0,
+            rewrite_via("126", &rels, &[], &[], 46.1, -64.8).unwrap().0,
             "Route 126"
         );
         assert_eq!(
-            rewrite_via("102;2", &rels, 44.9, -63.5).unwrap().0,
+            rewrite_via("102;2", &rels, &[], &[], 44.9, -63.5)
+                .unwrap()
+                .0,
             "Highway 102;Trunk 2"
         );
-        assert_eq!(rewrite_via("2", &rels, 46.3, -63.4).unwrap().0, "Route 2");
+        assert_eq!(
+            rewrite_via("2", &rels, &[], &[], 46.3, -63.4).unwrap().0,
+            "Route 2"
+        );
     }
 
     #[test]
     fn a_road_out_of_reach_or_already_named_is_left_alone() {
         let rels = [rel("CA:QC:R", "117", "R 117", (46.0, -74.0))];
-        assert_eq!(rewrite_via("117", &rels, 47.0, -74.0), None);
+        assert_eq!(rewrite_via("117", &rels, &[], &[], 47.0, -74.0), None);
         assert_eq!(
-            rewrite_via("155 Nord", &rels, 47.0, -74.0).unwrap().0,
+            rewrite_via("155 Nord", &rels, &[], &[], 47.0, -74.0)
+                .unwrap()
+                .0,
             "155 North"
         );
-        assert_eq!(rewrite_via("US 2;VT 78", &rels, 46.0, -74.0), None);
-        assert_eq!(rewrite_via("Route 117", &rels, 46.0, -74.0), None);
+        assert_eq!(
+            rewrite_via("US 2;VT 78", &rels, &[], &[], 46.0, -74.0),
+            None
+        );
+        assert_eq!(rewrite_via("Route 117", &rels, &[], &[], 46.0, -74.0), None);
     }
 }
