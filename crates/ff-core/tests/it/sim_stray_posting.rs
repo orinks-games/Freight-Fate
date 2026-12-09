@@ -506,30 +506,50 @@ fn past_grand_junction_the_business_route_reads_the_interstates_50() {
 }
 
 #[test]
-fn new_orleans_to_houston_holds_its_long_45_up_to_the_ramp() {
-    // I-10 reads 45 from leg mile 268.1 to 281.4, and a ramp (466 ft) starts
-    // at 281.44, just past the run. The run was left whole for it; now it
-    // reads the leg's 55 from 268.1 to 281.26 and keeps the 45 over the last
-    // 0.14 mile, the road a truck needs to come down from 55 for the ramp.
+fn new_orleans_to_houston_reads_txdot_limits_up_to_the_ramp() {
+    // I-10 read 45 from leg mile 268.1 to 281.4, a stray run held at the
+    // leg's 55 up to a ramp (466 ft) at 281.44. TxDOT's readings replaced it
+    // (the ledger records for new_orleans_la_us:houston_tx_us): 55, 65,
+    // 75, a 60, 50, 55 and 65 through China from 276.57, then 75 from
+    // 278.43 to 281.4. They are postings, not a stray run, so nothing is
+    // held.
     let trip = loaded("new_orleans_la_us", "houston_tx_us");
     assert_eq!(trip.route.cities.len(), 2);
-    let run = stray_runs(&trip)
-        .into_iter()
-        .find(|s| s.run.from_mi < 270.0 && s.run.to_mi > 280.0)
-        .expect("the run");
-    assert!(near(run.run.from_mi, 268.1) && (run.run.to_mi - 281.4).abs() < 0.06);
-    assert_eq!(run.left, None, "{run:?}");
-    assert_eq!(run.kept.len(), 1, "{run:?}");
-    let (kept_from, kept_to, ramp) = run.kept[0];
-    assert!(ramp.connector && ramp.start_mi > 281.4, "{ramp:?}");
-    assert!((kept_from - 281.26).abs() < 0.02, "{kept_from}");
-    assert_eq!(kept_to, run.run.to_mi);
-    for mile in [268.2, 272.0, 276.0, 280.0, 281.2] {
-        assert_eq!(trip.corridor_limit_at(mile), 55.0, "{mile}");
+    for (mile, mph) in [
+        (269.0, 55.0),
+        (270.5, 65.0),
+        (274.0, 75.0),
+        (278.5, 75.0),
+        (280.0, 75.0),
+        (281.35, 75.0),
+    ] {
+        assert_eq!(trip.raw_corridor_limit_at(mile), mph, "raw {mile}");
+        assert_eq!(trip.corridor_limit_at(mile), mph, "{mile}");
     }
-    assert_eq!(trip.corridor_limit_at(281.35), 45.0);
+    // Through China TxDOT posts 60, 50, 55 and 65 (0.20, 0.55, 0.56 and
+    // 0.55 mi). Each is under its place bar alone, and all are below the
+    // 75 kept before them, so they read as one zone from 276.57 at the
+    // number held longest: the 50 (brief 8b, rule C2). The 75 returns at
+    // 278.43.
+    for mile in [276.6, 277.0, 277.6, 278.2] {
+        assert_eq!(trip.raw_corridor_limit_at(mile), 50.0, "raw {mile}");
+        assert_eq!(trip.corridor_limit_at(mile), 50.0, "{mile}");
+    }
+    assert_eq!(trip.raw_corridor_limit_at(276.5), 75.0);
     // The ramp stays on the road.
-    assert!(trip.curves.contains(&ramp));
+    let ramp = trip
+        .curves
+        .iter()
+        .find(|c| c.connector && c.start_mi > 281.4 && c.start_mi < 281.5)
+        .expect("the ramp past mile 281.4");
+    assert_eq!(ramp.min_radius_ft, 466, "{ramp:?}");
+    let runs = stray_runs(&trip);
+    assert!(
+        !runs
+            .iter()
+            .any(|s| s.run.to_mi > 269.0 && s.run.from_mi < 281.5),
+        "{runs:?}"
+    );
 }
 
 // -- The sweep ---------------------------------------------------------------

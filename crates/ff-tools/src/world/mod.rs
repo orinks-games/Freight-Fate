@@ -15,6 +15,7 @@
 //! produces the same bytes.
 
 pub mod billboards;
+pub mod corrections;
 pub mod counties;
 pub mod country;
 pub mod facilities;

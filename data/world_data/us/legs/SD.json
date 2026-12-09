@@ -270,7 +270,13 @@
           {
             "at_mi": 64.7,
             "mph": 45,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "Agency read: North Dakota Department of Transportation (NDDOT), Public Speed Zones, Speed Zones (layer 0); one record per side of road (SIDE_OF_ROAD L/R), reference-point extents, read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 65.65,
+            "mph": 65,
+            "source": "Agency read: North Dakota Department of Transportation (NDDOT), Public Speed Zones, Speed Zones (layer 0); one record per side of road (SIDE_OF_ROAD L/R), reference-point extents, read 2026-12-09.",
             "hgv": false
           },
           {
@@ -963,8 +969,32 @@
           },
           {
             "at_mi": 1.9,
+            "mph": 30,
+            "source": "Agency read: South Dakota Department of Transportation (SDDOT), sign inventory, Sign Assemblies (points, HwyNbr, MRM mileage) joined to Signs table by AssemblyGlobalID; SignCode R2-1* only, read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 2.0,
             "mph": 45,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "Agency read: South Dakota Department of Transportation (SDDOT), sign inventory, Sign Assemblies (points, HwyNbr, MRM mileage) joined to Signs table by AssemblyGlobalID; SignCode R2-1* only, read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 2.19,
+            "mph": 55,
+            "source": "Agency read: South Dakota Department of Transportation (SDDOT), sign inventory, Sign Assemblies (points, HwyNbr, MRM mileage) joined to Signs table by AssemblyGlobalID; SignCode R2-1* only, read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 3.99,
+            "mph": 65,
+            "source": "Agency read: South Dakota Department of Transportation (SDDOT), sign inventory, Sign Assemblies (points, HwyNbr, MRM mileage) joined to Signs table by AssemblyGlobalID; SignCode R2-1* only, read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 4.56,
+            "mph": 70,
+            "source": "Agency read: South Dakota Department of Transportation (SDDOT), sign inventory, Sign Assemblies (points, HwyNbr, MRM mileage) joined to Signs table by AssemblyGlobalID; SignCode R2-1* only, read 2026-12-09.",
             "hgv": false
           },
           {
@@ -986,7 +1016,19 @@
           {
             "at_mi": 42.7,
             "mph": 30,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "Agency read: South Dakota Department of Transportation (SDDOT), sign inventory, Sign Assemblies (points, HwyNbr, MRM mileage) joined to Signs table by AssemblyGlobalID; SignCode R2-1* only, read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 42.91,
+            "mph": 35,
+            "source": "Agency read: South Dakota Department of Transportation (SDDOT), sign inventory, Sign Assemblies (points, HwyNbr, MRM mileage) joined to Signs table by AssemblyGlobalID; SignCode R2-1* only, read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 43.54,
+            "mph": 65,
+            "source": "Agency read: South Dakota Department of Transportation (SDDOT), sign inventory, Sign Assemblies (points, HwyNbr, MRM mileage) joined to Signs table by AssemblyGlobalID; SignCode R2-1* only, read 2026-12-09.",
             "hgv": false
           },
           {
