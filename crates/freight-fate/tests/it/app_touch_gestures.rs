@@ -149,9 +149,10 @@ fn a_second_finger_on_the_brake_runs_the_engine_brake_or_what_is_assigned() {
         "{:#?}",
         harness.transcript()
     );
-    let jake = harness.with_drive(|d, _| d.trip.truck.engine_brake());
+    let jake_armed = harness.with_drive(|d, _| d.auto_jake);
     touch(&mut harness, &mut input, Gesture::LowerHoldTap);
-    assert_ne!(harness.with_drive(|d, _| d.trip.truck.engine_brake()), jake);
+    assert_ne!(harness.with_drive(|d, _| d.auto_jake), jake_armed);
+    assert!(!harness.with_drive(|d, _| d.trip.truck.engine_brake()));
     drop(harness);
 
     let (expected, engine_by_key) = by_key("Touch Engine Key", parked, Action::Engine, |h| {

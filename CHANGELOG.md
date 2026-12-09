@@ -27,6 +27,7 @@
 
 ### Fixed
 
+- **The automatic engine brake stays off when armed at cruising speed on mild grades or when cruise slows for lower limits on flats.**
 - **Interstate routes hold highway speed past towns.** The limit no longer drops to 25 or 30 at a city, before the receiver's exit, or mid-route.
 - **The Made It Through December achievement now waits for December to end.** A delivery in January or February earns it.
 - **Loading at a pickup no longer takes you off duty.**
