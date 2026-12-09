@@ -376,6 +376,51 @@ fn a_dip_the_drums_hold_says_nothing() {
     );
 }
 
+/// A steep blip in a gentle road is not a hill: the retarder stays down.
+///
+/// The shape from a player's report and its log (Alaska Highway, 2.0 alpha,
+/// 2026-12-09): a gentle one and a half percent run-out, then a third of a
+/// mile at six and a half percent, then level road. Cruise reached ahead for
+/// the steep stretch and put the retarder on at stage two over the gentle
+/// part, then at stage three on the blip, released it on the rise after, and
+/// did it again at the next one -- "the engine brake comes on on grades of
+/// three or less, and sometimes on level road". A pitch that short is the
+/// drums' to hold, the same rule the grade advisory and the retarder's own
+/// raise gate already keep: a descent has to last three quarters of a mile.
+#[test]
+fn a_steep_blip_in_a_gentle_road_leaves_the_retarder_down() {
+    let mut grades = vec![(0.0, START_MI + 0.5, 0.0)];
+    let mut at = START_MI + 0.5;
+    for _ in 0..4 {
+        for (run_mi, pct) in [(1.0, -1.4), (0.3, -6.5), (1.5, 0.0)] {
+            grades.push((at, at + run_mi, pct));
+            at += run_mi;
+        }
+    }
+    grades.push((at, 400.0, 0.0));
+    let mut harness = bench("Steep Blips", 65.0, grades, 62.0, 62.0, "interactive");
+    harness.app.ctx.settings.predictive_cruise = true;
+    let mut raised: Vec<String> = Vec::new();
+    let mut reached_mi = 0.0;
+    for _ in 0..(90.0 / DT) as usize {
+        frame(&mut harness, DT);
+        let (stage, at) = harness.read_drive(|d| (d.trip.truck.engine_brake_stage, read_frame(d)));
+        reached_mi = at.mile;
+        if stage > 0 && raised.len() < 8 {
+            raised.push(at.line());
+        }
+    }
+    assert!(
+        reached_mi > START_MI + 6.0,
+        "the drive has to cross the blips at all; it reached mile {reached_mi:.1}"
+    );
+    assert!(
+        raised.is_empty(),
+        "the retarder came on for a pitch too short to be a hill:\n  {}",
+        raised.join("\n  ")
+    );
+}
+
 // -- the two of them, on the same instant, across a sweep ------------------------------
 
 /// The G key and the descent control, asked about the same frame, on grades
