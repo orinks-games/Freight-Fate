@@ -107,18 +107,14 @@ impl DrivingState {
         // held the truck at 68 on the drums alone (bench of the owner's run
         // into Denver, 2026-09-24). So it works to what descent control
         // holds -- the set speed under the posted cap and the hill's safe
-        // descent speed. On an easier downhill approach, use the hill's
-        // safe speed without letting the posted limit set the Jake target.
-        let mut approach_cap = None;
+        // descent speed -- when descent control is active or a safe descent
+        // speed is already in effect for a hill ahead.
         if let Some(keeper) = self.keeper_mph {
             target = keeper;
         } else if let Some(set_mph) = self.cruise_mph {
-            target = if self.descent_control_active {
+            target = if self.descent_control_active || self.descent_safe_mph.is_some() {
                 self.descent_hold_mph()
             } else {
-                if self.on_downgrade() {
-                    approach_cap = self.descent_safe_mph.filter(|&safe| safe < set_mph);
-                }
                 set_mph
             };
         }
@@ -135,19 +131,15 @@ impl DrivingState {
         let mut at_once = false;
         // Over the top of a gear descent control holds counts as over the
         // number, as it does for adaptive cruise's own staging.
-        let err = self.trip.truck.speed_mph() - approach_cap.unwrap_or(target);
+        let err = self.trip.truck.speed_mph() - target;
         let err = self
             .held_gear_overspeed_mph()
             .map_or(err, |past_top| err.max(past_top));
-        let approach_snub_over = approach_cap.is_some() && err <= AUTO_JAKE_RELEASE_MPH;
-        if self.on_climb()
-            || (!self.on_downgrade() && err <= AUTO_JAKE_RELEASE_MPH)
-            || (approach_snub_over && !self.retarder_warranted())
-        {
-            // The road is CLIMBING, where a hill
+        if self.on_climb() || (!self.on_downgrade() && err <= AUTO_JAKE_RELEASE_MPH) {
+            // Two cases, one answer: the road is CLIMBING, where a hill
             // takes the speed off by itself and overspeed is the hill's to
             // eat; or the road is level and the truck is not running over its
-            // number, or the truck has slowed for a pitch still ahead. It
+            // number, so there is nothing for a retarder to do. Either way it
             // comes all the way off rather than walking down a stage at a
             // time. A genuine overspeed on LEVEL road still gets snubbed --
             // that is what the driver armed the manager for.
