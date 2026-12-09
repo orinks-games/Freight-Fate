@@ -247,10 +247,7 @@ pub fn parse_span(raw: &Value, line: usize, layer_keys: &[&str]) -> Result<SpanR
         }
     };
     if !errors.is_empty() {
-        return Err(format!(
-            "ledger line {line} ({leg}): {}",
-            errors.join("; ")
-        ));
+        return Err(format!("ledger line {line} ({leg}): {}", errors.join("; ")));
     }
     Ok(SpanRecord {
         line,
@@ -297,10 +294,7 @@ pub fn check_order(spans: &[&SpanRecord]) -> Vec<String> {
     let mut errors = Vec::new();
     for pair in spans.windows(2) {
         let (a, b) = (pair[0], pair[1]);
-        let order = a
-            .leg
-            .cmp(&b.leg)
-            .then(a.from_mi.total_cmp(&b.from_mi));
+        let order = a.leg.cmp(&b.leg).then(a.from_mi.total_cmp(&b.from_mi));
         if order == std::cmp::Ordering::Greater {
             errors.push(format!(
                 "{} comes after {}; keep the ledger sorted by leg, then from_mi",
@@ -471,7 +465,9 @@ mod tests {
     fn kmh_must_agree_with_mph() {
         let ok = with("kmh", "100").replace("\"mph\": 65", "\"mph\": 60");
         assert_eq!(parse_limit_ledger(&ok).unwrap()[0].kmh, Some(100));
-        let err = parse_limit_ledger(&with("kmh", "100")).unwrap_err().join("\n");
+        let err = parse_limit_ledger(&with("kmh", "100"))
+            .unwrap_err()
+            .join("\n");
         assert!(err.contains("must be 60"), "{err}");
         assert_eq!(kmh_to_mph(90), 55);
         assert_eq!(kmh_to_mph(80), 50);
