@@ -12,8 +12,17 @@ use crate::data_support::world;
 /// About 400 air miles was the target. Terminals sit at real freight hubs
 /// rather than wherever closes the last gap, so remote towns (Shelby and
 /// Havre, Montana, the Upper Peninsula, northern Minnesota, Bangor) sit past
-/// it; the worst is about 512 miles.
-const NATIONAL_REACH_MI: f64 = 520.0;
+/// it. The worst is Madawaska, Maine, on the Edmundston crossing: 586 miles
+/// from the nearest Great Lakes Training terminal. Before Madawaska it was
+/// about 512.
+const NATIONAL_REACH_MI: f64 = 590.0;
+
+/// Cities with one US regional rather than two. Madawaska sits at the top
+/// of Maine: Sebasticook Freight (Bangor, 178 miles) hires there, and the
+/// next US terminal, Androscoggin Freight's in Portland, is 272 miles away,
+/// past its 250-mile radius. The regionals across the river hire only in
+/// Canada.
+const ONE_REGIONAL: &[&str] = &["madawaska_me_us"];
 
 fn lower_48_freight_cities(world: &World) -> Vec<String> {
     let mut keys: Vec<String> = world
@@ -39,7 +48,7 @@ fn test_every_lower_48_city_has_two_regionals_hiring() {
             .values()
             .filter(|c| c.tier == "regional" && c.hires_in(world, &city))
             .count();
-        if n < 2 {
+        if n < 2 && !(n == 1 && ONE_REGIONAL.contains(&city.as_str())) {
             thin.push((city, n));
         }
     }
