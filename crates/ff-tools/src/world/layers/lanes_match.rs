@@ -103,6 +103,9 @@ pub fn closed_to_trucks(tags: &Tags) -> bool {
 pub struct RoadWay {
     pub id: i64,
     pub link: bool,
+    /// The class's place in [`MAIN_CLASSES`], a link taking its road's:
+    /// 0 for a motorway, 4 for a tertiary road.
+    pub rank: usize,
     pub one_way: Option<bool>,
     pub route_ref: String,
     /// `None` when the way has no usable `lanes` tag.
@@ -126,6 +129,10 @@ impl RoadWay {
         Some(Self {
             id,
             link: !MAIN_CLASSES.contains(&class),
+            rank: MAIN_CLASSES
+                .iter()
+                .position(|c| class.trim_end_matches("_link") == *c)
+                .unwrap_or(MAIN_CLASSES.len()),
             one_way: one_way(tags),
             route_ref: tag(tags, "ref").unwrap_or("").trim().to_string(),
             value: super::lanes::lanes_from_tags(tags),
@@ -333,7 +340,11 @@ impl RoadIndex {
     }
 
     /// The way the route is on at the sample, among `cands`: main class over
-    /// link, the leg's route number, then the nearest over the stretch.
+    /// link, the higher road class, the leg's route number, then the nearest
+    /// over the stretch. A truck route keeps to the higher class where two
+    /// roads run side by side within the corridor, and the leg's label can
+    /// name the lower one (a "US-40" leg that runs on I-70 beside the old
+    /// US 40); a frontage road beside an Interstate loses the same way.
     pub fn pick<'a>(&self, cands: &'a [Candidate], shield: &[&str]) -> Option<&'a Candidate> {
         cands
             .iter()
@@ -341,7 +352,7 @@ impl RoadIndex {
             .min_by(|a, b| {
                 let key = |c: &Candidate| {
                     let w = &self.ways[c.way as usize];
-                    (w.link, !ref_matches(&w.route_ref, shield))
+                    (w.link, w.rank, !ref_matches(&w.route_ref, shield))
                 };
                 key(a)
                     .cmp(&key(b))

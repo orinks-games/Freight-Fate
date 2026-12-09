@@ -1795,22 +1795,12 @@
           },
           {
             "start_mi": 30.7,
-            "end_mi": 32.9,
-            "lanes": 2,
-            "lanes_forward": 1,
-            "lanes_backward": 1,
-            "lanes_sides": "leg",
-            "osm_way": 443199969,
-            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
-          },
-          {
-            "start_mi": 33.4,
             "end_mi": 34.4,
             "lanes": 2,
             "lanes_forward": 1,
             "lanes_backward": 1,
             "lanes_sides": "leg",
-            "osm_way": 443090575,
+            "osm_way": 443199969,
             "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
           },
           {
@@ -5268,10 +5258,8 @@
             "start_mi": 1.0,
             "end_mi": 1.3,
             "lanes": 4,
-            "lanes_forward": 2,
-            "lanes_backward": 2,
-            "lanes_sides": "leg",
-            "osm_way": 1254783110,
+            "oneway": true,
+            "osm_way": 1254783104,
             "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
           },
           {
@@ -8811,18 +8799,10 @@
           },
           {
             "start_mi": 81.4,
-            "end_mi": 81.9,
-            "lanes": 3,
-            "oneway": true,
-            "osm_way": 585279450,
-            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
-          },
-          {
-            "start_mi": 82.2,
             "end_mi": 82.7,
             "lanes": 3,
             "oneway": true,
-            "osm_way": 466577229,
+            "osm_way": 585279450,
             "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
           }
         ],
@@ -16801,7 +16781,7 @@
             "end_mi": 34.6,
             "lanes": 2,
             "oneway": true,
-            "osm_way": 1121938323,
+            "osm_way": 148413820,
             "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
           }
         ],
@@ -23410,7 +23390,7 @@
           },
           {
             "start_mi": 47.6,
-            "end_mi": 72.9,
+            "end_mi": 73.2,
             "lanes": 2,
             "oneway": true,
             "osm_way": 1110557134,
@@ -25645,10 +25625,18 @@
           },
           {
             "start_mi": 47.6,
-            "end_mi": 53.6,
+            "end_mi": 51.6,
             "lanes": 2,
             "oneway": true,
             "osm_way": 1110557134,
+            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
+          },
+          {
+            "start_mi": 51.8,
+            "end_mi": 53.6,
+            "lanes": 2,
+            "oneway": true,
+            "osm_way": 169790246,
             "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
           },
           {
@@ -25814,7 +25802,7 @@
             "end_mi": 159.7,
             "lanes": 2,
             "oneway": true,
-            "osm_way": 284681133,
+            "osm_way": 148753835,
             "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
           },
           {
@@ -25842,11 +25830,19 @@
             "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
           },
           {
-            "start_mi": 163.7,
-            "end_mi": 164.2,
-            "lanes": 4,
+            "start_mi": 162.4,
+            "end_mi": 162.7,
+            "lanes": 3,
             "oneway": true,
-            "osm_way": 220188984,
+            "osm_way": 899388358,
+            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
+          },
+          {
+            "start_mi": 162.7,
+            "end_mi": 162.9,
+            "lanes": 2,
+            "oneway": true,
+            "osm_way": 172600888,
             "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
           },
           {
@@ -36283,7 +36279,7 @@
           },
           {
             "start_mi": 121.0,
-            "end_mi": 121.5,
+            "end_mi": 121.7,
             "lanes": 3,
             "oneway": true,
             "osm_way": 37921927,
@@ -37235,7 +37231,7 @@
             "end_mi": 13.4,
             "lanes": 2,
             "oneway": true,
-            "osm_way": 1188275311,
+            "osm_way": 388048590,
             "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
           },
           {
@@ -39119,7 +39115,7 @@
             "end_mi": 1.0,
             "lanes": 2,
             "oneway": true,
-            "osm_way": 52323300,
+            "osm_way": 388048590,
             "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
           },
           {
@@ -66744,9 +66740,9 @@
           {
             "start_mi": 61.0,
             "end_mi": 61.5,
-            "lanes": 2,
+            "lanes": 5,
             "oneway": true,
-            "osm_way": 426420484,
+            "osm_way": 292023536,
             "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
           },
           {
@@ -66783,7 +66779,7 @@
           },
           {
             "start_mi": 65.3,
-            "end_mi": 67.1,
+            "end_mi": 66.8,
             "lanes": 3,
             "oneway": true,
             "osm_way": 286361221,
@@ -69468,14 +69464,6 @@
             "lanes": 3,
             "oneway": true,
             "osm_way": 487741707,
-            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
-          },
-          {
-            "start_mi": 43.0,
-            "end_mi": 43.5,
-            "lanes": 2,
-            "oneway": true,
-            "osm_way": 487761511,
             "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
           },
           {
@@ -73550,18 +73538,10 @@
           },
           {
             "start_mi": 112.1,
-            "end_mi": 114.1,
+            "end_mi": 114.4,
             "lanes": 3,
             "oneway": true,
             "osm_way": 70850321,
-            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
-          },
-          {
-            "start_mi": 114.1,
-            "end_mi": 114.6,
-            "lanes": 2,
-            "oneway": true,
-            "osm_way": 52323316,
             "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
           },
           {
@@ -76606,7 +76586,7 @@
             "end_mi": 62.2,
             "lanes": 2,
             "oneway": true,
-            "osm_way": 416208343,
+            "osm_way": 589687861,
             "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
           },
           {
@@ -76651,9 +76631,17 @@
           },
           {
             "start_mi": 107.8,
-            "end_mi": 108.9,
+            "end_mi": 108.6,
             "lanes": 2,
             "osm_way": 115433503,
+            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
+          },
+          {
+            "start_mi": 108.6,
+            "end_mi": 108.9,
+            "lanes": 2,
+            "oneway": true,
+            "osm_way": 1283507795,
             "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
           },
           {
@@ -76664,7 +76652,7 @@
             "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
           },
           {
-            "start_mi": 117.2,
+            "start_mi": 116.9,
             "end_mi": 117.9,
             "lanes": 2,
             "osm_way": 80668606,
@@ -76714,7 +76702,7 @@
             "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
           },
           {
-            "start_mi": 139.7,
+            "start_mi": 139.5,
             "end_mi": 142.3,
             "lanes": 2,
             "osm_way": 117660176,
@@ -76759,7 +76747,7 @@
             "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
           },
           {
-            "start_mi": 156.1,
+            "start_mi": 155.8,
             "end_mi": 171.3,
             "lanes": 2,
             "oneway": true,
@@ -76790,19 +76778,11 @@
             "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
           },
           {
-            "start_mi": 185.6,
-            "end_mi": 223.2,
-            "lanes": 2,
-            "oneway": true,
-            "osm_way": 50163559,
-            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
-          },
-          {
-            "start_mi": 224.0,
+            "start_mi": 185.3,
             "end_mi": 226.0,
             "lanes": 2,
             "oneway": true,
-            "osm_way": 108009964,
+            "osm_way": 50163559,
             "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
           },
           {
@@ -77039,10 +77019,10 @@
           },
           {
             "start_mi": 261.3,
-            "end_mi": 261.6,
-            "lanes": 2,
+            "end_mi": 261.8,
+            "lanes": 5,
             "oneway": true,
-            "osm_way": 689791009,
+            "osm_way": 575164931,
             "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
           },
           {

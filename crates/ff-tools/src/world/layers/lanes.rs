@@ -178,6 +178,42 @@ fn read_through_off_and_on(samples: &mut [Sample]) {
     }
 }
 
+/// Read the numbered road where the archived line strays from it. The
+/// archive is simplified (Douglas-Peucker, 30 to 90 m), so in a tight valley
+/// the line can run far enough off its own road that no way follows it for
+/// a stretch. Where no way passed the rules at a run of samples, the road
+/// read on both sides of the run is the main road with the same `ref`, and
+/// that road lies beside a sample in the route's direction, the sample
+/// reads it. Each sample checks the road beside it, so the run needs no
+/// length bound; a sample with no such road beside it stays a gap.
+fn read_where_the_line_strays(samples: &mut [Sample]) {
+    let mut i = 0;
+    while i < samples.len() {
+        if samples[i].picked {
+            i += 1;
+            continue;
+        }
+        let mut j = i;
+        while j < samples.len() && !samples[j].picked {
+            j += 1;
+        }
+        let before = i.checked_sub(1).map(|k| &samples[k]);
+        let after = samples.get(j);
+        let same_road = match (before, after) {
+            (Some(b), Some(a)) => b.main_ref.is_some() && b.main_ref == a.main_ref,
+            _ => false,
+        };
+        if same_road {
+            for s in &mut samples[i..j] {
+                if let Some(beside) = s.beside.take() {
+                    s.read = beside;
+                }
+            }
+        }
+        i = j;
+    }
+}
+
 /// One baked lane segment.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Segment {
@@ -236,6 +272,7 @@ pub fn build_segments(
         });
     }
     read_through_off_and_on(&mut samples);
+    read_where_the_line_strays(&mut samples);
     let samples: Vec<(f64, Option<(LaneValue, i64)>)> =
         samples.into_iter().map(|s| (s.at_mi, s.read)).collect();
 
@@ -567,6 +604,27 @@ mod tests {
     ];
 
     #[test]
+    fn the_road_the_line_is_on_wins_over_a_parallel_road_with_the_legs_number() {
+        // A "US-40" leg on I-70, with the old US 40 two-way road 30 m off.
+        let i70 = [
+            ("highway", "motorway"),
+            ("lanes", "3"),
+            ("oneway", "yes"),
+            ("ref", "I 70"),
+        ];
+        let us40 = [("highway", "secondary"), ("lanes", "3"), ("ref", "US 40")];
+        let segs = read(
+            vec![
+                way_at(1, &i70, 0.0, 10.0, 0.0),
+                way_at(2, &us40, 0.0, 10.0, 30.0),
+            ],
+            "US-40",
+        );
+        assert_eq!(segs.len(), 1, "{segs:?}");
+        assert_eq!((segs[0].value.oneway, segs[0].way), (true, 1));
+    }
+
+    #[test]
     fn a_ramp_beside_the_road_is_not_read() {
         let ramp = [
             ("highway", "motorway_link"),
@@ -709,6 +767,43 @@ mod tests {
         let row = segment_row(&segs[0], "x");
         assert_eq!(row.get("lanes_sides"), Some(&Value::Str("leg".into())));
         assert_eq!(row.get("osm_way"), Some(&Value::Int(7)));
+    }
+
+    #[test]
+    fn a_line_that_strays_off_its_road_reads_the_road_beside_it() {
+        let two = LaneValue {
+            lanes: 2,
+            forward: None,
+            backward: None,
+            oneway: true,
+        };
+        let sample = |at_mi: f64, on: Option<&str>, beside: bool| Sample {
+            at_mi,
+            picked: on.is_some(),
+            read: on.map(|_| (two.clone(), 1)),
+            main_ref: on.map(str::to_string),
+            beside: beside.then(|| Some((two.clone(), 1))),
+        };
+        // I 70 either side; between, no way follows the line, and I 70 lies
+        // beside it at the first two samples but not the third.
+        let mut samples = vec![
+            sample(0.0, Some("I 70"), true),
+            sample(0.25, None, true),
+            sample(0.5, None, true),
+            sample(0.75, None, false),
+            sample(1.0, Some("I 70"), true),
+        ];
+        read_where_the_line_strays(&mut samples);
+        let read: Vec<bool> = samples.iter().map(|s| s.read.is_some()).collect();
+        assert_eq!(read, [true, true, true, false, true]);
+        // A run between two different roads stays a gap.
+        let mut samples = vec![
+            sample(0.0, Some("I 70"), true),
+            sample(0.25, None, true),
+            sample(0.5, Some("I 76"), true),
+        ];
+        read_where_the_line_strays(&mut samples);
+        assert!(samples[1].read.is_none());
     }
 
     #[test]
