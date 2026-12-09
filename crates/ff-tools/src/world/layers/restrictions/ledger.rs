@@ -18,8 +18,8 @@ use crate::world::osm::geo;
 
 /// How far a fresh reading's way may sit from the ledger's point and still
 /// be the same reading: a way that is redrawn or split moves its middle
-/// vertex, but not across to the next structure (urban overpasses stand
-/// about 150 m apart at their closest on the 2026-12-09 checked set).
+/// vertex, but not as far as the next reading of the same value on the same
+/// leg, which stood 375 m away at the closest in the 2026-12-09 ledger.
 pub const SAME_READING_M: f64 = 120.0;
 /// The same posted value, to the stored precision (feet to 0.01, tons 0.1).
 const SAME_VALUE: f64 = 0.051;
