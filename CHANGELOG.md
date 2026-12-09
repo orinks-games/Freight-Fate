@@ -195,6 +195,7 @@
 
 ### Fixed
 
+- **Interstates no longer narrow to one lane where the real road keeps two.** The truck stays in its lane there.
 - **The mid-high engine sound no longer ends with a short horn blast.**
 - **Cruise no longer turns the engine brake on for short dips on gentle or level road.** It still comes on for long descents. (Reported by Armstrong25)
 - **The automatic engine brake stays off when armed at cruising speed on mild grades or when cruise slows for lower limits on flats.**
