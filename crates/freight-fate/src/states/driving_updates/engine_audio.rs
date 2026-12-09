@@ -109,15 +109,16 @@ impl DrivingState {
         // holds -- the set speed under the posted cap and the hill's safe
         // descent speed. On an easier downhill approach, use the hill's
         // safe speed without letting the posted limit set the Jake target.
+        let mut approach_cap = None;
         if let Some(keeper) = self.keeper_mph {
             target = keeper;
         } else if let Some(set_mph) = self.cruise_mph {
             target = if self.descent_control_active {
                 self.descent_hold_mph()
-            } else if self.on_downgrade() {
-                self.descent_safe_mph
-                    .map_or(set_mph, |safe| set_mph.min(safe))
             } else {
+                if self.on_downgrade() {
+                    approach_cap = self.descent_safe_mph.filter(|&safe| safe < set_mph);
+                }
                 set_mph
             };
         }
@@ -134,11 +135,14 @@ impl DrivingState {
         let mut at_once = false;
         // Over the top of a gear descent control holds counts as over the
         // number, as it does for adaptive cruise's own staging.
-        let err = self.trip.truck.speed_mph() - target;
+        let err = self.trip.truck.speed_mph() - approach_cap.unwrap_or(target);
         let err = self
             .held_gear_overspeed_mph()
             .map_or(err, |past_top| err.max(past_top));
-        if self.on_climb() || (!self.on_downgrade() && err <= AUTO_JAKE_RELEASE_MPH) {
+        if approach_cap.is_some() && err <= AUTO_JAKE_RELEASE_MPH && !self.retarder_warranted() {
+            desired = 0;
+            at_once = true;
+        } else if self.on_climb() || (!self.on_downgrade() && err <= AUTO_JAKE_RELEASE_MPH) {
             // Two cases, one answer: the road is CLIMBING, where a hill
             // takes the speed off by itself and overspeed is the hill's to
             // eat; or the road is level and the truck is not running over its
