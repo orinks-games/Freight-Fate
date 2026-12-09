@@ -94,7 +94,7 @@ fn source_note(snapshot: &str, date: &str) -> String {
 fn unchecked_source(why: Option<&str>, osm_note: &str) -> String {
     let why = why.map_or_else(
         || "no clearance or posting list from the road's owner was read for this place".into(),
-        |w| format!("{w}"),
+        |w| w.to_string(),
     );
     format!("OpenStreetMap reading, not confirmed by agency data: {why}. {osm_note}")
 }
@@ -478,7 +478,6 @@ pub fn read_ways(pbfs: &[std::path::PathBuf]) -> Result<Vec<RestrictionWay>> {
 /// this read found, with the way that gave it.
 fn evidence_rows(
     id: &str,
-    road: &str,
     leg: &Value,
     line: &geo::LegLine,
     route: &Route,
@@ -487,6 +486,7 @@ fn evidence_rows(
     fates: &[Disposition],
 ) -> Vec<serde_json::Value> {
     let miles = leg_miles(leg);
+    let road = highway(leg);
     let mut out = Vec::new();
     let old = leg
         .get("corridor")
@@ -578,9 +578,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
         let regions = LegRegions::of(leg, line, &canadian);
         let fates = judge(&found, &id, &entries, |mi| regions.in_canada(mi));
         if args.value("report").is_some() {
-            report.extend(evidence_rows(
-                &id, &road, leg, line, &route, &near, &found, &fates,
-            ));
+            report.extend(evidence_rows(&id, leg, line, &route, &near, &found, &fates));
         }
         for (a, d) in found.iter().zip(&fates) {
             *tally.entry(d.name()).or_default() += 1;
