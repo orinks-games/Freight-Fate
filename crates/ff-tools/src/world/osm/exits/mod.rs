@@ -311,11 +311,13 @@ pub fn main(argv: &[String]) -> Result<i32> {
             &topo,
             &snapper,
             exits,
-            &highway,
+            &record::LegRoad {
+                highway: &highway,
+                lang_at: &|mi| sign_language_at(leg, mi),
+            },
             &known,
             &sources,
             &mut ramp_counts,
-            &|mi| sign_language_at(leg, mi),
         );
         let merged = record::merge(
             &old,
