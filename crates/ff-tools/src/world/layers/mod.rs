@@ -32,6 +32,7 @@
 
 pub mod border;
 pub mod bridges;
+pub mod exit_route_ways;
 pub mod exit_routes;
 pub mod features;
 pub mod hpms;
@@ -42,7 +43,9 @@ pub mod lanes_match;
 pub mod nbi;
 pub mod restrictions;
 pub mod stops;
+pub mod town_water;
 pub mod villages;
+pub mod water_drops;
 
 use std::collections::{HashMap, HashSet};
 use std::path::PathBuf;

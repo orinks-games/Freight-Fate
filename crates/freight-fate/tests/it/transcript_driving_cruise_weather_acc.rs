@@ -680,7 +680,7 @@ fn test_adaptive_cruise_caps_at_posted_limit() {
 
 #[test]
 fn test_adaptive_cruise_slows_before_large_limit_drop() {
-    let (mut harness, _drop_at) = a_limit_drop("ACC Drop", 0.4, 65.0, 40.0);
+    let (mut harness, _drop_at) = a_limit_drop("ACC Drop", 0.15, 65.0, 40.0);
     press(&mut harness, Key::E, None);
     harness.with_drive(|d, _| {
         d.truck_mut().transmission.gear = 10;
@@ -718,7 +718,7 @@ fn test_adaptive_cruise_easing_preannounces_the_capped_target() {
     // here, since this is a plain drop, not a restricted zone), not the raw
     // posted number -- pre-announcing that raw number instead would silence an
     // arrival confirmation cruise never actually spoke.
-    let (mut harness, _drop_at) = a_limit_drop("ACC Preannounce", 0.4, 65.0, 40.0);
+    let (mut harness, _drop_at) = a_limit_drop("ACC Preannounce", 0.15, 65.0, 40.0);
     press(&mut harness, Key::E, None);
     harness.with_drive(|d, _| {
         d.truck_mut().transmission.gear = 10;
@@ -1041,7 +1041,7 @@ fn test_cruise_eases_to_the_taper_speed_first_then_the_work_zone_at_the_barrels(
     // Down to 55 and inside braking distance of the barrels: the zone's.
     harness.with_drive(move |d, _| {
         d.truck_mut().velocity_mps = 24.6; // ~55 mph
-        d.trip.position_mi = barrels - 0.2;
+        d.trip.position_mi = barrels - 0.1;
     });
     assert_eq!(
         harness.with_drive(|d, ctx| d.restricted_zone_limit_ahead(ctx)),
