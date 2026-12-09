@@ -187,7 +187,7 @@
   },
   "ca_traffic_bake": {
     "kind": "read where a province publishes a placeable count table, assumed elsewhere",
-    "read_share": 0.393,
+    "read_share": 0.395,
     "provinces": {
       "Alberta": {
         "read_mi": 0.0,
@@ -203,7 +203,7 @@
       },
       "New Brunswick": {
         "read_mi": 1918.5,
-        "assumed_mi": 0.0
+        "assumed_mi": 2.1
       },
       "Northwest Territories": {
         "read_mi": 0.0,
@@ -214,8 +214,8 @@
         "assumed_mi": 918.6
       },
       "Ontario": {
-        "read_mi": 8427.8,
-        "assumed_mi": 95.6
+        "read_mi": 8607.8,
+        "assumed_mi": 106.5
       },
       "Prince Edward Island": {
         "read_mi": 199.1,

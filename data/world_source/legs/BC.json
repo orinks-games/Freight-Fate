@@ -161,7 +161,7 @@
             "highway": "Hwy 11 / SR 9 / SR 546 / SR 539",
             "lat": 49.001914,
             "lon": -122.266319,
-            "source": "U.S. Customs and Border Protection Sumas, Washington (3009), 103 Cherry Street, Sumas; no commercial hours stated on the CBP port page (https://www.cbp.gov/about/contact/ports/sumas-washington-3009, read 2026-11-22). Position read from OpenStreetMap node 1806234858 (Sumas Truck Border Crossing), OpenStreetMap planet file of 2026-11-16. Re-placed on the rerouted road by its own coordinates (0.03 mi off-route at closest approach)."
+            "source": "U.S. Customs and Border Protection Sumas, Washington (3009), 103 Cherry Street, Sumas; hours read as 24 hrs/day with 2 commercial vehicle lanes from the CBP border wait times API (https://bwt.cbp.gov/api/bwtnew, read 2026-12-09); the DHS report \"Land Ports of Entry Hours of Operation\" (CBP, 2024-01-16) agrees. Position read from OpenStreetMap node 1806234858 (Sumas Truck Border Crossing), OpenStreetMap planet file of 2026-11-16. Re-placed on the rerouted road by its own coordinates (0.03 mi off-route at closest approach)."
           }
         ],
         "grade_segments": [
@@ -17340,7 +17340,7 @@
             "highway": "Hwy 3 / Hwy 95 / US 95",
             "lat": 49.000114,
             "lon": -116.181724,
-            "source": "U.S. Customs and Border Protection Eastport, Idaho (3302); the CBP port page did not load from the cloud (https://www.cbp.gov/about/contact/ports/eastport-id-idaho-3302, tried 2026-11-22). Position read from OpenStreetMap node 9252146733 (Port of Entry - Eastport), OpenStreetMap planet file of 2026-11-16. Re-placed on the rerouted road by its own coordinates (0.00 mi off-route at closest approach)."
+            "source": "U.S. Customs and Border Protection Eastport, Idaho (3302); commercial hours 24 hours, 7 days a week, read from the DHS report \"Land Ports of Entry Hours of Operation\" (CBP, 2024-01-16), read 2026-12-09; the CBP port page says \"open 24-hours each day\". Position read from OpenStreetMap node 9252146733 (Port of Entry - Eastport), OpenStreetMap planet file of 2026-11-16. Re-placed on the rerouted road by its own coordinates (0.00 mi off-route at closest approach)."
           }
         ],
         "grade_segments": [
@@ -55026,15 +55026,6 @@
             "spoken": "Entering Summerland"
           },
           {
-            "name": "Naramata",
-            "at_mi": 31.7,
-            "off_mi": 2.09,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=village node 422207836, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing Naramata"
-          },
-          {
             "name": "Kickininee Provincial Park",
             "category": "national_park",
             "kind": "zone",
@@ -55625,15 +55616,6 @@
             "kind": "point",
             "source": "OpenStreetMap place=town node 5340041034, projected onto the leg's checked-in route geometry",
             "spoken": "Entering Lake Country"
-          },
-          {
-            "name": "Fintry",
-            "at_mi": 20.2,
-            "off_mi": 4.94,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=village node 9241326971, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing Fintry"
           },
           {
             "name": "Oyama",
@@ -69177,7 +69159,7 @@
             "highway": "Hwy 97 / US 97",
             "lat": 48.999886,
             "lon": -119.462756,
-            "source": "U.S. Customs and Border Protection Oroville, WA (3019), 33643 Hwy 97, Oroville; port hours not stated beyond placeholders on the CBP port page (https://www.cbp.gov/about/contact/ports/oroville-wa-washington-3019, read 2026-11-22). Position read from OpenStreetMap node 2371415382 (Port of Entry - Oroville), OpenStreetMap planet file of 2026-11-16. Re-placed on the rerouted road by its own coordinates (0.00 mi off-route at closest approach)."
+            "source": "U.S. Customs and Border Protection Oroville, WA (3019), 33643 Hwy 97, Oroville; commercial hours 24 hours, 7 days a week, read from the DHS report \"Land Ports of Entry Hours of Operation\" (CBP, 2024-01-16), read 2026-12-09; the CBP port page lists \"12:00 PM-12:00 PM\", its way of writing around the clock. Position read from OpenStreetMap node 2371415382 (Port of Entry - Oroville), OpenStreetMap planet file of 2026-11-16. Re-placed on the rerouted road by its own coordinates (0.00 mi off-route at closest approach)."
           }
         ],
         "grade_segments": [
@@ -71536,15 +71518,6 @@
             "lon": -119.63799,
             "spoken": "Entering Sun-Oka Beach Provincial Park",
             "source": "derived: name and category read from the OpenStreetMap tags of relation 2229886 (Sun-Oka Beach Provincial Park); placed at the first road vertex inside it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
-          },
-          {
-            "name": "Naramata",
-            "at_mi": 7.3,
-            "off_mi": 2.09,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=village node 422207836, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing Naramata"
           },
           {
             "name": "Summerland",
@@ -78674,15 +78647,6 @@
         "restrictions": [],
         "landmarks": [
           {
-            "name": "Metlakatla",
-            "at_mi": 0.6,
-            "off_mi": 4.88,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=village node 52556481, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing Metlakatla"
-          },
-          {
             "name": "Port Edward",
             "at_mi": 10.2,
             "off_mi": 2.36,
@@ -84892,15 +84856,6 @@
             "spoken": "Passing Swansea Point"
           },
           {
-            "name": "Eagle Bay",
-            "at_mi": 54.3,
-            "off_mi": 10.68,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=village node 1593251033, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing Eagle Bay"
-          },
-          {
             "name": "Blind Bay",
             "at_mi": 58.2,
             "off_mi": 11.97,
@@ -87183,15 +87138,6 @@
             "kind": "point",
             "source": "OpenStreetMap place=village node 1587287383, projected onto the leg's checked-in route geometry",
             "spoken": "Passing Blind Bay"
-          },
-          {
-            "name": "Eagle Bay",
-            "at_mi": 10.7,
-            "off_mi": 10.68,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=village node 1593251033, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing Eagle Bay"
           },
           {
             "name": "Swansea Point",
@@ -97287,15 +97233,6 @@
             "kind": "point",
             "source": "OpenStreetMap place=village node 33309325, projected onto the leg's checked-in route geometry",
             "spoken": "Passing Port Edward"
-          },
-          {
-            "name": "Metlakatla",
-            "at_mi": 91.4,
-            "off_mi": 4.88,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=village node 52556481, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing Metlakatla"
           }
         ],
         "hpms_terrain": {
@@ -108540,15 +108477,6 @@
             "kind": "point",
             "source": "OpenStreetMap place=village node 1380426533, projected onto the leg's checked-in route geometry",
             "spoken": "Passing Oyama"
-          },
-          {
-            "name": "Fintry",
-            "at_mi": 12.8,
-            "off_mi": 4.93,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=village node 9241326971, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing Fintry"
           },
           {
             "name": "Lake Country",

@@ -5,6 +5,7 @@
 
 use crate::data::world::World;
 use crate::sim::trip_models::{DESTINATION_EXIT_SCAN_WINDOW_MI, DESTINATION_LOCAL_APPROACH_MI};
+use crate::sim::trip_route_helpers::stop_offset_for_direction;
 
 use super::Trip;
 
@@ -59,9 +60,65 @@ pub fn destination_arrival(world: &World, trip: &Trip, include_past: bool) -> De
             phrase,
         },
         None => DestinationArrival::InTown {
-            at_mi: (trip.total_miles() - DESTINATION_LOCAL_APPROACH_MI).max(0.0),
+            at_mi: in_town_mile(world, trip),
         },
     }
+}
+
+/// How far past a customs booth or a toll plaza the delivery may leave the
+/// road, at the earliest: room to pull away from the stop.
+const PAST_BOOTH_MI: f64 = 0.1;
+
+/// Room past a bridge toll before the truck leaves the road, so the
+/// charged-toll line is spoken whole before the ramp line. At 0.1 mile the
+/// ramp line cut it on the Peace Bridge and it was said twice.
+const PAST_TOLL_MI: f64 = 0.3;
+
+/// The first route mile where the truck may leave the road for town: just
+/// past the last customs booth, or a little farther past a bridge toll on a
+/// final leg that crosses the border (the Peace Bridge collects at the Fort
+/// Erie plaza, past its customs booth). Tolls on other legs are left out: a
+/// ticket road collects at the exit the delivery takes.
+fn past_last_booth_mi(world: &World, trip: &Trip) -> Option<f64> {
+    let booths = trip
+        .border_booths
+        .iter()
+        .map(|booth| booth.at_mi + PAST_BOOTH_MI);
+    let route = &trip.route;
+    let country = |key: &str| world.cities.get(key).map(|c| c.country.as_str());
+    let final_crossing = route
+        .legs
+        .len()
+        .checked_sub(1)
+        .filter(|&i| country(&route.legs[i].a) != country(&route.legs[i].b));
+    let tolls = final_crossing.into_iter().flat_map(|i| {
+        let leg = &route.legs[i];
+        let forward = route.cities.get(i).map(String::as_str) == Some(leg.a.as_str());
+        let start = trip.leg_starts.get(i).copied().unwrap_or(0.0);
+        leg.toll_events()
+            .iter()
+            .filter(move |toll| toll.applies_to_direction(forward) && toll.amount > 0.0)
+            .map(move |toll| {
+                start + stop_offset_for_direction(toll.at_mi, leg.miles, forward) + PAST_TOLL_MI
+            })
+    });
+    booths.chain(tolls).reduce(f64::max)
+}
+
+/// Where a trip with no signed exit near its end leaves the road: a mile
+/// short of the end, but never before the last customs booth or bridge toll
+/// (0.1 mile past a booth, 0.3 past a toll). A city a
+/// bridge from the border sits under a mile past its booth (Fort Erie is
+/// 0.8 miles past the Peace Bridge booth, Edmundston 1 mile past its own),
+/// and a delivery that left the road a mile out skipped customs and the
+/// bridge toll.
+pub fn in_town_mile(world: &World, trip: &Trip) -> f64 {
+    let total = trip.total_miles();
+    let mut at_mi = (total - DESTINATION_LOCAL_APPROACH_MI).max(0.0);
+    if let Some(past) = past_last_booth_mi(world, trip) {
+        at_mi = at_mi.max(past.min(total));
+    }
+    at_mi
 }
 
 /// The winning destination exit on a trip, off the trip alone.
@@ -96,7 +153,10 @@ pub fn scan_destination_exit(
         .iter()
         .map(|c| world.spoken_city(c, Some(false)))
         .collect();
-    let scan_floor = trip.total_miles() - DESTINATION_EXIT_SCAN_WINDOW_MI;
+    // No exit before the last customs booth: the booth stands past the
+    // line, so the line alone (below) lets an exit between the two win.
+    let scan_floor = (trip.total_miles() - DESTINATION_EXIT_SCAN_WINDOW_MI)
+        .max(past_last_booth_mi(world, trip).unwrap_or(f64::NEG_INFINITY));
     // (legs from the end, distance from the leg's destination end, whether
     // the sign does NOT name the destination, route mile, label, phrase)
     let mut candidates: Vec<(usize, f64, bool, f64, String, String)> = Vec::new();

@@ -16,10 +16,8 @@
 
 use ff_core::sim::trip::Trip;
 
-use crate::states::driving_core::{
-    DESTINATION_EXIT_BEFORE_END_MI, EXIT_WARNING_REAL_S, EXIT_WINDOW_MAX_MI, EXIT_WINDOW_MI,
-};
-use crate::states::driving_events::destination_exit::scan_destination_exit;
+use crate::states::driving_core::{EXIT_WARNING_REAL_S, EXIT_WINDOW_MAX_MI, EXIT_WINDOW_MI};
+use crate::states::driving_events::destination_exit::{in_town_mile, scan_destination_exit};
 
 use super::{lead_for_seconds, Hit, DEFAULT_LEAD_MI, LEAD_REAL_SECONDS};
 
@@ -48,7 +46,7 @@ pub fn destination_hits(trip: &mut Trip, origin: &str, destination: &str) -> Vec
             (at_mi, format!("destination exit: {named}"), true)
         }
         None => (
-            0.0f64.max(total - DESTINATION_EXIT_BEFORE_END_MI),
+            in_town_mile(world, trip),
             "destination exit (end of route, no signed interchange)".to_string(),
             false,
         ),

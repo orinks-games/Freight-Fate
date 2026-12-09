@@ -1039,15 +1039,6 @@
             "source": "derived: name and category read from the OpenStreetMap tags of relation 10401689 (Niawiakum River Natural Area Preserve); placed at the first road vertex inside it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           },
           {
-            "name": "Ocean Park",
-            "at_mi": 49.7,
-            "off_mi": 7.7,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=town node 150967444, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing Ocean Park"
-          },
-          {
             "name": "South Nemah Natural Resources Conservation Area",
             "category": "wilderness",
             "kind": "zone",
@@ -2281,7 +2272,7 @@
             "highway": "Hwy 11 / SR 9 / SR 546 / SR 539",
             "lat": 49.001914,
             "lon": -122.266319,
-            "source": "U.S. Customs and Border Protection Sumas, Washington (3009), 103 Cherry Street, Sumas; no commercial hours stated on the CBP port page (https://www.cbp.gov/about/contact/ports/sumas-washington-3009, read 2026-11-22). Position read from OpenStreetMap node 1806234858 (Sumas Truck Border Crossing), OpenStreetMap planet file of 2026-11-16. Re-placed on the rerouted road by its own coordinates (0.06 mi off-route at closest approach)."
+            "source": "U.S. Customs and Border Protection Sumas, Washington (3009), 103 Cherry Street, Sumas; hours read as 24 hrs/day with 2 commercial vehicle lanes from the CBP border wait times API (https://bwt.cbp.gov/api/bwtnew, read 2026-12-09); the DHS report \"Land Ports of Entry Hours of Operation\" (CBP, 2024-01-16) agrees. Position read from OpenStreetMap node 1806234858 (Sumas Truck Border Crossing), OpenStreetMap planet file of 2026-11-16. Re-placed on the rerouted road by its own coordinates (0.06 mi off-route at closest approach)."
           },
           {
             "name": "Abbotsford-Huntingdon Port of Entry",
@@ -19636,24 +19627,6 @@
             "lat": 47.69015,
             "lon": -122.89897,
             "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 302898259 (Dosewallips River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
-          },
-          {
-            "name": "Silverdale",
-            "at_mi": 58.97,
-            "off_mi": 10.44,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=town node 111243636, projected onto the leg's OpenRouteService driving-hgv route",
-            "spoken": "Passing Silverdale"
-          },
-          {
-            "name": "Erlands Point-Kitsap Lake",
-            "at_mi": 59.31,
-            "off_mi": 10.74,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=village node 111230515, projected onto the leg's OpenRouteService driving-hgv route",
-            "spoken": "Passing Erlands Point-Kitsap Lake"
           },
           {
             "name": "Hoodsport",
@@ -68379,7 +68352,7 @@
             "highway": "Hwy 97 / US 97",
             "lat": 48.999886,
             "lon": -119.462756,
-            "source": "U.S. Customs and Border Protection Oroville, WA (3019), 33643 Hwy 97, Oroville; port hours not stated beyond placeholders on the CBP port page (https://www.cbp.gov/about/contact/ports/oroville-wa-washington-3019, read 2026-11-22). Position read from OpenStreetMap node 2371415382 (Port of Entry - Oroville), OpenStreetMap planet file of 2026-11-16. Re-placed on the rerouted road by its own coordinates (0.04 mi off-route at closest approach)."
+            "source": "U.S. Customs and Border Protection Oroville, WA (3019), 33643 Hwy 97, Oroville; commercial hours 24 hours, 7 days a week, read from the DHS report \"Land Ports of Entry Hours of Operation\" (CBP, 2024-01-16), read 2026-12-09; the CBP port page lists \"12:00 PM-12:00 PM\", its way of writing around the clock. Position read from OpenStreetMap node 2371415382 (Port of Entry - Oroville), OpenStreetMap planet file of 2026-11-16. Re-placed on the rerouted road by its own coordinates (0.04 mi off-route at closest approach)."
           },
           {
             "name": "Osoyoos Port of Entry",
