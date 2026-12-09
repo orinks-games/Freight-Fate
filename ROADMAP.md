@@ -529,11 +529,15 @@ bookmarks usable.
       near Mount Sterling, the Trans-Canada west of Brandon, US 287 near
       Amarillo). The game falls back to the leg's own count there. Fill
       them from HPMS or a provincial source, labelled as such.
-- [ ] (Found along the way) Routes on carpool, express and toll-plaza
-      roadways (2026-12-09): 35 short one-lane pieces sit on roadways the
+- [ ] (Found along the way) Routes on express and connector roadways
+      (2026-12-09): about 30 short one-lane pieces sit on roadways the
       route takes where HPMS counts two or more each way (TEXpress, I 25
-      Express, Katy Tollway, toll-plaza roadways, business routes). The
-      lanes are read right; the route choice is the question (brief 3).
+      Express, Katy Tollway, business routes, and the Chicago Skyway, Ohio
+      Turnpike and Berkshire connectors and New Jersey Turnpike roadways,
+      which pass no toll booth or gantry). The lanes are read right; the
+      route choice is the question (brief 3). Toll plazas read as the road
+      since 2026-12-09, except the Reagan Tollway plaza near Aurora, whose
+      roadway passes 26 m from its gantry rather than through it.
 - [ ] (Found along the way) 49 non-interstate legs with no divided flag
       fall back to the leg's two lanes a side over about 390 miles with no
       lane segment. That count comes from the traffic-volume bake, which
