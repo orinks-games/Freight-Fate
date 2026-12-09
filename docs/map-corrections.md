@@ -70,6 +70,39 @@ When a refresh offers a new value and the check refuses it, add a record
 with `verdict` set to `rejected`. Our value stays in `mph`. The refused
 reading goes in `replaced`. The command keeps our value on that span.
 
+## A flag from the monthly refresh
+
+`cargo tools osm-refresh` re-reads the map's layers from one OpenStreetMap
+cut, then compares the new map with the old one, leg by leg. Each change
+it does not trust becomes a flag with an id. The report lists every flag
+under its rule. A flag on a span a ledger already holds is marked pinned
+and needs nothing.
+
+Each open flag on a blocking rule fails the run. Settle it this way:
+
+1. Check the new value against the owning agency, as above.
+2. Have a second person, or a second session, read the agency again. The
+   two readers must differ.
+3. Record the outcome:
+   - The agency gives the new value: add a ledger record, then run
+     `cargo tools osm-refresh resolve ID --as confirm --source "..." --reader A --second-reader B`.
+   - The agency disagrees: add a `rejected` ledger record where the layer
+     has a ledger, then run `resolve ID --as reject --reason "..."` with
+     both readers.
+   - No agency publishes the value: run `resolve ID --as no-source --reason "..." --reader A`.
+     The old value stays.
+4. Run `cargo tools osm-refresh gate --base REV`, with the commit before
+   the refresh as `REV`, until it passes.
+
+`resolve` writes `data/world_source/corrections/refresh_flags.jsonl`. The
+gate reads that file on every run. The same reading on the same stretch
+keeps its outcome next month. A different reading there is a new flag.
+`resolve ID --as reopen` puts a settled flag back to open.
+
+A report-only rule never fails a run. Its bar is not set yet. The first
+three refreshes record what it flags and how each flag ends, and the bar
+is set from that.
+
 ## What is never done
 
 - No limit is raised on a guess. A value goes up only on the agency's data.
