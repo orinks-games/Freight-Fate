@@ -40,9 +40,17 @@ fn base(var: &str) -> String {
 /// height as a clearance: Maine and the Maritimes tag `maxheight=4.1` on
 /// whole road networks (see `osm-restrictions`), which at 4.11 m leaves New
 /// Brunswick and Nova Scotia with no truck road at all.
-fn truck_options(height_m: Option<f64>) -> serde_json::Value {
+#[derive(Clone, Copy, Debug, Default)]
+pub struct TruckOptions {
+    pub height_m: Option<f64>,
+    /// Route through ways whose access tags would refuse the truck.
+    pub ignore_access: bool,
+}
+
+fn truck_options(options: TruckOptions) -> serde_json::Value {
     serde_json::json!({
-        "height": height_m.unwrap_or(4.11),
+        "height": options.height_m.unwrap_or(4.11),
+        "ignore_access": options.ignore_access,
         "width": 2.59,
         "length": 21.64,
         // 80,000 lb is 36.287 t, and a bridge tagged maxweight=40 st (40
@@ -138,7 +146,7 @@ pub fn route(
     start: (f64, f64),
     end: (f64, f64),
     via: &[(f64, f64)],
-    height_m: Option<f64>,
+    options: TruckOptions,
 ) -> Result<Option<Route>> {
     if via.len() + 2 > 10 {
         return Err("Valhalla routes at most 10 locations, endpoints included".into());
@@ -154,7 +162,7 @@ pub fn route(
     let body = serde_json::json!({
         "locations": locations,
         "costing": "truck",
-        "costing_options": {"truck": truck_options(height_m)},
+        "costing_options": {"truck": truck_options(options)},
         "directions_options": {"units": "miles"},
     });
     let Some(result) = post(&base("FF_VALHALLA_URL"), "/route", &body)? else {
