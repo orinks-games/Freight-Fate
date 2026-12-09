@@ -753,7 +753,18 @@ impl Catalog {
             };
             kept.push((k, silent));
         }
-        self.one_name_per_stretch(cands, spans, &mut kept);
+        let inside = self.one_name_per_stretch(cands, spans, &mut kept);
+        // A short water inside a long crossing keeps its sound inside the
+        // long one's span, so the long water is reached first from either
+        // end and its name is the one the crossing says.
+        let mut spans = spans.to_vec();
+        for (short, long) in inside {
+            let (lf, lt) = spans[long];
+            let (sf, st) = spans[short];
+            let from = sf.max(lf + INSIDE_MARGIN_MI);
+            let to = st.min(lt - INSIDE_MARGIN_MI);
+            spans[short] = if to > from { (from, to) } else { (from, from) };
+        }
         let mut rows: Vec<(f64, Value)> = kept
             .into_iter()
             .map(|(k, silent)| {
@@ -767,23 +778,35 @@ impl Catalog {
 
     /// Where named water spans cover the same stretch of road (overlapping
     /// by half the shorter or more), one says its name (director,
-    /// 2026-12-09). Two names for one water (French and English) keep the
-    /// English. Otherwise the smallest mapped area speaks and the waters
-    /// round it play silent (`enclosing`): Casco Bay over the Gulf of Maine.
-    /// A point inside a span (a tributary at a bridge) is not a span and
-    /// keeps its own line.
+    /// 2026-12-09). When the overlap is half the LONGER span or more, the
+    /// two are one crossing: two names for one water (French and English)
+    /// keep the English, else the smallest mapped area speaks and the
+    /// waters round it play silent (`enclosing`): Casco Bay over the Gulf of
+    /// Maine. When it is less, a short water lies inside a long crossing:
+    /// the long one speaks and the short one plays silent (`within`): Lake
+    /// Pontchartrain over the Bonnet Carré Spillway at LaPlace. A point
+    /// inside a span (a tributary at a bridge) is not a span and keeps its
+    /// own line.
     fn one_name_per_stretch(
         &self,
         cands: &[Candidate],
         spans: &[(f64, f64)],
         kept: &mut [(usize, Option<&'static str>)],
-    ) {
+    ) -> Vec<(usize, usize)> {
+        let mut inside = Vec::new();
         let overlap = |a: usize, b: usize| {
             let (af, at) = spans[a];
             let (bf, bt) = spans[b];
             let shorter = (at - af).min(bt - bf);
             shorter > 0.0 && at.min(bt) - af.max(bf) >= 0.5 * shorter
         };
+        // Whether the overlap covers half the longer span too: one crossing.
+        let one_crossing = |a: usize, b: usize| {
+            let (af, at) = spans[a];
+            let (bf, bt) = spans[b];
+            at.min(bt) - af.max(bf) >= 0.5 * (at - af).max(bt - bf)
+        };
+        let len = |k: usize| spans[k].1 - spans[k].0;
         let size = |k: usize| {
             let f = &self.water[cands[k].water];
             match (&f.area, cands[k].how) {
@@ -798,10 +821,30 @@ impl Catalog {
         let mut said: Vec<usize> = Vec::new();
         for i in speaking {
             let k = kept[i].0;
+            // A short water inside this long one, already said, goes quiet.
+            let within: Vec<usize> = said
+                .iter()
+                .copied()
+                .filter(|&j| {
+                    let o = kept[j].0;
+                    overlap(o, k) && !one_crossing(o, k) && len(o) < len(k)
+                })
+                .collect();
+            for j in within {
+                kept[j].1 = Some("within");
+                inside.push((kept[j].0, k));
+                said.retain(|&s| s != j);
+            }
             let Some(&j) = said.iter().find(|&&j| overlap(kept[j].0, k)) else {
                 said.push(i);
                 continue;
             };
+            if !one_crossing(kept[j].0, k) {
+                // This one is the short water inside a long crossing.
+                kept[i].1 = Some("within");
+                inside.push((k, kept[j].0));
+                continue;
+            }
             let (here, there) = (
                 &self.water[cands[k].water],
                 &self.water[cands[kept[j].0].water],
@@ -819,6 +862,7 @@ impl Catalog {
                 kept[i].1 = Some("enclosing");
             }
         }
+        inside
     }
 
     fn record(
@@ -899,6 +943,10 @@ impl Catalog {
         Value::Object(obj)
     }
 }
+
+/// How far inside a long crossing's ends a short water within it keeps its
+/// span: a hundredth of a mile, so the long water is always reached first.
+const INSIDE_MARGIN_MI: f64 = 0.01;
 
 /// Whether two names are one water's: the same words once kind words and
 /// French joining words are set aside ("Rivière Kouchibouguacis" and

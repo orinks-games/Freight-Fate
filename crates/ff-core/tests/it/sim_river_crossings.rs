@@ -173,3 +173,26 @@ fn every_water_onset_thunder_bay_to_fort_frances_is_named_at_20x() {
         &["Kashabowie River", "French River", "Seine River"],
     );
 }
+
+// I-10 at LaPlace crosses the Bonnet Carré Spillway inside its two miles
+// over Lake Pontchartrain (director, 2026-12-09): the lake is the crossing,
+// so its name is said driving either way, and the spillway plays silent.
+#[test]
+fn lake_pontchartrain_is_named_at_laplace_both_ways() {
+    for (from, to) in [
+        ("Baton Rouge", "New Orleans"),
+        ("New Orleans", "Baton Rouge"),
+    ] {
+        let (_, names) = water_and_names(from, to, 20.0);
+        assert!(
+            names
+                .iter()
+                .any(|(_, line)| line == "Crossing Lake Pontchartrain."),
+            "{from} to {to}: named {names:?}"
+        );
+        assert!(
+            !names.iter().any(|(_, line)| line.contains("Spillway")),
+            "{from} to {to}: named {names:?}"
+        );
+    }
+}

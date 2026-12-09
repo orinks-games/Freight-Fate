@@ -29,6 +29,7 @@
 //! | `Away`                | `Tick`, near nothing        | `Away`                | nothing |
 //! | `Over`, river `i`     | `Tick` near `i`             | `Over`, river `i`     | nothing |
 //! | `Over`, river `i`     | `Tick` near river `j`       | `Over`, river `j`     | nothing: the water runs on as one sound |
+//! | `Over`, no name said yet | `Tick` near water `j` with a line | `Over`, water `j` | `j`'s name: the first name the water has |
 //! | `Over`                | `Tick`, hold runs out       | `Away`                | nothing |
 //! | any                   | `Placed`                    | `Over` or `Away`      | nothing (a staged or resumed drive) |
 //!
@@ -109,6 +110,11 @@ pub struct RiverCrossing {
     pub river: Option<usize>,
     /// The last river whose name was said.
     pub last_named: Option<usize>,
+    /// A name (or a bridge's own line) has been said since the water came
+    /// on. Water that starts with no line, then runs into a named lake,
+    /// says the lake (director, 2026-12-09: Lake Pontchartrain westbound at
+    /// LaPlace, after an unnamed pond).
+    pub named_over: bool,
 }
 
 /// The water whose span lies within [`RIVER_SPAN_MI`] of `at_mi`, nearest
@@ -156,6 +162,8 @@ impl RiverCrossing {
                     water,
                     river: near.or(self.river),
                     last_named: self.last_named,
+                    // A staged or resumed drive in the water says nothing.
+                    named_over: water.is_over(),
                 };
                 (state, None)
             }
@@ -170,6 +178,12 @@ impl RiverCrossing {
                     near: near.is_some() || water_bridge,
                 });
                 let mut state = RiverCrossing { water, ..self };
+                if !water.is_over() {
+                    state.named_over = false;
+                } else if !self.water.is_over() && near.is_none() {
+                    // Onto a water bridge: the bridge says its own line.
+                    state.named_over = true;
+                }
                 let Some(i) = near else {
                     return (state, None);
                 };
@@ -178,13 +192,15 @@ impl RiverCrossing {
                 }
                 state.river = Some(i);
                 let call = if rivers[i].under_bridge {
+                    state.named_over = true;
                     RiverCall::Withheld(i, Withheld::Bridge)
-                } else if self.water.is_over() {
+                } else if self.water.is_over() && self.named_over {
                     RiverCall::Withheld(i, Withheld::MergedWater)
                 } else if rivers[i].spoken.is_empty() {
                     RiverCall::Withheld(i, Withheld::NoLine)
                 } else {
                     state.last_named = Some(i);
+                    state.named_over = true;
                     RiverCall::Say(i)
                 };
                 (state, Some(call))
@@ -387,6 +403,32 @@ mod tests {
         assert_eq!((call, s.river), (None, Some(0)));
         let (_, call) = s.next(tick(0.1, 12.1), &water);
         assert_eq!(call, None);
+    }
+
+    #[test]
+    fn water_with_no_line_hands_its_sound_to_the_first_name() {
+        // Westbound at LaPlace: an unnamed pond, then Lake Pontchartrain
+        // inside the pond's hold. The lake is the first name the water has.
+        let water = vec![
+            lake(20.0, 20.4, "", ""),
+            lake(
+                21.0,
+                23.2,
+                "Lake Pontchartrain",
+                "Crossing Lake Pontchartrain.",
+            ),
+            river(23.25, "Bayou", false),
+        ];
+        let s = RiverCrossing::default();
+        let (s, call) = s.next(tick(0.1, 20.1), &water);
+        assert_eq!(call, Some(RiverCall::Withheld(0, Withheld::NoLine)));
+        assert!(!s.named_over);
+        let (s, call) = s.next(tick(0.5, 21.0), &water);
+        assert!(s.water.is_over());
+        assert_eq!(call, Some(RiverCall::Say(1)));
+        // Once named, the next water in the same sound is merged.
+        let (_, call) = s.next(tick(0.5, 23.25), &water);
+        assert_eq!(call, Some(RiverCall::Withheld(2, Withheld::MergedWater)));
     }
 
     #[test]

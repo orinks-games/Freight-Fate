@@ -142,3 +142,40 @@ fn no_open_sea_or_bracket_is_spoken() {
         }
     }
 }
+
+/// At LaPlace, I-10 runs over Lake Pontchartrain for about two miles and
+/// crosses the Bonnet Carré Spillway inside that stretch: the lake is the
+/// crossing and says its name; the spillway plays silent (`within`). A leg
+/// is driven both ways on one record, so each leg is checked once.
+#[test]
+fn lake_pontchartrain_is_named_at_laplace() {
+    for (a, b) in [
+        ("baton_rouge_la_us", "new_orleans_la_us"),
+        ("lafayette_la_us", "new_orleans_la_us"),
+        ("hammond_la_us", "new_orleans_la_us"),
+        ("jackson_ms_us", "new_orleans_la_us"),
+    ] {
+        let leg = world()
+            .legs
+            .iter()
+            .find(|l| l.a == a && l.b == b)
+            .unwrap_or_else(|| panic!("no leg {a}:{b}"));
+        let marks = leg.landmarks();
+        let lake = marks
+            .iter()
+            .find(|lm| lm.is_water() && lm.name == "Lake Pontchartrain")
+            .unwrap_or_else(|| panic!("{a}:{b} has no Lake Pontchartrain"));
+        assert!(lake.silent.is_empty(), "{a}:{b} lake is {}", lake.silent);
+        assert_eq!(lake.spoken, "Crossing Lake Pontchartrain");
+        let spillway = marks
+            .iter()
+            .find(|lm| lm.is_water() && lm.name == "Bonnet Carré Spillway")
+            .unwrap_or_else(|| panic!("{a}:{b} has no Bonnet Carré Spillway"));
+        assert_eq!(spillway.silent, "within", "{a}:{b}");
+        assert!(
+            spillway.at_mi >= lake.at_mi && spillway.at_mi <= lake.to_mi,
+            "{a}:{b} spillway at {} is outside the lake",
+            spillway.at_mi
+        );
+    }
+}

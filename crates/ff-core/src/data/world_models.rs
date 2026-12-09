@@ -752,7 +752,8 @@ impl Default for TrafficVolumeSample {
 /// said, else why it is not (`unnamed`; `named_before`: a later
 /// crossing of water already named on the leg, or a second name for the
 /// same water; `enclosing`: a smaller named water on the same stretch says
-/// the name; `open_sea`: a gulf, sea or ocean, which is never named):
+/// the name; `within`: a short water inside a longer named crossing, which
+/// says the name; `open_sea`: a gulf, sea or ocean, which is never named):
 /// such water still plays its sound. Every other landmark leaves the three
 /// at their defaults.
 #[derive(Debug, Clone, PartialEq, Default)]
