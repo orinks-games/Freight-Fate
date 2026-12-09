@@ -209,6 +209,7 @@
 - **Unnamed truck lots are named for the nearest town.** Lots near Pembina and Nanton no longer carry the name of a distant city.
 - **Two Yukon fuel stops carry their real names.** They are 1202 Motor Inn at Beaver Creek and Talbot Arm Motel at Destruction Bay.
 - **Interstates no longer narrow to one lane where the real road keeps two.** The truck stays in its lane there.
+- **Cruise no longer slows for a lower speed limit miles before the sign.** It reaches the new speed a few seconds ahead of it.
 - **Cruise no longer turns the engine brake on for short dips on gentle or level road.** It still comes on for long descents. (Reported by Armstrong25)
 - **The automatic engine brake stays off when armed at cruising speed on mild grades or when cruise slows for lower limits on flats.**
 - **Interstate routes hold highway speed past towns.** The limit no longer drops to 25 or 30 at a city, before the receiver's exit, or mid-route.
