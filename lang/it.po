@@ -11582,9 +11582,6 @@ msgstr "carburante sfuso"
 msgid "liquid food products"
 msgstr "prodotti alimentari liquidi"
 
-msgid "intermodal container chassis"
-msgstr "telai per container intermodali"
-
 msgid "48-foot turnpike doubles freight"
 msgstr "carichi in doppio rimorchio da 48 piedi sulla turnpike"
 
@@ -12214,29 +12211,27 @@ msgstr ""
 "Questa copia del gioco non può aprire questa carriera. Usa una versione "
 "pubblicata di Freight Fate."
 
-#. placeholders: {reason}
-#. one sentence of a longer line
-msgid "The career file could not be verified: {reason}."
-msgstr "Non è stato possibile verificare il file della carriera: {reason}."
-
-#. placeholders: {reason}
-msgid ""
-"The career file could not be verified: {reason}. Under Online, restore a "
-"cloud backup."
-msgstr ""
-"Non è stato possibile verificare il file della carriera: {reason}. In "
-"Online, ripristina un backup nel cloud."
-
-#. one sentence of a longer line
-msgid "Under Online, restore a cloud backup."
-msgstr "In Online, ripristina un backup nel cloud."
-
 msgid ""
 "The career file was left unchanged. Try again; if it still fails, use "
 "Report a problem."
 msgstr ""
 "Il file della carriera non è stato modificato. Riprova; se non funziona "
 "ancora, usa Segnala un problema."
+
+msgid ""
+"This career was saved by version 1.9.5 or earlier, or was edited, and "
+"cannot be verified. Under Online, restore a cloud backup."
+msgstr ""
+"Questa carriera è stata salvata dalla versione 1.9.5 o precedente, oppure è "
+"stata modificata, e non può essere verificata. In Online, ripristina un "
+"backup nel cloud."
+
+msgid ""
+"This career file does not match what the game saved and cannot be verified. "
+"Under Online, restore a cloud backup."
+msgstr ""
+"Questo file della carriera non corrisponde a ciò che il gioco ha salvato e "
+"non può essere verificato. In Online, ripristina un backup nel cloud."
 
 msgid "This build cannot replace a sealed career. Use the released game."
 msgstr ""
@@ -53040,6 +53035,22 @@ msgstr "{count} centimetri"
 
 msgid "{count} centimeter"
 msgstr "{count} centimetro"
+
+#~ msgid "intermodal container chassis"
+#~ msgstr "telai per container intermodali"
+
+#~ msgid "The career file could not be verified: {reason}."
+#~ msgstr "Non è stato possibile verificare il file della carriera: {reason}."
+
+#~ msgid ""
+#~ "The career file could not be verified: {reason}. Under Online, restore a "
+#~ "cloud backup."
+#~ msgstr ""
+#~ "Non è stato possibile verificare il file della carriera: {reason}. In "
+#~ "Online, ripristina un backup nel cloud."
+
+#~ msgid "Under Online, restore a cloud backup."
+#~ msgstr "In Online, ripristina un backup nel cloud."
 
 #~ msgid "inert"
 #~ msgstr "inerte"
