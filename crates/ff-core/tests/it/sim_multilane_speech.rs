@@ -225,8 +225,13 @@ fn test_lane_change_callouts_widen_and_narrow() {
     // point of the cap rather than a loss: "widens to four lanes" named a lane
     // the driver cannot be placed in, because lane_label has three names. The
     // remaining callout is the one a driver can act on.
+    //
+    // The 2026-12-09 lane re-read (the road way the route follows) moved the
+    // last narrowing from mile 14.8 to mile 12.0, three lanes your side out
+    // of the city to two; a callout is spoken only within a mile of its
+    // boundary, so the sample after it moved with it.
     let mut trip = city_trip(&["Albuquerque", "Gallup"]); // capped: 3 -> 2
-    let msgs = lane_callouts(&mut trip, &[4.0, 6.0, 11.0, 15.0, 40.0]);
+    let msgs = lane_callouts(&mut trip, &[4.0, 6.0, 11.0, 12.5, 40.0]);
     assert!(
         msgs.iter().any(|m| m.contains("Down to two lanes")),
         "{msgs:?}"

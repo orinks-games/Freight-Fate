@@ -83,6 +83,7 @@ mod sim_exit_decompression;
 mod sim_facility_approaches;
 mod sim_interchanges;
 mod sim_lane_straighten;
+mod sim_limit_baseline;
 mod sim_limit_lookahead;
 mod sim_live_road_reports;
 mod sim_maxspeed;
