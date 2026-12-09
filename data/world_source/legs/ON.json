@@ -14207,7 +14207,7 @@
       "to": "prescott_on_ca",
       "miles": 14,
       "highway": "Hwy 401",
-      "terrain": "flat",
+      "terrain": "hills",
       "divided": true,
       "stops": [],
       "corridor": {
@@ -14229,99 +14229,106 @@
         "elevation_samples": [
           {
             "at_mi": 0.0,
-            "elevation_ft": 285.4,
-            "source": "Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "elevation_ft": 278.2,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
           },
           {
             "at_mi": 14.0,
-            "elevation_ft": 265.7,
-            "source": "Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "elevation_ft": 266.5,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
           }
         ],
         "grade_segments": [
           {
             "start_mi": 0.0,
             "end_mi": 0.3,
-            "avg_grade_pct": 1.47,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "avg_grade_pct": 1.89,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           },
           {
             "start_mi": 0.3,
-            "end_mi": 1.1,
-            "avg_grade_pct": 0.93,
+            "end_mi": 0.6,
+            "avg_grade_pct": -1.59,
             "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 0.6,
+            "end_mi": 1.1,
+            "avg_grade_pct": 2.04,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           },
           {
             "start_mi": 1.1,
             "end_mi": 3.0,
-            "avg_grade_pct": -0.07,
+            "avg_grade_pct": -0.08,
             "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           },
           {
             "start_mi": 3.0,
-            "end_mi": 4.2,
-            "avg_grade_pct": 0.0,
+            "end_mi": 3.6,
+            "avg_grade_pct": 1.85,
             "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 3.6,
+            "end_mi": 3.9,
+            "avg_grade_pct": -1.42,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 3.9,
+            "end_mi": 4.2,
+            "avg_grade_pct": -2.16,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           },
           {
             "start_mi": 4.2,
-            "end_mi": 7.6,
-            "avg_grade_pct": -0.0,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 7.6,
-            "end_mi": 7.8,
-            "avg_grade_pct": 1.69,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 7.8,
             "end_mi": 11.4,
-            "avg_grade_pct": 0.0,
+            "avg_grade_pct": 0.08,
             "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           },
           {
             "start_mi": 11.4,
             "end_mi": 11.7,
-            "avg_grade_pct": -1.64,
+            "avg_grade_pct": -1.97,
             "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           },
           {
             "start_mi": 11.7,
             "end_mi": 12.0,
-            "avg_grade_pct": -0.19,
+            "avg_grade_pct": -0.32,
             "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           },
           {
             "start_mi": 12.0,
             "end_mi": 12.3,
-            "avg_grade_pct": -2.05,
+            "avg_grade_pct": -1.71,
             "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           },
           {
             "start_mi": 12.3,
             "end_mi": 13.8,
-            "avg_grade_pct": 0.13,
+            "avg_grade_pct": 0.1,
             "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           },
           {
             "start_mi": 13.8,
             "end_mi": 14.0,
-            "avg_grade_pct": -2.89,
+            "avg_grade_pct": -2.8,
             "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           }
         ],
         "state_miles": [
@@ -14570,10 +14577,10 @@
           }
         ],
         "hpms_terrain": {
-          "type": 1,
-          "name": "level",
+          "type": 2,
+          "name": "rolling",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national inventory like HPMS, so the class is the terrain the leg's own grade profile spends the most miles in (the reroute-enrich rule: sustained grade of 5 percent, or 4 percent with 1,000 ft of relief within 5 miles, is mountain; 1.5 percent or 400 ft of relief is hills; else flat), mapped flat to level, hills to rolling and mountain to mountainous. It reads the same elevation as the grade, so it is no independent check on it."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         }
       },
       "route_via": [
@@ -19599,7 +19606,7 @@
       "to": "massena_ny_us",
       "miles": 13,
       "highway": "Seaway International Bridge / NY-37",
-      "terrain": "flat",
+      "terrain": "hills",
       "stops": [],
       "border_crossing": {
         "id": "seaway_international_bridge",
@@ -19661,141 +19668,141 @@
         "elevation_samples": [
           {
             "at_mi": 0.0,
-            "elevation_ft": 187.0,
-            "source": "Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "elevation_ft": 189.9,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
           },
           {
             "at_mi": 13.0,
-            "elevation_ft": 210.0,
-            "source": "Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "elevation_ft": 213.4,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
           }
         ],
         "grade_segments": [
           {
             "start_mi": 0.0,
-            "end_mi": 1.9,
-            "avg_grade_pct": 0.01,
+            "end_mi": 1.5,
+            "avg_grade_pct": -0.07,
             "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 1.5,
+            "end_mi": 1.9,
+            "avg_grade_pct": 2.82,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           },
           {
             "start_mi": 1.9,
+            "end_mi": 2.2,
+            "avg_grade_pct": -0.89,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 2.2,
             "end_mi": 2.5,
-            "avg_grade_pct": -0.11,
+            "avg_grade_pct": -1.86,
             "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           },
           {
             "start_mi": 2.5,
-            "end_mi": 3.1,
-            "avg_grade_pct": -1.12,
+            "end_mi": 3.4,
+            "avg_grade_pct": 0.55,
             "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           },
           {
-            "start_mi": 3.1,
+            "start_mi": 3.4,
             "end_mi": 3.6,
-            "avg_grade_pct": 1.26,
+            "avg_grade_pct": -1.54,
             "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           },
           {
             "start_mi": 3.6,
             "end_mi": 5.5,
-            "avg_grade_pct": -0.06,
+            "avg_grade_pct": -0.11,
             "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           },
           {
             "start_mi": 5.5,
             "end_mi": 5.8,
-            "avg_grade_pct": 2.64,
+            "avg_grade_pct": 2.65,
             "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           },
           {
             "start_mi": 5.8,
-            "end_mi": 6.7,
-            "avg_grade_pct": 0.27,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 6.7,
-            "end_mi": 7.0,
-            "avg_grade_pct": -1.84,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 7.0,
             "end_mi": 8.3,
-            "avg_grade_pct": 0.46,
+            "avg_grade_pct": 0.1,
             "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           },
           {
             "start_mi": 8.3,
             "end_mi": 8.5,
-            "avg_grade_pct": -2.06,
+            "avg_grade_pct": -1.94,
             "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           },
           {
             "start_mi": 8.5,
             "end_mi": 9.1,
-            "avg_grade_pct": -0.18,
+            "avg_grade_pct": -0.23,
             "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           },
           {
             "start_mi": 9.1,
             "end_mi": 9.3,
-            "avg_grade_pct": 2.2,
+            "avg_grade_pct": 2.18,
             "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           },
           {
             "start_mi": 9.3,
             "end_mi": 9.6,
-            "avg_grade_pct": 1.26,
+            "avg_grade_pct": 1.04,
             "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           },
           {
             "start_mi": 9.6,
             "end_mi": 9.9,
-            "avg_grade_pct": -1.62,
+            "avg_grade_pct": -1.98,
             "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           },
           {
             "start_mi": 9.9,
             "end_mi": 12.1,
-            "avg_grade_pct": -0.21,
+            "avg_grade_pct": -0.09,
             "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           },
           {
             "start_mi": 12.1,
             "end_mi": 12.4,
-            "avg_grade_pct": 1.68,
+            "avg_grade_pct": 1.71,
             "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           },
           {
             "start_mi": 12.4,
             "end_mi": 12.8,
-            "avg_grade_pct": 0.36,
+            "avg_grade_pct": 0.48,
             "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           },
           {
             "start_mi": 12.8,
             "end_mi": 13.0,
-            "avg_grade_pct": -2.81,
+            "avg_grade_pct": -2.68,
             "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           }
         ],
         "state_miles": [
@@ -20011,10 +20018,10 @@
           }
         ],
         "hpms_terrain": {
-          "type": 1,
-          "name": "level",
+          "type": 2,
+          "name": "rolling",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national inventory like HPMS, so the class is the terrain the leg's own grade profile spends the most miles in (the reroute-enrich rule: sustained grade of 5 percent, or 4 percent with 1,000 ft of relief within 5 miles, is mountain; 1.5 percent or 400 ft of relief is hills; else flat), mapped flat to level, hills to rolling and mountain to mountainous. It reads the same elevation as the grade, so it is no independent check on it."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "pavement": {
           "surface": [
@@ -21701,81 +21708,53 @@
         "elevation_samples": [
           {
             "at_mi": 0.0,
-            "elevation_ft": 187.0,
-            "source": "Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "elevation_ft": 189.9,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
           },
           {
-            "at_mi": 25.28,
-            "elevation_ft": 278.9,
-            "source": "Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "at_mi": 25.08,
+            "elevation_ft": 273.6,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
           },
           {
-            "at_mi": 50.43,
-            "elevation_ft": 311.7,
-            "source": "Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "at_mi": 50.17,
+            "elevation_ft": 310.4,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
           },
           {
             "at_mi": 51.0,
-            "elevation_ft": 265.7,
-            "source": "Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "elevation_ft": 266.5,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
           }
         ],
         "grade_segments": [
           {
             "start_mi": 0.0,
-            "end_mi": 2.7,
-            "avg_grade_pct": 0.19,
+            "end_mi": 1.3,
+            "avg_grade_pct": 0.33,
             "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           },
           {
-            "start_mi": 2.7,
-            "end_mi": 3.1,
-            "avg_grade_pct": -1.83,
+            "start_mi": 1.3,
+            "end_mi": 1.5,
+            "avg_grade_pct": -1.98,
             "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           },
           {
-            "start_mi": 3.1,
-            "end_mi": 7.2,
-            "avg_grade_pct": 0.19,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 7.2,
-            "end_mi": 7.5,
-            "avg_grade_pct": 2.19,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 7.5,
-            "end_mi": 9.0,
-            "avg_grade_pct": 0.01,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 9.0,
-            "end_mi": 9.3,
-            "avg_grade_pct": 1.61,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 9.3,
+            "start_mi": 1.5,
             "end_mi": 50.8,
-            "avg_grade_pct": 0.0,
+            "avg_grade_pct": 0.04,
             "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           },
           {
             "start_mi": 50.8,
             "end_mi": 51.0,
-            "avg_grade_pct": -2.84,
+            "avg_grade_pct": -2.74,
             "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           }
         ],
         "state_miles": [
@@ -22455,7 +22434,7 @@
           "type": 1,
           "name": "level",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national inventory like HPMS, so the class is the terrain the leg's own grade profile spends the most miles in (the reroute-enrich rule: sustained grade of 5 percent, or 4 percent with 1,000 ft of relief within 5 miles, is mountain; 1.5 percent or 400 ft of relief is hills; else flat), mapped flat to level, hills to rolling and mountain to mountainous. It reads the same elevation as the grade, so it is no independent check on it."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         }
       },
       "rerouted": true
@@ -24504,7 +24483,7 @@
       "to": "buffalo_ny_us",
       "miles": 5,
       "highway": "QEW / I-190",
-      "terrain": "flat",
+      "terrain": "hills",
       "stops": [],
       "border_crossing": {
         "id": "peace_bridge",
@@ -24566,50 +24545,50 @@
         "elevation_samples": [
           {
             "at_mi": 0.0,
-            "elevation_ft": 623.4,
-            "source": "Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "elevation_ft": 621.1,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
           },
           {
             "at_mi": 5.0,
-            "elevation_ft": 597.1,
-            "source": "Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "elevation_ft": 595.8,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
           }
         ],
         "grade_segments": [
           {
             "start_mi": 0.0,
-            "end_mi": 1.6,
-            "avg_grade_pct": -0.16,
+            "end_mi": 1.3,
+            "avg_grade_pct": 0.24,
             "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           },
           {
-            "start_mi": 1.6,
+            "start_mi": 1.3,
             "end_mi": 1.9,
-            "avg_grade_pct": -2.27,
+            "avg_grade_pct": -1.72,
             "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           },
           {
             "start_mi": 1.9,
-            "end_mi": 2.6,
-            "avg_grade_pct": -0.34,
+            "end_mi": 2.9,
+            "avg_grade_pct": 1.05,
             "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           },
           {
-            "start_mi": 2.6,
+            "start_mi": 2.9,
             "end_mi": 3.2,
-            "avg_grade_pct": 0.72,
+            "avg_grade_pct": -3.05,
             "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           },
           {
             "start_mi": 3.2,
             "end_mi": 5.0,
-            "avg_grade_pct": 0.09,
+            "avg_grade_pct": 0.07,
             "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           }
         ],
         "state_miles": [
@@ -24923,10 +24902,10 @@
           }
         ],
         "hpms_terrain": {
-          "type": 1,
-          "name": "level",
+          "type": 2,
+          "name": "rolling",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national inventory like HPMS, so the class is the terrain the leg's own grade profile spends the most miles in (the reroute-enrich rule: sustained grade of 5 percent, or 4 percent with 1,000 ft of relief within 5 miles, is mountain; 1.5 percent or 400 ft of relief is hills; else flat), mapped flat to level, hills to rolling and mountain to mountainous. It reads the same elevation as the grade, so it is no independent check on it."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "pavement": {
           "surface": [
@@ -24991,50 +24970,22 @@
         "elevation_samples": [
           {
             "at_mi": 0.0,
-            "elevation_ft": 623.4,
-            "source": "Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "elevation_ft": 621.1,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
           },
           {
             "at_mi": 20.0,
-            "elevation_ft": 620.1,
-            "source": "Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "elevation_ft": 619.5,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
           }
         ],
         "grade_segments": [
           {
             "start_mi": 0.0,
-            "end_mi": 12.8,
-            "avg_grade_pct": -0.06,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 12.8,
-            "end_mi": 13.8,
-            "avg_grade_pct": -0.33,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 13.8,
-            "end_mi": 14.1,
-            "avg_grade_pct": 0.87,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 14.1,
-            "end_mi": 14.8,
-            "avg_grade_pct": 0.17,
-            "terrain": "mountain",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 14.8,
             "end_mi": 20.0,
-            "avg_grade_pct": 0.12,
+            "avg_grade_pct": -0.01,
             "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           }
         ],
         "state_miles": [
@@ -25395,7 +25346,7 @@
           "type": 1,
           "name": "level",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national inventory like HPMS, so the class is the terrain the leg's own grade profile spends the most miles in (the reroute-enrich rule: sustained grade of 5 percent, or 4 percent with 1,000 ft of relief within 5 miles, is mountain; 1.5 percent or 400 ft of relief is hills; else flat), mapped flat to level, hills to rolling and mountain to mountainous. It reads the same elevation as the grade, so it is no independent check on it."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         }
       },
       "rerouted": true
@@ -59839,78 +59790,50 @@
         "elevation_samples": [
           {
             "at_mi": 0.0,
-            "elevation_ft": 620.1,
-            "source": "Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "elevation_ft": 619.5,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
           },
           {
             "at_mi": 21.0,
-            "elevation_ft": 623.4,
-            "source": "Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "elevation_ft": 621.1,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
           }
         ],
         "grade_segments": [
           {
             "start_mi": 0.0,
-            "end_mi": 1.5,
-            "avg_grade_pct": 0.25,
+            "end_mi": 15.8,
+            "avg_grade_pct": -0.04,
             "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           },
           {
-            "start_mi": 1.5,
-            "end_mi": 2.1,
-            "avg_grade_pct": -0.47,
+            "start_mi": 15.8,
+            "end_mi": 16.1,
+            "avg_grade_pct": 1.56,
             "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           },
           {
-            "start_mi": 2.1,
-            "end_mi": 5.5,
-            "avg_grade_pct": -0.26,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 5.5,
-            "end_mi": 5.8,
-            "avg_grade_pct": -3.66,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 5.8,
-            "end_mi": 6.1,
-            "avg_grade_pct": -0.97,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 6.1,
-            "end_mi": 6.3,
-            "avg_grade_pct": 5.44,
-            "terrain": "mountain",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 6.3,
+            "start_mi": 16.1,
             "end_mi": 20.3,
-            "avg_grade_pct": 0.07,
+            "avg_grade_pct": 0.11,
             "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           },
           {
             "start_mi": 20.3,
             "end_mi": 20.5,
-            "avg_grade_pct": -1.55,
+            "avg_grade_pct": -1.63,
             "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           },
           {
             "start_mi": 20.5,
             "end_mi": 21.0,
-            "avg_grade_pct": 0.55,
+            "avg_grade_pct": 0.38,
             "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           }
         ],
         "state_miles": [
@@ -60266,7 +60189,7 @@
           "type": 1,
           "name": "level",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national inventory like HPMS, so the class is the terrain the leg's own grade profile spends the most miles in (the reroute-enrich rule: sustained grade of 5 percent, or 4 percent with 1,000 ft of relief within 5 miles, is mountain; 1.5 percent or 400 ft of relief is hills; else flat), mapped flat to level, hills to rolling and mountain to mountainous. It reads the same elevation as the grade, so it is no independent check on it."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         }
       },
       "rerouted": true
@@ -94818,7 +94741,7 @@
       "to": "brockville_on_ca",
       "miles": 15,
       "highway": "Hwy 401",
-      "terrain": "flat",
+      "terrain": "hills",
       "stops": [],
       "route_via": [
         {
@@ -94846,113 +94769,99 @@
         "elevation_samples": [
           {
             "at_mi": 0.0,
-            "elevation_ft": 265.7,
-            "source": "Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "elevation_ft": 266.5,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
           },
           {
             "at_mi": 15.0,
-            "elevation_ft": 285.4,
-            "source": "Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "elevation_ft": 278.2,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
           }
         ],
         "grade_segments": [
           {
             "start_mi": 0.0,
             "end_mi": 0.3,
-            "avg_grade_pct": 2.6,
+            "avg_grade_pct": 2.21,
             "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           },
           {
             "start_mi": 0.3,
-            "end_mi": 1.1,
-            "avg_grade_pct": 0.37,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 1.1,
-            "end_mi": 1.4,
-            "avg_grade_pct": -1.76,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 1.4,
             "end_mi": 2.3,
-            "avg_grade_pct": -0.01,
+            "avg_grade_pct": -0.05,
             "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           },
           {
             "start_mi": 2.3,
             "end_mi": 2.6,
-            "avg_grade_pct": 1.78,
+            "avg_grade_pct": 1.5,
             "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           },
           {
             "start_mi": 2.6,
             "end_mi": 3.0,
-            "avg_grade_pct": 0.2,
+            "avg_grade_pct": 0.46,
             "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           },
           {
             "start_mi": 3.0,
             "end_mi": 3.3,
-            "avg_grade_pct": 1.69,
+            "avg_grade_pct": 1.74,
             "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           },
           {
             "start_mi": 3.3,
-            "end_mi": 7.0,
-            "avg_grade_pct": -0.02,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 7.0,
-            "end_mi": 7.3,
-            "avg_grade_pct": -1.61,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 7.3,
             "end_mi": 10.8,
-            "avg_grade_pct": 0.01,
+            "avg_grade_pct": -0.08,
             "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           },
           {
             "start_mi": 10.8,
-            "end_mi": 12.0,
-            "avg_grade_pct": -0.0,
+            "end_mi": 11.1,
+            "avg_grade_pct": 2.16,
             "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 11.1,
+            "end_mi": 11.4,
+            "avg_grade_pct": 1.3,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 11.4,
+            "end_mi": 12.0,
+            "avg_grade_pct": -1.85,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           },
           {
             "start_mi": 12.0,
             "end_mi": 14.3,
-            "avg_grade_pct": -0.01,
+            "avg_grade_pct": -0.02,
             "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           },
           {
             "start_mi": 14.3,
             "end_mi": 14.6,
-            "avg_grade_pct": -1.85,
+            "avg_grade_pct": -1.7,
             "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           },
           {
             "start_mi": 14.6,
             "end_mi": 15.0,
-            "avg_grade_pct": -0.34,
+            "avg_grade_pct": -0.59,
             "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           }
         ],
         "state_miles": [
@@ -95226,10 +95135,10 @@
           }
         ],
         "hpms_terrain": {
-          "type": 1,
-          "name": "level",
+          "type": 2,
+          "name": "rolling",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national inventory like HPMS, so the class is the terrain the leg's own grade profile spends the most miles in (the reroute-enrich rule: sustained grade of 5 percent, or 4 percent with 1,000 ft of relief within 5 miles, is mountain; 1.5 percent or 400 ft of relief is hills; else flat), mapped flat to level, hills to rolling and mountain to mountainous. It reads the same elevation as the grade, so it is no independent check on it."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         }
       },
       "rerouted": true
@@ -95266,62 +95175,76 @@
         "elevation_samples": [
           {
             "at_mi": 0.0,
-            "elevation_ft": 265.7,
-            "source": "Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "elevation_ft": 266.5,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
           },
           {
-            "at_mi": 25.27,
-            "elevation_ft": 278.9,
-            "source": "Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "at_mi": 25.07,
+            "elevation_ft": 273.1,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
           },
           {
             "at_mi": 50.0,
-            "elevation_ft": 187.0,
-            "source": "Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "elevation_ft": 189.9,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
           }
         ],
         "grade_segments": [
           {
             "start_mi": 0.0,
             "end_mi": 0.3,
-            "avg_grade_pct": 2.64,
+            "avg_grade_pct": 2.25,
             "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           },
           {
             "start_mi": 0.3,
-            "end_mi": 43.1,
+            "end_mi": 41.0,
             "avg_grade_pct": -0.01,
             "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 41.0,
+            "end_mi": 41.3,
+            "avg_grade_pct": 1.57,
+            "terrain": "hills",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
+          },
+          {
+            "start_mi": 41.3,
+            "end_mi": 43.1,
+            "avg_grade_pct": -0.2,
+            "terrain": "flat",
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           },
           {
             "start_mi": 43.1,
             "end_mi": 43.4,
-            "avg_grade_pct": -2.23,
+            "avg_grade_pct": -2.0,
             "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           },
           {
             "start_mi": 43.4,
             "end_mi": 43.8,
-            "avg_grade_pct": 0.77,
+            "avg_grade_pct": 0.58,
             "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           },
           {
             "start_mi": 43.8,
             "end_mi": 44.1,
-            "avg_grade_pct": -2.38,
+            "avg_grade_pct": -1.58,
             "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           },
           {
             "start_mi": 44.1,
             "end_mi": 50.0,
             "avg_grade_pct": -0.14,
             "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           }
         ],
         "state_miles": [
@@ -95981,7 +95904,7 @@
           "type": 1,
           "name": "level",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national inventory like HPMS, so the class is the terrain the leg's own grade profile spends the most miles in (the reroute-enrich rule: sustained grade of 5 percent, or 4 percent with 1,000 ft of relief within 5 miles, is mountain; 1.5 percent or 400 ft of relief is hills; else flat), mapped flat to level, hills to rolling and mountain to mountainous. It reads the same elevation as the grade, so it is no independent check on it."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         }
       },
       "rerouted": true
@@ -96054,50 +95977,22 @@
         "elevation_samples": [
           {
             "at_mi": 0.0,
-            "elevation_ft": 265.7,
-            "source": "Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "elevation_ft": 266.5,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
           },
           {
             "at_mi": 10.0,
-            "elevation_ft": 275.6,
-            "source": "Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "elevation_ft": 281.5,
+            "source": "Read: Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side. This one is kept on the 25-mile grid."
           }
         ],
         "grade_segments": [
           {
             "start_mi": 0.0,
-            "end_mi": 0.3,
-            "avg_grade_pct": 0.89,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 0.3,
-            "end_mi": 0.6,
-            "avg_grade_pct": -1.82,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 0.6,
-            "end_mi": 5.6,
-            "avg_grade_pct": -0.02,
-            "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 5.6,
-            "end_mi": 5.8,
-            "avg_grade_pct": 2.9,
-            "terrain": "hills",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
-          },
-          {
-            "start_mi": 5.8,
             "end_mi": 10.0,
-            "avg_grade_pct": -0.03,
+            "avg_grade_pct": 0.02,
             "terrain": "flat",
-            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Read from Valhalla /height (its own DEM tileset over OpenStreetMap) at 0.1 mi spacing along the leg's checked-in route geometry."
+            "source": "Derived: rise over run between elevation samples 0.25 mi apart. Heights read from Natural Resources Canada MRDEM-30 terrain model (DTM, release of 2026-06-24, Open Government Licence - Canada) on 2026-12-09, every 0.1 mi along the leg's archived road; stretches OpenStreetMap (planet of 2026-11-30) tags as a bridge or tunnel, and lone readings more than 20 percent off both neighbours, are bridged by a straight line between the ground either side."
           }
         ],
         "state_miles": [
@@ -96309,7 +96204,7 @@
           "type": 1,
           "name": "level",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national inventory like HPMS, so the class is the terrain the leg's own grade profile spends the most miles in (the reroute-enrich rule: sustained grade of 5 percent, or 4 percent with 1,000 ft of relief within 5 miles, is mountain; 1.5 percent or 400 ft of relief is hills; else flat), mapped flat to level, hills to rolling and mountain to mountainous. It reads the same elevation as the grade, so it is no independent check on it."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "pavement": {
           "surface": [

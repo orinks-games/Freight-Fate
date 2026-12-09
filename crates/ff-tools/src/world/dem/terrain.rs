@@ -331,8 +331,11 @@ pub fn main(argv: &[String]) -> Result<i32> {
         "{changed} legs changed; classes {tally:?}; {missing} north legs had no profile and were \
          kept."
     );
-    run.world
-        .insert("dem_terrain_bake", meta(rolling, mountain, &tally));
+    // The record counts the whole map, so a run over a few legs leaves it.
+    if !only.is_some() {
+        run.world
+            .insert("dem_terrain_bake", meta(rolling, mountain, &tally));
+    }
     run.finish(args.flag("write"))
 }
 

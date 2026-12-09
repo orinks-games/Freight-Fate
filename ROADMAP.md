@@ -6785,11 +6785,11 @@ a carrier slice (owner, 2026-10-26).
       their HPMS class: 67 percent mean recall (64 on held-out halves),
       against 33 percent for the old grade-derived rule on the same legs.
       Relief reads the same both ways, so Watson Lake to Whitehorse is one
-      class each way. 394 legs (the 390 that start in Canada and four
-      Alaska legs that cross into it): 121 level, 193 rolling, 80
+      class each way. 404 legs (the 400 that start in Canada and four
+      Alaska legs that cross into it): 126 level, 198 rolling, 80
       mountainous; the leg's terrain word follows.
-- [ ] (Found along the way) The 18 legs filed in US shards that cross into
-      Canada (Blaine, Sweetgrass, Detroit and the like) still take the old
+- [ ] (Found along the way) The 22 legs filed in US shards that cross into
+      Canada (Blaine, Sweetgrass, Detroit, Buffalo and the like) still take the old
       grade-derived class and Valhalla grades; brief 7 covered the Canadian
       and Alaska shards only. Run `dem-profile` and `dem-terrain` on them.
 - [x] Stops on the BC, Yukon and Alaska legs (2026-11-22): 108 stops on 32
