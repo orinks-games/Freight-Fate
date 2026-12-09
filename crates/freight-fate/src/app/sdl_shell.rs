@@ -41,7 +41,7 @@ mod display;
 mod ios;
 mod tilt_sensor;
 #[cfg(target_os = "ios")]
-use ios::{install_touch_surface, next_gesture};
+use ios::{install_touch_surface, next_touch_event, TouchEvent};
 #[cfg(target_os = "ios")]
 pub(crate) use ios::{
     set_touch_haptics, set_touch_tuning, software_keyboard_shown, voice_over_running,
@@ -128,6 +128,8 @@ pub struct SdlShell {
     /// The raw fingers, for New gesture reading.
     #[cfg(target_os = "ios")]
     fingers: ios::SharedFingers,
+    #[cfg(target_os = "ios")]
+    custom_actions: (&'static [super::ios_actions::CustomAction], String),
     #[cfg(touch_screen)]
     keyboard_shown: bool,
     #[cfg(touch_screen)]
@@ -299,6 +301,8 @@ impl SdlShell {
             android_touch: super::android_touch::AndroidTouch::new(),
             #[cfg(target_os = "ios")]
             fingers: ios::SharedFingers::new(),
+            #[cfg(target_os = "ios")]
+            custom_actions: (&[], String::new()),
             #[cfg(touch_screen)]
             keyboard_shown: false,
             #[cfg(touch_screen)]
@@ -520,6 +524,19 @@ impl SdlShell {
         self.fingers.want(_on);
     }
 
+    #[cfg(target_os = "ios")]
+    pub(super) fn set_ios_custom_actions(
+        &mut self,
+        actions: &'static [super::ios_actions::CustomAction],
+        ctx: &super::GameContext,
+    ) {
+        let language = ctx.translator.language();
+        if self.custom_actions.0 != actions || self.custom_actions.1 != language {
+            ios::set_custom_actions(actions, ctx);
+            self.custom_actions = (actions, language.to_owned());
+        }
+    }
+
     /// This frame's motion sensor reading for tilt steering; `running` is
     /// the switch on with the app in the foreground, and without it the
     /// sensor stops.
@@ -545,15 +562,21 @@ impl SdlShell {
     /// lost focus (the app leaving the foreground) lets go of a held pedal.
     #[cfg(target_os = "ios")]
     fn with_touch(&mut self, mut events: Vec<InputEvent>) -> Vec<InputEvent> {
-        if events
+        let focus_lost = events
             .iter()
-            .any(|event| matches!(event, InputEvent::WindowFocusLost))
-        {
+            .any(|event| matches!(event, InputEvent::WindowFocusLost));
+        if focus_lost {
             self.touch.release_into(&mut events);
             self.fingers.cancel();
         }
-        while let Some(gesture) = next_gesture() {
-            events.extend(self.touch.handle(gesture).events);
+        while let Some(event) = next_touch_event() {
+            match event {
+                TouchEvent::Gesture(gesture) => events.extend(self.touch.handle(gesture).events),
+                TouchEvent::CustomAction(action) if !focus_lost => {
+                    events.push(InputEvent::IosCustomAction(action));
+                }
+                TouchEvent::CustomAction(_) => {}
+            }
         }
         self.fingers.read(&mut self.touch, &mut events);
         // The sound session's interruptions and lost outputs.

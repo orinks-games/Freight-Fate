@@ -261,6 +261,14 @@ impl DrivingState {
     }
 
     pub fn update_microsleep(&mut self, ctx: &mut GameContext, dt: f64) {
+        self.advance_microsleep(ctx, dt, false);
+    }
+
+    pub(crate) fn catch_microsleep_with_steering(&mut self, ctx: &mut GameContext) {
+        self.advance_microsleep(ctx, 0.0, true);
+    }
+
+    fn advance_microsleep(&mut self, ctx: &mut GameContext, dt: f64, steering_tap: bool) {
         if !self.nod.demands_driver() {
             return;
         }
@@ -276,7 +284,8 @@ impl DrivingState {
             let pad_reacted = ctx.controller.active()
                 && (ctx.controller.steering().abs() > 0.0 || ctx.controller.brake() > 0.05);
             let tapped_brake = ctx.settings.toggle_pedals && ctx.toggle_pedal == TogglePedal::Brake;
-            ctx.control_held(Action::SteerLeft)
+            steering_tap
+                || ctx.control_held(Action::SteerLeft)
                 || ctx.control_held(Action::SteerRight)
                 || ctx.control_held(Action::Brake)
                 || ctx.control_held(Action::EmergencyBrake)

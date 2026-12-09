@@ -487,6 +487,75 @@ fn toggle_pedals_selects_automatic_direction_without_a_hold_at_a_stop() {
 }
 
 #[test]
+fn ios_custom_actions_toggle_gas_releases_the_parking_brake_when_air_is_ready() {
+    use ff_core::sim::pedal_latch::TogglePedal;
+    use freight_fate::app::ios_actions::CustomAction::ToggleGas;
+    use freight_fate::states::base::State;
+
+    let mut app = TestApp::new();
+    app.ctx.settings.toggle_pedals = true;
+    let mut drive = a_drive(&mut app);
+    drive.trip.truck.start_engine();
+    drive.trip.truck.set_air_ready(true);
+    assert!(drive.trip.truck.parking_brake);
+
+    drive.handle_ios_custom_action(&mut app.ctx, ToggleGas);
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Gas);
+    assert!(!drive.trip.truck.parking_brake);
+}
+
+#[test]
+fn ios_custom_actions_toggle_gas_speaks_after_parking_brake_release_on_shared_voice() {
+    use freight_fate::app::ios_actions::CustomAction::ToggleGas;
+    use freight_fate::states::base::State;
+
+    let mut app = TestApp::new();
+    app.ctx.settings.toggle_pedals = true;
+    app.ctx.settings.sapi_events = false;
+    let mut drive = a_drive(&mut app);
+    drive.trip.truck.start_engine();
+    drive.trip.truck.set_air_ready(true);
+    app.clear_speech();
+
+    drive.handle_ios_custom_action(&mut app.ctx, ToggleGas);
+    let calls = app.main_calls();
+    assert!(
+        matches!(calls.as_slice(), [(brake, true), (gas, false)]
+            if brake.starts_with("Parking brake released.") && gas == "Gas latched."),
+        "{calls:?}"
+    );
+}
+
+#[test]
+fn ios_custom_actions_use_toggle_pedals_only_at_the_active_wheel() {
+    use ff_core::sim::pedal_latch::TogglePedal;
+    use freight_fate::app::ios_actions::CustomAction::*;
+    use freight_fate::device::force_phone;
+    use freight_fate::states::driving_pause_states::PauseMenuState;
+    let mut app = TestApp::new();
+    force_phone(true);
+    let d = a_drive(&mut app);
+    app.ctx.push_state_with(d, false);
+    let send = |app: &mut TestApp, action| app.handle_event(&InputEvent::IosCustomAction(action));
+    send(&mut app, ToggleGas);
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Released);
+    app.ctx.settings.toggle_pedals = true;
+    send(&mut app, ToggleGas);
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Gas);
+    send(&mut app, ToggleBrake);
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Brake);
+    send(&mut app, ToggleBrake);
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Released);
+    send(&mut app, ToggleGas);
+    send(&mut app, Pause);
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Released);
+    assert!(app.ctx.state().unwrap().borrow().as_any().is::<PauseMenuState>());
+    send(&mut app, ToggleGas);
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Released);
+    force_phone(false);
+}
+
+#[test]
 fn toggle_pedals_works_the_manual_clutch_for_direction_selection_at_a_stop() {
     let mut app = TestApp::new();
     let mut d = a_drive(&mut app);

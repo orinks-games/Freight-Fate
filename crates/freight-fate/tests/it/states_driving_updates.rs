@@ -375,6 +375,24 @@ fn test_reacting_to_a_microsleep_avoids_damage() {
 }
 
 #[test]
+fn ios_custom_actions_steering_catches_a_microsleep() {
+    use freight_fate::app::ios_actions::CustomAction::{SteerLeft, SteerRight};
+    use freight_fate::states::base::State;
+
+    let mut app = TestApp::new();
+    for action in [SteerLeft, SteerRight] {
+        let mut drive = a_drive(&mut app);
+        drive.trip.truck.velocity_mps = 30.0;
+        drive.begin_microsleep(&mut app.ctx);
+        assert!(drive.nod.demands_driver());
+
+        drive.handle_ios_custom_action(&mut app.ctx, action);
+        assert!(matches!(drive.nod.nod, Nod::Recovering { .. }));
+        assert!(drive.lane_change_target.is_none());
+    }
+}
+
+#[test]
 fn toggle_pedals_brake_tap_brakes_and_recovers_from_microsleep() {
     use ff_core::sim::pedal_latch::TogglePedal;
 

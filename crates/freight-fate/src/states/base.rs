@@ -99,6 +99,7 @@ pub enum InputEvent {
     /// A touch gesture on iPhone or iPad. The state takes it with
     /// [`State::handle_gesture`], or the app presses the key it stands for.
     Gesture(Gesture),
+    IosCustomAction(crate::app::ios_actions::CustomAction),
     /// A raw finger over the talking keyboard
     /// ([`ff_core::touch::keyboard`]), its position in fractions of the
     /// screen from the top left. Only a text field gets these, and only on
@@ -252,6 +253,13 @@ pub trait State: AsAny {
     /// the drive) has the app press the gesture's key instead.
     fn handle_gesture(&mut self, _ctx: &mut GameContext, _gesture: Gesture) -> bool {
         false
+    }
+
+    fn handle_ios_custom_action(
+        &mut self,
+        _ctx: &mut GameContext,
+        _action: crate::app::ios_actions::CustomAction,
+    ) {
     }
 
     /// A menu command a touch gesture ran on this screen, which the screen

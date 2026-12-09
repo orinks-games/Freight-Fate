@@ -333,6 +333,14 @@ impl State for SchoolDrivingState {
         self.drive.handle_gesture(ctx, gesture)
     }
 
+    fn handle_ios_custom_action(
+        &mut self,
+        ctx: &mut GameContext,
+        action: crate::app::ios_actions::CustomAction,
+    ) {
+        self.drive.handle_ios_custom_action(ctx, action);
+    }
+
     fn touch_controls_released(
         &mut self,
         ctx: &mut GameContext,
