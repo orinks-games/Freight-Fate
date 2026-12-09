@@ -19,6 +19,8 @@ const ALLOWED_KEYS: &[&str] = &[
     "lanes_forward",
     "lanes_backward",
     "oneway",
+    "lanes_sides",
+    "osm_way",
     "source",
 ];
 
@@ -114,6 +116,15 @@ fn test_lane_segments_are_well_formed() {
                     assert!((LANES_MIN..=LANES_MAX).contains(&v), "{leg_id}: {k}={v}");
                 }
             }
+            if let Some(sides) = s.get("lanes_sides") {
+                assert_eq!(sides, "leg", "{leg_id}: lanes_sides={sides:?}");
+            }
+            if let Some(way) = s.get("osm_way") {
+                assert!(
+                    way.as_i64().is_some_and(|w| w > 0),
+                    "{leg_id}: osm_way={way:?}"
+                );
+            }
             if let Some(oneway) = s.get("oneway") {
                 assert_eq!(oneway, &Value::Bool(true), "{leg_id}: oneway={oneway:?}");
             }
@@ -164,6 +175,72 @@ fn test_acceptance_anchor_lane_counts() {
             .unwrap_or_else(|| panic!("{leg_id} has no lane data"));
         assert!(predicate(segs), "{why}");
     }
+}
+
+/// One-lane pieces on Interstate-labelled legs that the road may not have:
+/// a segment whose lanes on the truck's side (`LaneSegment::your_side`) are
+/// 1, shorter than a mile, with the segments before and after it on the leg
+/// both 2 or more. Most were a ramp, a parallel street or the opposite
+/// roadway read as the road (2026-12-09 audit); what is left is mostly real
+/// ramps between two roads and the ramps at a leg's ends.
+fn one_lane_interstate_pieces() -> Vec<String> {
+    use ff_core::data::world_models::LaneSegment;
+    let side = |s: &Value| {
+        LaneSegment {
+            start_mi: s["start_mi"].as_f64().unwrap_or(0.0),
+            end_mi: s["end_mi"].as_f64().unwrap_or(0.0),
+            lanes: s["lanes"].as_i64().unwrap_or(0),
+            lanes_forward: s.get("lanes_forward").and_then(Value::as_i64).unwrap_or(0),
+            lanes_backward: s.get("lanes_backward").and_then(Value::as_i64).unwrap_or(0),
+            oneway: s.get("oneway").and_then(Value::as_bool).unwrap_or(false),
+            source: String::new(),
+        }
+        .your_side()
+    };
+    let mut out = Vec::new();
+    for leg in legs() {
+        let interstate = leg["highway"]
+            .as_str()
+            .is_some_and(|h| h.trim().to_uppercase().starts_with("I-"));
+        let Some(segs) = leg["corridor"]["lane_segments"].as_array() else {
+            continue;
+        };
+        if !interstate {
+            continue;
+        }
+        for w in segs.windows(3) {
+            let length =
+                w[1]["end_mi"].as_f64().unwrap_or(0.0) - w[1]["start_mi"].as_f64().unwrap_or(0.0);
+            if side(&w[1]) == 1 && length < 1.0 && side(&w[0]) >= 2 && side(&w[2]) >= 2 {
+                out.push(format!(
+                    "{}:{} at {}",
+                    leg["from"].as_str().unwrap_or(""),
+                    leg["to"].as_str().unwrap_or(""),
+                    w[1]["start_mi"]
+                ));
+            }
+        }
+    }
+    out
+}
+
+#[test]
+#[cfg_attr(not(feature = "slow-tests"), ignore = "whole-map sweep")]
+fn test_one_lane_interstate_pieces_do_not_rise() {
+    // The baseline may only rise in the change that says why.
+    let text = std::fs::read_to_string(
+        std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/it/map_baselines.json"),
+    )
+    .unwrap();
+    let baseline: Value = serde_json::from_str(&text).unwrap();
+    let allowed = baseline["one_lane_interstate_pieces"].as_u64().unwrap() as usize;
+    let pieces = one_lane_interstate_pieces();
+    assert!(
+        pieces.len() <= allowed,
+        "{} one-lane Interstate pieces, baseline {allowed}; first: {:?}",
+        pieces.len(),
+        &pieces[..pieces.len().min(10)]
+    );
 }
 
 // -- test_divided_data.py ----------------------------------------------------
