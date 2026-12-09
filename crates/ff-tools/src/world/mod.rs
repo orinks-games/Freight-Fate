@@ -23,6 +23,7 @@ pub mod facilities;
 pub mod index;
 pub mod layers;
 pub mod osm;
+pub mod refresh;
 pub mod reroute;
 pub mod spoken_name;
 

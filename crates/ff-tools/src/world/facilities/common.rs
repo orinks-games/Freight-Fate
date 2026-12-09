@@ -75,6 +75,10 @@ pub struct Selection {
     pub provinces: Vec<String>,
     /// Facility ids; empty keeps every facility.
     pub only_ids: Vec<String>,
+    /// City keys such as `anchorage_ak_us`; empty keeps every city of the
+    /// selected countries and provinces. Lets a run own a handful of towns
+    /// spread over states whose other cities it must not touch.
+    pub cities: Vec<String>,
 }
 
 impl Selection {
@@ -90,6 +94,7 @@ impl Selection {
         };
         in_list(&self.countries, &[&c.country, &c.country_name])
             && in_list(&self.provinces, &[&c.state, &c.state_code])
+            && in_list(&self.cities, &[city])
     }
 }
 
@@ -206,6 +211,27 @@ mod tests {
         assert_eq!(merged.get("albany-ny-us:depot:a"), Some(&us));
         assert!(merged.contains_key("toronto-on-ca:depot:new"));
         assert!(!merged.contains_key("toronto-on-ca:depot:old"));
+    }
+
+    #[test]
+    fn a_city_list_owns_only_its_cities() {
+        let root = util::repo_root();
+        let world = World::load_from_json(&root.join("data")).expect("world loads");
+        let sel = Selection {
+            countries: vec!["US".into()],
+            cities: vec!["anchorage_ak_us".into(), "reading_pa_us".into()],
+            ..Selection::default()
+        };
+        assert!(sel.owns_city(&world, "anchorage_ak_us"));
+        assert!(sel.owns_city(&world, "reading_pa_us"));
+        // Same state, not named: untouched.
+        assert!(!sel.owns_city(&world, "fairbanks_ak_us"));
+        assert!(!sel.owns_city(&world, "lancaster_pa_us"));
+        let t = targets(&world, &sel);
+        assert!(!t.is_empty());
+        assert!(t
+            .iter()
+            .all(|x| x.city == "anchorage_ak_us" || x.city == "reading_pa_us"));
     }
 
     #[test]

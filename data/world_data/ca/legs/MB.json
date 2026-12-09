@@ -1492,6 +1492,29 @@
       "lanes": 2,
       "stops": [
         {
+          "name": "Moosomin truck rest area",
+          "type": "truck_parking",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: the province's truck pull-out rest area beside the Moosomin vehicle inspection station on Highway 1, opened 2026-06-12 (Saskatchewan Highways opening, reported by Truck News https://www.trucknews.com/infrastructure/saskatchewan-opens-truck-pullout-rest-area-near-manitoba-border/1003216761/ and https://visitsask.com/news_story.php?id=6227): space for up to six turnpike doubles, year-round 24-hour washrooms, and the minister's word that drivers can rest and \"have a nap\" there. Truck access read. Sleep: the site is truck parking with no posted time limit in either report, so a 10-hour stay is derived from that, not read from a stated rule. Position derived, not read: the weigh scale is \"14 km east of Moosomin\" in the province's weigh scale list (https://saskatchewan.ca/business/transportation-and-road-construction/information-for-truckers-and-commercial-trucking-companies/regulations-and-road-restrictions/weigh-scale-locations); the site is not in OpenStreetMap, so the point is that distance along Highway 1 and may be half a mile out. Leg mile projected onto the leg's road.",
+          "at_mi": 80.3
+        },
+        {
           "name": "Whitewood Co-op Cardlock",
           "type": "fuel_station",
           "actions": [
@@ -1511,7 +1534,7 @@
           "at_mi": 119.7
         },
         {
-          "name": "Truck parking near Regina",
+          "name": "Truck parking near Balgonie",
           "type": "truck_parking",
           "actions": [
             "park",
@@ -1523,7 +1546,7 @@
             "parking"
           ],
           "parking": "confirmed",
-          "source": "Read: truck parking from OSM way 482747054 (amenity=parking, hgv=yes), OpenStreetMap planet extract 2026-11-16. Overnight parking is assumed for a lot tagged for trucks; year round is assumed. Leg mile projected onto the leg's road.",
+          "source": "Read: truck parking from OSM way 482747054 (amenity=parking, hgv=yes), OpenStreetMap planet extract 2026-11-16. Overnight parking is assumed for a lot tagged for trucks; year round is assumed. Leg mile projected onto the leg's road. Name derived from the nearest place to the lot (Balgonie, Nominatim reverse lookup of the lot's position, 2026-12-09); it was named for the leg's end city (Regina) before.",
           "directions": [
             "both"
           ],
@@ -2834,28 +2857,6 @@
       "lanes": 2,
       "stops": [
         {
-          "name": "Ponton Service Station",
-          "type": "fuel_station",
-          "actions": [
-            "fuel"
-          ],
-          "services": [
-            "parking",
-            "gasoline",
-            "diesel",
-            "restrooms"
-          ],
-          "parking": "unknown",
-          "directions": [
-            "both"
-          ],
-          "curation": "curated",
-          "vehicle_access": "tractor_trailer",
-          "vehicle_access_basis": "assumed",
-          "source": "Position, name and brand read from OSM node 4401886901, OpenStreetMap planet extract 2026-11-16, on Highway 6 at Ponton, the junction with Highway 39. Diesel assumed, not read; year-round opening assumed, not read. Tractor-trailer access assumed: on this remote highway freight moves by tractor-trailer and these are its only diesel between the towns; parking capacity is not claimed, so the stop offers fuel only. Leg mile projected onto the leg's road.",
-          "at_mi": 108.3
-        },
-        {
           "name": "Penner Oil Cardlock Wabowden",
           "type": "fuel_station",
           "actions": [
@@ -4089,7 +4090,7 @@
           "at_mi": 42.0
         },
         {
-          "name": "Truck parking near Winnipeg",
+          "name": "Truck parking near Headingley",
           "type": "truck_parking",
           "actions": [
             "park",
@@ -4101,7 +4102,7 @@
             "parking"
           ],
           "parking": "confirmed",
-          "source": "Read: truck parking from OSM way 99197233 (amenity=parking, hgv=yes), OpenStreetMap planet extract 2026-11-16. Overnight parking is assumed for a lot tagged for trucks; year round is assumed. Leg mile projected onto the leg's road.",
+          "source": "Read: truck parking from OSM way 99197233 (amenity=parking, hgv=yes), OpenStreetMap planet extract 2026-11-16. Overnight parking is assumed for a lot tagged for trucks; year round is assumed. Leg mile projected onto the leg's road. Name derived from the nearest place to the lot (Headingley, Nominatim reverse lookup of the lot's position, 2026-12-09); it was named for the leg's end city (Winnipeg) before.",
           "directions": [
             "both"
           ],
@@ -4110,7 +4111,7 @@
           "at_mi": 44.3
         },
         {
-          "name": "Truck parking near Winnipeg",
+          "name": "Truck parking near Oak Bluff",
           "type": "truck_parking",
           "actions": [
             "park",
@@ -4122,7 +4123,7 @@
             "parking"
           ],
           "parking": "confirmed",
-          "source": "Read: truck parking from OSM way 806259630 (amenity=parking, hgv=yes), OpenStreetMap planet extract 2026-11-16. Overnight parking is assumed for a lot tagged for trucks; year round is assumed. Leg mile projected onto the leg's road.",
+          "source": "Read: truck parking from OSM way 806259630 (amenity=parking, hgv=yes), OpenStreetMap planet extract 2026-11-16. Overnight parking is assumed for a lot tagged for trucks; year round is assumed. Leg mile projected onto the leg's road. Name derived from the nearest place to the lot (Oak Bluff, Nominatim reverse lookup of the lot's position, 2026-12-09); it was named for the leg's end city (Winnipeg) before.",
           "directions": [
             "both"
           ],
@@ -6438,28 +6439,6 @@
           "vehicle_access_basis": "assumed",
           "source": "Position, name and brand read from OSM way 533791306, OpenStreetMap planet extract 2026-11-16, on Highway 6 at Wabowden. A cardlock sells diesel to account holders only; diesel assumed, not read; year-round opening assumed, not read. Tractor-trailer access assumed: on this remote highway freight moves by tractor-trailer and these are its only diesel between the towns; parking capacity is not claimed, so the stop offers fuel only. Leg mile projected onto the leg's road.",
           "at_mi": 66.8
-        },
-        {
-          "name": "Ponton Service Station",
-          "type": "fuel_station",
-          "actions": [
-            "fuel"
-          ],
-          "services": [
-            "parking",
-            "gasoline",
-            "diesel",
-            "restrooms"
-          ],
-          "parking": "unknown",
-          "directions": [
-            "both"
-          ],
-          "curation": "curated",
-          "vehicle_access": "tractor_trailer",
-          "vehicle_access_basis": "assumed",
-          "source": "Position, name and brand read from OSM node 4401886901, OpenStreetMap planet extract 2026-11-16, on Highway 6 at Ponton, the junction with Highway 39. Diesel assumed, not read; year-round opening assumed, not read. Tractor-trailer access assumed: on this remote highway freight moves by tractor-trailer and these are its only diesel between the towns; parking capacity is not claimed, so the stop offers fuel only. Leg mile projected onto the leg's road.",
-          "at_mi": 95.7
         }
       ],
       "corridor": {
@@ -7875,7 +7854,7 @@
           "at_mi": 44.5
         },
         {
-          "name": "Truck parking near Winnipeg",
+          "name": "Truck parking near Emerson",
           "type": "truck_parking",
           "actions": [
             "park",
@@ -7887,7 +7866,7 @@
             "parking"
           ],
           "parking": "confirmed",
-          "source": "Read: truck parking from OSM way 1148971617 (amenity=parking, hgv=designated), OpenStreetMap planet extract 2026-11-16. Overnight parking is assumed for a lot tagged for trucks; year round is assumed. Leg mile projected onto the leg's road.",
+          "source": "Read: truck parking from OSM way 1148971617 (amenity=parking, hgv=designated), OpenStreetMap planet extract 2026-11-16. Overnight parking is assumed for a lot tagged for trucks; year round is assumed. Leg mile projected onto the leg's road. Name derived from the nearest place to the lot (Emerson, Nominatim reverse lookup of the lot's position, 2026-12-09); it was named for the leg's end city (Winnipeg) before.",
           "directions": [
             "both"
           ],
@@ -7896,7 +7875,7 @@
           "at_mi": 69.3
         },
         {
-          "name": "Truck parking near Winnipeg",
+          "name": "Truck parking near Pembina",
           "type": "truck_parking",
           "actions": [
             "park",
@@ -7908,7 +7887,7 @@
             "parking"
           ],
           "parking": "confirmed",
-          "source": "Read: truck parking from OSM way 1148888952 (amenity=parking, hgv=designated), OpenStreetMap planet extract 2026-11-16. Overnight parking is assumed for a lot tagged for trucks; year round is assumed. Leg mile projected onto the leg's road.",
+          "source": "Read: truck parking from OSM way 1148888952 (amenity=parking, hgv=designated), OpenStreetMap planet extract 2026-11-16. Overnight parking is assumed for a lot tagged for trucks; year round is assumed. Leg mile projected onto the leg's road. Name derived from the nearest place to the lot (Pembina, Nominatim reverse lookup of the lot's position, 2026-12-09); it was named for the leg's end city (Winnipeg) before.",
           "directions": [
             "both"
           ],
@@ -7917,7 +7896,7 @@
           "at_mi": 69.5
         },
         {
-          "name": "Truck parking near Winnipeg",
+          "name": "Truck parking near Pembina",
           "type": "truck_parking",
           "actions": [
             "park",
@@ -7929,7 +7908,7 @@
             "parking"
           ],
           "parking": "confirmed",
-          "source": "Read: truck parking from OSM way 1149128708 (amenity=parking, hgv=designated), OpenStreetMap planet extract 2026-11-16. Overnight parking is assumed for a lot tagged for trucks; year round is assumed. Leg mile projected onto the leg's road.",
+          "source": "Read: truck parking from OSM way 1149128708 (amenity=parking, hgv=designated), OpenStreetMap planet extract 2026-11-16. Overnight parking is assumed for a lot tagged for trucks; year round is assumed. Leg mile projected onto the leg's road. Name derived from the nearest place to the lot (Pembina, Nominatim reverse lookup of the lot's position, 2026-12-09); it was named for the leg's end city (Winnipeg) before.",
           "directions": [
             "both"
           ],
@@ -7938,7 +7917,7 @@
           "at_mi": 69.6
         },
         {
-          "name": "Truck parking near Winnipeg",
+          "name": "Truck parking near Pembina",
           "type": "truck_parking",
           "actions": [
             "park",
@@ -7950,7 +7929,7 @@
             "parking"
           ],
           "parking": "confirmed",
-          "source": "Read: truck parking from OSM node 12676728366 (amenity=parking, hgv=yes), OpenStreetMap planet extract 2026-11-16. Overnight parking is assumed for a lot tagged for trucks; year round is assumed. Leg mile projected onto the leg's road.",
+          "source": "Read: truck parking from OSM node 12676728366 (amenity=parking, hgv=yes), OpenStreetMap planet extract 2026-11-16. Overnight parking is assumed for a lot tagged for trucks; year round is assumed. Leg mile projected onto the leg's road. Name derived from the nearest place to the lot (Pembina, Nominatim reverse lookup of the lot's position, 2026-12-09); it was named for the leg's end city (Winnipeg) before.",
           "directions": [
             "both"
           ],
@@ -10470,7 +10449,7 @@
       "lanes": 2,
       "stops": [
         {
-          "name": "Truck parking near Winnipeg",
+          "name": "Truck parking near Oak Bluff",
           "type": "truck_parking",
           "actions": [
             "park",
@@ -10482,7 +10461,7 @@
             "parking"
           ],
           "parking": "confirmed",
-          "source": "Read: truck parking from OSM way 806259630 (amenity=parking, hgv=yes), OpenStreetMap planet extract 2026-11-16. Overnight parking is assumed for a lot tagged for trucks; year round is assumed. Leg mile projected onto the leg's road.",
+          "source": "Read: truck parking from OSM way 806259630 (amenity=parking, hgv=yes), OpenStreetMap planet extract 2026-11-16. Overnight parking is assumed for a lot tagged for trucks; year round is assumed. Leg mile projected onto the leg's road. Name derived from the nearest place to the lot (Oak Bluff, Nominatim reverse lookup of the lot's position, 2026-12-09); it was named for the leg's end city (Winnipeg) before.",
           "directions": [
             "both"
           ],
@@ -10491,7 +10470,7 @@
           "at_mi": 18.2
         },
         {
-          "name": "Truck parking near Winnipeg",
+          "name": "Truck parking near Headingley",
           "type": "truck_parking",
           "actions": [
             "park",
@@ -10503,7 +10482,7 @@
             "parking"
           ],
           "parking": "confirmed",
-          "source": "Read: truck parking from OSM way 99197233 (amenity=parking, hgv=yes), OpenStreetMap planet extract 2026-11-16. Overnight parking is assumed for a lot tagged for trucks; year round is assumed. Leg mile projected onto the leg's road.",
+          "source": "Read: truck parking from OSM way 99197233 (amenity=parking, hgv=yes), OpenStreetMap planet extract 2026-11-16. Overnight parking is assumed for a lot tagged for trucks; year round is assumed. Leg mile projected onto the leg's road. Name derived from the nearest place to the lot (Headingley, Nominatim reverse lookup of the lot's position, 2026-12-09); it was named for the leg's end city (Winnipeg) before.",
           "directions": [
             "both"
           ],
