@@ -130,7 +130,7 @@ fn test_northeast_short_corridor_deadline_uses_direct_route() {
         .collect();
 
     assert!(!ny_jobs.is_empty());
-    assert!(ny_jobs.iter().all(|job| job.distance_mi == 107.0));
+    assert!(ny_jobs.iter().all(|job| job.distance_mi == 108.0));
     // A flexible delivery's window runs wider; the others stay tight.
     assert!(ny_jobs.iter().all(|job| {
         let ceiling = if job.urgency == LoadUrgency::Flexible {
