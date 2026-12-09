@@ -26,8 +26,9 @@
 //! `world.ffdata` afterwards.
 
 pub mod shp;
+pub mod statcan;
 
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeMap, HashMap, HashSet};
 use std::path::PathBuf;
 
 use rayon::prelude::*;
@@ -39,8 +40,9 @@ use crate::pyjson::{Object, Value};
 use crate::util::Result;
 use shp::Polygon;
 
-const USAGE: &str =
-    "usage: census-counties --shp tl_2021_us_county.shp [--only from:to;from:to] [--write]";
+const USAGE: &str = "usage: census-counties [--shp tl_2021_us_county.shp] \
+                     [--geojson statcan-cd-2021.geojson] [--country CA] \
+                     [--only from:to;from:to] [--write]";
 
 /// The sampling step along a leg, in leg miles: the precision `at_mi` is
 /// stored at everywhere else in the corridor.
@@ -53,9 +55,19 @@ const SOURCE: &str = "Derived: the archived route geometry sampled every 0.1 mi 
                       U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); \
                       a county line is placed by bisection between samples.";
 
-/// One county: its spoken name and its outline.
+const SOURCE_CA: &str = "Derived: the archived route geometry sampled every 0.1 mi against \
+                         Statistics Canada's 2021 Census census division boundaries (Open \
+                         Government Licence - Canada); a division line is placed by bisection \
+                         between samples. A division no sign names (a numbered division, a \
+                         city that is its own division) is kept with spoken false.";
+
+/// One county or census division: its spoken name (None for a division no
+/// sign names), the region it lies in, and its outline.
 struct County {
-    name: String,
+    /// The name as the boundary file records it.
+    record: String,
+    name: Option<String>,
+    region: &'static str,
     shape: Polygon,
 }
 
@@ -152,6 +164,15 @@ impl<'a> Walker<'a> {
     }
 }
 
+/// What a run saw in one region, for the report.
+#[derive(Default)]
+struct RegionTally {
+    miles: f64,
+    spoken_lines: usize,
+    silent_lines: usize,
+    samples: Vec<String>,
+}
+
 /// `(at_mi, county index)` runs along one leg, with the samples taken and
 /// how many of them fell in no county.
 type LegRuns = (Vec<(f64, usize)>, usize, usize);
@@ -209,21 +230,10 @@ fn leg_id(leg: &Value) -> String {
     format!("{}:{}", end("from"), end("to"))
 }
 
-pub fn main(argv: &[String]) -> Result<i32> {
-    let args = Args::parse(
-        argv,
-        &Spec {
-            values: &["shp", "only"],
-            flags: &["write"],
-        },
-    )
-    .map_err(|e| format!("{e}\n{USAGE}"))?;
-    let shp_path = PathBuf::from(
-        args.value("shp")
-            .ok_or(format!("--shp is required\n{USAGE}"))?,
-    );
+/// The Census Bureau's TIGER/Line counties, named the way drivers say them.
+fn read_tiger(shp_path: &std::path::Path) -> Result<Vec<County>> {
     let dbf_path = shp_path.with_extension("dbf");
-    let shapes = shp::read_polygons(&shp_path)?;
+    let shapes = shp::read_polygons(shp_path)?;
     let table = shp::read_table(&dbf_path)?;
     if shapes.len() != table.len() {
         return Err(format!(
@@ -243,13 +253,18 @@ pub fn main(argv: &[String]) -> Result<i32> {
     let counties: Vec<County> = shapes
         .into_iter()
         .zip(&table)
-        .map(|(shape, row)| County {
-            name: spoken_county(
+        .map(|(shape, row)| {
+            let name = spoken_county(
                 &column(row, "NAME"),
                 &column(row, "NAMELSAD"),
                 &column(row, "LSAD"),
-            ),
-            shape,
+            );
+            County {
+                record: name.clone(),
+                name: Some(name),
+                region: "United States",
+                shape,
+            }
         })
         .collect();
     println!(
@@ -257,10 +272,47 @@ pub fn main(argv: &[String]) -> Result<i32> {
         counties.len(),
         shp_path.display()
     );
+    Ok(counties)
+}
+
+pub fn main(argv: &[String]) -> Result<i32> {
+    let args = Args::parse(
+        argv,
+        &Spec {
+            values: &["shp", "geojson", "only", "country"],
+            flags: &["write"],
+        },
+    )
+    .map_err(|e| format!("{e}\n{USAGE}"))?;
+    if args.value("shp").is_none() && args.value("geojson").is_none() {
+        return Err(format!("--shp or --geojson is required\n{USAGE}"));
+    }
+    let mut counties: Vec<County> = Vec::new();
+    if let Some(shp) = args.value("shp") {
+        counties.extend(read_tiger(&PathBuf::from(shp))?);
+    }
+    if let Some(path) = args.value("geojson") {
+        let divisions = statcan::read(&PathBuf::from(path))?;
+        println!("{} census divisions read from {path}", divisions.len());
+        counties.extend(divisions.into_iter().map(|d| County {
+            record: d.record,
+            name: d.spoken,
+            region: d.province,
+            shape: d.shape,
+        }));
+    }
     let lookup = Lookup::new(counties);
 
     let source = source_root();
     let mut world = load_world(&source)?;
+    let world_cities = {
+        let mut o = Object::new();
+        o.insert(
+            "cities",
+            world.get("cities").cloned().unwrap_or(Value::Null),
+        );
+        o
+    };
     let lines = crate::world::country::load_archives()?;
     let legs = world
         .get_mut("legs")
@@ -275,10 +327,22 @@ pub fn main(argv: &[String]) -> Result<i32> {
             .map(str::to_string)
             .collect()
     });
+    // `--country CA` keeps a run to the legs that start or end there.
+    let country = args.value("country").map(str::to_string);
+    let wanted: Vec<bool> = legs
+        .iter()
+        .map(|leg| {
+            only.as_ref().is_none_or(|o| o.contains(&leg_id(leg)))
+                && country
+                    .as_ref()
+                    .is_none_or(|c| crate::world::country::leg_touches(&world_cities, leg, c))
+        })
+        .collect();
     let computed: Vec<Option<LegRuns>> = legs
         .par_iter()
-        .map(|leg| {
-            if only.as_ref().is_some_and(|o| !o.contains(&leg_id(leg))) {
+        .zip(&wanted)
+        .map(|(leg, wanted)| {
+            if !wanted {
                 return None;
             }
             let line = lines.get(&leg_id(leg))?;
@@ -288,8 +352,9 @@ pub fn main(argv: &[String]) -> Result<i32> {
         .collect();
     let (mut changed, mut same, mut no_archive, mut no_county) = (0, 0, 0, 0);
     let (mut samples, mut missed, mut runs_total) = (0usize, 0usize, 0usize);
-    for (leg, result) in legs.iter_mut().zip(computed) {
-        if only.as_ref().is_some_and(|o| !o.contains(&leg_id(leg))) {
+    let mut tally: BTreeMap<&str, RegionTally> = BTreeMap::new();
+    for ((leg, result), wanted) in legs.iter_mut().zip(computed).zip(wanted) {
+        if !wanted {
             continue;
         }
         let Some((runs, leg_samples, leg_missed)) = result else {
@@ -303,13 +368,44 @@ pub fn main(argv: &[String]) -> Result<i32> {
             continue;
         }
         runs_total += runs.len();
+        let leg_mi = leg.get("miles").and_then(Value::as_f64).unwrap_or(0.0);
+        for (k, (at, i)) in runs.iter().enumerate() {
+            let county = &lookup.counties[*i];
+            let end = runs.get(k + 1).map_or(leg_mi, |r| r.0);
+            let t = tally.entry(county.region).or_default();
+            t.miles += end - at;
+            if k > 0 {
+                if county.name.is_some() {
+                    t.spoken_lines += 1;
+                } else {
+                    t.silent_lines += 1;
+                }
+            }
+            if let Some(name) = &county.name {
+                if t.samples.len() < 5 && !t.samples.contains(name) {
+                    t.samples.push(name.clone());
+                }
+            }
+        }
         let rows: Vec<Value> = runs
             .iter()
             .map(|(at, i)| {
+                let county = &lookup.counties[*i];
                 let mut row = Object::new();
                 row.insert("at_mi", Value::Float(*at));
-                row.insert("name", Value::Str(lookup.counties[*i].name.clone()));
-                row.insert("source", Value::Str(SOURCE.to_string()));
+                row.insert(
+                    "name",
+                    Value::Str(county.name.clone().unwrap_or_else(|| county.record.clone())),
+                );
+                if county.name.is_none() {
+                    row.insert("spoken", Value::Bool(false));
+                }
+                let note = if county.region == "United States" {
+                    SOURCE
+                } else {
+                    SOURCE_CA
+                };
+                row.insert("source", Value::Str(note.to_string()));
                 Value::Object(row)
             })
             .collect();
@@ -340,6 +436,22 @@ pub fn main(argv: &[String]) -> Result<i32> {
             100.0 * missed as f64 / samples as f64
         }
     );
+    println!("Lines crossed and miles by region (legs counted in both directions):");
+    for (region, t) in &tally {
+        let per_100 = if t.miles > 0.0 {
+            100.0 * t.spoken_lines as f64 / t.miles
+        } else {
+            0.0
+        };
+        println!(
+            "  {region}: {:.0} mi, {} named lines ({per_100:.2} per 100 mi), {} into unnamed \
+             divisions; e.g. {}",
+            t.miles,
+            t.spoken_lines,
+            t.silent_lines,
+            t.samples.join(", ")
+        );
+    }
     if !args.flag("write") {
         println!("(dry run; pass --write to update the map data)");
         return Ok(0);
@@ -386,11 +498,15 @@ mod tests {
     fn a_county_line_is_placed_between_samples() {
         let lookup = Lookup::new(vec![
             County {
-                name: "West County".into(),
+                record: "West County".into(),
+                name: Some("West County".into()),
+                region: "United States",
                 shape: square(-1.0, 0.0),
             },
             County {
-                name: "East County".into(),
+                record: "East County".into(),
+                name: Some("East County".into()),
+                region: "United States",
                 shape: square(0.0, 1.0),
             },
         ]);
