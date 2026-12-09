@@ -948,7 +948,7 @@ impl TrafficManager {
     pub fn lane_count_at(&self, mile: f64) -> i64 {
         let mile = held_road_mile(&self.held_road, mile);
         match self.leg_offset_forward_at(mile) {
-            Some((leg, offset, _)) => Self::lane_count_on(leg, offset),
+            Some((leg, offset, forward)) => Self::lane_count_on(leg, offset, forward),
             None => DEFAULT_LEG_LANES,
         }
     }
@@ -975,10 +975,10 @@ impl TrafficManager {
     }
 
     /// [`TrafficManager::lane_count_at`] for an already resolved leg.
-    fn lane_count_on(leg: &Leg, offset: f64) -> i64 {
+    fn lane_count_on(leg: &Leg, offset: f64, forward: bool) -> i64 {
         for seg in leg.lane_segments() {
             if seg.start_mi <= offset && offset <= seg.end_mi {
-                return seg.your_side().max(1);
+                return seg.your_side_toward(forward).max(1);
             }
         }
         if leg.divided == Some(false) {
@@ -1473,7 +1473,7 @@ impl TrafficManager {
                 self.leg_offset_forward_at(held_mi)
             };
             let lanes_here = match lane_road {
-                Some((leg, offset, _)) => Self::lane_count_on(leg, offset),
+                Some((leg, offset, forward)) => Self::lane_count_on(leg, offset, forward),
                 None => DEFAULT_LEG_LANES,
             };
             let posted_here = match lane_road {

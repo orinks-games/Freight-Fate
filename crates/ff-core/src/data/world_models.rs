@@ -618,6 +618,10 @@ pub struct LaneSegment {
     pub lanes_forward: i64,
     pub lanes_backward: i64,
     pub oneway: bool,
+    /// `lanes_forward` / `lanes_backward` run with the LEG, a to b, rather
+    /// than with the OSM way (`"lanes_sides": "leg"`, stored by the lanes
+    /// bake since PR 982). Only then can a direction be read from them.
+    pub sides_follow_leg: bool,
     pub source: String,
 }
 
@@ -655,6 +659,32 @@ impl LaneSegment {
             // Undivided two-way: split the total, floor at one lane your side.
             None => (self.lanes.div_euclid(2)).max(1),
         }
+    }
+
+    /// Lanes for a truck driving the leg `forward` (a to b) or back.
+    ///
+    /// Where the bake stored the split in the leg's own direction and the
+    /// two sides add up to the whole road, the truck gets its own side's
+    /// count: the climbing lane on its side of a two-lane road is a lane it
+    /// has (owner approved, 2026-12-09). Everywhere else this is
+    /// [`Self::your_side`], the smaller side, because a split that does not
+    /// add up (a centre turn lane, a missing side) or one stored against the
+    /// way cannot say which side is the truck's, and guessing handed a truck
+    /// the oncoming passing lane once (2026-10-13).
+    pub fn your_side_toward(&self, forward: bool) -> i64 {
+        if !self.oneway
+            && self.sides_follow_leg
+            && self.lanes_forward > 0
+            && self.lanes_backward > 0
+            && self.lanes_forward + self.lanes_backward == self.lanes
+        {
+            return if forward {
+                self.lanes_forward
+            } else {
+                self.lanes_backward
+            };
+        }
+        self.your_side()
     }
 }
 
@@ -1084,6 +1114,72 @@ mod tests {
         };
         assert_eq!(split.your_side(), 2);
         assert_eq!(lane_word(2), "two");
+        assert_eq!(lane_word(9), "nine");
         assert_eq!(lane_word(11), "11");
+    }
+
+    #[test]
+    fn lane_segment_gives_the_truck_its_own_side_only_where_the_split_is_sure() {
+        // A climbing lane one way on a two-lane road, stored with the leg.
+        let climbing = LaneSegment {
+            lanes: 3,
+            lanes_forward: 2,
+            lanes_backward: 1,
+            sides_follow_leg: true,
+            ..Default::default()
+        };
+        assert_eq!(climbing.your_side_toward(true), 2);
+        assert_eq!(climbing.your_side_toward(false), 1);
+        // The same split stored against the OSM way: no side is the truck's.
+        let way_sides = LaneSegment {
+            sides_follow_leg: false,
+            ..climbing.clone()
+        };
+        assert_eq!(way_sides.your_side_toward(true), 1);
+        assert_eq!(way_sides.your_side_toward(false), 1);
+        // A centre turn lane: two each way plus one shared, so the sides do
+        // not add up to the road, and the truck never gets more than two.
+        let centre_turn = LaneSegment {
+            lanes: 5,
+            lanes_forward: 2,
+            lanes_backward: 2,
+            sides_follow_leg: true,
+            ..Default::default()
+        };
+        assert_eq!(centre_turn.your_side_toward(true), 2);
+        assert_eq!(centre_turn.your_side_toward(false), 2);
+        let wide_turn = LaneSegment {
+            lanes: 5,
+            lanes_forward: 3,
+            lanes_backward: 1,
+            sides_follow_leg: true,
+            ..Default::default()
+        };
+        assert_eq!(wide_turn.your_side_toward(true), 1);
+        assert_eq!(wide_turn.your_side_toward(false), 1);
+        // No split at all: half the road, as before.
+        let no_split = LaneSegment {
+            lanes: 3,
+            sides_follow_leg: true,
+            ..Default::default()
+        };
+        assert_eq!(no_split.your_side_toward(true), 1);
+        assert_eq!(no_split.your_side_toward(false), 1);
+        // One side missing: the smaller side.
+        let one_side = LaneSegment {
+            lanes: 3,
+            lanes_forward: 2,
+            sides_follow_leg: true,
+            ..Default::default()
+        };
+        assert_eq!(one_side.your_side_toward(true), 1);
+        // A divided carriageway is its own count either way.
+        let divided = LaneSegment {
+            lanes: 4,
+            oneway: true,
+            sides_follow_leg: true,
+            ..Default::default()
+        };
+        assert_eq!(divided.your_side_toward(false), 4);
     }
 }

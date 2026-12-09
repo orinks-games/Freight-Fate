@@ -140,7 +140,10 @@ pub const MAGIC: &[u8; 8] = b"FFDATA\0\0";
 /// structure its National Bridge Inventory deck, record and grating span.
 ///
 /// 19: a corridor carries its named bridges (`bridges`).
-pub const FORMAT_VERSION: u32 = 19;
+///
+/// 20: a lane segment says whether its directional counts run with the leg
+/// (`sides_follow_leg`).
+pub const FORMAT_VERSION: u32 = 20;
 
 const HEADER_LEN: usize = 32;
 
