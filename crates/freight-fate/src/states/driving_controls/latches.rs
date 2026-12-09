@@ -16,14 +16,21 @@ impl DrivingState {
         event: TogglePedalEvent,
         source: TogglePedalSource,
     ) {
-        if ctx.settings.toggle_pedals
+        if self.can_press_toggle_pedal(ctx, event) {
+            ctx.toggle_pedal_event(event, source);
+        }
+    }
+
+    pub(super) fn can_press_toggle_pedal(
+        &self,
+        ctx: &GameContext,
+        event: TogglePedalEvent,
+    ) -> bool {
+        ctx.settings.toggle_pedals
             && !self.co_driver_driving()
             && (!self.nod.demands_driver() || matches!(event, TogglePedalEvent::PressBrake))
             && !ctx.control_held(crate::bindings::Action::EmergencyBrake)
             && ctx.controller.brake_target() < crate::states::driving_updates::PAD_EMERGENCY_BRAKE
-        {
-            ctx.toggle_pedal_event(event, source);
-        }
     }
 
     pub(crate) fn select_toggle_direction(&mut self, ctx: &mut GameContext, reverse: bool) {

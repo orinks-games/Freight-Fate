@@ -505,6 +505,28 @@ fn ios_custom_actions_toggle_gas_releases_the_parking_brake_when_air_is_ready() 
 }
 
 #[test]
+fn ios_custom_actions_toggle_gas_speaks_after_parking_brake_release_on_shared_voice() {
+    use freight_fate::app::ios_actions::CustomAction::ToggleGas;
+    use freight_fate::states::base::State;
+
+    let mut app = TestApp::new();
+    app.ctx.settings.toggle_pedals = true;
+    app.ctx.settings.sapi_events = false;
+    let mut drive = a_drive(&mut app);
+    drive.trip.truck.start_engine();
+    drive.trip.truck.set_air_ready(true);
+    app.clear_speech();
+
+    drive.handle_ios_custom_action(&mut app.ctx, ToggleGas);
+    let calls = app.main_calls();
+    assert!(
+        matches!(calls.as_slice(), [(brake, true), (gas, false)]
+            if brake.starts_with("Parking brake released.") && gas == "Gas latched."),
+        "{calls:?}"
+    );
+}
+
+#[test]
 fn ios_custom_actions_use_toggle_pedals_only_at_the_active_wheel() {
     use ff_core::sim::pedal_latch::TogglePedal;
     use freight_fate::app::ios_actions::CustomAction::*;

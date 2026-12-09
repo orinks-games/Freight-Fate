@@ -46,15 +46,11 @@ impl DrivingState {
                 }
                 self.horn_scare_animals(ctx);
             }
-            ToggleGas => {
-                let pedal_before = ctx.toggle_pedal;
-                self.press_toggle_pedal(ctx, TogglePedalEvent::PressGas, TogglePedalSource::Touch);
-                if pedal_before != TogglePedal::Gas
-                    && ctx.toggle_pedal == TogglePedal::Gas
-                    && self.trip.truck.parking_brake
-                {
+            ToggleGas if self.can_press_toggle_pedal(ctx, TogglePedalEvent::PressGas) => {
+                if ctx.toggle_pedal != TogglePedal::Gas && self.trip.truck.parking_brake {
                     self.toggle_parking_brake(ctx);
                 }
+                ctx.toggle_pedal_event(TogglePedalEvent::PressGas, TogglePedalSource::Touch);
             }
             ToggleBrake => {
                 self.press_toggle_pedal(ctx, TogglePedalEvent::PressBrake, TogglePedalSource::Touch)
