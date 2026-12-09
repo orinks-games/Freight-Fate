@@ -331,8 +331,14 @@ impl DrivingState {
     /// [`Self::grade_run_mi`] uses, so a six percent pitch that eases to three
     /// halfway down is still one descent rather than two.
     fn descent_runs_at_least(&self, want_mi: f64) -> bool {
+        self.descent_runs_from(self.trip.position_mi, want_mi)
+    }
+
+    /// [`Self::descent_runs_at_least`], measured from `from_mi` instead of
+    /// from the truck.
+    pub(crate) fn descent_runs_from(&self, from_mi: f64, want_mi: f64) -> bool {
         let total = self.trip.total_miles();
-        let mut probe = self.trip.position_mi;
+        let mut probe = from_mi;
         let mut run = 0.0;
         while run < want_mi {
             probe += GRADE_WARN_STEP_MI;
@@ -345,6 +351,57 @@ impl DrivingState {
             run += GRADE_WARN_STEP_MI;
         }
         true
+    }
+
+    /// May an assist stage the retarder from the road BEFORE a descent?
+    ///
+    /// Predictive cruise and the speed keeper put the retarder on ahead of a
+    /// hill they can see coming, so the truck is held from its first yard.
+    /// `descent_ahead` is the steepest stretch the preview found (a fraction,
+    /// negative downhill). That reach-ahead used to take any steep stretch
+    /// in the preview at its word, and the baked profiles are full of
+    /// quarter-mile pitches that are steep for a moment and gone: a five and
+    /// a half percent blip on a road otherwise one and a half percent down
+    /// put the retarder on at stage two over nearly level road (agent drive,
+    /// 2026-12-09, after the owner's report the same day that the engine
+    /// brake came on under three percent). Staging ahead now asks of the
+    /// road in front what [`Self::retarder_warranted`] asks of the road
+    /// underneath: a descent that lasts `GRADE_WARN_MIN_RUN_MI`.
+    pub fn retarder_staging_warranted(&self, descent_ahead: f64) -> bool {
+        if self.retarder_warranted() {
+            return true;
+        }
+        let steep_ahead =
+            descent_ahead <= -ff_core::sim::predictive_cruise::JAKE_ANTICIPATE_STEEP_GRADE;
+        if !steep_ahead && self.descent_safe_mph.is_none() {
+            return false;
+        }
+        // A hill with a safe descent speed qualifies from where descent
+        // control itself engages; the steep-preview shortcut only from a
+        // stretch as steep as the one that tripped it.
+        let entry = if self.descent_safe_mph.is_some() {
+            DESCENT_CONTROL_GRADE
+        } else {
+            ff_core::sim::predictive_cruise::JAKE_ANTICIPATE_STEEP_GRADE
+        };
+        self.sustained_descent_within(PCC_PREVIEW_MI, entry)
+    }
+
+    /// Does a descent at least `entry` steep (a fraction) start inside
+    /// `ahead_mi` and keep going for `GRADE_WARN_MIN_RUN_MI`?
+    fn sustained_descent_within(&self, ahead_mi: f64, entry: f64) -> bool {
+        let here = self.trip.position_mi;
+        let end = self.trip.total_miles().min(here + ahead_mi);
+        let mut probe = here;
+        while probe <= end {
+            if self.trip.grade_at(probe) <= -entry
+                && self.descent_runs_from(probe, GRADE_WARN_MIN_RUN_MI)
+            {
+                return true;
+            }
+            probe += PCC_PREVIEW_STEP_MI;
+        }
+        false
     }
 
     /// Is the road under the truck a real UPGRADE?
