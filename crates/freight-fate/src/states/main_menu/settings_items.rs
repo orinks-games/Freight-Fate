@@ -143,7 +143,7 @@ fn back_row() -> Row {
 }
 
 /// `(field, label, help)` for each driving assist row.
-pub(super) const DRIVING_ASSIST_SPECS: [(&str, &str, &str); 12] = [
+pub(super) const DRIVING_ASSIST_SPECS: [(&str, &str, &str); 13] = [
     (
         "automatic_emergency_braking",
         "Automatic emergency braking",
@@ -191,7 +191,12 @@ pub(super) const DRIVING_ASSIST_SPECS: [(&str, &str, &str); 12] = [
     (
         "pedal_latch",
         "Latching brake",
-        "Tap the brake, then press it again and hold half a second. A click means the brake now holds by itself. One press of {{brake}} releases it, and so does the accelerator. The throttle key never latches. Presets never change this.",
+        "With Toggle pedals off, tap the brake, then press it again and hold half a second. A click means the brake now holds by itself. One press of {{brake}} releases it, and so does the accelerator. Presets never change this.",
+    ),
+    (
+        "toggle_pedals",
+        "Toggle pedals",
+        "Press and release gas or brake to keep it on. Press it again to let it go, or press the other pedal to switch. On a controller, a full pull of the brake trigger is the emergency brake. To change direction, stop and choose Reverse or Shift up in Driving commands, Gears and engine brake. This replaces Latching brake while on.",
     ),
     (
         "predictive_cruise",
@@ -227,6 +232,7 @@ pub(super) fn assist_flag(s: &Settings, field: &str) -> bool {
         "predictive_cruise" => s.predictive_cruise,
         "curve_callouts" => s.curve_callouts,
         "speed_keeper" => s.speed_keeper,
+        "toggle_pedals" => s.toggle_pedals,
         _ => false,
     }
 }

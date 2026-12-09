@@ -107,6 +107,7 @@ belongs to the truck you own in this game, not to the driver.
 | Driving mode tuning | `DrivingModeTuning` | `sim/driving_modes.py` |
 | Driving mode (the setting): relaxed, standard, real time | `time_scale`, `TIME_SCALES` | `settings.py`, `states/main_menu.py` |
 | Pedal latch | `PedalLatch` | `sim/pedal_latch.py` |
+| Toggle pedals | `TogglePedal` | `ff-core/src/sim/pedal_latch.rs` |
 | A tank load and its sloshing wave | `LiquidLoad`, `SloshAxis` | `sim/surge.py` |
 | Stop-cue geometry from stopping distance | -- | `states/driving_stops.py` |
 | Planned rest-stop stopping assistance | `selected_stop_assist` | `settings.py`, `states/driving_events.py` |

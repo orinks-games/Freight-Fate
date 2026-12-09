@@ -9,6 +9,9 @@ use crate::bindings::Action;
 use crate::states::driving::DrivingState;
 use crate::states::driving_core::*;
 
+const TOGGLE_DIRECTION_HELP: &str =
+    "To change direction, stop and choose Reverse or Shift up from Driving commands, Gears and engine brake. Gas drives in either direction.";
+
 impl DrivingState {
     /// `_objective_help()`.
     pub fn objective_help(&self, ctx: &GameContext) -> String {
@@ -94,26 +97,33 @@ impl DrivingState {
         // Each spoken sentence is one whole literal, so a catalog can
         // translate it as a unit. Sentences are joined with a space.
         let mut lines: Vec<String> = Vec::new();
-        lines.push(format!("Hold {up} to accelerate, {down} to brake."));
-        if ctx.settings.pedal_latch != "off" {
-            lines.push(
-                "Tap the brake, then press again and hold half a second to latch it \
-                 hands-free."
-                    .to_string(),
-            );
-            lines.push("A click means it is latched.".to_string());
+        if ctx.settings.toggle_pedals {
             lines.push(format!(
-                "{down} once releases it, and so does the accelerator."
+                "Press {up} for gas or {down} for brake. Press again to release."
             ));
-            lines.push("The throttle key never latches.".to_string());
+            lines.push(TOGGLE_DIRECTION_HELP.to_string());
+        } else {
+            lines.push(format!("Hold {up} to accelerate, {down} to brake."));
+            if ctx.settings.pedal_latch != "off" {
+                lines.push(
+                    "Tap the brake, then press again and hold half a second to latch it \
+                 hands-free."
+                        .to_string(),
+                );
+                lines.push("A click means it is latched.".to_string());
+                lines.push(format!(
+                    "{down} once releases it, and so does the accelerator."
+                ));
+                lines.push("The throttle key never latches.".to_string());
+            }
+            lines.push(format!(
+                "In automatic, stop, release {down}, then press and hold it again to reverse."
+            ));
+            lines.push(format!(
+                "While reversing, stop with {up}, release, then hold it again for forward."
+            ));
+            lines.push("A brake held through a stop keeps the truck stopped.".to_string());
         }
-        lines.push(format!(
-            "In automatic, stop, release {down}, then press and hold it again to reverse."
-        ));
-        lines.push(format!(
-            "While reversing, stop with {up}, release, then hold it again for forward."
-        ));
-        lines.push("A brake held through a stop keeps the truck stopped.".to_string());
         lines.push(format!(
             "Hold {emergency_brake} for the emergency brake, the hardest possible stop."
         ));
@@ -360,6 +370,12 @@ impl DrivingState {
             "The left stick steers.".to_string(),
             "With lane keeping on full, pushing it left or right changes one lane.".to_string(),
         ];
+        if ctx.settings.toggle_pedals {
+            lines.push(
+                "Pull and release a trigger to latch the pedal; pull again to release it."
+                    .to_string(),
+            );
+        }
         if manual {
             let shift_down = n(Action::ShiftDown);
             let shift_up_cap = c(Action::ShiftUp);
@@ -371,7 +387,7 @@ impl DrivingState {
             lines.push(format!(
                 "{shift_up_cap} shifts up a gear, {shift_down} shifts down."
             ));
-        } else {
+        } else if !ctx.settings.toggle_pedals {
             lines.push(
                 "In automatic, stop, let the left \
                  trigger return to neutral, then press and hold it again to reverse."
@@ -383,6 +399,9 @@ impl DrivingState {
                     .to_string(),
             );
             lines.push("A brake held through a stop keeps the truck stopped.".to_string());
+        }
+        if ctx.settings.toggle_pedals {
+            lines.push(TOGGLE_DIRECTION_HELP.to_string());
         }
         let cruise = n(Action::Cruise);
         let cruise_cap = c(Action::Cruise);
@@ -503,7 +522,11 @@ impl DrivingState {
         };
         // The core rule comes first; everything after it is an example.
         let mut text = String::new();
-        if at(&[G::HoldUpperBegan, G::HoldLowerBegan, G::DeepSwipeDownBegan]) {
+        if ctx.settings.toggle_pedals {
+            text.push_str("Start the gas or brake gesture, then lift. Repeat the gesture to release the pedal. ");
+            text.push_str(TOGGLE_DIRECTION_HELP);
+            text.push(' ');
+        } else if at(&[G::HoldUpperBegan, G::HoldLowerBegan, G::DeepSwipeDownBegan]) {
             text.push_str(
                 "A flick is one step. A swipe and hold is continuous. Everything works anywhere \
                  on the screen. Swipe up and hold for gas. Lift to coast. Swipe down and hold to \

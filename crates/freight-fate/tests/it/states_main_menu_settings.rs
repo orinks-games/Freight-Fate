@@ -234,6 +234,7 @@ fn gameplay_subcategory_rows(category: &str) -> &'static [&'static str] {
             "Curve assistance",
             "Ramp assistance",
             "Latching brake",
+            "Toggle pedals",
             "Predictive cruise",
             "Curve callouts",
             "Low-speed cruise",

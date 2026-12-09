@@ -240,7 +240,7 @@ impl SettingsCategoryState {
         }
         if matches!(
             field,
-            "curve_callouts" | "predictive_cruise" | "speed_keeper"
+            "curve_callouts" | "predictive_cruise" | "speed_keeper" | "toggle_pedals"
         ) {
             // Input-accessibility aids and information layers, not realism
             // choices: they live outside the presets, so toggling one never
@@ -249,6 +249,7 @@ impl SettingsCategoryState {
             match field {
                 "curve_callouts" => s.curve_callouts = !s.curve_callouts,
                 "predictive_cruise" => s.predictive_cruise = !s.predictive_cruise,
+                "toggle_pedals" => s.toggle_pedals = !s.toggle_pedals,
                 _ => s.speed_keeper = !s.speed_keeper,
             }
             self.announce(ctx);

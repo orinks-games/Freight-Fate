@@ -632,6 +632,7 @@ impl DrivingState {
 
     /// Owner-operator: their truck, their bill, and it is not refusable.
     pub fn roadside_repair_out_of_pocket(&mut self, ctx: &mut GameContext) {
+        ctx.release_toggle_pedal();
         let failures = self.maintenance_failures();
         let damage_failed = self.trip.truck.damage_pct >= DAMAGE_OUT_OF_SERVICE_PCT;
         let cost = self.roadside_service_cost();
@@ -743,6 +744,7 @@ impl DrivingState {
     /// dispatch-trust layer, which reads the event; nothing here terminates
     /// anybody.
     pub fn carrier_grounds_the_tractor(&mut self, ctx: &mut GameContext) {
+        ctx.release_toggle_pedal();
         let failures = self.maintenance_failures();
         let damage_failed = self.trip.truck.damage_pct >= DAMAGE_OUT_OF_SERVICE_PCT;
         {

@@ -12722,6 +12722,9 @@ msgstr "đã khóa chốt"
 msgid "released"
 msgstr "đã nhả"
 
+msgid "gas"
+msgstr "ga"
+
 msgid "diesel-price"
 msgstr "diesel-price"
 
@@ -16066,9 +16069,6 @@ msgstr ""
 msgid "deciding"
 msgstr ""
 
-msgid "gas"
-msgstr "ga"
-
 msgid "spent"
 msgstr ""
 
@@ -16578,6 +16578,18 @@ msgstr "bản ghi âm"
 #. placeholders: {key}, {angle}, {angle2}
 msgid "tilt {key}; tilt_level {angle}; tilt_angle {angle2}"
 msgstr ""
+
+msgid "Gas released."
+msgstr ""
+
+msgid "Brake released."
+msgstr "Đã nhả khóa phanh."
+
+msgid "Gas latched."
+msgstr ""
+
+msgid "Brake latched."
+msgstr "Đã khóa giữ phanh."
 
 msgid "title"
 msgstr "tiêu đề"
@@ -23904,6 +23916,11 @@ msgid "No route stop is nearby. You can pull over and rest on the shoulder."
 msgstr ""
 "Gần đây không có điểm dừng trên tuyến. Bạn có thể tấp vào lề đường nghỉ tạm."
 
+msgid ""
+"To change direction, stop and choose Reverse or Shift up from Driving "
+"commands, Gears and engine brake. Gas drives in either direction."
+msgstr ""
+
 #. placeholders: {pickup_facility_text}
 msgid ""
 "Pickup: drive to {pickup_facility_text}, stop at the gate, check in and "
@@ -23914,6 +23931,19 @@ msgstr ""
 
 msgid "At your destination, stop, then dock and deliver. "
 msgstr "Tới điểm giao, dừng hẳn xe, vào bến bốc dỡ và bàn giao hàng. "
+
+#. one sentence of a longer line
+msgid "Press again to release."
+msgstr ""
+
+#. placeholders: {up}, {down}
+#. one sentence of a longer line
+msgid "Press {up} for gas or {down} for brake."
+msgstr ""
+
+#. placeholders: {up}, {down}
+msgid "Press {up} for gas or {down} for brake. Press again to release."
+msgstr ""
 
 #. placeholders: {up}, {down}
 msgid "Hold {up} to accelerate, {down} to brake."
@@ -24423,6 +24453,10 @@ msgid ""
 msgstr ""
 "Khi giữ làn đặt toàn phần, gạt cần sang trái hoặc phải sẽ chuyển một làn."
 
+msgid ""
+"Pull and release a trigger to latch the pedal; pull again to release it."
+msgstr ""
+
 msgid "Hold the right bumper for the clutch."
 msgstr "Giữ nút vai phải để đạp côn."
 
@@ -24573,6 +24607,11 @@ msgid ""
 msgstr ""
 "Mọi nút trên đều có thể gán lại trong Cài đặt, Lối chơi, Điều khiển, Nút "
 "tay cầm."
+
+msgid ""
+"Start the gas or brake gesture, then lift. Repeat the gesture to release "
+"the pedal. "
+msgstr ""
 
 msgid ""
 "A flick is one step. A swipe and hold is continuous. Everything works "
@@ -25085,11 +25124,14 @@ msgstr "Làn {name} đang đóng tại đây."
 msgid "Changing to the {lane_label} lane."
 msgstr "Đang chuyển sang làn {lane_label}."
 
-msgid "Brake released."
-msgstr "Đã nhả khóa phanh."
+msgid "Stop before changing direction."
+msgstr ""
 
-msgid "Brake latched."
-msgstr "Đã khóa giữ phanh."
+msgid "Reverse selected."
+msgstr ""
+
+msgid "Forward gear selected."
+msgstr "Đã vào số tiến."
 
 #. placeholders: {grouped}, {level}
 msgid "{grouped} experience to level {level}"
@@ -35108,9 +35150,6 @@ msgstr "Áp suất hơi đã đủ. Nhấn {brake_hint} để nhả phanh đỗ.
 msgid "Press {brake_hint} to release the parking brake."
 msgstr "Nhấn {brake_hint} để nhả phanh đỗ."
 
-msgid "Forward gear selected."
-msgstr "Đã vào số tiến."
-
 msgid "Reverse selected. Backing slowly."
 msgstr "Đã vào số lùi. Đang lùi chậm."
 
@@ -37966,20 +38005,29 @@ msgid ""
 msgstr "Nhấn {control_brake} một lần để nhả phanh, đạp ga cũng nhả phanh."
 
 #. one sentence of a longer line
-msgid "Tap the brake, then press it again and hold half a second."
-msgstr "Nhấp phanh một lần, rồi nhấn lại và giữ nửa giây."
+msgid ""
+"With Toggle pedals off, tap the brake, then press it again and hold half a "
+"second."
+msgstr ""
 
 #. placeholders: {control_brake}
 msgid ""
-"Tap the brake, then press it again and hold half a second. A click means "
-"the brake now holds by itself. One press of {control_brake} releases it, "
-"and so does the accelerator. The throttle key never latches. Presets never "
+"With Toggle pedals off, tap the brake, then press it again and hold half a "
+"second. A click means the brake now holds by itself. One press of "
+"{control_brake} releases it, and so does the accelerator. Presets never "
 "change this."
 msgstr ""
-"Nhấp phanh một lần, rồi nhấn lại và giữ nửa giây. Tiếng tạch báo hiệu phanh "
-"đã tự giữ nguyên. Nhấn {control_brake} một lần để nhả phanh, đạp ga cũng "
-"nhả phanh. Phím ga không bao giờ tự giữ. Các mức thiết lập sẵn không thay "
-"đổi cài đặt này."
+
+msgid "Toggle pedals"
+msgstr ""
+
+msgid ""
+"Press and release gas or brake to keep it on. Press it again to let it go, "
+"or press the other pedal to switch. On a controller, a full pull of the "
+"brake trigger is the emergency brake. To change direction, stop and choose "
+"Reverse or Shift up in Driving commands, Gears and engine brake. This "
+"replaces Latching brake while on."
+msgstr ""
 
 msgid "Predictive cruise"
 msgstr "Ga tự động dự báo địa hình"
@@ -39175,9 +39223,9 @@ msgid ""
 msgstr ""
 
 msgid ""
-"Brake briefly, lift, then swipe down and hold again for half a second. A "
-"click means the brake now holds by itself. Brake again or accelerate to "
-"release it. The gas never latches. Presets never change this."
+"With Toggle pedals off, brake briefly, lift, then swipe down and hold again "
+"for half a second. A click means the brake now holds by itself. Brake again "
+"or accelerate to release it. Presets never change this."
 msgstr ""
 
 #. one sentence of a longer line
@@ -39188,24 +39236,22 @@ msgstr "Tiếng tạch báo hiệu phanh đã tự giữ nguyên."
 msgid "Brake again or accelerate to release it."
 msgstr ""
 
-#. placeholders: {brake}
-#. one sentence of a longer line
-msgid "Brake briefly, lift, then {brake} again for half a second."
-msgstr ""
-
-#. placeholders: {brake}
-msgid ""
-"Brake briefly, lift, then {brake} again for half a second. A click means "
-"the brake now holds by itself. Brake again or accelerate to release it. The "
-"gas never latches. Presets never change this."
-msgstr ""
-
 #. one sentence of a longer line
 msgid "Presets never change this."
 msgstr "Các gói cài đặt sẵn không bao giờ thay đổi mục này."
 
+#. placeholders: {brake}
 #. one sentence of a longer line
-msgid "The gas never latches."
+msgid ""
+"With Toggle pedals off, brake briefly, lift, then {brake} again for half a "
+"second."
+msgstr ""
+
+#. placeholders: {brake}
+msgid ""
+"With Toggle pedals off, brake briefly, lift, then {brake} again for half a "
+"second. A click means the brake now holds by itself. Brake again or "
+"accelerate to release it. Presets never change this."
 msgstr ""
 
 #. one sentence of a longer line
@@ -47118,6 +47164,20 @@ msgstr "vuốt nhanh sang trái"
 
 msgid "flick right"
 msgstr "vuốt nhanh sang phải"
+
+#~ msgid "Tap the brake, then press it again and hold half a second."
+#~ msgstr "Nhấp phanh một lần, rồi nhấn lại và giữ nửa giây."
+
+#~ msgid ""
+#~ "Tap the brake, then press it again and hold half a second. A click means "
+#~ "the brake now holds by itself. One press of {control_brake} releases it, "
+#~ "and so does the accelerator. The throttle key never latches. Presets never "
+#~ "change this."
+#~ msgstr ""
+#~ "Nhấp phanh một lần, rồi nhấn lại và giữ nửa giây. Tiếng tạch báo hiệu phanh "
+#~ "đã tự giữ nguyên. Nhấn {control_brake} một lần để nhả phanh, đạp ga cũng "
+#~ "nhả phanh. Phím ga không bao giờ tự giữ. Các mức thiết lập sẵn không thay "
+#~ "đổi cài đặt này."
 
 #~ msgid ""
 #~ "The radio plays while the engine runs. A three-finger flick right tunes "

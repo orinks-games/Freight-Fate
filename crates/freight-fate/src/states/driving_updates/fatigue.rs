@@ -8,6 +8,7 @@ use ff_core::sim::fatigue_costs::{
     fatigue_stop_outcome, mark_officer_warned, officer_warned, FatigueStopOutcome,
     OFFICER_FATIGUE_WARNING,
 };
+use ff_core::sim::pedal_latch::TogglePedal;
 use ff_core::speech_pacing::SpeechCategory;
 
 use crate::app::{GameContext, SayEvent};
@@ -274,10 +275,12 @@ impl DrivingState {
         let reacted = !crawling && {
             let pad_reacted = ctx.controller.active()
                 && (ctx.controller.steering().abs() > 0.0 || ctx.controller.brake() > 0.05);
+            let tapped_brake = ctx.settings.toggle_pedals && ctx.toggle_pedal == TogglePedal::Brake;
             ctx.control_held(Action::SteerLeft)
                 || ctx.control_held(Action::SteerRight)
                 || ctx.control_held(Action::Brake)
                 || ctx.control_held(Action::EmergencyBrake)
+                || tapped_brake
                 || pad_reacted
         };
         let outcome = if reacted {
@@ -293,6 +296,7 @@ impl DrivingState {
         match outcome {
             NodOutcome::None | NodOutcome::CaughtSilent => {}
             NodOutcome::Began => {
+                ctx.release_toggle_pedal();
                 self.cancel_cruise(ctx, false); // the nod takes your hands off the wheel
                 ctx.audio.play_with("vehicle/rumble_strip", 1.0, 0.0);
                 ctx.controller.rumble.alert();

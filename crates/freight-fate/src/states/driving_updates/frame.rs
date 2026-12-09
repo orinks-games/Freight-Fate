@@ -171,16 +171,31 @@ impl DrivingState {
             0.0
         };
         let pad_brake = if pad_on { ctx.controller.brake() } else { 0.0 };
-        let key_up = self.held(ctx, Action::Accelerate);
+        let mut key_up = self.held(ctx, Action::Accelerate);
         let mut key_down = self.held(ctx, Action::Brake);
         let b_held = self.held(ctx, Action::EmergencyBrake);
-        // A latched brake reads as held right here, so everything
-        // downstream -- the reverse gesture, cruise cancel, the hazard's
-        // brake answer -- sees one truth. Microsleeps stay on the raw
-        // keys: only a live reaction proves the driver awake.
-        // The throttle key never latches: holding it is only for moving
-        // and for the direction-change hold.
-        key_down = self.update_pedal_latches(ctx, key_up, key_down, pad_throttle, dt);
+        let toggle = ctx.settings.toggle_pedals && !self.co_driver_driving();
+        let trigger_emergency =
+            toggle && pad_on && ctx.controller.brake_target() >= PAD_EMERGENCY_BRAKE;
+        let (pad_throttle, pad_brake) = if toggle {
+            use ff_core::sim::pedal_latch::TogglePedal;
+            if b_held || trigger_emergency {
+                ctx.release_toggle_pedal();
+            }
+            self.brake_latch = Default::default();
+            key_up = ctx.toggle_pedal == TogglePedal::Gas;
+            key_down = ctx.toggle_pedal == TogglePedal::Brake;
+            (0.0, 0.0)
+        } else {
+            // A latched brake reads as held right here, so everything
+            // downstream -- the reverse gesture, cruise cancel, the hazard's
+            // brake answer -- sees one truth. Microsleeps stay on the raw
+            // keys: only a live reaction proves the driver awake.
+            // The throttle key never latches: holding it is only for moving
+            // and for the direction-change hold.
+            key_down = self.update_pedal_latches(ctx, key_up, key_down, pad_throttle, dt);
+            (pad_throttle, pad_brake)
+        };
         let accelerating = key_up || pad_throttle > 0.05;
         let hand_accelerating = accelerating;
         let braking_key = key_down || pad_brake > 0.05;
@@ -200,14 +215,13 @@ impl DrivingState {
             } else {
                 0.0
             }) > 0.05;
-        let backing = self.update_reverse_controls(
-            ctx,
-            accelerating,
-            braking_key,
-            accel_held,
-            brake_held,
-            dt,
-        );
+        let backing = if toggle {
+            self.direction_armed.clear();
+            self.direction_hold_s = 0.0;
+            self.trip.truck.transmission.in_reverse() && accelerating
+        } else {
+            self.update_reverse_controls(ctx, accelerating, braking_key, accel_held, brake_held, dt)
+        };
         if accelerating && !backing && self.trip.truck.air_brakes_holding() {
             self.maybe_say_air_brake_lockout(ctx);
         } else if !self.trip.truck.air_brakes_holding() {
@@ -267,8 +281,8 @@ impl DrivingState {
         }
         // Keyboard ramps the brake up and down; the analog trigger sets a direct
         // held floor on top of that.
-        let braking_ramp =
-            (key_down && !backing) || (accelerating && self.trip.truck.velocity_mps < -0.1);
+        let braking_ramp = (key_down && !backing)
+            || (!toggle && accelerating && self.trip.truck.velocity_mps < -0.1);
         // The floor an assist is holding right now. The ramp decays the
         // pedal toward zero every frame the driver is not braking, and the
         // assists re-press their application further down the frame, so the
@@ -328,7 +342,8 @@ impl DrivingState {
         // the left trigger from a stop is the gesture that shifts to reverse,
         // so without it every backing manoeuvre would slam the emergency
         // application on and flat-spot the tires for it.
-        let emergency = b_held || (pad_brake >= PAD_EMERGENCY_BRAKE && !backing);
+        let emergency =
+            b_held || trigger_emergency || (pad_brake >= PAD_EMERGENCY_BRAKE && !backing);
         // A real truck drops cruise at the first tap of the service brake.
         // Only the player's own pedal cancels here; the sim's automatic brake
         // ramps (reverse arrest, hazard events) go through their own cancels.
@@ -472,7 +487,7 @@ impl DrivingState {
         // out.
         let touch_clutch_event = if self.trip.truck.transmission.automatic
             || self.co_driver_driving()
-            || !ctx.touch_hints()
+            || (!ctx.touch_hints() && !toggle)
         {
             TouchClutchEvent::Cancel
         } else {

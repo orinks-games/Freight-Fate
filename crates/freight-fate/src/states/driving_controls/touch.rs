@@ -8,12 +8,13 @@
 //! (gas releases the parking brake, and so on) go with the control, on
 //! whatever hold runs it.
 
-use crate::app::{GameContext, SayEvent};
+use crate::app::{GameContext, SayEvent, TogglePedalSource};
 use crate::bindings::{touch_follows, Action, PairWords, TouchCommand, TouchForm, TouchLayer};
 use crate::states::base::{InputEvent, Key, Mods};
 use crate::states::driving::DrivingState;
 use crate::states::driving_updates::live;
 use crate::touch::{Gesture, RoadOffer};
+use ff_core::sim::pedal_latch::TogglePedalEvent;
 use ff_core::sim::touch_clutch::TouchClutchEvent;
 use ff_core::speech_pacing::SpeechCategory;
 use ff_core::touch_holds::{Deep, HeldControl, HoldEvent, HoldStep};
@@ -97,6 +98,9 @@ impl DrivingState {
         if self.co_driver_driving() {
             return HoldRun::Empty;
         }
+        if control == HeldControl::EmergencyBrake {
+            ctx.release_toggle_pedal();
+        }
         match control {
             // Gas releases the parking brake, then drives.
             HeldControl::Accelerate if self.trip.truck.parking_brake => {
@@ -137,6 +141,22 @@ impl DrivingState {
     /// the horn sounds while held.
     fn answer_touch_holds(&mut self, ctx: &mut GameContext, step: &HoldStep) {
         self.touch_controls_let_go(ctx, &step.released);
+        for control in &step.pressed {
+            match control {
+                HeldControl::Accelerate => self.press_toggle_pedal(
+                    ctx,
+                    TogglePedalEvent::PressGas,
+                    TogglePedalSource::Touch,
+                ),
+                HeldControl::Brake => self.press_toggle_pedal(
+                    ctx,
+                    TogglePedalEvent::PressBrake,
+                    TogglePedalSource::Touch,
+                ),
+                HeldControl::EmergencyBrake => ctx.release_toggle_pedal(),
+                _ => {}
+            }
+        }
         if step.pressed.contains(&HeldControl::Horn) {
             self.run_key_action(ctx, Action::Horn);
         }
@@ -188,8 +208,7 @@ impl DrivingState {
         match command {
             // The automatic picks its own gears, so a shift flick does
             // nothing and says nothing.
-            TouchCommand::Action(Action::ShiftUp | Action::ShiftDown)
-                if self.trip.truck.transmission.automatic => {}
+            TouchCommand::Action(Action::ShiftDown) if self.trip.truck.transmission.automatic => {}
             // A step is one lane, whatever the lane keeping.
             TouchCommand::Action(Action::SteerLeft) => self.tap_lane_change(ctx, 1),
             TouchCommand::Action(Action::SteerRight) => self.tap_lane_change(ctx, -1),

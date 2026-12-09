@@ -123,8 +123,12 @@ impl DrivingState {
     /// The driver's own foot on the throttle, key or pad.
     pub fn driver_accelerating(ctx: &GameContext) -> bool {
         !ctx.co_driver_away
-            && (ctx.control_held(Action::Accelerate)
-                || (ctx.controller.active() && ctx.controller.throttle() > 0.05))
+            && if ctx.settings.toggle_pedals {
+                ctx.toggle_pedal == ff_core::sim::pedal_latch::TogglePedal::Gas
+            } else {
+                ctx.control_held(Action::Accelerate)
+                    || (ctx.controller.active() && ctx.controller.throttle() > 0.05)
+            }
     }
 
     /// Work the deceleration lane: publish the ramp's grade, and let the

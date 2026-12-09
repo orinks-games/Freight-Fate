@@ -1,11 +1,12 @@
 //! The pad at the wheel: the plain button layer, the right-bumper modified
 //! layer, and what happens when the controller is unplugged mid-drive.
 
-use crate::app::GameContext;
+use crate::app::{GameContext, TogglePedalSource};
 use crate::bindings::Action;
-use crate::controller::ControllerButton;
+use crate::controller::{ControllerAxis, ControllerButton};
 use crate::states::base::InputEvent;
 use crate::states::driving::DrivingState;
+use ff_core::sim::pedal_latch::TogglePedalEvent;
 
 impl DrivingState {
     /// `handle_controller(event, manager)`.
@@ -28,6 +29,28 @@ impl DrivingState {
     /// Enter does on the keyboard.
     pub(crate) fn handle_controller_button(&mut self, ctx: &mut GameContext, event: &InputEvent) {
         let button = match event {
+            InputEvent::ControllerAxis { axis, .. } if ctx.settings.toggle_pedals => {
+                match axis {
+                    ControllerAxis::TriggerRight => self.press_toggle_pedal(
+                        ctx,
+                        TogglePedalEvent::PressGas,
+                        TogglePedalSource::Controller,
+                    ),
+                    ControllerAxis::TriggerLeft
+                        if ctx.controller.brake_target()
+                            >= crate::states::driving_updates::PAD_EMERGENCY_BRAKE =>
+                    {
+                        ctx.release_toggle_pedal();
+                    }
+                    ControllerAxis::TriggerLeft => self.press_toggle_pedal(
+                        ctx,
+                        TogglePedalEvent::PressBrake,
+                        TogglePedalSource::Controller,
+                    ),
+                    _ => {}
+                }
+                return;
+            }
             InputEvent::ControllerButtonUp { button, .. } => {
                 if ctx
                     .bindings
@@ -95,6 +118,11 @@ impl DrivingState {
     /// One pad action, whatever button it arrived on.
     fn run_pad_action(&mut self, ctx: &mut GameContext, action: Action) {
         match action {
+            Action::ShiftUp
+                if self.trip.truck.transmission.automatic && ctx.settings.toggle_pedals =>
+            {
+                self.select_toggle_direction(ctx, false);
+            }
             Action::ShiftUp => self.shift_relative(ctx, 1),
             Action::ShiftDown => self.shift_relative(ctx, -1),
             Action::Speed => self.speak_speed(ctx),
@@ -162,6 +190,11 @@ impl DrivingState {
             Action::PlaceTown => self.speak_current_town(ctx),
             Action::PlaceDirection => self.speak_current_direction(ctx),
             Action::PlaceCounty => self.speak_current_county(ctx),
+            Action::Reverse
+                if self.trip.truck.transmission.automatic && ctx.settings.toggle_pedals =>
+            {
+                self.select_toggle_direction(ctx, true);
+            }
             Action::Neutral | Action::Reverse | Action::TransmissionMode => {}
             Action::Radio => self.toggle_radio(ctx),
             Action::RadioFavorite => self.toggle_radio_favorite(ctx),

@@ -183,6 +183,7 @@ impl App {
     fn apply_app_action(&mut self, action: AppAction) {
         match action {
             AppAction::ReleaseControls => {
+                self.ctx.release_toggle_pedal();
                 self.ctx.input.clear();
                 if crate::device::iphone() {
                     self.ctx.controller.reset_analog();

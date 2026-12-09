@@ -786,6 +786,7 @@ settings_fields! {
     /// (`ff_core::touch::recognizer`) instead of UIKit's (Touch gestures,
     /// New gesture reading). Kept until the native one is retired.
     touch_shared_recogniser: bool = false => bool_strict,
+    toggle_pedals: bool = false => bool_truthy,
 }
 
 impl Settings {

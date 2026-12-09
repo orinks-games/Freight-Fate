@@ -27,6 +27,7 @@ use ff_core::speech_text::SpokenMessage;
 use hearken::speech::EventPriority;
 
 use freight_fate::app::testing::TestApp;
+use freight_fate::states::base::{InputEvent, Key};
 use freight_fate::states::driving::DrivingState;
 use freight_fate::states::driving_core::*;
 use freight_fate::states::driving_events::ambient::Ambient;
@@ -1699,6 +1700,25 @@ fn test_running_out_of_fuel_brings_a_bill_and_an_instruction() {
     assert!(spoken.contains("Out of fuel"), "{spoken}");
     assert!(spoken.contains("to restart the engine"), "{spoken}");
     assert!(d.trip.truck.fuel_gal > 0.0);
+}
+
+#[test]
+fn fuel_rescue_clears_toggle_pedals_before_restart() {
+    use ff_core::sim::pedal_latch::TogglePedal;
+
+    let mut app = TestApp::new();
+    let mut drive = a_real_drive(&mut app);
+    app.ctx.settings.toggle_pedals = true;
+    drive.handle_key_event(&mut app.ctx, &InputEvent::key(Key::Up));
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Gas);
+    drive.trip.truck.fuel_gal = 0.0;
+    drive.handle_out_of_fuel(&mut app.ctx);
+    assert_eq!(app.ctx.toggle_pedal, TogglePedal::Released);
+
+    drive.trip.truck.start_engine();
+    drive.trip.truck.parking_brake = false;
+    drive.update_frame(&mut app.ctx, 0.1);
+    assert_eq!(drive.trip.truck.throttle, 0.0);
 }
 
 #[test]

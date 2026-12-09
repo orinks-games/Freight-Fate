@@ -25,6 +25,7 @@ use ff_core::sim::vehicle::{
 };
 
 use freight_fate::app::testing::TestApp;
+use freight_fate::states::base::{InputEvent, Key};
 use freight_fate::states::driving::DrivingState;
 use freight_fate::states::driving_core::*;
 use freight_fate::states::driving_damage::{
@@ -1377,6 +1378,27 @@ fn test_a_company_driver_is_grounded_and_pays_nothing() {
         spoken.contains("Dispatch logged preventable equipment damage"),
         "{spoken}"
     );
+}
+
+#[test]
+fn roadside_repair_and_carrier_recovery_release_toggle_pedals() {
+    use ff_core::sim::pedal_latch::TogglePedal;
+
+    for business_status in [LEASED_OWNER_OPERATOR, COMPANY_DRIVER] {
+        let mut app = TestApp::new();
+        let mut drive = a_drive(&mut app, "Wrench");
+        app.ctx.profile.as_mut().unwrap().business_status = business_status.to_string();
+        app.ctx.settings.toggle_pedals = true;
+        drive.handle_key_event(&mut app.ctx, &InputEvent::key(Key::Up));
+        assert_eq!(app.ctx.toggle_pedal, TogglePedal::Gas);
+        drive.trip.truck.damage_pct = DAMAGE_OUT_OF_SERVICE_PCT + 5.0;
+        drive.recover_out_of_service(&mut app.ctx);
+        assert_eq!(
+            app.ctx.toggle_pedal,
+            TogglePedal::Released,
+            "{business_status}"
+        );
+    }
 }
 
 #[test]

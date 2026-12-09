@@ -7317,7 +7317,7 @@ msgstr ""
 msgid "a swipe down and hold"
 msgstr ""
 
-#: crates/ff-core/src/input_hints.rs crates/ff-core/src/touch/recognizer.rs crates/ff-core/src/touch_holds.rs crates/freight-fate/src/bindings/touch/words.rs
+#: crates/ff-core/src/input_hints.rs crates/ff-core/src/sim/pedal_latch.rs crates/ff-core/src/touch/recognizer.rs crates/ff-core/src/touch_holds.rs
 msgid "brake"
 msgstr ""
 
@@ -14137,6 +14137,10 @@ msgstr ""
 msgid "released"
 msgstr ""
 
+#: crates/ff-core/src/sim/pedal_latch.rs crates/ff-core/src/touch/recognizer.rs crates/freight-fate/src/bindings/touch/words.rs
+msgid "gas"
+msgstr ""
+
 #: crates/ff-core/src/sim/real_fuel_price.rs
 msgid "diesel-price"
 msgstr ""
@@ -18098,10 +18102,6 @@ msgstr ""
 msgid "deciding"
 msgstr ""
 
-#: crates/ff-core/src/touch/recognizer.rs crates/freight-fate/src/bindings/touch/words.rs
-msgid "gas"
-msgstr ""
-
 #: crates/ff-core/src/touch/recognizer.rs
 msgid "spent"
 msgstr ""
@@ -18676,6 +18676,22 @@ msgstr ""
 #. placeholders: {key}, {angle}, {angle2}
 #: crates/freight-fate/src/app/tilt.rs
 msgid "tilt {key}; tilt_level {angle}; tilt_angle {angle2}"
+msgstr ""
+
+#: crates/freight-fate/src/app/touch_holds.rs
+msgid "Gas released."
+msgstr ""
+
+#: crates/freight-fate/src/app/touch_holds.rs crates/freight-fate/src/states/driving_controls/latches.rs
+msgid "Brake released."
+msgstr ""
+
+#: crates/freight-fate/src/app/touch_holds.rs
+msgid "Gas latched."
+msgstr ""
+
+#: crates/freight-fate/src/app/touch_holds.rs crates/freight-fate/src/states/driving_controls/latches.rs
+msgid "Brake latched."
 msgstr ""
 
 #: crates/freight-fate/src/audio.rs
@@ -26990,6 +27006,12 @@ msgstr ""
 msgid "No route stop is nearby. You can pull over and rest on the shoulder."
 msgstr ""
 
+#: crates/freight-fate/src/states/driving_controls/help.rs
+msgid ""
+"To change direction, stop and choose Reverse or Shift up from Driving "
+"commands, Gears and engine brake. Gas drives in either direction."
+msgstr ""
+
 #. placeholders: {pickup_facility_text}
 #: crates/freight-fate/src/states/driving_controls/help.rs
 msgid ""
@@ -26999,6 +27021,22 @@ msgstr ""
 
 #: crates/freight-fate/src/states/driving_controls/help.rs
 msgid "At your destination, stop, then dock and deliver. "
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_controls/help.rs
+msgid "Press again to release."
+msgstr ""
+
+#. placeholders: {up}, {down}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_controls/help.rs
+msgid "Press {up} for gas or {down} for brake."
+msgstr ""
+
+#. placeholders: {up}, {down}
+#: crates/freight-fate/src/states/driving_controls/help.rs
+msgid "Press {up} for gas or {down} for brake. Press again to release."
 msgstr ""
 
 #. placeholders: {up}, {down}
@@ -27523,6 +27561,11 @@ msgid ""
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_controls/help.rs
+msgid ""
+"Pull and release a trigger to latch the pedal; pull again to release it."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_controls/help.rs
 msgid "Hold the right bumper for the clutch."
 msgstr ""
 
@@ -27674,6 +27717,12 @@ msgstr ""
 msgid ""
 "Any of these buttons can be moved under Settings, Gameplay, Controls, "
 "Controller buttons."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_controls/help.rs
+msgid ""
+"Start the gas or brake gesture, then lift. Repeat the gesture to release "
+"the pedal. "
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_controls/help.rs
@@ -28286,11 +28335,15 @@ msgid "Changing to the {lane_label} lane."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_controls/latches.rs
-msgid "Brake released."
+msgid "Stop before changing direction."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_controls/latches.rs
-msgid "Brake latched."
+msgid "Reverse selected."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_controls/latches.rs crates/freight-fate/src/states/driving_updates/air.rs
+msgid "Forward gear selected."
 msgstr ""
 
 #. placeholders: {grouped}, {level}
@@ -39614,10 +39667,6 @@ msgid "Press {brake_hint} to release the parking brake."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_updates/air.rs
-msgid "Forward gear selected."
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_updates/air.rs
 msgid "Reverse selected. Backing slowly."
 msgstr ""
 
@@ -42713,16 +42762,31 @@ msgstr ""
 
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/main_menu/settings_items.rs
-msgid "Tap the brake, then press it again and hold half a second."
+msgid ""
+"With Toggle pedals off, tap the brake, then press it again and hold half a "
+"second."
 msgstr ""
 
 #. placeholders: {control_brake}
 #: crates/freight-fate/src/states/main_menu/settings_items.rs
 msgid ""
-"Tap the brake, then press it again and hold half a second. A click means "
-"the brake now holds by itself. One press of {control_brake} releases it, "
-"and so does the accelerator. The throttle key never latches. Presets never "
+"With Toggle pedals off, tap the brake, then press it again and hold half a "
+"second. A click means the brake now holds by itself. One press of "
+"{control_brake} releases it, and so does the accelerator. Presets never "
 "change this."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu/settings_items.rs
+msgid "Toggle pedals"
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu/settings_items.rs
+msgid ""
+"Press and release gas or brake to keep it on. Press it again to let it go, "
+"or press the other pedal to switch. On a controller, a full pull of the "
+"brake trigger is the emergency brake. To change direction, stop and choose "
+"Reverse or Shift up in Driving commands, Gears and engine brake. This "
+"replaces Latching brake while on."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu/settings_items.rs
@@ -43894,9 +43958,9 @@ msgstr ""
 
 #: crates/freight-fate/src/states/main_menu/settings_items/touch_help.rs
 msgid ""
-"Brake briefly, lift, then swipe down and hold again for half a second. A "
-"click means the brake now holds by itself. Brake again or accelerate to "
-"release it. The gas never latches. Presets never change this."
+"With Toggle pedals off, brake briefly, lift, then swipe down and hold again "
+"for half a second. A click means the brake now holds by itself. Brake again "
+"or accelerate to release it. Presets never change this."
 msgstr ""
 
 #. one sentence of a longer line
@@ -43909,28 +43973,25 @@ msgstr ""
 msgid "Brake again or accelerate to release it."
 msgstr ""
 
-#. placeholders: {brake}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/main_menu/settings_items/touch_help.rs
-msgid "Brake briefly, lift, then {brake} again for half a second."
-msgstr ""
-
-#. placeholders: {brake}
-#: crates/freight-fate/src/states/main_menu/settings_items/touch_help.rs
-msgid ""
-"Brake briefly, lift, then {brake} again for half a second. A click means "
-"the brake now holds by itself. Brake again or accelerate to release it. The "
-"gas never latches. Presets never change this."
-msgstr ""
-
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/main_menu/settings_items/touch_help.rs
 msgid "Presets never change this."
 msgstr ""
 
+#. placeholders: {brake}
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/main_menu/settings_items/touch_help.rs
-msgid "The gas never latches."
+msgid ""
+"With Toggle pedals off, brake briefly, lift, then {brake} again for half a "
+"second."
+msgstr ""
+
+#. placeholders: {brake}
+#: crates/freight-fate/src/states/main_menu/settings_items/touch_help.rs
+msgid ""
+"With Toggle pedals off, brake briefly, lift, then {brake} again for half a "
+"second. A click means the brake now holds by itself. Brake again or "
+"accelerate to release it. Presets never change this."
 msgstr ""
 
 #. one sentence of a longer line
