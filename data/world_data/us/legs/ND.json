@@ -5702,6 +5702,34 @@
           "vehicle_access": "bobtail_only"
         },
         {
+          "name": "Simonson Travel Center",
+          "type": "travel_center",
+          "actions": [
+            "park",
+            "save",
+            "fuel",
+            "food",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "diesel",
+            "gasoline",
+            "food",
+            "restrooms"
+          ],
+          "parking": "limited",
+          "source": "Position read from OSM node 11189263081, OpenStreetMap planet extract 2026-11-16. Truck access assumed from the truck stop name, not verified. Diesel assumed for a truck stop, not tagged. Year round is assumed. Food, restrooms and an overnight stay are assumed for a highway truck stop; parking capacity is not claimed. Leg mile projected onto the leg's road.",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "assumed",
+          "at_mi": 86.8
+        },
+        {
           "name": "Pilot Travel Center Grand Forks",
           "type": "travel_center",
           "at_mi": 89.0,
@@ -17963,6 +17991,34 @@
           "approach_source": "derived: routed over the local OpenStreetMap extract from this exit's ramp terminal node (read) to the stop's read coordinates; per-street limit, controls and driveway as in facility_approaches.json generated.street_sources"
         },
         {
+          "name": "Simonson Travel Center",
+          "type": "travel_center",
+          "actions": [
+            "park",
+            "save",
+            "fuel",
+            "food",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "diesel",
+            "gasoline",
+            "food",
+            "restrooms"
+          ],
+          "parking": "limited",
+          "source": "Position read from OSM node 11189263081, OpenStreetMap planet extract 2026-11-16. Truck access assumed from the truck stop name, not verified. Diesel assumed for a truck stop, not tagged. Year round is assumed. Food, restrooms and an overnight stay are assumed for a highway truck stop; parking capacity is not claimed. Leg mile projected onto the leg's road.",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "assumed",
+          "at_mi": 3.2
+        },
+        {
           "name": "Sorum Oil",
           "type": "fuel_station",
           "at_mi": 41.0,
@@ -18044,7 +18100,7 @@
           "at_mi": 41.0
         },
         {
-          "name": "Truck parking near Winnipeg",
+          "name": "Truck parking near Pembina",
           "type": "truck_parking",
           "actions": [
             "park",
@@ -18056,7 +18112,7 @@
             "parking"
           ],
           "parking": "confirmed",
-          "source": "Read: truck parking from OSM node 12676728366 (amenity=parking, hgv=yes), OpenStreetMap planet extract 2026-11-16. Overnight parking is assumed for a lot tagged for trucks; year round is assumed. Leg mile projected onto the leg's road.",
+          "source": "Read: truck parking from OSM node 12676728366 (amenity=parking, hgv=yes), OpenStreetMap planet extract 2026-11-16. Overnight parking is assumed for a lot tagged for trucks; year round is assumed. Leg mile projected onto the leg's road. Name derived from the nearest place to the lot (Pembina, Nominatim reverse lookup of the lot's position, 2026-12-09); it was named for the leg's end city (Winnipeg) before.",
           "directions": [
             "both"
           ],
@@ -18065,7 +18121,7 @@
           "at_mi": 77.2
         },
         {
-          "name": "Truck parking near Winnipeg",
+          "name": "Truck parking near Pembina",
           "type": "truck_parking",
           "actions": [
             "park",
@@ -18077,7 +18133,7 @@
             "parking"
           ],
           "parking": "confirmed",
-          "source": "Read: truck parking from OSM way 1149128708 (amenity=parking, hgv=designated), OpenStreetMap planet extract 2026-11-16. Overnight parking is assumed for a lot tagged for trucks; year round is assumed. Leg mile projected onto the leg's road.",
+          "source": "Read: truck parking from OSM way 1149128708 (amenity=parking, hgv=designated), OpenStreetMap planet extract 2026-11-16. Overnight parking is assumed for a lot tagged for trucks; year round is assumed. Leg mile projected onto the leg's road. Name derived from the nearest place to the lot (Pembina, Nominatim reverse lookup of the lot's position, 2026-12-09); it was named for the leg's end city (Winnipeg) before.",
           "directions": [
             "both"
           ],
@@ -18086,7 +18142,7 @@
           "at_mi": 79.4
         },
         {
-          "name": "Truck parking near Winnipeg",
+          "name": "Truck parking near Pembina",
           "type": "truck_parking",
           "actions": [
             "park",
@@ -18098,7 +18154,7 @@
             "parking"
           ],
           "parking": "confirmed",
-          "source": "Read: truck parking from OSM way 1148888952 (amenity=parking, hgv=designated), OpenStreetMap planet extract 2026-11-16. Overnight parking is assumed for a lot tagged for trucks; year round is assumed. Leg mile projected onto the leg's road.",
+          "source": "Read: truck parking from OSM way 1148888952 (amenity=parking, hgv=designated), OpenStreetMap planet extract 2026-11-16. Overnight parking is assumed for a lot tagged for trucks; year round is assumed. Leg mile projected onto the leg's road. Name derived from the nearest place to the lot (Pembina, Nominatim reverse lookup of the lot's position, 2026-12-09); it was named for the leg's end city (Winnipeg) before.",
           "directions": [
             "both"
           ],
@@ -18107,7 +18163,7 @@
           "at_mi": 79.6
         },
         {
-          "name": "Truck parking near Winnipeg",
+          "name": "Truck parking near Emerson",
           "type": "truck_parking",
           "actions": [
             "park",
@@ -18119,7 +18175,7 @@
             "parking"
           ],
           "parking": "confirmed",
-          "source": "Read: truck parking from OSM way 1148971617 (amenity=parking, hgv=designated), OpenStreetMap planet extract 2026-11-16. Overnight parking is assumed for a lot tagged for trucks; year round is assumed. Leg mile projected onto the leg's road.",
+          "source": "Read: truck parking from OSM way 1148971617 (amenity=parking, hgv=designated), OpenStreetMap planet extract 2026-11-16. Overnight parking is assumed for a lot tagged for trucks; year round is assumed. Leg mile projected onto the leg's road. Name derived from the nearest place to the lot (Emerson, Nominatim reverse lookup of the lot's position, 2026-12-09); it was named for the leg's end city (Winnipeg) before.",
           "directions": [
             "both"
           ],
@@ -22302,7 +22358,7 @@
       "lanes": 2,
       "stops": [
         {
-          "name": "Truck parking near Estevan",
+          "name": "Truck parking near North Portal",
           "type": "truck_parking",
           "actions": [
             "park",
@@ -22314,7 +22370,7 @@
             "parking"
           ],
           "parking": "confirmed",
-          "source": "Read: truck parking from OSM way 1148193872 (amenity=parking, hgv=designated), OpenStreetMap planet extract 2026-11-16. Overnight parking is assumed for a lot tagged for trucks; year round is assumed. Leg mile projected onto the leg's road.",
+          "source": "Read: truck parking from OSM way 1148193872 (amenity=parking, hgv=designated), OpenStreetMap planet extract 2026-11-16. Overnight parking is assumed for a lot tagged for trucks; year round is assumed. Leg mile projected onto the leg's road. Name derived from the nearest place to the lot (North Portal, Nominatim reverse lookup of the lot's position, 2026-12-09); it was named for the leg's end city (Estevan) before.",
           "directions": [
             "both"
           ],

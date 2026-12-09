@@ -888,6 +888,29 @@
       "lanes": 2,
       "stops": [
         {
+          "name": "Cole Road rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: BC provincial rest area R0028 Cole Road on its highway, 73.0km east of vancouver, from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09): accommodates commercial trucks (field ACCOM_COMMERCIAL_TRUCKS_IND), open year round, 9 toilets, on the eastbound side, access restriction westbound. Sleep read from the ministry's TranBC answer (https://www.tranbc.ca/?p=28073): \"You are free to use any BC Rest Area to catch some zzzz's\", though it asks stays under eight hours. Leg mile projected onto the leg's road.",
+          "at_mi": 7.7
+        },
+        {
           "name": "Petro-Canada",
           "type": "travel_center",
           "actions": [
@@ -8051,7 +8074,31 @@
       "terrain": "mountain",
       "divided": false,
       "lanes": 2,
-      "stops": [],
+      "stops": [
+        {
+          "name": "Castlegar rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: BC provincial rest area R0008 Castlegar Weigh Scale Rest Area on Highway 3, 2.0 km from castlegar, from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09): accommodates commercial trucks (field ACCOM_COMMERCIAL_TRUCKS_IND), open year round, 1 toilets, on the eastbound side, access restriction no restriction. Sleep read from the ministry's TranBC answer (https://www.tranbc.ca/?p=28073): \"You are free to use any BC Rest Area to catch some zzzz's\", though it asks stays under eight hours. Leg mile projected onto the leg's road.",
+          "at_mi": 6.3
+        }
+      ],
       "corridor": {
         "tollway_detected": false,
         "route_points": [
@@ -9145,6 +9192,52 @@
           "vehicle_access": "tractor_trailer",
           "vehicle_access_basis": "assumed",
           "at_mi": 63.9
+        },
+        {
+          "name": "Midway rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: BC provincial rest area R0009 Midway Scale Rest Area on Highway 3, 5km west of midway, from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09): accommodates commercial trucks (field ACCOM_COMMERCIAL_TRUCKS_IND), open year round, 1 toilets, on the eastbound side, access restriction no restriction. Sleep read from the ministry's TranBC answer (https://www.tranbc.ca/?p=28073): \"You are free to use any BC Rest Area to catch some zzzz's\", though it asks stays under eight hours. Leg mile projected onto the leg's road.",
+          "at_mi": 100.4
+        },
+        {
+          "name": "Anarchist Mountain rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: BC provincial rest area R0038 Anarchist Mountain on Highway 3, 29.8km east of osoyoos, from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09): accommodates commercial trucks (field ACCOM_COMMERCIAL_TRUCKS_IND), open year round, 2 toilets, on the eastbound side, access restriction no restriction. Sleep read from the ministry's TranBC answer (https://www.tranbc.ca/?p=28073): \"You are free to use any BC Rest Area to catch some zzzz's\", though it asks stays under eight hours. Leg mile projected onto the leg's road.",
+          "at_mi": 129.2
         }
       ],
       "corridor": {
@@ -11386,6 +11479,29 @@
           "at_mi": 0.7
         },
         {
+          "name": "Hunter Creek rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: BC provincial rest area R0034 Hunter Creek on its highway, 11.0km west of hope, from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09): accommodates commercial trucks (field ACCOM_COMMERCIAL_TRUCKS_IND), open year round, 9 toilets, on the eastbound side, access restriction no restriction. Sleep read from the ministry's TranBC answer (https://www.tranbc.ca/?p=28073): \"You are free to use any BC Rest Area to catch some zzzz's\", though it asks stays under eight hours. Leg mile projected onto the leg's road.",
+          "at_mi": 25.8
+        },
+        {
           "name": "Silver Creek Travel Centre",
           "type": "travel_center",
           "actions": [
@@ -12084,7 +12200,31 @@
       "terrain": "mountain",
       "divided": false,
       "lanes": 2,
-      "stops": [],
+      "stops": [
+        {
+          "name": "Kidd Creek rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: BC provincial rest area R0054 Kidd Creek on Highway 3, 21.0km east of creston, from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09): accommodates commercial trucks (field ACCOM_COMMERCIAL_TRUCKS_IND), open year round, 2 toilets, on the westbound side, access restriction no restriction. Sleep read from the ministry's TranBC answer (https://www.tranbc.ca/?p=28073): \"You are free to use any BC Rest Area to catch some zzzz's\", though it asks stays under eight hours. Leg mile projected onto the leg's road.",
+          "at_mi": 51.5
+        }
+      ],
       "corridor": {
         "tollway_detected": false,
         "route_points": [
@@ -13004,6 +13144,52 @@
       "divided": false,
       "lanes": 2,
       "stops": [
+        {
+          "name": "Coys Hill rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: BC provincial rest area R0072 Coys Hill on its highway, 14 km north of canal flats, from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09): accommodates commercial trucks (field ACCOM_COMMERCIAL_TRUCKS_IND), open year round, 3 toilets, on the northbound side, access restriction no restriction. Sleep read from the ministry's TranBC answer (https://www.tranbc.ca/?p=28073): \"You are free to use any BC Rest Area to catch some zzzz's\", though it asks stays under eight hours. Leg mile projected onto the leg's road.",
+          "at_mi": 60.6
+        },
+        {
+          "name": "Spillimacheen rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: BC provincial rest area R0073 Spillimacheen on Highway 95, 71 km south of golden, from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09): accommodates commercial trucks (field ACCOM_COMMERCIAL_TRUCKS_IND), open year round, 2 toilets, on the southbound side, access restriction no restriction. Sleep read from the ministry's TranBC answer (https://www.tranbc.ca/?p=28073): \"You are free to use any BC Rest Area to catch some zzzz's\", though it asks stays under eight hours. Leg mile projected onto the leg's road.",
+          "at_mi": 110.6
+        },
         {
           "name": "Esso Commercial Cardlock",
           "type": "fuel_station",
@@ -14607,6 +14793,52 @@
       "divided": false,
       "lanes": 2,
       "stops": [
+        {
+          "name": "Elko Junction rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: BC provincial rest area R0073 Elko Junction on Highway 93, 30km west of fernie, from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09): accommodates commercial trucks (field ACCOM_COMMERCIAL_TRUCKS_IND), open year round, 4 toilets, on the southbound side, access restriction no restriction. Sleep read from the ministry's TranBC answer (https://www.tranbc.ca/?p=28073): \"You are free to use any BC Rest Area to catch some zzzz's\", though it asks stays under eight hours. Leg mile projected onto the leg's road.",
+          "at_mi": 40.4
+        },
+        {
+          "name": "Ingham rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: BC provincial rest area R0074 Ingham on its highway, 10.0km west of sparwood, from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09): accommodates commercial trucks (field ACCOM_COMMERCIAL_TRUCKS_IND), open year round, 2 toilets, on the eastbound side, access restriction westbound. Sleep read from the ministry's TranBC answer (https://www.tranbc.ca/?p=28073): \"You are free to use any BC Rest Area to catch some zzzz's\", though it asks stays under eight hours. Leg mile projected onto the leg's road.",
+          "at_mi": 72.2
+        },
         {
           "name": "UFA Cardlock",
           "type": "fuel_station",
@@ -18388,7 +18620,31 @@
       "terrain": "mountain",
       "divided": false,
       "lanes": 2,
-      "stops": [],
+      "stops": [
+        {
+          "name": "Castlegar rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: BC provincial rest area R0008 Castlegar Weigh Scale Rest Area on Highway 3, 2.0 km from castlegar, from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09): accommodates commercial trucks (field ACCOM_COMMERCIAL_TRUCKS_IND), open year round, 1 toilets, on the eastbound side, access restriction no restriction. Sleep read from the ministry's TranBC answer (https://www.tranbc.ca/?p=28073): \"You are free to use any BC Rest Area to catch some zzzz's\", though it asks stays under eight hours. Leg mile projected onto the leg's road.",
+          "at_mi": 72.7
+        }
+      ],
       "corridor": {
         "tollway_detected": false,
         "route_points": [
@@ -19501,7 +19757,31 @@
       "terrain": "mountain",
       "divided": false,
       "lanes": 2,
-      "stops": [],
+      "stops": [
+        {
+          "name": "Kidd Creek rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: BC provincial rest area R0054 Kidd Creek on Highway 3, 21.0km east of creston, from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09): accommodates commercial trucks (field ACCOM_COMMERCIAL_TRUCKS_IND), open year round, 2 toilets, on the westbound side, access restriction no restriction. Sleep read from the ministry's TranBC answer (https://www.tranbc.ca/?p=28073): \"You are free to use any BC Rest Area to catch some zzzz's\", though it asks stays under eight hours. Leg mile projected onto the leg's road.",
+          "at_mi": 15.5
+        }
+      ],
       "corridor": {
         "tollway_detected": false,
         "route_points": [
@@ -28048,7 +28328,7 @@
           "curation": "curated",
           "vehicle_access": "tractor_trailer",
           "vehicle_access_basis": "assumed",
-          "source": "Position and diesel read from OSM node 13624019384 (fuel:diesel=yes, opening_hours=Mo-Su 06:00-21:00, website theshepherdsinn.ca), OpenStreetMap planet extract 2026-11-16. Open hours read from OSM with no seasonal tag; year round is assumed. Tractor-trailer access is assumed, because no source found says either way: freight on this highway moves by tractor-trailer, and its few diesel stations between the towns are where those trucks fuel. Parking capacity is not claimed. Leg mile projected onto the leg's road.",
+          "source": "Position and diesel read from OSM node 13624019384 (fuel:diesel=yes, opening_hours=Mo-Su 06:00-21:00, website theshepherdsinn.ca), OpenStreetMap planet extract 2026-11-16. Open hours read from OSM with no seasonal tag; year round is assumed. Tractor-trailer access is assumed, because no source found says either way: freight on this highway moves by tractor-trailer, and its few diesel stations between the towns are where those trucks fuel. Parking capacity is not claimed. Leg mile projected onto the leg's road. Bell's Alaska Highway log (https://www.bellsalaska.com/roadlogs/alaska-highway-log.pdf, read 2026-12-09) lists it at km 115 as a \"24-hour motel\" with gas and diesel, which is the 10-hour stop.",
           "at_mi": 210.5
         }
       ],
@@ -30029,8 +30309,8 @@
           ],
           "curation": "curated",
           "vehicle_access": "tractor_trailer",
-          "vehicle_access_basis": "assumed",
-          "source": "Position and diesel read from OSM node 11380729463 (fuel:diesel=yes, opening_hours=07:00-23:00), OpenStreetMap planet extract 2026-11-16. Listed for winter fuel by Public Services and Procurement Canada's Alaska Highway page (as of July 2025). Year round read from the operator's pages: \"both gas stations are opened year-round\" (https://northernrockieslodge.squarespace.com/toadriver) and \"The hotel is open year round\" (https://northernrockieslodge.squarespace.com/hotelrooms). Tractor-trailer access is assumed, because no source found says either way: freight on this highway moves by tractor-trailer, and its few diesel stations between the towns are where those trucks fuel. Parking capacity is not claimed. Leg mile projected onto the leg's road.",
+          "vehicle_access_basis": "read",
+          "source": "Position and diesel read from OSM node 11380729463 (fuel:diesel=yes, opening_hours=07:00-23:00), OpenStreetMap planet extract 2026-11-16. Listed for winter fuel by Public Services and Procurement Canada's Alaska Highway page (as of July 2025). Year round read from the operator's pages: \"both gas stations are opened year-round\" (https://northernrockieslodge.squarespace.com/toadriver) and \"The hotel is open year round\" (https://northernrockieslodge.squarespace.com/hotelrooms). Tractor-trailer access read from its large_vehicles=yes tag (OSM node 11380729463, OpenStreetMap live API, read 2026-12-09). Parking capacity is not claimed. Leg mile projected onto the leg's road.",
           "at_mi": 154.7
         },
         {
@@ -30057,8 +30337,8 @@
           ],
           "curation": "curated",
           "vehicle_access": "tractor_trailer",
-          "vehicle_access_basis": "assumed",
-          "source": "Position and diesel read from OSM node 12173889431 (operator Liard Hot Springs Lodge, fuel:diesel=yes, opening_hours=08:00-20:00), OpenStreetMap planet extract 2026-11-16. Year round read from Public Services and Procurement Canada's Alaska Highway page (https://www.canada.ca/en/public-services-procurement/services/infrastructure-buildings/bridges-docks-dams/alaska-highway/information-motorists-trucking-traffic.html), which lists it for both summer and winter fuel as of July 2025. Tractor-trailer access is assumed, because no source found says either way: freight on this highway moves by tractor-trailer, and its few diesel stations between the towns are where those trucks fuel. Parking capacity is not claimed. Leg mile projected onto the leg's road.",
+          "vehicle_access_basis": "read",
+          "source": "Position and diesel read from OSM node 12173889431 (operator Liard Hot Springs Lodge, fuel:diesel=yes, opening_hours=08:00-20:00), OpenStreetMap planet extract 2026-11-16. Year round read from Public Services and Procurement Canada's Alaska Highway page (https://www.canada.ca/en/public-services-procurement/services/infrastructure-buildings/bridges-docks-dams/alaska-highway/information-motorists-trucking-traffic.html), which lists it for both summer and winter fuel as of July 2025. Tractor-trailer access read from its large_vehicles=yes tag (OSM node 12173889431, OpenStreetMap live API, read 2026-12-09). Parking capacity is not claimed. Leg mile projected onto the leg's road.",
           "at_mi": 189.7
         },
         {
@@ -33769,7 +34049,7 @@
           "curation": "curated",
           "vehicle_access": "tractor_trailer",
           "vehicle_access_basis": "assumed",
-          "source": "Position and diesel read from OSM node 13624019384 (fuel:diesel=yes, opening_hours=Mo-Su 06:00-21:00, website theshepherdsinn.ca), OpenStreetMap planet extract 2026-11-16. Open hours read from OSM with no seasonal tag; year round is assumed. Tractor-trailer access is assumed, because no source found says either way: freight on this highway moves by tractor-trailer, and its few diesel stations between the towns are where those trucks fuel. Parking capacity is not claimed. Leg mile projected onto the leg's road.",
+          "source": "Position and diesel read from OSM node 13624019384 (fuel:diesel=yes, opening_hours=Mo-Su 06:00-21:00, website theshepherdsinn.ca), OpenStreetMap planet extract 2026-11-16. Open hours read from OSM with no seasonal tag; year round is assumed. Tractor-trailer access is assumed, because no source found says either way: freight on this highway moves by tractor-trailer, and its few diesel stations between the towns are where those trucks fuel. Parking capacity is not claimed. Leg mile projected onto the leg's road. Bell's Alaska Highway log (https://www.bellsalaska.com/roadlogs/alaska-highway-log.pdf, read 2026-12-09) lists it at km 115 as a \"24-hour motel\" with gas and diesel, which is the 10-hour stop.",
           "at_mi": 27.5
         },
         {
@@ -35695,6 +35975,52 @@
           "vehicle_access": "tractor_trailer",
           "vehicle_access_basis": "assumed",
           "at_mi": 0.8
+        },
+        {
+          "name": "Kicking Horse rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: BC provincial rest area R0080 Kicking Horse on its highway, 11.0km east of golden, from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09): accommodates commercial trucks (field ACCOM_COMMERCIAL_TRUCKS_IND), open year round, 6 toilets, on the westbound side, access restriction no restriction. Sleep read from the ministry's TranBC answer (https://www.tranbc.ca/?p=28073): \"You are free to use any BC Rest Area to catch some zzzz's\", though it asks stays under eight hours. Leg mile projected onto the leg's road.",
+          "at_mi": 8.2
+        },
+        {
+          "name": "Ten Mile Hill truck rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: BC provincial rest area R0084 Ten Mile Hill Trucker Rest Stop on its highway, 16.0km east of golden, from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09): accommodates commercial trucks (field ACCOM_COMMERCIAL_TRUCKS_IND), open year round, 1 toilets, on the eastbound side, access restriction westbound. Sleep read from the ministry's TranBC answer (https://www.tranbc.ca/?p=28073): \"You are free to use any BC Rest Area to catch some zzzz's\", though it asks stays under eight hours. Leg mile projected onto the leg's road.",
+          "at_mi": 11.4
         },
         {
           "name": "Castle Mountain Rest Area",
@@ -38280,6 +38606,52 @@
           "vehicle_access": "tractor_trailer",
           "vehicle_access_basis": "assumed",
           "at_mi": 0.3
+        },
+        {
+          "name": "Spillimacheen rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: BC provincial rest area R0073 Spillimacheen on Highway 95, 71 km south of golden, from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09): accommodates commercial trucks (field ACCOM_COMMERCIAL_TRUCKS_IND), open year round, 2 toilets, on the southbound side, access restriction no restriction. Sleep read from the ministry's TranBC answer (https://www.tranbc.ca/?p=28073): \"You are free to use any BC Rest Area to catch some zzzz's\", though it asks stays under eight hours. Leg mile projected onto the leg's road.",
+          "at_mi": 44.4
+        },
+        {
+          "name": "Coys Hill rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: BC provincial rest area R0072 Coys Hill on its highway, 14 km north of canal flats, from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09): accommodates commercial trucks (field ACCOM_COMMERCIAL_TRUCKS_IND), open year round, 3 toilets, on the northbound side, access restriction no restriction. Sleep read from the ministry's TranBC answer (https://www.tranbc.ca/?p=28073): \"You are free to use any BC Rest Area to catch some zzzz's\", though it asks stays under eight hours. Leg mile projected onto the leg's road.",
+          "at_mi": 94.5
         }
       ],
       "corridor": {
@@ -42747,6 +43119,29 @@
       "lanes": 2,
       "stops": [
         {
+          "name": "Hunter Creek rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: BC provincial rest area R0034 Hunter Creek on its highway, 11.0km west of hope, from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09): accommodates commercial trucks (field ACCOM_COMMERCIAL_TRUCKS_IND), open year round, 9 toilets, on the eastbound side, access restriction no restriction. Sleep read from the ministry's TranBC answer (https://www.tranbc.ca/?p=28073): \"You are free to use any BC Rest Area to catch some zzzz's\", though it asks stays under eight hours. Leg mile projected onto the leg's road.",
+          "at_mi": 4.5
+        },
+        {
           "name": "Esso Commercial Cardlock",
           "type": "fuel_station",
           "actions": [
@@ -43531,6 +43926,29 @@
           "vehicle_access": "tractor_trailer",
           "source": "Read: BC provincial rest area R0181 Coquihalla Lakes Nb on Highway 5, 70.0km south of merritt, from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-11-22): accommodates commercial trucks (field ACCOM_COMMERCIAL_TRUCKS_IND), open year round, 5 toilets, on the northbound side, access restriction southbound. Sleep read from the ministry's TranBC answer (https://www.tranbc.ca/?p=28073): \"You are free to use any BC Rest Area to catch some zzzz's\", though it asks stays under eight hours. Leg mile projected onto the leg's archived road.",
           "at_mi": 35.7
+        },
+        {
+          "name": "Britton Creek rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: BC provincial rest area R0096 Britton Creek on its highway, 67.0km south of merritt, from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09): accommodates commercial trucks (field ACCOM_COMMERCIAL_TRUCKS_IND), open year round, 12 toilets, on the northbound side, access restriction no restriction. Sleep read from the ministry's TranBC answer (https://www.tranbc.ca/?p=28073): \"You are free to use any BC Rest Area to catch some zzzz's\", though it asks stays under eight hours. Leg mile projected onto the leg's road.",
+          "at_mi": 37.6
         }
       ],
       "corridor": {
@@ -44813,6 +45231,52 @@
           "vehicle_access": "tractor_trailer",
           "vehicle_access_basis": "assumed",
           "at_mi": 0.3
+        },
+        {
+          "name": "Hope Slide rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: BC provincial rest area R0032 Hope Slide on Highway 3, 18.2km east of hope, from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09): accommodates commercial trucks (field ACCOM_COMMERCIAL_TRUCKS_IND), open year round, 2 toilets, on the westbound side, access restriction no restriction. Sleep read from the ministry's TranBC answer (https://www.tranbc.ca/?p=28073): \"You are free to use any BC Rest Area to catch some zzzz's\", though it asks stays under eight hours. Leg mile projected onto the leg's road.",
+          "at_mi": 12.7
+        },
+        {
+          "name": "Mine Hill rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: BC provincial rest area R0185 Mine Hill on Highway 3, 17.6km west of princeton, from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09): accommodates commercial trucks (field ACCOM_COMMERCIAL_TRUCKS_IND), open year round, 2 toilets, on the eastbound side, access restriction westbound. Sleep read from the ministry's TranBC answer (https://www.tranbc.ca/?p=28073): \"You are free to use any BC Rest Area to catch some zzzz's\", though it asks stays under eight hours. Leg mile projected onto the leg's road.",
+          "at_mi": 72.3
         }
       ],
       "corridor": {
@@ -52727,6 +53191,29 @@
           "vehicle_access": "tractor_trailer",
           "vehicle_access_basis": "assumed",
           "at_mi": 5.8
+        },
+        {
+          "name": "Loon Lake rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: BC provincial rest area R0092 Loon Lake Rest Area on its highway, 42.6km south of merritt, from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09): accommodates commercial trucks (field ACCOM_COMMERCIAL_TRUCKS_IND), open year round, 8 toilets, on the southbound side, access restriction no restriction. Sleep read from the ministry's TranBC answer (https://www.tranbc.ca/?p=28073): \"You are free to use any BC Rest Area to catch some zzzz's\", though it asks stays under eight hours. Leg mile projected onto the leg's road.",
+          "at_mi": 52.2
         }
       ],
       "corridor": {
@@ -58134,6 +58621,29 @@
       "lanes": 2,
       "stops": [
         {
+          "name": "Britton Creek rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: BC provincial rest area R0096 Britton Creek on its highway, 67.0km south of merritt, from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09): accommodates commercial trucks (field ACCOM_COMMERCIAL_TRUCKS_IND), open year round, 12 toilets, on the northbound side, access restriction no restriction. Sleep read from the ministry's TranBC answer (https://www.tranbc.ca/?p=28073): \"You are free to use any BC Rest Area to catch some zzzz's\", though it asks stays under eight hours. Leg mile projected onto the leg's road.",
+          "at_mi": 39.4
+        },
+        {
           "name": "Silver Creek Travel Centre",
           "type": "travel_center",
           "actions": [
@@ -60339,6 +60849,29 @@
       "divided": false,
       "lanes": 2,
       "stops": [
+        {
+          "name": "Loon Lake rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: BC provincial rest area R0092 Loon Lake Rest Area on its highway, 42.6km south of merritt, from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09): accommodates commercial trucks (field ACCOM_COMMERCIAL_TRUCKS_IND), open year round, 8 toilets, on the southbound side, access restriction no restriction. Sleep read from the ministry's TranBC answer (https://www.tranbc.ca/?p=28073): \"You are free to use any BC Rest Area to catch some zzzz's\", though it asks stays under eight hours. Leg mile projected onto the leg's road.",
+          "at_mi": 27.5
+        },
         {
           "name": "Petro-Pass",
           "type": "fuel_station",
@@ -65341,6 +65874,52 @@
       "divided": false,
       "lanes": 2,
       "stops": [
+        {
+          "name": "Anarchist Mountain rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: BC provincial rest area R0038 Anarchist Mountain on Highway 3, 29.8km east of osoyoos, from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09): accommodates commercial trucks (field ACCOM_COMMERCIAL_TRUCKS_IND), open year round, 2 toilets, on the eastbound side, access restriction no restriction. Sleep read from the ministry's TranBC answer (https://www.tranbc.ca/?p=28073): \"You are free to use any BC Rest Area to catch some zzzz's\", though it asks stays under eight hours. Leg mile projected onto the leg's road.",
+          "at_mi": 11.8
+        },
+        {
+          "name": "Midway rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: BC provincial rest area R0009 Midway Scale Rest Area on Highway 3, 5km west of midway, from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09): accommodates commercial trucks (field ACCOM_COMMERCIAL_TRUCKS_IND), open year round, 1 toilets, on the eastbound side, access restriction no restriction. Sleep read from the ministry's TranBC answer (https://www.tranbc.ca/?p=28073): \"You are free to use any BC Rest Area to catch some zzzz's\", though it asks stays under eight hours. Leg mile projected onto the leg's road.",
+          "at_mi": 40.6
+        },
         {
           "name": "Cardlock Station",
           "type": "fuel_station",
@@ -75439,6 +76018,29 @@
       "lanes": 2,
       "stops": [
         {
+          "name": "South Scales rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: BC provincial rest area R0145 South Scales on Highway 97, 28 km south of prince george, from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09): accommodates commercial trucks (field ACCOM_COMMERCIAL_TRUCKS_IND), open year round, 2 toilets, on the northbound side, access restriction no restriction. Sleep read from the ministry's TranBC answer (https://www.tranbc.ca/?p=28073): \"You are free to use any BC Rest Area to catch some zzzz's\", though it asks stays under eight hours. Leg mile projected onto the leg's road.",
+          "at_mi": 15.3
+        },
+        {
           "name": "Woodpecker rest area",
           "type": "public_rest_area",
           "actions": [
@@ -77989,6 +78591,29 @@
       "lanes": 2,
       "stops": [
         {
+          "name": "Hope Slide rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: BC provincial rest area R0032 Hope Slide on Highway 3, 18.2km east of hope, from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09): accommodates commercial trucks (field ACCOM_COMMERCIAL_TRUCKS_IND), open year round, 2 toilets, on the westbound side, access restriction no restriction. Sleep read from the ministry's TranBC answer (https://www.tranbc.ca/?p=28073): \"You are free to use any BC Rest Area to catch some zzzz's\", though it asks stays under eight hours. Leg mile projected onto the leg's road.",
+          "at_mi": 71.3
+        },
+        {
           "name": "Silver Creek Travel Centre",
           "type": "travel_center",
           "actions": [
@@ -80260,6 +80885,29 @@
           "vehicle_access": "tractor_trailer",
           "source": "Read: BC provincial rest area R0113 Woodpecker on Highway 97, 65.3km north of quesnel, from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-11-22): accommodates commercial trucks (field ACCOM_COMMERCIAL_TRUCKS_IND), open year round, 2 toilets, on the southbound side, access restriction no restriction. Sleep read from the ministry's TranBC answer (https://www.tranbc.ca/?p=28073): \"You are free to use any BC Rest Area to catch some zzzz's\", though it asks stays under eight hours. Leg mile projected onto the leg's archived road.",
           "at_mi": 42.5
+        },
+        {
+          "name": "South Scales rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: BC provincial rest area R0145 South Scales on Highway 97, 28 km south of prince george, from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09): accommodates commercial trucks (field ACCOM_COMMERCIAL_TRUCKS_IND), open year round, 2 toilets, on the northbound side, access restriction no restriction. Sleep read from the ministry's TranBC answer (https://www.tranbc.ca/?p=28073): \"You are free to use any BC Rest Area to catch some zzzz's\", though it asks stays under eight hours. Leg mile projected onto the leg's road.",
+          "at_mi": 55.7
         }
       ],
       "corridor": {
