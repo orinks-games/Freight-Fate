@@ -781,7 +781,13 @@ mod tests {
     #[test]
     fn no_carrier_hires_in_a_town_no_road_reaches() {
         let world = crate::data::world::get_world();
-        for city in ["juneau_ak_us", "ketchikan_ak_us"] {
+        for city in [
+            "juneau_ak_us",
+            "ketchikan_ak_us",
+            "sitka_ak_us",
+            "wrangell_ak_us",
+            "petersburg_ak_us",
+        ] {
             let hiring: Vec<&str> = carrier_catalog()
                 .values()
                 .filter(|c| c.hires_in(world, city))

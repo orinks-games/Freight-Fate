@@ -414,6 +414,11 @@ pub const CURATED_COMPLETE_MARKET_CITY_KEYS: &[&str] = &[
     // (Brief D, 2026-12-03), and Ketchikan its lumber yard; no stamped site.
     "juneau_ak_us",
     "ketchikan_ak_us",
+    // Sitka, Wrangell and Petersburg carry their fuel stop, store and seafood
+    // plant (brief 14, 2026-12-09), and Sitka its lumber yard; no stamped site.
+    "sitka_ak_us",
+    "wrangell_ak_us",
+    "petersburg_ak_us",
     "surrey_bc_ca",
     "prince_george_bc_ca",
     "dawson_creek_bc_ca",

@@ -148099,10 +148099,210 @@
         "Use Tongass Avenue from the ferry terminal.",
         "Final gate or dock path is not turn-level sourced yet."
       ]
+    },
+    "facility:sitka-ak-us:travel_center:halibut-point-marine-services": {
+      "approach_miles": 6.2,
+      "city": "sitka_ak_us",
+      "distance_to_road_mi": 0.03,
+      "estimated": false,
+      "fallback": false,
+      "fallback_reason": "",
+      "lat": 57.05671,
+      "lon": -135.34543,
+      "name": "Halibut Point Marine Services",
+      "road": "Halibut Point Road",
+      "role": "travel_center",
+      "source_note": "DERIVED: 6.2 miles by road from the Alaska Marine Highway terminal at 5307 Halibut Point Road (OSM way 309635623, Alaska Marine Highway Ferry Terminal), the shortest path over the OpenStreetMap ways (Halibut Point Road 6.0, Katlian Avenue), OpenStreetMap API read 2026-12-09. No road joins the town to any other, so every drive to this site starts at the terminal.",
+      "source_type": "osm_nearest_road",
+      "target_type": "facility",
+      "turn_segments": [
+        "Use Halibut Point Road from the ferry terminal.",
+        "Final gate or dock path is not turn-level sourced yet."
+      ]
+    },
+    "facility:sitka-ak-us:retail_distribution:sea-mart-quality-foods": {
+      "approach_miles": 5.0,
+      "city": "sitka_ak_us",
+      "distance_to_road_mi": 0.03,
+      "estimated": false,
+      "fallback": false,
+      "fallback_reason": "",
+      "lat": 57.06829,
+      "lon": -135.36715,
+      "name": "Sea Mart Quality Foods",
+      "road": "Halibut Point Road",
+      "role": "retail_distribution",
+      "source_note": "DERIVED: 5.0 miles by road from the Alaska Marine Highway terminal at 5307 Halibut Point Road (OSM way 309635623, Alaska Marine Highway Ferry Terminal), the shortest path over the OpenStreetMap ways (Halibut Point Road 4.9), OpenStreetMap API read 2026-12-09. No road joins the town to any other, so every drive to this site starts at the terminal.",
+      "source_type": "osm_nearest_road",
+      "target_type": "facility",
+      "turn_segments": [
+        "Use Halibut Point Road from the ferry terminal.",
+        "Final gate or dock path is not turn-level sourced yet."
+      ]
+    },
+    "facility:sitka-ak-us:food_processor:silver-bay-seafoods-sitka": {
+      "approach_miles": 11.8,
+      "city": "sitka_ak_us",
+      "distance_to_road_mi": 0.03,
+      "estimated": false,
+      "fallback": false,
+      "fallback_reason": "",
+      "lat": 57.04515,
+      "lon": -135.23158,
+      "name": "Silver Bay Seafoods Sitka",
+      "road": "Halibut Point Road",
+      "role": "food_processor",
+      "source_note": "DERIVED: 11.8 miles by road from the Alaska Marine Highway terminal at 5307 Halibut Point Road (OSM way 309635623, Alaska Marine Highway Ferry Terminal), the shortest path over the OpenStreetMap ways (Halibut Point Road 6.6, Sawmill Creek Road 5.1), OpenStreetMap API read 2026-12-09. No road joins the town to any other, so every drive to this site starts at the terminal.",
+      "source_type": "osm_nearest_road",
+      "target_type": "facility",
+      "turn_segments": [
+        "Use Halibut Point Road from the ferry terminal.",
+        "Final gate or dock path is not turn-level sourced yet."
+      ]
+    },
+    "facility:sitka-ak-us:construction_materials_yard:spenard-builders-supply-sitka": {
+      "approach_miles": 7.9,
+      "city": "sitka_ak_us",
+      "distance_to_road_mi": 0.03,
+      "estimated": false,
+      "fallback": false,
+      "fallback_reason": "",
+      "lat": 57.04888,
+      "lon": -135.30741,
+      "name": "Spenard Builders Supply Sitka",
+      "road": "Halibut Point Road",
+      "role": "construction_materials_yard",
+      "source_note": "DERIVED: 7.9 miles by road from the Alaska Marine Highway terminal at 5307 Halibut Point Road (OSM way 309635623, Alaska Marine Highway Ferry Terminal), the shortest path over the OpenStreetMap ways (Halibut Point Road 6.6, Sawmill Creek Road 1.1, Smith Street), OpenStreetMap API read 2026-12-09. No road joins the town to any other, so every drive to this site starts at the terminal.",
+      "source_type": "osm_nearest_road",
+      "target_type": "facility",
+      "turn_segments": [
+        "Use Halibut Point Road from the ferry terminal.",
+        "Final gate or dock path is not turn-level sourced yet."
+      ]
+    },
+    "facility:wrangell-ak-us:travel_center:fennimore-service-center": {
+      "approach_miles": 0.3,
+      "city": "wrangell_ak_us",
+      "distance_to_road_mi": 0.03,
+      "estimated": false,
+      "fallback": false,
+      "fallback_reason": "",
+      "lat": 56.4718,
+      "lon": -132.38624,
+      "name": "Fennimore Service Center",
+      "road": "Stikine Avenue",
+      "role": "travel_center",
+      "source_note": "DERIVED: 0.3 miles by road from the Wrangell ferry terminal (OSM node 65921178, Wrangell Ferry Terminal), the shortest path over the OpenStreetMap ways (Stikine Avenue 0.2, Front Street), OpenStreetMap API read 2026-12-09. No road joins the town to any other, so every drive to this site starts at the terminal.",
+      "source_type": "osm_nearest_road",
+      "target_type": "facility",
+      "turn_segments": [
+        "Use Stikine Avenue from the ferry terminal.",
+        "Final gate or dock path is not turn-level sourced yet."
+      ]
+    },
+    "facility:wrangell-ak-us:retail_distribution:city-market-wrangell": {
+      "approach_miles": 0.6,
+      "city": "wrangell_ak_us",
+      "distance_to_road_mi": 0.03,
+      "estimated": false,
+      "fallback": false,
+      "fallback_reason": "",
+      "lat": 56.46996,
+      "lon": -132.38109,
+      "name": "City Market Wrangell",
+      "road": "Front Street",
+      "role": "retail_distribution",
+      "source_note": "DERIVED: 0.6 miles by road from the Wrangell ferry terminal (OSM node 65921178, Wrangell Ferry Terminal), the shortest path over the OpenStreetMap ways (2nd Street 0.2, McKinnan Street 0.1, Front Street 0.2), OpenStreetMap API read 2026-12-09. No road joins the town to any other, so every drive to this site starts at the terminal.",
+      "source_type": "osm_nearest_road",
+      "target_type": "facility",
+      "turn_segments": [
+        "Use Front Street from the ferry terminal.",
+        "Final gate or dock path is not turn-level sourced yet."
+      ]
+    },
+    "facility:wrangell-ak-us:food_processor:trident-seafoods-wrangell": {
+      "approach_miles": 0.8,
+      "city": "wrangell_ak_us",
+      "distance_to_road_mi": 0.03,
+      "estimated": false,
+      "fallback": false,
+      "fallback_reason": "",
+      "lat": 56.467183,
+      "lon": -132.381416,
+      "name": "Trident Seafoods Wrangell",
+      "road": "Front Street",
+      "role": "food_processor",
+      "source_note": "DERIVED: 0.8 miles by road from the Wrangell ferry terminal (OSM node 65921178, Wrangell Ferry Terminal), the shortest path over the OpenStreetMap ways (2nd Street 0.2, McKinnan Street 0.1, Front Street 0.4, Shakes Street), OpenStreetMap API read 2026-12-09. No road joins the town to any other, so every drive to this site starts at the terminal.",
+      "source_type": "osm_nearest_road",
+      "target_type": "facility",
+      "turn_segments": [
+        "Use Front Street from the ferry terminal.",
+        "Final gate or dock path is not turn-level sourced yet."
+      ]
+    },
+    "facility:petersburg-ak-us:travel_center:petro-marine-petersburg": {
+      "approach_miles": 0.2,
+      "city": "petersburg_ak_us",
+      "distance_to_road_mi": 0.03,
+      "estimated": false,
+      "fallback": false,
+      "fallback_reason": "",
+      "lat": 56.80805,
+      "lon": -132.97033,
+      "name": "Petro Marine Petersburg",
+      "road": "South Nordic Drive",
+      "role": "travel_center",
+      "source_note": "DERIVED: 0.2 miles by road from the Petersburg ferry terminal at 1100 South Nordic Drive (OSM way 550759455, Petersburg Ferry Office), the shortest path over the OpenStreetMap ways (South Nordic Drive 0.2), OpenStreetMap API read 2026-12-09. No road joins the town to any other, so every drive to this site starts at the terminal.",
+      "source_type": "osm_nearest_road",
+      "target_type": "facility",
+      "turn_segments": [
+        "Use South Nordic Drive from the ferry terminal.",
+        "Final gate or dock path is not turn-level sourced yet."
+      ]
+    },
+    "facility:petersburg-ak-us:retail_distribution:hammer-and-wikan-petersburg": {
+      "approach_miles": 1.5,
+      "city": "petersburg_ak_us",
+      "distance_to_road_mi": 0.03,
+      "estimated": false,
+      "fallback": false,
+      "fallback_reason": "",
+      "lat": 56.81011,
+      "lon": -132.94075,
+      "name": "Hammer and Wikan Petersburg",
+      "road": "South Nordic Drive",
+      "role": "retail_distribution",
+      "source_note": "DERIVED: 1.5 miles by road from the Petersburg ferry terminal at 1100 South Nordic Drive (OSM way 550759455, Petersburg Ferry Office), the shortest path over the OpenStreetMap ways (South Nordic Drive 0.7, Haugen Drive 0.5, 12th Street, 13th Street), OpenStreetMap API read 2026-12-09. No road joins the town to any other, so every drive to this site starts at the terminal.",
+      "source_type": "osm_nearest_road",
+      "target_type": "facility",
+      "turn_segments": [
+        "Use South Nordic Drive from the ferry terminal.",
+        "Final gate or dock path is not turn-level sourced yet."
+      ]
+    },
+    "facility:petersburg-ak-us:food_processor:silver-bay-seafoods-petersburg": {
+      "approach_miles": 1.1,
+      "city": "petersburg_ak_us",
+      "distance_to_road_mi": 0.03,
+      "estimated": false,
+      "fallback": false,
+      "fallback_reason": "",
+      "lat": 56.81486,
+      "lon": -132.95872,
+      "name": "Silver Bay Seafoods Petersburg",
+      "road": "South Nordic Drive",
+      "role": "food_processor",
+      "source_note": "DERIVED: 1.1 miles by road from the Petersburg ferry terminal at 1100 South Nordic Drive (OSM way 550759455, Petersburg Ferry Office), the shortest path over the OpenStreetMap ways (South Nordic Drive 0.6, Sing Lee Alley 0.2, North Nordic Drive 0.2), OpenStreetMap API read 2026-12-09. No road joins the town to any other, so every drive to this site starts at the terminal.",
+      "source_type": "osm_nearest_road",
+      "target_type": "facility",
+      "turn_segments": [
+        "Use South Nordic Drive from the ferry terminal.",
+        "Final gate or dock path is not turn-level sourced yet."
+      ]
     }
   },
   "coverage": {
-    "approaches": 7405,
+    "approaches": 7415,
     "by_type": {
       "city_service": {
         "estimated": 695,
@@ -148114,15 +148314,15 @@
       "facility": {
         "estimated": 5129,
         "fallback": 5129,
-        "named_road": 405,
-        "osm_road": 407,
-        "total": 5536
+        "named_road": 415,
+        "osm_road": 417,
+        "total": 5546
       }
     },
     "estimated": 5824,
     "fallback": 5824,
-    "named_road": 1579,
-    "osm_road": 1581
+    "named_road": 1589,
+    "osm_road": 1591
   },
   "generated": {
     "accessed": "2026-06-27",

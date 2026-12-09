@@ -166,10 +166,16 @@ fn which_routes_carry_loads_is_read_from_the_data() {
 }
 
 #[test]
-fn juneau_and_ketchikan_are_the_towns_no_road_reaches() {
+fn the_southeast_ports_are_the_towns_no_road_reaches() {
     let world = crate::data::world::get_world();
     let data = crate::data::ferries::ferries().expect("ferries.json loads");
-    for city in ["juneau_ak_us", "ketchikan_ak_us"] {
+    for city in [
+        "juneau_ak_us",
+        "ketchikan_ak_us",
+        "sitka_ak_us",
+        "wrangell_ak_us",
+        "petersburg_ak_us",
+    ] {
         assert!(data.ferry_only(world, city), "{city}");
     }
     for city in [

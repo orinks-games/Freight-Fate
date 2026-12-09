@@ -102,7 +102,8 @@ fn test_world_loads() {
 }
 
 /// Every city a road reaches: all but the towns only a ferry reaches
-/// (Juneau, Ketchikan), which have no leg by design.
+/// (Juneau, Ketchikan, Sitka, Wrangell, Petersburg), which have no leg by
+/// design.
 fn road_city_names(world: &ff_core::data::world::World) -> Vec<String> {
     let ferries = ff_core::data::ferries::ferries().expect("ferries.json loads");
     world
@@ -122,7 +123,16 @@ fn test_only_the_ferry_towns_have_no_road() {
         .filter(|c| ferries.ferry_only(world, c))
         .collect();
     no_road.sort();
-    assert_eq!(no_road, ["juneau_ak_us", "ketchikan_ak_us"]);
+    assert_eq!(
+        no_road,
+        [
+            "juneau_ak_us",
+            "ketchikan_ak_us",
+            "petersburg_ak_us",
+            "sitka_ak_us",
+            "wrangell_ak_us"
+        ]
+    );
     // Their freight is the sites read for them: no stamped warehouse or
     // grocery centre stands beside them.
     for key in &no_road {

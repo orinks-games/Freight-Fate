@@ -156,8 +156,8 @@ fn test_alaska_is_served_by_alaska_carriers_only() {
         assert!(
             // Deadhorse, Haines and Skagway lie past every Alaska carrier's
             // hiring radius; the last two reach the rest of Alaska only
-            // through Canada. No carrier hires in Juneau or Ketchikan,
-            // which no road reaches.
+            // through Canada. No carrier hires in Juneau, Ketchikan, Sitka,
+            // Wrangell or Petersburg, which no road reaches.
             is_offerable_home_city(world, &city)
                 || matches!(
                     city.as_str(),
@@ -166,6 +166,9 @@ fn test_alaska_is_served_by_alaska_carriers_only() {
                         | "skagway_ak_us"
                         | "juneau_ak_us"
                         | "ketchikan_ak_us"
+                        | "sitka_ak_us"
+                        | "wrangell_ak_us"
+                        | "petersburg_ak_us"
                 ),
             "{city} not offered"
         );
