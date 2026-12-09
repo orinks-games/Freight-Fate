@@ -211,7 +211,11 @@ fn calibrate_the_canadian_border_weight() {
             lo = mid;
         }
     }
-    let w = ((lo + hi) / 2.0 * 100.0).round() / 100.0;
+    // Two significant figures: two decimals were enough at 0.29, but at the
+    // weight's present size the step from 0.08 to 0.09 crosses the band.
+    let mid = (lo + hi) / 2.0;
+    let step = 10f64.powi(mid.log10().floor() as i32 - 1);
+    let w = (mid / step).round() * step;
     let fleet = measure_fleet(world, w);
     report("CALIBRATE rounded", w, &fleet);
 }
