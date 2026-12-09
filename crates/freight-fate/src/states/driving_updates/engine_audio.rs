@@ -139,14 +139,15 @@ impl DrivingState {
         let err = self
             .held_gear_overspeed_mph()
             .map_or(err, |past_top| err.max(past_top));
-        if approach_cap.is_some() && err <= AUTO_JAKE_RELEASE_MPH && !self.retarder_warranted() {
-            desired = 0;
-            at_once = true;
-        } else if self.on_climb() || (!self.on_downgrade() && err <= AUTO_JAKE_RELEASE_MPH) {
-            // Two cases, one answer: the road is CLIMBING, where a hill
+        let approach_snub_over = approach_cap.is_some() && err <= AUTO_JAKE_RELEASE_MPH;
+        if self.on_climb()
+            || (!self.on_downgrade() && err <= AUTO_JAKE_RELEASE_MPH)
+            || (approach_snub_over && !self.retarder_warranted())
+        {
+            // The road is CLIMBING, where a hill
             // takes the speed off by itself and overspeed is the hill's to
             // eat; or the road is level and the truck is not running over its
-            // number, so there is nothing for a retarder to do. Either way it
+            // number, or the truck has slowed for a pitch still ahead. It
             // comes all the way off rather than walking down a stage at a
             // time. A genuine overspeed on LEVEL road still gets snubbed --
             // that is what the driver armed the manager for.
