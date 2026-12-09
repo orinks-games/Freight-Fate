@@ -286,3 +286,68 @@ fn test_canada_and_alaska_town_limits_and_canadian_80_kmh_tail_screening() {
         .expect("80 km/h Canadian highway tail should be screened into town");
     assert!((end.mph - 31.07).abs() < 0.05);
 }
+
+// -- Short of the first posting (`limit_gaps::first_posting_caps`) ----------
+
+#[test]
+fn test_a_far_town_posting_does_not_cap_the_open_road_before_it() {
+    use ff_core::sim::limit_gaps::{first_posting_caps, is_unposted};
+    // US-54 out of Liberal: one posting, Dodge City's 30 at mile 82.7.
+    let leg = world_leg("liberal_ks_us", "dodge_city_ks_us");
+    let first = leg.speed_limits()[0].clone();
+    assert_eq!(first.mph, Some(30.0));
+    assert!(first.at_mi > 80.0, "{}", first.at_mi);
+    let mut trip = one_leg_trip(&leg, true);
+    assert_eq!(trip.corridor_limit_at(40.0), 65.0);
+    // Nothing was read there: the unposted rule, credited to no posting.
+    assert!(is_unposted(&leg, 40.0));
+    assert!(!first_posting_caps(&leg, 40.0));
+    assert!(trip.town_limit_source_at(40.0).is_none());
+    assert_eq!(trip.truck_limit_at(40.0), (false, None));
+    // Dodge City's own streets keep their posting.
+    assert_eq!(trip.corridor_limit_at(first.at_mi + 0.1), 30.0);
+}
+
+#[test]
+fn test_route_167_reads_quebecs_default_before_saguenays_streets() {
+    use ff_core::data::province_limits::province_limit;
+    let leg = world_leg("chibougamau_qc_ca", "saguenay_qc_ca");
+    let first = leg.speed_limits()[0].clone();
+    assert!(first.at_mi > 140.0, "{}", first.at_mi);
+    let trip = one_leg_trip(&leg, true);
+    let default = province_limit("Quebec")
+        .expect("Quebec's default")
+        .mph_for(&leg.highway);
+    assert_eq!(trip.corridor_limit_at(60.0), default);
+    assert_eq!((default * ff_core::units::MILES_TO_KM).round(), 90.0);
+}
+
+#[test]
+fn test_a_first_posting_at_highway_speed_still_caps_the_road_before_it() {
+    // Palestine to Lufkin: nothing read until a 55 at mile 70.
+    let leg = world_leg("palestine_tx_us", "lufkin_tx_us");
+    let first = leg.speed_limits()[0].clone();
+    assert_eq!(first.mph, Some(55.0));
+    assert!(first.at_mi > 60.0, "{}", first.at_mi);
+    let trip = one_leg_trip(&leg, true);
+    let mut mile = 0.0;
+    while mile < first.at_mi {
+        assert!(trip.corridor_limit_at(mile) <= 55.0, "{mile:.1}");
+        mile += 0.1;
+    }
+}
+
+#[test]
+fn test_a_town_posting_inside_the_start_town_still_caps_the_streets_before_it() {
+    // Peoria to Quincy: the first posting is Peoria's own 30 at mile 5.2.
+    let leg = world_leg("peoria_il_us", "quincy_il_us");
+    let first = leg.speed_limits()[0].clone();
+    assert_eq!(first.mph, Some(30.0));
+    assert!(first.at_mi <= URBAN_RADIUS_MI, "{}", first.at_mi);
+    let trip = one_leg_trip(&leg, true);
+    let mut mile = 0.0;
+    while mile < first.at_mi {
+        assert!(trip.corridor_limit_at(mile) <= 30.0, "{mile:.1}");
+        mile += 0.1;
+    }
+}

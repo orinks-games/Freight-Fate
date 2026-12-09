@@ -988,7 +988,11 @@ impl TrafficManager {
 
     /// [`TrafficManager::posted_limit_at`] for an already resolved leg.
     fn posted_limit_on(leg: &Leg, offset: f64) -> f64 {
-        if let Some(baked) = leg_speed_limit_at(leg, offset) {
+        use crate::sim::limit_gaps::{before_first_posting, first_posting_caps};
+        // Short of the first posting, its number holds only where it caps
+        // the road before it, as the truck reads it.
+        let unread = before_first_posting(leg, offset) && !first_posting_caps(leg, offset);
+        if let Some(baked) = leg_speed_limit_at(leg, offset).filter(|_| !unread) {
             return baked;
         }
         let open_road = crate::sim::limit_gaps::open_road_mph(leg, offset, "");
