@@ -1,0 +1,259 @@
+//! What `osm-refresh` runs: the layer tools, in order, and the corrections
+//! ledgers each one must leave standing.
+//!
+//! Both are tables, so a new layer or a new ledger is one row here and not
+//! a change in three places. The refresh calls each layer tool through its
+//! own command line, the same one a person types, and never reaches into
+//! the tool's code.
+
+use std::path::Path;
+
+use crate::util::Result;
+
+/// Which file of a cut a layer reads.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Input {
+    /// Highway ways with all their tags (`roads.osm.pbf`).
+    Roads,
+    /// Places, parks, rivers, passes and stops (`places-stops.osm.pbf`).
+    Places,
+}
+
+/// One layer tool the refresh can run.
+#[derive(Debug)]
+pub struct Layer {
+    /// The name `--layers` takes.
+    pub name: &'static str,
+    /// The `cargo tools` command that reads it.
+    pub command: &'static str,
+    pub input: Input,
+    /// The tool takes `--boundaries FILE` (state and province lines).
+    pub boundaries: bool,
+    /// The tool writes an evidence file with `--report FILE`.
+    pub report: bool,
+    /// Part of the monthly run (owner, 2026-10-26). The others run when
+    /// `--layers` names them: amenities quarterly, the rest on demand.
+    pub monthly: bool,
+}
+
+/// Every layer, in the order a refresh runs them. Villages come after
+/// landmarks, as `osm-villages` asks.
+pub const LAYERS: &[Layer] = &[
+    Layer {
+        name: "speed-limits",
+        command: "osm-speed-limits",
+        input: Input::Roads,
+        boundaries: false,
+        report: false,
+        monthly: true,
+    },
+    Layer {
+        name: "exits",
+        command: "osm-exits",
+        input: Input::Roads,
+        boundaries: false,
+        report: false,
+        monthly: true,
+    },
+    Layer {
+        name: "lanes",
+        command: "osm-lanes",
+        input: Input::Roads,
+        boundaries: false,
+        report: false,
+        monthly: true,
+    },
+    Layer {
+        name: "restrictions",
+        command: "osm-restrictions",
+        input: Input::Roads,
+        boundaries: false,
+        report: true,
+        monthly: true,
+    },
+    Layer {
+        name: "exit-routes",
+        command: "osm-exit-routes",
+        input: Input::Roads,
+        boundaries: false,
+        report: false,
+        monthly: false,
+    },
+    Layer {
+        name: "landmarks",
+        command: "osm-landmarks",
+        input: Input::Places,
+        boundaries: false,
+        report: false,
+        monthly: false,
+    },
+    Layer {
+        name: "villages",
+        command: "osm-villages",
+        input: Input::Places,
+        boundaries: true,
+        report: false,
+        monthly: false,
+    },
+];
+
+/// How a ledger gets back into the map after its layer is re-read.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Apply {
+    /// A command of its own, run after the layer.
+    Command(&'static [&'static str]),
+    /// The layer tool reads the ledger itself on every run.
+    ByLayer,
+}
+
+/// One corrections ledger under `data/world_source/corrections/`.
+#[derive(Debug)]
+pub struct Ledger {
+    pub file: &'static str,
+    /// The layer whose re-read it must survive (a [`LAYERS`] name, or a
+    /// tool this refresh does not run yet).
+    pub layer: &'static str,
+    pub apply: Apply,
+    /// A command that fails when the ledger no longer applies cleanly.
+    pub check: Option<&'static [&'static str]>,
+}
+
+pub const LEDGERS: &[Ledger] = &[
+    Ledger {
+        file: "speed_limits.jsonl",
+        layer: "speed-limits",
+        apply: Apply::Command(&["speed-limit-corrections", "--write"]),
+        check: Some(&["speed-limit-corrections", "--check"]),
+    },
+    Ledger {
+        file: "restrictions.jsonl",
+        layer: "restrictions",
+        apply: Apply::ByLayer,
+        check: None,
+    },
+    // Water named by kind (PR 985): `osm-water` reads it. The refresh does
+    // not run `osm-water` until that tool is on this branch.
+    Ledger {
+        file: "landmark_names.jsonl",
+        layer: "water",
+        apply: Apply::ByLayer,
+        check: None,
+    },
+];
+
+/// Files under `data/` that are curated by hand from other sources and
+/// that no layer tool may change. The refresh checks each is byte for byte
+/// the same after the layers ran, and the report says it left them alone.
+pub const HAND_CURATED: &[(&str, &str)] = &[(
+    "data/ferries.json",
+    "ferry routes and sailings, curated from the operators' own timetables",
+)];
+
+/// The gate's own file in the corrections folder: how each flag ended.
+pub const RESOLUTIONS_FILE: &str = "refresh_flags.jsonl";
+
+/// The layers `--layers` names, in run order. `None` or `monthly` is the
+/// monthly set; `all` is every layer.
+pub fn select(spec: Option<&str>) -> Result<Vec<&'static Layer>> {
+    let spec = spec.unwrap_or("monthly").trim();
+    match spec {
+        "monthly" => return Ok(LAYERS.iter().filter(|l| l.monthly).collect()),
+        "all" => return Ok(LAYERS.iter().collect()),
+        _ => {}
+    }
+    let names: Vec<&str> = spec
+        .split(',')
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+        .collect();
+    for name in &names {
+        if !LAYERS.iter().any(|l| l.name == *name) {
+            let known: Vec<&str> = LAYERS.iter().map(|l| l.name).collect();
+            return Err(format!(
+                "no layer called {name:?}; the layers are {} (or monthly, all)",
+                known.join(", ")
+            ));
+        }
+    }
+    Ok(LAYERS.iter().filter(|l| names.contains(&l.name)).collect())
+}
+
+/// The ledgers in `corrections`, each matched to its row. A `.jsonl` file
+/// with no row stops the run: the refresh cannot keep a pin it does not
+/// know how to apply. A row whose layer this refresh cannot run stops it
+/// too, when that file exists.
+pub fn ledgers_in(corrections: &Path) -> Result<Vec<&'static Ledger>> {
+    let mut found = Vec::new();
+    let Ok(entries) = std::fs::read_dir(corrections) else {
+        return Ok(found);
+    };
+    let mut names: Vec<String> = entries
+        .filter_map(|e| e.ok())
+        .map(|e| e.file_name().to_string_lossy().into_owned())
+        .filter(|n| n.ends_with(".jsonl") && n != RESOLUTIONS_FILE)
+        .collect();
+    names.sort();
+    for name in names {
+        let Some(ledger) = LEDGERS.iter().find(|l| l.file == name) else {
+            return Err(format!(
+                "corrections/{name} is a ledger the refresh does not know; add its row \
+                 to LEDGERS in crates/ff-tools/src/world/refresh/layers.rs"
+            ));
+        };
+        if !LAYERS.iter().any(|l| l.name == ledger.layer) {
+            return Err(format!(
+                "corrections/{name} is applied by the {} layer, which osm-refresh does not \
+                 run yet; add the layer to LAYERS first",
+                ledger.layer
+            ));
+        }
+        found.push(ledger);
+    }
+    Ok(found)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_default_is_the_monthly_set_in_run_order() {
+        let names: Vec<&str> = select(None).unwrap().iter().map(|l| l.name).collect();
+        assert_eq!(names, ["speed-limits", "exits", "lanes", "restrictions"]);
+    }
+
+    #[test]
+    fn a_subset_keeps_run_order_and_an_unknown_name_fails() {
+        let names: Vec<&str> = select(Some("villages,landmarks"))
+            .unwrap()
+            .iter()
+            .map(|l| l.name)
+            .collect();
+        assert_eq!(names, ["landmarks", "villages"]);
+        assert!(select(Some("lanes,ferries")).is_err());
+    }
+
+    #[test]
+    fn every_ledger_row_names_a_file_once() {
+        for (i, a) in LEDGERS.iter().enumerate() {
+            assert!(a.file.ends_with(".jsonl"));
+            assert!(LEDGERS[i + 1..].iter().all(|b| b.file != a.file));
+        }
+    }
+
+    #[test]
+    fn an_unknown_ledger_file_stops_the_run() {
+        let dir = std::env::temp_dir().join(format!("ff-refresh-ledgers-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        std::fs::write(dir.join("speed_limits.jsonl"), "").unwrap();
+        std::fs::write(dir.join(RESOLUTIONS_FILE), "").unwrap();
+        std::fs::write(dir.join("README.md"), "").unwrap();
+        assert_eq!(ledgers_in(&dir).unwrap().len(), 1);
+        std::fs::write(dir.join("bridges.jsonl"), "").unwrap();
+        assert!(ledgers_in(&dir).unwrap_err().contains("bridges.jsonl"));
+        std::fs::remove_file(dir.join("bridges.jsonl")).unwrap();
+        std::fs::write(dir.join("landmark_names.jsonl"), "").unwrap();
+        assert!(ledgers_in(&dir).unwrap_err().contains("water"));
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+}

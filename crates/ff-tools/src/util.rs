@@ -9,8 +9,17 @@ use std::process::{Command, Stdio};
 /// A failure a tool reports and exits on. The message is for a person.
 pub type Result<T> = std::result::Result<T, String>;
 
-/// The repository checkout this binary was built from.
+/// Points every tool at another copy of the repository's files.
+/// `osm-refresh --dry-run` sets it for the layer tools it runs, so they
+/// read and write a scratch copy of `data/` and never the checkout.
+pub const ROOT_OVERRIDE_ENV: &str = "FREIGHT_FATE_TOOLS_ROOT";
+
+/// The repository checkout this binary was built from, or the folder
+/// [`ROOT_OVERRIDE_ENV`] names.
 pub fn repo_root() -> PathBuf {
+    if let Some(root) = std::env::var_os(ROOT_OVERRIDE_ENV).filter(|r| !r.is_empty()) {
+        return PathBuf::from(root);
+    }
     let built = Path::new(env!("CARGO_MANIFEST_DIR"))
         .parent()
         .and_then(Path::parent)

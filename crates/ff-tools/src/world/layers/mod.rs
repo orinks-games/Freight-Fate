@@ -38,6 +38,8 @@ pub mod features;
 pub mod hpms;
 pub mod landmarks;
 pub mod lanes;
+pub mod lanes_audit;
+pub mod lanes_match;
 pub mod nbi;
 pub mod restrictions;
 pub mod stops;
