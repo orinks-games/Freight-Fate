@@ -100,9 +100,7 @@ impl DrivingState {
         // after a resume, and cruise capping itself for a bend, a ramp, a
         // lower limit or a lead, are cruise doing its job on the drums -- a
         // target speed to arrive at, which is not an overspeed for a retarder
-        // to snub. Descent control's ceiling reaches auto mode through this
-        // same line, which is what the old `descent_control_active` branch
-        // said in the one case it covered.
+        // to snub.
         //
         // Descent control's number, though, is not a target to arrive at: it
         // IS the grade, held. With cruise set at 85 above a 7 percent grade
@@ -110,11 +108,16 @@ impl DrivingState {
         // held the truck at 68 on the drums alone (bench of the owner's run
         // into Denver, 2026-09-24). So it works to what descent control
         // holds -- the set speed under the posted cap and the hill's safe
-        // descent speed -- which is the set speed itself on open road.
+        // descent speed -- when descent control is active or a safe descent
+        // speed is already in effect for a hill ahead.
         if let Some(keeper) = self.keeper_mph {
             target = keeper;
-        } else if self.cruise_mph.is_some() {
-            target = self.descent_hold_mph();
+        } else if let Some(set_mph) = self.cruise_mph {
+            target = if self.descent_control_active || self.descent_safe_mph.is_some() {
+                self.descent_hold_mph()
+            } else {
+                set_mph
+            };
         }
         self.auto_jake_cooldown_s = (self.auto_jake_cooldown_s - dt).max(0.0);
         self.auto_jake_reverse_s = (self.auto_jake_reverse_s - dt).max(0.0);
