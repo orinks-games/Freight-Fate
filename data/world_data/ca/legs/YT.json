@@ -7,7 +7,7 @@
       "highway": "Klondike Highway",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Pelly Crossing fuel",
@@ -1847,7 +1847,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "carmacks_yt_ca",
@@ -1856,7 +1857,7 @@
       "highway": "Klondike Highway",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Takhini Gas",
@@ -3095,7 +3096,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "dawson_city_yt_ca",
@@ -3104,7 +3106,7 @@
       "highway": "Klondike Highway",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Yukon Cardlock Klondike River",
@@ -4909,7 +4911,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "haines_junction_yt_ca",
@@ -6559,7 +6562,8 @@
         "season": "year round",
         "source": "CBSA Pleasant Camp office 891 (https://cbsa-asfc.gc.ca/do-rb/offices-bureaux/518-eng.html); DHS CBP land port hours report dated 2024-01-16 for Dalton Cache; read 2026-11-22."
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "haines_junction_yt_ca",
@@ -9486,7 +9490,8 @@
         "season": "year round",
         "source": "CBSA Beaver Creek office 519 and CBP Alcan port 3104 (24 hours, DHS CBP land port hours report dated 2024-01-16), read 2026-11-22."
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "haines_junction_yt_ca",
@@ -10508,7 +10513,8 @@
           "source": "DERIVED, not read: Canada has no national inventory like HPMS, so the class is the terrain the leg's own grade profile spends the most miles in (the reroute-enrich rule: sustained grade of 5 percent, or 4 percent with 1,000 ft of relief within 5 miles, is mountain; 1.5 percent or 400 ft of relief is hills; else flat), mapped flat to level, hills to rolling and mountain to mountainous. It reads the same elevation as the grade, so it is no independent check on it."
         }
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "watson_lake_yt_ca",
@@ -10517,7 +10523,7 @@
       "highway": "Hwy 37 / Alaska Highway",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Junction 37 Services",
@@ -12047,7 +12053,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "watson_lake_yt_ca",
@@ -12056,7 +12063,7 @@
       "highway": "Alaska Highway",
       "terrain": "mountain",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Watson Lake rest area",
@@ -15178,7 +15185,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "watson_lake_yt_ca",
@@ -15187,7 +15195,7 @@
       "highway": "Alaska Highway",
       "terrain": "hills",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Tags Food and Gas, Watson Lake",
@@ -18574,7 +18582,8 @@
           "source": "DERIVED, not read: Canada has no national inventory like HPMS, so the class is the terrain the leg's own grade profile spends the most miles in (the reroute-enrich rule: sustained grade of 5 percent, or 4 percent with 1,000 ft of relief within 5 miles, is mountain; 1.5 percent or 400 ft of relief is hills; else flat), mapped flat to level, hills to rolling and mountain to mountainous. It reads the same elevation as the grade, so it is no independent check on it."
         }
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "whitehorse_yt_ca",
@@ -18583,7 +18592,7 @@
       "highway": "Klondike Highway",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Cousins rest area",
@@ -19761,7 +19770,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "whitehorse_yt_ca",
@@ -20746,7 +20756,8 @@
           "source": "DERIVED, not read: Canada has no national inventory like HPMS, so the class is the terrain the leg's own grade profile spends the most miles in (the reroute-enrich rule: sustained grade of 5 percent, or 4 percent with 1,000 ft of relief within 5 miles, is mountain; 1.5 percent or 400 ft of relief is hills; else flat), mapped flat to level, hills to rolling and mountain to mountainous. It reads the same elevation as the grade, so it is no independent check on it."
         }
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "whitehorse_yt_ca",
@@ -22110,7 +22121,8 @@
         "season": "year round",
         "source": "CBSA Fraser office 893 (https://cbsa-asfc.gc.ca/do-rb/offices-bureaux/521-eng.html) and OSM node 4775873780 for Fraser; DHS CBP land port hours report dated 2024-01-16 for Skagway; read 2026-11-22."
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "whitehorse_yt_ca",
@@ -22119,7 +22131,7 @@
       "highway": "Alaska Highway",
       "terrain": "hills",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Petro-Canada, Carcross Corner",
@@ -25441,7 +25453,8 @@
           "source": "DERIVED, not read: Canada has no national inventory like HPMS, so the class is the terrain the leg's own grade profile spends the most miles in (the reroute-enrich rule: sustained grade of 5 percent, or 4 percent with 1,000 ft of relief within 5 miles, is mountain; 1.5 percent or 400 ft of relief is hills; else flat), mapped flat to level, hills to rolling and mountain to mountainous. It reads the same elevation as the grade, so it is no independent check on it."
         }
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     }
   ]
 }

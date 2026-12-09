@@ -1081,9 +1081,36 @@
           "name": "level",
           "sections": 0,
           "source": "DERIVED, not read: Canada has no national inventory like HPMS, so the class is the terrain the leg's own grade profile spends the most miles in (the reroute-enrich rule: sustained grade of 5 percent, or 4 percent with 1,000 ft of relief within 5 miles, is mountain; 1.5 percent or 400 ft of relief is hills; else flat), mapped flat to level, hills to rolling and mountain to mountainous. It reads the same elevation as the grade, so it is no independent check on it."
-        }
+        },
+        "traffic_aadt": [
+          {
+            "at_mi": 0.0,
+            "aadt": 4500.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 15.0,
+            "aadt": 3000.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 25.0,
+            "aadt": 3500.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 35.0,
+            "aadt": 3000.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          }
+        ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "edmundston_nb_ca",
@@ -1387,6 +1414,14 @@
             "at_mi": 0.0,
             "name": "Aroostook County",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
+          }
+        ],
+        "traffic_aadt": [
+          {
+            "at_mi": 0.0,
+            "aadt": 4000.0,
+            "lanes": 1,
+            "source": "Read: FHWA Highway Performance Monitoring System (HPMS) AADT, national ArcGIS Living Atlas layer hpms_v2_view, AADT for 2020. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
           }
         ]
       },
@@ -2814,9 +2849,54 @@
             "name": "Parc provincial de la R\u00e9publique",
             "source": "derived 2026-11-22: OpenStreetMap relation 9583336 (Parc provincial de la R\u00e9publique) boundary from the Atlantic cut of the planet extract of 2026-11-16; the stretch of the leg's archived route inside the park or protected area or within 150 m of its boundary, gaps under 2 miles merged (the right of way is carved out of the park, so the road has no private land beside it to stand a board on); widened to the one-mile minimum"
           }
+        ],
+        "traffic_aadt": [
+          {
+            "at_mi": 0.0,
+            "aadt": 11000.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 5.0,
+            "aadt": 8000.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 10.0,
+            "aadt": 7500.0,
+            "lanes": 2,
+            "source": "Read: Minist\u00e8re des Transports et de la Mobilit\u00e9 durable du Qu\u00e9bec, D\u00e9bit de circulation (DJMA by traffic section, CC-BY 4.0), AADT for 2025. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://www.donneesquebec.ca/recherche/dataset/debit-de-circulation"
+          },
+          {
+            "at_mi": 25.0,
+            "aadt": 8000.0,
+            "lanes": 2,
+            "source": "Read: Minist\u00e8re des Transports et de la Mobilit\u00e9 durable du Qu\u00e9bec, D\u00e9bit de circulation (DJMA by traffic section, CC-BY 4.0), AADT for 2025. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://www.donneesquebec.ca/recherche/dataset/debit-de-circulation"
+          },
+          {
+            "at_mi": 45.0,
+            "aadt": 7500.0,
+            "lanes": 2,
+            "source": "Read: Minist\u00e8re des Transports et de la Mobilit\u00e9 durable du Qu\u00e9bec, D\u00e9bit de circulation (DJMA by traffic section, CC-BY 4.0), AADT for 2025. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://www.donneesquebec.ca/recherche/dataset/debit-de-circulation"
+          },
+          {
+            "at_mi": 55.0,
+            "aadt": 7000.0,
+            "lanes": 2,
+            "source": "Read: Minist\u00e8re des Transports et de la Mobilit\u00e9 durable du Qu\u00e9bec, D\u00e9bit de circulation (DJMA by traffic section, CC-BY 4.0), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://www.donneesquebec.ca/recherche/dataset/debit-de-circulation"
+          },
+          {
+            "at_mi": 70.0,
+            "aadt": 12000.0,
+            "lanes": 2,
+            "source": "Read: Minist\u00e8re des Transports et de la Mobilit\u00e9 durable du Qu\u00e9bec, D\u00e9bit de circulation (DJMA by traffic section, CC-BY 4.0), AADT for 2023 to 2025. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://www.donneesquebec.ca/recherche/dataset/debit-de-circulation"
+          }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "edmundston_nb_ca",
@@ -4995,9 +5075,66 @@
           "name": "rolling",
           "sections": 0,
           "source": "DERIVED, not read: Canada has no national inventory like HPMS, so the class is the terrain the leg's own grade profile spends the most miles in (the reroute-enrich rule: sustained grade of 5 percent, or 4 percent with 1,000 ft of relief within 5 miles, is mountain; 1.5 percent or 400 ft of relief is hills; else flat), mapped flat to level, hills to rolling and mountain to mountainous. It reads the same elevation as the grade, so it is no independent check on it."
-        }
+        },
+        "traffic_aadt": [
+          {
+            "at_mi": 0.0,
+            "aadt": 11500.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 15.0,
+            "aadt": 8500.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 30.0,
+            "aadt": 7500.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 40.0,
+            "aadt": 11000.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 50.0,
+            "aadt": 7000.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 65.0,
+            "aadt": 5500.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 80.0,
+            "aadt": 7000.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 95.0,
+            "aadt": 10500.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 105.0,
+            "aadt": 14000.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          }
+        ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "fredericton_nb_ca",
@@ -6787,9 +6924,48 @@
             "name": "Fredericton Wildlife Refuge",
             "source": "derived 2026-11-22: OpenStreetMap way 1362624552 (Fredericton Wildlife Refuge) boundary from the Atlantic cut of the planet extract of 2026-11-16; the stretch of the leg's archived route inside the park or protected area or within 150 m of its boundary, gaps under 2 miles merged (the right of way is carved out of the park, so the road has no private land beside it to stand a board on); widened to the one-mile minimum"
           }
+        ],
+        "traffic_aadt": [
+          {
+            "at_mi": 0.0,
+            "aadt": 11000.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 5.0,
+            "aadt": 7500.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 10.0,
+            "aadt": 3500.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 15.0,
+            "aadt": 2500.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 65.0,
+            "aadt": 2000.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 85.0,
+            "aadt": 3000.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "fredericton_nb_ca",
@@ -8799,9 +8975,42 @@
             "osm": "way/109763894 way/361556569",
             "source": "Name read from the bridge:name tag of way 109763894; span derived by projecting its ways (way/109763894 way/361556569) onto the leg's archived road, rescaled to leg miles (over the length bar, 3211 ft); water derived from a waterway or coastline the bridge ways cross. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           }
+        ],
+        "traffic_aadt": [
+          {
+            "at_mi": 15.0,
+            "aadt": 8000.0,
+            "lanes": 3,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 20.0,
+            "aadt": 8000.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 35.0,
+            "aadt": 8500.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 50.0,
+            "aadt": 7500.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 80.0,
+            "aadt": 18000.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "fredericton_nb_ca",
@@ -8809,8 +9018,8 @@
       "miles": 69,
       "highway": "Route 7",
       "terrain": "flat",
-      "divided": true,
-      "lanes": 2,
+      "divided": false,
+      "lanes": 1,
       "stops": [
         {
           "name": "Lincoln Big Stop",
@@ -10584,9 +10793,66 @@
             "osm": "way/61697642 way/61697647 way/609535708 way/893084759",
             "source": "Name read from the curated sheet (New Brunswick Department of Transportation and Infrastructure, Saint John Harbour Bridge (Route 1)); span derived by projecting its ways (way/61697642 way/61697647 way/609535708 way/893084759) onto the leg's archived road, rescaled to leg miles (curated, 3888 ft); what it spans read from the curated sheet. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           }
+        ],
+        "traffic_aadt": [
+          {
+            "at_mi": 0.0,
+            "aadt": 28000.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 10.0,
+            "aadt": 22500.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 20.0,
+            "aadt": 4500.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 40.0,
+            "aadt": 4000.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 45.0,
+            "aadt": 4000.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 50.0,
+            "aadt": 4500.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 55.0,
+            "aadt": 6500.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 60.0,
+            "aadt": 14000.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 65.0,
+            "aadt": 14000.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "fredericton_nb_ca",
@@ -11760,9 +12026,42 @@
           "name": "rolling",
           "sections": 0,
           "source": "DERIVED, not read: Canada has no national inventory like HPMS, so the class is the terrain the leg's own grade profile spends the most miles in (the reroute-enrich rule: sustained grade of 5 percent, or 4 percent with 1,000 ft of relief within 5 miles, is mountain; 1.5 percent or 400 ft of relief is hills; else flat), mapped flat to level, hills to rolling and mountain to mountainous. It reads the same elevation as the grade, so it is no independent check on it."
-        }
+        },
+        "traffic_aadt": [
+          {
+            "at_mi": 0.0,
+            "aadt": 9500.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 20.0,
+            "aadt": 8500.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 35.0,
+            "aadt": 9000.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 45.0,
+            "aadt": 8500.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 55.0,
+            "aadt": 10500.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          }
+        ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "miramichi_nb_ca",
@@ -12800,9 +13099,36 @@
           "name": "level",
           "sections": 0,
           "source": "DERIVED, not read: Canada has no national inventory like HPMS, so the class is the terrain the leg's own grade profile spends the most miles in (the reroute-enrich rule: sustained grade of 5 percent, or 4 percent with 1,000 ft of relief within 5 miles, is mountain; 1.5 percent or 400 ft of relief is hills; else flat), mapped flat to level, hills to rolling and mountain to mountainous. It reads the same elevation as the grade, so it is no independent check on it."
-        }
+        },
+        "traffic_aadt": [
+          {
+            "at_mi": 0.0,
+            "aadt": 3000.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 15.0,
+            "aadt": 3500.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 30.0,
+            "aadt": 3000.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 40.0,
+            "aadt": 4500.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          }
+        ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "miramichi_nb_ca",
@@ -14637,9 +14963,54 @@
             "osm": "way/4949426",
             "source": "Name read from the name of way 4949426, a bridge's name; span derived by projecting its ways (way/4949426) onto the leg's archived road, rescaled to leg miles (over the length bar, 3591 ft); water derived from a waterway or coastline the bridge ways cross. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           }
+        ],
+        "traffic_aadt": [
+          {
+            "at_mi": 0.0,
+            "aadt": 3000.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 30.0,
+            "aadt": 2000.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 50.0,
+            "aadt": 2500.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 80.0,
+            "aadt": 2500.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 85.0,
+            "aadt": 2500.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 105.0,
+            "aadt": 7500.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 110.0,
+            "aadt": 11000.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "miramichi_nb_ca",
@@ -16335,9 +16706,72 @@
             "name": "Kouchibouguac National Park",
             "source": "derived 2026-11-22: OpenStreetMap relation 2246702 (Kouchibouguac National Park) boundary from the Atlantic cut of the planet extract of 2026-11-16; the stretch of the leg's archived route inside the park or protected area or within 150 m of its boundary, gaps under 2 miles merged (the right of way is carved out of the park, so the road has no private land beside it to stand a board on); widened to the one-mile minimum"
           }
+        ],
+        "traffic_aadt": [
+          {
+            "at_mi": 0.0,
+            "aadt": 13500.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 5.0,
+            "aadt": 7000.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 20.0,
+            "aadt": 4500.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 30.0,
+            "aadt": 5000.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 40.0,
+            "aadt": 5500.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 45.0,
+            "aadt": 7000.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 55.0,
+            "aadt": 8000.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 65.0,
+            "aadt": 7500.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 70.0,
+            "aadt": 10500.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 75.0,
+            "aadt": 16000.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "moncton_nb_ca",
@@ -17371,9 +17805,36 @@
           "name": "level",
           "sections": 0,
           "source": "DERIVED, not read: Canada has no national inventory like HPMS, so the class is the terrain the leg's own grade profile spends the most miles in (the reroute-enrich rule: sustained grade of 5 percent, or 4 percent with 1,000 ft of relief within 5 miles, is mountain; 1.5 percent or 400 ft of relief is hills; else flat), mapped flat to level, hills to rolling and mountain to mountainous. It reads the same elevation as the grade, so it is no independent check on it."
-        }
+        },
+        "traffic_aadt": [
+          {
+            "at_mi": 0.0,
+            "aadt": 16000.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 15.0,
+            "aadt": 13000.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 25.0,
+            "aadt": 14000.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 35.0,
+            "aadt": 15500.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          }
+        ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "moncton_nb_ca",
@@ -19323,9 +19784,78 @@
             "osm": "way/4233040 way/646650186",
             "source": "Name read from the curated sheet (Strait Crossing Bridge Limited, confederationbridge.com (12.9 km)); span derived by projecting its ways (way/4233040 way/646650186) onto the leg's archived road, rescaled to leg miles (curated, 42411 ft); what it spans read from the curated sheet. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           }
+        ],
+        "traffic_aadt": [
+          {
+            "at_mi": 0.0,
+            "aadt": 30000.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 5.0,
+            "aadt": 28000.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 15.0,
+            "aadt": 12000.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 25.0,
+            "aadt": 5000.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 30.0,
+            "aadt": 4500.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 40.0,
+            "aadt": 3500.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 45.0,
+            "aadt": 6000.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 55.0,
+            "aadt": 4500.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 70.0,
+            "aadt": 5500.0,
+            "lanes": 1,
+            "source": "Read: Government of Prince Edward Island, OD0068 2018 Traffic Volumes (Open Government Licence - Prince Edward Island), AADT for 2018. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://data.princeedwardisland.ca/datasets/1d525965924f49ad8e81ca39a5a57918"
+          },
+          {
+            "at_mi": 95.0,
+            "aadt": 6500.0,
+            "lanes": 1,
+            "source": "Read: Government of Prince Edward Island, OD0068 2018 Traffic Volumes (Open Government Licence - Prince Edward Island), AADT for 2018. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://data.princeedwardisland.ca/datasets/1d525965924f49ad8e81ca39a5a57918"
+          },
+          {
+            "at_mi": 100.0,
+            "aadt": 25000.0,
+            "lanes": 2,
+            "source": "Read: Government of Prince Edward Island, OD0068 2018 Traffic Volumes (Open Government Licence - Prince Edward Island), AADT for 2018. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://data.princeedwardisland.ca/datasets/1d525965924f49ad8e81ca39a5a57918"
+          }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "moncton_nb_ca",
@@ -21240,9 +21770,36 @@
             "osm": "way/109669490 way/109669628",
             "source": "Name read from the bridge:name tag of way 109669490; span derived by projecting its ways (way/109669490 way/109669628) onto the leg's archived road, rescaled to leg miles (over the length bar, 3516 ft); water derived from a waterway or coastline the bridge ways cross. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           }
+        ],
+        "traffic_aadt": [
+          {
+            "at_mi": 0.0,
+            "aadt": 18000.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 40.0,
+            "aadt": 7500.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 70.0,
+            "aadt": 8500.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 80.0,
+            "aadt": 8000.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "moncton_nb_ca",
@@ -22860,9 +23417,84 @@
             "name": "Kouchibouguac National Park",
             "source": "derived 2026-11-22: OpenStreetMap relation 2246702 (Kouchibouguac National Park) boundary from the Atlantic cut of the planet extract of 2026-11-16; the stretch of the leg's archived route inside the park or protected area or within 150 m of its boundary, gaps under 2 miles merged (the right of way is carved out of the park, so the road has no private land beside it to stand a board on); widened to the one-mile minimum"
           }
+        ],
+        "traffic_aadt": [
+          {
+            "at_mi": 0.0,
+            "aadt": 16000.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 20.0,
+            "aadt": 10500.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 25.0,
+            "aadt": 7500.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 30.0,
+            "aadt": 8000.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 35.0,
+            "aadt": 8000.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 40.0,
+            "aadt": 7500.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 45.0,
+            "aadt": 7000.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 50.0,
+            "aadt": 5500.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 55.0,
+            "aadt": 5000.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 65.0,
+            "aadt": 4500.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 75.0,
+            "aadt": 7000.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 90.0,
+            "aadt": 8500.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "moncton_nb_ca",
@@ -24756,9 +25388,60 @@
           "name": "level",
           "sections": 0,
           "source": "DERIVED, not read: Canada has no national inventory like HPMS, so the class is the terrain the leg's own grade profile spends the most miles in (the reroute-enrich rule: sustained grade of 5 percent, or 4 percent with 1,000 ft of relief within 5 miles, is mountain; 1.5 percent or 400 ft of relief is hills; else flat), mapped flat to level, hills to rolling and mountain to mountainous. It reads the same elevation as the grade, so it is no independent check on it."
-        }
+        },
+        "traffic_aadt": [
+          {
+            "at_mi": 15.0,
+            "aadt": 8500.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 45.0,
+            "aadt": 8000.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 55.0,
+            "aadt": 9500.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 65.0,
+            "aadt": 10500.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 80.0,
+            "aadt": 12000.0,
+            "lanes": 3,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 85.0,
+            "aadt": 12000.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 90.0,
+            "aadt": 23500.0,
+            "lanes": 3,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 95.0,
+            "aadt": 35000.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          }
+        ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "moncton_nb_ca",
@@ -26291,9 +26974,72 @@
             "osm": "way/4233040 way/646650186",
             "source": "Name read from the curated sheet (Strait Crossing Bridge Limited, confederationbridge.com (12.9 km)); span derived by projecting its ways (way/4233040 way/646650186) onto the leg's archived road, rescaled to leg miles (curated, 42411 ft); what it spans read from the curated sheet. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           }
+        ],
+        "traffic_aadt": [
+          {
+            "at_mi": 0.0,
+            "aadt": 30000.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 5.0,
+            "aadt": 28000.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 15.0,
+            "aadt": 12000.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 25.0,
+            "aadt": 5000.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 30.0,
+            "aadt": 4500.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 40.0,
+            "aadt": 3500.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 45.0,
+            "aadt": 6000.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 55.0,
+            "aadt": 4500.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 75.0,
+            "aadt": 8000.0,
+            "lanes": 1,
+            "source": "Read: Government of Prince Edward Island, OD0068 2018 Traffic Volumes (Open Government Licence - Prince Edward Island), AADT for 2018. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://data.princeedwardisland.ca/datasets/1d525965924f49ad8e81ca39a5a57918"
+          },
+          {
+            "at_mi": 80.0,
+            "aadt": 8500.0,
+            "lanes": 1,
+            "source": "Read: Government of Prince Edward Island, OD0068 2018 Traffic Volumes (Open Government Licence - Prince Edward Island), AADT for 2018. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://data.princeedwardisland.ca/datasets/1d525965924f49ad8e81ca39a5a57918"
+          }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "saint_john_nb_ca",
@@ -26301,8 +27047,8 @@
       "miles": 70,
       "highway": "Route 7",
       "terrain": "flat",
-      "divided": true,
-      "lanes": 2,
+      "divided": false,
+      "lanes": 1,
       "stops": [
         {
           "name": "Irving Lancaster, Saint John",
@@ -27983,9 +28729,66 @@
             "osm": "way/61697642 way/61697647 way/609535708 way/893084759",
             "source": "Name read from the curated sheet (New Brunswick Department of Transportation and Infrastructure, Saint John Harbour Bridge (Route 1)); span derived by projecting its ways (way/61697642 way/61697647 way/609535708 way/893084759) onto the leg's archived road, rescaled to leg miles (curated, 3921 ft); what it spans read from the curated sheet. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           }
+        ],
+        "traffic_aadt": [
+          {
+            "at_mi": 0.0,
+            "aadt": 14000.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 10.0,
+            "aadt": 14000.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 15.0,
+            "aadt": 6500.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 20.0,
+            "aadt": 4500.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 25.0,
+            "aadt": 4000.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 35.0,
+            "aadt": 4500.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 55.0,
+            "aadt": 22500.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 60.0,
+            "aadt": 22500.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 65.0,
+            "aadt": 28000.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "saint_john_nb_ca",
@@ -29796,9 +30599,66 @@
           "name": "level",
           "sections": 0,
           "source": "DERIVED, not read: Canada has no national inventory like HPMS, so the class is the terrain the leg's own grade profile spends the most miles in (the reroute-enrich rule: sustained grade of 5 percent, or 4 percent with 1,000 ft of relief within 5 miles, is mountain; 1.5 percent or 400 ft of relief is hills; else flat), mapped flat to level, hills to rolling and mountain to mountainous. It reads the same elevation as the grade, so it is no independent check on it."
-        }
+        },
+        "traffic_aadt": [
+          {
+            "at_mi": 0.0,
+            "aadt": 35000.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 10.0,
+            "aadt": 23500.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 15.0,
+            "aadt": 12000.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 20.0,
+            "aadt": 10500.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 35.0,
+            "aadt": 9500.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 50.0,
+            "aadt": 8000.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 60.0,
+            "aadt": 8500.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 80.0,
+            "aadt": 8500.0,
+            "lanes": 3,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 85.0,
+            "aadt": 8500.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          }
+        ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "saint_john_nb_ca",
@@ -31443,9 +32303,66 @@
             "osm": "way/61697642 way/61697647 way/609535708 way/893084759",
             "source": "Name read from the curated sheet (New Brunswick Department of Transportation and Infrastructure, Saint John Harbour Bridge (Route 1)); span derived by projecting its ways (way/61697642 way/61697647 way/609535708 way/893084759) onto the leg's archived road, rescaled to leg miles (curated, 3921 ft); what it spans read from the curated sheet. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           }
+        ],
+        "traffic_aadt": [
+          {
+            "at_mi": 0.0,
+            "aadt": 22000.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 5.0,
+            "aadt": 20000.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 10.0,
+            "aadt": 8000.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 20.0,
+            "aadt": 7000.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 30.0,
+            "aadt": 5500.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 40.0,
+            "aadt": 8500.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 50.0,
+            "aadt": 6000.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 55.0,
+            "aadt": 4500.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 65.0,
+            "aadt": 4000.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "st_stephen_nb_ca",
@@ -33437,9 +34354,60 @@
             "osm": "way/89809947 way/155227613 way/326488337",
             "source": "Name read from the curated sheet (Maine DOT, Calais-St. Stephen International Avenue Bridge (opened 2009, the truck crossing)); span derived by projecting its ways (way/89809947 way/155227613 way/326488337) onto the leg's archived road, rescaled to leg miles (curated, 568 ft); what it spans read from the curated sheet. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           }
+        ],
+        "traffic_aadt": [
+          {
+            "at_mi": 0.0,
+            "aadt": 2500.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 5.0,
+            "aadt": 4000.0,
+            "lanes": 1,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 10.0,
+            "aadt": 2500.0,
+            "lanes": 1,
+            "source": "Read: FHWA Highway Performance Monitoring System (HPMS) AADT, national ArcGIS Living Atlas layer hpms_v2_view, AADT for 2020. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
+          },
+          {
+            "at_mi": 15.0,
+            "aadt": 2000.0,
+            "lanes": 1,
+            "source": "Read: FHWA Highway Performance Monitoring System (HPMS) AADT, national ArcGIS Living Atlas layer hpms_v2_view, AADT for 2020. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
+          },
+          {
+            "at_mi": 60.0,
+            "aadt": 2500.0,
+            "lanes": 1,
+            "source": "Read: FHWA Highway Performance Monitoring System (HPMS) AADT, national ArcGIS Living Atlas layer hpms_v2_view, AADT for 2020. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
+          },
+          {
+            "at_mi": 75.0,
+            "aadt": 3000.0,
+            "lanes": 1,
+            "source": "Read: FHWA Highway Performance Monitoring System (HPMS) AADT, national ArcGIS Living Atlas layer hpms_v2_view, AADT for 2020. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
+          },
+          {
+            "at_mi": 85.0,
+            "aadt": 3500.0,
+            "lanes": 1,
+            "source": "Read: FHWA Highway Performance Monitoring System (HPMS) AADT, national ArcGIS Living Atlas layer hpms_v2_view, AADT for 2020. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
+          },
+          {
+            "at_mi": 100.0,
+            "aadt": 11000.0,
+            "lanes": 2,
+            "source": "Read: FHWA Highway Performance Monitoring System (HPMS) AADT, national ArcGIS Living Atlas layer hpms_v2_view, AADT for 2020. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
+          }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "st_stephen_nb_ca",
@@ -35103,9 +36071,72 @@
             "osm": "way/61697642 way/61697647 way/609535708 way/893084759",
             "source": "Name read from the curated sheet (New Brunswick Department of Transportation and Infrastructure, Saint John Harbour Bridge (Route 1)); span derived by projecting its ways (way/61697642 way/61697647 way/609535708 way/893084759) onto the leg's archived road, rescaled to leg miles (curated, 3888 ft); what it spans read from the curated sheet. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           }
+        ],
+        "traffic_aadt": [
+          {
+            "at_mi": 0.0,
+            "aadt": 4000.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 10.0,
+            "aadt": 4500.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 15.0,
+            "aadt": 6000.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 25.0,
+            "aadt": 8500.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 35.0,
+            "aadt": 5500.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 45.0,
+            "aadt": 7000.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 55.0,
+            "aadt": 8000.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 60.0,
+            "aadt": 8000.0,
+            "lanes": 3,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 65.0,
+            "aadt": 20000.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 70.0,
+            "aadt": 27000.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "woodstock_nb_ca",
@@ -37340,9 +38371,90 @@
             "name": "Penobscot County",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
+        ],
+        "traffic_aadt": [
+          {
+            "at_mi": 0.0,
+            "aadt": 1500.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 20.0,
+            "aadt": 4000.0,
+            "lanes": 2,
+            "source": "Read: FHWA Highway Performance Monitoring System (HPMS) AADT, national ArcGIS Living Atlas layer hpms_v2_view, AADT for 2020. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
+          },
+          {
+            "at_mi": 25.0,
+            "aadt": 3500.0,
+            "lanes": 2,
+            "source": "Read: FHWA Highway Performance Monitoring System (HPMS) AADT, national ArcGIS Living Atlas layer hpms_v2_view, AADT for 2020. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
+          },
+          {
+            "at_mi": 30.0,
+            "aadt": 4000.0,
+            "lanes": 2,
+            "source": "Read: FHWA Highway Performance Monitoring System (HPMS) AADT, national ArcGIS Living Atlas layer hpms_v2_view, AADT for 2020. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
+          },
+          {
+            "at_mi": 40.0,
+            "aadt": 3500.0,
+            "lanes": 2,
+            "source": "Read: FHWA Highway Performance Monitoring System (HPMS) AADT, national ArcGIS Living Atlas layer hpms_v2_view, AADT for 2020. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
+          },
+          {
+            "at_mi": 55.0,
+            "aadt": 4000.0,
+            "lanes": 2,
+            "source": "Read: FHWA Highway Performance Monitoring System (HPMS) AADT, national ArcGIS Living Atlas layer hpms_v2_view, AADT for 2020. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
+          },
+          {
+            "at_mi": 75.0,
+            "aadt": 5500.0,
+            "lanes": 2,
+            "source": "Read: FHWA Highway Performance Monitoring System (HPMS) AADT, national ArcGIS Living Atlas layer hpms_v2_view, AADT for 2020. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
+          },
+          {
+            "at_mi": 90.0,
+            "aadt": 7000.0,
+            "lanes": 2,
+            "source": "Read: FHWA Highway Performance Monitoring System (HPMS) AADT, national ArcGIS Living Atlas layer hpms_v2_view, AADT for 2020. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
+          },
+          {
+            "at_mi": 100.0,
+            "aadt": 7500.0,
+            "lanes": 2,
+            "source": "Read: FHWA Highway Performance Monitoring System (HPMS) AADT, national ArcGIS Living Atlas layer hpms_v2_view, AADT for 2020. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
+          },
+          {
+            "at_mi": 105.0,
+            "aadt": 8000.0,
+            "lanes": 2,
+            "source": "Read: FHWA Highway Performance Monitoring System (HPMS) AADT, national ArcGIS Living Atlas layer hpms_v2_view, AADT for 2020. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
+          },
+          {
+            "at_mi": 120.0,
+            "aadt": 11500.0,
+            "lanes": 2,
+            "source": "Read: FHWA Highway Performance Monitoring System (HPMS) AADT, national ArcGIS Living Atlas layer hpms_v2_view, AADT for 2020. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
+          },
+          {
+            "at_mi": 125.0,
+            "aadt": 18000.0,
+            "lanes": 2,
+            "source": "Read: FHWA Highway Performance Monitoring System (HPMS) AADT, national ArcGIS Living Atlas layer hpms_v2_view, AADT for 2020. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
+          },
+          {
+            "at_mi": 130.0,
+            "aadt": 29000.0,
+            "lanes": 2,
+            "source": "Read: FHWA Highway Performance Monitoring System (HPMS) AADT, national ArcGIS Living Atlas layer hpms_v2_view, AADT for 2020. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
+          }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "woodstock_nb_ca",
@@ -39742,9 +40854,66 @@
           "name": "level",
           "sections": 0,
           "source": "DERIVED, not read: Canada has no national inventory like HPMS, so the class is the terrain the leg's own grade profile spends the most miles in (the reroute-enrich rule: sustained grade of 5 percent, or 4 percent with 1,000 ft of relief within 5 miles, is mountain; 1.5 percent or 400 ft of relief is hills; else flat), mapped flat to level, hills to rolling and mountain to mountainous. It reads the same elevation as the grade, so it is no independent check on it."
-        }
+        },
+        "traffic_aadt": [
+          {
+            "at_mi": 0.0,
+            "aadt": 14000.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 10.0,
+            "aadt": 10500.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 15.0,
+            "aadt": 7000.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 30.0,
+            "aadt": 5500.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 45.0,
+            "aadt": 7000.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 60.0,
+            "aadt": 11000.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 75.0,
+            "aadt": 7500.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 85.0,
+            "aadt": 8500.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 95.0,
+            "aadt": 11500.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          }
+        ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "woodstock_nb_ca",
@@ -40883,9 +42052,42 @@
           "name": "rolling",
           "sections": 0,
           "source": "DERIVED, not read: Canada has no national inventory like HPMS, so the class is the terrain the leg's own grade profile spends the most miles in (the reroute-enrich rule: sustained grade of 5 percent, or 4 percent with 1,000 ft of relief within 5 miles, is mountain; 1.5 percent or 400 ft of relief is hills; else flat), mapped flat to level, hills to rolling and mountain to mountainous. It reads the same elevation as the grade, so it is no independent check on it."
-        }
+        },
+        "traffic_aadt": [
+          {
+            "at_mi": 0.0,
+            "aadt": 10500.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 10.0,
+            "aadt": 8500.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 20.0,
+            "aadt": 9000.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 35.0,
+            "aadt": 8500.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          },
+          {
+            "at_mi": 50.0,
+            "aadt": 9500.0,
+            "lanes": 2,
+            "source": "Read: New Brunswick Department of Transportation and Infrastructure, AADT Counts at Point Locations on the DTI Highway Network (Open Government Licence - New Brunswick), AADT for 2023. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://gnb.socrata.com/datasets/gdx2-xdus"
+          }
+        ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     }
   ]
 }

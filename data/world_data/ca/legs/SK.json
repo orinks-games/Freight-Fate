@@ -7,7 +7,7 @@
       "highway": "Hwy 39 / US 52",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Truck parking near North Portal",
@@ -863,7 +863,8 @@
           "note": "North Portal and Portal port at the line, ref SK 39; the commercial crossing on US 52."
         }
       ],
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "estevan_sk_ca",
@@ -872,7 +873,7 @@
       "highway": "Hwy 39",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [],
       "corridor": {
         "tollway_detected": false,
@@ -1194,7 +1195,8 @@
           "note": "On Hwy 39 midway, from the opposite direction's truck route (mile 52.0 of weyburn_sk_ca to estevan_sk_ca), ref Hwy 39. The truck router names this stretch by the street it starts on, so the label check needs the pin."
         }
       ],
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "kindersley_sk_ca",
@@ -1203,7 +1205,7 @@
       "highway": "Hwy 7 / Hwy 9",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Alsask Rest Area",
@@ -2095,7 +2097,8 @@
           "note": "On Hwy 7 midway, from the opposite direction's truck route (mile 77.71 of hanna_ab_ca to kindersley_sk_ca), ref Hwy 7. The truck router names this stretch by the street it starts on, so the label check needs the pin."
         }
       ],
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "kindersley_sk_ca",
@@ -2104,7 +2107,7 @@
       "highway": "Hwy 7",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [],
       "corridor": {
         "tollway_detected": false,
@@ -2728,7 +2731,8 @@
         }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "moose_jaw_sk_ca",
@@ -2736,7 +2740,7 @@
       "miles": 44,
       "highway": "Hwy 1 / Trans-Canada Highway",
       "terrain": "flat",
-      "divided": false,
+      "divided": true,
       "lanes": 2,
       "stops": [],
       "corridor": {
@@ -3257,7 +3261,8 @@
         }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "moose_jaw_sk_ca",
@@ -3265,7 +3270,7 @@
       "miles": 113,
       "highway": "Hwy 1 / Trans-Canada Highway",
       "terrain": "flat",
-      "divided": false,
+      "divided": true,
       "lanes": 2,
       "stops": [
         {
@@ -4054,7 +4059,8 @@
         }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "north_battleford_sk_ca",
@@ -4062,7 +4068,7 @@
       "miles": 88,
       "highway": "Hwy 16 / Yellowhead Highway",
       "terrain": "flat",
-      "divided": false,
+      "divided": true,
       "lanes": 2,
       "stops": [
         {
@@ -4487,7 +4493,8 @@
         ]
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "north_battleford_sk_ca",
@@ -4495,7 +4502,7 @@
       "miles": 86,
       "highway": "Hwy 16 / Yellowhead Highway",
       "terrain": "flat",
-      "divided": false,
+      "divided": true,
       "lanes": 2,
       "stops": [
         {
@@ -4970,7 +4977,8 @@
           "note": "On Hwy 16 midway, from the opposite direction's truck route (mile 52.41 of saskatoon_sk_ca to north_battleford_sk_ca), ref Hwy 16. The truck router names this stretch by the street it starts on, so the label check needs the pin."
         }
       ],
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "prince_albert_sk_ca",
@@ -4978,7 +4986,7 @@
       "miles": 86,
       "highway": "Hwy 11",
       "terrain": "flat",
-      "divided": false,
+      "divided": true,
       "lanes": 2,
       "stops": [
         {
@@ -5535,7 +5543,8 @@
         }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "regina_sk_ca",
@@ -5543,7 +5552,7 @@
       "miles": 228,
       "highway": "Hwy 1 / Trans-Canada Highway",
       "terrain": "flat",
-      "divided": false,
+      "divided": true,
       "lanes": 2,
       "stops": [
         {
@@ -6631,7 +6640,8 @@
         }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "regina_sk_ca",
@@ -6639,7 +6649,7 @@
       "miles": 45,
       "highway": "Hwy 1 / Trans-Canada Highway",
       "terrain": "flat",
-      "divided": false,
+      "divided": true,
       "lanes": 2,
       "stops": [],
       "corridor": {
@@ -7184,7 +7194,8 @@
           "note": "On Hwy 1 midway, from the opposite direction's truck route (mile 40.1 of moose_jaw_sk_ca to regina_sk_ca), ref Hwy 1. The truck router names this stretch by the street it starts on, so the label check needs the pin."
         }
       ],
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "regina_sk_ca",
@@ -7192,7 +7203,7 @@
       "miles": 166,
       "highway": "Hwy 11",
       "terrain": "flat",
-      "divided": false,
+      "divided": true,
       "lanes": 2,
       "stops": [
         {
@@ -8096,7 +8107,8 @@
           "note": "On Hwy 11 midway, from the opposite direction's truck route (mile 104.55 of saskatoon_sk_ca to regina_sk_ca), ref Hwy 11. The truck router names this stretch by the street it starts on, so the label check needs the pin."
         }
       ],
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "regina_sk_ca",
@@ -8105,7 +8117,7 @@
       "highway": "Hwy 39",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [],
       "corridor": {
         "tollway_detected": false,
@@ -8545,7 +8557,8 @@
           "note": "On Hwy 39 midway, from the opposite direction's truck route (mile 55.61 of weyburn_sk_ca to regina_sk_ca), ref Hwy 39. The truck router names this stretch by the street it starts on, so the label check needs the pin."
         }
       ],
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "regina_sk_ca",
@@ -9574,7 +9587,7 @@
       "highway": "Hwy 7",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [],
       "corridor": {
         "tollway_detected": false,
@@ -10205,7 +10218,8 @@
         }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "saskatoon_sk_ca",
@@ -10213,7 +10227,7 @@
       "miles": 84,
       "highway": "Hwy 16 / Yellowhead Highway",
       "terrain": "flat",
-      "divided": false,
+      "divided": true,
       "lanes": 2,
       "stops": [
         {
@@ -10668,7 +10682,8 @@
         }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "saskatoon_sk_ca",
@@ -10676,7 +10691,7 @@
       "miles": 86,
       "highway": "Hwy 11",
       "terrain": "flat",
-      "divided": false,
+      "divided": true,
       "lanes": 2,
       "stops": [
         {
@@ -11180,7 +11195,8 @@
         }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "saskatoon_sk_ca",
@@ -11188,7 +11204,7 @@
       "miles": 166,
       "highway": "Hwy 11",
       "terrain": "flat",
-      "divided": false,
+      "divided": true,
       "lanes": 2,
       "stops": [
         {
@@ -12280,7 +12296,8 @@
         }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "saskatoon_sk_ca",
@@ -12289,7 +12306,7 @@
       "highway": "Hwy 16 / Yellowhead Highway",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Lanigan Rest Area",
@@ -13222,7 +13239,8 @@
         }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "swift_current_sk_ca",
@@ -13230,7 +13248,7 @@
       "miles": 141,
       "highway": "Hwy 1 / Trans-Canada Highway",
       "terrain": "flat",
-      "divided": false,
+      "divided": true,
       "lanes": 2,
       "stops": [
         {
@@ -14174,7 +14192,8 @@
         }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "swift_current_sk_ca",
@@ -14182,7 +14201,7 @@
       "miles": 112,
       "highway": "Hwy 1 / Trans-Canada Highway",
       "terrain": "flat",
-      "divided": false,
+      "divided": true,
       "lanes": 2,
       "stops": [
         {
@@ -14973,7 +14992,8 @@
         }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "weyburn_sk_ca",
@@ -14982,7 +15002,7 @@
       "highway": "Hwy 39",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [],
       "corridor": {
         "tollway_detected": false,
@@ -15300,7 +15320,8 @@
         }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "weyburn_sk_ca",
@@ -15309,7 +15330,7 @@
       "highway": "Hwy 39",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [],
       "corridor": {
         "tollway_detected": false,
@@ -15731,7 +15752,8 @@
         }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "yorkton_sk_ca",
@@ -15740,7 +15762,7 @@
       "highway": "Hwy 16 / Yellowhead Highway",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Churchbridge rest area",
@@ -17224,7 +17246,8 @@
         }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "yorkton_sk_ca",
@@ -18305,7 +18328,7 @@
       "highway": "Hwy 16 / Yellowhead Highway",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Foam Lake Rest Area",
@@ -19248,7 +19271,8 @@
         }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     }
   ]
 }

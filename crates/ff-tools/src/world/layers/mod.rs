@@ -16,6 +16,8 @@
 //! cargo tools osm-bridges      --pbf FILE [--only a:b;c:d] [--scope north|all] [--write]
 //! cargo tools osm-stops        (--pbf FILE | --stops FILE) [--only a:b;c:d] [--write]
 //! cargo tools hpms-traffic     [--only a:b;c:d] [--write]
+//! cargo tools ca-traffic       [--only a:b;c:d] [--write]
+//! cargo tools leg-lanes        [--only a:b;c:d] [--write]
 //! cargo tools hpms-terrain     [--only a:b;c:d] [--write]
 //! cargo tools hpms-pavement    [--only a:b;c:d] [--write]
 //! cargo tools nbi-decks        [--only a:b;c:d] [--write]
@@ -33,6 +35,7 @@
 
 pub mod border;
 pub mod bridges;
+pub mod ca_traffic;
 pub mod exit_route_ways;
 pub mod exit_routes;
 pub mod features;
@@ -41,6 +44,7 @@ pub mod landmarks;
 pub mod lanes;
 pub mod lanes_audit;
 pub mod lanes_match;
+pub mod leg_lanes;
 pub mod nbi;
 pub mod restrictions;
 pub mod stops;
