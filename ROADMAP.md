@@ -6657,17 +6657,40 @@ whose `source` is not its own read, the hand-set rule `osm-speed-limits`
 already follows. The job runs on dev only; 2.0 widens the cut to Canada
 and Alaska after the merge.
 
-- [ ] Port the exits and ramps builder into `ff-tools`, both directions'
-      ramp ends, with the hand-set rule, and re-read the layer in the same
-      PR. Then lanes, then truck restrictions, on the same pattern.
-- [ ] `cargo tools osm-refresh`: the planet cut from osm-pds with the
-      planet date recorded as `--extract-date`, each layer tool dry-run
-      then `--write`, one commit per layer, `--layers` for a subset,
-      `index-world --check`, the `data_*` and `sim_*` tests, and a report
-      (records re-read and left alone with the reason, share of road
-      miles changed, the ten biggest changes by state, provenance ratio,
-      the leg to drive). No fixed change-share cutoff until a few months
-      of runs show a normal month.
+- [x] Port the exits and ramps builder into `ff-tools`, both directions'
+      ramp ends, with the hand-set rule. Checked 2026-12-09: `osm-exits`
+      reads both directions' ramp ends and keeps hand-set exits and ramp
+      facts; `osm-lanes` and `osm-restrictions` were ported on 2026-11-05.
+      `osm-lanes` keeps no hand-set record (it rewrites every leg's lane
+      pieces), and `osm-restrictions` keeps pins only through its ledger.
+- [x] `cargo tools osm-refresh` (2026-12-09): each layer tool dry-run then
+      `--write` over a given cut (`--cut`, a file or a cut folder whose
+      split parts it joins and checks), the planet date from
+      `--extract-date`, the cut's header or its README, one commit per
+      layer, `--layers` (monthly by default, `all`, or a list), each
+      corrections ledger re-applied and checked after its layer (a table,
+      so a new ledger is one row), `index-world --check`, the `data_*` and
+      `sim_*` tests with the slow sweeps, and the gate. `--dry-run` works
+      in a copy of `data/` and commits nothing. The gate compares the
+      source tree leg by leg with the one before and writes a report
+      (every flag, pins, change share, the ten biggest changes, the
+      provenance ratio, the leg to drive). Each flag ends `confirmed`,
+      `rejected` or `kept, no source` through `osm-refresh resolve`, a
+      state machine whose outcomes live in
+      `data/world_source/corrections/refresh_flags.jsonl`, so a rejected
+      reading does not flag again. The 10 mph drop, the two-lane drop and
+      the layer change share report only until three refreshes set their
+      bars. A failing `data_*` or `sim_*` test fails the run, and the
+      report prints its name and numbers. `data/ferries.json` is
+      hand-curated and checked untouched.
+- [ ] (Found along the way) What the refresh does not do yet: cut the
+      planet itself (it takes a cut; each cut's README has the osmium
+      recipe), run `osm-water` (add its row when PR 985 lands), run the check for
+      postings above the legal maximum (a named slot in its gate tests;
+      speed limit stage 3 brings the test and its cited table), run exits and restrictions through the command on a fresh cut (the
+      first dry run, 2026-12-09, covered speed limits and lanes only), and
+      check a sample of 2 to 5 mile low postings to measure what
+      the long-low flag misses (gate plan, Part 3).
 - [ ] Run it once by hand and review the report with the owner, then a
       monthly routine in the project runs it, drives one changed leg on
       the agent server with Facility streets off, and opens the PR against
