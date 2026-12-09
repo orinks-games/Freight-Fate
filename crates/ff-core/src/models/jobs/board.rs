@@ -634,24 +634,37 @@ impl<'w> JobBoard<'w> {
             // Stepping past can pile a board onto the one spread town that
             // takes most freight: a rookie's spread holds about four towns,
             // and often only one takes most of what the city ships. Once a
-            // town holds half the board, a pick bound there draws again when
-            // another spread town takes freight this driver may haul from
-            // here; when none does, the load stands.
+            // town holds half the board, a pick bound there re-draws its
+            // cargo from the same site, among the freight this driver may
+            // haul that another spread town takes. When there is none, the
+            // pick stands as drawn, so the cap never shortens a board.
+            let mut cargo = cargo;
+            let (mut destination, mut miles) = (destination, miles);
             let to_town = jobs.iter().filter(|j| j.destination == destination).count();
-            if 2 * to_town >= count
-                && cycle.iter().filter(|c| c.0 != destination).any(|c| {
-                    city_obj.locations.iter().any(|site| {
-                        Self::cargo_for_location(site, "ships", Some(level))
-                            .into_iter()
-                            .filter_map(cargo_type)
-                            .any(|other| {
-                                other.missing_credentials(endorsements).is_empty()
-                                    && fits_cargo(self, c, other)
-                            })
-                    })
-                })
-            {
-                continue;
+            if 2 * to_town >= count {
+                let capped = destination.clone();
+                let options: Vec<(&'static CargoType, &Candidate)> =
+                    Self::cargo_for_location(location, "ships", Some(level))
+                        .into_iter()
+                        .filter_map(cargo_type)
+                        .filter(|other| other.missing_credentials(endorsements).is_empty())
+                        .filter_map(|other| {
+                            step_past(cycle, slot, |c| c.0 != capped && fits_cargo(self, c, other))
+                                .map(|c| (other, c))
+                        })
+                        .collect();
+                if !options.is_empty() {
+                    let weights: Vec<f64> = options
+                        .iter()
+                        .map(|(other, _)| {
+                            self.board_cargo_weight(city_obj, other.key, carrier_key, level)
+                        })
+                        .collect();
+                    let (other, town) = options[self.rng.choices_indices_weighted(&weights, 1)[0]];
+                    cargo = other;
+                    destination = town.0.clone();
+                    miles = town.1;
+                }
             }
             // LCV freight only runs where the frozen network reaches: both
             // ends of the lane must sit in states that allow the combination.

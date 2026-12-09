@@ -325,9 +325,11 @@ fn border_loads(p: &Profile, city: &str) -> usize {
                 ..Default::default()
             },
         );
+        // The Alaska ferry from Bellingham sails to Ketchikan without
+        // entering Canada, so its loads need no border authority.
         count += jobs
             .iter()
-            .filter(|job| leaves_the_country(job, false))
+            .filter(|job| job.ferry.is_none() && leaves_the_country(job, false))
             .count();
     }
     count
