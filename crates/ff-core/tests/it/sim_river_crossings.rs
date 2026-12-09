@@ -55,8 +55,8 @@ fn the_genesee_is_crossed_at_its_mile_in_both_directions() {
 }
 
 /// Drive `origin` to `destination` at 65 mph and `time_scale`, and return
-/// the mile of every water onset with the river or bridge lines spoken, by
-/// mile.
+/// the mile of every onset of water that has a line, with the river or
+/// bridge lines spoken, by mile.
 fn water_and_names(
     origin: &str,
     destination: &str,
@@ -101,7 +101,14 @@ fn water_and_names(
                 names.push((trip.position_mi, event.message.normal.clone()));
             }
         }
-        if !before && trip.river.water.is_over() {
+        // Water with no line (unnamed, or named already on the leg) plays
+        // its sound alone.
+        let spoken = trip
+            .river
+            .river
+            .and_then(|i| trip.rivers.get(i))
+            .is_none_or(|r| !r.spoken.is_empty());
+        if !before && trip.river.water.is_over() && spoken {
             onsets.push(trip.position_mi);
         }
         guard += 1;

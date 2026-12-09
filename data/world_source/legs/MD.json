@@ -693,11 +693,13 @@
             "name": "Patapsco River",
             "category": "river",
             "kind": "point",
-            "at_mi": 5.3,
+            "at_mi": 5.27,
+            "lat": 39.22943,
+            "lon": -76.6505,
             "spoken": "Crossing the Patapsco River",
-            "lat": 39.22929,
-            "lon": -76.65053,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM river polygon relation 1185777 (Patapsco River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 59028166",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 59028166 (Patapsco River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           },
           {
             "name": "Elkridge",
@@ -766,11 +768,13 @@
             "name": "Magothy River",
             "category": "river",
             "kind": "point",
-            "at_mi": 16.5,
-            "spoken": "Crossing the Magothy River",
+            "at_mi": 16.51,
             "lat": 39.11788,
             "lon": -76.57681,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 943951626 (Magothy River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Magothy River",
+            "water": "river",
+            "osm": "way 943951626",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 943951626 (Magothy River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           },
           {
             "name": "Gambrills",
@@ -845,6 +849,19 @@
             "spoken": "Passing Cape Saint Claire"
           },
           {
+            "name": "Chesapeake Bay",
+            "category": "water",
+            "kind": "point",
+            "at_mi": 30.64,
+            "lat": 39.00781,
+            "lon": -76.40378,
+            "spoken": "Crossing Chesapeake Bay",
+            "water": "bay",
+            "osm": "relation 11884052",
+            "source": "derived: name and kind read from the OpenStreetMap tags of relation 11884052 (Chesapeake Bay); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 35.2 times the road over the water, and 100 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
+            "to_mi": 34.62
+          },
+          {
             "name": "Chester",
             "at_mi": 37.5,
             "off_mi": 0.03,
@@ -852,6 +869,19 @@
             "kind": "point",
             "source": "OpenStreetMap place=village node 158618110, projected onto the leg's OpenRouteService driving-hgv route",
             "spoken": "Entering Chester"
+          },
+          {
+            "name": "Kent Narrows",
+            "category": "water",
+            "kind": "point",
+            "at_mi": 39.7,
+            "lat": 38.97077,
+            "lon": -76.24698,
+            "spoken": "Crossing the Kent Narrows",
+            "water": "strait",
+            "osm": "way 1060933902",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1060933902 (Kent Narrows); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
+            "to_mi": 39.81
           },
           {
             "name": "Kent Narrows",
@@ -2930,6 +2960,19 @@
             "source": "derived: name and category read from the OpenStreetMap tags of relation 14162268 (Business and Government Historic District); placed at the first road vertex inside it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-03: https://www.openstreetmap.org/."
           },
           {
+            "name": "Middle Branch Patapsco River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 1.63,
+            "lat": 39.27277,
+            "lon": -76.62181,
+            "spoken": "Crossing the Middle Branch Patapsco River",
+            "water": "river",
+            "osm": "relation 9242270",
+            "source": "derived: name and kind read from the OpenStreetMap tags of relation 9242270 (Middle Branch Patapsco River); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 3.3 times the road over the water, and 69 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
+            "to_mi": 2.07
+          },
+          {
             "name": "Arbutus",
             "at_mi": 6.1,
             "off_mi": 0.61,
@@ -2960,11 +3003,25 @@
             "name": "Patapsco River",
             "category": "river",
             "kind": "point",
-            "at_mi": 13.8,
+            "at_mi": 13.76,
             "lat": 39.30479,
             "lon": -76.79631,
             "spoken": "Crossing the Patapsco River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 921533896 (Patapsco River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-03: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 921533896",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 921533896 (Patapsco River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Little Patuxent River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 19.54,
+            "lat": 39.30443,
+            "lon": -76.89768,
+            "spoken": "Crossing the Little Patuxent River",
+            "water": "river",
+            "osm": "way 112940258",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 112940258 (Little Patuxent River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           },
           {
             "name": "Cooksville",
@@ -2983,6 +3040,18 @@
             "kind": "point",
             "source": "OpenStreetMap place=village node 8792825630, projected onto the leg's checked-in route geometry",
             "spoken": "Entering Lisbon"
+          },
+          {
+            "name": "South Branch Patapsco River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 33.17,
+            "lat": 39.3574,
+            "lon": -77.13886,
+            "spoken": "Crossing the South Branch Patapsco River",
+            "water": "river",
+            "osm": "way 86310940",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 86310940 (South Branch Patapsco River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           },
           {
             "name": "New Market",
@@ -3024,11 +3093,13 @@
             "name": "Monocacy River",
             "category": "river",
             "kind": "point",
-            "at_mi": 46.2,
+            "at_mi": 46.23,
             "lat": 39.40426,
             "lon": -77.36599,
             "spoken": "Crossing the Monocacy River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 983449563 (Monocacy River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-03: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 983449563",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 983449563 (Monocacy River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           },
           {
             "name": "Braddock Heights",
@@ -3074,7 +3145,9 @@
             "lat": 39.99442,
             "lon": -78.26923,
             "spoken": "Crossing the Raystown Branch Juniata River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 809693700 (Raystown Branch Juniata River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-03: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 809693700",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 809693700 (Raystown Branch Juniata River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           },
           {
             "name": "The Bedford Coffee Pot (westbound)",
@@ -3105,6 +3178,32 @@
             "spoken": "Passing Earlston"
           },
           {
+            "name": "Raystown Branch Juniata River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 140.38,
+            "lat": 40.01451,
+            "lon": -78.47202,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 809693700",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 809693700 (Raystown Branch Juniata River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Raystown Branch Juniata River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 141.0,
+            "lat": 40.01988,
+            "lon": -78.48041,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 809693700",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 809693700 (Raystown Branch Juniata River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
             "name": "Bedford Speedway Museum of Speed",
             "category": "museum",
             "kind": "point",
@@ -3115,6 +3214,32 @@
             "source": "derived: name and category read from the OpenStreetMap tags of node 9896521058 (Bedford Speedway Museum of Speed); placed at the nearest projection of it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-03: https://www.openstreetmap.org/."
           },
           {
+            "name": "Raystown Branch Juniata River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 142.48,
+            "lat": 40.02194,
+            "lon": -78.50801,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 1254735487",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1254735487 (Raystown Branch Juniata River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Raystown Branch Juniata River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 144.34,
+            "lat": 40.04703,
+            "lon": -78.51689,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 1254735487",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1254735487 (Raystown Branch Juniata River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
             "name": "Napier",
             "at_mi": 148.5,
             "off_mi": 0.41,
@@ -3122,6 +3247,32 @@
             "kind": "point",
             "source": "OpenStreetMap place=village node 158468915, projected onto the leg's checked-in route geometry",
             "spoken": "Entering Napier"
+          },
+          {
+            "name": "Raystown Branch Juniata River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 150.19,
+            "lat": 40.02282,
+            "lon": -78.58245,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 1254735487",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1254735487 (Raystown Branch Juniata River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Raystown Branch Juniata River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 151.08,
+            "lat": 40.01407,
+            "lon": -78.59449,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 1254735484",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1254735484 (Raystown Branch Juniata River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
+            "silent": "named_before"
           },
           {
             "name": "Manns Choice",
@@ -3143,6 +3294,19 @@
             ]
           },
           {
+            "name": "Raystown Branch Juniata River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 161.22,
+            "lat": 39.97759,
+            "lon": -78.75814,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 809694023",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 809694023 (Raystown Branch Juniata River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
             "name": "New Baltimore",
             "at_mi": 162.2,
             "off_mi": 0.15,
@@ -3150,6 +3314,18 @@
             "kind": "point",
             "source": "OpenStreetMap place=village node 158340467, projected onto the leg's checked-in route geometry",
             "spoken": "Entering New Baltimore"
+          },
+          {
+            "name": "Stonycreek River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 171.49,
+            "lat": 39.97463,
+            "lon": -78.91313,
+            "spoken": "Crossing the Stonycreek River",
+            "water": "river",
+            "osm": "way 365620305",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 365620305 (Stonycreek River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           },
           {
             "name": "Flight Ninety-Three National Memorial",
@@ -9829,6 +10005,19 @@
         ],
         "landmarks": [
           {
+            "name": "Middle Branch Patapsco River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 1.63,
+            "lat": 39.27277,
+            "lon": -76.62181,
+            "spoken": "Crossing the Middle Branch Patapsco River",
+            "water": "river",
+            "osm": "relation 9242270",
+            "source": "derived: name and kind read from the OpenStreetMap tags of relation 9242270 (Middle Branch Patapsco River); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 3.3 times the road over the water, and 69 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
+            "to_mi": 2.07
+          },
+          {
             "name": "Arbutus",
             "at_mi": 6.1,
             "off_mi": 0.29,
@@ -9847,24 +10036,52 @@
             "spoken": "Passing Relay"
           },
           {
+            "name": "Patapsco River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 8.42,
+            "lat": 39.22562,
+            "lon": -76.71811,
+            "spoken": "Crossing the Patapsco River",
+            "water": "river",
+            "osm": "way 400082770",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 400082770 (Patapsco River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Little Patuxent River",
             "category": "river",
             "kind": "point",
-            "at_mi": 16.3,
-            "spoken": "Crossing the Little Patuxent River",
+            "at_mi": 16.33,
             "lat": 39.15652,
             "lon": -76.83366,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM river polygon way 964438673 (Little Patuxent River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Little Patuxent River",
+            "water": "river",
+            "osm": "way 1378217064",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1378217064 (Little Patuxent River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Middle Patuxent River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 17.12,
+            "lat": 39.14743,
+            "lon": -76.842,
+            "spoken": "Crossing the Middle Patuxent River",
+            "water": "river",
+            "osm": "way 940070496",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 940070496 (Middle Patuxent River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           },
           {
             "name": "Patuxent River",
             "category": "river",
             "kind": "point",
-            "at_mi": 19.9,
-            "spoken": "Crossing the Patuxent River",
+            "at_mi": 19.95,
             "lat": 39.11547,
             "lon": -76.87355,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 53473747 (Patuxent River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Patuxent River",
+            "water": "river",
+            "osm": "way 53473747",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 53473747 (Patuxent River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           },
           {
             "name": "West Laurel",
@@ -9906,11 +10123,13 @@
             "name": "Northwest Branch Anacostia River",
             "category": "river",
             "kind": "point",
-            "at_mi": 30.2,
-            "spoken": "Crossing the Northwest Branch Anacostia River",
+            "at_mi": 30.17,
             "lat": 39.01751,
             "lon": -76.9942,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 991394720 (Northwest Branch Anacostia River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Northwest Branch Anacostia River",
+            "water": "river",
+            "osm": "way 991394720",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 991394720 (Northwest Branch Anacostia River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           },
           {
             "name": "Four Corners",
@@ -9961,11 +10180,14 @@
             "name": "Potomac River",
             "category": "river",
             "kind": "point",
-            "at_mi": 43.2,
-            "spoken": "Crossing the Potomac River",
+            "at_mi": 43.19,
             "lat": 38.96913,
             "lon": -77.17965,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 87759945 (Potomac River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Potomac River",
+            "water": "river",
+            "osm": "way 87759945",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 87759945 (Potomac River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
+            "to_mi": 43.3
           },
           {
             "name": "Idylwood",
@@ -10038,6 +10260,19 @@
             "kind": "point",
             "source": "OpenStreetMap place=town node 157633904, projected onto the leg's OpenRouteService driving-hgv route",
             "spoken": "Entering Lorton"
+          },
+          {
+            "name": "Occoquan River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 67.16,
+            "lat": 38.6726,
+            "lon": -77.24653,
+            "spoken": "Crossing the Occoquan River",
+            "water": "river",
+            "osm": "way 528489102",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 528489102 (Occoquan River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
+            "to_mi": 67.28
           },
           {
             "name": "The National Museum of the Marine Corps (southbound)",
@@ -10126,11 +10361,13 @@
             "name": "Rappahannock River",
             "category": "river",
             "kind": "point",
-            "at_mi": 95.8,
-            "spoken": "Crossing the Rappahannock River",
+            "at_mi": 95.76,
             "lat": 38.32654,
             "lon": -77.50114,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 160832873 (Rappahannock River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Rappahannock River",
+            "water": "river",
+            "osm": "way 160832873",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 160832873 (Rappahannock River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           },
           {
             "name": "Massaponax",
@@ -10142,14 +10379,28 @@
             "spoken": "Entering Massaponax"
           },
           {
+            "name": "Ni River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 107.22,
+            "lat": 38.16656,
+            "lon": -77.50586,
+            "spoken": "Crossing the Ni River",
+            "water": "river",
+            "osm": "way 37944870",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 37944870 (Ni River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Po River",
             "category": "river",
             "kind": "point",
-            "at_mi": 108.7,
-            "spoken": "Crossing the Po River",
+            "at_mi": 108.65,
             "lat": 38.14605,
             "lon": -77.50651,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 37942385 (Po River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Po River",
+            "water": "river",
+            "osm": "way 37942385",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 37942385 (Po River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           },
           {
             "name": "Thornburg",
@@ -10165,10 +10416,36 @@
             "category": "river",
             "kind": "point",
             "at_mi": 110.9,
-            "spoken": "Crossing the Matta River",
             "lat": 38.11496,
             "lon": -77.51741,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 37940363 (Matta River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Matta River",
+            "water": "river",
+            "osm": "way 37940363",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 37940363 (Matta River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Motto River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 115.17,
+            "lat": 38.05523,
+            "lon": -77.50352,
+            "spoken": "Crossing the Motto River",
+            "water": "river",
+            "osm": "way 37945500",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 37945500 (Motto River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "South River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 116.21,
+            "lat": 38.04066,
+            "lon": -77.49997,
+            "spoken": "Crossing the South River",
+            "water": "river",
+            "osm": "way 1020429202",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1020429202 (South River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           },
           {
             "name": "Ruther Glen",
@@ -10183,11 +10460,13 @@
             "name": "North Anna River",
             "category": "river",
             "kind": "point",
-            "at_mi": 127.1,
-            "spoken": "Crossing the North Anna River",
+            "at_mi": 127.08,
             "lat": 37.8902,
             "lon": -77.45842,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 152288777 (North Anna River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the North Anna River",
+            "water": "river",
+            "osm": "way 152288777",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 152288777 (North Anna River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           },
           {
             "name": "Doswell",
@@ -10197,6 +10476,42 @@
             "kind": "point",
             "source": "OpenStreetMap place=village node 158646340, projected onto the leg's OpenRouteService driving-hgv route",
             "spoken": "Passing Doswell"
+          },
+          {
+            "name": "Little River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 131.69,
+            "lat": 37.82479,
+            "lon": -77.45551,
+            "spoken": "Crossing the Little River",
+            "water": "river",
+            "osm": "way 1097394902",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1097394902 (Little River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "South Anna River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 132.65,
+            "lat": 37.81135,
+            "lon": -77.46011,
+            "spoken": "Crossing the South Anna River",
+            "water": "river",
+            "osm": "way 160416898",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 160416898 (South Anna River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Chickahominy River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 141.86,
+            "lat": 37.68007,
+            "lon": -77.45103,
+            "spoken": "Crossing the Chickahominy River",
+            "water": "river",
+            "osm": "way 648813258",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 648813258 (Chickahominy River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           }
         ],
         "restrictions": [],
@@ -12395,11 +12710,13 @@
             "name": "Patapsco River",
             "category": "river",
             "kind": "point",
-            "at_mi": 8.1,
-            "spoken": "Crossing the Patapsco River",
+            "at_mi": 8.14,
             "lat": 39.22554,
             "lon": -76.71768,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 400082756 (Patapsco River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Patapsco River",
+            "water": "river",
+            "osm": "way 400082756",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 400082756 (Patapsco River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           },
           {
             "name": "Elkridge",
@@ -12414,21 +12731,25 @@
             "name": "Little Patuxent River",
             "category": "river",
             "kind": "point",
-            "at_mi": 16.0,
-            "spoken": "Crossing the Little Patuxent River",
+            "at_mi": 16.04,
             "lat": 39.15672,
             "lon": -76.83373,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 1378217064 (Little Patuxent River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Little Patuxent River",
+            "water": "river",
+            "osm": "way 1378217064",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1378217064 (Little Patuxent River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           },
           {
             "name": "Middle Patuxent River",
             "category": "river",
             "kind": "point",
-            "at_mi": 16.8,
-            "spoken": "Crossing the Middle Patuxent River",
+            "at_mi": 16.84,
             "lat": 39.14765,
             "lon": -76.84253,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 940070496 (Middle Patuxent River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Middle Patuxent River",
+            "water": "river",
+            "osm": "way 940070496",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 940070496 (Middle Patuxent River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           },
           {
             "name": "Savage",
@@ -12452,11 +12773,13 @@
             "name": "Patuxent River",
             "category": "river",
             "kind": "point",
-            "at_mi": 19.7,
-            "spoken": "Crossing the Patuxent River",
+            "at_mi": 19.66,
             "lat": 39.11539,
             "lon": -76.87348,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 53473747 (Patuxent River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Patuxent River",
+            "water": "river",
+            "osm": "way 53473747",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 53473747 (Patuxent River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           },
           {
             "name": "West Laurel",
@@ -12635,6 +12958,18 @@
             "kind": "point",
             "source": "OpenStreetMap place=town node 158267497, projected onto the leg's OpenRouteService driving-hgv route",
             "spoken": "Passing Bladensburg"
+          },
+          {
+            "name": "Anacostia River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 40.54,
+            "lat": 38.91811,
+            "lon": -76.94232,
+            "spoken": "Crossing the Anacostia River",
+            "water": "river",
+            "osm": "way 1211705176",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1211705176 (Anacostia River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           },
           {
             "name": "Colmar Manor",
@@ -13956,6 +14291,44 @@
             "source": "derived 2026-10-01: name, category and kind read from OpenStreetMap tags via classify_narratable_feature; spoken text derived via spoken_landmark_text; entry vertex where the leg's archived dense route geometry first enters OSM relation 14162268 (Business and Government Historic District); at_mi = cumulative distance at that vertex, rescaled to leg miles. OpenStreetMap via Overpass: https://www.openstreetmap.org/."
           },
           {
+            "name": "Jones Falls",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 3.73,
+            "lat": 39.32732,
+            "lon": -76.64037,
+            "spoken": "Crossing Jones Falls",
+            "water": "river",
+            "osm": "way 83114191",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 83114191 (Jones Falls); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Jones Falls",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 5.26,
+            "lat": 39.34789,
+            "lon": -76.64651,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 83114191",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 83114191 (Jones Falls); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
+            "name": "Jones Falls",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 8.98,
+            "lat": 39.3972,
+            "lon": -76.66561,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 954678448",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 954678448 (Jones Falls); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
             "name": "Ruxton",
             "at_mi": 9.4,
             "off_mi": 0.97,
@@ -14091,6 +14464,18 @@
             "spoken": "Entering Honeygo"
           },
           {
+            "name": "Big Gunpowder Falls",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 27.87,
+            "lat": 39.4157,
+            "lon": -76.40919,
+            "spoken": "Crossing Big Gunpowder Falls",
+            "water": "river",
+            "osm": "way 908915273",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 908915273 (Big Gunpowder Falls); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Gunpowder Falls State Park",
             "category": "protected_area",
             "kind": "zone",
@@ -14108,6 +14493,18 @@
             "kind": "point",
             "source": "OpenStreetMap place=town node 158626922, projected onto the leg's checked-in route geometry",
             "spoken": "Passing Kingsville"
+          },
+          {
+            "name": "Little Gunpowder Falls",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 30.1,
+            "lat": 39.43592,
+            "lon": -76.37743,
+            "spoken": "Crossing Little Gunpowder Falls",
+            "water": "river",
+            "osm": "way 88510420",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 88510420 (Little Gunpowder Falls); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           },
           {
             "name": "Joppatowne",
@@ -14168,11 +14565,14 @@
             "name": "Susquehanna River",
             "category": "river",
             "kind": "point",
-            "at_mi": 48.6,
+            "at_mi": 48.11,
             "lat": 39.5817,
             "lon": -76.10356,
             "spoken": "Crossing the Susquehanna River",
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 1255024156 (Susquehanna River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-10-13: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 1255024156",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1255024156 (Susquehanna River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
+            "to_mi": 48.91
           },
           {
             "name": "Port Deposit",
@@ -14214,11 +14614,13 @@
             "name": "Christina River",
             "category": "river",
             "kind": "point",
-            "at_mi": 69.4,
+            "at_mi": 69.38,
             "lat": 39.64718,
             "lon": -75.74253,
             "spoken": "Crossing the Christina River",
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 135957626 (Christina River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-10-13: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 135957626",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 135957626 (Christina River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           },
           {
             "name": "Brookside",
@@ -14237,6 +14639,19 @@
             "kind": "point",
             "source": "OpenStreetMap place=village node 158388288, projected onto the leg's checked-in route geometry",
             "spoken": "Passing Christiana"
+          },
+          {
+            "name": "Christina River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 76.73,
+            "lat": 39.69441,
+            "lon": -75.62255,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 141791404",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 141791404 (Christina River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
+            "silent": "named_before"
           },
           {
             "name": "Belvidere",
@@ -14264,6 +14679,19 @@
             "kind": "point",
             "source": "OpenStreetMap place=village node 157633158, projected onto the leg's checked-in route geometry",
             "spoken": "Passing Wilmington Manor"
+          },
+          {
+            "name": "Christina River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 79.84,
+            "lat": 39.71861,
+            "lon": -75.57983,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 141791404",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 141791404 (Christina River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
+            "silent": "named_before"
           }
         ],
         "traffic_aadt": [
@@ -17546,6 +17974,19 @@
             "source": "derived: name and category read from the OpenStreetMap tags of relation 14162268 (Business and Government Historic District); placed at the first road vertex inside it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           },
           {
+            "name": "Middle Branch Patapsco River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 1.63,
+            "lat": 39.27277,
+            "lon": -76.62181,
+            "spoken": "Crossing the Middle Branch Patapsco River",
+            "water": "river",
+            "osm": "relation 9242270",
+            "source": "derived: name and kind read from the OpenStreetMap tags of relation 9242270 (Middle Branch Patapsco River); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 3.3 times the road over the water, and 69 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
+            "to_mi": 2.07
+          },
+          {
             "name": "Brooklyn Park",
             "at_mi": 2.0,
             "off_mi": 2.79,
@@ -17639,11 +18080,13 @@
             "name": "Patapsco River",
             "category": "river",
             "kind": "point",
-            "at_mi": 13.7,
+            "at_mi": 13.73,
             "lat": 39.30479,
             "lon": -76.79631,
             "spoken": "Crossing the Patapsco River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 921533896 (Patapsco River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 921533896",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 921533896 (Patapsco River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           },
           {
             "name": "Ellicott City",
@@ -17653,6 +18096,18 @@
             "kind": "point",
             "source": "OpenStreetMap place=town node 158248601, projected onto the leg's checked-in route geometry",
             "spoken": "Passing Ellicott City"
+          },
+          {
+            "name": "Little Patuxent River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 19.5,
+            "lat": 39.30446,
+            "lon": -76.89767,
+            "spoken": "Crossing the Little Patuxent River",
+            "water": "river",
+            "osm": "way 112940258",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 112940258 (Little Patuxent River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           },
           {
             "name": "Cooksville",
@@ -17680,6 +18135,18 @@
             "kind": "point",
             "source": "OpenStreetMap place=village node 8792825630, projected onto the leg's checked-in route geometry",
             "spoken": "Entering Lisbon"
+          },
+          {
+            "name": "South Branch Patapsco River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 33.1,
+            "lat": 39.3574,
+            "lon": -77.13886,
+            "spoken": "Crossing the South Branch Patapsco River",
+            "water": "river",
+            "osm": "way 86310940",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 86310940 (South Branch Patapsco River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           },
           {
             "name": "Mount Airy",
@@ -17748,11 +18215,13 @@
             "name": "Monocacy River",
             "category": "river",
             "kind": "point",
-            "at_mi": 46.1,
+            "at_mi": 46.12,
             "lat": 39.40426,
             "lon": -77.36599,
             "spoken": "Crossing the Monocacy River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 983449563 (Monocacy River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 983449563",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 983449563 (Monocacy River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           },
           {
             "name": "Museum of Frederick County History",
@@ -17804,11 +18273,14 @@
             "name": "Potomac River",
             "category": "river",
             "kind": "point",
-            "at_mi": 66.4,
+            "at_mi": 66.22,
             "lat": 39.32342,
             "lon": -77.70829,
             "spoken": "Crossing the Potomac River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 87577122 (Potomac River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 87577122",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 87577122 (Potomac River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
+            "to_mi": 66.54
           },
           {
             "name": "Harpers Ferry National Historical Park",
@@ -17843,11 +18315,14 @@
             "name": "Shenandoah River",
             "category": "river",
             "kind": "point",
-            "at_mi": 68.4,
+            "at_mi": 68.32,
             "lat": 39.3201,
             "lon": -77.74154,
             "spoken": "Crossing the Shenandoah River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 1568279529 (Shenandoah River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 1568279529",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1568279529 (Shenandoah River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
+            "to_mi": 68.42
           },
           {
             "name": "Bolivar",
@@ -21348,6 +21823,18 @@
             "spoken": "Passing Pleasant Grove"
           },
           {
+            "name": "North Branch Potomac River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 6.32,
+            "lat": 39.58699,
+            "lon": -78.73416,
+            "spoken": "Crossing the North Branch Potomac River",
+            "water": "river",
+            "osm": "way 87327058",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 87327058 (North Branch Potomac River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Bier",
             "at_mi": 7.1,
             "off_mi": 8.1,
@@ -21396,21 +21883,37 @@
             "name": "Potomac River",
             "category": "river",
             "kind": "point",
-            "at_mi": 26.0,
-            "spoken": "Crossing the Potomac River",
+            "at_mi": 25.98,
             "lat": 39.53869,
             "lon": -78.45556,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 510834298 (Potomac River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Potomac River",
+            "water": "river",
+            "osm": "way 510834298",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 510834298 (Potomac River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "North River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 37.53,
+            "lat": 39.40209,
+            "lon": -78.42447,
+            "spoken": "Crossing the North River",
+            "water": "river",
+            "osm": "way 167022079",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 167022079 (North River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           },
           {
             "name": "Cacapon River",
             "category": "river",
             "kind": "point",
-            "at_mi": 37.9,
-            "spoken": "Crossing the Cacapon River",
+            "at_mi": 37.93,
             "lat": 39.40297,
             "lon": -78.41768,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 231284716 (Cacapon River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Cacapon River",
+            "water": "river",
+            "osm": "way 231284716",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 231284716 (Cacapon River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           },
           {
             "name": "Capon Bridge",
@@ -22762,11 +23265,13 @@
             "name": "Monocacy River",
             "category": "river",
             "kind": "point",
-            "at_mi": 28.3,
-            "spoken": "Crossing the Monocacy River",
+            "at_mi": 28.32,
             "lat": 39.40422,
             "lon": -77.36598,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 983449563 (Monocacy River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Monocacy River",
+            "water": "river",
+            "osm": "way 983449563",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 983449563 (Monocacy River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           },
           {
             "name": "Bartonsville",
@@ -22832,6 +23337,18 @@
             "spoken": "Passing Mount Airy"
           },
           {
+            "name": "South Branch Patapsco River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 41.28,
+            "lat": 39.35693,
+            "lon": -77.13931,
+            "spoken": "Crossing the South Branch Patapsco River",
+            "water": "river",
+            "osm": "way 86310866",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 86310866 (South Branch Patapsco River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Mount Airy Museum",
             "category": "museum",
             "kind": "point",
@@ -22855,6 +23372,18 @@
             "kind": "point",
             "source": "OpenStreetMap place=village node 158252159, projected onto the leg's OpenRouteService driving-hgv route",
             "spoken": "Entering Cooksville"
+          },
+          {
+            "name": "Little Patuxent River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 54.83,
+            "lat": 39.30414,
+            "lon": -76.89773,
+            "spoken": "Crossing the Little Patuxent River",
+            "water": "river",
+            "osm": "way 112940258",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 112940258 (Little Patuxent River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           },
           {
             "name": "Marriottsville",
@@ -22887,11 +23416,13 @@
             "name": "Patapsco River",
             "category": "river",
             "kind": "point",
-            "at_mi": 60.6,
-            "spoken": "Crossing the Patapsco River",
+            "at_mi": 60.58,
             "lat": 39.30441,
-            "lon": -76.79614,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM river polygon relation 1185777 (Patapsco River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "lon": -76.79615,
+            "spoken": "Crossing the Patapsco River",
+            "water": "river",
+            "osm": "way 921533896",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 921533896 (Patapsco River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           },
           {
             "name": "Milford Mill",
@@ -22982,6 +23513,19 @@
             "kind": "point",
             "source": "OpenStreetMap place=town node 158576841, projected onto the leg's OpenRouteService driving-hgv route",
             "spoken": "Passing Brooklyn Park"
+          },
+          {
+            "name": "Middle Branch Patapsco River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 72.64,
+            "lat": 39.26772,
+            "lon": -76.6249,
+            "spoken": "Crossing the Middle Branch Patapsco River",
+            "water": "river",
+            "osm": "relation 9242270",
+            "source": "derived: name and kind read from the OpenStreetMap tags of relation 9242270 (Middle Branch Patapsco River); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 3.9 times the road over the water, and 74 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
+            "to_mi": 73.04
           }
         ],
         "speed_limits": [
@@ -25192,6 +25736,32 @@
             "kind": "point",
             "source": "OpenStreetMap place=village node 33407275, projected onto the leg's OpenRouteService driving-hgv route",
             "spoken": "Passing Dauphin"
+          },
+          {
+            "name": "Susquehanna River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 72.28,
+            "lat": 40.31461,
+            "lon": -76.91185,
+            "spoken": "Crossing the Susquehanna River",
+            "water": "river",
+            "osm": "way 43185470",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 43185470 (Susquehanna River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
+            "to_mi": 73.08
+          },
+          {
+            "name": "Susquehanna River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 73.03,
+            "lat": 40.31203,
+            "lon": -76.90189,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 1254442310",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1254442310 (Susquehanna River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
+            "silent": "named_before"
           },
           {
             "name": "Linglestown",
@@ -28318,11 +28888,13 @@
             "name": "Monocacy River",
             "category": "river",
             "kind": "point",
-            "at_mi": 28.1,
+            "at_mi": 28.07,
             "lat": 39.36433,
             "lon": -77.39987,
             "spoken": "Crossing the Monocacy River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 983449564 (Monocacy River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 983449564",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 983449564 (Monocacy River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           },
           {
             "name": "Monocacy National Battlefield",
@@ -28448,11 +29020,14 @@
             "name": "Potomac River",
             "category": "river",
             "kind": "point",
-            "at_mi": 60.9,
+            "at_mi": 60.82,
             "lat": 38.96913,
             "lon": -77.17965,
             "spoken": "Crossing the Potomac River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 87759945 (Potomac River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 87759945",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 87759945 (Potomac River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
+            "to_mi": 60.93
           },
           {
             "name": "McLean",
@@ -30060,14 +30635,30 @@
             "spoken": "Passing Huntington"
           },
           {
+            "name": "Oxon Run",
+            "category": "water",
+            "kind": "point",
+            "at_mi": 58.19,
+            "lat": 38.80726,
+            "lon": -77.02219,
+            "spoken": "Crossing Oxon Run",
+            "water": "creek",
+            "osm": "way 51234056",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 51234056 (Oxon Run); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
+            "to_mi": 58.31
+          },
+          {
             "name": "Anacostia River",
             "category": "river",
             "kind": "point",
-            "at_mi": 63.4,
+            "at_mi": 63.36,
             "lat": 38.87181,
             "lon": -76.9895,
             "spoken": "Crossing the Anacostia River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 1211474183 (Anacostia River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 1211474183",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1211474183 (Anacostia River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
+            "to_mi": 63.5
           },
           {
             "name": "Boathouse Row",
@@ -31838,6 +32429,19 @@
             "spoken": "Entering Mardela Springs"
           },
           {
+            "name": "Nanticoke River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 15.32,
+            "lat": 38.48927,
+            "lon": -75.81372,
+            "spoken": "Crossing the Nanticoke River",
+            "water": "river",
+            "osm": "way 91938750",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 91938750 (Nanticoke River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
+            "to_mi": 16.17
+          },
+          {
             "name": "Vienna",
             "at_mi": 16.3,
             "off_mi": 0.58,
@@ -31850,11 +32454,13 @@
             "name": "Chicamacomico River",
             "category": "river",
             "kind": "point",
-            "at_mi": 20.1,
-            "spoken": "Crossing the Chicamacomico River",
+            "at_mi": 20.05,
             "lat": 38.51178,
             "lon": -75.87939,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 154856374 (Chicamacomico River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Chicamacomico River",
+            "water": "river",
+            "osm": "way 154856374",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 154856374 (Chicamacomico River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           },
           {
             "name": "Assateague Island (eastbound)",
@@ -31907,11 +32513,14 @@
             "name": "Choptank River",
             "category": "river",
             "kind": "point",
-            "at_mi": 32.8,
-            "spoken": "Crossing the Choptank River",
+            "at_mi": 32.22,
             "lat": 38.57864,
             "lon": -76.05753,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 87200605 (Choptank River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Choptank River",
+            "water": "river",
+            "osm": "way 87200605",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 87200605 (Choptank River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
+            "to_mi": 33.82
           },
           {
             "name": "Dolle's Candyland (eastbound)",
@@ -32003,10 +32612,12 @@
             "category": "river",
             "kind": "point",
             "at_mi": 59.1,
-            "spoken": "Crossing the Wye East River",
             "lat": 38.95018,
             "lon": -76.06724,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 738108621 (Wye East River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Wye East River",
+            "water": "river",
+            "osm": "way 738108621",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 738108621 (Wye East River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           },
           {
             "name": "Old Wye Mill (eastbound)",
@@ -32022,11 +32633,13 @@
             "name": "Wye River",
             "category": "river",
             "kind": "point",
-            "at_mi": 64.1,
-            "spoken": "Crossing the Wye River",
+            "at_mi": 64.07,
             "lat": 38.9821,
             "lon": -76.1492,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 739049286 (Wye River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Wye River",
+            "water": "river",
+            "osm": "way 739049286",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 739049286 (Wye River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           },
           {
             "name": "Queenstown",
@@ -32056,6 +32669,19 @@
             "spoken": "Entering Kent Narrows"
           },
           {
+            "name": "Kent Narrows",
+            "category": "water",
+            "kind": "point",
+            "at_mi": 69.9,
+            "lat": 38.97086,
+            "lon": -76.24698,
+            "spoken": "Crossing the Kent Narrows",
+            "water": "strait",
+            "osm": "way 1060933902",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1060933902 (Kent Narrows); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
+            "to_mi": 70.01
+          },
+          {
             "name": "Chester",
             "at_mi": 72.2,
             "off_mi": 0.05,
@@ -32072,6 +32698,19 @@
             "kind": "point",
             "source": "OpenStreetMap place=town node 158433486, projected onto the leg's OpenRouteService driving-hgv route",
             "spoken": "Entering Stevensville"
+          },
+          {
+            "name": "Chesapeake Bay",
+            "category": "water",
+            "kind": "point",
+            "at_mi": 75.07,
+            "lat": 38.98461,
+            "lon": -76.34006,
+            "spoken": "Crossing Chesapeake Bay",
+            "water": "bay",
+            "osm": "relation 11884052",
+            "source": "derived: name and kind read from the OpenStreetMap tags of relation 11884052 (Chesapeake Bay); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 35.3 times the road over the water, and 98 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/.",
+            "to_mi": 79.04
           },
           {
             "name": "Cape Saint Claire",
@@ -32150,10 +32789,12 @@
             "category": "river",
             "kind": "point",
             "at_mi": 93.0,
-            "spoken": "Crossing the Magothy River",
             "lat": 39.11785,
             "lon": -76.57667,
-            "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 943951626 (Magothy River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
+            "spoken": "Crossing the Magothy River",
+            "water": "river",
+            "osm": "way 943951626",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 943951626 (Magothy River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           },
           {
             "name": "Pasadena",
@@ -32217,6 +32858,18 @@
             "kind": "point",
             "source": "OpenStreetMap place=village node 158449110, projected onto the leg's OpenRouteService driving-hgv route",
             "spoken": "Passing Relay"
+          },
+          {
+            "name": "Patapsco River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 104.45,
+            "lat": 39.22933,
+            "lon": -76.65014,
+            "spoken": "Crossing the Patapsco River",
+            "water": "river",
+            "osm": "way 59028166",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 59028166 (Patapsco River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           },
           {
             "name": "Baltimore Highlands",

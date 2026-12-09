@@ -16,6 +16,7 @@
 
 ### Added
 
+- **Lakes, bays and other water are named as you cross them.** Each crossing says its own kind, such as "Crossing Lake Pontchartrain".
 - **Company drivers can go home without moving their truck from the terminal.** When your carrier allows home parking, bring the truck back when work resumes.
 - **Company drivers can wait out a CDL suspension from the home-time menu.**
 - **Local carriers pay per move and favor shorter runs on their dispatch boards.** The empty drive to pick up a relayed load is paid too.

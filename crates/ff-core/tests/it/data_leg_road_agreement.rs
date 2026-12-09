@@ -624,7 +624,7 @@ fn dallas_st_louis_rides_i44() {
     );
 }
 
-/// River callouts happen where the road crosses the river.
+/// Water callouts happen where the road crosses the water.
 #[test]
 fn river_callouts_sit_on_the_crossing() {
     for (id, leg) in &data().legs {
@@ -632,7 +632,7 @@ fn river_callouts_sit_on_the_crossing() {
             continue;
         };
         for landmark in corridor_records(leg, "landmarks") {
-            if text(landmark, "category") != Some("river") {
+            if !matches!(text(landmark, "category"), Some("river" | "water")) {
                 continue;
             }
             let source = text(landmark, "source").unwrap_or_default();
@@ -641,7 +641,9 @@ fn river_callouts_sit_on_the_crossing() {
                     && ((source.contains("tools/place_river_crossings.py")
                         && source.contains("at the crossing of OSM "))
                         // cargo tools osm-landmarks, which replaced it
-                        || source.contains("placed at the crossing of the road with it")),
+                        || source.contains("placed at the crossing of the road with it")
+                        // cargo tools osm-water, which took water over
+                        || source.contains("read from the OpenStreetMap tags of")),
                 "{id}: {} lacks place_river_crossings provenance: {source}",
                 text(landmark, "name").unwrap_or_default()
             );

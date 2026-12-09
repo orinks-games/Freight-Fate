@@ -1,53 +1,121 @@
 //! The line a water crossing says: "Crossing" and the water's name, with
 //! "the" where English wants it.
 //!
-//! The name decides the article, not the map's tag, because the name is what
-//! the player hears: "Crossing the Rio Grande.", "Crossing Lake
+//! The name decides the article where it carries a kind word, because the
+//! name is what the player hears: "Crossing the Rio Grande.", "Crossing Lake
 //! Pontchartrain.", "Crossing Kentucky Lake.", "Crossing Tampa Bay.". A kind
-//! word is never added to a name. A name with no kind word that is not a
-//! river has no line yet ([`Spoken::NoKindWord`]), and a name in French has
-//! none until it is ruled on ([`Spoken::NotEnglish`]); both still get the
-//! water sound.
+//! word is never added to a name. A name with no kind word (a French name,
+//! "Golden Gate") takes its article from the kind the map tags it with:
+//! "Crossing the Rivière Blanche.", "Crossing Lac Saint-Jean.".
 //!
-//! The rule (director, brief 5, 2026-12-09):
+//! The rule (director, brief 5 and its two rulings, 2026-12-09). A kind
+//! word matches anywhere in the name, as a whole word, case aside:
 //!
-//! * "the": a name that ends in River, Canal, Channel, Strait, Reservoir,
-//!   Waterway, Narrows or Passage; a name that begins "Bay of", "Gulf of",
-//!   "Strait of" or "Straits of"; a river whose name has none of the words.
-//! * no article: a name that begins or ends with Lake; a name that ends in
-//!   Bay, Sound, Harbor, Harbour, Inlet, Creek, Bayou, Lagoon, Pond or Cove,
-//!   or begins with Bayou.
-//!
-//! A French name is held back only when no English kind word decides it, so
-//! "Lac qui Parle River" and "Bayou des Glaises" are spoken.
-//!
-//! The last word decides before the first: "Lake Washington Ship Canal" is
-//! a canal ("the"), "Bay of Quinte" begins "Bay of" ("the"), "Lake of the
-//! Woods" begins with Lake (none).
+//! 1. A name that starts with The, Le, La, Les or L' takes no added article
+//!    ("Crossing Le Petit Bras").
+//! 2. A name that starts with Lake or Lac takes none ("Crossing Lake of the
+//!    Woods", "Crossing Lake Washington Ship Canal").
+//! 3. A name that begins "Bay of", "Gulf of", "Strait of" or "Straits of"
+//!    takes "the".
+//! 4. A name that holds River, Rio, Rivière, Canal, Channel, Strait,
+//!    Reservoir, Waterway, Narrows, Passage, Cut, Cutoff, Overflow,
+//!    Spillway, Floodway, Forebay, Pool, Flowage, Estuary or Seaway takes
+//!    "the" ("Crossing the South Fork Rio Grande", "Crossing the Indian
+//!    River Lagoon").
+//! 5. A name that holds Lake, Lac, Bay, Baie, Sound, Harbor, Harbour, Havre,
+//!    Inlet, Creek, Brook, Stream, Run, Ruisseau, Bayou, Lagoon, Pond,
+//!    Millpond, Cove, Outlet, Pit, Cours d'eau, Décharge, Kill, Branch,
+//!    Slough, Bight, Wash, Falls, Roads or Rapids takes none ("Crossing
+//!    Kenduskeag Stream").
+//! 6. Any other name takes the article of the map's kind: "the" for a
+//!    river, canal, channel, strait, reservoir, waterway, passage or narrows
+//!    ("Crossing the Rio Grande", "Crossing the Clark Fork", "Crossing the
+//!    Golden Gate"), none for the rest. Fork and Arroyo are on neither list
+//!    on purpose: the tag decides them.
 
-/// Last words that take "the".
-const THE_LAST: &[&str] = &[
+/// Words that take "the" wherever they stand in the name.
+const THE_WORDS: &[&str] = &[
+    "river",
+    "rio",
+    "rivière",
+    "riviere",
+    "canal",
+    "channel",
+    "strait",
+    "straits",
+    "reservoir",
+    "waterway",
+    "narrows",
+    "passage",
+    "cut",
+    "cutoff",
+    "overflow",
+    "spillway",
+    "floodway",
+    "forebay",
+    "pool",
+    "flowage",
+    "estuary",
+    "seaway",
+];
+/// Words that take no article wherever they stand, unless a "the" word is
+/// in the name too.
+const BARE_WORDS: &[&str] = &[
+    "lake",
+    "lakes",
+    "lac",
+    "bay",
+    "baie",
+    "sound",
+    "harbor",
+    "harbour",
+    "havre",
+    "inlet",
+    "creek",
+    "brook",
+    "stream",
+    "run",
+    "ruisseau",
+    "bayou",
+    "lagoon",
+    "pond",
+    "millpond",
+    "cove",
+    "outlet",
+    "pit",
+    "décharge",
+    "decharge",
+    "kill",
+    "branch",
+    "slough",
+    "bight",
+    "wash",
+    "falls",
+    "roads",
+    "rapids",
+];
+/// Phrases that take no article (more than one word).
+const BARE_PHRASES: &[&str] = &["cours d'eau"];
+/// Openings that bring their own article.
+const OWN_ARTICLE: &[&str] = &["the ", "le ", "la ", "les ", "l'", "l\u{2019}"];
+/// Openings that take no article whatever follows.
+const BARE_FIRST: &[&str] = &["lake ", "lac "];
+/// Openings that take "the".
+const THE_FIRST: &[&str] = &["bay of ", "gulf of ", "strait of ", "straits of "];
+/// Tag kinds that give a name with no kind word "the".
+const THE_KINDS: &[&str] = &[
     "river",
     "canal",
     "channel",
     "strait",
     "reservoir",
     "waterway",
-    "narrows",
     "passage",
+    "narrows",
 ];
-/// Last words that take no article.
-const BARE_LAST: &[&str] = &[
-    "lake", "lakes", "bay", "sound", "harbor", "harbour", "inlet", "creek", "bayou", "lagoon",
-    "pond", "cove",
-];
-/// Openings that take "the".
-const THE_FIRST: &[&str] = &["bay of ", "gulf of ", "strait of ", "straits of "];
-/// Openings that take no article.
-const BARE_FIRST: &[&str] = &["lake ", "bayou "];
 
-/// French words for water. A name that holds one is French (Quebec, New
-/// Brunswick), and waits on a ruling before it is spoken.
+/// French words for water. The tool lists names that hold one, for the
+/// report; the line itself needs nothing from them.
 const FRENCH_WORDS: &[&str] = &[
     "rivière",
     "riviere",
@@ -62,39 +130,10 @@ const FRENCH_WORDS: &[&str] = &[
     "étang",
     "anse",
     "décharge",
+    "havre",
+    "voie",
+    "marais",
 ];
-
-/// What a water crossing says.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub enum Spoken {
-    /// The whole line, without a full stop ("Crossing Tampa Bay").
-    Line(String),
-    /// Not a river, and the name carries no kind word.
-    NoKindWord,
-    /// The name is not English.
-    NotEnglish,
-    /// No name.
-    Unnamed,
-}
-
-impl Spoken {
-    pub fn line(&self) -> Option<&str> {
-        match self {
-            Spoken::Line(line) => Some(line),
-            _ => None,
-        }
-    }
-
-    /// Why a crossing has no line, as a record or a report names it.
-    pub fn reason(&self) -> Option<&'static str> {
-        match self {
-            Spoken::Line(_) => None,
-            Spoken::NoKindWord => Some("no_kind_word"),
-            Spoken::NotEnglish => Some("not_english"),
-            Spoken::Unnamed => Some("unnamed"),
-        }
-    }
-}
 
 /// Whether `name` holds a French water word as a whole word.
 pub fn is_french(name: &str) -> bool {
@@ -102,141 +141,182 @@ pub fn is_french(name: &str) -> bool {
     FRENCH_WORDS.iter().any(|w| low.contains(&format!(" {w} ")))
 }
 
-/// "the", "" (no article), or `None` when the name decides nothing.
-fn article_from_name(name: &str) -> Option<&'static str> {
+/// The name's words, lower case, split at spaces and hyphens.
+fn words(low: &str) -> Vec<&str> {
+    low.split(|c: char| c.is_whitespace() || c == '-')
+        .filter(|w| !w.is_empty())
+        .collect()
+}
+
+/// "the", "" (no article), or `None` when the name carries no kind word
+/// and the map's kind must decide.
+pub fn article_from_name(name: &str) -> Option<&'static str> {
     let low = name.trim().to_lowercase();
-    let last = low.rsplit(' ').next().unwrap_or("");
-    if THE_LAST.contains(&last) {
-        return Some("the ");
-    }
-    if BARE_LAST.contains(&last) {
+    if OWN_ARTICLE.iter().any(|p| low.starts_with(p))
+        || BARE_FIRST.iter().any(|p| low.starts_with(p))
+    {
         return Some("");
     }
     if THE_FIRST.iter().any(|p| low.starts_with(p)) {
         return Some("the ");
     }
-    if BARE_FIRST.iter().any(|p| low.starts_with(p)) {
+    let w = words(&low);
+    if w.iter().any(|w| THE_WORDS.contains(w)) {
+        return Some("the ");
+    }
+    if w.iter().any(|w| BARE_WORDS.contains(w)) || BARE_PHRASES.iter().any(|p| low.contains(p)) {
         return Some("");
     }
     None
 }
 
-/// The crossing line for water named `name`. `is_river` is whether the map
-/// draws it as a river, which gives a name with no kind word "the" ("the
-/// Rio Grande").
-pub fn crossing_line(name: &str, is_river: bool) -> Spoken {
+/// The crossing line for water named `name`, which the map tags as `kind`
+/// ("river", "lake", "bay"...), without a full stop; `None` with no name.
+pub fn crossing_line(name: &str, kind: &str) -> Option<String> {
     let name = name.trim();
     if name.is_empty() {
-        return Spoken::Unnamed;
+        return None;
     }
-    match article_from_name(name) {
-        Some(article) => Spoken::Line(format!("Crossing {article}{name}")),
-        None if is_french(name) => Spoken::NotEnglish,
-        None if is_river => Spoken::Line(format!("Crossing the {name}")),
-        None => Spoken::NoKindWord,
-    }
+    let article = article_from_name(name).unwrap_or(if THE_KINDS.contains(&kind) {
+        "the "
+    } else {
+        ""
+    });
+    Some(format!("Crossing {article}{name}"))
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
 
-    fn line(name: &str, river: bool) -> String {
-        crossing_line(name, river).line().unwrap_or("-").to_string()
+    fn line(name: &str, kind: &str) -> String {
+        crossing_line(name, kind).unwrap_or_else(|| "-".to_string())
     }
 
     #[test]
     fn the_article_follows_the_name() {
         let cases = [
-            ("Mississippi River", true, "Crossing the Mississippi River"),
-            ("Rio Grande", true, "Crossing the Rio Grande"),
-            ("Lake Pontchartrain", false, "Crossing Lake Pontchartrain"),
-            ("Kentucky Lake", false, "Crossing Kentucky Lake"),
-            ("Tampa Bay", false, "Crossing Tampa Bay"),
-            ("Puget Sound", false, "Crossing Puget Sound"),
-            ("Lake Marion", false, "Crossing Lake Marion"),
-            ("Bay of Fundy", false, "Crossing the Bay of Fundy"),
-            ("Strait of Canso", false, "Crossing the Strait of Canso"),
             (
-                "Straits of Mackinac",
-                false,
-                "Crossing the Straits of Mackinac",
+                "Mississippi River",
+                "river",
+                "Crossing the Mississippi River",
             ),
-            ("Gulf of Mexico", false, "Crossing the Gulf of Mexico"),
-            (
-                "Northumberland Strait",
-                false,
-                "Crossing the Northumberland Strait",
-            ),
+            ("Rio Grande", "river", "Crossing the Rio Grande"),
+            ("Lake Pontchartrain", "lake", "Crossing Lake Pontchartrain"),
+            ("Kentucky Lake", "reservoir", "Crossing Kentucky Lake"),
+            ("Tampa Bay", "bay", "Crossing Tampa Bay"),
+            ("Puget Sound", "sound", "Crossing Puget Sound"),
+            ("Bay of Fundy", "bay", "Crossing the Bay of Fundy"),
+            ("Strait of Canso", "strait", "Crossing the Strait of Canso"),
+            ("Gulf of Mexico", "bay", "Crossing the Gulf of Mexico"),
             (
                 "Ross Barnett Reservoir",
-                false,
+                "reservoir",
                 "Crossing the Ross Barnett Reservoir",
             ),
             (
                 "Intracoastal Waterway",
-                false,
+                "canal",
                 "Crossing the Intracoastal Waterway",
             ),
-            ("Tacoma Narrows", false, "Crossing the Tacoma Narrows"),
-            ("Inside Passage", false, "Crossing the Inside Passage"),
-            (
-                "Houston Ship Channel",
-                false,
-                "Crossing the Houston Ship Channel",
-            ),
+            ("Tacoma Narrows", "strait", "Crossing the Tacoma Narrows"),
             (
                 "Lake Washington Ship Canal",
-                false,
-                "Crossing the Lake Washington Ship Canal",
+                "canal",
+                "Crossing Lake Washington Ship Canal",
             ),
-            ("Lake of the Woods", false, "Crossing Lake of the Woods"),
-            ("Bayou Teche", false, "Crossing Bayou Teche"),
-            ("Bayou Lafourche", true, "Crossing Bayou Lafourche"),
-            ("Mobile Bay", false, "Crossing Mobile Bay"),
-            ("Baltimore Harbor", false, "Crossing Baltimore Harbor"),
-            ("Halifax Harbour", false, "Crossing Halifax Harbour"),
-            ("Cook Inlet", false, "Crossing Cook Inlet"),
-            ("Laguna Madre", false, "-"),
-            ("Indian River Lagoon", false, "Crossing Indian River Lagoon"),
-            ("Mill Pond", false, "Crossing Mill Pond"),
-            ("Big Creek", true, "Crossing Big Creek"),
-            ("Chesapeake Bay", false, "Crossing Chesapeake Bay"),
+            ("Lake of the Woods", "lake", "Crossing Lake of the Woods"),
+            ("Bayou Teche", "river", "Crossing Bayou Teche"),
+            ("Halifax Harbour", "harbour", "Crossing Halifax Harbour"),
+            ("Cook Inlet", "inlet", "Crossing Cook Inlet"),
+            (
+                "Indian River Lagoon",
+                "lagoon",
+                "Crossing the Indian River Lagoon",
+            ),
+            ("Big Creek", "creek", "Crossing Big Creek"),
+            (
+                "Bonnet Carre Spillway",
+                "lake",
+                "Crossing the Bonnet Carre Spillway",
+            ),
+            (
+                "Saint Lawrence Seaway",
+                "canal",
+                "Crossing the Saint Lawrence Seaway",
+            ),
+            ("Clark Fork", "river", "Crossing the Clark Fork"),
+            ("Cedar Fork", "creek", "Crossing Cedar Fork"),
+            ("Hampton Roads", "bay", "Crossing Hampton Roads"),
+            ("Kinderhook Kill", "river", "Crossing Kinderhook Kill"),
+            ("Kenduskeag Stream", "river", "Crossing Kenduskeag Stream"),
+            ("Canandaigua Outlet", "river", "Crossing Canandaigua Outlet"),
+            (
+                "East Bayou Lacassine",
+                "river",
+                "Crossing East Bayou Lacassine",
+            ),
+            (
+                "South Fork Rio Grande",
+                "creek",
+                "Crossing the South Fork Rio Grande",
+            ),
+            ("River Philip", "lake", "Crossing the River Philip"),
+            ("Arroyo Colorado", "river", "Crossing the Arroyo Colorado"),
+            ("Rouchleau Pit", "lake", "Crossing Rouchleau Pit"),
+            ("Six Mile Cutoff", "river", "Crossing the Six Mile Cutoff"),
         ];
-        for (name, river, want) in cases {
-            assert_eq!(line(name, river), want, "{name}");
+        for (name, kind, want) in cases {
+            assert_eq!(line(name, kind), want, "{name}");
         }
     }
 
     #[test]
-    fn a_name_with_no_kind_word_is_spoken_only_for_a_river() {
-        assert_eq!(line("Rio Grande", true), "Crossing the Rio Grande");
-        assert_eq!(crossing_line("Lake Texoma", false).reason(), None);
-        assert_eq!(crossing_line("Laguna Madre", false), Spoken::NoKindWord);
-        assert_eq!(crossing_line("Turnagain Arm", false), Spoken::NoKindWord);
-        assert_eq!(crossing_line("", false), Spoken::Unnamed);
+    fn a_name_with_no_kind_word_takes_the_article_of_its_tag() {
+        assert_eq!(line("Golden Gate", "strait"), "Crossing the Golden Gate");
+        assert_eq!(line("Brokensword", "river"), "Crossing the Brokensword");
+        assert_eq!(line("Laguna Madre", "lagoon"), "Crossing Laguna Madre");
+        assert_eq!(line("Turnagain Arm", "bay"), "Crossing Turnagain Arm");
+        assert_eq!(line("", "lake"), "-");
     }
 
     #[test]
-    fn french_names_wait_for_a_ruling() {
-        for name in [
-            "Rivière des Prairies",
-            "Fleuve Saint-Laurent",
-            "Lac Saint-Jean",
-            "Baie des Chaleurs",
-        ] {
-            assert_eq!(crossing_line(name, true), Spoken::NotEnglish, "{name}");
-        }
-        // English names that only look close stay English.
-        assert_eq!(line("Lachine Canal", false), "Crossing the Lachine Canal");
+    fn a_name_with_its_own_article_takes_no_other() {
+        assert_eq!(line("The Bogs", "river"), "Crossing The Bogs");
+        assert_eq!(line("Le Petit Bras", "river"), "Crossing Le Petit Bras");
         assert_eq!(
-            line("Lac qui Parle River", true),
-            "Crossing the Lac qui Parle River"
+            line("La Belle Rivière", "river"),
+            "Crossing La Belle Rivière"
+        );
+        assert_eq!(line("L'Acadie", "river"), "Crossing L'Acadie");
+    }
+
+    #[test]
+    fn french_names_are_said_as_mapped() {
+        assert_eq!(
+            line("Rivière Blanche", "river"),
+            "Crossing the Rivière Blanche"
         );
         assert_eq!(
-            line("Grande Ronde River", true),
-            "Crossing the Grande Ronde River"
+            line("Petite rivière Blanche", "river"),
+            "Crossing the Petite rivière Blanche"
         );
-        assert_eq!(line("Grand River", true), "Crossing the Grand River");
+        assert_eq!(line("Lac Saint-Jean", "lake"), "Crossing Lac Saint-Jean");
+        assert_eq!(
+            line("Baie des Chaleurs", "bay"),
+            "Crossing Baie des Chaleurs"
+        );
+        assert_eq!(line("Ruisseau Castle", "river"), "Crossing Ruisseau Castle");
+        assert_eq!(
+            line("Cours d'eau Samuel", "river"),
+            "Crossing Cours d'eau Samuel"
+        );
+        assert!(is_french("Rivière des Prairies"));
+        assert!(!is_french("Lachine Canal"));
+        assert!(!is_french("Grande Ronde River"));
+        assert_eq!(
+            line("Lac qui Parle River", "river"),
+            "Crossing Lac qui Parle River"
+        );
     }
 }

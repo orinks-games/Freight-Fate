@@ -64,8 +64,7 @@ pub enum Withheld {
     Bridge,
     /// The water from the river before it was still playing.
     MergedWater,
-    /// The water has no line: no name, a name with no kind word, or a name
-    /// that waits on a ruling.
+    /// The water has no line: no name, or water already named on the leg.
     NoLine,
 }
 
