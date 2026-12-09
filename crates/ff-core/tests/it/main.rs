@@ -17,6 +17,7 @@ mod alaska_highway_runs;
 mod data_support;
 mod sim_named_bridges;
 mod sim_stray_posting;
+mod map_lane_baseline;
 mod sim_support;
 
 mod canadian_border_share;
