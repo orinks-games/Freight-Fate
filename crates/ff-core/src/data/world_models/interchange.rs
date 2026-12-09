@@ -212,7 +212,7 @@ pub fn format_route_ref(value: &str) -> String {
 /// province and territory the map reaches, and Newfoundland and Labrador,
 /// whose roads are being added.
 fn province_code(province: &str) -> Option<&'static str> {
-    if province == "NL" || province == "Newfoundland and Labrador" {
+    if matches!(province, "NL" | "Newfoundland and Labrador") {
         return Some("NL");
     }
     crate::models::economy::CANADA_DIESEL_CENTS_PER_L

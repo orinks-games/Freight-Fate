@@ -116,10 +116,8 @@ fn replace_label(sentence: &str, old: &str, new: &str) -> String {
 /// The province code of a Canadian city key (`baie_comeau_qc_ca` is "QC");
 /// None for a US key or one without a province.
 fn province_of_city(city_key: &str) -> Option<String> {
-    match city_key_state_country(city_key) {
-        Some((province, "ca")) => Some(province.to_ascii_uppercase()),
-        _ => None,
-    }
+    let (province, country) = city_key_state_country(city_key)?;
+    matches!(country, "ca").then(|| province.to_ascii_uppercase())
 }
 
 fn name_segments(province: &str, segments: &mut [LocalGeometrySegment]) {
