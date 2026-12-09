@@ -7161,6 +7161,12 @@ a carrier slice (owner, 2026-10-26).
       St. Laurent read to mile 157.6 where OpenStreetMap ends it at 149.8;
       the same at Neepawa and north of Brandon). Sampling every 402 m
       along each segment, then a map-wide re-read, fixes it.
+- [ ] (Found along the way) After the `osm-speed-limits` sampler fix,
+      re-run it on the 16 brief 1 legs (Fort Frances to International
+      Falls and on to Duluth and Bemidji, Highway 101 Wawa to Timmins,
+      Highway 10 Brandon to Flin Flon). Until then the truck holds 50 km/h
+      through Neepawa to mile 92.9 of Dauphin to Brandon (the tag ends at
+      88.1) and 70 km/h north of Brandon to mile 8.5 (100 km/h from 4.9).
 - [ ] (Found along the way) Neepawa (the HyLife plant) as a city on Highway
       16 needs the Portage la Prairie to Yorkton leg split, with a retired
       leg entry; left for a pass when no other thread edits that leg.
