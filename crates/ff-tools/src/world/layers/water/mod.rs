@@ -247,6 +247,10 @@ pub struct Candidate {
     /// For a line crossing: the area run that holds it, as an index into
     /// the leg's area candidates.
     pub inside: Option<usize>,
+    /// For a line crossing: every area run joined into its water.
+    pub joined: Vec<usize>,
+    /// For a line crossing held by water: the joined water's span.
+    pub span: (f64, f64),
 }
 
 impl Candidate {
@@ -345,6 +349,8 @@ impl Catalog {
                         structure_share: self.structure_share(&samples, from_mi, to_mi),
                         width_mi: to_mi - from_mi,
                         inside: None,
+                        joined: Vec::new(),
+                        span: (from_mi, to_mi),
                     });
                 }
             } else if let Some(line) = &f.line {
@@ -360,28 +366,64 @@ impl Catalog {
                         structure_share: self.structure_share(&samples, at - 0.02, at + 0.02),
                         width_mi: 0.0,
                         inside: None,
+                        joined: Vec::new(),
+                        span: (at, at),
                     });
                 }
             }
         }
         areas.sort_by(|a, b| a.from_mi.total_cmp(&b.from_mi));
         for c in &mut lines {
-            // The area that holds the crossing: a named big water first (it
-            // is the name), else the widest.
-            let holding = areas
-                .iter()
-                .enumerate()
-                .filter(|(_, a)| a.from_mi <= c.from_mi && c.from_mi <= a.to_mi)
-                .max_by(|(_, a), (_, b)| {
-                    let big = |x: &Candidate| self.water[x.water].class() == Class::Big;
-                    big(a)
-                        .cmp(&big(b))
-                        .then((a.to_mi - a.from_mi).total_cmp(&(b.to_mi - b.from_mi)))
-                });
-            if let Some((k, a)) = holding {
-                c.inside = Some(k);
-                c.width_mi = a.to_mi - a.from_mi;
+            // Rivers are often mapped as several areas that meet under a
+            // bridge, so the water at the crossing is every area run that
+            // holds the point (within a sample), and every run that touches
+            // those, joined.
+            let tol = 2.0 * geom::STEP_M / crate::world::osm::geo::M_PER_MI;
+            let holds = |a: &Candidate| a.from_mi - tol <= c.from_mi && c.from_mi <= a.to_mi + tol;
+            let mut members: Vec<usize> = (0..areas.len()).filter(|&k| holds(&areas[k])).collect();
+            if members.is_empty() {
+                continue;
             }
+            let (mut lo, mut hi) = members.iter().fold((f64::MAX, f64::MIN), |(l, h), &k| {
+                (l.min(areas[k].from_mi), h.max(areas[k].to_mi))
+            });
+            loop {
+                let more: Vec<usize> = (0..areas.len())
+                    .filter(|k| !members.contains(k))
+                    .filter(|&k| areas[k].from_mi <= hi + tol && lo - tol <= areas[k].to_mi)
+                    .filter(|&k| self.water[areas[k].water].class() != Class::Big)
+                    .collect();
+                if more.is_empty() {
+                    break;
+                }
+                for k in more {
+                    lo = lo.min(areas[k].from_mi);
+                    hi = hi.max(areas[k].to_mi);
+                    members.push(k);
+                }
+            }
+            // The run that names the water: a named big water first (it is
+            // the name), else the widest.
+            let big = |k: usize| self.water[areas[k].water].class() == Class::Big;
+            let k = members
+                .iter()
+                .copied()
+                .max_by(|&a, &b| {
+                    big(a).cmp(&big(b)).then(
+                        (areas[a].to_mi - areas[a].from_mi)
+                            .total_cmp(&(areas[b].to_mi - areas[b].from_mi)),
+                    )
+                })
+                .unwrap_or(members[0]);
+            c.inside = Some(k);
+            if big(k) {
+                c.width_mi = areas[k].to_mi - areas[k].from_mi;
+                c.span = (areas[k].from_mi, areas[k].to_mi);
+            } else {
+                c.width_mi = hi - lo;
+                c.span = (lo, hi);
+            }
+            c.joined = members;
         }
         lines.sort_by(|a, b| a.from_mi.total_cmp(&b.from_mi));
         areas.extend(lines);
@@ -423,11 +465,15 @@ impl Catalog {
                 out[k] = Verdict::Narrow;
                 continue;
             }
-            // The line is the name; the area that holds it is its span.
+            // The line is the name; the water that holds it is its span.
             if let Some(a) = holder {
                 let h = &self.water[cands[a].water];
                 if h.name.is_empty() || h.name == f.name || h.class() != Class::Big {
-                    out[a] = Verdict::SpanOf(f.name.clone());
+                    for &j in &c.joined {
+                        if self.water[cands[j].water].class() != Class::Big || j == a {
+                            out[j] = Verdict::SpanOf(f.name.clone());
+                        }
+                    }
                 }
             }
         }
@@ -555,9 +601,7 @@ impl Catalog {
 fn span_of(cands: &[Candidate], verdicts: &[Verdict], k: usize) -> (f64, f64) {
     let c = &cands[k];
     match (c.how, c.inside) {
-        ("line", Some(a)) if matches!(verdicts[a], Verdict::SpanOf(_)) => {
-            (cands[a].from_mi, cands[a].to_mi)
-        }
+        ("line", Some(a)) if matches!(verdicts[a], Verdict::SpanOf(_)) => c.span,
         _ => (c.from_mi, c.to_mi),
     }
 }
