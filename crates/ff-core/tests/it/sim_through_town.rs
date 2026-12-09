@@ -234,8 +234,32 @@ fn a_town_on_a_us_route_keeps_its_limit_and_an_interstate_does_not() {
 
 // -- Routes, real ------------------------------------------------------------
 
+/// Chicago to St. Louis on I-55 through Bloomington and Springfield. The
+/// map's own first route is the one leg, which passes no city.
 fn chicago_st_louis() -> Trip {
-    make_trip(world(), "chicago_il_us", "st_louis_mo_us", 1)
+    let route = route_from_cities(
+        world(),
+        &[
+            "chicago_il_us",
+            "bloomington_il_us",
+            "springfield_il_us",
+            "st_louis_mo_us",
+        ],
+    );
+    let mut truck = TruckState::default();
+    truck.transmission.automatic = true;
+    truck.start_engine();
+    let mut trip = Trip::new(
+        route,
+        truck,
+        weather("great_lakes", 1),
+        TripOptions {
+            world: Some(world()),
+            ..TripOptions::seeded(1)
+        },
+    );
+    trip.traffic_manager.rolling_bubble = false;
+    trip
 }
 
 fn exit_mile(trip: &Trip) -> f64 {
@@ -248,23 +272,15 @@ fn exit_mile(trip: &Trip) -> f64 {
 #[test]
 fn chicago_to_st_louis_holds_highway_speed_past_joliet_and_bloomington() {
     let trip = chicago_st_louis();
-    assert_eq!(
-        trip.route.cities,
-        [
-            "chicago_il_us",
-            "joliet_il_us",
-            "bloomington_il_us",
-            "springfield_il_us",
-            "st_louis_mo_us"
-        ]
-    );
+    // Joliet is not a city on this map: the first leg passes it.
     let exit = exit_mile(&trip);
     let mut mile = 0.0;
     let mut low = Vec::new();
     while mile < exit {
         let limit = trip.corridor_limit_at(mile);
-        // The first mile is Chicago's own streets, driven to the on-ramp.
-        if mile >= 1.0 && limit < THROUGH_TOWN_STREET_MPH {
+        // The first 2.75 miles are Chicago's own streets, driven to the
+        // on-ramp.
+        if mile >= 2.75 && limit < THROUGH_TOWN_STREET_MPH {
             low.push(format!("{mile:.1}: {limit}"));
         }
         let open_road = (40.0..=56.0).contains(&mile) || (126.0..=146.0).contains(&mile);
@@ -285,31 +301,31 @@ fn chicago_to_st_louis_holds_the_interstate_posting_at_springfield() {
     let springfield = trip
         .through_towns
         .iter()
-        .find(|w| w.node == 3)
+        .find(|w| w.node == 2)
         .expect("a window at Springfield");
     assert!(springfield.held_mph >= 55.0, "{springfield:?}");
-    assert!(trip.corridor_limit_at(210.0) >= 55.0);
+    assert!(trip.corridor_limit_at(205.0) >= 55.0);
 }
 
 #[test]
 fn the_continue_cue_follows_the_window_and_says_the_miles_left() {
     let trip = chicago_st_louis();
-    let joliet = trip
+    let bloomington = trip
         .through_towns
         .iter()
         .find(|w| w.node == 1)
-        .expect("a window at Joliet")
+        .expect("a window at Bloomington")
         .clone();
     let cue = trip
         .navigation_cues
         .iter()
         .find(|c| c.key == "continue:1")
-        .expect("the continue cue toward Bloomington");
-    assert!((cue.at_mi - (joliet.to_mi + 0.1)).abs() < 1e-9, "{cue:?}");
+        .expect("the continue cue toward Springfield");
+    assert!((cue.at_mi - (bloomington.to_mi + 0.1)).abs() < 1e-9, "{cue:?}");
     let left = trip.leg_starts[2] - cue.at_mi;
     assert!(
         cue.text.contains(&format!(
-            "for {} toward Bloomington",
+            "for {} toward Springfield",
             trip.distance_text(left)
         )),
         "{} ({left:.2} miles left)",
@@ -328,10 +344,15 @@ fn the_continue_cue_follows_the_window_and_says_the_miles_left() {
 }
 
 #[test]
-fn a_trip_that_ends_in_joliet_holds_highway_speed_to_its_exit() {
-    let trip = make_trip(world(), "chicago_il_us", "joliet_il_us", 1);
+fn a_trip_that_ends_in_bloomington_holds_highway_speed_to_its_exit() {
+    let trip = make_trip(world(), "chicago_il_us", "bloomington_il_us", 1);
+    assert!(trip
+        .through_towns
+        .iter()
+        .any(|w| w.kind == ThroughTownKind::Arrival));
     let exit = exit_mile(&trip);
-    let mut mile = 1.0;
+    // Past Chicago's own streets to the on-ramp.
+    let mut mile = 2.75;
     while mile < exit {
         assert!(trip.corridor_limit_at(mile) >= 55.0, "{mile:.1}");
         mile += 0.1;
@@ -380,7 +401,7 @@ fn a_trip_out_of_bloomington_reads_highway_speed_past_the_on_ramp() {
 fn an_in_town_arrival_keeps_its_town_limit() {
     for (from, to) in [
         ("casa_grande_az_us", "globe_az_us"),
-        ("yuma_az_us", "buckeye_az_us"),
+        ("little_rock_ar_us", "jonesboro_ar_us"),
     ] {
         let trip = make_trip(world(), from, to, 1);
         assert!(
@@ -401,15 +422,15 @@ fn an_in_town_arrival_keeps_its_town_limit() {
         assert_eq!(trip.corridor_limit_at(end), trip.raw_corridor_limit_at(end));
         assert!(trip.corridor_limit_at(end) < 45.0, "{from} to {to}");
     }
-    // Yuma to Buckeye is I-8 and I-10: an Interstate that ends in town.
-    let trip = make_trip(world(), "yuma_az_us", "buckeye_az_us", 1);
+    // Little Rock to Jonesboro is I-40: an Interstate that ends in town.
+    let trip = make_trip(world(), "little_rock_ar_us", "jonesboro_ar_us", 1);
     assert_eq!(highway_class(&trip.route.legs[0].highway), "interstate");
 }
 
 #[test]
 fn a_town_between_two_us_routes_keeps_its_limit() {
-    // Clovis, New Mexico, between US-70 and US-84.
-    let route = route_from_cities(world(), &["roswell_nm_us", "clovis_nm_us", "lubbock_tx_us"]);
+    // Clovis, New Mexico, between US-70 and US-60.
+    let route = route_from_cities(world(), &["roswell_nm_us", "clovis_nm_us", "amarillo_tx_us"]);
     assert_ne!(highway_class(&route.legs[0].highway), "interstate");
     assert_ne!(highway_class(&route.legs[1].highway), "interstate");
     let trip = Trip::new(
@@ -473,7 +494,7 @@ fn traffic_runs_the_held_limit_inside_a_window() {
         );
     }
     // Joliet and Bloomington: cars and the truck share the posting there.
-    for mile in [47.0, 139.0] {
+    for mile in [47.0, 132.0] {
         assert_eq!(
             trip.traffic_manager.posted_limit_at(mile),
             trip.corridor_limit_at(mile),
