@@ -11,10 +11,12 @@ use freight_fate::states::driving_core::ACC_LIMIT_OFFSET_MPH;
 
 use crate::transcript_cruise_support::*;
 
-const DROP_MI: f64 = START_MI + 3.0;
-const SECOND_DROP_MI: f64 = START_MI + 5.0;
+// Far enough out that the first drop is past the window at every pacing
+// (5 miles at most), so the test reads the window and not the start.
+const DROP_MI: f64 = START_MI + 6.0;
+const SECOND_DROP_MI: f64 = START_MI + 8.0;
 
-/// Cruise set at `set_mph` on a 65 road that drops to 35 three miles on and
+/// Cruise set at `set_mph` on a 65 road that drops to 35 six miles on and
 /// to 25 two miles after that. Returns the speed at each sign.
 fn into_town(name: &str, set_mph: f64, scale: f64, rain: bool) -> ((f64, f64), Vec<String>) {
     let limits = [(0.0, 65.0), (DROP_MI, 35.0), (SECOND_DROP_MI, 25.0)];

@@ -749,9 +749,7 @@ impl Trip {
             let eased = 1.0 - self.exit_approach_release_s / EXIT_APPROACH_RELEASE_S;
             return real + (full - real) * eased;
         }
-        let floor = LOW_SPEED_TIME_SCALE.min(full);
-        let ramp = (self.truck.speed_mph() / FULL_COMPRESSION_MPH).min(1.0);
-        let paced = floor + (full - floor) * ramp;
+        let paced = crate::sim::limit_ease::paced_time_scale(full, self.truck.speed_mph());
         // Easing into a corner's brake point, the mirror of the exit release
         // above: the clock slides down to real time rather than dropping to it.
         let real = full.min(1.0);
