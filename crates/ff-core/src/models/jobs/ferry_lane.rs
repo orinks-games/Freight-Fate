@@ -9,7 +9,7 @@
 //! # Which loads ride (the operator's limits, `ferries.json`)
 //!
 //! - Only routes where a ship takes the loaded length both ways
-//!   (`LoadLimits::loaded_length_ft`, the published overall length of a
+//!   (`FerryData::loaded_length_ft`, the published overall length of a
 //!   tractor with a 48-foot semitrailer), and only those sailings. The day
 //!   boats and the Aurora take 60 feet, so a loaded truck rides none of them;
 //!   the big ships call Haines to Skagway but not back, so that pair is left
@@ -30,19 +30,22 @@
 //!    parts and their driven miles are inside the cap: by ferry.
 //! 3. Never two crossings.
 //!
-//! A ferry lane joins any two United States towns it reaches, Canadian towns
-//! staying out: the lower 48 and Alaska, two Alaska towns across the water,
-//! and the towns no road reaches (`FerryData::ferry_only`). It is built only
-//! where it drives fewer miles than the road, or no road joins the two. The
-//! ship calls at no Canadian port, so the lane law reads the road parts
-//! only: Washington to Haines stays home, Anchorage to Haines and on south is
-//! home transit, as on the highway. The freight is the road freight list
-//! between Alaska and the lower 48, and on every lane to or from a town no
-//! road reaches.
+//! A ferry lane joins two towns in one country, or, where the operator
+//! carries border loads (`FerryOperator::border_loads`), towns in two: the
+//! lower 48 and Alaska, two Alaska towns across the water, the towns no road
+//! reaches (`FerryData::ferry_only`), the Maritimes and Newfoundland. It is
+//! built only where it drives fewer miles than the road, or no road joins
+//! the two. The lane law reads the two ends' countries and whether the lane
+//! leaves their country on the way, by a road part or a port: Washington to
+//! Haines stays home, Anchorage to Haines and on south is home transit, as
+//! on the highway, and a US carrier never hauls between two Canadian towns.
+//! The freight is the route's freight rule (`FerryData::route_freight`):
+//! the Alaska Marine Highway takes the road freight list between Alaska and
+//! the lower 48 and on every lane to or from a town no road reaches.
 
 use serde::{Deserialize, Serialize};
 
-use crate::data::ferries::{FerryData, FerryRoute};
+use crate::data::ferries::{FerryData, FerryRoute, FreightRule, RouteFreight};
 use crate::data::world::World;
 use crate::models::jobs::catalog::CargoType;
 use crate::models::jobs::cross_border::{self, LaneAuthority, LaneKind, LaneSea};
@@ -114,7 +117,7 @@ pub fn ferry_option(
     }
 }
 
-/// A way between two cities with one crossing on a Bellingham ship.
+/// A way between two cities with one crossing.
 #[derive(Debug, Clone, PartialEq)]
 pub struct FerryLane {
     /// Port codes.
@@ -127,7 +130,11 @@ pub struct FerryLane {
     /// port to the destination; 0 where the city is the port.
     pub to_port_mi: f64,
     pub from_port_mi: f64,
-    /// A road part leaves the United States on the way.
+    /// The two ends' countries ("US", "CA").
+    pub origin_country: &'static str,
+    pub destination_country: &'static str,
+    /// With both ends in one country: the lane leaves it on the way, by a
+    /// road part or by a port in the other country.
     pub through: bool,
 }
 
@@ -154,7 +161,12 @@ impl FerryLane {
     /// The lane for a driver whose lane law is `authority` (a carrier's,
     /// or their own on their own authority).
     pub fn lane_kind(&self, authority: LaneAuthority) -> Option<LaneKind> {
-        cross_border::lane_kind(authority.base, "US", "US", self.through)
+        cross_border::lane_kind(
+            authority.base,
+            self.origin_country,
+            self.destination_country,
+            self.through,
+        )
     }
 
     /// Whether that driver may run the road parts.
@@ -170,10 +182,9 @@ impl FerryLane {
 /// a 60-foot day boat), nor does Whittier to Valdez.
 pub fn route_carries_loads(data: &FerryData, route: &FerryRoute) -> bool {
     let takes_loaded = |r: &FerryRoute| {
-        let loaded = data.load_limits.loaded_length_ft.value;
-        r.sailings
-            .iter()
-            .any(|p| p.vehicle_limit.max_length_ft + 1e-9 >= loaded)
+        let loaded = data.loaded_length_ft();
+        r.ships()
+            .any(|(max_length_ft, _)| max_length_ft + 1e-9 >= loaded)
     };
     takes_loaded(route)
         && data
@@ -183,27 +194,46 @@ pub fn route_carries_loads(data: &FerryData, route: &FerryRoute) -> bool {
 }
 
 /// Whether this freight may ride a ferry on this lane: it fits the lane as
-/// on the highway, it is road freight where the freight would otherwise
-/// sail, it is not placarded, and it is a single trailer the ships take.
-pub fn cargo_rides_ferry(kind: LaneKind, sea: LaneSea, cargo: &CargoType, placarded: bool) -> bool {
+/// on the highway, it is not placarded, it is a single trailer the route's
+/// ships take, and the route's freight rule takes it
+/// ([`FerryData::route_freight`]): under the road list, road freight where
+/// the freight would otherwise sail; under all-but-placarded, any of it.
+pub fn cargo_rides_ferry(
+    kind: LaneKind,
+    sea: LaneSea,
+    cargo: &CargoType,
+    placarded: bool,
+    freight: RouteFreight,
+) -> bool {
+    let rule_takes = match freight.rule {
+        FreightRule::RoadList => sea == LaneSea::Overland || cross_border::road_freight(cargo.key),
+        FreightRule::AllButPlacarded => true,
+    };
     !placarded
         && cross_border::cargo_fits_lane(kind, sea, cargo, placarded)
-        && (sea == LaneSea::Overland || cross_border::road_freight(cargo.key))
-        && single_trailer_rides(cargo)
+        && rule_takes
+        && single_trailer_rides(cargo, freight.max_trailer_ft)
 }
 
 /// A catalog cargo before its material is drawn.
-pub fn cargo_type_rides_ferry(kind: LaneKind, sea: LaneSea, cargo: &CargoType) -> bool {
+pub fn cargo_type_rides_ferry(
+    kind: LaneKind,
+    sea: LaneSea,
+    cargo: &CargoType,
+    freight: RouteFreight,
+) -> bool {
     cargo_rides_ferry(
         kind,
         sea,
         cargo,
         cross_border::cargo_ever_placarded(cargo.key),
+        freight,
     )
 }
 
-/// One trailer, no permit load, no live animals, no trailer over 48 feet.
-fn single_trailer_rides(cargo: &CargoType) -> bool {
+/// One trailer, no permit load, no live animals, no trailer longer than the
+/// ships take.
+fn single_trailer_rides(cargo: &CargoType, max_trailer_ft: f64) -> bool {
     if cargo.national_network || cargo.lcv_lanes || cargo.key == LIVESTOCK_CARGO_KEY {
         return false;
     }
@@ -213,17 +243,16 @@ fn single_trailer_rides(cargo: &CargoType) -> bool {
     let trailer_ft = crate::models::trailers::trailer_type(cargo.equipment)
         .map(|t| t.length_ft)
         .unwrap_or(0.0);
-    trailer_ft <= MAX_TRAILER_FT
+    trailer_ft <= max_trailer_ft + 1e-9
 }
 
-/// The longest trailer the ships take, read (`LoadLimits::max_trailer_ft`);
-/// the catalog check above runs without the data loaded, so the value is
-/// pinned against the data in the tests.
+/// The longest trailer the Alaska Marine Highway's ships take, read
+/// (`LoadLimits::max_trailer_ft`); pinned against the data in the tests.
 pub const MAX_TRAILER_FT: f64 = 48.0;
 
-/// Whether a gross weight in pounds fits the ramps.
-pub fn gross_rides(data: &FerryData, gross_lb: f64) -> bool {
-    gross_lb <= data.load_limits.max_gross_lb.value + 1e-6
+/// Whether a gross weight in pounds fits a route's ramps.
+pub fn gross_rides(data: &FerryData, route: &FerryRoute, gross_lb: f64) -> bool {
+    gross_lb <= data.max_gross_lb(route) + 1e-6
 }
 
 /// Where the receiver is, kept while the drive to the port names the
@@ -318,7 +347,7 @@ impl FerryLoad {
         if self.empty {
             crate::sim::ferry::truck_length_ft(data, "", false)
         } else {
-            data.load_limits.loaded_length_ft.value
+            data.loaded_length_ft()
         }
     }
 
