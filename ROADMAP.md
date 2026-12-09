@@ -4997,6 +4997,12 @@ in the sections below stay open and do not block 2.0.
       on the merged dev, one whole-map sweep, agent-server drives of a
       carrier-terminal start, one Alcan leg and one street arrival, and the
       owner's listening pass ([first nightly](#the-first-20-nightly)).
+- [ ] (Release gate) Nanaimo and Port Alberni boards are empty on most
+      days (2026-12-09: 36 to 42 of 50 seeded boards at level 10), so a
+      driver who arrives on Vancouver Island can find no load out. The
+      island's mills ship lumber and paper, and a receiver for those loads
+      is seldom drawn. A dispatch fix is owed; until then dispatch's
+      reposition by ferry is the way off for a company driver.
 
 **Where 2.0 ends** (owner, 2026-12-09). 2.0 is the work below. Then
 features freeze: the alphas become betas, and betas take bug fixes only.
@@ -5930,7 +5936,9 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       Port Alberni. Fares are read in Canadian dollars (8 dollars a foot, 21
       for the driver, a 5 percent fuel surcharge); no placarded load rides
       (BC Ferries sends those by barge); check-in closes 30 minutes before
-      a sailing. No carrier hires in Nanaimo or Port Alberni.
+      a sailing. No carrier hires in Nanaimo or Port Alberni. Costco
+      Nanaimo and Walmart Port Alberni take food, retail and general freight
+      from the mainland.
 - [ ] (Found along the way) **Tsawwassen to Duke Point summer sailings are
       assumed.** BC Ferries publishes only October 2026 to March 2027; April
       to mid-October repeats the October pattern, labelled assumed, until

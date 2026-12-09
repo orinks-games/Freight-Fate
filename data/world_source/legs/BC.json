@@ -28928,7 +28928,9 @@
       },
       "rerouted": true,
       "terrain": "flat",
-      "divided": true
+      "divided": true,
+      "lanes": 2,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "delta_bc_ca",
@@ -29812,7 +29814,9 @@
       ],
       "rerouted": true,
       "terrain": "flat",
-      "divided": true
+      "divided": true,
+      "lanes": 2,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "fort_nelson_bc_ca",
@@ -68467,7 +68471,10 @@
         }
       },
       "rerouted": true,
-      "terrain": "hills"
+      "terrain": "hills",
+      "lanes": 1,
+      "divided": false,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "osoyoos_bc_ca",
@@ -75784,7 +75791,10 @@
         }
       },
       "rerouted": true,
-      "terrain": "hills"
+      "terrain": "hills",
+      "lanes": 2,
+      "divided": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "prince_george_bc_ca",
@@ -97442,7 +97452,9 @@
       },
       "rerouted": true,
       "terrain": "flat",
-      "divided": true
+      "divided": true,
+      "lanes": 2,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "surrey_bc_ca",
@@ -108433,7 +108445,9 @@
       ],
       "rerouted": true,
       "terrain": "flat",
-      "divided": true
+      "divided": true,
+      "lanes": 2,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "vancouver_bc_ca",
