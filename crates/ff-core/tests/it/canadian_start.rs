@@ -64,9 +64,11 @@ fn every_carrier_hires_in_its_own_country_only() {
 #[test]
 fn the_closed_canadian_homes_are_the_ones_without_a_first_load() {
     let world = world();
+    // Island towns (Nanaimo, Port Alberni) are closed by the island rule,
+    // not for want of freight, so they are checked apart.
     let closed: Vec<String> = canadian_cities(world)
         .into_iter()
-        .filter(|k| !is_offerable_home_city(world, k))
+        .filter(|k| world.on_mainland(k) && !is_offerable_home_city(world, k))
         .collect();
     // The ROADMAP's list: these wait for real freight sites.
     assert_eq!(
@@ -117,6 +119,15 @@ fn the_nationals_hire_in_the_ten_provinces_and_the_north_regional_in_the_territo
     let longspur = carrier("longspur_transport").expect("Longspur");
     let liard = carrier("liard_river_freight").expect("Liard River");
     for key in canadian_cities(world) {
+        // No carrier hires off the mainland (Vancouver Island).
+        if !world.on_mainland(&key) {
+            assert!(
+                carrier_catalog().values().all(|c| !c.hires_in(world, &key)),
+                "{key}"
+            );
+            assert!(!is_offerable_home_city(world, &key), "{key}");
+            continue;
+        }
         let territory = matches!(state(world, &key).as_str(), "YT" | "NT" | "NU");
         assert_eq!(longspur.hires_in(world, &key), !territory, "{key}");
         if territory {
