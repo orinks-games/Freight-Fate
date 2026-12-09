@@ -1070,7 +1070,7 @@
       "highway": "Hwy 10 / Hwy 16 / Hwy 5",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Fas Gas Ste. Rose du Lac",
@@ -1785,7 +1785,8 @@
           "note": "PTH 5 west of Ochre River, an RTAC route (Manitoba Reg. 155/2018, Schedule A); keeps the leg off PTH 20 by Dauphin Lake, which is not RTAC and carries spring weight restrictions (Manitoba 2025 Spring Road Restrictions Order)."
         }
       ],
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "brandon_mb_ca",
@@ -3389,7 +3390,7 @@
       "highway": "Hwy 10 / Hwy 16 / Hwy 5",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Fas Gas Ste. Rose du Lac",
@@ -4094,7 +4095,8 @@
           "note": "PTH 5 west of Ochre River, an RTAC route (Manitoba Reg. 155/2018, Schedule A); keeps the leg off PTH 20 by Dauphin Lake, which is not RTAC and carries spring weight restrictions (Manitoba 2025 Spring Road Restrictions Order)."
         }
       ],
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "dauphin_mb_ca",
@@ -4103,7 +4105,7 @@
       "highway": "Hwy 10",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [],
       "corridor": {
         "route_points": [
@@ -4516,7 +4518,8 @@
           "source": "DERIVED, not read: Canada has no national inventory like HPMS, so the class is the terrain the leg's own grade profile spends the most miles in (the reroute-enrich rule: sustained grade of 5 percent, or 4 percent with 1,000 ft of relief within 5 miles, is mountain; 1.5 percent or 400 ft of relief is hills; else flat), mapped flat to level, hills to rolling and mountain to mountainous. It reads the same elevation as the grade, so it is no independent check on it."
         }
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "flin_flon_mb_ca",
@@ -4525,7 +4528,7 @@
       "highway": "Hwy 10",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "MnB's Gas Bar Cranberry Portage",
@@ -5163,7 +5166,8 @@
           "source": "DERIVED, not read: Canada has no national inventory like HPMS, so the class is the terrain the leg's own grade profile spends the most miles in (the reroute-enrich rule: sustained grade of 5 percent, or 4 percent with 1,000 ft of relief within 5 miles, is mountain; 1.5 percent or 400 ft of relief is hills; else flat), mapped flat to level, hills to rolling and mountain to mountainous. It reads the same elevation as the grade, so it is no independent check on it."
         }
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "grand_rapids_mb_ca",
@@ -9156,7 +9160,7 @@
       "highway": "Hwy 10",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [],
       "corridor": {
         "route_points": [
@@ -9538,7 +9542,8 @@
           "source": "DERIVED, not read: Canada has no national inventory like HPMS, so the class is the terrain the leg's own grade profile spends the most miles in (the reroute-enrich rule: sustained grade of 5 percent, or 4 percent with 1,000 ft of relief within 5 miles, is mountain; 1.5 percent or 400 ft of relief is hills; else flat), mapped flat to level, hills to rolling and mountain to mountainous. It reads the same elevation as the grade, so it is no independent check on it."
         }
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "swan_river_mb_ca",
@@ -9547,7 +9552,7 @@
       "highway": "Hwy 10",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Tempo Mafeking",
@@ -9938,7 +9943,8 @@
           "source": "DERIVED, not read: Canada has no national inventory like HPMS, so the class is the terrain the leg's own grade profile spends the most miles in (the reroute-enrich rule: sustained grade of 5 percent, or 4 percent with 1,000 ft of relief within 5 miles, is mountain; 1.5 percent or 400 ft of relief is hills; else flat), mapped flat to level, hills to rolling and mountain to mountainous. It reads the same elevation as the grade, so it is no independent check on it."
         }
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "the_pas_mb_ca",
@@ -9947,7 +9953,7 @@
       "highway": "Hwy 10",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "We Ste General Store Wanless",
@@ -10473,7 +10479,8 @@
           "source": "DERIVED, not read: Canada has no national inventory like HPMS, so the class is the terrain the leg's own grade profile spends the most miles in (the reroute-enrich rule: sustained grade of 5 percent, or 4 percent with 1,000 ft of relief within 5 miles, is mountain; 1.5 percent or 400 ft of relief is hills; else flat), mapped flat to level, hills to rolling and mountain to mountainous. It reads the same elevation as the grade, so it is no independent check on it."
         }
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "the_pas_mb_ca",
@@ -10482,7 +10489,7 @@
       "highway": "Hwy 10",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Tempo Mafeking",
@@ -10821,7 +10828,8 @@
           "source": "DERIVED, not read: Canada has no national inventory like HPMS, so the class is the terrain the leg's own grade profile spends the most miles in (the reroute-enrich rule: sustained grade of 5 percent, or 4 percent with 1,000 ft of relief within 5 miles, is mountain; 1.5 percent or 400 ft of relief is hills; else flat), mapped flat to level, hills to rolling and mountain to mountainous. It reads the same elevation as the grade, so it is no independent check on it."
         }
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "thompson_mb_ca",

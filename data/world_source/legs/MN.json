@@ -23836,7 +23836,7 @@
       "miles": 3,
       "highway": "Hwy 11 / US-53",
       "terrain": "flat",
-      "lanes": 2,
+      "lanes": 1,
       "stops": [],
       "corridor": {
         "route_points": [
@@ -24050,6 +24050,14 @@
             "osm": "way/90547402 way/90547410 way/250480685 way/250480686 way/1163917738 way/1163917741 way/1163917743",
             "source": "Name read from the curated sheet (Aazhogan LP, owner and toll operator (Fort Frances Times, 2023-10-11, fftimes.com/?p=228494); trucks cross on the reversible lane shared with the rail spur (OpenStreetMap hgv=designated); ways read from the 2026-11-30 planet); span derived by projecting its ways (way/90547402 way/90547410 way/250480685 way/250480686 way/1163917738 way/1163917741 way/1163917743) onto the leg's archived road, rescaled to leg miles (curated, 841 ft); what it spans read from the curated sheet. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           }
+        ],
+        "traffic_aadt": [
+          {
+            "at_mi": 0.0,
+            "aadt": 2500.0,
+            "lanes": 1,
+            "source": "Read: FHWA Highway Performance Monitoring System (HPMS) AADT, national ArcGIS Living Atlas layer hpms_v2_view, AADT for 2020. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
+          }
         ]
       },
       "rerouted": true,
@@ -24076,7 +24084,9 @@
         },
         "fast_lane": false,
         "source": "Canadian side: CBSA office Fort Frances Bridge, 101 Church Street, Fort Frances, Ontario, US port International Falls MN; commercial hours read from the CBSA Directory of Offices and Services open data (https://www.cbsa-asfc.gc.ca/data/offices-bureaux-en.csv, read 2026-12-09). US side: CBP port 360401 International Falls, 24 hrs/day with one commercial vehicle lane, read from the CBP border wait times API (https://bwt.cbp.gov/api/bwtnew, read 2026-12-09). Booth positions read from OpenStreetMap (OpenStreetMap planet file of 2026-11-30)."
-      }
+      },
+      "divided": false,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "mankato_mn_us",
