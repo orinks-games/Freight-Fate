@@ -39,6 +39,7 @@ mod pavement;
 mod place_time;
 mod placement;
 mod rivers;
+mod stray_postings;
 mod streets;
 mod through_towns;
 mod update;
@@ -46,6 +47,7 @@ mod zones;
 pub use zones::keep_exits_open;
 
 pub use lookups::LaneRun;
+pub use stray_postings::StrayRun;
 pub use streets::{
     is_gate_zone_reason, is_highway_zone_reason, is_street_zone_reason, spoken_zone, LOT_ZONE,
     STOP_STREET_ZONE, STREET_ZONE, YARD_ZONE,

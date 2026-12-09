@@ -17,7 +17,8 @@
 ### Added
 
 - **Company drivers can go home without moving their truck from the terminal.** When your carrier allows home parking, bring the truck back when work resumes.
-- **Local carriers pay per move and favor shorter runs on their dispatch boards.**
+- **Company drivers can wait out a CDL suspension from the home-time menu.**
+- **Local carriers pay per move and favor shorter runs on their dispatch boards.** The empty drive to pick up a relayed load is paid too.
 - **Dispatch boards and lane pay now follow regional freight supply and seasons.** Busier outbound regions post fuller boards, while thinner markets pay more coming in.
 - **Market watch now notes regional freight conditions and seasonal shifts for your region.** Open the dispatch board or press Tab to hear them.
 - **Dispatch now offers planned two-load tours from level 3.** Accept both legs together or just the first, and the second leg waits on the destination dispatch board.
@@ -194,11 +195,8 @@
 
 ### Fixed
 
-- **Interstate routes hold highway speed past towns.** The limit no longer drops to 25 or 30 at each city, or before the receiver's exit.
+- **Interstate routes hold highway speed past towns.** The limit no longer drops to 25 or 30 at a city, before the receiver's exit, or mid-route.
 - **A slept co-driver shift passes in seconds in snow, on ice and over mountain passes.** The run to the receiver's gate does too.
-- **Company drivers can wait out a CDL suspension from the home-time menu.**
-- **Company drivers who park at home stay on home time until the truck reaches the terminal.**
-- **Local company drivers are paid for the empty drive to pick up a relayed load.**
 - **A driver based in Canada no longer hears that LCV training opens at level 20.** Doubles and LCV are not offered there.
 
 - **Cruise now comes back after customs clears you.** Pull away from the booth and it resumes at the speed you had set.
