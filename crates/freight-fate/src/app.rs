@@ -312,6 +312,9 @@ pub struct DrivingObservation {
     /// wheel is under, and why the co-driver last handed back.
     pub off_wheel_rules: Option<ff_core::sim::hos::HosRules>,
     pub co_driver_handback: Option<String>,
+    /// Whether the rest that ended at this stop can still be rejoined by
+    /// a parked handover (held or broken).
+    pub parked_rest: &'static str,
     /// The driver window's state machine.
     pub window: ff_core::sim::cab::Window,
     /// Windshield wiper position, blower fan/mode, glass band/issue, and clarity/frost/fog levels.
@@ -1483,6 +1486,7 @@ impl App {
                 .team
                 .as_ref()
                 .and_then(|team| team.last_handback.clone()),
+            parked_rest: drive.parked_rest.key(),
             window: drive.cab.window(),
             wipers: drive.cab.wipers(),
             fan: drive.cab.fan,

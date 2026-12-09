@@ -199,3 +199,77 @@ fn the_logbook_off_the_wheel_takes_the_rules_of_the_place_the_truck_is_in() {
         harness.read_drive(|d| d.team.as_ref().expect("a co-driver").off_wheel_hos.rules);
     assert_eq!(co_driver_rules, HosRules::Us);
 }
+
+/// Blaine to Surrey under US rules with the cycle spent: 24 hours of rest
+/// at a stop, then `frames` frames parked at the wheel with the engine off
+/// (or started, with `start_engine`), then the handover to sleep.
+fn rested_then_handed_over(start_engine: bool) -> PlaytestHarness {
+    let mut harness = PlaytestHarness::new();
+    harness.start_route(
+        "blaine_wa_us",
+        "surrey_bc_ca",
+        RouteSetup::default().cities(&["blaine_wa_us", "surrey_bc_ca"]),
+    );
+    harness.app.ctx.settings.hos_mode = "realistic".to_string();
+    harness.with_drive(|d, ctx| {
+        d.tutorial = None;
+        d.departure_checked = true;
+        d.trip.hazard_check_mi = 1e9;
+        d.trip.inspection_check_mi = 1e9;
+        d.trip.weather.current = WeatherKind::Clear;
+        d.job.deadline_game_h = d.trip.game_minutes / 60.0 + 200.0;
+        d.trip.truck.velocity_mps = 0.0;
+        d.trip.truck.engine_on = false;
+        let p = ctx.profile.as_mut().expect("a career");
+        p.hos.drive(300.0);
+        p.hos.cycle_entries = vec![CycleEntry {
+            end_min: p.hos.cycle_clock_min,
+            on_duty_min: 70.0 * 60.0,
+        }];
+        // A day at the stop, off duty.
+        p.hos.off_duty(24.0 * 60.0);
+    });
+    // Back at the wheel: the menus close and the truck sits parked.
+    for _ in 0..30 {
+        harness.with_drive(|d, ctx| d.update_hours_and_fatigue_with_minutes(ctx, 0.1));
+    }
+    if start_engine {
+        harness.with_drive(|d, ctx| {
+            d.trip.truck.engine_on = true;
+            d.update_hours_and_fatigue_with_minutes(ctx, 0.1);
+            d.trip.truck.engine_on = false;
+        });
+    }
+    harness.with_drive(|d, ctx| d.hand_wheel_to_co_driver(ctx, TeamMode::SleepThrough));
+    harness
+}
+
+#[test]
+fn a_parked_engine_off_handover_after_a_day_off_reaches_the_restart() {
+    let mut harness = rested_then_handed_over(false);
+    let left = harness.read_drive(|d| {
+        d.team
+            .as_ref()
+            .expect("a co-driver")
+            .off_wheel_hos
+            .restart_remaining_min()
+    });
+    assert!(
+        left <= 10.0 * 60.0,
+        "the day off still counts: {left} min left"
+    );
+    berth(&mut harness, 11.0 * 60.0);
+    harness.clear_speech();
+    harness.with_drive(|d, ctx| d.co_driver_summon(ctx, "hours up"));
+    let said = harness.transcript_text();
+    assert!(said.contains(RESTARTED), "{said}");
+}
+
+#[test]
+fn starting_the_engine_before_the_handover_breaks_the_rest() {
+    let mut harness = rested_then_handed_over(true);
+    berth(&mut harness, 11.0 * 60.0);
+    harness.clear_speech();
+    harness.with_drive(|d, ctx| d.co_driver_summon(ctx, "hours up"));
+    assert!(!harness.transcript_text().contains(RESTARTED));
+}

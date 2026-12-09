@@ -10,7 +10,7 @@ use ff_core::models::enforcement::{
 };
 use ff_core::pyfmt::fmt_grouped;
 use ff_core::sim::driving_modes::tuning_for_time_scale;
-use ff_core::sim::hos::{self, clock_text};
+use ff_core::sim::hos::{self, clock_text, ParkedRestEvent};
 use ff_core::sim::timezones::city_zone;
 
 use crate::app::GameContext;
@@ -160,6 +160,7 @@ pub fn advance_on_duty_clock(
     note: &str,
 ) {
     accrue_on_duty_fatigue(driving, ctx, minutes);
+    driving.parked_rest_event(ParkedRestEvent::OnDutyWork);
     let logged_status = if driving.road_trip_off_duty(ctx) {
         "off_duty"
     } else {
@@ -182,6 +183,7 @@ pub fn advance_on_duty_clock_at(
     location: &str,
 ) {
     accrue_on_duty_fatigue(driving, ctx, minutes);
+    driving.parked_rest_event(ParkedRestEvent::OnDutyWork);
     let logged_status = if driving.road_trip_off_duty(ctx) {
         "off_duty"
     } else {
@@ -213,6 +215,7 @@ pub fn advance_on_duty_clock_holding_sky(
     note: &str,
 ) {
     accrue_on_duty_fatigue(driving, ctx, minutes);
+    driving.parked_rest_event(ParkedRestEvent::OnDutyWork);
     let logged_status = if driving.road_trip_off_duty(ctx) {
         "off_duty"
     } else {

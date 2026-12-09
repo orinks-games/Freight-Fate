@@ -521,6 +521,7 @@ impl DrivingState {
             alertness: Alertness::Rested,
             fatigue_cue_gm: 0.0,
             nod: NodState::default(),
+            parked_rest: Default::default(),
             runaway: Default::default(),
             nod_staged: false,
             rest_call: RestCall::Available,

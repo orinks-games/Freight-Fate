@@ -400,8 +400,9 @@ fn fatigue_state_line(
                 format!("; co_driver_handback {reason}")
             });
         format!(
-            "; co_driver_shift {}; co_driver_left {left}{rest}{rules}{handback}",
-            shift.key()
+            "; co_driver_shift {}; co_driver_left {left}{rest}{rules}{handback}; parked_rest {}",
+            shift.key(),
+            o.parked_rest
         )
     });
     format!(

@@ -109,6 +109,9 @@ impl DrivingState {
             }
         }
         let road_trip_off_duty = self.road_trip_off_duty(ctx);
+        if !road_trip_off_duty && !cattle_exempt {
+            self.track_parked_rest(ctx, gm);
+        }
         if road_trip_off_duty || cattle_exempt {
             hos_mut_of(ctx).exempt(gm);
         } else if moving {

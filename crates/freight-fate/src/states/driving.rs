@@ -244,6 +244,9 @@ pub struct DrivingState {
     pub fatigue_cue_gm: f64, // game minutes since the last drowsy cue
     /// The nod-off severe fatigue brings on: its count, window and misses.
     pub nod: NodState,
+    /// The rest that just ended at a stop, while a parked handover can
+    /// still rejoin it.
+    pub parked_rest: ff_core::sim::hos::ParkedRest,
     /// Past the runaway speed or not, and the two lines its edges speak.
     pub runaway: ff_core::sim::runaway::Runaway,
     /// A nod a play tester asked for (or a trip saved mid-nod), opened on
