@@ -135,6 +135,8 @@
 
 ### Changed
 
+- **Traffic in Ontario, Quebec, New Brunswick and Prince Edward Island follows each province's own counts.** Highway 401 near Toronto is heavy with traffic, and roads in the north are quiet.
+- **Two-lane highways in Yukon, northern Canada and Alaska now have one lane each way,** and twinned highways such as Calgary to Edmonton are divided.
 - **Knik-Goose Bay Road now has Alaska's spring weight limit.** From April 20 to June 8, heavy loads cannot take it to Port MacKenzie.
 - **Carrier dispatch boards now honor their minimum haul distance.**
 - **Relaxed hours of service is now the default, with hours planning hints turned on.** It enforces daily driving limits and the 30-minute break without a duty window or 70-hour cycle.

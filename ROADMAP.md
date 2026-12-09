@@ -5501,9 +5501,16 @@ branch. The older Phase A/B plan checklists are not a live completion list.
 - [ ] (Found along the way) Stored elevation samples on rebuilt legs are
       about 25 miles apart, so a pass summit is not among them; the radio's
       elevation reading misses Atigun and Thompson passes.
-- [ ] (Found along the way) The Watson Lake legs in Yukon still say two lanes
-      each way on a two-lane road; with no HPMS in Canada the leg-level lane
-      count needs a rule from the OSM lane tags.
+- [x] (Found along the way) The Watson Lake legs in Yukon said two lanes
+      each way on a two-lane road. `cargo tools leg-lanes` now derives a
+      leg's lanes and divided from its lane record (read miles only) for
+      every leg touching Canada and every Alaska leg: 284 legs changed, the
+      Watson Lake legs are one lane each way (2026-12-09).
+- [ ] (Found along the way) 35 legs keep their old leg-level lanes because
+      under half their miles carry an OSM lanes tag (Yellowhead and
+      Highway 16 west of Prince George, Glenn Highway to Delta Junction,
+      Regina to Yorkton, the Sault bridge and others; `leg-lanes` lists
+      them). They need lane tags read or a published lane count.
 - [x] **Alaska's 2026 spring-breakup weight limits.** DOT&PF notices apply
       85% limits to listed corridors by leg; dispatch derives each truck's
       axle cap, filters overweight restricted routes from the route menu, and
@@ -6572,7 +6579,9 @@ loudly when mostly assumed.
       The BC and Yukon legs have them (2026-11-21); the Alaska legs not yet.
 - [ ] Grades: 3DEP for the US; the Canadian Digital Elevation Model
       elsewhere, labelled.
-- [ ] Lanes, traffic counts (provincial tables for Canada) and landmarks.
+- [ ] Lanes and landmarks. (Canadian traffic counts are read from the
+      provincial tables where one can be placed: see the ca-traffic bullet
+      below.)
 - [ ] Street chains, endpoints, facility and stop approaches from the same
       OSM set, so chains, terminals and ramp ends agree. The streets work
       below needs this one.
@@ -6681,9 +6690,23 @@ a carrier slice (owner, 2026-10-26).
       readout all use that value. Canadian ramp advisories keep their km/h
       (the US bare-number screen is skipped there). The visual speed sign in
       the drive scene still draws whole mph.
-- [ ] (Found along the way) Provincial traffic counts: no table is read,
-      so Canadian legs take the game's road-class estimate. BC publishes
-      counts in TRADAS; Alberta and Ontario have their own.
+- [x] (Found along the way) Provincial traffic counts: `cargo tools
+      ca-traffic` reads Ontario (MTO 2015 to 2019 AADT), Quebec (MTMD
+      DJMA), New Brunswick (2023 stations) and PEI (2018) onto 190 legs,
+      39% of Canadian miles; the share is in `meta.ca_traffic_bake`. A lone
+      dip between agreeing neighbours is screened at load (2026-12-09).
+- [ ] (Found along the way) Seven provinces and territories publish no
+      count table that can be placed on a road, so their traffic stays
+      assumed from road class: British Columbia (TDP is access only),
+      Alberta and Nova Scotia (tables name sections by place, no
+      geometry), Saskatchewan and Manitoba (PDF only), Yukon (none) and
+      the Northwest Territories (counters by highway kilometre).
+- [ ] (Found along the way) Canadian traffic follow-ups: the Sault Ste.
+      Marie bridge reads HPMS 2020 (1,355 AADT, a border-closure year);
+      Mont-Laurier to Montreal keeps one dip at mile 125 (23,000 between
+      120,000 and 174,000) the load screen lets through; Ontario's truck
+      counts (AADTT) are read but not stored, because the rows hold no
+      truck share.
 - [ ] (Found along the way) Canadian terrain is derived from the leg's own
       grades (no HPMS north of the border), so it cannot catch a bad grade
       profile; a relief class from the Canadian Digital Elevation Model
@@ -7034,9 +7057,9 @@ a carrier slice (owner, 2026-10-26).
       in US dollars.
 - [ ] (Found along the way) The Thousand Islands booth at Ivy Lea, on the
       Canadian side, still says US dollars: no Canadian rate is sourced.
-- [ ] (Found along the way) A provincial traffic table for Ontario (MTO
-      AADT) and Quebec (MTMD DJMA); traffic on the Ontario and Quebec legs
-      is assumed until then.
+- [x] (Found along the way) A provincial traffic table for Ontario (MTO
+      AADT) and Quebec (MTMD DJMA): both read by `ca-traffic`, 99% and 100%
+      of their miles (2026-12-09).
 - [ ] (Found along the way) Highway 407 ETR as an electronic toll road;
       the Kitchener and Hamilton legs into Mississauga are pinned to 401,
       403 and the QEW to stay off it.
