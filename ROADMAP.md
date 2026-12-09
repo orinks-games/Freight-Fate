@@ -5478,12 +5478,13 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       real ones: Coldfoot to Deadhorse (240) and Fairbanks to Coldfoot
       (238, with Yukon River Camp left out as summer-only). The fuel range
       warning names the 240 miles leaving Coldfoot (a test pins it).
-- [ ] (Found along the way) Tok–Haines Junction (291 mi) has fuel at Beaver
-      Creek, Burwash Landing and Destruction Bay but no place to take a
-      10-hour rest: no Yukon source says a highway rest area allows an
-      overnight stay, and one (Junction 37) is signed against it. A lodge
-      or motel open all winter at Beaver Creek or Destruction Bay is the
-      candidate.
+- [x] (Found along the way) Tok–Haines Junction (291 mi) has a 10-hour
+      stop (2026-12-09, stops third pass): the 1202 Motor Inn at Beaver
+      Creek and the Talbot Arm Motel at Destruction Bay, both open year
+      round with diesel by their listings (Travel Yukon, Bell's Alaska), now
+      offer a night. The longest stretch without one is 116 miles. Yukon
+      rest areas stay short stops: Yukon does not allow camping in the
+      highway right-of-way.
 - [ ] (Found along the way) The two Alaska sleep stops rest on 17 AAC
       05.045 (parking limited only by posted limits); their posted limits
       and winter plowing are assumed, not verified. Yukon River Camp's
@@ -5677,12 +5678,16 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       miles now." Seen staging Fargo and Winnipeg starts. A real drive starts
       in its origin's country, so only the staging lever shows it.
 - [ ] (Found along the way) Highway 75 from Winnipeg to the border has no
-      stop with a lot to sleep in. A driver bound for the United States who
-      is short of hours at Winnipeg has nowhere to take the night before
-      Pembina.
-- [ ] (Found along the way) Unnamed truck lots take the name "Truck parking
-      near" the leg's end city, by the rule that named them, not a field of
-      their own. On I-29 at Pembina (exit 215) and on the Manitoba side of
+      stop with a lot to sleep in before the border itself. The only lots
+      are the four truck lots at Emerson and Pembina, 69 to 72 miles out
+      (named for those towns since 2026-12-09). Manitoba publishes no rule
+      on overnight stays at its rest areas, so none between was added.
+- [x] (Found along the way, fixed 2026-12-09) Unnamed truck lots took the
+      name "Truck parking near" the leg's end city. The rule lived in the
+      first West pass's curation script, not in the game or the tools, so
+      the nine wrong names were fixed in the West list by the nearest place
+      to each lot: Pembina (three), Emerson, North Portal, Oak Bluff,
+      Headingley, Nanton and Balgonie. Earlier text: On I-29 at Pembina (exit 215) and on the Manitoba side of
       the Winnipeg to Grand Forks leg, lots 60 miles from Winnipeg are
       called "Truck parking near Winnipeg". Rename by the nearest place when
       the stop names are next rebuilt.
@@ -5992,8 +5997,12 @@ branch. The older Phase A/B plan checklists are not a live completion list.
 - [ ] **Remaining corridor data work.** Refine the auto-profile
       Blaine–Surrey geometry for trucks; verify remaining Parks and Mat-Su
       fuel lots and any truck-parking capacity. Exact Deadhorse
-      Carlile, Valdez diesel, and Soldotna receive-only retail pins remain
-      unsupported; Colville's Deadhorse fuel station has no verified truck
+      Carlile and Soldotna receive-only retail pins remain unsupported
+      (Valdez diesel is read from OpenStreetMap since 2026-12-09: Tesoro and
+      the Marathon at Cap'n Joe's carry fuel:diesel=yes, the Marathon also
+      large_vehicles=yes; the Parks Highway's Sunshine Speedway lot at the
+      Talkeetna junction is tagged Large Vehicle Parking, and the Willow
+      Tesoro large_vehicles=yes); Colville's Deadhorse fuel station has no verified truck
       parking or tractor-trailer access record; Fort St. John–Fort Nelson
       still has placeholder
       speed profiles; Yukon River Camp truck-parking capacity is unverified,
@@ -6088,10 +6097,12 @@ branch. The older Phase A/B plan checklists are not a live completion list.
 - [ ] (Found along the way) No spring weight-limit window covers the Dalton
       Highway (the 2026 notices transcribed name none), so a Deadhorse load
       meets a limit only on the Richardson or Parks approach.
-- [ ] (Found along the way) The Alcan legs in Canada carry no truck stops,
-      so the Canadian diesel price and the liter line at the pump cannot be
-      met on a drive yet (stops on northern legs are the Canada map tools
-      thread's work).
+- [x] (Found along the way) The Alcan legs in Canada carry no truck stops.
+      Stale, checked 2026-12-09: since the 2026-11-22 stops pass every Alcan
+      leg in Canada carries fuel (Fort St. John to Fort Nelson 5 stops,
+      Fort Nelson to Watson Lake 4, Watson Lake to Whitehorse 8, Whitehorse
+      to Haines Junction and on to Tok 7), so the Canadian pump is met on
+      a drive.
 - [x] (Found along the way) At a state, province or country line the hours
       rules line cut the crossing call mid-sentence (the north-of-60 line at
       the Yukon line, R2 drive, 2026-11-22). The order at a line is now a
@@ -6760,14 +6771,57 @@ a carrier slice (owner, 2026-10-26).
       (trucks accommodated, open year round); fuel from operator pages, the
       Government of Yukon fuel price survey and OSM. Glennallen to Tok,
       Delta Junction to Glennallen and Glennallen to Valdez still have no
-      mid-leg stop.
+      mid-leg stop. Checked 2026-12-09: Gakona Lodge is open June to Labor
+      Day only, Tonsina River Lodge and Meier's Lake Roadhouse name no
+      season, and Alaska DOT&PF's Richardson Highway page lists no rest
+      areas, so none was added. A wayside list from DOT&PF with winter
+      plowing would fill all three.
 - [ ] (Found along the way) A stop has no closed season, so seasonal and
       unconfirmed stops are left out: Contact Creek (diesel unconfirmed), Coal
       River (summer only), Buckinghorse River, Continental Divide and Yukon River Camp, and
       the seasonal BC rest areas. A `season` field the game honours would
       let them in for the months they are open.
+- [x] Stops, third pass over Canada and Alaska (2026-12-09): 18 BC
+      provincial rest areas with trucks accommodated and open year round,
+      the Moosomin truck rest area on Highway 1 in Saskatchewan (opened
+      2026-06-12), a night at the Beaver Creek and Destruction Bay motels on
+      the Alaska Highway. Ponton's burned station is off Highway 6. Legs
+      with a stretch over 150 miles without a 10-hour stop went from 43 to
+      36; the before and after tables and the
+      list of legs still without one are in
+      `/mnt/project-files/map-roadmap/brief-5/`.
+- [ ] (Found along the way) The Moosomin truck rest area is not in
+      OpenStreetMap; its position is derived from "14 km east of Moosomin"
+      in the province's weigh scale list and may be half a mile out. Its
+      overnight stay rests on its being truck parking with no posted limit.
+- [ ] (Found along the way) Fort St. John to Fort Nelson still runs 203
+      miles without a 10-hour stop. Sasquatch Crossing Lodge (historic mile
+      147) is open year round by Bell's Alaska Highway log, and
+      OpenStreetMap tags a large truck lot at the work camp beside it, but
+      no source says trucks may park at the lodge overnight, so it is not
+      on the map. A lodge page or listing that says so would add it.
+- [ ] (Found along the way) Legs still without a 10-hour stop inside 150
+      miles, longest first: Fairbanks to Coldfoot (Yukon River Camp, brief
+      4), Fort St. John to Fort Nelson, Grand Rapids to Thompson, Portage la Prairie to Yorkton, Thunder
+      Bay to Fort Frances westbound, Chibougamau to Val-d'Or, Coldfoot to
+      Deadhorse, Grande Prairie to Whitecourt, Fort Providence to
+      Yellowknife, Peterborough to Ottawa, Peace River to Slave Lake,
+      Regina to Saskatoon, Watson Lake to Whitehorse, Thunder Bay to
+      Duluth, Calgary to Golden, Ashern to Grand Rapids, Mont-Laurier to
+      Montreal, Saskatoon to Yorkton, Delta Junction to Glennallen,
+      Lethbridge to Cranbrook, Edmonton to Wandering River, Haines Junction
+      to Haines and Anchorage to Soldotna. The common reason: Alberta,
+      Saskatchewan, Manitoba, Yukon and Quebec publish no rule that lets a
+      truck stay the night at a rest area, and the town stations and
+      lodges on those roads name no truck parking or winter season.
+- [ ] (Found along the way) A stop that is a motel, such as the Talbot
+      Arm Motel at Destruction Bay, offers a night in the lot, not a room:
+      the motel row appears only when the lot is full or has no sleeper
+      spot. A `motel` action would let these stops sell the room.
 - [ ] (Found along the way) Yukon rest areas come from OSM: 511 Yukon's
-      rest-area feed needs a developer key.
+      rest-area feed needs a developer key. They are short stops only:
+      Yukon does not allow camping in the highway right-of-way
+      (yukon.ca, "Camp on public land", read 2026-12-09).
 - [x] Truck access at the Alaska Highway lodges and the Yukon and Alaska
       town stations (2026-11-22): each fuel stop in the list now says how
       its access was decided (`vehicle_access_basis`), and the load-time
@@ -6839,12 +6893,17 @@ a carrier slice (owner, 2026-10-26).
       Needs coastline and water areas in the extract the village tool
       reads, and a check that the line from the road to the place crosses
       water.
-- [ ] (Found along the way) Simonson Travel Center (Grand Forks) is in the
-      West list and within reach of two North Dakota legs it was never
-      placed on; a run without `--only` adds it there.
+- [x] (Found along the way) Simonson Travel Center (Grand Forks) is placed
+      on Devils Lake to Grand Forks and Grand Forks to Fargo (2026-12-09),
+      the two North Dakota legs it was within reach of.
 - [ ] (Found along the way) Read truck access for the 24 assumed northern
       fuel stops: an operator answer or a listing per stop turns each into
-      a reading (`osm-stops` prints the read to assumed count).
+      a reading (`osm-stops` prints the read to assumed count). 2026-12-09:
+      11 are read now (nine from OpenStreetMap's large_vehicles=yes tag,
+      Beaver Creek from Travel Yukon, Destruction Bay from both), and 13
+      stay assumed: Shepherd's Inn, Toad River Lodge, Jake's Corner, Silver
+      Fox Roadhouse, Eureka Lodge, Salcha, Girdwood, Cooper Landing,
+      Sterling, Ninilchik, Anchor Point, Chetwynd and McLeod Lake.
 - [x] The stop menu follows the stop's actions (2026-11-22): a stop that
       neither parks nor takes a break (a cardlock, a lone pump) offers no
       lot sleep and no motel. In the US this changes 2 stops, both
@@ -6871,7 +6930,14 @@ a carrier slice (owner, 2026-10-26).
       inside 150 miles, because town stations have no reading of truck
       access and Prairie rest areas have no source for an overnight stay.
       Operator pages and the provincial rest area rules would fill them.
-      Every link over 200 miles has fuel and a 10-hour stop.
+      2026-12-09: 18 BC rest areas from the province's open data (trucks
+      accommodated, open year round) fill Cranbrook to Golden (Coys Hill,
+      Spillimacheen) and add Kicking Horse and Ten Mile Hill near Golden,
+      Elko Junction and Ingham on Highway 3, and the southern BC links.
+      Still thin: Calgary to Golden (Kicking Horse is 156 miles from
+      Calgary), Lethbridge to Cranbrook (151), Grande Prairie to Whitecourt
+      and Regina to Saskatoon. No Alberta source allows a night at a rest
+      area; its 18 planned commercial safety rest areas are not open.
 - [ ] (Found along the way) Three West stops are assumed, not read:
       Churchbridge and Foam Lake rest areas as overnight stops, and the
       position of the Whitewood Co-op cardlock. Each says so in its source.
@@ -6989,10 +7055,13 @@ a carrier slice (owner, 2026-10-26).
       is derived from its being on the truck rest area list; no posted
       time limit was read. A ministry statement on overnight stays would
       make it a reading. Quebec haltes offer a break only for the same
-      reason.
+      reason. Checked 2026-12-09: 511 Ontario's truck and bus page calls
+      them "safe places for truck and bus drivers to stop and rest" and
+      names no time limit, which still falls short of a stated rule.
 - [ ] (Found along the way) After the second pass, 70 of 103 Ontario
       legs and 26 of 44 Quebec legs have a stop (about 1,600 and 1,300
-      miles without one). Still empty both ways: Longlac to Nipigon,
+      miles without one; unchanged by the 2026-12-09 third pass, which
+      worked the longer gaps first). Still empty both ways: Longlac to Nipigon,
       Ottawa to Pembroke, North Bay to Sudbury, Dryden to Ignace, Hearst
       to Kapuskasing, Temiskaming Shores to Rouyn-Noranda, Rouyn-Noranda
       to Val-d'Or, and Gatineau to Montreal; empty one way where the only
@@ -7054,8 +7123,11 @@ a carrier slice (owner, 2026-10-26).
       freight site in OpenStreetMap; each uses its unnamed industrial land.
       The Hearst and Kapuskasing sawmills and mill, Thunder Bay's grain
       elevators and the Marathon gold mine want real locations.
-- [ ] (Found along the way) Timmins to Sudbury (183 miles on 144) has fuel
-      at Gogama but no 10-hour stop with a source; eight northern Ontario
+- [x] (Found along the way) Timmins to Sudbury (183 miles on 144) has fuel
+      at Gogama and, checked 2026-12-09, three 10-hour stops from 511
+      Ontario placed by the Ontario second pass (the Watershed truck rest
+      at Gogama, the Highway 144 lay-by and the load check north of
+      Cartier). Earlier text: no 10-hour stop with a source; eight northern Ontario
       stops are town stations or unnamed rest areas with truck access
       assumed. Ontario's rest area rules and operator pages would read them.
 - [ ] (Found along the way) Not built in the first pass: Fort Frances to
@@ -7148,8 +7220,12 @@ a carrier slice (owner, 2026-10-26).
       `career-2.0-alpha/corridor-5-east-report.md`.
 - [ ] (Found along the way) Highway 6 has fuel but no 10-hour stop with a
       source: Ashern to Grand Rapids (155 miles) and Grand Rapids to
-      Thompson (204) have only town stations, Ponton and the Wabowden
-      cardlock. Quebec's rest areas on 113, 167, 172 and 138 are the 10-hour
+      Thompson (204) have only town stations and the Wabowden cardlock.
+      The Ponton service station burned in 2018 (CTV, CBC) and was taken
+      off the map on 2026-12-09, so Grand Rapids to Thompson has one
+      diesel, at Wabowden, 137 miles in. CBC names an unsigned truck
+      pull-off between Grand Rapids and Ponton and the Devil's Lake rest
+      area; Manitoba publishes no rule on overnight stays at either. Quebec's rest areas on 113, 167, 172 and 138 are the 10-hour
       stops, with truck parking and overnight stays assumed. Every stop's
       truck access on this corridor is assumed.
 - [ ] (Found along the way) Not built in the first pass: Route 138 east of
