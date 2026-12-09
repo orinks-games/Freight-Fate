@@ -436,7 +436,7 @@ pub fn annotate(
                     let lat = round_py_n((path.coords[e].0 + path.coords[e + 1].0) / 2.0, 4);
                     let lon = round_py_n((path.coords[e].1 + path.coords[e + 1].1) / 2.0, 4);
                     let miles = path.edges[e].miles;
-                    if judge.in_town(lat, lon) {
+                    if judge.in_town_in(state, lat, lon) {
                         town += miles;
                     } else {
                         rural += miles;

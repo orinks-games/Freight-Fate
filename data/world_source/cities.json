@@ -9789,6 +9789,22 @@
             "general"
           ],
           "source_note": "Alaska Glacier Seafoods, 13555 Glacier Highway, Juneau. READ: AIDEA's account of the plant (https://aidea.org/Programs/Loan-Participation/Success-Stories/Alaska-Glacier-Seafoods-Juneau: 'a processing plant that is owned and operated by the Erickson Family in Juneau', 'a waterfront processing plant', product in 'container vans being shipped around the world'), the ADF&G 2026 map of Southeast shore-based processors (registered at Juneau), and the street address from its MapQuest listing, all read 2026-12-03. Position: READ, the centroid of OSM way 641884556 (building, name Alaska Glacier Seafoods), OpenStreetMap API read 2026-12-03. DERIVED: its product leaves Juneau by ship, so it ships out of state; not ships_in_state."
+        },
+        {
+          "name": "The Home Depot Juneau (5201 Commercial Boulevard)",
+          "type": "construction_materials_yard",
+          "lat": 58.35966,
+          "lon": -134.47945,
+          "ships": [],
+          "receives": [
+            "construction",
+            "lumber_paper"
+          ],
+          "cargo": [
+            "construction",
+            "lumber_paper"
+          ],
+          "source_note": "The Home Depot store 8939 at 5201 Commercial Boulevard, Juneau AK 99801. READ: Andersen Windows dealer locator https://locations.andersenwindows.com/united-states/ak/juneau/8939-home-depot/90632 (the address), read 2026-12-09. Position: READ, the centroid of OpenStreetMap way 450914935 (shop=doityourself, name The Home Depot), OpenStreetMap planet 2026-11-30. Receives building materials and lumber; ships nothing. Valley Lumber (now owned by Don Abel Building Supply, Juneau Empire 2018-09-19) is mapped too (OSM way 336469511) but no current page gives its address beyond a dealer listing, so it is left out."
         }
       ]
     },
@@ -11916,6 +11932,44 @@
           "lat": 49.7734,
           "lon": -94.48124,
           "source_note": "Industrial land on the Highway 17 side of Kenora. Position read from OpenStreetMap way 386130013 (landuse=industrial, no name) in the OpenStreetMap planet file of 2026-11-16 (https://www.openstreetmap.org/way/386130013); OpenStreetMap names no freight facility in the town, so the name is descriptive and the kind is assumed."
+        },
+        {
+          "name": "Weyerhaeuser Kenora TimberStrand Mill (1000 Jones Road)",
+          "type": "lumber_paper",
+          "lat": 49.77938,
+          "lon": -94.36211,
+          "ships": [
+            "lumber_paper",
+            "construction"
+          ],
+          "receives": [
+            "chemicals"
+          ],
+          "cargo": [
+            "lumber_paper",
+            "construction",
+            "chemicals"
+          ],
+          "source_note": "Read: Weyerhaeuser's TimberStrand laminated strand lumber mill at 1000 Jones Road, Kenora ON (Weyerhaeuser, 'Kenora, Ontario, TimberStrand LSL Mill Celebrates 10th Anniversary', https://www.weyerhaeuser.com/blog/weyerhaeusers-kenora-ontario-timberstrand-lsl-mill-celebrates-10-th-anniversary/, read 2026-12-09); listed as licensed facility 1422, Weyerhaeuser Company Ltd., Kenora, laminated strand board, in the Ontario Ministry of Natural Resources, Ontario forest industry at a glance map (licensed facilities, 2026-09-09, https://ontario.ca/files/2026-09/mnr-ontario-forest-industry-at-a-glance-map-en-2026-09-09.pdf). Pin is the centre of OpenStreetMap way 246374111 (building=industrial, 37,600 square metres, no name), 560 m from the CanVec address node 1412371503 for 1000 Jones Road, OpenStreetMap planet 2026-11-30. Derived: the building is taken as the mill because it is the only large industrial building at that address. Receives resin as chemicals: assumed."
+        },
+        {
+          "name": "Gardewine Kenora Terminal (912 Fifth Street South)",
+          "type": "cross_dock",
+          "lat": 49.76042,
+          "lon": -94.47598,
+          "ships": [
+            "general",
+            "retail"
+          ],
+          "receives": [
+            "general",
+            "retail"
+          ],
+          "cargo": [
+            "general",
+            "retail"
+          ],
+          "source_note": "Read: Gardewine's Kenora terminal at 912 Fifth Street South, Kenora ON P9N 1L8 (Gardewine contact page, https://gardewine.com/contact-us/, read 2026-12-09). Pin is OpenStreetMap node 1410097864, the CanVec address for 924 5th Street South, the next lot on the block (OpenStreetMap planet 2026-11-30); 912 itself is not mapped, so the pin is derived from the neighbouring address. General freight and retail only."
         }
       ],
       "lat": 49.7734,
@@ -12120,6 +12174,44 @@
           "lat": 49.69252,
           "lon": -83.6667,
           "source_note": "Industrial land beside Highway 11 in Hearst, a sawmill town. Position read from OpenStreetMap way 240207699 (landuse=industrial, no name) in the OpenStreetMap planet file of 2026-11-16 (https://www.openstreetmap.org/way/240207699); OpenStreetMap names no freight facility in the town, so the name is descriptive and the kind is assumed."
+        },
+        {
+          "name": "GreenFirst Hearst Sawmill (67 Fontaine Drive)",
+          "type": "lumber_paper",
+          "lat": 49.69252,
+          "lon": -83.6667,
+          "ships": [
+            "lumber_paper",
+            "construction"
+          ],
+          "receives": [
+            "machinery"
+          ],
+          "cargo": [
+            "lumber_paper",
+            "construction",
+            "machinery"
+          ],
+          "source_note": "Read: GreenFirst Forest Products' Hearst sawmill at 67 Fontaine Drive, Hearst ON P0L 1N0 (GreenFirst contact page, https://greenfirst.ca/about-us/contact-us/, read 2026-12-09; Environmental Registry of Ontario notice 019-5127, a sawmill producing dimensional softwood lumber, decision 2023-11-28, https://ero.ontario.ca/notice/019-5127). Listed as licensed facility 3406, GreenFirst Forest Products (QC) Inc., Hearst, large sawmill, in the Ontario Ministry of Natural Resources, Ontario forest industry at a glance map (licensed facilities, 2026-09-09, https://ontario.ca/files/2026-09/mnr-ontario-forest-industry-at-a-glance-map-en-2026-09-09.pdf). Status: GreenFirst curtailed the mill from 22 December 2025 to 9 January 2026 (GreenFirst release, Business Wire, 2025-12-19); no later closure was found on 2026-12-09. Pin is the centre of OpenStreetMap way 240207699 (landuse=industrial, 51 ha, no name) on Fontaine Drive between the CanVec address nodes for 34 and 148 Fontaine Drive, OpenStreetMap planet 2026-11-30."
+        },
+        {
+          "name": "Columbia Forest Products Hearst Plywood Mill (225 Prince Street East)",
+          "type": "lumber_paper",
+          "lat": 49.68502,
+          "lon": -83.64989,
+          "ships": [
+            "lumber_paper",
+            "construction"
+          ],
+          "receives": [
+            "chemicals"
+          ],
+          "cargo": [
+            "lumber_paper",
+            "construction",
+            "chemicals"
+          ],
+          "source_note": "Read: Columbia Forest Products' Hearst mill (Levesque Plywood Limited) at 225 Prince Street, Hearst ON, decorative hardwood plywood (https://www.columbiaforestproducts.com/mills/hearst-mill, read 2026-12-09; Environmental Registry of Ontario, Levesque Plywood Limited air approval at 225 Prince Street East, decision 2023-01-25, https://ero.ontario.ca/node/9141). Listed as licensed facility 3404, Levesque Plywood Limited, Hearst, veneer, in the Ontario Ministry of Natural Resources, Ontario forest industry at a glance map (licensed facilities, 2026-09-09, https://ontario.ca/files/2026-09/mnr-ontario-forest-industry-at-a-glance-map-en-2026-09-09.pdf). Pin is the centre of OpenStreetMap way 240207952 (landuse=industrial, 17.6 ha, no name) on Prince Street east of the CanVec address node for 300 Prince Street, OpenStreetMap planet 2026-11-30. Receives resin and coatings as chemicals: assumed."
         }
       ],
       "lat": 49.69252,
@@ -12137,6 +12229,44 @@
           "lat": 49.40688,
           "lon": -82.42415,
           "source_note": "Industrial land on the Kapuskasing River at the town's paper mill site. Position read from OpenStreetMap way 653890623 (landuse=industrial, no name) in the OpenStreetMap planet file of 2026-11-16 (https://www.openstreetmap.org/way/653890623); OpenStreetMap names no freight facility in the town, so the name is descriptive and the kind is assumed."
+        },
+        {
+          "name": "GreenFirst Kapuskasing Sawmill (1 Government Road)",
+          "type": "lumber_paper",
+          "lat": 49.40688,
+          "lon": -82.42415,
+          "ships": [
+            "lumber_paper",
+            "construction"
+          ],
+          "receives": [
+            "machinery"
+          ],
+          "cargo": [
+            "lumber_paper",
+            "construction",
+            "machinery"
+          ],
+          "source_note": "Read: GreenFirst Forest Products' Kapuskasing sawmill at 1 Government Road, Kapuskasing ON P5N 2Y2 (GreenFirst contact page, https://greenfirst.ca/about-us/contact-us/, read 2026-12-09; Environmental Registry of Ontario, a sawmill producing dimensional softwood lumber, proposal posted 2026-02-17, https://ero.ontario.ca/node/15488). Listed as licensed facility 3521, GreenFirst Forest Products (QC) Inc., Kapuskasing, large sawmill, in the Ontario Ministry of Natural Resources, Ontario forest industry at a glance map (licensed facilities, 2026-09-09, https://ontario.ca/files/2026-09/mnr-ontario-forest-industry-at-a-glance-map-en-2026-09-09.pdf). Pin is the centre of OpenStreetMap way 653890623 (landuse=industrial, 254 ha, no name), the mill complex the sawmill shares with Kap Paper, OpenStreetMap planet 2026-11-30."
+        },
+        {
+          "name": "Kap Paper Mill (1 Government Road)",
+          "type": "lumber_paper",
+          "lat": 49.40895,
+          "lon": -82.42462,
+          "ships": [
+            "lumber_paper"
+          ],
+          "receives": [
+            "chemicals",
+            "bulk"
+          ],
+          "cargo": [
+            "lumber_paper",
+            "chemicals",
+            "bulk"
+          ],
+          "source_note": "Read: Kap Paper Inc., a thermo-mechanical pulping newsprint mill at 1 Government Road, Kapuskasing ON (Environmental Registry of Ontario notice, decision posted 2026-10-13, https://ero.ontario.ca/node/15485). Listed as licensed facility 3506, Kap Paper Inc., Kapuskasing, paper, in the Ontario Ministry of Natural Resources, Ontario forest industry at a glance map (licensed facilities, 2026-09-09, https://ontario.ca/files/2026-09/mnr-ontario-forest-industry-at-a-glance-map-en-2026-09-09.pdf). Status: the mill idled in late 2025 and was running and cash-positive in July 2026 (CTV News Northern Ontario, 2026-07-20, https://www.ctvnews.ca/northern-ontario/video/2026/07/20/kap-paper-mill-now-cashpositive-eyes-mdf-pivot/). Pin is the centre of OpenStreetMap way 313142419 (building=industrial, 55,100 square metres, no name) inside the mill complex, OpenStreetMap planet 2026-11-30. Receives lime and process chemicals: read from the same notice's list of emission sources (lime handling, liquid storage)."
         }
       ],
       "lat": 49.40688,
@@ -13581,7 +13711,7 @@
             "chemicals",
             "machinery"
           ],
-          "source_note": "Industrial land south of Thompson beside the Thompson Inco substation (way 132872863), the site of Vale's nickel mine and mill. Position read from OpenStreetMap way 132875554 (no name) in the OpenStreetMap planet file of 2026-11-16 (https://www.openstreetmap.org/way/132875554); OpenStreetMap does not name the site, so the name is descriptive and the kind is assumed."
+          "source_note": "Industrial land south of Thompson beside the Thompson Inco substation (way 132872863), the site of Vale's nickel mine and mill. Position read from OpenStreetMap way 132875554 (no name) in the OpenStreetMap planet file of 2026-11-16 (https://www.openstreetmap.org/way/132875554); OpenStreetMap does not name the site, so the name is descriptive and the kind is assumed. Status read 2026-12-09: Vale Base Metals runs the Thompson mine complex and formed a consortium in February 2026 to invest about $200 million in it (Department of Finance Canada, 'Government welcomes Canada Growth Fund investment in Thompson Nickel Mine', February 2026, https://www.canada.ca/en/department-finance/news/2026/02/government-welcomes-canada-growth-fund-investment-in-thompson-nickel-mine0.html); the OSM buildings named Mill (ways 132875620, 1457408290) sit beside the pin."
         },
         {
           "name": "CN Thompson Yard",
@@ -13598,6 +13728,25 @@
             "general"
           ],
           "source_note": "Canadian National rail yard at Thompson station (railway=rail, service=yard), the end of the Hudson Bay Railway's connection south. Position read from OpenStreetMap way 288604943 (no name) in the OpenStreetMap planet file of 2026-11-16 (https://www.openstreetmap.org/way/288604943); OpenStreetMap does not name the site, so the name is descriptive and the kind is assumed."
+        },
+        {
+          "name": "Gardewine Thompson Terminal (136 Hayes Road)",
+          "type": "cross_dock",
+          "lat": 55.72975,
+          "lon": -97.86913,
+          "ships": [
+            "general",
+            "retail"
+          ],
+          "receives": [
+            "general",
+            "retail"
+          ],
+          "cargo": [
+            "general",
+            "retail"
+          ],
+          "source_note": "Read: Gardewine's Thompson terminal at 136 Hayes Road, Thompson MB R8N 1M4 (Gardewine contact page, https://gardewine.com/contact-us/, read 2026-12-09). The address is not mapped. Pin is the centre of OpenStreetMap way 594828379 (building=transportation, 1,700 square metres, no name) on Hayes Road in the town's mixed industrial area, OpenStreetMap planet 2026-11-30; that this building is Gardewine's is ASSUMED from its kind and street. General freight and retail only."
         }
       ],
       "lat": 55.7172,

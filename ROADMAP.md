@@ -163,7 +163,10 @@ bookmarks usable.
 - [ ] (Found along the way) Six Florida legs named I-95 ride Florida's Turnpike for about 13 miles (West Palm Beach, Port St. Lucie, Coral Springs and Jacksonville to Miami and Palm Bay). The route is a reasonable truck choice; the label is what is wrong. Name the road the legs drive, or split the highway name where they change roads. On `feat/career-2.0` (2026-11-22, Florida and Georgia roads) Port Saint Lucie to Coral Springs and to Miami are renamed Florida's Turnpike, and West Palm Beach to Palm Bay is split at Port Saint Lucie with its southern piece on the Turnpike.
 - [ ] (Found along the way) Florida and Georgia roads (2026-11-22): billboards for the new legs, four tolls still unpriced, and seventeen long legs with no stop a tractor-trailer can use. Detail under "Florida and Georgia roads".
 - [ ] (Found along the way) Alabama, Mississippi and South Carolina roads (2026-11-23): billboards for the new legs, Grenada to Oxford off MS 7 for two posted bridges, and long legs with no stop a tractor-trailer can use. Detail under "Alabama, Mississippi and South Carolina roads".
-- [ ] (Found along the way, 2026-11-25) 60 US cities (all 36 towns of the missing roads pass, Alaska, Plattsburgh and Cape May among them) have no street chains in `data/facility_approaches.json`, so a player leaving one of their sites starts on the leg and a delivery comes in on the made-up 5 mile approach (driven with Facility streets on: Reading to Lancaster left Sealed Air onto US-222 and docked at Armstrong World Industries). The Canadian cities have chains since 2026-11-30 (next bullet). The builder was the Python `tools/build_facility_approaches.py`, deleted in a62d3e33; it is now `cargo tools facility-approaches`, with the street router, the yard-road rule and the street detail ported, but it routes Canadian cities only: the US run still needs the Census town boundaries read (the Canadian judge reads Statistics Canada's population centres) and the kept-chain matcher (`chain_match.py`) ported, since US rows carry chains from before the street detail. Its own small defect: the agent server's `start_at departure` fails from those cities, and the fallback it stages carries a generic load with the default destination type, so it calls a store a freight terminal.
+- [x] (Found along the way, 2026-11-25) 60 US cities had no street chains in `data/facility_approaches.json`. Since 2026-12-09 `cargo tools facility-approaches` routes the United States too: it reads the Census 2023 urban areas, or each state's incorporated places where `street_limits.json` keys the town limit to city limits, and it ports the kept-chain matcher (`chain_match.py`), so a turn-level row from before the street detail keeps its streets. A `--city` list picks the cities a run owns, and the run stops if any other city's row changes. Alaska is done: 60 rows, 21 with a street chain, Juneau and Ketchikan among them (rows of every other city: 0 changed). The agent server's `start_at departure` needs a shipper whose chain has two or more pieces: on 2026-12-09 that held in Anchorage and Seward, and never in Juneau or Ketchikan, which have no road out.
+- [ ] (Found along the way, 2026-12-09) The other 39 US cities of that list (140 sites: the missing roads towns, Plattsburgh, Cape May and the rest) still have no street chains. Run `cargo tools facility-approaches --country US --city ...` over a 2026 planet cut of their boxes, after a dry run of `facility-endpoints --curated-by-name` for them (its dry run on 2026-12-09 moved 86 rows by name, a few onto the wrong object before two fixes).
+- [ ] (Found along the way, 2026-12-09) `facility-endpoints` moves a hand-placed site onto the nearest object of its trade, which can be another business (Costco Anchorage onto Greatlands Food, Sourdough Express onto Sourdough Fuel). The `--curated-by-name` flag holds a curated site to an object with its own name or operator within a mile, else a labelled stand-in at its pin; Alaska used it. Re-run the 259 hand-placed Canadian sites with the flag in their own change and review what moves.
+- [ ] (Found along the way, 2026-12-09) Hearst and Kapuskasing each keep an older stand-in site ("Hearst Industrial Area", "Kapuskasing Mill Area") on the same pin as a real mill added that day, so a board can post a load from the stand-in instead of the mill. Replace each stand-in with the real mill, or drop it, and check the boards again.
 - [x] (Found along the way, 2026-11-30) Canadian street chains landed (2.0): of the 1,240 Canadian facilities, 437 stand at a real mapped site, and 320 of those now have a turn-by-turn street chain from the city (103 of the 150 cities have at least one), plus 620 chains from the ramp terminals a delivery can arrive at. Each street's limit is labelled: 633 miles read from a posted sign, 341 from the province's unposted default (in town or out, judged by Statistics Canada's 2021 population centres), 34 assumed past the driveway. The other 803 facilities sit on the city's representative spot and keep the made-up approach by design. Since 2026-12-01 (the matcher words and the re-sweep below): 445 at a real mapped site and 4 more whose mapped site is refused, 327 with a chain, 105 cities with at least one, 791 on the representative spot.
 - [ ] (Found along the way, 2026-11-30) 122 Canadian sites at a real mapped location have no chain (counts as of 2026-12-01): 72 because the roads at the site do not join the city's streets (a motorway, water or a closed road between, or the site was matched across town), 32 because the path is shorter than the playable floor, 7 over the search budget, 4 refused (the Abbotsford ramp and three Gatineau sites, in the re-sweep bullet below), 3 with a private yard road over a mile, 2 beyond 18 miles, 1 gated, 1 with no road near it. 45 cities have no chain at all. The disconnected ones are worth a look city by city.
 - [ ] (Found along the way, 2026-11-30) Street chains take the shortest path by miles, so a chain from a ramp can thread a run of residential streets where a truck would stay on the arterial (the Highway 410 exit 13 chain to the CN Brampton terminal names 24 streets; the chain to the Loblaws centre in Regina leaves Garnet Street for a 600 metre service road, 80 metres of Princess Street and another service road before Dewdney Avenue, driven 2026-12-01 and not checked against the map). True of the US chains too. Weighting by road class, or refusing residential streets mid-chain, is a design call for the owner.
@@ -5478,12 +5481,13 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       real ones: Coldfoot to Deadhorse (240) and Fairbanks to Coldfoot
       (238, with Yukon River Camp left out as summer-only). The fuel range
       warning names the 240 miles leaving Coldfoot (a test pins it).
-- [ ] (Found along the way) Tok–Haines Junction (291 mi) has fuel at Beaver
-      Creek, Burwash Landing and Destruction Bay but no place to take a
-      10-hour rest: no Yukon source says a highway rest area allows an
-      overnight stay, and one (Junction 37) is signed against it. A lodge
-      or motel open all winter at Beaver Creek or Destruction Bay is the
-      candidate.
+- [x] (Found along the way) Tok–Haines Junction (291 mi) has a 10-hour
+      stop (2026-12-09, stops third pass): the 1202 Motor Inn at Beaver
+      Creek and the Talbot Arm Motel at Destruction Bay, both open year
+      round with diesel by their listings (Travel Yukon, Bell's Alaska), now
+      offer a night. The longest stretch without one is 116 miles. Yukon
+      rest areas stay short stops: Yukon does not allow camping in the
+      highway right-of-way.
 - [ ] (Found along the way) The two Alaska sleep stops rest on 17 AAC
       05.045 (parking limited only by posted limits); their posted limits
       and winter plowing are assumed, not verified. Yukon River Camp's
@@ -5491,10 +5495,18 @@ branch. The older Phase A/B plan checklists are not a live completion list.
 - [ ] (Found along the way) The Alaska Highway sign sheet's six Tok-leg
       signs were renamed to the split legs at Haines Junction; the sheet is
       still not baked (placeholder copy).
-- [ ] (Found along the way) Spring weight notices were checked only for the
-      roads already listed. The Kenai Spur to Nikiski, the Steese to Fort
-      Knox, the Klondike and Haines highways and Knik-Goose Bay Road to Port
-      MacKenzie need the 2026 DOT&PF notices read.
+- [x] (Found along the way) Spring weight notices were checked only for the
+      roads already listed. Read 2026-12-09 from every 2026 Central, Northern
+      and Southcoast notice: Knik-Goose Bay Road to Port MacKenzie takes the
+      Mat-Su area-wide paved rate, 75 percent from 20 April to 8 June (CR
+      223441, CR 224048). The others get no window: the Kenai Spur past MP 5
+      is held at 100 percent, the Fort Knox leg leaves the Steese before the
+      85 percent stretch at MP 21, and the Southcoast notices restrict only
+      Kodiak roads, so the Klondike and Haines highways are never restricted.
+- [ ] (Found along the way) The Soldotna to Kenai leg carries the Kenai
+      Spur's 85 percent window for its whole length, but the notices restrict
+      only MP 0 to 5 at 85 percent; MP 5 onward is 100 percent. The model
+      holds one rate per leg.
 - [ ] (Found along the way) Alaska pays the driven road length now, a mile
       or two off the milepost reckoning on most roads (Glennallen–Palmer is
       140, mileposts say 145). Decide whether any leg should pay mileposts.
@@ -5677,12 +5689,16 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       miles now." Seen staging Fargo and Winnipeg starts. A real drive starts
       in its origin's country, so only the staging lever shows it.
 - [ ] (Found along the way) Highway 75 from Winnipeg to the border has no
-      stop with a lot to sleep in. A driver bound for the United States who
-      is short of hours at Winnipeg has nowhere to take the night before
-      Pembina.
-- [ ] (Found along the way) Unnamed truck lots take the name "Truck parking
-      near" the leg's end city, by the rule that named them, not a field of
-      their own. On I-29 at Pembina (exit 215) and on the Manitoba side of
+      stop with a lot to sleep in before the border itself. The only lots
+      are the four truck lots at Emerson and Pembina, 69 to 72 miles out
+      (named for those towns since 2026-12-09). Manitoba publishes no rule
+      on overnight stays at its rest areas, so none between was added.
+- [x] (Found along the way, fixed 2026-12-09) Unnamed truck lots took the
+      name "Truck parking near" the leg's end city. The rule lived in the
+      first West pass's curation script, not in the game or the tools, so
+      the nine wrong names were fixed in the West list by the nearest place
+      to each lot: Pembina (three), Emerson, North Portal, Oak Bluff,
+      Headingley, Nanton and Balgonie. Earlier text: On I-29 at Pembina (exit 215) and on the Manitoba side of
       the Winnipeg to Grand Forks leg, lots 60 miles from Winnipeg are
       called "Truck parking near Winnipeg". Rename by the nearest place when
       the stop names are next rebuilt.
@@ -5692,9 +5708,12 @@ branch. The older Phase A/B plan checklists are not a live completion list.
 - [ ] (Found along the way) The border weight's survey year is 2018, the
       last in the table. Recalibrate when Statistics Canada publishes a later
       year of the origin and destination survey.
-- [ ] (Found along the way) The new Alaska sites have no street chains, and
-      the two Deadhorse sites sit at the airport and the place centroid:
-      neither terminal has an OpenStreetMap object.
+- [ ] (Found along the way) The two Deadhorse sites sit at the airport and
+      the place centroid: neither terminal has an OpenStreetMap object (the
+      2026-11-30 planet maps no Carlile or Lynden building in Deadhorse, and
+      Carlile's page gives only "Deadhorse Airport"), so they keep the
+      representative approach. The other new Alaska sites have street
+      chains where their mapped object allows one (2026-12-09).
 - [ ] **Canadian daily rules.** Daily limits and daily off-duty
       requirements, Canadian split sleeper, adverse-driving extensions, and
       deferral are not modeled.
@@ -5801,6 +5820,8 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       Skagway.** Only the grocery stores could be sourced (Howser's IGA,
       Fairway Skagway); the Haines hardware store's page names no address,
       so it was left out, and flatbed freight to those towns has no dock.
+      Tried again 2026-12-09: Lutak Lumber is listed only on "Haines
+      Highway", with no number and no current status, so it stays out.
 - [ ] (Found along the way) **Ferry loads leave only on the Bellingham
       ships.** The day boats and the Aurora are 60 feet, under the loaded
       truck's 69, so no load rides a day boat between Haines and Skagway,
@@ -5859,15 +5880,15 @@ branch. The older Phase A/B plan checklists are not a live completion list.
 - [ ] (Found along the way) **Whitehorse to Juneau through Skagway.** A
       real run (road to Skagway, ship to Juneau), but ferry lanes join only
       US towns, so a Canadian town is never an end of one.
-- [ ] (Found along the way) **Facility streets for Juneau and Ketchikan.**
-      `cargo tools facility-approaches` routes Canadian towns only, so their
-      sites have a plain approach from the ferry terminal: the miles measured
-      along the OpenStreetMap roads, labelled derived, with the real road
-      name. The street chains wait on the US run of that tool (see the
-      60-city bullet above).
-- [ ] (Found along the way) **No building-supply receiver in Juneau.** The
-      hardware store pages tried gave no street address, so flatbed freight
-      into Juneau has no dock.
+- [x] (Found along the way) **Facility streets for Juneau and Ketchikan.**
+      Street chains since 2026-12-09 from the US run of
+      `cargo tools facility-approaches`: Alaska Glacier Seafoods, Fred Meyer,
+      Safeway and The Home Depot in Juneau, Madison Lumber and Safeway in
+      Ketchikan. Silver Bay Seafoods Ketchikan has no mapped object with its
+      name and keeps the plain approach.
+- [x] (Found along the way) **No building-supply receiver in Juneau.** The
+      Home Depot at 5201 Commercial Boulevard takes building materials and
+      lumber since 2026-12-09.
 - [ ] **Newfoundland ferry** (Marine Atlantic, North Sydney to Port aux
       Basques).
 - [ ] **Vancouver Island and Quebec ferries.**
@@ -5992,8 +6013,12 @@ branch. The older Phase A/B plan checklists are not a live completion list.
 - [ ] **Remaining corridor data work.** Refine the auto-profile
       Blaine–Surrey geometry for trucks; verify remaining Parks and Mat-Su
       fuel lots and any truck-parking capacity. Exact Deadhorse
-      Carlile, Valdez diesel, and Soldotna receive-only retail pins remain
-      unsupported; Colville's Deadhorse fuel station has no verified truck
+      Carlile and Soldotna receive-only retail pins remain unsupported
+      (Valdez diesel is read from OpenStreetMap since 2026-12-09: Tesoro and
+      the Marathon at Cap'n Joe's carry fuel:diesel=yes, the Marathon also
+      large_vehicles=yes; the Parks Highway's Sunshine Speedway lot at the
+      Talkeetna junction is tagged Large Vehicle Parking, and the Willow
+      Tesoro large_vehicles=yes); Colville's Deadhorse fuel station has no verified truck
       parking or tractor-trailer access record; Fort St. John–Fort Nelson
       still has placeholder
       speed profiles; Yukon River Camp truck-parking capacity is unverified,
@@ -6010,18 +6035,23 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       2024 archived directory page and the FAST lane page. The live CBSA
       directory has moved to a script-only site, so recheck the hours there
       when it can be read. Booth hours are data only; no port closes in game.
-- [ ] (Found along the way) The 33 Phase B3 freight and fuel endpoints
+- [x] (Found along the way) The 33 Phase B3 freight and fuel endpoints
       (Valdez, Kenai, Seward, Homer, Soldotna, Delta Junction, Coldfoot,
-      Deadhorse) have no `facility_approaches.json` chains yet; the last
-      approach bake predates them. Re-route them from the Alaska extract.
+      Deadhorse) had no `facility_approaches.json` rows. Routed 2026-12-09
+      from the 2026-11-30 Alaska cut: the refinery at Nikiski, Seward's Silver
+      Bay plant and railroad yard, and Valdez's Silver Bay plant have street
+      chains. The rest sit on a hand-placed pin with no mapped object, or a
+      fuel stop outside the routed kinds, and keep the representative
+      approach.
 - [ ] (Found along the way) The Dalton's 12% grade cap cites the BLM guide's
       "10% to 12%" steep grades; a surveyed profile should still replace the
       DEM-derived Atigun and mi 149 segments.
-- [ ] (Found along the way) Kenai's seafood plant carries its operating name,
-      Inlet Fish Producers; North Pacific Seafoods' current parent company is
-      unverified. Seward and Valdez seafood plant owners were verified as
-      Silver Bay Seafoods on 2026-10-07, but the OSM endpoint names still read
-      Icicle and Peter Pan until the next Alaska endpoint re-sweep.
+- [x] (Found along the way) Kenai's seafood plant carries its operating name,
+      Inlet Fish Producers. North Pacific Seafoods has been owned by the
+      Canadian Fishing Company since June 2021 (SeafoodNews, 2021-06-09). The
+      2026-12-09 Alaska re-sweep kept the Seward and Valdez endpoints on the
+      same mapped buildings, which OpenStreetMap still names Icicle and Peter
+      Pan; the player hears only the site's own name, Silver Bay Seafoods.
 - [x] (Found along the way) Yukon km/h speeds are rounded to the nearest 5 mph
       when baked. Fixed 2026-11-22: postings keep their km/h and convert
       exactly (100 reads 62, 90 reads 56); see the Canada tools pilot.
@@ -6088,10 +6118,12 @@ branch. The older Phase A/B plan checklists are not a live completion list.
 - [ ] (Found along the way) No spring weight-limit window covers the Dalton
       Highway (the 2026 notices transcribed name none), so a Deadhorse load
       meets a limit only on the Richardson or Parks approach.
-- [ ] (Found along the way) The Alcan legs in Canada carry no truck stops,
-      so the Canadian diesel price and the liter line at the pump cannot be
-      met on a drive yet (stops on northern legs are the Canada map tools
-      thread's work).
+- [x] (Found along the way) The Alcan legs in Canada carry no truck stops.
+      Stale, checked 2026-12-09: since the 2026-11-22 stops pass every Alcan
+      leg in Canada carries fuel (Fort St. John to Fort Nelson 5 stops,
+      Fort Nelson to Watson Lake 4, Watson Lake to Whitehorse 8, Whitehorse
+      to Haines Junction and on to Tok 7), so the Canadian pump is met on
+      a drive.
 - [x] (Found along the way) At a state, province or country line the hours
       rules line cut the crossing call mid-sentence (the north-of-60 line at
       the Yukon line, R2 drive, 2026-11-22). The order at a line is now a
@@ -6646,17 +6678,40 @@ whose `source` is not its own read, the hand-set rule `osm-speed-limits`
 already follows. The job runs on dev only; 2.0 widens the cut to Canada
 and Alaska after the merge.
 
-- [ ] Port the exits and ramps builder into `ff-tools`, both directions'
-      ramp ends, with the hand-set rule, and re-read the layer in the same
-      PR. Then lanes, then truck restrictions, on the same pattern.
-- [ ] `cargo tools osm-refresh`: the planet cut from osm-pds with the
-      planet date recorded as `--extract-date`, each layer tool dry-run
-      then `--write`, one commit per layer, `--layers` for a subset,
-      `index-world --check`, the `data_*` and `sim_*` tests, and a report
-      (records re-read and left alone with the reason, share of road
-      miles changed, the ten biggest changes by state, provenance ratio,
-      the leg to drive). No fixed change-share cutoff until a few months
-      of runs show a normal month.
+- [x] Port the exits and ramps builder into `ff-tools`, both directions'
+      ramp ends, with the hand-set rule. Checked 2026-12-09: `osm-exits`
+      reads both directions' ramp ends and keeps hand-set exits and ramp
+      facts; `osm-lanes` and `osm-restrictions` were ported on 2026-11-05.
+      `osm-lanes` keeps no hand-set record (it rewrites every leg's lane
+      pieces), and `osm-restrictions` keeps pins only through its ledger.
+- [x] `cargo tools osm-refresh` (2026-12-09): each layer tool dry-run then
+      `--write` over a given cut (`--cut`, a file or a cut folder whose
+      split parts it joins and checks), the planet date from
+      `--extract-date`, the cut's header or its README, one commit per
+      layer, `--layers` (monthly by default, `all`, or a list), each
+      corrections ledger re-applied and checked after its layer (a table,
+      so a new ledger is one row), `index-world --check`, the `data_*` and
+      `sim_*` tests with the slow sweeps, and the gate. `--dry-run` works
+      in a copy of `data/` and commits nothing. The gate compares the
+      source tree leg by leg with the one before and writes a report
+      (every flag, pins, change share, the ten biggest changes, the
+      provenance ratio, the leg to drive). Each flag ends `confirmed`,
+      `rejected` or `kept, no source` through `osm-refresh resolve`, a
+      state machine whose outcomes live in
+      `data/world_source/corrections/refresh_flags.jsonl`, so a rejected
+      reading does not flag again. The 10 mph drop, the two-lane drop and
+      the layer change share report only until three refreshes set their
+      bars. A failing `data_*` or `sim_*` test fails the run, and the
+      report prints its name and numbers. `data/ferries.json` is
+      hand-curated and checked untouched.
+- [ ] (Found along the way) What the refresh does not do yet: cut the
+      planet itself (it takes a cut; each cut's README has the osmium
+      recipe), run `osm-water` (add its row when PR 985 lands), run the check for
+      postings above the legal maximum (a named slot in its gate tests;
+      speed limit stage 3 brings the test and its cited table), run exits and restrictions through the command on a fresh cut (the
+      first dry run, 2026-12-09, covered speed limits and lanes only), and
+      check a sample of 2 to 5 mile low postings to measure what
+      the long-low flag misses (gate plan, Part 3).
 - [ ] Run it once by hand and review the report with the owner, then a
       monthly routine in the project runs it, drives one changed leg on
       the agent server with Facility streets off, and opens the PR against
@@ -6737,14 +6792,57 @@ a carrier slice (owner, 2026-10-26).
       (trucks accommodated, open year round); fuel from operator pages, the
       Government of Yukon fuel price survey and OSM. Glennallen to Tok,
       Delta Junction to Glennallen and Glennallen to Valdez still have no
-      mid-leg stop.
+      mid-leg stop. Checked 2026-12-09: Gakona Lodge is open June to Labor
+      Day only, Tonsina River Lodge and Meier's Lake Roadhouse name no
+      season, and Alaska DOT&PF's Richardson Highway page lists no rest
+      areas, so none was added. A wayside list from DOT&PF with winter
+      plowing would fill all three.
 - [ ] (Found along the way) A stop has no closed season, so seasonal and
       unconfirmed stops are left out: Contact Creek (diesel unconfirmed), Coal
       River (summer only), Buckinghorse River, Continental Divide and Yukon River Camp, and
       the seasonal BC rest areas. A `season` field the game honours would
       let them in for the months they are open.
+- [x] Stops, third pass over Canada and Alaska (2026-12-09): 18 BC
+      provincial rest areas with trucks accommodated and open year round,
+      the Moosomin truck rest area on Highway 1 in Saskatchewan (opened
+      2026-06-12), a night at the Beaver Creek and Destruction Bay motels on
+      the Alaska Highway. Ponton's burned station is off Highway 6. Legs
+      with a stretch over 150 miles without a 10-hour stop went from 43 to
+      36; the before and after tables and the
+      list of legs still without one are in
+      `/mnt/project-files/map-roadmap/brief-5/`.
+- [ ] (Found along the way) The Moosomin truck rest area is not in
+      OpenStreetMap; its position is derived from "14 km east of Moosomin"
+      in the province's weigh scale list and may be half a mile out. Its
+      overnight stay rests on its being truck parking with no posted limit.
+- [ ] (Found along the way) Fort St. John to Fort Nelson still runs 203
+      miles without a 10-hour stop. Sasquatch Crossing Lodge (historic mile
+      147) is open year round by Bell's Alaska Highway log, and
+      OpenStreetMap tags a large truck lot at the work camp beside it, but
+      no source says trucks may park at the lodge overnight, so it is not
+      on the map. A lodge page or listing that says so would add it.
+- [ ] (Found along the way) Legs still without a 10-hour stop inside 150
+      miles, longest first: Fairbanks to Coldfoot (Yukon River Camp, brief
+      4), Fort St. John to Fort Nelson, Grand Rapids to Thompson, Portage la Prairie to Yorkton, Thunder
+      Bay to Fort Frances westbound, Chibougamau to Val-d'Or, Coldfoot to
+      Deadhorse, Grande Prairie to Whitecourt, Fort Providence to
+      Yellowknife, Peterborough to Ottawa, Peace River to Slave Lake,
+      Regina to Saskatoon, Watson Lake to Whitehorse, Thunder Bay to
+      Duluth, Calgary to Golden, Ashern to Grand Rapids, Mont-Laurier to
+      Montreal, Saskatoon to Yorkton, Delta Junction to Glennallen,
+      Lethbridge to Cranbrook, Edmonton to Wandering River, Haines Junction
+      to Haines and Anchorage to Soldotna. The common reason: Alberta,
+      Saskatchewan, Manitoba, Yukon and Quebec publish no rule that lets a
+      truck stay the night at a rest area, and the town stations and
+      lodges on those roads name no truck parking or winter season.
+- [ ] (Found along the way) A stop that is a motel, such as the Talbot
+      Arm Motel at Destruction Bay, offers a night in the lot, not a room:
+      the motel row appears only when the lot is full or has no sleeper
+      spot. A `motel` action would let these stops sell the room.
 - [ ] (Found along the way) Yukon rest areas come from OSM: 511 Yukon's
-      rest-area feed needs a developer key.
+      rest-area feed needs a developer key. They are short stops only:
+      Yukon does not allow camping in the highway right-of-way
+      (yukon.ca, "Camp on public land", read 2026-12-09).
 - [x] Truck access at the Alaska Highway lodges and the Yukon and Alaska
       town stations (2026-11-22): each fuel stop in the list now says how
       its access was decided (`vehicle_access_basis`), and the load-time
@@ -6816,12 +6914,17 @@ a carrier slice (owner, 2026-10-26).
       Needs coastline and water areas in the extract the village tool
       reads, and a check that the line from the road to the place crosses
       water.
-- [ ] (Found along the way) Simonson Travel Center (Grand Forks) is in the
-      West list and within reach of two North Dakota legs it was never
-      placed on; a run without `--only` adds it there.
+- [x] (Found along the way) Simonson Travel Center (Grand Forks) is placed
+      on Devils Lake to Grand Forks and Grand Forks to Fargo (2026-12-09),
+      the two North Dakota legs it was within reach of.
 - [ ] (Found along the way) Read truck access for the 24 assumed northern
       fuel stops: an operator answer or a listing per stop turns each into
-      a reading (`osm-stops` prints the read to assumed count).
+      a reading (`osm-stops` prints the read to assumed count). 2026-12-09:
+      11 are read now (nine from OpenStreetMap's large_vehicles=yes tag,
+      Beaver Creek from Travel Yukon, Destruction Bay from both), and 13
+      stay assumed: Shepherd's Inn, Toad River Lodge, Jake's Corner, Silver
+      Fox Roadhouse, Eureka Lodge, Salcha, Girdwood, Cooper Landing,
+      Sterling, Ninilchik, Anchor Point, Chetwynd and McLeod Lake.
 - [x] The stop menu follows the stop's actions (2026-11-22): a stop that
       neither parks nor takes a break (a cardlock, a lone pump) offers no
       lot sleep and no motel. In the US this changes 2 stops, both
@@ -6848,7 +6951,14 @@ a carrier slice (owner, 2026-10-26).
       inside 150 miles, because town stations have no reading of truck
       access and Prairie rest areas have no source for an overnight stay.
       Operator pages and the provincial rest area rules would fill them.
-      Every link over 200 miles has fuel and a 10-hour stop.
+      2026-12-09: 18 BC rest areas from the province's open data (trucks
+      accommodated, open year round) fill Cranbrook to Golden (Coys Hill,
+      Spillimacheen) and add Kicking Horse and Ten Mile Hill near Golden,
+      Elko Junction and Ingham on Highway 3, and the southern BC links.
+      Still thin: Calgary to Golden (Kicking Horse is 156 miles from
+      Calgary), Lethbridge to Cranbrook (151), Grande Prairie to Whitecourt
+      and Regina to Saskatoon. No Alberta source allows a night at a rest
+      area; its 18 planned commercial safety rest areas are not open.
 - [ ] (Found along the way) Three West stops are assumed, not read:
       Churchbridge and Foam Lake rest areas as overnight stops, and the
       position of the Whitewood Co-op cardlock. Each says so in its source.
@@ -6915,7 +7025,13 @@ a carrier slice (owner, 2026-10-26).
       Welcome to Canada." and "Delivery complete." Transcripts in
       `map-roadmap/brief-3/drives/`.
 - [ ] (Found along the way) Shipping containers are hooked on a flatbed or
-      a dry van at the Surrey and Bellingham terminals.
+      a dry van at the Surrey and Bellingham terminals. The cause, found
+      2026-12-09: the game has no chassis trailer, so container cargo hitches
+      a dry van or a flatbed at every site that handles it (72 sites in 59
+      cities by name, plus every port and intermodal yard by its kind), and
+      the load card's equipment for port containers says "intermodal
+      container chassis" while the trailer hitched is a flatbed. A chassis
+      trailer is a new feature for the owner to decide.
 - [x] Canadian carriers and home bases, and loads inside Canada for them:
       the next dispatch slice after loads across the border. Carriers, home
       bases and their boards built 2026-11-25 on the shared lane table, with
@@ -6925,7 +7041,11 @@ a carrier slice (owner, 2026-10-26).
       port are not modeled, so hazmat stays off Canadian lanes for now.
 - [ ] (Found along the way) Canadian shippers outside Surrey: the Peace
       River towns, Fort Nelson and Watson Lake receive freight but ship none
-      yet; Prince George (Bandstra's terminal, the CN intermodal terminal)
+      yet. Checked 2026-12-09 for Fort Nelson and Watson Lake: Cryopeak's
+      LNG plant in Fort Nelson operates, but no source gives its position,
+      and the Peak Renewables pellet plant is still proposed; nothing in
+      Watson Lake ships by truck. The Peace River towns were set aside for a
+      later pass; Prince George (Bandstra's terminal, the CN intermodal terminal)
       and Whitehorse (Kilrich, Raven ReCentre) ship since 2026-11-25 (the Northwood pulp mill closed in
       2026). Until each has a verified sawmill, cross-dock or fuel
       terminal, a company driver there is sent on empty to the nearest city
@@ -6982,10 +7102,13 @@ a carrier slice (owner, 2026-10-26).
       is derived from its being on the truck rest area list; no posted
       time limit was read. A ministry statement on overnight stays would
       make it a reading. Quebec haltes offer a break only for the same
-      reason.
+      reason. Checked 2026-12-09: 511 Ontario's truck and bus page calls
+      them "safe places for truck and bus drivers to stop and rest" and
+      names no time limit, which still falls short of a stated rule.
 - [ ] (Found along the way) After the second pass, 70 of 103 Ontario
       legs and 26 of 44 Quebec legs have a stop (about 1,600 and 1,300
-      miles without one). Still empty both ways: Longlac to Nipigon,
+      miles without one; unchanged by the 2026-12-09 third pass, which
+      worked the longer gaps first). Still empty both ways: Longlac to Nipigon,
       Ottawa to Pembroke, North Bay to Sudbury, Dryden to Ignace, Hearst
       to Kapuskasing, Temiskaming Shores to Rouyn-Noranda, Rouyn-Noranda
       to Val-d'Or, and Gatineau to Montreal; empty one way where the only
@@ -7069,12 +7192,20 @@ a carrier slice (owner, 2026-10-26).
       Marie International Bridge, whose toll is the published five-axle
       rate both ways. Stops from `docs/stops/northern-ontario.json`.
       Report: `career-2.0-alpha/corridor-3-report.md`.
-- [ ] (Found along the way) Kenora, Hearst and Kapuskasing have no named
-      freight site in OpenStreetMap; each uses its unnamed industrial land.
-      The Hearst and Kapuskasing sawmills and mill, Thunder Bay's grain
-      elevators and the Marathon gold mine want real locations.
-- [ ] (Found along the way) Timmins to Sudbury (183 miles on 144) has fuel
-      at Gogama but no 10-hour stop with a source; eight northern Ontario
+- [x] (Found along the way) Kenora, Hearst and Kapuskasing had no named
+      freight site. Since 2026-12-09, each ships from its real mills, checked
+      against Ontario's licensed facility list of 2026-09-09: Weyerhaeuser's
+      TimberStrand mill and Gardewine's terminal in Kenora, GreenFirst's
+      sawmill and Columbia Forest Products' plywood mill in Hearst,
+      GreenFirst's sawmill and Kap Paper in Kapuskasing. Thompson gained
+      Gardewine's terminal. The towns keep their stamped template sites.
+- [ ] (Found along the way) Thunder Bay's grain elevators and the Marathon
+      gold mine (Hemlo) still want real locations.
+- [x] (Found along the way) Timmins to Sudbury (183 miles on 144) has fuel
+      at Gogama and, checked 2026-12-09, three 10-hour stops from 511
+      Ontario placed by the Ontario second pass (the Watershed truck rest
+      at Gogama, the Highway 144 lay-by and the load check north of
+      Cartier). Earlier text: no 10-hour stop with a source; eight northern Ontario
       stops are town stations or unnamed rest areas with truck access
       assumed. Ontario's rest area rules and operator pages would read them.
 - [ ] (Found along the way) Not built in the first pass: Fort Frances to
@@ -7172,8 +7303,12 @@ a carrier slice (owner, 2026-10-26).
       `career-2.0-alpha/corridor-5-east-report.md`.
 - [ ] (Found along the way) Highway 6 has fuel but no 10-hour stop with a
       source: Ashern to Grand Rapids (155 miles) and Grand Rapids to
-      Thompson (204) have only town stations, Ponton and the Wabowden
-      cardlock. Quebec's rest areas on 113, 167, 172 and 138 are the 10-hour
+      Thompson (204) have only town stations and the Wabowden cardlock.
+      The Ponton service station burned in 2018 (CTV, CBC) and was taken
+      off the map on 2026-12-09, so Grand Rapids to Thompson has one
+      diesel, at Wabowden, 137 miles in. CBC names an unsigned truck
+      pull-off between Grand Rapids and Ponton and the Devil's Lake rest
+      area; Manitoba publishes no rule on overnight stays at either. Quebec's rest areas on 113, 167, 172 and 138 are the 10-hour
       stops, with truck parking and overnight stays assumed. Every stop's
       truck access on this corridor is assumed.
 - [ ] (Found along the way) Not built in the first pass: Route 138 east of

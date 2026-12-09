@@ -24,7 +24,10 @@ fn test_local_geometry_data_covers_supported_map() {
     assert!(decision.contains("OpenRouteService driving-hgv"));
     assert!(decision.contains("not ORS-certified HGV routes"));
     // The 1240 Canadian facilities (2.0) added 1240 estimated rows, no turn-level.
-    assert_eq!(coverage["targets"], 7384);
+    // The 2026-12-09 Alaska run and the eight sourced northern sites added 66
+    // more estimated rows (Alaska's turn-level chains live in
+    // facility_approaches.json).
+    assert_eq!(coverage["targets"], 7450);
     // 1077, not the 1076 this pinned before the 2026-08-25 re-bake. The
     // shipped file predated a builder fix and had never been regenerated, so
     // one city service -- the Jonesboro garage -- was still carrying the
@@ -35,15 +38,15 @@ fn test_local_geometry_data_covers_supported_map() {
     // (`tests/test_local_geometry.py`) moved with the re-bake; this port was
     // written from the pre-re-bake numbers and did not.
     assert_eq!(coverage["turn_level"], 1077);
-    assert_eq!(coverage["fallback"], 6307);
-    assert_eq!(coverage["estimated"], 6307);
+    assert_eq!(coverage["fallback"], 6373);
+    assert_eq!(coverage["estimated"], 6373);
     assert_eq!(
         coverage["by_type"]["city_service"],
         serde_json::json!({"estimated": 792, "fallback": 792, "total": 1869, "turn_level": 1077})
     );
     assert_eq!(
         coverage["by_type"]["facility"],
-        serde_json::json!({"estimated": 5515, "fallback": 5515, "total": 5515, "turn_level": 0})
+        serde_json::json!({"estimated": 5581, "fallback": 5581, "total": 5581, "turn_level": 0})
     );
 
     // The coverage block records the sweep's own inventory; the map has grown

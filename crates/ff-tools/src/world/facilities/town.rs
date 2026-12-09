@@ -61,6 +61,14 @@ const PRJ_PINS: [(&str, f64); 6] = [
 /// fixture.
 pub trait TownJudge {
     fn in_town(&self, lat: f64, lon: f64) -> bool;
+    /// The same question where the statute that applies depends on the state
+    /// or province (`state` is its full name): a United States code keys its
+    /// in-town limit on either a built-up district or the corporate limits.
+    /// A judge with one boundary for every state answers [`Self::in_town`].
+    fn in_town_in(&self, state: &str, lat: f64, lon: f64) -> bool {
+        let _ = state;
+        self.in_town(lat, lon)
+    }
     /// What the boundary is, for the layer's `generated` block.
     fn source_text(&self) -> &str;
 }
@@ -133,7 +141,7 @@ pub fn lcc_3347_to_lonlat(x: f64, y: f64) -> (f64, f64) {
     Lcc::statcan().inverse(x, y)
 }
 
-type Ring = Vec<(f64, f64)>;
+pub(super) type Ring = Vec<(f64, f64)>;
 
 struct Shape {
     /// West, south, east, north, degrees.
@@ -142,7 +150,7 @@ struct Shape {
 }
 
 /// Polygons under a bounding-box grid, coordinates in (lon, lat) degrees.
-struct Layer {
+pub(super) struct Layer {
     shapes: Vec<Shape>,
     grid: HashMap<(i32, i32), Vec<u32>>,
 }
@@ -152,7 +160,7 @@ fn cell(v: f64) -> i32 {
 }
 
 impl Layer {
-    fn new(polygons: Vec<Vec<Ring>>) -> Self {
+    pub(super) fn new(polygons: Vec<Vec<Ring>>) -> Self {
         let mut layer = Layer {
             shapes: Vec::new(),
             grid: HashMap::new(),
@@ -186,7 +194,7 @@ impl Layer {
         layer
     }
 
-    fn contains(&self, lat: f64, lon: f64) -> bool {
+    pub(super) fn contains(&self, lat: f64, lon: f64) -> bool {
         let Some(candidates) = self.grid.get(&(cell(lon), cell(lat))) else {
             return false;
         };
@@ -231,7 +239,10 @@ fn f64_le(data: &[u8], at: usize) -> Option<f64> {
 /// through `project`. Polygon, PolygonZ and PolygonM share the layout read
 /// here (their Z and M blocks follow the points); a null shape gives no
 /// rings; any other shape type is refused.
-fn shp_polygons(data: &[u8], project: impl Fn(f64, f64) -> (f64, f64)) -> Result<Vec<Vec<Ring>>> {
+pub(super) fn shp_polygons(
+    data: &[u8],
+    project: impl Fn(f64, f64) -> (f64, f64),
+) -> Result<Vec<Vec<Ring>>> {
     const TRUNCATED: &str = "the shapefile ends inside a record";
     if data.len() < 100 || i32_be(data, 0) != Some(9994) {
         return Err("not an ESRI shapefile".into());
