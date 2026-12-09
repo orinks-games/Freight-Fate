@@ -16,6 +16,10 @@
 
 ### Added
 
+- **Newfoundland is on the map.** Marine Atlantic ferries sail from North Sydney to Port aux Basques all year and to Argentia in summer.
+- **Eight Newfoundland towns line the Trans-Canada Highway.** Loads run from Port aux Basques to St. John's.
+- **Canadian ferry fares are spoken in Canadian dollars.** The US dollar amount follows.
+- **A Canadian ferry crossing over 5 hours goes in the logbook as sleeper berth.** Under US rules a crossing stays off duty.
 - **Kenora, Hearst and Kapuskasing have their real mills.** Weyerhaeuser, GreenFirst, Columbia Forest Products and Kap Paper ship from level 2.
 - **Gardewine's terminals in Kenora and Thompson now post general freight.**
 - **The Home Depot in Juneau now takes building materials and lumber.**

@@ -5861,8 +5861,25 @@ branch. The older Phase A/B plan checklists are not a live completion list.
 - [x] (Found along the way) **No building-supply receiver in Juneau.** The
       Home Depot at 5201 Commercial Boulevard takes building materials and
       lumber since 2026-12-09.
-- [ ] **Newfoundland ferry** (Marine Atlantic, North Sydney to Port aux
-      Basques).
+- [x] **Newfoundland ferry** (2026-12-09). Marine Atlantic sails North
+      Sydney to Port aux Basques all year and to Argentia from June 19 to
+      October 3, fares in Canadian dollars. Eight island towns (Port aux
+      Basques, Corner Brook, Deer Lake, Grand Falls-Windsor, Gander,
+      Clarenville, St. John's, Argentia) and 16 legs on the Trans-Canada
+      Highway and the Argentia road, Newfoundland Time at UTC-3:30 by
+      position, and the island's climate row read at Gander. No carrier
+      hires on the island. Route 510 and the Blanc-Sablon ferry are a
+      report only (map roadmap files, brief 11).
+- [ ] (Found along the way) **Newfoundland side roads.** The Burin and
+      Bonavista peninsulas and the Northern Peninsula (Route 430 to St.
+      Barbe and the Blanc-Sablon ferry) are not on the map.
+- [ ] (Found along the way) **Re-read the Newfoundland speed limits** with
+      `osm-speed-limits` once its sampler reads between the road line's
+      points. The island's legs were read with the old sampler.
+- [ ] (Found along the way) **Marine Atlantic's restricted sailings.** Some
+      06:30 and 17:45 sailings take commercial or dangerous-goods traffic
+      only, and December 24 to 26 run fewer sailings; the game treats every
+      stored sailing as open to any truck.
 - [x] **Ferries for more than one operator** (2026-12-09). `data/ferries.json`
       holds a list of operators, each with its own ports, currency, limits,
       freight rule and routes. Fares may be length bands or a base plus a

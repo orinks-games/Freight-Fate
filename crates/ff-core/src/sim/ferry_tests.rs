@@ -472,3 +472,18 @@ fn a_crossing_over_five_hours_under_canadian_rules_is_sleeper_berth() {
     assert_eq!(PassageDuty::SleeperBerth.key(), "sleeper_berth");
     assert_eq!(PassageDuty::OffDuty.key(), "off_duty");
 }
+
+#[test]
+fn a_passage_is_logged_by_the_rules_where_it_boards() {
+    // North Sydney is in Nova Scotia: the 7-hour Marine Atlantic crossing
+    // is sleeper berth whatever the logbook last ran under. Bellingham is
+    // in Washington: its passage stays off duty.
+    let world = get_world();
+    let clock = FerryClock::CAREER;
+    let nsy = sailing_on("NSY", "PAB", 0.0, clock);
+    assert!(boarding_rules(world, data(), &nsy).is_canadian());
+    assert_eq!(sailing_duty(world, data(), &nsy), PassageDuty::SleeperBerth);
+    let bel = sailing_on("BEL", "HNS", 0.0, clock);
+    assert_eq!(boarding_rules(world, data(), &bel), HosRules::Us);
+    assert_eq!(sailing_duty(world, data(), &bel), PassageDuty::OffDuty);
+}
