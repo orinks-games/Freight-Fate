@@ -87,9 +87,9 @@ impl Menu for MainMenuState {
             }
         }
         ctx.update_music_rotation(dt);
-        // The last run never quit: ask once, before the update prompt can
+        // The last run crashed: ask once, before the update prompt can
         // land on top of the question.
-        if ctx.crash_offer_pending {
+        if ctx.crash_offer_pending && crate::problem_reports::ready_to_offer_crash_report() {
             ctx.crash_offer_pending = false;
             if ctx.settings.crash_report_offer {
                 ctx.push_state(CrashReportOfferState::new());

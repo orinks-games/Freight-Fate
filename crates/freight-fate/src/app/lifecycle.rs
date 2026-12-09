@@ -33,25 +33,18 @@ const ON_SCREEN_POLL: Duration = Duration::from_millis(50);
 /// (prewarming) and the first screen was read to nobody.
 const FIRST_SCREEN_FRESH: Duration = Duration::from_secs(2);
 
-/// At boot, after [`native::install`]: an app started out of view (iOS
-/// prewarming) is not tracked for problem reports until it comes forward,
-/// because iOS can suspend and end it there without a notification. An
-/// earlier crash not yet offered keeps its marker, so a launch iOS discards
-/// unseen still leaves the offer for the next one.
+/// At boot, after installing the iOS lifecycle bridge: record a launch
+/// out of sight so the first screen can be read on activation.
+#[cfg(target_os = "ios")]
 pub(crate) fn note_launch_place() {
     if native::seen_on_screen() {
         return;
     }
     let _ = LAUNCHED_OUT_OF_SIGHT.set(Instant::now());
-    if crate::problem_reports::crash_offer_pending() {
-        log::info!("app lifecycle: started out of view; the earlier crash stays marked");
-        return;
-    }
-    log::info!("app lifecycle: started out of view; the run is tracked once it is on screen");
-    crate::problem_reports::end_session();
+    log::info!("app lifecycle: started out of view");
 }
 
-/// Where a new game's lifecycle starts, as [`note_launch_place`] found it.
+/// Where a new game's lifecycle starts, including an out-of-view iOS launch.
 pub(crate) fn at_launch() -> AppLifecycle {
     if LAUNCHED_OUT_OF_SIGHT.get().is_some() {
         AppLifecycle::launching()
@@ -212,8 +205,12 @@ impl App {
                 self.save_for_background(BackgroundSaveKind::Transition);
             }
             AppAction::RestoreStopSave => self.restore_stop_save(),
-            AppAction::EndReportSession => crate::problem_reports::end_session(),
+            AppAction::EndReportSession => {
+                #[cfg(not(target_os = "ios"))]
+                crate::problem_reports::end_session();
+            }
             AppAction::ResumeReportSession => {
+                #[cfg(not(target_os = "ios"))]
                 crate::problem_reports::resume_session(&ff_core::settings::data_dir());
             }
             AppAction::WakeAudio => wake_sound(),
@@ -346,7 +343,6 @@ pub(crate) mod native {
 
     extern "C" {
         fn ff_lifecycle_install(
-            terminating: extern "C" fn(),
             sound_event: extern "C" fn(i32) -> i32,
             sound_held: extern "C" fn() -> i32,
         );
@@ -354,12 +350,6 @@ pub(crate) mod native {
         fn ff_lifecycle_background_saved();
         fn ff_lifecycle_wake_audio() -> i32;
         fn ff_lifecycle_seen() -> i32;
-    }
-
-    extern "C" fn terminating() {
-        // The app is ended from the foreground (rare on iOS); nothing runs
-        // after this returns, so the run is marked as ended here.
-        crate::problem_reports::end_session();
     }
 
     extern "C" fn sound_event(code: i32) -> i32 {
@@ -406,7 +396,7 @@ pub(crate) mod native {
     pub(crate) fn install() {
         // SAFETY: called once on the main thread before the game loop; UIKit
         // keeps the function pointer for the life of the app.
-        unsafe { ff_lifecycle_install(terminating, sound_event, sound_held_for_native) };
+        unsafe { ff_lifecycle_install(sound_event, sound_held_for_native) };
     }
 
     /// The next queued sound-session event.

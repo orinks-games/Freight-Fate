@@ -175,7 +175,7 @@ pub struct GameContext {
     /// The co-driver's logbook counters a sandbox scenario asked for, put
     /// on the next co-driver paired for a load. `None` in the shipped game.
     pub playtest_co_driver_hos: Option<crate::playtest::scenario::CoDriverHos>,
-    /// The last run ended without quitting and the main menu has not asked
+    /// A previous run crashed and the main menu has not asked
     /// about it yet (`problem_reports::take_crash_offer`, read once when the
     /// app is built). The menu clears it when it asks, or when the player
     /// turned the question off.

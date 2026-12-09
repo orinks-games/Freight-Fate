@@ -1409,6 +1409,7 @@ impl App {
         #[cfg(windows)]
         log::info!("Window close requested");
         if crate::device::phone() {
+            #[cfg(not(target_os = "ios"))]
             crate::problem_reports::end_session();
             self.ctx.running = false;
             return;
@@ -2073,16 +2074,18 @@ pub fn main_with(options: CliOptions) -> i32 {
     // Before anything is read from the game folder: an update stopped
     // part-way is put back first (the main menu says so).
     crate::updater::note_interrupted_update();
-    // The crash marker: set now, cleared on the way out, so a run that
-    // ends any other way is offered as a report next time.
+    // Check for a previous crash and start tracking this run.
     crate::problem_reports::begin_session(&ff_core::settings::data_dir());
     // Before the audio engine opens: the sound session plays through the
     // silent switch, mixes with other apps' sound, and its interruptions
     // reach the loop.
     #[cfg(target_os = "ios")]
-    lifecycle::native::install();
-    lifecycle::note_launch_place();
+    {
+        lifecycle::native::install();
+        lifecycle::note_launch_place();
+    }
     let code = run_game(&options);
+    #[cfg(not(target_os = "ios"))]
     crate::problem_reports::end_session();
     guard.release();
     boot_timing::mark("quit: done");
@@ -2093,13 +2096,11 @@ fn run_game(options: &CliOptions) -> i32 {
     let max_frames = options.smoke.then_some(5);
     if options.smoke {
         if let Err(e) = smoke_checks() {
-            log::error!("Fatal error: {e}");
-            return 1;
+            return fatal_startup_error(e);
         }
         if options.headless {
             if let Err(e) = smoke_audio_checks() {
-                log::error!("Fatal error: {e}");
-                return 1;
+                return fatal_startup_error(e);
             }
         }
         boot_timing::mark("smoke checks");
@@ -2110,10 +2111,7 @@ fn run_game(options: &CliOptions) -> i32 {
         } else {
             match App::new() {
                 Ok(app) => app,
-                Err(e) => {
-                    log::error!("Fatal error: {e}");
-                    return 1;
-                }
+                Err(e) => return fatal_startup_error(e),
             }
         };
         app.run(max_frames);
@@ -2122,10 +2120,21 @@ fn run_game(options: &CliOptions) -> i32 {
     match result {
         Ok(code) => code,
         Err(_) => {
+            // The hook logs the panic. Only record it as a crash once it
+            // escapes the game: SDL can recover from a panic in its pump.
+            #[cfg(target_os = "ios")]
+            crate::problem_reports::record_ios_crash(crate::problem_reports::IosCrash::Panic);
             log::error!("Fatal error");
             1
         }
     }
+}
+
+fn fatal_startup_error(error: impl std::fmt::Display) -> i32 {
+    #[cfg(target_os = "ios")]
+    crate::problem_reports::record_ios_crash(crate::problem_reports::IosCrash::FatalError);
+    log::error!("Fatal error: {error}");
+    1
 }
 
 #[cfg(test)]

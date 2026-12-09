@@ -146,6 +146,8 @@ fn build_ios_bridge() {
         "ios/ff_lifecycle.m",
         "ios/ff_orientation.m",
     ];
+    let crash_signal = "ios/ff_crash_signal.c";
+    println!("cargo:rerun-if-changed={crash_signal}");
     for source in sources {
         println!("cargo:rerun-if-changed={source}");
     }
@@ -157,6 +159,9 @@ fn build_ios_bridge() {
         .flag("-fobjc-arc")
         .flag("-fmodules")
         .compile("ff_touch");
+    cc::Build::new()
+        .file(crash_signal)
+        .compile("ff_crash_signal");
 }
 
 /// Link clang's own runtime for iOS. SDL2's and Prism's `@available` checks
