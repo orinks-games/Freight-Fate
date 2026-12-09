@@ -97,6 +97,11 @@ const NOAA: &str = "NOAA NCEI U.S. Climate Normals 1991-2020, monthly \
 const ECCC: &str = "Environment and Climate Change Canada, Canadian Climate \
                     Normals 1991-2020 (climate.weather.gc.ca)";
 
+/// Gander's normals, as the same API serves them (1981-2010).
+const ECCC_1981_GANDER: &str = "Environment and Climate Change Canada, Canadian \
+                                Climate Normals 1981-2010 (api.weather.gc.ca, \
+                                collection climate-normals, read 2026-12-09)";
+
 /// Thompson's and La Grande Riviere's normals: the Meteorological Service's
 /// API serves the 1981-2010 period for these stations, not 1991-2020
 /// (La Grande Riviere read 2026-12-09).
@@ -279,9 +284,19 @@ pub const NORTHERN_STATIONS: &[StationNormals] = &[
         january: f(-9.2, -5.0, -13.5),
         july: f(21.7, 26.7, 16.7),
     },
-    // New Brunswick, Nova Scotia, Prince Edward Island and the island of
-    // Newfoundland: Moncton (January -8.4), Fredericton (-9.2), Halifax
-    // (-5.7), Gander (-6.6), St. John's (-4.2).
+    // The island of Newfoundland, read at Gander on the TCH's middle: July
+    // runs 3 C cooler than Charlottetown, January near it. St. John's reads
+    // January -4.2 and Corner Brook milder than Gander.
+    StationNormals {
+        key: "newfoundland_island",
+        station: "Gander Int'l A (8401700)",
+        source: ECCC_1981_GANDER,
+        unit: NormalsUnit::Celsius,
+        january: f(-7.1, -3.1, -11.0),
+        july: f(16.3, 21.6, 11.0),
+    },
+    // New Brunswick, Nova Scotia and Prince Edward Island: Moncton (January
+    // -8.4), Fredericton (-9.2), Halifax (-5.7).
     StationNormals {
         key: "atlantic_canada",
         station: "Charlottetown A (8300300)",
@@ -407,7 +422,7 @@ pub fn climate_region(state: &str, lat: f64, lon: f64) -> Result<&'static str, D
             } else if lat >= 51.7 {
                 "northern_forest_east" // Lake Melville, Goose Bay
             } else {
-                "atlantic_canada"
+                "newfoundland_island"
             }
         }
         "NB" | "NS" | "PE" => "atlantic_canada",

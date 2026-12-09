@@ -37,6 +37,13 @@ pub const ATLANTIC: TimeZone = TimeZone {
     name: "Atlantic Time",
     offset_h: 1.0,
 };
+/// The island of Newfoundland and Labrador's southeast coast: half an hour
+/// ahead of Atlantic.
+pub const NEWFOUNDLAND: TimeZone = TimeZone {
+    key: "newfoundland",
+    name: "Newfoundland Time",
+    offset_h: 1.5,
+};
 pub const EASTERN: TimeZone = TimeZone {
     key: "eastern",
     name: "Eastern Time",
@@ -69,9 +76,16 @@ pub const HAWAII: TimeZone = TimeZone {
 };
 
 /// Every zone, in the order the Python `ZONES` dict listed them, then the
-/// Canadian zone the Python game never reached.
-pub const ZONES: [TimeZone; 7] = [
-    EASTERN, CENTRAL, MOUNTAIN, PACIFIC, ALASKA, HAWAII, ATLANTIC,
+/// Canadian zones the Python game never reached.
+pub const ZONES: [TimeZone; 8] = [
+    EASTERN,
+    CENTRAL,
+    MOUNTAIN,
+    PACIFIC,
+    ALASKA,
+    HAWAII,
+    ATLANTIC,
+    NEWFOUNDLAND,
 ];
 
 /// `ZONES[key]`.
@@ -270,14 +284,18 @@ fn ontario(_lat: f64, lon: f64) -> TimeZone {
     }
 }
 
-/// Newfoundland and Labrador: Labrador keeps Atlantic time from Black
-/// Tickle north and west, which is every town the map reaches (Labrador
-/// City, Churchill Falls, Happy Valley-Goose Bay). The island of
-/// Newfoundland and Labrador's southeast coast keep UTC-3:30; no road on
-/// the map reaches them yet, so the half hour is not modelled. When one
-/// does, it is a position test here.
-fn newfoundland_and_labrador(_lat: f64, _lon: f64) -> TimeZone {
-    ATLANTIC
+/// Newfoundland and Labrador. The island keeps Newfoundland Time, and so
+/// does Labrador's southeast coast from L'Anse-au-Clair to Black Tickle.
+/// The rest of Labrador keeps Atlantic time (Labrador City, Churchill
+/// Falls, Happy Valley-Goose Bay, Cartwright). The Strait of Belle Isle
+/// runs near 51.7 north; Black Tickle is at 53.46 north, and the coast
+/// north of it from Cartwright (57.0 west) keeps Atlantic time.
+fn newfoundland_and_labrador(lat: f64, lon: f64) -> TimeZone {
+    if lat < 51.7 || (lat < 53.55 && lon > -57.3) {
+        NEWFOUNDLAND
+    } else {
+        ATLANTIC
+    }
 }
 
 fn split_state_zone(state: &str) -> Option<fn(f64, f64) -> TimeZone> {
@@ -537,6 +555,35 @@ mod tests {
         assert_eq!(zone_for(40.0, -95.0, ""), CENTRAL);
         assert_eq!(zone_for(40.0, -108.0, ""), MOUNTAIN);
         assert_eq!(zone_for(40.0, -120.0, ""), PACIFIC);
+    }
+
+    #[test]
+    fn newfoundland_and_labrador_splits_by_position() {
+        // St. John's, Port aux Basques, Corner Brook, L'Anse-au-Clair and
+        // Black Tickle keep Newfoundland Time.
+        for (lat, lon) in [
+            (47.56, -52.71),
+            (47.58, -59.14),
+            (48.95, -57.95),
+            (51.43, -57.06),
+            (53.46, -55.77),
+        ] {
+            assert_eq!(zone_for(lat, lon, "NL"), NEWFOUNDLAND, "{lat},{lon}");
+        }
+        // Labrador City, Churchill Falls, Happy Valley-Goose Bay and
+        // Cartwright keep Atlantic time.
+        for (lat, lon) in [
+            (52.94, -66.91),
+            (53.53, -64.0),
+            (53.30, -60.42),
+            (53.71, -57.02),
+        ] {
+            assert_eq!(zone_for(lat, lon, "NL"), ATLANTIC, "{lat},{lon}");
+        }
+        assert_eq!(zone_by_key("newfoundland"), Some(NEWFOUNDLAND));
+        // 9 AM Eastern is 10:30 AM in St. John's.
+        assert_eq!(to_local(9.0, NEWFOUNDLAND), 10.5);
+        assert!(local_clock_text(9.0, NEWFOUNDLAND, true).contains("10:30"));
     }
 
     #[test]

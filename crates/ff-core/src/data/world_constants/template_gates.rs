@@ -496,6 +496,12 @@ pub const CURATED_COMPLETE_MARKET_CITY_KEYS: &[&str] = &[
     // Harbor's Terminal 4 and AGP's export terminal, the Sierra Pacific
     // sawmill, a shopping centre and a Westport cold store, each surveyed.
     "aberdeen_wa_us",
+    // Newfoundland (brief 11, 2026-12-09): St. John's keeps the Oceanex
+    // terminal, Saputo's Mount Pearl distribution centre and a store; Corner
+    // Brook its paper mill, port and a store. The other island towns keep
+    // the template market beside what was read for them.
+    "st_johns_nl_ca",
+    "corner_brook_nl_ca",
 ];
 
 /// Whether this city keeps only its authored freight locations. See
