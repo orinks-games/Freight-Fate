@@ -7238,6 +7238,16 @@ a carrier slice (owner, 2026-10-26).
       Highway 10 Brandon to Flin Flon). Until then the truck holds 50 km/h
       through Neepawa to mile 92.9 of Dauphin to Brandon (the tag ends at
       88.1) and 70 km/h north of Brandon to mile 8.5 (100 km/h from 4.9).
+- [ ] (Found along the way) Southbound from Fort Frances to International
+      Falls, the bridge's name is not spoken (found 2026-12-09). The water
+      and the deck play, but the turn-off approach for International Falls
+      starts before the bridge, and the name waits behind it. Northbound,
+      the name is spoken.
+- [ ] (Found along the way) The route's first merge line can be spoken
+      twice (found 2026-12-09, The Pas to Flin Flon staged at mile 0: "Merge
+      onto Hwy 10 North toward Flin Flon, then 140 kilometers on it." at the
+      wheel, then again a few seconds later). The leg's data holds one
+      route start, so the second line comes from the game, not the map.
 - [ ] (Found along the way) Neepawa (the HyLife plant) as a city on Highway
       16 needs the Portage la Prairie to Yorkton leg split, with a retired
       leg entry; left for a pass when no other thread edits that leg.
