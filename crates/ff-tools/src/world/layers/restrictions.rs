@@ -37,6 +37,12 @@ pub const CORRIDOR_M: f64 = 100.0;
 pub const CORRIDOR_REFLESS_M: f64 = 60.0;
 pub const ALIGN_DEG: f64 = 35.0;
 pub const MERGE_MI: f64 = 0.3;
+/// How far the middle of a way the route drives sits from the archived
+/// road: the archive was traced on OpenStreetMap, so a driven way projects
+/// onto it almost exactly. Over the 1,815 readings of the 2026-11-30 run,
+/// 746 project within 2 m and 3 between 2 and 2.5 m; past that the count
+/// rises again with the other carriageways and the roads beside the route.
+pub const DRIVEN_M: f64 = 2.5;
 const HEIGHT_MAX_FT: f64 = 16.0;
 const HEIGHT_MIN_FT: f64 = 9.0;
 /// The legal height of a tractor-trailer in Maine and the Maritimes, 13 ft
@@ -83,12 +89,14 @@ fn source_note(snapshot: &str, date: &str) -> String {
     )
 }
 
-/// The `source` of a reading no agency data could check (Canada).
-fn unchecked_source(osm_note: &str) -> String {
-    format!(
-        "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list \
-         from the road's owner was read for this place. {osm_note}"
-    )
+/// The `source` of a reading no agency data could check: in Canada, or a
+/// structure the agency does not inventory (`why`).
+fn unchecked_source(why: Option<&str>, osm_note: &str) -> String {
+    let why = why.map_or_else(
+        || "no clearance or posting list from the road's owner was read for this place".into(),
+        |w| format!("{w}"),
+    );
+    format!("OpenStreetMap reading, not confirmed by agency data: {why}. {osm_note}")
 }
 
 /// What becomes of one fresh reading.
@@ -101,6 +109,9 @@ pub enum Disposition<'a> {
     /// Outside the United States, where no agency list is read: written as
     /// an OpenStreetMap reading.
     Unchecked,
+    /// The ledger says the agency does not inventory this structure:
+    /// written as an OpenStreetMap reading, with the ledger's reason.
+    UncheckedHere(&'a Entry),
     /// In the United States with no verdict yet: not written until the
     /// reading is checked and added to the ledger.
     NeedsVerdict,
@@ -111,7 +122,7 @@ impl Disposition<'_> {
         match self {
             Disposition::Confirmed(_) => "confirmed",
             Disposition::Rejected(_) => "rejected",
-            Disposition::Unchecked => "not checked",
+            Disposition::Unchecked | Disposition::UncheckedHere(_) => "not checked",
             Disposition::NeedsVerdict => "needs a verdict",
         }
     }
@@ -128,8 +139,11 @@ pub fn judge<'a>(
     found
         .iter()
         .map(|a| match ledger::find(ledger, leg, a) {
-            Some(e) if e.verdict == Verdict::Confirmed => Disposition::Confirmed(e),
-            Some(e) => Disposition::Rejected(e),
+            Some(e) => match e.verdict {
+                Verdict::Confirmed => Disposition::Confirmed(e),
+                Verdict::Rejected => Disposition::Rejected(e),
+                Verdict::Unchecked => Disposition::UncheckedHere(e),
+            },
             None if in_canada(a.at_mi) => Disposition::Unchecked,
             None => Disposition::NeedsVerdict,
         })
@@ -151,7 +165,11 @@ fn written_row(a: &Advisory, d: &Disposition, osm_note: &str) -> Option<Value> {
             }
             Some(row)
         }
-        Disposition::Unchecked => Some(advisory_row(a, &unchecked_source(osm_note))),
+        Disposition::Unchecked => Some(advisory_row(a, &unchecked_source(None, osm_note))),
+        Disposition::UncheckedHere(e) => Some(advisory_row(
+            a,
+            &unchecked_source(Some(&e.reason), osm_note),
+        )),
         Disposition::Rejected(_) | Disposition::NeedsVerdict => None,
     }
 }
@@ -337,6 +355,23 @@ pub fn assemble(ways: &[&RestrictionWay], route: &Route, highway: &str) -> Vec<A
         if d > corridor {
             continue;
         }
+        // A way the route does not drive counts only as another carriageway
+        // of the same road: a motorway, or a way that carries the leg's
+        // route number. A frontage road, a parallel street or a tunnel
+        // roadway beside the surface street is a different road, and its
+        // clearance is not the route's (2026-12-09 check against the NBI).
+        let carries_route = {
+            let leg_numbers = super::lanes::digit_groups(highway);
+            super::lanes::digit_groups(&way.route_ref)
+                .iter()
+                .any(|n| leg_numbers.contains(n))
+        };
+        if !carries_route && way.class != "motorway" {
+            let off_m = route.project(wlat, wlon).1 * geo::M_PER_MI;
+            if off_m > DRIVEN_M {
+                continue;
+            }
+        }
         if let (Some(wb), Some(gb)) = (
             segment_bearing(&way.coords, mid),
             segment_bearing(&route.points, gi),
@@ -446,6 +481,7 @@ fn evidence_rows(
     road: &str,
     leg: &Value,
     line: &geo::LegLine,
+    route: &Route,
     near: &[&RestrictionWay],
     found: &[Advisory],
     fates: &[Disposition],
@@ -474,10 +510,11 @@ fn evidence_rows(
     for (a, fate) in found.iter().zip(fates) {
         let w = near[a.way];
         let (rlat, rlon) = line.point_at(a.at_mi, miles);
+        let route_off_m = round(route.project(a.lat, a.lon).1 * geo::M_PER_MI, 1);
         out.push(serde_json::json!({
             "old": false, "leg": id, "highway": road, "at_mi": a.at_mi,
             "kind": a.kind.name(), "value": a.value, "lat": a.lat, "lon": a.lon,
-            "road_lat": rlat, "road_lon": rlon, "off_m": a.off_m, "osm_id": w.osm_id,
+            "road_lat": rlat, "road_lon": rlon, "off_m": a.off_m, "route_off_m": route_off_m, "osm_id": w.osm_id,
             "class": w.class, "ref": w.route_ref, "name": w.name, "tunnel": w.tunnel,
             "bridge": w.bridge, "coords": w.coords, "fate": fate.name(),
         }));
@@ -541,7 +578,9 @@ pub fn main(argv: &[String]) -> Result<i32> {
         let regions = LegRegions::of(leg, line, &canadian);
         let fates = judge(&found, &id, &entries, |mi| regions.in_canada(mi));
         if args.value("report").is_some() {
-            report.extend(evidence_rows(&id, &road, leg, line, &near, &found, &fates));
+            report.extend(evidence_rows(
+                &id, &road, leg, line, &route, &near, &found, &fates,
+            ));
         }
         for (a, d) in found.iter().zip(&fates) {
             *tally.entry(d.name()).or_default() += 1;
@@ -668,5 +707,42 @@ mod tests {
         assert_eq!(found.len(), 1, "{found:?}");
         assert_eq!(found[0].kind, Kind::LowClearance);
         assert_eq!(found[0].value, 13.5);
+    }
+
+    /// The faults the 2026-12-09 check found: a street beside the route
+    /// (the Massachusetts Avenue tunnel roadway beside the surface street in
+    /// Washington, frontage roads in Texas) gave the route its clearance.
+    #[test]
+    fn a_road_beside_the_route_is_not_the_route() {
+        let line = LegLine::new((0..=20).map(|i| (30.0 + 0.01 * i as f64, -97.0)).collect());
+        let route = Route::new(&line, 13.8);
+        let at = |lon: f64| vec![(30.0495, lon), (30.0502, lon), (30.051, lon)];
+        // 0.0002 degrees of longitude is about 19 m at this latitude.
+        let frontage = RestrictionWay {
+            class: "secondary".into(),
+            coords: at(-97.0002),
+            ..way()
+        };
+        let driven = RestrictionWay {
+            class: "secondary".into(),
+            coords: at(-97.0),
+            ..way()
+        };
+        let other_carriageway = RestrictionWay {
+            class: "motorway".into(),
+            coords: at(-97.0002),
+            ..way()
+        };
+        let same_route = RestrictionWay {
+            class: "trunk".into(),
+            route_ref: "US 77;TX 6".into(),
+            coords: at(-97.0002),
+            ..way()
+        };
+        assert!(assemble(&[&frontage], &route, "I-35").is_empty());
+        assert_eq!(assemble(&[&driven], &route, "I-35").len(), 1);
+        assert_eq!(assemble(&[&other_carriageway], &route, "I-35").len(), 1);
+        assert_eq!(assemble(&[&same_route], &route, "US-77").len(), 1);
+        assert!(assemble(&[&same_route], &route, "I-35").is_empty());
     }
 }

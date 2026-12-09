@@ -5,8 +5,10 @@
 //! follows the speed limit ledger (see the README beside the file). A
 //! `confirmed` reading is written with the agency's record beside it; a
 //! `rejected` one is skipped on every later read and reported, so the same
-//! wrong reading does not come back. A different reading at the same place
-//! (another value, another kind) matches nothing and is judged afresh.
+//! wrong reading does not come back. A `not checked` one is written as an
+//! OpenStreetMap reading, with the reason no agency could check it. A
+//! different reading at the same place (another value, another kind)
+//! matches nothing and is judged afresh.
 
 use std::path::{Path, PathBuf};
 
@@ -29,6 +31,11 @@ pub enum Verdict {
     /// The low structure is over another road, or the agency has none:
     /// never written, and skipped on later reads.
     Rejected,
+    /// The agency that was checked does not inventory this kind of
+    /// structure (a railroad bridge is not in the NBI, a road's weight class
+    /// is not a bridge posting): written as an OpenStreetMap reading no
+    /// agency data confirmed, with the reason.
+    Unchecked,
 }
 
 /// The agency record a verdict rests on.
@@ -98,6 +105,7 @@ pub fn parse_line(text_line: &str, line: usize) -> Result<Entry> {
     let verdict = match text(&v, "verdict").as_str() {
         "confirmed" => Verdict::Confirmed,
         "rejected" => Verdict::Rejected,
+        "not checked" => Verdict::Unchecked,
         other => return Err(bad(&format!("unknown verdict {other:?}"))),
     };
     let reason = text(&v, "reason");
@@ -105,6 +113,9 @@ pub fn parse_line(text_line: &str, line: usize) -> Result<Entry> {
         return Err(bad(
             "a rejection needs reason \"wrong road\" or \"no structure\"",
         ));
+    }
+    if verdict == Verdict::Unchecked && reason.is_empty() {
+        return Err(bad("a reading left unchecked says why in reason"));
     }
     let record = field(&v, "record").map(|r| AgencyRecord {
         structure: text(r, "structure"),
@@ -222,6 +233,8 @@ mod tests {
         .unwrap();
         assert_eq!(ok.record.unwrap().value, 13.4);
         assert!(parse_line(&line("maybe", ""), 1).is_err());
+        assert!(parse_line(&line("not checked", ""), 1).is_err());
+        assert!(parse_line(&line("not checked", r#","reason":"railroad bridge""#), 1).is_ok());
     }
 
     #[test]
