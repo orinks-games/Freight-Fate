@@ -749,8 +749,11 @@ fn i40_rivers_agree() {
         (hatchie_jackson - hatchie_nashville).abs() <= 1.5,
         "Hatchie River at {hatchie_jackson:.1} and {hatchie_nashville:.1}"
     );
+    // I-40 crosses the Tennessee where it is dammed as Kentucky Lake: the
+    // lake names the crossing, and the river line inside it is not said.
     let tennessee = number(
-        named(landmarks, "Tennessee River", MEMPHIS_TN_TO_NASHVILLE),
+        find_named(landmarks, "Kentucky Lake")
+            .unwrap_or_else(|| named(landmarks, "Tennessee River", MEMPHIS_TN_TO_NASHVILLE)),
         "at_mi",
     )
     .expect("Tennessee River mile");
