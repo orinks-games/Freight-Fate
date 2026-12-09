@@ -5124,6 +5124,9 @@ is in the [detailed roadmap](docs/roadmap-details.md#not-for-20-owner-2026-12-09
       (harness bench, 2026-12-09); the queue rule's test had passed only
       because a quarter-mile vehicle still counted as ahead of a truck
       already past it.
+- [ ] (Found along the way) The mirror glance says "Suv ahead left": its
+      capitalize lowers every letter after the first, so a screen reader
+      reads the class as a word (agent drive, 2026-12-09).
 - [ ] (Found along the way) After a held-wheel lane change that lands 100
       feet behind a 50 mph car, cruise slowing for it says "Engine at
       redline." six times in 30 seconds; the same car met without a lane
