@@ -38,7 +38,8 @@ use crate::pyjson::{Object, Value};
 use crate::util::Result;
 use crate::world::{load_world, save_world, source_root};
 
-const USAGE: &str = "usage: reroute-leg --leg from:to [--accept-miles] [--height-m M] [--weight-t T] \
+const USAGE: &str =
+    "usage: reroute-leg --leg from:to [--accept-miles] [--height-m M] [--weight-t T] \
                      [--axle-t T] [--write] \
                      | reroute-leg --check";
 
