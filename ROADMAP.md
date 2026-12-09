@@ -6676,7 +6676,9 @@ and Alaska after the merge.
       planet itself (it takes a cut; each cut's README has the osmium
       recipe), run `osm-water` (add its row when PR 985 lands), run the check for
       postings above the legal maximum (a named slot in its gate tests;
-      speed limit stage 3 brings the test and its cited table), and check a sample of 2 to 5 mile low postings to measure what
+      speed limit stage 3 brings the test and its cited table), run exits and restrictions through the command on a fresh cut (the
+      first dry run, 2026-12-09, covered speed limits and lanes only), and
+      check a sample of 2 to 5 mile low postings to measure what
       the long-low flag misses (gate plan, Part 3).
 - [ ] Run it once by hand and review the report with the owner, then a
       monthly routine in the project runs it, drives one changed leg on
