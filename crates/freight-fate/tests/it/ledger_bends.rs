@@ -52,6 +52,8 @@ pub(crate) struct Record {
     pub kmh: Option<f64>,
     /// `(at_mi, mph)` the map had over the span; None is unposted.
     pub replaced: Vec<(f64, Option<f64>)>,
+    /// The agency reads the map's own number here (verdict "confirmed").
+    pub confirmed: bool,
 }
 
 impl Record {
@@ -99,6 +101,7 @@ pub(crate) fn ledger() -> Vec<Record> {
                 mph: v["mph"].as_f64().expect("mph"),
                 kmh: v["kmh"].as_f64(),
                 replaced,
+                confirmed: v["verdict"].as_str() == Some("confirmed"),
             }
         })
         .collect()

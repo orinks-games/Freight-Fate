@@ -259,9 +259,12 @@ pub fn dwell_filter_speed_limits(
 /// - A posting's run goes on through the rows after it that post the same
 ///   number ([`run_end`]), for every posting: a ledger span ends where the
 ///   old posting ended, and the same number often carries on past it.
-/// - An agency reading explains a drop to a town speed the way a nearby
-///   village does, so it takes the place bar ([`dwell_bar_s`]).
-/// - A town's short agency steps read as one zone ([`town_zone`]).
+/// - An agency reading takes the place bar at any number, lowering or
+///   raising ([`dwell_bar_s`]): the six-second bar is there because an
+///   OpenStreetMap posting may be a way boundary, and an agency reading is a
+///   sign. The end of a zone is as real as its start.
+/// - Short agency steps on one side of the last kept posting read as one
+///   zone ([`agency_zone`]).
 pub fn dwell_filter_with_signs(
     samples: &[SpeedLimitSample],
     leg_miles: f64,
@@ -282,7 +285,7 @@ pub fn dwell_filter_with_signs(
         }
         let last = kept.last().expect("kept starts non-empty");
         if !holds_alone(samples, i, last, leg_miles, places) {
-            if let Some((zone, next)) = town_zone(samples, i, last, leg_miles, places, signs) {
+            if let Some((zone, next)) = agency_zone(samples, i, last, leg_miles, places, signs) {
                 kept.push(zone);
                 i = next;
                 continue;
@@ -309,8 +312,10 @@ fn run_end(samples: &[SpeedLimitSample], i: usize, leg_miles: f64) -> f64 {
         .map_or(leg_miles, |s| s.at_mi)
 }
 
-fn is_agency_read(sample: &SpeedLimitSample) -> bool {
-    sample.source.starts_with(AGENCY_READ_PREFIX)
+/// An agency reading, or a zone derived from agency readings: a sign the
+/// source vouches for.
+pub fn is_agency_read(sample: &SpeedLimitSample) -> bool {
+    sample.source.starts_with(AGENCY_READ_PREFIX) || sample.source.starts_with(DERIVED_ZONE_PREFIX)
 }
 
 /// Whether `sample` lowers the limit from `last` (the posting kept before
@@ -321,14 +326,15 @@ fn drops_to_town(sample: &SpeedLimitSample, last: &SpeedLimitSample) -> bool {
 
 /// The real seconds a posting must hold to be read on its own.
 ///
-/// A place explains a REDUCTION TO A TOWN SPEED and nothing else. Passing
-/// through Strawberry is why the number drops to 35; it is never why the
-/// road briefly allows more, and never why an 80 becomes a 75. An agency
-/// reading explains the same drop: the source vouches that the sign exists.
+/// An agency reading takes the place bar whatever its number: the source
+/// vouches that the sign exists. For the rest, a place explains a REDUCTION
+/// TO A TOWN SPEED and nothing else. Passing through Strawberry is why the
+/// number drops to 35; it is never why the road briefly allows more, and
+/// never why an 80 becomes a 75.
 fn dwell_bar_s(sample: &SpeedLimitSample, last: &SpeedLimitSample, places: &[f64]) -> f64 {
-    let explained = drops_to_town(sample, last)
-        && (is_agency_read(sample)
-            || places
+    let explained = is_agency_read(sample)
+        || (drops_to_town(sample, last)
+            && places
                 .iter()
                 .any(|at| (sample.at_mi - at).abs() <= LIMIT_PLACE_NEAR_MI));
     if explained {
@@ -352,22 +358,24 @@ fn holds_alone(
     run_end(samples, i, leg_miles) - sample.at_mi >= limit_dwell_floor_mi(bar, sample.mph)
 }
 
-/// A town's short agency steps, read as one zone.
+/// Short agency steps on one side of the last kept posting, read as one
+/// zone.
 ///
-/// Each step into a town is short, so each fails alone and the highway
-/// number carried through the town: on US-281 into Hamilton, Texas, TxDOT
-/// posts 70, 50, 35 and 30 over under three miles and the game read 75 all
-/// the way. The run starts at `i` and takes consecutive rows that are agency
-/// reads, not truck postings, not signs, post a town speed lower than `last`
-/// (the posting kept before the run), and fail the bar alone. A step above
-/// town speed is never part of a run.
+/// Each step into a town is short, so each can fail alone and the highway
+/// number carry through the town: on US-281 into Hamilton, Texas, TxDOT
+/// posts 70, 60, 50, 40, 35 and 30 over under three miles and the game read
+/// 75 all the way. The run starts at `i` and takes consecutive rows that are
+/// agency reads, not truck postings, not signs, fail the bar alone, and all
+/// lie on the side of `last` (the posting kept before the run) that the
+/// first one does: all below it or all above it. Steps down followed by
+/// steps up are two runs, the second judged against what the first kept.
 ///
 /// The run is read when the real seconds its rows hold (each row's length to
 /// the next row, at one second's floor for its own speed) reach the place
 /// bar. It becomes one posting at the run's start, at the number that holds
 /// the most real seconds (a tie goes to the lower number). Returns the zone
 /// and the index of the first row after the run.
-fn town_zone(
+fn agency_zone(
     samples: &[SpeedLimitSample],
     i: usize,
     last: &SpeedLimitSample,
@@ -375,12 +383,17 @@ fn town_zone(
     places: &[f64],
     signs: &[f64],
 ) -> Option<(SpeedLimitSample, usize)> {
+    let side = |s: &SpeedLimitSample| match (s.mph, last.mph) {
+        (Some(m), Some(k)) => m.partial_cmp(&k).filter(|o| o.is_ne()),
+        _ => None,
+    };
+    let first_side = side(&samples[i])?;
     let member = |j: usize| {
         let s = &samples[j];
         is_agency_read(s)
             && !s.hgv
             && !signs.contains(&s.at_mi)
-            && drops_to_town(s, last)
+            && side(s) == Some(first_side)
             && !holds_alone(samples, j, last, leg_miles, places)
     };
     let mut held: Vec<(f64, f64)> = Vec::new(); // (mph, real seconds), in run order

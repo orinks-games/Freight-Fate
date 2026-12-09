@@ -46,6 +46,8 @@ fn kept_near(leg: &Leg, from: f64, to: f64) -> String {
 #[ignore = "measurement: run by name with --ignored --nocapture"]
 fn ledger_records_the_game_reads() {
     let records = ledger();
+    let confirmed = records.iter().filter(|r| r.confirmed).count();
+    let mut unread_confirmed = (0, 0.0);
     let (mut unread, mut unread_mi) = (0, 0.0);
     let (mut above, mut below, mut unposted) = (0, 0, 0);
     // Above by under 10, 10 to 19, 20 to 29, 30 or more.
@@ -63,9 +65,14 @@ fn ledger_records_the_game_reads() {
         }
         unread += 1;
         unread_mi += r.to_mi - r.from_mi;
+        if r.confirmed {
+            unread_confirmed.0 += 1;
+            unread_confirmed.1 += r.to_mi - r.from_mi;
+        }
         let line = format!(
-            "line {} | {} | {:.2}-{:.2} ({:.2} mi) | ledger {:.0} | game reads {:?} from {:.2} ({}) | kept {}",
+            "line {}{} | {} | {:.2}-{:.2} ({:.2} mi) | ledger {:.0} | game reads {:?} from {:.2} ({}) | kept {}",
             r.line,
+            if r.confirmed { " confirmed" } else { "" },
             r.leg(),
             r.from_mi,
             r.to_mi,
@@ -101,6 +108,10 @@ fn ledger_records_the_game_reads() {
         by[1],
         by[2],
         by[3],
+    );
+    println!(
+        "of them confirmed spans: {} ({:.1} mi) of {confirmed} confirmed records",
+        unread_confirmed.0, unread_confirmed.1
     );
 }
 

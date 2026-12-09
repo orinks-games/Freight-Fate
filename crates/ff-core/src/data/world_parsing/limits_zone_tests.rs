@@ -1,7 +1,8 @@
 //! The dwell filter's rules for agency readings: a run goes on through
-//! same-number neighbours, an agency reading explains a town speed, and a
-//! town's short agency steps read as one zone. The real cases are the rows
-//! in `data/world_source/legs/` at the ledger rebuild of 2026-12-09.
+//! same-number neighbours, an agency reading takes the place bar at any
+//! number, and short agency steps on one side of the last kept posting read
+//! as one zone. The real cases are the rows in `data/world_source/legs/` at
+//! the ledger rebuild with confirmed spans (2026-12-09, 547 spans).
 
 use super::*;
 
@@ -37,13 +38,13 @@ fn read(kept: &[SpeedLimitSample]) -> Vec<(f64, Option<f64>)> {
 
 #[test]
 fn a_run_goes_on_through_neighbours_that_post_the_same_number() {
-    // KDOT's 65 for 1.95 miles is under the 2.17-mile bar alone, but the
-    // map's own 65 carries on past the ledger span.
+    // An agency 65 for 0.95 mile is under its 1.08-mile place bar alone,
+    // but the map's own 65 carries on past the ledger span.
     let kept = dwell_filter_speed_limits(
         &[
             osm(0.0, 80.0),
             agency(10.0, 65.0),
-            osm(11.95, 65.0),
+            osm(10.95, 65.0),
             osm(15.0, 80.0),
         ],
         30.0,
@@ -55,7 +56,7 @@ fn a_run_goes_on_through_neighbours_that_post_the_same_number() {
     );
     // The same 65 with a different number after it is still too short.
     let kept = dwell_filter_speed_limits(
-        &[osm(0.0, 80.0), agency(10.0, 65.0), osm(11.95, 80.0)],
+        &[osm(0.0, 80.0), agency(10.0, 65.0), osm(10.95, 80.0)],
         30.0,
         &[],
     );
@@ -73,7 +74,7 @@ fn a_run_goes_on_through_neighbours_that_post_the_same_number() {
     );
     assert_eq!(kept.len(), 3);
     // A truck posting of the same number is a different posting.
-    let mut truck = osm(11.95, 65.0);
+    let mut truck = osm(10.95, 65.0);
     truck.hgv = true;
     let kept = dwell_filter_speed_limits(
         &[osm(0.0, 80.0), agency(10.0, 65.0), truck, osm(13.0, 80.0)],
@@ -84,42 +85,44 @@ fn a_run_goes_on_through_neighbours_that_post_the_same_number() {
 }
 
 #[test]
-fn an_agency_reading_explains_a_town_speed() {
-    // Half a mile of 35 after a 65 with no village nearby: three real
-    // seconds of a 35 is 0.44 miles, six is 0.89.
-    let town = |s: SpeedLimitSample| {
-        dwell_filter_speed_limits(&[osm(0.0, 65.0), s, osm(10.5, 65.0)], 30.0, &[])
+fn an_agency_reading_takes_the_place_bar_at_any_number() {
+    // A mile of 50 after a 65: three real seconds of a 50 is 0.83 miles,
+    // six is 1.67.
+    let step = |s: SpeedLimitSample| {
+        dwell_filter_speed_limits(&[osm(0.0, 65.0), s, osm(11.0, 65.0)], 30.0, &[])
     };
     assert_eq!(
-        read(&town(agency(10.0, 35.0))),
+        read(&step(agency(10.0, 50.0))),
+        vec![(0.0, Some(65.0)), (10.0, Some(50.0)), (11.0, Some(65.0))]
+    );
+    // OpenStreetMap's 50 is still a way boundary until it holds six.
+    assert_eq!(step(osm(10.0, 50.0)).len(), 1);
+    // A statute default is not a reading of a sign.
+    assert_eq!(step(row(10.0, Some(50.0), ASSUMED)).len(), 1);
+    // A rise is as real as a drop: the agency's 55 out of a town holds a
+    // mile, over its 0.92-mile place bar; OpenStreetMap's needs 1.83.
+    let rise = |s: SpeedLimitSample| {
+        dwell_filter_speed_limits(&[osm(0.0, 35.0), s, osm(11.0, 35.0)], 30.0, &[])
+    };
+    assert_eq!(rise(agency(10.0, 55.0)).len(), 3);
+    assert_eq!(rise(osm(10.0, 55.0)).len(), 1);
+    // A town speed from an agency, with no village beside it.
+    assert_eq!(
+        read(&dwell_filter_speed_limits(
+            &[osm(0.0, 65.0), agency(10.0, 35.0), osm(10.5, 65.0)],
+            30.0,
+            &[]
+        )),
         vec![(0.0, Some(65.0)), (10.0, Some(35.0)), (10.5, Some(65.0))]
     );
-    // OpenStreetMap's 35 needs a place to explain it, as before.
-    assert_eq!(town(osm(10.0, 35.0)).len(), 1);
-    // A statute default is not a reading of a sign.
-    assert_eq!(town(row(10.0, Some(35.0), ASSUMED)).len(), 1);
-    // An agency step above town speed takes the full bar: a 50 needs 1.67
-    // miles.
-    let kept = dwell_filter_speed_limits(
-        &[osm(0.0, 65.0), agency(10.0, 50.0), osm(11.0, 65.0)],
-        30.0,
-        &[],
-    );
-    assert_eq!(kept.len(), 1);
-    // A rise to a town speed is not a town's doing.
-    let kept = dwell_filter_speed_limits(
-        &[osm(0.0, 25.0), agency(10.0, 35.0), osm(10.5, 25.0)],
-        30.0,
-        &[],
-    );
-    assert_eq!(kept.len(), 1);
 }
 
 #[test]
-fn a_towns_short_agency_steps_read_as_one_zone() {
-    // 70, 50, 35, 30 into a town. The 70 and the 50 are above town speed
-    // and judged alone; the 35 (0.3 mi, 2.0 real seconds) and the 30 (0.3
-    // mi, 2.6 s) each fail the three-second bar, together they pass it.
+fn short_agency_steps_below_the_kept_posting_read_as_one_zone() {
+    // 70, 50, 35, 30 into a town. The 70 holds 1.6 miles, over its place
+    // bar of 1.17, and reads alone. Below it the 50 (0.3 mi, 1.1 real
+    // seconds), the 35 (2.0 s) and the 30 (2.6 s) each fail the place bar;
+    // together they pass it.
     let kept = dwell_filter_speed_limits(
         &[
             osm(0.0, 75.0),
@@ -134,17 +137,23 @@ fn a_towns_short_agency_steps_read_as_one_zone() {
     );
     assert_eq!(
         read(&kept),
-        vec![(0.0, Some(75.0)), (11.9, Some(30.0)), (12.5, Some(75.0))]
+        vec![
+            (0.0, Some(75.0)),
+            (10.0, Some(70.0)),
+            (11.6, Some(30.0)),
+            (12.5, Some(75.0))
+        ]
     );
     assert_eq!(
-        kept[1].source,
+        kept[2].source,
         format!(
-            "Derived: agency zones of 35 and 30 mph, each too short to read alone, \
+            "Derived: agency zones of 50, 35 and 30 mph, each too short to read alone, \
              read as one zone at 30. First: {AGENCY}"
         )
     );
-    assert!(kept[1].source.starts_with(DERIVED_ZONE_PREFIX));
-    assert!(!kept[1].hgv);
+    assert!(kept[2].source.starts_with(DERIVED_ZONE_PREFIX));
+    assert!(is_agency_read(&kept[2]));
+    assert!(!kept[2].hgv);
     // Rows of one number add up as one member: 35 holds 0.15 + 0.25 miles
     // (2.7 s), 30 holds 0.2 (1.8 s), so the zone reads 35.
     let kept = dwell_filter_speed_limits(
@@ -175,7 +184,55 @@ fn a_towns_short_agency_steps_read_as_one_zone() {
 }
 
 #[test]
-fn a_zone_is_not_joined_across_a_truck_posting_or_a_step_above_town_speed() {
+fn short_agency_steps_above_the_kept_posting_read_as_one_zone() {
+    // Out of a 35 town: a 45 for 0.3 mile (1.3 s) and a 55 for 0.6 (2.0 s)
+    // each fail the place bar, and read as one zone at 55.
+    let kept = dwell_filter_speed_limits(
+        &[
+            osm(0.0, 35.0),
+            agency(10.0, 45.0),
+            agency(10.3, 55.0),
+            osm(10.9, 35.0),
+        ],
+        30.0,
+        &[],
+    );
+    assert_eq!(
+        read(&kept),
+        vec![(0.0, Some(35.0)), (10.0, Some(55.0)), (10.9, Some(35.0))]
+    );
+}
+
+#[test]
+fn steps_down_then_up_are_two_runs() {
+    // After a 45: a 35 and a 30 below it read as a zone at 30; then the 50
+    // and the 55 are above that zone, and read as a second zone at 55.
+    let kept = dwell_filter_speed_limits(
+        &[
+            osm(0.0, 45.0),
+            agency(10.0, 35.0),
+            agency(10.3, 30.0),
+            agency(10.6, 50.0),
+            agency(10.9, 55.0),
+            osm(11.6, 45.0),
+        ],
+        30.0,
+        &[],
+    );
+    assert_eq!(
+        read(&kept),
+        vec![
+            (0.0, Some(45.0)),
+            (10.0, Some(30.0)),
+            (10.6, Some(55.0)),
+            (11.6, Some(45.0))
+        ]
+    );
+    assert!(kept[2].source.contains("zones of 50 and 55 mph"));
+}
+
+#[test]
+fn a_zone_is_not_joined_across_a_truck_posting_or_a_gap() {
     let mut truck = agency(11.9, 35.0);
     truck.hgv = true;
     let kept = dwell_filter_speed_limits(
@@ -184,24 +241,25 @@ fn a_zone_is_not_joined_across_a_truck_posting_or_a_step_above_town_speed() {
         &[],
     );
     assert_eq!(read(&kept), vec![(0.0, Some(75.0))]);
+    // After an unposted stretch there is no side to be on: each step is
+    // judged alone.
     let kept = dwell_filter_speed_limits(
         &[
-            osm(0.0, 75.0),
-            agency(11.9, 35.0),
-            agency(12.2, 50.0),
-            agency(12.5, 30.0),
-            osm(12.8, 75.0),
+            gap(0.0),
+            agency(10.0, 35.0),
+            agency(10.3, 30.0),
+            osm(10.6, 55.0),
         ],
         30.0,
         &[],
     );
-    assert_eq!(read(&kept), vec![(0.0, Some(75.0))]);
+    assert_eq!(read(&kept), vec![(0.0, None), (10.6, Some(55.0))]);
 }
 
 #[test]
 fn an_openstreetmap_chain_of_short_town_speeds_is_still_dropped() {
     // The same steps as the agency town, read from OpenStreetMap beside a
-    // village: each fails the place bar alone, and they are not joined.
+    // village: each fails its bar alone, and they are not joined.
     let kept = dwell_filter_speed_limits(
         &[
             osm(0.0, 75.0),
@@ -219,22 +277,24 @@ fn an_openstreetmap_chain_of_short_town_speeds_is_still_dropped() {
 
 #[test]
 fn great_bend_to_hays_through_la_crosse() {
-    // Miles 31.7 to 39.4, with the rows either side. The tree is unposted
-    // from 2.1 and again from 39.4: the map's 65 does not follow KDOT's 65
-    // at 37.45, a gap does, so the run cannot go on through it, and the 1.95
-    // miles are under the 65's bar. La Crosse's 20 reads to the gap.
+    // Miles 31.7 to 39.4, with the rows either side. KDOT's 55, 45 and 30
+    // into La Crosse read as one zone at 30; the 20 reads alone; the 30, 45
+    // and 55 out read as a zone at 30; KDOT's 65 at 37.45 holds 1.95 miles,
+    // over its place bar of 1.08, and reads to the unposted stretch at 39.4.
+    // The 30, 45 and 55 at 31.7 follow an unposted stretch, so they have no
+    // side to be on, and each is too short alone.
     let rows = [
         osm(0.3, 35.0),
         gap(2.1),
-        osm(31.7, 30.0),
+        agency(31.7, 30.0),
         agency(31.95, 45.0),
         agency(32.05, 55.0),
         agency(32.35, 65.0),
         agency(35.25, 55.0),
         agency(35.55, 45.0),
-        osm(35.75, 30.0),
+        agency(35.75, 30.0),
         agency(35.95, 20.0),
-        osm(36.45, 30.0),
+        agency(36.45, 30.0),
         agency(36.75, 45.0),
         agency(37.05, 55.0),
         agency(37.45, 65.0),
@@ -249,7 +309,10 @@ fn great_bend_to_hays_through_la_crosse() {
             (0.3, Some(35.0)),
             (2.1, None),
             (32.35, Some(65.0)),
+            (35.25, Some(30.0)),
             (35.95, Some(20.0)),
+            (36.45, Some(30.0)),
+            (37.45, Some(65.0)),
             (39.4, None),
             (59.3, Some(35.0)),
         ]
@@ -258,9 +321,10 @@ fn great_bend_to_hays_through_la_crosse() {
 
 #[test]
 fn lampasas_to_stephenville_into_hamilton() {
-    // Miles 38.9 to 45.5 of US-281. TxDOT's 30 at 45.15 holds 0.35 miles,
-    // just over three real seconds, so it reads alone; the 35 before it is
-    // a run of one (2.0 s) and the 70, 60 and 50 are above town speed.
+    // Miles 38.9 to 45.5 of US-281. TxDOT's 70 holds 1.6 miles and reads
+    // alone; the 60, 50, 40 and 35 below it read as one zone at 35 (the 35
+    // holds 2.0 of their 4.4 real seconds); the 30 holds 0.35 miles, just
+    // over its bar, and reads alone.
     let rows = [
         osm(33.0, 75.0),
         osm(37.1, 70.0),
@@ -268,7 +332,7 @@ fn lampasas_to_stephenville_into_hamilton() {
         agency(42.65, 70.0),
         agency(44.25, 60.0),
         agency(44.55, 50.0),
-        osm(44.65, 40.0),
+        agency(44.65, 40.0),
         agency(44.85, 35.0),
         agency(45.15, 30.0),
         osm(45.5, 35.0),
@@ -279,6 +343,8 @@ fn lampasas_to_stephenville_into_hamilton() {
         read(&kept),
         vec![
             (33.0, Some(75.0)),
+            (42.65, Some(70.0)),
+            (44.25, Some(35.0)),
             (45.15, Some(30.0)),
             (45.5, Some(35.0)),
             (48.5, Some(75.0)),
@@ -288,16 +354,17 @@ fn lampasas_to_stephenville_into_hamilton() {
 
 #[test]
 fn enid_to_oklahoma_city_around_mile_20_5() {
-    // ODOT's 25 for 0.2 mile sits between two OpenStreetMap 35s, so it is
-    // a run of one (2.4 s) and goes; ODOT's 45 for 0.8 mile lowers the 65
-    // to a town speed and holds past the three-second bar (0.69 mi).
+    // ODOT reads 35 either side of its 25. The 35 at 20.05 holds half a
+    // mile and reads alone; the 25 (0.2 mi, 2.4 s) is then a run of one
+    // below it and goes. The 45 at 21.15 holds 0.8 miles, over its bar of
+    // 0.69, and the 55 after it is a run of one (1.0 s).
     let rows = [
         osm(11.5, 65.0),
         osm(19.7, 55.0),
         agency(20.0, 45.0),
-        osm(20.05, 35.0),
+        agency(20.05, 35.0),
         agency(20.55, 25.0),
-        osm(20.75, 35.0),
+        agency(20.75, 35.0),
         agency(21.15, 45.0),
         agency(21.95, 55.0),
         agency(22.25, 65.0),
@@ -305,6 +372,11 @@ fn enid_to_oklahoma_city_around_mile_20_5() {
     let kept = dwell_filter_speed_limits(&rows, 84.0, &[]);
     assert_eq!(
         read(&kept),
-        vec![(11.5, Some(65.0)), (21.15, Some(45.0)), (22.25, Some(65.0))]
+        vec![
+            (11.5, Some(65.0)),
+            (20.05, Some(35.0)),
+            (21.15, Some(45.0)),
+            (22.25, Some(65.0))
+        ]
     );
 }
