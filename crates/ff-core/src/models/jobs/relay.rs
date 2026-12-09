@@ -377,7 +377,7 @@ pub fn ferry_reposition(
     when: (f64, FerryClock),
 ) -> Option<Job> {
     let here = world.resolve_city_key(request.here);
-    let loaded = data.load_limits.loaded_length_ft.value;
+    let loaded = data.loaded_length_ft();
     // The truck crosses empty, so the soonest sailing is the first that
     // takes the tractor alone.
     let empty_ft = truck_length_ft(data, "", false);

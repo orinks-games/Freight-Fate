@@ -205,9 +205,11 @@ impl Carrier {
     pub fn hiring_terminal_city(&self, world: &World, city_key: &str) -> Option<String> {
         let key = world.resolve_city_key(city_key);
         let origin = world.cities.get(&key)?;
-        // No carrier hires in a town no road reaches (Juneau, Ketchikan):
-        // nobody's yard is there, and a truck leaves only by ship.
-        if crate::data::ferries::ferries().is_some_and(|data| data.ferry_only(world, &key)) {
+        // No carrier hires off the mainland: in a town no road reaches
+        // (Juneau, Ketchikan) or on an island with roads of its own
+        // (Newfoundland). Nobody's yard is there, and a truck leaves only by
+        // ship. Home terminals there are on the roadmap.
+        if !world.on_mainland(&key) {
             return None;
         }
         if self.is_national() {

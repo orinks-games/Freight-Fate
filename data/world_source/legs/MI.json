@@ -27829,7 +27829,7 @@
       "highway": "Hwy 401 / I-75",
       "terrain": "flat",
       "divided": true,
-      "lanes": 2,
+      "lanes": 3,
       "stops": [],
       "border_crossing": {
         "id": "windsor_gordie_howe",
@@ -28628,9 +28628,18 @@
             "osm": "way/168055476 way/1152542218 way/1545225837",
             "source": "Name read from the curated sheet (Windsor-Detroit Bridge Authority, gordiehoweinternationalbridge.com); span derived by projecting its ways (way/168055476 way/1152542218 way/1545225837) onto the leg's archived road, rescaled to leg miles (curated, 8333 ft); what it spans read from the curated sheet. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           }
+        ],
+        "traffic_aadt": [
+          {
+            "at_mi": 0.0,
+            "aadt": 79500.0,
+            "lanes": 3,
+            "source": "Read: FHWA Highway Performance Monitoring System (HPMS) AADT, national ArcGIS Living Atlas layer hpms_v2_view, AADT for 2020. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
+          }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "escanaba_mi_us",
@@ -89952,7 +89961,7 @@
       "highway": "Hwy 402 / I-94",
       "terrain": "flat",
       "divided": true,
-      "lanes": 2,
+      "lanes": 3,
       "stops": [],
       "border_crossing": {
         "id": "sarnia_blue_water",
@@ -90267,9 +90276,24 @@
             "osm": "way/4625049 way/4704932 way/39422064 way/39422065 way/360804481 way/615253709 way/624694034",
             "source": "Name read from the curated sheet (Michigan DOT and the Federal Bridge Corporation, Blue Water Bridge (Port Huron to Point Edward)); span derived by projecting its ways (way/4625049 way/4704932 way/39422064 way/39422065 way/360804481 way/615253709 way/624694034) onto the leg's archived road, rescaled to leg miles (curated, 5529 ft); what it spans read from the curated sheet. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           }
+        ],
+        "traffic_aadt": [
+          {
+            "at_mi": 0.0,
+            "aadt": 8500.0,
+            "lanes": 3,
+            "source": "Read: FHWA Highway Performance Monitoring System (HPMS) AADT, national ArcGIS Living Atlas layer hpms_v2_view, AADT for 2020. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
+          },
+          {
+            "at_mi": 5.0,
+            "aadt": 8500.0,
+            "lanes": 2,
+            "source": "Read: FHWA Highway Performance Monitoring System (HPMS) AADT, national ArcGIS Living Atlas layer hpms_v2_view, AADT for 2020. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
+          }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "saginaw_mi_us",
@@ -94075,6 +94099,14 @@
             "curated": true,
             "osm": "way/17365421 way/17765499",
             "source": "Name read from the curated sheet (International Bridge Administration, saultbridge.com); span derived by projecting its ways (way/17365421 way/17765499) onto the leg's archived road, rescaled to leg miles (curated, 9269 ft); what it spans read from the curated sheet. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+          }
+        ],
+        "traffic_aadt": [
+          {
+            "at_mi": 0.0,
+            "aadt": 1500.0,
+            "lanes": 1,
+            "source": "Read: FHWA Highway Performance Monitoring System (HPMS) AADT, national ArcGIS Living Atlas layer hpms_v2_view, AADT for 2020. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
           }
         ]
       },
