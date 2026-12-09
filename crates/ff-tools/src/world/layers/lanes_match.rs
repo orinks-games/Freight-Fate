@@ -106,6 +106,10 @@ pub struct RoadWay {
     /// The class's place in [`MAIN_CLASSES`], a link taking its road's:
     /// 0 for a motorway, 4 for a tertiary road.
     pub rank: usize,
+    /// The way passes a `barrier=toll_booth` or `highway=toll_gantry` node: a
+    /// booth roadway at a toll plaza, whose `lanes` count the booth lane, not
+    /// the road's lanes.
+    pub booth: bool,
     pub one_way: Option<bool>,
     pub route_ref: String,
     /// `None` when the way has no usable `lanes` tag.
@@ -133,6 +137,7 @@ impl RoadWay {
                 .iter()
                 .position(|c| class.trim_end_matches("_link") == *c)
                 .unwrap_or(MAIN_CLASSES.len()),
+            booth: false,
             one_way: one_way(tags),
             route_ref: tag(tags, "ref").unwrap_or("").trim().to_string(),
             value: super::lanes::lanes_from_tags(tags),

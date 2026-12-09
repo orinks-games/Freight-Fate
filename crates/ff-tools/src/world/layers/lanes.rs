@@ -46,6 +46,16 @@ fn source_note(snapshot: &str, date: &str) -> String {
     )
 }
 
+/// The source of a reading derived across a toll plaza.
+fn plaza_note(snapshot: &str, date: &str) -> String {
+    format!(
+        "Derived across a toll plaza: the lower of the OpenStreetMap lanes counts read on the \
+         road either side of the plaza, where the route runs on a booth roadway (a way through \
+         a mapped toll booth or gantry, whose lane count is the booth lane's); from the {snapshot} \
+         of {date}. ODbL, (c) OpenStreetMap contributors."
+    )
+}
+
 fn clean_int(raw: Option<&str>) -> Option<i64> {
     let s = raw?.trim();
     let digits = s.strip_prefix('-').unwrap_or(s);
@@ -110,6 +120,9 @@ pub fn digit_groups(text: &str) -> Vec<&str> {
     out
 }
 
+/// A sample's mile, its reading and way, and whether it was derived.
+type Reading = (f64, Option<(LaneValue, i64)>, bool);
+
 /// One sample along the road, as the matcher read it.
 struct Sample {
     at_mi: f64,
@@ -122,6 +135,12 @@ struct Sample {
     /// The main road with the leg's route number beside the sample, same
     /// direction, whether or not the route stays beside it: its reading.
     beside: Option<Option<(LaneValue, i64)>>,
+    /// The way read is a booth roadway at a toll plaza.
+    booth: bool,
+    /// `read` was derived across a toll plaza, not read from the way.
+    derived: bool,
+    /// The OSM id of the way picked, 0 when none was.
+    way: i64,
 }
 
 /// The longest dip off the road read as an off-and-on: Interstate
@@ -214,6 +233,55 @@ fn read_where_the_line_strays(samples: &mut [Sample]) {
     }
 }
 
+/// Read a toll plaza as the road through it. At a mainline plaza the road
+/// spreads into booths, each mapped as its own one-way roadway passing a
+/// `barrier=toll_booth` node (or, at an open-road plaza, a
+/// `highway=toll_gantry` node), often tagged one lane; the road does not
+/// narrow there. A sample on a booth roadway that reads fewer lanes than the
+/// lower of the counts read on the road either side of the plaza, or none,
+/// takes that lower count, marked derived. A plaza way as wide as the road
+/// keeps its own reading, and the run is a gap where either side has none.
+fn read_through_toll_plazas(samples: &mut [Sample]) {
+    let mut i = 0;
+    while i < samples.len() {
+        if !samples[i].booth {
+            i += 1;
+            continue;
+        }
+        let mut j = i;
+        while j < samples.len() && samples[j].booth {
+            j += 1;
+        }
+        let before = samples[..i]
+            .iter()
+            .rev()
+            .find(|s| !s.booth)
+            .and_then(|s| s.read.clone());
+        let after = samples[j..]
+            .iter()
+            .find(|s| !s.booth)
+            .and_then(|s| s.read.clone());
+        let fill = match (before, after) {
+            (Some(b), Some(a)) => Some(if a.0.lanes < b.0.lanes { a.0 } else { b.0 }),
+            _ => None,
+        };
+        for s in &mut samples[i..j] {
+            let own = s.read.as_ref().map(|r| r.0.lanes);
+            match &fill {
+                // A plaza way as wide as the road or wider keeps its reading:
+                // the road does not narrow there.
+                Some(v) if own.is_some_and(|n| n >= v.lanes) => {}
+                Some(v) => {
+                    s.read = Some((v.clone(), s.way));
+                    s.derived = true;
+                }
+                None => s.read = None,
+            }
+        }
+        i = j;
+    }
+}
+
 /// One baked lane segment.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Segment {
@@ -223,6 +291,8 @@ pub struct Segment {
     pub value: LaneValue,
     /// The OSM id of the segment's first matched way.
     pub way: i64,
+    /// Derived across a toll plaza ([`read_through_toll_plazas`]).
+    pub derived: bool,
 }
 
 /// Sample, step, drop slivers, merge. Returns the segments and the miles
@@ -269,18 +339,24 @@ pub fn build_segments(
             beside: index
                 .mainline_beside(&cands, &shield)
                 .map(|c| index.read(c)),
+            booth: picked.is_some_and(|c| index.way(c).booth),
+            derived: false,
+            way: picked.map_or(0, |c| index.way(c).id),
         });
     }
     read_through_off_and_on(&mut samples);
     read_where_the_line_strays(&mut samples);
-    let samples: Vec<(f64, Option<(LaneValue, i64)>)> =
-        samples.into_iter().map(|s| (s.at_mi, s.read)).collect();
+    read_through_toll_plazas(&mut samples);
+    let samples: Vec<Reading> = samples
+        .into_iter()
+        .map(|s| (s.at_mi, s.read, s.derived))
+        .collect();
 
     // Step function: a gap closes the open segment at its last matched
     // sample; a change closes it at the transition.
     let mut segs: Vec<Segment> = Vec::new();
     let mut cur: Option<(Segment, f64)> = None; // (segment, last matched mile)
-    for (at_mi, read) in samples {
+    for (at_mi, read, derived) in samples {
         let Some((val, way)) = read else {
             if let Some((mut s, last)) = cur.take() {
                 s.end_mi = last;
@@ -289,7 +365,7 @@ pub fn build_segments(
             continue;
         };
         if let Some((s, last)) = cur.as_mut() {
-            if s.value == val {
+            if s.value == val && s.derived == derived {
                 *last = at_mi;
                 continue;
             }
@@ -304,6 +380,7 @@ pub fn build_segments(
                 end_mi: at_mi,
                 value: val,
                 way,
+                derived,
             },
             at_mi,
         ));
@@ -324,13 +401,17 @@ pub fn build_segments(
                 (s.start_mi - m).abs() <= INTERCHANGE_TOL_MI
                     || (s.end_mi - m).abs() <= INTERCHANGE_TOL_MI
             });
-            length >= MIN_SEG_MI || at_exit
+            // A plaza's derived reading is not a sliver of a misread.
+            length >= MIN_SEG_MI || at_exit || s.derived
         })
         .collect();
     let mut merged: Vec<Segment> = Vec::new();
     for s in kept {
         if let Some(last) = merged.last_mut() {
-            if last.value == s.value && (last.end_mi - s.start_mi).abs() <= 0.15 {
+            if last.value == s.value
+                && last.derived == s.derived
+                && (last.end_mi - s.start_mi).abs() <= 0.15
+            {
                 last.end_mi = s.end_mi;
                 continue;
             }
@@ -377,24 +458,89 @@ fn interchange_miles(leg: &Value) -> Vec<f64> {
         .collect()
 }
 
+/// A point's key: its coordinates to 1e-7 degree, the precision OSM stores.
+fn point_key((lat, lon): (f64, f64)) -> (i64, i64) {
+    ((lat * 1e7).round() as i64, (lon * 1e7).round() as i64)
+}
+
+fn booth_points(points: impl Iterator<Item = (f64, f64)>) -> std::collections::HashSet<(i64, i64)> {
+    points.map(point_key).collect()
+}
+
+/// The way runs through a toll booth node (it shares the node's position).
+fn passes_a_booth(coords: &[(f64, f64)], booths: &std::collections::HashSet<(i64, i64)>) -> bool {
+    coords.iter().any(|&p| booths.contains(&point_key(p)))
+}
+
+/// A booth roadway is often mapped in pieces, split where it meets another
+/// way, and only one piece passes the booth node. Mark the pieces joined end
+/// to end to a booth way, carrying the same `ref` and the same lane value,
+/// as booth ways too. One step only: the piece beside the booth, not every
+/// way of the same road onward.
+fn mark_booth_roadway_pieces(ways: &mut [RoadWay]) {
+    let ends = |w: &RoadWay| -> [(i64, i64); 2] {
+        [
+            point_key(w.coords[0]),
+            point_key(*w.coords.last().unwrap_or(&w.coords[0])),
+        ]
+    };
+    let mut at_booth: std::collections::HashMap<(i64, i64), Vec<usize>> =
+        std::collections::HashMap::new();
+    for (i, w) in ways.iter().enumerate() {
+        if w.booth {
+            for e in ends(w) {
+                at_booth.entry(e).or_default().push(i);
+            }
+        }
+    }
+    let joined: Vec<usize> = ways
+        .iter()
+        .enumerate()
+        .filter(|(_, w)| !w.booth && !w.link)
+        .filter(|(_, w)| {
+            ends(w).iter().any(|e| {
+                at_booth.get(e).is_some_and(|bs| {
+                    bs.iter()
+                        .any(|&b| ways[b].route_ref == w.route_ref && ways[b].value == w.value)
+                })
+            })
+        })
+        .map(|(i, _)| i)
+        .collect();
+    for i in joined {
+        ways[i].booth = true;
+    }
+}
+
 pub fn read_index(pbfs: &[std::path::PathBuf], lines: &[&LegLine]) -> Result<RoadIndex> {
     let keep = |t: &[(&str, &str)]| {
         t.iter()
             .any(|(k, v)| *k == "highway" && ROAD_CLASSES.contains(v))
     };
+    let booth = |t: &[(&str, &str)]| {
+        t.iter().any(|(k, v)| {
+            (*k == "barrier" && *v == "toll_booth") || (*k == "highway" && *v == "toll_gantry")
+        })
+    };
     let found = features::read(
         pbfs,
         &Select {
-            node: None,
+            node: Some(&booth),
             way: Some(&keep),
             relation: None,
         },
     )?;
-    let ways = found
+    let booths = booth_points(found.nodes.iter().map(|n| (n.lat, n.lon)));
+    let mut ways: Vec<RoadWay> = found
         .ways
         .into_iter()
-        .filter_map(|w| RoadWay::from_tags(w.id, &w.tags, w.coords))
+        .filter_map(|w| {
+            let mut way = RoadWay::from_tags(w.id, &w.tags, w.coords)?;
+            way.booth = passes_a_booth(&way.coords, &booths);
+            Some(way)
+        })
         .collect();
+    mark_booth_roadway_pieces(&mut ways);
     let cells = geo::corridor_cells(lines.iter().copied());
     Ok(RoadIndex::build(ways, &cells))
 }
@@ -429,6 +575,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
         index.len()
     );
     let note = source_note(&snapshot, &date);
+    let derived_note = plaza_note(&snapshot, &date);
 
     let archive = std::mem::take(&mut run.archive);
     let (mut changed, mut same, mut cleared, mut no_archive) = (0, 0, 0, 0);
@@ -454,7 +601,11 @@ pub fn main(argv: &[String]) -> Result<i32> {
             }
             continue;
         }
-        let rows = Value::Array(segs.iter().map(|s| segment_row(s, &note)).collect());
+        let rows = Value::Array(
+            segs.iter()
+                .map(|s| segment_row(s, if s.derived { &derived_note } else { &note }))
+                .collect(),
+        );
         if corridor.get("lane_segments") == Some(&rows) {
             same += 1;
         } else {
@@ -625,6 +776,83 @@ mod tests {
     }
 
     #[test]
+    fn a_toll_plaza_reads_the_road_not_its_booth_lane() {
+        let booth = [
+            ("highway", "motorway"),
+            ("lanes", "1"),
+            ("oneway", "yes"),
+            ("ref", "I 35"),
+        ];
+        let mut plaza = way_at(3, &booth, 4.0, 6.0, 0.0);
+        let booths = booth_points(std::iter::once(plaza.coords[0]));
+        plaza.booth = passes_a_booth(&plaza.coords, &booths);
+        assert!(plaza.booth);
+        let segs = read(
+            vec![
+                way_at(1, MAIN2, 0.0, 4.0, 0.0),
+                plaza,
+                way_at(2, MAIN2, 6.0, 10.0, 0.0),
+            ],
+            "I-35",
+        );
+        assert!(segs.iter().all(|s| s.value.lanes == 2), "{segs:?}");
+        assert!(segs.iter().any(|s| s.derived && s.way == 3), "{segs:?}");
+        let covered: f64 = segs.iter().map(|s| s.end_mi - s.start_mi).sum();
+        assert!(covered > 9.5, "{segs:?}");
+        // A plaza way as wide as the road keeps its own reading.
+        let wide = [
+            ("highway", "motorway"),
+            ("lanes", "4"),
+            ("oneway", "yes"),
+            ("ref", "I 35"),
+        ];
+        let mut plaza = way_at(3, &wide, 4.0, 6.0, 0.0);
+        plaza.booth = true;
+        let segs = read(
+            vec![
+                way_at(1, MAIN2, 0.0, 4.0, 0.0),
+                plaza,
+                way_at(2, MAIN2, 6.0, 10.0, 0.0),
+            ],
+            "I-35",
+        );
+        assert!(
+            segs.iter().any(|s| s.value.lanes == 4 && !s.derived),
+            "{segs:?}"
+        );
+        // With no reading on one side, the plaza is a gap.
+        let mut plaza = way_at(3, &booth, 4.0, 6.0, 0.0);
+        plaza.booth = true;
+        let segs = read(vec![way_at(1, MAIN2, 0.0, 4.0, 0.0), plaza], "I-35");
+        assert!(
+            segs.iter().all(|s| s.value.lanes == 2 && !s.derived),
+            "{segs:?}"
+        );
+    }
+
+    #[test]
+    fn a_booth_roadway_in_pieces_is_marked_one_step_on() {
+        let one = [
+            ("highway", "motorway"),
+            ("lanes", "1"),
+            ("oneway", "yes"),
+            ("ref", "I 35"),
+        ];
+        let mut ways = vec![
+            way_at(1, &one, 4.0, 4.5, 0.0),
+            way_at(2, &one, 4.5, 5.0, 0.0),
+            way_at(3, &one, 5.0, 5.5, 0.0),
+            way_at(4, MAIN2, 4.5, 8.0, 0.0),
+        ];
+        ways[0].booth = true;
+        mark_booth_roadway_pieces(&mut ways);
+        let marked: Vec<bool> = ways.iter().map(|w| w.booth).collect();
+        // The next piece of the booth roadway is marked, not the one after
+        // it, and not the road of another lane count that meets it.
+        assert_eq!(marked, [true, true, false, false]);
+    }
+
+    #[test]
     fn a_ramp_beside_the_road_is_not_read() {
         let ramp = [
             ("highway", "motorway_link"),
@@ -783,6 +1011,9 @@ mod tests {
             read: on.map(|_| (two.clone(), 1)),
             main_ref: on.map(str::to_string),
             beside: beside.then(|| Some((two.clone(), 1))),
+            booth: false,
+            derived: false,
+            way: 1,
         };
         // I 70 either side; between, no way follows the line, and I 70 lies
         // beside it at the first two samples but not the third.

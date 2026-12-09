@@ -41981,14 +41981,6 @@
             "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
           },
           {
-            "start_mi": 26.1,
-            "end_mi": 26.6,
-            "lanes": 3,
-            "oneway": true,
-            "osm_way": 991851751,
-            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
-          },
-          {
             "start_mi": 26.6,
             "end_mi": 27.8,
             "lanes": 2,
@@ -45060,10 +45052,10 @@
           {
             "start_mi": 84.7,
             "end_mi": 85.7,
-            "lanes": 2,
+            "lanes": 3,
             "oneway": true,
             "osm_way": 968198489,
-            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
+            "source": "Derived across a toll plaza: the lower of the OpenStreetMap lanes counts read on the road either side of the plaza, where the route runs on a booth roadway (a way through a mapped toll booth or gantry, whose lane count is the booth lane's); from the OpenStreetMap planet file of 2026-11-30. ODbL, (c) OpenStreetMap contributors."
           },
           {
             "start_mi": 85.7,
@@ -45151,14 +45143,6 @@
             "lanes": 2,
             "oneway": true,
             "osm_way": 909522542,
-            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
-          },
-          {
-            "start_mi": 110.7,
-            "end_mi": 111.2,
-            "lanes": 2,
-            "oneway": true,
-            "osm_way": 842293814,
             "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
           },
           {
@@ -73309,11 +73293,11 @@
             "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
           },
           {
-            "start_mi": 53.7,
+            "start_mi": 54.7,
             "end_mi": 60.3,
             "lanes": 2,
             "oneway": true,
-            "osm_way": 53534872,
+            "osm_way": 842293816,
             "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
           },
           {
@@ -93540,6 +93524,14 @@
             "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
           },
           {
+            "start_mi": 9.3,
+            "end_mi": 9.6,
+            "lanes": 2,
+            "oneway": true,
+            "osm_way": 544831170,
+            "source": "Derived across a toll plaza: the lower of the OpenStreetMap lanes counts read on the road either side of the plaza, where the route runs on a booth roadway (a way through a mapped toll booth or gantry, whose lane count is the booth lane's); from the OpenStreetMap planet file of 2026-11-30. ODbL, (c) OpenStreetMap contributors."
+          },
+          {
             "start_mi": 9.6,
             "end_mi": 10.3,
             "lanes": 2,
@@ -97165,10 +97157,10 @@
           {
             "start_mi": 10.0,
             "end_mi": 10.5,
-            "lanes": 1,
+            "lanes": 3,
             "oneway": true,
             "osm_way": 360950952,
-            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
+            "source": "Derived across a toll plaza: the lower of the OpenStreetMap lanes counts read on the road either side of the plaza, where the route runs on a booth roadway (a way through a mapped toll booth or gantry, whose lane count is the booth lane's); from the OpenStreetMap planet file of 2026-11-30. ODbL, (c) OpenStreetMap contributors."
           },
           {
             "start_mi": 10.7,
@@ -103161,11 +103153,19 @@
           },
           {
             "start_mi": 6.5,
-            "end_mi": 7.0,
+            "end_mi": 7.2,
             "lanes": 3,
             "oneway": true,
             "osm_way": 847514367,
             "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
+          },
+          {
+            "start_mi": 7.2,
+            "end_mi": 7.7,
+            "lanes": 3,
+            "oneway": true,
+            "osm_way": 122732965,
+            "source": "Derived across a toll plaza: the lower of the OpenStreetMap lanes counts read on the road either side of the plaza, where the route runs on a booth roadway (a way through a mapped toll booth or gantry, whose lane count is the booth lane's); from the OpenStreetMap planet file of 2026-11-30. ODbL, (c) OpenStreetMap contributors."
           },
           {
             "start_mi": 8.0,
@@ -142337,6 +142337,22 @@
             "oneway": true,
             "osm_way": 1539920833,
             "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
+          },
+          {
+            "start_mi": 45.2,
+            "end_mi": 45.7,
+            "lanes": 2,
+            "oneway": true,
+            "osm_way": 1499485723,
+            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
+          },
+          {
+            "start_mi": 45.7,
+            "end_mi": 46.0,
+            "lanes": 2,
+            "oneway": true,
+            "osm_way": 706526966,
+            "source": "Derived across a toll plaza: the lower of the OpenStreetMap lanes counts read on the road either side of the plaza, where the route runs on a booth roadway (a way through a mapped toll booth or gantry, whose lane count is the booth lane's); from the OpenStreetMap planet file of 2026-11-30. ODbL, (c) OpenStreetMap contributors."
           },
           {
             "start_mi": 46.0,
@@ -203407,10 +203423,10 @@
           {
             "start_mi": 296.4,
             "end_mi": 296.9,
-            "lanes": 2,
+            "lanes": 4,
             "oneway": true,
             "osm_way": 344382340,
-            "source": "OpenStreetMap lanes tags on the road way the archived route follows, read from the OpenStreetMap planet file of 2026-11-30; total per the OSM lanes semantics (directional on oneway carriageways), forward and backward in the leg's direction. ODbL, (c) OpenStreetMap contributors."
+            "source": "Derived across a toll plaza: the lower of the OpenStreetMap lanes counts read on the road either side of the plaza, where the route runs on a booth roadway (a way through a mapped toll booth or gantry, whose lane count is the booth lane's); from the OpenStreetMap planet file of 2026-11-30. ODbL, (c) OpenStreetMap contributors."
           },
           {
             "start_mi": 296.9,
