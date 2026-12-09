@@ -45,6 +45,7 @@ use super::MPH_PER_MPS;
 
 pub mod border;
 pub mod destination;
+pub mod lanes;
 pub mod pavement;
 pub mod river;
 pub mod state_line;
@@ -63,7 +64,7 @@ pub const RANDOM_SAMPLE: usize = 6;
 /// launched later. It does not choose a facility or corridor.
 const DEPARTURE_TRIP_SEED: i64 = 0;
 
-pub const FEATURES: [&str; 19] = [
+pub const FEATURES: [&str; 21] = [
     "downgrade",
     "upgrade",
     "zone",
@@ -83,6 +84,8 @@ pub const FEATURES: [&str; 19] = [
     "state-line",
     "grooved",
     "grating",
+    "wide",
+    "lane-drop",
 ];
 const SCAN_STEP_MI: f64 = 0.1;
 /// How far before the feature the SEARCH looks back to report a posted
@@ -625,6 +628,8 @@ pub fn find_feature(
                 origin,
                 destination,
             )),
+            "wide" => hits.extend(self::lanes::wide_hits(&mut trip, origin, destination)),
+            "lane-drop" => hits.extend(self::lanes::lane_drop_hits(&mut trip, origin, destination)),
             "grooved" | "grating" => hits.extend(self::pavement::surface_hits(
                 &mut trip,
                 origin,

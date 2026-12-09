@@ -514,7 +514,9 @@ fn tools_list() -> Value {
              first), border (a customs booth at a land crossing; pass origin and \
              destination, e.g. bellingham_wa_us and surrey_bc_ca), state-line (a state \
              or province line, in the order driven), grooved (concrete with grooves \
-             across the lane, longest first), grating (an open steel grate deck the tires hum on). \
+             across the lane, longest first), grating (an open steel grate deck the tires hum on), wide (four or more \
+             lanes your side for two miles or more, widest first), lane-drop (where the \
+             road loses lanes your side, the biggest drop first). \
              Same seed, same road. pick chooses among multiple matches (1-based). \
              unit plants a staffed enforcement unit unit_ahead_mi up the road (default \
              3) so an encounter can be staged on purpose; the road's own seeded posts \

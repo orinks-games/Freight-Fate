@@ -285,9 +285,7 @@ impl DrivingState {
             return;
         }
         self.lane_gap_cue_s = LANE_GAP_CUE_MIN_GAP_S;
-        let name = lane_label(watch, self.lane.lane_count);
-        let capitalized = capitalize(name);
-        let message = format!("{capitalized} lane open.");
+        let message = side_open_line(watch, self.lane.lane).to_string();
         ctx.play_event_cue(Some(SpeechCategory::Status), "ui/notify", 0.45, 0.0);
         // ROUTE priority: "the lane you were boxed out of is open" is the
         // transition a driver is actively waiting on to merge back, and at
@@ -605,12 +603,7 @@ impl DrivingState {
         let text = if ended {
             format!("The road narrows to {}.", lane_count_words(count))
         } else {
-            match lane_label(home, count) {
-                "left" => "Staying in the left lane.",
-                "right" => "Staying in the right lane.",
-                _ => "Staying in the middle lane.",
-            }
-            .to_string()
+            ff_core::sim::lane::staying_in_lane_line(home, count).to_string()
         };
         ctx.say_event_with(
             text,
@@ -712,35 +705,55 @@ impl DrivingState {
             if !(0..lane_count).contains(&neighbour) {
                 continue;
             }
-            let name = capitalize(lane_label(neighbour, lane_count));
+            let left = neighbour > self.lane.lane;
             if self.lane_gap_closed_by_zone(neighbour) {
-                parts.push(format!("{name} lane closed for construction."));
+                parts.push(
+                    if left {
+                        "Closed on your left for construction."
+                    } else {
+                        "Closed on your right for construction."
+                    }
+                    .to_string(),
+                );
                 continue;
             }
             match self.lane_blocked_text(neighbour) {
-                None => parts.push(format!("{name} lane open.")),
+                None => parts.push(side_open_line(neighbour, self.lane.lane).to_string()),
                 Some(blocked) => parts.push(blocked),
             }
         }
         parts.join(" ")
     }
 
-    /// "Right lane blocked by a state trooper.", or None while that lane
+    /// "Blocked on your right by a state trooper.", or None while that lane
     /// is open: the L key's reading, and the answer to a lane change on
-    /// full lane keeping that has to wait.
+    /// full lane keeping that has to wait. Named by side, like every answer
+    /// about which way is open (owner approved, 2026-12-09).
     pub fn lane_blocked_text(&self, lane_index: i64) -> Option<String> {
         let blocker = self.lane_gap_blocker(lane_index)?;
-        let name = capitalize(lane_label(lane_index, self.lane.lane_count));
         let vehicle = if blocker.vehicle_class.is_empty() {
             "vehicle".to_string()
         } else {
             blocker.vehicle_class
         };
-        if ff_core::speech_text::vehicle_takes_an(&vehicle) {
-            Some(format!("{name} lane blocked by an {vehicle}."))
-        } else {
-            Some(format!("{name} lane blocked by a {vehicle}."))
-        }
+        let an = ff_core::speech_text::vehicle_takes_an(&vehicle);
+        // Each side's line whole, so a translation places the side itself.
+        Some(match (lane_index > self.lane.lane, an) {
+            (true, true) => format!("Blocked on your left by an {vehicle}."),
+            (true, false) => format!("Blocked on your left by a {vehicle}."),
+            (false, true) => format!("Blocked on your right by an {vehicle}."),
+            (false, false) => format!("Blocked on your right by a {vehicle}."),
+        })
+    }
+}
+
+/// "Open on your left." for a lane beside the truck: the side, never the
+/// lane's name (owner approved, 2026-12-09).
+fn side_open_line(lane_index: i64, truck_lane: i64) -> &'static str {
+    if lane_index > truck_lane {
+        "Open on your left."
+    } else {
+        "Open on your right."
     }
 }
 

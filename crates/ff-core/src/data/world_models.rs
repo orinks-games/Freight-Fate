@@ -591,6 +591,7 @@ pub const LANE_WORD: &[(i64, &str)] = &[
     (6, "six"),
     (7, "seven"),
     (8, "eight"),
+    (9, "nine"),
 ];
 
 pub fn lane_word(n: i64) -> String {

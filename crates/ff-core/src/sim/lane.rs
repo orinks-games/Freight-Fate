@@ -226,7 +226,21 @@ pub fn tracking_steer_rad(road_curvature: f64) -> f64 {
 
 pub const DEFAULT_LANE_COUNT: i64 = 2;
 
-/// Spoken name for a lane index: right, left, or middle.
+/// Inner lanes on a road four or more wide, counted from the right lane:
+/// index 1 is the second lane. The map carries at most nine lanes a side
+/// ([`crate::sim::trip_models::MAX_MAPPED_LANES`]), so the eighth is the
+/// last inner lane there is.
+const INNER_LANE_NAMES: [&str; 7] = [
+    "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth",
+];
+
+/// Spoken name for a lane index on a road `count` lanes wide.
+///
+/// Two lanes are right and left; three are right, middle and left. Four or
+/// more keep right and left for the edge lanes and count the inner lanes from
+/// the right: five lanes are right, second, third, fourth, left (owner
+/// approved, 2026-12-09). "Middle" stops meaning one lane once there are
+/// two between the edges.
 ///
 /// A single-lane road has no sides to name. Calling it "the right lane"
 /// invites the driver to wonder what is in the left one when there is no
@@ -243,7 +257,14 @@ pub fn lane_label(index: i64, count: i64) -> &'static str {
     if index >= count - 1 {
         return "left";
     }
-    "middle"
+    if count == 3 {
+        return "middle";
+    }
+    let inner = usize::try_from(index - 1).unwrap_or(0);
+    INNER_LANE_NAMES
+        .get(inner)
+        .copied()
+        .unwrap_or(INNER_LANE_NAMES[INNER_LANE_NAMES.len() - 1])
 }
 
 /// How a readout names the lane the truck is in, article included.
@@ -267,8 +288,50 @@ pub fn in_lane_phrase(index: i64, count: i64) -> &'static str {
     match lane_label(index, count) {
         "right" => "In the right lane",
         "left" => "In the left lane",
-        _ => "In the middle lane",
+        "middle" => "In the middle lane",
+        "second" => "In the second lane",
+        "third" => "In the third lane",
+        "fourth" => "In the fourth lane",
+        "fifth" => "In the fifth lane",
+        "sixth" => "In the sixth lane",
+        "seventh" => "In the seventh lane",
+        _ => "In the eighth lane",
     }
+}
+
+/// "Staying in the right lane.", whole for each lane like
+/// [`in_lane_phrase`]: the line when a pass is called off and the truck
+/// keeps the lane it is in.
+pub fn staying_in_lane_line(index: i64, count: i64) -> &'static str {
+    if count <= 1 {
+        return "Staying in the lane.";
+    }
+    match lane_label(index, count) {
+        "right" => "Staying in the right lane.",
+        "left" => "Staying in the left lane.",
+        "middle" => "Staying in the middle lane.",
+        "second" => "Staying in the second lane.",
+        "third" => "Staying in the third lane.",
+        "fourth" => "Staying in the fourth lane.",
+        "fifth" => "Staying in the fifth lane.",
+        "sixth" => "Staying in the sixth lane.",
+        "seventh" => "Staying in the seventh lane.",
+        _ => "Staying in the eighth lane.",
+    }
+}
+
+/// The lane for a status readout: "right lane of two", "second lane of
+/// five", "the lane" on a one-lane road. The agent server's `status` reports
+/// it, so a script can tell the five lanes apart.
+pub fn lane_of_count(index: i64, count: i64) -> String {
+    if count <= 1 {
+        return "the lane".to_string();
+    }
+    format!(
+        "{} lane of {}",
+        lane_label(index, count),
+        crate::data::world_models::lane_word(count)
+    )
 }
 
 /// Small deterministic lane simulation for audio-only steering cues.

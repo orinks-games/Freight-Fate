@@ -95,19 +95,18 @@ impl Trip {
         None
     }
 
-    /// Lanes on our side at a route mile, from the best data available,
-    /// capped at `MAX_DRIVABLE_LANES`: the spoken vocabulary has three lane
-    /// names. This is the same answer the driving state steers by.
+    /// Lanes on our side at a route mile, from the best data available.
+    /// This is the same answer the driving state steers by.
     pub fn lane_count_at(&self, mile: Option<f64>) -> i64 {
         if let Some((lanes, _)) = self.lanes_at(mile) {
-            return 1.max(MAX_DRIVABLE_LANES.min(lanes));
+            return lanes.max(1);
         }
         let (leg_i, _) = self.leg_at_mile(self.lane_road_mile(mile.unwrap_or(self.position_mi)));
         let leg = &self.route.legs[leg_i];
         if leg.divided == Some(false) {
             return 1;
         }
-        MAX_DRIVABLE_LANES.min(leg_lane_count(Some(leg)))
+        leg_lane_count(Some(leg)).max(1)
     }
 
     /// The roadwork zone whose cones cover this mile, taper included. Not
@@ -1384,12 +1383,10 @@ impl Trip {
                         leg_start + (leg.miles - seg.start_mi),
                     )
                 };
-                // Capped like every other answer about lanes the DRIVER has
-                // (owner playtest, Denver->Silverthorne, 2026-08-19).
                 runs.push(LaneRun {
                     start_mi: s,
                     end_mi: e,
-                    lanes: MAX_DRIVABLE_LANES.min(seg.your_side()),
+                    lanes: seg.your_side(),
                     divided: seg.divided(),
                 });
             }
@@ -1433,6 +1430,20 @@ impl Trip {
             collapsed.push(r);
         }
         coalesce(collapsed)
+    }
+
+    /// Whether a change of lane count at a boundary is said (rule set
+    /// 2026-12-09): only to or from one lane, and a drop to one lane only for
+    /// a truck in the right lane, because a truck in any other lane has just
+    /// lost its lane and hears that instead.
+    pub fn lane_change_is_spoken(prev_side: i64, new_side: i64, truck_lane: i64) -> bool {
+        if new_side == prev_side {
+            return false;
+        }
+        if new_side == 1 {
+            return truck_lane <= 0;
+        }
+        prev_side == 1
     }
 
     pub fn lane_change_message(prev_side: i64, new_side: i64) -> String {

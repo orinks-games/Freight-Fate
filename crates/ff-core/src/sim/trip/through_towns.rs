@@ -367,7 +367,7 @@ impl Trip {
                 out.push(LaneRun {
                     start_mi: span.from_mi,
                     end_mi: span.to_mi,
-                    lanes: crate::sim::trip_models::MAX_DRIVABLE_LANES.min(lanes),
+                    lanes,
                     divided,
                 });
             }

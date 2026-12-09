@@ -79,13 +79,10 @@ pub fn limit_drop_speech_latency_s() -> f64 {
 /// Spoken word for a lane count, used by the road-narrows call
 /// (`leave_a_lane_the_road_closed`): "one lane" reads better than "1 lane(s)".
 pub fn lane_count_words(count: i64) -> String {
-    match count {
-        1 => "one lane".to_string(),
-        2 => "two lanes".to_string(),
-        3 => "three lanes".to_string(),
-        4 => "four lanes".to_string(),
-        other => format!("{other} lanes"),
+    if count == 1 {
+        return "one lane".to_string();
     }
+    format!("{} lanes", ff_core::data::world_models::lane_word(count))
 }
 
 // Re-crossings inside this window are pinballing, not lane changes.
@@ -504,6 +501,7 @@ mod tests {
     fn lane_counts_read_as_words_up_to_four() {
         assert_eq!(lane_count_words(1), "one lane");
         assert_eq!(lane_count_words(4), "four lanes");
-        assert_eq!(lane_count_words(5), "5 lanes");
+        assert_eq!(lane_count_words(5), "five lanes");
+        assert_eq!(lane_count_words(12), "12 lanes");
     }
 }
