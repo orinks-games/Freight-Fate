@@ -509,7 +509,7 @@ fn past_grand_junction_the_business_route_reads_the_interstates_50() {
 fn new_orleans_to_houston_reads_txdot_limits_up_to_the_ramp() {
     // I-10 read 45 from leg mile 268.1 to 281.4, a stray run held at the
     // leg's 55 up to a ramp (466 ft) at 281.44. TxDOT's readings replaced it
-    // (ledger lines 131 to 137, new_orleans_la_us:houston_tx_us): 55, 65,
+    // (the ledger records for new_orleans_la_us:houston_tx_us): 55, 65,
     // 75, a 50 through China from 276.57 to 277.32, 55, 65, then 75 from
     // 278.43 to 281.4. They are postings, not a stray run, so nothing is
     // held.
