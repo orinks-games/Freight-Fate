@@ -195,6 +195,7 @@
 
 ### Fixed
 
+- **The nearest town key no longer names a town across wide water with no bridge.** It names the nearest town on your side.
 - **Cruise no longer turns the engine brake on for short dips on gentle or level road.** It still comes on for long descents. (Reported by Armstrong25)
 - **Interstate routes hold highway speed past towns.** The limit no longer drops to 25 or 30 at a city, before the receiver's exit, or mid-route.
 - **A town's speed limit no longer applies to the open road leading to it.** Long stretches of US-2, US-54 and the Yellowknife Highway now read highway speed.

@@ -6784,12 +6784,26 @@ a carrier slice (owner, 2026-10-26).
       circle round each end city would have dropped 1,516 records, most
       of them real towns beside small cities (Muscle Shoals, Pouce Coupe),
       so they are a named list (`CITY_NEIGHBOURHOODS`).
-- [ ] (Found along the way) A village across water from the road on the
-      same side of the border is still named for Alt+3: Hope (across the
-      Fraser) and Waddington (across the St. Lawrence) were the reports.
-      Needs coastline and water areas in the extract the village tool
-      reads, and a check that the line from the road to the place crosses
-      water.
+- [x] (Found along the way) A village across wide water from the road is not
+      named for Alt+3 (2026-12-09): `osm-villages --water` floods the land
+      between the road and the place on a 50 m grid, with road bridges as
+      links, and drops the place only when the flood finds no way across
+      and no road bridge over that water lies within 4 miles. Water under
+      a quarter mile is ignored. Applied to the stored records with
+      `--stored` from the 2026-11-16 planet: 92 of 44,490 dropped on 75
+      legs, none of the 6,265 within half a mile of the road. Hope,
+      Alaska (4.4 miles across Turnagain Arm) is gone from the Anchorage
+      legs; Waddington was already gone by the border rule. No Hope on any
+      leg sat across the Fraser.
+- [ ] (Found along the way) Towns across water that a bridge to an island
+      or a tributary still keeps: the bridge distance counts a bridge
+      that never reaches the far bank (Chilo and New Richmond, Ohio;
+      Waddington before the border rule). The land flood already sees
+      them; trusting it alone needs bridge ends placed better on the grid
+      (it dropped Cocoa and Key Biscayne, which have bridges).
+- [ ] (Found along the way) Prue, Oklahoma, a place checkpoint on Tulsa to
+      Enid, sits across Keystone Lake with the nearest bridge 4.1 miles
+      off. Checkpoints were left as they are.
 - [ ] (Found along the way) Simonson Travel Center (Grand Forks) is in the
       West list and within reach of two North Dakota legs it was never
       placed on; a run without `--only` adds it there.
