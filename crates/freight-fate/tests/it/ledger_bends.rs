@@ -48,6 +48,8 @@ pub(crate) struct Record {
     pub from_mi: f64,
     pub to_mi: f64,
     pub mph: f64,
+    /// The reading in km/h, where the agency posts in km/h.
+    pub kmh: Option<f64>,
     /// `(at_mi, mph)` the map had over the span; None is unposted.
     pub replaced: Vec<(f64, Option<f64>)>,
 }
@@ -95,6 +97,7 @@ pub(crate) fn ledger() -> Vec<Record> {
                 from_mi: v["from_mi"].as_f64().expect("from_mi"),
                 to_mi: v["to_mi"].as_f64().expect("to_mi"),
                 mph: v["mph"].as_f64().expect("mph"),
+                kmh: v["kmh"].as_f64(),
                 replaced,
             }
         })
@@ -526,4 +529,41 @@ fn ledger_bends_are_taken_cleanly_with_all_assists() {
         flags.len()
     );
     assert!(failures.is_empty(), "{}", failures.join("\n"));
+}
+
+/// Whether the game reads the record's own limit in the middle of its span.
+/// The load-time dwell filter (`dwell_filter_speed_limits`) drops a posting
+/// too short to last six real seconds at the reference time scale, so a short
+/// span can be in the ledger and the map and never be driven.
+#[test]
+#[ignore = "measurement: run by name with --ignored --nocapture"]
+fn ledger_records_the_game_reads() {
+    use ff_core::sim::trip_models::posted_sample_at;
+    let records = ledger();
+    let mut unread = 0;
+    for r in &records {
+        let trip = leg_trip(&r.a, &r.b).expect("the leg was built");
+        let mid = (r.from_mi + r.to_mi) / 2.0;
+        let Some(sample) = posted_sample_at(&trip.route.legs[0], mid) else {
+            continue;
+        };
+        let wanted = r.kmh.map_or(r.mph, |kmh| kmh / 1.609344);
+        if sample.mph.is_some_and(|m| (m - wanted).abs() < 0.5) {
+            continue;
+        }
+        unread += 1;
+        println!(
+            "UNREAD line {} | {} | {:.2}-{:.2} ({:.2} mi) | ledger {:.0} | game reads {:?} from {:.2} ({})",
+            r.line,
+            r.leg(),
+            r.from_mi,
+            r.to_mi,
+            r.to_mi - r.from_mi,
+            r.mph,
+            sample.mph.map(|m| m.round()),
+            sample.at_mi,
+            sample.source.split(':').next().unwrap_or(""),
+        );
+    }
+    println!("records {}, not read in the game {unread}", records.len());
 }
