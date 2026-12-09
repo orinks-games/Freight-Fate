@@ -5023,9 +5023,10 @@ Each release after 2.0 carries one feature.
   dangerous goods, port and police terms (money stays in US dollars)
   ([ALCAN and Alaska](#alcan-and-alaska-b3-road-graph-international-systems-partial)).
 - Real bends on the Alaska legs, as the BC and Yukon legs have
-  ([map audit](#map-audit-seven-layers-one-planet-cut-rust-tools)).
+  ([map audit](#map-audit-seven-layers-one-planet-cut-rust-tools)). Done:
+  they came with the Alaska rebuild of 2026-11-22 (checked 2026-12-09).
 - Fixes: the container load card stops naming a chassis the truck does
-  not pull ([Canada](#canada-all-routes-in-and-baked)); cattle loads stay
+  not pull (done 2026-12-09; [Canada](#canada-all-routes-in-and-baked)); cattle loads stay
   short enough that the 28-hour limit cannot be reached
   ([freight review](#november-22-freight-review-doubles-laredo-cattle-reefer-hazmat));
   a lane change is a sideswipe only when a vehicle is alongside (done
@@ -6660,8 +6661,13 @@ loudly when mostly assumed.
       The Alaska legs on this branch have no exits yet; they come with the
       route geometry above. The BC and Yukon legs have theirs (41, on
       Highway 1), since a leg touching Canada is read whatever its label.
-- [ ] Curves: the archive builder, so detour and Alcan legs get real bends.
-      The BC and Yukon legs have them (2026-11-21); the Alaska legs not yet.
+- [x] Curves: the archive builder, so detour and Alcan legs get real bends.
+      The BC and Yukon legs have them (2026-11-21). The Alaska legs got
+      theirs when every Alaska road was rebuilt (PR 750, 2026-11-22).
+      Checked 2026-12-09: 4,385 bends on 51 of the 52 Alaska legs, and a
+      drive from Seward toward Soldotna called a sharp right. Bear Valley
+      to Whittier, 3 miles through the straight Anton Anderson tunnel, has
+      none.
 - [ ] Grades: 3DEP for the US; the Canadian Digital Elevation Model
       elsewhere, labelled.
 - [ ] Lanes and landmarks. (Canadian traffic counts are read from the
@@ -7053,14 +7059,14 @@ a carrier slice (owner, 2026-10-26).
       Marie, Michigan, to Sault Ste. Marie, Ontario, said "Cleared.
       Welcome to Canada." and "Delivery complete." Transcripts in
       `map-roadmap/brief-3/drives/`.
-- [ ] (Found along the way) Shipping containers are hooked on a flatbed or
+- [x] (Found along the way) Shipping containers are hooked on a flatbed or
       a dry van at the Surrey and Bellingham terminals. The cause, found
       2026-12-09: the game has no chassis trailer, so container cargo hitches
       a dry van or a flatbed at every site that handles it (72 sites in 59
-      cities by name, plus every port and intermodal yard by its kind), and
-      the load card's equipment for port containers says "intermodal
-      container chassis" while the trailer hitched is a flatbed. A chassis
-      trailer is a new feature for the owner to decide.
+      cities by name, plus every port and intermodal yard by its kind).
+      Fixed 2026-12-09: the load card for port containers now names the
+      flatbed trailer it is hooked on, not a container chassis. A chassis
+      trailer stays a later feature (owner, 2026-12-09).
 - [x] Canadian carriers and home bases, and loads inside Canada for them:
       the next dispatch slice after loads across the border. Carriers, home
       bases and their boards built 2026-11-25 on the shared lane table, with
@@ -8574,4 +8580,4 @@ a public build leaks.
 - [x] Verify packaged migration before release. Checked 2026-11-13 on the Linux x64 packages: a career made in the 1.9.5 release opened in the beta snapshot of 2026-11-12, was sealed, saved and reopened, and its backup matched the 1.9.5 file byte for byte.
 - [x] Verify a production cloud backup and restore from a sealed release build. See [release integration](docs/updater-and-sealed-saves.md). Run on production with the desktop tester build on 2026-11-18; it led to PRs 682 and 690.
 - [x] Careers an older release set aside come back. 1.9.5 cannot read a sealed career and renames it on its save scan, so one start of 1.9.5 on a 1.9.6 saves folder left 1.9.6 with no careers to list (found in the packaged check of 2026-11-13). The save listing now puts a set-aside sealed career back under its own name when no career holds that name and the file opens there.
-- [ ] A career made by 1.9.5 or earlier in a saves folder that a sealed release has already used is refused as unverified, because it cannot be told from a hand-edited file. A cloud restore is the way back; the message says why, in one line (owner, 2026-12-09).
+- [x] A career made by 1.9.5 or earlier in a saves folder that a sealed release has already used is refused as unverified, because it cannot be told from a hand-edited file. A cloud restore is the way back; the message says why, in one line (owner, 2026-12-09). Done 2026-12-09: the refusal says the career was saved by version 1.9.5 or earlier, or was edited.
