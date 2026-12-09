@@ -179,3 +179,126 @@ fn open_road_low_miles_by_leg() {
         println!("LOW {id} | {} | {low:.1}", highway_class(&leg.highway));
     }
 }
+
+/// Drive one leg from `from_mi` to `to_mi` (leg miles) the way the ledger
+/// bend drives do: 20 t loaded, the All assists preset, cruise at the limit
+/// where the drive starts, Standard pace (time scale 20), Facility streets
+/// off, work zones in the window removed. Prints the limit and speed every
+/// quarter mile and every line spoken, with the real second, mile, channel
+/// and whether it interrupted.
+fn town_drive(a: &str, b: &str, from_mi: f64, to_mi: f64) {
+    use crate::ledger_bends::leg_offset;
+    use crate::states_driving_decel_lane::frame;
+    use ff_core::sim::trip_models::MPH_PER_MPS;
+    use freight_fate::playtest::harness::PlaytestHarness;
+    use freight_fate::playtest::road::{Hit, RoadOptions};
+
+    const FRAMES_PER_S: f64 = 30.0;
+    let (offset, total) = leg_offset(a, b).expect("the route runs the leg");
+    let opts = RoadOptions {
+        origin: Some(a.to_string()),
+        destination: Some(b.to_string()),
+        seed: Some(7),
+        trip_seed: Some(7),
+        cargo: 20.0,
+        cargo_type: "general".to_string(),
+        lead: Some(0.0),
+        cruise: 0.0,
+        speed: 0.0,
+        sandbox: false,
+        assists: Some("all".to_string()),
+        curve_assist: Some(true),
+        ..Default::default()
+    };
+    let hit = Hit {
+        origin: a.to_string(),
+        destination: b.to_string(),
+        at_mi: offset + from_mi,
+        total_mi: total,
+        magnitude: 0.0,
+        run_mi: 0.0,
+        limit_mph: 0.0,
+        label: "town drive".to_string(),
+        trip_seed: Some(7),
+        origin_location: None,
+    };
+    let mut harness = PlaytestHarness::new();
+    {
+        let s = &mut harness.app.ctx.settings;
+        s.facility_streets = false;
+        s.time_scale = 20.0;
+    }
+    harness.start_road_feature(&hit, &opts);
+    let end = offset + to_mi;
+    let start = harness.with_drive(|d, ctx| {
+        d.trip
+            .zones
+            .retain(|z| z.end_mi < offset + from_mi - 1.0 || z.start_mi > end + 1.0);
+        d.trip.time_scale = 20.0;
+        let start = d.trip.position_mi;
+        let limit = d.trip.speed_limit_at(start).0;
+        d.truck_mut().velocity_mps = limit / MPH_PER_MPS;
+        d.engage_cruise(ctx, limit, false);
+        start
+    });
+    println!(
+        "DRIVE {a} -> {b}, leg miles {from_mi} to {to_mi} (route offset {offset:.2}), start {:.2}",
+        start - offset
+    );
+    harness.clear_speech();
+    let mut said = 0;
+    let mut next_sample = from_mi;
+    let mut frames = 0usize;
+    while frames < 30 * 60 * 30 {
+        frame(&mut harness);
+        frames += 1;
+        if !harness.has_drive() {
+            println!("  the drive ended at frame {frames}");
+            break;
+        }
+        let (m, limit, mph, cruise) = harness.with_drive(|d, _| {
+            let m = d.trip.position_mi;
+            (
+                m - offset,
+                d.trip.speed_limit_at(m).0,
+                d.truck().speed_mph(),
+                (
+                    d.cruise_mph.map(f64::round),
+                    d.cruise_held_mph.map(f64::round),
+                ),
+            )
+        });
+        let spoken = harness.spoken();
+        for e in &spoken[said..] {
+            println!(
+                "  SAY {:>6.1}s mile {m:.2} [{}{}] {}",
+                frames as f64 / FRAMES_PER_S,
+                e.channel.tag(),
+                if e.interrupt { ", interrupts" } else { "" },
+                e.text
+            );
+        }
+        said = spoken.len();
+        if m >= next_sample {
+            println!(
+                "  AT {:>6.1}s mile {m:.2} limit {limit:.0} speed {mph:.1} cruise set/held {cruise:?}",
+                frames as f64 / FRAMES_PER_S
+            );
+            next_sample += 0.25;
+        }
+        if m >= to_mi {
+            break;
+        }
+    }
+    let (damage, cargo) =
+        harness.read_drive(|d| (d.truck().damage_pct, d.truck().cargo_damage_pct));
+    println!("  END damage {damage:.2} cargo {cargo:.2}");
+}
+
+/// Brief 8's two town drives, through the towns the agency zones serve.
+#[test]
+#[ignore = "measurement: run by name with --ignored --nocapture"]
+fn ledger_town_drives() {
+    town_drive("lampasas_tx_us", "stephenville_tx_us", 38.0, 47.0);
+    town_drive("great_bend_ks_us", "hays_ks_us", 30.0, 41.0);
+}

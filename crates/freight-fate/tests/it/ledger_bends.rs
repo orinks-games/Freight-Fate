@@ -267,7 +267,7 @@ pub(crate) struct Drive {
 
 /// Where the record's leg starts on the route the harness builds for it,
 /// or None when that route does not run the leg a to b.
-fn leg_offset(a: &str, b: &str) -> Option<(f64, f64)> {
+pub(crate) fn leg_offset(a: &str, b: &str) -> Option<(f64, f64)> {
     let route = get_world().supported_route(a, b, None).ok()??;
     let k = route.legs.iter().position(|l| l.a == a && l.b == b)?;
     let offset = route.legs[..k].iter().map(|l| l.miles).sum();
