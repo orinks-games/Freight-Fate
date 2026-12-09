@@ -163,7 +163,9 @@ bookmarks usable.
 - [ ] (Found along the way) Six Florida legs named I-95 ride Florida's Turnpike for about 13 miles (West Palm Beach, Port St. Lucie, Coral Springs and Jacksonville to Miami and Palm Bay). The route is a reasonable truck choice; the label is what is wrong. Name the road the legs drive, or split the highway name where they change roads. On `feat/career-2.0` (2026-11-22, Florida and Georgia roads) Port Saint Lucie to Coral Springs and to Miami are renamed Florida's Turnpike, and West Palm Beach to Palm Bay is split at Port Saint Lucie with its southern piece on the Turnpike.
 - [ ] (Found along the way) Florida and Georgia roads (2026-11-22): billboards for the new legs, four tolls still unpriced, and seventeen long legs with no stop a tractor-trailer can use. Detail under "Florida and Georgia roads".
 - [ ] (Found along the way) Alabama, Mississippi and South Carolina roads (2026-11-23): billboards for the new legs, Grenada to Oxford off MS 7 for two posted bridges, and long legs with no stop a tractor-trailer can use. Detail under "Alabama, Mississippi and South Carolina roads".
-- [ ] (Found along the way, 2026-11-25) 60 US cities (all 36 towns of the missing roads pass, Alaska, Plattsburgh and Cape May among them) have no street chains in `data/facility_approaches.json`, so a player leaving one of their sites starts on the leg and a delivery comes in on the made-up 5 mile approach (driven with Facility streets on: Reading to Lancaster left Sealed Air onto US-222 and docked at Armstrong World Industries). The Canadian cities have chains since 2026-11-30 (next bullet). The builder was the Python `tools/build_facility_approaches.py`, deleted in a62d3e33; it is now `cargo tools facility-approaches`, with the street router, the yard-road rule and the street detail ported, but it routes Canadian cities only: the US run still needs the Census town boundaries read (the Canadian judge reads Statistics Canada's population centres) and the kept-chain matcher (`chain_match.py`) ported, since US rows carry chains from before the street detail. Its own small defect: the agent server's `start_at departure` fails from those cities, and the fallback it stages carries a generic load with the default destination type, so it calls a store a freight terminal.
+- [x] (Found along the way, 2026-11-25) 60 US cities had no street chains in `data/facility_approaches.json`. Since 2026-12-09 `cargo tools facility-approaches` routes the United States too: it reads the Census 2023 urban areas, or each state's incorporated places where `street_limits.json` keys the town limit to city limits, and it ports the kept-chain matcher (`chain_match.py`), so a turn-level row from before the street detail keeps its streets. A `--city` list picks the cities a run owns, and the run stops if any other city's row changes. Alaska is done: 60 rows, 18 with a street chain, Juneau and Ketchikan among them (rows of every other city: 0 changed). The agent server's `start_at departure` runs from those cities.
+- [ ] (Found along the way, 2026-12-09) The other 39 US cities of that list (140 sites: the missing roads towns, Plattsburgh, Cape May and the rest) still have no street chains. Run `cargo tools facility-approaches --country US --city ...` over a 2026 planet cut of their boxes, after a dry run of `facility-endpoints --curated-by-name` for them (its dry run on 2026-12-09 moved 86 rows by name, a few onto the wrong object before two fixes).
+- [ ] (Found along the way, 2026-12-09) `facility-endpoints` moves a hand-placed site onto the nearest object of its trade, which can be another business (Costco Anchorage onto Greatlands Food, Sourdough Express onto Sourdough Fuel). The `--curated-by-name` flag holds a curated site to an object with its own name or operator within a mile, else a labelled stand-in at its pin; Alaska used it. Re-run the 259 hand-placed Canadian sites with the flag in their own change and review what moves.
 - [x] (Found along the way, 2026-11-30) Canadian street chains landed (2.0): of the 1,240 Canadian facilities, 437 stand at a real mapped site, and 320 of those now have a turn-by-turn street chain from the city (103 of the 150 cities have at least one), plus 620 chains from the ramp terminals a delivery can arrive at. Each street's limit is labelled: 633 miles read from a posted sign, 341 from the province's unposted default (in town or out, judged by Statistics Canada's 2021 population centres), 34 assumed past the driveway. The other 803 facilities sit on the city's representative spot and keep the made-up approach by design. Since 2026-12-01 (the matcher words and the re-sweep below): 445 at a real mapped site and 4 more whose mapped site is refused, 327 with a chain, 105 cities with at least one, 791 on the representative spot.
 - [ ] (Found along the way, 2026-11-30) 122 Canadian sites at a real mapped location have no chain (counts as of 2026-12-01): 72 because the roads at the site do not join the city's streets (a motorway, water or a closed road between, or the site was matched across town), 32 because the path is shorter than the playable floor, 7 over the search budget, 4 refused (the Abbotsford ramp and three Gatineau sites, in the re-sweep bullet below), 3 with a private yard road over a mile, 2 beyond 18 miles, 1 gated, 1 with no road near it. 45 cities have no chain at all. The disconnected ones are worth a look city by city.
 - [ ] (Found along the way, 2026-11-30) Street chains take the shortest path by miles, so a chain from a ramp can thread a run of residential streets where a truck would stay on the arterial (the Highway 410 exit 13 chain to the CN Brampton terminal names 24 streets; the chain to the Loblaws centre in Regina leaves Garnet Street for a 600 metre service road, 80 metres of Princess Street and another service road before Dewdney Avenue, driven 2026-12-01 and not checked against the map). True of the US chains too. Weighting by road class, or refusing residential streets mid-chain, is a design call for the owner.
@@ -5682,9 +5684,12 @@ branch. The older Phase A/B plan checklists are not a live completion list.
 - [ ] (Found along the way) The border weight's survey year is 2018, the
       last in the table. Recalibrate when Statistics Canada publishes a later
       year of the origin and destination survey.
-- [ ] (Found along the way) The new Alaska sites have no street chains, and
-      the two Deadhorse sites sit at the airport and the place centroid:
-      neither terminal has an OpenStreetMap object.
+- [ ] (Found along the way) The two Deadhorse sites sit at the airport and
+      the place centroid: neither terminal has an OpenStreetMap object (the
+      2026-11-30 planet maps no Carlile or Lynden building in Deadhorse, and
+      Carlile's page gives only "Deadhorse Airport"), so they keep the
+      representative approach. The other new Alaska sites have street
+      chains where their mapped object allows one (2026-12-09).
 - [ ] **Canadian daily rules.** Daily limits and daily off-duty
       requirements, Canadian split sleeper, adverse-driving extensions, and
       deferral are not modeled.
@@ -5791,6 +5796,8 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       Skagway.** Only the grocery stores could be sourced (Howser's IGA,
       Fairway Skagway); the Haines hardware store's page names no address,
       so it was left out, and flatbed freight to those towns has no dock.
+      Tried again 2026-12-09: Lutak Lumber is listed only on "Haines
+      Highway", with no number and no current status, so it stays out.
 - [ ] (Found along the way) **Ferry loads leave only on the Bellingham
       ships.** The day boats and the Aurora are 60 feet, under the loaded
       truck's 69, so no load rides a day boat between Haines and Skagway,
@@ -5849,15 +5856,15 @@ branch. The older Phase A/B plan checklists are not a live completion list.
 - [ ] (Found along the way) **Whitehorse to Juneau through Skagway.** A
       real run (road to Skagway, ship to Juneau), but ferry lanes join only
       US towns, so a Canadian town is never an end of one.
-- [ ] (Found along the way) **Facility streets for Juneau and Ketchikan.**
-      `cargo tools facility-approaches` routes Canadian towns only, so their
-      sites have a plain approach from the ferry terminal: the miles measured
-      along the OpenStreetMap roads, labelled derived, with the real road
-      name. The street chains wait on the US run of that tool (see the
-      60-city bullet above).
-- [ ] (Found along the way) **No building-supply receiver in Juneau.** The
-      hardware store pages tried gave no street address, so flatbed freight
-      into Juneau has no dock.
+- [x] (Found along the way) **Facility streets for Juneau and Ketchikan.**
+      Street chains since 2026-12-09 from the US run of
+      `cargo tools facility-approaches`: Alaska Glacier Seafoods, Fred Meyer,
+      Safeway and The Home Depot in Juneau, Madison Lumber and Safeway in
+      Ketchikan. Silver Bay Seafoods Ketchikan has no mapped object with its
+      name and keeps the plain approach.
+- [x] (Found along the way) **No building-supply receiver in Juneau.** The
+      Home Depot at 5201 Commercial Boulevard takes building materials and
+      lumber since 2026-12-09.
 - [ ] **Newfoundland ferry** (Marine Atlantic, North Sydney to Port aux
       Basques).
 - [ ] **Vancouver Island and Quebec ferries.**
@@ -6000,18 +6007,23 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       2024 archived directory page and the FAST lane page. The live CBSA
       directory has moved to a script-only site, so recheck the hours there
       when it can be read. Booth hours are data only; no port closes in game.
-- [ ] (Found along the way) The 33 Phase B3 freight and fuel endpoints
+- [x] (Found along the way) The 33 Phase B3 freight and fuel endpoints
       (Valdez, Kenai, Seward, Homer, Soldotna, Delta Junction, Coldfoot,
-      Deadhorse) have no `facility_approaches.json` chains yet; the last
-      approach bake predates them. Re-route them from the Alaska extract.
+      Deadhorse) had no `facility_approaches.json` rows. Routed 2026-12-09
+      from the 2026-11-30 Alaska cut: the refinery at Nikiski, Seward's Silver
+      Bay plant and railroad yard, and Valdez's Silver Bay plant have street
+      chains. The rest sit on a hand-placed pin with no mapped object, or a
+      fuel stop outside the routed kinds, and keep the representative
+      approach.
 - [ ] (Found along the way) The Dalton's 12% grade cap cites the BLM guide's
       "10% to 12%" steep grades; a surveyed profile should still replace the
       DEM-derived Atigun and mi 149 segments.
-- [ ] (Found along the way) Kenai's seafood plant carries its operating name,
-      Inlet Fish Producers; North Pacific Seafoods' current parent company is
-      unverified. Seward and Valdez seafood plant owners were verified as
-      Silver Bay Seafoods on 2026-10-07, but the OSM endpoint names still read
-      Icicle and Peter Pan until the next Alaska endpoint re-sweep.
+- [x] (Found along the way) Kenai's seafood plant carries its operating name,
+      Inlet Fish Producers. North Pacific Seafoods has been owned by the
+      Canadian Fishing Company since June 2021 (SeafoodNews, 2021-06-09). The
+      2026-12-09 Alaska re-sweep kept the Seward and Valdez endpoints on the
+      same mapped buildings, which OpenStreetMap still names Icicle and Peter
+      Pan; the player hears only the site's own name, Silver Bay Seafoods.
 - [x] (Found along the way) Yukon km/h speeds are rounded to the nearest 5 mph
       when baked. Fixed 2026-11-22: postings keep their km/h and convert
       exactly (100 reads 62, 90 reads 56); see the Canada tools pilot.
@@ -6891,7 +6903,13 @@ a carrier slice (owner, 2026-10-26).
 - [ ] (Found along the way) Pigeon River and the Sault Ste. Marie bridge
       take loads but were not driven for loads across the border.
 - [ ] (Found along the way) Shipping containers are hooked on a flatbed or
-      a dry van at the Surrey and Bellingham terminals.
+      a dry van at the Surrey and Bellingham terminals. The cause, found
+      2026-12-09: the game has no chassis trailer, so container cargo hitches
+      a dry van or a flatbed at every site that handles it (72 sites in 59
+      cities by name, plus every port and intermodal yard by its kind), and
+      the load card's equipment for port containers says "intermodal
+      container chassis" while the trailer hitched is a flatbed. A chassis
+      trailer is a new feature for the owner to decide.
 - [x] Canadian carriers and home bases, and loads inside Canada for them:
       the next dispatch slice after loads across the border. Carriers, home
       bases and their boards built 2026-11-25 on the shared lane table, with
@@ -6901,7 +6919,11 @@ a carrier slice (owner, 2026-10-26).
       port are not modeled, so hazmat stays off Canadian lanes for now.
 - [ ] (Found along the way) Canadian shippers outside Surrey: the Peace
       River towns, Fort Nelson and Watson Lake receive freight but ship none
-      yet; Prince George (Bandstra's terminal, the CN intermodal terminal)
+      yet. Checked 2026-12-09 for Fort Nelson and Watson Lake: Cryopeak's
+      LNG plant in Fort Nelson operates, but no source gives its position,
+      and the Peak Renewables pellet plant is still proposed; nothing in
+      Watson Lake ships by truck. The Peace River towns were set aside for a
+      later pass; Prince George (Bandstra's terminal, the CN intermodal terminal)
       and Whitehorse (Kilrich, Raven ReCentre) ship since 2026-11-25 (the Northwood pulp mill closed in
       2026). Until each has a verified sawmill, cross-dock or fuel
       terminal, a company driver there is sent on empty to the nearest city
@@ -7017,10 +7039,15 @@ a carrier slice (owner, 2026-10-26).
       Marie International Bridge, whose toll is the published five-axle
       rate both ways. Stops from `docs/stops/northern-ontario.json`.
       Report: `career-2.0-alpha/corridor-3-report.md`.
-- [ ] (Found along the way) Kenora, Hearst and Kapuskasing have no named
-      freight site in OpenStreetMap; each uses its unnamed industrial land.
-      The Hearst and Kapuskasing sawmills and mill, Thunder Bay's grain
-      elevators and the Marathon gold mine want real locations.
+- [x] (Found along the way) Kenora, Hearst and Kapuskasing had no named
+      freight site. Since 2026-12-09, each ships from its real mills, checked
+      against Ontario's licensed facility list of 2026-09-09: Weyerhaeuser's
+      TimberStrand mill and Gardewine's terminal in Kenora, GreenFirst's
+      sawmill and Columbia Forest Products' plywood mill in Hearst,
+      GreenFirst's sawmill and Kap Paper in Kapuskasing. Thompson gained
+      Gardewine's terminal. The towns keep their stamped template sites.
+- [ ] (Found along the way) Thunder Bay's grain elevators and the Marathon
+      gold mine (Hemlo) still want real locations.
 - [ ] (Found along the way) Timmins to Sudbury (183 miles on 144) has fuel
       at Gogama but no 10-hour stop with a source; eight northern Ontario
       stops are town stations or unnamed rest areas with truck access
