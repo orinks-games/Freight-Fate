@@ -229,6 +229,26 @@ fn project(geometry: &RouteGeometry, lat: f64, lon: f64) -> (f64, f64) {
     best
 }
 
+/// How far `lat`/`lon` lies from the road between `from_mi` and `to_mi`.
+fn off_road_between(geometry: &RouteGeometry, lat: f64, lon: f64, from_mi: f64, to_mi: f64) -> f64 {
+    let mut best = f64::INFINITY;
+    for (index, pair) in geometry.points.windows(2).enumerate() {
+        let (a, b) = (
+            geometry.cumulative_miles[index],
+            geometry.cumulative_miles[index + 1],
+        );
+        if b < from_mi || a > to_mi {
+            continue;
+        }
+        let one = RouteGeometry {
+            points: pair.to_vec(),
+            cumulative_miles: vec![a, b],
+        };
+        best = best.min(project(&one, lat, lon).1);
+    }
+    best
+}
+
 fn leg(id: &str) -> &'static LegData {
     data()
         .legs
@@ -660,8 +680,12 @@ fn river_callouts_sit_on_the_crossing() {
                 "{id}: {} is {off_mi:.2} mi off the road",
                 text(landmark, "name").unwrap_or_default()
             );
+            // A road that bends back past the same water projects to the
+            // wrong pass, so look only along the record's own miles.
+            let near = projected_mi >= at_mi - 0.5 && projected_mi <= to_mi + 0.5
+                || off_road_between(geometry, lat, lon, at_mi - 0.5, to_mi + 0.5) <= 0.3;
             assert!(
-                projected_mi >= at_mi - 0.5 && projected_mi <= to_mi + 0.5,
+                near,
                 "{id}: {} at {at_mi:.2}, projected {projected_mi:.2}",
                 text(landmark, "name").unwrap_or_default()
             );
