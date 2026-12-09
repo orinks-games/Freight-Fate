@@ -222,6 +222,12 @@ const COMMANDS: &[(&str, &str, Command)] = &[
     ),
     #[cfg(feature = "world")]
     (
+        "osm-lanes-audit",
+        "write every lane sample with the road ways beside it, to trace a lane reading to its way",
+        world::layers::lanes_audit::main,
+    ),
+    #[cfg(feature = "world")]
+    (
         "osm-restrictions",
         "re-read the low bridges and weight limits along every leg from an OpenStreetMap extract",
         world::layers::restrictions::main,
