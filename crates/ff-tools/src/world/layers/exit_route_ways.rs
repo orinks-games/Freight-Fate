@@ -27,11 +27,12 @@ use crate::util::Result;
 use crate::world::osm::geo::seg_dist_m;
 
 /// How far from the exit the numbered road may run. Calibrated on the 51
-/// Ontario and Quebec exits left bare on 2026-12-09: every road that was
-/// the exit's own crossroad lay within 908 m of the exit's mile on the leg,
-/// and every same-numbered road that was not (another stretch of King's
-/// Highway 118, Toronto's Kingston Road, Peel's Mississauga Road) lay 6 km
-/// or more away. 2 km sits in that gap.
+/// Ontario and Quebec exits left bare on 2026-12-09 (2026-11-30 planet):
+/// every road that was the exit's own crossroad lay within 908 m of the
+/// exit's mile on the leg, and every same-numbered road that was not
+/// (another stretch of King's Highway 118, Toronto's Kingston Road, Peel's
+/// Mississauga Road) lay 6 km or more away. 2 km sits in that gap and
+/// separates the two sets completely.
 pub const WAY_MATCH_M: f64 = 2000.0;
 
 /// Road classes a destination sign can lead onto.
@@ -52,6 +53,7 @@ const ROADS: &[&str] = &[
 
 /// One numbered road way.
 pub struct RefWay {
+    pub id: i64,
     pub refs: Vec<String>,
     pub name: String,
     pub line: Vec<(f64, f64)>,
@@ -76,6 +78,7 @@ pub fn read_ref_ways(pbfs: &[std::path::PathBuf]) -> Result<Vec<RefWay>> {
         .ways
         .into_iter()
         .map(|w| RefWay {
+            id: w.id,
             refs: tag(&w.tags, "ref")
                 .unwrap_or("")
                 .split(';')
@@ -137,10 +140,11 @@ pub fn nearest_way<'a>(ways: &'a [RefWay], number: &str, lat: f64, lon: f64) -> 
 /// What a bare number becomes when read from its own road.
 #[derive(Debug, Clone, PartialEq)]
 pub enum WayReading {
-    /// Spoken as this ("Highway 38 North", "King Street West").
-    Named(String),
+    /// Spoken as this ("Highway 38 North", "King Street West"), read from
+    /// the way with this id.
+    Named(String, i64),
     /// Already said by the exit's destinations; the chunk goes.
-    Dropped,
+    Dropped(i64),
 }
 
 /// Read bare `number` (with `rest`, the words read after it, such as a
@@ -160,7 +164,7 @@ pub fn read_from_way(
             .filter(|s| !s.is_empty())
             .collect::<Vec<_>>()
             .join(" ");
-        return Some(WayReading::Named(spoken));
+        return Some(WayReading::Named(spoken, way.id));
     }
     if way.name.is_empty() || way.name.chars().any(|c| c.is_ascii_digit()) {
         return None;
@@ -170,9 +174,9 @@ pub fn read_from_way(
         .iter()
         .any(|d| d.to_lowercase().starts_with(&lower))
     {
-        return Some(WayReading::Dropped);
+        return Some(WayReading::Dropped(way.id));
     }
-    Some(WayReading::Named(way.name.clone()))
+    Some(WayReading::Named(way.name.clone(), way.id))
 }
 
 #[cfg(test)]
@@ -181,6 +185,7 @@ mod tests {
 
     fn way(number: &str, name: &str, at: (f64, f64)) -> RefWay {
         RefWay {
+            id: 7,
             refs: vec![number.into()],
             name: name.into(),
             line: vec![at, (at.0 + 0.001, at.1)],
@@ -211,7 +216,7 @@ mod tests {
         ];
         assert_eq!(
             read_from_way(&ways, "8", "East", &[], 43.25, -79.90),
-            Some(WayReading::Named("Main Street West".into()))
+            Some(WayReading::Named("Main Street West".into(), 7))
         );
         assert_eq!(
             read_from_way(
@@ -222,11 +227,11 @@ mod tests {
                 43.23,
                 -79.76
             ),
-            Some(WayReading::Dropped)
+            Some(WayReading::Dropped(7))
         );
         assert_eq!(
             read_from_way(&ways, "38", "North", &[], 44.27, -76.55),
-            Some(WayReading::Named("Highway 38 North".into()))
+            Some(WayReading::Named("Highway 38 North".into(), 7))
         );
         assert_eq!(read_from_way(&ways, "2", "", &[], 43.2, -80.3), None);
     }

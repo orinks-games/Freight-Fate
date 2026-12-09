@@ -46,8 +46,9 @@ pub const MATCH_M: f64 = 6000.0;
 
 const NOTE_MARK: &str = "Road kind in via derived";
 
-/// The tally key for a number read from its own road, not a relation.
-const WAY_NETWORK: &str = "the numbered road's own name";
+/// How a number read from its own road, not a relation, is marked in the
+/// list of what a rewrite read: this prefix and the way's id.
+const WAY_PREFIX: &str = "way/";
 
 const WAY_NOTE: &str = "A bare number no route relation names was read from the nearest \
      OpenStreetMap road way carrying that ref within 2 km of the exit: a name that spells \
@@ -233,12 +234,12 @@ pub fn rewrite_via(
                         .join(" ")
                 }
                 None => match read_from_way(ways, &number, &rest, destinations, lat, lon) {
-                    Some(WayReading::Named(spoken)) => {
-                        networks.push(WAY_NETWORK.to_string());
+                    Some(WayReading::Named(spoken, id)) => {
+                        networks.push(format!("{WAY_PREFIX}{id}"));
                         spoken
                     }
-                    Some(WayReading::Dropped) => {
-                        networks.push(WAY_NETWORK.to_string());
+                    Some(WayReading::Dropped(id)) => {
+                        networks.push(format!("{WAY_PREFIX}{id}"));
                         continue;
                     }
                     None => [number, rest]
@@ -403,7 +404,12 @@ pub fn main(argv: &[String]) -> Result<i32> {
                 Some((new_via, networks)) => {
                     rewritten += 1;
                     for n in &networks {
-                        *by_network.entry(n.clone()).or_default() += 1;
+                        let key = if n.starts_with(WAY_PREFIX) {
+                            "the numbered road's own name".to_string()
+                        } else {
+                            n.clone()
+                        };
+                        *by_network.entry(key).or_default() += 1;
                     }
                     let detour = via.split(';').any(is_detour_ref);
                     obj.insert("via", Value::from(new_via.clone()));
@@ -420,8 +426,19 @@ pub fn main(argv: &[String]) -> Result<i32> {
                              the {snapshot} of {date}; French cardinals in English."
                         );
                     }
-                    if networks.iter().any(|n| n == WAY_NETWORK) && !source.contains(WAY_NOTE) {
-                        source = format!("{source} {WAY_NOTE}.");
+                    let way_ids: Vec<&str> = networks
+                        .iter()
+                        .filter_map(|n| n.strip_prefix(WAY_PREFIX))
+                        .collect();
+                    if !way_ids.is_empty() && !source.contains(WAY_NOTE) {
+                        let ids = way_ids
+                            .iter()
+                            .map(|id| format!("https://www.openstreetmap.org/way/{id}"))
+                            .collect::<Vec<_>>()
+                            .join(", ");
+                        source = format!(
+                            "{source} {WAY_NOTE}, from the {snapshot} of {date} (derived: {ids})."
+                        );
                     }
                     if detour && !source.contains(DETOUR_NOTE) {
                         source = format!("{source} {DETOUR_NOTE}.");
@@ -587,5 +604,31 @@ mod tests {
             None
         );
         assert_eq!(rewrite_via("Route 117", &rels, &[], &[], 46.0, -74.0), None);
+    }
+
+    #[test]
+    fn a_number_no_relation_names_is_read_from_its_own_road() {
+        let way = |id: i64, number: &str, name: &str, at: (f64, f64)| RefWay {
+            id,
+            refs: vec![number.into()],
+            name: name.into(),
+            line: vec![at, (at.0 + 0.001, at.1)],
+        };
+        // Cainsville (Brant County Road 18), Hamilton's King Street West
+        // (former Highway 8), and an unnamed numbered road.
+        let ways = [
+            way(439093108, "18", "County Road 18", (43.13, -80.21)),
+            way(24695514, "8", "King Street West", (43.26, -79.90)),
+            way(1, "2", "", (43.5, -80.5)),
+        ];
+        assert_eq!(
+            rewrite_via("18", &[], &ways, &[], 43.13, -80.21).unwrap(),
+            ("County Road 18".into(), vec!["way/439093108".into()])
+        );
+        assert_eq!(
+            rewrite_via("8 East", &[], &ways, &[], 43.26, -79.90).unwrap(),
+            ("King Street West".into(), vec!["way/24695514".into()])
+        );
+        assert_eq!(rewrite_via("2", &[], &ways, &[], 43.5, -80.5), None);
     }
 }
