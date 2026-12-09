@@ -17,6 +17,7 @@ mod chain_match_tests;
 pub mod clip;
 pub mod common;
 pub mod endpoints;
+pub mod endpoints_curated;
 pub mod endpoints_record;
 pub mod endpoints_resweep;
 #[cfg(test)]

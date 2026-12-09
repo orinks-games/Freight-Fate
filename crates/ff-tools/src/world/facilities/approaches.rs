@@ -31,6 +31,7 @@ use super::chain_match::legacy_chains;
 use super::clip::read_object_tags;
 use super::common::{self, run_key, Selection};
 use super::endpoints::{source_record, split_list, str_values};
+use super::endpoints_curated::placed_by_name;
 use super::osm_router::{OsmRouter, RouterInputs};
 use super::screen::screen_endpoint;
 use super::street_chain::{exit_terminals, LimitTable};
@@ -310,7 +311,10 @@ pub fn main(argv: &[String]) -> Result<i32> {
     for t in &atargets {
         let mut outcome = RouteOutcome::NotAttempted;
         if routable_ids.contains(t.facility_id.as_str()) {
-            let refusal = if pbfs.is_empty() {
+            // A curated site held to its own business by name is known to
+            // be that business; the tag screen asks a question already
+            // answered (`endpoints_curated.rs`).
+            let refusal = if pbfs.is_empty() || placed_by_name(&t.endpoint_source_note) {
                 None
             } else {
                 let found = tags.get(&t.endpoint_source_ref);

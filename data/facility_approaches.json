@@ -51224,6 +51224,999 @@
       "turn_level": false,
       "yard_hint": false
     },
+    "anchorage-ak-us:construction_materials_yard:spenard-builders-supply-anchorage-distribution-center": {
+      "approach_road": "Old Seward Highway",
+      "city": "anchorage_ak_us",
+      "dock_hint": false,
+      "endpoint_name": "Spenard Builders Supply Anchorage Distribution Center",
+      "endpoint_source_backed": false,
+      "estimated": true,
+      "facility_id": "anchorage-ak-us:construction_materials_yard:spenard-builders-supply-anchorage-distribution-center",
+      "facility_name": "Spenard Builders Supply Anchorage Distribution Center",
+      "facility_type": "construction_materials_yard",
+      "fallback": true,
+      "fallback_reason": "Facility endpoint is representative fallback, so source-backed routing is not claimed.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": false,
+      "representative_fallback": true,
+      "road_snapped": false,
+      "route_failure": "",
+      "segments": [
+        {
+          "cue": "Use Old Seward Highway for the facility approach.",
+          "miles": 7.8,
+          "road": "Old Seward Highway",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Representative fallback for Spenard Builders Supply Anchorage Distribution Center in anchorage_ak_us; not a claim about a specific real-world shipper, gate, yard, or dock.",
+      "source_type": "facility_approach_fallback",
+      "state": "Alaska",
+      "target_type": "facility",
+      "total_miles": 7.8,
+      "turn_level": false,
+      "yard_hint": false
+    },
+    "anchorage-ak-us:cross_dock:carlile-anchorage-shipping-terminal": {
+      "approach_road": "a service road",
+      "city": "anchorage_ak_us",
+      "dock_hint": false,
+      "driveway": {
+        "at_mi": 1.9,
+        "kind": "service_road",
+        "lat": 61.2214898,
+        "lon": -149.8485913,
+        "node": 11153207131,
+        "source": "derived from OpenStreetMap road class: the first node of the chain's final run of highway=service or access=private ways; no property line is mapped"
+      },
+      "endpoint_name": "Carlile Enterprises",
+      "endpoint_source_backed": true,
+      "estimated": false,
+      "exit_chains": [],
+      "exit_chains_failed": [],
+      "facility_id": "anchorage-ak-us:cross_dock:carlile-anchorage-shipping-terminal",
+      "facility_name": "Carlile Anchorage Shipping Terminal",
+      "facility_type": "cross_dock",
+      "fallback": false,
+      "fallback_reason": "",
+      "final_hint": "Route reaches the sourced facility vicinity; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": true,
+      "representative_fallback": false,
+      "road_snapped": true,
+      "route_failure": "",
+      "segments": [
+        {
+          "controls": [],
+          "cue": "Start on a service road.",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.07,
+          "road": "a service road",
+          "speed_mph": 15.0,
+          "turn_deg": 0.0
+        },
+        {
+          "controls": [],
+          "cue": "Turn left onto H Street.",
+          "limit_mph": 20.0,
+          "limit_source": "read",
+          "miles": 0.05,
+          "road": "H Street",
+          "speed_mph": 20.0,
+          "turn_deg": 89.3
+        },
+        {
+          "controls": [
+            {
+              "at_mi": 0.0,
+              "kind": "signal"
+            },
+            {
+              "at_mi": 0.07,
+              "kind": "all_way_stop"
+            },
+            {
+              "at_mi": 0.14,
+              "kind": "signal"
+            },
+            {
+              "at_mi": 0.2,
+              "kind": "signal"
+            },
+            {
+              "at_mi": 0.27,
+              "kind": "signal"
+            },
+            {
+              "at_mi": 0.34,
+              "kind": "signal"
+            }
+          ],
+          "cue": "Turn right onto West 4th Avenue.",
+          "limit_mph": 25.0,
+          "limit_source": "read",
+          "miles": 0.48,
+          "road": "West 4th Avenue",
+          "speed_mph": 25.0,
+          "turn_deg": 89.6
+        },
+        {
+          "controls": [
+            {
+              "at_mi": 0.0,
+              "kind": "signal"
+            },
+            {
+              "at_mi": 0.14,
+              "kind": "signal"
+            },
+            {
+              "at_mi": 0.41,
+              "kind": "signal"
+            },
+            {
+              "at_mi": 0.54,
+              "kind": "signal"
+            }
+          ],
+          "cue": "Continue onto East 4th Avenue.",
+          "limit_mph": 30.0,
+          "limit_source": "read",
+          "miles": 0.7,
+          "road": "East 4th Avenue",
+          "speed_mph": 30.0,
+          "turn_deg": 0.0
+        },
+        {
+          "controls": [
+            {
+              "at_mi": 0.13,
+              "kind": "signal"
+            }
+          ],
+          "cue": "Continue onto Post Road.",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.26,
+          "road": "Post Road",
+          "speed_mph": 30.0,
+          "turn_deg": 0.0
+        },
+        {
+          "controls": [],
+          "cue": "Turn right onto East 1st Avenue.",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.34,
+          "road": "East 1st Avenue",
+          "speed_mph": 25.0,
+          "turn_deg": 89.5
+        },
+        {
+          "controls": [],
+          "cue": "Turn right onto a service road.",
+          "limit_mph": 15.0,
+          "limit_source": "assumed",
+          "miles": 0.07,
+          "road": "a service road",
+          "speed_mph": 15.0,
+          "turn_deg": 49.8
+        }
+      ],
+      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for anchorage_ak_us, Alaska; matched to cross_dock by the object's name or operator names the curated site's business (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-12-09.",
+      "source_type": "osm_local_road_graph",
+      "state": "Alaska",
+      "street_counts": {
+        "ambiguous": 0,
+        "conflicts": 0,
+        "controlled": 11,
+        "crosses_town_line": 0,
+        "intersections": 25,
+        "street_edges": 79
+      },
+      "target_type": "facility",
+      "total_miles": 1.97,
+      "turn_level": true,
+      "yard_hint": false
+    },
+    "anchorage-ak-us:cross_dock:lynden-transport-anchorage-service-center": {
+      "approach_road": "West 4th Avenue",
+      "city": "anchorage_ak_us",
+      "dock_hint": false,
+      "endpoint_name": "Lynden Transport",
+      "endpoint_source_backed": true,
+      "estimated": false,
+      "exit_chains": [],
+      "exit_chains_failed": [],
+      "facility_id": "anchorage-ak-us:cross_dock:lynden-transport-anchorage-service-center",
+      "facility_name": "Lynden Transport Anchorage Service Center",
+      "facility_type": "cross_dock",
+      "fallback": false,
+      "fallback_reason": "",
+      "final_hint": "Route reaches the sourced facility vicinity; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": true,
+      "representative_fallback": false,
+      "road_snapped": true,
+      "route_failure": "",
+      "segments": [
+        {
+          "controls": [
+            {
+              "at_mi": 0.07,
+              "kind": "all_way_stop"
+            },
+            {
+              "at_mi": 0.14,
+              "kind": "signal"
+            },
+            {
+              "at_mi": 0.2,
+              "kind": "signal"
+            },
+            {
+              "at_mi": 0.27,
+              "kind": "signal"
+            },
+            {
+              "at_mi": 0.34,
+              "kind": "signal"
+            }
+          ],
+          "cue": "Start on West 4th Avenue.",
+          "limit_mph": 25.0,
+          "limit_source": "read",
+          "miles": 0.48,
+          "road": "West 4th Avenue",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        },
+        {
+          "controls": [
+            {
+              "at_mi": 0.0,
+              "kind": "signal"
+            },
+            {
+              "at_mi": 0.14,
+              "kind": "signal"
+            },
+            {
+              "at_mi": 0.41,
+              "kind": "signal"
+            },
+            {
+              "at_mi": 0.54,
+              "kind": "signal"
+            }
+          ],
+          "cue": "Continue onto East 4th Avenue.",
+          "limit_mph": 30.0,
+          "limit_source": "read",
+          "miles": 0.7,
+          "road": "East 4th Avenue",
+          "speed_mph": 30.0,
+          "turn_deg": 0.0
+        },
+        {
+          "controls": [],
+          "cue": "Continue onto Post Road.",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.16,
+          "road": "Post Road",
+          "speed_mph": 30.0,
+          "turn_deg": 0.0
+        },
+        {
+          "controls": [],
+          "cue": "Continue onto East 3rd Avenue.",
+          "limit_mph": 40.0,
+          "limit_source": "read",
+          "miles": 0.55,
+          "road": "East 3rd Avenue",
+          "speed_mph": 40.0,
+          "turn_deg": 0.0
+        },
+        {
+          "controls": [
+            {
+              "at_mi": 0.16,
+              "kind": "signal"
+            }
+          ],
+          "cue": "Continue onto Commercial Drive.",
+          "limit_mph": 40.0,
+          "limit_source": "read",
+          "miles": 0.41,
+          "road": "Commercial Drive",
+          "speed_mph": 40.0,
+          "turn_deg": 0.0
+        },
+        {
+          "controls": [],
+          "cue": "Turn right onto Rampart Drive.",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.05,
+          "road": "Rampart Drive",
+          "speed_mph": 25.0,
+          "turn_deg": 95.0
+        },
+        {
+          "controls": [],
+          "cue": "Turn left onto a service road.",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.08,
+          "road": "a service road",
+          "speed_mph": 15.0,
+          "turn_deg": 62.6
+        },
+        {
+          "controls": [],
+          "cue": "Turn left onto Porcupine Drive.",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.23,
+          "road": "Porcupine Drive",
+          "speed_mph": 25.0,
+          "turn_deg": 92.4
+        }
+      ],
+      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for anchorage_ak_us, Alaska; matched to cross_dock by the object's name or operator names the curated site's business (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-12-09.",
+      "source_type": "osm_local_road_graph",
+      "state": "Alaska",
+      "street_counts": {
+        "ambiguous": 1,
+        "conflicts": 0,
+        "controlled": 11,
+        "crosses_town_line": 0,
+        "intersections": 32,
+        "street_edges": 114
+      },
+      "target_type": "facility",
+      "total_miles": 2.66,
+      "turn_level": true,
+      "yard_hint": false
+    },
+    "anchorage-ak-us:food_processor:copper-river-seafoods-anchorage": {
+      "approach_road": "a service road",
+      "city": "anchorage_ak_us",
+      "dock_hint": false,
+      "driveway": {
+        "at_mi": 1.53,
+        "kind": "service_road",
+        "lat": 61.2210176,
+        "lon": -149.8587743,
+        "node": 11056342272,
+        "source": "derived from OpenStreetMap road class: the first node of the chain's final run of highway=service or access=private ways; no property line is mapped"
+      },
+      "endpoint_name": "Copper River Seafoods",
+      "endpoint_source_backed": true,
+      "estimated": false,
+      "exit_chains": [],
+      "exit_chains_failed": [],
+      "facility_id": "anchorage-ak-us:food_processor:copper-river-seafoods-anchorage",
+      "facility_name": "Copper River Seafoods Anchorage",
+      "facility_type": "food_processor",
+      "fallback": false,
+      "fallback_reason": "",
+      "final_hint": "Route reaches the sourced facility vicinity; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": true,
+      "representative_fallback": false,
+      "road_snapped": true,
+      "route_failure": "",
+      "segments": [
+        {
+          "controls": [],
+          "cue": "Start on a service road.",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.07,
+          "road": "a service road",
+          "speed_mph": 15.0,
+          "turn_deg": 0.0
+        },
+        {
+          "controls": [],
+          "cue": "Turn left onto H Street.",
+          "limit_mph": 20.0,
+          "limit_source": "read",
+          "miles": 0.05,
+          "road": "H Street",
+          "speed_mph": 20.0,
+          "turn_deg": 89.3
+        },
+        {
+          "controls": [
+            {
+              "at_mi": 0.0,
+              "kind": "signal"
+            },
+            {
+              "at_mi": 0.07,
+              "kind": "all_way_stop"
+            },
+            {
+              "at_mi": 0.14,
+              "kind": "signal"
+            },
+            {
+              "at_mi": 0.2,
+              "kind": "signal"
+            },
+            {
+              "at_mi": 0.27,
+              "kind": "signal"
+            },
+            {
+              "at_mi": 0.34,
+              "kind": "signal"
+            }
+          ],
+          "cue": "Turn right onto West 4th Avenue.",
+          "limit_mph": 25.0,
+          "limit_source": "read",
+          "miles": 0.48,
+          "road": "West 4th Avenue",
+          "speed_mph": 25.0,
+          "turn_deg": 89.6
+        },
+        {
+          "controls": [
+            {
+              "at_mi": 0.0,
+              "kind": "signal"
+            },
+            {
+              "at_mi": 0.14,
+              "kind": "signal"
+            },
+            {
+              "at_mi": 0.41,
+              "kind": "signal"
+            },
+            {
+              "at_mi": 0.54,
+              "kind": "signal"
+            }
+          ],
+          "cue": "Continue onto East 4th Avenue.",
+          "limit_mph": 30.0,
+          "limit_source": "read",
+          "miles": 0.7,
+          "road": "East 4th Avenue",
+          "speed_mph": 30.0,
+          "turn_deg": 0.0
+        },
+        {
+          "controls": [
+            {
+              "at_mi": 0.13,
+              "kind": "signal"
+            }
+          ],
+          "cue": "Continue onto Post Road.",
+          "limit_mph": 30.0,
+          "limit_source": "read",
+          "miles": 0.23,
+          "road": "Post Road",
+          "speed_mph": 30.0,
+          "turn_deg": 0.0
+        },
+        {
+          "controls": [],
+          "cue": "Turn right onto a service road.",
+          "limit_mph": 15.0,
+          "limit_source": "assumed",
+          "miles": 0.08,
+          "road": "a service road",
+          "speed_mph": 15.0,
+          "turn_deg": 90.8
+        }
+      ],
+      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for anchorage_ak_us, Alaska; matched to food_processor by the object's name or operator names the curated site's business (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-12-09.",
+      "source_type": "osm_local_road_graph",
+      "state": "Alaska",
+      "street_counts": {
+        "ambiguous": 0,
+        "conflicts": 0,
+        "controlled": 11,
+        "crosses_town_line": 0,
+        "intersections": 23,
+        "street_edges": 76
+      },
+      "target_type": "facility",
+      "total_miles": 1.61,
+      "turn_level": true,
+      "yard_hint": false
+    },
+    "anchorage-ak-us:port_terminal:matson-anchorage-terminal": {
+      "approach_road": "I Street",
+      "city": "anchorage_ak_us",
+      "dock_hint": false,
+      "driveway": {
+        "at_mi": 1.15,
+        "kind": "private_road",
+        "lat": 61.2293602,
+        "lon": -149.8908183,
+        "node": 570573225,
+        "source": "derived from OpenStreetMap road class: the first node of the chain's final run of highway=service or access=private ways; no property line is mapped"
+      },
+      "endpoint_name": "Matson Navigation Company",
+      "endpoint_source_backed": true,
+      "estimated": false,
+      "exit_chains": [],
+      "exit_chains_failed": [],
+      "facility_id": "anchorage-ak-us:port_terminal:matson-anchorage-terminal",
+      "facility_name": "Matson Anchorage Terminal",
+      "facility_type": "port_terminal",
+      "fallback": false,
+      "fallback_reason": "",
+      "final_hint": "Route reaches the sourced facility over its own private road; the gate, dock, and position in the yard are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": true,
+      "representative_fallback": false,
+      "road_snapped": true,
+      "route_failure": "",
+      "segments": [
+        {
+          "controls": [
+            {
+              "at_mi": 0.04,
+              "kind": "signal"
+            }
+          ],
+          "cue": "Start on I Street.",
+          "limit_mph": 30.0,
+          "limit_source": "read",
+          "miles": 0.1,
+          "road": "I Street",
+          "speed_mph": 30.0,
+          "turn_deg": 0.0
+        },
+        {
+          "controls": [],
+          "cue": "Turn right onto West 3rd Avenue.",
+          "limit_mph": 30.0,
+          "limit_source": "read",
+          "miles": 0.07,
+          "road": "West 3rd Avenue",
+          "speed_mph": 30.0,
+          "turn_deg": 89.3
+        },
+        {
+          "controls": [
+            {
+              "at_mi": 0.0,
+              "kind": "signal"
+            }
+          ],
+          "cue": "Turn left onto Christensen Drive.",
+          "limit_mph": 20.0,
+          "limit_source": "read",
+          "miles": 0.13,
+          "road": "Christensen Drive",
+          "speed_mph": 20.0,
+          "turn_deg": 30.2
+        },
+        {
+          "controls": [],
+          "cue": "Turn right onto West 2nd Avenue.",
+          "limit_mph": 20.0,
+          "limit_source": "read",
+          "miles": 0.11,
+          "road": "West 2nd Avenue",
+          "speed_mph": 20.0,
+          "turn_deg": 43.8
+        },
+        {
+          "controls": [],
+          "cue": "Continue onto North C Street.",
+          "limit_mph": 25.0,
+          "limit_source": "read",
+          "miles": 0.36,
+          "road": "North C Street",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        },
+        {
+          "controls": [],
+          "cue": "Continue onto Ocean Dock Road.",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.38,
+          "road": "Ocean Dock Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        },
+        {
+          "controls": [],
+          "cue": "Continue onto a service road.",
+          "limit_mph": 15.0,
+          "limit_source": "assumed",
+          "miles": 0.7,
+          "road": "a service road",
+          "speed_mph": 15.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for anchorage_ak_us, Alaska; matched to port_terminal by the object's name or operator names the curated site's business (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-12-09.",
+      "source_type": "osm_local_road_graph",
+      "state": "Alaska",
+      "street_counts": {
+        "ambiguous": 0,
+        "conflicts": 0,
+        "controlled": 2,
+        "crosses_town_line": 0,
+        "intersections": 15,
+        "street_edges": 86
+      },
+      "target_type": "facility",
+      "total_miles": 1.85,
+      "turn_level": true,
+      "yard_hint": false,
+      "yard_road": {
+        "miles": 0.7,
+        "public_miles": 1.15,
+        "source": "Read: the last link of this chain, at the facility, is the facility's own road, tagged access=private in the local OpenStreetMap extract; the public roads alone do not reach the endpoint. Only its geometry is used: it is spoken as a service road, never by a name or ref of its own, and its miles do not count toward the chain floor. Accessed 2026-12-09.",
+        "spoken_as": "a service road"
+      }
+    },
+    "anchorage-ak-us:port_terminal:tote-maritime-anchorage-terminal": {
+      "approach_road": "Arnold Avenue",
+      "city": "anchorage_ak_us",
+      "dock_hint": false,
+      "endpoint_name": "Tote Maritime Anchorage Terminal",
+      "endpoint_source_backed": true,
+      "estimated": true,
+      "exit_chains": [],
+      "exit_chains_failed": [],
+      "facility_id": "anchorage-ak-us:port_terminal:tote-maritime-anchorage-terminal",
+      "facility_name": "TOTE Maritime Anchorage Terminal",
+      "facility_type": "port_terminal",
+      "fallback": true,
+      "fallback_reason": "The sourced endpoint is reached only over a long private road inside a large site; whether a chain may run that far on private ground is left to the owner.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": true,
+      "representative_fallback": false,
+      "road_snapped": true,
+      "route_failure": "",
+      "segments": [
+        {
+          "cue": "Use Arnold Avenue for the facility approach.",
+          "miles": 2.6,
+          "road": "Arnold Avenue",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for anchorage_ak_us, Alaska; matched to port_terminal by the object's name or operator names the curated site's business (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-12-09.",
+      "source_type": "facility_approach_fallback",
+      "state": "Alaska",
+      "target_type": "facility",
+      "total_miles": 2.6,
+      "turn_level": false,
+      "yard_hint": false
+    },
+    "anchorage-ak-us:retail_distribution:costco-anchorage-dimond": {
+      "approach_road": "West 9th Avenue",
+      "city": "anchorage_ak_us",
+      "dock_hint": false,
+      "driveway": {
+        "at_mi": 5.1,
+        "kind": "service_road",
+        "lat": 61.1445976,
+        "lon": -149.8843462,
+        "node": 3081449099,
+        "source": "derived from OpenStreetMap road class: the first node of the chain's final run of highway=service or access=private ways; no property line is mapped"
+      },
+      "endpoint_name": "Costco",
+      "endpoint_source_backed": true,
+      "estimated": false,
+      "exit_chains": [],
+      "exit_chains_failed": [],
+      "facility_id": "anchorage-ak-us:retail_distribution:costco-anchorage-dimond",
+      "facility_name": "Costco Anchorage Dimond",
+      "facility_type": "retail_distribution",
+      "fallback": false,
+      "fallback_reason": "",
+      "final_hint": "Route reaches the sourced facility vicinity; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": true,
+      "representative_fallback": false,
+      "road_snapped": true,
+      "route_failure": "",
+      "segments": [
+        {
+          "controls": [],
+          "cue": "Start on West 9th Avenue.",
+          "limit_mph": 30.0,
+          "limit_source": "read",
+          "miles": 0.07,
+          "road": "West 9th Avenue",
+          "speed_mph": 30.0,
+          "turn_deg": 0.0
+        },
+        {
+          "controls": [
+            {
+              "at_mi": 0.0,
+              "kind": "signal"
+            }
+          ],
+          "cue": "Turn right onto E Street.",
+          "limit_mph": 30.0,
+          "limit_source": "read",
+          "miles": 0.06,
+          "road": "E Street",
+          "speed_mph": 30.0,
+          "turn_deg": 87.1
+        },
+        {
+          "controls": [],
+          "cue": "Turn left onto West 10th Avenue.",
+          "limit_mph": 20.0,
+          "limit_source": "read",
+          "miles": 0.14,
+          "road": "West 10th Avenue",
+          "speed_mph": 20.0,
+          "turn_deg": 89.2
+        },
+        {
+          "controls": [
+            {
+              "at_mi": 0.34,
+              "kind": "signal"
+            },
+            {
+              "at_mi": 0.99,
+              "kind": "signal"
+            },
+            {
+              "at_mi": 1.2,
+              "kind": "signal"
+            },
+            {
+              "at_mi": 1.27,
+              "kind": "signal"
+            },
+            {
+              "at_mi": 1.45,
+              "kind": "signal"
+            },
+            {
+              "at_mi": 1.7,
+              "kind": "signal"
+            },
+            {
+              "at_mi": 2.2,
+              "kind": "signal"
+            },
+            {
+              "at_mi": 2.21,
+              "kind": "signal"
+            },
+            {
+              "at_mi": 2.7,
+              "kind": "signal"
+            },
+            {
+              "at_mi": 2.93,
+              "kind": "signal"
+            }
+          ],
+          "cue": "Turn right onto C Street.",
+          "limit_mph": 45.0,
+          "limit_source": "read",
+          "miles": 3.17,
+          "road": "C Street",
+          "speed_mph": 45.0,
+          "turn_deg": 90.2
+        },
+        {
+          "controls": [
+            {
+              "at_mi": 0.0,
+              "kind": "signal"
+            }
+          ],
+          "cue": "Turn left onto West Dowling Road.",
+          "limit_mph": 45.0,
+          "limit_source": "read",
+          "miles": 0.05,
+          "road": "West Dowling Road",
+          "speed_mph": 45.0,
+          "turn_deg": 87.4
+        },
+        {
+          "controls": [
+            {
+              "at_mi": 0.0,
+              "kind": "signal"
+            },
+            {
+              "at_mi": 0.01,
+              "kind": "signal"
+            },
+            {
+              "at_mi": 0.28,
+              "kind": "signal"
+            },
+            {
+              "at_mi": 0.52,
+              "kind": "signal"
+            },
+            {
+              "at_mi": 1.02,
+              "kind": "signal"
+            }
+          ],
+          "cue": "Turn right onto C Street.",
+          "limit_mph": 50.0,
+          "limit_source": "read",
+          "miles": 1.53,
+          "road": "C Street",
+          "speed_mph": 50.0,
+          "turn_deg": 85.0
+        },
+        {
+          "controls": [],
+          "cue": "Turn left onto West Dimond Boulevard.",
+          "limit_mph": 45.0,
+          "limit_source": "read",
+          "miles": 0.08,
+          "road": "West Dimond Boulevard",
+          "speed_mph": 45.0,
+          "turn_deg": 82.8
+        },
+        {
+          "controls": [],
+          "cue": "Turn right onto a service road.",
+          "limit_mph": 15.0,
+          "limit_source": "assumed",
+          "miles": 0.17,
+          "road": "a service road",
+          "speed_mph": 15.0,
+          "turn_deg": 68.3
+        }
+      ],
+      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for anchorage_ak_us, Alaska; matched to retail_distribution by the object's name or operator names the curated site's business (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-12-09.",
+      "source_type": "osm_local_road_graph",
+      "state": "Alaska",
+      "street_counts": {
+        "ambiguous": 0,
+        "conflicts": 0,
+        "controlled": 19,
+        "crosses_town_line": 0,
+        "intersections": 49,
+        "street_edges": 193
+      },
+      "target_type": "facility",
+      "total_miles": 5.27,
+      "turn_level": true,
+      "yard_hint": false
+    },
+    "anchorage-ak-us:steel_industrial:alaska-west-express-anchorage": {
+      "approach_road": "Carl Brady Drive",
+      "city": "anchorage_ak_us",
+      "dock_hint": false,
+      "endpoint_name": "Alaska West Express Anchorage",
+      "endpoint_source_backed": false,
+      "estimated": true,
+      "facility_id": "anchorage-ak-us:steel_industrial:alaska-west-express-anchorage",
+      "facility_name": "Alaska West Express Anchorage",
+      "facility_type": "steel_industrial",
+      "fallback": true,
+      "fallback_reason": "Facility endpoint is representative fallback, so source-backed routing is not claimed.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": false,
+      "representative_fallback": true,
+      "road_snapped": false,
+      "route_failure": "",
+      "segments": [
+        {
+          "cue": "Use Carl Brady Drive for the facility approach.",
+          "miles": 5.9,
+          "road": "Carl Brady Drive",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Representative fallback for Alaska West Express Anchorage in anchorage_ak_us; not a claim about a specific real-world shipper, gate, yard, or dock.",
+      "source_type": "facility_approach_fallback",
+      "state": "Alaska",
+      "target_type": "facility",
+      "total_miles": 5.9,
+      "turn_level": false,
+      "yard_hint": false
+    },
+    "anchorage-ak-us:terminal:port-of-alaska-ship-creek-industrial-drop": {
+      "approach_road": "Arnold Avenue",
+      "city": "anchorage_ak_us",
+      "dock_hint": false,
+      "endpoint_name": "Port of Alaska / Ship Creek industrial drop",
+      "endpoint_source_backed": false,
+      "estimated": true,
+      "facility_id": "anchorage-ak-us:terminal:port-of-alaska-ship-creek-industrial-drop",
+      "facility_name": "Port of Alaska / Ship Creek industrial drop",
+      "facility_type": "terminal",
+      "fallback": true,
+      "fallback_reason": "Facility endpoint is representative fallback, so source-backed routing is not claimed.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": false,
+      "representative_fallback": true,
+      "road_snapped": false,
+      "route_failure": "",
+      "segments": [
+        {
+          "cue": "Use Arnold Avenue for the facility approach.",
+          "miles": 2.8,
+          "road": "Arnold Avenue",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Representative fallback for Port of Alaska / Ship Creek industrial drop in anchorage_ak_us; not a claim about a specific real-world shipper, gate, yard, or dock.",
+      "source_type": "facility_approach_fallback",
+      "state": "Alaska",
+      "target_type": "facility",
+      "total_miles": 2.8,
+      "turn_level": false,
+      "yard_hint": false
+    },
+    "anchorage-ak-us:travel_center:essential-one-9250-king-street": {
+      "approach_road": "King Street",
+      "city": "anchorage_ak_us",
+      "dock_hint": false,
+      "endpoint_name": "Essential One (9250 King Street)",
+      "endpoint_source_backed": false,
+      "estimated": true,
+      "facility_id": "anchorage-ak-us:travel_center:essential-one-9250-king-street",
+      "facility_name": "Essential One (9250 King Street)",
+      "facility_type": "travel_center",
+      "fallback": true,
+      "fallback_reason": "Facility endpoint is representative fallback, so source-backed routing is not claimed.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": false,
+      "representative_fallback": true,
+      "road_snapped": false,
+      "route_failure": "",
+      "segments": [
+        {
+          "cue": "Use King Street for the facility approach.",
+          "miles": 7.1,
+          "road": "King Street",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Representative fallback for Essential One (9250 King Street) in anchorage_ak_us; not a claim about a specific real-world shipper, gate, yard, or dock.",
+      "source_type": "facility_approach_fallback",
+      "state": "Alaska",
+      "target_type": "facility",
+      "total_miles": 7.1,
+      "turn_level": false,
+      "yard_hint": false
+    },
     "anderson-in-us:company_yard:anderson-company-yard": {
       "approach_road": "Jackson Street",
       "city": "anderson_in_us",
@@ -242964,6 +243957,41 @@
       "turn_level": false,
       "yard_hint": false
     },
+    "coldfoot-ak-us:travel_center:coldfoot-camp-fuel": {
+      "approach_road": "Coldfoot Road",
+      "city": "coldfoot_ak_us",
+      "dock_hint": false,
+      "endpoint_name": "Coldfoot Camp Fuel",
+      "endpoint_source_backed": false,
+      "estimated": true,
+      "facility_id": "coldfoot-ak-us:travel_center:coldfoot-camp-fuel",
+      "facility_name": "Coldfoot Camp Fuel",
+      "facility_type": "travel_center",
+      "fallback": true,
+      "fallback_reason": "Facility endpoint is representative fallback, so source-backed routing is not claimed.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": false,
+      "representative_fallback": true,
+      "road_snapped": false,
+      "route_failure": "",
+      "segments": [
+        {
+          "cue": "Use Coldfoot Road for the facility approach.",
+          "miles": 2.1,
+          "road": "Coldfoot Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Representative fallback for Coldfoot Camp Fuel in coldfoot_ak_us; not a claim about a specific real-world shipper, gate, yard, or dock.",
+      "source_type": "facility_approach_fallback",
+      "state": "Alaska",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false,
+      "yard_hint": false
+    },
     "college-station-tx-us:chemical_petroleum_terminal:college-station-energy-terminal": {
       "approach_road": "local facility access road",
       "city": "college_station_tx_us",
@@ -294964,6 +295992,76 @@
       "turn_level": true,
       "yard_hint": false
     },
+    "deadhorse-ak-us:cross_dock:carlile-prudhoe-bay-shipping-terminal": {
+      "approach_road": "Airport Way",
+      "city": "deadhorse_ak_us",
+      "dock_hint": false,
+      "endpoint_name": "Carlile Prudhoe Bay Shipping Terminal",
+      "endpoint_source_backed": false,
+      "estimated": true,
+      "facility_id": "deadhorse-ak-us:cross_dock:carlile-prudhoe-bay-shipping-terminal",
+      "facility_name": "Carlile Prudhoe Bay Shipping Terminal",
+      "facility_type": "cross_dock",
+      "fallback": true,
+      "fallback_reason": "Facility endpoint is representative fallback, so source-backed routing is not claimed.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": false,
+      "representative_fallback": true,
+      "road_snapped": false,
+      "route_failure": "",
+      "segments": [
+        {
+          "cue": "Use Airport Way for the facility approach.",
+          "miles": 2.1,
+          "road": "Airport Way",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Representative fallback for Carlile Prudhoe Bay Shipping Terminal in deadhorse_ak_us; not a claim about a specific real-world shipper, gate, yard, or dock.",
+      "source_type": "facility_approach_fallback",
+      "state": "Alaska",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false,
+      "yard_hint": false
+    },
+    "deadhorse-ak-us:cross_dock:lynden-prudhoe-bay-service-center": {
+      "approach_road": "Airport Way",
+      "city": "deadhorse_ak_us",
+      "dock_hint": false,
+      "endpoint_name": "Lynden Prudhoe Bay Service Center",
+      "endpoint_source_backed": false,
+      "estimated": true,
+      "facility_id": "deadhorse-ak-us:cross_dock:lynden-prudhoe-bay-service-center",
+      "facility_name": "Lynden Prudhoe Bay Service Center",
+      "facility_type": "cross_dock",
+      "fallback": true,
+      "fallback_reason": "Facility endpoint is representative fallback, so source-backed routing is not claimed.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": false,
+      "representative_fallback": true,
+      "road_snapped": false,
+      "route_failure": "",
+      "segments": [
+        {
+          "cue": "Use Airport Way for the facility approach.",
+          "miles": 2.1,
+          "road": "Airport Way",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Representative fallback for Lynden Prudhoe Bay Service Center in deadhorse_ak_us; not a claim about a specific real-world shipper, gate, yard, or dock.",
+      "source_type": "facility_approach_fallback",
+      "state": "Alaska",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false,
+      "yard_hint": false
+    },
     "dease-lake-bc-ca:company_yard:dease-lake-company-yard": {
       "approach_road": "a service road",
       "city": "dease_lake_bc_ca",
@@ -296469,6 +297567,41 @@
       "total_miles": 2.1,
       "turn_level": false,
       "turn_level_geometry": false,
+      "yard_hint": false
+    },
+    "delta-junction-ak-us:travel_center:three-bears-delta-junction": {
+      "approach_road": "Richardson Highway",
+      "city": "delta_junction_ak_us",
+      "dock_hint": false,
+      "endpoint_name": "Three Bears Delta Junction",
+      "endpoint_source_backed": false,
+      "estimated": true,
+      "facility_id": "delta-junction-ak-us:travel_center:three-bears-delta-junction",
+      "facility_name": "Three Bears Delta Junction",
+      "facility_type": "travel_center",
+      "fallback": true,
+      "fallback_reason": "Facility endpoint is representative fallback, so source-backed routing is not claimed.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": false,
+      "representative_fallback": true,
+      "road_snapped": false,
+      "route_failure": "",
+      "segments": [
+        {
+          "cue": "Use Richardson Highway for the facility approach.",
+          "miles": 2.1,
+          "road": "Richardson Highway",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Representative fallback for Three Bears Delta Junction in delta_junction_ak_us; not a claim about a specific real-world shipper, gate, yard, or dock.",
+      "source_type": "facility_approach_fallback",
+      "state": "Alaska",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false,
       "yard_hint": false
     },
     "denver-co-us:company_yard:denver-company-yard": {
@@ -383104,6 +384237,535 @@
       "turn_level": true,
       "yard_hint": false
     },
+    "fairbanks-ak-us:construction_materials_yard:spenard-builders-supply-fairbanks": {
+      "approach_road": "Phillips Field Road",
+      "city": "fairbanks_ak_us",
+      "dock_hint": false,
+      "endpoint_name": "Spenard Builders Supply Fairbanks",
+      "endpoint_source_backed": false,
+      "estimated": true,
+      "facility_id": "fairbanks-ak-us:construction_materials_yard:spenard-builders-supply-fairbanks",
+      "facility_name": "Spenard Builders Supply Fairbanks",
+      "facility_type": "construction_materials_yard",
+      "fallback": true,
+      "fallback_reason": "Facility endpoint is representative fallback, so source-backed routing is not claimed.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": false,
+      "representative_fallback": true,
+      "road_snapped": false,
+      "route_failure": "",
+      "segments": [
+        {
+          "cue": "Use Phillips Field Road for the facility approach.",
+          "miles": 2.4,
+          "road": "Phillips Field Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Representative fallback for Spenard Builders Supply Fairbanks in fairbanks_ak_us; not a claim about a specific real-world shipper, gate, yard, or dock.",
+      "source_type": "facility_approach_fallback",
+      "state": "Alaska",
+      "target_type": "facility",
+      "total_miles": 2.4,
+      "turn_level": false,
+      "yard_hint": false
+    },
+    "fairbanks-ak-us:cross_dock:carlile-fairbanks-shipping-terminal": {
+      "approach_road": "Aurora Drive",
+      "city": "fairbanks_ak_us",
+      "dock_hint": false,
+      "endpoint_name": "Carlile Fairbanks Shipping Terminal",
+      "endpoint_source_backed": false,
+      "estimated": true,
+      "facility_id": "fairbanks-ak-us:cross_dock:carlile-fairbanks-shipping-terminal",
+      "facility_name": "Carlile Fairbanks Shipping Terminal",
+      "facility_type": "cross_dock",
+      "fallback": true,
+      "fallback_reason": "Facility endpoint is representative fallback, so source-backed routing is not claimed.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": false,
+      "representative_fallback": true,
+      "road_snapped": false,
+      "route_failure": "",
+      "segments": [
+        {
+          "cue": "Use Aurora Drive for the facility approach.",
+          "miles": 2.1,
+          "road": "Aurora Drive",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Representative fallback for Carlile Fairbanks Shipping Terminal in fairbanks_ak_us; not a claim about a specific real-world shipper, gate, yard, or dock.",
+      "source_type": "facility_approach_fallback",
+      "state": "Alaska",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false,
+      "yard_hint": false
+    },
+    "fairbanks-ak-us:cross_dock:lynden-transport-fairbanks-service-center": {
+      "approach_road": "Peger Road",
+      "city": "fairbanks_ak_us",
+      "dock_hint": false,
+      "endpoint_name": "Lynden Transport Fairbanks Service Center",
+      "endpoint_source_backed": false,
+      "estimated": true,
+      "facility_id": "fairbanks-ak-us:cross_dock:lynden-transport-fairbanks-service-center",
+      "facility_name": "Lynden Transport Fairbanks Service Center",
+      "facility_type": "cross_dock",
+      "fallback": true,
+      "fallback_reason": "Facility endpoint is representative fallback, so source-backed routing is not claimed.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": false,
+      "representative_fallback": true,
+      "road_snapped": false,
+      "route_failure": "",
+      "segments": [
+        {
+          "cue": "Use Peger Road for the facility approach.",
+          "miles": 2.8,
+          "road": "Peger Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Representative fallback for Lynden Transport Fairbanks Service Center in fairbanks_ak_us; not a claim about a specific real-world shipper, gate, yard, or dock.",
+      "source_type": "facility_approach_fallback",
+      "state": "Alaska",
+      "target_type": "facility",
+      "total_miles": 2.8,
+      "turn_level": false,
+      "yard_hint": false
+    },
+    "fairbanks-ak-us:cross_dock:sourdough-express-fairbanks-terminal": {
+      "approach_road": "Phillips Field Road",
+      "city": "fairbanks_ak_us",
+      "dock_hint": false,
+      "endpoint_name": "Sourdough Express Fairbanks Terminal",
+      "endpoint_source_backed": false,
+      "estimated": true,
+      "facility_id": "fairbanks-ak-us:cross_dock:sourdough-express-fairbanks-terminal",
+      "facility_name": "Sourdough Express Fairbanks Terminal",
+      "facility_type": "cross_dock",
+      "fallback": true,
+      "fallback_reason": "Facility endpoint is representative fallback, so source-backed routing is not claimed.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": false,
+      "representative_fallback": true,
+      "road_snapped": false,
+      "route_failure": "",
+      "segments": [
+        {
+          "cue": "Use Phillips Field Road for the facility approach.",
+          "miles": 2.1,
+          "road": "Phillips Field Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Representative fallback for Sourdough Express Fairbanks Terminal in fairbanks_ak_us; not a claim about a specific real-world shipper, gate, yard, or dock.",
+      "source_type": "facility_approach_fallback",
+      "state": "Alaska",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false,
+      "yard_hint": false
+    },
+    "fairbanks-ak-us:retail_distribution:costco-fairbanks-warehouse-1342": {
+      "approach_road": "7th Avenue",
+      "city": "fairbanks_ak_us",
+      "dock_hint": false,
+      "driveway": {
+        "at_mi": 0.77,
+        "kind": "service_road",
+        "lat": 64.8489631,
+        "lon": -147.7023095,
+        "node": 12839601000,
+        "source": "derived from OpenStreetMap road class: the first node of the chain's final run of highway=service or access=private ways; no property line is mapped"
+      },
+      "endpoint_name": "Costco",
+      "endpoint_source_backed": true,
+      "estimated": false,
+      "exit_chains": [],
+      "exit_chains_failed": [],
+      "facility_id": "fairbanks-ak-us:retail_distribution:costco-fairbanks-warehouse-1342",
+      "facility_name": "Costco Fairbanks Warehouse (#1342)",
+      "facility_type": "retail_distribution",
+      "fallback": false,
+      "fallback_reason": "",
+      "final_hint": "Route reaches the sourced facility vicinity; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": true,
+      "representative_fallback": false,
+      "road_snapped": true,
+      "route_failure": "",
+      "segments": [
+        {
+          "controls": [],
+          "cue": "Start on 7th Avenue.",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.06,
+          "road": "7th Avenue",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        },
+        {
+          "controls": [],
+          "cue": "Turn left onto a service road.",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.05,
+          "road": "a service road",
+          "speed_mph": 15.0,
+          "turn_deg": 89.1
+        },
+        {
+          "controls": [],
+          "cue": "Turn right onto 6th Avenue.",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.07,
+          "road": "6th Avenue",
+          "speed_mph": 25.0,
+          "turn_deg": 88.3
+        },
+        {
+          "controls": [],
+          "cue": "Turn left onto Hall Street.",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.23,
+          "road": "Hall Street",
+          "speed_mph": 25.0,
+          "turn_deg": 52.0
+        },
+        {
+          "controls": [
+            {
+              "at_mi": 0.26,
+              "kind": "signal"
+            }
+          ],
+          "cue": "Turn right onto Old Steese Highway.",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.36,
+          "road": "Old Steese Highway",
+          "speed_mph": 25.0,
+          "turn_deg": 43.9
+        },
+        {
+          "controls": [],
+          "cue": "Turn left onto a service road.",
+          "limit_mph": 15.0,
+          "limit_source": "assumed",
+          "miles": 0.15,
+          "road": "a service road",
+          "speed_mph": 15.0,
+          "turn_deg": 118.1
+        },
+        {
+          "controls": [
+            {
+              "at_mi": 0.0,
+              "kind": "signal"
+            }
+          ],
+          "cue": "Continue onto Crossover Way.",
+          "limit_mph": 25.0,
+          "limit_source": "assumed",
+          "miles": 0.1,
+          "road": "Crossover Way",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        },
+        {
+          "controls": [],
+          "cue": "Turn left onto a service road.",
+          "limit_mph": 15.0,
+          "limit_source": "assumed",
+          "miles": 0.18,
+          "road": "a service road",
+          "speed_mph": 15.0,
+          "turn_deg": 91.4
+        }
+      ],
+      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for fairbanks_ak_us, Alaska; matched to retail_distribution by the object's name or operator names the curated site's business (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-12-09.",
+      "source_type": "osm_local_road_graph",
+      "state": "Alaska",
+      "street_counts": {
+        "ambiguous": 0,
+        "conflicts": 0,
+        "controlled": 3,
+        "crosses_town_line": 0,
+        "intersections": 22,
+        "street_edges": 56
+      },
+      "target_type": "facility",
+      "total_miles": 1.2,
+      "turn_level": true,
+      "yard_hint": false
+    },
+    "fairbanks-ak-us:retail_distribution:fred-meyer-west-fairbanks": {
+      "approach_road": "a service road",
+      "city": "fairbanks_ak_us",
+      "dock_hint": false,
+      "driveway": {
+        "at_mi": 3.0,
+        "kind": "service_road",
+        "lat": 64.8363689,
+        "lon": -147.8127491,
+        "node": 2195239049,
+        "source": "derived from OpenStreetMap road class: the first node of the chain's final run of highway=service or access=private ways; no property line is mapped"
+      },
+      "endpoint_name": "Fred Meyer",
+      "endpoint_source_backed": true,
+      "estimated": false,
+      "exit_chains": [],
+      "exit_chains_failed": [],
+      "facility_id": "fairbanks-ak-us:retail_distribution:fred-meyer-west-fairbanks",
+      "facility_name": "Fred Meyer West Fairbanks",
+      "facility_type": "retail_distribution",
+      "fallback": false,
+      "fallback_reason": "",
+      "final_hint": "Route reaches the sourced facility vicinity; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": true,
+      "representative_fallback": false,
+      "road_snapped": true,
+      "route_failure": "",
+      "segments": [
+        {
+          "controls": [],
+          "cue": "Start on a service road.",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.05,
+          "road": "a service road",
+          "speed_mph": 15.0,
+          "turn_deg": 0.0
+        },
+        {
+          "controls": [],
+          "cue": "Turn left onto 12th Avenue.",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.12,
+          "road": "12th Avenue",
+          "speed_mph": 25.0,
+          "turn_deg": 95.3
+        },
+        {
+          "controls": [],
+          "cue": "Turn left onto South Turner Street.",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.05,
+          "road": "South Turner Street",
+          "speed_mph": 25.0,
+          "turn_deg": 81.2
+        },
+        {
+          "controls": [],
+          "cue": "Turn right onto Gaffney Road.",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.14,
+          "road": "Gaffney Road",
+          "speed_mph": 25.0,
+          "turn_deg": 88.5
+        },
+        {
+          "controls": [
+            {
+              "at_mi": 0.01,
+              "kind": "signal"
+            }
+          ],
+          "cue": "Turn left onto Barnette Street.",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.05,
+          "road": "Barnette Street",
+          "speed_mph": 25.0,
+          "turn_deg": 67.4
+        },
+        {
+          "controls": [
+            {
+              "at_mi": 0.0,
+              "kind": "signal"
+            },
+            {
+              "at_mi": 0.37,
+              "kind": "signal"
+            },
+            {
+              "at_mi": 0.38,
+              "kind": "signal"
+            },
+            {
+              "at_mi": 0.66,
+              "kind": "signal"
+            },
+            {
+              "at_mi": 1.05,
+              "kind": "signal"
+            },
+            {
+              "at_mi": 1.54,
+              "kind": "signal"
+            },
+            {
+              "at_mi": 1.85,
+              "kind": "signal"
+            },
+            {
+              "at_mi": 2.19,
+              "kind": "signal"
+            },
+            {
+              "at_mi": 2.53,
+              "kind": "signal"
+            }
+          ],
+          "cue": "Turn right onto Airport Way.",
+          "limit_mph": 45.0,
+          "limit_source": "read",
+          "miles": 2.54,
+          "road": "Airport Way",
+          "speed_mph": 45.0,
+          "turn_deg": 89.0
+        },
+        {
+          "controls": [
+            {
+              "at_mi": 0.0,
+              "kind": "signal"
+            }
+          ],
+          "cue": "Turn left onto South University Avenue.",
+          "limit_mph": 40.0,
+          "limit_source": "read",
+          "miles": 0.05,
+          "road": "South University Avenue",
+          "speed_mph": 40.0,
+          "turn_deg": 88.6
+        },
+        {
+          "controls": [],
+          "cue": "Turn right onto a service road.",
+          "limit_mph": 15.0,
+          "limit_source": "assumed",
+          "miles": 0.15,
+          "road": "a service road",
+          "speed_mph": 15.0,
+          "turn_deg": 44.4
+        }
+      ],
+      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for fairbanks_ak_us, Alaska; matched to retail_distribution by the object's name or operator names the curated site's business (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-12-09.",
+      "source_type": "osm_local_road_graph",
+      "state": "Alaska",
+      "street_counts": {
+        "ambiguous": 0,
+        "conflicts": 0,
+        "controlled": 11,
+        "crosses_town_line": 0,
+        "intersections": 19,
+        "street_edges": 63
+      },
+      "target_type": "facility",
+      "total_miles": 3.15,
+      "turn_level": true,
+      "yard_hint": false
+    },
+    "fairbanks-ak-us:steel_industrial:alaska-west-express-fairbanks": {
+      "approach_road": "Sanduri Street",
+      "city": "fairbanks_ak_us",
+      "dock_hint": false,
+      "endpoint_name": "Alaska West Express Fairbanks",
+      "endpoint_source_backed": false,
+      "estimated": true,
+      "facility_id": "fairbanks-ak-us:steel_industrial:alaska-west-express-fairbanks",
+      "facility_name": "Alaska West Express Fairbanks",
+      "facility_type": "steel_industrial",
+      "fallback": true,
+      "fallback_reason": "Facility endpoint is representative fallback, so source-backed routing is not claimed.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": false,
+      "representative_fallback": true,
+      "road_snapped": false,
+      "route_failure": "",
+      "segments": [
+        {
+          "cue": "Use Sanduri Street for the facility approach.",
+          "miles": 3.0,
+          "road": "Sanduri Street",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Representative fallback for Alaska West Express Fairbanks in fairbanks_ak_us; not a claim about a specific real-world shipper, gate, yard, or dock.",
+      "source_type": "facility_approach_fallback",
+      "state": "Alaska",
+      "target_type": "facility",
+      "total_miles": 3.0,
+      "turn_level": false,
+      "yard_hint": false
+    },
+    "fairbanks-ak-us:travel_center:sourdough-fuel-1688-airport-way": {
+      "approach_road": "Airport Way Frontage Road",
+      "city": "fairbanks_ak_us",
+      "dock_hint": false,
+      "endpoint_name": "Sourdough Fuel",
+      "endpoint_source_backed": true,
+      "estimated": true,
+      "facility_id": "fairbanks-ak-us:travel_center:sourdough-fuel-1688-airport-way",
+      "facility_name": "Sourdough Fuel (1688 Airport Way)",
+      "facility_type": "travel_center",
+      "fallback": true,
+      "fallback_reason": "Facility type was outside the high-confidence road-snap category set.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": false,
+      "representative_fallback": false,
+      "road_snapped": false,
+      "route_failure": "",
+      "segments": [
+        {
+          "cue": "Use Airport Way Frontage Road for the facility approach.",
+          "miles": 2.1,
+          "road": "Airport Way Frontage Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for fairbanks_ak_us, Alaska; matched to travel_center by the object's name or operator names the curated site's business (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-12-09.",
+      "source_type": "facility_approach_fallback",
+      "state": "Alaska",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false,
+      "yard_hint": false
+    },
     "fairfield-ca-us:cold_storage:fairfield-cold-storage": {
       "approach_road": "local facility access road",
       "city": "fairfield_ca_us",
@@ -400292,6 +401954,43 @@
       "state": "Ontario",
       "target_type": "facility",
       "total_miles": 2.3,
+      "turn_level": false,
+      "yard_hint": false
+    },
+    "fort-knox-ak-us:mine_quarry:kinross-fort-knox-mine": {
+      "approach_road": "Fish Creek Road",
+      "city": "fort_knox_ak_us",
+      "dock_hint": false,
+      "endpoint_name": "Fort Knox Mine",
+      "endpoint_source_backed": true,
+      "estimated": true,
+      "exit_chains": [],
+      "exit_chains_failed": [],
+      "facility_id": "fort-knox-ak-us:mine_quarry:kinross-fort-knox-mine",
+      "facility_name": "Kinross Fort Knox Mine",
+      "facility_type": "mine_quarry",
+      "fallback": true,
+      "fallback_reason": "The roads at the sourced endpoint do not join the city context over public surface roads, nor over a private road of the facility's own; a motorway, water, a closed road or a gate on a public road lies between.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": false,
+      "representative_fallback": false,
+      "road_snapped": false,
+      "route_failure": "disconnected",
+      "segments": [
+        {
+          "cue": "Use Fish Creek Road for the facility approach.",
+          "miles": 2.1,
+          "road": "Fish Creek Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for fort_knox_ak_us, Alaska; matched to mine_quarry by industrial=mine tag (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-12-09.",
+      "source_type": "facility_approach_fallback",
+      "state": "Alaska",
+      "target_type": "facility",
+      "total_miles": 2.1,
       "turn_level": false,
       "yard_hint": false
     },
@@ -425164,6 +426863,76 @@
       "source_note": "Representative fallback for Glendive Company Yard in glendive_mt_us; not a claim about a specific real-world shipper, gate, yard, or dock.",
       "source_type": "facility_approach_fallback",
       "state": "Montana",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false,
+      "yard_hint": false
+    },
+    "glennallen-ak-us:travel_center:glennallen-fuel-service-glenn-highway": {
+      "approach_road": "Glenn Highway (AK 1)",
+      "city": "glennallen_ak_us",
+      "dock_hint": false,
+      "endpoint_name": "Glennallen Fuel & Service (Glenn Highway)",
+      "endpoint_source_backed": false,
+      "estimated": true,
+      "facility_id": "glennallen-ak-us:travel_center:glennallen-fuel-service-glenn-highway",
+      "facility_name": "Glennallen Fuel & Service (Glenn Highway)",
+      "facility_type": "travel_center",
+      "fallback": true,
+      "fallback_reason": "Facility endpoint is representative fallback, so source-backed routing is not claimed.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": false,
+      "representative_fallback": true,
+      "road_snapped": false,
+      "route_failure": "",
+      "segments": [
+        {
+          "cue": "Use Glenn Highway (AK 1) for the facility approach.",
+          "miles": 2.4,
+          "road": "Glenn Highway (AK 1)",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Representative fallback for Glennallen Fuel & Service (Glenn Highway) in glennallen_ak_us; not a claim about a specific real-world shipper, gate, yard, or dock.",
+      "source_type": "facility_approach_fallback",
+      "state": "Alaska",
+      "target_type": "facility",
+      "total_miles": 2.4,
+      "turn_level": false,
+      "yard_hint": false
+    },
+    "glennallen-ak-us:travel_center:hub-of-alaska-glenn-hwy-richardson-hwy": {
+      "approach_road": "Glenn Highway (AK 1)",
+      "city": "glennallen_ak_us",
+      "dock_hint": false,
+      "endpoint_name": "Hub of Alaska (Glenn Hwy / Richardson Hwy)",
+      "endpoint_source_backed": false,
+      "estimated": true,
+      "facility_id": "glennallen-ak-us:travel_center:hub-of-alaska-glenn-hwy-richardson-hwy",
+      "facility_name": "Hub of Alaska (Glenn Hwy / Richardson Hwy)",
+      "facility_type": "travel_center",
+      "fallback": true,
+      "fallback_reason": "Facility endpoint is representative fallback, so source-backed routing is not claimed.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": false,
+      "representative_fallback": true,
+      "road_snapped": false,
+      "route_failure": "",
+      "segments": [
+        {
+          "cue": "Use Glenn Highway (AK 1) for the facility approach.",
+          "miles": 2.1,
+          "road": "Glenn Highway (AK 1)",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Representative fallback for Hub of Alaska (Glenn Hwy / Richardson Hwy) in glennallen_ak_us; not a claim about a specific real-world shipper, gate, yard, or dock.",
+      "source_type": "facility_approach_fallback",
+      "state": "Alaska",
       "target_type": "facility",
       "total_miles": 2.1,
       "turn_level": false,
@@ -453264,6 +455033,146 @@
       "source_note": "Re-geocoded freight facility endpoint within city bounds from OpenStreetMap; matched to steel_industrial by steel/metal naming; prior pin had approach_miles=10.9; accessed 2026-09-16; road snapping, gates, yards, and docks are not claimed by this layer.",
       "source_type": "facility_approach_fallback",
       "state": "Maryland",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false,
+      "yard_hint": false
+    },
+    "haines-ak-us:cross_dock:alaska-marine-lines-haines": {
+      "approach_road": "Union Street",
+      "city": "haines_ak_us",
+      "dock_hint": false,
+      "endpoint_name": "Alaska Marine Lines Haines",
+      "endpoint_source_backed": false,
+      "estimated": true,
+      "facility_id": "haines-ak-us:cross_dock:alaska-marine-lines-haines",
+      "facility_name": "Alaska Marine Lines Haines",
+      "facility_type": "cross_dock",
+      "fallback": true,
+      "fallback_reason": "Facility endpoint is representative fallback, so source-backed routing is not claimed.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": false,
+      "representative_fallback": true,
+      "road_snapped": false,
+      "route_failure": "",
+      "segments": [
+        {
+          "cue": "Use Union Street for the facility approach.",
+          "miles": 2.1,
+          "road": "Union Street",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Representative fallback for Alaska Marine Lines Haines in haines_ak_us; not a claim about a specific real-world shipper, gate, yard, or dock.",
+      "source_type": "facility_approach_fallback",
+      "state": "Alaska",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false,
+      "yard_hint": false
+    },
+    "haines-ak-us:food_processor:haines-packing-company": {
+      "approach_road": "Mud Bay Road",
+      "city": "haines_ak_us",
+      "dock_hint": false,
+      "endpoint_name": "Haines Packing Company",
+      "endpoint_source_backed": false,
+      "estimated": true,
+      "facility_id": "haines-ak-us:food_processor:haines-packing-company",
+      "facility_name": "Haines Packing Company",
+      "facility_type": "food_processor",
+      "fallback": true,
+      "fallback_reason": "Facility endpoint is representative fallback, so source-backed routing is not claimed.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": false,
+      "representative_fallback": true,
+      "road_snapped": false,
+      "route_failure": "",
+      "segments": [
+        {
+          "cue": "Use Mud Bay Road for the facility approach.",
+          "miles": 5.9,
+          "road": "Mud Bay Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Representative fallback for Haines Packing Company in haines_ak_us; not a claim about a specific real-world shipper, gate, yard, or dock.",
+      "source_type": "facility_approach_fallback",
+      "state": "Alaska",
+      "target_type": "facility",
+      "total_miles": 5.9,
+      "turn_level": false,
+      "yard_hint": false
+    },
+    "haines-ak-us:retail_distribution:howser-s-iga-haines": {
+      "approach_road": "Main Street (AK 7)",
+      "city": "haines_ak_us",
+      "dock_hint": false,
+      "endpoint_name": "Howser's IGA Haines",
+      "endpoint_source_backed": false,
+      "estimated": true,
+      "facility_id": "haines-ak-us:retail_distribution:howser-s-iga-haines",
+      "facility_name": "Howser's IGA Haines",
+      "facility_type": "retail_distribution",
+      "fallback": true,
+      "fallback_reason": "Facility endpoint is representative fallback, so source-backed routing is not claimed.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": false,
+      "representative_fallback": true,
+      "road_snapped": false,
+      "route_failure": "",
+      "segments": [
+        {
+          "cue": "Use Main Street (AK 7) for the facility approach.",
+          "miles": 2.1,
+          "road": "Main Street (AK 7)",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Representative fallback for Howser's IGA Haines in haines_ak_us; not a claim about a specific real-world shipper, gate, yard, or dock.",
+      "source_type": "facility_approach_fallback",
+      "state": "Alaska",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false,
+      "yard_hint": false
+    },
+    "haines-ak-us:travel_center:delta-western-haines": {
+      "approach_road": "Spruce Grove Road",
+      "city": "haines_ak_us",
+      "dock_hint": false,
+      "endpoint_name": "Delta Western",
+      "endpoint_source_backed": true,
+      "estimated": true,
+      "facility_id": "haines-ak-us:travel_center:delta-western-haines",
+      "facility_name": "Delta Western Haines",
+      "facility_type": "travel_center",
+      "fallback": true,
+      "fallback_reason": "Facility type was outside the high-confidence road-snap category set.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": false,
+      "representative_fallback": false,
+      "road_snapped": false,
+      "route_failure": "",
+      "segments": [
+        {
+          "cue": "Use Spruce Grove Road for the facility approach.",
+          "miles": 2.1,
+          "road": "Spruce Grove Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for haines_ak_us, Alaska; matched to travel_center by the object the curated site's own source note cites (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-12-09.",
+      "source_type": "facility_approach_fallback",
+      "state": "Alaska",
       "target_type": "facility",
       "total_miles": 2.1,
       "turn_level": false,
@@ -482008,6 +483917,41 @@
       "turn_level": true,
       "yard_hint": false
     },
+    "healy-ak-us:travel_center:fisher-fuel-parks-highway-mm-249-5": {
+      "approach_road": "Dry Creek Road",
+      "city": "healy_ak_us",
+      "dock_hint": false,
+      "endpoint_name": "Fisher Fuel (Parks Highway MM 249.5)",
+      "endpoint_source_backed": false,
+      "estimated": true,
+      "facility_id": "healy-ak-us:travel_center:fisher-fuel-parks-highway-mm-249-5",
+      "facility_name": "Fisher Fuel (Parks Highway MM 249.5)",
+      "facility_type": "travel_center",
+      "fallback": true,
+      "fallback_reason": "Facility endpoint is representative fallback, so source-backed routing is not claimed.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": false,
+      "representative_fallback": true,
+      "road_snapped": false,
+      "route_failure": "",
+      "segments": [
+        {
+          "cue": "Use Dry Creek Road for the facility approach.",
+          "miles": 2.1,
+          "road": "Dry Creek Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Representative fallback for Fisher Fuel (Parks Highway MM 249.5) in healy_ak_us; not a claim about a specific real-world shipper, gate, yard, or dock.",
+      "source_type": "facility_approach_fallback",
+      "state": "Alaska",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false,
+      "yard_hint": false
+    },
     "hearst-on-ca:cold_storage:hearst-cold-storage": {
       "approach_road": "a service road",
       "city": "hearst_on_ca",
@@ -488204,6 +490148,76 @@
       "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for holbrook_az_us, Arizona; matched to company_yard by logistics/warehouse/freight tags or name; rail/intermodal tags or name; road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-06-27.",
       "source_type": "facility_approach_fallback",
       "state": "Arizona",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false,
+      "yard_hint": false
+    },
+    "homer-ak-us:terminal:port-of-homer-deep-water-freight-dock": {
+      "approach_road": "Freight Dock Road",
+      "city": "homer_ak_us",
+      "dock_hint": false,
+      "endpoint_name": "Port of Homer Deep Water Freight Dock",
+      "endpoint_source_backed": false,
+      "estimated": true,
+      "facility_id": "homer-ak-us:terminal:port-of-homer-deep-water-freight-dock",
+      "facility_name": "Port of Homer Deep Water Freight Dock",
+      "facility_type": "terminal",
+      "fallback": true,
+      "fallback_reason": "Facility endpoint is representative fallback, so source-backed routing is not claimed.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": false,
+      "representative_fallback": true,
+      "road_snapped": false,
+      "route_failure": "",
+      "segments": [
+        {
+          "cue": "Use Freight Dock Road for the facility approach.",
+          "miles": 6.2,
+          "road": "Freight Dock Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Representative fallback for Port of Homer Deep Water Freight Dock in homer_ak_us; not a claim about a specific real-world shipper, gate, yard, or dock.",
+      "source_type": "facility_approach_fallback",
+      "state": "Alaska",
+      "target_type": "facility",
+      "total_miles": 6.2,
+      "turn_level": false,
+      "yard_hint": false
+    },
+    "homer-ak-us:travel_center:essential-one-homer": {
+      "approach_road": "Poopdeck Street",
+      "city": "homer_ak_us",
+      "dock_hint": false,
+      "endpoint_name": "Essential One Homer",
+      "endpoint_source_backed": false,
+      "estimated": true,
+      "facility_id": "homer-ak-us:travel_center:essential-one-homer",
+      "facility_name": "Essential One Homer",
+      "facility_type": "travel_center",
+      "fallback": true,
+      "fallback_reason": "Facility endpoint is representative fallback, so source-backed routing is not claimed.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": false,
+      "representative_fallback": true,
+      "road_snapped": false,
+      "route_failure": "",
+      "segments": [
+        {
+          "cue": "Use Poopdeck Street for the facility approach.",
+          "miles": 2.1,
+          "road": "Poopdeck Street",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Representative fallback for Essential One Homer in homer_ak_us; not a claim about a specific real-world shipper, gate, yard, or dock.",
+      "source_type": "facility_approach_fallback",
+      "state": "Alaska",
       "target_type": "facility",
       "total_miles": 2.1,
       "turn_level": false,
@@ -533295,6 +535309,504 @@
       "turn_level": false,
       "yard_hint": false
     },
+    "juneau-ak-us:food_processor:alaska-glacier-seafoods-juneau": {
+      "approach_road": "Glacier Highway",
+      "city": "juneau_ak_us",
+      "dock_hint": false,
+      "driveway": {
+        "at_mi": 11.96,
+        "kind": "service_road",
+        "lat": 58.3822936,
+        "lon": -134.6926772,
+        "node": 6724630642,
+        "source": "derived from OpenStreetMap road class: the first node of the chain's final run of highway=service or access=private ways; no property line is mapped"
+      },
+      "endpoint_name": "Alaska Glacier Seafoods",
+      "endpoint_source_backed": true,
+      "estimated": false,
+      "exit_chains": [],
+      "exit_chains_failed": [],
+      "facility_id": "juneau-ak-us:food_processor:alaska-glacier-seafoods-juneau",
+      "facility_name": "Alaska Glacier Seafoods Juneau",
+      "facility_type": "food_processor",
+      "fallback": false,
+      "fallback_reason": "",
+      "final_hint": "Route reaches the sourced facility vicinity; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": true,
+      "representative_fallback": false,
+      "road_snapped": true,
+      "route_failure": "",
+      "segments": [
+        {
+          "controls": [],
+          "cue": "Start on Glacier Highway.",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.94,
+          "road": "Glacier Highway",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        },
+        {
+          "controls": [
+            {
+              "at_mi": 0.93,
+              "kind": "signal"
+            },
+            {
+              "at_mi": 2.41,
+              "kind": "signal"
+            }
+          ],
+          "cue": "Continue onto Egan Drive (AK 7).",
+          "limit_mph": 55.0,
+          "limit_source": "read",
+          "miles": 2.41,
+          "road": "Egan Drive (AK 7)",
+          "speed_mph": 55.0,
+          "turn_deg": 0.0
+        },
+        {
+          "controls": [
+            {
+              "at_mi": 0.0,
+              "kind": "signal"
+            }
+          ],
+          "cue": "Turn left onto Vanderbilt Hill Road.",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.05,
+          "road": "Vanderbilt Hill Road",
+          "speed_mph": 25.0,
+          "turn_deg": 89.1
+        },
+        {
+          "controls": [
+            {
+              "at_mi": 0.0,
+              "kind": "signal"
+            },
+            {
+              "at_mi": 3.28,
+              "kind": "signal"
+            },
+            {
+              "at_mi": 3.86,
+              "kind": "signal"
+            },
+            {
+              "at_mi": 4.14,
+              "kind": "signal"
+            }
+          ],
+          "cue": "Turn right onto Egan Drive (AK 7).",
+          "limit_mph": 55.0,
+          "limit_source": "read",
+          "miles": 4.28,
+          "road": "Egan Drive (AK 7)",
+          "speed_mph": 55.0,
+          "turn_deg": 88.2
+        },
+        {
+          "controls": [],
+          "cue": "Continue onto Glacier Highway (AK 7).",
+          "limit_basis": "rural",
+          "limit_mph": 55.0,
+          "limit_source": "statutory",
+          "miles": 2.34,
+          "road": "Glacier Highway (AK 7)",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        },
+        {
+          "controls": [],
+          "cue": "Continue onto DeHart's Traffic Circle.",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.05,
+          "road": "DeHart's Traffic Circle",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        },
+        {
+          "controls": [],
+          "cue": "Continue onto Glacier Highway (AK 7).",
+          "limit_basis": "rural",
+          "limit_mph": 55.0,
+          "limit_source": "statutory",
+          "miles": 1.89,
+          "road": "Glacier Highway (AK 7)",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        },
+        {
+          "controls": [],
+          "cue": "Turn left onto a service road.",
+          "limit_mph": 15.0,
+          "limit_source": "assumed",
+          "miles": 0.08,
+          "road": "a service road",
+          "speed_mph": 15.0,
+          "turn_deg": 132.2
+        }
+      ],
+      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for juneau_ak_us, Alaska; matched to food_processor by the object's name or operator names the curated site's business (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-12-09.",
+      "source_type": "osm_local_road_graph",
+      "state": "Alaska",
+      "street_counts": {
+        "ambiguous": 0,
+        "conflicts": 0,
+        "controlled": 7,
+        "crosses_town_line": 4,
+        "intersections": 58,
+        "street_edges": 583
+      },
+      "target_type": "facility",
+      "total_miles": 12.04,
+      "turn_level": true,
+      "yard_hint": false
+    },
+    "juneau-ak-us:retail_distribution:fred-meyer-juneau": {
+      "approach_road": "a service road",
+      "city": "juneau_ak_us",
+      "dock_hint": false,
+      "driveway": {
+        "at_mi": 6.96,
+        "kind": "service_road",
+        "lat": 58.3592817,
+        "lon": -134.5583064,
+        "node": 8989110611,
+        "source": "derived from OpenStreetMap road class: the first node of the chain's final run of highway=service or access=private ways; no property line is mapped"
+      },
+      "endpoint_name": "Fred Meyer",
+      "endpoint_source_backed": true,
+      "estimated": false,
+      "exit_chains": [],
+      "exit_chains_failed": [],
+      "facility_id": "juneau-ak-us:retail_distribution:fred-meyer-juneau",
+      "facility_name": "Fred Meyer Juneau",
+      "facility_type": "retail_distribution",
+      "fallback": false,
+      "fallback_reason": "",
+      "final_hint": "Route reaches the sourced facility vicinity; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": true,
+      "representative_fallback": false,
+      "road_snapped": true,
+      "route_failure": "",
+      "segments": [
+        {
+          "controls": [],
+          "cue": "Start on a service road.",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.05,
+          "road": "a service road",
+          "speed_mph": 15.0,
+          "turn_deg": 0.0
+        },
+        {
+          "controls": [],
+          "cue": "Turn left onto West 9th Street.",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.07,
+          "road": "West 9th Street",
+          "speed_mph": 25.0,
+          "turn_deg": 88.6
+        },
+        {
+          "controls": [],
+          "cue": "Turn right onto Glacier Avenue.",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.89,
+          "road": "Glacier Avenue",
+          "speed_mph": 25.0,
+          "turn_deg": 89.0
+        },
+        {
+          "controls": [],
+          "cue": "Continue onto Glacier Highway.",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.94,
+          "road": "Glacier Highway",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        },
+        {
+          "controls": [
+            {
+              "at_mi": 0.93,
+              "kind": "signal"
+            },
+            {
+              "at_mi": 2.41,
+              "kind": "signal"
+            },
+            {
+              "at_mi": 2.41,
+              "kind": "signal"
+            }
+          ],
+          "cue": "Continue onto Egan Drive (AK 7).",
+          "limit_mph": 55.0,
+          "limit_source": "read",
+          "miles": 4.96,
+          "road": "Egan Drive (AK 7)",
+          "speed_mph": 55.0,
+          "turn_deg": 0.0
+        },
+        {
+          "controls": [],
+          "cue": "Turn right onto Old Dairy Road.",
+          "limit_basis": "rural",
+          "limit_mph": 55.0,
+          "limit_source": "statutory",
+          "miles": 0.05,
+          "road": "Old Dairy Road",
+          "speed_mph": 25.0,
+          "turn_deg": 70.8
+        },
+        {
+          "controls": [],
+          "cue": "Turn left onto a service road.",
+          "limit_mph": 15.0,
+          "limit_source": "assumed",
+          "miles": 0.14,
+          "road": "a service road",
+          "speed_mph": 15.0,
+          "turn_deg": 109.2
+        }
+      ],
+      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for juneau_ak_us, Alaska; matched to retail_distribution by the object's name or operator names the curated site's business (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-12-09.",
+      "source_type": "osm_local_road_graph",
+      "state": "Alaska",
+      "street_counts": {
+        "ambiguous": 0,
+        "conflicts": 0,
+        "controlled": 3,
+        "crosses_town_line": 2,
+        "intersections": 31,
+        "street_edges": 185
+      },
+      "target_type": "facility",
+      "total_miles": 7.1,
+      "turn_level": true,
+      "yard_hint": false
+    },
+    "juneau-ak-us:retail_distribution:safeway-juneau": {
+      "approach_road": "West 9th Street",
+      "city": "juneau_ak_us",
+      "dock_hint": false,
+      "driveway": {
+        "at_mi": 8.59,
+        "kind": "service_road",
+        "lat": 58.371551,
+        "lon": -134.5934715,
+        "node": 3435060257,
+        "source": "derived from OpenStreetMap road class: the first node of the chain's final run of highway=service or access=private ways; no property line is mapped"
+      },
+      "endpoint_name": "Safeway",
+      "endpoint_source_backed": true,
+      "estimated": false,
+      "exit_chains": [],
+      "exit_chains_failed": [],
+      "facility_id": "juneau-ak-us:retail_distribution:safeway-juneau",
+      "facility_name": "Safeway Juneau",
+      "facility_type": "retail_distribution",
+      "fallback": false,
+      "fallback_reason": "",
+      "final_hint": "Route reaches the sourced facility vicinity; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": true,
+      "representative_fallback": false,
+      "road_snapped": true,
+      "route_failure": "",
+      "segments": [
+        {
+          "controls": [],
+          "cue": "Start on West 9th Street.",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.07,
+          "road": "West 9th Street",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        },
+        {
+          "controls": [],
+          "cue": "Turn right onto Glacier Avenue.",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.89,
+          "road": "Glacier Avenue",
+          "speed_mph": 25.0,
+          "turn_deg": 89.0
+        },
+        {
+          "controls": [],
+          "cue": "Continue onto Glacier Highway.",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.94,
+          "road": "Glacier Highway",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        },
+        {
+          "controls": [
+            {
+              "at_mi": 0.93,
+              "kind": "signal"
+            },
+            {
+              "at_mi": 2.41,
+              "kind": "signal"
+            }
+          ],
+          "cue": "Continue onto Egan Drive (AK 7).",
+          "limit_mph": 55.0,
+          "limit_source": "read",
+          "miles": 2.41,
+          "road": "Egan Drive (AK 7)",
+          "speed_mph": 55.0,
+          "turn_deg": 0.0
+        },
+        {
+          "controls": [
+            {
+              "at_mi": 0.0,
+              "kind": "signal"
+            }
+          ],
+          "cue": "Turn left onto Vanderbilt Hill Road.",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.05,
+          "road": "Vanderbilt Hill Road",
+          "speed_mph": 25.0,
+          "turn_deg": 89.1
+        },
+        {
+          "controls": [
+            {
+              "at_mi": 0.0,
+              "kind": "signal"
+            },
+            {
+              "at_mi": 3.28,
+              "kind": "signal"
+            },
+            {
+              "at_mi": 3.86,
+              "kind": "signal"
+            }
+          ],
+          "cue": "Turn right onto Egan Drive (AK 7).",
+          "limit_mph": 55.0,
+          "limit_source": "read",
+          "miles": 4.14,
+          "road": "Egan Drive (AK 7)",
+          "speed_mph": 55.0,
+          "turn_deg": 88.2
+        },
+        {
+          "controls": [
+            {
+              "at_mi": 0.0,
+              "kind": "signal"
+            },
+            {
+              "at_mi": 0.01,
+              "kind": "signal"
+            }
+          ],
+          "cue": "Turn right onto Riverside Drive.",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.09,
+          "road": "Riverside Drive",
+          "speed_mph": 25.0,
+          "turn_deg": 93.1
+        },
+        {
+          "controls": [],
+          "cue": "Turn left onto a service road.",
+          "limit_mph": 15.0,
+          "limit_source": "assumed",
+          "miles": 0.09,
+          "road": "a service road",
+          "speed_mph": 15.0,
+          "turn_deg": 164.6
+        }
+      ],
+      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for juneau_ak_us, Alaska; matched to retail_distribution by the object's name or operator names the curated site's business (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-12-09.",
+      "source_type": "osm_local_road_graph",
+      "state": "Alaska",
+      "street_counts": {
+        "ambiguous": 0,
+        "conflicts": 0,
+        "controlled": 8,
+        "crosses_town_line": 2,
+        "intersections": 37,
+        "street_edges": 249
+      },
+      "target_type": "facility",
+      "total_miles": 8.68,
+      "turn_level": true,
+      "yard_hint": false
+    },
+    "juneau-ak-us:travel_center:safeway-fuel-station-juneau": {
+      "approach_road": "Vintage Boulevard",
+      "city": "juneau_ak_us",
+      "dock_hint": false,
+      "endpoint_name": "Safeway Fuel Station",
+      "endpoint_source_backed": true,
+      "estimated": true,
+      "facility_id": "juneau-ak-us:travel_center:safeway-fuel-station-juneau",
+      "facility_name": "Safeway Fuel Station Juneau",
+      "facility_type": "travel_center",
+      "fallback": true,
+      "fallback_reason": "Facility type was outside the high-confidence road-snap category set.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": false,
+      "representative_fallback": false,
+      "road_snapped": false,
+      "route_failure": "",
+      "segments": [
+        {
+          "cue": "Use Vintage Boulevard for the facility approach.",
+          "miles": 10.0,
+          "road": "Vintage Boulevard",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for juneau_ak_us, Alaska; matched to travel_center by the object's name or operator names the curated site's business (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-12-09.",
+      "source_type": "facility_approach_fallback",
+      "state": "Alaska",
+      "target_type": "facility",
+      "total_miles": 10.0,
+      "turn_level": false,
+      "yard_hint": false
+    },
     "kalamazoo-mi-us:automotive_plant:kalamazoo-auto-assembly-supplier-park": {
       "approach_road": "local facility access road",
       "city": "kalamazoo_mi_us",
@@ -546014,6 +548526,78 @@
       "turn_level": false,
       "yard_hint": false
     },
+    "kenai-ak-us:cross_dock:carlile-kenai-shipping-terminal": {
+      "approach_road": "Bridge Access Road",
+      "city": "kenai_ak_us",
+      "dock_hint": false,
+      "endpoint_name": "Carlile Kenai Shipping Terminal",
+      "endpoint_source_backed": false,
+      "estimated": true,
+      "facility_id": "kenai-ak-us:cross_dock:carlile-kenai-shipping-terminal",
+      "facility_name": "Carlile Kenai Shipping Terminal",
+      "facility_type": "cross_dock",
+      "fallback": true,
+      "fallback_reason": "Facility endpoint is representative fallback, so source-backed routing is not claimed.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": false,
+      "representative_fallback": true,
+      "road_snapped": false,
+      "route_failure": "",
+      "segments": [
+        {
+          "cue": "Use Bridge Access Road for the facility approach.",
+          "miles": 2.1,
+          "road": "Bridge Access Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Representative fallback for Carlile Kenai Shipping Terminal in kenai_ak_us; not a claim about a specific real-world shipper, gate, yard, or dock.",
+      "source_type": "facility_approach_fallback",
+      "state": "Alaska",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false,
+      "yard_hint": false
+    },
+    "kenai-ak-us:food_processor:inlet-fish-producers-kenai": {
+      "approach_road": "Cannery Road",
+      "city": "kenai_ak_us",
+      "dock_hint": false,
+      "endpoint_name": "North Pacific Seafoods, Inc.",
+      "endpoint_source_backed": true,
+      "estimated": true,
+      "exit_chains": [],
+      "exit_chains_failed": [],
+      "facility_id": "kenai-ak-us:food_processor:inlet-fish-producers-kenai",
+      "facility_name": "Inlet Fish Producers Kenai",
+      "facility_type": "food_processor",
+      "fallback": true,
+      "fallback_reason": "The roads at the sourced endpoint do not join the city context over public surface roads, nor over a private road of the facility's own; a motorway, water, a closed road or a gate on a public road lies between.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": false,
+      "representative_fallback": false,
+      "road_snapped": false,
+      "route_failure": "disconnected",
+      "segments": [
+        {
+          "cue": "Use Cannery Road for the facility approach.",
+          "miles": 2.1,
+          "road": "Cannery Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for kenai_ak_us, Alaska; matched to food_processor by food words in the name (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-10-07.",
+      "source_type": "facility_approach_fallback",
+      "state": "Alaska",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false,
+      "yard_hint": false
+    },
     "kenora-on-ca:cold_storage:kenora-cold-storage": {
       "approach_road": "a service road",
       "city": "kenora_on_ca",
@@ -549974,6 +552558,286 @@
       "source_note": "Representative fallback for Kerrville Grocery Distribution Center in kerrville_tx_us; not a claim about a specific real-world shipper, gate, yard, or dock.",
       "source_type": "facility_approach_fallback",
       "state": "Texas",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false,
+      "yard_hint": false
+    },
+    "ketchikan-ak-us:construction_materials_yard:madison-lumber-and-hardware": {
+      "approach_road": "Edmonds Street",
+      "city": "ketchikan_ak_us",
+      "dock_hint": false,
+      "driveway": {
+        "at_mi": 1.3,
+        "kind": "service_road",
+        "lat": 55.3495109,
+        "lon": -131.6737261,
+        "node": 13611635140,
+        "source": "derived from OpenStreetMap road class: the first node of the chain's final run of highway=service or access=private ways; no property line is mapped"
+      },
+      "endpoint_name": "Madison Lumber & Harware - True Value",
+      "endpoint_source_backed": true,
+      "estimated": false,
+      "exit_chains": [],
+      "exit_chains_failed": [],
+      "facility_id": "ketchikan-ak-us:construction_materials_yard:madison-lumber-and-hardware",
+      "facility_name": "Madison Lumber and Hardware",
+      "facility_type": "construction_materials_yard",
+      "fallback": false,
+      "fallback_reason": "",
+      "final_hint": "Route reaches the sourced facility vicinity; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": true,
+      "representative_fallback": false,
+      "road_snapped": true,
+      "route_failure": "",
+      "segments": [
+        {
+          "controls": [],
+          "cue": "Start on Edmonds Street.",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.05,
+          "road": "Edmonds Street",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        },
+        {
+          "controls": [],
+          "cue": "Turn left onto Grant Street.",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.11,
+          "road": "Grant Street",
+          "speed_mph": 25.0,
+          "turn_deg": 105.3
+        },
+        {
+          "controls": [],
+          "cue": "Turn right onto Water Street (AK 7).",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.35,
+          "road": "Water Street (AK 7)",
+          "speed_mph": 25.0,
+          "turn_deg": 69.2
+        },
+        {
+          "controls": [
+            {
+              "at_mi": 0.72,
+              "kind": "signal"
+            }
+          ],
+          "cue": "Turn left onto Tongass Avenue (AK 7).",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.79,
+          "road": "Tongass Avenue (AK 7)",
+          "speed_mph": 25.0,
+          "turn_deg": 52.3
+        },
+        {
+          "controls": [],
+          "cue": "Continue onto a service road.",
+          "limit_mph": 15.0,
+          "limit_source": "assumed",
+          "miles": 0.16,
+          "road": "a service road",
+          "speed_mph": 15.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for ketchikan_ak_us, Alaska; matched to construction_materials_yard by the object's name or operator names the curated site's business (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-12-09.",
+      "source_type": "osm_local_road_graph",
+      "state": "Alaska",
+      "street_counts": {
+        "ambiguous": 0,
+        "conflicts": 0,
+        "controlled": 1,
+        "crosses_town_line": 0,
+        "intersections": 15,
+        "street_edges": 110
+      },
+      "target_type": "facility",
+      "total_miles": 1.46,
+      "turn_level": true,
+      "yard_hint": false
+    },
+    "ketchikan-ak-us:food_processor:silver-bay-seafoods-ketchikan": {
+      "approach_road": "Stedman Street (AK 7)",
+      "city": "ketchikan_ak_us",
+      "dock_hint": false,
+      "endpoint_name": "Silver Bay Seafoods Ketchikan",
+      "endpoint_source_backed": false,
+      "estimated": true,
+      "facility_id": "ketchikan-ak-us:food_processor:silver-bay-seafoods-ketchikan",
+      "facility_name": "Silver Bay Seafoods Ketchikan",
+      "facility_type": "food_processor",
+      "fallback": true,
+      "fallback_reason": "Facility endpoint is representative fallback, so source-backed routing is not claimed.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": false,
+      "representative_fallback": true,
+      "road_snapped": false,
+      "route_failure": "",
+      "segments": [
+        {
+          "cue": "Use Stedman Street (AK 7) for the facility approach.",
+          "miles": 2.1,
+          "road": "Stedman Street (AK 7)",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Representative fallback for Silver Bay Seafoods Ketchikan in ketchikan_ak_us; not a claim about a specific real-world shipper, gate, yard, or dock.",
+      "source_type": "facility_approach_fallback",
+      "state": "Alaska",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false,
+      "yard_hint": false
+    },
+    "ketchikan-ak-us:retail_distribution:safeway-ketchikan": {
+      "approach_road": "Edmonds Street",
+      "city": "ketchikan_ak_us",
+      "dock_hint": false,
+      "driveway": {
+        "at_mi": 1.3,
+        "kind": "service_road",
+        "lat": 55.3495109,
+        "lon": -131.6737261,
+        "node": 13611635140,
+        "source": "derived from OpenStreetMap road class: the first node of the chain's final run of highway=service or access=private ways; no property line is mapped"
+      },
+      "endpoint_name": "Safeway",
+      "endpoint_source_backed": true,
+      "estimated": false,
+      "exit_chains": [],
+      "exit_chains_failed": [],
+      "facility_id": "ketchikan-ak-us:retail_distribution:safeway-ketchikan",
+      "facility_name": "Safeway Ketchikan",
+      "facility_type": "retail_distribution",
+      "fallback": false,
+      "fallback_reason": "",
+      "final_hint": "Route reaches the sourced facility vicinity; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": true,
+      "representative_fallback": false,
+      "road_snapped": true,
+      "route_failure": "",
+      "segments": [
+        {
+          "controls": [],
+          "cue": "Start on Edmonds Street.",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.05,
+          "road": "Edmonds Street",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        },
+        {
+          "controls": [],
+          "cue": "Turn left onto Grant Street.",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.11,
+          "road": "Grant Street",
+          "speed_mph": 25.0,
+          "turn_deg": 105.3
+        },
+        {
+          "controls": [],
+          "cue": "Turn right onto Water Street (AK 7).",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.35,
+          "road": "Water Street (AK 7)",
+          "speed_mph": 25.0,
+          "turn_deg": 69.2
+        },
+        {
+          "controls": [
+            {
+              "at_mi": 0.72,
+              "kind": "signal"
+            }
+          ],
+          "cue": "Turn left onto Tongass Avenue (AK 7).",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.79,
+          "road": "Tongass Avenue (AK 7)",
+          "speed_mph": 25.0,
+          "turn_deg": 52.3
+        },
+        {
+          "controls": [],
+          "cue": "Turn left onto a service road.",
+          "limit_mph": 15.0,
+          "limit_source": "assumed",
+          "miles": 0.07,
+          "road": "a service road",
+          "speed_mph": 15.0,
+          "turn_deg": 86.0
+        }
+      ],
+      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for ketchikan_ak_us, Alaska; matched to retail_distribution by the object's name or operator names the curated site's business (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-12-09.",
+      "source_type": "osm_local_road_graph",
+      "state": "Alaska",
+      "street_counts": {
+        "ambiguous": 0,
+        "conflicts": 0,
+        "controlled": 1,
+        "crosses_town_line": 0,
+        "intersections": 15,
+        "street_edges": 110
+      },
+      "target_type": "facility",
+      "total_miles": 1.37,
+      "turn_level": true,
+      "yard_hint": false
+    },
+    "ketchikan-ak-us:travel_center:safeway-fuel-station-ketchikan": {
+      "approach_road": "Harbor Parking Road",
+      "city": "ketchikan_ak_us",
+      "dock_hint": false,
+      "endpoint_name": "Safeway Fuel Station",
+      "endpoint_source_backed": true,
+      "estimated": true,
+      "facility_id": "ketchikan-ak-us:travel_center:safeway-fuel-station-ketchikan",
+      "facility_name": "Safeway Fuel Station Ketchikan",
+      "facility_type": "travel_center",
+      "fallback": true,
+      "fallback_reason": "Facility type was outside the high-confidence road-snap category set.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": false,
+      "representative_fallback": false,
+      "road_snapped": false,
+      "route_failure": "",
+      "segments": [
+        {
+          "cue": "Use Harbor Parking Road for the facility approach.",
+          "miles": 2.1,
+          "road": "Harbor Parking Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for ketchikan_ak_us, Alaska; matched to travel_center by the object's name or operator names the curated site's business (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-12-09.",
+      "source_type": "facility_approach_fallback",
+      "state": "Alaska",
       "target_type": "facility",
       "total_miles": 2.1,
       "turn_level": false,
@@ -751510,6 +754374,41 @@
       "turn_level": true,
       "yard_hint": false
     },
+    "nenana-ak-us:company_yard:nenana-parks-highway-pass-through-stand-in": {
+      "approach_road": "A Street",
+      "city": "nenana_ak_us",
+      "dock_hint": false,
+      "endpoint_name": "Nenana Parks Highway pass-through stand-in",
+      "endpoint_source_backed": false,
+      "estimated": true,
+      "facility_id": "nenana-ak-us:company_yard:nenana-parks-highway-pass-through-stand-in",
+      "facility_name": "Nenana Parks Highway pass-through stand-in",
+      "facility_type": "company_yard",
+      "fallback": true,
+      "fallback_reason": "Facility endpoint is representative fallback, so source-backed routing is not claimed.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": false,
+      "representative_fallback": true,
+      "road_snapped": false,
+      "route_failure": "",
+      "segments": [
+        {
+          "cue": "Use A Street for the facility approach.",
+          "miles": 2.1,
+          "road": "A Street",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Representative fallback for Nenana Parks Highway pass-through stand-in in nenana_ak_us; not a claim about a specific real-world shipper, gate, yard, or dock.",
+      "source_type": "facility_approach_fallback",
+      "state": "Alaska",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false,
+      "yard_hint": false
+    },
     "nephi-ut-us:company_yard:nephi-company-yard": {
       "approach_road": "local facility access road",
       "city": "nephi_ut_us",
@@ -780757,6 +783656,132 @@
       "turn_level": true,
       "yard_hint": false
     },
+    "nikiski-ak-us:chemical_petroleum_terminal:marathon-kenai-refinery": {
+      "approach_road": "Bastien Drive",
+      "city": "nikiski_ak_us",
+      "dock_hint": false,
+      "endpoint_name": "Kenai Refinery",
+      "endpoint_source_backed": true,
+      "estimated": false,
+      "exit_chains": [],
+      "exit_chains_failed": [],
+      "facility_id": "nikiski-ak-us:chemical_petroleum_terminal:marathon-kenai-refinery",
+      "facility_name": "Marathon Kenai Refinery",
+      "facility_type": "chemical_petroleum_terminal",
+      "fallback": false,
+      "fallback_reason": "",
+      "final_hint": "Route reaches the sourced facility vicinity; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": true,
+      "representative_fallback": false,
+      "road_snapped": true,
+      "route_failure": "",
+      "segments": [
+        {
+          "controls": [],
+          "cue": "Start on Bastien Drive.",
+          "limit_basis": "rural",
+          "limit_mph": 55.0,
+          "limit_source": "statutory",
+          "miles": 1.0,
+          "road": "Bastien Drive",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        },
+        {
+          "controls": [],
+          "cue": "Turn right onto Island Lake Road.",
+          "limit_basis": "rural",
+          "limit_mph": 55.0,
+          "limit_source": "statutory",
+          "miles": 0.23,
+          "road": "Island Lake Road",
+          "speed_mph": 25.0,
+          "turn_deg": 89.6
+        },
+        {
+          "controls": [],
+          "cue": "Turn left onto Alexander Road.",
+          "limit_basis": "rural",
+          "limit_mph": 55.0,
+          "limit_source": "statutory",
+          "miles": 0.62,
+          "road": "Alexander Road",
+          "speed_mph": 25.0,
+          "turn_deg": 115.7
+        },
+        {
+          "controls": [],
+          "cue": "Turn left onto Powerline Road.",
+          "limit_basis": "rural",
+          "limit_mph": 55.0,
+          "limit_source": "statutory",
+          "miles": 0.43,
+          "road": "Powerline Road",
+          "speed_mph": 25.0,
+          "turn_deg": 35.1
+        },
+        {
+          "controls": [],
+          "cue": "Turn right onto Windy Road.",
+          "limit_basis": "rural",
+          "limit_mph": 55.0,
+          "limit_source": "statutory",
+          "miles": 0.05,
+          "road": "Windy Road",
+          "speed_mph": 25.0,
+          "turn_deg": 72.6
+        },
+        {
+          "controls": [],
+          "cue": "Turn left onto Ross Road.",
+          "limit_basis": "rural",
+          "limit_mph": 55.0,
+          "limit_source": "statutory",
+          "miles": 0.24,
+          "road": "Ross Road",
+          "speed_mph": 25.0,
+          "turn_deg": 68.2
+        },
+        {
+          "controls": [],
+          "cue": "Turn left onto a side street.",
+          "limit_basis": "rural",
+          "limit_mph": 55.0,
+          "limit_source": "statutory",
+          "miles": 0.1,
+          "road": "a side street",
+          "speed_mph": 15.0,
+          "turn_deg": 93.0
+        },
+        {
+          "controls": [],
+          "cue": "Turn right onto Tesoro Road.",
+          "limit_basis": "rural",
+          "limit_mph": 55.0,
+          "limit_source": "statutory",
+          "miles": 0.56,
+          "road": "Tesoro Road",
+          "speed_mph": 25.0,
+          "turn_deg": 78.0
+        }
+      ],
+      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for nikiski_ak_us, Alaska; matched to chemical_petroleum_terminal by industrial=refinery tag (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-12-09.",
+      "source_type": "osm_local_road_graph",
+      "state": "Alaska",
+      "street_counts": {
+        "ambiguous": 0,
+        "conflicts": 0,
+        "controlled": 0,
+        "crosses_town_line": 0,
+        "intersections": 17,
+        "street_edges": 38
+      },
+      "target_type": "facility",
+      "total_miles": 3.23,
+      "turn_level": true,
+      "yard_hint": false
+    },
     "nipigon-on-ca:cold_storage:nipigon-cold-storage": {
       "approach_road": "a service road",
       "city": "nipigon_on_ca",
@@ -791437,6 +794462,110 @@
       },
       "target_type": "facility",
       "total_miles": 2.6,
+      "turn_level": true,
+      "yard_hint": false
+    },
+    "north-pole-ak-us:chemical_petroleum_terminal:petro-star-north-pole-refinery": {
+      "approach_road": "Fourth Avenue",
+      "city": "north_pole_ak_us",
+      "dock_hint": false,
+      "endpoint_name": "Petro Star Refinery",
+      "endpoint_source_backed": true,
+      "estimated": false,
+      "exit_chains": [],
+      "exit_chains_failed": [],
+      "facility_id": "north-pole-ak-us:chemical_petroleum_terminal:petro-star-north-pole-refinery",
+      "facility_name": "Petro Star North Pole Refinery",
+      "facility_type": "chemical_petroleum_terminal",
+      "fallback": false,
+      "fallback_reason": "",
+      "final_hint": "Route reaches the sourced facility vicinity; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": true,
+      "representative_fallback": false,
+      "road_snapped": true,
+      "route_failure": "",
+      "segments": [
+        {
+          "controls": [],
+          "cue": "Start on Fourth Avenue.",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.05,
+          "road": "Fourth Avenue",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        },
+        {
+          "controls": [],
+          "cue": "Turn left onto Snowman Lane.",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.22,
+          "road": "Snowman Lane",
+          "speed_mph": 25.0,
+          "turn_deg": 90.1
+        },
+        {
+          "controls": [],
+          "cue": "Turn right onto East 8th Avenue.",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.05,
+          "road": "East 8th Avenue",
+          "speed_mph": 25.0,
+          "turn_deg": 94.3
+        },
+        {
+          "controls": [],
+          "cue": "Turn left onto Old Richardson Highway.",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.7,
+          "road": "Old Richardson Highway",
+          "speed_mph": 25.0,
+          "turn_deg": 115.8
+        },
+        {
+          "controls": [],
+          "cue": "Turn right onto H & H Road.",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.4,
+          "road": "H & H Road",
+          "speed_mph": 25.0,
+          "turn_deg": 80.7
+        },
+        {
+          "controls": [],
+          "cue": "Turn right onto Energy Way.",
+          "limit_basis": "town",
+          "limit_mph": 20.0,
+          "limit_source": "statutory",
+          "miles": 0.14,
+          "road": "Energy Way",
+          "speed_mph": 25.0,
+          "turn_deg": 89.7
+        }
+      ],
+      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for north_pole_ak_us, Alaska; matched to chemical_petroleum_terminal by industrial=refinery tag (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-12-09.",
+      "source_type": "osm_local_road_graph",
+      "state": "Alaska",
+      "street_counts": {
+        "ambiguous": 0,
+        "conflicts": 0,
+        "controlled": 0,
+        "crosses_town_line": 4,
+        "intersections": 11,
+        "street_edges": 33
+      },
+      "target_type": "facility",
+      "total_miles": 1.56,
       "turn_level": true,
       "yard_hint": false
     },
@@ -835642,6 +838771,41 @@
       "target_type": "facility",
       "total_miles": 2.29,
       "turn_level": true,
+      "yard_hint": false
+    },
+    "palmer-ak-us:company_yard:mat-su-valley-freight-stand-in-palmer": {
+      "approach_road": "South Valley Way",
+      "city": "palmer_ak_us",
+      "dock_hint": false,
+      "endpoint_name": "Mat-Su Valley freight stand-in (Palmer)",
+      "endpoint_source_backed": false,
+      "estimated": true,
+      "facility_id": "palmer-ak-us:company_yard:mat-su-valley-freight-stand-in-palmer",
+      "facility_name": "Mat-Su Valley freight stand-in (Palmer)",
+      "facility_type": "company_yard",
+      "fallback": true,
+      "fallback_reason": "Facility endpoint is representative fallback, so source-backed routing is not claimed.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": false,
+      "representative_fallback": true,
+      "road_snapped": false,
+      "route_failure": "",
+      "segments": [
+        {
+          "cue": "Use South Valley Way for the facility approach.",
+          "miles": 2.1,
+          "road": "South Valley Way",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Representative fallback for Mat-Su Valley freight stand-in (Palmer) in palmer_ak_us; not a claim about a specific real-world shipper, gate, yard, or dock.",
+      "source_type": "facility_approach_fallback",
+      "state": "Alaska",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false,
       "yard_hint": false
     },
     "pampa-tx-us:chemical_petroleum_terminal:pampa-energy-terminal": {
@@ -893910,6 +897074,41 @@
       "target_type": "facility",
       "total_miles": 0.82,
       "turn_level": true,
+      "yard_hint": false
+    },
+    "port-mackenzie-ak-us:port:port-mackenzie": {
+      "approach_road": "Don Young Road",
+      "city": "port_mackenzie_ak_us",
+      "dock_hint": false,
+      "endpoint_name": "Port MacKenzie",
+      "endpoint_source_backed": false,
+      "estimated": true,
+      "facility_id": "port-mackenzie-ak-us:port:port-mackenzie",
+      "facility_name": "Port MacKenzie",
+      "facility_type": "port",
+      "fallback": true,
+      "fallback_reason": "Facility endpoint is representative fallback, so source-backed routing is not claimed.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": false,
+      "representative_fallback": true,
+      "road_snapped": false,
+      "route_failure": "",
+      "segments": [
+        {
+          "cue": "Use Don Young Road for the facility approach.",
+          "miles": 2.1,
+          "road": "Don Young Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Representative fallback for Port MacKenzie in port_mackenzie_ak_us; not a claim about a specific real-world shipper, gate, yard, or dock.",
+      "source_type": "facility_approach_fallback",
+      "state": "Alaska",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false,
       "yard_hint": false
     },
     "port-saint-lucie-fl-us:cold_storage:port-saint-lucie-cold-storage": {
@@ -1053919,6 +1057118,234 @@
       "turn_level": false,
       "yard_hint": false
     },
+    "seward-ak-us:food_processor:silver-bay-seafoods-seward": {
+      "approach_road": "Fourth Avenue",
+      "city": "seward_ak_us",
+      "dock_hint": false,
+      "endpoint_name": "Icicle Seafoods, Inc.",
+      "endpoint_source_backed": true,
+      "estimated": false,
+      "exit_chains": [],
+      "exit_chains_failed": [],
+      "facility_id": "seward-ak-us:food_processor:silver-bay-seafoods-seward",
+      "facility_name": "Silver Bay Seafoods Seward",
+      "facility_type": "food_processor",
+      "fallback": false,
+      "fallback_reason": "",
+      "final_hint": "Route reaches the sourced facility vicinity; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": true,
+      "representative_fallback": false,
+      "road_snapped": true,
+      "route_failure": "",
+      "segments": [
+        {
+          "controls": [],
+          "cue": "Start on Fourth Avenue.",
+          "limit_mph": 25.0,
+          "limit_source": "read",
+          "miles": 1.39,
+          "road": "Fourth Avenue",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        },
+        {
+          "controls": [],
+          "cue": "Turn right onto Port Avenue.",
+          "limit_basis": "rural",
+          "limit_mph": 55.0,
+          "limit_source": "statutory",
+          "miles": 0.08,
+          "road": "Port Avenue",
+          "speed_mph": 25.0,
+          "turn_deg": 56.9
+        }
+      ],
+      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for seward_ak_us, Alaska; matched to food_processor by food words in the name (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-10-07.",
+      "source_type": "osm_local_road_graph",
+      "state": "Alaska",
+      "street_counts": {
+        "ambiguous": 0,
+        "conflicts": 0,
+        "controlled": 0,
+        "crosses_town_line": 0,
+        "intersections": 14,
+        "street_edges": 56
+      },
+      "target_type": "facility",
+      "total_miles": 1.47,
+      "turn_level": true,
+      "yard_hint": false
+    },
+    "seward-ak-us:intermodal_ramp:alaska-railroad-seward-yard": {
+      "approach_road": "Fourth Avenue",
+      "city": "seward_ak_us",
+      "dock_hint": false,
+      "driveway": {
+        "at_mi": 1.98,
+        "kind": "service_road",
+        "lat": 60.1282073,
+        "lon": -149.4320831,
+        "node": 12335199991,
+        "source": "derived from OpenStreetMap road class: the first node of the chain's final run of highway=service or access=private ways; no property line is mapped"
+      },
+      "endpoint_name": "Seward Yard",
+      "endpoint_source_backed": true,
+      "estimated": false,
+      "exit_chains": [],
+      "exit_chains_failed": [],
+      "facility_id": "seward-ak-us:intermodal_ramp:alaska-railroad-seward-yard",
+      "facility_name": "Alaska Railroad Seward Yard",
+      "facility_type": "intermodal_ramp",
+      "fallback": false,
+      "fallback_reason": "",
+      "final_hint": "Route reaches the sourced facility vicinity; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": true,
+      "representative_fallback": false,
+      "road_snapped": true,
+      "route_failure": "",
+      "segments": [
+        {
+          "controls": [],
+          "cue": "Start on Fourth Avenue.",
+          "limit_mph": 25.0,
+          "limit_source": "read",
+          "miles": 1.39,
+          "road": "Fourth Avenue",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        },
+        {
+          "controls": [],
+          "cue": "Turn right onto Port Avenue.",
+          "limit_basis": "rural",
+          "limit_mph": 55.0,
+          "limit_source": "statutory",
+          "miles": 0.05,
+          "road": "Port Avenue",
+          "speed_mph": 25.0,
+          "turn_deg": 55.8
+        },
+        {
+          "controls": [],
+          "cue": "Turn left onto a service road.",
+          "limit_basis": "rural",
+          "limit_mph": 55.0,
+          "limit_source": "statutory",
+          "miles": 0.14,
+          "road": "a service road",
+          "speed_mph": 15.0,
+          "turn_deg": 55.9
+        },
+        {
+          "controls": [],
+          "cue": "Continue onto Leirer Road.",
+          "limit_basis": "rural",
+          "limit_mph": 55.0,
+          "limit_source": "statutory",
+          "miles": 0.4,
+          "road": "Leirer Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        },
+        {
+          "controls": [],
+          "cue": "Turn right onto a service road.",
+          "limit_mph": 15.0,
+          "limit_source": "assumed",
+          "miles": 0.05,
+          "road": "a service road",
+          "speed_mph": 15.0,
+          "turn_deg": 131.2
+        }
+      ],
+      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for seward_ak_us, Alaska; matched to intermodal_ramp by railway land named a yard, ramp or terminal (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-10-07.",
+      "source_type": "osm_local_road_graph",
+      "state": "Alaska",
+      "street_counts": {
+        "ambiguous": 0,
+        "conflicts": 0,
+        "controlled": 0,
+        "crosses_town_line": 0,
+        "intersections": 17,
+        "street_edges": 59
+      },
+      "target_type": "facility",
+      "total_miles": 2.03,
+      "turn_level": true,
+      "yard_hint": false
+    },
+    "seward-ak-us:terminal:alaska-railroad-seward-freight-dock": {
+      "approach_road": "Port Avenue",
+      "city": "seward_ak_us",
+      "dock_hint": false,
+      "endpoint_name": "Alaska Railroad Seward Freight Dock",
+      "endpoint_source_backed": false,
+      "estimated": true,
+      "facility_id": "seward-ak-us:terminal:alaska-railroad-seward-freight-dock",
+      "facility_name": "Alaska Railroad Seward Freight Dock",
+      "facility_type": "terminal",
+      "fallback": true,
+      "fallback_reason": "Facility endpoint is representative fallback, so source-backed routing is not claimed.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": false,
+      "representative_fallback": true,
+      "road_snapped": false,
+      "route_failure": "",
+      "segments": [
+        {
+          "cue": "Use Port Avenue for the facility approach.",
+          "miles": 2.1,
+          "road": "Port Avenue",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Representative fallback for Alaska Railroad Seward Freight Dock in seward_ak_us; not a claim about a specific real-world shipper, gate, yard, or dock.",
+      "source_type": "facility_approach_fallback",
+      "state": "Alaska",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false,
+      "yard_hint": false
+    },
+    "seward-ak-us:travel_center:essential-one-seward": {
+      "approach_road": "Bear Drive",
+      "city": "seward_ak_us",
+      "dock_hint": false,
+      "endpoint_name": "Essential One Seward",
+      "endpoint_source_backed": false,
+      "estimated": true,
+      "facility_id": "seward-ak-us:travel_center:essential-one-seward",
+      "facility_name": "Essential One Seward",
+      "facility_type": "travel_center",
+      "fallback": true,
+      "fallback_reason": "Facility endpoint is representative fallback, so source-backed routing is not claimed.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": false,
+      "representative_fallback": true,
+      "road_snapped": false,
+      "route_failure": "",
+      "segments": [
+        {
+          "cue": "Use Bear Drive for the facility approach.",
+          "miles": 2.1,
+          "road": "Bear Drive",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Representative fallback for Essential One Seward in seward_ak_us; not a claim about a specific real-world shipper, gate, yard, or dock.",
+      "source_type": "facility_approach_fallback",
+      "state": "Alaska",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false,
+      "yard_hint": false
+    },
     "sheboygan-wi-us:cold_storage:sheboygan-cold-storage": {
       "approach_road": "local facility access road",
       "city": "sheboygan_wi_us",
@@ -1068765,6 +1072192,115 @@
       "turn_level": false,
       "yard_hint": false
     },
+    "skagway-ak-us:chemical_petroleum_terminal:petro-marine-services-skagway": {
+      "approach_road": "Terminal Way",
+      "city": "skagway_ak_us",
+      "dock_hint": false,
+      "endpoint_name": "Petro Marine Services",
+      "endpoint_source_backed": true,
+      "estimated": true,
+      "exit_chains": [],
+      "exit_chains_failed": [],
+      "facility_id": "skagway-ak-us:chemical_petroleum_terminal:petro-marine-services-skagway",
+      "facility_name": "Petro Marine Services Skagway",
+      "facility_type": "chemical_petroleum_terminal",
+      "fallback": true,
+      "fallback_reason": "Public-road path is shorter than the playable facility approach floor.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": true,
+      "representative_fallback": false,
+      "road_snapped": true,
+      "route_failure": "",
+      "segments": [
+        {
+          "cue": "Use Terminal Way for the facility approach.",
+          "miles": 2.1,
+          "road": "Terminal Way",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for skagway_ak_us, Alaska; matched to chemical_petroleum_terminal by the object the curated site's own source note cites (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-12-09.",
+      "source_type": "facility_approach_fallback",
+      "state": "Alaska",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false,
+      "yard_hint": false
+    },
+    "skagway-ak-us:cross_dock:alaska-marine-lines-skagway": {
+      "approach_road": "Terminal Way",
+      "city": "skagway_ak_us",
+      "dock_hint": false,
+      "endpoint_name": "Alaska Marine Lines",
+      "endpoint_source_backed": true,
+      "estimated": true,
+      "exit_chains": [],
+      "exit_chains_failed": [],
+      "facility_id": "skagway-ak-us:cross_dock:alaska-marine-lines-skagway",
+      "facility_name": "Alaska Marine Lines Skagway",
+      "facility_type": "cross_dock",
+      "fallback": true,
+      "fallback_reason": "Public-road path is shorter than the playable facility approach floor.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": true,
+      "representative_fallback": false,
+      "road_snapped": true,
+      "route_failure": "",
+      "segments": [
+        {
+          "cue": "Use Terminal Way for the facility approach.",
+          "miles": 2.1,
+          "road": "Terminal Way",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for skagway_ak_us, Alaska; matched to cross_dock by the object the curated site's own source note cites (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-12-09.",
+      "source_type": "facility_approach_fallback",
+      "state": "Alaska",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false,
+      "yard_hint": false
+    },
+    "skagway-ak-us:retail_distribution:fairway-skagway": {
+      "approach_road": "4th Avenue",
+      "city": "skagway_ak_us",
+      "dock_hint": false,
+      "endpoint_name": "Fairway Skagway",
+      "endpoint_source_backed": false,
+      "estimated": true,
+      "facility_id": "skagway-ak-us:retail_distribution:fairway-skagway",
+      "facility_name": "Fairway Skagway",
+      "facility_type": "retail_distribution",
+      "fallback": true,
+      "fallback_reason": "Facility endpoint is representative fallback, so source-backed routing is not claimed.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": false,
+      "representative_fallback": true,
+      "road_snapped": false,
+      "route_failure": "",
+      "segments": [
+        {
+          "cue": "Use 4th Avenue for the facility approach.",
+          "miles": 2.1,
+          "road": "4th Avenue",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Representative fallback for Fairway Skagway in skagway_ak_us; not a claim about a specific real-world shipper, gate, yard, or dock.",
+      "source_type": "facility_approach_fallback",
+      "state": "Alaska",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false,
+      "yard_hint": false
+    },
     "slave-lake-ab-ca:company_yard:slave-lake-company-yard": {
       "approach_road": "a service road",
       "city": "slave_lake_ab_ca",
@@ -1069337,6 +1072873,41 @@
       "total_miles": 2.1,
       "turn_level": false,
       "turn_level_geometry": false,
+      "yard_hint": false
+    },
+    "soldotna-ak-us:travel_center:essential-one-soldotna": {
+      "approach_road": "Bye Way",
+      "city": "soldotna_ak_us",
+      "dock_hint": false,
+      "endpoint_name": "Essential One Soldotna",
+      "endpoint_source_backed": false,
+      "estimated": true,
+      "facility_id": "soldotna-ak-us:travel_center:essential-one-soldotna",
+      "facility_name": "Essential One Soldotna",
+      "facility_type": "travel_center",
+      "fallback": true,
+      "fallback_reason": "Facility endpoint is representative fallback, so source-backed routing is not claimed.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": false,
+      "representative_fallback": true,
+      "road_snapped": false,
+      "route_failure": "",
+      "segments": [
+        {
+          "cue": "Use Bye Way for the facility approach.",
+          "miles": 4.0,
+          "road": "Bye Way",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Representative fallback for Essential One Soldotna in soldotna_ak_us; not a claim about a specific real-world shipper, gate, yard, or dock.",
+      "source_type": "facility_approach_fallback",
+      "state": "Alaska",
+      "target_type": "facility",
+      "total_miles": 4.0,
+      "turn_level": false,
       "yard_hint": false
     },
     "south-bend-in-us:automotive_plant:am-general-mishawaka-plant": {
@@ -1133403,6 +1136974,41 @@
       "turn_level": false,
       "yard_hint": false
     },
+    "tok-ak-us:travel_center:young-s-chevron-alaska-highway": {
+      "approach_road": "Alaska Highway (AK 2)",
+      "city": "tok_ak_us",
+      "dock_hint": false,
+      "endpoint_name": "Young's Chevron",
+      "endpoint_source_backed": true,
+      "estimated": true,
+      "facility_id": "tok-ak-us:travel_center:young-s-chevron-alaska-highway",
+      "facility_name": "Young's Chevron (Alaska Highway)",
+      "facility_type": "travel_center",
+      "fallback": true,
+      "fallback_reason": "Facility type was outside the high-confidence road-snap category set.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": false,
+      "representative_fallback": false,
+      "road_snapped": false,
+      "route_failure": "",
+      "segments": [
+        {
+          "cue": "Use Alaska Highway (AK 2) for the facility approach.",
+          "miles": 2.1,
+          "road": "Alaska Highway (AK 2)",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for tok_ak_us, Alaska; matched to travel_center by the object's name or operator names the curated site's business (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-12-09.",
+      "source_type": "facility_approach_fallback",
+      "state": "Alaska",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false,
+      "yard_hint": false
+    },
     "toledo-oh-us:automotive_plant:toledo-auto-assembly-supplier-park": {
       "approach_road": "local facility access road",
       "city": "toledo_oh_us",
@@ -1167997,6 +1171603,156 @@
       "turn_level": true,
       "yard_hint": false
     },
+    "valdez-ak-us:food_processor:silver-bay-seafoods-valdez-south": {
+      "approach_road": "a service road",
+      "city": "valdez_ak_us",
+      "dock_hint": false,
+      "endpoint_name": "Peter Pan Seafoods, Inc.",
+      "endpoint_source_backed": true,
+      "estimated": false,
+      "exit_chains": [],
+      "exit_chains_failed": [],
+      "facility_id": "valdez-ak-us:food_processor:silver-bay-seafoods-valdez-south",
+      "facility_name": "Silver Bay Seafoods Valdez South",
+      "facility_type": "food_processor",
+      "fallback": false,
+      "fallback_reason": "",
+      "final_hint": "Route reaches the sourced facility vicinity; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": true,
+      "representative_fallback": false,
+      "road_snapped": true,
+      "route_failure": "",
+      "segments": [
+        {
+          "controls": [],
+          "cue": "Start on a service road.",
+          "limit_basis": "rural",
+          "limit_mph": 55.0,
+          "limit_source": "statutory",
+          "miles": 0.13,
+          "road": "a service road",
+          "speed_mph": 15.0,
+          "turn_deg": 0.0
+        },
+        {
+          "controls": [],
+          "cue": "Turn right onto East Pioneer Drive.",
+          "limit_basis": "rural",
+          "limit_mph": 55.0,
+          "limit_source": "statutory",
+          "miles": 0.05,
+          "road": "East Pioneer Drive",
+          "speed_mph": 25.0,
+          "turn_deg": 57.6
+        },
+        {
+          "controls": [],
+          "cue": "Turn right onto East Egan Avenue (AK 4).",
+          "limit_basis": "rural",
+          "limit_mph": 55.0,
+          "limit_source": "statutory",
+          "miles": 0.08,
+          "road": "East Egan Avenue (AK 4)",
+          "speed_mph": 25.0,
+          "turn_deg": 108.7
+        },
+        {
+          "controls": [],
+          "cue": "Turn left onto Chitina Avenue.",
+          "limit_basis": "rural",
+          "limit_mph": 55.0,
+          "limit_source": "statutory",
+          "miles": 0.12,
+          "road": "Chitina Avenue",
+          "speed_mph": 25.0,
+          "turn_deg": 71.7
+        },
+        {
+          "controls": [],
+          "cue": "Turn left onto Kobuk Drive.",
+          "limit_basis": "rural",
+          "limit_mph": 55.0,
+          "limit_source": "statutory",
+          "miles": 0.17,
+          "road": "Kobuk Drive",
+          "speed_mph": 25.0,
+          "turn_deg": 89.0
+        },
+        {
+          "controls": [],
+          "cue": "Turn right onto Kennicott Avenue.",
+          "limit_basis": "rural",
+          "limit_mph": 55.0,
+          "limit_source": "statutory",
+          "miles": 0.17,
+          "road": "Kennicott Avenue",
+          "speed_mph": 25.0,
+          "turn_deg": 29.4
+        },
+        {
+          "controls": [],
+          "cue": "Turn right onto South Harbor Drive.",
+          "limit_basis": "rural",
+          "limit_mph": 55.0,
+          "limit_source": "statutory",
+          "miles": 0.42,
+          "road": "South Harbor Drive",
+          "speed_mph": 25.0,
+          "turn_deg": 68.3
+        }
+      ],
+      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for valdez_ak_us, Alaska; matched to food_processor by food words in the name (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-10-07.",
+      "source_type": "osm_local_road_graph",
+      "state": "Alaska",
+      "street_counts": {
+        "ambiguous": 0,
+        "conflicts": 0,
+        "controlled": 0,
+        "crosses_town_line": 0,
+        "intersections": 9,
+        "street_edges": 44
+      },
+      "target_type": "facility",
+      "total_miles": 1.14,
+      "turn_level": true,
+      "yard_hint": false
+    },
+    "valdez-ak-us:terminal:ryan-j-sontag-valdez-container-terminal": {
+      "approach_road": "Mineral Creek Loop Road",
+      "city": "valdez_ak_us",
+      "dock_hint": false,
+      "endpoint_name": "Ryan J. Sontag Valdez Container Terminal",
+      "endpoint_source_backed": false,
+      "estimated": true,
+      "facility_id": "valdez-ak-us:terminal:ryan-j-sontag-valdez-container-terminal",
+      "facility_name": "Ryan J. Sontag Valdez Container Terminal",
+      "facility_type": "terminal",
+      "fallback": true,
+      "fallback_reason": "Facility endpoint is representative fallback, so source-backed routing is not claimed.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": false,
+      "representative_fallback": true,
+      "road_snapped": false,
+      "route_failure": "",
+      "segments": [
+        {
+          "cue": "Use Mineral Creek Loop Road for the facility approach.",
+          "miles": 2.5,
+          "road": "Mineral Creek Loop Road",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Representative fallback for Ryan J. Sontag Valdez Container Terminal in valdez_ak_us; not a claim about a specific real-world shipper, gate, yard, or dock.",
+      "source_type": "facility_approach_fallback",
+      "state": "Alaska",
+      "target_type": "facility",
+      "total_miles": 2.5,
+      "turn_level": false,
+      "yard_hint": false
+    },
     "valdosta-ga-us:cold_storage:valdosta-cold-storage": {
       "approach_road": "South Lee Street",
       "city": "valdosta_ga_us",
@@ -1189571,6 +1193327,41 @@
       "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for washington_dc_us, District of Columbia; matched to steel_industrial by manufacturing/industrial tags; steel/metal naming; road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-06-27.",
       "source_type": "facility_approach_fallback",
       "state": "District of Columbia",
+      "target_type": "facility",
+      "total_miles": 2.1,
+      "turn_level": false,
+      "yard_hint": false
+    },
+    "wasilla-ak-us:company_yard:wasilla-parks-highway-pass-through-stand-in": {
+      "approach_road": "East Herning Avenue",
+      "city": "wasilla_ak_us",
+      "dock_hint": false,
+      "endpoint_name": "Wasilla Parks Highway pass-through stand-in",
+      "endpoint_source_backed": false,
+      "estimated": true,
+      "facility_id": "wasilla-ak-us:company_yard:wasilla-parks-highway-pass-through-stand-in",
+      "facility_name": "Wasilla Parks Highway pass-through stand-in",
+      "facility_type": "company_yard",
+      "fallback": true,
+      "fallback_reason": "Facility endpoint is representative fallback, so source-backed routing is not claimed.",
+      "final_hint": "Facility approach uses fallback road context; final gate, yard, dock, and driveway are not source-backed.",
+      "gate_hint": false,
+      "nearest_road_context": false,
+      "representative_fallback": true,
+      "road_snapped": false,
+      "route_failure": "",
+      "segments": [
+        {
+          "cue": "Use East Herning Avenue for the facility approach.",
+          "miles": 2.1,
+          "road": "East Herning Avenue",
+          "speed_mph": 25.0,
+          "turn_deg": 0.0
+        }
+      ],
+      "source_note": "Representative fallback for Wasilla Parks Highway pass-through stand-in in wasilla_ak_us; not a claim about a specific real-world shipper, gate, yard, or dock.",
+      "source_type": "facility_approach_fallback",
+      "state": "Alaska",
       "target_type": "facility",
       "total_miles": 2.1,
       "turn_level": false,
@@ -1238864,70 +1242655,70 @@
     }
   },
   "coverage": {
-    "corners": 13086,
+    "corners": 13160,
     "corners_angle_assumed": 2441,
-    "corners_angle_read": 10645,
-    "corners_angle_read_ratio": 0.8135,
+    "corners_angle_read": 10719,
+    "corners_angle_read_ratio": 0.8145,
     "endpoint_screen_refused": 348,
-    "facilities": 5511,
+    "facilities": 5570,
     "gate_yard_dock_hints": 0,
-    "nearest_road_fallback": 471,
-    "representative_fallback": 2188,
-    "road_snapped": 2852,
-    "source_backed_endpoints": 3323,
+    "nearest_road_fallback": 478,
+    "representative_fallback": 2220,
+    "road_snapped": 2872,
+    "source_backed_endpoints": 3350,
     "stale_chain_kept": 41,
     "streets": {
       "default_chains": {
-        "chains": 2783,
+        "chains": 2800,
         "chains_matched_to_osm": 277,
         "chains_unmeasured": 394,
         "controls_by_kind": {
-          "all_way_stop": 340,
+          "all_way_stop": 343,
           "give_way": 66,
-          "signal": 14149,
+          "signal": 14230,
           "stop": 659
         },
-        "driveways": 1457,
+        "driveways": 1469,
         "fill_miles_by_basis": {
-          "assumed_past_driveway": 252.32,
+          "assumed_past_driveway": 254.51,
           "assumed_rural": 17.34,
           "assumed_town": 560.34,
-          "statutory_rural": 476.69,
-          "statutory_town": 2429.45
+          "statutory_rural": 486.01,
+          "statutory_town": 2441.46
         },
-        "intersections": 86095,
-        "intersections_with_control": 20847,
+        "intersections": 86504,
+        "intersections_with_control": 20935,
         "limit_miles": {
-          "assumed": 830.0,
-          "read": 3317.05,
-          "statutory": 2906.14
+          "assumed": 832.19,
+          "read": 3351.32,
+          "statutory": 2927.47
         },
         "limit_mph_miles": {
           "10.0": 3.45,
-          "15.0": 265.97,
-          "20.0": 180.42,
-          "25.0": 1680.34,
-          "30.0": 1911.79,
+          "15.0": 268.06,
+          "20.0": 192.91,
+          "25.0": 1685.02,
+          "30.0": 1914.42,
           "31.07": 217.13,
           "35.0": 1052.27,
-          "40.0": 330.42,
-          "45.0": 540.44,
+          "40.0": 331.43,
+          "45.0": 546.28,
           "49.71": 130.55,
           "5.0": 1.04,
-          "50.0": 153.43,
-          "55.0": 437.34,
+          "50.0": 154.96,
+          "55.0": 464.86,
           "60.0": 45.81,
           "65.0": 65.75,
           "70.0": 28.35,
           "75.0": 8.69
         },
-        "limit_read_ratio": 0.4703,
-        "screen_ambiguous_stop_on_intersection_node": 372,
+        "limit_read_ratio": 0.4713,
+        "screen_ambiguous_stop_on_intersection_node": 373,
         "screen_read_limit_not_multiple_of_5": 0,
         "screen_signal_and_sign_at_one_intersection": 36,
-        "segments_crossing_town_line": 513,
-        "turns": 11121,
-        "turns_with_control": 2847,
+        "segments_crossing_town_line": 525,
+        "turns": 11195,
+        "turns_with_control": 2860,
         "unmeasured_why": {
           "no_path_with_these_streets": 270,
           "stale_endpoint": 41,
@@ -1238997,7 +1242788,7 @@
         "unmeasured_why": {}
       }
     },
-    "turn_level": 2783
+    "turn_level": 2800
   },
   "generated": {
     "accessed": "2026-06-27",
@@ -1239018,12 +1242809,11 @@
     "gate_policy": "No gate, yard, dock, driveway, or private entrance is claimed unless future source data explicitly proves it.",
     "max_route_mi": 18.0,
     "merge": {
-      "accessed": "2026-12-01",
-      "added": 0,
+      "accessed": "2026-12-09",
+      "added": 59,
       "batch_states": [
-        "Ontario"
+        "Alaska"
       ],
-      "chain_dropped_endpoint_refused": 1,
       "kept": 0,
       "kept_turn_level": 0,
       "new_geometry": 0,
@@ -1239041,6 +1242831,7 @@
     "source_policy": "Build-time only; runtime reads this compact checked-in file.",
     "states": [
       "Alabama",
+      "Alaska",
       "Alberta",
       "Arizona",
       "Arkansas",
@@ -1239106,6 +1242897,19 @@
       "driveway": "derived from OpenStreetMap road class: the first node of the chain's final run of highway=service or access=private ways; no property line is mapped",
       "exit_chains": "One chain per ramp terminal a delivery into the city can arrive at: on each leg ending at the city, the labelled exit nearest that end (the game's own destination-exit rule), its ramp_terminal node (read) as the start. Kept whole; the default chain alone is cut to the last 8 streets.",
       "limit": "Per segment: read = OpenStreetMap maxspeed on most of the street's miles. Otherwise limit_basis says which statute governs, judged at each edge's midpoint by the boundary the state's code keys on (tools/census_boundaries.py: Census 2020 Urban Areas as the stand-in for a frontage-density district, incorporated places for corporate limits): town -> the state's in-town district default (statutory), or 25 named / 15 unnamed where the code sets none (assumed); rural -> the state's default for an unposted road outside town, numbered highway or local road by OSM class (statutory), or the table's median rural figure where the code sets none (assumed). Past the driveway no statute reaches: assumed 25/15, no basis. Citations in data/street_limits.json."
+    },
+    "us": {
+      "accessed": "2026-12-09",
+      "attempted": 22,
+      "extract_date": "2026-11-30",
+      "facilities": 59,
+      "family": "Facility street chains and labelled fallbacks, one row per facility with an endpoint row and a local approach row",
+      "provinces": [
+        "Alaska"
+      ],
+      "skipped_no_input_rows": 0,
+      "town_boundary": "the boundary the state's code keys on: Census 2020 Urban Areas (TIGER/Line 2023 UAC20) as the stand-in for a built-up district, or the incorporated places of the Census 2023 cartographic boundary file (1:500,000) as the corporate limits",
+      "turn_level": 17
     }
   },
   "sources": [
@@ -1239115,6 +1242919,14 @@
       "file": "C:\\Users\\joshu\\.cache\\freight-fate-osm\\regions\\alabama-latest.osm.pbf",
       "modified": 1782256848.4788399,
       "state": "Alabama"
+    },
+    {
+      "available": true,
+      "bytes": 388944965,
+      "extract_date": "2026-11-30",
+      "file": "/home/user/cut/x2/alaska.osm.pbf",
+      "modified": 1796844333.1287389,
+      "state": "Alaska"
     },
     {
       "available": true,
