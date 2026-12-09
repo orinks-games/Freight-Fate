@@ -33,19 +33,23 @@
 
 pub mod geom;
 pub mod kind;
+pub mod names;
+pub mod write;
 
 use std::collections::BTreeMap;
 use std::fmt::Write as _;
 
-use ff_core::data::water_names::{article_from_name, crossing_line, is_french};
+use ff_core::data::water_names::{article_from_name, crossing_line};
 
 use self::geom::{line_crossings, runs_over, sample_route, Area, Sample, ShoreRun};
 use self::kind::{class_of, kind_from_name, kind_from_tags, Class};
+use self::names::{is_landform, is_works, reads_french, sayable, water_name};
+use self::write::{apply_name_corrections, merge, table_row, NAME_LEDGER, TABLE_HEADER};
 use super::features::{self, tag, Select, Tags};
 use super::landmarks::{assemble_rings, clean_name};
 use super::{corridor_mut, leg_id, leg_miles, pbf_paths, round, Grid, Only, Route, Run};
 use crate::cli::{Args, Spec};
-use crate::pyjson::{Object, Value};
+use crate::pyjson::Value;
 use crate::util::Result;
 use crate::world::osm::geo::seg_dist_m;
 
@@ -207,118 +211,6 @@ impl WaterFeature {
         }
         class_of(self.kind)
     }
-}
-
-/// A map name as a voice should read it: a mapper's note in brackets
-/// dropped ("San Francisco Bay (estuarial)"), and a name signed in two
-/// languages ("Shemogue Harbour / Havre de Shemogue") read in the half with
-/// an English kind word, else the first.
-pub fn water_name(name: &str) -> String {
-    let mut name = name.to_string();
-    if let (Some(open), true) = (name.find(" ("), name.ends_with(')')) {
-        name.truncate(open);
-    }
-    // Two names in one tag ("Kerr Lake;Buggs Island Lake", "Shemogue
-    // Harbour / Havre de Shemogue"): the first with an English kind word,
-    // else the first.
-    if name.contains(" / ") || name.contains(';') {
-        let halves: Vec<&str> = name
-            .split(" / ")
-            .flat_map(|h| h.split(';'))
-            .map(str::trim)
-            .filter(|h| !h.is_empty())
-            .collect();
-        let english = halves
-            .iter()
-            .find(|h| !is_french(h) && article_from_name(h).is_some())
-            .unwrap_or(&halves[0]);
-        name = english.to_string();
-    }
-    name.trim().to_string()
-}
-
-/// Misspelled kind words seen on the map: a name that holds one is read as
-/// unnamed rather than said wrong.
-const MISSPELT: &[&str] = &[
-    "resevoir",
-    "reservior",
-    "resivoir",
-    "resevior",
-    "resovoir",
-    "cuttoff",
-];
-
-/// Words that name a structure or works, not water (director, 2026-12-09):
-/// water in a pipe under the road, or a works pond. Anywhere in the name.
-const WORKS: &[&str] = &[
-    "tunnel", "conduit", "culvert", "tube", "pipe", "siphon", "basin", "plant",
-];
-
-/// Words that name a landform (director, 2026-12-09): a waterway line
-/// called "Wildcat Canyon" is mostly a dry canyon.
-const LANDFORM: &[&str] = &[
-    "canyon", "hollow", "gulch", "gully", "ravine", "coulee", "draw", "wash", "glade", "bed",
-    "swamp",
-];
-
-fn name_words(name: &str) -> Vec<String> {
-    name.to_lowercase()
-        .split(|c: char| c.is_whitespace() || c == '-')
-        .filter(|w| !w.is_empty())
-        .map(str::to_string)
-        .collect()
-}
-
-/// Whether a name is a structure's or works' ("Junction Creek Box
-/// Culvert", "Desert Basin", "Columbia Canal Power Plan", "Pond No. 2").
-pub fn is_works(name: &str) -> bool {
-    let low = name.to_lowercase();
-    let words = name_words(name);
-    words.iter().any(|w| WORKS.contains(&w.as_str()))
-        || low.contains("power plan")
-        || name.contains('#')
-        || words.iter().any(|w| w == "no.")
-}
-
-/// Whether a name is a landform's: its last word is one ("Wildcat
-/// Canyon", "Black River Swamp"; not "Bear Swamp River").
-pub fn is_landform(name: &str) -> bool {
-    name_words(name)
-        .last()
-        .is_some_and(|w| LANDFORM.contains(&w.as_str()))
-}
-
-/// French joining words: a name that holds one reads as French ("Canal de
-/// Chambly") even with no French water word.
-const FRENCH_PARTICLES: &[&str] = &["de", "du", "des", "d'", "aux"];
-
-fn reads_french(name: &str) -> bool {
-    is_french(name)
-        || name
-            .to_lowercase()
-            .split(|c: char| c.is_whitespace() || c == '-')
-            .any(|w| FRENCH_PARTICLES.contains(&w) || w.starts_with("d'"))
-}
-
-/// Whether a name is one a voice should say (director, 2026-12-09). A
-/// number ("Pool B", "Lock Canal 14", "Broseco Lake Number 1"), a tail
-/// after a dash ("... - middle basin"), a misspelt kind word, or a works
-/// label ("Chester Flood Control Ditch") reads as a map label, not a name,
-/// so the water is unnamed: it still plays.
-pub fn sayable(name: &str) -> bool {
-    let low = name.to_lowercase();
-    let words: Vec<&str> = name.split_whitespace().collect();
-    !name.is_empty()
-        && !name.chars().any(|c| c.is_ascii_digit())
-        && !name.contains(" - ")
-        && !name.contains(" \u{2013} ")
-        && !words.iter().any(|w| w.to_lowercase() == "number")
-        && !words
-            .iter()
-            .skip(1)
-            .any(|w| w.len() == 1 && w.chars().all(|c| c.is_ascii_uppercase()))
-        && !MISSPELT.iter().any(|m| low.contains(m))
-        && !low.contains("flood control")
 }
 
 fn is_area_tags(t: &[(&str, &str)]) -> bool {
@@ -894,147 +786,6 @@ impl Catalog {
     }
 }
 
-/// Whether a landmark record is one this tool wrote.
-fn written_here(lm: &Value) -> bool {
-    lm.get("source")
-        .and_then(Value::as_str)
-        .is_some_and(|s| s.contains("read from the OpenStreetMap tags of"))
-}
-
-/// Replace a leg's water records, keeping every other landmark. A river
-/// record an earlier tool placed (`osm-landmarks`) whose name this run never
-/// met on the leg (`judged`: every candidate's name, any verdict) stays as
-/// it was: the water cut holds no line for it, so this run has nothing to
-/// say against it. Returns whether the leg changed and how many such
-/// records stayed.
-pub fn merge(
-    corridor: &mut Object,
-    water: Vec<Value>,
-    judged: &std::collections::BTreeSet<String>,
-) -> (bool, usize) {
-    let name_of = |lm: &Value| {
-        water_name(&clean_name(
-            lm.get("name").and_then(Value::as_str).unwrap_or(""),
-        ))
-    };
-    let mut kept = 0;
-    let mut rows: Vec<Value> = corridor
-        .get("landmarks")
-        .and_then(Value::as_array)
-        .into_iter()
-        .flatten()
-        .filter(|lm| {
-            let cat = lm.get("category").and_then(Value::as_str);
-            if cat.is_none_or(|c| !OWNED.contains(&c)) {
-                return true;
-            }
-            let stays = cat == Some("river")
-                && !written_here(lm)
-                && !judged.contains(&name_of(lm))
-                && !water.iter().any(|w| name_of(w) == name_of(lm));
-            if stays {
-                kept += 1;
-            }
-            stays
-        })
-        .cloned()
-        .collect();
-    rows.extend(water);
-    let at = |v: &Value| v.get("at_mi").and_then(Value::as_f64).unwrap_or(0.0);
-    rows.sort_by(|a, b| at(a).total_cmp(&at(b)));
-    let rows = Value::Array(rows);
-    if corridor.get("landmarks") == Some(&rows) {
-        return (false, kept);
-    }
-    corridor.insert("landmarks", rows);
-    (true, kept)
-}
-
-/// The pinned name corrections, under the world source tree.
-pub const NAME_LEDGER: &str = "corrections/landmark_names.jsonl";
-
-/// Rename every water element whose mapped `name` a ledger record pins
-/// (`osm_name` to `name`), and note the record's source on it. A record
-/// whose name OpenStreetMap has since fixed matches nothing.
-pub fn apply_name_corrections(catalog: &mut Catalog) -> Result<usize> {
-    let path = crate::world::source_root().join(NAME_LEDGER);
-    let Ok(text) = std::fs::read_to_string(&path) else {
-        return Ok(0);
-    };
-    let mut fixes: BTreeMap<String, (String, String)> = BTreeMap::new();
-    for (n, line) in text
-        .lines()
-        .enumerate()
-        .filter(|(_, l)| !l.trim().is_empty())
-    {
-        let row: serde_json::Value =
-            serde_json::from_str(line).map_err(|e| format!("{}:{}: {e}", path.display(), n + 1))?;
-        let get = |k: &str| {
-            row.get(k)
-                .and_then(|v| v.as_str())
-                .unwrap_or("")
-                .to_string()
-        };
-        let (from, to) = (get("osm_name"), get("name"));
-        if from.is_empty() || to.is_empty() {
-            return Err(format!(
-                "{}:{}: needs osm_name and name",
-                path.display(),
-                n + 1
-            ));
-        }
-        let source = format!("{}, {} ({})", get("agency"), get("dataset"), get("url"));
-        fixes.insert(from, (to, source));
-    }
-    let mut count = 0;
-    for f in &mut catalog.water {
-        if let Some((to, source)) = fixes.get(&f.raw_name) {
-            f.name = to.clone();
-            f.corrected = Some(source.clone());
-            count += 1;
-        }
-    }
-    Ok(count)
-}
-
-fn table_row(id: &str, cat: &Catalog, c: &Candidate, v: &Verdict) -> String {
-    let f = &cat.water[c.water];
-    let field = |s: &str| format!("\"{}\"", s.replace('"', "'"));
-    let spoken = crossing_line(&f.name, f.kind).unwrap_or_default();
-    format!(
-        "{},{},{},{},{},{},{},{},{:.3},{:.3},{:.3},{:.2},{:.2},{:.2},{:.3},{},{},{},{},{},{:.5},{:.5}\n",
-        field(id),
-        f.kind,
-        f.class().name(),
-        field(&f.name),
-        field(&f.raw_name),
-        field(&f.name_en),
-        f.osm,
-        c.how,
-        c.from_mi,
-        c.to_mi,
-        c.len_mi(),
-        c.shore_ratio.min(999.0),
-        c.structure_share,
-        c.both_sides,
-        c.width_mi,
-        v.key(),
-        field(match v {
-            Verdict::Replaced(n) | Verdict::SpanOf(n) => n,
-            _ => "",
-        }),
-        f.kind_assumed,
-        f.intermittent,
-        field(&spoken),
-        c.lat,
-        c.lon,
-    )
-}
-
-pub const TABLE_HEADER: &str = "leg,kind,class,name,raw_name,name_en,osm,how,from_mi,to_mi,len_mi,\
-                                shore_ratio,structure_share,both_sides,width_mi,verdict,other,kind_assumed,\
-                                intermittent,spoken,lat,lon\n";
-
 pub fn main(argv: &[String]) -> Result<i32> {
     let args = Args::parse(
         argv,
@@ -1158,70 +909,4 @@ pub fn main(argv: &[String]) -> Result<i32> {
          on their leg."
     );
     run.finish(args.flag("write"))
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn a_name_reads_as_a_voice_should_say_it() {
-        assert_eq!(
-            water_name("San Francisco Bay (estuarial)"),
-            "San Francisco Bay"
-        );
-        assert_eq!(
-            water_name("Shemogue Harbour / Havre de Shemogue"),
-            "Shemogue Harbour"
-        );
-        assert_eq!(
-            water_name("Havre de Cocagne / Cocagne Harbour"),
-            "Cocagne Harbour"
-        );
-        assert_eq!(water_name("Lac Unique / Lac Seul"), "Lac Unique");
-        assert_eq!(water_name("Kerr Lake;Buggs Island Lake"), "Kerr Lake");
-        assert_eq!(water_name("Á:gùntà:vàu; Washita River"), "Washita River");
-    }
-
-    #[test]
-    fn works_and_landforms_are_told_apart() {
-        for works in [
-            "Park River Conduit",
-            "Junction Creek Box Culvert",
-            "Desert Basin",
-            "Columbia Canal Power Plan",
-            "Pond No. 2",
-        ] {
-            assert!(is_works(works), "{works}");
-        }
-        assert!(!is_works("Rouchleau Pit"));
-        assert!(is_landform("Wildcat Canyon"));
-        assert!(is_landform("Indian Bend Wash"));
-        assert!(!is_landform("Kenduskeag Stream"));
-        assert!(!is_landform("Bear Swamp River"));
-        assert!(is_landform("Black River Swamp"));
-    }
-
-    #[test]
-    fn map_labels_are_not_names() {
-        for label in [
-            "Pool B",
-            "Lock Canal 14",
-            "Lee Hall Resevoir - middle basin",
-            "Broseco Lake Number 1",
-            "Chester Flood Control Ditch",
-            "Six Mile Cuttoff",
-            "",
-        ] {
-            assert!(!sayable(label), "{label}");
-        }
-        for name in [
-            "Lake Pontchartrain",
-            "Rivière Blanche",
-            "Golden Gate",
-            "A Lake",
-        ] {
-            assert!(sayable(name), "{name}");
-        }
-    }
 }
