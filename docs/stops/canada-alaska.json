@@ -1,7 +1,7 @@
 {
   "about": "Curated stops for the BC, Yukon and Alaska legs, placed by cargo tools osm-stops --stops. lat, lon, reach_mi, season and heading steer placement; every other key is the stop as the game reads it. A stop whose season is not 'year round' is left out.",
   "truck_access": {
-    "read": 16,
+    "read": 15,
     "assumed": 13,
     "about": "Fuel stops whose tractor-trailer access was read from a source, and those where it is assumed with the reason in source. The BC rest areas read it from the province; the cardlocks read it from the name and operator; FindFuelStops' Yukon truck stop directory, Travel Yukon's listing and OpenStreetMap's large_vehicles=yes tag (read 2026-12-09) read the rest."
   },
@@ -2961,17 +2961,15 @@
       "name": "Sasquatch Crossing Lodge",
       "lat": 57.07273,
       "lon": -122.58107,
-      "type": "truck_parking",
+      "type": "travel_center",
       "actions": [
         "park",
         "save",
-        "fuel",
         "break",
         "sleep"
       ],
       "services": [
         "parking",
-        "diesel",
         "restrooms"
       ],
       "parking": "limited",
@@ -2980,8 +2978,9 @@
       ],
       "curation": "curated",
       "vehicle_access": "tractor_trailer",
-      "vehicle_access_basis": "read",
-      "source": "Position read from OSM way 1535748130 (amenity=parking, name=Large Truck Parking, access=customers, fee=no, OpenStreetMap live API, read 2026-12-09), beside the lodge OpenStreetMap names Royal Camp - Lodge 147 (way 1535748947, opening_hours=24/7) at historic mile 147 of the Alaska Highway. Open year round read from Bell's Alaska Highway log (https://www.bellsalaska.com/roadlogs/alaska-highway-log.pdf, km 231.9, read 2026-12-09), which names the lodge at this mile Sasquatch Crossing Lodge. Truck parking read from the OSM lot's name and from Royal Camp's Lodge 147 sheet (https://www.royalcamp.com/pdf/Lodge-147-Info-Update-2024.pdf): large energized parking and an onsite fueling station; the diesel is the Petro-Canada cardlock at the lodge (OSM node 13628605437, fuel:diesel=yes, account cards). That the lodge and the OSM camp are one business is derived from their shared mile and position, not read. The 10-hour stop is the lodge's lot; capacity is not claimed. Leg mile projected onto the leg's road."
+      "vehicle_access_basis": "assumed",
+      "source": "Left out until a source says trucks may park there overnight. Bell's Alaska Highway log (https://www.bellsalaska.com/roadlogs/alaska-highway-log.pdf, km 231.9, read 2026-12-09) lists Sasquatch Crossing Lodge at historic mile 147, open year round, with cabins. OpenStreetMap tags a lot named Large Truck Parking (way 1535748130, access=customers) beside the work camp it names Royal Camp - Lodge 147, but a shared mile with a work camp is not a source for truck parking at the lodge. Kept in the list so a run takes it off the legs.",
+      "season": "left out until truck parking is read"
     }
   ]
 }

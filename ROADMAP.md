@@ -6762,19 +6762,24 @@ a carrier slice (owner, 2026-10-26).
       provincial rest areas with trucks accommodated and open year round,
       the Moosomin truck rest area on Highway 1 in Saskatchewan (opened
       2026-06-12), a night at the Beaver Creek and Destruction Bay motels on
-      the Alaska Highway, and the lodge lot at Sasquatch Crossing (historic
-      mile 147) between Fort Nelson and Fort St. John. Ponton's burned
-      station is off Highway 6. Legs with a stretch over 150 miles without a
-      10-hour stop went from 43 to 34; the before and after tables and the
+      the Alaska Highway. Ponton's burned station is off Highway 6. Legs
+      with a stretch over 150 miles without a 10-hour stop went from 43 to
+      36; the before and after tables and the
       list of legs still without one are in
       `/mnt/project-files/map-roadmap/brief-5/`.
 - [ ] (Found along the way) The Moosomin truck rest area is not in
       OpenStreetMap; its position is derived from "14 km east of Moosomin"
       in the province's weigh scale list and may be half a mile out. Its
       overnight stay rests on its being truck parking with no posted limit.
+- [ ] (Found along the way) Fort St. John to Fort Nelson still runs 203
+      miles without a 10-hour stop. Sasquatch Crossing Lodge (historic mile
+      147) is open year round by Bell's Alaska Highway log, and
+      OpenStreetMap tags a large truck lot at the work camp beside it, but
+      no source says trucks may park at the lodge overnight. It is in the
+      list, left out until one does.
 - [ ] (Found along the way) Legs still without a 10-hour stop inside 150
       miles, longest first: Fairbanks to Coldfoot (Yukon River Camp, brief
-      4), Grand Rapids to Thompson, Portage la Prairie to Yorkton, Thunder
+      4), Fort St. John to Fort Nelson, Grand Rapids to Thompson, Portage la Prairie to Yorkton, Thunder
       Bay to Fort Frances westbound, Chibougamau to Val-d'Or, Coldfoot to
       Deadhorse, Grande Prairie to Whitecourt, Fort Providence to
       Yellowknife, Peterborough to Ottawa, Peace River to Slave Lake,
