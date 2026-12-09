@@ -26,7 +26,7 @@ use crate::world::osm::geo;
 
 const USAGE: &str = "usage: osm-restrictions --pbf FILE [--pbf FILE ...] \
                      [--only from:to;from:to] [--extract-date YYYY-MM-DD] [--snapshot NAME] \
-                     [--write]";
+                     [--report FILE.jsonl] [--write]";
 
 const CLASSES: &[&str] = &["motorway", "trunk", "primary", "secondary"];
 pub const CORRIDOR_M: f64 = 100.0;
@@ -151,6 +151,13 @@ pub struct RestrictionWay {
     pub value: f64,
     pub route_ref: String,
     pub coords: Vec<(f64, f64)>,
+    /// What the evidence report shows of the way: its OSM id, highway
+    /// class, name, and whether it is a bridge or tunnel.
+    pub osm_id: i64,
+    pub class: String,
+    pub name: String,
+    pub tunnel: bool,
+    pub bridge: bool,
 }
 
 fn bearing_deg(a: (f64, f64), b: (f64, f64)) -> f64 {
@@ -215,12 +222,19 @@ impl VertexGrid {
     }
 }
 
-/// One advisory: the kind, the first mile of its cluster, the lowest value.
+/// One advisory: the kind, the first mile of its cluster, the lowest value,
+/// and the way that gave the lowest value (an index into the caller's
+/// slice), for the evidence report and the ledger.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Advisory {
     pub at_mi: f64,
     pub kind: Kind,
     pub value: f64,
+    pub way: usize,
+    /// The way's middle vertex and its distance from the road.
+    pub lat: f64,
+    pub lon: f64,
+    pub off_m: f64,
 }
 
 pub fn assemble(ways: &[&RestrictionWay], route: &Route, highway: &str) -> Vec<Advisory> {
@@ -230,8 +244,8 @@ pub fn assemble(ways: &[&RestrictionWay], route: &Route, highway: &str) -> Vec<A
     let leg_miles = route.total_mi();
     let shield = first_digits(highway);
     let grid = VertexGrid::new(route);
-    let mut points: Vec<(f64, f64, Kind)> = Vec::new();
-    for way in ways {
+    let mut points: Vec<(f64, f64, Kind, usize, f64)> = Vec::new();
+    for (wi, way) in ways.iter().enumerate() {
         let mid = way.coords.len() / 2;
         let (wlat, wlon) = way.coords[mid];
         let Some((gi, d)) = grid.nearest(route, wlat, wlon) else {
@@ -258,18 +272,31 @@ pub fn assemble(ways: &[&RestrictionWay], route: &Route, highway: &str) -> Vec<A
         if !(0.0 < at_mi && at_mi < leg_miles) {
             continue;
         }
-        points.push((at_mi, way.value, way.kind));
+        points.push((at_mi, way.value, way.kind, wi, d));
     }
     points.sort_by(|a, b| a.0.total_cmp(&b.0).then(a.1.total_cmp(&b.1)));
     let mut out = Vec::new();
     for kind in [Kind::LowClearance, Kind::WeightLimit] {
-        let mut cluster: Vec<(f64, f64)> = Vec::new();
-        let emit = |cluster: &[(f64, f64)]| Advisory {
-            at_mi: round(cluster.iter().map(|c| c.0).fold(f64::MAX, f64::min), 1),
-            kind,
-            value: cluster.iter().map(|c| c.1).fold(f64::MAX, f64::min),
+        let mut cluster: Vec<(f64, f64, usize, f64)> = Vec::new();
+        let emit = |cluster: &[(f64, f64, usize, f64)]| {
+            // The lowest value; the first such way along the road on a tie.
+            let low = cluster
+                .iter()
+                .min_by(|a, b| a.1.total_cmp(&b.1).then(a.0.total_cmp(&b.0)))
+                .copied()
+                .unwrap_or((0.0, 0.0, 0, 0.0));
+            let (lat, lon) = ways[low.2].coords[ways[low.2].coords.len() / 2];
+            Advisory {
+                at_mi: round(cluster.iter().map(|c| c.0).fold(f64::MAX, f64::min), 1),
+                kind,
+                value: low.1,
+                way: low.2,
+                lat,
+                lon,
+                off_m: round(low.3, 1),
+            }
         };
-        for &(at_mi, value, k) in &points {
+        for &(at_mi, value, k, wi, d) in &points {
             if k != kind {
                 continue;
             }
@@ -277,7 +304,7 @@ pub fn assemble(ways: &[&RestrictionWay], route: &Route, highway: &str) -> Vec<A
                 out.push(emit(&cluster));
                 cluster.clear();
             }
-            cluster.push((at_mi, value));
+            cluster.push((at_mi, value, wi, d));
         }
         if !cluster.is_empty() {
             out.push(emit(&cluster));
@@ -316,23 +343,75 @@ pub fn read_ways(pbfs: &[std::path::PathBuf]) -> Result<Vec<RestrictionWay>> {
     let mut out = Vec::new();
     for w in found.ways {
         let route_ref = tag(&w.tags, "ref").unwrap_or("").trim().to_string();
+        let yes = |k: &str| tag(&w.tags, k).is_some_and(|v| v != "no");
         for (kind, value) in way_restrictions(&w.tags) {
             out.push(RestrictionWay {
                 kind,
                 value,
                 route_ref: route_ref.clone(),
                 coords: w.coords.clone(),
+                osm_id: w.id,
+                class: tag(&w.tags, "highway").unwrap_or("").to_string(),
+                name: tag(&w.tags, "name").unwrap_or("").to_string(),
+                tunnel: yes("tunnel") || tag(&w.tags, "covered") == Some("yes"),
+                bridge: yes("bridge"),
             });
         }
     }
     Ok(out)
 }
 
+/// The evidence report: one JSON row per record the tree holds now
+/// (`"old": true`, placed on the archived road at its mile) and per record
+/// this read found, with the way that gave it.
+fn evidence_rows(
+    id: &str,
+    road: &str,
+    leg: &Value,
+    line: &geo::LegLine,
+    near: &[&RestrictionWay],
+    found: &[Advisory],
+) -> Vec<serde_json::Value> {
+    let miles = leg_miles(leg);
+    let mut out = Vec::new();
+    let old = leg
+        .get("corridor")
+        .and_then(|c| c.get("restrictions"))
+        .and_then(Value::as_array);
+    for r in old.into_iter().flatten() {
+        let at = r.get("at_mi").and_then(Value::as_f64).unwrap_or(0.0);
+        let kind = r.get("kind").map(Value::py_str).unwrap_or_default();
+        let value = r
+            .get("feet")
+            .or_else(|| r.get("tons"))
+            .and_then(Value::as_f64)
+            .unwrap_or(0.0);
+        let (lat, lon) = line.point_at(at, miles);
+        out.push(serde_json::json!({
+            "old": true, "leg": id, "highway": road, "at_mi": at, "kind": kind,
+            "value": value, "lat": lat, "lon": lon,
+            "source": r.get("source").map(Value::py_str).unwrap_or_default(),
+        }));
+    }
+    for a in found {
+        let w = near[a.way];
+        let (rlat, rlon) = line.point_at(a.at_mi, miles);
+        out.push(serde_json::json!({
+            "old": false, "leg": id, "highway": road, "at_mi": a.at_mi,
+            "kind": a.kind.name(), "value": a.value, "lat": a.lat, "lon": a.lon,
+            "road_lat": rlat, "road_lon": rlon, "off_m": a.off_m, "osm_id": w.osm_id,
+            "class": w.class, "ref": w.route_ref, "name": w.name, "tunnel": w.tunnel,
+            "bridge": w.bridge, "coords": w.coords,
+        }));
+    }
+    out
+}
+
 pub fn main(argv: &[String]) -> Result<i32> {
     let args = Args::parse(
         argv,
         &Spec {
-            values: &["pbf", "only", "extract-date", "snapshot"],
+            values: &["pbf", "only", "extract-date", "snapshot", "report"],
             flags: &["write"],
         },
     )
@@ -353,6 +432,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
     let note = source_note(&snapshot, &date);
     let archive = std::mem::take(&mut run.archive);
     let (mut changed, mut same, mut no_archive, mut with) = (0, 0, 0, 0);
+    let mut report: Vec<serde_json::Value> = Vec::new();
     for leg in run.legs_mut()?.iter_mut() {
         let id = leg_id(leg);
         if !only.wants(&id) {
@@ -368,7 +448,11 @@ pub fn main(argv: &[String]) -> Result<i32> {
             .into_iter()
             .map(|i| &ways[i as usize])
             .collect();
-        let found = assemble(&near, &route, &highway(leg));
+        let road = highway(leg);
+        let found = assemble(&near, &route, &road);
+        if args.value("report").is_some() {
+            report.extend(evidence_rows(&id, &road, leg, line, &near, &found));
+        }
         if !found.is_empty() {
             with += 1;
             if only.is_some() {
@@ -387,6 +471,11 @@ pub fn main(argv: &[String]) -> Result<i32> {
         }
     }
     run.archive = archive;
+    if let Some(path) = args.value("report") {
+        let text: String = report.iter().map(|r| format!("{r}\n")).collect();
+        std::fs::write(path, text).map_err(|e| format!("{path}: {e}"))?;
+        println!("{} evidence rows written to {path}", report.len());
+    }
     println!(
         "{changed} legs changed, {same} the same, {with} carry an advisory, {no_archive} with no \
          archived road kept."
@@ -398,6 +487,20 @@ pub fn main(argv: &[String]) -> Result<i32> {
 mod tests {
     use super::*;
     use crate::world::osm::geo::LegLine;
+
+    fn way() -> RestrictionWay {
+        RestrictionWay {
+            kind: Kind::LowClearance,
+            value: 13.0,
+            route_ref: String::new(),
+            coords: Vec::new(),
+            osm_id: 1,
+            class: "motorway".into(),
+            name: String::new(),
+            tunnel: false,
+            bridge: false,
+        }
+    }
 
     #[test]
     fn clearances_and_weights_parse_in_their_units() {
@@ -428,12 +531,14 @@ mod tests {
             value: 13.5,
             route_ref: "US 77".into(),
             coords: vec![(30.0495, -97.0002), (30.0502, -97.0002), (30.051, -97.0002)],
+            ..way()
         };
         let across = RestrictionWay {
             kind: Kind::WeightLimit,
             value: 10.0,
             route_ref: String::new(),
             coords: vec![(30.15, -97.001), (30.15, -97.0), (30.15, -96.999)],
+            ..way()
         };
         let found = assemble(&[&along, &across], &route, "US-77");
         assert_eq!(found.len(), 1, "{found:?}");
