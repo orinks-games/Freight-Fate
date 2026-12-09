@@ -210,6 +210,12 @@ const COMMANDS: &[(&str, &str, Command)] = &[
     ),
     #[cfg(feature = "world")]
     (
+        "osm-refresh",
+        "re-read the monthly OpenStreetMap layers from one cut, keep the pins, and gate the result",
+        world::refresh::main,
+    ),
+    #[cfg(feature = "world")]
+    (
         "census-counties",
         "write the county each stretch of every leg runs through, from Census county lines",
         world::counties::main,
