@@ -211,6 +211,7 @@ fn fresh(id: &str, row: Value, attempted: bool) -> FreshRow {
         row,
         attempted,
         left_across_a_line: None,
+        matched: None,
     }
 }
 
@@ -672,4 +673,20 @@ fn a_driveway_is_written_only_with_street_counts() {
     );
     let row = approach_record(&t, &RouteOutcome::Chain(c));
     assert!(row.get("driveway").is_some());
+}
+
+#[test]
+fn row_changes_counts_owned_rows_and_flags_any_other() {
+    use super::approaches::row_changes;
+    let mut old = Object::new();
+    old.insert("a:1", Value::Object(pyobj! { "city" => "a", "x" => 1i64 }));
+    old.insert("b:1", Value::Object(pyobj! { "city" => "b", "x" => 1i64 }));
+    let mut merged = old.clone();
+    merged.insert("a:2", Value::Object(pyobj! { "city" => "a", "x" => 2i64 }));
+    let owned = |_: &str, row: &Value| row.get("city").and_then(Value::as_str) == Some("a");
+    let moved = row_changes(&old, &merged, &owned);
+    assert_eq!((moved.kept, moved.added, moved.changed), (1, 1, 0));
+    assert_eq!(moved.changed_elsewhere, 0);
+    merged.insert("b:1", Value::Object(pyobj! { "city" => "b", "x" => 9i64 }));
+    assert_eq!(row_changes(&old, &merged, &owned).changed_elsewhere, 1);
 }

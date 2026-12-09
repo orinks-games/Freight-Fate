@@ -29,7 +29,8 @@ use crate::pyjson::{self, Object, Options, Value};
 use crate::pyobj;
 use crate::util::{self, Result};
 
-const USAGE: &str = "usage: local-geometry --country CA [--province ON;QC] [--only ID;ID] \
+const USAGE: &str =
+    "usage: local-geometry --country CA|US [--province ON;QC] [--city KEY;KEY] [--only ID;ID] \
                      [--approaches FILE] [--output FILE] [--write]";
 
 /// The rows this command owns are the facility rows of the selected cities.
@@ -224,6 +225,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
         countries: split_list(args.all("country")),
         provinces: split_list(args.all("province")),
         only_ids: split_list(args.all("only")),
+        cities: split_list(args.all("city")),
     };
     if sel.countries.is_empty() && sel.provinces.is_empty() {
         return Err(format!("--country or --province is required\n{USAGE}"));

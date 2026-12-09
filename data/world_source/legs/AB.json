@@ -2405,6 +2405,29 @@
           "at_mi": 92.5
         },
         {
+          "name": "Kicking Horse rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: BC provincial rest area R0080 Kicking Horse on its highway, 11.0km east of golden, from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09): accommodates commercial trucks (field ACCOM_COMMERCIAL_TRUCKS_IND), open year round, 6 toilets, on the westbound side, access restriction no restriction. Sleep read from the ministry's TranBC answer (https://www.tranbc.ca/?p=28073): \"You are free to use any BC Rest Area to catch some zzzz's\", though it asks stays under eight hours. Leg mile projected onto the leg's road.",
+          "at_mi": 156.5
+        },
+        {
           "name": "Esso Commercial Cardlock",
           "type": "fuel_station",
           "actions": [
@@ -6533,7 +6556,7 @@
           "at_mi": 56.4
         },
         {
-          "name": "Truck parking near Calgary",
+          "name": "Truck parking near Nanton",
           "type": "truck_parking",
           "actions": [
             "park",
@@ -6545,7 +6568,7 @@
             "parking"
           ],
           "parking": "confirmed",
-          "source": "Read: truck parking from OSM way 1311872209 (amenity=parking, hgv=yes), OpenStreetMap planet extract 2026-11-16. Overnight parking is assumed for a lot tagged for trucks; year round is assumed. Leg mile projected onto the leg's road.",
+          "source": "Read: truck parking from OSM way 1311872209 (amenity=parking, hgv=yes), OpenStreetMap planet extract 2026-11-16. Overnight parking is assumed for a lot tagged for trucks; year round is assumed. Leg mile projected onto the leg's road. Name derived from the nearest place to the lot (Nanton, Nominatim reverse lookup of the lot's position, 2026-12-09); it was named for the leg's end city (Calgary) before.",
           "directions": [
             "both"
           ],
@@ -33157,7 +33180,7 @@
           "at_mi": 32.9
         },
         {
-          "name": "Truck parking near Calgary",
+          "name": "Truck parking near Nanton",
           "type": "truck_parking",
           "actions": [
             "park",
@@ -33169,7 +33192,7 @@
             "parking"
           ],
           "parking": "confirmed",
-          "source": "Read: truck parking from OSM way 1311872209 (amenity=parking, hgv=yes), OpenStreetMap planet extract 2026-11-16. Overnight parking is assumed for a lot tagged for trucks; year round is assumed. Leg mile projected onto the leg's road.",
+          "source": "Read: truck parking from OSM way 1311872209 (amenity=parking, hgv=yes), OpenStreetMap planet extract 2026-11-16. Overnight parking is assumed for a lot tagged for trucks; year round is assumed. Leg mile projected onto the leg's road. Name derived from the nearest place to the lot (Nanton, Nominatim reverse lookup of the lot's position, 2026-12-09); it was named for the leg's end city (Calgary) before.",
           "directions": [
             "both"
           ],
@@ -35003,6 +35026,29 @@
           "vehicle_access": "tractor_trailer",
           "vehicle_access_basis": "assumed",
           "at_mi": 32.9
+        },
+        {
+          "name": "Elko Junction rest area",
+          "type": "public_rest_area",
+          "actions": [
+            "park",
+            "save",
+            "break",
+            "sleep"
+          ],
+          "services": [
+            "parking",
+            "restrooms"
+          ],
+          "parking": "confirmed",
+          "directions": [
+            "both"
+          ],
+          "curation": "curated",
+          "vehicle_access": "tractor_trailer",
+          "vehicle_access_basis": "read",
+          "source": "Read: BC provincial rest area R0073 Elko Junction on Highway 93, 30km west of fernie, from https://openmaps.gov.bc.ca/geo/pub/wfs (layer WHSE_IMAGERY_AND_BASE_MAPS.MOT_REST_AREAS_SP, BC Ministry of Transportation and Transit rest areas, read 2026-12-09): accommodates commercial trucks (field ACCOM_COMMERCIAL_TRUCKS_IND), open year round, 4 toilets, on the southbound side, access restriction no restriction. Sleep read from the ministry's TranBC answer (https://www.tranbc.ca/?p=28073): \"You are free to use any BC Rest Area to catch some zzzz's\", though it asks stays under eight hours. Leg mile projected onto the leg's road.",
+          "at_mi": 150.6
         }
       ],
       "corridor": {
