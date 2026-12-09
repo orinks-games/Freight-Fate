@@ -103,13 +103,41 @@ fn test_world_loads() {
 
 /// Every city a road reaches: all but the towns only a ferry reaches
 /// (Juneau, Ketchikan), which have no leg by design.
+/// The cities a road joins to the mainland: not the ferry-only towns, and
+/// not an island with roads of its own (Newfoundland), which
+/// [`test_newfoundland_is_one_road_part_off_the_mainland`] covers.
 fn road_city_names(world: &ff_core::data::world::World) -> Vec<String> {
-    let ferries = ff_core::data::ferries::ferries().expect("ferries.json loads");
-    world
+    let mut names: Vec<String> = world
         .city_names()
         .into_iter()
-        .filter(|c| !ferries.ferry_only(world, c))
-        .collect()
+        .filter(|c| world.on_mainland(c))
+        .collect();
+    names.sort();
+    names
+}
+
+#[test]
+fn test_newfoundland_is_one_road_part_off_the_mainland() {
+    let world = world();
+    let ferries = ff_core::data::ferries::ferries().expect("ferries.json loads");
+    let island: Vec<String> = world
+        .city_names()
+        .into_iter()
+        .filter(|c| !world.on_mainland(c) && !ferries.ferry_only(world, c))
+        .collect();
+    assert_eq!(island.len(), 8, "{island:?}");
+    for city in &island {
+        assert_eq!(
+            world.cities[city].state_code.to_ascii_uppercase(),
+            "NL",
+            "{city}"
+        );
+        assert!(world.same_road_part(city, "st_johns_nl_ca"), "{city}");
+        assert!(
+            world.same_road_part(city, "port_aux_basques_nl_ca"),
+            "{city}"
+        );
+    }
 }
 
 #[test]
