@@ -38,7 +38,8 @@ use crate::pyjson::{Object, Value};
 use crate::util::Result;
 use crate::world::{load_world, save_world, source_root};
 
-const USAGE: &str = "usage: reroute-leg --leg from:to [--accept-miles] [--height-m M] [--write] \
+const USAGE: &str = "usage: reroute-leg --leg from:to [--accept-miles] [--height-m M] [--weight-t T] \
+                     [--axle-t T] [--write] \
                      | reroute-leg --check";
 
 /// A reroute must put at least this share of the leg on its own shield,
@@ -191,7 +192,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
     let args = Args::parse(
         argv,
         &Spec {
-            values: &["leg", "height-m"],
+            values: &["leg", "height-m", "weight-t", "axle-t"],
             flags: &["write", "check", "accept-miles"],
         },
     )
@@ -223,14 +224,20 @@ pub fn main(argv: &[String]) -> Result<i32> {
     let highway = leg.get("highway").map(Value::py_str).unwrap_or_default();
     let old_miles = leg.get("miles").and_then(Value::as_f64).unwrap_or(0.0);
 
-    let height_m = match args.value("height-m") {
-        Some(v) => Some(
-            v.parse::<f64>()
-                .map_err(|_| format!("--height-m wants metres, got {v}\n{USAGE}"))?,
-        ),
-        None => None,
+    let number = |key: &str, unit: &str| -> Result<Option<f64>> {
+        args.value(key)
+            .map(|v| {
+                v.parse::<f64>()
+                    .map_err(|_| format!("--{key} wants {unit}, got {v}\n{USAGE}"))
+            })
+            .transpose()
     };
-    let Some(route) = valhalla::route(start, end, &super::route_via(&leg), height_m)? else {
+    let truck = valhalla::Truck {
+        height_m: number("height-m", "metres")?,
+        weight_t: number("weight-t", "metric tons")?,
+        axle_t: number("axle-t", "metric tons")?,
+    };
+    let Some(route) = valhalla::route(start, end, &super::route_via(&leg), truck)? else {
         println!("the router returned no route");
         return Ok(1);
     };

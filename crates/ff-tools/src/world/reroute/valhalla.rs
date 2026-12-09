@@ -40,9 +40,22 @@ fn base(var: &str) -> String {
 /// height as a clearance: Maine and the Maritimes tag `maxheight=4.1` on
 /// whole road networks (see `osm-restrictions`), which at 4.11 m leaves New
 /// Brunswick and Nova Scotia with no truck road at all.
-fn truck_options(height_m: Option<f64>) -> serde_json::Value {
+/// What a run may change about the routing truck. Every field left `None`
+/// keeps the loaded 80,000 lb tractor-trailer below.
+#[derive(Debug, Clone, Copy, Default)]
+pub struct Truck {
+    pub height_m: Option<f64>,
+    /// Gross weight in metric tons, for a crossing whose OpenStreetMap tags
+    /// give its general limit but not the permit an articulated truck rides
+    /// on (the George Washington Bridge: `maxweight=50000 lbs`,
+    /// `maxweight:hgv_articulated=80000 lbs`, which the router does not read).
+    pub weight_t: Option<f64>,
+    pub axle_t: Option<f64>,
+}
+
+fn truck_options(truck: Truck) -> serde_json::Value {
     serde_json::json!({
-        "height": height_m.unwrap_or(4.11),
+        "height": truck.height_m.unwrap_or(4.11),
         "width": 2.59,
         "length": 21.64,
         // 80,000 lb is 36.287 t, and a bridge tagged maxweight=40 st (40
@@ -50,8 +63,8 @@ fn truck_options(height_m: Option<f64>) -> serde_json::Value {
         // the truck was 3 kg over every such posting, so legal roads were
         // refused (Charleston to Pikeville went 150 miles round instead of
         // 108 on US 119).
-        "weight": 36.28,
-        "axle_load": 15.42,
+        "weight": truck.weight_t.unwrap_or(36.28),
+        "axle_load": truck.axle_t.unwrap_or(15.42),
         "hazmat": false,
         "use_tolls": 1.0,
     })
@@ -138,7 +151,7 @@ pub fn route(
     start: (f64, f64),
     end: (f64, f64),
     via: &[(f64, f64)],
-    height_m: Option<f64>,
+    truck: Truck,
 ) -> Result<Option<Route>> {
     if via.len() + 2 > 10 {
         return Err("Valhalla routes at most 10 locations, endpoints included".into());
@@ -154,7 +167,7 @@ pub fn route(
     let body = serde_json::json!({
         "locations": locations,
         "costing": "truck",
-        "costing_options": {"truck": truck_options(height_m)},
+        "costing_options": {"truck": truck_options(truck)},
         "directions_options": {"units": "miles"},
     });
     let Some(result) = post(&base("FF_VALHALLA_URL"), "/route", &body)? else {
