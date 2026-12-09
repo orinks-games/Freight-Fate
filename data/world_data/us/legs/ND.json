@@ -6051,6 +6051,12 @@
             "hgv": false
           },
           {
+            "at_mi": 57.05,
+            "mph": 65,
+            "source": "Agency read: North Dakota Department of Transportation (NDDOT), Public Speed Zones, Speed Zones (layer 0); one record per side of road (SIDE_OF_ROAD L/R), reference-point extents, read 2026-12-09.",
+            "hgv": false
+          },
+          {
             "at_mi": 66.9,
             "mph": 65,
             "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
@@ -13732,7 +13738,14 @@
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-10-19: https://www.openstreetmap.org/"
           }
         ],
-        "restrictions": [],
+        "restrictions": [
+          {
+            "at_mi": 0.5,
+            "kind": "low_clearance",
+            "source": "OpenStreetMap reading, not confirmed by agency data: a railroad bridge, which the NBI does not inventory. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.67
+          }
+        ],
         "lane_segments": [
           {
             "start_mi": 0.5,

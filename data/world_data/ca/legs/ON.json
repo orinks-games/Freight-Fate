@@ -2675,7 +2675,7 @@
           {
             "at_mi": 24.7,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 14.44
           }
         ],
@@ -4764,7 +4764,7 @@
           {
             "at_mi": 19.7,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 14.44
           }
         ],
@@ -11278,7 +11278,7 @@
           {
             "at_mi": 41.0,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 14.11
           }
         ],
@@ -13538,7 +13538,7 @@
           {
             "at_mi": 71.3,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 14.11
           }
         ],
@@ -18705,7 +18705,7 @@
           {
             "at_mi": 22.1,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 14.11
           }
         ],
@@ -19979,14 +19979,8 @@
           {
             "at_mi": 22.7,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 14.11
-          },
-          {
-            "at_mi": 64.7,
-            "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
-            "feet": 13.45
           }
         ],
         "landmarks": [
@@ -23467,9 +23461,23 @@
           },
           {
             "at_mi": 23.8,
+            "mph": 55,
+            "kmh": 90,
+            "source": "Agency read: Government of Ontario, Ontario Road Network (ORN) Composite, ORN Composite, layer 5 \"Segment\", read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 23.9,
             "mph": 35,
             "kmh": 60,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "Agency read: Government of Ontario, Ontario Road Network (ORN) Composite, ORN Composite, layer 5 \"Segment\", read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 26.3,
+            "mph": 55,
+            "kmh": 90,
+            "source": "Agency read: Government of Ontario, Ontario Road Network (ORN) Composite, ORN Composite, layer 5 \"Segment\", read 2026-12-09.",
             "hgv": false
           },
           {
@@ -28826,9 +28834,9 @@
           },
           {
             "at_mi": 19.5,
-            "mph": 35,
-            "kmh": 60,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "mph": 55,
+            "kmh": 90,
+            "source": "Agency read: Government of Ontario, Ontario Road Network (ORN) Composite, ORN Composite, layer 5 \"Segment\", read 2026-12-09.",
             "hgv": false
           },
           {
@@ -32821,9 +32829,9 @@
           },
           {
             "at_mi": 22.4,
-            "mph": 35,
-            "kmh": 60,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "mph": 55,
+            "kmh": 90,
+            "source": "Agency read: Government of Ontario, Ontario Road Network (ORN) Composite, ORN Composite, layer 5 \"Segment\", read 2026-12-09.",
             "hgv": false
           },
           {
@@ -35546,7 +35554,14 @@
             "at_mi": 114.3,
             "mph": 45,
             "kmh": 70,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "Agency read: Government of Ontario, Ontario Road Network (ORN) Composite, ORN Composite, layer 5 \"Segment\", read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 117.3,
+            "mph": 55,
+            "kmh": 90,
+            "source": "Agency read: Government of Ontario, Ontario Road Network (ORN) Composite, ORN Composite, layer 5 \"Segment\", read 2026-12-09.",
             "hgv": false
           },
           {
@@ -41481,7 +41496,7 @@
           {
             "at_mi": 31.5,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 14.44
           }
         ],
@@ -64493,7 +64508,7 @@
           {
             "at_mi": 39.5,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 13.78
           }
         ],
@@ -65288,7 +65303,14 @@
             "at_mi": 24.2,
             "mph": 45,
             "kmh": 70,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "Agency read: Government of Ontario, Ontario Road Network (ORN) Composite, ORN Composite, layer 5 \"Segment\", read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 24.8,
+            "mph": 55,
+            "kmh": 90,
+            "source": "Agency read: Government of Ontario, Ontario Road Network (ORN) Composite, ORN Composite, layer 5 \"Segment\", read 2026-12-09.",
             "hgv": false
           },
           {
@@ -68701,7 +68723,7 @@
           {
             "at_mi": 1.8,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 13.78
           }
         ],
@@ -69995,55 +70017,55 @@
           {
             "at_mi": 29.8,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 13.62
           },
           {
             "at_mi": 31.9,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 13.62
           },
           {
             "at_mi": 32.6,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 13.62
           },
           {
             "at_mi": 33.1,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 13.62
           },
           {
             "at_mi": 35.0,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 13.62
           },
           {
             "at_mi": 35.4,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 13.62
           },
           {
             "at_mi": 36.3,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 13.62
           },
           {
             "at_mi": 36.6,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 13.62
           },
           {
             "at_mi": 37.5,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 13.62
           }
         ],
@@ -73693,7 +73715,7 @@
           {
             "at_mi": 1.8,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 14.11
           }
         ],
@@ -83306,7 +83328,7 @@
           {
             "at_mi": 96.8,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 13.78
           }
         ],
@@ -84834,7 +84856,7 @@
           {
             "at_mi": 91.3,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 14.11
           }
         ],
@@ -86917,7 +86939,7 @@
           {
             "at_mi": 169.3,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 14.11
           }
         ],
@@ -88919,55 +88941,55 @@
           {
             "at_mi": 76.9,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 13.62
           },
           {
             "at_mi": 79.1,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 13.62
           },
           {
             "at_mi": 79.7,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 13.62
           },
           {
             "at_mi": 80.2,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 13.62
           },
           {
             "at_mi": 82.1,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 13.62
           },
           {
             "at_mi": 82.5,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 13.62
           },
           {
             "at_mi": 83.4,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 13.62
           },
           {
             "at_mi": 83.7,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 13.62
           },
           {
             "at_mi": 84.6,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 13.62
           }
         ],
@@ -93216,19 +93238,19 @@
           {
             "at_mi": 192.0,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 14.76
           },
           {
             "at_mi": 192.9,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
-            "feet": 14.11
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.76
           },
           {
             "at_mi": 193.9,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 14.76
           }
         ],
@@ -95037,7 +95059,7 @@
           {
             "at_mi": 7.7,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 14.44
           }
         ],
@@ -102127,19 +102149,19 @@
           {
             "at_mi": 3.1,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 14.76
           },
           {
             "at_mi": 4.4,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 14.76
           },
           {
             "at_mi": 4.8,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 14.76
           }
         ],
@@ -120097,14 +120119,8 @@
           {
             "at_mi": 59.8,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 13.78
-          },
-          {
-            "at_mi": 61.2,
-            "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
-            "feet": 13.45
           }
         ],
         "landmarks": [
@@ -122484,67 +122500,67 @@
           {
             "at_mi": 7.9,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 13.62
           },
           {
             "at_mi": 9.1,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 13.62
           },
           {
             "at_mi": 10.0,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 13.62
           },
           {
             "at_mi": 10.7,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 13.62
           },
           {
             "at_mi": 11.1,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 13.62
           },
           {
             "at_mi": 11.7,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 13.62
           },
           {
             "at_mi": 13.0,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 13.62
           },
           {
             "at_mi": 13.6,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 13.62
           },
           {
             "at_mi": 14.4,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 13.62
           },
           {
             "at_mi": 14.8,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 13.62
           },
           {
             "at_mi": 15.2,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 13.62
           }
         ],
@@ -124504,61 +124520,61 @@
           {
             "at_mi": 7.9,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 13.62
           },
           {
             "at_mi": 9.1,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 13.62
           },
           {
             "at_mi": 9.5,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 13.62
           },
           {
             "at_mi": 10.0,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 13.62
           },
           {
             "at_mi": 10.7,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 13.62
           },
           {
             "at_mi": 11.1,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 13.62
           },
           {
             "at_mi": 11.7,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 13.62
           },
           {
             "at_mi": 13.1,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 13.62
           },
           {
             "at_mi": 13.6,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 13.62
           },
           {
             "at_mi": 15.3,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 13.62
           }
         ],
@@ -127737,7 +127753,7 @@
           {
             "at_mi": 135.3,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: no clearance or posting list from the road's owner was read for this place. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 14.44
           }
         ],
@@ -128681,14 +128697,7 @@
             "source": "OpenStreetMap lanes tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
           }
         ],
-        "restrictions": [
-          {
-            "at_mi": 2.8,
-            "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
-            "feet": 14.11
-          }
-        ],
+        "restrictions": [],
         "landmarks": [
           {
             "name": "LaSalle",
@@ -129225,34 +129234,36 @@
         ],
         "restrictions": [
           {
-            "at_mi": 2.7,
-            "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
-            "feet": 14.11
-          },
-          {
             "at_mi": 10.5,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
-            "feet": 15.08
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 26-000000000013314, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 15.08,
+            "agency_record": "26-000000000013314",
+            "agency_feet": 15.26
           },
           {
             "at_mi": 11.5,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
-            "feet": 14.33
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 26-000000000011747, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.33,
+            "agency_record": "26-000000000011747",
+            "agency_feet": 14.5
           },
           {
             "at_mi": 12.2,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
-            "feet": 14.67
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 26-000000000011760, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.67,
+            "agency_record": "26-000000000011760",
+            "agency_feet": 15.26
           },
           {
             "at_mi": 12.8,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
-            "feet": 14.08
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 26-000000000011776, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.08,
+            "agency_record": "26-000000000011776",
+            "agency_feet": 14.5
           }
         ],
         "landmarks": [

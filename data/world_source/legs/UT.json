@@ -7346,7 +7346,14 @@
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-10-19: https://www.openstreetmap.org/ The backward ramp's length and terminal are kept from the previous bake, not the OpenStreetMap planet file of 2026-10-19: a baked street chain starts at that terminal."
           }
         ],
-        "restrictions": [],
+        "restrictions": [
+          {
+            "at_mi": 1.4,
+            "kind": "low_clearance",
+            "source": "OpenStreetMap reading, not confirmed by agency data: a railroad bridge, which the NBI does not inventory. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.0
+          }
+        ],
         "lane_segments": [
           {
             "start_mi": 1.7,
@@ -18388,7 +18395,16 @@
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-10-19: https://www.openstreetmap.org/"
           }
         ],
-        "restrictions": [],
+        "restrictions": [
+          {
+            "at_mi": 23.9,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 49-0D 749, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 15.92,
+            "agency_record": "49-0D 749",
+            "agency_feet": 16.17
+          }
+        ],
         "lane_segments": [
           {
             "start_mi": 0.0,
@@ -31844,7 +31860,16 @@
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-10-19: https://www.openstreetmap.org/"
           }
         ],
-        "restrictions": [],
+        "restrictions": [
+          {
+            "at_mi": 17.2,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 49-0D 749, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 15.92,
+            "agency_record": "49-0D 749",
+            "agency_feet": 16.17
+          }
+        ],
         "lane_segments": [
           {
             "start_mi": 0.0,
@@ -43195,7 +43220,14 @@
             "miles": 139.0
           }
         ],
-        "restrictions": [],
+        "restrictions": [
+          {
+            "at_mi": 137.4,
+            "kind": "low_clearance",
+            "source": "OpenStreetMap reading, not confirmed by agency data: a railroad bridge, which the NBI does not inventory. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.0
+          }
+        ],
         "lane_segments": [
           {
             "start_mi": 0.0,
@@ -50199,7 +50231,16 @@
             "spoken": "Passing Nellis Air Force Base"
           }
         ],
-        "restrictions": [],
+        "restrictions": [
+          {
+            "at_mi": 17.3,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 49-0D 749, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 15.92,
+            "agency_record": "49-0D 749",
+            "agency_feet": 16.17
+          }
+        ],
         "lane_segments": [
           {
             "start_mi": 0.0,
@@ -53665,7 +53706,16 @@
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-10-19: https://www.openstreetmap.org/"
           }
         ],
-        "restrictions": [],
+        "restrictions": [
+          {
+            "at_mi": 10.1,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 49-2F 486, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 15.75,
+            "agency_record": "49-2F 486",
+            "agency_feet": 15.98
+          }
+        ],
         "lane_segments": [
           {
             "start_mi": 0.0,
@@ -63038,7 +63088,16 @@
             ]
           }
         ],
-        "restrictions": [],
+        "restrictions": [
+          {
+            "at_mi": 61.0,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 49-0D 749, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 15.92,
+            "agency_record": "49-0D 749",
+            "agency_feet": 16.17
+          }
+        ],
         "lane_segments": [
           {
             "start_mi": 0.0,
@@ -66095,7 +66154,16 @@
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-10-19: https://www.openstreetmap.org/"
           }
         ],
-        "restrictions": [],
+        "restrictions": [
+          {
+            "at_mi": 28.4,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 49-2F  93, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 16.0,
+            "agency_record": "49-2F  93",
+            "agency_feet": 16.17
+          }
+        ],
         "lane_segments": [
           {
             "start_mi": 0.0,

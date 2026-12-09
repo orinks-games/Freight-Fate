@@ -2536,8 +2536,10 @@
           {
             "at_mi": 138.7,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
-            "feet": 16.0
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 35-000000000006487, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 16.0,
+            "agency_record": "35-000000000006487",
+            "agency_feet": 15.91
           }
         ],
         "lane_segments": [
@@ -3452,7 +3454,19 @@
           {
             "at_mi": 14.9,
             "mph": 35,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "Agency read: Colorado Department of Transportation (CDOT), Division of Transportation Development, Highways (open data item c4950c389d0e4c759c821993d9c38e98), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 15.08,
+            "mph": 50,
+            "source": "Agency read: Colorado Department of Transportation (CDOT), Division of Transportation Development, Highways (open data item c4950c389d0e4c759c821993d9c38e98), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 16.88,
+            "mph": 65,
+            "source": "Agency read: Colorado Department of Transportation (CDOT), Division of Transportation Development, Highways (open data item c4950c389d0e4c759c821993d9c38e98), read 2026-12-09.",
             "hgv": false
           },
           {
@@ -3485,8 +3499,38 @@
           },
           {
             "at_mi": 52.0,
+            "mph": 55,
+            "source": "Agency read: New Mexico Department of Transportation (NMDOT), HPMS2025 (2025 submittal of 2024 data); Sign: 2024 LiDAR Data Collection (R2-1 signs), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 54.7,
             "mph": 45,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "Agency read: New Mexico Department of Transportation (NMDOT), HPMS2025 (2025 submittal of 2024 data); Sign: 2024 LiDAR Data Collection (R2-1 signs), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 59.12,
+            "mph": 35,
+            "source": "Agency read: New Mexico Department of Transportation (NMDOT), HPMS2025 (2025 submittal of 2024 data); Sign: 2024 LiDAR Data Collection (R2-1 signs), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 59.32,
+            "mph": 45,
+            "source": "Agency read: New Mexico Department of Transportation (NMDOT), HPMS2025 (2025 submittal of 2024 data); Sign: 2024 LiDAR Data Collection (R2-1 signs), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 59.57,
+            "mph": 55,
+            "source": "Agency read: New Mexico Department of Transportation (NMDOT), HPMS2025 (2025 submittal of 2024 data); Sign: 2024 LiDAR Data Collection (R2-1 signs), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 60.62,
+            "mph": 60,
+            "source": "Agency read: New Mexico Department of Transportation (NMDOT), HPMS2025 (2025 submittal of 2024 data); Sign: 2024 LiDAR Data Collection (R2-1 signs), read 2026-12-09.",
             "hgv": false
           },
           {
@@ -16585,7 +16629,14 @@
             "spoken": "Passing South Valley"
           }
         ],
-        "restrictions": [],
+        "restrictions": [
+          {
+            "at_mi": 377.8,
+            "kind": "low_clearance",
+            "source": "OpenStreetMap reading, not confirmed by agency data: a railroad bridge, which the NBI does not inventory. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 13.92
+          }
+        ],
         "lane_segments": [
           {
             "start_mi": 0.8,
@@ -20517,8 +20568,14 @@
           },
           {
             "at_mi": 24.5,
-            "mph": 45,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "mph": 55,
+            "source": "Agency read: Colorado Department of Transportation (CDOT), Division of Transportation Development, Highways (open data item c4950c389d0e4c759c821993d9c38e98), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 24.97,
+            "mph": 65,
+            "source": "Agency read: Colorado Department of Transportation (CDOT), Division of Transportation Development, Highways (open data item c4950c389d0e4c759c821993d9c38e98), read 2026-12-09.",
             "hgv": false
           },
           {
@@ -20670,8 +20727,10 @@
           {
             "at_mi": 0.9,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
-            "feet": 14.58
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 08-CSG-G.98-08.85, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.58,
+            "agency_record": "08-CSG-G.98-08.85",
+            "agency_feet": 14.76
           }
         ],
         "landmarks": [
@@ -21861,7 +21920,22 @@
             "miles": 44.0
           }
         ],
-        "restrictions": [],
+        "restrictions": [
+          {
+            "at_mi": 1.2,
+            "kind": "low_clearance",
+            "source": "OpenStreetMap reading, not confirmed by agency data: a railroad bridge, which the NBI does not inventory. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.75
+          },
+          {
+            "at_mi": 2.7,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 08-I-17-JA, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 16.0,
+            "agency_record": "08-I-17-JA",
+            "agency_feet": 16.44
+          }
+        ],
         "lane_segments": [
           {
             "start_mi": 0.7,
@@ -23889,14 +23963,7 @@
             "source": "derived: name and kind read from the OpenStreetMap tags of way 905306838 (Rio Grande); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           }
         ],
-        "restrictions": [
-          {
-            "at_mi": 11.3,
-            "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
-            "feet": 15.17
-          }
-        ],
+        "restrictions": [],
         "lane_segments": [
           {
             "start_mi": 0.0,
@@ -30160,8 +30227,20 @@
           },
           {
             "at_mi": 26.2,
-            "mph": 45,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "mph": 65,
+            "source": "Agency read: Colorado Department of Transportation (CDOT), Division of Transportation Development, Highways (open data item c4950c389d0e4c759c821993d9c38e98), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 27.32,
+            "mph": 55,
+            "source": "Agency read: Colorado Department of Transportation (CDOT), Division of Transportation Development, Highways (open data item c4950c389d0e4c759c821993d9c38e98), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 30.47,
+            "mph": 60,
+            "source": "Agency read: Colorado Department of Transportation (CDOT), Division of Transportation Development, Highways (open data item c4950c389d0e4c759c821993d9c38e98), read 2026-12-09.",
             "hgv": false
           },
           {
@@ -31482,8 +31561,10 @@
           {
             "at_mi": 35.3,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from a local Geofabrik extract and snapped to checked-in route geometry, accessed 2026-06-23. https://www.openstreetmap.org/",
-            "feet": 15.17
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 08-O-03-C, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 15.17,
+            "agency_record": "08-O-03-C",
+            "agency_feet": 15.39
           }
         ],
         "lane_segments": [
@@ -34326,6 +34407,18 @@
             "at_mi": 64.8,
             "mph": 25,
             "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "hgv": false
+          },
+          {
+            "at_mi": 67.23,
+            "mph": 25,
+            "source": "Agency read: Colorado Department of Transportation (CDOT), Division of Transportation Development, Highways (open data item c4950c389d0e4c759c821993d9c38e98), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 71.38,
+            "mph": 35,
+            "source": "Agency read: Colorado Department of Transportation (CDOT), Division of Transportation Development, Highways (open data item c4950c389d0e4c759c821993d9c38e98), read 2026-12-09.",
             "hgv": false
           },
           {
@@ -50427,8 +50520,20 @@
           },
           {
             "at_mi": 35.4,
-            "mph": 45,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "mph": 30,
+            "source": "Agency read: Colorado Department of Transportation (CDOT), Division of Transportation Development, Highways (open data item c4950c389d0e4c759c821993d9c38e98), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 35.62,
+            "mph": 40,
+            "source": "Agency read: Colorado Department of Transportation (CDOT), Division of Transportation Development, Highways (open data item c4950c389d0e4c759c821993d9c38e98), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 36.12,
+            "mph": 65,
+            "source": "Agency read: Colorado Department of Transportation (CDOT), Division of Transportation Development, Highways (open data item c4950c389d0e4c759c821993d9c38e98), read 2026-12-09.",
             "hgv": false
           },
           {
@@ -51283,7 +51388,19 @@
           {
             "at_mi": 38.0,
             "mph": 45,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "Agency read: Colorado Department of Transportation (CDOT), Division of Transportation Development, Highways (open data item c4950c389d0e4c759c821993d9c38e98), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 38.57,
+            "mph": 55,
+            "source": "Agency read: Colorado Department of Transportation (CDOT), Division of Transportation Development, Highways (open data item c4950c389d0e4c759c821993d9c38e98), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 38.82,
+            "mph": 65,
+            "source": "Agency read: Colorado Department of Transportation (CDOT), Division of Transportation Development, Highways (open data item c4950c389d0e4c759c821993d9c38e98), read 2026-12-09.",
             "hgv": false
           },
           {
@@ -51408,8 +51525,74 @@
           },
           {
             "at_mi": 103.8,
+            "mph": 55,
+            "source": "Agency read: Colorado Department of Transportation (CDOT), Division of Transportation Development, Highways (open data item c4950c389d0e4c759c821993d9c38e98), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 104.48,
             "mph": 45,
             "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "hgv": false
+          },
+          {
+            "at_mi": 104.53,
+            "mph": 40,
+            "source": "Agency read: Colorado Department of Transportation (CDOT), Division of Transportation Development, Highways (open data item c4950c389d0e4c759c821993d9c38e98), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 105.18,
+            "mph": 45,
+            "source": "Agency read: Colorado Department of Transportation (CDOT), Division of Transportation Development, Highways (open data item c4950c389d0e4c759c821993d9c38e98), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 105.43,
+            "mph": 55,
+            "source": "Agency read: Colorado Department of Transportation (CDOT), Division of Transportation Development, Highways (open data item c4950c389d0e4c759c821993d9c38e98), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 110.78,
+            "mph": 45,
+            "source": "Agency read: Colorado Department of Transportation (CDOT), Division of Transportation Development, Highways (open data item c4950c389d0e4c759c821993d9c38e98), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 111.08,
+            "mph": 40,
+            "source": "Agency read: Colorado Department of Transportation (CDOT), Division of Transportation Development, Highways (open data item c4950c389d0e4c759c821993d9c38e98), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 111.28,
+            "mph": 45,
+            "source": "Agency read: Colorado Department of Transportation (CDOT), Division of Transportation Development, Highways (open data item c4950c389d0e4c759c821993d9c38e98), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 111.68,
+            "mph": 50,
+            "source": "Agency read: Colorado Department of Transportation (CDOT), Division of Transportation Development, Highways (open data item c4950c389d0e4c759c821993d9c38e98), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 115.53,
+            "mph": 45,
+            "source": "Agency read: Colorado Department of Transportation (CDOT), Division of Transportation Development, Highways (open data item c4950c389d0e4c759c821993d9c38e98), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 116.83,
+            "mph": 40,
+            "source": "Agency read: Colorado Department of Transportation (CDOT), Division of Transportation Development, Highways (open data item c4950c389d0e4c759c821993d9c38e98), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 117.78,
+            "mph": 45,
+            "source": "Agency read: Colorado Department of Transportation (CDOT), Division of Transportation Development, Highways (open data item c4950c389d0e4c759c821993d9c38e98), read 2026-12-09.",
             "hgv": false
           },
           {
@@ -57304,7 +57487,43 @@
           {
             "at_mi": 73.4,
             "mph": 35,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "Agency read: Colorado Department of Transportation (CDOT), Division of Transportation Development, Highways (open data item c4950c389d0e4c759c821993d9c38e98), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 73.78,
+            "mph": 50,
+            "source": "Agency read: Colorado Department of Transportation (CDOT), Division of Transportation Development, Highways (open data item c4950c389d0e4c759c821993d9c38e98), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 74.88,
+            "mph": 65,
+            "source": "Agency read: Colorado Department of Transportation (CDOT), Division of Transportation Development, Highways (open data item c4950c389d0e4c759c821993d9c38e98), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 85.93,
+            "mph": 55,
+            "source": "Agency read: Colorado Department of Transportation (CDOT), Division of Transportation Development, Highways (open data item c4950c389d0e4c759c821993d9c38e98), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 87.83,
+            "mph": 45,
+            "source": "Agency read: Colorado Department of Transportation (CDOT), Division of Transportation Development, Highways (open data item c4950c389d0e4c759c821993d9c38e98), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 88.83,
+            "mph": 35,
+            "source": "Agency read: Colorado Department of Transportation (CDOT), Division of Transportation Development, Highways (open data item c4950c389d0e4c759c821993d9c38e98), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 89.23,
+            "mph": 25,
+            "source": "Agency read: Colorado Department of Transportation (CDOT), Division of Transportation Development, Highways (open data item c4950c389d0e4c759c821993d9c38e98), read 2026-12-09.",
             "hgv": false
           },
           {
@@ -58550,8 +58769,20 @@
           },
           {
             "at_mi": 57.7,
+            "mph": 55,
+            "source": "Agency read: New Mexico Department of Transportation (NMDOT), HPMS2025 (2025 submittal of 2024 data); Sign: 2024 LiDAR Data Collection (R2-1 signs), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 59.32,
             "mph": 45,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "Agency read: New Mexico Department of Transportation (NMDOT), HPMS2025 (2025 submittal of 2024 data); Sign: 2024 LiDAR Data Collection (R2-1 signs), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 61.27,
+            "mph": 55,
+            "source": "Agency read: New Mexico Department of Transportation (NMDOT), HPMS2025 (2025 submittal of 2024 data); Sign: 2024 LiDAR Data Collection (R2-1 signs), read 2026-12-09.",
             "hgv": false
           },
           {
@@ -58792,8 +59023,10 @@
           {
             "at_mi": 151.7,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
-            "feet": 16.0
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 35-000000000006487, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 16.0,
+            "agency_record": "35-000000000006487",
+            "agency_feet": 15.91
           }
         ],
         "landmarks": [
@@ -74207,14 +74440,7 @@
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. Local Geofabrik extract accessed 2026-06-23: https://www.openstreetmap.org/"
           }
         ],
-        "restrictions": [
-          {
-            "at_mi": 57.3,
-            "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from a local Geofabrik extract and snapped to checked-in route geometry, accessed 2026-06-23. https://www.openstreetmap.org/",
-            "feet": 15.0
-          }
-        ],
+        "restrictions": [],
         "landmarks": [
           {
             "name": "White River National Forest",

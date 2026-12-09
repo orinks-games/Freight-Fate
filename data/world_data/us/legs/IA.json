@@ -3195,8 +3195,20 @@
           },
           {
             "at_mi": 49.4,
-            "mph": 35,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "mph": 55,
+            "source": "Agency read: Iowa Department of Transportation, RAMS Road Network, Road Network (RAMS), divided roads as one record per direction (ROUTEID_DIRECTION), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 52.95,
+            "mph": 45,
+            "source": "Agency read: Iowa Department of Transportation, RAMS Road Network, Road Network (RAMS), divided roads as one record per direction (ROUTEID_DIRECTION), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 54.25,
+            "mph": 55,
+            "source": "Agency read: Iowa Department of Transportation, RAMS Road Network, Road Network (RAMS), divided roads as one record per direction (ROUTEID_DIRECTION), read 2026-12-09.",
             "hgv": false
           },
           {
@@ -3316,10 +3328,10 @@
         ],
         "restrictions": [
           {
-            "at_mi": 77.9,
+            "at_mi": 78.0,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
-            "feet": 14.0
+            "source": "OpenStreetMap reading, not confirmed by agency data: a railroad bridge, which the NBI does not inventory. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.33
           }
         ],
         "landmarks": [
@@ -8049,7 +8061,13 @@
           {
             "at_mi": 43.0,
             "mph": 45,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "Agency read: Missouri Department of Transportation (MoDOT), speed limit sign points (SDZ crash tool), \"Sign: Speed Limit\" points, read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 43.67,
+            "mph": 60,
+            "source": "Agency read: Missouri Department of Transportation (MoDOT), speed limit sign points (SDZ crash tool), \"Sign: Speed Limit\" points, read 2026-12-09.",
             "hgv": false
           },
           {
@@ -10763,7 +10781,14 @@
             "spoken": "Passing Oak Grove"
           }
         ],
-        "restrictions": [],
+        "restrictions": [
+          {
+            "at_mi": 84.9,
+            "kind": "low_clearance",
+            "source": "OpenStreetMap reading, not confirmed by agency data: a railroad bridge, which the NBI does not inventory. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 11.67
+          }
+        ],
         "lane_segments": [
           {
             "start_mi": 1.1,
@@ -17120,7 +17145,7 @@
           {
             "at_mi": 0.7,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: a railroad bridge, which the NBI does not inventory. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 11.67
           }
         ],
@@ -31383,7 +31408,24 @@
             "to_mi": 188.05
           }
         ],
-        "restrictions": [],
+        "restrictions": [
+          {
+            "at_mi": 184.4,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 29-6411, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 15.58,
+            "agency_record": "29-6411",
+            "agency_feet": 15.75
+          },
+          {
+            "at_mi": 189.6,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 29-6610, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 15.08,
+            "agency_record": "29-6610",
+            "agency_feet": 15.16
+          }
+        ],
         "lane_segments": [
           {
             "start_mi": 5.4,
@@ -39424,14 +39466,18 @@
           {
             "at_mi": 172.6,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
-            "feet": 15.17
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 29-153, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 15.17,
+            "agency_record": "29-153",
+            "agency_feet": 15.26
           },
           {
             "at_mi": 173.5,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
-            "feet": 15.67
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 29-476, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 15.67,
+            "agency_record": "29-476",
+            "agency_feet": 15.91
           }
         ],
         "landmarks": [
@@ -46133,6 +46179,36 @@
             "hgv": false
           },
           {
+            "at_mi": 45.65,
+            "mph": 35,
+            "source": "Agency read: Illinois Department of Transportation (IDOT), Illinois Highway System File (IRIS), HWY2025, one record per inventory section, both directions, read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 45.85,
+            "mph": 30,
+            "source": "Agency read: Illinois Department of Transportation (IDOT), Illinois Highway System File (IRIS), HWY2025, one record per inventory section, both directions, read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 46.15,
+            "mph": 35,
+            "source": "Agency read: Illinois Department of Transportation (IDOT), Illinois Highway System File (IRIS), HWY2025, one record per inventory section, both directions, read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 46.35,
+            "mph": 45,
+            "source": "Agency read: Illinois Department of Transportation (IDOT), Illinois Highway System File (IRIS), HWY2025, one record per inventory section, both directions, read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 47.05,
+            "mph": 55,
+            "source": "Agency read: Illinois Department of Transportation (IDOT), Illinois Highway System File (IRIS), HWY2025, one record per inventory section, both directions, read 2026-12-09.",
+            "hgv": false
+          },
+          {
             "at_mi": 52.9,
             "mph": 55,
             "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
@@ -47553,7 +47629,13 @@
           {
             "at_mi": 42.4,
             "mph": 45,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "Agency read: Iowa Department of Transportation, RAMS Road Network, Road Network (RAMS), divided roads as one record per direction (ROUTEID_DIRECTION), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 42.55,
+            "mph": 60,
+            "source": "Agency read: Iowa Department of Transportation, RAMS Road Network, Road Network (RAMS), divided roads as one record per direction (ROUTEID_DIRECTION), read 2026-12-09.",
             "hgv": false
           },
           {
@@ -48807,7 +48889,7 @@
           {
             "at_mi": 89.4,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "source": "OpenStreetMap reading, not confirmed by agency data: a railroad bridge, which the NBI does not inventory. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
             "feet": 14.08
           }
         ],
@@ -71503,14 +71585,7 @@
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. Local Geofabrik extract accessed 2026-06-23: https://www.openstreetmap.org/"
           }
         ],
-        "restrictions": [
-          {
-            "at_mi": 36.7,
-            "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from a local Geofabrik extract and snapped to checked-in route geometry, accessed 2026-06-23. https://www.openstreetmap.org/",
-            "feet": 14.25
-          }
-        ],
+        "restrictions": [],
         "lane_segments": [
           {
             "start_mi": 1.1,

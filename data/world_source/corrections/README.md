@@ -1,8 +1,123 @@
 # Map corrections ledgers
 
-Each file here pins what a check against an official source decided about
-an OpenStreetMap reading. A later map refresh reads OpenStreetMap again,
-then applies the ledger, so a checked value is not lost.
+Each file here pins what a check against the road's owner decided about a
+value in our copy of the map. A later map refresh reads OpenStreetMap again,
+then applies the ledger, so a checked value is not lost and a rejected
+reading does not come back.
+
+`docs/map-corrections.md` says how a wrong value is found and checked.
+This file says what a record holds. Each ledger has its own section.
+
+## speed_limits.jsonl
+
+One JSON record per line. Each record is one span of one leg, in the
+direction the leg is stored. Keep the file sorted by `leg`, then `from_mi`.
+Two records on one leg may not overlap.
+
+| Field | What it holds |
+|---|---|
+| `leg` | The leg, as `"from_id:to_id"`. |
+| `from_mi`, `to_mi` | Where the span starts and ends, in leg miles. The span covers `from_mi` up to, but not including, `to_mi`. |
+| `start`, `end` | `[lat, lon]` of the span's two ends. The command checks that each sits within 150 m of the leg's road at its mile. |
+| `mph` | The limit, in mph. A multiple of 5. |
+| `kmh` | On a span in Canada only: the number on the sign. `mph` is then its reading rounded to 5, as the map carries it (100 km/h is 60, 90 is 55, 80 is 50, 70 is 45). |
+| `hgv` | `true` when the value is a truck limit. |
+| `kind` | `"read"` when the agency publishes the value. `"assumed"` when no agency does and the statute default stands in. |
+| `agency` | Who owns the road, for example "Arizona Department of Transportation (ADOT)". |
+| `dataset` | The layer or document the value came from. |
+| `url` | Where to find it. |
+| `date_read` | The day it was read, as `YYYY-MM-DD`. |
+| `replaced` | What the span replaced, each entry as it stood in the map: `at_mi`, `mph`, `kmh` if any, `hgv`, `source`. |
+| `origin` | `"audit"`, `"player report"` or `"refresh flag"`. |
+| `verdict` | `"corrected"`: our map was wrong and this value replaces it. `"rejected"`: a re-read offered another value and it was refused. Our value stays, and `replaced` holds the refused reading. `"confirmed"`: the agency reads the map's own number. The number stays, the posting's source becomes the agency reading, and `replaced` holds the rows as they stood. Only a `read` record can be confirmed. |
+| `note` | Optional. Anything a later reader needs: the road's name, a gap in the agency data, how old the data is. |
+
+A `read` record must have `agency`, `dataset`, `url` and `date_read`.
+
+### The source an applied posting carries
+
+The command writes each span into the map as one posting. Its `source`
+starts with one of two prefixes, then names the agency, the dataset and the
+day read:
+
+- `Agency read: ` for a `read` record.
+- `Assumed (statute default): ` for an `assumed` record.
+
+`osm-speed-limits` re-reads a leg with these postings like any other leg,
+then applies the ledger again.
+
+### Adding a record
+
+For many spans at once, `cargo tools speed-limit-corrections --draft FILE --out FILE` takes one line per span (the fields above without `start`, `end`, `replaced` and `verdict`), fills those four from the leg's road and the map as it stands, refuses any span that fails a check or changes nothing, and writes the whole ledger to the `--out` file for review. A span may carry `"verdict": "confirmed"` when the map already reads its number all the way: it is drafted as a confirmed record, and refused if it would change a number.
+
+By hand:
+
+1. Check the value against the agency that owns the road. Write down the
+   agency, the dataset, its link and the day you read it.
+2. Find the leg and the posting in `data/world_source/legs/`. Copy the
+   postings the span covers into `replaced`, as they stand.
+3. Take `start` and `end` from the leg's road at `from_mi` and `to_mi`. The
+   command prints the road's point when an end is more than 150 m off.
+4. Add the line in sorted order.
+5. Run `cargo tools speed-limit-corrections` and read what it would change.
+6. Run it with `--write`. Then run `cargo tools index-world --check`.
+
+The command refuses the whole run, and writes nothing, when a record names
+a leg that does not exist, an end is off the road, two records overlap, a
+car value would cover a truck limit, or a `read` record lacks its agency,
+dataset, link or date.
+
+## restrictions.jsonl
+
+One JSON record per line, one OpenStreetMap low clearance or weight limit
+reading each, sorted by leg, then mile. `cargo tools osm-restrictions` reads it
+on every run.
+
+- `confirmed`: an agency record at that place agrees. The reading is written,
+  with the agency record beside it.
+- `rejected`: the low structure is over another road (`reason: "wrong road"`),
+  or the agency has no structure there with a value near the reading
+  (`reason: "no structure"`). The reading is not written. The tool skips it on
+  later runs and prints it.
+- `not checked`: the agency checked does not keep this kind of structure, so
+  nothing could confirm or reject it. A railroad bridge is not in the National
+  Bridge Inventory, and a road weight class is not a bridge posting. The
+  reading is written as an OpenStreetMap reading, with the reason.
+
+A United States reading with no record here is not written. The tool lists it
+as needing a verdict. Canadian readings are written as OpenStreetMap readings
+that no agency data confirmed.
+
+### Fields
+
+- `leg`: `from_id:to_id`, in the leg's stored direction.
+- `at_mi`: the reading's mile on the leg when it was checked.
+- `at`: `[lat, lon]` of the middle of the tagged way. A reading matches a
+  record when it is on the same leg (either direction), has the same kind and
+  value, and its way lies within 120 m of this point.
+- `kind`: `low_clearance` or `weight_limit`.
+- `feet` or `tons`: the posted value OpenStreetMap gives. A driver obeys the
+  sign, so this is the value the map keeps.
+- `osm_way`: the OpenStreetMap way id that carried the tag.
+- `verdict`: `confirmed`, `rejected` or `not checked`.
+- `reason`: required for `rejected` and `not checked`.
+- `agency`, `dataset`, `url`, `date_read`: what was checked, and when.
+- `record`: the agency record. For the National Bridge Inventory: `structure`
+  (state code and structure number), `feet` (Item 54B under the bridge, or
+  Item 10 or 53 on it, converted from metres), `where` (`under` or `on`),
+  `carried` (Item 7), `over` (Item 6A), `off_m` (distance from the tagged way),
+  and `national_network` (Item 110). A weight record gives `posting_status`
+  (Item 41) and `tons` (the Item 64 operating rating, not the posted value).
+- `origin`: `audit` for the 2026-12-09 check.
+- `note`: free text, optional.
+
+### Adding a record
+
+1. Run `cargo tools osm-restrictions --pbf FILE --report readings.jsonl`. It
+   lists each reading that needs a verdict.
+2. Check the reading against the owner's data and write one line here.
+3. Run the tool again with `--write`. Then run `cargo tools index-world`
+   and `cargo tools index-world --check`.
 
 ## landmark_names.jsonl
 
@@ -27,4 +142,5 @@ the name, the record matches nothing and can be removed.
 
 1. Check the name against the official gazetteer.
 2. Write one line here.
-3. Run `cargo tools osm-water` with `--write`, then re-index and re-bake.
+3. Run `cargo tools osm-water` with `--write`, then run
+   `cargo tools index-world` and `cargo tools index-world --check`.

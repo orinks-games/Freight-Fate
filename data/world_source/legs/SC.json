@@ -2676,8 +2676,14 @@
           },
           {
             "at_mi": 58.5,
+            "mph": 60,
+            "source": "Agency read: South Carolina Department of Transportation (SCDOT) sign inventory (ITMS), SpeedLimitsMay2023 (GeoJSON, owner PridgenSM_SCDOT): \"Statewide speed limits exported from ITMS in May 2023\". Points, one per regulatory sign. Cross-check: SCDOT Speed_Limits_Highways_(1) segments, https://services1.arcgis.com/VaY7cY9pvUYUP1Lf/arcgis/rest/services/Speed_Limits_Highways_(1)/FeatureServer/0 (field Regulatory, 2019 item, data edited 2021-03-17), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 63.38,
             "mph": 45,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "Agency read: South Carolina Department of Transportation (SCDOT) sign inventory (ITMS), SpeedLimitsMay2023 (GeoJSON, owner PridgenSM_SCDOT): \"Statewide speed limits exported from ITMS in May 2023\". Points, one per regulatory sign. Cross-check: SCDOT Speed_Limits_Highways_(1) segments, https://services1.arcgis.com/VaY7cY9pvUYUP1Lf/arcgis/rest/services/Speed_Limits_Highways_(1)/FeatureServer/0 (field Regulatory, 2019 item, data edited 2021-03-17), read 2026-12-09.",
             "hgv": false
           },
           {
@@ -2719,7 +2725,37 @@
           {
             "at_mi": 91.2,
             "mph": 35,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "Agency read: South Carolina Department of Transportation (SCDOT) sign inventory (ITMS), SpeedLimitsMay2023 (GeoJSON, owner PridgenSM_SCDOT): \"Statewide speed limits exported from ITMS in May 2023\". Points, one per regulatory sign. Cross-check: SCDOT Speed_Limits_Highways_(1) segments, https://services1.arcgis.com/VaY7cY9pvUYUP1Lf/arcgis/rest/services/Speed_Limits_Highways_(1)/FeatureServer/0 (field Regulatory, 2019 item, data edited 2021-03-17), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 92.08,
+            "mph": 45,
+            "source": "Agency read: South Carolina Department of Transportation (SCDOT) sign inventory (ITMS), SpeedLimitsMay2023 (GeoJSON, owner PridgenSM_SCDOT): \"Statewide speed limits exported from ITMS in May 2023\". Points, one per regulatory sign. Cross-check: SCDOT Speed_Limits_Highways_(1) segments, https://services1.arcgis.com/VaY7cY9pvUYUP1Lf/arcgis/rest/services/Speed_Limits_Highways_(1)/FeatureServer/0 (field Regulatory, 2019 item, data edited 2021-03-17), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 92.83,
+            "mph": 55,
+            "source": "Agency read: South Carolina Department of Transportation (SCDOT) sign inventory (ITMS), SpeedLimitsMay2023 (GeoJSON, owner PridgenSM_SCDOT): \"Statewide speed limits exported from ITMS in May 2023\". Points, one per regulatory sign. Cross-check: SCDOT Speed_Limits_Highways_(1) segments, https://services1.arcgis.com/VaY7cY9pvUYUP1Lf/arcgis/rest/services/Speed_Limits_Highways_(1)/FeatureServer/0 (field Regulatory, 2019 item, data edited 2021-03-17), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 94.33,
+            "mph": 45,
+            "source": "Agency read: South Carolina Department of Transportation (SCDOT) sign inventory (ITMS), SpeedLimitsMay2023 (GeoJSON, owner PridgenSM_SCDOT): \"Statewide speed limits exported from ITMS in May 2023\". Points, one per regulatory sign. Cross-check: SCDOT Speed_Limits_Highways_(1) segments, https://services1.arcgis.com/VaY7cY9pvUYUP1Lf/arcgis/rest/services/Speed_Limits_Highways_(1)/FeatureServer/0 (field Regulatory, 2019 item, data edited 2021-03-17), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 95.08,
+            "mph": 35,
+            "source": "Agency read: South Carolina Department of Transportation (SCDOT) sign inventory (ITMS), SpeedLimitsMay2023 (GeoJSON, owner PridgenSM_SCDOT): \"Statewide speed limits exported from ITMS in May 2023\". Points, one per regulatory sign. Cross-check: SCDOT Speed_Limits_Highways_(1) segments, https://services1.arcgis.com/VaY7cY9pvUYUP1Lf/arcgis/rest/services/Speed_Limits_Highways_(1)/FeatureServer/0 (field Regulatory, 2019 item, data edited 2021-03-17), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 95.58,
+            "mph": 55,
+            "source": "Agency read: South Carolina Department of Transportation (SCDOT) sign inventory (ITMS), SpeedLimitsMay2023 (GeoJSON, owner PridgenSM_SCDOT): \"Statewide speed limits exported from ITMS in May 2023\". Points, one per regulatory sign. Cross-check: SCDOT Speed_Limits_Highways_(1) segments, https://services1.arcgis.com/VaY7cY9pvUYUP1Lf/arcgis/rest/services/Speed_Limits_Highways_(1)/FeatureServer/0 (field Regulatory, 2019 item, data edited 2021-03-17), read 2026-12-09.",
             "hgv": false
           },
           {
@@ -2777,7 +2813,16 @@
             "miles": 112.0
           }
         ],
-        "restrictions": [],
+        "restrictions": [
+          {
+            "at_mi": 6.5,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 45-000000000004065, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 15.67,
+            "agency_record": "45-000000000004065",
+            "agency_feet": 16.24
+          }
+        ],
         "lane_segments": [
           {
             "start_mi": 2.48,
@@ -4190,7 +4235,19 @@
           {
             "at_mi": 72.6,
             "mph": 45,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "Agency read: South Carolina Department of Transportation (SCDOT) sign inventory (ITMS), SpeedLimitsMay2023 (GeoJSON, owner PridgenSM_SCDOT): \"Statewide speed limits exported from ITMS in May 2023\". Points, one per regulatory sign. Cross-check: SCDOT Speed_Limits_Highways_(1) segments, https://services1.arcgis.com/VaY7cY9pvUYUP1Lf/arcgis/rest/services/Speed_Limits_Highways_(1)/FeatureServer/0 (field Regulatory, 2019 item, data edited 2021-03-17), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 77.65,
+            "mph": 55,
+            "source": "Agency read: South Carolina Department of Transportation (SCDOT) sign inventory (ITMS), SpeedLimitsMay2023 (GeoJSON, owner PridgenSM_SCDOT): \"Statewide speed limits exported from ITMS in May 2023\". Points, one per regulatory sign. Cross-check: SCDOT Speed_Limits_Highways_(1) segments, https://services1.arcgis.com/VaY7cY9pvUYUP1Lf/arcgis/rest/services/Speed_Limits_Highways_(1)/FeatureServer/0 (field Regulatory, 2019 item, data edited 2021-03-17), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 79.62,
+            "mph": 45,
+            "source": "Agency read: South Carolina Department of Transportation (SCDOT) sign inventory (ITMS), SpeedLimitsMay2023 (GeoJSON, owner PridgenSM_SCDOT): \"Statewide speed limits exported from ITMS in May 2023\". Points, one per regulatory sign. Cross-check: SCDOT Speed_Limits_Highways_(1) segments, https://services1.arcgis.com/VaY7cY9pvUYUP1Lf/arcgis/rest/services/Speed_Limits_Highways_(1)/FeatureServer/0 (field Regulatory, 2019 item, data edited 2021-03-17), read 2026-12-09.",
             "hgv": false
           },
           {
@@ -4202,7 +4259,13 @@
           {
             "at_mi": 82.3,
             "mph": 45,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "Agency read: South Carolina Department of Transportation (SCDOT) sign inventory (ITMS), SpeedLimitsMay2023 (GeoJSON, owner PridgenSM_SCDOT): \"Statewide speed limits exported from ITMS in May 2023\". Points, one per regulatory sign. Cross-check: SCDOT Speed_Limits_Highways_(1) segments, https://services1.arcgis.com/VaY7cY9pvUYUP1Lf/arcgis/rest/services/Speed_Limits_Highways_(1)/FeatureServer/0 (field Regulatory, 2019 item, data edited 2021-03-17), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 83.84,
+            "mph": 55,
+            "source": "Agency read: South Carolina Department of Transportation (SCDOT) sign inventory (ITMS), SpeedLimitsMay2023 (GeoJSON, owner PridgenSM_SCDOT): \"Statewide speed limits exported from ITMS in May 2023\". Points, one per regulatory sign. Cross-check: SCDOT Speed_Limits_Highways_(1) segments, https://services1.arcgis.com/VaY7cY9pvUYUP1Lf/arcgis/rest/services/Speed_Limits_Highways_(1)/FeatureServer/0 (field Regulatory, 2019 item, data edited 2021-03-17), read 2026-12-09.",
             "hgv": false
           },
           {
@@ -7345,8 +7408,10 @@
           {
             "at_mi": 6.6,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
-            "feet": 15.67
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 45-000000000004065, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 15.67,
+            "agency_record": "45-000000000004065",
+            "agency_feet": 16.24
           }
         ],
         "landmarks": [
@@ -9893,7 +9958,32 @@
             "spoken": "Passing Isle of Palms"
           }
         ],
-        "restrictions": [],
+        "restrictions": [
+          {
+            "at_mi": 5.1,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 45-000000000003023, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.67,
+            "agency_record": "45-000000000003023",
+            "agency_feet": 14.83
+          },
+          {
+            "at_mi": 48.8,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 45-000000000003436, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 16.0,
+            "agency_record": "45-000000000003436",
+            "agency_feet": 16.17
+          },
+          {
+            "at_mi": 109.4,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 45-000000000004065, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 15.67,
+            "agency_record": "45-000000000004065",
+            "agency_feet": 16.24
+          }
+        ],
         "lane_segments": [
           {
             "start_mi": 0.0,
@@ -14732,7 +14822,16 @@
             "spoken": "Passing Talahi Island"
           }
         ],
-        "restrictions": [],
+        "restrictions": [
+          {
+            "at_mi": 5.1,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 45-000000000003023, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.67,
+            "agency_record": "45-000000000003023",
+            "agency_feet": 14.83
+          }
+        ],
         "lane_segments": [
           {
             "start_mi": 0.0,
@@ -16987,7 +17086,14 @@
             "miles": 93.0
           }
         ],
-        "restrictions": [],
+        "restrictions": [
+          {
+            "at_mi": 91.3,
+            "kind": "low_clearance",
+            "source": "OpenStreetMap reading, not confirmed by agency data: a railroad bridge, which the NBI does not inventory. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 13.67
+          }
+        ],
         "lane_segments": [
           {
             "start_mi": 0.0,
@@ -18812,7 +18918,14 @@
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-10-19: https://www.openstreetmap.org/"
           }
         ],
-        "restrictions": [],
+        "restrictions": [
+          {
+            "at_mi": 0.2,
+            "kind": "low_clearance",
+            "source": "OpenStreetMap reading, not confirmed by agency data: a railroad bridge, which the NBI does not inventory. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 13.67
+          }
+        ],
         "lane_segments": [
           {
             "start_mi": 0.0,
@@ -23650,7 +23763,16 @@
             "spoken": "Passing North Decatur"
           }
         ],
-        "restrictions": [],
+        "restrictions": [
+          {
+            "at_mi": 38.1,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 45-000000000003802, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 15.67,
+            "agency_record": "45-000000000003802",
+            "agency_feet": 16.5
+          }
+        ],
         "lane_segments": [
           {
             "start_mi": 0.0,
@@ -29495,7 +29617,20 @@
             "hgv": false
           }
         ],
-        "restrictions": [],
+        "restrictions": [
+          {
+            "at_mi": 73.3,
+            "kind": "weight_limit",
+            "source": "OpenStreetMap reading, not confirmed by agency data: a road weight limit, not a bridge posting; the state's weight class list was not read. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "tons": 5.0
+          },
+          {
+            "at_mi": 73.9,
+            "kind": "weight_limit",
+            "source": "OpenStreetMap reading, not confirmed by agency data: a road weight limit, not a bridge posting; the state's weight class list was not read. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "tons": 5.0
+          }
+        ],
         "lane_segments": [
           {
             "start_mi": 3.19,
@@ -30924,7 +31059,24 @@
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-10-19: https://www.openstreetmap.org/"
           }
         ],
-        "restrictions": [],
+        "restrictions": [
+          {
+            "at_mi": 6.1,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 45-000000000002848, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.83,
+            "agency_record": "45-000000000002848",
+            "agency_feet": 14.8
+          },
+          {
+            "at_mi": 16.0,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 45-000000000003120, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 15.92,
+            "agency_record": "45-000000000003120",
+            "agency_feet": 15.98
+          }
+        ],
         "lane_segments": [
           {
             "start_mi": 1.1,
@@ -31983,7 +32135,14 @@
             "hgv": false
           }
         ],
-        "restrictions": [],
+        "restrictions": [
+          {
+            "at_mi": 44.1,
+            "kind": "low_clearance",
+            "source": "OpenStreetMap reading, not confirmed by agency data: a railroad bridge, which the NBI does not inventory. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.67
+          }
+        ],
         "lane_segments": [
           {
             "start_mi": 2.1,

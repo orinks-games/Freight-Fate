@@ -2353,14 +2353,7 @@
             "source": "OpenStreetMap lanes tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
           }
         ],
-        "restrictions": [
-          {
-            "at_mi": 21.4,
-            "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
-            "feet": 14.17
-          }
-        ],
+        "restrictions": [],
         "landmarks": [
           {
             "name": "Walnut Hill",
@@ -31282,7 +31275,19 @@
           {
             "at_mi": 60.0,
             "mph": 40,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "Agency read: Tennessee Department of Transportation (TDOT), TRIMS Road Geometrics, Road Geometrics layer 0, read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 61.77,
+            "mph": 45,
+            "source": "Agency read: Tennessee Department of Transportation (TDOT), TRIMS Road Geometrics, Road Geometrics layer 0, read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 63.92,
+            "mph": 55,
+            "source": "Agency read: Tennessee Department of Transportation (TDOT), TRIMS Road Geometrics, Road Geometrics layer 0, read 2026-12-09.",
             "hgv": false
           },
           {
@@ -36748,7 +36753,22 @@
             "hgv": false
           }
         ],
-        "restrictions": [],
+        "restrictions": [
+          {
+            "at_mi": 129.1,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 47-19I00400069, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.0,
+            "agency_record": "47-19I00400069",
+            "agency_feet": 14.24
+          },
+          {
+            "at_mi": 129.2,
+            "kind": "weight_limit",
+            "source": "OpenStreetMap reading, not confirmed by agency data: a road weight limit, not a bridge posting; the state's weight class list was not read. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "tons": 13.0
+          }
+        ],
         "lane_segments": [
           {
             "start_mi": 1.1,
@@ -39798,7 +39818,43 @@
           {
             "at_mi": 1.0,
             "mph": 45,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "Agency read: Tennessee Department of Transportation (TDOT), TRIMS Road Geometrics, Road Geometrics layer 0, read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 5.33,
+            "mph": 55,
+            "source": "Agency read: Tennessee Department of Transportation (TDOT), TRIMS Road Geometrics, Road Geometrics layer 0, read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 7.72,
+            "mph": 45,
+            "source": "Agency read: Tennessee Department of Transportation (TDOT), TRIMS Road Geometrics, Road Geometrics layer 0, read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 7.78,
+            "mph": 65,
+            "source": "Agency read: Tennessee Department of Transportation (TDOT), TRIMS Road Geometrics, Road Geometrics layer 0, read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 9.88,
+            "mph": 55,
+            "source": "Agency read: Tennessee Department of Transportation (TDOT), TRIMS Road Geometrics, Road Geometrics layer 0, read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 10.82,
+            "mph": 45,
+            "source": "Agency read: Tennessee Department of Transportation (TDOT), TRIMS Road Geometrics, Road Geometrics layer 0, read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 11.72,
+            "mph": 55,
+            "source": "Agency read: Tennessee Department of Transportation (TDOT), TRIMS Road Geometrics, Road Geometrics layer 0, read 2026-12-09.",
             "hgv": false
           },
           {
@@ -39822,7 +39878,43 @@
           {
             "at_mi": 38.9,
             "mph": 45,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "Agency read: Tennessee Department of Transportation (TDOT), TRIMS Road Geometrics, Road Geometrics layer 0, read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 39.98,
+            "mph": 50,
+            "source": "Agency read: Tennessee Department of Transportation (TDOT), TRIMS Road Geometrics, Road Geometrics layer 0, read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 40.23,
+            "mph": 55,
+            "source": "Agency read: Tennessee Department of Transportation (TDOT), TRIMS Road Geometrics, Road Geometrics layer 0, read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 40.48,
+            "mph": 65,
+            "source": "Agency read: Tennessee Department of Transportation (TDOT), TRIMS Road Geometrics, Road Geometrics layer 0, read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 43.88,
+            "mph": 55,
+            "source": "Agency read: Tennessee Department of Transportation (TDOT), TRIMS Road Geometrics, Road Geometrics layer 0, read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 44.33,
+            "mph": 45,
+            "source": "Agency read: Tennessee Department of Transportation (TDOT), TRIMS Road Geometrics, Road Geometrics layer 0, read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 46.17,
+            "mph": 55,
+            "source": "Agency read: Tennessee Department of Transportation (TDOT), TRIMS Road Geometrics, Road Geometrics layer 0, read 2026-12-09.",
             "hgv": false
           },
           {
@@ -42080,14 +42172,7 @@
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-10-19: https://www.openstreetmap.org/"
           }
         ],
-        "restrictions": [
-          {
-            "at_mi": 51.3,
-            "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from a local Geofabrik extract and snapped to checked-in route geometry, accessed 2026-06-23. https://www.openstreetmap.org/",
-            "feet": 13.83
-          }
-        ],
+        "restrictions": [],
         "lane_segments": [
           {
             "start_mi": 0.8,
@@ -72996,7 +73081,22 @@
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-10-19: https://www.openstreetmap.org/"
           }
         ],
-        "restrictions": [],
+        "restrictions": [
+          {
+            "at_mi": 211.1,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 47-19I00400069, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.0,
+            "agency_record": "47-19I00400069",
+            "agency_feet": 14.24
+          },
+          {
+            "at_mi": 211.1,
+            "kind": "weight_limit",
+            "source": "OpenStreetMap reading, not confirmed by agency data: a road weight limit, not a bridge posting; the state's weight class list was not read. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "tons": 13.0
+          }
+        ],
         "lane_segments": [
           {
             "start_mi": 3.9,
@@ -77764,7 +77864,46 @@
             "spoken": "Passing East Carondelet"
           }
         ],
-        "restrictions": [],
+        "restrictions": [
+          {
+            "at_mi": 276.4,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 29-673, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 15.08,
+            "agency_record": "29-673",
+            "agency_feet": 15.09
+          },
+          {
+            "at_mi": 277.6,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 29-868, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.83,
+            "agency_record": "29-868",
+            "agency_feet": 14.99
+          },
+          {
+            "at_mi": 278.0,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 29-33134, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 16.0,
+            "agency_record": "29-33134",
+            "agency_feet": 16.17
+          },
+          {
+            "at_mi": 282.4,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 29-891, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.5,
+            "agency_record": "29-891",
+            "agency_feet": 14.67
+          },
+          {
+            "at_mi": 283.9,
+            "kind": "low_clearance",
+            "source": "OpenStreetMap reading, not confirmed by agency data: a railroad bridge, which the NBI does not inventory. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 13.67
+          }
+        ],
         "lane_segments": [
           {
             "start_mi": 0.5,
@@ -85138,14 +85277,7 @@
             "spoken": "Passing Madison"
           }
         ],
-        "restrictions": [
-          {
-            "at_mi": 1.0,
-            "kind": "weight_limit",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from a local Geofabrik extract and snapped to checked-in route geometry, accessed 2026-06-23. https://www.openstreetmap.org/",
-            "tons": 28.0
-          }
-        ],
+        "restrictions": [],
         "lane_segments": [
           {
             "start_mi": 0.3,
@@ -90253,7 +90385,16 @@
             "spoken": "Passing East Point"
           }
         ],
-        "restrictions": [],
+        "restrictions": [
+          {
+            "at_mi": 1.1,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 47-19I00400075, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.0,
+            "agency_record": "47-19I00400075",
+            "agency_feet": 15.03
+          }
+        ],
         "lane_segments": [
           {
             "start_mi": 1.2,

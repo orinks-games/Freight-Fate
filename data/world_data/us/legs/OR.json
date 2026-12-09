@@ -8912,7 +8912,13 @@
           {
             "at_mi": 75.5,
             "mph": 45,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "Agency read: Oregon Department of Transportation (ODOT), TransGIS, TransGIS catalog layer 158 Posted Speed, read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 76.17,
+            "mph": 55,
+            "source": "Agency read: Oregon Department of Transportation (ODOT), TransGIS, TransGIS catalog layer 158 Posted Speed, read 2026-12-09.",
             "hgv": false
           },
           {
@@ -14157,7 +14163,13 @@
           {
             "at_mi": 45.9,
             "mph": 45,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "Agency read: Oregon Department of Transportation (ODOT), TransGIS, TransGIS catalog layer 158 Posted Speed, read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 46.17,
+            "mph": 55,
+            "source": "Agency read: Oregon Department of Transportation (ODOT), TransGIS, TransGIS catalog layer 158 Posted Speed, read 2026-12-09.",
             "hgv": false
           },
           {
@@ -16354,14 +16366,7 @@
             "source": "OpenStreetMap lanes tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; total per the OSM lanes semantics (directional on oneway carriageways). ODbL, (c) OpenStreetMap contributors."
           }
         ],
-        "restrictions": [
-          {
-            "at_mi": 27.5,
-            "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
-            "feet": 14.5
-          }
-        ],
+        "restrictions": [],
         "landmarks": [
           {
             "name": "Haynes Inlet",
@@ -18338,7 +18343,13 @@
           {
             "at_mi": 45.7,
             "mph": 45,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "Agency read: Oregon Department of Transportation (ODOT), TransGIS, TransGIS catalog layer 158 Posted Speed, read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 45.92,
+            "mph": 55,
+            "source": "Agency read: Oregon Department of Transportation (ODOT), TransGIS, TransGIS catalog layer 158 Posted Speed, read 2026-12-09.",
             "hgv": false
           },
           {
@@ -23100,8 +23111,10 @@
           {
             "at_mi": 109.9,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
-            "feet": 14.75
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 41-08589 614 00005, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.75,
+            "agency_record": "41-08589 614 00005",
+            "agency_feet": 14.99
           }
         ],
         "lane_segments": [
@@ -40651,7 +40664,16 @@
             "hgv": false
           }
         ],
-        "restrictions": [],
+        "restrictions": [
+          {
+            "at_mi": 101.8,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Tunnel Inventory (NTAD, compiled 2025-09-02), structure 41-02247, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.0,
+            "agency_record": "41-02247",
+            "agency_feet": 14.3
+          }
+        ],
         "lane_segments": [
           {
             "start_mi": 0.0,
@@ -53658,8 +53680,10 @@
           {
             "at_mi": 2.9,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and snapped to the archived route geometry. https://www.openstreetmap.org/",
-            "feet": 14.75
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 41-08589 614 00005, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.75,
+            "agency_record": "41-08589 614 00005",
+            "agency_feet": 14.99
           }
         ],
         "lane_segments": [
@@ -64443,7 +64467,48 @@
             ]
           }
         ],
-        "restrictions": [],
+        "restrictions": [
+          {
+            "at_mi": 2.9,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 41-08589 614 00005, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.75,
+            "agency_record": "41-08589 614 00005",
+            "agency_feet": 14.99
+          },
+          {
+            "at_mi": 79.3,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 53-0004485A0000000, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 15.0,
+            "agency_record": "53-0004485A0000000",
+            "agency_feet": 15.26
+          },
+          {
+            "at_mi": 134.8,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 53-0005394A0000000, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 15.0,
+            "agency_record": "53-0005394A0000000",
+            "agency_feet": 14.76
+          },
+          {
+            "at_mi": 140.6,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 53-0005523A0000000, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.67,
+            "agency_record": "53-0005523A0000000",
+            "agency_feet": 14.93
+          },
+          {
+            "at_mi": 142.6,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 53-0005523C0000000, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 15.0,
+            "agency_record": "53-0005523C0000000",
+            "agency_feet": 14.76
+          }
+        ],
         "lane_segments": [
           {
             "start_mi": 0.6,
@@ -67444,7 +67509,16 @@
             "hgv": true
           }
         ],
-        "restrictions": [],
+        "restrictions": [
+          {
+            "at_mi": 2.8,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 41-08589 614 00005, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.75,
+            "agency_record": "41-08589 614 00005",
+            "agency_feet": 14.99
+          }
+        ],
         "lane_segments": [
           {
             "start_mi": 0.6,
@@ -74179,8 +74253,50 @@
           },
           {
             "at_mi": 50.0,
+            "mph": 55,
+            "source": "Agency read: Oregon Department of Transportation (ODOT), TransGIS, TransGIS catalog layer 158 Posted Speed, read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 51.88,
             "mph": 40,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "Agency read: Oregon Department of Transportation (ODOT), TransGIS, TransGIS catalog layer 158 Posted Speed, read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 52.62,
+            "mph": 45,
+            "source": "Agency read: Oregon Department of Transportation (ODOT), TransGIS, TransGIS catalog layer 158 Posted Speed, read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 53.27,
+            "mph": 55,
+            "source": "Agency read: Oregon Department of Transportation (ODOT), TransGIS, TransGIS catalog layer 158 Posted Speed, read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 56.23,
+            "mph": 50,
+            "source": "Agency read: Oregon Department of Transportation (ODOT), TransGIS, TransGIS catalog layer 158 Posted Speed, read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 56.48,
+            "mph": 40,
+            "source": "Agency read: Oregon Department of Transportation (ODOT), TransGIS, TransGIS catalog layer 158 Posted Speed, read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 57.17,
+            "mph": 50,
+            "source": "Agency read: Oregon Department of Transportation (ODOT), TransGIS, TransGIS catalog layer 158 Posted Speed, read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 57.77,
+            "mph": 55,
+            "source": "Agency read: Oregon Department of Transportation (ODOT), TransGIS, TransGIS catalog layer 158 Posted Speed, read 2026-12-09.",
             "hgv": false
           },
           {

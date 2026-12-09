@@ -1424,7 +1424,25 @@
           {
             "at_mi": 3.6,
             "mph": 45,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "Agency read: New Mexico Department of Transportation (NMDOT), HPMS2025 (2025 submittal of 2024 data); Sign: 2024 LiDAR Data Collection (R2-1 signs), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 4.03,
+            "mph": 55,
+            "source": "Agency read: New Mexico Department of Transportation (NMDOT), HPMS2025 (2025 submittal of 2024 data); Sign: 2024 LiDAR Data Collection (R2-1 signs), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 7.88,
+            "mph": 65,
+            "source": "Agency read: New Mexico Department of Transportation (NMDOT), HPMS2025 (2025 submittal of 2024 data); Sign: 2024 LiDAR Data Collection (R2-1 signs), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 11.88,
+            "mph": 75,
+            "source": "Agency read: New Mexico Department of Transportation (NMDOT), HPMS2025 (2025 submittal of 2024 data); Sign: 2024 LiDAR Data Collection (R2-1 signs), read 2026-12-09.",
             "hgv": false
           },
           {
@@ -10282,10 +10300,12 @@
         ],
         "restrictions": [
           {
-            "at_mi": 2.1,
+            "at_mi": 2.2,
             "kind": "low_clearance",
-            "source": "OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from a local Geofabrik extract and snapped to checked-in route geometry, accessed 2026-06-23. https://www.openstreetmap.org/",
-            "feet": 15.92
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 35-000000000006475, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 15.92,
+            "agency_record": "35-000000000006475",
+            "agency_feet": 15.49
           }
         ],
         "landmarks": [
@@ -17046,7 +17066,16 @@
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-10-19: https://www.openstreetmap.org/"
           }
         ],
-        "restrictions": [],
+        "restrictions": [
+          {
+            "at_mi": 44.6,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 35-000000000007177, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 15.75,
+            "agency_record": "35-000000000007177",
+            "agency_feet": 15.91
+          }
+        ],
         "lane_segments": [
           {
             "start_mi": 1.1,
@@ -22434,7 +22463,19 @@
           {
             "at_mi": 20.1,
             "mph": 45,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "Agency read: New Mexico Department of Transportation (NMDOT), HPMS2025 (2025 submittal of 2024 data); Sign: 2024 LiDAR Data Collection (R2-1 signs), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 20.57,
+            "mph": 55,
+            "source": "Agency read: New Mexico Department of Transportation (NMDOT), HPMS2025 (2025 submittal of 2024 data); Sign: 2024 LiDAR Data Collection (R2-1 signs), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 20.82,
+            "mph": 70,
+            "source": "Agency read: New Mexico Department of Transportation (NMDOT), HPMS2025 (2025 submittal of 2024 data); Sign: 2024 LiDAR Data Collection (R2-1 signs), read 2026-12-09.",
             "hgv": false
           },
           {
@@ -23547,7 +23588,13 @@
           {
             "at_mi": 17.1,
             "mph": 40,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "Agency read: New Mexico Department of Transportation (NMDOT), HPMS2025 (2025 submittal of 2024 data); Sign: 2024 LiDAR Data Collection (R2-1 signs), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 17.52,
+            "mph": 55,
+            "source": "Agency read: New Mexico Department of Transportation (NMDOT), HPMS2025 (2025 submittal of 2024 data); Sign: 2024 LiDAR Data Collection (R2-1 signs), read 2026-12-09.",
             "hgv": false
           },
           {
@@ -25108,7 +25155,13 @@
           {
             "at_mi": 17.1,
             "mph": 40,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "Agency read: New Mexico Department of Transportation (NMDOT), HPMS2025 (2025 submittal of 2024 data); Sign: 2024 LiDAR Data Collection (R2-1 signs), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 17.57,
+            "mph": 55,
+            "source": "Agency read: New Mexico Department of Transportation (NMDOT), HPMS2025 (2025 submittal of 2024 data); Sign: 2024 LiDAR Data Collection (R2-1 signs), read 2026-12-09.",
             "hgv": false
           },
           {
@@ -26396,7 +26449,19 @@
           {
             "at_mi": 20.1,
             "mph": 45,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "Agency read: New Mexico Department of Transportation (NMDOT), HPMS2025 (2025 submittal of 2024 data); Sign: 2024 LiDAR Data Collection (R2-1 signs), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 20.62,
+            "mph": 55,
+            "source": "Agency read: New Mexico Department of Transportation (NMDOT), HPMS2025 (2025 submittal of 2024 data); Sign: 2024 LiDAR Data Collection (R2-1 signs), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 20.92,
+            "mph": 70,
+            "source": "Agency read: New Mexico Department of Transportation (NMDOT), HPMS2025 (2025 submittal of 2024 data); Sign: 2024 LiDAR Data Collection (R2-1 signs), read 2026-12-09.",
             "hgv": false
           },
           {
@@ -27407,7 +27472,16 @@
             "source": "Computed from OSRM route geometry and public U.S. state boundary GeoJSON."
           }
         ],
-        "restrictions": [],
+        "restrictions": [
+          {
+            "at_mi": 87.9,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 48-041910016808066, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.08,
+            "agency_record": "48-041910016808066",
+            "agency_feet": 14.99
+          }
+        ],
         "landmarks": [
           {
             "name": "Texico",
@@ -28034,8 +28108,32 @@
           },
           {
             "at_mi": 107.6,
-            "mph": 40,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "mph": 45,
+            "source": "Agency read: New Mexico Department of Transportation (NMDOT), HPMS2025 (2025 submittal of 2024 data); Sign: 2024 LiDAR Data Collection (R2-1 signs), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 108.88,
+            "mph": 55,
+            "source": "Agency read: New Mexico Department of Transportation (NMDOT), HPMS2025 (2025 submittal of 2024 data); Sign: 2024 LiDAR Data Collection (R2-1 signs), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 108.93,
+            "mph": 65,
+            "source": "Agency read: New Mexico Department of Transportation (NMDOT), HPMS2025 (2025 submittal of 2024 data); Sign: 2024 LiDAR Data Collection (R2-1 signs), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 120.83,
+            "mph": 55,
+            "source": "Agency read: New Mexico Department of Transportation (NMDOT), HPMS2025 (2025 submittal of 2024 data); Sign: 2024 LiDAR Data Collection (R2-1 signs), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 122.23,
+            "mph": 50,
+            "source": "Agency read: New Mexico Department of Transportation (NMDOT), HPMS2025 (2025 submittal of 2024 data); Sign: 2024 LiDAR Data Collection (R2-1 signs), read 2026-12-09.",
             "hgv": false
           },
           {
@@ -33513,7 +33611,49 @@
           {
             "at_mi": 62.8,
             "mph": 45,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "Agency read: New Mexico Department of Transportation (NMDOT), HPMS2025 (2025 submittal of 2024 data); Sign: 2024 LiDAR Data Collection (R2-1 signs), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 63.32,
+            "mph": 65,
+            "source": "Agency read: New Mexico Department of Transportation (NMDOT), HPMS2025 (2025 submittal of 2024 data); Sign: 2024 LiDAR Data Collection (R2-1 signs), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 72.08,
+            "mph": 55,
+            "source": "Agency read: New Mexico Department of Transportation (NMDOT), HPMS2025 (2025 submittal of 2024 data); Sign: 2024 LiDAR Data Collection (R2-1 signs), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 73.38,
+            "mph": 65,
+            "source": "Agency read: New Mexico Department of Transportation (NMDOT), HPMS2025 (2025 submittal of 2024 data); Sign: 2024 LiDAR Data Collection (R2-1 signs), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 77.53,
+            "mph": 55,
+            "source": "Agency read: New Mexico Department of Transportation (NMDOT), HPMS2025 (2025 submittal of 2024 data); Sign: 2024 LiDAR Data Collection (R2-1 signs), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 77.78,
+            "mph": 65,
+            "source": "Agency read: New Mexico Department of Transportation (NMDOT), HPMS2025 (2025 submittal of 2024 data); Sign: 2024 LiDAR Data Collection (R2-1 signs), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 77.88,
+            "mph": 55,
+            "source": "Agency read: New Mexico Department of Transportation (NMDOT), HPMS2025 (2025 submittal of 2024 data); Sign: 2024 LiDAR Data Collection (R2-1 signs), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 77.98,
+            "mph": 45,
+            "source": "Agency read: New Mexico Department of Transportation (NMDOT), HPMS2025 (2025 submittal of 2024 data); Sign: 2024 LiDAR Data Collection (R2-1 signs), read 2026-12-09.",
             "hgv": false
           },
           {
@@ -35832,7 +35972,37 @@
           {
             "at_mi": 29.9,
             "mph": 35,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "Agency read: Texas Department of Transportation (TxDOT), TPP Data Management, TxDOT_Speed_Limits (GRID extract), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 30.27,
+            "mph": 40,
+            "source": "Agency read: Texas Department of Transportation (TxDOT), TPP Data Management, TxDOT_Speed_Limits (GRID extract), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 30.77,
+            "mph": 50,
+            "source": "Agency read: Texas Department of Transportation (TxDOT), TPP Data Management, TxDOT_Speed_Limits (GRID extract), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 31.02,
+            "mph": 60,
+            "source": "Agency read: Texas Department of Transportation (TxDOT), TPP Data Management, TxDOT_Speed_Limits (GRID extract), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 31.42,
+            "mph": 70,
+            "source": "Agency read: Texas Department of Transportation (TxDOT), TPP Data Management, TxDOT_Speed_Limits (GRID extract), read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 31.62,
+            "mph": 75,
+            "source": "Agency read: Texas Department of Transportation (TxDOT), TPP Data Management, TxDOT_Speed_Limits (GRID extract), read 2026-12-09.",
             "hgv": false
           },
           {
@@ -35862,7 +36032,16 @@
             "hgv": false
           }
         ],
-        "restrictions": [],
+        "restrictions": [
+          {
+            "at_mi": 92.7,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 48-060690022901039, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 14.75,
+            "agency_record": "48-060690022901039",
+            "agency_feet": 14.93
+          }
+        ],
         "landmarks": [
           {
             "name": "Monument",
@@ -57715,7 +57894,16 @@
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. Local Geofabrik extract accessed 2026-06-23: https://www.openstreetmap.org/"
           }
         ],
-        "restrictions": [],
+        "restrictions": [
+          {
+            "at_mi": 60.0,
+            "kind": "low_clearance",
+            "source": "Agency read: FHWA National Bridge Inventory (NTAD, data as of 2025-06-20), structure 48-041800009003036, read 2026-12-09; the agency's measured value agrees with this OpenStreetMap reading within the ledger tolerance. OpenStreetMap maxheight/maxweight tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and snapped to the archived route geometry. https://www.openstreetmap.org/",
+            "feet": 15.42,
+            "agency_record": "48-041800009003036",
+            "agency_feet": 15.75
+          }
+        ],
         "lane_segments": [
           {
             "start_mi": 0.0,
