@@ -162,7 +162,7 @@ fn us_40_keeps_craig_and_steamboat_springs() {
 
 /// Routes through cities on US, state and Canadian highways, swept both
 /// ways beside `LONG_ROUTES`.
-const PASSED_ROUTES: &[(&str, &str)] = &[
+pub(crate) const PASSED_ROUTES: &[(&str, &str)] = &[
     ("springfield_mo_us", "muskogee_ok_us"),
     ("dallas_tx_us", "durant_ok_us"),
     ("joplin_mo_us", "atoka_ok_us"),
