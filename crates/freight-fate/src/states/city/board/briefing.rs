@@ -184,7 +184,7 @@ pub(super) fn hours_lines(ctx: &GameContext, job: &Job) -> Vec<String> {
         lines.push(restart);
     }
     lines.extend(night);
-    lines.push(p.hos.drive_time_summary(mode, false));
+    lines.push(p.hos.drive_time_summary(mode, true, false));
     // Where the co-driver is offered, before the rows turn up there: the
     // dock's own test, on the clock the loaded truck leaves with. A team
     // load says so in its deadline already.
@@ -306,9 +306,13 @@ pub(crate) fn departure_briefing(ctx: &GameContext, route: &Route, team: bool) -
     // Only what changes the plan: hours already out, the stop this run
     // needs, a tank short of the trip. Full hours and fuel are on H and F
     // (owner, 2026-11-04: "we only need the essential information").
-    let shift_over = limits(mode).is_some() && p.hos.shift_over_kind(mode).is_some();
+    let shift_over = matches!(
+        p.hos.hours_state(mode, true),
+        ff_core::sim::hos::HoursState::OutOfHours { limit, .. }
+            if limit != ff_core::sim::hos::HoursLimit::Break
+    );
     if shift_over {
-        parts.push(p.hos.drive_time_summary(mode, true));
+        parts.push(p.hos.drive_time_summary(mode, true, true));
     }
     if limits(mode).is_some() && !team && !shift_over {
         let plan = plan_hos(route.miles(), Some(route), Some(ctx.world), Some(&p.hos));

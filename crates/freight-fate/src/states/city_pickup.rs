@@ -1527,7 +1527,7 @@ impl Menu for PickupFacilityState {
         if is_doubles_cargo(self.job.cargo.key) {
             lines.push(format!(
                 "Doubles: two hook-ups and a walk-around of both trailers and the dolly, {} \
-                 extra minutes on duty",
+                 extra minutes of work",
                 fmt_f(doubles_hook_extra_min(self.job.cargo.key), 0)
             ));
         }

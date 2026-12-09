@@ -384,15 +384,17 @@ pub fn perform_shoulder_sleep(
     let mut parts = vec![if at_chain_checkpoint {
         format!(
             "{engine_off}You sleep poorly at the chain control, woken again and again by \
-             passing trucks. It is {}. Driving and duty clocks reset, but you are still tired.{}",
+             passing trucks. It is {}. {} You are still tired.{}",
             clock_text(driving.trip.local_hour()),
+            ff_core::sim::hos::hours_reset_text(&ctx.settings.hos_mode, false),
             after_clocks
         )
     } else {
         format!(
             "{engine_off}You sleep poorly on the shoulder, woken again and again by passing \
-             trucks. It is {}. Driving and duty clocks reset, but you are still tired.{}",
+             trucks. It is {}. {} You are still tired.{}",
             clock_text(driving.trip.local_hour()),
+            ff_core::sim::hos::hours_reset_text(&ctx.settings.hos_mode, false),
             after_clocks
         )
     }];

@@ -12,9 +12,11 @@ use crate::states::driving_core::{accrue_on_duty_fatigue, advance_rest_clock, ho
 pub const CHECK_CATTLE_MIN: f64 = 5.0;
 
 impl RestStopState {
-    pub(super) fn check_cattle_item(&self) -> MenuItem<Self> {
-        MenuItem::new("Check the cattle", |s: &mut Self, ctx| s.check_cattle(ctx))
-            .help("Walk the trailer and count the cattle on their feet. 5 minutes on duty.")
+    pub(super) fn check_cattle_item(&self, ctx: &GameContext) -> MenuItem<Self> {
+        MenuItem::new("Check the cattle", |s: &mut Self, ctx| s.check_cattle(ctx)).help(format!(
+            "Walk the trailer and count the cattle on their feet. {}",
+            ff_core::sim::hos::work_minutes_sentence(&ctx.settings.hos_mode, CHECK_CATTLE_MIN)
+        ))
     }
 
     fn check_cattle(&mut self, ctx: &mut GameContext) {

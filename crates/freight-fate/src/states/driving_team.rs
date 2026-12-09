@@ -85,7 +85,7 @@ pub struct ShiftLog {
 /// The sentence a handback adds after the rest sentence when the berth
 /// time restarted the player's cycle.
 pub fn cycle_restarted_sentence(log: &ShiftLog) -> Option<&'static str> {
-    log.cycle_restarted.then_some("Your cycle restarted.")
+    log.cycle_restarted.then_some("Your weekly hours reset.")
 }
 
 /// The co-driver while they hold the wheel.

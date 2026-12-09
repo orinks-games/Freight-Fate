@@ -287,12 +287,20 @@ pub(crate) fn arrival_line(
     // sailing was read on, so it agrees with the confirm page.
     let weekday = ff_core::sim::ferry::day_text(clock, docked_cal, docked_cal, zone);
     let time = clock_text(to_local(docked_cal, zone));
-    let mut line = format!(
-        "Docked in {city}. {weekday}, {time}. {} off duty.",
-        span_text(outcome.span_min)
-    );
-    if outcome.cycle_restarted {
-        line.push_str(" Cycle clock reset.");
+    let full_rules = hos::says_on_duty(&ctx.settings.hos_mode);
+    let mut line = if full_rules {
+        format!(
+            "Docked in {city}. {weekday}, {time}. {} off duty.",
+            span_text(outcome.span_min)
+        )
+    } else {
+        format!(
+            "Docked in {city}. {weekday}, {time}. {} of rest.",
+            span_text(outcome.span_min)
+        )
+    };
+    if outcome.cycle_restarted && full_rules {
+        line.push_str(" Weekly hours reset.");
     }
     if let Some(zone) = outcome.zone_changed {
         line.push_str(&format!(" {}.", zone.name));
@@ -300,7 +308,7 @@ pub(crate) fn arrival_line(
     if let Some(rules) = outcome.rules_changed {
         if !hos::HOS_NON_ENFORCED_MODES.contains(&mode) {
             line.push(' ');
-            line.push_str(hours_rules_line(rules));
+            line.push_str(hours_rules_line(rules, &ctx.settings.hos_mode));
         }
     }
     line

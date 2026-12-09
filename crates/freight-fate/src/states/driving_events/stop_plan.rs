@@ -204,7 +204,7 @@ impl DrivingState {
                 } => Some(plain(
                     *stop,
                     if fallback && is_cycle {
-                        "Sleep stop planned, the last one before your cycle limit"
+                        "Sleep stop planned, the last one before your weekly hours run out"
                     } else if fallback {
                         "Sleep stop planned, the last one before your sleep limit"
                     } else {
