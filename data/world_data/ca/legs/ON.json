@@ -21265,14 +21265,31 @@
             "spoken": "Passing Saint Andrews West"
           },
           {
-            "name": "Saint Lawrence River",
-            "category": "river",
+            "name": "Lake Saint-Francis",
+            "category": "water",
             "kind": "point",
-            "at_mi": 1.7,
-            "lat": 45.00872,
-            "lon": -74.73971,
-            "spoken": "Crossing the Saint Lawrence River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 686977426 (Saint Lawrence River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+            "at_mi": 1.51,
+            "lat": 45.01146,
+            "lon": -74.73901,
+            "spoken": "Crossing Lake Saint-Francis",
+            "water": "lake",
+            "osm": "relation 11563382",
+            "source": "derived: name and kind read from the OpenStreetMap tags of relation 11563382 (Lake Saint-Francis); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 999.0 times the road over the water, and 39 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 1.82
+          },
+          {
+            "name": "Lake Saint-Francis",
+            "category": "water",
+            "kind": "point",
+            "at_mi": 2.83,
+            "lat": 44.99189,
+            "lon": -74.73977,
+            "spoken": "",
+            "water": "lake",
+            "osm": "relation 11563382",
+            "source": "derived: name and kind read from the OpenStreetMap tags of relation 11563382 (Lake Saint-Francis); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 999.0 times the road over the water, and 100 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 3.12,
+            "silent": "named_before"
           },
           {
             "name": "Hogansburg",
@@ -23670,6 +23687,18 @@
             "kind": "point",
             "source": "OpenStreetMap place=village node 1070036813, projected onto the leg's checked-in route geometry",
             "spoken": "Passing Williamstown"
+          },
+          {
+            "name": "South Raisin River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 5.84,
+            "lat": 45.05461,
+            "lon": -74.79589,
+            "spoken": "Crossing the South Raisin River",
+            "water": "river",
+            "osm": "way 1128010222",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1128010222 (South Raisin River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Saint Andrews West",
@@ -26126,11 +26155,14 @@
             "name": "Niagara River",
             "category": "river",
             "kind": "point",
-            "at_mi": 2.4,
+            "at_mi": 2.23,
             "lat": 42.90696,
             "lon": -78.90583,
             "spoken": "Crossing the Niagara River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 201912580 (Niagara River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 201912580",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 201912580 (Niagara River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 2.56
           },
           {
             "name": "Darwin D. Martin House",
@@ -26643,11 +26675,13 @@
             "name": "Welland River",
             "category": "river",
             "kind": "point",
-            "at_mi": 14.5,
+            "at_mi": 14.51,
             "lat": 43.04618,
             "lon": -79.12144,
             "spoken": "Crossing the Welland River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 165227032 (Welland River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 165227032",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 165227032 (Welland River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Fonthill",
@@ -62716,11 +62750,13 @@
             "name": "Welland River",
             "category": "river",
             "kind": "point",
-            "at_mi": 5.8,
+            "at_mi": 5.84,
             "lat": 43.04619,
             "lon": -79.12174,
             "spoken": "Crossing the Welland River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 165227032 (Welland River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 165227032",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 165227032 (Welland River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Welland",
@@ -100401,6 +100437,18 @@
             "spoken": "Passing Saint Andrews West"
           },
           {
+            "name": "South Raisin River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 45.28,
+            "lat": 45.05451,
+            "lon": -74.79591,
+            "spoken": "Crossing the South Raisin River",
+            "water": "river",
+            "osm": "way 1128010222",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1128010222 (South Raisin River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Martintown",
             "at_mi": 46.3,
             "off_mi": 7.76,
@@ -100408,6 +100456,19 @@
             "kind": "point",
             "source": "OpenStreetMap place=village node 1070144364, projected onto the leg's checked-in route geometry",
             "spoken": "Passing Martintown"
+          },
+          {
+            "name": "South Raisin River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 46.66,
+            "lat": 45.04887,
+            "lon": -74.77018,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 92195787",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 92195787 (South Raisin River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
           },
           {
             "name": "Glen Walter",
@@ -100729,11 +100790,14 @@
             "name": "Saint Lawrence River",
             "category": "river",
             "kind": "point",
-            "at_mi": 5.2,
+            "at_mi": 4.39,
             "lat": 44.73281,
             "lon": -75.45747,
             "spoken": "Crossing the Saint Lawrence River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 686977426 (Saint Lawrence River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 686977426",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 686977426 (Saint Lawrence River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 5.7
           },
           {
             "name": "Lisbon",

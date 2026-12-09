@@ -2657,6 +2657,42 @@
         "restrictions": [],
         "landmarks": [
           {
+            "name": "Kenduskeag Stream",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 2.45,
+            "lat": 44.81467,
+            "lon": -68.78852,
+            "spoken": "Crossing Kenduskeag Stream",
+            "water": "river",
+            "osm": "way 1493930504",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1493930504 (Kenduskeag Stream); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Penjajawoc Stream",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 4.96,
+            "lat": 44.83057,
+            "lon": -68.74356,
+            "spoken": "Crossing Penjajawoc Stream",
+            "water": "river",
+            "osm": "way 1173560800",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1173560800 (Penjajawoc Stream); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Pushaw Stream",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 14.02,
+            "lat": 44.94771,
+            "lon": -68.70638,
+            "spoken": "Crossing Pushaw Stream",
+            "water": "river",
+            "osm": "way 368380127",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 368380127 (Pushaw Stream); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Alton",
             "at_mi": 19.1,
             "off_mi": 1.73,
@@ -2666,6 +2702,18 @@
             "spoken": "Passing Alton"
           },
           {
+            "name": "Birch Stream",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 19.29,
+            "lat": 45.02306,
+            "lon": -68.69583,
+            "spoken": "Crossing Birch Stream",
+            "water": "river",
+            "osm": "way 43117958",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 43117958 (Birch Stream); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Greenbush",
             "at_mi": 22.8,
             "off_mi": 2.01,
@@ -2673,6 +2721,18 @@
             "kind": "point",
             "source": "OpenStreetMap place=village node 158867299, projected onto the leg's checked-in route geometry",
             "spoken": "Passing Greenbush"
+          },
+          {
+            "name": "Hemlock Stream",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 25.33,
+            "lat": 45.1091,
+            "lon": -68.6945,
+            "spoken": "Crossing Hemlock Stream",
+            "water": "river",
+            "osm": "way 43117966",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 43117966 (Hemlock Stream); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Olamon",
@@ -2720,6 +2780,30 @@
             "spoken": "Passing Howland"
           },
           {
+            "name": "Piscataquis River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 36.49,
+            "lat": 45.26535,
+            "lon": -68.67932,
+            "spoken": "Crossing the Piscataquis River",
+            "water": "river",
+            "osm": "way 54160862",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 54160862 (Piscataquis River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Mattamiscontis Stream",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 44.4,
+            "lat": 45.36334,
+            "lon": -68.60496,
+            "spoken": "Crossing Mattamiscontis Stream",
+            "water": "river",
+            "osm": "way 70198756",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 70198756 (Mattamiscontis Stream); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Lincoln",
             "at_mi": 45.3,
             "off_mi": 4.81,
@@ -2738,6 +2822,18 @@
             "spoken": "Passing Chester"
           },
           {
+            "name": "Medunkeunk Stream",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 53.63,
+            "lat": 45.4895,
+            "lon": -68.56637,
+            "spoken": "Crossing Medunkeunk Stream",
+            "water": "river",
+            "osm": "way 449932502",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 449932502 (Medunkeunk Stream); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "East Millinocket",
             "at_mi": 61.2,
             "off_mi": 2.84,
@@ -2750,11 +2846,14 @@
             "name": "Penobscot River",
             "category": "river",
             "kind": "point",
-            "at_mi": 61.9,
+            "at_mi": 61.81,
             "lat": 45.60236,
             "lon": -68.52794,
             "spoken": "Crossing the Penobscot River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 1206916333 (Penobscot River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 1206916333",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1206916333 (Penobscot River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 61.95
           },
           {
             "name": "Medway",
@@ -2764,6 +2863,18 @@
             "kind": "point",
             "source": "OpenStreetMap place=village node 158814042, projected onto the leg's checked-in route geometry",
             "spoken": "Entering Medway"
+          },
+          {
+            "name": "Salmon Stream",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 64.86,
+            "lat": 45.63874,
+            "lon": -68.49962,
+            "spoken": "Crossing Salmon Stream",
+            "water": "river",
+            "osm": "way 43121557",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 43121557 (Salmon Stream); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Sherman",
@@ -2784,6 +2895,18 @@
             "spoken": "Passing Stacyville"
           },
           {
+            "name": "Molunkus Stream",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 83.48,
+            "lat": 45.89058,
+            "lon": -68.4022,
+            "spoken": "Crossing Molunkus Stream",
+            "water": "river",
+            "osm": "way 52598918",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 52598918 (Molunkus Stream); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Island Falls",
             "at_mi": 93.6,
             "off_mi": 0.62,
@@ -2793,14 +2916,28 @@
             "spoken": "Passing Island Falls"
           },
           {
+            "name": "Fish Stream",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 94.44,
+            "lat": 46.01529,
+            "lon": -68.28733,
+            "spoken": "Crossing Fish Stream",
+            "water": "river",
+            "osm": "way 52598215",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 52598215 (Fish Stream); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "West Branch Mattawamkeag River",
             "category": "river",
             "kind": "point",
-            "at_mi": 95.2,
+            "at_mi": 95.17,
             "lat": 46.02513,
             "lon": -68.28562,
             "spoken": "Crossing the West Branch Mattawamkeag River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 1454980265 (West Branch Mattawamkeag River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 1454980265",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1454980265 (West Branch Mattawamkeag River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Dyer Brook",
@@ -2842,11 +2979,13 @@
             "name": "East Branch Mattawamkeag River",
             "category": "river",
             "kind": "point",
-            "at_mi": 103.9,
+            "at_mi": 103.89,
             "lat": 46.11088,
             "lon": -68.15654,
             "spoken": "Crossing the East Branch Mattawamkeag River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 52597703 (East Branch Mattawamkeag River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 52597703",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 52597703 (East Branch Mattawamkeag River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Ludlow",
@@ -2898,11 +3037,26 @@
             "name": "North Branch Meduxnekeag River",
             "category": "river",
             "kind": "point",
-            "at_mi": 131.8,
+            "at_mi": 131.78,
             "lat": 46.31151,
             "lon": -67.84145,
             "spoken": "Crossing the North Branch Meduxnekeag River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 847341379 (North Branch Meduxnekeag River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 847341379",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 847341379 (North Branch Meduxnekeag River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Jewell Lake",
+            "category": "water",
+            "kind": "point",
+            "at_mi": 134.31,
+            "lat": 46.34801,
+            "lon": -67.8422,
+            "spoken": "Crossing Jewell Lake",
+            "water": "lake",
+            "osm": "way 688957994",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 688957994 (Jewell Lake); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 1.2 times the road over the water, and 67 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 134.42
           },
           {
             "name": "Bridgewater",
@@ -2957,7 +3111,9 @@
             "lat": 46.70331,
             "lon": -68.00847,
             "spoken": "Crossing the Aroostook River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 766709167 (Aroostook River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 766709167",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 766709167 (Aroostook River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Caribou",
@@ -2969,14 +3125,40 @@
             "spoken": "Entering Caribou"
           },
           {
+            "name": "Caribou Stream",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 173.31,
+            "lat": 46.85757,
+            "lon": -68.00538,
+            "spoken": "Crossing Caribou Stream",
+            "water": "river",
+            "osm": "way 306191843",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 306191843 (Caribou Stream); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Little Madawaska River",
             "category": "river",
             "kind": "point",
-            "at_mi": 182.2,
+            "at_mi": 182.19,
             "lat": 46.97833,
             "lon": -68.03537,
             "spoken": "Crossing the Little Madawaska River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 406312338 (Little Madawaska River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 406312338",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 406312338 (Little Madawaska River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Halfway Brood",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 183.59,
+            "lat": 46.9974,
+            "lon": -68.02605,
+            "spoken": "Crossing the Halfway Brood",
+            "water": "river",
+            "osm": "way 840282720",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 840282720 (Halfway Brood); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Van Buren",
@@ -23925,14 +24107,28 @@
             "spoken": "Entering Van Buren"
           },
           {
+            "name": "Halfway Brood",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 36.37,
+            "lat": 46.99749,
+            "lon": -68.02624,
+            "spoken": "Crossing the Halfway Brood",
+            "water": "river",
+            "osm": "way 840282720",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 840282720 (Halfway Brood); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Little Madawaska River",
             "category": "river",
             "kind": "point",
-            "at_mi": 37.8,
+            "at_mi": 37.77,
             "lat": 46.97833,
             "lon": -68.03537,
             "spoken": "Crossing the Little Madawaska River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 406312338 (Little Madawaska River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 406312338",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 406312338 (Little Madawaska River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Caribou",
@@ -23944,6 +24140,18 @@
             "spoken": "Entering Caribou"
           },
           {
+            "name": "Caribou Stream",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 46.61,
+            "lat": 46.85757,
+            "lon": -68.00538,
+            "spoken": "Crossing Caribou Stream",
+            "water": "river",
+            "osm": "way 306191843",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 306191843 (Caribou Stream); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Aroostook River",
             "category": "river",
             "kind": "point",
@@ -23951,7 +24159,9 @@
             "lat": 46.70331,
             "lon": -68.00847,
             "spoken": "Crossing the Aroostook River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 766709167 (Aroostook River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 766709167",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 766709167 (Aroostook River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Easton",
@@ -23999,14 +24209,29 @@
             "spoken": "Entering Bridgewater"
           },
           {
+            "name": "Jewell Lake",
+            "category": "water",
+            "kind": "point",
+            "at_mi": 85.88,
+            "lat": 46.3495,
+            "lon": -67.84223,
+            "spoken": "Crossing Jewell Lake",
+            "water": "lake",
+            "osm": "way 688957994",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 688957994 (Jewell Lake); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 1.2 times the road over the water, and 67 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 85.99
+          },
+          {
             "name": "North Branch Meduxnekeag River",
             "category": "river",
             "kind": "point",
-            "at_mi": 88.5,
+            "at_mi": 88.52,
             "lat": 46.31151,
             "lon": -67.84145,
             "spoken": "Crossing the North Branch Meduxnekeag River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 847341379 (North Branch Meduxnekeag River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 847341379",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 847341379 (North Branch Meduxnekeag River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Monticello",
@@ -24058,11 +24283,13 @@
             "name": "East Branch Mattawamkeag River",
             "category": "river",
             "kind": "point",
-            "at_mi": 116.2,
+            "at_mi": 116.24,
             "lat": 46.11127,
             "lon": -68.15659,
             "spoken": "Crossing the East Branch Mattawamkeag River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 52597703 (East Branch Mattawamkeag River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 52597703",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 52597703 (East Branch Mattawamkeag River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Smyrna",
@@ -24104,11 +24331,25 @@
             "name": "West Branch Mattawamkeag River",
             "category": "river",
             "kind": "point",
-            "at_mi": 125.0,
+            "at_mi": 124.97,
             "lat": 46.02565,
             "lon": -68.28638,
             "spoken": "Crossing the West Branch Mattawamkeag River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 1454980265 (West Branch Mattawamkeag River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 1454980265",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1454980265 (West Branch Mattawamkeag River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Fish Stream",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 125.74,
+            "lat": 46.0154,
+            "lon": -68.28839,
+            "spoken": "Crossing Fish Stream",
+            "water": "river",
+            "osm": "way 52598215",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 52598215 (Fish Stream); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Island Falls",
@@ -24118,6 +24359,18 @@
             "kind": "point",
             "source": "OpenStreetMap place=town node 158869468, projected onto the leg's checked-in route geometry",
             "spoken": "Passing Island Falls"
+          },
+          {
+            "name": "Molunkus Stream",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 136.65,
+            "lat": 45.89118,
+            "lon": -68.40294,
+            "spoken": "Crossing Molunkus Stream",
+            "water": "river",
+            "osm": "way 52598920",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 52598920 (Molunkus Stream); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Stacyville",
@@ -24148,6 +24401,18 @@
             "source": "derived: name and category read from the OpenStreetMap tags of way 1372047443 (Salmon Stream Lake Scenic Area); placed at the first road vertex inside it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
+            "name": "Salmon Stream",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 155.28,
+            "lat": 45.63924,
+            "lon": -68.5005,
+            "spoken": "Crossing Salmon Stream",
+            "water": "river",
+            "osm": "way 43121557",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 43121557 (Salmon Stream); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "East Millinocket",
             "at_mi": 157.8,
             "off_mi": 2.8,
@@ -24169,11 +24434,26 @@
             "name": "Penobscot River",
             "category": "river",
             "kind": "point",
-            "at_mi": 158.3,
+            "at_mi": 158.2,
             "lat": 45.60265,
             "lon": -68.52848,
             "spoken": "Crossing the Penobscot River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 1206916333 (Penobscot River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 1206916333",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1206916333 (Penobscot River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 158.34
+          },
+          {
+            "name": "Medunkeunk Stream",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 166.49,
+            "lat": 45.49008,
+            "lon": -68.56676,
+            "spoken": "Crossing Medunkeunk Stream",
+            "water": "river",
+            "osm": "way 449932503",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 449932503 (Medunkeunk Stream); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Chester",
@@ -24192,6 +24472,30 @@
             "kind": "point",
             "source": "OpenStreetMap place=town node 158802992, projected onto the leg's checked-in route geometry",
             "spoken": "Passing Lincoln"
+          },
+          {
+            "name": "Mattamiscontis Stream",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 175.7,
+            "lat": 45.36337,
+            "lon": -68.606,
+            "spoken": "Crossing Mattamiscontis Stream",
+            "water": "river",
+            "osm": "way 70198756",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 70198756 (Mattamiscontis Stream); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Piscataquis River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 183.59,
+            "lat": 45.26556,
+            "lon": -68.68011,
+            "spoken": "Crossing the Piscataquis River",
+            "water": "river",
+            "osm": "way 54160862",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 54160862 (Piscataquis River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Howland",
@@ -24239,6 +24543,18 @@
             "spoken": "Passing Olamon"
           },
           {
+            "name": "Hemlock Stream",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 194.76,
+            "lat": 45.10922,
+            "lon": -68.69558,
+            "spoken": "Crossing Hemlock Stream",
+            "water": "river",
+            "osm": "way 43117968",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 43117968 (Hemlock Stream); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Greenbush",
             "at_mi": 197.3,
             "off_mi": 2.07,
@@ -24248,6 +24564,18 @@
             "spoken": "Passing Greenbush"
           },
           {
+            "name": "Birch Stream",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 200.77,
+            "lat": 45.02341,
+            "lon": -68.69687,
+            "spoken": "Crossing Birch Stream",
+            "water": "river",
+            "osm": "way 43117958",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 43117958 (Birch Stream); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Alton",
             "at_mi": 200.9,
             "off_mi": 1.67,
@@ -24255,6 +24583,42 @@
             "kind": "point",
             "source": "OpenStreetMap place=village node 158861772, projected onto the leg's checked-in route geometry",
             "spoken": "Passing Alton"
+          },
+          {
+            "name": "Pushaw Stream",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 206.07,
+            "lat": 44.94762,
+            "lon": -68.70772,
+            "spoken": "Crossing Pushaw Stream",
+            "water": "river",
+            "osm": "way 368380127",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 368380127 (Pushaw Stream); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Penjajawoc Stream",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 215.04,
+            "lat": 44.83077,
+            "lon": -68.74385,
+            "spoken": "Crossing Penjajawoc Stream",
+            "water": "river",
+            "osm": "way 1173560799",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1173560799 (Penjajawoc Stream); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Kenduskeag Stream",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 217.55,
+            "lat": 44.81471,
+            "lon": -68.78863,
+            "spoken": "Crossing Kenduskeag Stream",
+            "water": "river",
+            "osm": "way 1493930504",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1493930504 (Kenduskeag Stream); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           }
         ],
         "interchanges": [
@@ -25102,11 +25466,26 @@
             "name": "Saint John River",
             "category": "river",
             "kind": "point",
-            "at_mi": 1.0,
+            "at_mi": 0.83,
             "lat": 47.36,
             "lon": -68.33089,
             "spoken": "Crossing the Saint John River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 697246816 (Saint John River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 697246816",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 697246816 (Saint John River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 1.04
+          },
+          {
+            "name": "Madawaska River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 1.65,
+            "lat": 47.36821,
+            "lon": -68.32492,
+            "spoken": "Crossing the Madawaska River",
+            "water": "river",
+            "osm": "way 87540296",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 87540296 (Madawaska River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Saint-Jacques",
