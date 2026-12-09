@@ -204,11 +204,15 @@
 
 ### Fixed
 
+- **Many Ontario exits now name the road instead of a bare number.** Hamilton's exit 70 says King Street West.
+- **Exit lines no longer give a compass direction as a place.** "Toward East" is gone, and the direction stays with its road.
+- **New Brunswick exits say a road's direction once.** Route 105 North Nord is now Route 105 North.
 - **The nearest town key no longer names a town across wide water with no bridge.** It names the nearest town on your side.
 - **Manitoba Highway 6 no longer offers fuel at Ponton.** The station burned in 2018; Wabowden has the only diesel between Grand Rapids and Thompson.
 - **Unnamed truck lots are named for the nearest town.** Lots near Pembina and Nanton no longer carry the name of a distant city.
 - **Two Yukon fuel stops carry their real names.** They are 1202 Motor Inn at Beaver Creek and Talbot Arm Motel at Destruction Bay.
 - **Interstates no longer narrow to one lane where the real road keeps two.** The truck stays in its lane there.
+- **Cruise no longer slows for a lower speed limit miles before the sign.** It reaches the new speed a few seconds ahead of it.
 - **Cruise no longer turns the engine brake on for short dips on gentle or level road.** It still comes on for long descents. (Reported by Armstrong25)
 - **The automatic engine brake stays off when armed at cruising speed on mild grades or when cruise slows for lower limits on flats.**
 - **Interstate routes hold highway speed past towns.** The limit no longer drops to 25 or 30 at a city, before the receiver's exit, or mid-route.

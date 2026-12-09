@@ -614,6 +614,9 @@ pub const CRUISE_SNUB_BRAKE: f64 = 0.3; // a real application, not a drag
 /// The most service trim cruise uses closing on a lower target, as a
 /// dry-road pedal (`TruckState::assist_brake_pedal` carries it to the road).
 pub const CRUISE_CLOSE_MAX_BRAKE: f64 = 0.65;
+/// Closing on a lower target, the service trim is a dry pedal of the
+/// overspeed over this many mph, capped at `CRUISE_CLOSE_MAX_BRAKE`.
+pub const CRUISE_CLOSE_FULL_TRIM_MPH: f64 = 30.0;
 // Interactive descent control's ceiling while a grade lasts. A cap on the
 // working target only -- it must never be written into the set speed.
 pub const DESCENT_SAFE_MAX_MPH: f64 = 55.0;
@@ -710,9 +713,22 @@ pub const ACC_LIMIT_OFFSET_MPH: f64 = 5.0; // predictive ACC holds this far over
                                            // construction merge taper is deliberately absent: it posts a higher limit
                                            // ahead of the work zone, and aiming at it reached the barrels too fast.
 pub const RESTRICTED_ZONE_REASONS: [&str; 2] = ["construction", "heavy traffic"];
+/// The least road the lookahead reads for a lower limit the truck is
+/// already under: it does not build toward a number close ahead.
 pub const ACC_LIMIT_LOOKAHEAD_MIN_MI: f64 = 0.25;
+/// Real seconds adaptive cruise plans to be on a lower limit's number before
+/// its sign: the time the brake trim takes to taper onto the number, on top
+/// of the slowdown itself (`DrivingState::acc_limit_lookahead_mi`).
+/// Calibrated on the ease bench (`cruise_ease_bench`): the smallest whole
+/// number of seconds at which no case arrives more than 1 mph over.
+pub const ACC_LIMIT_MARGIN_REAL_S: f64 = 7.0;
+/// A second, lower posting that would start its own ease within this many
+/// real seconds of the first is eased for at once, as one slowdown.
+pub const ACC_LIMIT_STAIR_MERGE_REAL_S: f64 = 4.0;
 pub const ACC_LIMIT_LOOKAHEAD_MAX_MI: f64 = 1.5;
 pub const ACC_LIMIT_LOOKAHEAD_STEP_MI: f64 = 0.1;
+/// The resolution the lookahead finds a sign to, once a probe has found it.
+pub const ACC_LIMIT_SIGN_STEP_MI: f64 = 0.01;
 pub const ACC_LIMIT_COMFORT_DECEL_MPS2: f64 = 1.0;
 pub const ACC_FOLLOW_DECEL_MPS2: f64 = 0.35; // gentle planned deceleration while closing on a lead
 pub const ACC_FOLLOW_CUE_COOLDOWN_S: f64 = 30.0; // minimum quiet time between "Traffic ahead" cues

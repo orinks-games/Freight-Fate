@@ -82,7 +82,10 @@ bookmarks usable.
   - [x] The game reads short agency zones (2026-12-09). The load-time dwell filter drops a posting that lasts under six real seconds, because an OpenStreetMap posting that short is usually a way boundary. An agency reading is a sign, so three rules were added (`dwell_filter_with_signs`): a posting's run goes on through rows that post the same number; an agency reading is judged against the three-second place bar at any number; and short agency steps on one side of the last kept posting read as one zone at the number held longest, with a source that says it is derived. No constant changed. Without these the game skipped half the ledger and read 75 through Hamilton, Texas. Now it reads 376 of the 547 spans. The 171 it skips, 53 miles, are steps that last under three real seconds; none reads 30 mph or more above the agency. The map holds 21 derived zones among 17,521 kept postings. Four legs with no ledger record changed: on three Alaska legs a 55 starts 0.3 to 1.7 miles earlier, and Minot to Estevan keeps an unposted stretch at mile 94.4. Measure with `ledger_records_the_game_reads` (run by name with `--ignored`).
   - [x] The baseline counts what no agency vouched for (2026-12-09): `sim_limit_baseline` leaves out a mile whose posting is an agency reading or a zone derived from them. Open road under 49 mph that nobody has checked: 2,746 miles on US highways (3,521 before stage 2), 1,236 on state routes (1,502), 808 in Canada (892), 48 on Interstates (71).
   - [x] Bends a raised limit brings the truck to faster (2026-12-09): 16 bends, each driven clean with All assists; the slow test `ledger_bends_are_taken_cleanly_with_all_assists` drives them on every run of the ledger. With Curve assistance off and cruise held at the posted 55, the truck rolls on WV-97 between Beckley and Pikeville at the bends at miles 34.96 and 36.18, where it stayed upright at the old 40. The same road already has a 35 mph bend at mile 31.4 under the map's own 60, and both bends carry an advised 35. West Virginia's 55 is kept.
-  - [ ] Cruise slows for a lower limit as soon as the limit is announced, up to 5 miles out, and reaches the lower speed miles before the sign (measured 2026-12-09, older than stage 2). Great Bend toward Hays: the truck is at 25 from mile 32.5 for La Crosse's zone at mile 35.25, 2.7 miles of open 65. With more real town zones read, this costs more road than before. Time the ease so the truck reaches the lower speed at the sign. On the same drives two "Cruise easing" lines for two zones close together came 2 seconds apart and the first was cut off, and "Speed limit raised to 65" came about 3 seconds late.
+  - [x] Cruise slows for a lower limit as soon as the limit is announced, up to 5 miles out, and reaches the lower speed miles before the sign (measured 2026-12-09, older than stage 2). Great Bend toward Hays: the truck is at 25 from mile 32.5 for La Crosse's zone at mile 35.25, 2.7 miles of open 65. With more real town zones read, this costs more road than before. Time the ease so the truck reaches the lower speed at the sign. On the same drives two "Cruise easing" lines for two zones close together came 2 seconds apart and the first was cut off, and "Speed limit raised to 65" came about 3 seconds late. Fixed 2026-12-09: the window is priced in real seconds on the clock the truck slows on (`ff_core::sim::limit_ease`), planned on the brake trim cruise really uses, with a 7 second margin calibrated on a 63-case bench (`cruise_ease_bench`, slow). Measured after: on the number 4.5 to 10 real seconds before the sign at pacing 1, 10 and 20, never more than 0.8 mph over, and the spoken drop warning comes before the ease. Two zones whose eases start within 4 real seconds get one easing line, naming the lower number. "Speed limit raised" was not late: the 3 seconds was the earlier drive script's sampling.
+  - [ ] Work zones and heavy traffic still ease from their spoken warning, 2 miles out: 150 real seconds early at pacing 1, 19 at pacing 10, 15 at pacing 20 (measured 2026-12-09). Pricing the zone from its own start broke five tests that pin the cap from the warning, so it needs its own change.
+  - [ ] After the lane closure near mile 20 on Great Bend to Hays, cruise came back at 55 in a 65 ("Cruise resuming, 55.") and held 55 (agent drives, 2026-12-09). Not yet looked at.
+  - [ ] `cruise_loop.rs` is 1,230 lines after the limit lookahead moved to `cruise_limit_ahead.rs`; split it under the 1,000 line rule.
   - [ ] Left for later passes: Canada's unposted stretches (14 records; Saskatchewan Highway 39, Quebec village zones); confirmed spans for the 24 postings where the agency agreed with the map throughout; truck postings (US-395 Sherwin Grade, where Caltrans posts 45 for southbound trucks and the map has 35; I-5 Grapevine; I-90 in Montana); postings with no agency data (Nevada, Caltrans District 10, British Columbia, Alberta, Manitoba, Yukon); about 17,300 United States miles with no posting where the FHWA layer has one. Seen outside the checked postings: US-82 west of Gordo, Alabama reads 65 where ALDOT has 45, and the leg still follows the old road past the Gordo Bypass opened 2026-07-28; US-17 at Murrells Inlet reads 55 where SCDOT signs 45 from mile 79.6 to 83.8; the Green Bay to Grand Rapids and Hanover to Lancaster leg lines leave their highway for a short loop.
 - [ ] (Found along the way) Stage 3: trip starts and ends on US, state and Canadian highways, with the Bismarck and Great Falls bridges.
 - [x] (Found along the way; owner, 2026-12-09: no, cruise lets go and the driver brakes) Whether cruise and the speed keeper should brake for an advised bend with Curve assistance off, or only stop pushing as now, is the owner's call; written up with a recommendation in the project files, `missing-roads/false-limit/cruise-braking-question.md`.
@@ -5896,6 +5899,16 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       lumber since 2026-12-09.
 - [ ] **Newfoundland ferry** (Marine Atlantic, North Sydney to Port aux
       Basques).
+- [x] **Ferries for more than one operator** (2026-12-09). `data/ferries.json`
+      holds a list of operators, each with its own ports, currency, limits,
+      freight rule and routes. Fares may be length bands or a base plus a
+      per-metre or per-foot rate, with a driver charge or the driver
+      included, and a surcharge. A Canadian fare is spoken in Canadian
+      dollars and paid in US dollars. Timetables may be weekly seasons or a
+      calendar of day patterns. Under Canadian rules a crossing over 5 hours
+      is logged as sleeper berth (SOR/2005-313 s.17). Road parts of the map
+      are derived once, and no carrier hires off the mainland. The Alaska
+      routes behave as before; `docs/ferry-design.md` has the format.
 - [ ] **Vancouver Island and Quebec ferries.** Vancouver Island keeps
       only the towns with a real shipper (owner, 2026-12-09); the Quebec
       ferries are paused.
@@ -7083,13 +7096,31 @@ a carrier slice (owner, 2026-10-26).
       A-20, Highway 8, County Road 31, Regional Road 60. Emergency detour
       refs ("Highway 401 EDR") are dropped, and French directions read in
       English whatever their case.
-- [ ] (Found along the way) 75 Ontario and Quebec exits still sign a bare
-      number, because no road route relation of that number lies within
-      6 km: mostly roads Hamilton, Kingston and Chatham-Kent number
-      without a county name, plus a few roads whose relation is missing
-      from the cut. Hand fix first: Mississauga to Hamilton says "exit 70
-      for 8 toward East" (Hamilton's road 8; "East" is OSM's destination
-      tag).
+- [x] (Found along the way) Ontario and Quebec exits that signed a bare
+      number name their road (2026-12-09, 2026-11-30 planet). Bare numbers
+      left after the load rule fell from 53 to 21. A number no route
+      relation names is read from the nearest road way carrying it within
+      2 km (calibrated: every true crossroad lay within 908 m, every wrong
+      road of that number 6 km or more away). A name that spells the kind
+      gives it ("Highway 38", "County Road 18"); a city-numbered road says
+      its street ("exit 70 for King Street West"); a street the
+      destinations already name keeps the number, so the line still says
+      which road it is. Road codes are said as words on Canadian exits
+      (PTH 75 is Highway 75, PR 200 Provincial Road 200, CR 15 County
+      Road 15), and a place a sign spells twice is said once, keeping
+      its accents (Saint-André-LeBlanc, not St-Andre-LeBlanc too). A bare
+      compass word as a destination ("toward East") joins the exit's one
+      road or is dropped: 8 exits map-wide.
+- [ ] (Found along the way) 21 Ontario exits still sign a bare number:
+      Toronto's 2 at exits 145 and 392 of the 401 (Kingston Road and
+      Finch Avenue run 7 km and more away), Muskoka's 118 West at
+      Bracebridge (the way of that number is King's Highway 118, 6.6 km
+      east), 32 toward Bala, 81 at the Thousand Islands Bridge, 450 on
+      the QEW and Peel's 1 and 19 at exit 342 of the 401 (6 km and more).
+      Five more keep their number because the road is the street the
+      exit already names: Hamilton's 20 (Centennial Parkway), 2 at Paris
+      Road, 88 at Palladium Drive, 32 at Porter Road and 27 at Bloomfield
+      Road. Each needs a look at the sign.
 - [x] (Found along the way) The cruise speed for an exit sat over the
       posted limit where a slow road meets a faster interchange: at the
       Blue Water Bridge approach, posted 50 km/h, cruise set 56 "for the
@@ -7205,15 +7236,18 @@ a carrier slice (owner, 2026-10-26).
       The load rule names only what a number proves: Quebec's A- comes
       from the list of autoroutes in service, Ontario's Highway only for
       400 to 427, Manitoba's below 200, and anything else stays as read.
-- [ ] (Found along the way) `osm-exit-routes` should read Ontario's
-      county and regional road networks. About 60 Ontario exits carry a
-      bare number the relation pass missed (2, 15, 18, 27, 32, 33, 38,
-      88, 450), mostly county and regional roads, so they speak the bare
-      number.
-- [ ] (Found along the way) New Brunswick's bilingual exit signs ("Air
-      Cargo / Fret", "Village of/de Gagetown") were cut to English by
-      hand in 13 exits; a re-run of `osm-exits` brings the sign text back.
-      `osm-exits` should keep one language of a bilingual sign.
+- [x] (Found along the way) `osm-exit-routes` reads Ontario's county,
+      regional and city roads (2026-12-09): where no relation names the
+      number, the numbered road's own name does. Re-reading the relations
+      from the 2026-11-30 planet found no county relation the 2026-11-16
+      cut had missed; the way names did the work.
+- [x] (Found along the way) Bilingual exit signs keep one language
+      (2026-12-09): `osm-exits` reads a sign's `destination:lang:en` or
+      `:lang:fr` half (French in Quebec, English elsewhere), splits joined
+      text ("Air Cargo / Fret", "105 North/Nord"), and drops a town title
+      ("Village of Gagetown" is Gagetown). The 30 New Brunswick legs were
+      re-read from the 2026-11-30 planet and the 13 exits cut by hand came
+      back unchanged.
 - [ ] (Found along the way) The Cobequid Pass announced doubled rates
       for US-plated trucks on 2025-03-04; the map charges the CAD 3 an
       axle rate until that is confirmed in force (checked again
