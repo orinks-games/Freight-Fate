@@ -805,9 +805,12 @@ pub fn main(argv: &[String]) -> Result<i32> {
     if args.flag("write-baseline") {
         let path = args.string("baseline", BASELINE);
         let mut text = String::from(
-            "# Interstate-named legs off their road in detours of 5 miles or more.\n\
+            "# Interstate-named legs off their road in detours of 5 miles or more, and\n\
+             # (lines starting \"managed\") stretches on an express, toll or carpool\n\
+             # roadway beside the general lanes. The stored line is thinned to 30 m, so a\n\
+             # short managed stretch can be the line wandering off the general lanes.\n\
              # Written by `cargo tools audit-routes --write-baseline`; the miles may only fall.\n\
-             # leg from_mi to_mi miles\n",
+             # [managed] leg from_mi to_mi miles\n",
         );
         for r in held(&runs) {
             text.push_str(&baseline_line(r));
