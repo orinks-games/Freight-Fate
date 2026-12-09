@@ -79,9 +79,10 @@ impl LaneValue {
 pub fn lanes_from_tags(tags: &Tags) -> Option<LaneValue> {
     let ok = |n: &i64| (LANES_MIN..=LANES_MAX).contains(n);
     let lanes = clean_int(tag(tags, "lanes")).filter(ok)?;
-    let oneway = tag(tags, "oneway")
-        .map(|v| v.trim().to_lowercase())
-        .is_some_and(|v| ["yes", "true", "1", "-1"].contains(&v.as_str()));
+    // A motorway with no `oneway` tag is one-way (OSM's implied default);
+    // its `lanes` count one carriageway (I-40 in the Pigeon River gorge read
+    // one lane a side from `lanes=2` on each roadway).
+    let oneway = super::lanes_match::one_way(tags).is_some();
     Some(LaneValue {
         lanes,
         forward: clean_int(tag(tags, "lanes:forward")).filter(ok),
@@ -467,6 +468,20 @@ mod tests {
             lanes_from_tags(&tags(&[("lanes", "2"), ("oneway", "yes")]))
                 .unwrap()
                 .oneway
+        );
+        assert!(
+            lanes_from_tags(&tags(&[("lanes", "2"), ("highway", "motorway")]))
+                .unwrap()
+                .oneway
+        );
+        assert!(
+            !lanes_from_tags(&tags(&[
+                ("lanes", "2"),
+                ("highway", "motorway"),
+                ("oneway", "no")
+            ]))
+            .unwrap()
+            .oneway
         );
     }
 
