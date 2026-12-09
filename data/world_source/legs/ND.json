@@ -18048,7 +18048,7 @@
       "miles": 149,
       "highway": "Hwy 75 / I-29",
       "terrain": "flat",
-      "divided": false,
+      "divided": true,
       "lanes": 2,
       "stops": [
         {
@@ -19704,7 +19704,8 @@
           "note": "Emerson and Pembina port just past the line in the direction of travel, ref MB 75; the commercial crossing on I-29."
         }
       ],
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "jamestown_nd_us",
@@ -22355,7 +22356,7 @@
       "highway": "Hwy 39 / US 52",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Truck parking near North Portal",
@@ -23138,7 +23139,8 @@
           "note": "North Portal and Portal port just past the line in the direction of travel, ref SK 39; the commercial crossing on US 52."
         }
       ],
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "williston_nd_us",
