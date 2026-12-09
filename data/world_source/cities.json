@@ -15594,6 +15594,66 @@
           "source_note": "Read: OpenStreetMap building tagged shop=supermarket, brand Walmart, Walmart Supercenter, 1303 South Main Street, Sikeston, OpenStreetMap planet file of 2026-11-16. Roles derived: store deliveries of dry and chilled freight, as the store type receives; it ships nothing."
         }
       ]
+    },
+    "lewes_de_us": {
+      "spoken_city": "Lewes",
+      "state": "DE",
+      "country": "US",
+      "region": "northeast",
+      "lat": 38.7734,
+      "lon": -75.13796,
+      "source_note": "Pin at the OpenStreetMap place node for Lewes (node 158519197, place=town, GNIS 214214), read through the OpenStreetMap API on 2026-12-09. The Delaware River and Bay Authority's Cape May-Lewes Ferry terminal is 1.2 miles northeast at 43 Cape Henlopen Drive (OpenStreetMap way 51756632). Lewes is where US 9 ends at the ferry; DE 1 runs north to Dover. Region northeast.",
+      "locations": [
+        {
+          "name": "SPI Pharma Lewes",
+          "type": "manufacturing_plant",
+          "lat": 38.78117,
+          "lon": -75.10524,
+          "ships": [
+            "chemicals",
+            "bulk"
+          ],
+          "receives": [
+            "chemicals",
+            "bulk"
+          ],
+          "source_note": "Read: Delaware's environment department names SPI Pharma, Inc. as \"an antacid and digestives compound manufacturing facility located at 40 Cape Henlopen Drive, Lewes, Delaware 19958\" (Secretary's Order No. 2023-WH-0012, https://documents.dnrec.delaware.gov/Admin/Orders/Secretarys-Order-No-2023-WH-0012.pdf, read 2026-12-09); EPA's Toxics Release Inventory lists the facility as active (TRI ID 19958BRCRF40CAP). Sussex County's 2019 economic development guide says the plant, on Cape Henlopen Drive since 1969, runs around the clock on four shifts, makes aluminum, magnesium and calcium products, and ships its bulk product worldwide to other manufacturers (https://digital-editions.todaymediacustom.com/sussex/files/basic-html/page12.html, read 2026-12-09). Position read: the centroid of OpenStreetMap way 1164306746 (building=industrial, 40 Cape Henlopen Drive) inside way 587875017 (landuse=industrial, name SPI Pharma), OpenStreetMap API read 2026-12-09. Roles derived: a plant that makes mineral compounds ships them as packaged chemicals and bulk, and receives chemical and bulk feedstock."
+        },
+        {
+          "name": "Weis Markets Lewes",
+          "type": "retail_distribution",
+          "lat": 38.75249,
+          "lon": -75.16673,
+          "ships": [],
+          "receives": [
+            "food",
+            "refrigerated"
+          ],
+          "cargo": [
+            "food",
+            "refrigerated"
+          ],
+          "source_note": "Read: OpenStreetMap node 9123110325 (shop=supermarket, brand Weis Markets, 17232 North Village Main Boulevard, Lewes), OpenStreetMap API read 2026-12-09; Weis Markets posts store jobs at Lewes, Delaware (https://jobs.weismarkets.com/job-detail/assistant-meat-manager-jr31450, read 2026-12-09). Assumed: a supermarket takes groceries and chilled loads by the trailer; no source says how its freight arrives. Receive-only (no outbound ship role)."
+        },
+        {
+          "name": "Lowe's of Lewes",
+          "type": "retail_distribution",
+          "lat": 38.7466,
+          "lon": -75.17101,
+          "ships": [],
+          "receives": [
+            "construction",
+            "retail",
+            "general"
+          ],
+          "cargo": [
+            "construction",
+            "retail",
+            "general"
+          ],
+          "source_note": "Read: Lowe's store 0658, Lewes, Delaware (https://www.lowes.com/store/DE-Lewes/0658, read 2026-12-09); OpenStreetMap way 227447355 (shop=doityourself, brand Lowe's, ref 0658, 20364 Plantations Road), OpenStreetMap API read 2026-12-09; position is the centroid of that way. Assumed: a home improvement store takes building materials and store goods by the trailer. Receive-only (no outbound ship role)."
+        }
+      ]
     }
   }
 }

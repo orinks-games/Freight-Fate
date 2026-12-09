@@ -440,6 +440,9 @@ pub const CURATED_COMPLETE_MARKET_CITY_KEYS: &[&str] = &[
     // at Carneys Point and the Cape May fishing docks.
     "carneys_point_nj_us",
     "cape_may_nj_us",
+    // Lewes (brief 15, 2026-12-09): SPI Pharma, a supermarket and a home
+    // improvement store, the ferry's Delaware end.
+    "lewes_de_us",
     // Florida and Georgia (missing roads, 2026-11-22): the port's cargo,
     // fuel, cement and salt terminals, and Gainesville's tractor plant,
     // poultry plant and freezer warehouse. Sebring and Crystal River keep
