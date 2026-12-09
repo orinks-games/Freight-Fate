@@ -205,6 +205,9 @@
 
 ### Fixed
 
+- **A lane change hits only a vehicle beside the truck.** Moving over a few hundred feet from a car is no longer a sideswipe.
+- **Cruise no longer slows for a car behind the truck.** It did after a lane change that put the truck just ahead of one.
+- **The mirror glance says SUV and RV as letters.** It read them as the words Suv and Rv.
 - **Port container loads now name the flatbed trailer you hook up.** The load card no longer lists a container chassis.
 - **A refused career now says why.** You hear that it was saved by version 1.9.5 or earlier, or was edited.
 - **Canadian streets now say Route or Highway before a route number, as exits do.** A regional road number the game cannot confirm is left out.
