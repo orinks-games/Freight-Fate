@@ -39,6 +39,11 @@ pub const WINDOW_MI: f64 = 1.0;
 pub const ROLLING_FT: f64 = 40.0;
 /// Median relief at or above which a leg is mountainous (feet). Fitted.
 pub const MOUNTAIN_FT: f64 = 100.0;
+/// How well the fitted boundaries separate HPMS's classes on the 238
+/// calibration legs: mean recall over the three classes, then the same
+/// fitted on one half and scored on the other (2026-12-09).
+pub const RECALL: (f64, f64) = (0.670, 0.644);
+pub const CALIBRATION_LEGS: usize = 238;
 
 /// One profile, as `dem-profile` wrote it.
 pub struct Read {
@@ -133,13 +138,39 @@ pub fn terrain_word(kind: i64) -> &'static str {
 
 pub fn source(rolling: f64, mountain: f64, dataset: &str) -> String {
     format!(
-        "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class \
-         is from relief: the median, over every tenth of a mile of the leg's archived road, of \
-         the ground's height range within {WINDOW_MI} miles either side, read from {dataset}. \
-         {rolling:.0} ft or more is rolling and {mountain:.0} ft or more is mountainous; those \
-         two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP \
-         1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+        "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: \
+         ground heights read from {dataset} every 0.1 mi along the leg's archived road. Rule: \
+         the median, over the leg, of the height range within {WINDOW_MI} mi either side of \
+         each point; {rolling:.0} ft or more is rolling, {mountain:.0} ft or more mountainous, \
+         else level. The two boundaries were fitted to the HPMS Terrain_Type of {CALIBRATION_LEGS} \
+         US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS {:.0} percent of the \
+         time by mean recall ({:.0} percent on held-out halves), so a third of legs would read \
+         another class than HPMS gives. Independent of the stored grade profile.",
+        RECALL.0 * 100.0,
+        RECALL.1 * 100.0
     )
+}
+
+/// The layer's record in `world_source/meta.json`.
+pub fn meta(rolling: f64, mountain: f64, tally: &BTreeMap<&str, usize>) -> Value {
+    let mut classes = crate::pyjson::Object::new();
+    for (k, v) in tally {
+        classes.insert(*k, Value::from(*v as i64));
+    }
+    Value::Object(crate::pyobj! {
+        "kind" => "derived",
+        "command" => "cargo tools dem-terrain",
+        "window_mi" => WINDOW_MI,
+        "rolling_from_ft" => rolling,
+        "mountainous_from_ft" => mountain,
+        "calibration_legs" => CALIBRATION_LEGS as i64,
+        "mean_recall" => RECALL.0,
+        "mean_recall_held_out" => RECALL.1,
+        "classes" => Value::Object(classes),
+        "source" => "Canadian legs' hpms_terrain and terrain word, from ground relief read from \
+            Natural Resources Canada MRDEM-30; boundaries fitted to FHWA HPMS Terrain_Type on US \
+            legs read from USGS 3DEP 1 arc-second. Alaska keeps HPMS.",
+    })
 }
 
 /// Confusion counts `[hpms][ours]`, classes 1 to 3 at index 0 to 2.
@@ -296,6 +327,8 @@ pub fn main(argv: &[String]) -> Result<i32> {
         "{changed} legs changed; classes {tally:?}; {missing} north legs had no profile and were \
          kept."
     );
+    run.world
+        .insert("dem_terrain_bake", meta(rolling, mountain, &tally));
     run.finish(args.flag("write"))
 }
 

@@ -98,6 +98,7 @@ pub struct Row {
     pub bridge_mi: f64,
     pub tunnel_mi: f64,
     pub holes: usize,
+    pub points: usize,
     pub sources: String,
     pub stored_terrain: String,
 }
@@ -244,6 +245,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
                         bridge_mi,
                         tunnel_mi,
                         holes: p.sources.get(&None).copied().unwrap_or(0),
+                        points: p.sources.values().sum(),
                         sources: p
                             .sources
                             .iter()
@@ -301,6 +303,32 @@ pub fn main(argv: &[String]) -> Result<i32> {
         corridor.insert("elevation_samples", Value::Array(u.samples));
     }
     println!("{added} elevation samples on the legs read.");
+    if args.flag("write") && !only.is_some() {
+        let sum = |f: &dyn Fn(&Row) -> f64| table.iter().map(f).sum::<f64>();
+        let points = sum(&|r| r.points as f64);
+        let holes = sum(&|r| r.holes as f64);
+        run.world.insert(
+            "dem_grade_bake",
+            Value::Object(crate::pyobj! {
+                "kind" => "derived from read heights",
+                "command" => "cargo tools dem-profile",
+                "read" => today.as_str(),
+                "legs" => table.len() as i64,
+                "miles" => ff_core::pyfmt::round_py_n(sum(&|r| r.miles), 0),
+                "points" => points as i64,
+                "read_share" => ff_core::pyfmt::round_py_n(1.0 - holes / points.max(1.0), 4),
+                "bridge_mi" => ff_core::pyfmt::round_py_n(sum(&|r| r.bridge_mi), 1),
+                "tunnel_mi" => ff_core::pyfmt::round_py_n(sum(&|r| r.tunnel_mi), 1),
+                "elevation_samples" => added as i64,
+                "source" => "Grade segments and elevation samples of the legs that start in Canada \
+                    or Alaska, from Natural Resources Canada MRDEM-30 (Canada) and USGS 3DEP 1/3 \
+                    arc-second (elsewhere), read every 0.1 mi along each archived road. A point \
+                    no model answered is filled from its neighbours (1 - read_share of points); \
+                    bridge and tunnel spans from OpenStreetMap are a straight line between the \
+                    ground either side.",
+            }),
+        );
+    }
     run.finish(args.flag("write"))
 }
 

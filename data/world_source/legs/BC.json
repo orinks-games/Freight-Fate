@@ -773,7 +773,7 @@
           "type": 2,
           "name": "rolling",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "counties": [
           {
@@ -1386,7 +1386,7 @@
           "type": 1,
           "name": "level",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
@@ -2116,7 +2116,7 @@
           "type": 2,
           "name": "rolling",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
@@ -3316,7 +3316,7 @@
           "type": 2,
           "name": "rolling",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "bridges": [
           {
@@ -5393,7 +5393,7 @@
           "type": 3,
           "name": "mountainous",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -6740,7 +6740,7 @@
           "type": 3,
           "name": "mountainous",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -8772,7 +8772,7 @@
           "type": 2,
           "name": "rolling",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -10085,7 +10085,7 @@
           "type": 3,
           "name": "mountainous",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -12301,7 +12301,7 @@
           "type": 3,
           "name": "mountainous",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -12938,7 +12938,7 @@
           "type": 1,
           "name": "level",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
@@ -13642,7 +13642,7 @@
           "type": 1,
           "name": "level",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -14645,7 +14645,7 @@
           "type": 2,
           "name": "rolling",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -16501,7 +16501,7 @@
           "type": 2,
           "name": "rolling",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -18786,7 +18786,7 @@
           "type": 2,
           "name": "rolling",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -20391,7 +20391,7 @@
           "type": 2,
           "name": "rolling",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "state_crossings": [
           {
@@ -21676,7 +21676,7 @@
           "type": 3,
           "name": "mountainous",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -22613,7 +22613,7 @@
           "type": 2,
           "name": "rolling",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -23251,7 +23251,7 @@
           "type": 3,
           "name": "mountainous",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "bridges": [
           {
@@ -24128,7 +24128,7 @@
           "type": 2,
           "name": "rolling",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
@@ -27281,7 +27281,7 @@
           "type": 2,
           "name": "rolling",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -30343,7 +30343,7 @@
           "type": 3,
           "name": "mountainous",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -32562,7 +32562,7 @@
           "type": 3,
           "name": "mountainous",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -35559,7 +35559,7 @@
           "type": 3,
           "name": "mountainous",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         }
       },
       "rerouted": true
@@ -39927,7 +39927,7 @@
           "type": 3,
           "name": "mountainous",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -40616,7 +40616,7 @@
           "type": 3,
           "name": "mountainous",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "bridges": [
           {
@@ -43466,7 +43466,7 @@
           "type": 3,
           "name": "mountainous",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         }
       },
       "rerouted": true
@@ -46397,7 +46397,7 @@
           "type": 3,
           "name": "mountainous",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -48443,7 +48443,7 @@
           "type": 2,
           "name": "rolling",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -50055,7 +50055,7 @@
           "type": 3,
           "name": "mountainous",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -52230,7 +52230,7 @@
           "type": 3,
           "name": "mountainous",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -52932,7 +52932,7 @@
           "type": 1,
           "name": "level",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -54752,7 +54752,7 @@
           "type": 3,
           "name": "mountainous",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -56426,7 +56426,7 @@
           "type": 3,
           "name": "mountainous",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -57705,7 +57705,7 @@
           "type": 3,
           "name": "mountainous",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -58943,7 +58943,7 @@
           "type": 3,
           "name": "mountainous",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -60214,7 +60214,7 @@
           "type": 2,
           "name": "rolling",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -62950,7 +62950,7 @@
           "type": 2,
           "name": "rolling",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -64260,7 +64260,7 @@
           "type": 2,
           "name": "rolling",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -65724,7 +65724,7 @@
           "type": 3,
           "name": "mountainous",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -66649,7 +66649,7 @@
           "type": 3,
           "name": "mountainous",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -67369,7 +67369,7 @@
           "type": 3,
           "name": "mountainous",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -67975,7 +67975,7 @@
           "type": 2,
           "name": "rolling",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -69354,7 +69354,7 @@
           "type": 2,
           "name": "rolling",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -71172,7 +71172,7 @@
           "type": 3,
           "name": "mountainous",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -72709,7 +72709,7 @@
           "type": 3,
           "name": "mountainous",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -74010,7 +74010,7 @@
           "type": 3,
           "name": "mountainous",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -75486,7 +75486,7 @@
           "type": 3,
           "name": "mountainous",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -78324,7 +78324,7 @@
           "type": 3,
           "name": "mountainous",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -78988,7 +78988,7 @@
           "type": 3,
           "name": "mountainous",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -81121,7 +81121,7 @@
           "type": 2,
           "name": "rolling",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -83392,7 +83392,7 @@
           "type": 3,
           "name": "mountainous",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -84049,7 +84049,7 @@
           "type": 2,
           "name": "rolling",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
@@ -84997,7 +84997,7 @@
           "type": 2,
           "name": "rolling",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -86721,7 +86721,7 @@
           "type": 2,
           "name": "rolling",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "counties": [
           {
@@ -87632,7 +87632,7 @@
           "type": 3,
           "name": "mountainous",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -88313,7 +88313,7 @@
           "type": 2,
           "name": "rolling",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
@@ -91379,7 +91379,7 @@
           "type": 2,
           "name": "rolling",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -93246,7 +93246,7 @@
           "type": 3,
           "name": "mountainous",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -94150,7 +94150,7 @@
           "type": 3,
           "name": "mountainous",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -95017,7 +95017,7 @@
           "type": 3,
           "name": "mountainous",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         }
       },
       "rerouted": true
@@ -96365,7 +96365,7 @@
           "type": 2,
           "name": "rolling",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -98081,7 +98081,7 @@
           "type": 3,
           "name": "mountainous",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -99136,7 +99136,7 @@
           "type": 2,
           "name": "rolling",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -100109,7 +100109,7 @@
           "type": 3,
           "name": "mountainous",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -101104,7 +101104,7 @@
           "type": 3,
           "name": "mountainous",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
@@ -102681,7 +102681,7 @@
           "type": 3,
           "name": "mountainous",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -103966,7 +103966,7 @@
           "type": 3,
           "name": "mountainous",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -105349,7 +105349,7 @@
           "type": 2,
           "name": "rolling",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -106574,7 +106574,7 @@
           "type": 3,
           "name": "mountainous",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -107229,7 +107229,7 @@
           "type": 2,
           "name": "rolling",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
@@ -109074,7 +109074,7 @@
           "type": 2,
           "name": "rolling",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -111316,7 +111316,7 @@
           "type": 2,
           "name": "rolling",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -111502,7 +111502,7 @@
           "type": 1,
           "name": "level",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "border_crossing": {
           "id": "stewart_hyder",
@@ -112161,7 +112161,7 @@
           "type": 3,
           "name": "mountainous",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -112865,7 +112865,7 @@
           "type": 2,
           "name": "rolling",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
@@ -113344,7 +113344,7 @@
           "type": 2,
           "name": "rolling",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "counties": [
           {
@@ -114107,7 +114107,7 @@
           "type": 2,
           "name": "rolling",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "bridges": [
           {
@@ -114729,7 +114729,7 @@
           "type": 2,
           "name": "rolling",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -116884,7 +116884,7 @@
           "type": 2,
           "name": "rolling",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -118301,7 +118301,7 @@
           "type": 2,
           "name": "rolling",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -120121,7 +120121,7 @@
           "type": 2,
           "name": "rolling",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -121287,7 +121287,7 @@
           "type": 2,
           "name": "rolling",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -124038,7 +124038,7 @@
           "type": 2,
           "name": "rolling",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -125290,7 +125290,7 @@
           "type": 2,
           "name": "rolling",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "bridges": [
           {
@@ -126004,7 +126004,7 @@
           "type": 2,
           "name": "rolling",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "bridges": [
           {
@@ -126865,7 +126865,7 @@
           "type": 2,
           "name": "rolling",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         }
       },
       "rerouted": true
@@ -129281,7 +129281,7 @@
           "type": 2,
           "name": "rolling",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -130619,7 +130619,7 @@
           "type": 2,
           "name": "rolling",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -131322,7 +131322,7 @@
           "type": 3,
           "name": "mountainous",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -131949,7 +131949,7 @@
           "type": 2,
           "name": "rolling",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
@@ -134006,7 +134006,7 @@
           "type": 2,
           "name": "rolling",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         },
         "billboard_bans": [
           {
@@ -135075,7 +135075,7 @@
           "type": 3,
           "name": "mountainous",
           "sections": 0,
-          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. The class is from relief: the median, over every tenth of a mile of the leg's archived road, of the ground's height range within 1 miles either side, read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada). 40 ft or more is rolling and 100 ft or more is mountainous; those two boundaries were fitted to the HPMS Terrain_Type of US legs profiled from USGS 3DEP 1 arc-second (see ROADMAP, Canadian terrain). Independent of the stored grade profile."
+          "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
