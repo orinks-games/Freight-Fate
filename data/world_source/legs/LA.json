@@ -38826,7 +38826,7 @@
           {
             "at_mi": 268.1,
             "mph": 45,
-            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file cut to the lower 48 of 2026-10-19 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
+            "source": "Agency read: Texas Department of Transportation (TxDOT), GRID speed limit extract, TxDOT_Speed_Limits layer 0, read 2026-12-09.",
             "hgv": false
           },
           {
@@ -51923,6 +51923,12 @@
           },
           {
             "at_mi": 27.2,
+            "mph": 45,
+            "source": "Agency read: Louisiana Department of Transportation and Development (DOTD), RAOV/SpeedLimits layer 0, read 2026-12-09.",
+            "hgv": false
+          },
+          {
+            "at_mi": 28.57,
             "mph": 45,
             "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-16 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
