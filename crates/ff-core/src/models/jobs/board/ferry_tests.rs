@@ -35,7 +35,8 @@ fn in_washington(key: &str) -> bool {
 #[test]
 fn the_trailer_limit_matches_the_data() {
     let data = ferries().expect("ferries.json loads");
-    assert_eq!(data.load_limits.max_trailer_ft.value, MAX_TRAILER_FT);
+    let route = data.route("BEL", "HNS").expect("Bellingham to Haines");
+    assert_eq!(data.max_trailer_ft(route), MAX_TRAILER_FT);
 }
 
 #[test]
@@ -81,8 +82,10 @@ fn no_ferry_load_is_over_the_ramp_limit() {
                 }
                 seen += 1;
                 let gross = tare_lb + job.weight_tons * 2000.0;
+                let ferry = job.ferry.as_ref().expect("a ferry load");
+                let route = data.route(&ferry.from, &ferry.to).expect("its route");
                 assert!(
-                    gross_rides_lb(data, gross),
+                    gross_rides_lb(data, route, gross),
                     "{} lb from {city} to {}",
                     gross.round(),
                     job.destination
@@ -95,8 +98,12 @@ fn no_ferry_load_is_over_the_ramp_limit() {
     assert!(seen > 0, "no ferry loads drawn");
 }
 
-fn gross_rides_lb(data: &crate::data::ferries::FerryData, gross: f64) -> bool {
-    crate::models::jobs::ferry_lane::gross_rides(data, gross)
+fn gross_rides_lb(
+    data: &crate::data::ferries::FerryData,
+    route: &crate::data::ferries::FerryRoute,
+    gross: f64,
+) -> bool {
+    crate::models::jobs::ferry_lane::gross_rides(data, route, gross)
 }
 
 #[test]

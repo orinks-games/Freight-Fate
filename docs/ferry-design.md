@@ -10,25 +10,58 @@ This is a contributor document; `[skip changelog]` applies to it alone.
 ## Data: `data/ferries.json`
 
 Loaded by `ff_core::data::ferries`, checked when the world loads (a broken
-file stops the world loading, and the error names the route), baked into
-`world.ffdata` as a text section.
+file stops the world loading, and the error names the operator, port or
+route), baked into `world.ffdata` as a text section.
 
-- `operator`: as spoken ("Alaska Marine Highway").
-- `ports`: the operator's code (BEL, HNS, SGY, WTR, VDZ), the map city key,
-  the terminal's real name (spoken as where the truck is parked).
+The file has the game truck's two lengths, then one block per operator:
+
 - `tractor_length_ft`: day cab and sleeper lengths for the fare. Assumed:
   the game keeps no tractor length.
-- `routes`: one per direction, with:
-  - `check_in_minutes`: the operator's vehicle check-in before sailing.
-  - `fare`: `driver_usd`, length `bands` (`up_to_ft`, `usd`) and
-    `per_foot_over_usd` past the last band.
-  - `sailings`: seasons on the 2026 calendar: `valid_from`, `valid_to`,
-    `weekdays`, local `departs` time at the departure port,
-    `crossing_minutes`, and `every_weeks` with an `anchor` date for
-    alternate-week patterns.
-  - `no_sailing`: dated breaks (a ship in overhaul).
-  - `gap_note`: why a seasonal route may go more than 14 days without a
-    sailing.
+- `loaded_length_ft`: the overall length any truck under a load is booked
+  and charged at (the WB-62 with a 48-foot trailer, read).
+- `operators`: a list. Each block has:
+  - `operator`: as spoken ("Alaska Marine Highway").
+  - `currency`: `USD` or `CAD`, the currency its fares are published in.
+  - `load_limits`: `max_trailer_ft` and `max_gross_lb`, each sourced.
+  - `freight`: which freight its ships carry under a load, `road_list`
+    (the default, the Alaska Marine Highway's rule below) or
+    `all_but_placarded`. A route may name its own (`freight` on the route).
+  - `border_loads`: whether a load may ride when its two ends, or its
+    ports, are not all in one country. Off by default; whoever builds an
+    operator's cross-border lanes checks the customs side and turns it on.
+  - `ports`: the operator's code (BEL, HNS, ...), the map city key, the
+    terminal's real name (spoken as where the truck is parked), and an
+    optional sourced `position` (`lat`, `lon`) kept for later work; the
+    drive parks at the port town and does not read it. A port code is
+    unique across operators.
+  - `routes`: one per direction, between two of the operator's own ports,
+    with:
+    - `check_in_minutes`: the operator's vehicle check-in before sailing.
+    - `fare`, in the operator's currency. The vehicle part is either length
+      `bands` (`up_to_ft`, `amount`) with `per_foot_over` past the last
+      band, or a `length_rate` (`base`, `per_unit`, `unit` of `m` or `ft`,
+      and `up_to`, the longest vehicle in that unit). The operator's own
+      numbers and unit are stored; the game works the total out for the
+      truck's length. The driver is `driver`, a separate charge, or
+      `driver_included: true` when the vehicle fare covers the driver.
+      `surcharge_percent` (its own source) is added to the whole fare.
+    - Its timetable, in either or both of two shapes:
+      - `sailings`: seasons on the 2026 calendar: `valid_from`,
+        `valid_to`, `weekdays`, local `departs` time at the departure port,
+        `crossing_minutes`, and `every_weeks` with an `anchor` date for
+        alternate-week patterns. Each season has its own source and kind,
+        so a month the operator has not published can be an assumed repeat
+        of a read one.
+      - `day_patterns` and `calendar`, for an operator that publishes a
+        calendar of pattern days (Cape May to Lewes). A day pattern has a
+        `name`, its `departs` times, `crossing_minutes` and a vehicle limit.
+        A calendar entry gives a pattern to the dates `from` to `to`, on
+        every day or the listed `weekdays`, with its own source and kind
+        (an assumed holiday says so). The first entry that holds a date
+        decides it, so a holiday is listed before the season around it.
+    - `no_sailing`: dated breaks (a ship in overhaul).
+    - `gap_note`: why a seasonal route may go more than 14 days without a
+      sailing.
 
 Every record carries `source_url`, `access_date` and `kind`: `read`,
 `derived` (the `note` names the input and the arithmetic) or `assumed` (the
@@ -36,7 +69,16 @@ Every record carries `source_url`, `access_date` and `kind`: `read`,
 with no note, a route with no sailing in some 14 days (over two laps of
 the year, for each of the seven weekdays the year can start on) that is
 neither a declared break nor explained, an unparsable time, a fare that is
-not positive and rising, and a port that is not a map city.
+not positive and rising, a fare with both bands and a length rate, a fare
+with no driver charge that does not say the driver is included, a calendar
+entry naming a pattern its route lacks, a port code listed twice, a route
+between another operator's ports, and a port that is not a map city.
+
+The terminal speaks a fare in the operator's currency ("Board for 420
+Canadian dollars"), as a Canadian toll booth speaks its own price. The
+career pays in US dollars: a Canadian fare is converted at the game's one
+rate (`enforcement::CAD_PER_USD`), and a load's fare, its pay and its
+settlement line are US dollars.
 
 The timetable is read, and spoken, on the calendar the player hears
 (`FerryClock`). A season, the overhaul and a break are met by month and day.
@@ -109,7 +151,12 @@ fare.
   aboard and at a rest stop within 25 km of disembarking, recorded as
   sleeper berth, with the crossing and accommodation receipts kept.
   <https://laws-lois.justice.gc.ca/eng/regulations/SOR-2005-313/FullText.html>.
-  No route here touches Canada; a Canadian crossing applies it.
+  Under Canadian rules at boarding, a passage whose crossing is over 5
+  hours is logged as sleeper berth, the wait at the terminal with it
+  (`passage_duty_status`, one table and its test). Assumed: the driver books
+  the berth or cabin the rule asks for. A shorter crossing, and any crossing
+  under US or Alaska rules, is off duty. The lines that say the span name
+  which it is: "off duty" or "in the sleeper berth".
 
 ## Loads that ride a ferry (Brief C)
 
@@ -129,22 +176,43 @@ every Bellingham ship route between Bellingham, Ketchikan, Juneau, Haines and
 Skagway, both ways. The day boats (Haines and Skagway, Juneau to Haines and
 Skagway, Whittier and Valdez) take 60 feet, under the loaded 69, so they
 carry none. Driven miles are the two road parts; the crossing counts none.
-The lane law reads the road parts, since no crossing touches a Canadian port.
 
-A lane joins any two US towns (Brief D). With a road between them, the lane
+The lane law is the road board's (`LaneAuthority`, `cross_border::lane_kind`)
+on the two ends' countries. With both ends in one country, the lane leaves
+it when a road part does or when either port is in the other country, and
+then it is a transit lane. So a Canadian carrier hauls between two
+Canadian towns across the water at home, and a US carrier never does
+(cabotage). An operator that does not carry border loads
+(`border_loads`, off for the Alaska Marine Highway) has its lanes' two ends
+and two ports all in one country; with it on, a load from the lower 48 to
+Newfoundland is a border lane, with customs on the road part that crosses.
+
+A lane joins two towns in one country, or two countries where the operator
+allows it (Brief D, the ferry foundation). With a road between them, the lane
 is built only when its driven miles are fewer than the road's
 (`ferry_saves_road`, a row of `lane_mode`'s table), so a ship never stands
 in for a road it would make longer: Haines to Skagway by way of Bellingham
 is never posted. Where no road joins them,
 because one end is a town with no road (Juneau, Ketchikan), the lane is the
 only way. Of the lanes that qualify, the fewest driven miles wins, the
-shorter crossing breaking a tie. A Canadian town is never an end of a
-lane; the Whitehorse to Juneau run through Skagway is left for later
-(ROADMAP).
+shorter crossing breaking a tie. The Alaska Marine Highway carries no
+border loads, so a Canadian town is never an end of its lanes; the
+Whitehorse to Juneau run through Skagway is left for later (ROADMAP).
 
 "A town with no road" is derived in one place,
 `FerryData::ferry_only`: a ferry port whose town has no road neighbours. The
 board, the terminal rows and the agent server's `ferry_state` all ask it.
+
+Islands with roads of their own (Newfoundland, Vancouver Island) are road
+parts (`World::road_part`, `same_road_part`, `on_mainland`): the road
+graph's connected parts, derived once per world, the mainland being the
+part with the most towns. Two towns in different parts have no road
+between them, so the board's road candidates, the reposition fallback and
+"Drive to a nearby city" never cross; only a ferry lane joins them. No
+carrier hires off the mainland (`hiring_terminal_city`), so no career
+starts there and no home terminal is there; a town no road reaches is the
+smallest such part. The agent server's `status` says "off the mainland" for
+an island town, and names each route's operator.
 
 `lane_mode` is the dispatch rule, one function with a test table: the road
 when the road is permitted for the carrier and inside the level's mileage
@@ -169,9 +237,13 @@ Canadian authority. Without it, no ferry lane opens from Anchorage or
 Fairbanks, since the road to Haines and Skagway runs through the Yukon. The
 ferry relay and ruling 3 ask the same authority.
 
-Which freight rides is the road freight list for loads between Alaska and
-the lower 48 (flatbed freight, food and refrigerated freight), on one
-trailer, never placarded (`cargo_rides_ferry`). Every lane to or from a
+Which freight rides is the route's freight rule
+(`FerryData::route_freight`), on one trailer no longer than the operator's
+`max_trailer_ft`, never placarded (`cargo_rides_ferry`). Under
+`all_but_placarded` any freight the road lane takes rides. Under
+`road_list`, the Alaska Marine Highway's rule, it is the road freight list
+for loads between Alaska and the lower 48 (flatbed freight, food and
+refrigerated freight). Every lane to or from a
 town with no road counts as Alaska to the lower 48 for this list, Ketchikan
 included, so Juneau and Ketchikan take and send the same freight as Haines.
 Haines and Skagway gained a sourced grocery receiver each so that food has
