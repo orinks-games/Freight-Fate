@@ -8,6 +8,7 @@ use ff_core::pyfmt::round_py_n;
 
 use super::discover::{self, signs, space_out, ExitNodes, Snapper, MIN_EXIT_SPACING_MI};
 use super::ramps::{self, ramp_facts, ControlRead, Direction, RampCounts, RampFacts};
+use super::sign_text::SignLanguage;
 use super::topo::Topo;
 use crate::pyjson::{Object, Value};
 
@@ -248,6 +249,13 @@ fn to_record(
     o
 }
 
+/// The leg's own road: its highway name, and which language its signs
+/// speak at a given mile (Quebec signs French, the rest English).
+pub struct LegRoad<'a> {
+    pub highway: &'a str,
+    pub lang_at: &'a dyn Fn(f64) -> SignLanguage,
+}
+
 /// Read one leg's exits and ramps, spaced for speech. Where two exits
 /// crowd each other, the one the leg already had wins (`known`: its old
 /// numbered exits, by number, mile and weight: 2 when a road stop or a
@@ -257,7 +265,7 @@ pub fn read_leg(
     topo: &Topo,
     snapper: &Snapper,
     exits: Vec<ExitNodes>,
-    highway: &str,
+    road: &LegRoad,
     known: &[(String, f64, usize)],
     sources: &Sources,
     counts: &mut RampCounts,
@@ -265,7 +273,7 @@ pub fn read_leg(
     let signed: Vec<(ExitNodes, Vec<String>, String)> = exits
         .into_iter()
         .map(|e| {
-            let (dests, via) = signs(topo, &e);
+            let (dests, via) = signs(topo, &e, (road.lang_at)(e.at_mi));
             (e, dests, via)
         })
         .filter(|(e, d, _)| !(e.exit_ref.is_empty() && d.is_empty() && e.name.is_empty()))
@@ -288,7 +296,7 @@ pub fn read_leg(
     kept.into_iter()
         .map(|(exit, dests, via)| {
             let facts = ramp_facts(topo, &exit, snapper, counts);
-            let record = to_record(&exit, dests, via, highway, &facts, sources);
+            let record = to_record(&exit, dests, via, road.highway, &facts, sources);
             Fresh {
                 at_mi: round_py_n(exit.at_mi, 1),
                 record,
