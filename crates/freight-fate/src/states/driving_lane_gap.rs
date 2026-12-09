@@ -744,13 +744,36 @@ impl DrivingState {
     }
 }
 
-/// Python's `str.capitalize()`: upper-case the first character, lower-case the
-/// rest. The lane labels are already lower-case words, so this only lifts the
-/// first letter.
+/// Upper-case the first character and leave the rest as written. The lane
+/// labels are lower-case words, so for them this only lifts the first letter;
+/// a vehicle class spelled in capitals keeps them. Python's
+/// `str.capitalize()` lowered the rest, so the mirror glance said "Suv" and
+/// "Rv", which a screen reader reads as words (agent drive, 2026-12-09).
 fn capitalize(text: &str) -> String {
     let mut chars = text.chars();
     match chars.next() {
         None => String::new(),
-        Some(first) => first.to_uppercase().collect::<String>() + &chars.as_str().to_lowercase(),
+        Some(first) => first.to_uppercase().collect::<String>() + chars.as_str(),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::capitalize;
+
+    #[test]
+    fn capitalize_lifts_the_first_letter_and_keeps_the_rest() {
+        for (text, said) in [
+            ("SUV", "SUV"),
+            ("RV", "RV"),
+            ("car", "Car"),
+            ("box truck", "Box truck"),
+            ("state trooper", "State trooper"),
+            ("left", "Left"),
+            ("middle", "Middle"),
+            ("", ""),
+        ] {
+            assert_eq!(capitalize(text), said);
+        }
     }
 }

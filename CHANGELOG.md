@@ -205,7 +205,9 @@
 
 ### Fixed
 
-- **A lane change hits a vehicle only when it is beside the truck.** Moving over a few hundred feet behind a car no longer counts as a sideswipe.
+- **A lane change hits only a vehicle beside the truck.** Moving over a few hundred feet from a car is no longer a sideswipe.
+- **Cruise no longer slows for a car behind the truck.** It did after a lane change that put the truck just ahead of one.
+- **The mirror glance says SUV and RV as letters.** It read them as the words Suv and Rv.
 - **Canadian streets now say Route or Highway before a route number, as exits do.** A regional road number the game cannot confirm is left out.
 - **Many Ontario exits now name the road instead of a bare number.** Hamilton's exit 70 says King Street West.
 - **Exit lines no longer give a compass direction as a place.** "Toward East" is gone, and the direction stays with its road.
