@@ -1040,15 +1040,6 @@
             "source": "derived: name and category read from the OpenStreetMap tags of relation 10401689 (Niawiakum River Natural Area Preserve); placed at the first road vertex inside it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           },
           {
-            "name": "Ocean Park",
-            "at_mi": 49.7,
-            "off_mi": 7.7,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=town node 150967444, projected onto the leg's checked-in route geometry",
-            "spoken": "Passing Ocean Park"
-          },
-          {
             "name": "South Nemah Natural Resources Conservation Area",
             "category": "wilderness",
             "kind": "zone",
@@ -19051,24 +19042,6 @@
             "lat": 47.69015,
             "lon": -122.89897,
             "source": "derived 2026-10-01: placed by tools/place_river_crossings.py at the crossing of OSM waterway way 302898259 (Dosewallips River) with the leg's archived dense route geometry; at_mi = cum[i-1] + t*(cum[i]-cum[i-1]) rescaled to leg miles, taking the crossing nearest the previous at_mi when the river crosses more than once. OpenStreetMap, Geofabrik us-latest extract 2026-09-30: https://www.openstreetmap.org/."
-          },
-          {
-            "name": "Silverdale",
-            "at_mi": 58.97,
-            "off_mi": 10.44,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=town node 111243636, projected onto the leg's OpenRouteService driving-hgv route",
-            "spoken": "Passing Silverdale"
-          },
-          {
-            "name": "Erlands Point-Kitsap Lake",
-            "at_mi": 59.31,
-            "off_mi": 10.74,
-            "category": "village",
-            "kind": "point",
-            "source": "OpenStreetMap place=village node 111230515, projected onto the leg's OpenRouteService driving-hgv route",
-            "spoken": "Passing Erlands Point-Kitsap Lake"
           },
           {
             "name": "Hoodsport",
