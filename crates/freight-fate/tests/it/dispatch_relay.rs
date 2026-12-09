@@ -37,6 +37,7 @@ fn relayed_load(app: &mut TestApp, city: &str) -> Option<Job> {
         &key,
         &[],
         (0.0, ff_core::sim::ferry::FerryClock::CAREER),
+        0.0,
     )
 }
 

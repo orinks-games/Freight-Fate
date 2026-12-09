@@ -8,6 +8,7 @@ use parking_lot::Mutex;
 
 use crate::data::lcv_turnpikes::{cargo_requires_lcv_turnpike, filter_lcv_turnpike_routes};
 use crate::data::national_network::{cargo_requires_national_network, filter_staa_doubles_routes};
+use crate::data::road_season::seasonal_span_hours;
 use crate::data::seasonal_weight::{seasonal_gvw_cap_kg, strictest_on_route};
 use crate::data::world::{max_alternate_miles, World};
 use crate::data::world_models::{City, CrossingLoad, Location, Route};
@@ -1350,6 +1351,31 @@ impl<'w> JobBoard<'w> {
         } else {
             open_route
         };
+        // A road, port or river crossing closed for the season on any day
+        // the load would be on it is planned around, and a load with no
+        // open road is no job (`data::road_season`).
+        let route = match (self.calendar_hours, route) {
+            (Some(hours), Some(planned)) => {
+                let until = hours + seasonal_span_hours(planned.miles());
+                if World::route_passable_through(&planned, hours, until) {
+                    Some(planned)
+                } else {
+                    let walls = self.world.season_walls(hours, until);
+                    let around = self.world.route_around(
+                        origin,
+                        destination,
+                        &walls,
+                        load.regulated().then_some(&load),
+                    )?;
+                    if around.miles() > max_alternate_miles(planned.miles()) {
+                        return None;
+                    }
+                    miles = around.miles();
+                    Some(around)
+                }
+            }
+            (_, route) => route,
+        };
         // Clamp to the legal gross for a stock tractor and what this freight
         // hooks: 80,000 lb for a single or STAA twin 28s, the route's
         // turnpike cap for turnpike doubles, with both trailers and the
@@ -1502,6 +1528,7 @@ impl<'w> JobBoard<'w> {
             );
         }
         job.seasonal_weight_limit = seasonal_weight_limit;
+        job.season_day_h = self.calendar_hours;
         job.hazmat = material;
         Some(job)
     }

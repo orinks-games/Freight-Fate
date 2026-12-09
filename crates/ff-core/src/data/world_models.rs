@@ -439,6 +439,9 @@ pub struct Stop {
     /// How `vehicle_access` was decided: "read", "assumed", or "" when the
     /// record does not say (see `world_constants::VEHICLE_ACCESS_BASES`).
     pub vehicle_access_basis: String,
+    /// The months the stop is open; None for a stop open all year. A stop
+    /// closed on the day a drive starts is left out of that drive.
+    pub season: Option<crate::data::road_season::SeasonRecord>,
     /// Signed exit number of the interchange that serves this stop, decided
     /// once at bake time (`tools/snap_stops_to_interchanges.py`); "" when
     /// nothing decided it and the mile-marker lookup still stands in.
@@ -468,6 +471,7 @@ impl Default for Stop {
             parking_spaces: 0,
             vehicle_access: DEFAULT_VEHICLE_ACCESS.to_string(),
             vehicle_access_basis: String::new(),
+            season: None,
             exit_ref: String::new(),
             interchange_mi: None,
             approach_chains: Vec::new(),

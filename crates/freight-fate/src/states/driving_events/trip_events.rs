@@ -55,6 +55,23 @@ impl DrivingState {
                 );
             }
         }
+        // A ferry is part of the road (`ff_core::sim::trip::landings`): a
+        // wait for the ferry's hours is logged as the tunnel's closure is,
+        // as sleeper-berth time, and the crossing off duty (FMCSA guidance
+        // on 49 CFR 395.2, question 12; `docs/ferry-design.md`).
+        match (event.data.context.as_deref(), event.data.amount) {
+            (Some("ferry_wait"), Some(minutes)) => {
+                ff_core::sim::tunnel::log_wait_to_hos(
+                    hos_mut_of(ctx),
+                    minutes.round() as i64,
+                    true,
+                );
+            }
+            (Some("ferry_crossing"), Some(minutes)) => {
+                hos_mut_of(ctx).off_duty(minutes);
+            }
+            _ => {}
+        }
         if self.should_ignore_destination_exit_gps_cue(ctx, event) {
             return;
         }

@@ -237,12 +237,14 @@ impl CityMenuState {
             ctx.say(&line);
             return;
         }
+        let hours = crate::states::city::dispatch_calendar_hours(ctx);
         let p = profile(ctx);
         let mut cands = ff_core::models::jobs::reachable_cities_with(
             ctx.world,
             &p.current_city,
             p.lane_authority(),
         );
+        cands.retain(|(city, _, _)| ctx.world.open_for_empty_move(&p.current_city, city, hours));
         cands.sort_by(|a, b| a.1.partial_cmp(&b.1).unwrap_or(std::cmp::Ordering::Equal));
         let mut nearby: Vec<String> = cands
             .iter()

@@ -18,6 +18,7 @@ use ff_core::data::national_network::{
     filter_staa_doubles_routes, route_outside_lower_48, STAA_DOUBLES_CORRIDOR_REFUSAL,
     STAA_DOUBLES_REROUTE_NOTE, STAA_DOUBLES_ROUTE_REFUSAL,
 };
+use ff_core::data::road_season::seasonal_drive_hours;
 use ff_core::data::seasonal_weight::{seasonal_gvw_cap_kg, strictest_on_route};
 use ff_core::data::world::World;
 use ff_core::data::world_models::Route;
@@ -984,6 +985,29 @@ impl PickupFacilityState {
             (filtered, note)
         } else {
             (routes, None)
+        };
+        // A road, port or river crossing closed for the season while the
+        // truck would be on it is left out, as an overweight road in spring
+        // is. A load whose every road closes was dispatched before the
+        // closing and keeps its road (`data::road_season`).
+        let routes = {
+            let hours = dispatch_calendar_hours(ctx);
+            let open: Vec<Route> = routes
+                .iter()
+                .filter(|route| {
+                    World::route_passable_through(
+                        route,
+                        hours,
+                        hours + seasonal_drive_hours(route.miles()),
+                    )
+                })
+                .cloned()
+                .collect();
+            if open.is_empty() {
+                routes
+            } else {
+                open
+            }
         };
         let mut seasonal_routes_removed = false;
         let routes = if self.job.bobtail {

@@ -1506,6 +1506,7 @@ fn job_payload_round_trips_and_legacy_payloads_fill_in() {
         highway: "Richardson Highway".to_string(),
         percent: 85,
     });
+    job.season_day_h = Some(2400.0);
     let payload = job_payload(&job);
     let back = job_from_payload(&payload).unwrap();
     assert_eq!(back, job);
@@ -1523,6 +1524,9 @@ fn job_payload_round_trips_and_legacy_payloads_fill_in() {
     legacy.insert("deadline_game_h".into(), Value::from(6.0));
     let old = job_from_payload(&legacy).unwrap();
     assert!(old.seasonal_weight_limit.is_none());
+    // A load saved before seasons existed has no dispatch day: its trip
+    // reads the day it is resumed (`Trip::season_day_h`).
+    assert!(old.season_day_h.is_none());
     assert_eq!(old.origin_location, "Chicago freight market");
     assert_eq!(old.origin_type, "metro_market");
     assert_eq!(old.describe_plain().split(' ').next(), Some("10"));

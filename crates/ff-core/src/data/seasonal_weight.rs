@@ -13,10 +13,8 @@
 //! exception. Loads dispatched before a window are approximated as not
 //! re-checked.
 
-use chrono::{Datelike, NaiveDate};
-
+use crate::data::road_season::SeasonWindow;
 use crate::data::world_models::Route;
-use crate::sim::season::day_of_year;
 use crate::sim::vehicle::{TruckState, KG_PER_LB};
 
 /// DOT&PF/17 AAC 25.013(e) legal axle limits used by the 2026 notices.
@@ -166,12 +164,14 @@ pub const ALASKA_2026_SPRING_BREAKUP: &[SeasonalWeightRestriction] = &[
     },
 ];
 
-fn ordinal((month, day): (u32, u32)) -> f64 {
-    f64::from(
-        NaiveDate::from_ymd_opt(2001, month, day)
-            .expect("restriction dates are valid in the fixed calendar year")
-            .ordinal(),
-    )
+impl SeasonalWeightRestriction {
+    /// The restriction's window: from its start to its end, both at 08:00.
+    pub fn window(&self) -> SeasonWindow {
+        SeasonWindow {
+            from: self.start,
+            to: self.end,
+        }
+    }
 }
 
 /// Find the restriction active on the unordered city pair at this calendar
@@ -181,14 +181,10 @@ pub fn active_restriction(
     b: &str,
     calendar_hours: f64,
 ) -> Option<&'static SeasonalWeightRestriction> {
-    let now = day_of_year(calendar_hours);
     ALASKA_2026_SPRING_BREAKUP.iter().find(|restriction| {
         let same_pair = (restriction.a == a && restriction.b == b)
             || (restriction.a == b && restriction.b == a);
-        let now = now + 1e-9;
-        same_pair
-            && now >= ordinal(restriction.start) + 8.0 / 24.0
-            && now < ordinal(restriction.end) + 8.0 / 24.0
+        same_pair && restriction.window().contains(calendar_hours, 8.0)
     })
 }
 

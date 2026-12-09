@@ -192,6 +192,10 @@ pub struct Job {
     /// deadline allows no 10-hour break and it pays more.
     pub team: bool,
     pub seasonal_weight_limit: Option<SeasonalWeightLimit>,
+    /// The calendar day (calendar hours) dispatch checked the route's
+    /// seasons on (`data::road_season`): the trip keeps a seasonal crossing
+    /// that closes after it. None for a load saved before seasons existed.
+    pub season_day_h: Option<f64>,
     /// The placarded material, for placarded cargo; None for an old save
     /// whose packaged load never named one.
     pub hazmat: Option<&'static hazmat::HazmatCommodity>,
@@ -304,6 +308,7 @@ impl Job {
             deadline_rest_canadian: false,
             deadline_covers_restart: false,
             seasonal_weight_limit: None,
+            season_day_h: None,
             team: false,
             hazmat: hazmat::default_commodity(cargo.key),
             urgency: LoadUrgency::Standard,
@@ -732,6 +737,9 @@ pub fn job_payload(job: &Job) -> Map<String, Value> {
             if let Some(ready_at) = job.ready_at_game_h {
                 map.insert("ready_at_game_h".into(), json!(ready_at));
             }
+            if let Some(day) = job.season_day_h {
+                map.insert("season_day_h".into(), json!(day));
+            }
             if job.deadline_covers_restart {
                 map.insert("deadline_covers_restart".into(), json!(true));
             }
@@ -810,6 +818,10 @@ pub fn job_from_payload(data: &Map<String, Value>) -> Option<Job> {
     job.lane_rate_mult = json_f64(data.get("lane_rate_mult"), 1.0);
     job.ready_at_game_h = data
         .get("ready_at_game_h")
+        .and_then(Value::as_f64)
+        .filter(|h| h.is_finite());
+    job.season_day_h = data
+        .get("season_day_h")
         .and_then(Value::as_f64)
         .filter(|h| h.is_finite());
     job.dispatched_mi = json_f64(data.get("dispatched_mi"), 0.0).max(0.0);

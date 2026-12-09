@@ -14,7 +14,9 @@
 //! binary each, which is what process-global state costs.
 
 mod alaska_highway_runs;
+mod data_road_season;
 mod data_support;
+mod sim_ferry_landings;
 mod sim_named_bridges;
 mod sim_stray_posting;
 mod sim_support;

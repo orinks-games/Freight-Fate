@@ -266,6 +266,9 @@ impl DrivingState {
                 ..Default::default()
             },
         );
+        // A trip keeps the seasonal crossings it was dispatched on; a load
+        // saved before seasons existed reads the day it is resumed.
+        trip.season_day_h = job.season_day_h;
         // The drive starts in the units of the place it leaves, silently:
         // the city screen already spoke in them.
         let start_country = trip.country_at(0.0);

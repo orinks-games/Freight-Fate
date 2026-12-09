@@ -287,6 +287,15 @@ impl World {
             for crossing in &crossings {
                 crossing.validate(&format!("{leg_from} to {leg_to}"))?;
             }
+            let season: crate::data::road_season::LegSeason = match &leg.season {
+                Value::Null => Default::default(),
+                v => serde_json::from_value(v.clone()).map_err(|e| {
+                    DataError::value(format!("{leg_from} to {leg_to} has an invalid season: {e}"))
+                })?,
+            };
+            season
+                .check(&format!("{leg_from} to {leg_to}"), miles)
+                .map_err(DataError::value)?;
             let mut built = Leg::lazy(
                 &leg_from,
                 &leg_to,
@@ -311,6 +320,7 @@ impl World {
             built.divided = divided;
             built.truck_advisory = truck_advisory;
             built.crossings = crossings;
+            built.season = season;
             built.detour_for = detour_for;
             built.meta_complete = Some(meta_complete);
             legs.push(Arc::new(built));
@@ -446,6 +456,7 @@ impl World {
             built.divided = baked.divided;
             built.truck_advisory = baked.truck_advisory;
             built.crossings = baked.crossings;
+            built.season = baked.season;
             built.detour_for = baked.detour_for;
             built.meta_complete = baked.meta_complete;
             legs.push(Arc::new(built));
@@ -986,6 +997,81 @@ impl World {
             .filter(|leg| leg.crossings.iter().any(|c| c.refusal(load).is_some()))
             .map(|leg| (leg.id, f64::INFINITY))
             .collect()
+    }
+
+    /// Every leg a season closes on some day from `from_hours` through
+    /// `to_hours` (calendar hours, the date the player hears), walled off
+    /// for the route search the way a refusing crossing is. Empty when no
+    /// seasonal leg closes in the span.
+    pub fn season_walls(&self, from_hours: f64, to_hours: f64) -> Penalties {
+        self.legs
+            .iter()
+            .filter(|leg| !leg.season.passable_through(from_hours, to_hours))
+            .map(|leg| (leg.id, f64::INFINITY))
+            .collect()
+    }
+
+    /// Whether every leg of `route` stays passable from `from_hours`
+    /// through `to_hours`.
+    pub fn route_passable_through(route: &Route, from_hours: f64, to_hours: f64) -> bool {
+        route
+            .legs
+            .iter()
+            .all(|leg| leg.season.passable_through(from_hours, to_hours))
+    }
+
+    /// Whether the supported road from `start` to `end` is open for an
+    /// empty move starting at `hours` (calendar hours): every seasonal leg
+    /// on it passable until the truck is through. True for an unknown pair,
+    /// which the caller's own route lookup refuses.
+    pub fn open_for_empty_move(&self, start: &str, end: &str, hours: f64) -> bool {
+        // Two searches fill every pair from `start` at once; a no-op once
+        // the board has warmed them.
+        self.warm_supported_routes_from(start);
+        match self.supported_route(start, end, None) {
+            Ok(Some(route)) => Self::route_passable_through(
+                &route,
+                hours,
+                hours + crate::data::road_season::seasonal_drive_hours(route.miles()),
+            ),
+            _ => true,
+        }
+    }
+
+    /// Whether any leg of `route` keeps a season at all.
+    pub fn route_is_seasonal(route: &Route) -> bool {
+        route.legs.iter().any(|leg| !leg.season.is_empty())
+    }
+
+    /// The shortest supported route around `walls` and every crossing that
+    /// refuses `load`; None when the walls leave no road.
+    pub fn route_around(
+        &self,
+        start: &str,
+        end: &str,
+        walls: &Penalties,
+        load: Option<&CrossingLoad>,
+    ) -> Option<Route> {
+        self.route_around_with(start, end, walls, load, true)
+    }
+
+    /// [`Self::route_around`] over the full graph too (`require_metadata`
+    /// false), as a map check or a fixture asks.
+    pub fn route_around_with(
+        &self,
+        start: &str,
+        end: &str,
+        walls: &Penalties,
+        load: Option<&CrossingLoad>,
+        require_metadata: bool,
+    ) -> Option<Route> {
+        let mut blocks = load
+            .map(|load| self.crossing_blocks(load))
+            .unwrap_or_default();
+        blocks.extend(walls.iter().map(|(id, p)| (*id, *p)));
+        self.shortest_route(start, end, Some(&blocks), require_metadata)
+            .ok()
+            .flatten()
     }
 
     /// The shortest supported route this load may legally drive: around

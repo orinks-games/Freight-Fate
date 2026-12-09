@@ -20,10 +20,10 @@ use crate::speech::EventPriority;
 use crate::states::base::{Menu, MenuCore, MenuItem};
 use crate::states::driving::DrivingState;
 use crate::states::driving_core::{
-    advance_on_duty_clock, profile_mut_of, BORDER_PRIMARY_MIN, BORDER_SECONDARY_EXTRA_MIN,
-    BORDER_SECONDARY_REFERRAL_CHANCE, LINE_CLOSE_UP_THROTTLE, LINE_CREEP_MPH,
-    RAMP_ASSIST_DECEL_RELEASE_MPS2, RAMP_ASSIST_DECEL_START_MPS2, RAMP_ASSIST_HOLD_MI,
-    WEIGH_STATION_BYPASS_MPH,
+    advance_on_duty_clock, advance_rest_clock, hos_mut_of, profile_mut_of, BORDER_PRIMARY_MIN,
+    BORDER_SECONDARY_EXTRA_MIN, BORDER_SECONDARY_REFERRAL_CHANCE, LINE_CLOSE_UP_THROTTLE,
+    LINE_CREEP_MPH, RAMP_ASSIST_DECEL_RELEASE_MPS2, RAMP_ASSIST_DECEL_START_MPS2,
+    RAMP_ASSIST_HOLD_MI, WEIGH_STATION_BYPASS_MPH,
 };
 use crate::states::driving_menu_states::{push_over_drive, DriveRef};
 use crate::states::driving_stops::assist_servo_brake;
@@ -334,6 +334,20 @@ impl DrivingState {
 
     pub fn open_border_clearance(&mut self, ctx: &mut GameContext, booth: BorderBooth) {
         self.pending_border_clearance = None;
+        // A port with daily hours that is closed keeps the truck at the
+        // booth until it opens (`ff_core::data::road_season`), as the
+        // Whittier tunnel's closure does: sleeper-berth time.
+        if let Some((minutes, line)) = self.trip.port_wait(&booth) {
+            ctx.say_event_with(
+                line,
+                SayEvent::queued()
+                    .priority(EventPriority::Important)
+                    .category(SpeechCategory::Navigation),
+            );
+            let minutes = f64::from(minutes);
+            advance_rest_clock(self, ctx, minutes, Some("sleeper_berth"), "port closed");
+            hos_mut_of(ctx).sleeper(minutes);
+        }
         // The co-driver clears customs alone (owner ruling, 2026-11-28):
         // no officer's questions, one note for the player.
         if self.co_driver_driving() {

@@ -27,13 +27,17 @@ use crate::states::main_menu_career::{picker_region, region_menu_name};
 
 /// Reachable cities from `current_city`, grouped by [`picker_region`] key,
 /// with sorted `(region_key, Vec<(city_key, miles)>)`.
-pub(crate) fn reachable_cities_by_region(ctx: &GameContext) -> Vec<(String, Vec<(String, f64)>)> {
+pub(crate) fn reachable_cities_by_region(
+    ctx: &mut GameContext,
+) -> Vec<(String, Vec<(String, f64)>)> {
+    let hours = crate::states::city::dispatch_calendar_hours(ctx);
+    let ctx = &*ctx;
     let p = profile(ctx);
     let here = ctx.world.resolve_city_key(&p.current_city);
     let authority = p.lane_authority();
     let mut by_region: BTreeMap<String, Vec<(String, f64)>> = BTreeMap::new();
     for (dest_key, miles, _) in reachable_cities_with(ctx.world, &here, authority) {
-        if dest_key == here {
+        if dest_key == here || !ctx.world.open_for_empty_move(&here, &dest_key, hours) {
             continue;
         }
         let Some(city) = ctx.world.cities.get(&dest_key) else {

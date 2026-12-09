@@ -710,6 +710,16 @@ pub fn parse_stop(
             py_repr_str(&vehicle_access_basis)
         )));
     }
+    // A stop open only part of the year (`data::road_season`).
+    let season = match raw.get("season") {
+        None | Some(Value::Null) => None,
+        Some(v) => {
+            let record: crate::data::road_season::SeasonRecord = serde_json::from_value(v.clone())
+                .map_err(|e| err(format!("stop {rname} has an invalid season: {e}")))?;
+            record.check(&format!("stop {rname}")).map_err(&err)?;
+            Some(record)
+        }
+    };
     let mut curation = get_str(raw, "curation");
     if curation.is_empty() {
         curation = infer_stop_curation(&name, &source).to_string();
@@ -793,6 +803,7 @@ pub fn parse_stop(
         exit_ref: get_str(raw, "exit_ref"),
         interchange_mi,
         approach_chains,
+        season,
     })
 }
 
