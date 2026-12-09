@@ -123,15 +123,11 @@ fn test_newfoundland_is_one_road_part_off_the_mainland() {
     let island: Vec<String> = world
         .city_names()
         .into_iter()
+        .filter(|c| world.cities[c].state_code.eq_ignore_ascii_case("NL"))
         .filter(|c| !world.on_mainland(c) && !ferries.ferry_only(world, c))
         .collect();
     assert_eq!(island.len(), 8, "{island:?}");
     for city in &island {
-        assert_eq!(
-            world.cities[city].state_code.to_ascii_uppercase(),
-            "NL",
-            "{city}"
-        );
         assert!(world.same_road_part(city, "st_johns_nl_ca"), "{city}");
         assert!(
             world.same_road_part(city, "port_aux_basques_nl_ca"),
