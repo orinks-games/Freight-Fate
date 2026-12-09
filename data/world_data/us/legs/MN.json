@@ -21582,6 +21582,217 @@
       "rerouted": true
     },
     {
+      "from": "international_falls_mn_us",
+      "to": "bemidji_mn_us",
+      "miles": 112,
+      "highway": "US-71",
+      "stops": [],
+      "corridor": {
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 48.60102,
+            "lon": -93.41069
+          },
+          {
+            "at_mi": 25.22,
+            "lat": 48.35639,
+            "lon": -93.6778
+          },
+          {
+            "at_mi": 55.74,
+            "lat": 48.01073,
+            "lon": -94.06251
+          },
+          {
+            "at_mi": 82.1,
+            "lat": 47.76097,
+            "lon": -94.47904
+          },
+          {
+            "at_mi": 107.22,
+            "lat": 47.54119,
+            "lon": -94.87099
+          },
+          {
+            "at_mi": 112.0,
+            "lat": 47.47369,
+            "lon": -94.8803
+          }
+        ],
+        "checkpoints": [],
+        "source": "New leg for the northern Ontario and Manitoba roads (Career 2.0, 2026-12-09): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along US-71.",
+        "tollway_detected": false,
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 1122.0,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 25.22,
+            "elevation_ft": 1168.0,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 55.74,
+            "elevation_ft": 1309.1,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 82.1,
+            "elevation_ft": 1391.1,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 107.22,
+            "elevation_ft": 1355.0,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 112.0,
+            "elevation_ft": 1364.8,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          }
+        ]
+      },
+      "rerouted": true
+    },
+    {
+      "from": "international_falls_mn_us",
+      "to": "duluth_mn_us",
+      "miles": 164,
+      "highway": "US-53",
+      "stops": [],
+      "corridor": {
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 48.60102,
+            "lon": -93.41069
+          },
+          {
+            "at_mi": 25.22,
+            "lat": 48.40839,
+            "lon": -93.04746
+          },
+          {
+            "at_mi": 50.45,
+            "lat": 48.09984,
+            "lon": -92.84365
+          },
+          {
+            "at_mi": 77.07,
+            "lat": 47.78048,
+            "lon": -92.65662
+          },
+          {
+            "at_mi": 102.07,
+            "lat": 47.50899,
+            "lon": -92.51269
+          },
+          {
+            "at_mi": 127.96,
+            "lat": 47.1574,
+            "lon": -92.4734
+          },
+          {
+            "at_mi": 153.37,
+            "lat": 46.85303,
+            "lon": -92.28091
+          },
+          {
+            "at_mi": 164.0,
+            "lat": 46.78317,
+            "lon": -92.10638
+          }
+        ],
+        "checkpoints": [],
+        "source": "New leg for the northern Ontario and Manitoba roads (Career 2.0, 2026-12-09): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along US-53.",
+        "tollway_detected": false,
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 1122.0,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 25.22,
+            "elevation_ft": 1197.5,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 50.45,
+            "elevation_ft": 1328.7,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 77.07,
+            "elevation_ft": 1341.9,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 102.07,
+            "elevation_ft": 1591.2,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 127.96,
+            "elevation_ft": 1332.0,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 153.37,
+            "elevation_ft": 1460.0,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 164.0,
+            "elevation_ft": 692.3,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          }
+        ]
+      },
+      "rerouted": true
+    },
+    {
+      "from": "international_falls_mn_us",
+      "to": "fort_frances_on_ca",
+      "miles": 3,
+      "highway": "Hwy 11 / US-53",
+      "stops": [],
+      "corridor": {
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 48.60102,
+            "lon": -93.41069
+          },
+          {
+            "at_mi": 3.0,
+            "lat": 48.61454,
+            "lon": -93.42751
+          }
+        ],
+        "checkpoints": [],
+        "source": "New leg for the northern Ontario and Manitoba roads (Career 2.0, 2026-12-09): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along Hwy 11 / US-53.",
+        "tollway_detected": true,
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 1122.0,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 3.0,
+            "elevation_ft": 1122.0,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          }
+        ]
+      },
+      "rerouted": true
+    },
+    {
       "from": "mankato_mn_us",
       "to": "minneapolis_mn_us",
       "miles": 81,

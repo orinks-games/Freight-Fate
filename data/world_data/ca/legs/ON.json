@@ -14810,6 +14810,150 @@
       "rerouted": true
     },
     {
+      "from": "chapleau_on_ca",
+      "to": "timmins_on_ca",
+      "miles": 122,
+      "highway": "Hwy 101",
+      "stops": [],
+      "corridor": {
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 47.81948,
+            "lon": -83.39738
+          },
+          {
+            "at_mi": 25.79,
+            "lat": 47.97566,
+            "lon": -82.95798
+          },
+          {
+            "at_mi": 50.86,
+            "lat": 48.17716,
+            "lon": -82.56156
+          },
+          {
+            "at_mi": 76.24,
+            "lat": 48.20838,
+            "lon": -82.14731
+          },
+          {
+            "at_mi": 101.26,
+            "lat": 48.33667,
+            "lon": -81.68926
+          },
+          {
+            "at_mi": 122.0,
+            "lat": 48.47726,
+            "lon": -81.33041
+          }
+        ],
+        "checkpoints": [],
+        "source": "New leg for the northern Ontario and Manitoba roads (Career 2.0, 2026-12-09): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along Hwy 101.",
+        "tollway_detected": false,
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 1410.8,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 25.79,
+            "elevation_ft": 1400.9,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 50.86,
+            "elevation_ft": 1210.6,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 76.24,
+            "elevation_ft": 1079.4,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 101.26,
+            "elevation_ft": 1086.0,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 122.0,
+            "elevation_ft": 981.0,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          }
+        ]
+      },
+      "rerouted": true
+    },
+    {
+      "from": "chapleau_on_ca",
+      "to": "wawa_on_ca",
+      "miles": 85,
+      "highway": "Hwy 101",
+      "stops": [],
+      "corridor": {
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 47.81948,
+            "lon": -83.39738
+          },
+          {
+            "at_mi": 26.71,
+            "lat": 47.85188,
+            "lon": -83.78216
+          },
+          {
+            "at_mi": 51.91,
+            "lat": 47.95985,
+            "lon": -84.25598
+          },
+          {
+            "at_mi": 77.12,
+            "lat": 48.03844,
+            "lon": -84.6384
+          },
+          {
+            "at_mi": 85.0,
+            "lat": 47.98744,
+            "lon": -84.77815
+          }
+        ],
+        "checkpoints": [],
+        "source": "New leg for the northern Ontario and Manitoba roads (Career 2.0, 2026-12-09): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along Hwy 101.",
+        "tollway_detected": false,
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 1410.8,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 26.71,
+            "elevation_ft": 1476.4,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 51.91,
+            "elevation_ft": 1384.5,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 77.12,
+            "elevation_ft": 1040.0,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 85.0,
+            "elevation_ft": 948.2,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          }
+        ]
+      },
+      "rerouted": true
+    },
+    {
       "from": "chatham_on_ca",
       "to": "london_on_ca",
       "miles": 72,
@@ -23528,6 +23672,43 @@
           "sections": 0,
           "source": "DERIVED, not read: Canada has no national inventory like HPMS, so the class is the terrain the leg's own grade profile spends the most miles in (the reroute-enrich rule: sustained grade of 5 percent, or 4 percent with 1,000 ft of relief within 5 miles, is mountain; 1.5 percent or 400 ft of relief is hills; else flat), mapped flat to level, hills to rolling and mountain to mountainous. It reads the same elevation as the grade, so it is no independent check on it."
         }
+      },
+      "rerouted": true
+    },
+    {
+      "from": "fort_frances_on_ca",
+      "to": "international_falls_mn_us",
+      "miles": 3,
+      "highway": "Hwy 11 / US-53",
+      "stops": [],
+      "corridor": {
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 48.61454,
+            "lon": -93.42751
+          },
+          {
+            "at_mi": 3.0,
+            "lat": 48.60102,
+            "lon": -93.41069
+          }
+        ],
+        "checkpoints": [],
+        "source": "New leg for the northern Ontario and Manitoba roads (Career 2.0, 2026-12-09): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along Hwy 11 / US-53.",
+        "tollway_detected": true,
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 1122.0,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 3.0,
+            "elevation_ft": 1122.0,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          }
+        ]
       },
       "rerouted": true
     },
@@ -120717,6 +120898,83 @@
     },
     {
       "from": "timmins_on_ca",
+      "to": "chapleau_on_ca",
+      "miles": 122,
+      "highway": "Hwy 101",
+      "stops": [],
+      "corridor": {
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 48.47726,
+            "lon": -81.33041
+          },
+          {
+            "at_mi": 25.18,
+            "lat": 48.30185,
+            "lon": -81.7642
+          },
+          {
+            "at_mi": 50.27,
+            "lat": 48.18205,
+            "lon": -82.23369
+          },
+          {
+            "at_mi": 75.43,
+            "lat": 48.13013,
+            "lon": -82.62161
+          },
+          {
+            "at_mi": 100.56,
+            "lat": 47.94545,
+            "lon": -83.03641
+          },
+          {
+            "at_mi": 122.0,
+            "lat": 47.81948,
+            "lon": -83.39738
+          }
+        ],
+        "checkpoints": [],
+        "source": "New leg for the northern Ontario and Manitoba roads (Career 2.0, 2026-12-09): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along Hwy 101.",
+        "tollway_detected": false,
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 981.0,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 25.18,
+            "elevation_ft": 1125.3,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 50.27,
+            "elevation_ft": 1131.9,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 75.43,
+            "elevation_ft": 1217.2,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 100.56,
+            "elevation_ft": 1374.7,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 122.0,
+            "elevation_ft": 1410.8,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          }
+        ]
+      },
+      "rerouted": true
+    },
+    {
+      "from": "timmins_on_ca",
       "to": "cochrane_on_ca",
       "miles": 75,
       "highway": "Hwy 11 / Hwy 655",
@@ -130707,6 +130965,73 @@
           "note": "Highway 115 north of the 401; ref 115"
         }
       ]
+    },
+    {
+      "from": "wawa_on_ca",
+      "to": "chapleau_on_ca",
+      "miles": 85,
+      "highway": "Hwy 101",
+      "stops": [],
+      "corridor": {
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 47.98744,
+            "lon": -84.77815
+          },
+          {
+            "at_mi": 25.55,
+            "lat": 47.94237,
+            "lon": -84.40458
+          },
+          {
+            "at_mi": 50.57,
+            "lat": 47.86577,
+            "lon": -83.94083
+          },
+          {
+            "at_mi": 75.84,
+            "lat": 47.77423,
+            "lon": -83.45998
+          },
+          {
+            "at_mi": 85.0,
+            "lat": 47.81948,
+            "lon": -83.39738
+          }
+        ],
+        "checkpoints": [],
+        "source": "New leg for the northern Ontario and Manitoba roads (Career 2.0, 2026-12-09): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along Hwy 101.",
+        "tollway_detected": false,
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 948.2,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 25.55,
+            "elevation_ft": 1013.8,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 50.57,
+            "elevation_ft": 1492.8,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 75.84,
+            "elevation_ft": 1450.1,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 85.0,
+            "elevation_ft": 1410.8,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          }
+        ]
+      },
+      "rerouted": true
     },
     {
       "from": "wawa_on_ca",

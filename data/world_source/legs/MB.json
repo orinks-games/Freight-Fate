@@ -402,6 +402,143 @@
     },
     {
       "from": "ashern_mb_ca",
+      "to": "the_pas_mb_ca",
+      "miles": 274,
+      "highway": "Hwy 6 / Hwy 60 / Hwy 10",
+      "stops": [],
+      "corridor": {
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 51.18373,
+            "lon": -98.35073
+          },
+          {
+            "at_mi": 25.25,
+            "lat": 51.51025,
+            "lon": -98.60356
+          },
+          {
+            "at_mi": 52.04,
+            "lat": 51.85489,
+            "lon": -98.76652
+          },
+          {
+            "at_mi": 77.33,
+            "lat": 52.20047,
+            "lon": -98.8724
+          },
+          {
+            "at_mi": 102.75,
+            "lat": 52.54612,
+            "lon": -98.88552
+          },
+          {
+            "at_mi": 129.19,
+            "lat": 52.86655,
+            "lon": -99.10631
+          },
+          {
+            "at_mi": 154.61,
+            "lat": 52.90573,
+            "lon": -99.62544
+          },
+          {
+            "at_mi": 180.54,
+            "lat": 53.06867,
+            "lon": -100.13176
+          },
+          {
+            "at_mi": 207.75,
+            "lat": 53.21321,
+            "lon": -100.69944
+          },
+          {
+            "at_mi": 232.93,
+            "lat": 53.36627,
+            "lon": -101.17255
+          },
+          {
+            "at_mi": 258.35,
+            "lat": 53.63865,
+            "lon": -101.34451
+          },
+          {
+            "at_mi": 274.0,
+            "lat": 53.8213,
+            "lon": -101.25018
+          }
+        ],
+        "checkpoints": [],
+        "source": "New leg for the northern Ontario and Manitoba roads (Career 2.0, 2026-12-09): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along Hwy 6 / Hwy 60 / Hwy 10.",
+        "tollway_detected": false,
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 882.5,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 25.25,
+            "elevation_ft": 830.1,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 52.04,
+            "elevation_ft": 872.7,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 77.33,
+            "elevation_ft": 843.2,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 102.75,
+            "elevation_ft": 803.8,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 129.19,
+            "elevation_ft": 879.3,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 154.61,
+            "elevation_ft": 958.0,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 180.54,
+            "elevation_ft": 912.1,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 207.75,
+            "elevation_ft": 935.0,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 232.93,
+            "elevation_ft": 987.5,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 258.35,
+            "elevation_ft": 892.4,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 274.0,
+            "elevation_ft": 882.5,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          }
+        ]
+      },
+      "rerouted": true
+    },
+    {
+      "from": "ashern_mb_ca",
       "to": "winnipeg_mb_ca",
       "miles": 121,
       "highway": "Hwy 6",
@@ -1060,6 +1197,90 @@
           "source": "DERIVED, not read: Canada has no national inventory like HPMS, so the class is the terrain the leg's own grade profile spends the most miles in (the reroute-enrich rule: sustained grade of 5 percent, or 4 percent with 1,000 ft of relief within 5 miles, is mountain; 1.5 percent or 400 ft of relief is hills; else flat), mapped flat to level, hills to rolling and mountain to mountainous. It reads the same elevation as the grade, so it is no independent check on it."
         }
       },
+      "rerouted": true
+    },
+    {
+      "from": "brandon_mb_ca",
+      "to": "dauphin_mb_ca",
+      "miles": 135,
+      "highway": "Hwy 10 / Hwy 16 / Hwy 5",
+      "stops": [],
+      "corridor": {
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 49.85504,
+            "lon": -99.947
+          },
+          {
+            "at_mi": 26.36,
+            "lat": 50.21061,
+            "lon": -99.9348
+          },
+          {
+            "at_mi": 53.69,
+            "lat": 50.31991,
+            "lon": -99.48178
+          },
+          {
+            "at_mi": 84.68,
+            "lat": 50.76201,
+            "lon": -99.48528
+          },
+          {
+            "at_mi": 111.3,
+            "lat": 51.05182,
+            "lon": -99.64061
+          },
+          {
+            "at_mi": 135.0,
+            "lat": 51.14947,
+            "lon": -100.05014
+          }
+        ],
+        "checkpoints": [],
+        "source": "New leg for the northern Ontario and Manitoba roads (Career 2.0, 2026-12-09): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along Hwy 10 / Hwy 16 / Hwy 5. Highway 10 through Riding Mountain National Park is closed to trucks of three axles or more (OpenStreetMap hgv=no; Manitoba Co-operator, 2017-05-11), so the leg takes the Yellowhead and PTH 5.",
+        "tollway_detected": false,
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 1168.0,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 26.36,
+            "elevation_ft": 1748.7,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 53.69,
+            "elevation_ft": 1263.1,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 84.68,
+            "elevation_ft": 994.1,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 111.3,
+            "elevation_ft": 895.7,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 135.0,
+            "elevation_ft": 964.6,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          }
+        ]
+      },
+      "route_via": [
+        {
+          "lat": 51.06,
+          "lon": -99.92,
+          "note": "PTH 5 west of Ochre River, an RTAC route (Manitoba Reg. 155/2018, Schedule A); keeps the leg off PTH 20 by Dauphin Lake, which is not RTAC and carries spring weight restrictions (Manitoba 2025 Spring Road Restrictions Order)."
+        }
+      ],
       "rerouted": true
     },
     {
@@ -2639,6 +2860,475 @@
         }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
+      "rerouted": true
+    },
+    {
+      "from": "dauphin_mb_ca",
+      "to": "brandon_mb_ca",
+      "miles": 135,
+      "highway": "Hwy 10 / Hwy 16 / Hwy 5",
+      "stops": [],
+      "corridor": {
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 51.14947,
+            "lon": -100.05014
+          },
+          {
+            "at_mi": 28.8,
+            "lat": 51.05189,
+            "lon": -99.52392
+          },
+          {
+            "at_mi": 58.77,
+            "lat": 50.64014,
+            "lon": -99.48466
+          },
+          {
+            "at_mi": 85.81,
+            "lat": 50.25508,
+            "lon": -99.47636
+          },
+          {
+            "at_mi": 122.05,
+            "lat": 50.01738,
+            "lon": -99.93553
+          },
+          {
+            "at_mi": 135.0,
+            "lat": 49.85504,
+            "lon": -99.947
+          }
+        ],
+        "checkpoints": [],
+        "source": "New leg for the northern Ontario and Manitoba roads (Career 2.0, 2026-12-09): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along Hwy 10 / Hwy 16 / Hwy 5. Highway 10 through Riding Mountain National Park is closed to trucks of three axles or more (OpenStreetMap hgv=no; Manitoba Co-operator, 2017-05-11), so the leg takes the Yellowhead and PTH 5.",
+        "tollway_detected": false,
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 964.6,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 28.8,
+            "elevation_ft": 879.3,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 58.77,
+            "elevation_ft": 1161.4,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 85.81,
+            "elevation_ft": 1204.1,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 122.05,
+            "elevation_ft": 1548.6,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 135.0,
+            "elevation_ft": 1168.0,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          }
+        ]
+      },
+      "route_via": [
+        {
+          "lat": 51.06,
+          "lon": -99.92,
+          "note": "PTH 5 west of Ochre River, an RTAC route (Manitoba Reg. 155/2018, Schedule A); keeps the leg off PTH 20 by Dauphin Lake, which is not RTAC and carries spring weight restrictions (Manitoba 2025 Spring Road Restrictions Order)."
+        }
+      ],
+      "rerouted": true
+    },
+    {
+      "from": "dauphin_mb_ca",
+      "to": "swan_river_mb_ca",
+      "miles": 106,
+      "highway": "Hwy 10",
+      "stops": [],
+      "corridor": {
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 51.14947,
+            "lon": -100.05014
+          },
+          {
+            "at_mi": 25.32,
+            "lat": 51.35016,
+            "lon": -100.36196
+          },
+          {
+            "at_mi": 50.41,
+            "lat": 51.6935,
+            "lon": -100.50025
+          },
+          {
+            "at_mi": 75.91,
+            "lat": 52.02698,
+            "lon": -100.64847
+          },
+          {
+            "at_mi": 102.01,
+            "lat": 52.09998,
+            "lon": -101.17229
+          },
+          {
+            "at_mi": 106.0,
+            "lat": 52.11156,
+            "lon": -101.25038
+          }
+        ],
+        "checkpoints": [],
+        "source": "New leg for the northern Ontario and Manitoba roads (Career 2.0, 2026-12-09): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along Hwy 10.",
+        "tollway_detected": false,
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 964.6,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 25.32,
+            "elevation_ft": 1112.2,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 50.41,
+            "elevation_ft": 1171.3,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 75.91,
+            "elevation_ft": 1190.9,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 102.01,
+            "elevation_ft": 1079.4,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 106.0,
+            "elevation_ft": 1105.6,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          }
+        ]
+      },
+      "rerouted": true
+    },
+    {
+      "from": "dauphin_mb_ca",
+      "to": "winnipeg_mb_ca",
+      "miles": 211,
+      "highway": "Hwy 6 / Hwy 68 / Hwy 5",
+      "stops": [],
+      "corridor": {
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 51.14947,
+            "lon": -100.05014
+          },
+          {
+            "at_mi": 28.76,
+            "lat": 51.05189,
+            "lon": -99.52392
+          },
+          {
+            "at_mi": 53.77,
+            "lat": 51.12678,
+            "lon": -99.05362
+          },
+          {
+            "at_mi": 78.8,
+            "lat": 51.07355,
+            "lon": -98.63722
+          },
+          {
+            "at_mi": 107.12,
+            "lat": 50.94867,
+            "lon": -98.19626
+          },
+          {
+            "at_mi": 134.15,
+            "lat": 50.5996,
+            "lon": -98.0419
+          },
+          {
+            "at_mi": 174.27,
+            "lat": 50.14402,
+            "lon": -97.56494
+          },
+          {
+            "at_mi": 199.77,
+            "lat": 49.98978,
+            "lon": -97.11646
+          },
+          {
+            "at_mi": 211.0,
+            "lat": 49.86774,
+            "lon": -97.05838
+          }
+        ],
+        "checkpoints": [],
+        "source": "New leg for the northern Ontario and Manitoba roads (Career 2.0, 2026-12-09): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along Hwy 6 / Hwy 68 / Hwy 5. PTH 68 is an RTAC route from PTH 5 to PTH 8 (Manitoba Reg. 155/2018, Schedule A) and is under no spring restriction (2025 Spring Road Restrictions Order).",
+        "tollway_detected": false,
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 964.6,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 28.76,
+            "elevation_ft": 879.3,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 53.77,
+            "elevation_ft": 813.6,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 78.8,
+            "elevation_ft": 820.2,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 107.12,
+            "elevation_ft": 876.0,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 134.15,
+            "elevation_ft": 820.2,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 174.27,
+            "elevation_ft": 813.6,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 199.77,
+            "elevation_ft": 757.9,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 211.0,
+            "elevation_ft": 744.8,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          }
+        ]
+      },
+      "route_via": [
+        {
+          "lat": 51.06,
+          "lon": -99.92,
+          "note": "PTH 5 west of Ochre River, an RTAC route (Manitoba Reg. 155/2018, Schedule A); keeps the leg off PTH 20 by Dauphin Lake, which is not RTAC and carries spring weight restrictions (Manitoba 2025 Spring Road Restrictions Order)."
+        }
+      ],
+      "rerouted": true
+    },
+    {
+      "from": "flin_flon_mb_ca",
+      "to": "the_pas_mb_ca",
+      "miles": 87,
+      "highway": "Hwy 10",
+      "stops": [],
+      "corridor": {
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 54.76467,
+            "lon": -101.87537
+          },
+          {
+            "at_mi": 25.0,
+            "lat": 54.64398,
+            "lon": -101.39557
+          },
+          {
+            "at_mi": 54.31,
+            "lat": 54.24098,
+            "lon": -101.36067
+          },
+          {
+            "at_mi": 82.68,
+            "lat": 53.85811,
+            "lon": -101.3179
+          },
+          {
+            "at_mi": 87.0,
+            "lat": 53.8213,
+            "lon": -101.25018
+          }
+        ],
+        "checkpoints": [],
+        "source": "New leg for the northern Ontario and Manitoba roads (Career 2.0, 2026-12-09): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along Hwy 10.",
+        "tollway_detected": false,
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 1099.1,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 25.0,
+            "elevation_ft": 1017.1,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 54.31,
+            "elevation_ft": 964.6,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 82.68,
+            "elevation_ft": 935.0,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 87.0,
+            "elevation_ft": 882.5,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          }
+        ]
+      },
+      "rerouted": true
+    },
+    {
+      "from": "flin_flon_mb_ca",
+      "to": "thompson_mb_ca",
+      "miles": 233,
+      "highway": "Hwy 10 / Hwy 39 / Hwy 6",
+      "stops": [],
+      "corridor": {
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 54.76467,
+            "lon": -101.87537
+          },
+          {
+            "at_mi": 25.4,
+            "lat": 54.64178,
+            "lon": -101.38504
+          },
+          {
+            "at_mi": 50.53,
+            "lat": 54.50929,
+            "lon": -101.15275
+          },
+          {
+            "at_mi": 78.4,
+            "lat": 54.58198,
+            "lon": -100.5
+          },
+          {
+            "at_mi": 104.02,
+            "lat": 54.65026,
+            "lon": -99.91419
+          },
+          {
+            "at_mi": 130.71,
+            "lat": 54.63476,
+            "lon": -99.31099
+          },
+          {
+            "at_mi": 155.75,
+            "lat": 54.80065,
+            "lon": -98.79924
+          },
+          {
+            "at_mi": 181.35,
+            "lat": 55.11266,
+            "lon": -98.47624
+          },
+          {
+            "at_mi": 206.48,
+            "lat": 55.43516,
+            "lon": -98.23134
+          },
+          {
+            "at_mi": 231.94,
+            "lat": 55.72926,
+            "lon": -97.86194
+          },
+          {
+            "at_mi": 233.0,
+            "lat": 55.71704,
+            "lon": -97.85024
+          }
+        ],
+        "checkpoints": [],
+        "source": "New leg for the northern Ontario and Manitoba roads (Career 2.0, 2026-12-09): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along Hwy 10 / Hwy 39 / Hwy 6.",
+        "tollway_detected": false,
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 1099.1,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 25.4,
+            "elevation_ft": 1010.5,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 50.53,
+            "elevation_ft": 981.0,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 78.4,
+            "elevation_ft": 935.0,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 104.02,
+            "elevation_ft": 876.0,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 130.71,
+            "elevation_ft": 830.1,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 155.75,
+            "elevation_ft": 767.7,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 181.35,
+            "elevation_ft": 767.7,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 206.48,
+            "elevation_ft": 757.9,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 231.94,
+            "elevation_ft": 692.3,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 233.0,
+            "elevation_ft": 682.4,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          }
+        ]
+      },
       "rerouted": true
     },
     {
@@ -6644,6 +7334,715 @@
       "rerouted": true
     },
     {
+      "from": "swan_river_mb_ca",
+      "to": "dauphin_mb_ca",
+      "miles": 106,
+      "highway": "Hwy 10",
+      "stops": [],
+      "corridor": {
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 52.11156,
+            "lon": -101.25038
+          },
+          {
+            "at_mi": 25.07,
+            "lat": 52.08543,
+            "lon": -100.68821
+          },
+          {
+            "at_mi": 50.61,
+            "lat": 51.76208,
+            "lon": -100.53617
+          },
+          {
+            "at_mi": 75.88,
+            "lat": 51.41919,
+            "lon": -100.35324
+          },
+          {
+            "at_mi": 105.18,
+            "lat": 51.15502,
+            "lon": -100.06354
+          },
+          {
+            "at_mi": 106.0,
+            "lat": 51.14947,
+            "lon": -100.05014
+          }
+        ],
+        "checkpoints": [],
+        "source": "New leg for the northern Ontario and Manitoba roads (Career 2.0, 2026-12-09): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along Hwy 10.",
+        "tollway_detected": false,
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 1105.6,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 25.07,
+            "elevation_ft": 1184.4,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 50.61,
+            "elevation_ft": 1177.8,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 75.88,
+            "elevation_ft": 1108.9,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 105.18,
+            "elevation_ft": 971.1,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 106.0,
+            "elevation_ft": 964.6,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          }
+        ]
+      },
+      "rerouted": true
+    },
+    {
+      "from": "swan_river_mb_ca",
+      "to": "the_pas_mb_ca",
+      "miles": 141,
+      "highway": "Hwy 10",
+      "stops": [],
+      "corridor": {
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 52.11156,
+            "lon": -101.25038
+          },
+          {
+            "at_mi": 28.61,
+            "lat": 52.48557,
+            "lon": -101.0944
+          },
+          {
+            "at_mi": 53.66,
+            "lat": 52.81685,
+            "lon": -101.05664
+          },
+          {
+            "at_mi": 78.87,
+            "lat": 53.125,
+            "lon": -101.1128
+          },
+          {
+            "at_mi": 104.59,
+            "lat": 53.39102,
+            "lon": -101.27321
+          },
+          {
+            "at_mi": 129.77,
+            "lat": 53.67624,
+            "lon": -101.25907
+          },
+          {
+            "at_mi": 141.0,
+            "lat": 53.8213,
+            "lon": -101.25018
+          }
+        ],
+        "checkpoints": [],
+        "source": "New leg for the northern Ontario and Manitoba roads (Career 2.0, 2026-12-09): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along Hwy 10.",
+        "tollway_detected": false,
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 1105.6,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 28.61,
+            "elevation_ft": 1148.3,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 53.66,
+            "elevation_ft": 918.6,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 78.87,
+            "elevation_ft": 856.3,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 104.59,
+            "elevation_ft": 1013.8,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 129.77,
+            "elevation_ft": 899.0,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 141.0,
+            "elevation_ft": 882.5,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          }
+        ]
+      },
+      "rerouted": true
+    },
+    {
+      "from": "the_pas_mb_ca",
+      "to": "ashern_mb_ca",
+      "miles": 274,
+      "highway": "Hwy 6 / Hwy 60 / Hwy 10",
+      "stops": [],
+      "corridor": {
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 53.8213,
+            "lon": -101.25018
+          },
+          {
+            "at_mi": 25.59,
+            "lat": 53.51763,
+            "lon": -101.4041
+          },
+          {
+            "at_mi": 53.63,
+            "lat": 53.32142,
+            "lon": -100.88609
+          },
+          {
+            "at_mi": 81.47,
+            "lat": 53.11059,
+            "lon": -100.40714
+          },
+          {
+            "at_mi": 107.44,
+            "lat": 52.96173,
+            "lon": -99.86546
+          },
+          {
+            "at_mi": 132.74,
+            "lat": 52.92734,
+            "lon": -99.32995
+          },
+          {
+            "at_mi": 157.8,
+            "lat": 52.73287,
+            "lon": -98.95708
+          },
+          {
+            "at_mi": 183.01,
+            "lat": 52.38007,
+            "lon": -98.904
+          },
+          {
+            "at_mi": 210.35,
+            "lat": 52.00806,
+            "lon": -98.84071
+          },
+          {
+            "at_mi": 238.25,
+            "lat": 51.62327,
+            "lon": -98.73533
+          },
+          {
+            "at_mi": 265.58,
+            "lat": 51.29422,
+            "lon": -98.4268
+          },
+          {
+            "at_mi": 274.0,
+            "lat": 51.18373,
+            "lon": -98.35073
+          }
+        ],
+        "checkpoints": [],
+        "source": "New leg for the northern Ontario and Manitoba roads (Career 2.0, 2026-12-09): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along Hwy 6 / Hwy 60 / Hwy 10.",
+        "tollway_detected": false,
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 882.5,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 25.59,
+            "elevation_ft": 1063.0,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 53.63,
+            "elevation_ft": 935.0,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 81.47,
+            "elevation_ft": 866.1,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 107.44,
+            "elevation_ft": 931.8,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 132.74,
+            "elevation_ft": 908.8,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 157.8,
+            "elevation_ft": 810.4,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 183.01,
+            "elevation_ft": 872.7,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 210.35,
+            "elevation_ft": 879.3,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 238.25,
+            "elevation_ft": 836.6,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 265.58,
+            "elevation_ft": 872.7,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 274.0,
+            "elevation_ft": 882.5,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          }
+        ]
+      },
+      "rerouted": true
+    },
+    {
+      "from": "the_pas_mb_ca",
+      "to": "flin_flon_mb_ca",
+      "miles": 87,
+      "highway": "Hwy 10",
+      "stops": [],
+      "corridor": {
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 53.8213,
+            "lon": -101.25018
+          },
+          {
+            "at_mi": 25.21,
+            "lat": 54.13385,
+            "lon": -101.35152
+          },
+          {
+            "at_mi": 56.11,
+            "lat": 54.57124,
+            "lon": -101.3736
+          },
+          {
+            "at_mi": 81.83,
+            "lat": 54.73593,
+            "lon": -101.79435
+          },
+          {
+            "at_mi": 87.0,
+            "lat": 54.76467,
+            "lon": -101.87537
+          }
+        ],
+        "checkpoints": [],
+        "source": "New leg for the northern Ontario and Manitoba roads (Career 2.0, 2026-12-09): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along Hwy 10.",
+        "tollway_detected": false,
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 882.5,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 25.21,
+            "elevation_ft": 938.3,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 56.11,
+            "elevation_ft": 964.6,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 81.83,
+            "elevation_ft": 1069.6,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 87.0,
+            "elevation_ft": 1099.1,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          }
+        ]
+      },
+      "rerouted": true
+    },
+    {
+      "from": "the_pas_mb_ca",
+      "to": "swan_river_mb_ca",
+      "miles": 141,
+      "highway": "Hwy 10",
+      "stops": [],
+      "corridor": {
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 53.8213,
+            "lon": -101.25018
+          },
+          {
+            "at_mi": 25.53,
+            "lat": 53.51763,
+            "lon": -101.4041
+          },
+          {
+            "at_mi": 50.61,
+            "lat": 53.28171,
+            "lon": -101.04835
+          },
+          {
+            "at_mi": 76.67,
+            "lat": 52.96099,
+            "lon": -101.03345
+          },
+          {
+            "at_mi": 106.52,
+            "lat": 52.57037,
+            "lon": -101.08794
+          },
+          {
+            "at_mi": 131.58,
+            "lat": 52.23176,
+            "lon": -101.22171
+          },
+          {
+            "at_mi": 141.0,
+            "lat": 52.11156,
+            "lon": -101.25038
+          }
+        ],
+        "checkpoints": [],
+        "source": "New leg for the northern Ontario and Manitoba roads (Career 2.0, 2026-12-09): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along Hwy 10.",
+        "tollway_detected": false,
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 882.5,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 25.53,
+            "elevation_ft": 1063.0,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 50.61,
+            "elevation_ft": 869.4,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 76.67,
+            "elevation_ft": 869.4,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 106.52,
+            "elevation_ft": 1210.6,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 131.58,
+            "elevation_ft": 1013.8,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 141.0,
+            "elevation_ft": 1105.6,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          }
+        ]
+      },
+      "rerouted": true
+    },
+    {
+      "from": "the_pas_mb_ca",
+      "to": "thompson_mb_ca",
+      "miles": 240,
+      "highway": "Hwy 10 / Hwy 39 / Hwy 6",
+      "stops": [],
+      "corridor": {
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 53.8213,
+            "lon": -101.25018
+          },
+          {
+            "at_mi": 25.16,
+            "lat": 54.13385,
+            "lon": -101.35152
+          },
+          {
+            "at_mi": 51.31,
+            "lat": 54.45004,
+            "lon": -101.26669
+          },
+          {
+            "at_mi": 76.92,
+            "lat": 54.59692,
+            "lon": -100.7027
+          },
+          {
+            "at_mi": 105.66,
+            "lat": 54.62244,
+            "lon": -100.03628
+          },
+          {
+            "at_mi": 132.14,
+            "lat": 54.59473,
+            "lon": -99.42236
+          },
+          {
+            "at_mi": 162.7,
+            "lat": 54.8001,
+            "lon": -98.79991
+          },
+          {
+            "at_mi": 188.34,
+            "lat": 55.11266,
+            "lon": -98.47624
+          },
+          {
+            "at_mi": 213.48,
+            "lat": 55.43516,
+            "lon": -98.23134
+          },
+          {
+            "at_mi": 238.94,
+            "lat": 55.72926,
+            "lon": -97.86194
+          },
+          {
+            "at_mi": 240.0,
+            "lat": 55.71704,
+            "lon": -97.85024
+          }
+        ],
+        "checkpoints": [],
+        "source": "New leg for the northern Ontario and Manitoba roads (Career 2.0, 2026-12-09): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along Hwy 10 / Hwy 39 / Hwy 6.",
+        "tollway_detected": false,
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 882.5,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 25.16,
+            "elevation_ft": 938.3,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 51.31,
+            "elevation_ft": 990.8,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 76.92,
+            "elevation_ft": 964.6,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 105.66,
+            "elevation_ft": 918.6,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 132.14,
+            "elevation_ft": 849.7,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 162.7,
+            "elevation_ft": 767.7,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 188.34,
+            "elevation_ft": 767.7,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 213.48,
+            "elevation_ft": 757.9,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 238.94,
+            "elevation_ft": 692.3,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 240.0,
+            "elevation_ft": 682.4,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          }
+        ]
+      },
+      "rerouted": true
+    },
+    {
+      "from": "thompson_mb_ca",
+      "to": "flin_flon_mb_ca",
+      "miles": 234,
+      "highway": "Hwy 10 / Hwy 39 / Hwy 6",
+      "stops": [],
+      "corridor": {
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 55.71704,
+            "lon": -97.85024
+          },
+          {
+            "at_mi": 26.71,
+            "lat": 55.43516,
+            "lon": -98.23134
+          },
+          {
+            "at_mi": 51.77,
+            "lat": 55.11513,
+            "lon": -98.47546
+          },
+          {
+            "at_mi": 77.6,
+            "lat": 54.80105,
+            "lon": -98.79883
+          },
+          {
+            "at_mi": 102.77,
+            "lat": 54.63476,
+            "lon": -99.31099
+          },
+          {
+            "at_mi": 128.18,
+            "lat": 54.64753,
+            "lon": -99.88158
+          },
+          {
+            "at_mi": 154.84,
+            "lat": 54.58012,
+            "lon": -100.48956
+          },
+          {
+            "at_mi": 181.15,
+            "lat": 54.52495,
+            "lon": -101.10797
+          },
+          {
+            "at_mi": 206.19,
+            "lat": 54.61045,
+            "lon": -101.38751
+          },
+          {
+            "at_mi": 231.47,
+            "lat": 54.76689,
+            "lon": -101.82854
+          },
+          {
+            "at_mi": 234.0,
+            "lat": 54.76467,
+            "lon": -101.87537
+          }
+        ],
+        "checkpoints": [],
+        "source": "New leg for the northern Ontario and Manitoba roads (Career 2.0, 2026-12-09): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along Hwy 10 / Hwy 39 / Hwy 6.",
+        "tollway_detected": false,
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 682.4,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 26.71,
+            "elevation_ft": 757.9,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 51.77,
+            "elevation_ft": 771.0,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 77.6,
+            "elevation_ft": 764.4,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 102.77,
+            "elevation_ft": 830.1,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 128.18,
+            "elevation_ft": 859.6,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 154.84,
+            "elevation_ft": 928.5,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 181.15,
+            "elevation_ft": 1020.3,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 206.19,
+            "elevation_ft": 977.7,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 231.47,
+            "elevation_ft": 1036.7,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 234.0,
+            "elevation_ft": 1099.1,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          }
+        ]
+      },
+      "rerouted": true
+    },
+    {
       "from": "thompson_mb_ca",
       "to": "grand_rapids_mb_ca",
       "miles": 204,
@@ -7416,6 +8815,133 @@
       "rerouted": true
     },
     {
+      "from": "thompson_mb_ca",
+      "to": "the_pas_mb_ca",
+      "miles": 241,
+      "highway": "Hwy 10 / Hwy 39 / Hwy 6",
+      "stops": [],
+      "corridor": {
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 55.71704,
+            "lon": -97.85024
+          },
+          {
+            "at_mi": 26.7,
+            "lat": 55.43516,
+            "lon": -98.23134
+          },
+          {
+            "at_mi": 51.76,
+            "lat": 55.11513,
+            "lon": -98.47546
+          },
+          {
+            "at_mi": 77.59,
+            "lat": 54.80105,
+            "lon": -98.79883
+          },
+          {
+            "at_mi": 102.76,
+            "lat": 54.63476,
+            "lon": -99.31099
+          },
+          {
+            "at_mi": 128.17,
+            "lat": 54.64753,
+            "lon": -99.88158
+          },
+          {
+            "at_mi": 154.83,
+            "lat": 54.58012,
+            "lon": -100.48956
+          },
+          {
+            "at_mi": 181.14,
+            "lat": 54.52495,
+            "lon": -101.10797
+          },
+          {
+            "at_mi": 208.26,
+            "lat": 54.24098,
+            "lon": -101.36067
+          },
+          {
+            "at_mi": 236.67,
+            "lat": 53.85811,
+            "lon": -101.3179
+          },
+          {
+            "at_mi": 241.0,
+            "lat": 53.8213,
+            "lon": -101.25018
+          }
+        ],
+        "checkpoints": [],
+        "source": "New leg for the northern Ontario and Manitoba roads (Career 2.0, 2026-12-09): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along Hwy 10 / Hwy 39 / Hwy 6.",
+        "tollway_detected": false,
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 682.4,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 26.7,
+            "elevation_ft": 757.9,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 51.76,
+            "elevation_ft": 771.0,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 77.59,
+            "elevation_ft": 764.4,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 102.76,
+            "elevation_ft": 830.1,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 128.17,
+            "elevation_ft": 859.6,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 154.83,
+            "elevation_ft": 928.5,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 181.14,
+            "elevation_ft": 1020.3,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 208.26,
+            "elevation_ft": 964.6,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 236.67,
+            "elevation_ft": 935.0,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 241.0,
+            "elevation_ft": 882.5,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          }
+        ]
+      },
+      "rerouted": true
+    },
+    {
       "from": "winnipeg_mb_ca",
       "to": "ashern_mb_ca",
       "miles": 122,
@@ -8097,6 +9623,120 @@
           "source": "DERIVED, not read: Canada has no national inventory like HPMS, so the class is the terrain the leg's own grade profile spends the most miles in (the reroute-enrich rule: sustained grade of 5 percent, or 4 percent with 1,000 ft of relief within 5 miles, is mountain; 1.5 percent or 400 ft of relief is hills; else flat), mapped flat to level, hills to rolling and mountain to mountainous. It reads the same elevation as the grade, so it is no independent check on it."
         }
       },
+      "rerouted": true
+    },
+    {
+      "from": "winnipeg_mb_ca",
+      "to": "dauphin_mb_ca",
+      "miles": 211,
+      "highway": "Hwy 6 / Hwy 68 / Hwy 5",
+      "stops": [],
+      "corridor": {
+        "route_points": [
+          {
+            "at_mi": 0.0,
+            "lat": 49.86774,
+            "lon": -97.05838
+          },
+          {
+            "at_mi": 27.69,
+            "lat": 50.05383,
+            "lon": -97.42658
+          },
+          {
+            "at_mi": 53.79,
+            "lat": 50.315,
+            "lon": -97.82924
+          },
+          {
+            "at_mi": 89.6,
+            "lat": 50.77903,
+            "lon": -98.0415
+          },
+          {
+            "at_mi": 122.47,
+            "lat": 50.94768,
+            "lon": -98.61653
+          },
+          {
+            "at_mi": 150.13,
+            "lat": 51.14321,
+            "lon": -98.94806
+          },
+          {
+            "at_mi": 181.24,
+            "lat": 51.05189,
+            "lon": -99.49942
+          },
+          {
+            "at_mi": 209.32,
+            "lat": 51.12781,
+            "lon": -100.06325
+          },
+          {
+            "at_mi": 211.0,
+            "lat": 51.14947,
+            "lon": -100.05014
+          }
+        ],
+        "checkpoints": [],
+        "source": "New leg for the northern Ontario and Manitoba roads (Career 2.0, 2026-12-09): laid out between the two city pins, then routed by Valhalla truck costing over OpenStreetMap (valhalla1.openstreetmap.de) along Hwy 6 / Hwy 68 / Hwy 5. PTH 68 is an RTAC route from PTH 5 to PTH 8 (Manitoba Reg. 155/2018, Schedule A) and is under no spring restriction (2025 Spring Road Restrictions Order).",
+        "tollway_detected": false,
+        "elevation_samples": [
+          {
+            "at_mi": 0.0,
+            "elevation_ft": 744.8,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 27.69,
+            "elevation_ft": 803.8,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 53.79,
+            "elevation_ft": 876.0,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 89.6,
+            "elevation_ft": 859.6,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 122.47,
+            "elevation_ft": 810.4,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 150.13,
+            "elevation_ft": 833.3,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 181.24,
+            "elevation_ft": 885.8,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 209.32,
+            "elevation_ft": 971.1,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          },
+          {
+            "at_mi": 211.0,
+            "elevation_ft": 964.6,
+            "source": "Valhalla truck route over OpenStreetMap, resampled at development time (replaces the route this leg was first baked from)."
+          }
+        ]
+      },
+      "route_via": [
+        {
+          "lat": 51.06,
+          "lon": -99.92,
+          "note": "PTH 5 west of Ochre River, an RTAC route (Manitoba Reg. 155/2018, Schedule A); keeps the leg off PTH 20 by Dauphin Lake, which is not RTAC and carries spring weight restrictions (Manitoba 2025 Spring Road Restrictions Order)."
+        }
+      ],
       "rerouted": true
     },
     {
