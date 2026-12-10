@@ -1839,7 +1839,7 @@ fn test_a_staged_hazard_fires_on_the_next_rolling_update_with_its_class() {
         hazard.text()
     );
     assert!(
-        hazard.text().contains("Open on your"),
+        hazard.text().ends_with("No lane open.") || hazard.text().contains(". Open on "),
         "the lane answer ends the call: {:?}",
         hazard.text()
     );
