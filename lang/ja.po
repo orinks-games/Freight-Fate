@@ -17271,6 +17271,19 @@ msgstr ""
 "短い確認の音です。意図した動きを示します。別の車線へ移る、路肩に寄せる、ランプを上る、ルートの指示した出口に入る、といった動きです。出口車線の準備ができ"
 "たという意味ではありません。出口のウインカーは、ランプに入るか取り消すまで鳴り続けます。"
 
+msgid "Blind spot chirp"
+msgstr ""
+
+msgid ""
+"A quick, high double chirp from one side. A vehicle is in the lane on that "
+"side, and you are steering or signaling toward it. Stay in your lane until "
+"it has gone by. On full lane keeping, a lane change you asked for waits for "
+"a gap and then goes."
+msgstr ""
+
+msgid "Lane keeping partial or full."
+msgstr ""
+
 msgid "Air and brakes"
 msgstr "エアとブレーキ"
 
@@ -17393,6 +17406,32 @@ msgstr ""
 
 msgid "Manual transmission only."
 msgstr "マニュアル変速のみ。"
+
+msgid "Cruise following"
+msgstr ""
+
+msgid ""
+"A low, rising two-note tone. Cruise has locked onto a slower vehicle ahead "
+"and now matches its speed, down to a stop if the queue stops. It lets go "
+"when that vehicle speeds up or leaves your lane."
+msgstr ""
+
+msgid ""
+"Low-speed cruise on, with cruise holding the speed in a work zone, a town "
+"or on city streets."
+msgstr ""
+
+msgid "Curve assistance slowing"
+msgstr ""
+
+msgid ""
+"A soft, falling two-note tone. Curve assistance has started braking for the "
+"bend ahead and holds the truck at the bend's speed through it. Your own "
+"brake hands the bend back to you."
+msgstr ""
+
+msgid "Curve assistance on."
+msgstr ""
 
 msgid "Ramps and stop bars"
 msgstr "ランプと停止線"
@@ -17715,17 +17754,53 @@ msgid ""
 msgstr ""
 "積み荷がタンクの側面に当たる音です。前後の衝撃とは違う音です。トラックを横転させるのはこちらだからです。曲がった後や車線を変えた後に来ます。"
 
+msgid "Windshield"
+msgstr ""
+
+msgid "Windshield frosting"
+msgstr ""
+
+msgid ""
+"A dry crackle with small icy pings. Frost is forming on the glass, and the "
+"road gets harder to see. Run the heat with the fan on and the window up to "
+"clear it."
+msgstr ""
+
+msgid ""
+"Below freezing, with the fan off, on air conditioning, or with the driver "
+"window open. Automatic climate keeps it away."
+msgstr ""
+
+msgid "Windshield fogging"
+msgstr ""
+
+msgid ""
+"A soft, misty swell. The inside of the glass is fogging up. Turn the fan "
+"on, with heat or air conditioning, to clear it."
+msgstr ""
+
+msgid "Cold, wet weather with the fan off. Automatic climate keeps it away."
+msgstr ""
+
+msgid "Windshield clear"
+msgstr ""
+
+msgid ""
+"A rush of air and a gentle rising two-note tone. The frost or fog has "
+"cleared, and the road is easy to see again."
+msgstr ""
+
 msgid "An engine starting, immediately after you started it."
 msgstr "エンジンをかけた直後の、エンジンの始動音です。"
 
 msgid "It is the running engine."
 msgstr "エンジンがかかっている音です。"
 
-msgid "The same engine, in its earlier sound."
-msgstr "同じエンジンの、以前の音です。"
-
 msgid "An engine stopping, immediately after you stopped it."
 msgstr "エンジンを止めた直後の、エンジンの停止音です。"
+
+msgid "The same engine, in its earlier sound."
+msgstr "同じエンジンの、以前の音です。"
 
 msgid "Rain, wind, snow and thunder name themselves."
 msgstr "雨、風、雪、雷は、聞けばそれと分かります。"
@@ -17779,9 +17854,29 @@ msgid "A door."
 msgstr "ドアです。"
 
 msgid ""
-"The driver window, the wind through it and the fan, right after the key "
-"that set them, which says what changed."
-msgstr "運転席の窓と、そこから入る風とファンの音。操作したキーのすぐ後に鳴り、何が変わったかを伝えます。"
+"The driver window, right after the key that moved it, which says what "
+"changed."
+msgstr ""
+
+msgid "The wind through the open window, same reason."
+msgstr ""
+
+msgid "The fan, right after the key that set it."
+msgstr ""
+
+msgid "As the fan."
+msgstr ""
+
+msgid ""
+"The wipers at the speed you or Automatic wipers set: texture, not a "
+"decision."
+msgstr ""
+
+msgid "As the wiper swipe."
+msgstr ""
+
+msgid "Rain on the glass names itself."
+msgstr ""
 
 msgid "A fuel pump, at a fuel pump."
 msgstr "給油ポンプで、給油ポンプのところで鳴ります。"
@@ -17795,6 +17890,12 @@ msgstr "プレイヤーがクラクションのキーを押しています。"
 msgid "It means you braked hard, which you know."
 msgstr "強くブレーキを踏んだという意味で、それは分かっています。"
 
+msgid "The brake valve as you press the pedal, right after you pressed it."
+msgstr ""
+
+msgid "The rear axle under load: texture, not a decision."
+msgstr ""
+
 msgid "The air letting off after you released the brake pedal."
 msgstr "ブレーキペダルを離した後のエアの抜ける音です。"
 
@@ -17803,6 +17904,12 @@ msgstr "変速しているトラックの変速音です。"
 
 msgid "Banked gear changes, same reason."
 msgstr "まとめた変速音で、同じ理由です。"
+
+msgid ""
+"Nothing in play starts a lane keeping dropout: lane keeping stays on in "
+"snow and freezing rain (Orinks, 2026-11-27). Only a staged scenario sounds "
+"it."
+msgstr ""
 
 msgid "A vehicle going past sounds like a vehicle going past."
 msgstr "車が通り過ぎる音は、車が通り過ぎる音に聞こえます。"
@@ -17830,6 +17937,11 @@ msgstr "ゲームがすでに名前を伝えた場所の環境音です。"
 
 msgid "Menu feedback at a facility, not a road cue."
 msgstr "施設でのメニューの反応音で、道路の合図ではありません。"
+
+msgid ""
+"The cattle's footing behind the cab: settled, restless, scrambling, one "
+"down, and a hit against the gate."
+msgstr ""
 
 msgid "safety"
 msgstr "安全"
@@ -48145,6 +48257,11 @@ msgstr "{count}センチメートル"
 
 msgid "{count} centimeter"
 msgstr "{count}センチメートル"
+
+#~ msgid ""
+#~ "The driver window, the wind through it and the fan, right after the key "
+#~ "that set them, which says what changed."
+#~ msgstr "運転席の窓と、そこから入る風とファンの音。操作したキーのすぐ後に鳴り、何が変わったかを伝えます。"
 
 #~ msgid "Callouts crossing a named river or a big bridge."
 #~ msgstr "名前のある川や大きな橋を渡るときの案内です。"
