@@ -153,6 +153,10 @@ pub trait Router {
     fn match_chain(&self, _t: &ApproachTarget, _recorded: &[Value]) -> Option<Value> {
         None
     }
+    /// Lines for the run's report, once every target is routed.
+    fn report(&self) -> Option<String> {
+        None
+    }
 }
 
 /// The router with no road graph behind it: every target is left unattempted

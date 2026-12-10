@@ -17,10 +17,15 @@ use super::approaches_record::{
 use super::chain_match::{match_path, same_chain, MATCH_SHAPE};
 use super::clip::{read_clip, BBox};
 use super::outbound::{departure_path, reversed};
-use super::router::{nearest, route, target_bounds, GraphOpts, RoadNet, RouteGraph, Routed, Start};
+use super::router::{
+    nearest, route, target_bounds, GraphOpts, RoadNet, RouteGraph, RoutePath, Routed, Start,
+};
 use super::segments::{collapse_segments, Segment, MAX_SPOKEN_SEGMENTS};
 use super::street_chain::{annotate, annotate_way, exit_budget_mi, ExitTerminal, LimitTable};
+use super::street_cost::{path_secs, priced_time_scale};
+use super::street_fill::fill_limits;
 use super::town::TownJudge;
+use super::wheel_seconds::segments_wheel_secs;
 use crate::pyjson::{Object, Value};
 use crate::pyobj;
 use crate::util::Result;
@@ -42,7 +47,25 @@ pub struct OsmRouter {
     inputs: RouterInputs,
     /// The exit chains of the target last routed, until its row takes them.
     exits: RefCell<HashMap<String, Object>>,
+    checks: RefCell<PriceCheck>,
 }
+
+/// The bake's check of the router against what it stores: for each chain,
+/// the router's price of the path it chose beside the wheel-seconds
+/// estimate of the stored streets (`wheel_seconds`). Where they part by
+/// [`PRICE_CHECK_S`] or more, the router chose by a price the game does not
+/// drive. A chain cut to its last (or first) streets is counted apart: the
+/// router priced streets the stored chain no longer has. A report, not a
+/// gate.
+#[derive(Default)]
+struct PriceCheck {
+    chains: usize,
+    apart: usize,
+    capped: usize,
+    capped_apart: usize,
+}
+
+const PRICE_CHECK_S: f64 = 10.0;
 
 /// A terminal's search budget when it is within the route limit.
 fn exit_start(terminal: &ExitTerminal, t: &ApproachTarget, max_route_mi: f64) -> Option<f64> {
@@ -100,7 +123,53 @@ impl OsmRouter {
             net: RoadNet::new(&clip, opts),
             inputs,
             exits: RefCell::new(HashMap::new()),
+            checks: RefCell::new(PriceCheck::default()),
         })
+    }
+
+    /// Count one stored chain in the price check, and with
+    /// `FF_PRICE_CHECK=FILE` set write its line there.
+    fn check_price(
+        &self,
+        g: &RouteGraph,
+        t: &ApproachTarget,
+        kind: &str,
+        path: &RoutePath,
+        segments: &[Segment],
+    ) {
+        let full = priced_time_scale();
+        let router_s = path_secs(g, &path.nodes, &path.edges, full);
+        let stored_s = segments_wheel_secs(segments, full);
+        let path_mi: f64 = path.edges.iter().map(|e| e.miles).sum();
+        let kept_mi: f64 = segments.iter().map(|s| s.raw_miles).sum();
+        let capped = path_mi - kept_mi > 0.01;
+        let apart = (router_s - stored_s).abs() >= PRICE_CHECK_S;
+        let mut checks = self.checks.borrow_mut();
+        checks.chains += 1;
+        match (capped, apart) {
+            (false, true) => checks.apart += 1,
+            (true, true) => {
+                checks.capped += 1;
+                checks.capped_apart += 1;
+            }
+            (true, false) => checks.capped += 1,
+            (false, false) => {}
+        }
+        let Some(file) = std::env::var_os("FF_PRICE_CHECK") else {
+            return;
+        };
+        let line = format!(
+            "{{\"facility\": \"{}\", \"chain\": \"{kind}\", \"router_s\": {:.1}, \"stored_s\": {:.1}, \"capped\": {capped}}}\n",
+            t.facility_id, router_s, stored_s
+        );
+        use std::io::Write;
+        if let Ok(mut out) = std::fs::OpenOptions::new()
+            .create(true)
+            .append(true)
+            .open(file)
+        {
+            let _ = out.write_all(line.as_bytes());
+        }
     }
 
     /// Route and annotate one chain.
@@ -122,6 +191,11 @@ impl OsmRouter {
             &self.inputs.limits,
             &t.state,
         );
+        let kind = match start {
+            Start::Terminal(_) => "exit",
+            Start::Near(..) => "default",
+        };
+        self.check_price(g, t, kind, &routed.path, &routed.segments);
         let mut fields = pyobj! { "street_counts" => counts.to_value() };
         if let Some(driveway) = driveway {
             fields.insert("driveway", driveway.to_value());
@@ -156,6 +230,7 @@ impl OsmRouter {
             t.state.as_str(),
         );
         let (driveway, counts) = annotate_way(&mut segments, &path, g, limits, true);
+        self.check_price(g, t, "departure", &path, &segments);
         let mut chain = pyobj! {
             "terminal_node" => start,
             "total_miles" => round_py_n(segments.iter().map(|s| s.miles).sum(), 2),
@@ -326,9 +401,15 @@ impl Router for OsmRouter {
     fn route(&self, t: &ApproachTarget) -> RouteOutcome {
         let none = Vec::new();
         let terminals = self.inputs.terminals.get(&t.city).unwrap_or(&none);
-        let g = self
+        let mut g = self
             .net
             .graph(&bounds_of(t, terminals, self.inputs.max_route_mi));
+        fill_limits(
+            &mut g,
+            self.inputs.judge.as_ref(),
+            &self.inputs.limits,
+            &t.state,
+        );
         let exits = self.exit_chains(&g, t);
         self.exits.borrow_mut().insert(t.facility_id.clone(), exits);
         let start = Start::Near(t.start_lat, t.start_lon);
@@ -396,6 +477,21 @@ impl Router for OsmRouter {
             found.insert("driveway", driveway.to_value());
         }
         Some(Value::Object(found))
+    }
+
+    fn report(&self) -> Option<String> {
+        let c = self.checks.borrow();
+        Some(format!(
+            "Price check, the router's price of each chain against the estimate of its \
+             stored streets (relaxed pacing): {} chains; {} of the {} whole chains differ \
+             by {PRICE_CHECK_S} s or more; {} of the {} chains cut to {} streets do.",
+            c.chains,
+            c.apart,
+            c.chains - c.capped,
+            c.capped_apart,
+            c.capped,
+            MAX_SPOKEN_SEGMENTS
+        ))
     }
 
     fn exit_fields(&self, t: &ApproachTarget) -> Object {

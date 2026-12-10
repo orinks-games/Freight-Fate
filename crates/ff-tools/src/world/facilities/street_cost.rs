@@ -74,7 +74,7 @@ use ff_core::sim::limit_ease::{paced_time_scale, slowdown_mi, EaseClock};
 use ff_core::sim::trip_models::{APPROACH_DECEL_MPS2, KEEPER_BUILD_MPS2, MPH_PER_MPS};
 
 use super::router::{Edge, Miles, RouteGraph};
-use super::segments::{is_named, street_name, JUNCTION_LINK, TURN_MIN_DEG};
+use super::segments::{is_named, street_name, RawEdge, JUNCTION_LINK, TURN_MIN_DEG};
 use crate::pyjson::Value;
 use crate::pyobj;
 
@@ -169,10 +169,12 @@ pub fn street_choice_sources() -> Value {
 
 /// The limit an edge is timed at, in mph.
 pub fn edge_mph(g: &RouteGraph, from: i64, edge: &Edge) -> f64 {
-    if let Some(mph) = edge.mph {
+    // The limit the stored segment will give the game (`street_fill`)
+    // first: a street's own reading may not be the one its segment keeps.
+    if let Some(&mph) = g.fill_mph.get(&(from.min(edge.to), from.max(edge.to))) {
         return mph;
     }
-    if let Some(&mph) = g.fill_mph.get(&(from.min(edge.to), from.max(edge.to))) {
+    if let Some(mph) = edge.mph {
         return mph;
     }
     if is_named(&edge.road) {
@@ -252,6 +254,76 @@ pub fn turn_secs(delta: f64, in_mph: f64, out_mph: f64, full: f64) -> f64 {
         EaseClock::Paced(full),
         full,
     )
+}
+
+/// The limit an edge is driven at on a path: a slip lane after a street
+/// takes that street's (`on_street`), the segment it joins; any other edge
+/// its own ([`edge_mph`]).
+fn step_mph(g: &RouteGraph, from: i64, edge: &Edge, on_street: Option<f64>) -> f64 {
+    match on_street {
+        Some(mph) if edge.road.as_ref() == JUNCTION_LINK => mph,
+        _ => edge_mph(g, from, edge),
+    }
+}
+
+/// The seconds of the corner from a street left at `(tail heading, mph)`
+/// onto one entered at `(head heading, mph)`. On a turned-around graph the
+/// truck drives the corner the other way, so the angle falls on the other
+/// hand and the two streets' speeds swap ends.
+fn corner_secs(
+    g: &RouteGraph,
+    (tail, in_mph): (f64, f64),
+    (head, out_mph): (f64, f64),
+    full: f64,
+) -> f64 {
+    let delta = heading_change(tail, head);
+    if g.mirrored {
+        turn_secs(-delta, out_mph, in_mph, full)
+    } else {
+        turn_secs(delta, in_mph, out_mph, full)
+    }
+}
+
+/// The router's price, in seconds at the wheel at `full`, of a path found on
+/// `g` ([`fastest`]) and given as its nodes: the same links and corners the
+/// search added up. An edge `g` does not hold (the facility's private road)
+/// is timed at its own limit, or 15 mph, with no corner. For the bake's
+/// check of the router against the stored chain.
+pub fn path_secs(g: &RouteGraph, nodes: &[i64], raw: &[RawEdge], full: f64) -> f64 {
+    let mut secs = 0.0;
+    let mut street: Option<Arc<str>> = None;
+    let (mut tail, mut mph_on) = (0.0, 0.0);
+    for (i, pair) in nodes.windows(2).enumerate() {
+        let (from, to) = (pair[0], pair[1]);
+        let found = g
+            .edges
+            .get(&from)
+            .into_iter()
+            .flatten()
+            .filter(|e| e.to == to)
+            .min_by(|a, b| a.miles.total_cmp(&b.miles));
+        let Some(edge) = found else {
+            let (miles, mph) = raw
+                .get(i)
+                .map_or((0.0, 15.0), |e| (e.miles, e.mph.unwrap_or(15.0)));
+            secs += link_secs(miles, mph, full);
+            continue;
+        };
+        let link = edge.road.as_ref() == JUNCTION_LINK;
+        let mph = step_mph(g, from, edge, street.is_some().then_some(mph_on));
+        if matches!(&street, Some(current) if !link && new_street(current, &edge.road)) {
+            secs += corner_secs(g, (tail, mph_on), (edge.head_deg, mph), full);
+        }
+        secs += link_secs(edge.miles, mph, full);
+        if !link || street.is_none() {
+            if !link {
+                street = Some(Arc::clone(&edge.road));
+            }
+            tail = edge.tail_deg;
+            mph_on = mph;
+        }
+    }
+    secs
 }
 
 /// Does going from the street `current` onto `next` start a new spoken
@@ -445,8 +517,8 @@ fn fastest_with(
             let Some(next_stretch) = stretch_after(stretch, node, next.to) else {
                 continue;
             };
-            let out_mph = edge_mph(g, node, next);
             let link = next.road.as_ref() == JUNCTION_LINK;
+            let out_mph = step_mph(g, node, next, street.is_some().then_some(in_mph));
             let changes =
                 matches!(&street, Some(current) if !link && new_street(current, &next.road));
             if changes
@@ -455,20 +527,10 @@ fn fastest_with(
             {
                 continue;
             }
-            let turn = match &street {
-                Some(current) if changes => {
-                    let delta = heading_change(in_tail, next.head_deg);
-                    // On a turned-around graph the truck drives this corner
-                    // the other way, onto `edge`'s street from `next`'s, and
-                    // the angle is the same on the other hand. The two
-                    // streets' speeds swap ends as well.
-                    if g.mirrored {
-                        turn_secs(-delta, out_mph, in_mph, full)
-                    } else {
-                        turn_secs(delta, in_mph, out_mph, full)
-                    }
-                }
-                _ => 0.0,
+            let turn = if changes {
+                corner_secs(g, (in_tail, in_mph), (next.head_deg, out_mph), full)
+            } else {
+                0.0
             };
             let reached = Reached {
                 secs: secs + turn + link_secs(next.miles, out_mph, full),
