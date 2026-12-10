@@ -5001,6 +5001,14 @@ in the sections below stay open and do not block 2.0.
 - [ ] The branch's unreleased changelog lines curated, and the manual's
       hours-of-service and home-terminal pages
       ([first nightly](#the-first-20-nightly)).
+- [ ] A loaded truck that stops on an icy uphill ramp can pull away again,
+      or the game says why it cannot. On exit 135's uphill ramp into
+      Tacoma in freezing rain (4.1 percent), the truck stopped and never
+      restarted, and nothing was said (facility streets playtest,
+      2026-12-09). Forced ice at a Seattle shipper's yard did the same:
+      0.07 mile in about six minutes, with only "Drive wheels spinning. Ease
+      off the throttle." (brief A, 2026-12-10). Physics, not street
+      driving; nothing changed yet.
 - [ ] Gates before the first tag: the full test pair and the battery green
       on the merged dev, one whole-map sweep, agent-server drives of a
       carrier-terminal start, one Alcan leg and one street arrival, and the
