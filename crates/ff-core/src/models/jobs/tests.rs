@@ -1694,10 +1694,10 @@ const LADDER: &[&str] = &[
 ];
 
 /// One board in every US city: `(offers, count per cargo key)`. A sample
-/// of every fourth or every second city read the bulk fuel share half a
-/// point under the whole map's, below its 2 percent floor (2026-12-10: 1.6
-/// percent over every second city, 2.06 percent over all of them), so the
-/// sweep reads the whole map, in about half a minute.
+/// of every fourth or every second city read the bulk fuel share about
+/// half a point under the whole map's (2026-12-10: 1.6 percent over every
+/// second city, 2.06 percent over all of them), so the sweep reads the
+/// whole map, in about half a minute.
 fn cargo_mix(
     endorsements: &[&str],
     level: i64,
@@ -1742,8 +1742,12 @@ fn hazmat_and_tank_holders_see_placarded_and_fuel_freight_map_wide() {
         share(&held, "hazardous"),
         held.0
     );
+    // The fuel floor guards that fix against a slide back to fractions of a
+    // percent. Fuel measured 2.6 percent when it was set at 2; it read 2.06
+    // as the map grew, then 1.94 once every load went only to a town that
+    // takes its freight (2026-12-10), so the floor is 1.5.
     assert!(
-        share(&held, "fuel_bulk") >= 0.02,
+        share(&held, "fuel_bulk") >= 0.015,
         "bulk fuel share {:.3} of {} offers",
         share(&held, "fuel_bulk"),
         held.0
