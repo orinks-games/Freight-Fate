@@ -6868,6 +6868,17 @@ a carrier slice (owner, 2026-10-26).
       class each way. 404 legs (the 400 that start in Canada and four
       Alaska legs that cross into it): 126 level, 198 rolling, 80
       mountainous; the leg's terrain word follows.
+- [ ] (Found along the way) The curve screen drops a bend tighter than the
+      design floor only on legs classed level, one class per leg. With the
+      relief class, 553 bends kept on rolling or mountainous Canadian legs
+      sit on ground under 40 ft of relief within a mile, the level
+      threshold. 66 of them advise below the posted limit (33 by 1 to
+      10 mph, 16 by 11 to 20, 17 by more than 20). They cluster where a leg
+      is mountainous at one end: Lethbridge to Cranbrook (26, and 24 the
+      other way), Slave Lake to Edmonton (19 and 17), Golden to Cranbrook
+      (15). Judging a stretch by the leg's relief rule needs heights every
+      0.1 mile at load, which the leg does not store; list in
+      `/mnt/project-files/map-roadmap/brief-7/new-bends.json`.
 - [ ] (Found along the way) The 22 legs filed in US shards that cross into
       Canada (Blaine, Sweetgrass, Detroit, Buffalo and the like) still take the old
       grade-derived class and Valhalla grades; brief 7 covered the Canadian
