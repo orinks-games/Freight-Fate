@@ -515,9 +515,12 @@ fn test_the_bubble_fills_as_the_truck_drives() {
 #[test]
 fn test_the_bubble_does_not_drain_over_a_long_run() {
     // Vehicles are retired behind the truck, so something must replace them.
+    // Compared per lane: the bubble fills every lane, and out of Chicago the
+    // road is five lanes a side where mile 70 is two (2026-12-09).
     let mut manager = manager(1);
     manager.update(0.0, 10.0, 1.0, None, None);
     let early = manager.vehicles.len();
+    let early_lanes = manager.lane_count_at(10.0);
 
     let mut position = 10.0;
     while position < 70.0 {
@@ -525,7 +528,12 @@ fn test_the_bubble_does_not_drain_over_a_long_run() {
         manager.update(1.0, position, 1.0, None, None);
     }
     assert!(early >= 1);
-    assert!(manager.vehicles.len() >= early);
+    let late = manager.vehicles.len();
+    let late_lanes = manager.lane_count_at(70.0);
+    assert!(
+        late as i64 * early_lanes >= early as i64 * late_lanes,
+        "{early} vehicles on {early_lanes} lanes, then {late} on {late_lanes}"
+    );
 }
 
 #[test]
