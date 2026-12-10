@@ -9404,6 +9404,166 @@
         }
       ]
     },
+    "petersburg_ak_us": {
+      "spoken_city": "Petersburg",
+      "state": "AK",
+      "country": "US",
+      "region": "pacific_northwest",
+      "lat": 56.8133806,
+      "lon": -132.9572288,
+      "source_note": "Place name and coordinates read from the OpenStreetMap place node 150920001 for Petersburg (place=town), OpenStreetMap API read 2026-12-09; region pacific_northwest. No road reaches Petersburg: the Alaska Marine Highway terminal is at 1100 South Nordic Drive, 2 miles from town (https://dot.alaska.gov/amhs/comm/petersburg.shtml, read 2026-12-09). The town is joined to the map by the ferry alone and has no leg.",
+      "locations": [
+        {
+          "name": "Petro Marine Petersburg",
+          "type": "travel_center",
+          "lat": 56.80805,
+          "lon": -132.97033,
+          "source_note": "Read: the Petersburg Chamber of Commerce member page https://www.petersburg.org/member-directory/petro-marine ('Petro Marine - Harbor Enterprises', '901 S Nordic Dr, Petersburg, Alaska 99833', 'Gas & Diesel Fuel C-Store & Food Service', read 2026-12-09). Position: READ, the centroid of OSM way 550759447 (amenity=fuel, on South Nordic Drive), OpenStreetMap API read 2026-12-09; OpenStreetMap's Nominatim geocoder, read 2026-12-09 puts 901 South Nordic Drive 0.04 miles from it. Diesel is read; truck parking and tractor-trailer access are not claimed."
+        },
+        {
+          "name": "Hammer and Wikan Petersburg",
+          "type": "retail_distribution",
+          "lat": 56.81011,
+          "lon": -132.94075,
+          "ships": [],
+          "receives": [
+            "food",
+            "refrigerated"
+          ],
+          "cargo": [
+            "food",
+            "refrigerated"
+          ],
+          "source_note": "Hammer & Wikan, Petersburg's grocery. READ: The Shelby Report 2024-06-24 (https://theshelbyreport.com/2024/06/24/hammer-wikan-celebrates-simpler-life-in-alaskas-petersburg: a full line of groceries; 'receives its supplies twice a week via a barge from the port of Seattle'), read 2026-12-09. Position: READ, OSM node 1286891974 (shop=supermarket, Hammer & Wikan, on 13th Street), OpenStreetMap API read 2026-12-09. ASSUMED: a load by truck off the ferry also reaches it; the source names the barge only. Receive-only."
+        },
+        {
+          "name": "Silver Bay Seafoods Petersburg",
+          "type": "food_processor",
+          "lat": 56.81486,
+          "lon": -132.95872,
+          "ships": [
+            "refrigerated",
+            "food"
+          ],
+          "receives": [
+            "general"
+          ],
+          "source_note": "Silver Bay Seafoods' Petersburg plant, the former OBI Seafoods plant at 411 North Nordic Drive. READ: the ADF&G map of Southeast shore-based processors (https://www.adfg.alaska.gov/static/fishing/pdfs/commercial/maps/southeast_shorebased_processors.pdf, dated 13 November 2026, read 2026-12-09) (SILVER BAY SEAFOODS PSG, F14943, registered at Petersburg); the Petersburg Chamber of Commerce member page https://www.petersburg.org/member-directory/obi-seafoods ('OBI Seafoods', '411 N Nordic Dr'); Petersburg Pilot 2025-03-20 (Silver Bay to manage OBI Petersburg, 'plan for 2025 - full steam ahead as usual'), read 2026-12-09. Position: READ, the centroid of OSM way 114922842 (building, name Petersburg Fisheries Inc., the plant's first owner), OpenStreetMap API read 2026-12-09; OpenStreetMap's Nominatim geocoder, read 2026-12-09 puts 411 North Nordic Drive 0.06 miles from it. DERIVED: its fish leaves Petersburg by ship; not ships_in_state."
+        }
+      ]
+    },
+    "sitka_ak_us": {
+      "spoken_city": "Sitka",
+      "state": "AK",
+      "country": "US",
+      "region": "pacific_northwest",
+      "lat": 57.0524973,
+      "lon": -135.337612,
+      "source_note": "Place name and coordinates read from the OpenStreetMap place node 1505783342 for Sitka (place=town), OpenStreetMap API read 2026-12-09; region pacific_northwest. No road reaches Sitka: the Alaska Marine Highway terminal is at 5307 Halibut Point Road, 7 miles from town (https://dot.alaska.gov/amhs/comm/sitka.shtml, read 2026-12-09). The town is joined to the map by the ferry alone and has no leg.",
+      "locations": [
+        {
+          "name": "Halibut Point Marine Services",
+          "type": "travel_center",
+          "lat": 57.05671,
+          "lon": -135.34543,
+          "source_note": "Read: GasBuddy's station page https://www.gasbuddy.com/station/140710, 'Halibut Point Marine Services', '603 Halibut Point Rd', lists Regular and Diesel (read 2026-12-09). Position: READ, the centroid of OSM way 286821307 (amenity=fuel, 603 Halibut Point Road), OpenStreetMap API read 2026-12-09. Diesel is read; truck parking and tractor-trailer access are not claimed."
+        },
+        {
+          "name": "Sea Mart Quality Foods",
+          "type": "retail_distribution",
+          "lat": 57.06829,
+          "lon": -135.36715,
+          "ships": [],
+          "receives": [
+            "food",
+            "refrigerated"
+          ],
+          "cargo": [
+            "food",
+            "refrigerated"
+          ],
+          "source_note": "Sea Mart Quality Foods, 1867 Halibut Point Road, Sitka. READ: Visit Sitka's member page https://visitsitka.org/member/seamart-grocery-store ('Sitka's full service supermarket', read 2026-12-09). Position: READ, the centroid of OSM way 286813684 (shop=supermarket, Sea Mart Quality Foods, 1867 Halibut Point Road), OpenStreetMap API read 2026-12-09. ASSUMED: it takes groceries and chilled loads by truck off the ferry and the barge; no source says how its freight arrives. Receive-only."
+        },
+        {
+          "name": "Silver Bay Seafoods Sitka",
+          "type": "food_processor",
+          "lat": 57.04515,
+          "lon": -135.23158,
+          "ships": [
+            "refrigerated",
+            "food"
+          ],
+          "receives": [
+            "general"
+          ],
+          "source_note": "Silver Bay Seafoods' Sitka plant, 4400 Sawmill Creek Road. READ: the ADF&G map of Southeast shore-based processors (https://www.adfg.alaska.gov/static/fishing/pdfs/commercial/maps/southeast_shorebased_processors.pdf, dated 13 November 2026, read 2026-12-09) (SILVER BAY SEAFOODS, F10265, registered at Sitka). Position: READ, the centroid of OSM way 464412289 (building=industrial, name Silver Bay Seafoods, 4400 Sawmill Creek Road), OpenStreetMap API read 2026-12-09. DERIVED: its frozen fish leaves Sitka by ship, so it ships out of state; not ships_in_state."
+        },
+        {
+          "name": "Spenard Builders Supply Sitka",
+          "type": "construction_materials_yard",
+          "lat": 57.04888,
+          "lon": -135.30741,
+          "ships": [],
+          "receives": [
+            "construction",
+            "lumber_paper"
+          ],
+          "cargo": [
+            "construction",
+            "lumber_paper"
+          ],
+          "source_note": "Spenard Builders Supply, 104 Smith Street, Sitka. READ: its owner's location page https://bldr.com/location/spenard-builders-supply-sitka-ak-lumber-yard/SITKAKYD ('Spenard Builders Supply Sitka AK Lumber Yard', '104 Smith St. Sitka, AK 99835', 'supplies building materials and building products for builders, contractors, and remodelers', read 2026-12-09). Position: READ, the centroid of OSM way 238684102 (shop=doityourself, Spenard Builders Supply, 104 Smith Street), OpenStreetMap API read 2026-12-09. Receives building materials and lumber; ships nothing."
+        }
+      ]
+    },
+    "wrangell_ak_us": {
+      "spoken_city": "Wrangell",
+      "state": "AK",
+      "country": "US",
+      "region": "pacific_northwest",
+      "lat": 56.4706022,
+      "lon": -132.3829431,
+      "source_note": "Place name and coordinates read from the OpenStreetMap place node 150917119 for Wrangell (place=town, GNIS 1415843), OpenStreetMap API read 2026-12-09; region pacific_northwest. No road reaches Wrangell: the Alaska Marine Highway terminal is 'Centrally located in town' (https://dot.alaska.gov/amhs/comm/wrangell.shtml, read 2026-12-09). The town is joined to the map by the ferry alone and has no leg.",
+      "locations": [
+        {
+          "name": "Fennimore Service Center",
+          "type": "travel_center",
+          "lat": 56.4718,
+          "lon": -132.38624,
+          "source_note": "Read: GasBuddy's station page https://www.gasbuddy.com/station/41592, 'Fennimore Service Center', '21 Front St', Wrangell, lists Regular, Midgrade, Premium and Diesel (read 2026-12-09). Position: DERIVED, 21 Front Street as OpenStreetMap's Nominatim geocoder, read 2026-12-09 places it on the street's address range (OSM way 195680052); OSM maps no fuel station there. Diesel is read; truck parking and tractor-trailer access are not claimed."
+        },
+        {
+          "name": "City Market Wrangell",
+          "type": "retail_distribution",
+          "lat": 56.46996,
+          "lon": -132.38109,
+          "ships": [],
+          "receives": [
+            "food",
+            "refrigerated"
+          ],
+          "cargo": [
+            "food",
+            "refrigerated"
+          ],
+          "source_note": "City Market, 423 Front Street, Wrangell. READ: the borough's page https://www.wrangell.com/organization/city-market ('a locally owned and operated grocery and liquor store') and the Juneau Economic Development Council's provider page https://jedc.org/srec/provider/city-market/ ('423 Front Street'), read 2026-12-09. Position: READ, OSM node 7692885697 (shop=supermarket, City Market, on Front Street), OpenStreetMap API read 2026-12-09. ASSUMED: it takes groceries and chilled loads by truck off the ferry and the barge; no source says how its freight arrives. Receive-only."
+        },
+        {
+          "name": "Trident Seafoods Wrangell",
+          "type": "food_processor",
+          "lat": 56.467183,
+          "lon": -132.381416,
+          "ships": [
+            "refrigerated",
+            "food"
+          ],
+          "receives": [
+            "general"
+          ],
+          "source_note": "Trident Seafoods' Wrangell plant, 641 Shakes Street. READ: Trident's plant list https://www.tridentseafoods.com/Our-Story/Our-Plants ('Wrangell, AK'), KSTK 2023-02-21 (https://www.kstk.org/2023/02/21/trident-hopes-to-freeze-more-fish-by-reopening-wrangell-plant/: 'Frozen salmon of all species but primarily pink and chum') and the ADF&G map of Southeast shore-based processors (https://www.adfg.alaska.gov/static/fishing/pdfs/commercial/maps/southeast_shorebased_processors.pdf, dated 13 November 2026, read 2026-12-09) (TRIDENT SEAFOODS, F8011, registered at Wrangell), read 2026-12-09. Position: READ, the EPA risk management plan record for 'Trident Seafoods Corporation-Wrangell Plant', '641 Shakes Street', latitude 56.467183, longitude -132.381416 (https://data-archives.envirodatagov.org/risk-management-plans/rmp_facility/100000209179, read 2026-12-09). DERIVED: its frozen salmon leaves Wrangell by ship; not ships_in_state."
+        }
+      ]
+    },
     "plattsburgh_ny_us": {
       "spoken_city": "Plattsburgh",
       "state": "NY",
