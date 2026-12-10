@@ -1,0 +1,171 @@
+{
+  "about": "Curated stops for the island of Newfoundland's Trans-Canada Highway legs and the Argentia road, placed by cargo tools osm-stops --stops. lat, lon, reach_mi, season and heading steer placement; every other key is the stop as the game reads it. A stop whose season is not 'year round' is left out.",
+  "truck_access": {
+    "read": 1,
+    "assumed": 5,
+    "about": "Goobies Big Stop reads tractor-trailer access from Irving Oil. The five stations are the diesel on the leg's road between towns; no source says either way, so access is assumed. Deer Lake Big Stop (https://irvingoil.com/fr-CA/location/irving-oil-26296) sits at a leg end, where stops are not placed."
+  },
+  "stops": [
+    {
+      "name": "Goobies Big Stop",
+      "type": "travel_center",
+      "lat": 47.94571,
+      "lon": -53.95092,
+      "reach_mi": 0.3,
+      "actions": [
+        "park",
+        "save",
+        "fuel",
+        "food",
+        "break",
+        "sleep"
+      ],
+      "services": [
+        "parking",
+        "diesel",
+        "gasoline",
+        "food",
+        "restrooms",
+        "showers"
+      ],
+      "parking": "confirmed",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "read",
+      "source": "Position read from OSM node 5285982493 (Irving) at the Route 210 junction, OpenStreetMap planet file of 2026-11-30. Irving Oil's Goobies Big Stop on the Trans-Canada Highway, rebuilt with three diesel fueling lanes and professional driver amenities (Irving Oil release of 2017-04-24, https://www.newswire.ca/news-releases/irving-oil-plans-a-new-8-million-goobies-big-stop-620238063.html, read 2026-12-09); named as a Newfoundland Big Stop on https://www.irvingoil.com/en-US/node/31571 (read 2026-12-09). Overnight truck parking and showers at Big Stops read from Irving Oil's professional driver benefits sheet (https://www.irvingoil.com/sites/default/files/2026-06/FT25-016%20MC%20Email%20Lifecycle%20-%20Driver%20Benefits%20-%20PDF_0.pdf, read 2026-11-22). Open year round assumed. Leg mile projected onto the leg's archived road."
+    },
+    {
+      "name": "Whitbourne Ultramar",
+      "type": "fuel_station",
+      "lat": 47.44837,
+      "lon": -53.55292,
+      "reach_mi": 0.4,
+      "actions": [
+        "park",
+        "save",
+        "fuel",
+        "break"
+      ],
+      "services": [
+        "parking",
+        "diesel",
+        "gasoline"
+      ],
+      "parking": "limited",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "assumed",
+      "source": "Position, name and diesel read from OSM way 547264054 (fuel:diesel=yes; open 5 AM to midnight, Sundays to 11 PM), OpenStreetMap planet file of 2026-11-30, at the Route 100 junction. Tractor-trailer access is assumed, not read: no source says either way; it is the diesel where the Argentia road meets the Trans-Canada. Open year round assumed. Leg mile projected onto the leg's archived road."
+    },
+    {
+      "name": "Irving Notre Dame Junction",
+      "type": "fuel_station",
+      "lat": 49.00901,
+      "lon": -55.50766,
+      "reach_mi": 0.3,
+      "actions": [
+        "park",
+        "save",
+        "fuel",
+        "break"
+      ],
+      "services": [
+        "parking",
+        "diesel",
+        "gasoline"
+      ],
+      "parking": "limited",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "assumed",
+      "source": "Position, name and diesel read from OSM way 546856574 (brand Irving, fuel:diesel=yes), OpenStreetMap planet file of 2026-11-30, on the Trans-Canada Highway at the Route 340 junction. Tractor-trailer access is assumed, not read: no source says either way; it is the diesel between Gander and Grand Falls-Windsor. Open year round assumed. Leg mile projected onto the leg's archived road."
+    },
+    {
+      "name": "Esso Doyles",
+      "type": "fuel_station",
+      "lat": 47.8197,
+      "lon": -59.20262,
+      "reach_mi": 0.3,
+      "actions": [
+        "park",
+        "save",
+        "fuel",
+        "break"
+      ],
+      "services": [
+        "parking",
+        "diesel",
+        "gasoline"
+      ],
+      "parking": "limited",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "assumed",
+      "source": "Position read from OSM node 5285806715, OpenStreetMap planet file of 2026-11-30. Diesel, the address TCH 1, Doyles, and hours of 8 AM to 9 PM (10 PM Thursdays) read from the station page (https://www.esso.ca/en-ca/find-station/esso-doyles-nl-esso-200304134, read 2026-12-09). Tractor-trailer access is assumed, not read: no source says either way; it is the diesel between Port aux Basques and the Stephenville turnoff. Open year round assumed. Leg mile projected onto the leg's archived road."
+    },
+    {
+      "name": "Esso Springdale Junction",
+      "type": "fuel_station",
+      "lat": 49.48152,
+      "lon": -56.19113,
+      "reach_mi": 0.3,
+      "actions": [
+        "park",
+        "save",
+        "fuel",
+        "break"
+      ],
+      "services": [
+        "parking",
+        "diesel",
+        "gasoline"
+      ],
+      "parking": "limited",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "assumed",
+      "source": "Position read from OSM node 5284103208, OpenStreetMap planet file of 2026-11-30. Diesel, the address Springdale Junction, and hours of 7 AM to 10 PM read from the station page (https://www.esso.ca/en-ca/find-station/esso-springdale-nl-esso-200304074, read 2026-12-09). Tractor-trailer access is assumed, not read: no source says either way; it is the diesel midway between Deer Lake and Grand Falls-Windsor. Open year round assumed. Leg mile projected onto the leg's archived road."
+    },
+    {
+      "name": "Esso Gambo",
+      "type": "fuel_station",
+      "lat": 48.76154,
+      "lon": -54.22845,
+      "reach_mi": 0.4,
+      "actions": [
+        "park",
+        "save",
+        "fuel",
+        "break"
+      ],
+      "services": [
+        "parking",
+        "diesel",
+        "gasoline"
+      ],
+      "parking": "limited",
+      "directions": [
+        "both"
+      ],
+      "curation": "curated",
+      "vehicle_access": "tractor_trailer",
+      "vehicle_access_basis": "assumed",
+      "source": "Position read from OSM node 5615333947, OpenStreetMap planet file of 2026-11-30. Diesel, the address 90-94 Joseph R Smallwood Boulevard, and hours of 6 AM to 11 PM read from the station page (https://www.esso.ca/en-ca/find-station/esso-gambo-nl-esso-200320568, read 2026-12-09). Tractor-trailer access is assumed, not read: no source says either way; it is the diesel between Gander and Clarenville. Open year round assumed. Leg mile projected onto the leg's archived road."
+    }
+  ]
+}

@@ -400,6 +400,28 @@ pub fn passage_duty_status(rules: HosRules, crossing_min: f64) -> PassageDuty {
     }
 }
 
+/// The hours rules in force where a sailing boards: those of the boarding
+/// port's province or state, whatever the logbook last ran under, so a
+/// career staged at a port or parked there since a rule change is logged
+/// as the port's law says.
+pub fn boarding_rules(world: &World, data: &FerryData, sailing: &Sailing) -> HosRules {
+    let state = data
+        .port(&sailing.from)
+        .and_then(|port| world.city(&port.city).ok())
+        .map(|city| city.state.clone())
+        .unwrap_or_default();
+    HosRules::for_jurisdiction(&state)
+}
+
+/// How this sailing's passage is logged: [`passage_duty_status`] under the
+/// rules where it boards.
+pub fn sailing_duty(world: &World, data: &FerryData, sailing: &Sailing) -> PassageDuty {
+    passage_duty_status(
+        boarding_rules(world, data, sailing),
+        sailing.crossing_minutes(),
+    )
+}
+
 /// Who pays a fare when the ship sails.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum FarePayer {
@@ -435,7 +457,7 @@ fn cross(
     if payer == FarePayer::Driver {
         profile.spend(fare_usd);
     }
-    let status = passage_duty_status(profile.hos.rules, sailing.crossing_minutes());
+    let status = sailing_duty(world, data, sailing);
     profile
         .duty_log
         .record(status.key(), start, end, place, FERRY_DUTY_NOTE);

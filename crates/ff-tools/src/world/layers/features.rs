@@ -54,8 +54,20 @@ pub struct Relation {
     pub tags: Tags,
     /// `(role, coords)` of every way member whose nodes were found.
     pub members: Vec<(String, Vec<(f64, f64)>)>,
+    /// The way id of each entry in `members`, in the same order.
+    pub member_found_ids: Vec<i64>,
     /// The ids of every way member, found or not, in member order.
     pub member_ids: Vec<i64>,
+}
+
+impl Relation {
+    fn with_members(mut self, found: impl Iterator<Item = (i64, String, Vec<(f64, f64)>)>) -> Self {
+        for (id, role, coords) in found {
+            self.member_found_ids.push(id);
+            self.members.push((role, coords));
+        }
+        self
+    }
 }
 
 #[derive(Debug, Default)]
@@ -268,22 +280,22 @@ pub fn read(paths: &[PathBuf], select: &Select) -> Result<Features> {
 
     let relations = rels
         .into_values()
-        .map(|r| Relation {
-            id: r.id,
-            member_ids: r.members.iter().map(|m| m.1).collect(),
-            members: r
-                .members
-                .iter()
-                .filter_map(|(role, id)| {
-                    let refs = ways
-                        .get(id)
-                        .map(|w| w.refs.as_slice())
-                        .or_else(|| member_refs.get(id).map(Vec::as_slice))?;
-                    let coords = line(refs);
-                    (coords.len() >= 2).then(|| (role.clone(), coords))
-                })
-                .collect(),
-            tags: r.tags,
+        .map(|r| {
+            Relation {
+                id: r.id,
+                member_ids: r.members.iter().map(|m| m.1).collect(),
+                members: Vec::new(),
+                member_found_ids: Vec::new(),
+                tags: r.tags,
+            }
+            .with_members(r.members.iter().filter_map(|(role, id)| {
+                let refs = ways
+                    .get(id)
+                    .map(|w| w.refs.as_slice())
+                    .or_else(|| member_refs.get(id).map(Vec::as_slice))?;
+                let coords = line(refs);
+                (coords.len() >= 2).then(|| (*id, role.clone(), coords))
+            }))
         })
         .collect();
     let ways = ways

@@ -995,6 +995,62 @@ fn test_a_brake_only_hazard_cannot_be_dodged() {
     assert!(d.hazard_deadline.is_some());
 }
 
+/// Where a car's rear bumper sits when it is beside the tractor: 26 feet
+/// back from the truck's front bumper, so its 19 feet end 7 feet short of it.
+fn alongside(d: &DrivingState) -> f64 {
+    d.trip.position_mi - 26.0 / 5280.0
+}
+
+/// A lane change is a sideswipe only with a vehicle alongside. Landing 300
+/// feet behind a car used to be one: the arrival read the mirror check, a
+/// third of a mile ahead (owner, 2026-12-09). The car ahead is the lead
+/// vehicle's business now.
+#[test]
+fn test_landing_300_feet_behind_a_car_is_not_a_sideswipe() {
+    let mut app = TestApp::new();
+    let mut d = a_drive(&mut app);
+    rolling(&mut d, 60.0);
+    let at = d.trip.position_mi + 300.0 / 5280.0;
+    d.trip.set_npc_vehicles(vec![npc(at, 1, 50.0)]);
+    let before = d.trip.truck.damage_pct;
+    let audio = app.record_audio();
+    app.clear_speech();
+    d.lane.lane = 1;
+    d.finish_lane_change(&mut app.ctx, false);
+    assert_eq!(d.trip.truck.damage_pct, before);
+    assert!(audio
+        .borrow()
+        .played
+        .iter()
+        .all(|(key, _, _)| key != "vehicle/collision"));
+    assert!(
+        logged(&app).iter().all(|line| !line.contains("sideswiped")),
+        "{:?}",
+        logged(&app)
+    );
+}
+
+/// The same change onto a car beside the tractor is still contact.
+#[test]
+fn test_landing_on_a_car_alongside_is_a_sideswipe() {
+    let mut app = TestApp::new();
+    let mut d = a_drive(&mut app);
+    rolling(&mut d, 60.0);
+    d.trip.set_npc_vehicles(vec![npc(alongside(&d), 1, 50.0)]);
+    let before = d.trip.truck.damage_pct;
+    app.clear_speech();
+    d.lane.lane = 1;
+    d.finish_lane_change(&mut app.ctx, false);
+    assert!(d.trip.truck.damage_pct > before);
+    assert!(
+        logged(&app)
+            .iter()
+            .any(|line| line.contains("You sideswiped a car")),
+        "{:?}",
+        logged(&app)
+    );
+}
+
 #[test]
 fn test_swerving_into_occupied_space_is_a_sideswipe() {
     let mut app = TestApp::new();
@@ -1003,8 +1059,7 @@ fn test_swerving_into_occupied_space_is_a_sideswipe() {
     d.hazard_deadline = Some(5.0);
     d.hazard_dodgeable = true;
     d.hazard_lane = 0;
-    let at = d.trip.position_mi + 0.1;
-    d.trip.set_npc_vehicles(vec![npc(at, 1, 50.0)]);
+    d.trip.set_npc_vehicles(vec![npc(alongside(&d), 1, 50.0)]);
     let before = d.trip.truck.damage_pct;
     d.lane.lane = 1;
     d.finish_lane_change(&mut app.ctx, false);
@@ -1023,8 +1078,7 @@ fn test_one_contact_is_billed_and_announced_once() {
     let mut app = TestApp::new();
     let mut d = a_drive(&mut app);
     rolling(&mut d, 60.0);
-    let at = d.trip.position_mi + 0.1;
-    d.trip.set_npc_vehicles(vec![npc(at, 1, 50.0)]);
+    d.trip.set_npc_vehicles(vec![npc(alongside(&d), 1, 50.0)]);
     app.clear_speech();
     let log_from = app.ctx.message_log.messages.len();
     d.lane.lane = 1;
@@ -1043,8 +1097,7 @@ fn test_a_later_sideswipe_is_its_own_contact() {
     let mut app = TestApp::new();
     let mut d = a_drive(&mut app);
     rolling(&mut d, 60.0);
-    let at = d.trip.position_mi + 0.1;
-    d.trip.set_npc_vehicles(vec![npc(at, 1, 50.0)]);
+    d.trip.set_npc_vehicles(vec![npc(alongside(&d), 1, 50.0)]);
     app.clear_speech();
     let log_from = app.ctx.message_log.messages.len();
     d.lane.lane = 1;

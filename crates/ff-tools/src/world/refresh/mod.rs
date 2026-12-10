@@ -215,6 +215,7 @@ fn layer_args(
             match layer.input {
                 layers::Input::Roads => "roads.osm.pbf (or raw.osm.pbf)",
                 layers::Input::Places => "places-stops.osm.pbf (or raw.osm.pbf)",
+                layers::Input::Water => "water.osm.pbf (or raw.osm.pbf)",
             }
         )
     })?;

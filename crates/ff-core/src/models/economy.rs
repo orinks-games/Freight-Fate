@@ -28,6 +28,10 @@ use crate::pyrandom::PyRandom;
 ///   average, 155.8 (table read 2026-11-22).
 /// - New Brunswick, read: Saint John's April to December 2025 average, 154.4
 ///   (the table's only New Brunswick city).
+/// - Newfoundland and Labrador, read: St. John's April to December 2025
+///   average, 161.4 (the table's only Newfoundland and Labrador city; table
+///   read 2026-12-09). Labrador's towns pay more than St. John's; the table
+///   prices none of them.
 /// - Nova Scotia, read: Halifax's April to December 2025 average, 153.9 (the
 ///   table's only Nova Scotia city).
 /// - Prince Edward Island, read: the April to December 2025 average of the
@@ -48,6 +52,7 @@ pub const CANADA_DIESEL_CENTS_PER_L: &[(&str, &str, f64)] = &[
     ("NB", "New Brunswick", 154.4),
     ("NS", "Nova Scotia", 153.9),
     ("PE", "Prince Edward Island", 160.2),
+    ("NL", "Newfoundland and Labrador", 161.4),
 ];
 
 /// Litres in one US gallon.
