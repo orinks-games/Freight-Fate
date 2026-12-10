@@ -6910,8 +6910,8 @@ a carrier slice (owner, 2026-10-26).
       design floor only on legs classed level, one class per leg. With the
       relief class, 557 bends kept on rolling or mountainous Canadian legs
       sit on ground under 40 ft of relief within a mile, the level
-      threshold. 66 of them advise below the posted limit (33 by 1 to
-      10 mph, 16 by 11 to 20, 17 by more than 20). They cluster where a leg
+      threshold. 65 of them advise below the posted limit (30 by 1 to
+      10 mph, 17 by 11 to 20, 18 by more than 20). They cluster where a leg
       is mountainous at one end: Lethbridge to Cranbrook (26, and 24 the
       other way), Slave Lake to Edmonton (19 and 17), Golden to Cranbrook
       (15). Judging a stretch by the leg's relief rule needs heights every
