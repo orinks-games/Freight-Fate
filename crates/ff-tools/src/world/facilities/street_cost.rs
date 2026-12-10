@@ -73,7 +73,7 @@ use ff_core::settings::Settings;
 use ff_core::sim::limit_ease::{paced_time_scale, slowdown_mi, EaseClock};
 use ff_core::sim::trip_models::{APPROACH_DECEL_MPS2, KEEPER_BUILD_MPS2, MPH_PER_MPS};
 
-use super::corner_geometry::{ahead_points, corner_delta};
+use super::corner_geometry::Pending;
 use super::router::{Edge, Miles, RouteGraph};
 use super::segments::{
     is_named, street_name, RawEdge, JUNCTION_LINK, TURN_LOOKOUT_MI, TURN_MIN_DEG, UNNAMED_SERVICE,
@@ -343,6 +343,7 @@ pub fn path_secs(
     let mut secs = 0.0;
     let mut street: Option<Arc<str>> = None;
     let (mut mph_on, mut street_from) = (0.0, 0);
+    let mut pending: Option<Pending> = None;
     for (i, pair) in nodes.windows(2).enumerate() {
         let (from, to) = (pair[0], pair[1]);
         let found = g
@@ -371,14 +372,22 @@ pub fn path_secs(
         };
         let new = matches!(&street, Some(current) if !link && new_street(current, &road));
         let named_on = matches!(&street, Some(current) if !link && quadrant_only(current, &road));
+        let last = i + 2 == nodes.len();
+        if let Some(mut p) = pending.take() {
+            if new || named_on || p.extend(point(to), miles) || last {
+                secs += corner_secs(g, p.delta(), p.in_mph, p.out_mph, full);
+            } else {
+                pending = Some(p);
+            }
+        }
         if new || named_on {
-            let ahead = match found {
-                Some(edge) => ahead_points(g, from, edge),
-                None => nodes[i..].iter().filter_map(|&n| point(n)).collect(),
-            };
-            let delta = corner_delta(&back_from(i, street_from), &ahead);
-            if new || delta != 0.0 {
-                secs += corner_secs(g, delta, mph_on, mph, full);
+            let mut p = Pending::new(back_from(i, street_from), mph_on, mph);
+            if p.extend(point(to), miles) || last {
+                secs += corner_secs(g, p.delta(), p.in_mph, p.out_mph, full);
+            } else {
+                pending = Some(p);
+            }
+            if new {
                 street_from = i;
             }
         }
@@ -480,6 +489,8 @@ struct Reached {
     street_mph: f64,
     /// Miles of junction link driven since that street.
     link_mi: f64,
+    /// The last corner, until the path has run far enough to read it.
+    pending: Option<Pending>,
 }
 
 /// The heading a corner after a junction link is measured from: the street
@@ -581,6 +592,7 @@ fn fastest_with(
             street_tail: edge.tail_deg,
             street_mph: mph,
             link_mi: 0.0,
+            pending: None,
         };
         offer(&mut best, &mut heap, (start, idx as u32, stretch), reached);
     }
@@ -604,6 +616,7 @@ fn fastest_with(
         let (miles, street) = (at.miles, at.street.clone());
         let (street_mi, before) = (at.street_mi, at.before.clone());
         let (in_tail, in_mph, link_mi) = (at.street_tail, at.street_mph, at.link_mi);
+        let waiting = at.pending.clone();
         // The path behind this node, for the corners off it; read once.
         let mut back: Option<Vec<(f64, f64)>> = None;
         for (next_idx, next) in g.edges.get(&node).into_iter().flatten().enumerate() {
@@ -617,31 +630,37 @@ fn fastest_with(
             let out_mph = step_mph(g, node, next, street.is_some().then_some(in_mph));
             let named_on =
                 matches!(&street, Some(current) if !link && quadrant_only(current, &next.road));
-            let mut delta = None;
-            if named_on {
-                let back = back.get_or_insert_with(|| back_points(g, &best, state));
-                delta = Some(corner_delta(back, &ahead_points(g, node, next)));
-            }
-            let changes = matches!(&street, Some(current) if !link && new_street(current, &next.road))
-                || delta.is_some_and(|d| d != 0.0);
+            let changes =
+                matches!(&street, Some(current) if !link && new_street(current, &next.road));
             if changes
                 && no_turnaround
                 && turns_around(street_mi, before.as_ref(), &next.road, next.head_deg)
             {
                 continue;
             }
-            let turn = if changes {
-                let delta = match delta {
-                    Some(d) => d,
-                    None => {
-                        let back = back.get_or_insert_with(|| back_points(g, &best, state));
-                        corner_delta(back, &ahead_points(g, node, next))
-                    }
-                };
-                corner_secs(g, delta, in_mph, out_mph, full)
-            } else {
-                0.0
-            };
+            // A corner waiting on its lookout is read once this edge ends its
+            // street or covers the lookout; a corner turned here waits the
+            // same way. The end of the search reads whatever waits.
+            let to_point = g.nodes.get(&next.to).copied();
+            let ends = next.to == end;
+            let mut turn = 0.0;
+            let mut pending = waiting.clone();
+            if let Some(mut p) = pending.take() {
+                if changes || named_on || p.extend(to_point, next.miles) || ends {
+                    turn += corner_secs(g, p.delta(), p.in_mph, p.out_mph, full);
+                } else {
+                    pending = Some(p);
+                }
+            }
+            if changes || named_on {
+                let back = back.get_or_insert_with(|| back_points(g, &best, state));
+                let mut p = Pending::new(back.clone(), in_mph, out_mph);
+                if p.extend(to_point, next.miles) || ends {
+                    turn += corner_secs(g, p.delta(), p.in_mph, p.out_mph, full);
+                } else {
+                    pending = Some(p);
+                }
+            }
             let reached = Reached {
                 secs: secs + turn + link_secs(next.miles, out_mph, full),
                 miles: miles + next.miles,
@@ -667,6 +686,7 @@ fn fastest_with(
                 },
                 street_mph: if link { in_mph } else { out_mph },
                 link_mi: if link { link_mi + next.miles } else { 0.0 },
+                pending,
             };
             offer(
                 &mut best,
