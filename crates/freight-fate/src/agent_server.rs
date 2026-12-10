@@ -1167,7 +1167,7 @@ impl AgentPolicy {
                             format!(
                                 "INSPECTOR (ground truth, not ears): mile {:.2}. Speed {:.0} mph, \
                              limit {}. Air ready: {}. Parking brake: {}. Speed control armed: \
-                             {}. Keeper: {}. Cruise: {}. Hazard active: {}. Pull-over active: \
+                             {}. Keeper: {}. Cruise: {}. Clock: x{:.1}, {}. Hazard active: {}. Pull-over active: \
                              {}. Off pavement: {}. Truck damage: {:.0}%. Cargo damage: \
                              {:.0}%. Engine: {:.0} rpm, gear {}, throttle {:.2}, sound load \
                              {:.2}. {rear}{}{cattle}{street}",
@@ -1189,6 +1189,8 @@ impl AgentPolicy {
                                 )),
                                 o.cruise_set_mph
                                     .map_or("off".to_string(), |mph| format!("set {mph:.0}")),
+                                o.time_scale,
+                                o.traffic_clock,
                                 o.hazard_active,
                                 o.pull_over_active,
                                 o.off_pavement,

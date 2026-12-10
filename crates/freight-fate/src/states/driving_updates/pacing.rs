@@ -10,6 +10,7 @@
 
 use ff_core::sim::driving_modes::mode_name;
 use ff_core::sim::season::real_clock_game_hours;
+use ff_core::sim::traffic_clock::{closing_cap, TrafficClock, TrafficClockEvent};
 use ff_core::sim::trip_models::{
     merge_traffic_target_mph, RoadStop, MERGE_RECOVERY_MAX_MI, MERGE_RECOVERY_MAX_REAL_S,
     PACE_CHANGE_MAX_MPH,
@@ -224,7 +225,12 @@ impl DrivingState {
     /// ramp law the driving state set it for, or the scale whose reminder
     /// is holding it.
     pub fn clock_override_reason(&self) -> Option<String> {
-        let reason = self.trip.real_time_override()?;
+        let Some(reason) = self.trip.real_time_override() else {
+            // Not a pin to real time, but a hold all the same: what a log
+            // reader needs when pacing sags behind slow traffic.
+            return matches!(self.trip.traffic_clock, TrafficClock::Closing { .. })
+                .then(|| self.trip.traffic_clock.label().to_string());
+        };
         if reason == "controlled ramp" {
             if let Some(ramp) = self.controlled_ramp_reason() {
                 return Some(format!("{reason}: {ramp}"));
@@ -310,5 +316,42 @@ impl DrivingState {
             self.trip.effective_time_scale(),
             if self.resumed { ", resumed" } else { "" },
         );
+    }
+}
+
+impl DrivingState {
+    /// Per frame, before the trip moves: hold the clock down while the truck
+    /// closes on a slower vehicle in its lane, so the road left covers the
+    /// slowdown on the clock the brakes run on (`traffic_clock`). Without
+    /// it, at twenty times "Slow semi, 0.5 miles" came three real seconds
+    /// before the brake call and cruise had planned for a sixtieth of a
+    /// mile (agent drive past Silverthorne, 2026-12-09).
+    pub fn update_traffic_clock(&mut self, ctx: &GameContext, dt: f64) {
+        let event = match self.traffic_clock_cap(ctx) {
+            Some(cap) => TrafficClockEvent::Closing { cap },
+            None => TrafficClockEvent::Clear { dt },
+        };
+        self.trip.traffic_clock = self.trip.traffic_clock.next(event);
+    }
+
+    fn traffic_clock_cap(&self, ctx: &GameContext) -> Option<f64> {
+        if self.trip.time_scale <= 1.0 {
+            return None;
+        }
+        let context = self.trip.traffic_context()?;
+        // Lane keeping on full goes round a slower vehicle where a lane is
+        // open, and does it on the hazard call, whose deadline is already
+        // real seconds: holding the clock for a vehicle the truck will pass
+        // costs the pace and buys nothing.
+        let will_pass = ctx.settings.lane_is_automated()
+            && self.lane_keeping_may_change_lanes()
+            && !self.lining_up_for_exit()
+            && self.trip.open_side_at(None).is_open();
+        if will_pass {
+            return None;
+        }
+        let headway_mi = self.acc_gap_seconds(ctx) * context.lead.speed_mph.max(5.0) / 3600.0;
+        let approach_mi = (context.gap_mi - headway_mi).max(0.0);
+        closing_cap(approach_mi, context.closing_mph, ACC_FOLLOW_DECEL_MPS2)
     }
 }
