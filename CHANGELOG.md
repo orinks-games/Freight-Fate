@@ -143,6 +143,7 @@
 
 ### Changed
 
+- **Route numbers are spoken as words.** Streets, exits and highway names say "Oregon 99", "State Route 17" and "Highway 401" instead of the letter codes.
 - **A Canadian career hears Canadian licence and training words.** It holds a Class 1 or AZ licence and a dangerous goods certificate.
 - **Police, not troopers, work Canadian roads.** Every driver hears police in Canada and troopers in the United States.
 - **Cattle loads now fit the 28-hour limit with a 10-hour rest on the way.** The longest run is about 800 miles.
