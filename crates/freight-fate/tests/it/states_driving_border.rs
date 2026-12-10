@@ -523,7 +523,9 @@ fn the_booth_reminder_holds_the_clock_to_real_time_until_the_booth() {
     harness.with_drive(|drive, ctx| {
         drive.trip.time_scale = 10.0;
         drive.trip.position_mi = booth.at_mi - 0.45;
-        drive.trip.truck.velocity_mps = mph_to_mps(55.0);
+        // Under the call speed of the bends at the Alcan booth (a 50 mph
+        // bend starts at the booth), so only the booth pins the clock.
+        drive.trip.truck.velocity_mps = mph_to_mps(45.0);
         drive.check_border_approach(ctx);
         assert_eq!(drive.trip.border_reminder_hold_mi, Some(booth.at_mi));
         assert_eq!(drive.trip.real_time_override(), Some("border booth"));
@@ -533,7 +535,7 @@ fn the_booth_reminder_holds_the_clock_to_real_time_until_the_booth() {
         // so the ordinary low-speed pacing runs.
         drive.trip.truck.velocity_mps = mph_to_mps(10.0);
         assert_eq!(drive.trip.real_time_override(), None);
-        drive.trip.truck.velocity_mps = mph_to_mps(55.0);
+        drive.trip.truck.velocity_mps = mph_to_mps(45.0);
     });
     let transcript = harness.transcript_text();
     assert!(
