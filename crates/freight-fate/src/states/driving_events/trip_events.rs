@@ -67,7 +67,7 @@ impl DrivingState {
         if self.should_ignore_unsignalled_exit_pressure(ctx, event) {
             return;
         }
-        if self.corner_already_called(event) {
+        if self.corner_already_called(event) || self.turn_lead_lands_on_call(ctx, event) {
             return;
         }
         if self.scale_notice_covers(ctx, event) {

@@ -205,6 +205,13 @@
 
 ### Fixed
 
+- **On facility streets cruise builds back to the limit once the trailer clears each corner,** instead of crawling a tenth of a mile.
+- **Cruise slows into a facility street corner on a smooth approach,** reaching the advised speed just before the turn instead of crawling up to it.
+- **A green light at the end of the exit ramp, crossed without stopping, no longer leaves the truck coasting to a stop.** Facility stopping assistance drives on as it does after a red.
+- **"Stop at the entrance." is no longer said at the ramp's light when facility streets still lie ahead.**
+- **The early warning for a street turn is skipped when the turn call would follow right behind it,** so the two no longer cut each other off.
+- **Whole distances in turn calls are read as "2 miles", and a short street route to the gate as "half a mile".**
+- **"Air ready." is no longer said at the delivery gate.**
 - **Port container loads now name the flatbed trailer you hook up.** The load card no longer lists a container chassis.
 - **A refused career now says why.** You hear that it was saved by version 1.9.5 or earlier, or was edited.
 - **Canadian streets now say Route or Highway before a route number, as exits do.** A regional road number the game cannot confirm is left out.

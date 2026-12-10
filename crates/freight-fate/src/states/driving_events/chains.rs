@@ -144,7 +144,9 @@ impl DrivingState {
             ctx.audio.play_with("ui/notify", 0.7, 0.0);
             let message = format!(
                 "{street}.{first_corner} {} to the facility gate.",
-                self.trip.distance_text(route.miles())
+                // Quarter steps under a mile and a bit: a 0.51 mile chain was
+                // "1 mile to the facility gate." (New York, 2026-12-09).
+                self.trip.ahead_text(route.miles())
             );
             self.announce_streets(ctx, message, !first_corner.is_empty());
         }
