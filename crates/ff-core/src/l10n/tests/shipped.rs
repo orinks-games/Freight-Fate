@@ -55,9 +55,9 @@ fn shipped_chinese_translates_dispatch_pickup_and_driving_lines() {
     let tr = shipped_chinese();
     assert_eq!(
         tr.translate(
-            "Needs an extra rest on this shift's hours. Hours of service: 11 hours of driving left, 5.2 hours left in the duty window. Split rest started: 7 more hours in the sleeper finish it. Enter again to accept."
+            "Needs an extra rest on this shift's hours. 5 hours 10 minutes left in your work day. Then a 10-hour rest. Split rest started: 7 more hours in the sleeper finish it. Enter again to accept."
         ),
-        "按本次轮班的工时计算，需要额外休息。驾驶工时：剩余驾驶时间11小时，14小时当班时段剩余5.2小时。卧铺分段休息尚未配对：还需在卧铺休息7小时。再次按Enter接受。"
+        "按本次轮班的工时计算，需要额外休息。工作日还剩5小时10分钟。然后一次10小时休息。卧铺分段休息尚未配对：还需在卧铺休息7小时。再次按Enter接受。"
     );
     assert_eq!(
         tr.translate("Loaded and sealed for Valencia, California."),
@@ -76,31 +76,19 @@ fn shipped_chinese_translates_dispatch_pickup_and_driving_lines() {
 }
 
 #[test]
-fn shipped_spanish_says_every_eld_status_whole() {
+fn shipped_spanish_says_every_eld_summary_whole() {
     // The ELD app speaks the summary after "ELD: " and the Driver Hours
-    // row after "Hours: "; both wrappers drop the summary's last stop. A
-    // loose "{driven} driving" once took the stopped line and left
-    // "ELD status en duty not de conducción".
+    // row after "Hours: "; both wrappers drop the summary's last stop.
     let tr = shipped_spanish();
-    let hours = "Hours of service: 11 hours of driving left, 30-minute break due in 8 hours, \
-                 14 hours left in the duty window";
-    let spanish_hours = "Horas de servicio: quedan 11 horas de conducción, la pausa de 30 minutos \
-                         toca en 8 horas y quedan 14 horas de la ventana de 14 horas";
-    for (status, spoken) in [
-        ("driving", "conduciendo"),
-        ("on duty not driving", "en servicio sin conducir"),
-        ("off duty", "fuera de servicio"),
-        ("sleeper berth", "litera"),
-    ] {
+    let hours = "30-minute break due in 8 hours. 11 hours of driving left. Then a 10-hour rest";
+    let spanish = "Pausa de 30 minutos en 8 horas. Quedan 11 horas de conducción. Luego un \
+                   descanso de 10 horas";
+    for (wrapped, prefix, count) in [("ELD", "ELD", "1 de 4"), ("Hours", "Horas", "10 de 12")] {
+        let line = format!("{wrapped}: {hours}. {}.", count.replace("de", "of"));
         assert_eq!(
-            tr.translate(&format!("ELD: ELD status {status}. {hours}. 1 of 4.")),
-            format!("Estado del ELD: {spoken}. {spanish_hours}. 1 de 4."),
-            "{status}"
-        );
-        assert_eq!(
-            tr.translate(&format!("Hours: ELD status {status}. {hours}. 10 of 12.")),
-            format!("Horas: Estado del ELD: {spoken}. {spanish_hours}. 10 de 12."),
-            "{status}"
+            tr.translate(&line),
+            format!("{prefix}: {spanish}. {count}."),
+            "{line}"
         );
     }
 }
@@ -544,7 +532,6 @@ fn shipped_spanish_says_the_hours_readouts_whole() {
         "Out of driving hours. Take a 10-hour rest. Driving on risks fines at inspections.",
     ] {
         let out = tr.translate(line);
-        println!("{line} => {out}");
         let words: Vec<&str> = out.split(|c: char| !c.is_alphabetic()).collect();
         for english in ["hours", "rest", "driving", "work", "Take", "left", "break"] {
             assert!(!words.contains(&english), "{line} => {out}");

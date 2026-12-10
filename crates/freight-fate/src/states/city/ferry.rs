@@ -385,8 +385,14 @@ impl Menu for FerrySailingsState {
                         profile(ctx).hos.rules,
                         offer.sailing.crossing_minutes(),
                     ) {
+                        PassageDuty::OffDuty if hos::says_on_duty(&ctx.settings.hos_mode) => {
+                            format!(
+                                "Sails {sails}. You arrive {arrives}. {} off duty.{owed}",
+                                span_text(span)
+                            )
+                        }
                         PassageDuty::OffDuty => format!(
-                            "Sails {sails}. You arrive {arrives}. {} off duty.{owed}",
+                            "Sails {sails}. You arrive {arrives}. {} of rest.{owed}",
                             span_text(span)
                         ),
                         PassageDuty::SleeperBerth => format!(

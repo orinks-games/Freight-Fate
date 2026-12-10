@@ -23685,6 +23685,15 @@ msgid "{span_text} off duty.{owed}"
 msgstr ""
 
 #. placeholders: {sails}, {arrives}, {span_text}, {owed}
+msgid "Sails {sails}. You arrive {arrives}. {span_text} of rest.{owed}"
+msgstr ""
+
+#. placeholders: {span_text}, {owed}
+#. one sentence of a longer line
+msgid "{span_text} of rest.{owed}"
+msgstr "{span_text} di riposo.{owed}"
+
+#. placeholders: {sails}, {arrives}, {span_text}, {owed}
 msgid ""
 "Sails {sails}. You arrive {arrives}. {span_text} in the sleeper berth.{owed}"
 msgstr ""
@@ -26969,8 +26978,8 @@ msgstr "Arrivato a {facility}."
 msgid "Wait for pickup at {when} ({f} hours)"
 msgstr ""
 
-msgid "Rests off duty in the berth until the shipping office opens."
-msgstr ""
+msgid "Rests in the berth until the shipping office opens."
+msgstr "Riposa in cuccetta finché l'ufficio spedizioni non apre."
 
 msgid "Depart for destination"
 msgstr "Parti verso la destinazione"
@@ -34765,12 +34774,13 @@ msgstr ""
 "Commenti sulla strada: le segnalazioni sono informali e possono essere "
 "vecchie."
 
-msgid "ELD: personal road trip, off duty, hours of service paused."
-msgstr ""
+msgid "ELD: personal road trip, hours of service paused."
+msgstr "ELD: Viaggio personale, ore di servizio in pausa."
 
 msgid "ELD route note: rest in town before opening the dispatch board."
 msgstr ""
 
+# same as English
 #. placeholders: {summary}
 msgid "ELD: {summary}"
 msgstr "ELD: {summary}"
@@ -35810,6 +35820,15 @@ msgstr ""
 #. one sentence of a longer line
 msgid "{span_text} off duty.{fare}"
 msgstr ""
+
+#. placeholders: {sails}, {arrives}, {span_text}, {fare}
+msgid "Sails {sails}. You arrive {arrives}. {span_text} of rest.{fare}"
+msgstr ""
+
+#. placeholders: {span_text}, {fare}
+#. one sentence of a longer line
+msgid "{span_text} of rest.{fare}"
+msgstr "{span_text} di riposo.{fare}"
 
 #. placeholders: {sails}, {arrives}, {span_text}, {fare}
 msgid ""
@@ -47162,10 +47181,10 @@ msgstr ""
 
 msgid ""
 "The deadline keeps running during all rest. Logbook at the terminal and the "
-"ELD app show your duty time and limits."
+"ELD app show your hours and limits."
 msgstr ""
 "La scadenza continua a correre durante ogni riposo. Il registro delle ore "
-"in sede e l'app ELD mostrano il tuo tempo di servizio e i limiti."
+"in sede e l'app ELD mostrano le tue ore e i limiti."
 
 msgid "Career, equipment, and money"
 msgstr "Carriera, mezzi e soldi"
@@ -47362,14 +47381,14 @@ msgstr ""
 "catene."
 
 msgid ""
-"Chain work uses on-duty time and adds fatigue, especially at night. Keep "
-"under chain speed, 30 miles per hour or 48 kilometers per hour, and remove "
-"chains on a bare road before they break."
+"Chain work takes time and adds fatigue, especially at night. Keep under "
+"chain speed, 30 miles per hour or 48 kilometers per hour, and remove chains "
+"on a bare road before they break."
 msgstr ""
-"Montare le catene usa tempo in servizio e aumenta la stanchezza, "
-"soprattutto di notte. Resta sotto la velocità con le catene, 30 miglia "
-"orarie o 48 chilometri orari, e togli le catene sull'asfalto pulito prima "
-"che si rompano."
+"Montare le catene richiede tempo e aumenta la stanchezza, soprattutto di "
+"notte. Resta sotto la velocità con le catene, 30 miglia orarie o 48 "
+"chilometri orari, e togli le catene sull'asfalto pulito prima che si "
+"rompano."
 
 msgid ""
 "Worn tires and strong engine braking make slippery roads harder to control. "
@@ -53027,6 +53046,23 @@ msgstr "{count} centimetri"
 
 msgid "{count} centimeter"
 msgstr "{count} centimetro"
+
+#~ msgid ""
+#~ "The deadline keeps running during all rest. Logbook at the terminal and the "
+#~ "ELD app show your duty time and limits."
+#~ msgstr ""
+#~ "La scadenza continua a correre durante ogni riposo. Il registro delle ore "
+#~ "in sede e l'app ELD mostrano il tuo tempo di servizio e i limiti."
+
+#~ msgid ""
+#~ "Chain work uses on-duty time and adds fatigue, especially at night. Keep "
+#~ "under chain speed, 30 miles per hour or 48 kilometers per hour, and remove "
+#~ "chains on a bare road before they break."
+#~ msgstr ""
+#~ "Montare le catene usa tempo in servizio e aumenta la stanchezza, "
+#~ "soprattutto di notte. Resta sotto la velocità con le catene, 30 miglia "
+#~ "orarie o 48 chilometri orari, e togli le catene sull'asfalto pulito prima "
+#~ "che si rompano."
 
 #~ msgid "{n} hours"
 #~ msgstr "{n} ore"

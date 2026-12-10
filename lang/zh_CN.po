@@ -21400,6 +21400,15 @@ msgid "{span_text} off duty.{owed}"
 msgstr ""
 
 #. placeholders: {sails}, {arrives}, {span_text}, {owed}
+msgid "Sails {sails}. You arrive {arrives}. {span_text} of rest.{owed}"
+msgstr ""
+
+#. placeholders: {span_text}, {owed}
+#. one sentence of a longer line
+msgid "{span_text} of rest.{owed}"
+msgstr "休息{span_text}。{owed}"
+
+#. placeholders: {sails}, {arrives}, {span_text}, {owed}
 msgid ""
 "Sails {sails}. You arrive {arrives}. {span_text} in the sleeper berth.{owed}"
 msgstr ""
@@ -24389,8 +24398,8 @@ msgstr "到达{facility}。"
 msgid "Wait for pickup at {when} ({f} hours)"
 msgstr ""
 
-msgid "Rests off duty in the berth until the shipping office opens."
-msgstr ""
+msgid "Rests in the berth until the shipping office opens."
+msgstr "在卧铺休息，直到发货办公室开门。"
 
 msgid "Depart for destination"
 msgstr "出发前往目的地"
@@ -31455,15 +31464,15 @@ msgstr "卡车服务站：{distance_text}后是{name}，{poi_offers_text}。"
 msgid "Road chatter: reports are informal and may be stale."
 msgstr "沿途见闻：报告是非正式的，可能已经过时。"
 
-msgid "ELD: personal road trip, off duty, hours of service paused."
-msgstr ""
+msgid "ELD: personal road trip, hours of service paused."
+msgstr "ELD: 个人公路旅行，驾驶工时暂停。"
 
 msgid "ELD route note: rest in town before opening the dispatch board."
 msgstr ""
 
 #. placeholders: {summary}
 msgid "ELD: {summary}"
-msgstr "场：{summary}"
+msgstr "ELD：{summary}"
 
 msgid "ELD route note: no legal stop warning."
 msgstr "ELD路线提示：没有合法停车警告。"
@@ -32430,6 +32439,15 @@ msgstr ""
 #. one sentence of a longer line
 msgid "{span_text} off duty.{fare}"
 msgstr ""
+
+#. placeholders: {sails}, {arrives}, {span_text}, {fare}
+msgid "Sails {sails}. You arrive {arrives}. {span_text} of rest.{fare}"
+msgstr ""
+
+#. placeholders: {span_text}, {fare}
+#. one sentence of a longer line
+msgid "{span_text} of rest.{fare}"
+msgstr "休息{span_text}。{fare}"
 
 #. placeholders: {sails}, {arrives}, {span_text}, {fare}
 msgid ""
@@ -42206,8 +42224,8 @@ msgstr "会过去10小时，休息效果差，还可能吃停车罚单或受到�
 
 msgid ""
 "The deadline keeps running during all rest. Logbook at the terminal and the "
-"ELD app show your duty time and limits."
-msgstr "截止时间在所有休息期间都会继续走。场站的“驾驶日志”和ELD应用显示你的当班时间和各项限制。"
+"ELD app show your hours and limits."
+msgstr "截止时间在所有休息期间都会继续走。场站的“驾驶日志”和ELD应用显示你的工时和各项限制。"
 
 msgid "Career, equipment, and money"
 msgstr "职业生涯、设备和钱"
@@ -42340,11 +42358,11 @@ msgstr ""
 "Wyoming接受雪地轮胎。安装区前会有标志说明要求。"
 
 msgid ""
-"Chain work uses on-duty time and adds fatigue, especially at night. Keep "
-"under chain speed, 30 miles per hour or 48 kilometers per hour, and remove "
-"chains on a bare road before they break."
+"Chain work takes time and adds fatigue, especially at night. Keep under "
+"chain speed, 30 miles per hour or 48 kilometers per hour, and remove chains "
+"on a bare road before they break."
 msgstr ""
-"安装和维护防滑链会占用当班时间并增加疲劳，夜间尤其如此。安装后车速不得超过每小时30英里或每小时48公里；驶上无冰雪路面后应及时拆除，以免断裂。"
+"安装和维护防滑链需要时间并增加疲劳，夜间尤其如此。安装后车速不得超过每小时30英里或每小时48公里；驶上无冰雪路面后应及时拆除，以免断裂。"
 
 msgid ""
 "Worn tires and strong engine braking make slippery roads harder to control. "
@@ -47148,6 +47166,18 @@ msgstr "{count}厘米"
 
 msgid "{count} centimeter"
 msgstr "{count}厘米"
+
+#~ msgid ""
+#~ "The deadline keeps running during all rest. Logbook at the terminal and the "
+#~ "ELD app show your duty time and limits."
+#~ msgstr "截止时间在所有休息期间都会继续走。场站的“驾驶日志”和ELD应用显示你的当班时间和各项限制。"
+
+#~ msgid ""
+#~ "Chain work uses on-duty time and adds fatigue, especially at night. Keep "
+#~ "under chain speed, 30 miles per hour or 48 kilometers per hour, and remove "
+#~ "chains on a bare road before they break."
+#~ msgstr ""
+#~ "安装和维护防滑链会占用当班时间并增加疲劳，夜间尤其如此。安装后车速不得超过每小时30英里或每小时48公里；驶上无冰雪路面后应及时拆除，以免断裂。"
 
 #~ msgid "{n} hours"
 #~ msgstr "{n}小时"

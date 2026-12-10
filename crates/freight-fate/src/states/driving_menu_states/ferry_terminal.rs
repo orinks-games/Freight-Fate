@@ -158,8 +158,16 @@ impl FerryTerminalState {
             };
             let help =
                 match passage_duty_status(profile_of(ctx).hos.rules, sailing.crossing_minutes()) {
+                    PassageDuty::OffDuty
+                        if ff_core::sim::hos::says_on_duty(&ctx.settings.hos_mode) =>
+                    {
+                        format!(
+                            "Sails {sails}. You arrive {arrives}. {} off duty.{fare}",
+                            span_text(span)
+                        )
+                    }
                     PassageDuty::OffDuty => format!(
-                        "Sails {sails}. You arrive {arrives}. {} off duty.{fare}",
+                        "Sails {sails}. You arrive {arrives}. {} of rest.{fare}",
                         span_text(span)
                     ),
                     PassageDuty::SleeperBerth => format!(

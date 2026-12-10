@@ -284,7 +284,7 @@ pub(super) static TOUCH_PAGES: &[(&str, &str, &[&str])] = &[
             "A stop offers only its listed services. A full parking lot can still sell diesel. A motel may offer full rest at your expense.",
             "Sleeping 10 hours in the lot gives poor rest: 5 points an hour, never below 30. Ten hours in sleeper parking is proper sleep.",
             "Away from route points and fully stopped, Rest stop under Road and stops, or the pause menu, offers emergency sleep on the shoulder. Ten hours pass with poor rest, and you may get a parking ticket or minor damage.",
-            "The deadline keeps running during all rest. Logbook at the terminal and the ELD app show your duty time and limits.",
+            "The deadline keeps running during all rest. Logbook at the terminal and the ELD app show your hours and limits.",
         ],
     ),
     (

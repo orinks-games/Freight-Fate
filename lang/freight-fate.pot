@@ -26915,6 +26915,17 @@ msgstr ""
 
 #. placeholders: {sails}, {arrives}, {span_text}, {owed}
 #: crates/freight-fate/src/states/city/ferry.rs
+msgid "Sails {sails}. You arrive {arrives}. {span_text} of rest.{owed}"
+msgstr ""
+
+#. placeholders: {span_text}, {owed}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city/ferry.rs
+msgid "{span_text} of rest.{owed}"
+msgstr ""
+
+#. placeholders: {sails}, {arrives}, {span_text}, {owed}
+#: crates/freight-fate/src/states/city/ferry.rs
 msgid ""
 "Sails {sails}. You arrive {arrives}. {span_text} in the sleeper berth.{owed}"
 msgstr ""
@@ -30609,7 +30620,7 @@ msgid "Wait for pickup at {when} ({f} hours)"
 msgstr ""
 
 #: crates/freight-fate/src/states/city_pickup.rs
-msgid "Rests off duty in the berth until the shipping office opens."
+msgid "Rests in the berth until the shipping office opens."
 msgstr ""
 
 #: crates/freight-fate/src/states/city_pickup.rs
@@ -39337,7 +39348,7 @@ msgid "Road chatter: reports are informal and may be stale."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_menu_states/apps.rs
-msgid "ELD: personal road trip, off duty, hours of service paused."
+msgid "ELD: personal road trip, hours of service paused."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_menu_states/apps.rs
@@ -40529,6 +40540,17 @@ msgstr ""
 #. one sentence of a longer line
 #: crates/freight-fate/src/states/driving_menu_states/ferry_terminal.rs
 msgid "{span_text} off duty.{fare}"
+msgstr ""
+
+#. placeholders: {sails}, {arrives}, {span_text}, {fare}
+#: crates/freight-fate/src/states/driving_menu_states/ferry_terminal.rs
+msgid "Sails {sails}. You arrive {arrives}. {span_text} of rest.{fare}"
+msgstr ""
+
+#. placeholders: {span_text}, {fare}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_menu_states/ferry_terminal.rs
+msgid "{span_text} of rest.{fare}"
 msgstr ""
 
 #. placeholders: {sails}, {arrives}, {span_text}, {fare}
@@ -52222,7 +52244,7 @@ msgstr ""
 #: crates/freight-fate/src/states/main_menu_help.rs crates/freight-fate/src/states/main_menu_help_phone.rs
 msgid ""
 "The deadline keeps running during all rest. Logbook at the terminal and the "
-"ELD app show your duty time and limits."
+"ELD app show your hours and limits."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_help.rs
@@ -52380,9 +52402,9 @@ msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_help.rs
 msgid ""
-"Chain work uses on-duty time and adds fatigue, especially at night. Keep "
-"under chain speed, 30 miles per hour or 48 kilometers per hour, and remove "
-"chains on a bare road before they break."
+"Chain work takes time and adds fatigue, especially at night. Keep under "
+"chain speed, 30 miles per hour or 48 kilometers per hour, and remove chains "
+"on a bare road before they break."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_help.rs

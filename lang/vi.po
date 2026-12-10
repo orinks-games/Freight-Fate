@@ -23660,6 +23660,15 @@ msgid "{span_text} off duty.{owed}"
 msgstr ""
 
 #. placeholders: {sails}, {arrives}, {span_text}, {owed}
+msgid "Sails {sails}. You arrive {arrives}. {span_text} of rest.{owed}"
+msgstr ""
+
+#. placeholders: {span_text}, {owed}
+#. one sentence of a longer line
+msgid "{span_text} of rest.{owed}"
+msgstr "Nghỉ {span_text}.{owed}"
+
+#. placeholders: {sails}, {arrives}, {span_text}, {owed}
 msgid ""
 "Sails {sails}. You arrive {arrives}. {span_text} in the sleeper berth.{owed}"
 msgstr ""
@@ -26896,8 +26905,8 @@ msgstr "Đã tới {facility}."
 msgid "Wait for pickup at {when} ({f} hours)"
 msgstr ""
 
-msgid "Rests off duty in the berth until the shipping office opens."
-msgstr ""
+msgid "Rests in the berth until the shipping office opens."
+msgstr "Nghỉ trên giường ngủ đến khi văn phòng giao hàng mở cửa."
 
 msgid "Depart for destination"
 msgstr "Khởi hành tới điểm giao"
@@ -34568,12 +34577,13 @@ msgstr "Trạm dừng xe tải: {name} cách {distance_text}, {poi_offers_text}.
 msgid "Road chatter: reports are informal and may be stale."
 msgstr "Tin cánh tài xế: thông tin mang tính truyền miệng và có thể đã cũ."
 
-msgid "ELD: personal road trip, off duty, hours of service paused."
-msgstr ""
+msgid "ELD: personal road trip, hours of service paused."
+msgstr "ELD: Chuyến đi riêng, tạm dừng tính giờ lái quy định."
 
 msgid "ELD route note: rest in town before opening the dispatch board."
 msgstr ""
 
+# same as English
 #. placeholders: {summary}
 msgid "ELD: {summary}"
 msgstr "ELD: {summary}"
@@ -35607,6 +35617,15 @@ msgstr ""
 #. one sentence of a longer line
 msgid "{span_text} off duty.{fare}"
 msgstr ""
+
+#. placeholders: {sails}, {arrives}, {span_text}, {fare}
+msgid "Sails {sails}. You arrive {arrives}. {span_text} of rest.{fare}"
+msgstr ""
+
+#. placeholders: {span_text}, {fare}
+#. one sentence of a longer line
+msgid "{span_text} of rest.{fare}"
+msgstr "Nghỉ {span_text}.{fare}"
 
 #. placeholders: {sails}, {arrives}, {span_text}, {fare}
 msgid ""
@@ -46813,10 +46832,10 @@ msgstr ""
 
 msgid ""
 "The deadline keeps running during all rest. Logbook at the terminal and the "
-"ELD app show your duty time and limits."
+"ELD app show your hours and limits."
 msgstr ""
 "Hạn giao hàng vẫn tiếp tục đếm trong suốt thời gian nghỉ. Mục Nhật ký lái "
-"xe tại trạm và ứng dụng ELD hiển thị ca làm việc cùng các giới hạn của bạn."
+"xe tại trạm và ứng dụng ELD hiển thị số giờ cùng các giới hạn của bạn."
 
 msgid "Career, equipment, and money"
 msgstr "Sự nghiệp, thiết bị và tài chính"
@@ -47014,14 +47033,13 @@ msgstr ""
 "trước khu vực lắp xích."
 
 msgid ""
-"Chain work uses on-duty time and adds fatigue, especially at night. Keep "
-"under chain speed, 30 miles per hour or 48 kilometers per hour, and remove "
-"chains on a bare road before they break."
+"Chain work takes time and adds fatigue, especially at night. Keep under "
+"chain speed, 30 miles per hour or 48 kilometers per hour, and remove chains "
+"on a bare road before they break."
 msgstr ""
-"Việc tháo lắp xích tính vào thời gian vào ca và làm tăng độ mệt mỏi, nhất "
-"là vào ban đêm. Khi gắn xích hãy chạy dưới giới hạn 30 dặm/giờ hoặc 48 "
-"kilômét/giờ, và tháo xích ngay khi ra mặt đường khô ráo trước khi xích bị "
-"đứt."
+"Việc tháo lắp xích tốn thời gian và làm tăng độ mệt mỏi, nhất là vào ban "
+"đêm. Khi gắn xích hãy chạy dưới giới hạn 30 dặm/giờ hoặc 48 kilômét/giờ, và "
+"tháo xích ngay khi ra mặt đường khô ráo trước khi xích bị đứt."
 
 msgid ""
 "Worn tires and strong engine braking make slippery roads harder to control. "
@@ -52577,6 +52595,23 @@ msgstr "{count} xen-ti-mét"
 
 msgid "{count} centimeter"
 msgstr "{count} xen-ti-mét"
+
+#~ msgid ""
+#~ "The deadline keeps running during all rest. Logbook at the terminal and the "
+#~ "ELD app show your duty time and limits."
+#~ msgstr ""
+#~ "Hạn giao hàng vẫn tiếp tục đếm trong suốt thời gian nghỉ. Mục Nhật ký lái "
+#~ "xe tại trạm và ứng dụng ELD hiển thị ca làm việc cùng các giới hạn của bạn."
+
+#~ msgid ""
+#~ "Chain work uses on-duty time and adds fatigue, especially at night. Keep "
+#~ "under chain speed, 30 miles per hour or 48 kilometers per hour, and remove "
+#~ "chains on a bare road before they break."
+#~ msgstr ""
+#~ "Việc tháo lắp xích tính vào thời gian vào ca và làm tăng độ mệt mỏi, nhất "
+#~ "là vào ban đêm. Khi gắn xích hãy chạy dưới giới hạn 30 dặm/giờ hoặc 48 "
+#~ "kilômét/giờ, và tháo xích ngay khi ra mặt đường khô ráo trước khi xích bị "
+#~ "đứt."
 
 #~ msgid "{n} hours"
 #~ msgstr "{n} giờ"

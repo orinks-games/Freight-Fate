@@ -171,7 +171,7 @@ pub static HELP_PAGES: &[(&str, &[&str])] = &[
             "A stop offers only its listed services. A full parking lot can still sell diesel. A motel may offer full rest at your expense.",
             "Sleeping 10 hours in the lot gives poor rest: 5 points an hour, never below 30. Ten hours in sleeper parking is proper sleep.",
             "Away from route points and fully stopped, {{rest}} or the pause menu offers emergency sleep on the shoulder. Ten hours pass with poor rest, and you may get a parking ticket or minor damage.",
-            "The deadline keeps running during all rest. Logbook at the terminal and the ELD app show your duty time and limits.",
+            "The deadline keeps running during all rest. Logbook at the terminal and the ELD app show your hours and limits.",
         ],
     ),
     (
@@ -209,7 +209,7 @@ pub static HELP_PAGES: &[(&str, &[&str])] = &[
         &[
             "Winter tires improve snow and ice grip. Chains are carried in the truck. To put them on, stop and use the pause menu.",
             "Chain laws require chains on a truck at every chain-law level. Winter tires don't count for a semi. There are two exceptions at level one. Colorado and Oregon require chains only on single-drive-axle trucks, and Wyoming accepts snow tires. Signs announce the requirement before the chain-up area.",
-            "Chain work uses on-duty time and adds fatigue, especially at night. Keep under chain speed, 30 miles per hour or 48 kilometers per hour, and remove chains on a bare road before they break.",
+            "Chain work takes time and adds fatigue, especially at night. Keep under chain speed, 30 miles per hour or 48 kilometers per hour, and remove chains on a bare road before they break.",
             "Worn tires and strong engine braking make slippery roads harder to control. Stop for rest or safer conditions when necessary.",
         ],
     ),
