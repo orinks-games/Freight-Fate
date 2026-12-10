@@ -1535,7 +1535,10 @@ impl App {
                 );
                 (team.shift, left)
             }),
+            #[cfg(feature = "agent-server")]
             street: crate::agent_server::street_readout::street_readout(drive),
+            #[cfg(not(feature = "agent-server"))]
+            street: None,
             off_wheel_restart_rest_left: drive
                 .team
                 .as_ref()
