@@ -137,7 +137,9 @@
 
 - **Knik-Goose Bay Road now has Alaska's spring weight limit.** From April 20 to June 8, heavy loads cannot take it to Port MacKenzie.
 - **Carrier dispatch boards now honor their minimum haul distance.**
-- **Relaxed hours of service is now the default, with hours planning hints turned on.** It enforces daily driving limits and the 30-minute break without a duty window or 70-hour cycle.
+- **Relaxed hours of service is now the default, with hours planning hints turned on.** It enforces daily driving limits and the 30-minute break without a work day or weekly hours.
+- **Hours readouts now say one plain sentence for the limit that comes first.** "3 hours 20 minutes of driving left. Then a 10-hour rest."
+- **Relaxed hours of service no longer mentions a work day, weekly hours or a restart.** Realistic keeps them, named work day and weekly hours.
 - **Road hazards now have their own setting under Difficulty and hours of service.** Existing Relaxed profiles keep rare hazards, while new profiles start on normal.
 - **Cycle restarts are free at your home city or home terminal, and cost a motel room on the road.** A free parking-lot restart stays open if you are short on cash.
 - **Logbook times and daily totals now follow your home terminal's time zone.** The opening logbook line names the time zone you are reading.

@@ -5012,6 +5012,9 @@ Each release after 2.0 carries one feature.
 - Canadian words for a Canadian career: the provincial licence,
   dangerous goods, port and police terms (money stays in US dollars)
   ([ALCAN and Alaska](#alcan-and-alaska-b3-road-graph-international-systems-partial)).
+- Plain hours of service readouts: one sentence for the limit that comes
+  first, "work day" and "weekly hours" in place of duty window and cycle,
+  and none of either under Relaxed (owner, 2026-12-09).
 - Real bends on the Alaska legs, as the BC and Yukon legs have
   ([map audit](#map-audit-seven-layers-one-planet-cut-rust-tools)).
 - Fixes: the container load card stops naming a chassis the truck does
