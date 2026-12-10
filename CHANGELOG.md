@@ -220,6 +220,7 @@
 ### Fixed
 
 - **Pickups in another town now arrive by the town's exit, like deliveries.** Cruise no longer brakes on the interstate for a made-up service road.
+- **Strong descent control holds the speed your truck and load can take, not a flat 55.** An empty or light truck no longer brakes on every gentle downgrade.
 - **Most facility street routes were rebuilt to follow one-way streets, arriving and leaving.** They have fewer turns and no shortcuts through parking lots.
 - **About 470 facilities now use the plain access road.** Their street routes led to a rail line, substation or shop, not the facility.
 - **Canadian facility streets now speak a 50 km/h sign as 50,** not 48.
