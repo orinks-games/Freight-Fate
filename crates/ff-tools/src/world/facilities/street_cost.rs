@@ -113,7 +113,9 @@ pub fn street_choice_sources() -> Value {
             on a nameless one (assumed). A change of street that turns 28 degrees or more adds \
             the truck's corner losses: braking from the street's speed to the loaded corner \
             speed of ff_core's corner model at 0.4 m/s2, and building back at 0.4 m/s2. The \
-            search runs on edges, so no chain turns back on itself.",
+            search runs on edges, so no chain turns back on itself, and it takes no turnaround: \
+            two corners back onto the street just left, the other way, through a median opening \
+            or cross piece of 420 ft or less, unless no other path reaches the end.",
         "truck_rules" => "read: oneway=* (a roundabout is one way unless tagged), maxheight \
             under 13 ft 6 in, maxweight or maxweight:hgv under 40 tons, hgv, motor_vehicle, \
             vehicle or goods=no, closed access, and blocking barrier nodes. read, by topology: a \
