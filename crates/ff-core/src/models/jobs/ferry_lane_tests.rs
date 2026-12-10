@@ -182,3 +182,95 @@ fn juneau_and_ketchikan_are_the_towns_no_road_reaches() {
         assert!(!data.ferry_only(world, city), "{city}");
     }
 }
+
+fn lane(
+    origin_country: &'static str,
+    destination_country: &'static str,
+    through: bool,
+) -> FerryLane {
+    FerryLane {
+        from: "NSY".into(),
+        to: "PAB".into(),
+        depart_city: "north_sydney_ns_ca".into(),
+        arrive_city: "port_aux_basques_nl_ca".into(),
+        to_port_mi: 100.0,
+        from_port_mi: 500.0,
+        origin_country,
+        destination_country,
+        through,
+    }
+}
+
+#[test]
+fn a_lane_between_canadian_towns_is_home_to_a_canadian_carrier_and_cabotage_to_a_us_one() {
+    use cross_border::CarrierBase;
+    let canadian = LaneAuthority::for_own_authority(CarrierBase::Ca, false);
+    let us_crossing = LaneAuthority::for_own_authority(CarrierBase::Us, true);
+    let inside = lane("CA", "CA", false);
+    assert_eq!(inside.lane_kind(canadian), Some(LaneKind::Home));
+    assert!(inside.permitted(canadian));
+    // A US carrier never hauls between two Canadian points, authority or not.
+    assert_eq!(inside.lane_kind(us_crossing), Some(LaneKind::Cabotage));
+    assert!(!inside.permitted(us_crossing));
+    // Boston to St. John's: across the border, with the authority for it.
+    let border = lane("US", "CA", false);
+    assert_eq!(border.lane_kind(us_crossing), Some(LaneKind::Border));
+    assert!(border.permitted(us_crossing));
+    assert!(!border.permitted(LaneAuthority::for_own_authority(CarrierBase::Us, false)));
+    // Two US towns by a lane that leaves the country: home transit.
+    let transit = lane("US", "US", true);
+    assert_eq!(transit.lane_kind(us_crossing), Some(LaneKind::HomeTransit));
+}
+
+#[test]
+fn the_freight_rule_decides_what_rides_where_the_freight_would_otherwise_sail() {
+    let general = crate::models::jobs::cargo_type("general").expect("general freight");
+    let food = crate::models::jobs::cargo_type("food").expect("food");
+    assert!(!cross_border::road_freight(general.key) && cross_border::road_freight(food.key));
+    let road_list = RouteFreight {
+        max_trailer_ft: 48.0,
+        rule: FreightRule::RoadList,
+    };
+    let all_but = RouteFreight {
+        max_trailer_ft: 53.0,
+        rule: FreightRule::AllButPlacarded,
+    };
+    let home = LaneKind::Home;
+    // Alaska's rule, unchanged: general freight sails by barge.
+    assert!(!cargo_rides_ferry(
+        home,
+        LaneSea::Sails,
+        general,
+        false,
+        road_list
+    ));
+    assert!(cargo_rides_ferry(
+        home,
+        LaneSea::Sails,
+        food,
+        false,
+        road_list
+    ));
+    assert!(cargo_rides_ferry(
+        home,
+        LaneSea::Overland,
+        general,
+        false,
+        road_list
+    ));
+    // Every freight but placarded loads, wherever the freight would go.
+    assert!(cargo_rides_ferry(
+        home,
+        LaneSea::Sails,
+        general,
+        false,
+        all_but
+    ));
+    assert!(!cargo_rides_ferry(
+        home,
+        LaneSea::Overland,
+        general,
+        true,
+        all_but
+    ));
+}

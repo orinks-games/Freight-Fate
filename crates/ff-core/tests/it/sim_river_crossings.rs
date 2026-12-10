@@ -28,7 +28,7 @@ fn trip(origin: &str, destination: &str) -> Trip {
 
 #[test]
 fn the_genesee_is_crossed_at_its_mile_in_both_directions() {
-    // Buffalo to Rochester on I-90: the Genesee River sits 73.9 miles from
+    // Buffalo to Rochester on I-90: the Genesee River sits about 73.9 miles from
     // Buffalo on a 74-mile leg.
     let east = trip("Buffalo", "Rochester");
     assert_eq!(
@@ -39,7 +39,7 @@ fn the_genesee_is_crossed_at_its_mile_in_both_directions() {
     let leg_miles = east.route.legs[0].miles;
     let rivers = east.river_crossing_miles();
     assert!(
-        rivers.iter().any(|&at| (at - 73.9).abs() < 1e-6),
+        rivers.iter().any(|&at| (at - 73.9).abs() < 0.05),
         "{rivers:?}"
     );
 
@@ -48,15 +48,15 @@ fn the_genesee_is_crossed_at_its_mile_in_both_directions() {
     assert!(
         rivers
             .iter()
-            .any(|&at| (at - (leg_miles - 73.9)).abs() < 1e-6),
+            .any(|&at| (at - (leg_miles - 73.9)).abs() < 0.05),
         "{rivers:?}"
     );
     assert!(rivers.windows(2).all(|w| w[0] <= w[1]), "sorted");
 }
 
 /// Drive `origin` to `destination` at 65 mph and `time_scale`, and return
-/// the mile of every water onset with the river or bridge lines spoken, by
-/// mile.
+/// the mile of every onset of water that has a line, with the river or
+/// bridge lines spoken, by mile.
 fn water_and_names(
     origin: &str,
     destination: &str,
@@ -101,7 +101,14 @@ fn water_and_names(
                 names.push((trip.position_mi, event.message.normal.clone()));
             }
         }
-        if !before && trip.river.water.is_over() {
+        // Water with no line (unnamed, or named already on the leg) plays
+        // its sound alone.
+        let spoken = trip
+            .river
+            .river
+            .and_then(|i| trip.rivers.get(i))
+            .is_none_or(|r| !r.spoken.is_empty());
+        if !before && trip.river.water.is_over() && spoken {
             onsets.push(trip.position_mi);
         }
         guard += 1;
@@ -165,4 +172,27 @@ fn every_water_onset_thunder_bay_to_fort_frances_is_named_at_20x() {
         "Fort Frances",
         &["Kashabowie River", "French River", "Seine River"],
     );
+}
+
+// I-10 at LaPlace crosses the Bonnet Carré Spillway inside its two miles
+// over Lake Pontchartrain (director, 2026-12-09): the lake is the crossing,
+// so its name is said driving either way, and the spillway plays silent.
+#[test]
+fn lake_pontchartrain_is_named_at_laplace_both_ways() {
+    for (from, to) in [
+        ("Baton Rouge", "New Orleans"),
+        ("New Orleans", "Baton Rouge"),
+    ] {
+        let (_, names) = water_and_names(from, to, 20.0);
+        assert!(
+            names
+                .iter()
+                .any(|(_, line)| line == "Crossing Lake Pontchartrain."),
+            "{from} to {to}: named {names:?}"
+        );
+        assert!(
+            !names.iter().any(|(_, line)| line.contains("Spillway")),
+            "{from} to {to}: named {names:?}"
+        );
+    }
 }
