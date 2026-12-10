@@ -153,7 +153,9 @@ fare.
   <https://laws-lois.justice.gc.ca/eng/regulations/SOR-2005-313/FullText.html>.
   Under Canadian rules at boarding, a passage whose crossing is over 5
   hours is logged as sleeper berth, the wait at the terminal with it
-  (`passage_duty_status`, one table and its test). Assumed: the driver books
+  (`passage_duty_status`, one table and its test). The rules at boarding
+  are those of the boarding port's province or state (`boarding_rules`),
+  not whatever the logbook last ran under. Assumed: the driver books
   the berth or cabin the rule asks for. A shorter crossing, and any crossing
   under US or Alaska rules, is off duty. The lines that say the span name
   which it is: "off duty" or "in the sleeper berth".

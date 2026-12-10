@@ -197,7 +197,10 @@ fn a_load_that_goes_by_road_never_goes_by_ferry() {
 #[test]
 fn a_board_with_no_ferry_lane_draws_as_before() {
     for (city, carrier, level) in [
-        ("chicago_il_us", "northstar", 12),
+        // A cross-border carrier at Chicago reaches Newfoundland by ferry
+        // since 2026-12-09, so the Chicago board uses a carrier with no
+        // border authority.
+        ("chicago_il_us", "des_plaines_cartage", 12),
         ("dallas_tx_us", "roadstead_owner_operator", 5),
         ("denver_co_us", "musselshell_freight", 3),
     ] {
