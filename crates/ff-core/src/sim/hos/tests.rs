@@ -2533,6 +2533,27 @@ fn test_canadian_road_into_the_us_gives_one_answer() {
         "US hours rules. 30-minute break overdue. Take it at the next rest stop. 35 minutes of driving left. Then a 10-hour rest."
     );
 
+    // The keys that name no rule set lead with the US rules when the US
+    // counts decide, and Alt A reads the US time driven (agent drive,
+    // 2026-12-10: it said "1 minute driven" beside an overdue break).
+    for text in [
+        c.clock_clause("realistic", false, false),
+        c.drive_time_summary("realistic", false, false),
+        c.break_summary("realistic", false, false),
+        c.wheel_time_summary_ahead("realistic", false, false),
+    ] {
+        assert!(text.starts_with("US hours rules. "), "{text}");
+    }
+    assert!(
+        c.wheel_time_summary_ahead("realistic", false, false)
+            .starts_with("US hours rules. 10 hours 20 minutes driven."),
+        "{}",
+        c.wheel_time_summary_ahead("realistic", false, false)
+    );
+    assert!(!c
+        .clock_clause("realistic", true, false)
+        .contains("US hours"));
+
     c.sleeper_split_rest(480.0);
     let pending = c.split_pending_summary().expect("a split under way");
     assert_eq!(c.split_pending_spoken(), None);

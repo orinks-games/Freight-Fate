@@ -261,7 +261,8 @@ impl DrivingState {
         }
         let terse = self.terse_speech(ctx);
         let mode = ctx.settings.hos_mode.clone();
-        let text = hos_of(ctx).wheel_time_summary(&mode, terse);
+        let stays = self.trip.road_ahead_stays_in_canada();
+        let text = hos_of(ctx).wheel_time_summary_ahead(&mode, stays, terse);
         ctx.say(&text);
     }
 

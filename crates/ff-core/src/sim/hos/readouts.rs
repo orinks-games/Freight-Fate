@@ -27,20 +27,31 @@ impl HosClock {
         }
     }
 
-    /// The lead for an answer on the road ahead. On a Canadian road that
-    /// enters the United States the answer can come from the US counts:
-    /// then it is led "US hours rules.", so a 30-minute break or a 10-hour
-    /// rest is never said under a Canadian lead (ruling Q3).
+    /// The lead for an answer on the road ahead: the US rules where their
+    /// counts decide on a Canadian road into the United States, so a
+    /// 30-minute break or a 10-hour rest is never said under a Canadian
+    /// lead (ruling Q3).
     fn rules_lead_ahead(
         &self,
         mode: &str,
         state: &HoursState,
         road_ahead_stays_in_canada: bool,
     ) -> Option<&'static str> {
-        if self.rules.is_canadian() && !road_ahead_stays_in_canada && self.us_binds(mode, state) {
-            return Some("US hours rules.");
-        }
-        self.rules_lead()
+        self.us_lead(mode, state, road_ahead_stays_in_canada)
+            .or(self.rules_lead())
+    }
+
+    /// "US hours rules." where the US counts decide `state` on a Canadian
+    /// road into the United States; the keys that name no rule set
+    /// otherwise lead with it then.
+    fn us_lead(
+        &self,
+        mode: &str,
+        state: &HoursState,
+        road_ahead_stays_in_canada: bool,
+    ) -> Option<&'static str> {
+        (self.rules.is_canadian() && !road_ahead_stays_in_canada && self.us_binds(mode, state))
+            .then_some("US hours rules.")
     }
 
     /// Whether the US counts decide `state`: the break is a US rule, and
@@ -163,8 +174,9 @@ impl HosClock {
         road_ahead_stays_in_canada: bool,
         terse: bool,
     ) -> String {
-        match self.hours_state(mode, road_ahead_stays_in_canada) {
-            HoursState::NotEnforced | HoursState::Paused => String::new(),
+        let state = self.hours_state(mode, road_ahead_stays_in_canada);
+        let clause = match &state {
+            HoursState::NotEnforced | HoursState::Paused => return String::new(),
             HoursState::CanDrive { next, .. } => {
                 if terse {
                     next.left_lead()
@@ -176,9 +188,13 @@ impl HosClock {
                 if terse {
                     limit.spent_lead().to_string()
                 } else {
-                    limit.spent_sentence(owed)
+                    limit.spent_sentence(*owed)
                 }
             }
+        };
+        match self.us_lead(mode, &state, road_ahead_stays_in_canada) {
+            Some(lead) if !terse => format!("{lead} {clause}"),
+            _ => clause,
         }
     }
 
@@ -202,7 +218,12 @@ impl HosClock {
             }
             return out;
         }
-        let mut parts = self.state_sentences(mode, &state, true);
+        let mut parts: Vec<String> = self
+            .us_lead(mode, &state, road_ahead_stays_in_canada)
+            .map(str::to_string)
+            .into_iter()
+            .collect();
+        parts.extend(self.state_sentences(mode, &state, true));
         if matches!(state, HoursState::CanDrive { .. }) {
             parts.extend(
                 self.split_said(road_ahead_stays_in_canada)
@@ -214,6 +235,20 @@ impl HosClock {
 
     /// Alt S: the 30-minute break.
     pub fn break_summary(
+        &self,
+        mode: &str,
+        road_ahead_stays_in_canada: bool,
+        terse: bool,
+    ) -> String {
+        let text = self.break_summary_here(mode, road_ahead_stays_in_canada, terse);
+        let state = self.hours_state(mode, road_ahead_stays_in_canada);
+        match self.us_lead(mode, &state, road_ahead_stays_in_canada) {
+            Some(lead) if !terse => format!("{lead} {text}"),
+            _ => text,
+        }
+    }
+
+    fn break_summary_here(
         &self,
         mode: &str,
         road_ahead_stays_in_canada: bool,
@@ -259,7 +294,21 @@ impl HosClock {
     /// Alt A: what is behind you. Driven time since the last rest; under
     /// the full rules also how long the work day has run (ruling Q7).
     pub fn wheel_time_summary(&self, mode: &str, terse: bool) -> String {
-        let (driven_min, day_min) = match self.non_us_limits() {
+        self.wheel_time_summary_ahead(mode, true, terse)
+    }
+
+    /// [`Self::wheel_time_summary`] with the road ahead: where the US
+    /// counts decide on a Canadian road into the United States, the US
+    /// time driven, led "US hours rules.", so it agrees with C and Alt D.
+    pub fn wheel_time_summary_ahead(
+        &self,
+        mode: &str,
+        road_ahead_stays_in_canada: bool,
+        terse: bool,
+    ) -> String {
+        let state = self.hours_state(mode, road_ahead_stays_in_canada);
+        let us_lead = self.us_lead(mode, &state, road_ahead_stays_in_canada);
+        let (driven_min, day_min) = match self.non_us_limits().filter(|_| us_lead.is_none()) {
             Some(rule) => (
                 rule.drive_used,
                 rule.shift_limit.map_or(rule.duty_used, |_| rule.shift_used),
@@ -273,8 +322,8 @@ impl HosClock {
         } else {
             format!("{} driven since your last rest.", hours_text(driven_min))
         };
-        let state = self.hours_state(mode, true);
-        let mut parts = vec![lead];
+        let mut parts: Vec<String> = us_lead.map(str::to_string).into_iter().collect();
+        parts.push(lead);
         match state {
             HoursState::NotEnforced => parts.push(HOURS_OFF.to_string()),
             HoursState::OutOfHours { limit, grace, .. } => {
