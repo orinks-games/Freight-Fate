@@ -21604,6 +21604,22 @@ msgid ""
 msgstr ""
 
 #: crates/ff-core/src/sound_catalog.rs
+msgid "Blind spot chirp"
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog.rs
+msgid ""
+"A quick, high double chirp from one side. A vehicle is in the lane on that "
+"side, and you are steering or signaling toward it. Stay in your lane until "
+"it has gone by. On full lane keeping, a lane change you asked for waits for "
+"a gap and then goes."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog.rs
+msgid "Lane keeping partial or full."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog.rs
 msgid "Air and brakes"
 msgstr ""
 
@@ -21743,6 +21759,38 @@ msgstr ""
 
 #: crates/ff-core/src/sound_catalog.rs
 msgid "Manual transmission only."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog.rs
+msgid "Cruise following"
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog.rs
+msgid ""
+"A low, rising two-note tone. Cruise has locked onto a slower vehicle ahead "
+"and now matches its speed, down to a stop if the queue stops. It lets go "
+"when that vehicle speeds up or leaves your lane."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog.rs
+msgid ""
+"Low-speed cruise on, with cruise holding the speed in a work zone, a town "
+"or on city streets."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog.rs
+msgid "Curve assistance slowing"
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog.rs
+msgid ""
+"A soft, falling two-note tone. Curve assistance has started braking for the "
+"bend ahead and holds the truck at the bend's speed through it. Your own "
+"brake hands the bend back to you."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog.rs
+msgid "Curve assistance on."
 msgstr ""
 
 #: crates/ff-core/src/sound_catalog.rs
@@ -22097,156 +22145,248 @@ msgid ""
 msgstr ""
 
 #: crates/ff-core/src/sound_catalog.rs
+msgid "Windshield"
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog.rs
+msgid "Windshield frosting"
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog.rs
+msgid ""
+"A dry crackle with small icy pings. Frost is forming on the glass, and the "
+"road gets harder to see. Run the heat with the fan on and the window up to "
+"clear it."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog.rs
+msgid ""
+"Below freezing, with the fan off, on air conditioning, or with the driver "
+"window open. Automatic climate keeps it away."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog.rs
+msgid "Windshield fogging"
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog.rs
+msgid ""
+"A soft, misty swell. The inside of the glass is fogging up. Turn the fan "
+"on, with heat or air conditioning, to clear it."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog.rs
+msgid "Cold, wet weather with the fan off. Automatic climate keeps it away."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog.rs
+msgid "Windshield clear"
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog.rs
+msgid ""
+"A rush of air and a gentle rising two-note tone. The frost or fog has "
+"cleared, and the road is easy to see again."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/excluded.rs
 msgid "An engine starting, immediately after you started it."
 msgstr ""
 
-#: crates/ff-core/src/sound_catalog.rs
+#: crates/ff-core/src/sound_catalog/excluded.rs
 msgid "It is the running engine."
 msgstr ""
 
-#: crates/ff-core/src/sound_catalog.rs
-msgid "The same engine, in its earlier sound."
-msgstr ""
-
-#: crates/ff-core/src/sound_catalog.rs
+#: crates/ff-core/src/sound_catalog/excluded.rs
 msgid "An engine stopping, immediately after you stopped it."
 msgstr ""
 
-#: crates/ff-core/src/sound_catalog.rs
+#: crates/ff-core/src/sound_catalog/excluded.rs
+msgid "The same engine, in its earlier sound."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/excluded.rs
 msgid "Rain, wind, snow and thunder name themselves."
 msgstr ""
 
-#: crates/ff-core/src/sound_catalog.rs
+#: crates/ff-core/src/sound_catalog/excluded.rs
 msgid "Scene, not a cue: no decision attached."
 msgstr ""
 
-#: crates/ff-core/src/sound_catalog.rs
+#: crates/ff-core/src/sound_catalog/excluded.rs
 msgid "Songs."
 msgstr ""
 
-#: crates/ff-core/src/sound_catalog.rs
+#: crates/ff-core/src/sound_catalog/excluded.rs
 msgid "Menu feedback, learned in the first ten seconds of the main menu."
 msgstr ""
 
-#: crates/ff-core/src/sound_catalog.rs
+#: crates/ff-core/src/sound_catalog/excluded.rs
 msgid ""
 "Static means weak signal to anyone who has owned a radio, and the station "
 "dropping is spoken aloud when it happens."
 msgstr ""
 
-#: crates/ff-core/src/sound_catalog.rs
+#: crates/ff-core/src/sound_catalog/excluded.rs
 msgid "The fringe flutter, same reason as the hiss bed."
 msgstr ""
 
-#: crates/ff-core/src/sound_catalog.rs
+#: crates/ff-core/src/sound_catalog/excluded.rs
 msgid "Plays under a spoken line that already explains it."
 msgstr ""
 
-#: crates/ff-core/src/sound_catalog.rs
+#: crates/ff-core/src/sound_catalog/excluded.rs
 msgid "A small debris strike under the wheels."
 msgstr ""
 
-#: crates/ff-core/src/sound_catalog.rs
+#: crates/ff-core/src/sound_catalog/excluded.rs
 msgid "Pavement seams: texture, not a decision."
 msgstr ""
 
-#: crates/ff-core/src/sound_catalog.rs
+#: crates/ff-core/src/sound_catalog/excluded.rs
 msgid "As the steer axle's seam."
 msgstr ""
 
-#: crates/ff-core/src/sound_catalog.rs
+#: crates/ff-core/src/sound_catalog/excluded.rs
 msgid "The joint at a bridge end: texture, not a decision."
 msgstr ""
 
-#: crates/ff-core/src/sound_catalog.rs
+#: crates/ff-core/src/sound_catalog/excluded.rs
 msgid "Tires on a steel grate bridge deck: texture, not a decision."
 msgstr ""
 
-#: crates/ff-core/src/sound_catalog.rs
+#: crates/ff-core/src/sound_catalog/excluded.rs
 msgid "Hollow resonance of a concrete bridge deck: texture, not a decision."
 msgstr ""
 
-#: crates/ff-core/src/sound_catalog.rs
+#: crates/ff-core/src/sound_catalog/excluded.rs
 msgid "Turbocharger spool under engine load: texture, not a decision."
 msgstr ""
 
-#: crates/ff-core/src/sound_catalog.rs
+#: crates/ff-core/src/sound_catalog/excluded.rs
 msgid ""
 "Turbocharger pressure release on lift-off or shift: texture, not a decision."
 msgstr ""
 
-#: crates/ff-core/src/sound_catalog.rs
+#: crates/ff-core/src/sound_catalog/excluded.rs
 msgid "A door."
 msgstr ""
 
-#: crates/ff-core/src/sound_catalog.rs
+#: crates/ff-core/src/sound_catalog/excluded.rs
 msgid ""
-"The driver window, the wind through it and the fan, right after the key "
-"that set them, which says what changed."
+"The driver window, right after the key that moved it, which says what "
+"changed."
 msgstr ""
 
-#: crates/ff-core/src/sound_catalog.rs
+#: crates/ff-core/src/sound_catalog/excluded.rs
+msgid "The wind through the open window, same reason."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/excluded.rs
+msgid "The fan, right after the key that set it."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/excluded.rs
+msgid "As the fan."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/excluded.rs
+msgid ""
+"The wipers at the speed you or Automatic wipers set: texture, not a "
+"decision."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/excluded.rs
+msgid "As the wiper swipe."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/excluded.rs
+msgid "Rain on the glass names itself."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/excluded.rs
 msgid "A fuel pump, at a fuel pump."
 msgstr ""
 
-#: crates/ff-core/src/sound_catalog.rs
+#: crates/ff-core/src/sound_catalog/excluded.rs
 msgid "A backup beeper while backing up."
 msgstr ""
 
-#: crates/ff-core/src/sound_catalog.rs
+#: crates/ff-core/src/sound_catalog/excluded.rs
 msgid "The player is holding the horn key."
 msgstr ""
 
-#: crates/ff-core/src/sound_catalog.rs
+#: crates/ff-core/src/sound_catalog/excluded.rs
 msgid "It means you braked hard, which you know."
 msgstr ""
 
-#: crates/ff-core/src/sound_catalog.rs
+#: crates/ff-core/src/sound_catalog/excluded.rs
+msgid "The brake valve as you press the pedal, right after you pressed it."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/excluded.rs
+msgid "The rear axle under load: texture, not a decision."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/excluded.rs
 msgid "The air letting off after you released the brake pedal."
 msgstr ""
 
-#: crates/ff-core/src/sound_catalog.rs
+#: crates/ff-core/src/sound_catalog/excluded.rs
 msgid "A gear change in a truck that is changing gear."
 msgstr ""
 
-#: crates/ff-core/src/sound_catalog.rs
+#: crates/ff-core/src/sound_catalog/excluded.rs
 msgid "Banked gear changes, same reason."
 msgstr ""
 
-#: crates/ff-core/src/sound_catalog.rs
+#: crates/ff-core/src/sound_catalog/excluded.rs
+msgid ""
+"Nothing in play starts a lane keeping dropout: lane keeping stays on in "
+"snow and freezing rain (Orinks, 2026-11-27). Only a staged scenario sounds "
+"it."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/excluded.rs
 msgid "A vehicle going past sounds like a vehicle going past."
 msgstr ""
 
-#: crates/ff-core/src/sound_catalog.rs
+#: crates/ff-core/src/sound_catalog/excluded.rs
 msgid "As the car pass."
 msgstr ""
 
-#: crates/ff-core/src/sound_catalog.rs
+#: crates/ff-core/src/sound_catalog/excluded.rs
 msgid "A vehicle crossing in front sounds like one."
 msgstr ""
 
-#: crates/ff-core/src/sound_catalog.rs
+#: crates/ff-core/src/sound_catalog/excluded.rs
 msgid "As the car cross."
 msgstr ""
 
-#: crates/ff-core/src/sound_catalog.rs
+#: crates/ff-core/src/sound_catalog/excluded.rs
 msgid "A vehicle near the cab sounds like one, where it is."
 msgstr ""
 
-#: crates/ff-core/src/sound_catalog.rs
+#: crates/ff-core/src/sound_catalog/excluded.rs
 msgid "As the car loop."
 msgstr ""
 
-#: crates/ff-core/src/sound_catalog.rs
+#: crates/ff-core/src/sound_catalog/excluded.rs
 msgid "Distant freeway traffic: texture, not a decision."
 msgstr ""
 
-#: crates/ff-core/src/sound_catalog.rs
+#: crates/ff-core/src/sound_catalog/excluded.rs
 msgid "Ambient bed for a place the game has already named."
 msgstr ""
 
-#: crates/ff-core/src/sound_catalog.rs
+#: crates/ff-core/src/sound_catalog/excluded.rs
 msgid "Menu feedback at a facility, not a road cue."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/excluded.rs
+msgid ""
+"The cattle's footing behind the cab: settled, restless, scrambling, one "
+"down, and a hit against the gate."
 msgstr ""
 
 #: crates/ff-core/src/speech_pacing.rs
