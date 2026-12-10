@@ -1551,8 +1551,6 @@ impl<'w> JobBoard<'w> {
     }
 }
 
-/// Initial compass bearing from `a` to `b`, in degrees from north, for
-/// `(lat, lon)` pairs in degrees.
 /// The first destination in the spread, from `slot` on and wrapping round,
 /// that `fits` the load: its lane may carry the freight and the town has a
 /// receiver for it. A town that does not fit is stepped past, never a
@@ -1567,6 +1565,8 @@ pub(crate) fn step_past(
         .find(|c| fits(c))
 }
 
+/// Initial compass bearing from `a` to `b`, in degrees from north, for
+/// `(lat, lon)` pairs in degrees.
 fn bearing_deg(a: (f64, f64), b: (f64, f64)) -> f64 {
     let (lat1, lon1) = (a.0.to_radians(), a.1.to_radians());
     let (lat2, lon2) = (b.0.to_radians(), b.1.to_radians());
