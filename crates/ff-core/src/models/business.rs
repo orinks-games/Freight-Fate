@@ -417,10 +417,16 @@ pub fn owner_operator_eligibility<P: BusinessProfile + ?Sized>(profile: &P) -> (
         );
     }
     if !profile.cdl_clear() {
-        reasons.push(
-            "Hold a clear CDL: no lessor puts a suspended or disqualified driver in a truck."
-                .to_string(),
-        );
+        reasons.push(match profile.home_words().licence() {
+            Some(licence) => format!(
+                "Hold a clear {licence}: no lessor puts a suspended or disqualified driver in a \
+                 truck."
+            ),
+            None => {
+                "Hold a clear CDL: no lessor puts a suspended or disqualified driver in a truck."
+                    .to_string()
+            }
+        });
     }
     if career.level() < OWNER_OPERATOR_LEVEL {
         let rank = rank_for_level(OWNER_OPERATOR_LEVEL);
@@ -498,7 +504,7 @@ pub fn next_business_unlock<P: BusinessProfile + ?Sized>(profile: &P) -> String 
         }
         return match next_rank_for_level(level) {
             None => "You are at the top career rank.".to_string(),
-            Some(next_rank) => next_rank_text(next_rank),
+            Some(next_rank) => next_rank_text(next_rank, profile.home_words()),
         };
     }
 
@@ -506,7 +512,10 @@ pub fn next_business_unlock<P: BusinessProfile + ?Sized>(profile: &P) -> String 
     if ok && profile.owner_operator_declined() {
         // The driver said no. The plan reads on down the ladder, and the
         // buy-in is mentioned as a door, never as the next step.
-        return format!("Company driver by choice. {}", company_ladder_next(level));
+        return format!(
+            "Company driver by choice. {}",
+            company_ladder_next(level, profile.home_words())
+        );
     }
     if ok {
         return "Next: the owner-operator buy-in under Business status, where you buy a tractor of your own."
@@ -517,7 +526,7 @@ pub fn next_business_unlock<P: BusinessProfile + ?Sized>(profile: &P) -> String 
     if level < OWNER_OPERATOR_PREP_CHECKLIST_LEVEL {
         return match next_rank_for_level(level) {
             None => "You are at the top career rank.".to_string(),
-            Some(next_rank) => next_rank_text(next_rank),
+            Some(next_rank) => next_rank_text(next_rank, profile.home_words()),
         };
     }
     format!("Owner-operator gate locked: {}", reasons.join(" "))
@@ -525,23 +534,27 @@ pub fn next_business_unlock<P: BusinessProfile + ?Sized>(profile: &P) -> String 
 
 /// The next rung of the ladder read as a company career: what a driver who
 /// turned the buy-in down hears in place of the offer.
-fn company_ladder_next(level: i64) -> String {
+fn company_ladder_next(level: i64, words: crate::models::country_words::CountryWords) -> String {
     match next_company_rank_for_level(level) {
         None => "You are at the top career rank. The owner-operator buy-in stays open under \
                  Business status if you ever want it."
             .to_string(),
-        Some(next_rank) => next_rank_text(next_rank),
+        Some(next_rank) => next_rank_text(next_rank, words),
     }
 }
 
 /// "Next: level N, Title." plus what that rank opens, when it opens anything.
-fn next_rank_text(next_rank: &crate::models::career_ladder::CareerRank) -> String {
-    if next_rank.unlock.is_empty() {
+fn next_rank_text(
+    next_rank: &crate::models::career_ladder::CareerRank,
+    words: crate::models::country_words::CountryWords,
+) -> String {
+    let unlock = next_rank.unlock_in(words);
+    if unlock.is_empty() {
         format!("Next: level {}, {}.", next_rank.level, next_rank.title)
     } else {
         format!(
-            "Next: level {}, {}. {}",
-            next_rank.level, next_rank.title, next_rank.unlock
+            "Next: level {}, {}. {unlock}",
+            next_rank.level, next_rank.title
         )
     }
 }
@@ -626,7 +639,7 @@ fn business_status_summary_inner<P: BusinessProfile + ?Sized>(profile: &P) -> St
             carrier_name(profile),
             rank.level,
             rank.title,
-            company_ladder_next(profile.career().level())
+            company_ladder_next(profile.career().level(), profile.home_words())
         );
     }
     if ok {

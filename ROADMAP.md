@@ -5056,14 +5056,18 @@ Each release after 2.0 carries one feature.
   local carriers paid by the hour or the move, with their own short-haul
   board and run-band minimum ([career carriers](#career-carriers-slices-24)).
 - Canadian words for a Canadian career: the provincial licence,
-  dangerous goods, port and police terms (money stays in US dollars)
+  dangerous goods, port and police terms (money stays in US dollars).
+  Built 2026-12-09
   ([ALCAN and Alaska](#alcan-and-alaska-b3-road-graph-international-systems-partial)).
+- Plain hours of service readouts: one sentence for the limit that comes
+  first, "work day" and "weekly hours" in place of duty window and cycle,
+  and none of either under Relaxed (owner, 2026-12-09).
 - Real bends on the Alaska legs, as the BC and Yukon legs have
   ([map audit](#map-audit-seven-layers-one-planet-cut-rust-tools)). Done:
   they came with the Alaska rebuild of 2026-11-22 (checked 2026-12-09).
 - Fixes: the container load card stops naming a chassis the truck does
   not pull (done 2026-12-09; [Canada](#canada-all-routes-in-and-baked)); cattle loads stay
-  short enough that the 28-hour limit cannot be reached
+  short enough that the 28-hour limit cannot be reached (done 2026-12-09)
   ([freight review](#november-22-freight-review-doubles-laredo-cattle-reefer-hazmat));
   a lane change is a sideswipe only when a vehicle is alongside (done
   2026-12-09, [moved to 2.0](#found-along-the-way-in-19-moved-to-20)).
@@ -5183,7 +5187,7 @@ is in the [detailed roadmap](docs/roadmap-details.md#not-for-20-owner-2026-12-09
 - [x] (Found along the way) A slept shift skips the customs booth (agent drive, 2026-11-28: a team load out of Seattle handed over 5 miles before Abbotsford-Huntingdon woke 531 miles into British Columbia with no stop, no clearance and no police). Owner ruling changed 2026-11-28 13:00 UTC, replacing that morning's hand-back short of the border: the co-driver clears customs alone. On All assists the truck stops at the booth as it does for a solo driver, and the clearance's effects follow with no menu (one shared function with the officer's menu: the primary minutes, plus 45 on a secondary referral, on duty on the co-driver's logbook with the player's berth time running). One note says it, heard riding along and in the wake summary: "Dan cleared customs into Canada at Abbotsford-Huntingdon Port of Entry.", or "... after a 45-minute secondary inspection." The officer's lines and the booth's notice are not said for the co-driver's crossing, and `first_customs` is not earned by it. A co-driver who reaches a booth moving is stopped there and cleared, never charged with running it. A slept shift's jump ends short of the booth's stop and of any line where the hours rules change (60 north has no booth), so both are driven live and jumped time is always counted under one rule set; once the booth is cleared the next jump starts (Beaver Creek, Fraser and Skagway, miles past their lines, included). The units and hours rules lines wait for the player to have the wheel. `driving_team::customs`; the agent server's `status` reports `off_wheel_rules` and `hos_rules`. Regression: `states_driving_team_customs`. Fixed 2026-11-28.
 - [x] (Found along the way) A player who wakes themselves from a slept shift (pause, Take the wheel back) heard only "You have the wheel.": the shift's wake notes, including a customs clearance, were in the message review but not read. Owner's call 2026-12-07, on the recommendation: the same wake summary a hand-back gives comes first, then "You have the wheel.", the rest still owed and a finished restart (`DrivingState::wake_and_take_wheel_back`). Regression: `taking_the_wheel_back_from_a_slept_shift_reads_the_wake_summary`.
 - [x] (Found along the way) A co-driver driving across a line that changes only the hours rules (British Columbia into the Yukon or the Northwest Territories) said the new rules to nobody, and a player who cleared customs at a booth on the line and handed the wheel straight back lost the units and hours rules lines the same way (agent drive, 2026-11-28, Abbotsford-Huntingdon). The units and hours rules lines now wait while a co-driver has the wheel and are said once the player is driving again; the crossing call and the clock change pass with the shift (`driving_updates::after_crossing`). Regression: `what_changed_at_a_line_waits_for_the_player_to_have_the_wheel`. Fixed 2026-11-28.
-- [ ] (Found along the way) "Your cycle restarted." is not reachable in play (agent drive, 2026-11-28). Every handover is made from the wheel, and taking the wheel, even parked with the engine off, starts the off-duty count over, so the berth time that reaches the handback is one shift's 10 to 11 hours; the restart is finished at the stop's row instead. The owner's call: let a straight handover from a parked truck keep the count, or keep the line for staged tests only. Owner, 2026-12-09: a straight handover from a parked truck with the engine off keeps the count.
+- [x] (Found along the way) "Your cycle restarted." is reachable in play (built 2026-12-09, owner ruling that day). A handover from a parked truck with the engine off, made before the truck moves or the engine starts after a rest, joins that rest to the berth time after it: one off-duty stretch on the clock and in the logbook. Driving, starting the engine or work at the truck in between break it, as before. Found 2026-11-28 on an agent drive: every handover is made from the wheel, and the parked frames before it put the driver on duty, so only one shift of berth time reached the handback.
 - [ ] (Found along the way) The committed pack carries the recut idle, low, mid and upper-mid loops, the trimmed cab shutdown, the 2.75 second starter, and the high pull (52,848 frames) and high coast (16,372 frames) loops (owner, 2026-11-25). With pull and coast in the pack the game no longer plays the earlier high loop: it carries a steady 596 Hz tone, heard as a dirt-bike whine on every run-up to a shift in the first full drive recording. The newer high on the owner's PC (52,648 frames) is a piece of the same recording with the same tone. The earlier high stays in the pack only because packaging requires the entry. Still owed: a clean high loop for a pack without pull and coast, the owner's ear on the pull loop (its firing line at 2,160 RPM is weak next to a 139 Hz tone, and its right channel is 5.6 dB louder), and a ruling on the 6.7 second starter in the owner's copy.
 - [x] Career level cap 40 (owner, 2026-11-27; plan in the project files, `career-level-cap/plan.md`). Levels 31 to 40 cost 25,000 experience each (412,000 to 637,000; 1 to 30 unchanged), with new titles on both ladders. A level that opens nothing speaks its level and title only. The board grows to nine offers at 31; company drivers get experience pay (1, 2, 3 percent of the load at 33, 36, 39, `business::experience_pay`); owner-operator settlement service and billing fees drop half a point at the same levels (`business::owner_fee_discount_share`). Experience already past level 30 counts, with one terminal line (`Career::banked_levels_heard`). Seven achievements for levels 35 and 40, 300 and 500 deliveries, and 250,000, 500,000 and 1,000,000 miles. The pay and fee steps are starting values for the owner's ear.
 - [x] (Found along the way) Levels 19 to 30 still speak unlock lines that open nothing, such as "Owner-operator settlements are now routine." Each now keeps a line only for what opens there: LCV training at 20, liquid food loads (and authority prep on the owner-operator ladder) at 21, own authority at 25; the rest say their level and title (2026-11-28). The LCV line is untrue for a Canadian-based driver, who cannot take doubles or LCV; still open, below.
@@ -5459,21 +5463,22 @@ in the audited Windows run.
       level 1 for each city: `has_first_load` reads curated sites, and some
       of these towns (Reading, Lancaster, Denton) may fill their boards from
       template markets.
-- [ ] **A Canadian career still hears US license, endorsement and police
-      words (Found along the way).** The license is a CDL with the US
-      suspension ladder (49 CFR 383.51: "suspended for 60 days",
-      "disqualifies your CDL for life"); a Canadian holds a provincial Class 1
-      (AZ in Ontario) under demerit points and the carrier's National Safety
-      Code rating. The hazmat endorsement waits 30 days on a background
-      check, where Canada's dangerous goods training certificate is issued by
-      the employer after training; the tank endorsement is "the letter N",
-      which no Canadian licence carries; the port card is TWIC, where
-      Canadian ports use the Marine Transportation Security Clearance and,
-      at Vancouver, a truck licence and port pass; and the police are
-      troopers, where Canada has the provincial police, the RCMP and
-      provincial commercial vehicle officers. None misleads the driver about
-      what to do, and about forty CDL and twenty trooper lines are pinned in
-      eleven languages, so they stay for now (director ruling, 2026-11-25).
+- [x] **A Canadian career hears Canadian licence, training, port and
+      police words (Found along the way).** Built 2026-12-09. One enum,
+      `ff_core::models::country_words::CountryWords`, chooses the words on
+      two axes. The career's home country chooses the licence, training and
+      port words: a Class 1 licence, or an AZ licence when the home terminal
+      is in Ontario; the dangerous goods certificate after training; tank
+      and doubles training; and a port pass after a security clearance. The
+      country the truck is in chooses the police words: police, police
+      officer and police car in Canada, troopers in the US. A US career
+      hears every line as before. The rules, waits and prices are the same
+      in both countries. The agent server's status names both axes
+      (`home_words`, `police_words`).
+- [ ] **Stop lines put the post's kind after "on this" (Found along the
+      way).** A stop reads "A trooper on this highway enforcement saw ..."
+      or "A police officer on this highway enforcement saw ...", because the
+      post's reason follows "on this". It reads oddly in both countries.
 - [ ] **A second Alaska regional waits for new Alaska lanes (Found along
       the way).** Chatanika covers every hirable Alaska city today; add a
       second only when the map adds Alaska freight a second carrier would
@@ -6579,12 +6584,29 @@ with Facility streets off (transcripts in the project's
       deductible, a balance a load could not cover, on-the-spot speeding
       tickets and engine brake citations) now sit on the delivery screen
       beside the charges they explain. (Found along the way)
-- [ ] *(Found along the way)* Past the 28-hour limit the game only says
+- [x] *(Found along the way)* Past the 28-hour limit the game only says
       "The cattle have been aboard 28 hours." and keeps costing condition;
-      there is no way to unload, feed and water for 5 hours as the law
-      requires. For 2.0, cattle loads stay short enough that the limit
-      cannot be reached; a feed-and-water stop is not planned (owner,
-      2026-12-09).
+      there is no way to unload, feed and water. A feed-and-water stop is
+      not planned (owner, 2026-12-09). Instead the board books a cattle run
+      only when it still arrives inside the limit after one full 10-hour
+      rest (49 CFR 395.3(a)(1)) with the 2-hour margin: at most 15 hours
+      of driving, about 825 road miles at the planning speed. The longest
+      load on the board is now 824 miles (Billings to Grand Island; 1,136
+      before), and none is booked for a team (29 of 2,124 in the probe
+      before). Every cattle town still gets loads. Driven at default pacing
+      with one 10-hour rest and a fuel stop, that load delivered on time at
+      25 hours aboard. The limit, its warnings and the condition cost stay
+      for a driver who parks for a day.
+- [ ] *(Found along the way)* The Scottsbluff feed yard never ships
+      cattle: fed cattle go only to a beef plant inside its 150-air-mile
+      circle, and none is that close. It still receives calves. Either a
+      beef plant nearby or leaving the town's feed yard as a receiver only
+      would settle it (found 2026-12-09, before and after the cattle cap).
+- [ ] *(Found along the way)* Cattle offers in the 40-seed level 30 probe
+      fell from 2,124 to 1,803 when every board pick began stepping past a
+      town with no receiver (PR 1014). The drop is spread over the cattle
+      towns (San Angelo 47 to 31, North Platte 123 to 86), and no town lost
+      its loads. The cause was not looked into (found 2026-12-10).
 - [x] The Load row of the status readout says the cattle's state in the
       words their events use ("Load: 19 tons of live cattle, gross 33
       tons. Cattle restless, 12 percent"), and the cattle row after it

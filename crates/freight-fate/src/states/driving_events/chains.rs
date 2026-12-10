@@ -220,6 +220,7 @@ impl DrivingState {
         surface.game_minutes = self.trip.game_minutes; // deadline and clock continuity
         surface.toll_charges = self.trip.toll_charges.clone(); // settlement reads the live trip
         surface.hos_violation = self.trip.hos_violation;
+        surface.full_hours_rules = self.trip.full_hours_rules;
         let mut old = self.replace_trip(surface);
         let weather = std::mem::replace(&mut old.weather, self.placeholder_weather());
         self.trip.weather = weather;
@@ -391,6 +392,7 @@ impl DrivingState {
         highway.game_minutes = self.trip.game_minutes;
         highway.toll_charges = self.trip.toll_charges.clone();
         highway.hos_violation = self.trip.hos_violation;
+        highway.full_hours_rules = self.trip.full_hours_rules;
         highway.truck = self.trip.truck.clone();
         let mut streets = self.replace_trip(highway);
         let weather = std::mem::replace(&mut streets.weather, self.placeholder_weather());

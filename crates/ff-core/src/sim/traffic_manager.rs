@@ -13,6 +13,7 @@ use std::collections::HashSet;
 use sha2::{Digest, Sha256};
 
 use crate::data::world_models::{Leg, Route};
+use crate::models::country_words::CountryWords;
 use crate::pyfmt::fmt_f;
 use crate::pyrandom::PyRandom;
 use crate::sim::enforcement_posts::{seed_text, EnforcementPost};
@@ -654,6 +655,16 @@ impl TrafficManager {
     /// enforcement layer's own cues. The intent is `patrolling`, not
     /// `cruising`, so the trooper pass-by sound can actually play.
     pub fn add_enforcement_traffic(&mut self, posts: &[EnforcementPost]) {
+        self.add_enforcement_traffic_in(posts, |_| CountryWords::Us);
+    }
+
+    /// [`TrafficManager::add_enforcement_traffic`], with each patrol car
+    /// told the police words of the country its post is in.
+    pub fn add_enforcement_traffic_in(
+        &mut self,
+        posts: &[EnforcementPost],
+        police_words_at: impl Fn(f64) -> CountryWords,
+    ) {
         let mut existing_keys: HashSet<String> =
             self.vehicles.iter().map(|v| v.key.clone()).collect();
         for post in posts {
@@ -666,7 +677,7 @@ impl TrafficManager {
             }
             // A roving patrol runs with traffic, which is the posted number.
             let speed = self.posted_limit_at(post.at_mi);
-            self.vehicles.push(TrafficVehicle::new(
+            let mut vehicle = TrafficVehicle::new(
                 &key,
                 post.at_mi,
                 speed,
@@ -674,7 +685,9 @@ impl TrafficManager {
                 0,
                 "patrolling",
                 "state trooper",
-            ));
+            );
+            vehicle.police_words = police_words_at(post.at_mi);
+            self.vehicles.push(vehicle);
             existing_keys.insert(key);
         }
         sort_by_position(&mut self.vehicles);

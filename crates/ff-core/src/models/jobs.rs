@@ -20,6 +20,8 @@ use crate::speech_text::{the_city, typed_name};
 mod board;
 #[cfg(test)]
 mod board_draw_tests;
+#[cfg(test)]
+mod cattle_sweep_tests;
 pub mod cross_border;
 #[cfg(test)]
 mod cross_border_tests;
@@ -63,9 +65,9 @@ pub use urgency::{
 
 mod catalog;
 pub use catalog::{
-    cargo_type, credentials_clause, endorsement_label, facility_cargo, facility_cargo_table,
-    market_tag_cargo_bonus, CargoType, CARGO_CATALOG, FACILITY_SELECTION_WEIGHTS,
-    MARKET_TAG_CARGO_BONUS,
+    cargo_type, credentials_clause, credentials_clause_in, endorsement_label, facility_cargo,
+    facility_cargo_table, market_tag_cargo_bonus, CargoType, CARGO_CATALOG,
+    FACILITY_SELECTION_WEIGHTS, MARKET_TAG_CARGO_BONUS,
 };
 
 pub fn facility_label(location_type: &str) -> String {
@@ -239,6 +241,9 @@ pub struct DescribeOptions<'a> {
     /// Say the load's weight in metric tonnes, for a player whose readouts
     /// are in kilometers; US tons otherwise.
     pub metric: bool,
+    /// The career's licence and training words, for the credentials a load
+    /// requires.
+    pub words: crate::models::country_words::CountryWords,
 }
 
 /// "Buffalo to Jamestown, New York", naming the state once when both
@@ -406,7 +411,8 @@ impl Job {
         let endorsement = if self.cargo.credentials.is_empty() {
             String::new()
         } else {
-            format!(" Requires {}.", credentials_clause(self.cargo.credentials))
+            let credentials_clause = credentials_clause_in(self.cargo.credentials, opts.words);
+            format!(" Requires {credentials_clause}.")
         };
         // Whole sentences, so a catalog has each one with its words.
         let tons = fmt_f(self.weight_tons, 0);
@@ -564,12 +570,32 @@ impl Job {
         trailer_programs: Option<&[S]>,
         carrier_trailer_support: bool,
     ) -> String {
+        self.locked_reason_in(
+            endorsements,
+            level,
+            trailer_programs,
+            carrier_trailer_support,
+            crate::models::country_words::CountryWords::Us,
+        )
+    }
+
+    /// [`Job::locked_reason`] with missing credentials named in the
+    /// career's words.
+    pub fn locked_reason_in<S: AsRef<str>>(
+        &self,
+        endorsements: &[S],
+        level: i64,
+        trailer_programs: Option<&[S]>,
+        carrier_trailer_support: bool,
+        words: crate::models::country_words::CountryWords,
+    ) -> String {
         if level < self.cargo.min_level {
             return format!("Level {} drivers unlock this cargo.", self.cargo.min_level);
         }
         let missing = self.cargo.missing_credentials(endorsements);
         if !missing.is_empty() {
-            return format!("Requires {}.", credentials_clause(&missing));
+            let credentials_clause = credentials_clause_in(&missing, words);
+            return format!("Requires {credentials_clause}.");
         }
         if !carrier_trailer_support {
             if let Some(programs) = trailer_programs {

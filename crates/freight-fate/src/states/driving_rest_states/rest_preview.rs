@@ -108,9 +108,9 @@ pub(super) fn sleep_preview(d: &DrivingState, ctx: &GameContext, choice: SleepCh
             "A full 10-hour sleep resets your driving hours."
         }
     } else if reset_hours == 8 {
-        "A full 8-hour sleep resets your driving hours and legal driving window."
+        "A full 8-hour sleep resets your driving hours and your work day."
     } else {
-        "A full 10-hour sleep resets your driving hours and legal driving window."
+        "A full 10-hour sleep resets your driving hours and your work day."
     };
     let restart_effect = restart.map(RestartOffer::effect_text);
     let effect = match choice {
@@ -122,14 +122,14 @@ pub(super) fn sleep_preview(d: &DrivingState, ctx: &GameContext, choice: SleepCh
         }
         SleepChoice::Sleeper(7 | 8) => {
             if enforces_window {
-                "Your legal driving window pauses while you sleep. This rest alone does not restore driving time. Pairing the split can."
+                "Your work day pauses while you sleep. This rest alone does not restore driving time. Pairing the split can."
             } else {
                 "This rest alone does not restore driving time. Pairing the split can."
             }
         }
         SleepChoice::Sleeper(_) => {
             if enforces_window {
-                "This sleep alone does not restore driving time. Your legal driving window keeps counting until the split is paired."
+                "This sleep alone does not restore driving time. Your work day keeps counting until the split is paired."
             } else {
                 "This sleep alone does not restore driving time until the split is paired."
             }
@@ -141,27 +141,27 @@ pub(super) fn sleep_preview(d: &DrivingState, ctx: &GameContext, choice: SleepCh
             let drive_left = drive_left / 60.0;
             if !enforces_window || !duty_left.is_finite() {
                 format!(
-                    "Afterward, driving allowance is {} hours.",
-                    fmt_f(drive_left, 1)
+                    "Afterward, {} of driving left.",
+                    hos::hours_text(drive_left * 60.0)
                 )
             } else {
                 let duty_left = duty_left / 60.0;
                 if duty_left <= 0.0 {
                     format!(
-                        "Afterward, driving allowance is {} hours, but your legal driving window is closed.",
-                        fmt_f(drive_left, 1)
+                        "Afterward, {} of driving left, but your work day is over.",
+                        hos::hours_text(drive_left * 60.0)
                     )
                 } else {
                     let cutoff = clock_text((wake_hour + duty_left) % 24.0);
                     format!(
-                        "Afterward, driving allowance is {} hours. Your legal driving window closes in {} hours at {cutoff}.",
-                        fmt_f(drive_left, 1),
-                        fmt_f(duty_left, 1)
+                        "Afterward, {} of driving left. Your work day ends in {} at {cutoff}.",
+                        hos::hours_text(drive_left * 60.0),
+                        hos::hours_text(duty_left * 60.0)
                     )
                 }
             }
         }
-        None => "Hours of service enforcement is off.".to_string(),
+        None => hos::HOURS_OFF.to_string(),
     };
     let deadline = if d.job.personal_road_trip {
         "Personal road trip, no deadline.".to_string()

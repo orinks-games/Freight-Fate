@@ -809,6 +809,9 @@ impl DrivingState {
         };
         self.ticket_fines_paid += fine;
         let saw_it = match self.trip.active_post_at(self.trip.position_mi) {
+            Some(post) if self.trip.police_words().is_canadian() => {
+                format!("A police officer working this {} saw it", post.reason())
+            }
             Some(post) => format!("A trooper working this {} saw it", post.reason()),
             None => "A patrol car sitting at the crossroad saw it".to_string(),
         };

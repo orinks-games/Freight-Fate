@@ -98,7 +98,7 @@ fn test_settings_menu_cycles_road_hazards() {
         .unwrap();
     assert!(!help.contains("road hazards"), "{help}");
     assert!(
-        help.contains("no 14-hour shift window or weekly cap"),
+        help.contains("Realistic adds the work day and weekly hours"),
         "{help}"
     );
 }
@@ -1398,7 +1398,7 @@ fn test_the_assist_help_says_what_chain_work_costs_and_that_nothing_is_bought() 
         .find(|(label, _)| label.starts_with("Facility stopping assistance"))
         .map(|(_, help)| help)
         .expect("a facility stopping row");
-    assert!(facility.contains("about 30 minutes on duty"), "{facility}");
+    assert!(facility.contains("about 30 minutes"), "{facility}");
     assert!(facility.contains("It never buys chains."), "{facility}");
     assert!(!facility.contains("money"), "{facility}");
     open_settings_category(&mut app, "Difficulty and hours of service");

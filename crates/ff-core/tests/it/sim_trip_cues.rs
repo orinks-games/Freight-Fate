@@ -370,7 +370,7 @@ fn wind_trip(from: &str, to: &str, cargo_kg: f64) -> Trip {
     truck.cargo_key = "general".into();
     truck.cargo_kg = cargo_kg;
     truck.velocity_mps = 10.0;
-    Trip::new(
+    let mut trip = Trip::new(
         route,
         truck,
         default_weather(),
@@ -378,7 +378,10 @@ fn wind_trip(from: &str, to: &str, cargo_kg: f64) -> Trip {
             world: Some(world),
             ..TripOptions::seeded(93)
         },
-    )
+    );
+    // Under the full rules a wait names its time on duty.
+    trip.full_hours_rules = true;
+    trip
 }
 
 #[derive(Clone)]
@@ -594,7 +597,7 @@ fn golden_gate_trip(
     truck.placarded_hazmat = true;
     truck.hazard_class = class;
     truck.velocity_mps = 10.0;
-    Trip::new(
+    let mut trip = Trip::new(
         route,
         truck,
         default_weather(),
@@ -604,7 +607,10 @@ fn golden_gate_trip(
             career_hours,
             ..TripOptions::seeded(93)
         },
-    )
+    );
+    // Under the full rules a wait names its time on duty.
+    trip.full_hours_rules = true;
+    trip
 }
 
 #[test]

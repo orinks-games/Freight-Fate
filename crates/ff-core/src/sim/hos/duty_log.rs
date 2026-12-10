@@ -256,6 +256,19 @@ impl DutyLog {
         self.segments = kept;
     }
 
+    /// A rest rejoined by a parked handover ([`super::ParkedRest`]): the
+    /// rows written since `rest_ended_h` go, and the rest's own row runs on
+    /// to `now_h`, so the logbook shows one off-duty stretch.
+    pub fn rejoin_rest(&mut self, rest_ended_h: f64, now_h: f64) {
+        self.truncate_after(rest_ended_h);
+        if let Some(last) = self.segments.last_mut() {
+            let resting = last.status == "off_duty" || last.status == "sleeper_berth";
+            if resting && (last.end_hour - rest_ended_h).abs() <= 1e-6 && now_h > last.end_hour {
+                last.end_hour = now_h;
+            }
+        }
+    }
+
     pub fn totals_since(&self, start_hour: f64, end_hour: f64) -> DutyTotals {
         let mut totals = DutyTotals::default();
         for segment in &self.segments {
