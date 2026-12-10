@@ -5005,15 +5005,20 @@ in the sections below stay open and do not block 2.0.
       on the merged dev, one whole-map sweep, agent-server drives of a
       carrier-terminal start, one Alcan leg and one street arrival, and the
       owner's listening pass ([first nightly](#the-first-20-nightly)).
-- [ ] (Release gate) Nanaimo and Port Alberni boards are empty on most
-      days (2026-12-09: 36 to 42 of 50 seeded boards at level 10), so a
-      driver who arrives on Vancouver Island can find no load out. The
-      island's mills ship lumber and paper, and a receiver for those loads
-      is seldom drawn. A dispatch fix is owed; until then dispatch's
-      reposition by ferry is the way off for a company driver. A British
-      Columbia carrier's truck on Vancouver Island counts as at home, so
-      dispatch does not steer it off the island; the ferry reposition is
-      the way off.
+- [ ] (Release gate) Nanaimo and Port Alberni boards post loads only to a
+      driver at level 2 or above who holds flatbed securement (2026-12-10,
+      after the board draw fix: for those drivers every board at levels 8,
+      10 and 20 posts 8 loads; every board for a level 1 driver,
+      or for a driver without flatbed securement, is empty on all 50
+      seeds). The island's sites ship only lumber and paper. A level 1
+      driver can still be sent there: Vancouver boards post 40 to 43
+      island loads in 400 to an Annacis Island Cartage rookie and 17 to 22
+      to an own-authority rookie, with no credentials. That driver then
+      finds no load out and leaves by dispatch's reposition by ferry. A
+      load a rookie can haul off the island is owed. A British Columbia
+      carrier's truck on Vancouver Island counts as at home, so dispatch
+      does not steer it off the island; the ferry reposition is the way
+      off.
 
 **Where 2.0 ends** (owner, 2026-12-09). 2.0 is the work below. Then
 features freeze: the alphas become betas, and betas take bug fixes only.

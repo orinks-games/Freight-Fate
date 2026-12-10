@@ -1027,11 +1027,17 @@ pub const PREMIUM_LANE_LONG_HAUL_BIAS: f64 = 0.5;
 /// shipments by shipment type" (10.0 M transborder of 52.0 M long-distance;
 /// local shipments are all domestic, so long-distance = all minus local).
 /// The survey counts for-hire carriers based in Canada; 2018 is its last
-/// year. w is the value, found by bisection and rounded to two significant
+/// year. w is the value, found by bisection and rounded to three significant
 /// figures, at which the reference fleet's US share of loads is p, capped
 /// at 1. The fleet is 532 pairs at 3 levels, 1,596 cells of 20 boards of 8
 /// loads; a cell whose boards post no load carries no share (6 cells at
 /// the present calibration, so the mean is over 1,590).
+///
+/// Recalibrated 2026-12-10 again, with Delta, Nanaimo and Port Alberni on
+/// the map. 555 pairs, 1,665 cells, 1,659 with loads: 40.37% with no
+/// weight, 18.99% at w = 0.17 (under the range), 19.08% at 0.172, 19.14%
+/// at 0.1738. Rounded to two figures the bisection gave 0.17, which fails,
+/// so w now keeps three figures. Pooled, 29.8% of loaded miles.
 ///
 /// Recalibrated 2026-12-10, after every load began going only to a town
 /// that takes its freight (a pick steps past a spread town that takes
@@ -1061,7 +1067,7 @@ pub const PREMIUM_LANE_LONG_HAUL_BIAS: f64 = 0.5;
 /// recomputes the fleet share and fails outside 19.0 to 21.5%, the table's
 /// 2014 to 2018 range; the ignored `calibrate_the_canadian_border_weight`
 /// in the same file reproduces w.
-pub const CANADIAN_BORDER_WEIGHT: f64 = 0.17;
+pub const CANADIAN_BORDER_WEIGHT: f64 = 0.173;
 
 /// Canonical from:to lane for dispatch-variety memory.
 pub fn lane_key(world: &World, job: &Job) -> String {
