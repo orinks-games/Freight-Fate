@@ -228,6 +228,10 @@ fn same_road(a: &OsmWay, b: &OsmWay) -> bool {
         || (!a.name.is_empty() && a.name == b.name)
 }
 
+/// The best way a reading has found so far: mph, from the truck tag, on the
+/// leg's route number, distance in metres, the sign's km/h, the way.
+type Candidate<'a> = (f64, bool, bool, f64, Option<i64>, &'a OsmWay);
+
 /// What one reading found: mph, from the truck tag, the source of an
 /// assumed default, the km/h on the sign, and the way it was read from.
 type Reading<'a> = (
@@ -300,8 +304,7 @@ pub fn bake_leg(
         let near = index.near(lat, lon, MATCH_CORRIDOR_M + 1e-9, coslat);
         // The nearest way that carries the leg's route number, else the
         // nearest of any; ways whose tag has no number do not count.
-        // mph, hgv, on_shield, dist, sign km/h, way
-        let mut best: Option<(f64, bool, bool, f64, Option<i64>, &OsmWay)> = None;
+        let mut best: Option<Candidate> = None;
         let mut on_interstate = interstate;
         for &(way, d) in &near {
             if !mixed_interstates.is_empty()

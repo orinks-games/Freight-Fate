@@ -132,7 +132,7 @@ fn keeps_trucks(rec: &LimitRecord) -> bool {
 
 /// The span cut at every posting that starts inside it: `(from, to, row in
 /// force)`. `sorted` must be sorted by `at_mi`.
-fn pieces<'a>(sorted: &'a [Value], from: f64, to: f64) -> Vec<(f64, f64, Option<&'a Value>)> {
+fn pieces(sorted: &[Value], from: f64, to: f64) -> Vec<(f64, f64, Option<&Value>)> {
     let mut bounds: Vec<f64> = vec![from];
     bounds.extend(
         sorted
