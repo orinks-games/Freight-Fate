@@ -24,6 +24,7 @@ use ff_core::data::world::get_world;
 use ff_core::data::world_models::Interchange;
 use ff_core::models::jobs::{Job, CARGO_CATALOG};
 use ff_core::models::profile::Profile;
+use ff_core::sim::facility_arrival::ArrivalWay;
 use ff_core::sim::trip_models::{
     NavigationCue, RoadStop, TripEvent, TripEventData, TripEventKind, Zone,
 };
@@ -886,12 +887,16 @@ fn test_a_zone_past_the_destination_exit_is_never_announced() {
         last_event(&harness)
     );
 
-    // A pickup leg drives all the way to the gate, so it keeps the warning.
+    // A pickup that drives the shipper's own road all the way to the gate
+    // (one in the town the truck starts in) keeps the warning.
     // The clock moves first: in one instant the previous line is still
     // notionally mid-sentence, so this one cuts it and the pacer hands it
     // back to be requeued -- which would leave the requeued line last.
     harness.advance_clock(10.0);
-    harness.with_drive(|drive, _| drive.phase = "pickup");
+    harness.with_drive(|drive, _| {
+        drive.phase = "pickup";
+        drive.arrival_way = ArrivalWay::RouteEnd;
+    });
     harness.clear_speech();
     let cue = gate_cue(gate, "In 2 miles, facility gate. Speed limit 15.");
     harness.with_drive(move |drive, ctx| drive.handle_trip_event(ctx, &cue));
