@@ -101,12 +101,19 @@ pub fn street_choice_sources() -> Value {
             search runs on edges, so no chain turns back on itself.",
         "truck_rules" => "read: oneway=* (a roundabout is one way unless tagged), maxheight \
             under 13 ft 6 in, maxweight or maxweight:hgv under 40 tons, hgv, motor_vehicle, \
-            vehicle or goods=no, closed access, and blocking barrier nodes. derived: a gate \
-            within 150 ft of a movable bridge on a public road is the bridge's traffic gate \
-            and does not close the street.",
-        "departure" => "derived: each chain's departure is routed out of the site to the node \
-            its arrival starts from, under the same rules, so it keeps to one-way streets; a \
-            row without one departs on its arrival reversed.",
+            vehicle or goods=no, closed access, and blocking barrier nodes. read, by topology: a \
+            lift_gate with no access tag on a public way of a movable bridge, or on a public \
+            way sharing a node with one, is the bridge's traffic gate and does not close the \
+            street.",
+        "departure" => "derived: each chain's departure starts where its arrival ends, leaves \
+            by the yard road the arrival came in on, and is routed to the node the arrival \
+            starts from under the same rules, so it keeps to one-way streets; a row without \
+            one departs on its arrival reversed.",
+        "snap" => "derived: where the road node nearest the endpoint, or nearest the town \
+            centre, cannot be reached (or left) on legal streets while the two meet once \
+            one-way streets are ignored, the chain ends (or starts) at the nearest node that \
+            can, within the same radius; a row so ended says how far in end_resnapped. An \
+            endpoint cut off by a way closed to the truck stays disconnected.",
         "counted_not_weighed" => "read and counted in coverage.streets: miles on \
             highway=residential and on hgv=designated ways. The router weighs neither \
             (rulings of 2026-12-10).",

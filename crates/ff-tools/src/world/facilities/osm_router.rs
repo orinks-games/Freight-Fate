@@ -126,6 +126,9 @@ impl OsmRouter {
         if let Some(driveway) = driveway {
             fields.insert("driveway", driveway.to_value());
         }
+        if let Some(moved) = resnapped(g, t, &routed) {
+            fields.insert("end_resnapped", moved);
+        }
         Ok((routed, fields))
     }
 
@@ -240,6 +243,28 @@ fn trace_nodes(t: &ApproachTarget, from: &str, path_nodes: &[i64]) {
     {
         let _ = file.write_all(line.as_bytes());
     }
+}
+
+/// DERIVED: where a chain over public roads ends at a node other than the
+/// one nearest the endpoint, because the truck cannot legally reach that
+/// one (`router::reachable_snap`), how far its end stands from the endpoint.
+fn resnapped(g: &RouteGraph, t: &ApproachTarget, routed: &Routed) -> Option<Value> {
+    if routed.path.yard_miles != 0.0 {
+        return None;
+    }
+    let last = *routed.path.nodes.last()?;
+    let (snap, _) = super::router::nearest(&g.nodes, t.lat, t.lon)?;
+    if last == snap {
+        return None;
+    }
+    let (lat, lon) = g.nodes[&last];
+    let miles = super::common::haversine_mi(t.lat, t.lon, lat, lon);
+    Some(Value::Object(pyobj! {
+        "miles" => round_py_n(miles, 2),
+        "source" => "derived: the road node nearest the endpoint cannot be reached on \
+                     legal streets (one-way streets, gates and truck signs honoured), so the \
+                     chain ends at the nearest node that can, this far from the endpoint",
+    }))
 }
 
 /// With `FF_DISCONNECT_TRACE=FILE` set, one JSON line per default chain the

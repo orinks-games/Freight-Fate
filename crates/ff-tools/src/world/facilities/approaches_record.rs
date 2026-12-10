@@ -389,7 +389,13 @@ pub fn approach_record(t: &ApproachTarget, outcome: &RouteOutcome) -> Value {
     let mut row = Object::new();
     let mut yard_road = false;
     if let Some(c) = chain.filter(|_| turn_level) {
-        for key in ["yard_road", "street_counts", "driveway", "departure"] {
+        for key in [
+            "yard_road",
+            "street_counts",
+            "driveway",
+            "departure",
+            "end_resnapped",
+        ] {
             if let Some(v) = c.fields.get(key).filter(|v| !matches!(v, Value::Null)) {
                 if key == "yard_road" && yard_miles == 0.0 {
                     continue;

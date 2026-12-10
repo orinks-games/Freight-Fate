@@ -672,3 +672,58 @@ fn a_low_or_light_street_is_closed_to_the_truck() {
     ];
     assert!(map.route(&[(&[1, 2, 3, 4], &legal)], 4).is_ok());
 }
+
+#[test]
+fn an_endpoint_on_a_one_way_stub_is_reached_at_the_nearest_legal_node() {
+    // Main Street runs east 1-2-3. The site's nearest node, 4, sits on Exit
+    // Lane, one way out of the site onto Main Street (4 -> 3): the truck
+    // cannot drive in on it, so the chain ends at 3, on Main Street.
+    let map = Map::new(&[
+        (1, 41.0, -87.0),
+        (2, 41.0, -86.99),
+        (3, 41.0, -86.98),
+        (4, 41.0006, -86.979),
+    ]);
+    let main: Way = (
+        &[1, 2, 3],
+        &[("highway", "tertiary"), ("name", "Main Street")],
+    );
+    let exit: Way = (
+        &[4, 3],
+        &[
+            ("highway", "service"),
+            ("name", "Exit Lane"),
+            ("oneway", "yes"),
+        ],
+    );
+    let routed = map.route(&[main, exit], 4).unwrap();
+    assert_eq!(routed.path.nodes.last(), Some(&3));
+    assert_eq!(roads(&routed), vec!["Main Street"]);
+}
+
+#[test]
+fn a_town_centre_on_a_one_way_stub_starts_at_the_nearest_node_that_leaves() {
+    // The town centre's nearest node, 1, is the end of Plaza Lane, one way
+    // into the square (2 -> 1) with no way out. The chain starts at 2.
+    let map = Map::new(&[
+        (1, 41.0, -87.0),
+        (2, 41.0006, -86.999),
+        (3, 41.0006, -86.99),
+        (4, 41.0006, -86.98),
+    ]);
+    let plaza: Way = (
+        &[2, 1],
+        &[
+            ("highway", "residential"),
+            ("name", "Plaza Lane"),
+            ("oneway", "yes"),
+        ],
+    );
+    let main: Way = (
+        &[2, 3, 4],
+        &[("highway", "tertiary"), ("name", "Main Street")],
+    );
+    let routed = map.route(&[plaza, main], 4).unwrap();
+    assert_eq!(routed.path.nodes.first(), Some(&2));
+    assert_eq!(roads(&routed), vec!["Main Street"]);
+}

@@ -348,6 +348,12 @@ pub fn approach_coverage(rows: &Object) -> Value {
     };
     o.insert("turn_level_kept_from_older_router_us", kept(false).into());
     o.insert("turn_level_kept_from_older_router_ca", kept(true).into());
+    // Chains that end at the nearest node the truck can legally reach,
+    // because the node nearest the endpoint cannot be (`end_resnapped`).
+    o.insert(
+        "turn_level_end_resnapped",
+        count(&|r| flag(r, "turn_level") && r.get("end_resnapped").is_some()).into(),
+    );
     o.insert(
         "nearest_road_fallback",
         count(&|r| flag(r, "endpoint_source_backed") && !flag(r, "road_snapped")).into(),

@@ -769,12 +769,136 @@ pub fn shortest(
         if connected(g, start_ref, end_ref, true, true) {
             return Err(RouteFailure::OverBudget);
         }
-        if !g.yard_edges.is_empty() {
-            return yard_road_route(g, start_ref, end);
+        let failure = if g.yard_edges.is_empty() {
+            why_disconnected(g, start_ref, end_ref)
+        } else {
+            match yard_road_route(g, start_ref, end) {
+                Ok(path) => return Ok(path),
+                Err(failure) => failure,
+            }
+        };
+        // Only a one-way trap is snapped again: start and end meet once
+        // one-way streets are ignored. An endpoint cut off by a way closed
+        // to the truck, or on an island of its own, stays disconnected.
+        if failure == RouteFailure::Disconnected && meet_ignoring_oneway(g, start_ref, end_ref) {
+            if let Some(path) = reachable_snap(g, start_ref, end, limit) {
+                return Ok(path);
+            }
+            if let Start::Near(lat, lon) = start {
+                if let Some(path) = start_snap_reaching(g, (lat, lon), end_ref, limit) {
+                    return Ok(path);
+                }
+            }
         }
-        return Err(why_disconnected(g, start_ref, end_ref));
+        return Err(failure);
     };
     Ok(path_of(g, start_ref, &steps))
+}
+
+/// The fallback for an endpoint whose nearest road node the truck cannot
+/// reach on legal streets: a one-way piece entered only from a motorway
+/// ramp, a private way or a parking aisle, or a road island inside the site.
+/// The endpoint is snapped again, to the nearest node the truck can reach
+/// from `start_ref` (one-way streets, gates and truck signs honoured), within
+/// the same radius. The chain then ends at that node; the row says how far
+/// it stands from the endpoint (`end_resnapped`).
+fn reachable_snap(
+    g: &RouteGraph,
+    start_ref: i64,
+    end: (f64, f64),
+    limit: f64,
+) -> Option<RoutePath> {
+    let honour = g.truck_legal;
+    let mut seen = HashSet::from([start_ref]);
+    let mut stack = vec![start_ref];
+    while let Some(node) = stack.pop() {
+        if honour && g.barriers.contains(&node) && node != start_ref {
+            continue;
+        }
+        for edge in g.edges.get(&node).into_iter().flatten() {
+            if !(honour && g.no_truck.contains(&(node, edge.to))) && seen.insert(edge.to) {
+                stack.push(edge.to);
+            }
+        }
+    }
+    let reachable: HashMap<i64, (f64, f64)> = seen
+        .iter()
+        .filter(|n| !(honour && g.barriers.contains(n)))
+        .filter_map(|n| g.nodes.get(n).map(|at| (*n, *at)))
+        .collect();
+    let (snap, dist) = nearest(&reachable, end.0, end.1)?;
+    if dist > TARGET_SNAP_RADIUS_MI || snap == start_ref {
+        return None;
+    }
+    let steps = fastest(g, start_ref, snap, limit)?;
+    Some(path_of(g, start_ref, &steps))
+}
+
+/// Whether `a` and `b` share a component of the public graph with every
+/// edge taken both ways.
+fn meet_ignoring_oneway(g: &RouteGraph, a: i64, b: i64) -> bool {
+    let mut both: HashMap<i64, Vec<i64>> = HashMap::new();
+    for (from, edges) in &g.edges {
+        for edge in edges {
+            both.entry(*from).or_default().push(edge.to);
+            both.entry(edge.to).or_default().push(*from);
+        }
+    }
+    let mut seen = HashSet::from([a]);
+    let mut stack = vec![a];
+    while let Some(n) = stack.pop() {
+        if n == b {
+            return true;
+        }
+        for &m in both.get(&n).into_iter().flatten() {
+            if seen.insert(m) {
+                stack.push(m);
+            }
+        }
+    }
+    false
+}
+
+/// The start-side twin of [`reachable_snap`]: a town centre snapped onto a
+/// one-way stub the truck cannot leave is snapped again, to the nearest node
+/// (within the town radius) from which `end_ref` can be reached legally.
+fn start_snap_reaching(
+    g: &RouteGraph,
+    centre: (f64, f64),
+    end_ref: i64,
+    limit: f64,
+) -> Option<RoutePath> {
+    let honour = g.truck_legal;
+    let mut into: HashMap<i64, Vec<i64>> = HashMap::new();
+    for (from, edges) in &g.edges {
+        for edge in edges {
+            if !(honour && g.no_truck.contains(&(*from, edge.to))) {
+                into.entry(edge.to).or_default().push(*from);
+            }
+        }
+    }
+    let mut seen = HashSet::from([end_ref]);
+    let mut stack = vec![end_ref];
+    while let Some(node) = stack.pop() {
+        for &from in into.get(&node).into_iter().flatten() {
+            if honour && g.barriers.contains(&from) {
+                continue;
+            }
+            if seen.insert(from) {
+                stack.push(from);
+            }
+        }
+    }
+    let can_reach: HashMap<i64, (f64, f64)> = seen
+        .iter()
+        .filter_map(|n| g.nodes.get(n).map(|at| (*n, *at)))
+        .collect();
+    let (start_ref, dist) = nearest(&can_reach, centre.0, centre.1)?;
+    if dist > CITY_SNAP_RADIUS_MI || start_ref == end_ref {
+        return None;
+    }
+    let steps = fastest(g, start_ref, end_ref, limit)?;
+    Some(path_of(g, start_ref, &steps))
 }
 
 /// The fastest public path from `start_ref` to exactly `end_ref`, within the
@@ -976,6 +1100,24 @@ pub fn disconnect_diag(g: &RouteGraph, start: Start, end: (f64, f64)) -> String 
         }
         seen.len()
     };
+    let reach_nodes: HashMap<i64, (f64, f64)> = {
+        let mut seen = HashSet::from([s]);
+        let mut stack = vec![s];
+        while let Some(n) = stack.pop() {
+            if g.truck_legal && g.barriers.contains(&n) && n != s {
+                continue;
+            }
+            for edge in g.edges.get(&n).into_iter().flatten() {
+                if !(g.truck_legal && g.no_truck.contains(&(n, edge.to))) && seen.insert(edge.to) {
+                    stack.push(edge.to);
+                }
+            }
+        }
+        seen.iter()
+            .filter_map(|n| g.nodes.get(n).map(|at| (*n, *at)))
+            .collect()
+    };
+    let nearest_reachable_mi = nearest(&reach_nodes, end.0, end.1).map_or(-1.0, |(_, d)| d);
     let mut small: Vec<i64> = if end_comp.len() <= 400 {
         end_comp.iter().copied().collect()
     } else {
@@ -988,7 +1130,8 @@ pub fn disconnect_diag(g: &RouteGraph, start: Start, end: (f64, f64)) -> String 
         "{{\"start\": {s}, \"start_snap_mi\": {s_mi:.3}, \"end\": {e}, \"end_lat\": {elat}, \
          \"end_lon\": {elon}, \"end_snap_mi\": {e_mi:.3}, \"start_component\": {start_comp_len}, \
          \"end_component\": {}, \"meet_ignoring_oneway\": {meet}, \"reached_from_start\": \
-         {directed_from_start}, \"yard_nodes\": {}, \"end_component_nodes\": [{}]}}",
+         {directed_from_start}, \"nearest_reachable_mi\": {nearest_reachable_mi:.3}, \
+         \"yard_nodes\": {}, \"end_component_nodes\": [{}]}}",
         end_comp.len(),
         g.yard_nodes.len(),
         ids.join(", ")
