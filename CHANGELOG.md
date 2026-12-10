@@ -220,6 +220,7 @@
 
 ### Fixed
 
+- **Speed limits in the first and last miles of 96 routes now match the state's signs.** US-2 in Washington reads 50 between towns.
 - **Pickups in another town now arrive by the town's exit, like deliveries.** Cruise no longer brakes on the interstate for a made-up service road.
 - **Strong descent control holds the speed your truck and load can take, not a flat 55.** An empty or light truck no longer brakes on every gentle downgrade.
 - **Highway seams and bridge joints thump again, as loudly as in 1.9.** The seams keep the softer recorded sound from earlier alphas.

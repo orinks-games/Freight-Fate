@@ -29,7 +29,10 @@ A report is a question about one spot. It is not yet a correction.
 
 When the agency agrees with the map, the map stays as it is. When no agency
 publishes the value, use the statute default and mark the record
-`assumed`. FHWA's national layer only points at suspects. It is never the
+`assumed`. When two sources disagree and neither can be shown wrong, such
+as a state's layer and a recently edited OpenStreetMap, the lower number
+stands and the record is `derived`: its `dataset` names both inputs and the
+rule, and its `note` says why. FHWA's national layer only points at suspects. It is never the
 source of a value.
 
 ## Add the ledger record
@@ -57,8 +60,13 @@ For a reviewed list of spans, run `cargo tools speed-limit-corrections --draft F
 4. Run `cargo tools index-world --check` and the `data_*` and `sim_*` tests.
 5. Drive the road on the agent server and listen to the limit.
 
-The applied posting's source starts "Agency read: " or "Assumed (statute
-default): " and names the agency, the dataset and the day read.
+The applied posting's source starts "Agency read: ", "Derived (lower of two
+sources): " or "Assumed (statute default): " and names the agency, the
+dataset and the day read.
+
+A span may cover miles the map has no posting for, such as the town streets
+before a leg's first posting. Its `replaced` is then an empty list. It must
+end at a posting or where another span starts, or the command refuses it.
 
 When `osm-speed-limits` re-reads the map, it re-reads a corrected leg like
 any other, then applies the ledger again. The reading takes a limit about

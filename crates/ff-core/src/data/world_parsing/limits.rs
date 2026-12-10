@@ -20,6 +20,12 @@ use crate::data::world_constants::{
 /// speed-limit-corrections`). The source vouches that the sign exists.
 pub const AGENCY_READ_PREFIX: &str = "Agency read: ";
 
+/// A posting the corrections ledger wrote from a "derived" record: two
+/// sources disagree (a state's layer and a recently edited OpenStreetMap)
+/// and the lower of the two stands. Both sources vouch that a sign is there;
+/// they differ only on its number, and the ledger keeps the lower one.
+pub const DERIVED_LOWER_PREFIX: &str = "Derived (lower of two sources): ";
+
 /// The `source` of a posting the dwell filter derived from a town's short
 /// agency steps, read as one zone.
 pub const DERIVED_ZONE_PREFIX: &str = "Derived: agency zones ";
@@ -318,6 +324,15 @@ pub fn is_agency_read(sample: &SpeedLimitSample) -> bool {
     sample.source.starts_with(AGENCY_READ_PREFIX) || sample.source.starts_with(DERIVED_ZONE_PREFIX)
 }
 
+/// A posting whose source vouches that the sign exists: an agency reading,
+/// a zone derived from agency readings, or the ledger's lower of two
+/// sources that both read a sign there. These are judged against the place
+/// bar at any number and may join a short agency zone. Only the first two
+/// count as an agency's own number ([`is_agency_read`]).
+fn is_vouched_sign(sample: &SpeedLimitSample) -> bool {
+    is_agency_read(sample) || sample.source.starts_with(DERIVED_LOWER_PREFIX)
+}
+
 /// Whether `sample` lowers the limit from `last` (the posting kept before
 /// it) to a town speed.
 fn drops_to_town(sample: &SpeedLimitSample, last: &SpeedLimitSample) -> bool {
@@ -332,7 +347,7 @@ fn drops_to_town(sample: &SpeedLimitSample, last: &SpeedLimitSample) -> bool {
 /// number drops to 35; it is never why the road briefly allows more, and
 /// never why an 80 becomes a 75.
 fn dwell_bar_s(sample: &SpeedLimitSample, last: &SpeedLimitSample, places: &[f64]) -> f64 {
-    let explained = is_agency_read(sample)
+    let explained = is_vouched_sign(sample)
         || (drops_to_town(sample, last)
             && places
                 .iter()
@@ -403,7 +418,7 @@ fn agency_zone(
     let first_side = side(&samples[i])?;
     let member = |j: usize| {
         let s = &samples[j];
-        is_agency_read(s)
+        is_vouched_sign(s)
             && !s.hgv
             && !signs.contains(&s.at_mi)
             && side(s) == Some(first_side)
