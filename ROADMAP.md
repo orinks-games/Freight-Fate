@@ -5059,7 +5059,7 @@ Each release after 2.0 carries one feature.
   they came with the Alaska rebuild of 2026-11-22 (checked 2026-12-09).
 - Fixes: the container load card stops naming a chassis the truck does
   not pull (done 2026-12-09; [Canada](#canada-all-routes-in-and-baked)); cattle loads stay
-  short enough that the 28-hour limit cannot be reached
+  short enough that the 28-hour limit cannot be reached (done 2026-12-09)
   ([freight review](#november-22-freight-review-doubles-laredo-cattle-reefer-hazmat));
   a lane change is a sideswipe only when a vehicle is alongside (done
   2026-12-09, [moved to 2.0](#found-along-the-way-in-19-moved-to-20)).
@@ -6575,12 +6575,29 @@ with Facility streets off (transcripts in the project's
       deductible, a balance a load could not cover, on-the-spot speeding
       tickets and engine brake citations) now sit on the delivery screen
       beside the charges they explain. (Found along the way)
-- [ ] *(Found along the way)* Past the 28-hour limit the game only says
+- [x] *(Found along the way)* Past the 28-hour limit the game only says
       "The cattle have been aboard 28 hours." and keeps costing condition;
-      there is no way to unload, feed and water for 5 hours as the law
-      requires. For 2.0, cattle loads stay short enough that the limit
-      cannot be reached; a feed-and-water stop is not planned (owner,
-      2026-12-09).
+      there is no way to unload, feed and water. A feed-and-water stop is
+      not planned (owner, 2026-12-09). Instead the board books a cattle run
+      only when it still arrives inside the limit after one full 10-hour
+      rest (49 CFR 395.3(a)(1)) with the 2-hour margin: at most 15 hours
+      of driving, about 825 road miles at the planning speed. The longest
+      load on the board is now 824 miles (Billings to Grand Island; 1,136
+      before), and none is booked for a team (29 of 2,124 in the probe
+      before). Every cattle town still gets loads. Driven at default pacing
+      with one 10-hour rest and a fuel stop, that load delivered on time at
+      25 hours aboard. The limit, its warnings and the condition cost stay
+      for a driver who parks for a day.
+- [ ] *(Found along the way)* The Scottsbluff feed yard never ships
+      cattle: fed cattle go only to a beef plant inside its 150-air-mile
+      circle, and none is that close. It still receives calves. Either a
+      beef plant nearby or leaving the town's feed yard as a receiver only
+      would settle it (found 2026-12-09, before and after the cattle cap).
+- [ ] *(Found along the way)* Cattle offers in the 40-seed level 30 probe
+      fell from 2,124 to 1,803 when every board pick began stepping past a
+      town with no receiver (PR 1014). The drop is spread over the cattle
+      towns (San Angelo 47 to 31, North Platte 123 to 86), and no town lost
+      its loads. The cause was not looked into (found 2026-12-10).
 - [x] The Load row of the status readout says the cattle's state in the
       words their events use ("Load: 19 tons of live cattle, gross 33
       tons. Cattle restless, 12 percent"), and the cattle row after it

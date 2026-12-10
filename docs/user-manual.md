@@ -406,7 +406,7 @@ Once loading is finished, a company driver takes dispatch's route. As an owner, 
 
 Live cattle ride on a livestock trailer: feeder calves from a sale barn to a feed yard, and fed cattle from a feed yard to a beef plant. Job details give the head count.
 
-Cattle may ride 28 hours by federal law, and dispatch books only runs that fit. You hear when 2 hours, 1 hour and 30 minutes are left. Past the limit, the load loses condition every hour.
+Cattle may ride 28 hours by federal law. Dispatch books only runs short enough to deliver inside that limit even after a full 10-hour rest on the way, about 800 road miles at most. You hear when 2 hours, 1 hour and 30 minutes are left. Past the limit, the load loses condition every hour.
 
 Hard braking and sharp turns throw the cattle. Too much and they lose their footing, then one may go down; an animal that is down keeps losing condition until you stop and choose Check the cattle. The load status names how the cattle are standing and the hours left.
 
