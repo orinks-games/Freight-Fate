@@ -516,7 +516,9 @@ fn tools_list() -> Value {
              or province line, in the order driven), grooved (concrete with grooves \
              across the lane, longest first), grating (an open steel grate deck the tires hum on), wide (four or more \
              lanes your side for two miles or more, widest first), lane-drop (where the \
-             road loses lanes your side, the biggest drop first). \
+             road loses lanes your side, the biggest drop first), climbing-lane (a two-way \
+             road with an extra lane on one side, yours or the oncoming one, longest \
+             first). \
              Same seed, same road. pick chooses among multiple matches (1-based). \
              unit plants a staffed enforcement unit unit_ahead_mi up the road (default \
              3) so an encounter can be staged on purpose; the road's own seeded posts \

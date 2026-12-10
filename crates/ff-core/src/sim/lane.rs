@@ -226,14 +226,6 @@ pub fn tracking_steer_rad(road_curvature: f64) -> f64 {
 
 pub const DEFAULT_LANE_COUNT: i64 = 2;
 
-/// Inner lanes on a road four or more wide, counted from the right lane:
-/// index 1 is the second lane. The map carries at most nine lanes a side
-/// ([`crate::sim::trip_models::MAX_MAPPED_LANES`]), so the eighth is the
-/// last inner lane there is.
-const INNER_LANE_NAMES: [&str; 7] = [
-    "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth",
-];
-
 /// Spoken name for a lane index on a road `count` lanes wide.
 ///
 /// Two lanes are right and left; three are right, middle and left. Four or
@@ -260,11 +252,19 @@ pub fn lane_label(index: i64, count: i64) -> &'static str {
     if count == 3 {
         return "middle";
     }
-    let inner = usize::try_from(index - 1).unwrap_or(0);
-    INNER_LANE_NAMES
-        .get(inner)
-        .copied()
-        .unwrap_or(INNER_LANE_NAMES[INNER_LANE_NAMES.len() - 1])
+    // Inner lanes counted from the right lane. The map carries at most nine
+    // lanes a side ([`crate::sim::trip_models::MAX_MAPPED_LANES`]), so the
+    // eighth is the last inner lane there is. Each word is its own literal so
+    // the translation catalog finds it.
+    match index {
+        1 => "second",
+        2 => "third",
+        3 => "fourth",
+        4 => "fifth",
+        5 => "sixth",
+        6 => "seventh",
+        _ => "eighth",
+    }
 }
 
 /// How a readout names the lane the truck is in, article included.
@@ -1382,6 +1382,63 @@ mod tests {
         assert_eq!(lane_label(1, 2), "left");
         assert_eq!(lane_label(1, 3), "middle");
         assert_eq!(lane_label(2, 3), "left");
+    }
+
+    /// Every lane's name at every count the map carries (owner approved,
+    /// 2026-12-09): right and left at the edges, middle on three, and inner
+    /// lanes counted from the right on four or more.
+    #[test]
+    fn lane_names_at_every_count_from_one_to_nine() {
+        let table: [(i64, &[&str]); 9] = [
+            (1, &["single"]),
+            (2, &["right", "left"]),
+            (3, &["right", "middle", "left"]),
+            (4, &["right", "second", "third", "left"]),
+            (5, &["right", "second", "third", "fourth", "left"]),
+            (6, &["right", "second", "third", "fourth", "fifth", "left"]),
+            (
+                7,
+                &[
+                    "right", "second", "third", "fourth", "fifth", "sixth", "left",
+                ],
+            ),
+            (
+                8,
+                &[
+                    "right", "second", "third", "fourth", "fifth", "sixth", "seventh", "left",
+                ],
+            ),
+            (
+                9,
+                &[
+                    "right", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth",
+                    "left",
+                ],
+            ),
+        ];
+        for (count, names) in table {
+            for (index, name) in names.iter().enumerate() {
+                let index = index as i64;
+                assert_eq!(lane_label(index, count), *name, "lane {index} of {count}");
+                if count > 1 {
+                    assert_eq!(
+                        in_lane_phrase(index, count),
+                        format!("In the {name} lane"),
+                        "lane {index} of {count}"
+                    );
+                    assert_eq!(
+                        staying_in_lane_line(index, count),
+                        format!("Staying in the {name} lane."),
+                        "lane {index} of {count}"
+                    );
+                }
+            }
+        }
+        assert_eq!(in_lane_phrase(0, 1), "In the lane");
+        assert_eq!(staying_in_lane_line(0, 1), "Staying in the lane.");
+        assert_eq!(lane_of_count(1, 5), "second lane of five");
+        assert_eq!(lane_of_count(1, 2), "left lane of two");
+        assert_eq!(lane_of_count(0, 1), "the lane");
     }
 
     #[test]

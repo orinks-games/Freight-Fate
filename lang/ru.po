@@ -7411,6 +7411,9 @@ msgstr "семь"
 msgid "eight"
 msgstr "восемь"
 
+msgid "nine"
+msgstr "девять"
+
 msgid "highway change"
 msgstr "смена трассы"
 
@@ -10874,9 +10877,6 @@ msgstr "{line} Погашение долга вернёт его."
 
 msgid "Clean on-time runs rebuild it."
 msgstr "Чистые рейсы вовремя восстанавливают его."
-
-msgid "nine"
-msgstr "девять"
 
 msgid "no"
 msgstr "нет"
@@ -15543,6 +15543,9 @@ msgstr "единственная"
 msgid "middle"
 msgstr "средняя"
 
+msgid "eighth"
+msgstr "восьмая"
+
 msgid "the lane"
 msgstr "полоса"
 
@@ -15561,6 +15564,64 @@ msgstr "В левой полосе"
 
 msgid "In the middle lane"
 msgstr "В средней полосе"
+
+msgid "In the second lane"
+msgstr "Во второй полосе"
+
+msgid "In the third lane"
+msgstr "В третьей полосе"
+
+msgid "In the fourth lane"
+msgstr "В четвёртой полосе"
+
+msgid "In the fifth lane"
+msgstr "В пятой полосе"
+
+msgid "In the sixth lane"
+msgstr "В шестой полосе"
+
+msgid "In the seventh lane"
+msgstr "В седьмой полосе"
+
+msgid "In the eighth lane"
+msgstr "В восьмой полосе"
+
+msgid "Staying in the lane."
+msgstr "Остаёмся в полосе."
+
+msgid "Staying in the right lane."
+msgstr "Остаёмся в правой полосе."
+
+msgid "Staying in the left lane."
+msgstr "Остаёмся в левой полосе."
+
+msgid "Staying in the middle lane."
+msgstr "Остаёмся в средней полосе."
+
+msgid "Staying in the second lane."
+msgstr "Остаёмся во второй полосе."
+
+msgid "Staying in the third lane."
+msgstr "Остаёмся в третьей полосе."
+
+msgid "Staying in the fourth lane."
+msgstr "Остаёмся в четвёртой полосе."
+
+msgid "Staying in the fifth lane."
+msgstr "Остаёмся в пятой полосе."
+
+msgid "Staying in the sixth lane."
+msgstr "Остаёмся в шестой полосе."
+
+msgid "Staying in the seventh lane."
+msgstr "Остаёмся в седьмой полосе."
+
+msgid "Staying in the eighth lane."
+msgstr "Остаёмся в восьмой полосе."
+
+#. placeholders: {lane_label}, {lane_word}
+msgid "{lane_label} lane of {lane_word}"
+msgstr "полоса {lane_label} из {lane_word}"
 
 #. placeholders: {lane_part}
 msgid "{lane_part}, centered."
@@ -17447,21 +17508,17 @@ msgstr "стабильный поток грузовиков"
 msgid "slow car ahead"
 msgstr "впереди медленная машина"
 
-msgid "Left lane open."
-msgstr "Левая полоса свободна."
+msgid "Open on your left."
+msgstr "Слева свободно."
 
-msgid "Right lane open."
-msgstr "Правая полоса свободна."
+msgid "Open on your right."
+msgstr "Справа свободно."
 
-msgid "Either lane open."
-msgstr "Обе полосы свободны."
+msgid "Open on both sides."
+msgstr "Свободно с обеих сторон."
 
 msgid "No lane open."
 msgstr "Свободных полос нет."
-
-#. placeholders: {name}
-msgid "{name} lane open."
-msgstr "Свободна полоса: {name}."
 
 msgid "a ladder fallen from a truck in the lane"
 msgstr "лестница, упавшая с грузовика на полосу"
@@ -34550,10 +34607,6 @@ msgstr "{kind_cap} впереди, {side_lower}."
 msgid "{side_word} clear."
 msgstr "{side_word} свободно."
 
-#. placeholders: {capitalized}
-msgid "{capitalized} lane open."
-msgstr "{capitalized} полоса свободна."
-
 #. placeholders: {name}
 msgid "Changing to the {name} lane for the exit."
 msgstr "Перестраиваемся в полосу {name} для съезда."
@@ -34566,26 +34619,27 @@ msgstr "Перестроение в полосу {name} из-за закрыти
 msgid "The road narrows to {lane_count_words}."
 msgstr "Дорога сужается до {lane_count_words}."
 
-msgid "Staying in the left lane."
-msgstr "Остаёмся в левой полосе."
+msgid "Closed on your left for construction."
+msgstr "Слева закрыто на ремонт."
 
-msgid "Staying in the right lane."
-msgstr "Остаёмся в правой полосе."
+msgid "Closed on your right for construction."
+msgstr "Справа закрыто на ремонт."
 
-msgid "Staying in the middle lane."
-msgstr "Остаёмся в средней полосе."
+#. placeholders: {vehicle}
+msgid "Blocked on your left by an {vehicle}."
+msgstr "Слева занято: {vehicle}."
 
-#. placeholders: {name}
-msgid "{name} lane closed for construction."
-msgstr "Полоса {name} закрыта на ремонт."
+#. placeholders: {vehicle}
+msgid "Blocked on your left by a {vehicle}."
+msgstr "Слева занято: {vehicle}."
 
-#. placeholders: {name}, {vehicle}
-msgid "{name} lane blocked by an {vehicle}."
-msgstr "Полоса {name} занята: {vehicle}."
+#. placeholders: {vehicle}
+msgid "Blocked on your right by an {vehicle}."
+msgstr "Справа занято: {vehicle}."
 
-#. placeholders: {name}, {vehicle}
-msgid "{name} lane blocked by a {vehicle}."
-msgstr "Полоса {name} занята: {vehicle}."
+#. placeholders: {vehicle}
+msgid "Blocked on your right by a {vehicle}."
+msgstr "Справа занято: {vehicle}."
 
 msgid "Load running sideways. Ease off."
 msgstr "Груз смещается вбок. Сбросьте газ."
@@ -40851,18 +40905,9 @@ msgstr "Поворот пропущен. Вы объехали квартал."
 msgid "one lane"
 msgstr "одной полосы"
 
-msgid "two lanes"
-msgstr "двух полос"
-
-msgid "three lanes"
-msgstr "трёх полос"
-
-msgid "four lanes"
-msgstr "четырёх полос"
-
-#. placeholders: {other}
-msgid "{other} lanes"
-msgstr "{other} {other:полосы|полос|полос}"
+#. placeholders: {lane_word}
+msgid "{lane_word} lanes"
+msgstr "полос: {lane_word}"
 
 msgid "Start the engine before releasing the brakes."
 msgstr "Заведите двигатель, прежде чем отпускать тормоза."
@@ -47078,13 +47123,13 @@ msgstr ""
 
 msgid ""
 "When you hear Brake now, slow down right away. Change lanes or brake means "
-"something is in your lane: move to the open lane it names, or slow to 30 "
-"and take it. Rockfall or a stopped car needs a stop."
+"something is in your lane: move to the side it names, or slow to 30 and "
+"take it. Rockfall or a stopped car needs a stop."
 msgstr ""
 "Когда слышите «Тормозите», сразу снижайте скорость. «Перестройтесь или "
 "тормозите» значит, что в вашей полосе что-то есть: перестройтесь в "
-"названную свободную полосу или сбросьте до 30 и проезжайте. Камнепад или "
-"стоящая машина требуют остановки."
+"названную сторону или сбросьте до 30 и проезжайте. Камнепад или стоящая "
+"машина требуют остановки."
 
 msgid ""
 "Tire debris is called out and driven over. Nothing brakes for it. Full lane "
@@ -51589,16 +51634,44 @@ msgid "Escape cancels, Tab reads progress."
 msgstr "Escape отменяет, Tab зачитывает ход загрузки."
 
 #. placeholders: {lane_assist}
-msgid "Middle lane  ·  lane keeping {lane_assist}"
-msgstr "Средняя полоса  ·  удерж. полосы: {lane_assist}"
+msgid "Right lane  ·  lane keeping {lane_assist}"
+msgstr "Правая полоса  ·  удерж. полосы: {lane_assist}"
 
 #. placeholders: {lane_assist}
 msgid "Left lane  ·  lane keeping {lane_assist}"
 msgstr "Левая полоса  ·  удерж. полосы: {lane_assist}"
 
 #. placeholders: {lane_assist}
-msgid "Right lane  ·  lane keeping {lane_assist}"
-msgstr "Правая полоса  ·  удерж. полосы: {lane_assist}"
+msgid "Middle lane  ·  lane keeping {lane_assist}"
+msgstr "Средняя полоса  ·  удерж. полосы: {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Second lane  ·  lane keeping {lane_assist}"
+msgstr "Вторая полоса  ·  удерж. полосы: {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Third lane  ·  lane keeping {lane_assist}"
+msgstr "Третья полоса  ·  удерж. полосы: {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Fourth lane  ·  lane keeping {lane_assist}"
+msgstr "Четвёртая полоса  ·  удерж. полосы: {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Fifth lane  ·  lane keeping {lane_assist}"
+msgstr "Пятая полоса  ·  удерж. полосы: {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Sixth lane  ·  lane keeping {lane_assist}"
+msgstr "Шестая полоса  ·  удерж. полосы: {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Seventh lane  ·  lane keeping {lane_assist}"
+msgstr "Седьмая полоса  ·  удерж. полосы: {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Eighth lane  ·  lane keeping {lane_assist}"
+msgstr "Восьмая полоса  ·  удерж. полосы: {lane_assist}"
 
 #. placeholders: {lane_assist}
 msgid "Single lane  ·  lane keeping {lane_assist}"
@@ -53220,6 +53293,52 @@ msgstr "{count} {count:сантиметр|сантиметра|сантимет�
 
 msgid "{count} centimeter"
 msgstr "{count} {count:сантиметр|сантиметра|сантиметров}"
+
+#~ msgid "Left lane open."
+#~ msgstr "Левая полоса свободна."
+
+#~ msgid "Right lane open."
+#~ msgstr "Правая полоса свободна."
+
+#~ msgid "Either lane open."
+#~ msgstr "Обе полосы свободны."
+
+#~ msgid "{name} lane open."
+#~ msgstr "Свободна полоса: {name}."
+
+#~ msgid "{capitalized} lane open."
+#~ msgstr "{capitalized} полоса свободна."
+
+#~ msgid "{name} lane closed for construction."
+#~ msgstr "Полоса {name} закрыта на ремонт."
+
+#~ msgid "{name} lane blocked by an {vehicle}."
+#~ msgstr "Полоса {name} занята: {vehicle}."
+
+#~ msgid "{name} lane blocked by a {vehicle}."
+#~ msgstr "Полоса {name} занята: {vehicle}."
+
+#~ msgid "two lanes"
+#~ msgstr "двух полос"
+
+#~ msgid "three lanes"
+#~ msgstr "трёх полос"
+
+#~ msgid "four lanes"
+#~ msgstr "четырёх полос"
+
+#~ msgid "{other} lanes"
+#~ msgstr "{other} {other:полосы|полос|полос}"
+
+#~ msgid ""
+#~ "When you hear Brake now, slow down right away. Change lanes or brake means "
+#~ "something is in your lane: move to the open lane it names, or slow to 30 "
+#~ "and take it. Rockfall or a stopped car needs a stop."
+#~ msgstr ""
+#~ "Когда слышите «Тормозите», сразу снижайте скорость. «Перестройтесь или "
+#~ "тормозите» значит, что в вашей полосе что-то есть: перестройтесь в "
+#~ "названную свободную полосу или сбросьте до 30 и проезжайте. Камнепад или "
+#~ "стоящая машина требуют остановки."
 
 #~ msgid "inert"
 #~ msgstr "инертный"

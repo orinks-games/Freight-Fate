@@ -117,3 +117,48 @@ pub fn lane_drop_hits(trip: &mut Trip, origin: &str, destination: &str) -> Vec<H
     }
     hits
 }
+
+/// Every two-way stretch whose sides differ, a climbing or passing lane one
+/// way, in either direction: the truck's side has the extra lane, or the
+/// oncoming side does. Longest first.
+pub fn climbing_lane_hits(trip: &mut Trip, origin: &str, destination: &str) -> Vec<Hit> {
+    let mut stretches: Vec<(f64, f64, i64, i64)> = Vec::new();
+    let mut offset = 0.0;
+    for (i, leg) in trip.route.legs.iter().enumerate() {
+        let forward = trip.route.cities[i] == leg.a;
+        for seg in leg.lane_segments() {
+            if seg.oneway || seg.lanes_forward == 0 || seg.lanes_backward == 0 {
+                continue;
+            }
+            if seg.lanes_forward == seg.lanes_backward
+                || seg.lanes_forward + seg.lanes_backward != seg.lanes
+            {
+                continue;
+            }
+            let (start, end) = if forward {
+                (seg.start_mi, seg.end_mi)
+            } else {
+                (leg.miles - seg.end_mi, leg.miles - seg.start_mi)
+            };
+            let (ours, theirs) = if forward {
+                (seg.lanes_forward, seg.lanes_backward)
+            } else {
+                (seg.lanes_backward, seg.lanes_forward)
+            };
+            stretches.push((offset + start, offset + end, ours, theirs));
+        }
+        offset += leg.miles;
+    }
+    let mut hits = Vec::new();
+    for (start, end, ours, theirs) in stretches {
+        let label = format!(
+            "two-way road, {ours} your side and {theirs} oncoming for {:.1} mi",
+            end - start
+        );
+        let mut found = hit(trip, origin, destination, start, ours, end - start, label);
+        // The finder ranks on magnitude: the longest stretch first.
+        found.magnitude = end - start;
+        hits.push(found);
+    }
+    hits
+}

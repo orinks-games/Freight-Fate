@@ -10,7 +10,7 @@ use crate::sim_support::*;
 use ff_core::data::world_models::{CorridorDetail, LaneSegment, Leg, Route};
 use ff_core::sim::trip::{Trip, TripOptions};
 use ff_core::sim::trip_models::{
-    congestion_ratio, leg_lane_count, TripEventKind, MAX_DRIVABLE_LANES,
+    congestion_ratio, leg_lane_count, TripEventKind, MAX_MAPPED_LANES,
 };
 use ff_core::sim::vehicle::TruckState;
 use ff_core::sim::weather::WeatherSystem;
@@ -216,32 +216,50 @@ fn lane_callouts(trip: &mut Trip, mileposts: &[f64]) -> Vec<String> {
 }
 
 #[test]
-fn test_lane_change_callouts_widen_and_narrow() {
-    // Albuquerque->Gallup baked 4 -> 3 -> 4 -> 2 lanes, and this asserted all
-    // three transitions.
-    //
-    // MAX_DRIVABLE_LANES caps the spoken count at three, so the first three
-    // runs collapse to one and only the narrowing to two survives. That is the
-    // point of the cap rather than a loss: "widens to four lanes" named a lane
-    // the driver cannot be placed in, because lane_label has three names. The
-    // remaining callout is the one a driver can act on.
-    //
-    // The 2026-12-09 lane re-read (the road way the route follows) moved the
-    // last narrowing from mile 14.8 to mile 12.0, three lanes your side out
-    // of the city to two; a callout is spoken only within a mile of its
-    // boundary, so the sample after it moved with it.
-    let mut trip = city_trip(&["Albuquerque", "Gallup"]); // capped: 3 -> 2
+fn test_lane_count_changes_between_wide_counts_are_silent() {
+    // Albuquerque->Gallup changes count leaving the city (2026-12-09 lane
+    // re-read: three lanes your side to two near mile 12). Since every lane
+    // is drivable (owner approved, 2026-12-09), a change between two counts
+    // of two or more is silent: the road readout says the count on request,
+    // and a truck whose own lane ends hears the driving state's line.
+    let mut trip = city_trip(&["Albuquerque", "Gallup"]);
     let msgs = lane_callouts(&mut trip, &[4.0, 6.0, 11.0, 12.5, 40.0]);
     assert!(
-        msgs.iter().any(|m| m.contains("Down to two lanes")),
+        !msgs.iter().any(|m| m.contains("Road widens to two")
+            || m.contains("Down to two")
+            || m.contains("Road widens to three")
+            || m.contains("Down to three")
+            || m.contains("four lanes")
+            || m.contains("five lanes")),
         "{msgs:?}"
     );
-    // Nothing may name a fourth or fifth lane any more.
-    let named: Vec<&String> = msgs
-        .iter()
-        .filter(|m| m.contains("four lanes") || m.contains("five lanes"))
-        .collect();
-    assert!(named.is_empty(), "{msgs:?}");
+}
+
+/// The transitions a count change is spoken on (rule set 2026-12-09): to or
+/// from one lane, and a drop to one lane only for a truck in the right lane,
+/// since a truck in any other lane hears that its own lane ended.
+#[test]
+fn test_lane_count_change_is_spoken_only_to_or_from_one_lane() {
+    // (before, after, truck lane, spoken)
+    let table = [
+        (2, 1, 0, true),  // down to one, truck in the right lane
+        (2, 1, 1, false), // down to one, the truck's own lane ended
+        (3, 1, 2, false),
+        (1, 2, 0, true), // up from one
+        (1, 4, 0, true),
+        (4, 5, 2, false), // a change between wide counts: silent
+        (5, 4, 0, false),
+        (5, 4, 4, false), // the truck's lane ends: the driving state says it
+        (3, 2, 1, false),
+        (2, 2, 0, false),
+    ];
+    for (before, after, lane, spoken) in table {
+        assert_eq!(
+            Trip::lane_change_is_spoken(before, after, lane),
+            spoken,
+            "{before} to {after} in lane {lane}"
+        );
+    }
 }
 
 #[test]
@@ -278,19 +296,11 @@ fn test_synthetic_change_message_direction() {
 }
 
 #[test]
-fn test_the_driver_is_never_offered_more_lanes_than_speech_can_name() {
-    // Owner, 2026-08-19: "We don't support five lane highways yet, just three."
-    //
-    // It is a speech limit before it is a driving one. `lane_label` has three
-    // names -- right, left, middle -- so on a road of four or more, every
-    // interior lane is announced as "the middle lane" and a player working by
-    // ear cannot tell which one they are in, nor which one just came open.
-    //
-    // The HPMS bake records real per-direction counts and they run to six on
-    // urban freeways. That record stays true; the cap is on what the DRIVER is
-    // offered.
-    assert_eq!(MAX_DRIVABLE_LANES, 3);
-
+fn test_the_driver_is_offered_every_lane_the_map_has() {
+    // Owner, 2026-12-09: "How can we implement dynamically all supported
+    // lanes? ... Up to 5 I've seen and it even says it on the map page." The
+    // three-lane cap of 2026-08-19 was a speech limit; inner lanes now have
+    // names ("the second lane"), so the driver gets the map's own count.
     let w = world();
     let route = route_from_cities(w, &["Chicago", "Indianapolis"]);
     let make = |route: Route| {
@@ -306,20 +316,18 @@ fn test_the_driver_is_never_offered_more_lanes_than_speech_can_name() {
         )
     };
     let trip = make(route.clone());
-
     let mut mile = 0;
     while (mile as f64) < trip.total_miles() {
-        assert!(trip.lane_count_at(Some(mile as f64)) <= MAX_DRIVABLE_LANES);
+        let lanes = trip.lane_count_at(Some(mile as f64));
+        assert!((1..=MAX_MAPPED_LANES).contains(&lanes), "{lanes} at {mile}");
         mile += 25;
     }
-
-    // And the cap is real even when the road really does carry more.
     let mut wide = with_corridor(&route.legs[0], |detail| detail.lane_segments = Vec::new());
     wide.lanes = 6;
     let route = replace_leg(&route, 0, wide);
     let trip = make(route.clone());
-    assert_eq!(leg_lane_count(Some(&route.legs[0])), 6); // the record is untouched
-    assert_eq!(trip.lane_count_at(Some(0.0)), MAX_DRIVABLE_LANES);
+    assert_eq!(leg_lane_count(Some(&route.legs[0])), 6);
+    assert_eq!(trip.lane_count_at(Some(0.0)), 6);
 }
 
 #[test]
@@ -327,10 +335,9 @@ fn test_traffic_capacity_still_uses_the_real_lane_count() {
     // The other half: clamping capacity too would invent jams.
     //
     // A six-lane urban freeway carrying its real volume flows. Divide that
-    // volume by three lanes because three is all the driver can be put in, and
-    // the congestion model reports stop-and-go on a road that is moving --
-    // which is why the cap lives in `lane_count_at` and not in the bake or in
-    // `leg_aadt_at`.
+    // volume by three lanes and the congestion model reports stop-and-go on a
+    // road that is moving. (The three-lane cap this guarded against is gone
+    // since 2026-12-09; the check stays.)
     let six = congestion_ratio(250_000.0, 8.0, 6, false);
     let three = congestion_ratio(250_000.0, 8.0, 3, false);
     assert!(three > six);
@@ -339,14 +346,10 @@ fn test_traffic_capacity_still_uses_the_real_lane_count() {
 }
 
 #[test]
-fn test_no_lane_callout_names_a_lane_the_driver_cannot_be_in() {
-    // Owner playtest, Denver->Silverthorne, 2026-08-19: the transcript said
-    // "Down to five lanes your side".
-    //
-    // MAX_DRIVABLE_LANES was applied in Trip.lane_count_at, but the lane-count
-    // CALLOUT builds its runs straight from leg.lane_segments, so it read the
-    // raw OSM count and named a road the driver cannot be placed on. Capping
-    // one path is not capping the concept.
+fn test_lane_runs_carry_the_real_count() {
+    // Denver->Silverthorne once said "Down to five lanes your side" through a
+    // capped drive (2026-08-19). The runs the count lines speak from now
+    // carry the real count, within what the map holds.
     let w = world();
     let route = route_from_cities(w, &["Denver", "Silverthorne"]);
     let trip = Trip::new(
@@ -366,7 +369,7 @@ fn test_no_lane_callout_names_a_lane_the_driver_cannot_be_in() {
     );
     let worst = runs.iter().map(|r| r.lanes).max().expect("runs");
     assert!(
-        worst <= MAX_DRIVABLE_LANES,
+        (1..=MAX_MAPPED_LANES).contains(&worst),
         "a run claims {worst} lanes your side"
     );
 }
