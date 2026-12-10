@@ -18840,6 +18840,19 @@ msgstr ""
 "que a rota pediu. Não quer dizer que a faixa de saída está pronta. O pisca "
 "da saída continua até você pegar a rampa ou cancelar."
 
+msgid "Blind spot chirp"
+msgstr ""
+
+msgid ""
+"A quick, high double chirp from one side. A vehicle is in the lane on that "
+"side, and you are steering or signaling toward it. Stay in your lane until "
+"it has gone by. On full lane keeping, a lane change you asked for waits for "
+"a gap and then goes."
+msgstr ""
+
+msgid "Lane keeping partial or full."
+msgstr ""
+
 msgid "Air and brakes"
 msgstr "Ar e freios"
 
@@ -18987,6 +19000,32 @@ msgstr ""
 
 msgid "Manual transmission only."
 msgstr "Só câmbio manual."
+
+msgid "Cruise following"
+msgstr ""
+
+msgid ""
+"A low, rising two-note tone. Cruise has locked onto a slower vehicle ahead "
+"and now matches its speed, down to a stop if the queue stops. It lets go "
+"when that vehicle speeds up or leaves your lane."
+msgstr ""
+
+msgid ""
+"Low-speed cruise on, with cruise holding the speed in a work zone, a town "
+"or on city streets."
+msgstr ""
+
+msgid "Curve assistance slowing"
+msgstr ""
+
+msgid ""
+"A soft, falling two-note tone. Curve assistance has started braking for the "
+"bend ahead and holds the truck at the bend's speed through it. Your own "
+"brake hands the bend back to you."
+msgstr ""
+
+msgid "Curve assistance on."
+msgstr ""
 
 msgid "Ramps and stop bars"
 msgstr "Rampas e faixas de parada"
@@ -19371,17 +19410,53 @@ msgstr ""
 "para trás porque é esta que tomba caminhões. Ela chega depois que você já "
 "virou ou trocou de faixa."
 
+msgid "Windshield"
+msgstr ""
+
+msgid "Windshield frosting"
+msgstr ""
+
+msgid ""
+"A dry crackle with small icy pings. Frost is forming on the glass, and the "
+"road gets harder to see. Run the heat with the fan on and the window up to "
+"clear it."
+msgstr ""
+
+msgid ""
+"Below freezing, with the fan off, on air conditioning, or with the driver "
+"window open. Automatic climate keeps it away."
+msgstr ""
+
+msgid "Windshield fogging"
+msgstr ""
+
+msgid ""
+"A soft, misty swell. The inside of the glass is fogging up. Turn the fan "
+"on, with heat or air conditioning, to clear it."
+msgstr ""
+
+msgid "Cold, wet weather with the fan off. Automatic climate keeps it away."
+msgstr ""
+
+msgid "Windshield clear"
+msgstr ""
+
+msgid ""
+"A rush of air and a gentle rising two-note tone. The frost or fog has "
+"cleared, and the road is easy to see again."
+msgstr ""
+
 msgid "An engine starting, immediately after you started it."
 msgstr "Um motor dando partida, logo depois de você dar a partida."
 
 msgid "It is the running engine."
 msgstr "É o motor ligado."
 
-msgid "The same engine, in its earlier sound."
-msgstr "O mesmo motor, com o som antigo."
-
 msgid "An engine stopping, immediately after you stopped it."
 msgstr "Um motor desligando, logo depois de você desligar."
+
+msgid "The same engine, in its earlier sound."
+msgstr "O mesmo motor, com o som antigo."
 
 msgid "Rain, wind, snow and thunder name themselves."
 msgstr "Chuva, vento, neve e trovão se apresentam sozinhos."
@@ -19442,11 +19517,29 @@ msgid "A door."
 msgstr "Uma porta."
 
 msgid ""
-"The driver window, the wind through it and the fan, right after the key "
-"that set them, which says what changed."
+"The driver window, right after the key that moved it, which says what "
+"changed."
 msgstr ""
-"A janela do motorista, o vento por ela e o ventilador, logo depois da tecla "
-"que os ajustou, dizendo o que mudou."
+
+msgid "The wind through the open window, same reason."
+msgstr ""
+
+msgid "The fan, right after the key that set it."
+msgstr ""
+
+msgid "As the fan."
+msgstr ""
+
+msgid ""
+"The wipers at the speed you or Automatic wipers set: texture, not a "
+"decision."
+msgstr ""
+
+msgid "As the wiper swipe."
+msgstr ""
+
+msgid "Rain on the glass names itself."
+msgstr ""
 
 msgid "A fuel pump, at a fuel pump."
 msgstr "Uma bomba de combustível, numa bomba de combustível."
@@ -19460,6 +19553,12 @@ msgstr "O jogador está segurando a tecla da buzina."
 msgid "It means you braked hard, which you know."
 msgstr "Quer dizer que você freou forte, o que você já sabe."
 
+msgid "The brake valve as you press the pedal, right after you pressed it."
+msgstr ""
+
+msgid "The rear axle under load: texture, not a decision."
+msgstr ""
+
 msgid "The air letting off after you released the brake pedal."
 msgstr "O ar escapando depois que você soltou o pedal do freio."
 
@@ -19468,6 +19567,12 @@ msgstr "Uma troca de marcha num caminhão que está trocando de marcha."
 
 msgid "Banked gear changes, same reason."
 msgstr "Trocas de marcha agrupadas, pelo mesmo motivo."
+
+msgid ""
+"Nothing in play starts a lane keeping dropout: lane keeping stays on in "
+"snow and freezing rain (Orinks, 2026-11-27). Only a staged scenario sounds "
+"it."
+msgstr ""
 
 msgid "A vehicle going past sounds like a vehicle going past."
 msgstr "Um veículo passando soa como um veículo passando."
@@ -19495,6 +19600,11 @@ msgstr "Som ambiente de um lugar que o jogo já disse o nome."
 
 msgid "Menu feedback at a facility, not a road cue."
 msgstr "Retorno do menu numa instalação, não um aviso da estrada."
+
+msgid ""
+"The cattle's footing behind the cab: settled, restless, scrambling, one "
+"down, and a hit against the gate."
+msgstr ""
 
 msgid "safety"
 msgstr "segurança"
@@ -52985,6 +53095,13 @@ msgstr "{count} centímetros"
 
 msgid "{count} centimeter"
 msgstr "{count} centímetro"
+
+#~ msgid ""
+#~ "The driver window, the wind through it and the fan, right after the key "
+#~ "that set them, which says what changed."
+#~ msgstr ""
+#~ "A janela do motorista, o vento por ela e o ventilador, logo depois da tecla "
+#~ "que os ajustou, dizendo o que mudou."
 
 #~ msgid "Callouts crossing a named river or a big bridge."
 #~ msgstr "Avisos ao cruzar um rio com nome ou uma ponte grande."

@@ -1,0 +1,232 @@
+//! The sounds Learn game sounds deliberately does not teach, and the ones
+//! that wait on a recording before it can.
+
+// What is deliberately not taught, and why. An exclusion is a decision on the
+// record, not a gap: the completeness test fails on any played cue that is
+// neither catalogued above nor listed here. A trailing "/*" excludes a whole
+// folder.
+//
+// vehicle/road is in NEITHER list as a plain bed -- it is catalogued once, as
+// the road lean, because what teaches a player something is its pan.
+pub const SELF_EXPLANATORY: &[(&str, &str)] = &[
+    (
+        "engine_stereo/start",
+        "An engine starting, immediately after you started it.",
+    ),
+    ("engine_stereo/idle", "It is the running engine."),
+    ("engine_stereo/low", "It is the running engine."),
+    ("engine_stereo/midhigh", "It is the running engine."),
+    ("engine_stereo/high", "It is the running engine."),
+    // The pull and coast layers of each band, and the stepped loops, are the
+    // same running engine under or off load.
+    ("engine_stereo/idle_pull", "It is the running engine."),
+    ("engine_stereo/idle_coast", "It is the running engine."),
+    ("engine_stereo/low_pull", "It is the running engine."),
+    ("engine_stereo/low_coast", "It is the running engine."),
+    ("engine_stereo/mid_pull", "It is the running engine."),
+    ("engine_stereo/mid_coast", "It is the running engine."),
+    ("engine_stereo/midhigh_pull", "It is the running engine."),
+    ("engine_stereo/midhigh_coast", "It is the running engine."),
+    ("engine_stereo/high_pull", "It is the running engine."),
+    ("engine_stereo/high_coast", "It is the running engine."),
+    ("engine_stereo/ladder/*", "It is the running engine."),
+    (
+        "engine_stereo/shutdown",
+        "An engine stopping, immediately after you stopped it.",
+    ),
+    (
+        "engine_classic/idle",
+        "The same engine, in its earlier sound.",
+    ),
+    (
+        "engine/start",
+        "An engine starting, immediately after you started it.",
+    ),
+    (
+        "engine/shutdown",
+        "An engine stopping, immediately after you stopped it.",
+    ),
+    ("weather/*", "Rain, wind, snow and thunder name themselves."),
+    ("ambient/*", "Scene, not a cue: no decision attached."),
+    ("music/*", "Songs."),
+    (
+        "ui/*",
+        "Menu feedback, learned in the first ten seconds of the main menu.",
+    ),
+    (
+        "radio/fm_hiss_loop",
+        "Static means weak signal to anyone who has owned a radio, and the \
+         station dropping is spoken aloud when it happens.",
+    ),
+    (
+        "radio/picket",
+        "The fringe flutter, same reason as the hiss bed.",
+    ),
+    (
+        "radio/static_burst",
+        "Plays under a spoken line that already explains it.",
+    ),
+    (
+        "vehicle/road_joint",
+        "A small debris strike under the wheels.",
+    ),
+    // The seam and bridge joint banks, by the base their cuts are played by.
+    (
+        "vehicle/seam_steer",
+        "Pavement seams: texture, not a decision.",
+    ),
+    ("vehicle/seam_drive", "As the steer axle's seam."),
+    (
+        "vehicle/bridge_joint",
+        "The joint at a bridge end: texture, not a decision.",
+    ),
+    (
+        "vehicle/grate_hum",
+        "Tires on a steel grate bridge deck: texture, not a decision.",
+    ),
+    (
+        "vehicle/bridge_deck",
+        "Hollow resonance of a concrete bridge deck: texture, not a decision.",
+    ),
+    (
+        "vehicle/turbo_spool",
+        "Turbocharger spool under engine load: texture, not a decision.",
+    ),
+    (
+        "vehicle/turbo_blowoff",
+        "Turbocharger pressure release on lift-off or shift: texture, not a decision.",
+    ),
+    ("vehicle/truck_door", "A door."),
+    // Listed one by one rather than as "cab/*": the windshield's frost, fog
+    // and clear cues live in the same folder and ARE taught.
+    (
+        "cab/window_motor",
+        "The driver window, right after the key that moved it, which says \
+         what changed.",
+    ),
+    ("cab/wind", "The wind through the open window, same reason."),
+    ("cab/fan", "The fan, right after the key that set it."),
+    ("cab/ac_clutch", "As the fan."),
+    (
+        "cab/wiper_swipe",
+        "The wipers at the speed you or Automatic wipers set: texture, not \
+         a decision.",
+    ),
+    ("cab/wiper_squeak", "As the wiper swipe."),
+    ("cab/rain_glass_light", "Rain on the glass names itself."),
+    ("cab/rain_glass_medium", "Rain on the glass names itself."),
+    ("cab/rain_glass_heavy", "Rain on the glass names itself."),
+    ("vehicle/fuel_pump", "A fuel pump, at a fuel pump."),
+    ("vehicle/reverse", "A backup beeper while backing up."),
+    ("vehicle/horn", "The player is holding the horn key."),
+    (
+        "vehicle/brake_squeal",
+        "It means you braked hard, which you know.",
+    ),
+    (
+        "vehicle/brake_clunk",
+        "The brake valve as you press the pedal, right after you pressed it.",
+    ),
+    (
+        "vehicle/driveline_whine",
+        "The rear axle under load: texture, not a decision.",
+    ),
+    (
+        "vehicle/brake_hiss_bed",
+        "The air letting off after you released the brake pedal.",
+    ),
+    (
+        "vehicle/gear_shift",
+        "A gear change in a truck that is changing gear.",
+    ),
+    ("vehicle/shift_manual", "Banked gear changes, same reason."),
+    ("vehicle/shift_auto", "Banked gear changes, same reason."),
+    ("vehicle/shift_cab", "Banked gear changes, same reason."),
+    (
+        "assist/lane_keep_dropout",
+        "Nothing in play starts a lane keeping dropout: lane keeping stays \
+         on in snow and freezing rain (Orinks, 2026-11-27). Only a staged \
+         scenario sounds it.",
+    ),
+    (
+        "traffic/car_pass",
+        "A vehicle going past sounds like a vehicle going past.",
+    ),
+    ("traffic/box_truck_pass", "As the car pass."),
+    ("traffic/semi_pass", "As the car pass."),
+    ("traffic/pickup_pass", "As the car pass."),
+    ("traffic/motorcycle_pass", "As the car pass."),
+    ("traffic/bus_pass", "As the car pass."),
+    ("traffic/tractor_pass", "As the car pass."),
+    // Cross traffic at a ramp terminal drives through in front of the
+    // stopped truck: same reasoning as the passes, a vehicle crossing
+    // sounds like a vehicle crossing, and the terminal callout has
+    // already named the intersection it belongs to.
+    (
+        "traffic/car_cross",
+        "A vehicle crossing in front sounds like one.",
+    ),
+    ("traffic/box_truck_cross", "As the car cross."),
+    ("traffic/semi_cross", "As the car cross."),
+    ("traffic/pickup_cross", "As the car cross."),
+    ("traffic/motorcycle_cross", "As the car cross."),
+    ("traffic/bus_cross", "As the car cross."),
+    ("traffic/tractor_cross", "As the car cross."),
+    // Traffic sounds follow real NPC vehicles every frame (2026-10-08): a
+    // vehicle sounds like a vehicle where it is, and the bed under them is
+    // the road being as busy as it is.
+    (
+        "traffic/car_loop",
+        "A vehicle near the cab sounds like one, where it is.",
+    ),
+    ("traffic/pickup_loop", "As the car loop."),
+    ("traffic/box_truck_loop", "As the car loop."),
+    ("traffic/semi_loop", "As the car loop."),
+    ("traffic/motorcycle_loop", "As the car loop."),
+    ("traffic/bus_loop", "As the car loop."),
+    ("traffic/tractor_loop", "As the car loop."),
+    ("traffic/trooper_loop", "As the car loop."),
+    ("traffic/car_loop_2", "As the car loop."),
+    ("traffic/car_loop_3", "As the car loop."),
+    ("traffic/suv_loop", "As the car loop."),
+    ("traffic/suv_loop_2", "As the car loop."),
+    ("traffic/minivan_loop", "As the car loop."),
+    ("traffic/sports_car_loop", "As the car loop."),
+    ("traffic/pickup_loop_2", "As the car loop."),
+    ("traffic/rv_loop", "As the car loop."),
+    ("traffic/semi_loop_2", "As the car loop."),
+    ("traffic/semi_loop_3", "As the car loop."),
+    ("traffic/tanker_loop", "As the car loop."),
+    ("traffic/car_hauler_loop", "As the car loop."),
+    ("traffic/motorcycle_loop_2", "As the car loop."),
+    (
+        "traffic/highway_bed",
+        "Distant freeway traffic: texture, not a decision.",
+    ),
+    (
+        "poi/facility_gate",
+        "Ambient bed for a place the game has already named.",
+    ),
+    (
+        "poi/rest_stop_night",
+        "Ambient bed for a place the game has already named.",
+    ),
+    (
+        "facility/dock_gate",
+        "Menu feedback at a facility, not a road cue.",
+    ),
+    (
+        "poi/dock_and_deliver",
+        "Menu feedback at a facility, not a road cue.",
+    ),
+];
+
+/// Cues the game plays once their recordings are in the sound pack, and
+/// stands a spoken line in for until then. They carry a decision, so they are
+/// taught the day they exist; the coverage test fails once the pack carries
+/// one of them, which is the reminder.
+pub const AWAITING_RECORDINGS: &[(&str, &str)] = &[(
+    "livestock/*",
+    "The cattle's footing behind the cab: settled, restless, scrambling, \
+     one down, and a hit against the gate.",
+)];
