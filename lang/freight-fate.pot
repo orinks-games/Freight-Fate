@@ -13013,10 +13013,6 @@ msgid "liquid food products"
 msgstr ""
 
 #: crates/ff-core/src/models/jobs/catalog.rs
-msgid "intermodal container chassis"
-msgstr ""
-
-#: crates/ff-core/src/models/jobs/catalog.rs
 msgid "48-foot turnpike doubles freight"
 msgstr ""
 
@@ -13746,28 +13742,22 @@ msgid ""
 "Freight Fate."
 msgstr ""
 
-#. placeholders: {reason}
-#. one sentence of a longer line
-#: crates/ff-core/src/models/profile/sealed.rs
-msgid "The career file could not be verified: {reason}."
-msgstr ""
-
-#. placeholders: {reason}
-#: crates/ff-core/src/models/profile/sealed.rs
-msgid ""
-"The career file could not be verified: {reason}. Under Online, restore a "
-"cloud backup."
-msgstr ""
-
-#. one sentence of a longer line
-#: crates/ff-core/src/models/profile/sealed.rs
-msgid "Under Online, restore a cloud backup."
-msgstr ""
-
 #: crates/ff-core/src/models/profile/sealed.rs
 msgid ""
 "The career file was left unchanged. Try again; if it still fails, use "
 "Report a problem."
+msgstr ""
+
+#: crates/ff-core/src/models/profile/sealed.rs
+msgid ""
+"This career was saved by version 1.9.5 or earlier, or was edited, and "
+"cannot be verified. Under Online, restore a cloud backup."
+msgstr ""
+
+#: crates/ff-core/src/models/profile/sealed.rs
+msgid ""
+"This career file does not match what the game saved and cannot be verified. "
+"Under Online, restore a cloud backup."
 msgstr ""
 
 #: crates/ff-core/src/models/profile/sealed.rs
@@ -49244,7 +49234,7 @@ msgid "Speak rivers and bridges: {on_off}"
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu/settings_items.rs
-msgid "Callouts crossing a named river or a big bridge."
+msgid "Callouts crossing a named river, lake or bay, or a big bridge."
 msgstr ""
 
 #. placeholders: {on_off}

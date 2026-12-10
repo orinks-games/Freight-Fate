@@ -166,11 +166,11 @@ impl Trip {
 
     /// The vehicle holding `lane_index` beside the truck, or None.
     ///
-    /// The window is the sideswipe test's, widened by `LANE_GAP_MARGIN_MI` at
+    /// The window is the mirror check's, widened by `LANE_GAP_MARGIN_MI` at
     /// both ends and swept `LANE_GAP_ACT_REAL_S` real seconds forward through
     /// the traffic's relative motion: whatever this call misses, the collision
-    /// check misses too, so "open" can never be the more optimistic of the two
-    /// answers -- not now, and not by the time the driver acting on it arrives
+    /// check (`vehicle_alongside_in`, a narrower window) misses too, so
+    /// "open" can never be the more optimistic of the two answers -- not now, and not by the time the driver acting on it arrives
     /// in the lane. One reading for the lane-gap cue, the L key, and the
     /// hazard call's named side.
     pub fn lane_blocker_at(&self, mile: Option<f64>, lane_index: i64) -> Option<&TrafficVehicle> {
@@ -189,6 +189,30 @@ impl Trip {
         // over in the left lane always is. Left out, the right lane read open
         // with a box truck alongside on the ramp (player report, 2026-10-13).
         in_lane(lane_index).or_else(|| (lane_index == 0).then(|| in_lane(-1)).flatten())
+    }
+
+    /// The vehicle a lane change arriving in `lane_index` now touches, or
+    /// None: [`TrafficManager::vehicle_alongside`] over the truck's own
+    /// length ([`Trip::truck_length_ft`]).
+    ///
+    /// [`TrafficManager::vehicle_alongside`]: crate::sim::traffic_manager::TrafficManager::vehicle_alongside
+    pub fn vehicle_alongside_in(&self, lane_index: i64) -> Option<&TrafficVehicle> {
+        self.traffic_manager.vehicle_alongside(
+            self.position_mi,
+            lane_index,
+            self.truck_length_ft() / 5280.0,
+        )
+    }
+
+    /// The truck on the road, front bumper to rear, feet: the hitched
+    /// trailer program's combination (a single, twin 28s or turnpike
+    /// doubles), or the tractor alone running bobtail.
+    pub fn truck_length_ft(&self) -> f64 {
+        if self.truck.trailer_attached {
+            self.truck.trailer_set.length_ft
+        } else {
+            crate::sim::cross_traffic::TRACTOR_LENGTH_FT
+        }
     }
 
     /// Which of the truck's neighbouring lanes a dodge can go into right

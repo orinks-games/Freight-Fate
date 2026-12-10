@@ -482,12 +482,16 @@ pub const LANDMARK_CATEGORIES: &[&str] = &[
     "national_forest",
     "mountain_pass",
     "river",
+    "water",
     "museum",
     "protected_area",
     "highway_marker",
     "billboard_sign",
     "village",
 ];
+
+/// Why water keeps a record with no line: see `Landmark::silent`.
+pub const WATER_SILENT: &[&str] = &["unnamed", "named_before", "enclosing", "within", "open_sea"];
 
 pub fn parse_landmark(
     raw: &Value,
@@ -497,7 +501,7 @@ pub fn parse_landmark(
 ) -> Result<Landmark, DataError> {
     let raw = object(raw, from_city, to_city, "landmark")?;
     let name = get_str(raw, "name");
-    if name.is_empty() {
+    if name.is_empty() && get_str(raw, "silent") != "unnamed" {
         return Err(DataError::value(format!(
             "{from_city} to {to_city} has a landmark without a name"
         )));
@@ -526,11 +530,43 @@ pub fn parse_landmark(
         )));
     }
     let spoken = get_str(raw, "spoken");
-    if spoken.is_empty() {
+    // Water whose name is not said (see `Landmark::silent`) still plays its
+    // sound, so it keeps its record with no line.
+    let silent = get_str(raw, "silent");
+    let is_water = matches!(category.as_str(), "river" | "water");
+    if !silent.is_empty() && !(is_water && WATER_SILENT.contains(&silent.as_str())) {
+        return Err(DataError::value(format!(
+            "{from_city} to {to_city} landmark {rname} has unknown silent reason {}",
+            py_repr_str(&silent)
+        )));
+    }
+    if spoken.is_empty() && silent.is_empty() {
         return Err(DataError::value(format!(
             "{from_city} to {to_city} landmark {rname} has no spoken line"
         )));
     }
+    let water = get_str(raw, "water");
+    if category == "water" && water.is_empty() {
+        return Err(DataError::value(format!(
+            "{from_city} to {to_city} landmark {rname} is water of no kind"
+        )));
+    }
+    let to_mi = if raw.contains_key("to_mi") {
+        let to_mi = get_float(raw, "to_mi", at_mi).map_err(|_| {
+            DataError::value(format!(
+                "{from_city} to {to_city} landmark {rname} has a non-numeric to_mi"
+            ))
+        })?;
+        if !is_water || to_mi < at_mi || to_mi > leg_miles + 0.05 {
+            return Err(DataError::value(format!(
+                "{from_city} to {to_city} landmark {rname} has a to_mi of {to_mi} \
+                 outside {at_mi} to the leg's end"
+            )));
+        }
+        to_mi.min(leg_miles)
+    } else {
+        at_mi
+    };
     if exposes_raw(&format!("{name} {spoken}")) {
         return Err(DataError::value(format!(
             "{from_city} to {to_city} landmark {rname} exposes raw OSM/source text"
@@ -571,6 +607,9 @@ pub fn parse_landmark(
         spoken,
         off_mi,
         directions,
+        to_mi,
+        water,
+        silent,
     })
 }
 
