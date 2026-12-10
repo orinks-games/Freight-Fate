@@ -219,6 +219,8 @@
 - **The chain-up assist and chain-law wait ignore the work day under Relaxed hours.** Relaxed never enforced it, but both stopped for it.
 - **Crossing into the US, hours readouts name the US rules when they decide.** They said "Canadian hours rules." over a US limit.
 - **Durations in hours readouts are translated whole.** Spanish no longer says "3 hours 20 minutos".
+- **Lumber and paper mills post loads again.** A load now goes to a town in reach that takes its freight.
+- **A dispatch board is empty only when no load can be built.** Docks and remote towns that showed "No jobs available" now post loads.
 - **White Pass is named on the Klondike Highway.** It is called near the summit, just before the border, in both directions.
 - **Two mountain passes the road never crosses are no longer called.** Pic de Melette in Quebec and Carlton Notch in Maine are removed.
 - **A lane change hits only a vehicle beside the truck.** Moving over a few hundred feet from a car is no longer a sideswipe.
