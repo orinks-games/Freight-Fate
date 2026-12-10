@@ -57,6 +57,7 @@ pub mod tilt_steering;
 pub mod timezones;
 pub mod touch_clutch;
 pub mod town_limits;
+pub mod town_pass;
 pub mod traffic_clock;
 pub mod traffic_manager;
 pub mod transmission;

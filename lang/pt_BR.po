@@ -17154,6 +17154,15 @@ msgstr ""
 msgid "this state"
 msgstr ""
 
+msgid "hold"
+msgstr ""
+
+msgid "slow"
+msgstr ""
+
+msgid "posted"
+msgstr ""
+
 msgid "closing on traffic"
 msgstr ""
 
@@ -44367,6 +44376,12 @@ msgstr ""
 msgid "Chill"
 msgstr ""
 
+msgid "Hold highway speed"
+msgstr ""
+
+msgid "Slow for towns"
+msgstr ""
+
 msgid "percentage only"
 msgstr "só a porcentagem"
 
@@ -44959,132 +44974,6 @@ msgstr "Voz da fala: {voice}"
 msgid "Which installed voice the game speaks with."
 msgstr "Qual voz instalada o jogo usa para falar."
 
-#. placeholders: {pace_label}
-msgid "Driving mode: {pace_label}"
-msgstr "Modo de condução: {pace_label}"
-
-msgid ""
-"How fast the clock runs and how hard the road pushes. Relaxed passes about "
-"ten minutes of road and clock each real minute, with more time to react to "
-"hazards, gentler damage and fatigue, and calmer speech. Standard keeps "
-"normal pressure at about twenty minutes each real minute. Real time keeps "
-"Standard's pressure and runs the clock at real speed, matched to this "
-"device's date and time. Switching never changes your hours of service or "
-"the time left on a delivery. You can also switch from the pause menu during "
-"a drive. The change starts when the truck next stops."
-msgstr ""
-"Quão rápido o relógio anda e quanto a estrada aperta. Tranquilo passa cerca "
-"de dez minutos de estrada e relógio a cada minuto real, com mais tempo para "
-"reagir a perigos, danos e cansaço mais leves e fala mais calma. Padrão "
-"mantém a pressão normal em cerca de vinte minutos a cada minuto real. Tempo "
-"real mantém a pressão do Padrão e faz o relógio andar em velocidade real, "
-"alinhado com a data e a hora deste aparelho. Trocar nunca muda suas horas "
-"de serviço nem o tempo que falta numa entrega. Você também pode trocar pelo "
-"menu de pausa durante uma viagem. A mudança começa na próxima vez que o "
-"caminhão parar."
-
-msgid ""
-"How fast the clock runs and how hard the road pushes. Relaxed passes about "
-"ten minutes of road and clock each real minute, with more time to react to "
-"hazards, gentler damage and fatigue, and calmer speech. Standard keeps "
-"normal pressure at about twenty minutes each real minute. Real time keeps "
-"Standard's pressure and runs the clock at real speed, matched to your "
-"computer's date and time. Switching never changes your hours of service or "
-"the time left on a delivery. You can also switch from the pause menu during "
-"a drive. The change starts when the truck next stops."
-msgstr ""
-"Quão rápido o relógio anda e quanto a estrada aperta. Tranquilo passa cerca "
-"de dez minutos de estrada e relógio a cada minuto real, com mais tempo para "
-"reagir a perigos, danos e cansaço mais leves e fala mais calma. Padrão "
-"mantém a pressão normal em cerca de vinte minutos a cada minuto real. Tempo "
-"real mantém a pressão do Padrão e faz o relógio andar em velocidade real, "
-"alinhado com a data e a hora do seu computador. Trocar nunca muda suas "
-"horas de serviço nem o tempo que falta numa entrega. Você também pode "
-"trocar pelo menu de pausa durante uma viagem. A mudança começa na próxima "
-"vez que o caminhão parar."
-
-#. placeholders: {driving_physics_label}
-msgid "Driving physics: {driving_physics_label}"
-msgstr ""
-
-msgid ""
-"Chill lets the truck and its freight take harder bends, stops and slick "
-"roads, and severe fatigue only warns you. Realistic is the full simulation."
-msgstr ""
-
-#. placeholders: {hos_label}
-msgid "Hours of service: {hos_label}"
-msgstr "Horas de serviço: {hos_label}"
-
-msgid ""
-"Relaxed: a daily driving limit, a 30-minute break and a nightly rest. Fines "
-"are lighter and inspections fewer. Realistic adds the work day and weekly "
-"hours, which a 34-hour restart resets. The limits follow the country you "
-"are driving in."
-msgstr ""
-"Tranquilo: um limite diário de direção, uma pausa de 30 minutos e um "
-"descanso noturno. As multas são mais leves e as fiscalizações, menos "
-"frequentes. Realista acrescenta a jornada de trabalho e as horas semanais, "
-"que um reinício de 34 horas zera. Os limites seguem o país onde você está "
-"dirigindo."
-
-#. placeholders: {road_hazards_label}
-msgid "Road hazards: {road_hazards_label}"
-msgstr ""
-
-msgid ""
-"Normal keeps standard random road hazards like debris, wildlife, and sudden "
-"obstructions ahead. Rare makes random road hazards much less frequent."
-msgstr ""
-
-#. placeholders: {else}
-msgid "Hours of service planning hints: {else}"
-msgstr "Dicas de planejamento das horas de serviço: {else}"
-
-msgid "Off"
-msgstr "Desligado"
-
-msgid "On"
-msgstr "Ligado"
-
-#. placeholders: {control_rest}
-msgid ""
-"Early advice to stop for a break or sleep while you still have time, plus "
-"the last stop you can legally reach. While rolling, {control_rest} plans "
-"the recommended stop, and pressing it again cancels. With Driving speech on "
-"Standard, one hint comes before the next hours warning. On Quiet or Urgent "
-"only, there is no hint. It also warns about chain laws. At the dispatch "
-"board, it warns when the load crosses a road that needs chains and the "
-"terminal garage can still sell you a set. On the road, it warns when a "
-"posted chain law covers your truck. It never buys anything. Hours warnings "
-"and readout keys work whether this is on or off."
-msgstr ""
-"Conselho antecipado para parar para uma pausa ou para dormir enquanto você "
-"ainda tem tempo, mais a última parada que você consegue alcançar dentro da "
-"lei. Em movimento, {control_rest} planeja a parada recomendada, e apertar "
-"de novo cancela. Com a fala na direção em padrão, vem uma dica antes do "
-"próximo aviso de horas. Em silenciosa ou só urgente, não há dica. Também "
-"avisa sobre leis de correntes. No quadro de fretes, avisa quando a carga "
-"passa por uma estrada que exige correntes e a oficina do terminal ainda "
-"pode vender um jogo para você. Na estrada, avisa quando uma lei de "
-"correntes sinalizada vale para o seu caminhão. Nunca compra nada. Avisos de "
-"horas e teclas de leitura funcionam com isto ligado ou desligado."
-
-#. one sentence of a longer line
-msgid "Hours warnings and readout keys work whether this is on or off."
-msgstr ""
-"Os avisos de horas e as teclas de leitura funcionam com isto ligado ou "
-"desligado."
-
-#. placeholders: {control_rest}
-#. one sentence of a longer line
-msgid ""
-"While rolling, {control_rest} plans the recommended stop, and pressing it "
-"again cancels."
-msgstr ""
-"Em movimento, {control_rest} planeja a parada recomendada, e apertar de "
-"novo cancela."
-
 #. placeholders: {else}
 msgid "Weather source: {else}"
 msgstr "Fonte do tempo: {else}"
@@ -45632,6 +45521,185 @@ msgstr ""
 "Mude qualquer controle de direção para outro botão do controle, sozinho ou "
 "com o right bumper segurado."
 
+msgid ""
+"Hold highway speed keeps the highway's limit through a town the route only "
+"passes. Slow for towns plays every posted limit. Real time always plays "
+"every posted limit."
+msgstr ""
+
+#. placeholders: {pace_label}
+msgid "Driving mode: {pace_label}"
+msgstr "Modo de condução: {pace_label}"
+
+msgid ""
+"How fast the clock runs and how hard the road pushes. Relaxed passes about "
+"ten minutes of road and clock each real minute, with more time to react to "
+"hazards, gentler damage and fatigue, and calmer speech. Standard keeps "
+"normal pressure at about twenty minutes each real minute. Real time keeps "
+"Standard's pressure and runs the clock at real speed, matched to this "
+"device's date and time. Switching never changes your hours of service or "
+"the time left on a delivery. You can also switch from the pause menu during "
+"a drive. The change starts when the truck next stops."
+msgstr ""
+"Quão rápido o relógio anda e quanto a estrada aperta. Tranquilo passa cerca "
+"de dez minutos de estrada e relógio a cada minuto real, com mais tempo para "
+"reagir a perigos, danos e cansaço mais leves e fala mais calma. Padrão "
+"mantém a pressão normal em cerca de vinte minutos a cada minuto real. Tempo "
+"real mantém a pressão do Padrão e faz o relógio andar em velocidade real, "
+"alinhado com a data e a hora deste aparelho. Trocar nunca muda suas horas "
+"de serviço nem o tempo que falta numa entrega. Você também pode trocar pelo "
+"menu de pausa durante uma viagem. A mudança começa na próxima vez que o "
+"caminhão parar."
+
+msgid ""
+"How fast the clock runs and how hard the road pushes. Relaxed passes about "
+"ten minutes of road and clock each real minute, with more time to react to "
+"hazards, gentler damage and fatigue, and calmer speech. Standard keeps "
+"normal pressure at about twenty minutes each real minute. Real time keeps "
+"Standard's pressure and runs the clock at real speed, matched to your "
+"computer's date and time. Switching never changes your hours of service or "
+"the time left on a delivery. You can also switch from the pause menu during "
+"a drive. The change starts when the truck next stops."
+msgstr ""
+"Quão rápido o relógio anda e quanto a estrada aperta. Tranquilo passa cerca "
+"de dez minutos de estrada e relógio a cada minuto real, com mais tempo para "
+"reagir a perigos, danos e cansaço mais leves e fala mais calma. Padrão "
+"mantém a pressão normal em cerca de vinte minutos a cada minuto real. Tempo "
+"real mantém a pressão do Padrão e faz o relógio andar em velocidade real, "
+"alinhado com a data e a hora do seu computador. Trocar nunca muda suas "
+"horas de serviço nem o tempo que falta numa entrega. Você também pode "
+"trocar pelo menu de pausa durante uma viagem. A mudança começa na próxima "
+"vez que o caminhão parar."
+
+#. placeholders: {towns_on_highway_label}
+msgid "Towns on the highway: {towns_on_highway_label}"
+msgstr ""
+
+#. placeholders: {driving_physics_label}
+msgid "Driving physics: {driving_physics_label}"
+msgstr ""
+
+msgid ""
+"Chill lets the truck and its freight take harder bends, stops and slick "
+"roads, and severe fatigue only warns you. Realistic is the full simulation."
+msgstr ""
+
+#. placeholders: {hos_label}
+msgid "Hours of service: {hos_label}"
+msgstr "Horas de serviço: {hos_label}"
+
+msgid ""
+"Relaxed: a daily driving limit, a 30-minute break and a nightly rest. Fines "
+"are lighter and inspections fewer. Realistic adds the work day and weekly "
+"hours, which a 34-hour restart resets. The limits follow the country you "
+"are driving in."
+msgstr ""
+"Tranquilo: um limite diário de direção, uma pausa de 30 minutos e um "
+"descanso noturno. As multas são mais leves e as fiscalizações, menos "
+"frequentes. Realista acrescenta a jornada de trabalho e as horas semanais, "
+"que um reinício de 34 horas zera. Os limites seguem o país onde você está "
+"dirigindo."
+
+#. placeholders: {road_hazards_label}
+msgid "Road hazards: {road_hazards_label}"
+msgstr ""
+
+msgid ""
+"Normal keeps standard random road hazards like debris, wildlife, and sudden "
+"obstructions ahead. Rare makes random road hazards much less frequent."
+msgstr ""
+
+#. placeholders: {else}
+msgid "Hours of service planning hints: {else}"
+msgstr "Dicas de planejamento das horas de serviço: {else}"
+
+msgid "Off"
+msgstr "Desligado"
+
+msgid "On"
+msgstr "Ligado"
+
+#. one sentence of a longer line
+msgid ""
+"At the dispatch board, it warns when the load crosses a road that needs "
+"chains and the terminal garage can still sell you a set."
+msgstr ""
+"No quadro de fretes, avisa quando a carga passa por uma estrada que exige "
+"correntes e a oficina do terminal ainda pode vender um jogo para você."
+
+#. one sentence of a longer line
+msgid ""
+"Early advice to stop for a break or sleep while you still have time, plus "
+"the last stop you can legally reach."
+msgstr ""
+"Conselho antecipado para parar para uma pausa ou para dormir enquanto você "
+"ainda tem tempo, mais a última parada que você consegue alcançar dentro da "
+"lei."
+
+#. placeholders: {control_rest}
+msgid ""
+"Early advice to stop for a break or sleep while you still have time, plus "
+"the last stop you can legally reach. While rolling, {control_rest} plans "
+"the recommended stop, and pressing it again cancels. With Driving speech on "
+"Standard, one hint comes before the next hours warning. On Quiet or Urgent "
+"only, there is no hint. It also warns about chain laws. At the dispatch "
+"board, it warns when the load crosses a road that needs chains and the "
+"terminal garage can still sell you a set. On the road, it warns when a "
+"posted chain law covers your truck. It never buys anything. Hours warnings "
+"and readout keys work whether this is on or off."
+msgstr ""
+"Conselho antecipado para parar para uma pausa ou para dormir enquanto você "
+"ainda tem tempo, mais a última parada que você consegue alcançar dentro da "
+"lei. Em movimento, {control_rest} planeja a parada recomendada, e apertar "
+"de novo cancela. Com a fala na direção em padrão, vem uma dica antes do "
+"próximo aviso de horas. Em silenciosa ou só urgente, não há dica. Também "
+"avisa sobre leis de correntes. No quadro de fretes, avisa quando a carga "
+"passa por uma estrada que exige correntes e a oficina do terminal ainda "
+"pode vender um jogo para você. Na estrada, avisa quando uma lei de "
+"correntes sinalizada vale para o seu caminhão. Nunca compra nada. Avisos de "
+"horas e teclas de leitura funcionam com isto ligado ou desligado."
+
+#. one sentence of a longer line
+msgid "Hours warnings and readout keys work whether this is on or off."
+msgstr ""
+"Os avisos de horas e as teclas de leitura funcionam com isto ligado ou "
+"desligado."
+
+#. one sentence of a longer line
+msgid "It also warns about chain laws."
+msgstr "Também avisa sobre leis de correntes."
+
+#. one sentence of a longer line
+msgid "It never buys anything."
+msgstr "Nunca compra nada."
+
+#. one sentence of a longer line
+msgid "On Quiet or Urgent only, there is no hint."
+msgstr "Em silenciosa ou só urgente, não há dica."
+
+#. one sentence of a longer line
+msgid "On the road, it warns when a posted chain law covers your truck."
+msgstr ""
+"Na estrada, avisa quando uma lei de correntes sinalizada vale para o seu "
+"caminhão."
+
+#. placeholders: {control_rest}
+#. one sentence of a longer line
+msgid ""
+"While rolling, {control_rest} plans the recommended stop, and pressing it "
+"again cancels."
+msgstr ""
+"Em movimento, {control_rest} planeja a parada recomendada, e apertar de "
+"novo cancela."
+
+#. one sentence of a longer line
+msgid ""
+"With Driving speech on Standard, one hint comes before the next hours "
+"warning."
+msgstr ""
+"Com a fala na direção em padrão, vem uma dica antes do próximo aviso de "
+"horas."
+
 #. placeholders: {_}
 msgid "Update channel: {_}"
 msgstr "Canal de atualização: {_}"
@@ -45991,25 +46059,8 @@ msgstr ""
 "faixa."
 
 #. one sentence of a longer line
-msgid ""
-"At the dispatch board, it warns when the load crosses a road that needs "
-"chains and the terminal garage can still sell you a set."
-msgstr ""
-"No quadro de fretes, avisa quando a carga passa por uma estrada que exige "
-"correntes e a oficina do terminal ainda pode vender um jogo para você."
-
-#. one sentence of a longer line
 msgid "Do it again to cancel."
 msgstr "Faça de novo para cancelar."
-
-#. one sentence of a longer line
-msgid ""
-"Early advice to stop for a break or sleep while you still have time, plus "
-"the last stop you can legally reach."
-msgstr ""
-"Conselho antecipado para parar para uma pausa ou para dormir enquanto você "
-"ainda tem tempo, mais a última parada que você consegue alcançar dentro da "
-"lei."
 
 #. placeholders: {rest}
 msgid ""
@@ -46038,32 +46089,6 @@ msgstr ""
 msgid "Hours warnings and readouts work whether this is on or off."
 msgstr ""
 "Os avisos de horas e as leituras funcionam com isto ligado ou desligado."
-
-#. one sentence of a longer line
-msgid "It also warns about chain laws."
-msgstr "Também avisa sobre leis de correntes."
-
-#. one sentence of a longer line
-msgid "It never buys anything."
-msgstr "Nunca compra nada."
-
-#. one sentence of a longer line
-msgid "On Quiet or Urgent only, there is no hint."
-msgstr "Em silenciosa ou só urgente, não há dica."
-
-#. one sentence of a longer line
-msgid "On the road, it warns when a posted chain law covers your truck."
-msgstr ""
-"Na estrada, avisa quando uma lei de correntes sinalizada vale para o seu "
-"caminhão."
-
-#. one sentence of a longer line
-msgid ""
-"With Driving speech on Standard, one hint comes before the next hours "
-"warning."
-msgstr ""
-"Com a fala na direção em padrão, vem uma dica antes do próximo aviso de "
-"horas."
 
 #. placeholders: {rest}
 #. one sentence of a longer line

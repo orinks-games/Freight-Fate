@@ -15586,6 +15586,15 @@ msgstr ""
 msgid "this state"
 msgstr ""
 
+msgid "hold"
+msgstr ""
+
+msgid "slow"
+msgstr ""
+
+msgid "posted"
+msgstr ""
+
 msgid "closing on traffic"
 msgstr ""
 
@@ -40601,6 +40610,12 @@ msgstr ""
 msgid "Chill"
 msgstr ""
 
+msgid "Hold highway speed"
+msgstr ""
+
+msgid "Slow for towns"
+msgstr ""
+
 msgid "percentage only"
 msgstr "パーセントのみ"
 
@@ -41119,110 +41134,6 @@ msgstr "読み上げの声：{voice}"
 msgid "Which installed voice the game speaks with."
 msgstr "ゲームが話すのに使う、インストール済みの声です。"
 
-#. placeholders: {pace_label}
-msgid "Driving mode: {pace_label}"
-msgstr "運転モード：{pace_label}"
-
-msgid ""
-"How fast the clock runs and how hard the road pushes. Relaxed passes about "
-"ten minutes of road and clock each real minute, with more time to react to "
-"hazards, gentler damage and fatigue, and calmer speech. Standard keeps "
-"normal pressure at about twenty minutes each real minute. Real time keeps "
-"Standard's pressure and runs the clock at real speed, matched to this "
-"device's date and time. Switching never changes your hours of service or "
-"the time left on a delivery. You can also switch from the pause menu during "
-"a drive. The change starts when the truck next stops."
-msgstr ""
-"時計の進む速さと、道路の厳しさです。ゆったりは、現実の1分で道路と時計が約10分進み、危険に反応する時間が長く、損傷と疲労がゆるやかで、読み上げも落ち着"
-"いています。標準は、現実の1分で約20分の普通の厳しさです。リアルタイムは標準の厳しさのまま、時計を現実の速さで進め、この端末の日付と時刻に合わせます。"
-"切り替えても、運転時間規制の時間や配送の残り時間は変わりません。運転中にポーズメニューからも切り替えられます。変更は、次にトラックが止まったときから始ま"
-"ります。"
-
-msgid ""
-"How fast the clock runs and how hard the road pushes. Relaxed passes about "
-"ten minutes of road and clock each real minute, with more time to react to "
-"hazards, gentler damage and fatigue, and calmer speech. Standard keeps "
-"normal pressure at about twenty minutes each real minute. Real time keeps "
-"Standard's pressure and runs the clock at real speed, matched to your "
-"computer's date and time. Switching never changes your hours of service or "
-"the time left on a delivery. You can also switch from the pause menu during "
-"a drive. The change starts when the truck next stops."
-msgstr ""
-"時計の進む速さと、道路の厳しさです。ゆったりは、現実の1分で道路と時計が約10分進み、危険に反応する時間が長く、損傷と疲労がゆるやかで、読み上げも落ち着"
-"いています。標準は、現実の1分で約20分の普通の厳しさです。リアルタイムは標準の厳しさのまま、時計を現実の速さで進め、コンピューターの日付と時刻に合わせ"
-"ます。切り替えても、運転時間規制の時間や配送の残り時間は変わりません。運転中にポーズメニューからも切り替えられます。変更は、次にトラックが止まったときか"
-"ら始まります。"
-
-#. placeholders: {driving_physics_label}
-msgid "Driving physics: {driving_physics_label}"
-msgstr ""
-
-msgid ""
-"Chill lets the truck and its freight take harder bends, stops and slick "
-"roads, and severe fatigue only warns you. Realistic is the full simulation."
-msgstr ""
-
-#. placeholders: {hos_label}
-msgid "Hours of service: {hos_label}"
-msgstr "運転時間規制：{hos_label}"
-
-msgid ""
-"Relaxed: a daily driving limit, a 30-minute break and a nightly rest. Fines "
-"are lighter and inspections fewer. Realistic adds the work day and weekly "
-"hours, which a 34-hour restart resets. The limits follow the country you "
-"are driving in."
-msgstr ""
-"ゆったり：1日の運転上限、30分休憩、夜の休息。罰金は軽く、検査は少なめです。リアルでは勤務日と週間時間が加わり、34時間リスタートでリセットされます。"
-"上限は走行中の国の規則に従います。"
-
-#. placeholders: {road_hazards_label}
-msgid "Road hazards: {road_hazards_label}"
-msgstr ""
-
-msgid ""
-"Normal keeps standard random road hazards like debris, wildlife, and sudden "
-"obstructions ahead. Rare makes random road hazards much less frequent."
-msgstr ""
-
-#. placeholders: {else}
-msgid "Hours of service planning hints: {else}"
-msgstr "運転時間規制の計画ヒント：{else}"
-
-msgid "Off"
-msgstr "オフ"
-
-msgid "On"
-msgstr "オン"
-
-#. placeholders: {control_rest}
-msgid ""
-"Early advice to stop for a break or sleep while you still have time, plus "
-"the last stop you can legally reach. While rolling, {control_rest} plans "
-"the recommended stop, and pressing it again cancels. With Driving speech on "
-"Standard, one hint comes before the next hours warning. On Quiet or Urgent "
-"only, there is no hint. It also warns about chain laws. At the dispatch "
-"board, it warns when the load crosses a road that needs chains and the "
-"terminal garage can still sell you a set. On the road, it warns when a "
-"posted chain law covers your truck. It never buys anything. Hours warnings "
-"and readout keys work whether this is on or off."
-msgstr ""
-"時間に余裕があるうちに休憩か睡眠をとるよう早めに勧め、法律の範囲で着ける最後の停車地も伝えます。走行中は{control_rest}で推奨の停車地を計画"
-"し、もう一度押すと取り消します。運転中の読み上げが標準のときは、次の時間の警告の前にヒントが一回あります。控えめか緊急のみでは、ヒントはありません。チェ"
-"ーン規制についても知らせます。配車ボードでは、積み荷がチェーンの必要な道路を通り、ターミナルのガレージでまだチェーンを買えるときに知らせます。道路では、"
-"掲示されたチェーン規制が自分のトラックに当てはまるときに知らせます。何かを買うことはありません。時間の警告と読み取りキーは、この設定がオンでもオフでも使"
-"えます。"
-
-#. one sentence of a longer line
-msgid "Hours warnings and readout keys work whether this is on or off."
-msgstr "運転時間の警告と読み上げキーは、これがオンでもオフでも使えます。"
-
-#. placeholders: {control_rest}
-#. one sentence of a longer line
-msgid ""
-"While rolling, {control_rest} plans the recommended stop, and pressing it "
-"again cancels."
-msgstr "走行中は{control_rest}で推奨の停車地を計画し、もう一度押すと取り消します。"
-
 #. placeholders: {else}
 msgid "Weather source: {else}"
 msgstr "天気の情報源：{else}"
@@ -41702,6 +41613,154 @@ msgid ""
 "bumper held."
 msgstr "運転の操作を、別のボタン単体か、right bumper を押さえながらのボタンに変えます。"
 
+msgid ""
+"Hold highway speed keeps the highway's limit through a town the route only "
+"passes. Slow for towns plays every posted limit. Real time always plays "
+"every posted limit."
+msgstr ""
+
+#. placeholders: {pace_label}
+msgid "Driving mode: {pace_label}"
+msgstr "運転モード：{pace_label}"
+
+msgid ""
+"How fast the clock runs and how hard the road pushes. Relaxed passes about "
+"ten minutes of road and clock each real minute, with more time to react to "
+"hazards, gentler damage and fatigue, and calmer speech. Standard keeps "
+"normal pressure at about twenty minutes each real minute. Real time keeps "
+"Standard's pressure and runs the clock at real speed, matched to this "
+"device's date and time. Switching never changes your hours of service or "
+"the time left on a delivery. You can also switch from the pause menu during "
+"a drive. The change starts when the truck next stops."
+msgstr ""
+"時計の進む速さと、道路の厳しさです。ゆったりは、現実の1分で道路と時計が約10分進み、危険に反応する時間が長く、損傷と疲労がゆるやかで、読み上げも落ち着"
+"いています。標準は、現実の1分で約20分の普通の厳しさです。リアルタイムは標準の厳しさのまま、時計を現実の速さで進め、この端末の日付と時刻に合わせます。"
+"切り替えても、運転時間規制の時間や配送の残り時間は変わりません。運転中にポーズメニューからも切り替えられます。変更は、次にトラックが止まったときから始ま"
+"ります。"
+
+msgid ""
+"How fast the clock runs and how hard the road pushes. Relaxed passes about "
+"ten minutes of road and clock each real minute, with more time to react to "
+"hazards, gentler damage and fatigue, and calmer speech. Standard keeps "
+"normal pressure at about twenty minutes each real minute. Real time keeps "
+"Standard's pressure and runs the clock at real speed, matched to your "
+"computer's date and time. Switching never changes your hours of service or "
+"the time left on a delivery. You can also switch from the pause menu during "
+"a drive. The change starts when the truck next stops."
+msgstr ""
+"時計の進む速さと、道路の厳しさです。ゆったりは、現実の1分で道路と時計が約10分進み、危険に反応する時間が長く、損傷と疲労がゆるやかで、読み上げも落ち着"
+"いています。標準は、現実の1分で約20分の普通の厳しさです。リアルタイムは標準の厳しさのまま、時計を現実の速さで進め、コンピューターの日付と時刻に合わせ"
+"ます。切り替えても、運転時間規制の時間や配送の残り時間は変わりません。運転中にポーズメニューからも切り替えられます。変更は、次にトラックが止まったときか"
+"ら始まります。"
+
+#. placeholders: {towns_on_highway_label}
+msgid "Towns on the highway: {towns_on_highway_label}"
+msgstr ""
+
+#. placeholders: {driving_physics_label}
+msgid "Driving physics: {driving_physics_label}"
+msgstr ""
+
+msgid ""
+"Chill lets the truck and its freight take harder bends, stops and slick "
+"roads, and severe fatigue only warns you. Realistic is the full simulation."
+msgstr ""
+
+#. placeholders: {hos_label}
+msgid "Hours of service: {hos_label}"
+msgstr "運転時間規制：{hos_label}"
+
+msgid ""
+"Relaxed: a daily driving limit, a 30-minute break and a nightly rest. Fines "
+"are lighter and inspections fewer. Realistic adds the work day and weekly "
+"hours, which a 34-hour restart resets. The limits follow the country you "
+"are driving in."
+msgstr ""
+"ゆったり：1日の運転上限、30分休憩、夜の休息。罰金は軽く、検査は少なめです。リアルでは勤務日と週間時間が加わり、34時間リスタートでリセットされます。"
+"上限は走行中の国の規則に従います。"
+
+#. placeholders: {road_hazards_label}
+msgid "Road hazards: {road_hazards_label}"
+msgstr ""
+
+msgid ""
+"Normal keeps standard random road hazards like debris, wildlife, and sudden "
+"obstructions ahead. Rare makes random road hazards much less frequent."
+msgstr ""
+
+#. placeholders: {else}
+msgid "Hours of service planning hints: {else}"
+msgstr "運転時間規制の計画ヒント：{else}"
+
+msgid "Off"
+msgstr "オフ"
+
+msgid "On"
+msgstr "オン"
+
+#. one sentence of a longer line
+msgid ""
+"At the dispatch board, it warns when the load crosses a road that needs "
+"chains and the terminal garage can still sell you a set."
+msgstr "配車ボードでは、積み荷がチェーンの必要な道路を通り、ターミナルのガレージでまだチェーンを買えるときに知らせます。"
+
+#. one sentence of a longer line
+msgid ""
+"Early advice to stop for a break or sleep while you still have time, plus "
+"the last stop you can legally reach."
+msgstr "時間に余裕があるうちに休憩か睡眠をとるよう早めに勧め、法律の範囲で着ける最後の停車地も伝えます。"
+
+#. placeholders: {control_rest}
+msgid ""
+"Early advice to stop for a break or sleep while you still have time, plus "
+"the last stop you can legally reach. While rolling, {control_rest} plans "
+"the recommended stop, and pressing it again cancels. With Driving speech on "
+"Standard, one hint comes before the next hours warning. On Quiet or Urgent "
+"only, there is no hint. It also warns about chain laws. At the dispatch "
+"board, it warns when the load crosses a road that needs chains and the "
+"terminal garage can still sell you a set. On the road, it warns when a "
+"posted chain law covers your truck. It never buys anything. Hours warnings "
+"and readout keys work whether this is on or off."
+msgstr ""
+"時間に余裕があるうちに休憩か睡眠をとるよう早めに勧め、法律の範囲で着ける最後の停車地も伝えます。走行中は{control_rest}で推奨の停車地を計画"
+"し、もう一度押すと取り消します。運転中の読み上げが標準のときは、次の時間の警告の前にヒントが一回あります。控えめか緊急のみでは、ヒントはありません。チェ"
+"ーン規制についても知らせます。配車ボードでは、積み荷がチェーンの必要な道路を通り、ターミナルのガレージでまだチェーンを買えるときに知らせます。道路では、"
+"掲示されたチェーン規制が自分のトラックに当てはまるときに知らせます。何かを買うことはありません。時間の警告と読み取りキーは、この設定がオンでもオフでも使"
+"えます。"
+
+#. one sentence of a longer line
+msgid "Hours warnings and readout keys work whether this is on or off."
+msgstr "運転時間の警告と読み上げキーは、これがオンでもオフでも使えます。"
+
+#. one sentence of a longer line
+msgid "It also warns about chain laws."
+msgstr "チェーン規制についても知らせます。"
+
+#. one sentence of a longer line
+msgid "It never buys anything."
+msgstr "何かを買うことはありません。"
+
+#. one sentence of a longer line
+msgid "On Quiet or Urgent only, there is no hint."
+msgstr "控えめか緊急のみでは、ヒントはありません。"
+
+#. one sentence of a longer line
+msgid "On the road, it warns when a posted chain law covers your truck."
+msgstr "道路では、掲示されたチェーン規制が自分のトラックに当てはまるときに知らせます。"
+
+#. placeholders: {control_rest}
+#. one sentence of a longer line
+msgid ""
+"While rolling, {control_rest} plans the recommended stop, and pressing it "
+"again cancels."
+msgstr "走行中は{control_rest}で推奨の停車地を計画し、もう一度押すと取り消します。"
+
+#. one sentence of a longer line
+msgid ""
+"With Driving speech on Standard, one hint comes before the next hours "
+"warning."
+msgstr "運転中の読み上げが標準のときは、次の時間の警告の前にヒントが一回あります。"
+
 #. placeholders: {_}
 msgid "Update channel: {_}"
 msgstr "アップデートのチャンネル：{_}"
@@ -41994,20 +42053,8 @@ msgid "On full, flick left or right to change lanes."
 msgstr "フルのときは、左右にフリックすると車線を変えます。"
 
 #. one sentence of a longer line
-msgid ""
-"At the dispatch board, it warns when the load crosses a road that needs "
-"chains and the terminal garage can still sell you a set."
-msgstr "配車ボードでは、積み荷がチェーンの必要な道路を通り、ターミナルのガレージでまだチェーンを買えるときに知らせます。"
-
-#. one sentence of a longer line
 msgid "Do it again to cancel."
 msgstr "もう一度行うと取り消します。"
-
-#. one sentence of a longer line
-msgid ""
-"Early advice to stop for a break or sleep while you still have time, plus "
-"the last stop you can legally reach."
-msgstr "時間に余裕があるうちに休憩か睡眠をとるよう早めに勧め、法律の範囲で着ける最後の停車地も伝えます。"
 
 #. placeholders: {rest}
 msgid ""
@@ -42029,28 +42076,6 @@ msgstr ""
 #. one sentence of a longer line
 msgid "Hours warnings and readouts work whether this is on or off."
 msgstr "運転時間の警告と読み上げは、これがオンでもオフでも使えます。"
-
-#. one sentence of a longer line
-msgid "It also warns about chain laws."
-msgstr "チェーン規制についても知らせます。"
-
-#. one sentence of a longer line
-msgid "It never buys anything."
-msgstr "何かを買うことはありません。"
-
-#. one sentence of a longer line
-msgid "On Quiet or Urgent only, there is no hint."
-msgstr "控えめか緊急のみでは、ヒントはありません。"
-
-#. one sentence of a longer line
-msgid "On the road, it warns when a posted chain law covers your truck."
-msgstr "道路では、掲示されたチェーン規制が自分のトラックに当てはまるときに知らせます。"
-
-#. one sentence of a longer line
-msgid ""
-"With Driving speech on Standard, one hint comes before the next hours "
-"warning."
-msgstr "運転中の読み上げが標準のときは、次の時間の警告の前にヒントが一回あります。"
 
 #. placeholders: {rest}
 #. one sentence of a longer line

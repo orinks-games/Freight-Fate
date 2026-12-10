@@ -42,6 +42,7 @@ mod rivers;
 mod stray_postings;
 mod streets;
 mod through_towns;
+mod town_passes;
 mod update;
 mod zones;
 pub use zones::keep_exits_open;
@@ -53,6 +54,7 @@ pub use streets::{
     STOP_STREET_ZONE, STREET_ZONE, YARD_ZONE,
 };
 pub use through_towns::is_town_bend;
+pub use town_passes::{TownRunJudged, TownRunVerdict};
 
 /// A stop is announced ("stop ahead") when it first comes within this many
 /// miles ahead; `restore` seeds this SAME window as already-announced so a
@@ -188,6 +190,10 @@ pub struct TripOptions {
     pub road_stop: bool,
     /// The world the route names its cities in; the session world when None.
     pub world: Option<&'static World>,
+    /// Towns on the highway. Slow for towns by default, so a trip reads
+    /// every posted limit unless it asks; the game passes the player's
+    /// setting (`sim::town_pass`).
+    pub towns_on_highway: crate::sim::town_pass::TownsOnHighway,
 }
 
 impl Default for TripOptions {
@@ -210,6 +216,7 @@ impl Default for TripOptions {
             outbound: false,
             road_stop: false,
             world: None,
+            towns_on_highway: crate::sim::town_pass::TownsOnHighway::Slow,
         }
     }
 }
@@ -353,6 +360,9 @@ pub struct Trip {
     /// the receiver's exit and past the origin's on-ramp: the truck is on
     /// the Interstate there. See `sim::through_town`.
     pub through_towns: Vec<crate::sim::through_town::ThroughTown>,
+    /// Whether passed towns are held at highway speed: the setting and the
+    /// driving mode in force. See `sim::town_pass`.
+    pub town_pass: crate::sim::town_pass::TownPass,
     /// True while the player is on an exit ramp that ends in a light or a
     /// stop sign; pins the clock to real time.
     pub controlled_ramp: bool,
@@ -538,6 +548,7 @@ impl Trip {
             weather_refresh_issue_announced: false,
             windshield_clarity: 1.0,
             time_scale: opts.time_scale,
+            town_pass: crate::sim::town_pass::TownPass::new(opts.towns_on_highway, opts.time_scale),
             hazard_scale,
             start_hour,
             career_hours: opts.career_hours,

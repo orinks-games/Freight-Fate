@@ -3,6 +3,7 @@
 //! `_speech_control_specs`, `_driving_assist_specs` in `main_menu.py`).
 
 mod controls;
+mod difficulty;
 pub(super) use controls::{row_key, ControlsHardware};
 mod dynamic;
 mod radio_stations;
@@ -18,8 +19,8 @@ use ff_core::units::UnitsMode;
 use super::settings::{Adjust, SettingsCategoryState};
 use super::settings_actions::{
     acc_gap_label, assist_preset_label, backup_announcements_label, cue_loudness_label,
-    descent_level_label, driving_physics_label, hos_label, lane_keeping_label, language_label,
-    output_label, pace_label, road_hazards_label, score_display_label, update_channel,
+    descent_level_label, lane_keeping_label, language_label, output_label, score_display_label,
+    update_channel,
 };
 use super::speech_voices::{
     event_voice_help, event_voice_label, main_voice_label, speech_voice_label,
@@ -487,13 +488,7 @@ impl SettingsCategoryState {
                 .into_iter()
                 .map(|spec| spec.action)
                 .collect(),
-            "difficulty" => vec![
-                adjust(|s, ctx, d| s.cycle_pace(ctx, d)),
-                adjust(|s, ctx, d| s.cycle_driving_physics(ctx, d)),
-                adjust(|s, ctx, d| s.cycle_hos(ctx, d)),
-                adjust(|s, ctx, d| s.cycle_road_hazards(ctx, d)),
-                adjust(|s, ctx, d| s.toggle_hos_planning_hints(ctx, d)),
-            ],
+            "difficulty" => difficulty::difficulty_actions(),
             "world" => vec![
                 adjust(|s, ctx, d| s.toggle_real_weather(ctx, d)),
                 adjust(|s, ctx, d| s.toggle_real_traffic(ctx, d)),
@@ -584,85 +579,7 @@ impl SettingsCategoryState {
     pub(super) fn category_items(&self, ctx: &GameContext) -> Vec<Row> {
         match self.category.as_str() {
             "assistance" => self.assistance_items(),
-            "difficulty" => vec![
-                row(
-                    dyn_label(|s| format!("Driving mode: {}", pace_label(s))),
-                    adjust(|s, ctx, d| s.cycle_pace(ctx, d)),
-                    if crate::device::phone() {
-                        "How fast the clock runs and how hard the road pushes. \
-                     Relaxed passes about ten minutes of road and clock each \
-                     real minute, with more time to react to hazards, gentler \
-                     damage and fatigue, and calmer speech. Standard keeps \
-                     normal pressure at about twenty minutes each real minute. \
-                     Real time keeps Standard's pressure and runs the clock at \
-                     real speed, matched to this device's date and time. \
-                     Switching never changes your hours of service or the time \
-                     left on a delivery. You can also switch from the pause \
-                     menu during a drive. The change starts when the truck next stops."
-                    } else {
-                        "How fast the clock runs and how hard the road pushes. \
-                     Relaxed passes about ten minutes of road and clock each \
-                     real minute, with more time to react to hazards, gentler \
-                     damage and fatigue, and calmer speech. Standard keeps \
-                     normal pressure at about twenty minutes each real minute. \
-                     Real time keeps Standard's pressure and runs the clock at \
-                     real speed, matched to your computer's date and time. \
-                     Switching never changes your hours of service or the time \
-                     left on a delivery. You can also switch from the pause \
-                     menu during a drive. The change starts when the truck next stops."
-                    },
-                ),
-                row(
-                    dyn_label(|s| format!("Driving physics: {}", driving_physics_label(s))),
-                    adjust(|s, ctx, d| s.cycle_driving_physics(ctx, d)),
-                    "Chill lets the truck and its freight take harder bends, stops and slick \
-                     roads, and severe fatigue only warns you. Realistic is the full simulation.",
-                ),
-                row(
-                    dyn_label(|s| format!("Hours of service: {}", hos_label(s))),
-                    adjust(|s, ctx, d| s.cycle_hos(ctx, d)),
-                    "Relaxed: a daily driving limit, a 30-minute break and a nightly rest. \
-                     Fines are lighter and inspections fewer. Realistic adds the work day and \
-                     weekly hours, which a 34-hour restart resets. The limits follow the country \
-                     you are driving in.",
-                ),
-                row(
-                    dyn_label(|s| format!("Road hazards: {}", road_hazards_label(s))),
-                    adjust(|s, ctx, d| s.cycle_road_hazards(ctx, d)),
-                    "Normal keeps standard random road hazards like debris, wildlife, and \
-                     sudden obstructions ahead. Rare makes random road hazards much less \
-                     frequent.",
-                ),
-                touch_help::with_touch(
-                    row(
-                        dyn_label(|s| {
-                            format!(
-                                "Hours of service planning hints: {}",
-                                if s.hos_planning_hints { "On" } else { "Off" }
-                            )
-                        }),
-                        adjust(|s, ctx, d| s.toggle_hos_planning_hints(ctx, d)),
-                        "Early advice to stop for a break or sleep while you still have time, \
-                     plus the last stop you can legally reach. While rolling, {{rest}} \
-                     plans the recommended stop, and pressing it again cancels. With \
-                     Driving speech on Standard, one hint comes before the next hours \
-                     warning. On Quiet or Urgent only, there is no hint. It also warns \
-                     about chain laws. At the dispatch board, it warns when the load \
-                     crosses a road that needs chains and the terminal garage can still \
-                     sell you a set. On the road, it warns when a posted chain law covers \
-                     your truck. It never buys anything. Hours warnings and readout keys \
-                     work whether this is on or off.",
-                    ),
-                    touch_help::hos_hints,
-                ),
-                // The overspeed warning no longer has a row. It armed at the
-                // same 5-over pace predictive cruise itself holds, so it
-                // chimed at drivers for a speed the truck picked, and the
-                // setting existed to switch that off. It now arms above
-                // cruise's pace and below the enforcement leeway, which
-                // leaves nothing worth turning off.
-                back_row(),
-            ],
+            "difficulty" => difficulty::difficulty_rows(),
             "world" => vec![
                 row(
                     dyn_label(|s| {

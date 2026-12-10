@@ -448,6 +448,9 @@ impl Settings {
         if !DRIVING_PHYSICS_MODES.contains(&s.driving_physics.as_str()) {
             s.driving_physics = "chill".to_string();
         }
+        if !crate::sim::town_pass::TOWNS_ON_HIGHWAY_MODES.contains(&s.towns_on_highway.as_str()) {
+            s.towns_on_highway = "hold".to_string();
+        }
         // Realistic pacing is no longer offered. A save that chose it lands
         // on standard rather than keeping a value the row cannot show, and
         // arms the notice: the game clock now runs at half the rate this

@@ -17237,6 +17237,15 @@ msgstr ""
 msgid "this state"
 msgstr ""
 
+msgid "hold"
+msgstr ""
+
+msgid "slow"
+msgstr ""
+
+msgid "posted"
+msgstr ""
+
 msgid "closing on traffic"
 msgstr ""
 
@@ -44214,6 +44223,12 @@ msgstr ""
 msgid "Chill"
 msgstr ""
 
+msgid "Hold highway speed"
+msgstr ""
+
+msgid "Slow for towns"
+msgstr ""
+
 msgid "percentage only"
 msgstr "chỉ phần trăm"
 
@@ -44803,132 +44818,6 @@ msgstr "Giọng đọc: {voice}"
 msgid "Which installed voice the game speaks with."
 msgstr "Chọn giọng đọc đã cài trên máy mà game sẽ sử dụng."
 
-#. placeholders: {pace_label}
-msgid "Driving mode: {pace_label}"
-msgstr "Nhịp độ chạy: {pace_label}"
-
-msgid ""
-"How fast the clock runs and how hard the road pushes. Relaxed passes about "
-"ten minutes of road and clock each real minute, with more time to react to "
-"hazards, gentler damage and fatigue, and calmer speech. Standard keeps "
-"normal pressure at about twenty minutes each real minute. Real time keeps "
-"Standard's pressure and runs the clock at real speed, matched to this "
-"device's date and time. Switching never changes your hours of service or "
-"the time left on a delivery. You can also switch from the pause menu during "
-"a drive. The change starts when the truck next stops."
-msgstr ""
-"Tốc độ trôi thời gian và mức áp lực trên đường. Thư thả trôi khoảng mười "
-"phút đường và đồng hồ cho mỗi phút ngoài đời, cho bạn nhiều thời gian xử lý "
-"chướng ngại vật hơn, hư hại và mệt mỏi nhẹ hơn cùng giọng đọc điềm tĩnh "
-"hơn. Tiêu chuẩn giữ nhịp áp lực bình thường ở khoảng hai mươi phút mỗi phút "
-"ngoài đời. Thời gian thực giữ áp lực như Tiêu chuẩn nhưng đồng hồ chạy theo "
-"tốc độ thực tế, khớp ngày giờ của thiết bị này. Việc chuyển đổi không làm "
-"thay đổi giờ lái quy định hay hạn giao hàng còn lại. Bạn cũng có thể đổi từ "
-"menu tạm dừng giữa chuyến chạy. Thay đổi có hiệu lực ở lần dừng hẳn xe tiếp "
-"theo."
-
-msgid ""
-"How fast the clock runs and how hard the road pushes. Relaxed passes about "
-"ten minutes of road and clock each real minute, with more time to react to "
-"hazards, gentler damage and fatigue, and calmer speech. Standard keeps "
-"normal pressure at about twenty minutes each real minute. Real time keeps "
-"Standard's pressure and runs the clock at real speed, matched to your "
-"computer's date and time. Switching never changes your hours of service or "
-"the time left on a delivery. You can also switch from the pause menu during "
-"a drive. The change starts when the truck next stops."
-msgstr ""
-"Tốc độ trôi thời gian và mức áp lực trên đường. Thư thả trôi khoảng mười "
-"phút đường và đồng hồ cho mỗi phút ngoài đời, cho bạn nhiều thời gian xử lý "
-"chướng ngại vật hơn, hư hại và mệt mỏi nhẹ hơn cùng giọng đọc điềm tĩnh "
-"hơn. Tiêu chuẩn giữ nhịp áp lực bình thường ở khoảng hai mươi phút mỗi phút "
-"ngoài đời. Thời gian thực giữ áp lực như Tiêu chuẩn nhưng đồng hồ chạy theo "
-"tốc độ thực tế, khớp ngày giờ máy tính của bạn. Việc chuyển đổi không làm "
-"thay đổi giờ lái quy định hay hạn giao hàng còn lại. Bạn cũng có thể đổi từ "
-"menu tạm dừng giữa chuyến chạy. Thay đổi có hiệu lực ở lần dừng hẳn xe tiếp "
-"theo."
-
-#. placeholders: {driving_physics_label}
-msgid "Driving physics: {driving_physics_label}"
-msgstr ""
-
-msgid ""
-"Chill lets the truck and its freight take harder bends, stops and slick "
-"roads, and severe fatigue only warns you. Realistic is the full simulation."
-msgstr ""
-
-#. placeholders: {hos_label}
-msgid "Hours of service: {hos_label}"
-msgstr "Giờ lái quy định: {hos_label}"
-
-msgid ""
-"Relaxed: a daily driving limit, a 30-minute break and a nightly rest. Fines "
-"are lighter and inspections fewer. Realistic adds the work day and weekly "
-"hours, which a 34-hour restart resets. The limits follow the country you "
-"are driving in."
-msgstr ""
-"Thư thả: giới hạn lái mỗi ngày, giờ nghỉ 30 phút và một lần nghỉ đêm. Phạt "
-"nhẹ hơn và ít bị kiểm tra hơn. Thực tế thêm ngày làm việc và giờ làm trong "
-"tuần, được đặt lại bằng nghỉ làm mới 34 giờ. Các giới hạn theo quốc gia bạn "
-"đang lái."
-
-#. placeholders: {road_hazards_label}
-msgid "Road hazards: {road_hazards_label}"
-msgstr ""
-
-msgid ""
-"Normal keeps standard random road hazards like debris, wildlife, and sudden "
-"obstructions ahead. Rare makes random road hazards much less frequent."
-msgstr ""
-
-#. placeholders: {else}
-msgid "Hours of service planning hints: {else}"
-msgstr "Gợi ý lập kế hoạch giờ lái quy định: {else}"
-
-msgid "Off"
-msgstr "Tắt"
-
-msgid "On"
-msgstr "Bật"
-
-#. placeholders: {control_rest}
-msgid ""
-"Early advice to stop for a break or sleep while you still have time, plus "
-"the last stop you can legally reach. While rolling, {control_rest} plans "
-"the recommended stop, and pressing it again cancels. With Driving speech on "
-"Standard, one hint comes before the next hours warning. On Quiet or Urgent "
-"only, there is no hint. It also warns about chain laws. At the dispatch "
-"board, it warns when the load crosses a road that needs chains and the "
-"terminal garage can still sell you a set. On the road, it warns when a "
-"posted chain law covers your truck. It never buys anything. Hours warnings "
-"and readout keys work whether this is on or off."
-msgstr ""
-"Nhắc sớm thời điểm nên dừng nghỉ giữa ca hoặc ngủ qua đêm khi bạn vẫn còn "
-"thời gian, kèm điểm dừng cuối cùng bạn còn kịp tới hợp pháp. Khi xe đang "
-"chạy, nhấn {control_rest} để lên lịch dừng tại điểm được gợi ý, và nhấn lần "
-"nữa để hủy. Với Giọng báo khi lái ở mức Tiêu chuẩn, một gợi ý sẽ được đọc "
-"trước cảnh báo giờ lái kế tiếp. Ở mức Ít lời hoặc Chỉ khẩn cấp, sẽ không có "
-"gợi ý. Tính năng này cũng cảnh báo quy định lắp xích lốp. Tại bảng đơn "
-"hàng, tính năng này cảnh báo khi chuyến hàng đi qua đoạn đường bắt buộc lắp "
-"xích mà xưởng của trạm vẫn bán được cho bạn một bộ. Trên đường, nó cảnh báo "
-"khi biển báo quy định xích áp dụng cho xe bạn. Nó không tự mua thứ gì cả. "
-"Cảnh báo hết giờ và các phím đọc chỉ số vẫn hoạt động dù bật hay tắt mục "
-"này."
-
-#. one sentence of a longer line
-msgid "Hours warnings and readout keys work whether this is on or off."
-msgstr ""
-"Cảnh báo hết giờ và các phím đọc chỉ số vẫn hoạt động dù bật hay tắt mục "
-"này."
-
-#. placeholders: {control_rest}
-#. one sentence of a longer line
-msgid ""
-"While rolling, {control_rest} plans the recommended stop, and pressing it "
-"again cancels."
-msgstr ""
-"Khi xe đang chạy, nhấn {control_rest} để lên lịch dừng tại điểm được gợi ý, "
-"và nhấn lần nữa để hủy."
-
 #. placeholders: {else}
 msgid "Weather source: {else}"
 msgstr "Nguồn thời tiết: {else}"
@@ -45480,6 +45369,183 @@ msgstr ""
 "Đổi bất kỳ lệnh lái xe nào sang nút tay cầm khác, bấm trực tiếp hoặc kết "
 "hợp giữ nút vai phải."
 
+msgid ""
+"Hold highway speed keeps the highway's limit through a town the route only "
+"passes. Slow for towns plays every posted limit. Real time always plays "
+"every posted limit."
+msgstr ""
+
+#. placeholders: {pace_label}
+msgid "Driving mode: {pace_label}"
+msgstr "Nhịp độ chạy: {pace_label}"
+
+msgid ""
+"How fast the clock runs and how hard the road pushes. Relaxed passes about "
+"ten minutes of road and clock each real minute, with more time to react to "
+"hazards, gentler damage and fatigue, and calmer speech. Standard keeps "
+"normal pressure at about twenty minutes each real minute. Real time keeps "
+"Standard's pressure and runs the clock at real speed, matched to this "
+"device's date and time. Switching never changes your hours of service or "
+"the time left on a delivery. You can also switch from the pause menu during "
+"a drive. The change starts when the truck next stops."
+msgstr ""
+"Tốc độ trôi thời gian và mức áp lực trên đường. Thư thả trôi khoảng mười "
+"phút đường và đồng hồ cho mỗi phút ngoài đời, cho bạn nhiều thời gian xử lý "
+"chướng ngại vật hơn, hư hại và mệt mỏi nhẹ hơn cùng giọng đọc điềm tĩnh "
+"hơn. Tiêu chuẩn giữ nhịp áp lực bình thường ở khoảng hai mươi phút mỗi phút "
+"ngoài đời. Thời gian thực giữ áp lực như Tiêu chuẩn nhưng đồng hồ chạy theo "
+"tốc độ thực tế, khớp ngày giờ của thiết bị này. Việc chuyển đổi không làm "
+"thay đổi giờ lái quy định hay hạn giao hàng còn lại. Bạn cũng có thể đổi từ "
+"menu tạm dừng giữa chuyến chạy. Thay đổi có hiệu lực ở lần dừng hẳn xe tiếp "
+"theo."
+
+msgid ""
+"How fast the clock runs and how hard the road pushes. Relaxed passes about "
+"ten minutes of road and clock each real minute, with more time to react to "
+"hazards, gentler damage and fatigue, and calmer speech. Standard keeps "
+"normal pressure at about twenty minutes each real minute. Real time keeps "
+"Standard's pressure and runs the clock at real speed, matched to your "
+"computer's date and time. Switching never changes your hours of service or "
+"the time left on a delivery. You can also switch from the pause menu during "
+"a drive. The change starts when the truck next stops."
+msgstr ""
+"Tốc độ trôi thời gian và mức áp lực trên đường. Thư thả trôi khoảng mười "
+"phút đường và đồng hồ cho mỗi phút ngoài đời, cho bạn nhiều thời gian xử lý "
+"chướng ngại vật hơn, hư hại và mệt mỏi nhẹ hơn cùng giọng đọc điềm tĩnh "
+"hơn. Tiêu chuẩn giữ nhịp áp lực bình thường ở khoảng hai mươi phút mỗi phút "
+"ngoài đời. Thời gian thực giữ áp lực như Tiêu chuẩn nhưng đồng hồ chạy theo "
+"tốc độ thực tế, khớp ngày giờ máy tính của bạn. Việc chuyển đổi không làm "
+"thay đổi giờ lái quy định hay hạn giao hàng còn lại. Bạn cũng có thể đổi từ "
+"menu tạm dừng giữa chuyến chạy. Thay đổi có hiệu lực ở lần dừng hẳn xe tiếp "
+"theo."
+
+#. placeholders: {towns_on_highway_label}
+msgid "Towns on the highway: {towns_on_highway_label}"
+msgstr ""
+
+#. placeholders: {driving_physics_label}
+msgid "Driving physics: {driving_physics_label}"
+msgstr ""
+
+msgid ""
+"Chill lets the truck and its freight take harder bends, stops and slick "
+"roads, and severe fatigue only warns you. Realistic is the full simulation."
+msgstr ""
+
+#. placeholders: {hos_label}
+msgid "Hours of service: {hos_label}"
+msgstr "Giờ lái quy định: {hos_label}"
+
+msgid ""
+"Relaxed: a daily driving limit, a 30-minute break and a nightly rest. Fines "
+"are lighter and inspections fewer. Realistic adds the work day and weekly "
+"hours, which a 34-hour restart resets. The limits follow the country you "
+"are driving in."
+msgstr ""
+"Thư thả: giới hạn lái mỗi ngày, giờ nghỉ 30 phút và một lần nghỉ đêm. Phạt "
+"nhẹ hơn và ít bị kiểm tra hơn. Thực tế thêm ngày làm việc và giờ làm trong "
+"tuần, được đặt lại bằng nghỉ làm mới 34 giờ. Các giới hạn theo quốc gia bạn "
+"đang lái."
+
+#. placeholders: {road_hazards_label}
+msgid "Road hazards: {road_hazards_label}"
+msgstr ""
+
+msgid ""
+"Normal keeps standard random road hazards like debris, wildlife, and sudden "
+"obstructions ahead. Rare makes random road hazards much less frequent."
+msgstr ""
+
+#. placeholders: {else}
+msgid "Hours of service planning hints: {else}"
+msgstr "Gợi ý lập kế hoạch giờ lái quy định: {else}"
+
+msgid "Off"
+msgstr "Tắt"
+
+msgid "On"
+msgstr "Bật"
+
+#. one sentence of a longer line
+msgid ""
+"At the dispatch board, it warns when the load crosses a road that needs "
+"chains and the terminal garage can still sell you a set."
+msgstr ""
+"Tại bảng đơn hàng, tính năng này cảnh báo khi chuyến hàng đi qua đoạn đường "
+"bắt buộc lắp xích mà xưởng của trạm vẫn bán được cho bạn một bộ."
+
+#. one sentence of a longer line
+msgid ""
+"Early advice to stop for a break or sleep while you still have time, plus "
+"the last stop you can legally reach."
+msgstr ""
+"Nhắc sớm thời điểm nên dừng nghỉ giữa ca hoặc ngủ qua đêm khi bạn vẫn còn "
+"thời gian, kèm điểm dừng cuối cùng bạn còn kịp tới hợp pháp."
+
+#. placeholders: {control_rest}
+msgid ""
+"Early advice to stop for a break or sleep while you still have time, plus "
+"the last stop you can legally reach. While rolling, {control_rest} plans "
+"the recommended stop, and pressing it again cancels. With Driving speech on "
+"Standard, one hint comes before the next hours warning. On Quiet or Urgent "
+"only, there is no hint. It also warns about chain laws. At the dispatch "
+"board, it warns when the load crosses a road that needs chains and the "
+"terminal garage can still sell you a set. On the road, it warns when a "
+"posted chain law covers your truck. It never buys anything. Hours warnings "
+"and readout keys work whether this is on or off."
+msgstr ""
+"Nhắc sớm thời điểm nên dừng nghỉ giữa ca hoặc ngủ qua đêm khi bạn vẫn còn "
+"thời gian, kèm điểm dừng cuối cùng bạn còn kịp tới hợp pháp. Khi xe đang "
+"chạy, nhấn {control_rest} để lên lịch dừng tại điểm được gợi ý, và nhấn lần "
+"nữa để hủy. Với Giọng báo khi lái ở mức Tiêu chuẩn, một gợi ý sẽ được đọc "
+"trước cảnh báo giờ lái kế tiếp. Ở mức Ít lời hoặc Chỉ khẩn cấp, sẽ không có "
+"gợi ý. Tính năng này cũng cảnh báo quy định lắp xích lốp. Tại bảng đơn "
+"hàng, tính năng này cảnh báo khi chuyến hàng đi qua đoạn đường bắt buộc lắp "
+"xích mà xưởng của trạm vẫn bán được cho bạn một bộ. Trên đường, nó cảnh báo "
+"khi biển báo quy định xích áp dụng cho xe bạn. Nó không tự mua thứ gì cả. "
+"Cảnh báo hết giờ và các phím đọc chỉ số vẫn hoạt động dù bật hay tắt mục "
+"này."
+
+#. one sentence of a longer line
+msgid "Hours warnings and readout keys work whether this is on or off."
+msgstr ""
+"Cảnh báo hết giờ và các phím đọc chỉ số vẫn hoạt động dù bật hay tắt mục "
+"này."
+
+#. one sentence of a longer line
+msgid "It also warns about chain laws."
+msgstr "Tính năng này cũng cảnh báo quy định lắp xích lốp."
+
+#. one sentence of a longer line
+msgid "It never buys anything."
+msgstr "Nó không tự mua thứ gì cả."
+
+#. one sentence of a longer line
+msgid "On Quiet or Urgent only, there is no hint."
+msgstr "Ở mức Ít lời hoặc Chỉ khẩn cấp, sẽ không có gợi ý."
+
+#. one sentence of a longer line
+msgid "On the road, it warns when a posted chain law covers your truck."
+msgstr ""
+"Trên đường, nó cảnh báo khi biển báo quy định xích áp dụng cho xe bạn."
+
+#. placeholders: {control_rest}
+#. one sentence of a longer line
+msgid ""
+"While rolling, {control_rest} plans the recommended stop, and pressing it "
+"again cancels."
+msgstr ""
+"Khi xe đang chạy, nhấn {control_rest} để lên lịch dừng tại điểm được gợi ý, "
+"và nhấn lần nữa để hủy."
+
+#. one sentence of a longer line
+msgid ""
+"With Driving speech on Standard, one hint comes before the next hours "
+"warning."
+msgstr ""
+"Với Giọng báo khi lái ở mức Tiêu chuẩn, một gợi ý sẽ được đọc trước cảnh "
+"báo giờ lái kế tiếp."
+
 #. placeholders: {_}
 msgid "Update channel: {_}"
 msgstr "Kênh cập nhật: {_}"
@@ -45833,24 +45899,8 @@ msgid "On full, flick left or right to change lanes."
 msgstr "Ở mức toàn phần, vuốt nhanh sang trái hoặc phải để chuyển làn."
 
 #. one sentence of a longer line
-msgid ""
-"At the dispatch board, it warns when the load crosses a road that needs "
-"chains and the terminal garage can still sell you a set."
-msgstr ""
-"Tại bảng đơn hàng, tính năng này cảnh báo khi chuyến hàng đi qua đoạn đường "
-"bắt buộc lắp xích mà xưởng của trạm vẫn bán được cho bạn một bộ."
-
-#. one sentence of a longer line
 msgid "Do it again to cancel."
 msgstr "Làm lại lần nữa để hủy."
-
-#. one sentence of a longer line
-msgid ""
-"Early advice to stop for a break or sleep while you still have time, plus "
-"the last stop you can legally reach."
-msgstr ""
-"Nhắc sớm thời điểm nên dừng nghỉ giữa ca hoặc ngủ qua đêm khi bạn vẫn còn "
-"thời gian, kèm điểm dừng cuối cùng bạn còn kịp tới hợp pháp."
 
 #. placeholders: {rest}
 msgid ""
@@ -45880,31 +45930,6 @@ msgid "Hours warnings and readouts work whether this is on or off."
 msgstr ""
 "Cảnh báo giờ lái và các mục đọc thông tin vẫn hoạt động dù bật hay tắt mục "
 "này."
-
-#. one sentence of a longer line
-msgid "It also warns about chain laws."
-msgstr "Tính năng này cũng cảnh báo quy định lắp xích lốp."
-
-#. one sentence of a longer line
-msgid "It never buys anything."
-msgstr "Nó không tự mua thứ gì cả."
-
-#. one sentence of a longer line
-msgid "On Quiet or Urgent only, there is no hint."
-msgstr "Ở mức Ít lời hoặc Chỉ khẩn cấp, sẽ không có gợi ý."
-
-#. one sentence of a longer line
-msgid "On the road, it warns when a posted chain law covers your truck."
-msgstr ""
-"Trên đường, nó cảnh báo khi biển báo quy định xích áp dụng cho xe bạn."
-
-#. one sentence of a longer line
-msgid ""
-"With Driving speech on Standard, one hint comes before the next hours "
-"warning."
-msgstr ""
-"Với Giọng báo khi lái ở mức Tiêu chuẩn, một gợi ý sẽ được đọc trước cảnh "
-"báo giờ lái kế tiếp."
 
 #. placeholders: {rest}
 #. one sentence of a longer line

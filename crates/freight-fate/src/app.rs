@@ -398,6 +398,10 @@ pub struct DrivingObservation {
     pub assisted_lane_change: ff_core::sim::lane_change_assist::AssistedLaneChange,
     pub lane_keep_availability: ff_core::sim::lane_keep_status::LaneKeepAvailability,
     pub driving_physics: ff_core::settings::DrivingPhysicsMode,
+    /// Whether this trip holds passed towns (`sim::town_pass`), and whether
+    /// the truck is inside a held passed town now.
+    pub town_pass: ff_core::sim::town_pass::TownPass,
+    pub in_passed_town: bool,
 }
 
 /// What the engine is doing, for the agent server's readout.
@@ -1616,6 +1620,8 @@ impl App {
             assisted_lane_change: drive.assisted_lane_change,
             lane_keep_availability: drive.lane_keep_availability,
             driving_physics: drive.trip.truck.physics_mode,
+            town_pass: drive.trip.town_pass,
+            in_passed_town: drive.trip.passed_town_at(drive.trip.position_mi).is_some(),
         })
     }
 

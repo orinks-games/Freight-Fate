@@ -704,6 +704,10 @@ impl Trip {
     /// name is inside the town's zone which ends just ahead. Probes the
     /// baked corridor limit only.
     pub fn village_explains_drop(&self, at_mi: f64) -> bool {
+        // A held passed town is a town that explains a limit (`town_pass`).
+        if self.names_held_town(at_mi) {
+            return true;
+        }
         let here = self.corridor_limit_at(at_mi);
         let mut mi = at_mi + LIMIT_SCAN_STRIDE_MI;
         let end = (at_mi + VILLAGE_PAIR_WINDOW_MI).min(self.total_miles());

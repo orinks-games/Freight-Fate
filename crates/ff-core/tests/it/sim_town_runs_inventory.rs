@@ -26,7 +26,8 @@ use ff_core::sim::limit_gaps::in_canada_at;
 use ff_core::sim::stray_posting::{bend_governs, BendSpan, LowRun};
 use ff_core::sim::through_town::{ThroughTownKind, CANADA_STREET_KMH, THROUGH_TOWN_STEP_MI};
 use ff_core::sim::town_limits::TOWN_BEND_MAX_ADVISORY_MPH;
-use ff_core::sim::trip::{Trip, TripOptions};
+use ff_core::sim::town_pass::real_seconds_inside;
+use ff_core::sim::trip::{TownRunJudged, Trip, TripOptions};
 use ff_core::sim::trip_models::{highway_class, VILLAGE_PASS_OFF_MI};
 use ff_core::sim::vehicle::{TruckState, KG_PER_TON};
 use ff_core::units::MILES_TO_KM;
@@ -101,7 +102,7 @@ lowest\tpostings\tbefore\tafter\theld\tfrom_leg_start_mi\tto_leg_end_mi\tin_town
 pin\tpin_category\tpin_dist_mi\tpin_off_mi\tpin_scheduled\tpin_explains_limit_today\t\
 place_checkpoint\tbends_inside\ttown_bends_inside\tmin_bend_safe_inside\t\
 governing_bends\tmin_bend_safe_governing\tbend_capped\tcap_mph\tcap_not_above_posting\t\
-window\tgap_to_next_run_mi";
+window\treal_s_10\treal_s_20\tverdict_10\tverdict_20\tgap_to_next_run_mi";
 
 #[test]
 #[ignore = "a measurement over every leg of the map; writes FF_TOWN_RUNS_TSV"]
@@ -110,6 +111,8 @@ fn sim_town_runs_inventory() {
     let mut out = String::from(HEADER);
     out.push('\n');
     let mut excluded: BTreeMap<&str, usize> = BTreeMap::new();
+    let mut verdicts: BTreeMap<String, usize> = BTreeMap::new();
+    let mut held_mi: BTreeMap<i32, f64> = BTreeMap::new();
     let (mut legs, mut miles, mut town_miles) = (0usize, 0.0_f64, 0.0_f64);
     let step = THROUGH_TOWN_STEP_MI;
     for leg in &w.legs {
@@ -141,6 +144,17 @@ fn sim_town_runs_inventory() {
                 spans.push((a, k));
             }
             k += 1;
+        }
+        let judged_10 = trip.judge_town_runs(&trip.through_towns, 10.0);
+        let judged_20 = trip.judge_town_runs(&trip.through_towns, 20.0);
+        for (scale, judged) in [(10, &judged_10), (20, &judged_20)] {
+            for j in judged {
+                *verdicts
+                    .entry(format!("{scale}x {:?}", j.verdict))
+                    .or_default() += 1;
+                *held_mi.entry(scale).or_default() +=
+                    j.held.iter().map(|(a, b)| b - a).sum::<f64>();
+            }
         }
         let mut rows: Vec<(f64, f64, String)> = Vec::new();
         for (a, b) in spans {
@@ -266,6 +280,7 @@ fn sim_town_runs_inventory() {
                     ThroughTownKind::Passed => "passed",
                     ThroughTownKind::Arrival => "arrival",
                     ThroughTownKind::StrayPosting => "stray",
+                    ThroughTownKind::PassedTown => "passed_town",
                 })
                 .collect();
             let fmt_inf = |x: f64| {
@@ -275,12 +290,20 @@ fn sim_town_runs_inventory() {
                     String::new()
                 }
             };
+            let real_s =
+                |scale: f64| real_seconds_inside(from, to, scale, &|m| trip.corridor_limit_at(m));
+            let verdict = |judged: &[TownRunJudged]| {
+                judged
+                    .iter()
+                    .find(|j| j.run.from_mi <= to && j.run.to_mi >= from)
+                    .map_or("none".to_string(), |j| format!("{:?}", j.verdict))
+            };
             let mut row = String::new();
             write!(
                 row,
                 "{}:{}\t{}\t{}\t{}\t{}\t{from:.2}\t{to:.2}\t{:.2}\t{}\t{}\t{}\t{}\t{}\t{from:.2}\t{:.2}\t{in_town_end}\t\
                  {pin_name}\t{pin_cat}\t{pin_d}\t{pin_off}\t{scheduled}\t{explains}\t{place_checkpoint}\t\
-                 {}\t{}\t{}\t{}\t{}\t{capped}\t{}\t{}\t{}",
+                 {}\t{}\t{}\t{}\t{}\t{capped}\t{}\t{}\t{}\t{:.1}\t{:.1}\t{}\t{}",
                 leg.a,
                 leg.b,
                 leg.highway,
@@ -302,6 +325,10 @@ fn sim_town_runs_inventory() {
                 fmt_inf(cap),
                 capped && min_gov <= lowest,
                 window.join(","),
+                real_s(10.0),
+                real_s(20.0),
+                verdict(&judged_10),
+                verdict(&judged_20),
             )
             .expect("write");
             rows.push((from, to, row));
@@ -328,4 +355,6 @@ fn sim_town_runs_inventory() {
         "{legs} legs, {miles:.0} route miles, {town_miles:.1} miles played at a town limit; \
          runs left out: {excluded:?}; table: {path}"
     );
+    println!("the game's judgement of the town runs inside a leg: {verdicts:?}");
+    println!("miles held: {held_mi:?}");
 }

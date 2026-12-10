@@ -263,6 +263,7 @@ impl DrivingState {
                 destination_label,
                 destination_approach_mi,
                 local_state,
+                towns_on_highway: ctx.settings.towns_on_highway(),
                 ..Default::default()
             },
         );

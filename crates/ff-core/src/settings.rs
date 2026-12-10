@@ -892,6 +892,10 @@ settings_fields! {
     auto_climate: bool = true => bool_strict,
     /// Random road hazards frequency ("normal" default or "rare").
     road_hazards: String = "normal" => str_checked,
+    /// Towns on the highway: "hold" (default) keeps the highway's limit
+    /// through a short town the route only passes under a compressed
+    /// driving mode; "slow" plays every posted limit (`sim::town_pass`).
+    towns_on_highway: String = "hold" => str_checked,
 }
 
 impl Settings {
@@ -946,6 +950,16 @@ impl Settings {
     /// Effective driving physics mode (`Chill` on unrecognized values).
     pub fn physics_mode(&self) -> DrivingPhysicsMode {
         DrivingPhysicsMode::from_tag(&self.driving_physics).unwrap_or(DrivingPhysicsMode::Chill)
+    }
+
+    /// Towns on the highway, as its enum.
+    pub fn towns_on_highway(&self) -> crate::sim::town_pass::TownsOnHighway {
+        crate::sim::town_pass::TownsOnHighway::from_tag(&self.towns_on_highway).unwrap_or_default()
+    }
+
+    /// Persist Towns on the highway.
+    pub fn set_towns_on_highway(&mut self, mode: crate::sim::town_pass::TownsOnHighway) {
+        self.towns_on_highway = mode.as_str().to_string();
     }
 
     /// Persist a driving physics mode on settings.

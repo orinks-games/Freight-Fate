@@ -86,12 +86,7 @@ impl Trip {
         }
         let total = self.total_miles();
         let driven = self.town_streets_driven;
-        // Past the receiver's exit gore, or into an in-town arrival's town
-        // miles, the truck is leaving the Interstate: no neighbour there.
-        let off_from = match destination_arrival(self.world, self, true) {
-            DestinationArrival::Exit { at_mi, .. } => at_mi,
-            DestinationArrival::InTown { at_mi } => at_mi.min(total - self.arrival_town_reach()),
-        };
+        let off_from = self.held_runs_off_from();
         let read = |m: f64| {
             if let Some((until_mi, highway)) = driven {
                 if m < until_mi {
@@ -106,25 +101,7 @@ impl Trip {
             }
             Reading::Road(self.raw_corridor_limit_at(m))
         };
-        // The bends the road keeps: a window's town bends, and the driven
-        // streets', are off it.
-        let bends: Vec<RouteCurve> = route_curves(&self.route, &self.route.cities, false)
-            .into_iter()
-            .filter(|c| {
-                let (lo, hi) = (c.start_mi.min(c.end_mi), c.start_mi.max(c.end_mi));
-                let in_window = windows.iter().any(|w| w.overlaps(lo, hi))
-                    || driven.is_some_and(|(until_mi, _)| lo <= until_mi);
-                !(is_town_bend(c) && in_window)
-            })
-            .collect();
-        let spans: Vec<BendSpan> = bends
-            .iter()
-            .map(|c| BendSpan {
-                from_mi: c.start_mi.min(c.end_mi),
-                to_mi: c.start_mi.max(c.end_mi),
-                safe_mph: self.stray_bend_safe_mph(c),
-            })
-            .collect();
+        let (bends, spans) = self.held_run_bends(windows);
         let mut out = Vec::new();
         for (i, leg) in self.route.legs.iter().enumerate() {
             if !self.leg_is_interstate(i) {
@@ -167,9 +144,51 @@ impl Trip {
         out
     }
 
+    /// Past the receiver's exit gore, or into an in-town arrival's town
+    /// miles, the truck is leaving the highway: no neighbour there.
+    pub(super) fn held_runs_off_from(&self) -> f64 {
+        let total = self.total_miles();
+        match destination_arrival(self.world, self, true) {
+            DestinationArrival::Exit { at_mi, .. } => at_mi,
+            DestinationArrival::InTown { at_mi } => at_mi.min(total - self.arrival_town_reach()),
+        }
+    }
+
+    /// The bends a held run is split at, and their spans judged at the
+    /// held-run bend rule (`stray_bend_safe_mph`): every bend the road
+    /// keeps. A window's town bends, and the driven streets', are off it.
+    pub(super) fn held_run_bends(
+        &self,
+        windows: &[ThroughTown],
+    ) -> (Vec<RouteCurve>, Vec<BendSpan>) {
+        let driven = self.town_streets_driven;
+        let bends: Vec<RouteCurve> = route_curves(&self.route, &self.route.cities, false)
+            .into_iter()
+            .filter(|c| {
+                let (lo, hi) = (c.start_mi.min(c.end_mi), c.start_mi.max(c.end_mi));
+                let in_window = windows.iter().any(|w| {
+                    !matches!(
+                        w.kind,
+                        ThroughTownKind::StrayPosting | ThroughTownKind::PassedTown
+                    ) && w.overlaps(lo, hi)
+                }) || driven.is_some_and(|(until_mi, _)| lo <= until_mi);
+                !(is_town_bend(c) && in_window)
+            })
+            .collect();
+        let spans: Vec<BendSpan> = bends
+            .iter()
+            .map(|c| BendSpan {
+                from_mi: c.start_mi.min(c.end_mi),
+                to_mi: c.start_mi.max(c.end_mi),
+                safe_mph: self.stray_bend_safe_mph(c),
+            })
+            .collect();
+        (bends, spans)
+    }
+
     /// Whether the route is in Canada here: the design standard the rule
     /// rests on is the United States'.
-    fn in_canada_at_mile(&self, mile: f64) -> bool {
+    pub(super) fn in_canada_at_mile(&self, mile: f64) -> bool {
         let (leg_i, leg_start) = self.leg_at_mile(mile);
         let leg = &self.route.legs[leg_i];
         let offset = (mile - leg_start).clamp(0.0, leg.miles.max(0.0));
