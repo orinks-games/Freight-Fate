@@ -15456,14 +15456,8 @@
           },
           {
             "at_mi": 2.35,
-            "mph": 50,
-            "source": "Agency read: Texas Department of Transportation (TxDOT), GRID speed limit extract, TxDOT_Speed_Limits/FeatureServer/0, read 2026-12-09.",
-            "hgv": false
-          },
-          {
-            "at_mi": 3.33,
-            "mph": 55,
-            "source": "Agency read: Texas Department of Transportation (TxDOT), GRID speed limit extract, TxDOT_Speed_Limits/FeatureServer/0, read 2026-12-09.",
+            "mph": 35,
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
@@ -225119,8 +225113,8 @@
           },
           {
             "at_mi": 100.5,
-            "mph": 60,
-            "source": "Agency read: Texas Department of Transportation (TxDOT), GRID speed limit extract, TxDOT_Speed_Limits/FeatureServer/0, read 2026-12-09.",
+            "mph": 30,
+            "source": "OpenStreetMap maxspeed tags on the corridor highway ways, read from the OpenStreetMap planet file of 2026-11-30 and matched within 90 m of the archived route; normalized to mph, maxspeed:hgv preferred where tagged.",
             "hgv": false
           },
           {
