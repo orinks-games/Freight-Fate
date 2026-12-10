@@ -11710,9 +11710,6 @@ msgstr "nhiên liệu rời"
 msgid "liquid food products"
 msgstr "thực phẩm lỏng"
 
-msgid "intermodal container chassis"
-msgstr "rơ-moóc khung chở container"
-
 msgid "48-foot turnpike doubles freight"
 msgstr "hàng rơ-moóc đôi cao tốc 48 foot"
 
@@ -12344,29 +12341,27 @@ msgstr ""
 "Bản game này không mở được hồ sơ sự nghiệp này. Hãy dùng phiên bản phát "
 "hành chính thức của Freight Fate."
 
-#. placeholders: {reason}
-#. one sentence of a longer line
-msgid "The career file could not be verified: {reason}."
-msgstr "Không thể xác minh tệp hồ sơ sự nghiệp: {reason}."
-
-#. placeholders: {reason}
-msgid ""
-"The career file could not be verified: {reason}. Under Online, restore a "
-"cloud backup."
-msgstr ""
-"Không thể xác minh tệp hồ sơ sự nghiệp: {reason}. Vào mục Trực tuyến để "
-"khôi phục bản sao lưu đám mây."
-
-#. one sentence of a longer line
-msgid "Under Online, restore a cloud backup."
-msgstr "Vào mục Trực tuyến để khôi phục bản sao lưu đám mây."
-
 msgid ""
 "The career file was left unchanged. Try again; if it still fails, use "
 "Report a problem."
 msgstr ""
 "Tệp hồ sơ sự nghiệp được giữ nguyên. Hãy thử lại; nếu vẫn lỗi, hãy dùng mục "
 "Báo lỗi."
+
+msgid ""
+"This career was saved by version 1.9.5 or earlier, or was edited, and "
+"cannot be verified. Under Online, restore a cloud backup."
+msgstr ""
+"Hồ sơ sự nghiệp này được lưu bằng phiên bản 1.9.5 trở về trước, hoặc đã bị "
+"chỉnh sửa, nên không thể xác minh. Vào mục Trực tuyến để khôi phục bản sao "
+"lưu đám mây."
+
+msgid ""
+"This career file does not match what the game saved and cannot be verified. "
+"Under Online, restore a cloud backup."
+msgstr ""
+"Tệp hồ sơ sự nghiệp này không khớp với những gì trò chơi đã lưu nên không "
+"thể xác minh. Vào mục Trực tuyến để khôi phục bản sao lưu đám mây."
 
 msgid "This build cannot replace a sealed career. Use the released game."
 msgstr ""
@@ -43549,7 +43544,6 @@ msgstr "Đọc tên sông và cầu: {on_off}"
 
 msgid "Callouts crossing a named river, lake or bay, or a big bridge."
 msgstr ""
-"Đọc thông báo khi băng qua sông, hồ hoặc vịnh có tên, hoặc một cây cầu lớn."
 
 #. placeholders: {on_off}
 msgid "Speak mountain passes: {on_off}"
@@ -52735,6 +52729,22 @@ msgstr "{count} xen-ti-mét"
 
 #~ msgid "Callouts crossing a named river or a big bridge."
 #~ msgstr "Đọc thông báo khi băng qua con sông có tên hoặc một cây cầu lớn."
+
+#~ msgid "intermodal container chassis"
+#~ msgstr "rơ-moóc khung chở container"
+
+#~ msgid "The career file could not be verified: {reason}."
+#~ msgstr "Không thể xác minh tệp hồ sơ sự nghiệp: {reason}."
+
+#~ msgid ""
+#~ "The career file could not be verified: {reason}. Under Online, restore a "
+#~ "cloud backup."
+#~ msgstr ""
+#~ "Không thể xác minh tệp hồ sơ sự nghiệp: {reason}. Vào mục Trực tuyến để "
+#~ "khôi phục bản sao lưu đám mây."
+
+#~ msgid "Under Online, restore a cloud backup."
+#~ msgstr "Vào mục Trực tuyến để khôi phục bản sao lưu đám mây."
 
 # same as English
 #~ msgid "inert"

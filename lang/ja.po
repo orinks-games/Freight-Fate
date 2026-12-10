@@ -10399,9 +10399,6 @@ msgstr "燃料のバルク輸送"
 msgid "liquid food products"
 msgstr "液体食品"
 
-msgid "intermodal container chassis"
-msgstr "インターモーダルのコンテナシャーシ"
-
 msgid "48-foot turnpike doubles freight"
 msgstr "48フィートのターンパイク・ダブルス貨物"
 
@@ -11003,25 +11000,21 @@ msgid ""
 "Freight Fate."
 msgstr "このゲームのコピーではこのキャリアを開けません。Freight Fateのリリース版を使ってください。"
 
-#. placeholders: {reason}
-#. one sentence of a longer line
-msgid "The career file could not be verified: {reason}."
-msgstr "キャリアファイルを確認できませんでした：{reason}。"
-
-#. placeholders: {reason}
-msgid ""
-"The career file could not be verified: {reason}. Under Online, restore a "
-"cloud backup."
-msgstr "キャリアファイルを確認できませんでした：{reason}。オンラインから、クラウドのバックアップを復元してください。"
-
-#. one sentence of a longer line
-msgid "Under Online, restore a cloud backup."
-msgstr "オンラインから、クラウドのバックアップを復元してください。"
-
 msgid ""
 "The career file was left unchanged. Try again; if it still fails, use "
 "Report a problem."
 msgstr "キャリアファイルは変更されていません。もう一度試して、それでも失敗する場合は「問題を報告」を使ってください。"
+
+msgid ""
+"This career was saved by version 1.9.5 or earlier, or was edited, and "
+"cannot be verified. Under Online, restore a cloud backup."
+msgstr ""
+"このキャリアはバージョン1.9.5以前で保存されたか、編集されたため、確認できません。オンラインから、クラウドのバックアップを復元してください。"
+
+msgid ""
+"This career file does not match what the game saved and cannot be verified. "
+"Under Online, restore a cloud backup."
+msgstr "このキャリアファイルはゲームが保存した内容と一致しないため、確認できません。オンラインから、クラウドのバックアップを復元してください。"
 
 msgid "This build cannot replace a sealed career. Use the released game."
 msgstr "このビルドでは封印されたキャリアを置き換えられません。リリース版のゲームを使ってください。"
@@ -40045,7 +40038,7 @@ msgid "Speak rivers and bridges: {on_off}"
 msgstr "川と橋を読み上げる：{on_off}"
 
 msgid "Callouts crossing a named river, lake or bay, or a big bridge."
-msgstr "名前のある川、湖、湾や大きな橋を渡るときの案内です。"
+msgstr ""
 
 #. placeholders: {on_off}
 msgid "Speak mountain passes: {on_off}"
@@ -48143,6 +48136,20 @@ msgstr "{count}センチメートル"
 
 #~ msgid "Callouts crossing a named river or a big bridge."
 #~ msgstr "名前のある川や大きな橋を渡るときの案内です。"
+
+#~ msgid "intermodal container chassis"
+#~ msgstr "インターモーダルのコンテナシャーシ"
+
+#~ msgid "The career file could not be verified: {reason}."
+#~ msgstr "キャリアファイルを確認できませんでした：{reason}。"
+
+#~ msgid ""
+#~ "The career file could not be verified: {reason}. Under Online, restore a "
+#~ "cloud backup."
+#~ msgstr "キャリアファイルを確認できませんでした：{reason}。オンラインから、クラウドのバックアップを復元してください。"
+
+#~ msgid "Under Online, restore a cloud backup."
+#~ msgstr "オンラインから、クラウドのバックアップを復元してください。"
 
 # same as English
 #~ msgid "inert"

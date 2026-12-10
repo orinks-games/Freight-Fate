@@ -465,4 +465,12 @@ mod tests {
         let turnpike = cargo_type("turnpike_doubles").unwrap();
         assert_eq!(turnpike.equipment_text(), "two 48-foot trailers");
     }
+
+    #[test]
+    fn a_port_container_load_names_the_flatbed_it_is_hooked_on() {
+        // The game has no chassis trailer, so the card names what is hitched.
+        let port = crate::models::jobs::cargo_type("port_container").unwrap();
+        assert_eq!(trailer_keys_for_cargo("port_container"), ["flatbed"]);
+        assert_eq!(port.equipment_text(), "flatbed trailer");
+    }
 }
