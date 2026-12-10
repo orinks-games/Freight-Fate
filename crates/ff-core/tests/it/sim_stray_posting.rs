@@ -436,20 +436,28 @@ fn traffic_runs_the_held_limit_inside_a_held_run() {
 
 #[test]
 fn silverthorne_to_denver_reads_highway_speed_unless_the_trip_ends_in_denver() {
-    // From leg mile 55.75 the leg leaves I-70 on a ramp and runs 11 miles of
-    // streets at 30 into Denver. A trip that ends in Denver ends in town and
-    // drives them: an in-town arrival keeps its town limits, and the run
-    // reaches its town miles, so it has no neighbour on that side.
+    // From leg mile 55.75 the leg leaves I-70 on a ramp onto US 6, the 6th
+    // Avenue Freeway, into Denver. The map read Denver's 30 for those 11
+    // miles; CDOT's layer reads 65, then 55 and 45 coming into town, and
+    // the stage 3 ledger (2026-12-10) carries it. Denver's 30 is the last
+    // 2.25 miles. A trip that ends in Denver reads the freeway's 65 past
+    // the ramp, and nothing there is a stray run.
     let trip = loaded("silverthorne_co_us", "denver_co_us");
     assert_eq!(trip.route.cities.len(), 2);
-    assert_eq!(trip.corridor_limit_at(56.0), 30.0);
-    let run = stray_runs(&trip)
-        .into_iter()
-        .find(|s| s.run.from_mi <= 56.0 && 56.0 <= s.run.to_mi)
-        .expect("the run");
-    assert_eq!(run.left, Some(LeftFor::Neighbour), "{run:?}");
-    // A trip that passes Denver on the Interstate holds the leg's 55 there.
-    // The ramp's bend stays on the road; a loaded truck takes it at 55.
+    assert_eq!(trip.raw_corridor_limit_at(56.0), 65.0);
+    assert_eq!(trip.corridor_limit_at(56.0), 65.0);
+    assert_eq!(trip.corridor_limit_at(trip.total_miles() - 1.0), 30.0);
+    let runs = stray_runs(&trip);
+    assert!(
+        !runs
+            .iter()
+            .any(|s| s.run.from_mi <= 56.0 && 56.0 <= s.run.to_mi),
+        "{runs:?}"
+    );
+    // A trip that passes Denver on the Interstate reads the leg's own
+    // posting at the ramp onto US 6, 65 (CDOT reads 65 on both roads it
+    // joins). Nothing is held there; the ramp's bend stays on the road, and
+    // its advisory and curve assistance slow the truck for it.
     let route = route_from_cities(
         world(),
         &["silverthorne_co_us", "denver_co_us", "fort_collins_co_us"],
@@ -470,7 +478,18 @@ fn silverthorne_to_denver_reads_highway_speed_unless_the_trip_ends_in_denver() {
         .iter()
         .find(|c| c.connector && c.start_mi > 55.4 && c.start_mi < 55.8)
         .expect("the ramp's bend stays");
-    assert!(trip.stray_bend_safe_mph(ramp) >= trip.corridor_limit_at(55.6));
+    assert!(
+        !trip
+            .through_towns
+            .iter()
+            .any(|w| w.overlaps(ramp.start_mi, ramp.end_mi) || w.contains(55.6)),
+        "{:?}",
+        trip.through_towns
+    );
+    assert_eq!(
+        trip.corridor_limit_at(55.6),
+        trip.raw_corridor_limit_at(55.6)
+    );
 }
 
 #[test]

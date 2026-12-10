@@ -219,6 +219,7 @@
 
 ### Fixed
 
+- **Speed limits in the first and last miles of 96 routes now match the state's signs.** US-2 in Washington reads 50 between towns.
 - **Twenty-seven legs go back on the road they are named for.** Harrisburg to Pittsburgh now stays on the Pennsylvania Turnpike past Breezewood.
 - **Forty-two legs move out of express toll lanes and carpool lanes.** They use the regular lanes beside them.
 - **Seven legs near Indianapolis, Spokane and Texarkana no longer pass under a bridge too low for the truck.**
