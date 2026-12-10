@@ -5552,6 +5552,23 @@ msgstr ""
 "déduite et non lue : au-dessus du plafond de {f} pour cent pour "
 "{road_class} en terrain {terrain} (freight_fate.data.grades)."
 
+msgid ""
+"BC Ministry of Transportation and Transit, Highway 5 Coquihalla Pass grade "
+"profile, Hope to Merritt: steepest section 8.5 percent"
+msgstr ""
+
+msgid ""
+"BC Ministry of Transportation and Transit, Highway 1 Kicking Horse Pass "
+"grade profile, Golden to the Alberta line: steepest section 8 percent"
+msgstr ""
+
+#. placeholders: {signed}, {signed2}, {source}
+msgid ""
+" Slope clamped at load from {signed} to {signed2} percent -- derived, not "
+"read: above the published maximum for this stretch ({source}) "
+"(freight_fate.data.grades)."
+msgstr ""
+
 #. placeholders: {signed}, {f}, {road_class}
 msgid ""
 " Slope rejected at load, assumed level, not read: {signed} percent on "
@@ -7628,6 +7645,9 @@ msgstr "sept"
 
 msgid "eight"
 msgstr "huit"
+
+msgid "nine"
+msgstr "neuf"
 
 msgid "highway change"
 msgstr "changement d'autoroute"
@@ -11637,9 +11657,6 @@ msgstr "{line} La rembourser la fait revenir."
 
 msgid "Clean on-time runs rebuild it."
 msgstr "Des trajets propres et à l'heure la reconstruisent."
-
-msgid "nine"
-msgstr "neuf"
 
 msgid "no"
 msgstr "aucun"
@@ -16333,6 +16350,9 @@ msgstr "unique"
 msgid "middle"
 msgstr "du milieu"
 
+msgid "eighth"
+msgstr "huitième"
+
 msgid "the lane"
 msgstr "la voie"
 
@@ -16351,6 +16371,64 @@ msgstr "Sur la voie de gauche"
 
 msgid "In the middle lane"
 msgstr "Sur la voie du milieu"
+
+msgid "In the second lane"
+msgstr "Sur la deuxième voie"
+
+msgid "In the third lane"
+msgstr "Sur la troisième voie"
+
+msgid "In the fourth lane"
+msgstr "Sur la quatrième voie"
+
+msgid "In the fifth lane"
+msgstr "Sur la cinquième voie"
+
+msgid "In the sixth lane"
+msgstr "Sur la sixième voie"
+
+msgid "In the seventh lane"
+msgstr "Sur la septième voie"
+
+msgid "In the eighth lane"
+msgstr "Sur la huitième voie"
+
+msgid "Staying in the lane."
+msgstr "Vous restez sur la voie."
+
+msgid "Staying in the right lane."
+msgstr "Vous restez sur la voie de droite."
+
+msgid "Staying in the left lane."
+msgstr "Vous restez sur la voie de gauche."
+
+msgid "Staying in the middle lane."
+msgstr "Vous restez sur la voie du milieu."
+
+msgid "Staying in the second lane."
+msgstr "Vous restez sur la deuxième voie."
+
+msgid "Staying in the third lane."
+msgstr "Vous restez sur la troisième voie."
+
+msgid "Staying in the fourth lane."
+msgstr "Vous restez sur la quatrième voie."
+
+msgid "Staying in the fifth lane."
+msgstr "Vous restez sur la cinquième voie."
+
+msgid "Staying in the sixth lane."
+msgstr "Vous restez sur la sixième voie."
+
+msgid "Staying in the seventh lane."
+msgstr "Vous restez sur la septième voie."
+
+msgid "Staying in the eighth lane."
+msgstr "Vous restez sur la huitième voie."
+
+#. placeholders: {lane_label}, {lane_word}
+msgid "{lane_label} lane of {lane_word}"
+msgstr "voie {lane_label} sur {lane_word}"
 
 #. placeholders: {lane_part}
 msgid "{lane_part}, centered."
@@ -18278,21 +18356,17 @@ msgstr "circulation régulière de camions"
 msgid "slow car ahead"
 msgstr "voiture lente devant"
 
-msgid "Left lane open."
-msgstr "Voie de gauche libre."
+msgid "Open on your left."
+msgstr "Libre à votre gauche."
 
-msgid "Right lane open."
-msgstr "Voie de droite libre."
+msgid "Open on your right."
+msgstr "Libre à votre droite."
 
-msgid "Either lane open."
-msgstr "Les deux voies libres."
+msgid "Open on both sides."
+msgstr "Libre des deux côtés."
 
 msgid "No lane open."
 msgstr "Aucune voie libre."
-
-#. placeholders: {name}
-msgid "{name} lane open."
-msgstr "Voie {name} libre."
 
 msgid "a ladder fallen from a truck in the lane"
 msgstr "une échelle tombée d'un camion sur la voie"
@@ -35742,10 +35816,6 @@ msgstr "{kind_cap} devant, à {side_lower}."
 msgid "{side_word} clear."
 msgstr "{side_word} : libre."
 
-#. placeholders: {capitalized}
-msgid "{capitalized} lane open."
-msgstr "Voie {capitalized} libre."
-
 #. placeholders: {name}
 msgid "Changing to the {name} lane for the exit."
 msgstr "Passage sur la voie {name} pour la sortie."
@@ -35758,26 +35828,27 @@ msgstr "Passage sur la voie {name} pour la fermeture de voie."
 msgid "The road narrows to {lane_count_words}."
 msgstr "La route se rétrécit à {lane_count_words}."
 
-msgid "Staying in the left lane."
-msgstr "Vous restez sur la voie de gauche."
+msgid "Closed on your left for construction."
+msgstr "Fermé pour travaux à votre gauche."
 
-msgid "Staying in the right lane."
-msgstr "Vous restez sur la voie de droite."
+msgid "Closed on your right for construction."
+msgstr "Fermé pour travaux à votre droite."
 
-msgid "Staying in the middle lane."
-msgstr "Vous restez sur la voie du milieu."
+#. placeholders: {vehicle}
+msgid "Blocked on your left by an {vehicle}."
+msgstr "Occupé à votre gauche, {vehicle}."
 
-#. placeholders: {name}
-msgid "{name} lane closed for construction."
-msgstr "Voie {name} fermée pour travaux."
+#. placeholders: {vehicle}
+msgid "Blocked on your left by a {vehicle}."
+msgstr "Occupé à votre gauche, {vehicle}."
 
-#. placeholders: {name}, {vehicle}
-msgid "{name} lane blocked by an {vehicle}."
-msgstr "Voie {name} occupée, {vehicle}."
+#. placeholders: {vehicle}
+msgid "Blocked on your right by an {vehicle}."
+msgstr "Occupé à votre droite, {vehicle}."
 
-#. placeholders: {name}, {vehicle}
-msgid "{name} lane blocked by a {vehicle}."
-msgstr "Voie {name} occupée, {vehicle}."
+#. placeholders: {vehicle}
+msgid "Blocked on your right by a {vehicle}."
+msgstr "Occupé à votre droite, {vehicle}."
 
 msgid "Load running sideways. Ease off."
 msgstr "Le chargement part sur le côté. Levez le pied."
@@ -42274,18 +42345,9 @@ msgstr "Virage manqué. Vous avez fait le tour du pâté de maisons."
 msgid "one lane"
 msgstr "une voie"
 
-msgid "two lanes"
-msgstr "deux voies"
-
-msgid "three lanes"
-msgstr "trois voies"
-
-msgid "four lanes"
-msgstr "quatre voies"
-
-#. placeholders: {other}
-msgid "{other} lanes"
-msgstr "{other} voies"
+#. placeholders: {lane_word}
+msgid "{lane_word} lanes"
+msgstr "{lane_word} voies"
 
 msgid "Start the engine before releasing the brakes."
 msgstr "Démarrez le moteur avant de desserrer les freins."
@@ -48644,13 +48706,13 @@ msgstr ""
 
 msgid ""
 "When you hear Brake now, slow down right away. Change lanes or brake means "
-"something is in your lane: move to the open lane it names, or slow to 30 "
-"and take it. Rockfall or a stopped car needs a stop."
+"something is in your lane: move to the side it names, or slow to 30 and "
+"take it. Rockfall or a stopped car needs a stop."
 msgstr ""
 "Quand vous entendez Freinez maintenant, ralentissez tout de suite. Changez "
 "de voie ou freinez veut dire que quelque chose est dans votre voie : passez "
-"sur la voie libre indiquée, ou descendez à 30 et passez dessus. Des chutes "
-"de pierres ou une voiture arrêtée exigent un arrêt."
+"du côté indiqué, ou descendez à 30 et passez dessus. Des chutes de pierres "
+"ou une voiture arrêtée exigent un arrêt."
 
 msgid ""
 "Tire debris is called out and driven over. Nothing brakes for it. Full lane "
@@ -53270,16 +53332,44 @@ msgid "Escape cancels, Tab reads progress."
 msgstr "Escape annule, Tab lit la progression."
 
 #. placeholders: {lane_assist}
-msgid "Middle lane  ·  lane keeping {lane_assist}"
-msgstr "Voie du milieu  ·  maintien de voie {lane_assist}"
+msgid "Right lane  ·  lane keeping {lane_assist}"
+msgstr "Voie de droite  ·  maintien de voie {lane_assist}"
 
 #. placeholders: {lane_assist}
 msgid "Left lane  ·  lane keeping {lane_assist}"
 msgstr "Voie de gauche  ·  maintien de voie {lane_assist}"
 
 #. placeholders: {lane_assist}
-msgid "Right lane  ·  lane keeping {lane_assist}"
-msgstr "Voie de droite  ·  maintien de voie {lane_assist}"
+msgid "Middle lane  ·  lane keeping {lane_assist}"
+msgstr "Voie du milieu  ·  maintien de voie {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Second lane  ·  lane keeping {lane_assist}"
+msgstr "Deuxième voie  ·  maintien de voie {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Third lane  ·  lane keeping {lane_assist}"
+msgstr "Troisième voie  ·  maintien de voie {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Fourth lane  ·  lane keeping {lane_assist}"
+msgstr "Quatrième voie  ·  maintien de voie {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Fifth lane  ·  lane keeping {lane_assist}"
+msgstr "Cinquième voie  ·  maintien de voie {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Sixth lane  ·  lane keeping {lane_assist}"
+msgstr "Sixième voie  ·  maintien de voie {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Seventh lane  ·  lane keeping {lane_assist}"
+msgstr "Septième voie  ·  maintien de voie {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Eighth lane  ·  lane keeping {lane_assist}"
+msgstr "Huitième voie  ·  maintien de voie {lane_assist}"
 
 #. placeholders: {lane_assist}
 msgid "Single lane  ·  lane keeping {lane_assist}"
@@ -54917,6 +55007,52 @@ msgstr "{count} centimètres"
 
 msgid "{count} centimeter"
 msgstr "{count} centimètre"
+
+#~ msgid "Left lane open."
+#~ msgstr "Voie de gauche libre."
+
+#~ msgid "Right lane open."
+#~ msgstr "Voie de droite libre."
+
+#~ msgid "Either lane open."
+#~ msgstr "Les deux voies libres."
+
+#~ msgid "{name} lane open."
+#~ msgstr "Voie {name} libre."
+
+#~ msgid "{capitalized} lane open."
+#~ msgstr "Voie {capitalized} libre."
+
+#~ msgid "{name} lane closed for construction."
+#~ msgstr "Voie {name} fermée pour travaux."
+
+#~ msgid "{name} lane blocked by an {vehicle}."
+#~ msgstr "Voie {name} occupée, {vehicle}."
+
+#~ msgid "{name} lane blocked by a {vehicle}."
+#~ msgstr "Voie {name} occupée, {vehicle}."
+
+#~ msgid "two lanes"
+#~ msgstr "deux voies"
+
+#~ msgid "three lanes"
+#~ msgstr "trois voies"
+
+#~ msgid "four lanes"
+#~ msgstr "quatre voies"
+
+#~ msgid "{other} lanes"
+#~ msgstr "{other} voies"
+
+#~ msgid ""
+#~ "When you hear Brake now, slow down right away. Change lanes or brake means "
+#~ "something is in your lane: move to the open lane it names, or slow to 30 "
+#~ "and take it. Rockfall or a stopped car needs a stop."
+#~ msgstr ""
+#~ "Quand vous entendez Freinez maintenant, ralentissez tout de suite. Changez "
+#~ "de voie ou freinez veut dire que quelque chose est dans votre voie : passez "
+#~ "sur la voie libre indiquée, ou descendez à 30 et passez dessus. Des chutes "
+#~ "de pierres ou une voiture arrêtée exigent un arrêt."
 
 #~ msgid ""
 #~ "With cruise on, holds a steep downhill grade at the speed your truck and "

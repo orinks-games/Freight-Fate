@@ -5490,6 +5490,23 @@ msgstr ""
 "derivado, no leído: supera el techo de {f} por ciento para {road_class} en "
 "terreno {terrain} (freight_fate.data.grades)."
 
+msgid ""
+"BC Ministry of Transportation and Transit, Highway 5 Coquihalla Pass grade "
+"profile, Hope to Merritt: steepest section 8.5 percent"
+msgstr ""
+
+msgid ""
+"BC Ministry of Transportation and Transit, Highway 1 Kicking Horse Pass "
+"grade profile, Golden to the Alberta line: steepest section 8 percent"
+msgstr ""
+
+#. placeholders: {signed}, {signed2}, {source}
+msgid ""
+" Slope clamped at load from {signed} to {signed2} percent -- derived, not "
+"read: above the published maximum for this stretch ({source}) "
+"(freight_fate.data.grades)."
+msgstr ""
+
 #. placeholders: {signed}, {f}, {road_class}
 msgid ""
 " Slope rejected at load, assumed level, not read: {signed} percent on "
@@ -7574,6 +7591,9 @@ msgstr "siete"
 
 msgid "eight"
 msgstr "ocho"
+
+msgid "nine"
+msgstr "nueve"
 
 msgid "highway change"
 msgstr "cambio de carretera"
@@ -11531,9 +11551,6 @@ msgstr "{line} Pagarlo la recupera."
 
 msgid "Clean on-time runs rebuild it."
 msgstr "Los viajes limpios y puntuales la recuperan."
-
-msgid "nine"
-msgstr "nueve"
 
 # same as English
 msgid "no"
@@ -16165,6 +16182,9 @@ msgstr "único"
 msgid "middle"
 msgstr "mitad"
 
+msgid "eighth"
+msgstr "octava"
+
 msgid "the lane"
 msgstr "el carril"
 
@@ -16183,6 +16203,64 @@ msgstr "En el carril izquierdo"
 
 msgid "In the middle lane"
 msgstr "En el carril central"
+
+msgid "In the second lane"
+msgstr "En el segundo carril"
+
+msgid "In the third lane"
+msgstr "En el tercer carril"
+
+msgid "In the fourth lane"
+msgstr "En el cuarto carril"
+
+msgid "In the fifth lane"
+msgstr "En el quinto carril"
+
+msgid "In the sixth lane"
+msgstr "En el sexto carril"
+
+msgid "In the seventh lane"
+msgstr "En el séptimo carril"
+
+msgid "In the eighth lane"
+msgstr "En el octavo carril"
+
+msgid "Staying in the lane."
+msgstr "Sigues en el carril."
+
+msgid "Staying in the right lane."
+msgstr "Sigues en el carril derecho."
+
+msgid "Staying in the left lane."
+msgstr "Sigues en el carril izquierdo."
+
+msgid "Staying in the middle lane."
+msgstr "Sigues en el carril central."
+
+msgid "Staying in the second lane."
+msgstr "Sigues en el segundo carril."
+
+msgid "Staying in the third lane."
+msgstr "Sigues en el tercer carril."
+
+msgid "Staying in the fourth lane."
+msgstr "Sigues en el cuarto carril."
+
+msgid "Staying in the fifth lane."
+msgstr "Sigues en el quinto carril."
+
+msgid "Staying in the sixth lane."
+msgstr "Sigues en el sexto carril."
+
+msgid "Staying in the seventh lane."
+msgstr "Sigues en el séptimo carril."
+
+msgid "Staying in the eighth lane."
+msgstr "Sigues en el octavo carril."
+
+#. placeholders: {lane_label}, {lane_word}
+msgid "{lane_label} lane of {lane_word}"
+msgstr "carril {lane_label} de {lane_word}"
 
 #. placeholders: {lane_part}
 msgid "{lane_part}, centered."
@@ -18106,21 +18184,17 @@ msgstr "tráfico constante de camiones"
 msgid "slow car ahead"
 msgstr "auto lento más adelante"
 
-msgid "Left lane open."
-msgstr "Carril izquierdo libre."
+msgid "Open on your left."
+msgstr "Libre a tu izquierda."
 
-msgid "Right lane open."
-msgstr "Carril derecho libre."
+msgid "Open on your right."
+msgstr "Libre a tu derecha."
 
-msgid "Either lane open."
-msgstr "Los dos carriles libres."
+msgid "Open on both sides."
+msgstr "Libre a ambos lados."
 
 msgid "No lane open."
 msgstr "Ningún carril libre."
-
-#. placeholders: {name}
-msgid "{name} lane open."
-msgstr "Carril {name} libre."
 
 msgid "a ladder fallen from a truck in the lane"
 msgstr "una escalera caída de un camión en el carril"
@@ -35439,10 +35513,6 @@ msgstr "{kind_cap} delante a la {side_lower}."
 msgid "{side_word} clear."
 msgstr "{side_word} despejada."
 
-#. placeholders: {capitalized}
-msgid "{capitalized} lane open."
-msgstr "Carril de la {capitalized} libre."
-
 #. placeholders: {name}
 msgid "Changing to the {name} lane for the exit."
 msgstr "Cambiando al carril de la {name} para la salida."
@@ -35455,26 +35525,27 @@ msgstr "Cambio al carril {name} por el cierre de carril."
 msgid "The road narrows to {lane_count_words}."
 msgstr "La carretera se estrecha a {lane_count_words}."
 
-msgid "Staying in the left lane."
-msgstr "Sigues en el carril izquierdo."
+msgid "Closed on your left for construction."
+msgstr "Cerrado por obras a tu izquierda."
 
-msgid "Staying in the right lane."
-msgstr "Sigues en el carril derecho."
+msgid "Closed on your right for construction."
+msgstr "Cerrado por obras a tu derecha."
 
-msgid "Staying in the middle lane."
-msgstr "Sigues en el carril central."
+#. placeholders: {vehicle}
+msgid "Blocked on your left by an {vehicle}."
+msgstr "Ocupado a tu izquierda por un {vehicle}."
 
-#. placeholders: {name}
-msgid "{name} lane closed for construction."
-msgstr "Carril de la {name} cerrado por obras."
+#. placeholders: {vehicle}
+msgid "Blocked on your left by a {vehicle}."
+msgstr "Ocupado a tu izquierda por un {vehicle}."
 
-#. placeholders: {name}, {vehicle}
-msgid "{name} lane blocked by an {vehicle}."
-msgstr "Carril de la {name} ocupado por un {vehicle}."
+#. placeholders: {vehicle}
+msgid "Blocked on your right by an {vehicle}."
+msgstr "Ocupado a tu derecha por un {vehicle}."
 
-#. placeholders: {name}, {vehicle}
-msgid "{name} lane blocked by a {vehicle}."
-msgstr "Carril de la {name} ocupado por un {vehicle}."
+#. placeholders: {vehicle}
+msgid "Blocked on your right by a {vehicle}."
+msgstr "Ocupado a tu derecha por un {vehicle}."
 
 msgid "Load running sideways. Ease off."
 msgstr "La carga se va de lado. Afloja."
@@ -41937,18 +42008,9 @@ msgstr "Te pasaste el giro. Diste la vuelta a la manzana."
 msgid "one lane"
 msgstr "un carril"
 
-msgid "two lanes"
-msgstr "dos carriles"
-
-msgid "three lanes"
-msgstr "tres carriles"
-
-msgid "four lanes"
-msgstr "cuatro carriles"
-
-#. placeholders: {other}
-msgid "{other} lanes"
-msgstr "{other} carriles"
+#. placeholders: {lane_word}
+msgid "{lane_word} lanes"
+msgstr "{lane_word} carriles"
 
 msgid "Start the engine before releasing the brakes."
 msgstr "Arranca el motor antes de quitar los frenos."
@@ -48245,13 +48307,12 @@ msgstr ""
 
 msgid ""
 "When you hear Brake now, slow down right away. Change lanes or brake means "
-"something is in your lane: move to the open lane it names, or slow to 30 "
-"and take it. Rockfall or a stopped car needs a stop."
+"something is in your lane: move to the side it names, or slow to 30 and "
+"take it. Rockfall or a stopped car needs a stop."
 msgstr ""
 "Cuando oigas Frena ya, reduce la velocidad de inmediato. Cambia de carril o "
-"frena significa que hay algo en tu carril: pásate al carril libre que te "
-"dice, o baja a 30 y pásalo. Un desprendimiento o un coche parado exigen "
-"detenerse."
+"frena significa que hay algo en tu carril: pásate al lado que te dice, o "
+"baja a 30 y pásalo. Un desprendimiento o un coche parado exigen detenerse."
 
 msgid ""
 "Tire debris is called out and driven over. Nothing brakes for it. Full lane "
@@ -52831,16 +52892,44 @@ msgid "Escape cancels, Tab reads progress."
 msgstr "Escape cancela, Tab lee el progreso."
 
 #. placeholders: {lane_assist}
-msgid "Middle lane  ·  lane keeping {lane_assist}"
-msgstr "Carril central  ·  mant. de carril {lane_assist}"
+msgid "Right lane  ·  lane keeping {lane_assist}"
+msgstr "Carril derecho  ·  mant. de carril {lane_assist}"
 
 #. placeholders: {lane_assist}
 msgid "Left lane  ·  lane keeping {lane_assist}"
 msgstr "Carril izquierdo  ·  mant. de carril {lane_assist}"
 
 #. placeholders: {lane_assist}
-msgid "Right lane  ·  lane keeping {lane_assist}"
-msgstr "Carril derecho  ·  mant. de carril {lane_assist}"
+msgid "Middle lane  ·  lane keeping {lane_assist}"
+msgstr "Carril central  ·  mant. de carril {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Second lane  ·  lane keeping {lane_assist}"
+msgstr "Segundo carril  ·  mant. de carril {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Third lane  ·  lane keeping {lane_assist}"
+msgstr "Tercer carril  ·  mant. de carril {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Fourth lane  ·  lane keeping {lane_assist}"
+msgstr "Cuarto carril  ·  mant. de carril {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Fifth lane  ·  lane keeping {lane_assist}"
+msgstr "Quinto carril  ·  mant. de carril {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Sixth lane  ·  lane keeping {lane_assist}"
+msgstr "Sexto carril  ·  mant. de carril {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Seventh lane  ·  lane keeping {lane_assist}"
+msgstr "Séptimo carril  ·  mant. de carril {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Eighth lane  ·  lane keeping {lane_assist}"
+msgstr "Octavo carril  ·  mant. de carril {lane_assist}"
 
 #. placeholders: {lane_assist}
 msgid "Single lane  ·  lane keeping {lane_assist}"
@@ -54478,6 +54567,52 @@ msgstr "{count} centímetros"
 
 msgid "{count} centimeter"
 msgstr "{count} centímetro"
+
+#~ msgid "Left lane open."
+#~ msgstr "Carril izquierdo libre."
+
+#~ msgid "Right lane open."
+#~ msgstr "Carril derecho libre."
+
+#~ msgid "Either lane open."
+#~ msgstr "Los dos carriles libres."
+
+#~ msgid "{name} lane open."
+#~ msgstr "Carril {name} libre."
+
+#~ msgid "{capitalized} lane open."
+#~ msgstr "Carril de la {capitalized} libre."
+
+#~ msgid "{name} lane closed for construction."
+#~ msgstr "Carril de la {name} cerrado por obras."
+
+#~ msgid "{name} lane blocked by an {vehicle}."
+#~ msgstr "Carril de la {name} ocupado por un {vehicle}."
+
+#~ msgid "{name} lane blocked by a {vehicle}."
+#~ msgstr "Carril de la {name} ocupado por un {vehicle}."
+
+#~ msgid "two lanes"
+#~ msgstr "dos carriles"
+
+#~ msgid "three lanes"
+#~ msgstr "tres carriles"
+
+#~ msgid "four lanes"
+#~ msgstr "cuatro carriles"
+
+#~ msgid "{other} lanes"
+#~ msgstr "{other} carriles"
+
+#~ msgid ""
+#~ "When you hear Brake now, slow down right away. Change lanes or brake means "
+#~ "something is in your lane: move to the open lane it names, or slow to 30 "
+#~ "and take it. Rockfall or a stopped car needs a stop."
+#~ msgstr ""
+#~ "Cuando oigas Frena ya, reduce la velocidad de inmediato. Cambia de carril o "
+#~ "frena significa que hay algo en tu carril: pásate al carril libre que te "
+#~ "dice, o baja a 30 y pásalo. Un desprendimiento o un coche parado exigen "
+#~ "detenerse."
 
 #~ msgid ""
 #~ "With cruise on, holds a steep downhill grade at the speed your truck and "

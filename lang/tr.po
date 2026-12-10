@@ -5291,6 +5291,23 @@ msgstr ""
 "türetildi: {terrain} arazide {road_class} için yüzde {f} tavanının üstünde "
 "(freight_fate.data.grades)."
 
+msgid ""
+"BC Ministry of Transportation and Transit, Highway 5 Coquihalla Pass grade "
+"profile, Hope to Merritt: steepest section 8.5 percent"
+msgstr ""
+
+msgid ""
+"BC Ministry of Transportation and Transit, Highway 1 Kicking Horse Pass "
+"grade profile, Golden to the Alberta line: steepest section 8 percent"
+msgstr ""
+
+#. placeholders: {signed}, {signed2}, {source}
+msgid ""
+" Slope clamped at load from {signed} to {signed2} percent -- derived, not "
+"read: above the published maximum for this stretch ({source}) "
+"(freight_fate.data.grades)."
+msgstr ""
+
 #. placeholders: {signed}, {f}, {road_class}
 msgid ""
 " Slope rejected at load, assumed level, not read: {signed} percent on "
@@ -7299,6 +7316,9 @@ msgstr "yedi"
 
 msgid "eight"
 msgstr "sekiz"
+
+msgid "nine"
+msgstr "dokuz"
 
 msgid "highway change"
 msgstr "otoyol değişimi"
@@ -11137,9 +11157,6 @@ msgstr "{line} Borcu azaltmak onu geri getirir."
 
 msgid "Clean on-time runs rebuild it."
 msgstr "Temiz ve zamanında seferler onu yeniden kurar."
-
-msgid "nine"
-msgstr "dokuz"
 
 msgid "no"
 msgstr "hiç"
@@ -15690,6 +15707,9 @@ msgstr "tek"
 msgid "middle"
 msgstr "orta"
 
+msgid "eighth"
+msgstr "sekizinci"
+
 msgid "the lane"
 msgstr "şerit"
 
@@ -15708,6 +15728,64 @@ msgstr "Sol şeritte"
 
 msgid "In the middle lane"
 msgstr "Orta şeritte"
+
+msgid "In the second lane"
+msgstr "İkinci şeritte"
+
+msgid "In the third lane"
+msgstr "Üçüncü şeritte"
+
+msgid "In the fourth lane"
+msgstr "Dördüncü şeritte"
+
+msgid "In the fifth lane"
+msgstr "Beşinci şeritte"
+
+msgid "In the sixth lane"
+msgstr "Altıncı şeritte"
+
+msgid "In the seventh lane"
+msgstr "Yedinci şeritte"
+
+msgid "In the eighth lane"
+msgstr "Sekizinci şeritte"
+
+msgid "Staying in the lane."
+msgstr "Şeritte kalınıyor."
+
+msgid "Staying in the right lane."
+msgstr "Sağ şeritte kalınıyor."
+
+msgid "Staying in the left lane."
+msgstr "Sol şeritte kalınıyor."
+
+msgid "Staying in the middle lane."
+msgstr "Orta şeritte kalınıyor."
+
+msgid "Staying in the second lane."
+msgstr "İkinci şeritte kalınıyor."
+
+msgid "Staying in the third lane."
+msgstr "Üçüncü şeritte kalınıyor."
+
+msgid "Staying in the fourth lane."
+msgstr "Dördüncü şeritte kalınıyor."
+
+msgid "Staying in the fifth lane."
+msgstr "Beşinci şeritte kalınıyor."
+
+msgid "Staying in the sixth lane."
+msgstr "Altıncı şeritte kalınıyor."
+
+msgid "Staying in the seventh lane."
+msgstr "Yedinci şeritte kalınıyor."
+
+msgid "Staying in the eighth lane."
+msgstr "Sekizinci şeritte kalınıyor."
+
+#. placeholders: {lane_label}, {lane_word}
+msgid "{lane_label} lane of {lane_word}"
+msgstr "{lane_word} şeritten {lane_label}"
 
 #. placeholders: {lane_part}
 msgid "{lane_part}, centered."
@@ -17625,21 +17703,17 @@ msgstr "düzenli tır trafiği"
 msgid "slow car ahead"
 msgstr "ileride yavaş otomobil"
 
-msgid "Left lane open."
-msgstr "Sol şerit boş."
+msgid "Open on your left."
+msgstr "Solunuz boş."
 
-msgid "Right lane open."
-msgstr "Sağ şerit boş."
+msgid "Open on your right."
+msgstr "Sağınız boş."
 
-msgid "Either lane open."
-msgstr "İki şerit de boş."
+msgid "Open on both sides."
+msgstr "İki taraf da boş."
 
 msgid "No lane open."
 msgstr "Boş şerit yok."
-
-#. placeholders: {name}
-msgid "{name} lane open."
-msgstr "{name} şerit boş."
 
 msgid "a ladder fallen from a truck in the lane"
 msgstr "şeritte bir tırdan düşmüş bir merdiven"
@@ -34597,10 +34671,6 @@ msgstr "{kind_cap} önde, {side_lower} tarafta."
 msgid "{side_word} clear."
 msgstr "{side_word} taraf boş."
 
-#. placeholders: {capitalized}
-msgid "{capitalized} lane open."
-msgstr "{capitalized} şerit boş."
-
 #. placeholders: {name}
 msgid "Changing to the {name} lane for the exit."
 msgstr "Çıkış için {name} şeride geçiliyor."
@@ -34613,26 +34683,27 @@ msgstr "Şerit kapandığı için {name} şeride geçiliyor."
 msgid "The road narrows to {lane_count_words}."
 msgstr "Yol daralıyor: {lane_count_words}."
 
-msgid "Staying in the left lane."
-msgstr "Sol şeritte kalınıyor."
+msgid "Closed on your left for construction."
+msgstr "Solunuz yol çalışması nedeniyle kapalı."
 
-msgid "Staying in the right lane."
-msgstr "Sağ şeritte kalınıyor."
+msgid "Closed on your right for construction."
+msgstr "Sağınız yol çalışması nedeniyle kapalı."
 
-msgid "Staying in the middle lane."
-msgstr "Orta şeritte kalınıyor."
+#. placeholders: {vehicle}
+msgid "Blocked on your left by an {vehicle}."
+msgstr "Solunuz dolu: bir {vehicle} var."
 
-#. placeholders: {name}
-msgid "{name} lane closed for construction."
-msgstr "{name} şerit yol çalışması nedeniyle kapalı."
+#. placeholders: {vehicle}
+msgid "Blocked on your left by a {vehicle}."
+msgstr "Solunuz dolu: bir {vehicle} var."
 
-#. placeholders: {name}, {vehicle}
-msgid "{name} lane blocked by an {vehicle}."
-msgstr "{name} şerit dolu: bir {vehicle} var."
+#. placeholders: {vehicle}
+msgid "Blocked on your right by an {vehicle}."
+msgstr "Sağınız dolu: bir {vehicle} var."
 
-#. placeholders: {name}, {vehicle}
-msgid "{name} lane blocked by a {vehicle}."
-msgstr "{name} şerit dolu: bir {vehicle} var."
+#. placeholders: {vehicle}
+msgid "Blocked on your right by a {vehicle}."
+msgstr "Sağınız dolu: bir {vehicle} var."
 
 msgid "Load running sideways. Ease off."
 msgstr "Yük yana doğru çalkalanıyor. Gazı azaltın."
@@ -40911,18 +40982,9 @@ msgstr "Dönüşü kaçırdınız. Blokun çevresinden dolaştınız."
 msgid "one lane"
 msgstr "tek şerit"
 
-msgid "two lanes"
-msgstr "iki şerit"
-
-msgid "three lanes"
-msgstr "üç şerit"
-
-msgid "four lanes"
-msgstr "dört şerit"
-
-#. placeholders: {other}
-msgid "{other} lanes"
-msgstr "{other} şerit"
+#. placeholders: {lane_word}
+msgid "{lane_word} lanes"
+msgstr "{lane_word} şerit"
 
 msgid "Start the engine before releasing the brakes."
 msgstr "Frenleri indirmeden önce motoru çalıştırın."
@@ -47078,12 +47140,12 @@ msgstr ""
 
 msgid ""
 "When you hear Brake now, slow down right away. Change lanes or brake means "
-"something is in your lane: move to the open lane it names, or slow to 30 "
-"and take it. Rockfall or a stopped car needs a stop."
+"something is in your lane: move to the side it names, or slow to 30 and "
+"take it. Rockfall or a stopped car needs a stop."
 msgstr ""
 "Hemen fren'i duyduğunuzda hemen yavaşlayın. Şerit değiştirin ya da fren "
-"yapın, şeridinizde bir şey olduğu anlamına gelir: söylenen boş şeride geçin "
-"ya da 30'a inip üzerinden geçin. Kaya düşmesi ya da duran bir araba durmayı "
+"yapın, şeridinizde bir şey olduğu anlamına gelir: söylenen tarafa geçin ya "
+"da 30'a inip üzerinden geçin. Kaya düşmesi ya da duran bir araba durmayı "
 "gerektirir."
 
 msgid ""
@@ -51512,16 +51574,44 @@ msgid "Escape cancels, Tab reads progress."
 msgstr "Escape iptal eder, Tab ilerlemeyi okur."
 
 #. placeholders: {lane_assist}
-msgid "Middle lane  ·  lane keeping {lane_assist}"
-msgstr "Orta şerit  ·  şerit takibi {lane_assist}"
+msgid "Right lane  ·  lane keeping {lane_assist}"
+msgstr "Sağ şerit  ·  şerit takibi {lane_assist}"
 
 #. placeholders: {lane_assist}
 msgid "Left lane  ·  lane keeping {lane_assist}"
 msgstr "Sol şerit  ·  şerit takibi {lane_assist}"
 
 #. placeholders: {lane_assist}
-msgid "Right lane  ·  lane keeping {lane_assist}"
-msgstr "Sağ şerit  ·  şerit takibi {lane_assist}"
+msgid "Middle lane  ·  lane keeping {lane_assist}"
+msgstr "Orta şerit  ·  şerit takibi {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Second lane  ·  lane keeping {lane_assist}"
+msgstr "İkinci şerit  ·  şerit takibi {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Third lane  ·  lane keeping {lane_assist}"
+msgstr "Üçüncü şerit  ·  şerit takibi {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Fourth lane  ·  lane keeping {lane_assist}"
+msgstr "Dördüncü şerit  ·  şerit takibi {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Fifth lane  ·  lane keeping {lane_assist}"
+msgstr "Beşinci şerit  ·  şerit takibi {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Sixth lane  ·  lane keeping {lane_assist}"
+msgstr "Altıncı şerit  ·  şerit takibi {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Seventh lane  ·  lane keeping {lane_assist}"
+msgstr "Yedinci şerit  ·  şerit takibi {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Eighth lane  ·  lane keeping {lane_assist}"
+msgstr "Sekizinci şerit  ·  şerit takibi {lane_assist}"
 
 #. placeholders: {lane_assist}
 msgid "Single lane  ·  lane keeping {lane_assist}"
@@ -53136,6 +53226,52 @@ msgstr "{count} santimetre"
 
 msgid "{count} centimeter"
 msgstr "{count} santimetre"
+
+#~ msgid "Left lane open."
+#~ msgstr "Sol şerit boş."
+
+#~ msgid "Right lane open."
+#~ msgstr "Sağ şerit boş."
+
+#~ msgid "Either lane open."
+#~ msgstr "İki şerit de boş."
+
+#~ msgid "{name} lane open."
+#~ msgstr "{name} şerit boş."
+
+#~ msgid "{capitalized} lane open."
+#~ msgstr "{capitalized} şerit boş."
+
+#~ msgid "{name} lane closed for construction."
+#~ msgstr "{name} şerit yol çalışması nedeniyle kapalı."
+
+#~ msgid "{name} lane blocked by an {vehicle}."
+#~ msgstr "{name} şerit dolu: bir {vehicle} var."
+
+#~ msgid "{name} lane blocked by a {vehicle}."
+#~ msgstr "{name} şerit dolu: bir {vehicle} var."
+
+#~ msgid "two lanes"
+#~ msgstr "iki şerit"
+
+#~ msgid "three lanes"
+#~ msgstr "üç şerit"
+
+#~ msgid "four lanes"
+#~ msgstr "dört şerit"
+
+#~ msgid "{other} lanes"
+#~ msgstr "{other} şerit"
+
+#~ msgid ""
+#~ "When you hear Brake now, slow down right away. Change lanes or brake means "
+#~ "something is in your lane: move to the open lane it names, or slow to 30 "
+#~ "and take it. Rockfall or a stopped car needs a stop."
+#~ msgstr ""
+#~ "Hemen fren'i duyduğunuzda hemen yavaşlayın. Şerit değiştirin ya da fren "
+#~ "yapın, şeridinizde bir şey olduğu anlamına gelir: söylenen boş şeride geçin "
+#~ "ya da 30'a inip üzerinden geçin. Kaya düşmesi ya da duran bir araba durmayı "
+#~ "gerektirir."
 
 #~ msgid ""
 #~ "With cruise on, holds a steep downhill grade at the speed your truck and "

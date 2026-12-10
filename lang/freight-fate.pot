@@ -6040,6 +6040,26 @@ msgid ""
 "(freight_fate.data.grades)."
 msgstr ""
 
+#: crates/ff-core/src/data/grades.rs
+msgid ""
+"BC Ministry of Transportation and Transit, Highway 5 Coquihalla Pass grade "
+"profile, Hope to Merritt: steepest section 8.5 percent"
+msgstr ""
+
+#: crates/ff-core/src/data/grades.rs
+msgid ""
+"BC Ministry of Transportation and Transit, Highway 1 Kicking Horse Pass "
+"grade profile, Golden to the Alberta line: steepest section 8 percent"
+msgstr ""
+
+#. placeholders: {signed}, {signed2}, {source}
+#: crates/ff-core/src/data/grades.rs
+msgid ""
+" Slope clamped at load from {signed} to {signed2} percent -- derived, not "
+"read: above the published maximum for this stretch ({source}) "
+"(freight_fate.data.grades)."
+msgstr ""
+
 #. placeholders: {signed}, {f}, {road_class}
 #: crates/ff-core/src/data/grades.rs
 msgid ""
@@ -8386,6 +8406,10 @@ msgstr ""
 
 #: crates/ff-core/src/data/world_models.rs crates/ff-core/src/models/enforcement.rs crates/freight-fate/src/online_activation.rs
 msgid "eight"
+msgstr ""
+
+#: crates/ff-core/src/data/world_models.rs crates/ff-core/src/models/enforcement.rs crates/freight-fate/src/online_activation.rs
+msgid "nine"
 msgstr ""
 
 #: crates/ff-core/src/data/world_models.rs
@@ -12713,15 +12737,11 @@ msgstr ""
 msgid "Clean on-time runs rebuild it."
 msgstr ""
 
-#: crates/ff-core/src/models/enforcement.rs crates/freight-fate/src/online_activation.rs
-msgid "nine"
-msgstr ""
-
 #: crates/ff-core/src/models/enforcement.rs crates/ff-core/src/radio_packs/install.rs crates/freight-fate/src/app.rs
 msgid "no"
 msgstr ""
 
-#: crates/ff-core/src/models/enforcement.rs
+#: crates/ff-core/src/models/enforcement.rs crates/ff-core/src/sim/lane.rs
 msgid "fifth"
 msgstr ""
 
@@ -12729,23 +12749,23 @@ msgstr ""
 msgid "first"
 msgstr ""
 
-#: crates/ff-core/src/models/enforcement.rs
+#: crates/ff-core/src/models/enforcement.rs crates/ff-core/src/sim/lane.rs
 msgid "fourth"
 msgstr ""
 
-#: crates/ff-core/src/models/enforcement.rs
+#: crates/ff-core/src/models/enforcement.rs crates/ff-core/src/sim/lane.rs
 msgid "second"
 msgstr ""
 
-#: crates/ff-core/src/models/enforcement.rs
+#: crates/ff-core/src/models/enforcement.rs crates/ff-core/src/sim/lane.rs
 msgid "seventh"
 msgstr ""
 
-#: crates/ff-core/src/models/enforcement.rs
+#: crates/ff-core/src/models/enforcement.rs crates/ff-core/src/sim/lane.rs
 msgid "sixth"
 msgstr ""
 
-#: crates/ff-core/src/models/enforcement.rs
+#: crates/ff-core/src/models/enforcement.rs crates/ff-core/src/sim/lane.rs
 msgid "third"
 msgstr ""
 
@@ -18009,6 +18029,10 @@ msgid "middle"
 msgstr ""
 
 #: crates/ff-core/src/sim/lane.rs
+msgid "eighth"
+msgstr ""
+
+#: crates/ff-core/src/sim/lane.rs
 msgid "the lane"
 msgstr ""
 
@@ -18031,6 +18055,83 @@ msgstr ""
 
 #: crates/ff-core/src/sim/lane.rs
 msgid "In the middle lane"
+msgstr ""
+
+#: crates/ff-core/src/sim/lane.rs
+msgid "In the second lane"
+msgstr ""
+
+#: crates/ff-core/src/sim/lane.rs
+msgid "In the third lane"
+msgstr ""
+
+#: crates/ff-core/src/sim/lane.rs
+msgid "In the fourth lane"
+msgstr ""
+
+#: crates/ff-core/src/sim/lane.rs
+msgid "In the fifth lane"
+msgstr ""
+
+#: crates/ff-core/src/sim/lane.rs
+msgid "In the sixth lane"
+msgstr ""
+
+#: crates/ff-core/src/sim/lane.rs
+msgid "In the seventh lane"
+msgstr ""
+
+#: crates/ff-core/src/sim/lane.rs
+msgid "In the eighth lane"
+msgstr ""
+
+#: crates/ff-core/src/sim/lane.rs
+msgid "Staying in the lane."
+msgstr ""
+
+#: crates/ff-core/src/sim/lane.rs
+msgid "Staying in the right lane."
+msgstr ""
+
+#: crates/ff-core/src/sim/lane.rs
+msgid "Staying in the left lane."
+msgstr ""
+
+#: crates/ff-core/src/sim/lane.rs
+msgid "Staying in the middle lane."
+msgstr ""
+
+#: crates/ff-core/src/sim/lane.rs
+msgid "Staying in the second lane."
+msgstr ""
+
+#: crates/ff-core/src/sim/lane.rs
+msgid "Staying in the third lane."
+msgstr ""
+
+#: crates/ff-core/src/sim/lane.rs
+msgid "Staying in the fourth lane."
+msgstr ""
+
+#: crates/ff-core/src/sim/lane.rs
+msgid "Staying in the fifth lane."
+msgstr ""
+
+#: crates/ff-core/src/sim/lane.rs
+msgid "Staying in the sixth lane."
+msgstr ""
+
+#: crates/ff-core/src/sim/lane.rs
+msgid "Staying in the seventh lane."
+msgstr ""
+
+#: crates/ff-core/src/sim/lane.rs
+msgid "Staying in the eighth lane."
+msgstr ""
+
+#. placeholders: {lane_label}, {lane_word}
+#: crates/ff-core/src/sim/lane.rs
+msgid "{lane_label} lane of {lane_word}"
 msgstr ""
 
 #. placeholders: {lane_part}
@@ -20467,25 +20568,20 @@ msgstr ""
 msgid "slow car ahead"
 msgstr ""
 
-#: crates/ff-core/src/sim/trip_models/hazards.rs
-msgid "Left lane open."
+#: crates/ff-core/src/sim/trip_models/hazards.rs crates/freight-fate/src/states/driving_lane_gap.rs
+msgid "Open on your left."
 msgstr ""
 
-#: crates/ff-core/src/sim/trip_models/hazards.rs
-msgid "Right lane open."
+#: crates/ff-core/src/sim/trip_models/hazards.rs crates/freight-fate/src/states/driving_lane_gap.rs
+msgid "Open on your right."
 msgstr ""
 
-#: crates/ff-core/src/sim/trip_models/hazards.rs
-msgid "Either lane open."
+#: crates/ff-core/src/sim/trip_models/hazards.rs crates/freight-fate/src/states/driving_lane_gap.rs
+msgid "Open on both sides."
 msgstr ""
 
 #: crates/ff-core/src/sim/trip_models/hazards.rs
 msgid "No lane open."
-msgstr ""
-
-#. placeholders: {name}
-#: crates/ff-core/src/sim/trip_models/hazards.rs crates/freight-fate/src/states/driving_lane_gap.rs
-msgid "{name} lane open."
 msgstr ""
 
 #: crates/ff-core/src/sim/trip_models/hazards.rs
@@ -39853,11 +39949,6 @@ msgstr ""
 msgid "{side_word} clear."
 msgstr ""
 
-#. placeholders: {capitalized}
-#: crates/freight-fate/src/states/driving_lane_gap.rs
-msgid "{capitalized} lane open."
-msgstr ""
-
 #. placeholders: {name}
 #: crates/freight-fate/src/states/driving_lane_gap.rs
 msgid "Changing to the {name} lane for the exit."
@@ -39874,30 +39965,31 @@ msgid "The road narrows to {lane_count_words}."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_lane_gap.rs
-msgid "Staying in the left lane."
+msgid "Closed on your left for construction."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_lane_gap.rs
-msgid "Staying in the right lane."
+msgid "Closed on your right for construction."
 msgstr ""
 
+#. placeholders: {vehicle}
 #: crates/freight-fate/src/states/driving_lane_gap.rs
-msgid "Staying in the middle lane."
+msgid "Blocked on your left by an {vehicle}."
 msgstr ""
 
-#. placeholders: {name}
+#. placeholders: {vehicle}
 #: crates/freight-fate/src/states/driving_lane_gap.rs
-msgid "{name} lane closed for construction."
+msgid "Blocked on your left by a {vehicle}."
 msgstr ""
 
-#. placeholders: {name}, {vehicle}
+#. placeholders: {vehicle}
 #: crates/freight-fate/src/states/driving_lane_gap.rs
-msgid "{name} lane blocked by an {vehicle}."
+msgid "Blocked on your right by an {vehicle}."
 msgstr ""
 
-#. placeholders: {name}, {vehicle}
+#. placeholders: {vehicle}
 #: crates/freight-fate/src/states/driving_lane_gap.rs
-msgid "{name} lane blocked by a {vehicle}."
+msgid "Blocked on your right by a {vehicle}."
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_liquid.rs
@@ -46900,21 +46992,9 @@ msgstr ""
 msgid "one lane"
 msgstr ""
 
+#. placeholders: {lane_word}
 #: crates/freight-fate/src/states/driving_updates.rs
-msgid "two lanes"
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_updates.rs
-msgid "three lanes"
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_updates.rs
-msgid "four lanes"
-msgstr ""
-
-#. placeholders: {other}
-#: crates/freight-fate/src/states/driving_updates.rs
-msgid "{other} lanes"
+msgid "{lane_word} lanes"
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_updates/air.rs
@@ -53201,8 +53281,8 @@ msgstr ""
 #: crates/freight-fate/src/states/main_menu_help.rs crates/freight-fate/src/states/main_menu_help_phone.rs
 msgid ""
 "When you hear Brake now, slow down right away. Change lanes or brake means "
-"something is in your lane: move to the open lane it names, or slow to 30 "
-"and take it. Rockfall or a stopped car needs a stop."
+"something is in your lane: move to the side it names, or slow to 30 and "
+"take it. Rockfall or a stopped car needs a stop."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_help.rs crates/freight-fate/src/states/main_menu_help_phone.rs
@@ -57433,7 +57513,7 @@ msgstr ""
 
 #. placeholders: {lane_assist}
 #: crates/freight-fate/src/visuals/hud.rs
-msgid "Middle lane  ·  lane keeping {lane_assist}"
+msgid "Right lane  ·  lane keeping {lane_assist}"
 msgstr ""
 
 #. placeholders: {lane_assist}
@@ -57443,7 +57523,42 @@ msgstr ""
 
 #. placeholders: {lane_assist}
 #: crates/freight-fate/src/visuals/hud.rs
-msgid "Right lane  ·  lane keeping {lane_assist}"
+msgid "Middle lane  ·  lane keeping {lane_assist}"
+msgstr ""
+
+#. placeholders: {lane_assist}
+#: crates/freight-fate/src/visuals/hud.rs
+msgid "Second lane  ·  lane keeping {lane_assist}"
+msgstr ""
+
+#. placeholders: {lane_assist}
+#: crates/freight-fate/src/visuals/hud.rs
+msgid "Third lane  ·  lane keeping {lane_assist}"
+msgstr ""
+
+#. placeholders: {lane_assist}
+#: crates/freight-fate/src/visuals/hud.rs
+msgid "Fourth lane  ·  lane keeping {lane_assist}"
+msgstr ""
+
+#. placeholders: {lane_assist}
+#: crates/freight-fate/src/visuals/hud.rs
+msgid "Fifth lane  ·  lane keeping {lane_assist}"
+msgstr ""
+
+#. placeholders: {lane_assist}
+#: crates/freight-fate/src/visuals/hud.rs
+msgid "Sixth lane  ·  lane keeping {lane_assist}"
+msgstr ""
+
+#. placeholders: {lane_assist}
+#: crates/freight-fate/src/visuals/hud.rs
+msgid "Seventh lane  ·  lane keeping {lane_assist}"
+msgstr ""
+
+#. placeholders: {lane_assist}
+#: crates/freight-fate/src/visuals/hud.rs
+msgid "Eighth lane  ·  lane keeping {lane_assist}"
 msgstr ""
 
 #. placeholders: {lane_assist}

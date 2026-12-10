@@ -191,7 +191,7 @@ fn clear_the_box_truck(drive: &mut DrivingState) {
 fn openings(app: &TestApp) -> Vec<String> {
     app.event_lines()
         .into_iter()
-        .filter(|line| line.contains("lane open"))
+        .filter(|line| line.contains("Open on"))
         .collect()
 }
 
@@ -206,7 +206,7 @@ fn test_the_lane_you_came_out_of_is_called_open_once_you_are_past() {
     clear_the_box_truck(&mut drive);
     drive.update_lane_gap(&mut app.ctx, 0.1);
 
-    assert_eq!(app.event_lines(), vec!["Right lane open.".to_string()]);
+    assert_eq!(app.event_lines(), vec!["Open on your right.".to_string()]);
 }
 
 #[test]
@@ -328,7 +328,7 @@ fn test_passing_on_the_right_calls_the_left_lane_open() {
 
     assert_eq!(
         app.event_lines().last().map(String::as_str),
-        Some("Left lane open.")
+        Some("Open on your left.")
     );
 }
 
@@ -369,10 +369,10 @@ fn test_terse_speech_keeps_the_lane_and_drops_the_vehicle() {
     let logged: Vec<String> = app.ctx.message_log.messages[logged_before..]
         .iter()
         .map(|message| message.text.clone())
-        .filter(|text| text.contains("lane open"))
+        .filter(|text| text.contains("Open on"))
         .collect();
-    assert_eq!(logged, vec!["Right lane open.".to_string()]);
-    assert_eq!(openings(&app), vec!["Right lane open.".to_string()]);
+    assert_eq!(logged, vec!["Open on your right.".to_string()]);
+    assert_eq!(openings(&app), vec!["Open on your right.".to_string()]);
 }
 
 #[test]
@@ -497,13 +497,36 @@ fn test_the_lane_readout_says_whether_the_next_lane_over_is_open() {
     rolling(&mut drive, 60.0);
     drive.lane.lane = 0;
 
-    assert!(drive.lane_status_text().contains("Left lane open."));
+    assert!(drive.lane_status_text().contains("Open on your left."));
 
     drive.trip.traffic_manager.vehicles =
         vec![npc(drive.trip.position_mi + 0.05, 1, 60.0, "car", "")];
     assert!(drive
         .lane_status_text()
-        .contains("Left lane blocked by a car."));
+        .contains("Blocked on your left by a car."));
+}
+
+#[test]
+fn test_the_lane_readout_says_both_sides_once_from_an_inner_lane() {
+    // Brief 6 ruling 1 (2026-12-09): both sides open is one line.
+    let mut app = TestApp::new();
+    let mut drive = a_gap_drive(&mut app);
+    rolling(&mut drive, 60.0);
+    drive.lane.lane_count = 5;
+    drive.lane.lane = 2;
+    drive.trip.traffic_manager.vehicles = Vec::new();
+
+    let text = drive.lane_status_text();
+    assert!(text.ends_with("Open on both sides."), "{text}");
+    assert!(!text.contains("Open on your"), "{text}");
+
+    drive.trip.traffic_manager.vehicles =
+        vec![npc(drive.trip.position_mi + 0.05, 3, 60.0, "car", "")];
+    let text = drive.lane_status_text();
+    assert!(
+        text.ends_with("Open on your right. Blocked on your left by a car."),
+        "{text}"
+    );
 }
 
 #[test]
@@ -519,7 +542,7 @@ fn test_the_lane_readout_reports_a_coned_off_lane_as_closed() {
 
     assert!(drive
         .lane_status_text()
-        .contains("Left lane closed for construction."));
+        .contains("Closed on your left for construction."));
 }
 
 #[test]
@@ -531,7 +554,7 @@ fn test_a_one_lane_road_has_no_neighbour_to_report() {
     drive.lane.lane = 0;
 
     let text = drive.lane_status_text();
-    assert!(!text.contains("lane open."));
+    assert!(!text.contains("Open on"));
     assert!(!text.contains("blocked by"));
 }
 
@@ -546,7 +569,7 @@ fn test_the_readout_and_the_cue_read_the_same_traffic() {
 
     assert_eq!(
         drive.lane_gap_open(1),
-        !drive.lane_status_text().contains("blocked by")
+        !drive.lane_status_text().contains("Blocked on your")
     );
 }
 

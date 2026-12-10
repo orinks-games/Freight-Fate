@@ -64,7 +64,7 @@ fn every_carrier_hires_in_its_own_country_only() {
 #[test]
 fn the_closed_canadian_homes_are_the_ones_without_a_first_load() {
     let world = world();
-    // Off the mainland (Newfoundland) no carrier hires yet, so no town
+    // Off the mainland (Newfoundland, Vancouver Island) no carrier hires yet, so no town
     // there is a home whatever its freight.
     for key in canadian_cities(world) {
         if !world.on_mainland(&key) {

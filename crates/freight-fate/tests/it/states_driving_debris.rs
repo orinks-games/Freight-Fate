@@ -261,7 +261,7 @@ fn tread_with_a_lane_open_asks_the_steering_driver_for_one_tap() {
     arm(&mut harness, tread(OpenSide::Left));
     assert_eq!(
         harness.app.event_lines(),
-        vec!["Tire debris. Left lane open.".to_string()]
+        vec!["Tire debris. Open on your left.".to_string()]
     );
     assert!(harness.read_drive(|d| d.lane_change_target.is_none()));
 }

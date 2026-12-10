@@ -382,7 +382,7 @@ pub struct DrivingObservation {
     pub jake_stage: i32,
     /// The lane the truck is in, by its spoken name, and whether a stick or
     /// a tilt has asked for one lane and not come back yet.
-    pub lane: &'static str,
+    pub lane: String,
     pub lane_push: ff_core::sim::lane_push::LanePush,
     /// With a set of doubles hooked: the rear trailer's swing and its whip
     /// threshold, in g, and whether partial lane keeping is easing the
@@ -1595,7 +1595,7 @@ impl App {
             brake: drive.trip.truck.brake,
             cruise_snubbing: drive.cruise_snubbing,
             jake_stage: drive.trip.truck.engine_brake_stage,
-            lane: drive.lane.lane_name(),
+            lane: ff_core::sim::lane::lane_of_count(drive.lane.lane, drive.lane.lane_count),
             lane_push: drive.lane_push,
             rear_trailer: drive.trip.truck.doubles_hooked().then(|| {
                 let truck = &drive.trip.truck;

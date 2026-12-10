@@ -263,7 +263,12 @@ pub fn main(argv: &[String]) -> Result<i32> {
                 .collect(),
         );
         let corridor = corridor_mut(leg)?;
-        if corridor.get("traffic_aadt") == Some(&rows) {
+        if corridor
+            .get("traffic_aadt")
+            .is_some_and(|old| same_but_dates(old, &rows))
+        {
+            // Same counts read on another day: keep the row and its date,
+            // so a re-run moves "Accessed" only where a count moved.
             same += 1;
         } else {
             changed += 1;
@@ -277,6 +282,26 @@ pub fn main(argv: &[String]) -> Result<i32> {
     );
     report(&tally, &mut run.world, &accessed, !only.is_some());
     run.finish(args.flag("write"))
+}
+
+/// True when two values differ at most in the dates an "Accessed
+/// YYYY-MM-DD" names inside their strings.
+fn same_but_dates(old: &Value, new: &Value) -> bool {
+    undated(old) == undated(new)
+}
+
+fn undated(v: &Value) -> Value {
+    static DATE: std::sync::OnceLock<regex::Regex> = std::sync::OnceLock::new();
+    let date = DATE
+        .get_or_init(|| regex::Regex::new(r"Accessed \d{4}-\d{2}-\d{2}").expect("date pattern"));
+    match v {
+        Value::Str(s) => Value::Str(date.replace_all(s, "Accessed").into_owned()),
+        Value::Array(a) => Value::Array(a.iter().map(undated).collect()),
+        Value::Object(o) => Value::Object(Object(
+            o.0.iter().map(|(k, x)| (k.clone(), undated(x))).collect(),
+        )),
+        other => other.clone(),
+    }
 }
 
 /// The agency with the most votes in a window.
@@ -345,7 +370,18 @@ fn report(tally: &BTreeMap<String, Tally>, world: &mut Object, accessed: &str, w
         share * 100.0,
         total
     );
-    if whole_map && total > 0.0 {
+    let unchanged = world.get("ca_traffic_bake").is_some_and(|old| {
+        let fresh = Value::Object(crate::pyobj! {
+            "read_share" => crate::world::layers::round(share, 3),
+            "provinces" => Value::Object(provinces.clone()),
+        });
+        let kept = Value::Object(crate::pyobj! {
+            "read_share" => old.get("read_share").cloned().unwrap_or(Value::Null),
+            "provinces" => old.get("provinces").cloned().unwrap_or(Value::Null),
+        });
+        fresh == kept
+    });
+    if whole_map && total > 0.0 && !unchanged {
         world.insert(
             "ca_traffic_bake",
             Value::Object(crate::pyobj! {
@@ -355,5 +391,35 @@ fn report(tally: &BTreeMap<String, Tally>, world: &mut Object, accessed: &str, w
                 "accessed" => accessed,
             }),
         );
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn rows(aadt: i64, date: &str) -> Value {
+        Value::Array(vec![Value::Object(crate::pyobj! {
+            "at_mi" => 0.0,
+            "aadt" => aadt,
+            "lanes" => 1_i64,
+            "source" => format!("Read: a provincial table. Accessed {date}: https://example.org").as_str(),
+        })])
+    }
+
+    #[test]
+    fn the_same_counts_on_a_later_day_change_nothing() {
+        assert!(same_but_dates(
+            &rows(5000, "2026-12-09"),
+            &rows(5000, "2026-12-10")
+        ));
+    }
+
+    #[test]
+    fn a_changed_count_rewrites_the_row_with_its_new_date() {
+        assert!(!same_but_dates(
+            &rows(5000, "2026-12-09"),
+            &rows(5500, "2026-12-10")
+        ));
     }
 }

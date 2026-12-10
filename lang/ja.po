@@ -4844,6 +4844,23 @@ msgstr ""
 " 勾配を読み込み時に{signed}から{signed2}パーセントに制限しました。実測ではなく導出値です。{terrain}地形の{road_clas"
 "s}の上限{f}パーセントを超えていました（freight_fate.data.grades）。"
 
+msgid ""
+"BC Ministry of Transportation and Transit, Highway 5 Coquihalla Pass grade "
+"profile, Hope to Merritt: steepest section 8.5 percent"
+msgstr ""
+
+msgid ""
+"BC Ministry of Transportation and Transit, Highway 1 Kicking Horse Pass "
+"grade profile, Golden to the Alberta line: steepest section 8 percent"
+msgstr ""
+
+#. placeholders: {signed}, {signed2}, {source}
+msgid ""
+" Slope clamped at load from {signed} to {signed2} percent -- derived, not "
+"read: above the published maximum for this stretch ({source}) "
+"(freight_fate.data.grades)."
+msgstr ""
+
 #. placeholders: {signed}, {f}, {road_class}
 msgid ""
 " Slope rejected at load, assumed level, not read: {signed} percent on "
@@ -6699,6 +6716,9 @@ msgstr "七"
 
 msgid "eight"
 msgstr "八"
+
+msgid "nine"
+msgstr "九"
 
 msgid "highway change"
 msgstr "道路の切り替わり"
@@ -10200,9 +10220,6 @@ msgstr "{line}返済すれば戻ります。"
 
 msgid "Clean on-time runs rebuild it."
 msgstr "期限内の無事故運行で回復します。"
-
-msgid "nine"
-msgstr "九"
 
 msgid "no"
 msgstr "ゼロ"
@@ -14509,6 +14526,9 @@ msgstr "1本だけの"
 msgid "middle"
 msgstr "中央"
 
+msgid "eighth"
+msgstr "第8"
+
 msgid "the lane"
 msgstr "車線"
 
@@ -14527,6 +14547,64 @@ msgstr "左車線を走行中"
 
 msgid "In the middle lane"
 msgstr "中央車線を走行中"
+
+msgid "In the second lane"
+msgstr "第2車線を走行中"
+
+msgid "In the third lane"
+msgstr "第3車線を走行中"
+
+msgid "In the fourth lane"
+msgstr "第4車線を走行中"
+
+msgid "In the fifth lane"
+msgstr "第5車線を走行中"
+
+msgid "In the sixth lane"
+msgstr "第6車線を走行中"
+
+msgid "In the seventh lane"
+msgstr "第7車線を走行中"
+
+msgid "In the eighth lane"
+msgstr "第8車線を走行中"
+
+msgid "Staying in the lane."
+msgstr "車線を走り続けます。"
+
+msgid "Staying in the right lane."
+msgstr "右車線を走り続けます。"
+
+msgid "Staying in the left lane."
+msgstr "左車線を走り続けます。"
+
+msgid "Staying in the middle lane."
+msgstr "中央の車線を走り続けます。"
+
+msgid "Staying in the second lane."
+msgstr "第2車線を走り続けます。"
+
+msgid "Staying in the third lane."
+msgstr "第3車線を走り続けます。"
+
+msgid "Staying in the fourth lane."
+msgstr "第4車線を走り続けます。"
+
+msgid "Staying in the fifth lane."
+msgstr "第5車線を走り続けます。"
+
+msgid "Staying in the sixth lane."
+msgstr "第6車線を走り続けます。"
+
+msgid "Staying in the seventh lane."
+msgstr "第7車線を走り続けます。"
+
+msgid "Staying in the eighth lane."
+msgstr "第8車線を走り続けます。"
+
+#. placeholders: {lane_label}, {lane_word}
+msgid "{lane_label} lane of {lane_word}"
+msgstr "{lane_word}車線中の{lane_label}"
 
 #. placeholders: {lane_part}
 msgid "{lane_part}, centered."
@@ -16420,21 +16498,17 @@ msgstr "トラックの流れが続いています"
 msgid "slow car ahead"
 msgstr "前方に遅い車"
 
-msgid "Left lane open."
-msgstr "左車線が空いています。"
+msgid "Open on your left."
+msgstr "左側が空いています。"
 
-msgid "Right lane open."
-msgstr "右車線が空いています。"
+msgid "Open on your right."
+msgstr "右側が空いています。"
 
-msgid "Either lane open."
-msgstr "どちらの車線も空いています。"
+msgid "Open on both sides."
+msgstr "両側が空いています。"
 
 msgid "No lane open."
 msgstr "空いている車線はありません。"
-
-#. placeholders: {name}
-msgid "{name} lane open."
-msgstr "{name}車線が空いています。"
 
 msgid "a ladder fallen from a truck in the lane"
 msgstr "トラックから落ちて車線にあるはしご"
@@ -32315,10 +32389,6 @@ msgstr "{side_lower}側の前方に{kind_cap}。"
 msgid "{side_word} clear."
 msgstr "{side_word}は安全です。"
 
-#. placeholders: {capitalized}
-msgid "{capitalized} lane open."
-msgstr "{capitalized}の車線が空いています。"
-
 #. placeholders: {name}
 msgid "Changing to the {name} lane for the exit."
 msgstr "出口に向けて{name}の車線に移ります。"
@@ -32331,26 +32401,27 @@ msgstr "車線閉鎖のため{name}車線に移ります。"
 msgid "The road narrows to {lane_count_words}."
 msgstr "道路が{lane_count_words}に狭くなります。"
 
-msgid "Staying in the left lane."
-msgstr "左車線を走り続けます。"
+msgid "Closed on your left for construction."
+msgstr "左側は工事で閉鎖されています。"
 
-msgid "Staying in the right lane."
-msgstr "右車線を走り続けます。"
+msgid "Closed on your right for construction."
+msgstr "右側は工事で閉鎖されています。"
 
-msgid "Staying in the middle lane."
-msgstr "中央の車線を走り続けます。"
+#. placeholders: {vehicle}
+msgid "Blocked on your left by an {vehicle}."
+msgstr "左側は{vehicle}でふさがっています。"
 
-#. placeholders: {name}
-msgid "{name} lane closed for construction."
-msgstr "{name}の車線は工事で閉鎖されています。"
+#. placeholders: {vehicle}
+msgid "Blocked on your left by a {vehicle}."
+msgstr "左側は{vehicle}でふさがっています。"
 
-#. placeholders: {name}, {vehicle}
-msgid "{name} lane blocked by an {vehicle}."
-msgstr "{name}の車線は{vehicle}でふさがっています。"
+#. placeholders: {vehicle}
+msgid "Blocked on your right by an {vehicle}."
+msgstr "右側は{vehicle}でふさがっています。"
 
-#. placeholders: {name}, {vehicle}
-msgid "{name} lane blocked by a {vehicle}."
-msgstr "{name}の車線は{vehicle}でふさがっています。"
+#. placeholders: {vehicle}
+msgid "Blocked on your right by a {vehicle}."
+msgstr "右側は{vehicle}でふさがっています。"
 
 msgid "Load running sideways. Ease off."
 msgstr "積荷が横に揺れています。アクセルを緩めてください。"
@@ -38187,18 +38258,9 @@ msgstr "曲がり角を逃しました。ブロックを一周しました。"
 msgid "one lane"
 msgstr "1車線"
 
-msgid "two lanes"
-msgstr "2車線"
-
-msgid "three lanes"
-msgstr "3車線"
-
-msgid "four lanes"
-msgstr "4車線"
-
-#. placeholders: {other}
-msgid "{other} lanes"
-msgstr "{other}車線"
+#. placeholders: {lane_word}
+msgid "{lane_word} lanes"
+msgstr "{lane_word}車線"
 
 msgid "Start the engine before releasing the brakes."
 msgstr "ブレーキを解除する前にエンジンをかけてください。"
@@ -43663,11 +43725,11 @@ msgstr ""
 
 msgid ""
 "When you hear Brake now, slow down right away. Change lanes or brake means "
-"something is in your lane: move to the open lane it names, or slow to 30 "
-"and take it. Rockfall or a stopped car needs a stop."
+"something is in your lane: move to the side it names, or slow to 30 and "
+"take it. Rockfall or a stopped car needs a stop."
 msgstr ""
-"「今すぐブレーキ」が聞こえたら、すぐに減速してください。「車線変更かブレーキ」は、車線に何かがあるという意味です。案内された空いている車線に移るか、時速"
-"30マイルまで落として越えてください。落石や止まった車は停止が必要です。"
+"「今すぐブレーキ」が聞こえたら、すぐに減速してください。「車線変更かブレーキ」は、車線に何かがあるという意味です。案内された側に移るか、時速30マイルま"
+"で落として越えてください。落石や止まった車は停止が必要です。"
 
 msgid ""
 "Tire debris is called out and driven over. Nothing brakes for it. Full lane "
@@ -47534,16 +47596,44 @@ msgid "Escape cancels, Tab reads progress."
 msgstr "Escape で取り消し、Tab で進み具合を読み上げます。"
 
 #. placeholders: {lane_assist}
-msgid "Middle lane  ·  lane keeping {lane_assist}"
-msgstr "中央車線  ·  レーンキープ {lane_assist}"
+msgid "Right lane  ·  lane keeping {lane_assist}"
+msgstr "右車線  ·  レーンキープ {lane_assist}"
 
 #. placeholders: {lane_assist}
 msgid "Left lane  ·  lane keeping {lane_assist}"
 msgstr "左車線  ·  レーンキープ {lane_assist}"
 
 #. placeholders: {lane_assist}
-msgid "Right lane  ·  lane keeping {lane_assist}"
-msgstr "右車線  ·  レーンキープ {lane_assist}"
+msgid "Middle lane  ·  lane keeping {lane_assist}"
+msgstr "中央車線  ·  レーンキープ {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Second lane  ·  lane keeping {lane_assist}"
+msgstr "第2車線  ·  レーンキープ {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Third lane  ·  lane keeping {lane_assist}"
+msgstr "第3車線  ·  レーンキープ {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Fourth lane  ·  lane keeping {lane_assist}"
+msgstr "第4車線  ·  レーンキープ {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Fifth lane  ·  lane keeping {lane_assist}"
+msgstr "第5車線  ·  レーンキープ {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Sixth lane  ·  lane keeping {lane_assist}"
+msgstr "第6車線  ·  レーンキープ {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Seventh lane  ·  lane keeping {lane_assist}"
+msgstr "第7車線  ·  レーンキープ {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Eighth lane  ·  lane keeping {lane_assist}"
+msgstr "第8車線  ·  レーンキープ {lane_assist}"
 
 #. placeholders: {lane_assist}
 msgid "Single lane  ·  lane keeping {lane_assist}"
@@ -49099,6 +49189,50 @@ msgstr "{count}センチメートル"
 
 msgid "{count} centimeter"
 msgstr "{count}センチメートル"
+
+#~ msgid "Left lane open."
+#~ msgstr "左車線が空いています。"
+
+#~ msgid "Right lane open."
+#~ msgstr "右車線が空いています。"
+
+#~ msgid "Either lane open."
+#~ msgstr "どちらの車線も空いています。"
+
+#~ msgid "{name} lane open."
+#~ msgstr "{name}車線が空いています。"
+
+#~ msgid "{capitalized} lane open."
+#~ msgstr "{capitalized}の車線が空いています。"
+
+#~ msgid "{name} lane closed for construction."
+#~ msgstr "{name}の車線は工事で閉鎖されています。"
+
+#~ msgid "{name} lane blocked by an {vehicle}."
+#~ msgstr "{name}の車線は{vehicle}でふさがっています。"
+
+#~ msgid "{name} lane blocked by a {vehicle}."
+#~ msgstr "{name}の車線は{vehicle}でふさがっています。"
+
+#~ msgid "two lanes"
+#~ msgstr "2車線"
+
+#~ msgid "three lanes"
+#~ msgstr "3車線"
+
+#~ msgid "four lanes"
+#~ msgstr "4車線"
+
+#~ msgid "{other} lanes"
+#~ msgstr "{other}車線"
+
+#~ msgid ""
+#~ "When you hear Brake now, slow down right away. Change lanes or brake means "
+#~ "something is in your lane: move to the open lane it names, or slow to 30 "
+#~ "and take it. Rockfall or a stopped car needs a stop."
+#~ msgstr ""
+#~ "「今すぐブレーキ」が聞こえたら、すぐに減速してください。「車線変更かブレーキ」は、車線に何かがあるという意味です。案内された空いている車線に移るか、時速"
+#~ "30マイルまで落として越えてください。落石や止まった車は停止が必要です。"
 
 #~ msgid ""
 #~ "With cruise on, holds a steep downhill grade at the speed your truck and "

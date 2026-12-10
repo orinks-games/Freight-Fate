@@ -18,6 +18,7 @@ pub mod billboards;
 pub mod corrections;
 pub mod counties;
 pub mod country;
+pub mod dem;
 pub mod facilities;
 pub mod index;
 pub mod layers;

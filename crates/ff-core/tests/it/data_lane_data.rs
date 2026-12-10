@@ -193,6 +193,7 @@ fn one_lane_interstate_pieces() -> Vec<String> {
             lanes_forward: s.get("lanes_forward").and_then(Value::as_i64).unwrap_or(0),
             lanes_backward: s.get("lanes_backward").and_then(Value::as_i64).unwrap_or(0),
             oneway: s.get("oneway").and_then(Value::as_bool).unwrap_or(false),
+            sides_follow_leg: false,
             source: String::new(),
         }
         .your_side()
@@ -302,5 +303,37 @@ fn test_interstates_that_resolve_are_mostly_divided() {
         divided as f64 / inter.len() as f64 >= 0.9,
         "only {divided}/{} flagged interstates divided",
         inter.len()
+    );
+}
+
+/// No lane segment gives a truck more than nine lanes on its side, in either
+/// direction: the most today's map carries. The drive takes the map's count
+/// with no cap since 2026-12-09, so a bad tag at a refresh has to fail here
+/// before it reaches a drive.
+#[test]
+#[cfg_attr(not(feature = "slow-tests"), ignore = "whole-map sweep")]
+fn test_no_segment_gives_the_truck_more_than_nine_lanes() {
+    use ff_core::data::world::World;
+    use ff_core::sim::trip_models::MAX_MAPPED_LANES;
+    let world = World::load_from(&data_dir()).unwrap();
+    let mut over = Vec::new();
+    for leg in &world.legs {
+        for seg in leg.lane_segments() {
+            for forward in [true, false] {
+                let lanes = seg.your_side_toward(forward);
+                if !(1..=MAX_MAPPED_LANES).contains(&lanes) {
+                    over.push(format!(
+                        "{}:{} at {:.1} ({lanes}, forward {forward})",
+                        leg.a, leg.b, seg.start_mi
+                    ));
+                }
+            }
+        }
+    }
+    assert!(
+        over.is_empty(),
+        "{} segments: {:?}",
+        over.len(),
+        &over[..over.len().min(10)]
     );
 }
