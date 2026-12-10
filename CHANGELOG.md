@@ -205,6 +205,7 @@
 
 ### Fixed
 
+- **Speed limits on long straight roads now change where the signs do, instead of miles early or late.**
 - **Port container loads now name the flatbed trailer you hook up.** The load card no longer lists a container chassis.
 - **A refused career now says why.** You hear that it was saved by version 1.9.5 or earlier, or was edited.
 - **Canadian streets now say Route or Highway before a route number, as exits do.** A regional road number the game cannot confirm is left out.

@@ -3,9 +3,12 @@
 //! A port of the speed-limit half of the deleted `bake_curve_geometry.py`
 //! (the sweep that wrote today's `corridor.speed_limits`), reading ways from
 //! a local extract instead of Overpass and the road from the geometry
-//! archive instead of a router. Every quarter mile along the archived line
-//! it takes the limit of the nearest posted way within 90 m, preferring one
-//! that carries the leg's own route number. A run longer than four miles
+//! archive instead of a router. It reads the archived line about every
+//! quarter mile, straight road included ([`sample_points`]): a stored point
+//! takes the limit of the nearest posted way within 90 m, preferring one
+//! that carries the leg's own route number, and a reading between two far
+//! stored points takes only a way on the road its segment is on, or holds
+//! the last limit when there is none ([`bake_leg`]). A run longer than four miles
 //! with no posted way becomes an explicit gap (`mph: null`), so the game
 //! falls back to its highway heuristic there instead of holding the last
 //! posting for miles. Then the old anchor repair runs, so the result is

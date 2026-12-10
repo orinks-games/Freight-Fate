@@ -61,7 +61,9 @@ The applied posting's source starts "Agency read: " or "Assumed (statute
 default): " and names the agency, the dataset and the day read.
 
 When `osm-speed-limits` re-reads the map, it re-reads a corrected leg like
-any other, then applies the ledger again. It reports, per record, whether
+any other, then applies the ledger again. The reading takes a limit about
+every quarter mile, straight road included, so a posting's ends land within
+a quarter mile of where the way's tag changes. It reports, per record, whether
 OpenStreetMap now agrees with our value. The ledger wins either way.
 
 ## A truck limit inside a car record
