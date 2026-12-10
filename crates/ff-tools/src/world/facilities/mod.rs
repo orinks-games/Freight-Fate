@@ -16,6 +16,7 @@ mod chain_match_tests;
 #[allow(dead_code)]
 pub mod clip;
 pub mod common;
+pub mod corner_geometry;
 pub mod endpoints;
 pub mod endpoints_curated;
 pub mod endpoints_record;

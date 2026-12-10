@@ -73,9 +73,10 @@ use ff_core::settings::Settings;
 use ff_core::sim::limit_ease::{paced_time_scale, slowdown_mi, EaseClock};
 use ff_core::sim::trip_models::{APPROACH_DECEL_MPS2, KEEPER_BUILD_MPS2, MPH_PER_MPS};
 
+use super::corner_geometry::{ahead_points, corner_delta};
 use super::router::{Edge, Miles, RouteGraph};
 use super::segments::{
-    is_named, street_name, RawEdge, JUNCTION_LINK, TURN_LOOKOUT_MI, TURN_MIN_DEG,
+    is_named, street_name, RawEdge, JUNCTION_LINK, TURN_LOOKOUT_MI, TURN_MIN_DEG, UNNAMED_SERVICE,
 };
 use crate::pyjson::Value;
 use crate::pyobj;
@@ -268,17 +269,11 @@ fn step_mph(g: &RouteGraph, from: i64, edge: &Edge, on_street: Option<f64>) -> f
     }
 }
 
-/// The seconds of the corner from a street left at `(tail heading, mph)`
-/// onto one entered at `(head heading, mph)`. On a turned-around graph the
+/// The seconds of a corner of `delta` degrees (`corner_geometry`) from a
+/// street at `in_mph` onto one at `out_mph`. On a turned-around graph the
 /// truck drives the corner the other way, so the angle falls on the other
 /// hand and the two streets' speeds swap ends.
-fn corner_secs(
-    g: &RouteGraph,
-    (tail, in_mph): (f64, f64),
-    (head, out_mph): (f64, f64),
-    full: f64,
-) -> f64 {
-    let delta = heading_change(tail, head);
+fn corner_secs(g: &RouteGraph, delta: f64, in_mph: f64, out_mph: f64, full: f64) -> f64 {
     if g.mirrored {
         turn_secs(-delta, out_mph, in_mph, full)
     } else {
@@ -286,13 +281,45 @@ fn corner_secs(
     }
 }
 
+/// Points from the node `state` reached back along the path the search
+/// came by, while it stays on the street being left (or a junction link),
+/// until [`TURN_LOOKOUT_MI`] is covered. The node itself comes first.
+fn back_points(g: &RouteGraph, best: &HashMap<State, Reached>, state: State) -> Vec<(f64, f64)> {
+    let (from, idx, _) = state;
+    let edge = &g.edges[&from][idx as usize];
+    let (Some(&end), Some(&start)) = (g.nodes.get(&edge.to), g.nodes.get(&from)) else {
+        return Vec::new();
+    };
+    let mut points = vec![end, start];
+    let street = best.get(&state).and_then(|r| r.street.clone());
+    let (mut total, mut cur) = (edge.miles, state);
+    while total < TURN_LOOKOUT_MI {
+        let Some(prev) = best.get(&cur).and_then(|r| r.prev) else {
+            break;
+        };
+        let (pf, pi, _) = prev;
+        let pe = &g.edges[&pf][pi as usize];
+        let on_street = pe.road.as_ref() == JUNCTION_LINK
+            || street.as_ref().is_none_or(|s| !new_street(s, &pe.road));
+        let Some(&point) = g.nodes.get(&pf).filter(|_| on_street) else {
+            break;
+        };
+        points.push(point);
+        total += pe.miles;
+        cur = prev;
+    }
+    points
+}
+
 /// The router's price, in seconds at the wheel at `full`, of a path found on
 /// `g` ([`fastest`]) and given as its nodes: the same links and corners the
-/// search added up. An edge `g` does not hold (the facility's private road)
-/// is timed at its own limit, or 15 mph, with no corner. With `limits`,
-/// edge `i` is timed at `limits[i]` instead (the stored segments' limits),
-/// which tells a limit the router guessed apart from a corner it measured
-/// apart. For the bake's check of the router against the stored chain.
+/// search added up, each corner read by `corner_geometry`. The facility's
+/// private road, which `g` does not hold, is one more street ("a service
+/// road", as it is spoken): timed at its own limit or 15 mph, with the
+/// corner onto it or off it read off the path. With `limits`, edge `i` is
+/// timed at `limits[i]` instead (the stored segments' limits), which tells a
+/// limit the router guessed apart from a corner it measured apart. For the
+/// bake's check of the router against the stored chain.
 pub fn path_secs(
     g: &RouteGraph,
     nodes: &[i64],
@@ -300,9 +327,22 @@ pub fn path_secs(
     full: f64,
     limits: Option<&[f64]>,
 ) -> f64 {
+    let point = |n: i64| g.nodes.get(&n).or_else(|| g.yard_nodes.get(&n)).copied();
+    // Points back from nodes[i] to nodes[start], the junction first.
+    let back_from = |i: usize, start: usize| -> Vec<(f64, f64)> {
+        let mut points: Vec<(f64, f64)> = point(nodes[i]).into_iter().collect();
+        let (mut k, mut total) = (i, 0.0);
+        while k > start && total < TURN_LOOKOUT_MI {
+            k -= 1;
+            total += raw.get(k).map_or(0.0, |e| e.miles);
+            points.extend(point(nodes[k]));
+        }
+        points
+    };
+    let yard: Arc<str> = Arc::from(UNNAMED_SERVICE);
     let mut secs = 0.0;
     let mut street: Option<Arc<str>> = None;
-    let (mut tail, mut mph_on, mut link_mi) = (0.0, 0.0, 0.0);
+    let (mut mph_on, mut street_from) = (0.0, 0);
     for (i, pair) in nodes.windows(2).enumerate() {
         let (from, to) = (pair[0], pair[1]);
         let found = g
@@ -312,32 +352,41 @@ pub fn path_secs(
             .flatten()
             .filter(|e| e.to == to)
             .min_by(|a, b| a.miles.total_cmp(&b.miles));
-        let Some(edge) = found else {
-            let (miles, mph) = raw
-                .get(i)
-                .map_or((0.0, 15.0), |e| (e.miles, e.mph.unwrap_or(15.0)));
-            secs += link_secs(miles, mph, full);
-            continue;
+        let (road, miles, link) = match found {
+            Some(edge) => (
+                Arc::clone(&edge.road),
+                edge.miles,
+                edge.road.as_ref() == JUNCTION_LINK,
+            ),
+            None => (
+                Arc::clone(&yard),
+                raw.get(i).map_or(0.0, |e| e.miles),
+                false,
+            ),
         };
-        let link = edge.road.as_ref() == JUNCTION_LINK;
-        let mph = match limits.and_then(|l| l.get(i)) {
-            Some(&mph) => mph,
-            None => step_mph(g, from, edge, street.is_some().then_some(mph_on)),
+        let mph = match (limits.and_then(|l| l.get(i)), found) {
+            (Some(&mph), _) => mph,
+            (None, Some(edge)) => step_mph(g, from, edge, street.is_some().then_some(mph_on)),
+            (None, None) => raw.get(i).and_then(|e| e.mph).unwrap_or(15.0),
         };
-        if matches!(&street, Some(current) if !link && new_street(current, &edge.road)) {
-            secs += corner_secs(g, (tail, mph_on), (edge.head_deg, mph), full);
+        if matches!(&street, Some(current) if !link && new_street(current, &road)) {
+            let ahead = match found {
+                Some(edge) => ahead_points(g, from, edge),
+                None => nodes[i..].iter().filter_map(|&n| point(n)).collect(),
+            };
+            let delta = corner_delta(&back_from(i, street_from), &ahead);
+            secs += corner_secs(g, delta, mph_on, mph, full);
+            street_from = i;
         }
-        secs += link_secs(edge.miles, mph, full);
-        if link && street.is_some() {
-            link_mi += edge.miles;
-            tail = carried_tail(tail, link_mi, edge.tail_deg);
-        } else {
-            if !link {
-                street = Some(Arc::clone(&edge.road));
+        secs += link_secs(miles, mph, full);
+        if !(link && street.is_some()) {
+            if street.is_none() && !link {
+                street_from = i;
             }
-            tail = edge.tail_deg;
+            if !link {
+                street = Some(road);
+            }
             mph_on = mph;
-            link_mi = 0.0;
         }
     }
     secs
@@ -542,6 +591,8 @@ fn fastest_with(
         let (miles, street) = (at.miles, at.street.clone());
         let (street_mi, before) = (at.street_mi, at.before.clone());
         let (in_tail, in_mph, link_mi) = (at.street_tail, at.street_mph, at.link_mi);
+        // The path behind this node, for the corners off it; read once.
+        let mut back: Option<Vec<(f64, f64)>> = None;
         for (next_idx, next) in g.edges.get(&node).into_iter().flatten().enumerate() {
             if next.to == from || !allowed(node, next) {
                 continue;
@@ -560,7 +611,9 @@ fn fastest_with(
                 continue;
             }
             let turn = if changes {
-                corner_secs(g, (in_tail, in_mph), (next.head_deg, out_mph), full)
+                let back = back.get_or_insert_with(|| back_points(g, &best, state));
+                let delta = corner_delta(back, &ahead_points(g, node, next));
+                corner_secs(g, delta, in_mph, out_mph, full)
             } else {
                 0.0
             };
@@ -683,39 +736,87 @@ mod tests {
         assert_eq!(nodes(fastest(&g, 1, 11, 5.0).unwrap()), vec![2, 12, 11]);
     }
 
-    #[test]
-    fn a_right_taken_on_a_slip_lane_costs_the_whole_corner() {
-        // Commerce Street east (1-2), then a slip lane (2-3) that bends 45
-        // degrees right before it meets Riverfront Boulevard south (3-4):
-        // a square right in all. Staying on Commerce (2-5-4) is 0.6 mile
-        // longer but has no corner. Measured from the slip lane's end the
-        // right is 45 degrees and costs nothing at 25 mph; measured from
-        // Commerce, as the cue is, it costs more than the extra street.
+    /// Commerce Street east (1-2), a junction link from 2 to 3, and
+    /// Riverfront Boulevard south from 3 to 4; Commerce also runs on 2-5-4,
+    /// 0.6 mile longer than the corner but with no corner of its own.
+    fn junction(link_end: (f64, f64), link_mi: f64) -> RouteGraph {
         let mut g = RouteGraph::default();
         let commerce: Arc<str> = Arc::from("Commerce Street");
         let link: Arc<str> = Arc::from(JUNCTION_LINK);
         let riverfront: Arc<str> = Arc::from("Riverfront Boulevard");
-        g.add_directed(1, 2, &commerce, 0.1, Some(25.0), (90.0, 90.0));
-        g.add_directed(2, 3, &link, 0.02, Some(25.0), (100.0, 135.0));
+        let (lat3, lon3) = link_end;
+        for (node, at) in [
+            (1, (0.0, -0.002)),
+            (2, (0.0, 0.0)),
+            (3, link_end),
+            (4, (lat3 - 0.0015, lon3)),
+            (5, (0.0, 0.005)),
+        ] {
+            g.nodes.insert(node, at);
+        }
+        g.add_directed(1, 2, &commerce, 0.14, Some(25.0), (90.0, 90.0));
+        g.add_directed(2, 3, &link, link_mi, Some(25.0), (100.0, 135.0));
         g.add_directed(3, 4, &riverfront, 0.1, Some(25.0), (180.0, 180.0));
         g.add_directed(2, 5, &commerce, 0.35, Some(25.0), (90.0, 90.0));
         g.add_directed(5, 4, &commerce, 0.35, Some(25.0), (200.0, 200.0));
+        g
+    }
+
+    #[test]
+    fn a_right_taken_on_a_slip_lane_costs_the_whole_corner() {
+        // The slip lane (0.02 mile) bends 45 degrees right before it meets
+        // Riverfront: a square right in all. Read off the slip lane's own
+        // end the right is 45 degrees and costs nothing at 25 mph; read
+        // 0.04 mile back along the path, as the cue reads it, it costs
+        // more than the extra street.
         let nodes = |steps: Vec<(i64, Edge)>| -> Vec<i64> {
             steps.iter().map(|(_, edge)| edge.to).collect()
         };
         let full = priced_time_scale();
         assert_eq!(turn_secs(45.0, 25.0, 25.0, full), 0.0);
         assert!(turn_secs(90.0, 25.0, 25.0, full) > link_secs(0.6, 25.0, full));
-        assert_eq!(nodes(fastest(&g, 1, 4, 5.0).unwrap()), vec![2, 5, 4]);
+        let slip = junction((-0.0002, 0.0002), 0.02);
+        assert_eq!(nodes(fastest(&slip, 1, 4, 5.0).unwrap()), vec![2, 5, 4]);
         // A connector longer than the cue's lookout is a road of its own:
         // the cue reads the corner off its end, and so does the price.
-        let mut long = RouteGraph::default();
-        long.add_directed(1, 2, &commerce, 0.1, Some(25.0), (90.0, 90.0));
-        long.add_directed(2, 3, &link, 0.1, Some(25.0), (100.0, 135.0));
-        long.add_directed(3, 4, &riverfront, 0.1, Some(25.0), (180.0, 180.0));
-        long.add_directed(2, 5, &commerce, 0.35, Some(25.0), (90.0, 90.0));
-        long.add_directed(5, 4, &commerce, 0.35, Some(25.0), (200.0, 200.0));
+        let long = junction((-0.001, 0.001), 0.1);
         assert_eq!(nodes(fastest(&long, 1, 4, 5.0).unwrap()), vec![2, 3, 4]);
+    }
+
+    #[test]
+    fn the_turn_into_a_private_yard_road_is_priced_like_any_corner() {
+        // Oak Street east (1-2), then the facility's private road south
+        // from 2 to 3: a square right the cue calls and the truck slows for.
+        let mut g = RouteGraph::default();
+        let oak: Arc<str> = Arc::from("Oak Street");
+        g.nodes.insert(1, (0.0, -0.003));
+        g.nodes.insert(2, (0.0, 0.0));
+        g.yard_nodes.insert(3, (-0.003, 0.0));
+        g.add_directed(1, 2, &oak, 0.2, Some(25.0), (90.0, 90.0));
+        let raw = [
+            RawEdge {
+                road: "Oak Street".into(),
+                miles: 0.2,
+                mph: Some(25.0),
+                roundabout: false,
+            },
+            RawEdge {
+                road: UNNAMED_SERVICE.into(),
+                miles: 0.2,
+                mph: None,
+                roundabout: false,
+            },
+        ];
+        let full = priced_time_scale();
+        let links = link_secs(0.2, 25.0, full) + link_secs(0.2, 15.0, full);
+        let corner = turn_secs(90.0, 25.0, 15.0, full);
+        assert!(corner > 5.0);
+        let priced = path_secs(&g, &[1, 2, 3], &raw, full, None);
+        assert!(
+            (priced - links - corner).abs() < 0.5,
+            "{priced} against {}",
+            links + corner
+        );
     }
 
     #[test]
