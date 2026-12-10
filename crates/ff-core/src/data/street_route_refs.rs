@@ -17,14 +17,19 @@
 //! - a label that is only a number the rule cannot name stays as read.
 //!
 //! The same label inside a stored sentence ("Use Boulevard Pierre-Ouellet
-//! (138) for the facility approach.") changes with it. Refs that carry their
-//! own letters ("NB 144", "TCH 1") and every US label are left as read. The
-//! stored data and the baked container keep the labels as the bake read
-//! them; Owner ruling 2026-12-09.
+//! (138) for the facility approach.") changes with it.
+//!
+//! Then, on both sides of the border, refs that carry their own letters
+//! ("OR 99", "SR 17", "NB 144") are said as words by
+//! [`super::route_words`], and one the street's name already says is said
+//! once: "Highway 99 (OR 99)" is "Highway 99". A bare number on a US street
+//! stays as read. The stored data and the baked container keep the labels as
+//! the bake read them; Owner ruling 2026-12-09.
 
 use indexmap::IndexMap;
 
 use super::national_network::city_key_state_country;
+use super::route_words::{spoken_ref_list, spoken_refs_in_parentheses};
 use super::world_models::{
     provincial_route, FacilityApproach, LocalApproach, LocalGeometry, LocalGeometrySegment,
 };
@@ -96,6 +101,39 @@ pub fn canadian_street_label(province: &str, label: &str) -> String {
     label.to_string()
 }
 
+/// `label` as a street in `state` (a state or province code) says it: a
+/// Canadian bare number named (see [`canadian_street_label`]), then each
+/// lettered ref said as words.
+pub fn street_label(state: &str, canadian: bool, label: &str) -> String {
+    // Most streets carry no route number at all.
+    if !label.bytes().any(|b| b.is_ascii_digit()) {
+        return label.to_string();
+    }
+    let label = if canadian {
+        canadian_street_label(state, label)
+    } else {
+        label.to_string()
+    };
+    lettered_street_label(state, &label).unwrap_or(label)
+}
+
+/// `label` with its lettered refs said as words; None when nothing changes.
+fn lettered_street_label(state: &str, label: &str) -> Option<String> {
+    if let Some((name, refs)) = label
+        .strip_suffix(')')
+        .and_then(|rest| rest.rsplit_once(" ("))
+        .filter(|(name, refs)| !name.trim().is_empty() && !refs.contains(['(', ')']))
+    {
+        let refs = spoken_refs_in_parentheses(state, name, refs)?;
+        return Some(if refs.is_empty() {
+            name.to_string()
+        } else {
+            format!("{name} ({refs})")
+        });
+    }
+    spoken_ref_list(state, label)
+}
+
 /// `sentence` with every whole-word `old` label replaced by `new`.
 fn replace_label(sentence: &str, old: &str, new: &str) -> String {
     let matches = whole_word_matches(sentence, old);
@@ -113,16 +151,16 @@ fn replace_label(sentence: &str, old: &str, new: &str) -> String {
     out
 }
 
-/// The province code of a Canadian city key (`baie_comeau_qc_ca` is "QC");
-/// None for a US key or one without a province.
-fn province_of_city(city_key: &str) -> Option<String> {
-    let (province, country) = city_key_state_country(city_key)?;
-    matches!(country, "ca").then(|| province.to_ascii_uppercase())
+/// The state or province code of a city key (`baie_comeau_qc_ca` is "QC",
+/// `eugene_or_us` "OR"), and whether it is Canadian.
+fn state_of_city(city_key: &str) -> Option<(String, bool)> {
+    let (state, country) = city_key_state_country(city_key)?;
+    Some((state.to_ascii_uppercase(), matches!(country, "ca")))
 }
 
-fn name_segments(province: &str, segments: &mut [LocalGeometrySegment]) {
+fn name_segments(state: &(String, bool), segments: &mut [LocalGeometrySegment]) {
     for segment in segments {
-        let named = canadian_street_label(province, &segment.road);
+        let named = street_label(&state.0, state.1, &segment.road);
         if named != segment.road {
             segment.cue = replace_label(&segment.cue, &segment.road, &named);
             segment.road = named;
@@ -130,33 +168,33 @@ fn name_segments(province: &str, segments: &mut [LocalGeometrySegment]) {
     }
 }
 
-/// Name the route numbers in every Canadian facility approach: its road,
-/// its street chain and each chain from a ramp terminal.
+/// Name the route numbers in every facility approach: its road, its street
+/// chain and each chain from a ramp terminal.
 pub(crate) fn name_facility_approaches(approaches: &mut IndexMap<String, FacilityApproach>) {
     for approach in approaches.values_mut() {
-        let Some(province) = province_of_city(&approach.city) else {
+        let Some(state) = state_of_city(&approach.city) else {
             continue;
         };
-        approach.approach_road = canadian_street_label(&province, &approach.approach_road);
-        name_segments(&province, &mut approach.segments);
+        approach.approach_road = street_label(&state.0, state.1, &approach.approach_road);
+        name_segments(&state, &mut approach.segments);
         for chain in approach
             .exit_chains
             .iter_mut()
             .chain(&mut approach.departure)
         {
-            name_segments(&province, &mut chain.segments);
+            name_segments(&state, &mut chain.segments);
         }
     }
 }
 
-/// Name the route numbers in every Canadian local approach: its road and
-/// the sentences that say it.
+/// Name the route numbers in every local approach: its road and the
+/// sentences that say it.
 pub(crate) fn name_local_approaches(approaches: &mut IndexMap<String, LocalApproach>) {
     for approach in approaches.values_mut() {
-        let Some(province) = province_of_city(&approach.city) else {
+        let Some(state) = state_of_city(&approach.city) else {
             continue;
         };
-        let named = canadian_street_label(&province, &approach.road);
+        let named = street_label(&state.0, state.1, &approach.road);
         if named != approach.road {
             for sentence in &mut approach.turn_segments {
                 *sentence = replace_label(sentence, &approach.road, &named);
@@ -166,11 +204,11 @@ pub(crate) fn name_local_approaches(approaches: &mut IndexMap<String, LocalAppro
     }
 }
 
-/// Name the route numbers in every Canadian local street chain.
+/// Name the route numbers in every local street chain.
 pub(crate) fn name_local_geometries(geometries: &mut IndexMap<String, LocalGeometry>) {
     for geometry in geometries.values_mut() {
-        if let Some(province) = province_of_city(&geometry.city) {
-            name_segments(&province, &mut geometry.segments);
+        if let Some(state) = state_of_city(&geometry.city) {
+            name_segments(&state, &mut geometry.segments);
         }
     }
 }
@@ -261,7 +299,7 @@ mod tests {
             cue: "Use Boulevard Pierre-Ouellet (138) for the facility approach.".into(),
             ..Default::default()
         }];
-        name_segments("QC", &mut segments);
+        name_segments(&("QC".into(), true), &mut segments);
         assert_eq!(segments[0].road, "Boulevard Pierre-Ouellet (Route 138)");
         assert_eq!(
             segments[0].cue,
@@ -272,7 +310,7 @@ mod tests {
             cue: "Turn left onto 132.".into(),
             ..Default::default()
         }];
-        name_segments("QC", &mut bare);
+        name_segments(&("QC".into(), true), &mut bare);
         assert_eq!(bare[0].cue, "Turn left onto Route 132.");
     }
 

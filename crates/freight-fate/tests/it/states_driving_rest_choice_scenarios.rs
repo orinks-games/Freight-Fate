@@ -53,7 +53,7 @@ fn break_then_three_hours_preserves_the_short_rest_cost() {
         "{preview}"
     );
     assert!(
-        preview.contains("legal driving window closes in 5.5 hours"),
+        preview.contains("Your work day ends in 5 hours 30 minutes at"),
         "{preview}"
     );
     assert!(
@@ -107,11 +107,11 @@ fn both_orders_of_seven_three_credit_only_after_the_pair() {
         let preview = app.main_lines().join(" ");
         assert!(preview.contains("finishes a split rest"), "{preview}");
         assert!(
-            preview.contains("driving allowance is 10.0 hours"),
+            preview.contains("Afterward, 10 hours of driving left."),
             "{preview}"
         );
         assert!(
-            preview.contains("legal driving window closes in 13.0 hours"),
+            preview.contains("Your work day ends in 13 hours at"),
             "{preview}"
         );
         assert_eq!(with_drive(&drive, |d| d.trip.game_minutes), before);
@@ -137,11 +137,11 @@ fn full_sleep_resets_hos_but_spends_ten_delivery_hours() {
     let preview = app.main_lines().join(" ");
     assert!(preview.contains("resets your driving hours"), "{preview}");
     assert!(
-        preview.contains("driving allowance is 11.0 hours"),
+        preview.contains("Afterward, 11 hours of driving left."),
         "{preview}"
     );
     assert!(
-        preview.contains("legal driving window closes in 14.0 hours"),
+        preview.contains("Your work day ends in 14 hours at"),
         "{preview}"
     );
     assert!(
@@ -176,15 +176,15 @@ fn full_sleep_forecast_in_canada_counts_canadian_hours() {
     activate(&mut state, &mut app.ctx, "Sleep 8 hours");
     let preview = app.main_lines().join(" ");
     assert!(
-        preview.contains("A full 8-hour sleep resets your driving hours and legal driving window."),
+        preview.contains("A full 8-hour sleep resets your driving hours and your work day."),
         "{preview}"
     );
     assert!(
-        preview.contains("driving allowance is 13.0 hours"),
+        preview.contains("Afterward, 13 hours of driving left."),
         "{preview}"
     );
     assert!(
-        preview.contains("legal driving window closes in 16.0 hours"),
+        preview.contains("Your work day ends in 16 hours at"),
         "{preview}"
     );
 }
@@ -205,7 +205,7 @@ fn consecutive_three_and_seven_hours_are_a_full_reset_in_either_order() {
         assert!(preview.contains("Fatigue "), "{preview}");
         assert!(preview.contains("to 0"), "{preview}");
         assert!(
-            preview.contains("driving allowance is 11.0 hours"),
+            preview.contains("Afterward, 11 hours of driving left."),
             "{preview}"
         );
         assert!(
@@ -224,7 +224,7 @@ fn consecutive_three_and_seven_hours_are_a_full_reset_in_either_order() {
         assert_eq!(p.fatigue, 0.0);
         assert_eq!(with_drive(&drive, |d| d.trip.game_minutes), 600.0);
         let woke = app.main_lines().join(" ");
-        assert!(woke.contains("Driving and duty clocks reset"), "{woke}");
+        assert!(woke.contains("Driving hours and work day reset."), "{woke}");
     }
 }
 
@@ -239,10 +239,7 @@ fn short_rest_never_raises_low_fatigue_or_hides_a_closed_window() {
     }
     activate(&mut state, &mut app.ctx, "Sleep 3 hours in sleeper berth");
     let preview = app.main_lines().join(" ");
-    assert!(
-        preview.contains("legal driving window is closed"),
-        "{preview}"
-    );
+    assert!(preview.contains("but your work day is over"), "{preview}");
     assert!(preview.contains("Fatigue 5 to 5"), "{preview}");
     assert_eq!(with_drive(&drive, |d| d.trip.game_minutes), 0.0);
     app.clear_speech();
@@ -253,7 +250,7 @@ fn short_rest_never_raises_low_fatigue_or_hides_a_closed_window() {
     assert!(app
         .main_lines()
         .join(" ")
-        .contains("duty window has closed"));
+        .contains("and your work day is over."));
 }
 
 #[test]

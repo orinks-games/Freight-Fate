@@ -134,7 +134,11 @@ pub fn training_guidance<P: CareerProfile + ?Sized>(profile: &P) -> TrainingGuid
         TrainingStage::NormalGuidance => TrainingGuidance::new(
             stage,
             "Trusted company guidance",
-            "Keep building seniority, clean service, endorsements, and better carrier lanes.",
+            if profile.home_words().is_canadian() {
+                "Keep building seniority, clean service, training, and better carrier lanes."
+            } else {
+                "Keep building seniority, clean service, endorsements, and better carrier lanes."
+            },
             "",
             "trusted carrier lane",
         ),

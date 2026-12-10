@@ -296,11 +296,11 @@ fn test_the_sleep_that_finishes_a_restart_says_the_cycle_reset() {
             .filter(|l| l.starts_with("Slept 10 hours"))
             .collect();
         assert_eq!(said.len(), 1, "night {night}: {:?}", app.main_lines());
-        cycle_lines.push(said[0].ends_with("Cycle clock reset."));
-        used_up_lines.push(said[0].contains("Your cycle is still used up."));
+        cycle_lines.push(said[0].ends_with("Weekly hours reset."));
+        used_up_lines.push(said[0].contains("Weekly hours still used up."));
     }
     // 34 hours off finish on the fourth night, and only that night says so;
-    // the nights before it say the cycle is still used up.
+    // the nights before it say weekly hours are still used up.
     assert_eq!(cycle_lines, vec![false, false, false, true]);
     assert_eq!(used_up_lines, vec![true, true, true, false]);
     assert_eq!(profile(&app).hos.cycle_used_min(), 0.0);
@@ -382,8 +382,8 @@ fn test_the_terminal_restart_rests_the_whole_restart_in_one_pick() {
         rows[sleep_at + 1],
         (
             "Take a 34-hour restart".to_string(),
-            "A fresh cycle and fresh hours of service. Sleep takes off 8 points of fatigue an \
-             hour. Clock advances 34 hours."
+            "Resets your weekly hours and your driving hours. Sleep takes off 8 points of \
+             fatigue an hour. Clock advances 34 hours."
                 .to_string()
         )
     );
@@ -393,9 +393,9 @@ fn test_the_terminal_restart_rests_the_whole_restart_in_one_pick() {
     select::<CityMenuState>(&mut app, "Take a 34-hour restart");
     let said = app.main_lines();
     assert!(
-        said.iter().any(
-            |l| l.starts_with("Rested 34 hours. It is ") && l.ends_with(". Cycle clock reset.")
-        ),
+        said.iter()
+            .any(|l| l.starts_with("Rested 34 hours. It is ")
+                && l.ends_with(". Weekly hours reset.")),
         "{said:?}"
     );
     let p = profile(&app);
@@ -437,7 +437,9 @@ fn test_a_night_at_a_spent_cycle_counts_toward_the_restart_row() {
     let said = app.main_lines();
     assert!(
         said.iter().any(|l| l.starts_with("Slept 10 hours. It is ")
-            && l.ends_with(". Your cycle is still used up. Rest 24 hours more to restart it.")),
+            && l.ends_with(
+                ". Weekly hours still used up. Rest 24 hours more to finish the restart."
+            )),
         "{said:?}"
     );
     assert!(
@@ -452,7 +454,7 @@ fn test_a_night_at_a_spent_cycle_counts_toward_the_restart_row() {
     assert!(
         said.iter()
             .any(|l| l.starts_with("Rested 24 hours more. It is ")
-                && l.ends_with(". Cycle clock reset.")),
+                && l.ends_with(". Weekly hours reset.")),
         "{said:?}"
     );
     assert!(approx(profile(&app).game_hours, before + 24.0));
@@ -998,8 +1000,9 @@ fn test_dispatch_confirm_reads_the_counts_the_plan_started_from() {
         if us {
             assert_eq!(
                 line,
-                "Needs an extra rest on this shift's hours. US hours rules. 30 minutes of \
-                 driving and 3.5 hours on duty left. Enter again to accept."
+                "Needs an extra rest on this shift's hours. US hours rules. 30-minute break \
+                 overdue. Take it at the next rest stop. 30 minutes of driving left. Then a \
+                 10-hour rest. Enter again to accept."
             );
         } else {
             assert!(line.contains("Canadian hours rules."), "{line}");
@@ -1067,7 +1070,7 @@ fn test_away_from_home_offers_paid_motel_and_free_lot_restarts_never_free_termin
     let said = app.main_lines();
     assert!(
         said.iter()
-            .any(|l| l.contains("190 dollars") && l.contains("Cycle clock reset.")),
+            .any(|l| l.contains("190 dollars") && l.contains("Weekly hours reset.")),
         "{said:?}"
     );
     let p = profile(&app);

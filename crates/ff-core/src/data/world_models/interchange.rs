@@ -53,6 +53,10 @@ pub struct Interchange {
     pub ramp_terminal_node_forward: Option<i64>,
     pub ramp_terminal_node_backward: Option<i64>,
     pub ramp_terminal_source: String,
+    /// The code of the state or province the exit is in ("OR", "NB"), set
+    /// at load; its route refs are said as words for it
+    /// ([`crate::data::route_words`]). Empty keeps them as read.
+    pub state: String,
 }
 
 impl Interchange {
@@ -129,18 +133,32 @@ impl Interchange {
         };
         let mut parts = vec![head];
         if let Some(via) = via {
-            let via = format_route_ref(via);
+            let via = format_route_ref(&self.said(via));
             if !via.is_empty() {
                 parts.push(format!("for {via}"));
             }
         }
-        let dest = join_destinations(&destinations_without_via(via.unwrap_or(""), destinations));
+        let dest: Vec<String> = destinations_without_via(via.unwrap_or(""), destinations)
+            .iter()
+            .map(|d| self.said(d))
+            .collect();
+        let dest = join_destinations(&dest);
         if !dest.is_empty() {
             parts.push(format!("toward {dest}"));
         } else if !self.name.is_empty() && self.exit_ref.is_empty() {
             parts.push(format!("for {}", self.name));
         }
         parts.join(" ")
+    }
+
+    /// A sign's route refs said as words for the exit's state; as read when
+    /// no state was set.
+    fn said(&self, value: &str) -> String {
+        if self.state.is_empty() {
+            value.to_string()
+        } else {
+            crate::data::route_words::spoken_via(&self.state, value)
+        }
     }
 
     pub fn exit_label(&self) -> String {

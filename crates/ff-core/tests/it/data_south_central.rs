@@ -158,8 +158,8 @@ fn the_turnpike_legs_charge_their_five_axle_fares() {
         (
             ["lawrence_ks_us", "kansas_city_mo_us"],
             "Kansas Turnpike settlement",
-            2.73,
-            5.46,
+            2.79,
+            5.57,
         ),
         (
             ["enid_ok_us", "wichita_ks_us"],

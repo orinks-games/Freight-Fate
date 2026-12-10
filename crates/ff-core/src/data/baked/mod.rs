@@ -144,8 +144,11 @@ pub const MAGIC: &[u8; 8] = b"FFDATA\0\0";
 /// 20: a landmark carries a water crossing's far shore, kind and why it is
 /// not spoken (`to_mi`, `water`, `silent`).
 ///
-/// 21: a facility approach carries its outbound chain (`departure`).
-pub const FORMAT_VERSION: u32 = 21;
+/// 21: an exit carries the code of the state or province it is in
+/// (`state`), so its route refs are said as words.
+///
+/// 22: a facility approach carries its outbound chain (`departure`).
+pub const FORMAT_VERSION: u32 = 22;
 
 const HEADER_LEN: usize = 32;
 

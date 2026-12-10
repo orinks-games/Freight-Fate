@@ -140,7 +140,7 @@ fn haines_lists_its_sailings_and_boards_for_bellingham() {
         .find(|l| l.starts_with("Docked in Bellingham, Washington. Friday, 8 AM. "))
         .unwrap_or_else(|| panic!("{lines:?}"));
     assert!(
-        docked.contains(" off duty. Cycle clock reset. Pacific Time. US hours rules"),
+        docked.contains(" off duty. Weekly hours reset. Pacific Time. US hours rules"),
         "{docked}"
     );
 }
@@ -524,6 +524,9 @@ fn a_shipper_beside_the_terminal_is_a_quarter_mile_not_zero() {
         freight_fate::states::city_pickup::route_departure_summary(&route, &app.ctx.settings);
     // The plant has had a street chain since 2026-12-09, so the trip is the
     // chain's last stretch on Glacier Highway, no longer the quarter-mile floor.
-    assert_eq!(line, "Loaded trip is 2 miles via Glacier Highway (AK 7).");
+    assert_eq!(
+        line,
+        "Loaded trip is 2 miles via Glacier Highway (Alaska 7)."
+    );
     assert!(!line.contains(" 0 miles"));
 }

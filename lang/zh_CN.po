@@ -7225,6 +7225,13 @@ msgid ""
 "Apply to a carrier first: a leased-on tractor is leased to a carrier."
 msgstr "请先申请承运商：挂靠的牵引车要租给承运商。"
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid ""
+"Hold a clear {licence}: no lessor puts a suspended or disqualified driver "
+"in a truck."
+msgstr "持有状态良好的{licence}：没有哪个出租方会让被暂扣或被取消资格的司机上车。"
+
 msgid ""
 "Hold a clear CDL: no lessor puts a suspended or disqualified driver in a "
 "truck."
@@ -7525,6 +7532,20 @@ msgid ""
 "You now hold both the tank vehicle and hazmat endorsements, the X "
 "combination on a real license. Bulk fuel freight is open."
 msgstr "你现在同时持有罐式车辆和危险品驾照签注，也就是真实驾照上的X组合签注。散装燃油货物已开放。"
+
+msgid ""
+"You now hold tank training and the dangerous goods certificate. Bulk fuel "
+"freight is open."
+msgstr "你现在已完成罐式车辆培训，并持有危险品培训证书。散装燃油货物已开放。"
+
+msgid "Reminder: your tank training is done."
+msgstr "提醒：你已完成罐式车辆培训。"
+
+msgid "tank"
+msgstr "罐式"
+
+msgid "Reminder: your doubles training is done."
+msgstr "提醒：你已完成双挂车培训。"
 
 #. placeholders: {gate_label}
 msgid "Reminder: you hold a new {gate_label}."
@@ -8190,6 +8211,23 @@ msgstr "公司司机最高职级。"
 msgid "The top of the company-driver ladder."
 msgstr "公司司机路线的最高一级。"
 
+msgid ""
+"Dispatch now lets you choose your own loads from the board, with more "
+"machinery, construction, and bulk opportunities."
+msgstr "调度现在允许你在调度板上自己挑货，机械、建材和散货的机会也更多。"
+
+msgid ""
+"Senior company-driver status, the dispatch board grows to seven offers per "
+"visit, and the dangerous goods course opens under Licenses and training."
+msgstr "资深公司司机身份，调度板每次增加到七个报价，危险品课程在驾照与培训中开放。"
+
+msgid ""
+"The owner-operator buy-in opens once its other requirements are met: you "
+"buy a tractor of your own and haul for the carrier as a leased-on "
+"owner-operator. Port pass enrollment opens under Licenses and training."
+msgstr ""
+"满足其他条件后，车主司机买断就会开放：买一辆自己的牵引车，作为挂靠承运商的车主司机为这家承运商拉货。港口通行证的申请在“驾照与培训”里开放。"
+
 #. one sentence of a longer line
 msgid "Level up!"
 msgstr "升级了！"
@@ -8313,8 +8351,8 @@ msgid ""
 "requires, before you take own authority."
 msgstr "在拿下自有运营资质之前，攒好积蓄和挂车知识，并弄清直接货源需要什么条件。"
 
-msgid "The TWIC port card is open now."
-msgstr ""
+msgid "The port pass is open now."
+msgstr "现在可以申请港口通行证。"
 
 msgid ""
 "The TWIC port card is open now, and LCV training once you hold the doubles "
@@ -8354,6 +8392,11 @@ msgstr "当你的服务、许可证、记录和债务恢复良好信誉时，货
 
 msgid "Run like a senior company driver"
 msgstr "像资深公司司机一样跑车"
+
+msgid ""
+"Premium lanes and specialized freight are open. Under Licenses and "
+"training, the dangerous goods course finishes while you keep driving."
+msgstr "高价线路和特种货物现已开放。在“驾照与培训”中，危险品课程会在你继续驾驶期间完成。"
 
 msgid ""
 "Premium lanes and specialized freight are open. Under Licenses and "
@@ -8539,6 +8582,10 @@ msgid "Trusted company guidance"
 msgstr "可信赖的公司指导"
 
 msgid ""
+"Keep building seniority, clean service, training, and better carrier lanes."
+msgstr "继续积累资历、干净的服务、培训和更好的承运商线路。"
+
+msgid ""
 "Keep building seniority, clean service, endorsements, and better carrier "
 "lanes."
 msgstr "继续积累资历、干净的服务、签注和更好的承运商线路。"
@@ -8649,6 +8696,11 @@ msgstr "保持记录干净，暂扣会在{record_review_clears_text}解除"
 #. placeholders: {clears}
 msgid " until it clears {clears}"
 msgstr " 直到{clears}解除"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {when}
+msgid "your {licence} is suspended{when}"
+msgstr "你的{licence}被暂扣{when}"
 
 #. placeholders: {when}
 msgid "your CDL is suspended{when}"
@@ -8780,6 +8832,14 @@ msgstr "卡车：无。你没有承运商，所以没有给你分配牵引车。
 msgid "working"
 msgstr ""
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid "Hold a clear {licence}."
+msgstr "持有状态良好的{licence}。"
+
+msgid "Hold a clear CDL."
+msgstr "持有状态良好的CDL。"
+
 msgid "Finish your current load before changing carriers."
 msgstr ""
 
@@ -8789,9 +8849,6 @@ msgstr "结清当前这单货物的预支工资。"
 #. placeholders: {MOVE_UP_LEVEL}, {title}
 msgid "Reach level {MOVE_UP_LEVEL}: {title}."
 msgstr "达到{MOVE_UP_LEVEL}级：{title}。"
-
-msgid "Hold a clear CDL."
-msgstr "持有状态良好的CDL。"
 
 msgid "Let your driving record clear the carrier's review."
 msgstr "让你的驾驶记录通过承运商的审查。"
@@ -8990,6 +9047,20 @@ msgstr "{co_driver_name}，从Meridian回来，带着一个故事。"
 msgid "{co_driver_name}, your old trainer, along for one load."
 msgstr "{co_driver_name}，你以前的教练，陪你拉一趟货。"
 
+msgid "on"
+msgstr "开启"
+
+msgid "canada"
+msgstr ""
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+msgid "Class 1 licence"
+msgstr "1类驾照"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+msgid "AZ licence"
+msgstr "AZ驾照"
+
 msgid "training"
 msgstr "培训"
 
@@ -9098,9 +9169,6 @@ msgid ""
 "trailers, legal nationwide, and the rear one wanders."
 msgstr "你通过了双挂车驾照签注的笔试，也就是真实驾照上的字母T。双挂车包裹货物现已开放。两节短挂车，全国合法，后面那节会左右摆。"
 
-msgid "tank"
-msgstr "罐式"
-
 msgid "tank vehicle"
 msgstr "罐式车辆"
 
@@ -9118,9 +9186,6 @@ msgid ""
 "it, and liquid food at level 21."
 msgstr "你获得了罐式车辆驾照签注，也就是真实驾照上的字母N。从现在起开放液体散货，加上危险品驾照签注后开放散装燃油，到21级开放液体食品。"
 
-msgid "hazmat"
-msgstr "危险品"
-
 msgid "hazmat endorsement"
 msgstr "危险品驾照签注"
 
@@ -9135,9 +9200,6 @@ msgid ""
 "Placards mean every scale is watching."
 msgstr ""
 "你的危险品背景调查已通过，危险品驾照签注，也就是字母H，已经加到你的驾照上。需张贴标志的化学品货物现已开放。挂着危险品标志，每个称重站都会盯着你。"
-
-msgid "twic"
-msgstr "twic"
 
 msgid "TWIC port card"
 msgstr "TWIC港口卡"
@@ -9163,9 +9225,237 @@ msgid ""
 "whose networks allow them."
 msgstr "你完成了LCV培训，持有长型组合车辆培训证书。收费公路双挂车现已开放，仅限路网允许的州之间。"
 
+msgid "doubles training"
+msgstr "双挂车培训"
+
+msgid "tank training"
+msgstr "罐式车辆培训"
+
+msgid "dangerous goods certificate"
+msgstr "危险品培训证书"
+
+msgid "port pass"
+msgstr "港口通行证"
+
+msgid "dangerous goods"
+msgstr "危险品"
+
+#. placeholders: {gate_label}
+msgid "the {gate_label}"
+msgstr "{gate_label}"
+
+msgid ""
+"liquid food products from level 21, and bulk fuel once you also hold the "
+"dangerous goods certificate"
+msgstr "从21级起可运液体食品，再持有危险品培训证书后可运散装燃油"
+
+msgid ""
+"placarded hazardous materials, and bulk fuel once you also have tank "
+"training"
+msgstr "需张贴标志的危险品，再完成罐式车辆培训后可运散装燃油"
+
+msgid ""
+"You finished doubles training. Twin-trailer parcel freight is now "
+"available. Two short trailers, and the rear one wanders."
+msgstr "你完成了双挂车培训。双挂车包裹货物现已开放。两节短挂车，后面那节会左右摆。"
+
+msgid ""
+"You finished tank training. Liquid bulk opens from here, bulk fuel once you "
+"also hold the dangerous goods certificate, and liquid food at level 21."
+msgstr "你完成了罐式车辆培训。从现在起开放液体散货，再持有危险品培训证书后开放散装燃油，到21级开放液体食品。"
+
+msgid ""
+"Your dangerous goods training is done, and you hold the dangerous goods "
+"certificate. Placarded chemical freight is now available. Placards mean "
+"every scale is watching."
+msgstr "你的危险品培训已完成，你持有危险品培训证书。需张贴标志的化学品货物现已开放。挂着危险品标志，每个称重站都会盯着你。"
+
+msgid ""
+"Your port pass is approved. Container freight out of the port terminals is "
+"now available."
+msgstr "你的港口通行证已获批准。港口码头的集装箱货物现已开放。"
+
+msgid "You already have tank training."
+msgstr "你已经完成了罐式车辆培训。"
+
+msgid "You already have doubles training."
+msgstr "你已经完成了双挂车培训。"
+
+msgid "You already hold the dangerous goods certificate."
+msgstr "你已经持有危险品培训证书。"
+
+msgid "You already hold the port pass."
+msgstr "你已经持有港口通行证。"
+
 #. placeholders: {gate_label}
 msgid "You already hold the {gate_label}."
 msgstr "你已经持有{gate_label}。"
+
+msgid "Requires tank training first."
+msgstr "需要先完成罐式车辆培训。"
+
+msgid "Requires doubles training first."
+msgstr "需要先完成双挂车培训。"
+
+msgid "Requires the dangerous goods certificate first."
+msgstr "需要先取得危险品培训证书。"
+
+msgid "Requires the port pass first."
+msgstr "需要先取得港口通行证。"
+
+#. placeholders: {gate_label}
+msgid "Requires the {gate_label} first."
+msgstr "需要先取得{gate_label}。"
+
+#. placeholders: {cost}
+#. one sentence of a longer line
+msgid "Course complete: {cost} dollars, and you finished tank training."
+msgstr "课程完成：{cost}美元，你完成了罐式车辆培训。"
+
+#. placeholders: {cost}, {left}
+msgid ""
+"Course complete: {cost} dollars, and you finished tank training. Matching "
+"freight is unlocked. You have {left} dollars left."
+msgstr "课程完成：{cost}美元，你完成了罐式车辆培训。匹配的货物已解锁。你还剩{left}美元。"
+
+#. one sentence of a longer line
+msgid "Matching freight is unlocked."
+msgstr "匹配的货物已解锁。"
+
+#. placeholders: {left}
+#. one sentence of a longer line
+msgid "You have {left} dollars left."
+msgstr ""
+
+#. placeholders: {cost}
+#. one sentence of a longer line
+msgid "Course complete: {cost} dollars, and you finished doubles training."
+msgstr "课程完成：{cost}美元，你完成了双挂车培训。"
+
+#. placeholders: {cost}, {left}
+msgid ""
+"Course complete: {cost} dollars, and you finished doubles training. "
+"Matching freight is unlocked. You have {left} dollars left."
+msgstr "课程完成：{cost}美元，你完成了双挂车培训。匹配的货物已解锁。你还剩{left}美元。"
+
+#. placeholders: {grouped}, {gate_label}
+#. one sentence of a longer line
+msgid "Course complete: {grouped} dollars, and you earned the {gate_label}."
+msgstr "课程完成：{grouped}美元，你获得了{gate_label}。"
+
+#. placeholders: {grouped}, {gate_label}, {grouped2}
+msgid ""
+"Course complete: {grouped} dollars, and you earned the {gate_label}. "
+"Matching freight is unlocked. You have {grouped2} dollars left."
+msgstr "课程完成：{grouped}美元，你获得了{gate_label}。匹配的货物已解锁。你还剩{grouped2}美元。"
+
+#. placeholders: {grouped2}
+#. one sentence of a longer line
+msgid "You have {grouped2} dollars left."
+msgstr "你还剩{grouped2}美元。"
+
+#. placeholders: {wait_days}
+msgid ""
+" The training takes about {wait_days} days and finishes while you drive."
+msgstr " 培训大约需要{wait_days}天，会在你开车期间完成。"
+
+#. placeholders: {wait_days}
+msgid ""
+" The security clearance takes about {wait_days} days and clears while you "
+"drive."
+msgstr " 安全审查大约需要{wait_days}天，会在你开车期间通过。"
+
+#. placeholders: {wait_days}
+msgid ""
+" The background check takes about {wait_days} days and clears while you "
+"drive."
+msgstr " 背景调查大约需要{wait_days}天，会在你开车期间完成。"
+
+#. placeholders: {py_capitalize}, {days}
+msgid "{py_capitalize}: training in progress, about {days} days left"
+msgstr "{py_capitalize}：培训进行中，大约还剩{days}天"
+
+#. placeholders: {py_capitalize}, {days}
+msgid ""
+"{py_capitalize}: security clearance in progress, about {days} days left"
+msgstr "{py_capitalize}：安全审查进行中，大约还剩{days}天"
+
+#. placeholders: {py_capitalize}, {days}
+msgid ""
+"{py_capitalize}: background check in progress, about {days} days left"
+msgstr "{py_capitalize}：背景调查进行中，大约还剩{days}天"
+
+msgid "Your dangerous goods training finishes while you drive."
+msgstr "你的危险品培训会在你开车期间完成。"
+
+msgid "Your port pass security clearance clears while you drive."
+msgstr "你的港口通行证安全审查会在你开车期间通过。"
+
+#. placeholders: {gate_label}
+msgid "Your {gate_label} background check clears while you drive."
+msgstr "你的{gate_label}背景调查会在你开车期间完成。"
+
+#. placeholders: {grouped}
+#. one sentence of a longer line
+msgid "Course booked: {grouped} dollars."
+msgstr "课程已预订：{grouped}美元。"
+
+#. placeholders: {grouped}, {wait_days}, {grouped2}
+msgid ""
+"Course booked: {grouped} dollars. The training takes about {wait_days} days "
+"and finishes while you drive. You have {grouped2} dollars left."
+msgstr "课程已预订：{grouped}美元。培训大约需要{wait_days}天，会在你开车期间完成。你还剩{grouped2}美元。"
+
+#. placeholders: {wait_days}
+#. one sentence of a longer line
+msgid ""
+"The training takes about {wait_days} days and finishes while you drive."
+msgstr "培训大约需要{wait_days}天，会在你开车期间完成。"
+
+#. placeholders: {grouped}
+#. one sentence of a longer line
+msgid "Course complete, application submitted: {grouped} dollars."
+msgstr "课程完成，申请已提交：{grouped}美元。"
+
+#. placeholders: {grouped}, {wait_days}, {grouped2}
+msgid ""
+"Course complete, application submitted: {grouped} dollars. The security "
+"clearance takes about {wait_days} days and clears while you drive. You have "
+"{grouped2} dollars left."
+msgstr ""
+"课程完成，申请已提交：{grouped}美元。安全审查大约需要{wait_days}天，会在你开车期间通过。你还剩{grouped2}美元。"
+
+#. placeholders: {wait_days}
+#. one sentence of a longer line
+msgid ""
+"The security clearance takes about {wait_days} days and clears while you "
+"drive."
+msgstr "安全审查大约需要{wait_days}天，会在你开车期间通过。"
+
+#. placeholders: {grouped}, {wait_days}, {grouped2}
+msgid ""
+"Course complete, application submitted: {grouped} dollars. The background "
+"check takes about {wait_days} days and clears while you drive. You have "
+"{grouped2} dollars left."
+msgstr ""
+"课程完成，申请已提交：{grouped}美元。背景调查大约需要{wait_days}天，会在你开车期间完成。你还剩{grouped2}美元。"
+
+#. placeholders: {wait_days}
+#. one sentence of a longer line
+msgid ""
+"The background check takes about {wait_days} days and clears while you "
+"drive."
+msgstr "背景调查大约需要{wait_days}天，会在你开车期间完成。"
+
+msgid ""
+"Your dangerous goods certificate is already in the works. The training is "
+"not done yet."
+msgstr "你的危险品培训证书已经在办理中。培训还没完成。"
+
+msgid ""
+"Your port pass is already in the works. The security clearance has not "
+"cleared yet."
+msgstr "你的港口通行证已经在办理中。安全审查还没通过。"
 
 #. one sentence of a longer line
 msgid "The background check has not cleared yet."
@@ -9185,10 +9475,6 @@ msgstr "你的{gate_label}已经在办理中。背景调查还没通过。"
 #. placeholders: {min_level}
 msgid "The school books this course for level {min_level} drivers and up."
 msgstr "驾校为{min_level}级及以上的司机安排这门课程。"
-
-#. placeholders: {gate_label}
-msgid "Requires the {gate_label} first."
-msgstr "需要先取得{gate_label}。"
 
 msgid ""
 "Requires a clean recent driving record, no recent serious violations and no "
@@ -9215,22 +9501,12 @@ msgstr "承运商在{level}级时免费资助，你也可以从{min_level}级起
 msgid "Course only: {grouped} dollars from level {min_level}."
 msgstr "仅课程：从{min_level}级起{grouped}美元。"
 
-#. placeholders: {gate_label}
-msgid "the {gate_label}"
-msgstr "{gate_label}"
-
 msgid "a clean recent record"
 msgstr "干净的近期记录"
 
 #. placeholders: {join}
 msgid " Needs {join} first."
 msgstr " 需要先满足{join}。"
-
-#. placeholders: {wait_days}
-msgid ""
-" The background check takes about {wait_days} days and clears while you "
-"drive."
-msgstr " 背景调查大约需要{wait_days}天，会在你开车期间完成。"
 
 msgid " Enter books it."
 msgstr " 按 Enter 预订。"
@@ -9244,6 +9520,24 @@ msgstr "免费"
 #. placeholders: {grouped}
 msgid "{grouped} dollars"
 msgstr "{grouped}美元"
+
+#. placeholders: {wait_days}
+msgid ", training done in about {wait_days} days"
+msgstr "，培训大约{wait_days}天后完成"
+
+#. placeholders: {wait_days}
+#. one clause of a longer line
+msgid "training done in about {wait_days} days"
+msgstr "培训大约{wait_days}天后完成"
+
+#. placeholders: {wait_days}
+msgid ", security clearance clears in about {wait_days} days"
+msgstr "，安全审查大约{wait_days}天后通过"
+
+#. placeholders: {wait_days}
+#. one clause of a longer line
+msgid "security clearance clears in about {wait_days} days"
+msgstr "安全审查大约{wait_days}天后通过"
 
 #. placeholders: {wait_days}
 msgid ", background check clears in about {wait_days} days"
@@ -9314,21 +9608,21 @@ msgstr "那一把方向让后挂车甩了出去。开双挂车变道要缓一点
 
 #. placeholders: {doubles_hook_extra_min}
 msgid ""
-"A set of doubles adds {doubles_hook_extra_min} minutes on duty: a second "
+"A set of doubles adds {doubles_hook_extra_min} minutes of work: a second "
 "hook-up and a walk-around of both trailers and the converter dolly."
-msgstr "一组双挂车会多出{doubles_hook_extra_min}分钟当班时间：多一次挂接，再绕两节挂车和转换台车检查一圈。"
+msgstr "双挂车会多出{doubles_hook_extra_min}分钟工作：第二次挂接，以及对两台挂车和转换台车的绕车检查。"
 
 #. placeholders: {doubles_break_extra_min}
 msgid ""
-"Breaking the set adds about {doubles_break_extra_min} minutes on duty: drop "
+"Breaking the set adds about {doubles_break_extra_min} minutes of work: drop "
 "the rear trailer, park the converter dolly, then drop the lead trailer."
-msgstr "拆开双挂车大约多出{doubles_break_extra_min}分钟当班时间：先甩下后挂车，停好转换台车，再甩下前挂车。"
+msgstr "拆开双挂车约多出{doubles_break_extra_min}分钟工作：甩下后挂车，停放转换台车，再甩下前挂车。"
 
 #. placeholders: {doubles_break_extra_min}
 msgid ""
 "Doubles: drop the rear trailer, park the converter dolly, drop the lead, "
-"{doubles_break_extra_min} extra minutes on duty"
-msgstr "双挂车：甩下后挂车，停好转换台车，甩下前挂车，多{doubles_break_extra_min}分钟当班时间"
+"{doubles_break_extra_min} extra minutes of work"
+msgstr "双挂车：甩下后挂车，停放转换台车，甩下前挂车，多出{doubles_break_extra_min}分钟工作"
 
 msgid "Yukon"
 msgstr "育空地区"
@@ -9452,10 +9746,40 @@ msgstr "一次只分配一单货，不能拒单。"
 msgid "{carrier} will not end your seat over your record or what you owe."
 msgstr "{carrier}不会因为你的记录或欠款让你丢掉位置。"
 
+#. one sentence of a longer line
+msgid "Dispatch trust: none."
+msgstr "调度信任度：无。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid ""
+"Dispatch trust: none. With your {licence} disqualified for life there is no "
+"dispatch."
+msgstr "调度信任度：无。你的{licence}被终身取消资格，就没有调度。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+#. one sentence of a longer line
+msgid "With your {licence} disqualified for life there is no dispatch."
+msgstr "你的{licence}被终身取消资格，就没有调度。"
+
 msgid ""
 "Dispatch trust: none. With a lifetime CDL disqualification there is no "
 "dispatch."
 msgstr "调度信任度：无。CDL被终身取消资格，就没有调度。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_verb}
+msgid ""
+"Dispatch trust: last chance. No loads at all while your {licence} is "
+"{status_verb}."
+msgstr "调度信任度：最后的机会。{licence}被{status_verb}期间，一单货都没有。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_verb}
+#. one sentence of a longer line
+msgid "No loads at all while your {licence} is {status_verb}."
+msgstr "{licence}被{status_verb}期间，一单货都没有。"
 
 #. placeholders: {status_verb}
 msgid ""
@@ -9640,10 +9964,47 @@ msgstr "承运商的记录审查会扣住你的设备，直到{record_review_cle
 msgid "disqualification"
 msgstr "取消资格"
 
+#. one sentence of a longer line
+msgid "Close out this career removes the save."
+msgstr "结束这个生涯会删除存档。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+#. one sentence of a longer line
+msgid ""
+"Your {licence} is disqualified for life, so this career cannot drive again."
+msgstr "你的{licence}已被终身吊销，因此这个生涯无法再驾驶。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid ""
+"Your {licence} is disqualified for life, so this career cannot drive again. "
+"Close out this career removes the save."
+msgstr "你的{licence}已被终身吊销，因此这个生涯无法再驾驶。结束这个生涯会删除存档。"
+
 msgid ""
 "Your CDL is disqualified for life, so this career cannot drive again. Close "
 "out this career removes the save."
 msgstr "你的CDL已被终身吊销，因此这个生涯无法再驾驶。结束这个生涯会删除存档。"
+
+#. one sentence of a longer line
+msgid ""
+"A second major offence disqualifies it for life, and there is no waiting it "
+"out."
+msgstr "第二次重大违法会导致驾照被终身吊销，无法通过等待恢复。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+#. one sentence of a longer line
+msgid "That was the second major offence on your {licence}."
+msgstr "这是你{licence}记录中的第二次重大违法。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid ""
+"That was the second major offence on your {licence}. A second major offence "
+"disqualifies it for life, and there is no waiting it out."
+msgstr "这是你{licence}记录中的第二次重大违法。第二次重大违法会导致驾照被终身吊销，无法通过等待恢复。"
 
 msgid ""
 "That was the second major offense on your CDL. Under the federal rules a "
@@ -9672,8 +10033,21 @@ msgstr ""
 "等你不需要它了，用场站菜单上的“结束这段职业生涯”，就会删除这台电脑上的存档，以及你账户中它的所有云端备份。没有什么会替你做这件事。想重新上路时，就从标"
 "题菜单开始一段新的职业生涯。"
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid ""
+"Your {licence} is disqualified for life, so the seat is not coming back."
+msgstr "你的{licence}被终身取消资格，所以这个位置不会回来了。"
+
 msgid "Your CDL is disqualified for life, so the seat is not coming back."
 msgstr "你的CDL被终身取消资格，所以这个位置不会回来了。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_verb}, {status_noun}, {clears}
+msgid ""
+"Your {licence} is {status_verb}, so the yard holds your seat until the "
+"{status_noun} ends {clears}."
+msgstr "你的{licence}被{status_verb}，所以场站替你保留位置，直到{status_noun}于{clears}结束。"
 
 #. placeholders: {status_verb}, {status_noun}, {clears}
 msgid ""
@@ -9765,6 +10139,23 @@ msgstr "取消资格"
 msgid "suspended"
 msgstr "暂扣"
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+#. one sentence of a longer line
+msgid "Record: your {licence} is disqualified for life."
+msgstr "记录：你的{licence}被终身取消资格。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid ""
+"Record: your {licence} is disqualified for life. You cannot take driving "
+"work."
+msgstr "记录：你的{licence}被终身取消资格。你不能接驾驶工作。"
+
+#. one sentence of a longer line
+msgid "You cannot take driving work."
+msgstr "你不能接驾驶工作。"
+
 msgid ""
 "Record: your CDL is disqualified for life. You cannot take driving work."
 msgstr "记录：你的CDL被终身取消资格。你不能接驾驶工作。"
@@ -9773,6 +10164,17 @@ msgstr "记录：你的CDL被终身取消资格。你不能接驾驶工作。"
 #. one sentence of a longer line
 msgid "It clears {clears_text}."
 msgstr "{clears_text}解除。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {verb}, {left}
+#. one sentence of a longer line
+msgid "Record: {licence} {verb}, {left} remaining."
+msgstr "记录：{licence}被{verb}，还剩{left}。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {verb}, {left}, {clears_text}
+msgid "Record: {licence} {verb}, {left} remaining. It clears {clears_text}."
+msgstr "记录：{licence}被{verb}，还剩{left}。{clears_text}解除。"
 
 #. placeholders: {verb}, {left}
 #. one sentence of a longer line
@@ -9805,6 +10207,16 @@ msgstr "重大违法"
 msgid "major offenses"
 msgstr "重大违法"
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid " One more major offence disqualifies your {licence} for life."
+msgstr " 再有一次重大违法，你的{licence}就会被终身取消资格。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid " One more before your {licence} is suspended for 60 days."
+msgstr " 再有一次，你的{licence}就会被暂扣60天。"
+
 msgid " One more major offense disqualifies your CDL for life."
 msgstr " 再有一次重大违法，你的CDL就会被终身取消资格。"
 
@@ -9815,14 +10227,50 @@ msgstr " 再有一次，你的CDL就会被暂扣60天。"
 msgid "Record: {join}.{tail}{consequence}"
 msgstr "记录：{join}。{tail}{consequence}"
 
+#. one sentence of a longer line
+msgid "Dispatch board."
+msgstr "调度板。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid ""
+"Dispatch board. Your {licence} is disqualified for life, so there is no "
+"driving work here. The board is listed for reference only."
+msgstr "调度板。你的{licence}被终身取消资格，所以这里没有驾驶工作。调度板仅供参考。"
+
+#. one sentence of a longer line
+msgid "The board is listed for reference only."
+msgstr "调度板仅供参考。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+#. one sentence of a longer line
+msgid ""
+"Your {licence} is disqualified for life, so there is no driving work here."
+msgstr "你的{licence}被终身取消资格，所以这里没有驾驶工作。"
+
 msgid ""
 "Dispatch board. Your CDL is disqualified for life, so there is no driving "
 "work here. The board is listed for reference only."
 msgstr "调度板。你的CDL被终身取消资格，所以这里没有驾驶工作。调度板仅供参考。"
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_verb}, {clears_text}
+msgid ""
+"Dispatch board. Your {licence} is {status_verb}. Driving jobs return "
+"{clears_text}."
+msgstr "调度板。你的{licence}被{status_verb}。驾驶任务将在{clears_text}恢复。"
+
+#. placeholders: {clears_text}
 #. one sentence of a longer line
-msgid "Dispatch board."
-msgstr "调度板。"
+msgid "Driving jobs return {clears_text}."
+msgstr "驾驶任务将在{clears_text}恢复。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_verb}
+#. one sentence of a longer line
+msgid "Your {licence} is {status_verb}."
+msgstr "你的{licence}被{status_verb}。"
 
 #. placeholders: {status_verb}, {clears_text}
 msgid ""
@@ -9830,18 +10278,32 @@ msgid ""
 "{clears_text}."
 msgstr "调度板。你的CDL被{status_verb}。驾驶任务将在{clears_text}恢复。"
 
-#. placeholders: {clears_text}
-#. one sentence of a longer line
-msgid "Driving jobs return {clears_text}."
-msgstr "驾驶任务将在{clears_text}恢复。"
-
 #. placeholders: {status_verb}
 #. one sentence of a longer line
 msgid "Your CDL is {status_verb}."
 msgstr "你的CDL被{status_verb}。"
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid ""
+"You cannot take driving work. Your {licence} is disqualified for life."
+msgstr "你不能接驾驶工作。你的{licence}被终身取消资格。"
+
 msgid "You cannot take driving work with a lifetime CDL disqualification."
 msgstr "CDL被终身吊销后，无法承接驾驶任务。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_verb}
+#. one sentence of a longer line
+msgid "You cannot take this job while your {licence} is {status_verb}."
+msgstr "你的{licence}被{status_verb}期间，不能接这个任务。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_verb}, {clears_text}
+msgid ""
+"You cannot take this job while your {licence} is {status_verb}. It clears "
+"{clears_text}."
+msgstr "{licence}处于{status_verb}状态时无法接受此任务。该状态会在{clears_text}解除。"
 
 #. placeholders: {status_verb}
 #. one sentence of a longer line
@@ -9857,9 +10319,25 @@ msgstr "CDL处于{status_verb}状态时无法接受此任务。该状态会在{c
 msgid "suspension"
 msgstr "暂扣"
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_noun}
+msgid "Wait out the {licence} {status_noun}"
+msgstr "等完{licence}{status_noun}期"
+
 #. placeholders: {status_noun}
 msgid "Wait out the CDL {status_noun}"
 msgstr "等完CDL{status_noun}期"
+
+#. one sentence of a longer line
+msgid "You cannot drive, not even without a trailer."
+msgstr "你不能开车，不带挂车也不行。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid ""
+"You cannot drive, not even without a trailer. Your {licence} is "
+"disqualified for life."
+msgstr "你不能开车，不带挂车也不行。你的{licence}被终身取消资格。"
 
 msgid ""
 "You cannot drive with a lifetime CDL disqualification, not even without a "
@@ -9870,6 +10348,29 @@ msgstr "你的 CDL 被终身取消资格，即使不带挂车也不能驾驶。"
 #. one sentence of a longer line
 msgid "The {noun} ends {clears_text}."
 msgstr "{noun}在{clears_text}结束。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_verb}
+#. one sentence of a longer line
+msgid ""
+"You cannot drive, not even without a trailer, while your {licence} is "
+"{status_verb}."
+msgstr "{licence}被{status_verb}期间，你不能开车，不带挂车也不行。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_verb}, {noun}, {clears_text}, {wait_out_label}
+msgid ""
+"You cannot drive, not even without a trailer, while your {licence} is "
+"{status_verb}. The {noun} ends {clears_text}. {wait_out_label} is on the "
+"terminal menu."
+msgstr ""
+"{licence}被{status_verb}期间，你不能开车，不带挂车也不行。{noun}会在{clears_text}结束。场站菜单里有“{wait"
+"_out_label}”。"
+
+#. placeholders: {wait_out_label}
+#. one sentence of a longer line
+msgid "{wait_out_label} is on the terminal menu."
+msgstr "场站菜单里有“{wait_out_label}”。"
 
 #. placeholders: {status_verb}
 #. one sentence of a longer line
@@ -9889,13 +10390,22 @@ msgstr ""
 
 #. placeholders: {wait_out_label}
 #. one sentence of a longer line
-msgid "{wait_out_label} is on the terminal menu."
-msgstr "场站菜单里有“{wait_out_label}”。"
-
-#. placeholders: {wait_out_label}
-#. one sentence of a longer line
 msgid "Choose {wait_out_label} on this menu to skip ahead."
 msgstr "在这个菜单里选“{wait_out_label}”可以直接跳过去。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_noun}, {days_text}
+#. one sentence of a longer line
+msgid "wait out the {licence} {status_noun}, {days_text} remaining."
+msgstr "等完{licence}{status_noun}期，还剩{days_text}。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_noun}, {days_text}, {wait_out_label}
+msgid ""
+"wait out the {licence} {status_noun}, {days_text} remaining. Choose "
+"{wait_out_label} on this menu to skip ahead."
+msgstr ""
+"等完{licence}{status_noun}期，还剩{days_text}。在这个菜单里选“{wait_out_label}”可以直接跳过去。"
 
 #. placeholders: {status_noun}, {days_text}
 #. one sentence of a longer line
@@ -9908,12 +10418,27 @@ msgid ""
 "{wait_out_label} on this menu to skip ahead."
 msgstr "等完CDL{status_noun}期，还剩{days_text}。在这个菜单里选“{wait_out_label}”可以直接跳过去。"
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid "{licence}: disqualified for life"
+msgstr "{licence}：终身取消资格"
+
 msgid "CDL: disqualified for life"
 msgstr "CDL：终身取消资格"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {status_verb}, {left}
+msgid "{licence}: {status_verb}, {left} remaining"
+msgstr "{licence}：{status_verb}，还剩{left}"
 
 #. placeholders: {status_verb}, {left}
 msgid "CDL: {status_verb}, {left} remaining"
 msgstr "CDL：{status_verb}，还剩{left}"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid "{licence}: clear"
+msgstr "{licence}：正常"
 
 msgid "CDL: clear"
 msgstr "CDL：正常"
@@ -10299,11 +10824,17 @@ msgstr "包装工业化学品"
 msgid "placarded hazardous materials"
 msgstr "需张贴标志的危险品"
 
+msgid "hazmat"
+msgstr "危险品"
+
 msgid "bulk fuel"
 msgstr "散装燃油"
 
 msgid "liquid food products"
 msgstr "液体食品"
+
+msgid "twic"
+msgstr "twic"
 
 msgid "48-foot turnpike doubles freight"
 msgstr "48英尺收费高速双挂车货物"
@@ -10747,8 +11278,23 @@ msgstr "你在{city}的场站"
 msgid "Have {grouped} dollars for the application."
 msgstr ""
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid "Your {licence} is disqualified for life."
+msgstr "你的{licence}被终身取消资格。"
+
 msgid "Your CDL is disqualified for life."
 msgstr ""
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {clears}
+msgid "Your {licence} is disqualified until {clears}."
+msgstr "你的{licence}被取消资格，直到{clears}。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {clears}
+msgid "Your {licence} is suspended until {clears}."
+msgstr "你的{licence}被暂扣，直到{clears}。"
 
 #. placeholders: {clears}
 msgid "Your CDL is disqualified until {clears}."
@@ -11025,6 +11571,12 @@ msgid ""
 "driving record, and everything else you own. Nothing about your career was "
 "reset and no save was lost."
 msgstr "你的职业等级、经验、驾照签注、驾驶记录，以及你拥有的其他一切都会保留。你的职业生涯没有被重置，也没有丢失任何存档。"
+
+msgid ""
+"You keep your career level, your experience, your training, your driving "
+"record, and everything else you own. Nothing about your career was reset "
+"and no save was lost."
+msgstr "你的职业等级、经验、培训、驾驶记录，以及你拥有的其他一切都会保留。你的职业生涯没有被重置，也没有丢失任何存档。"
 
 #. one sentence of a longer line
 msgid "At the terminal, choose Apply to a carrier when you are ready."
@@ -12332,9 +12884,6 @@ msgstr "你的播放列表文件{file_name}"
 msgid "favorite"
 msgstr "收藏"
 
-msgid "on"
-msgstr "开启"
-
 msgid "Favorite"
 msgstr "已收藏"
 
@@ -13137,6 +13686,23 @@ msgstr "纽芬兰与拉布拉多省"
 msgid "alaska"
 msgstr "alaska"
 
+#. placeholders: {minutes}
+msgid "{minutes} minutes on duty."
+msgstr "当班{minutes}分钟。"
+
+#. placeholders: {minutes}
+msgid "{minutes} minutes."
+msgstr "{minutes}分钟。"
+
+msgid "Driving hours reset."
+msgstr "驾驶时间已重置。"
+
+msgid "Driving hours and work day reset."
+msgstr "驾驶时间和工作日已重置。"
+
+msgid "Driving hours, work day and weekly hours reset."
+msgstr "驾驶时间、工作日和每周工时已重置。"
+
 msgid "on duty, not driving"
 msgstr "当班，未驾驶"
 
@@ -13145,9 +13711,6 @@ msgstr "下班"
 
 msgid "sleeper berth"
 msgstr "卧铺休息"
-
-msgid "1 minute"
-msgstr "1分钟"
 
 #. placeholders: {text}
 msgid "{text} minutes"
@@ -13180,90 +13743,6 @@ msgstr "status"
 msgid "minutes"
 msgstr "分钟"
 
-msgid "Hours enforcement off."
-msgstr "驾驶工时执法已关闭。"
-
-msgid "cycle"
-msgstr "周期"
-
-msgid ""
-"Take 36 hours off to restart your cycle, or wait for hours to age off your "
-"7-day ledger."
-msgstr "连续休息36小时来重置周期，或者等工时从7天记录中逐渐过期。"
-
-msgid "Take 8 hours off at a rest stop to reset."
-msgstr "在停靠点休息8小时来重置。"
-
-msgid ""
-"Take a 34-hour restart, or wait for hours to age off your 8-day ledger."
-msgstr "完成34小时重置，或者等工时从8天记录中逐渐过期。"
-
-msgid "Sleep 10 hours at a rest stop to reset."
-msgstr "找个停靠点睡满10小时来重置。"
-
-msgid "out of driving time for this shift"
-msgstr "本班次的驾驶时间已用完"
-
-msgid "Out of driving time for this shift."
-msgstr "本班次的驾驶时间已用完。"
-
-msgid "Your duty window has closed."
-msgstr "你的当班时段已经结束。"
-
-msgid "duty"
-msgstr "值班"
-
-msgid "past your duty window"
-msgstr "已超出当班时段"
-
-msgid "past your on-duty limit"
-msgstr "已超出当班上限"
-
-msgid "Your on-duty limit has been reached."
-msgstr "你的当班上限已到。"
-
-msgid "past your driving limit"
-msgstr "已超出驾驶上限"
-
-msgid "Your driving limit has been reached."
-msgstr "你的驾驶上限已到。"
-
-msgid "shift"
-msgstr "班次"
-
-msgid "past your shift limit"
-msgstr "已超出班次上限"
-
-msgid "Your shift limit has been reached."
-msgstr "你的班次上限已到。"
-
-msgid "Your 70-hour cycle is used up."
-msgstr "你的70小时周期已用完。"
-
-msgid "out of cycle hours"
-msgstr "周期工时已用完"
-
-msgid "Your 80-hour cycle is used up."
-msgstr "你的80小时周期已用完。"
-
-msgid "Your 70-hour Canadian cycle is used up."
-msgstr "你的70小时加拿大周期已用完。"
-
-msgid "Your 80-hour Canadian cycle is used up."
-msgstr "你的80小时加拿大周期已用完。"
-
-msgid "Your break is overdue."
-msgstr "你的中途休息已经逾期。"
-
-msgid "past your break limit"
-msgstr "已超出中途休息时限"
-
-msgid "past your hours limit"
-msgstr "已超出工时上限"
-
-msgid "Your hours limit has been reached."
-msgstr "你的工时上限已到。"
-
 msgid "driving"
 msgstr "驾驶中"
 
@@ -13273,8 +13752,14 @@ msgstr "你必须在停靠点进行30分钟中途休息"
 msgid "your driving time for this shift ends. You need 10 hours of sleep"
 msgstr "你本班次的驾驶时间就结束了。你需要睡10小时"
 
+msgid "duty"
+msgstr "值班"
+
 msgid "your duty window closes. You need 10 hours of sleep"
 msgstr "你的当班时段就结束了。你需要睡10小时"
+
+msgid "cycle"
+msgstr "周期"
 
 msgid "your 70-hour cycle is used up. You need a 34-hour restart"
 msgstr "你的70小时周期已用完。你需要34小时重置"
@@ -13300,6 +13785,9 @@ msgstr "你的70小时加拿大周期已用完。你需要休息36小时"
 msgid "your 80-hour Canadian cycle is used up. You need 36 hours off"
 msgstr "你的80小时加拿大周期已用完。你需要休息36小时"
 
+msgid "shift"
+msgstr "班次"
+
 msgid ""
 "your shift has run too long since your last 8 hours off. You need 8 hours "
 "off"
@@ -13308,14 +13796,14 @@ msgstr "自上次休息8小时起，你的班次已经太长。你需要休息8�
 msgid "you had driven past the 11-hour driving limit"
 msgstr "你已超过11小时驾驶上限"
 
-msgid "your 14-hour duty window had expired"
-msgstr "你的14小时当班时段已经过期"
+msgid "your 14-hour work day had ended"
+msgstr "你的14小时工作日已经结束"
 
 msgid "you were past the 30-minute break requirement"
 msgstr "你已超过30分钟中途休息的时限"
 
-msgid "you had used up your 70-hour cycle"
-msgstr "你的70小时周期已经用完"
+msgid "you had used up your 70 weekly hours"
+msgstr "你已用完70小时的每周工时"
 
 msgid "you had passed the 15-hour driving limit"
 msgstr "你已经超过15小时的驾驶上限"
@@ -13323,8 +13811,8 @@ msgstr "你已经超过15小时的驾驶上限"
 msgid "you had passed the 20-hour on-duty limit"
 msgstr "你已经超过20小时的当班上限"
 
-msgid "you had used up your 80-hour cycle"
-msgstr "你的80小时周期已经用完"
+msgid "you had used up your 80 weekly hours"
+msgstr "你已用完80小时的每周工时"
 
 msgid "you had passed the 13-hour driving limit"
 msgstr "你已经超过13小时的驾驶上限"
@@ -13341,452 +13829,11 @@ msgstr "自上次休息8小时后，你已经开了16小时"
 msgid "you had driven 20 hours after your last 8 hours off"
 msgstr "自上次休息8小时后，你已经开了20小时"
 
-#. one sentence of a longer line
-msgid "US hours rules."
-msgstr ""
-
-#. placeholders: {duration_text}
-msgid "US hours rules. {duration_text} of driving left."
-msgstr ""
-
-#. placeholders: {duration_text}
-#. one sentence of a longer line
-msgid "{duration_text} of driving left."
-msgstr ""
-
-#. placeholders: {duration_text}, {duration_text2}
-msgid ""
-"US hours rules. {duration_text} of driving and {duration_text2} on duty "
-"left."
-msgstr ""
-
-#. placeholders: {duration_text}, {duration_text2}
-#. one sentence of a longer line
-msgid "{duration_text} of driving and {duration_text2} on duty left."
-msgstr "驾驶还剩{duration_text}，当班还剩{duration_text2}。"
-
-msgid "Hours of service: 30-minute break overdue."
-msgstr "驾驶工时：30分钟中途休息已经逾期。"
-
-msgid ""
-"Hours of service: your 70-hour cycle is used up. Take a 34-hour restart, or "
-"wait for hours to age off your 8-day ledger."
-msgstr "驾驶工时：你的70小时周期已用完。完成34小时重置，或者等工时从8天记录中逐渐过期。"
-
-msgid ""
-"Hours of service: past your limit. Sleep 10 hours at a rest stop to reset."
-msgstr "驾驶工时：已超出上限。在停靠点睡满10小时来重置。"
-
-msgid "ELD status driving."
-msgstr "ELD 状态：驾驶中。"
-
-msgid "ELD status on duty not driving."
-msgstr "ELD 状态：当班，未驾驶。"
-
-msgid "ELD status off duty."
-msgstr "ELD 状态：下班。"
-
-msgid "ELD status sleeper berth."
-msgstr "ELD 状态：卧铺。"
-
-#. placeholders: {replace}
-msgid "ELD status {replace}."
-msgstr "ELD 状态：{replace}。"
-
-#. placeholders: {duration_text}
-msgid "Hours of service: {duration_text} of driving left."
-msgstr ""
-
-#. placeholders: {duration_text}
-msgid ""
-"Hours of service: {duration_text} of driving left, 30-minute break overdue."
-msgstr ""
-
-#. placeholders: {duration_text}, {duration_text2}
-msgid ""
-"Hours of service: {duration_text} of driving left, 30-minute break due in "
-"{duration_text2}."
-msgstr ""
-
-#. placeholders: {duration_text}, {duration_text2}
-msgid ""
-"Hours of service: {duration_text} of driving left, {duration_text2} left in "
-"the duty window."
-msgstr "驾驶工时：剩余驾驶时间{duration_text}，14小时当班时段剩余{duration_text2}。"
-
-#. placeholders: {duration_text}, {duration_text2}, {duration_text3}
-msgid ""
-"Hours of service: {duration_text} of driving left, 30-minute break due in "
-"{duration_text2}, {duration_text3} left in the duty window."
-msgstr ""
-"驾驶工时：剩余驾驶时间{duration_text}，再过{duration_text2}须进行30分钟中途休息，14小时当班时段剩余{duration"
-"_text3}。"
-
-#. placeholders: {duration_text}, {duration_text2}
-msgid "Cycle: {duration_text} of 70 hours used, {duration_text2} left."
-msgstr "周期：70小时中已用{duration_text}，剩余{duration_text2}。"
-
-msgid "Safe-parking grace active to the nearest rest stop."
-msgstr ""
-
-msgid "your 80-hour cycle is used up"
-msgstr "你的80小时周期已用完"
-
-msgid "your 70-hour Canadian cycle is used up"
-msgstr "你的70小时加拿大周期已用完"
-
-msgid "your 80-hour Canadian cycle is used up"
-msgstr "你的80小时加拿大周期已用完"
-
-#. placeholders: {cycle_text}
-#. one sentence of a longer line
-msgid "Hours of service: {cycle_text}."
-msgstr "驾驶工时：{cycle_text}。"
-
-# leave empty: a frame around whole sentences; "Hours of service: ... left in the duty window." translates whole without it, and the frame left "hours of" English
-#. placeholders: {cycle_text}, {advice}
-msgid "Hours of service: {cycle_text}. {advice}"
-msgstr ""
-
-#. one sentence of a longer line
-msgid "Hours of service: past your limit."
-msgstr "驾驶工时：已超出上限。"
-
-#. placeholders: {advice}
-msgid "Hours of service: past your limit. {advice}"
-msgstr "驾驶工时：已超出上限。{advice}"
-
-#. one sentence of a longer line
-msgid "Alaska hours rules."
-msgstr "Alaska工时规则。"
-
-#. placeholders: {duration_text}
-msgid "Alaska hours rules. {duration_text} of driving left."
-msgstr ""
-
-#. one sentence of a longer line
-msgid "Canadian hours rules."
-msgstr "加拿大工时规则。"
-
-#. placeholders: {duration_text}
-msgid "Canadian hours rules. {duration_text} of driving left."
-msgstr ""
-
-#. one sentence of a longer line
-msgid "North of 60 hours rules."
-msgstr "北纬60度以北的工时规则。"
-
-#. placeholders: {duration_text}
-msgid "North of 60 hours rules. {duration_text} of driving left."
-msgstr ""
-
-#. placeholders: {duration_text}, {duration_text2}
-msgid ""
-"Alaska hours rules. {duration_text} of driving and {duration_text2} on duty "
-"left."
-msgstr "Alaska工时规则。驾驶还剩{duration_text}，当班还剩{duration_text2}。"
-
-#. placeholders: {duration_text}, {duration_text2}, {duration_text3}
-msgid ""
-"Canadian hours rules. {duration_text} of driving, {duration_text2} on duty, "
-"and {duration_text3} of shift left."
-msgstr ""
-"加拿大工时规则。驾驶还剩{duration_text}，当班还剩{duration_text2}，班次还剩{duration_text3}。"
-
-#. placeholders: {duration_text}, {duration_text2}, {duration_text3}
-#. one sentence of a longer line
-msgid ""
-"{duration_text} of driving, {duration_text2} on duty, and {duration_text3} "
-"of shift left."
-msgstr "驾驶还剩{duration_text}，当班还剩{duration_text2}，班次还剩{duration_text3}。"
-
-#. placeholders: {duration_text}, {duration_text2}, {duration_text3}
-msgid ""
-"North of 60 hours rules. {duration_text} of driving, {duration_text2} on "
-"duty, and {duration_text3} of shift left."
-msgstr ""
-"北纬60度以北的工时规则。驾驶还剩{duration_text}，当班还剩{duration_text2}，班次还剩{duration_text3}。"
-
-#. placeholders: {duration_text}, {duration_text2}, {duration_text3}
-msgid ""
-" Cycle: {duration_text} used of {duration_text2}, {duration_text3} left."
-msgstr " 周期：{duration_text2}中已用{duration_text}，剩余{duration_text3}。"
-
-msgid " Safe-parking grace active to the nearest rest stop."
-msgstr ""
-
-#. placeholders: {lead}, {status}, {cycle_clause}, {suffix}, {grace}
-msgid "{lead} ELD status {status}.{cycle_clause}{suffix}{grace}"
-msgstr ""
-
-#. placeholders: {duration_text}
-msgid "Driving left: {duration_text}."
-msgstr "剩余驾驶时间：{duration_text}。"
-
-msgid "30-minute break overdue."
-msgstr ""
-
-#. placeholders: {duration_text}
-msgid "30-minute break due in {duration_text}."
-msgstr "30 分钟休息时间为 {duration_text}。"
-
-#. placeholders: {duration_text}
-msgid "Duty window left: {duration_text}."
-msgstr "当班时段剩余：{duration_text}。"
-
-#. placeholders: {duration_text}
-msgid "Duty window closes in {duration_text}."
-msgstr "当班时段{duration_text}后结束。"
-
-msgid "Out of hours. Safe-parking grace active to the nearest rest stop."
-msgstr ""
-
-msgid "Out of hours."
-msgstr "工时已用完。"
-
-msgid "At the wheel: no driving yet"
-msgstr "已驾驶时间：还没开车"
-
-#. placeholders: {driven}
-msgid "At the wheel {driven}"
-msgstr "已驾驶时间{driven}"
-
-msgid "no driving yet"
-msgstr "还没开车"
-
-#. placeholders: {driven}
-msgid "{driven} driving"
-msgstr "驾驶{driven}"
-
-#. placeholders: {spent}, {duration_text}
-msgid "At the wheel so far: {spent}, {duration_text} on duty this shift"
-msgstr "目前已驾驶时间：{spent}，本班次当班{duration_text}"
-
-msgid "nothing yet"
-msgstr "还没有什么"
-
-#. placeholders: {spent}
-#. one sentence of a longer line
-msgid "Driven {spent}."
-msgstr "已驾驶{spent}。"
-
-#. placeholders: {spent}, {duration_text}
-msgid "Driven {spent}. On duty {duration_text}"
-msgstr "已驾驶{spent}。已当班{duration_text}。"
-
-#. placeholders: {duration_text}
-#. one sentence of a longer line
-msgid "On duty {duration_text}"
-msgstr "值班 {duration_text}"
-
-msgid "Your 30-minute break is overdue."
-msgstr "你的30分钟中途休息已经逾期。"
-
-#. one sentence of a longer line
-msgid "Break: none required."
-msgstr "中途休息：无需。"
-
-#. placeholders: {ENFORCEMENT_OFF}
-msgid "Break: none required. {ENFORCEMENT_OFF}"
-msgstr "中途休息：无需。{ENFORCEMENT_OFF}"
-
-#. one sentence of a longer line
-msgid "No 30-minute break is required."
-msgstr "不需要30分钟中途休息。"
-
-#. placeholders: {shift_over}, {reset_advice}
-msgid "No 30-minute break is required. {shift_over} {reset_advice}"
-msgstr "不需要30分钟中途休息。{shift_over} {reset_advice}"
-
-msgid "No 30-minute break is required under Alaska hours rules."
-msgstr "Alaska工时规则下不需要30分钟中途休息。"
-
-msgid "No 30-minute break is required under Canadian hours rules."
-msgstr "加拿大工时规则下不需要30分钟中途休息。"
-
-msgid "No 30-minute break is required with cattle aboard."
-msgstr "车上有牛时不需要30分钟中途休息。"
-
-msgid "Break overdue"
-msgstr "中途休息已逾期"
-
-msgid " Take a 30 minute break at a rest stop."
-msgstr " 在停靠点进行30分钟中途休息。"
-
-#. placeholders: {duration_text}, {else}
-msgid "30-minute break due in {duration_text}{else}"
-msgstr "30 分钟休息时间为 {duration_text}{else}"
-
-msgid " of driving"
-msgstr "驾驶时间"
-
-#. placeholders: {duration_text}
-msgid ", duty window {duration_text}"
-msgstr "，当班时段{duration_text}"
-
-#. placeholders: {duration_text}
-#. one clause of a longer line
-msgid "duty window {duration_text}"
-msgstr "当班时段 {duration_text}"
-
-#. placeholders: {duration_text}
-msgid ", {duration_text} left in the duty window"
-msgstr ", {duration_text} 留在 14 小时窗口内"
-
-#. placeholders: {duration_text}
-#. one clause of a longer line
-msgid "{duration_text} left in the duty window"
-msgstr "{duration_text} 留在 14 小时窗口内"
-
-#. placeholders: {answer}, {shift_over}
-#. one sentence of a longer line
-msgid "{answer}, but you are {shift_over}."
-msgstr "{answer}，但你{shift_over}。"
-
-#. placeholders: {answer}, {shift_over}, {reset_advice}
-msgid "{answer}, but you are {shift_over}. {reset_advice}"
-msgstr "{answer}，但你{shift_over}。{reset_advice}"
-
-#. placeholders: {else}
-msgid "Driving time left: no limit{else}"
-msgstr "剩余驾驶时间：不限{else}"
-
-msgid ", and no duty window"
-msgstr "，也没有当班时段限制"
-
-#. one clause of a longer line
-msgid "and no duty window"
-msgstr "且没有当班时段"
-
-#. placeholders: {duration_text}
-msgid "Driving time left: {duration_text}"
-msgstr "剩余驾驶时间：{duration_text}"
-
-#. placeholders: {duration_text}
-msgid "On-duty time left: {duration_text}"
-msgstr "当班时间剩余：{duration_text}"
-
-#. placeholders: {duration_text}
-msgid "Shift time left: {duration_text}"
-msgstr "班次时间剩余：{duration_text}"
-
-msgid ", break overdue"
-msgstr "，中途休息已逾期"
-
-#. one clause of a longer line
-msgid "break overdue"
-msgstr "休息已逾期"
-
-msgid ". Your 30-minute break is overdue and comes first"
-msgstr "。你的30分钟中途休息已逾期，要先休息"
-
-#. placeholders: {text}
-msgid "{text}. Safe-parking grace active to the nearest rest stop."
-msgstr ""
-
-#. placeholders: {duration_text}
-msgid "Duty window closes in {duration_text}"
-msgstr "当班时段{duration_text}后结束"
-
-#. placeholders: {duration_text}, {drive_text}
-msgid "Duty window {duration_text}, {drive_text}"
-msgstr "当班时段{duration_text}，{drive_text}"
-
-#. placeholders: {drive_text}, {duration_text}
-msgid "{drive_text}, duty window {duration_text}"
-msgstr "{drive_text}，当班时段{duration_text}"
-
-msgid "your Alaska driving limit runs out"
-msgstr "你的Alaska驾驶上限将用完"
-
-msgid "your 20-hour on-duty limit runs out"
-msgstr "你的20小时当班上限将用完"
-
-msgid "your 80-hour cycle runs out"
-msgstr "你的80小时周期将用完"
-
-msgid "80-hour cycle"
-msgstr "80小时周期"
-
-msgid "your Canadian driving limit runs out"
-msgstr "你的加拿大驾驶上限将用完"
-
-msgid "your Canadian on-duty limit runs out"
-msgstr "你的加拿大当班上限将用完"
-
-msgid "your 70-hour Canadian cycle runs out"
-msgstr "你的70小时加拿大周期将用完"
-
-msgid "70-hour Canadian cycle"
-msgstr "70小时加拿大周期"
-
-msgid "your 80-hour Canadian cycle runs out"
-msgstr "你的80小时加拿大周期将用完"
-
-msgid "80-hour Canadian cycle"
-msgstr "80小时加拿大周期"
-
-msgid "driving limit"
-msgstr "驾驶上限"
-
-msgid "on-duty limit"
-msgstr "当班上限"
-
-msgid "your shift reaches 16 hours after your last 8 hours off"
-msgstr "自上次休息8小时起，你的班次满16小时"
-
-msgid "your shift reaches 20 hours after your last 8 hours off"
-msgstr "自上次休息8小时起，你的班次满20小时"
-
-msgid "shift limit"
-msgstr "班次上限"
-
-#. placeholders: {nearest}
-msgid " You would arrive before {nearest}."
-msgstr " 你会在{nearest}之前到达。"
-
-#. placeholders: {nearest}, {duration_text}
-msgid ""
-" Your {nearest} comes about {duration_text} before you would reach it."
-msgstr " 你的{nearest}会比你到达的时间早约{duration_text}出现。"
-
-msgid "your driving time for this shift runs out"
-msgstr "你本班次的驾驶时间用完"
-
-msgid "your duty window closes"
-msgstr "你的当班时段结束"
-
-msgid "your 70-hour cycle runs out"
-msgstr "你的70小时周期将用完"
-
-msgid "your 30-minute break is due"
-msgstr "你的30分钟中途休息到期"
-
-#. placeholders: {phrase}
-msgid " You would arrive before {phrase}."
-msgstr " 你会在{phrase}之前到达。"
-
-msgid "driving-time limit"
-msgstr "驾驶时间上限"
-
-msgid "duty window"
-msgstr "当班时段"
-
-msgid "70-hour cycle"
-msgstr "70小时周期"
-
-#. placeholders: {limit_name}, {duration_text}
-msgid ""
-" Your {limit_name} comes about {duration_text} before you would reach it."
-msgstr " 你的{limit_name}会在你到达之前大约{duration_text}到来。"
-
-msgid ""
-"Split rest started: 2 more hours off duty or in the sleeper finish it."
-msgstr "卧铺分段休息尚未配对：还需离岗或在卧铺休息2小时。"
-
-msgid ""
-"Split rest started: 3 more hours off duty or in the sleeper finish it."
-msgstr "卧铺分段休息尚未配对：还需离岗或在卧铺休息3小时。"
+msgid "Split rest started: 2 more hours of rest finish it."
+msgstr "分段休息已开始：再休息2小时即可完成。"
+
+msgid "Split rest started: 3 more hours of rest finish it."
+msgstr "分段休息已开始：再休息3小时即可完成。"
 
 msgid "Split rest started: 7 more hours in the sleeper finish it."
 msgstr "卧铺分段休息尚未配对：还需在卧铺休息7小时。"
@@ -13811,6 +13858,247 @@ msgstr "未知地点"
 
 msgid "segments"
 msgstr "segments"
+
+msgid "weekly"
+msgstr ""
+
+msgid "30-minute break overdue. Take it at the next rest stop."
+msgstr "30分钟休息已超时。请在下一个休息站休息。"
+
+#. placeholders: {noun}
+msgid "Out of driving hours. Take {noun}."
+msgstr "驾驶时间已用完。请进行{noun}。"
+
+#. placeholders: {noun}
+#. one sentence of a longer line
+msgid "Take {noun}."
+msgstr "请进行{noun}。"
+
+#. placeholders: {noun}
+msgid "Your work day is over. Take {noun}."
+msgstr "你的工作日已结束。请进行{noun}。"
+
+#. placeholders: {noun}
+msgid "Weekly hours used up. Take {noun}."
+msgstr "每周工时已用完。请进行{noun}。"
+
+msgid "30-minute break overdue."
+msgstr ""
+
+msgid "Out of driving hours."
+msgstr "驾驶时间已用完。"
+
+msgid "Your work day is over."
+msgstr "你的工作日已结束。"
+
+msgid "Weekly hours used up."
+msgstr "每周工时已用完。"
+
+msgid "a 30-minute break"
+msgstr "一次30分钟休息"
+
+#. placeholders: {hours}
+msgid "an {hours}-hour rest"
+msgstr "一次{hours}小时休息"
+
+#. placeholders: {hours}
+msgid "a {hours}-hour rest"
+msgstr "一次{hours}小时休息"
+
+#. placeholders: {hours}
+msgid "an {hours}-hour restart"
+msgstr "一次{hours}小时重置"
+
+#. placeholders: {hours}
+msgid "a {hours}-hour restart"
+msgstr "一次{hours}小时重置"
+
+#. placeholders: {left_lead}, {noun}
+msgid "{left_lead} Then {noun}."
+msgstr "{left_lead}然后是{noun}。"
+
+#. placeholders: {t}
+msgid "30-minute break due in {t}."
+msgstr "{t}后需要30分钟休息。"
+
+#. placeholders: {t}
+msgid "{t} of driving left."
+msgstr "还可驾驶{t}。"
+
+#. placeholders: {t}
+msgid "{t} left in your work day."
+msgstr "工作日还剩{t}。"
+
+#. placeholders: {t}
+msgid "Weekly hours: {t} left."
+msgstr "每周工时：还剩{t}。"
+
+msgid "paused"
+msgstr ""
+
+#. placeholders: {key}, {left_min}, {key2}
+msgid "hours=can_drive limit={key} left={left_min} owed={key2}"
+msgstr ""
+
+#. placeholders: {key}, {key2}, {grace}
+msgid "hours=out_of_hours limit={key} owed={key2} grace={grace}"
+msgstr ""
+
+msgid "1 minute"
+msgstr "1分钟"
+
+#. placeholders: {whole}
+msgid "{whole} minutes"
+msgstr "{whole}分钟"
+
+msgid "1 hour"
+msgstr "1小时"
+
+#. placeholders: {h}
+msgid "{h} hours"
+msgstr "{h}小时"
+
+#. placeholders: {m}
+msgid "{m} minutes"
+msgstr "{m}分钟"
+
+#. placeholders: {m}
+msgid "1 hour {m} minutes"
+msgstr "1小时{m}分钟"
+
+#. placeholders: {h}, {m}
+msgid "{h} hours {m} minutes"
+msgstr "{h}小时{m}分钟"
+
+#. placeholders: {hours}
+#. one sentence of a longer line
+msgid "A {hours}-hour restart resets them."
+msgstr "一次{hours}小时重置会让它们归零。"
+
+#. placeholders: {hours_text}
+#. one sentence of a longer line
+msgid "Weekly hours: {hours_text} left."
+msgstr "每周工时：还剩{hours_text}。"
+
+#. placeholders: {hours_text}, {hours}
+msgid "Weekly hours: {hours_text} left. A {hours}-hour restart resets them."
+msgstr "每周工时：还剩{hours_text}。一次{hours}小时重置会让它们归零。"
+
+msgid "Hours of service off."
+msgstr "驾驶工时规则已关闭。"
+
+msgid "You may drive to the nearest rest stop to park."
+msgstr "你可以开到最近的休息站停车。"
+
+msgid "Alaska hours rules."
+msgstr "Alaska工时规则。"
+
+msgid "Canadian hours rules."
+msgstr "加拿大工时规则。"
+
+msgid "North of 60 hours rules."
+msgstr "北纬60度以北的工时规则。"
+
+msgid "US hours rules."
+msgstr ""
+
+msgid "Personal road trip, hours of service paused."
+msgstr "个人公路旅行，驾驶工时暂停。"
+
+#. placeholders: {hours}
+#. one sentence of a longer line
+msgid "Take a {hours}-hour restart at a terminal or a stop with parking."
+msgstr "请在货运站或有停车位的地点进行{hours}小时重置。"
+
+#. placeholders: {hours}
+msgid ""
+"Weekly hours used up. Take a {hours}-hour restart at a terminal or a stop "
+"with parking."
+msgstr "每周工时已用完。请在货运站或有停车位的地点进行{hours}小时重置。"
+
+msgid "No 30-minute break is required under Alaska hours rules."
+msgstr "Alaska工时规则下不需要30分钟中途休息。"
+
+msgid "No 30-minute break is required under Canadian hours rules."
+msgstr "加拿大工时规则下不需要30分钟中途休息。"
+
+msgid "No 30-minute break is required with cattle aboard."
+msgstr "车上有牛时不需要30分钟中途休息。"
+
+#. placeholders: {noun_possessive}
+msgid "No break needed before {noun_possessive}."
+msgstr "在{noun_possessive}之前无需休息。"
+
+msgid "No driving since your last rest."
+msgstr "上次休息后尚未驾驶。"
+
+#. placeholders: {hours_text}
+msgid "{hours_text} driven since your last rest."
+msgstr "上次休息后已驾驶{hours_text}。"
+
+#. placeholders: {hours_text}
+msgid "Your work day started {hours_text} ago."
+msgstr "你的工作日开始于{hours_text}前。"
+
+#. placeholders: {hours_text}
+msgid "Driving left: {hours_text}."
+msgstr "剩余驾驶时间：{hours_text}。"
+
+#. placeholders: {hours_text}
+msgid "30-minute break due in {hours_text}."
+msgstr "{hours_text}后需要30分钟休息。"
+
+#. placeholders: {hours_text}
+msgid "Work day ends in {hours_text}."
+msgstr "工作日将在{hours_text}后结束。"
+
+#. placeholders: {whole_hours_text}, {limit}, {hours_text}
+msgid ""
+"Weekly hours: {whole_hours_text} of {limit} hours used, {hours_text} left."
+msgstr "每周工时：{limit}小时中已用{whole_hours_text}，还剩{hours_text}。"
+
+msgid "your 30-minute break is due"
+msgstr "你的30分钟中途休息到期"
+
+msgid "Your 30-minute break comes due"
+msgstr "你的30分钟休息到期"
+
+msgid "Your driving hours run out"
+msgstr "你的驾驶时间用完"
+
+msgid "your driving hours run out"
+msgstr "你的驾驶时间用完"
+
+msgid "Your work day ends"
+msgstr "你的工作日结束"
+
+msgid "your work day ends"
+msgstr "你的工作日结束"
+
+msgid "Your weekly hours run out"
+msgstr "你的每周工时用完"
+
+msgid "your weekly hours run out"
+msgstr "你的每周工时用完"
+
+#. placeholders: {before}
+msgid " You would arrive before {before}."
+msgstr " 你会在{before}之前到达。"
+
+#. placeholders: {after}, {hours_text}
+msgid " {after} about {hours_text} before you would reach it."
+msgstr " 在你到达之前约{hours_text}，{after}。"
+
+msgid "your 30-minute break"
+msgstr "你的30分钟休息"
+
+#. placeholders: {hours}
+msgid "your {hours}-hour rest"
+msgstr "你的{hours}小时休息"
+
+#. placeholders: {hours}
+msgid "your {hours}-hour restart"
+msgstr "你的{hours}小时重置"
 
 msgid "fresh"
 msgstr ""
@@ -13869,29 +14157,23 @@ msgid ""
 "for {cost} dollars"
 msgstr "在汽车旅馆房间再休息{duration_text}，完成{hours}小时重置，{cost}美元"
 
-#. one sentence of a longer line
-msgid "A fresh cycle and fresh hours of service."
-msgstr ""
-
-#. placeholders: {span}
-msgid ""
-"A fresh cycle and fresh hours of service. Sleep takes off 8 points of "
-"fatigue an hour. Clock advances {span}."
-msgstr ""
-
 #. placeholders: {span}
 #. one sentence of a longer line
 msgid "Clock advances {span}."
 msgstr ""
 
 #. one sentence of a longer line
-msgid "Sleep takes off 8 points of fatigue an hour."
-msgstr ""
+msgid "Resets your weekly hours and your driving hours."
+msgstr "重置你的每周工时和驾驶时间。"
 
 #. placeholders: {span}
 msgid ""
-"A fresh cycle and fresh hours of service. Sleep takes off 8 points of "
-"fatigue an hour. Clock and deadline advance {span}."
+"Resets your weekly hours and your driving hours. Sleep takes off 8 points "
+"of fatigue an hour. Clock advances {span}."
+msgstr "重置你的每周工时和驾驶时间。睡眠每小时减少8点疲劳。时钟前进{span}。"
+
+#. one sentence of a longer line
+msgid "Sleep takes off 8 points of fatigue an hour."
 msgstr ""
 
 #. placeholders: {span}
@@ -13899,17 +14181,23 @@ msgstr ""
 msgid "Clock and deadline advance {span}."
 msgstr ""
 
+#. placeholders: {span}
+msgid ""
+"Resets your weekly hours and your driving hours. Sleep takes off 8 points "
+"of fatigue an hour. Clock and deadline advance {span}."
+msgstr "重置你的每周工时和驾驶时间。睡眠每小时减少8点疲劳。时钟和截止时间前进{span}。"
+
 #. one sentence of a longer line
 msgid ""
-"A fresh cycle with poor rest: 5 points of fatigue off an hour, never below "
-"30."
-msgstr ""
+"Resets your weekly hours and your driving hours, with poor rest: 5 points "
+"of fatigue off an hour, never below 30."
+msgstr "重置你的每周工时和驾驶时间，但休息质量不佳：每小时减少5点疲劳，不会低于30。"
 
 #. placeholders: {span}
 msgid ""
-"A fresh cycle with poor rest: 5 points of fatigue off an hour, never below "
-"30. Clock and deadline advance {span}."
-msgstr ""
+"Resets your weekly hours and your driving hours, with poor rest: 5 points "
+"of fatigue off an hour, never below 30. Clock and deadline advance {span}."
+msgstr "重置你的每周工时和驾驶时间，但休息质量不佳：每小时减少5点疲劳，不会低于30。时钟和截止时间前进{span}。"
 
 #. one sentence of a longer line
 msgid "A real bed, paid from your own pocket."
@@ -13917,10 +14205,10 @@ msgstr ""
 
 #. placeholders: {span}
 msgid ""
-"A real bed, paid from your own pocket. A fresh cycle and fresh hours of "
-"service. Sleep takes off 8 points of fatigue an hour. Clock and deadline "
-"advance {span}."
-msgstr "睡真正的床，自掏腰包。全新的周期和全新的工时。睡眠每小时消除8点疲劳。时钟和截止时间前进{span}。"
+"A real bed, paid from your own pocket. Resets your weekly hours and your "
+"driving hours. Sleep takes off 8 points of fatigue an hour. Clock and "
+"deadline advance {span}."
+msgstr "一张真正的床，自掏腰包。重置你的每周工时和驾驶时间。睡眠每小时减少8点疲劳。时钟和截止时间前进{span}。"
 
 #. one sentence of a longer line
 msgid "Your rest so far counts."
@@ -13928,10 +14216,6 @@ msgstr ""
 
 #. placeholders: {body}
 msgid "Your rest so far counts. {body}"
-msgstr ""
-
-#. one sentence of a longer line
-msgid "Cycle clock reset."
 msgstr ""
 
 #. placeholders: {clock}, {time_of_day}
@@ -13945,8 +14229,13 @@ msgid "Rested {span} more."
 msgstr ""
 
 #. placeholders: {span}, {clock}, {time_of_day}
-msgid "Rested {span} more. It is {clock}, {time_of_day}. Cycle clock reset."
-msgstr ""
+msgid ""
+"Rested {span} more. It is {clock}, {time_of_day}. Weekly hours reset."
+msgstr "又休息了{span}。现在是{clock}，{time_of_day}。每周工时已重置。"
+
+#. one sentence of a longer line
+msgid "Weekly hours reset."
+msgstr "每周工时已重置。"
 
 #. placeholders: {span}
 #. one sentence of a longer line
@@ -13954,8 +14243,8 @@ msgid "Rested {span}."
 msgstr ""
 
 #. placeholders: {span}, {clock}, {time_of_day}
-msgid "Rested {span}. It is {clock}, {time_of_day}. Cycle clock reset."
-msgstr ""
+msgid "Rested {span}. It is {clock}, {time_of_day}. Weekly hours reset."
+msgstr "休息了{span}。现在是{clock}，{time_of_day}。每周工时已重置。"
 
 #. placeholders: {span}, {hours}
 msgid "You rested {span} more, {hours} hours off in a row, and woke rested."
@@ -13976,23 +14265,23 @@ msgstr ""
 
 #. placeholders: {hours}
 msgid ""
-"{hours} hours off in a row restart your cycle and reset your driving hours "
-"and legal driving window."
-msgstr ""
+"{hours} hours off in a row reset your weekly hours, your driving hours and "
+"your work day."
+msgstr "连续休息{hours}小时，重置了你的每周工时、驾驶时间和工作日。"
 
 #. placeholders: {duration_text}
 #. one sentence of a longer line
-msgid "Rest {duration_text} more to restart it."
-msgstr ""
+msgid "Rest {duration_text} more to finish the restart."
+msgstr "再休息{duration_text}即可完成重置。"
 
 #. one sentence of a longer line
-msgid "Your cycle is still used up."
-msgstr ""
+msgid "Weekly hours still used up."
+msgstr "每周工时仍已用完。"
 
 #. placeholders: {duration_text}
 msgid ""
-"Your cycle is still used up. Rest {duration_text} more to restart it."
-msgstr ""
+"Weekly hours still used up. Rest {duration_text} more to finish the restart."
+msgstr "每周工时仍已用完。再休息{duration_text}即可完成重置。"
 
 msgid ""
 "Out of hours after unloading. Safe-parking grace active to the nearest rest "
@@ -14002,32 +14291,42 @@ msgstr ""
 msgid "Passed safe parking without stopping. Safe-parking grace ended."
 msgstr ""
 
-msgid "2 hours"
-msgstr "2小时"
+msgid "restart"
+msgstr ""
 
-msgid "1 hour"
-msgstr "1小时"
+msgid "window"
+msgstr "窗口"
 
-msgid "30 minutes"
-msgstr "30分钟"
+msgid "work day"
+msgstr ""
 
-#. one sentence of a longer line
-msgid "Driving on risks fines at inspections."
-msgstr "继续开车，检查时可能被罚款。"
+msgid "break near"
+msgstr ""
 
-#. placeholders: {due}
-#. one sentence of a longer line
-msgid "Hours of service violation: {due}."
-msgstr "驾驶工时违规：{due}。"
+msgid "driving binds"
+msgstr ""
 
-#. placeholders: {due}
-msgid ""
-"Hours of service violation: {due}. Driving on risks fines at inspections."
-msgstr "驾驶工时违规：{due}。继续开车，检查时可能被罚款。"
+msgid "long day"
+msgstr ""
 
-#. placeholders: {phrase}, {due}
-msgid "Hours of service: {phrase} until {due}."
-msgstr "驾驶工时：再过{phrase}，{due}。"
+msgid "long week"
+msgstr ""
+
+msgid "out of driving"
+msgstr ""
+
+msgid "grace"
+msgstr ""
+
+msgid "break overdue"
+msgstr "休息已逾期"
+
+msgid "split"
+msgstr ""
+
+#. placeholders: {spent_sentence}
+msgid "{spent_sentence} Driving on risks fines at inspections."
+msgstr "{spent_sentence}继续驾驶可能在检查时被罚款。"
 
 msgid "untold"
 msgstr "未讲述"
@@ -15119,6 +15418,12 @@ msgstr ""
 msgid "this state"
 msgstr ""
 
+msgid "closing on traffic"
+msgstr ""
+
+msgid "back up to pace after traffic"
+msgstr ""
+
 msgid "minivan"
 msgstr "小型面包车"
 
@@ -15161,14 +15466,20 @@ msgstr "跟车"
 msgid "passing"
 msgstr "超车"
 
+msgid "state trooper"
+msgstr "州警"
+
+msgid "police car"
+msgstr "警车"
+
 msgid "right lane"
 msgstr "右车道"
 
 msgid "your lane"
 msgstr "你的车道"
 
-msgid "state trooper"
-msgstr "州警"
+msgid "police car ahead"
+msgstr "前方有警车"
 
 msgid "state trooper ahead"
 msgstr "前方有州警"
@@ -15825,6 +16136,9 @@ msgstr "{spoken_name}开放中。警察示意你进站接受ELD检查。"
 msgid "hours-of-service violation"
 msgstr "违反工时规定"
 
+msgid "Police in the construction zone clock your speed."
+msgstr "施工区里的警察测到了你的车速。"
+
 msgid "Trooper in the construction zone clocks your speed."
 msgstr "施工区里的州警测到了你的车速。"
 
@@ -15836,8 +16150,17 @@ msgstr "roadcheck"
 
 msgid ""
 "It is Roadcheck week. Inspectors are out in force for three days, scales "
+"are open and police are checking paperwork."
+msgstr "现在是Roadcheck周。检查员三天内全员出动，称重站开放，警察在检查文件。"
+
+msgid ""
+"It is Roadcheck week. Inspectors are out in force for three days, scales "
 "are open and troopers are checking paperwork."
 msgstr "现在是Roadcheck周。检查员三天内全员出动，称重站开放，州警在检查文件。"
+
+msgid ""
+"A police officer pulls in behind you for a routine roadside inspection."
+msgstr "一名警察跟到你后面，要进行例行路检。"
 
 msgid "A trooper pulls in behind you for a routine roadside inspection."
 msgstr "一名州警跟到你后面，要进行例行路检。"
@@ -15849,13 +16172,23 @@ msgid "patrol corridor"
 msgstr "巡逻路段"
 
 #. one sentence of a longer line
-msgid "A trooper stops you for a log check."
-msgstr "一名州警拦下你检查工时日志。"
+msgid "A police officer stops you for a log check."
+msgstr "一名警察拦下你检查工时日志。"
 
 #. placeholders: {context}
 #. one sentence of a longer line
 msgid "CB reports a patrol on this {context}."
 msgstr "CB报告这段{context}上有巡逻。"
+
+#. placeholders: {context}
+msgid ""
+"CB reports a patrol on this {context}. A police officer stops you for a log "
+"check."
+msgstr "CB报告这段{context}上有巡逻。一名警察拦下你检查工时日志。"
+
+#. one sentence of a longer line
+msgid "A trooper stops you for a log check."
+msgstr "一名州警拦下你检查工时日志。"
 
 #. placeholders: {context}
 msgid ""
@@ -16223,6 +16556,18 @@ msgid "up ahead"
 msgstr "在前面"
 
 #. placeholders: {distance}, {side}
+msgid "{distance}: two drivers say police are working {side}."
+msgstr "{distance}：两位司机说警察正{side}执勤。"
+
+#. placeholders: {distance}, {side}
+msgid "{distance}: a driver says police are working {side}."
+msgstr "{distance}：一位司机说警察正{side}执勤。"
+
+#. placeholders: {distance}, {side}
+msgid "{distance}: an old report of police {side}."
+msgstr "{distance}：旧消息，有警察，{side}。"
+
+#. placeholders: {distance}, {side}
 msgid "{distance}: two drivers say troopers are working {side}."
 msgstr "{distance}：两位司机说州警正{side}执勤。"
 
@@ -16272,6 +16617,18 @@ msgstr "{distance}：一位司机说防滑链管制正{side}检查卡车。"
 #. placeholders: {distance}, {side}
 msgid "{distance}: an old report of the chain control checking rigs {side}."
 msgstr "{distance}：旧消息，防滑链检查，{side}。"
+
+#. placeholders: {distance}, {side}
+msgid "{distance}: two drivers call a police car {side}."
+msgstr "{distance}：两位司机报告警车{side}。"
+
+#. placeholders: {distance}, {side}
+msgid "{distance}: a driver reports a police car {side}."
+msgstr "{distance}：一位司机报告警车{side}。"
+
+#. placeholders: {distance}, {side}
+msgid "{distance}: an old report of a police car {side}."
+msgstr "{distance}：旧消息，有警车，{side}。"
 
 #. placeholders: {distance}, {side}
 msgid "{distance}: two drivers call a trooper {side}."
@@ -16407,9 +16764,17 @@ msgstr "你要等大约{wait_text}。"
 msgid "{text} You wait {wait_text} on duty, until {clock_text}."
 msgstr "{text}你要当班等{wait_text}，直到{clock_text}。"
 
+#. placeholders: {text}, {wait_text}, {clock_text}
+msgid "{text} You wait {wait_text}, until {clock_text}."
+msgstr "{text}你要等{wait_text}，直到{clock_text}。"
+
 #. placeholders: {text}, {wait_text}
 msgid "{text} You wait {wait_text} on duty."
 msgstr "{text}你要当班等{wait_text}。"
+
+#. placeholders: {text}, {wait_text}
+msgid "{text} You wait {wait_text}."
+msgstr "{text}你要等{wait_text}。"
 
 #. placeholders: {text}, {text2}, {clock_text}, {wait_text}, {clock_text2}
 msgid ""
@@ -16417,12 +16782,22 @@ msgid ""
 "the escort, and may cross at {clock_text2}."
 msgstr "{text}{text2}你要当班等到{clock_text}，再等{wait_text}的护送，可在{clock_text2}通过。"
 
+#. placeholders: {text}, {text2}, {clock_text}, {wait_text}, {clock_text2}
+msgid ""
+"{text} {text2} You wait until {clock_text}, then {wait_text} for the "
+"escort, and may cross at {clock_text2}."
+msgstr "{text}{text2}你要等到{clock_text}，再等护送车{wait_text}，可以在{clock_text2}通过。"
+
 msgid "The wind has dropped. You may cross."
 msgstr "风小了。你可以通过。"
 
 #. placeholders: {text}, {wait_text}
 msgid "{text} You wait {wait_text} on duty for the wind to drop."
 msgstr "{text}你要当班等{wait_text}，等风小下来。"
+
+#. placeholders: {text}, {wait_text}
+msgid "{text} You wait {wait_text} for the wind to drop."
+msgstr "{text}你要等{wait_text}，等风小下来。"
 
 #. placeholders: {city}
 #. one sentence of a longer line
@@ -17092,6 +17467,19 @@ msgstr ""
 "一声短促的确认音。它表示你有意做的动作：并入另一条车道、靠上路肩、驶上匝道，或驶入路线要求的出口。它不表示出口车道已经就绪。出口转向灯会一直响到你驶上匝"
 "道或取消。"
 
+msgid "Blind spot chirp"
+msgstr ""
+
+msgid ""
+"A quick, high double chirp from one side. A vehicle is in the lane on that "
+"side, and you are steering or signaling toward it. Stay in your lane until "
+"it has gone by. On full lane keeping, a lane change you asked for waits for "
+"a gap and then goes."
+msgstr ""
+
+msgid "Lane keeping partial or full."
+msgstr ""
+
 msgid "Air and brakes"
 msgstr "气压与刹车"
 
@@ -17206,6 +17594,32 @@ msgstr "换挡没换进去。把离合踩到底，再试一次这个挡位；打
 
 msgid "Manual transmission only."
 msgstr "仅限手动变速箱。"
+
+msgid "Cruise following"
+msgstr ""
+
+msgid ""
+"A low, rising two-note tone. Cruise has locked onto a slower vehicle ahead "
+"and now matches its speed, down to a stop if the queue stops. It lets go "
+"when that vehicle speeds up or leaves your lane."
+msgstr ""
+
+msgid ""
+"Low-speed cruise on, with cruise holding the speed in a work zone, a town "
+"or on city streets."
+msgstr ""
+
+msgid "Curve assistance slowing"
+msgstr ""
+
+msgid ""
+"A soft, falling two-note tone. Curve assistance has started braking for the "
+"bend ahead and holds the truck at the bend's speed through it. Your own "
+"brake hands the bend back to you."
+msgstr ""
+
+msgid "Curve assistance on."
+msgstr ""
 
 msgid "Ramps and stop bars"
 msgstr "匝道与停止线"
@@ -17502,17 +17916,53 @@ msgid ""
 "you have already turned or changed lanes."
 msgstr "货物撞到罐体侧面。它和前后撞击的声音不同，因为正是这种撞击会让卡车翻车。它在你已经转弯或变道之后才到来。"
 
+msgid "Windshield"
+msgstr ""
+
+msgid "Windshield frosting"
+msgstr ""
+
+msgid ""
+"A dry crackle with small icy pings. Frost is forming on the glass, and the "
+"road gets harder to see. Run the heat with the fan on and the window up to "
+"clear it."
+msgstr ""
+
+msgid ""
+"Below freezing, with the fan off, on air conditioning, or with the driver "
+"window open. Automatic climate keeps it away."
+msgstr ""
+
+msgid "Windshield fogging"
+msgstr ""
+
+msgid ""
+"A soft, misty swell. The inside of the glass is fogging up. Turn the fan "
+"on, with heat or air conditioning, to clear it."
+msgstr ""
+
+msgid "Cold, wet weather with the fan off. Automatic climate keeps it away."
+msgstr ""
+
+msgid "Windshield clear"
+msgstr ""
+
+msgid ""
+"A rush of air and a gentle rising two-note tone. The frost or fog has "
+"cleared, and the road is easy to see again."
+msgstr ""
+
 msgid "An engine starting, immediately after you started it."
 msgstr "一台发动机启动，就在你启动它之后。"
 
 msgid "It is the running engine."
 msgstr "这是运转中的发动机。"
 
-msgid "The same engine, in its earlier sound."
-msgstr "同一台发动机，用的是它早期的声音。"
-
 msgid "An engine stopping, immediately after you stopped it."
 msgstr "一台发动机熄火，就在你关掉它之后。"
+
+msgid "The same engine, in its earlier sound."
+msgstr "同一台发动机，用的是它早期的声音。"
 
 msgid "Rain, wind, snow and thunder name themselves."
 msgstr "雨、风、雪和雷声一听就知道是什么。"
@@ -17566,9 +18016,29 @@ msgid "A door."
 msgstr "一扇门。"
 
 msgid ""
-"The driver window, the wind through it and the fan, right after the key "
-"that set them, which says what changed."
-msgstr "驾驶侧车窗、窗外风声和风扇声，紧接着操作按键的说明音，告诉你改变了什么。"
+"The driver window, right after the key that moved it, which says what "
+"changed."
+msgstr ""
+
+msgid "The wind through the open window, same reason."
+msgstr ""
+
+msgid "The fan, right after the key that set it."
+msgstr ""
+
+msgid "As the fan."
+msgstr ""
+
+msgid ""
+"The wipers at the speed you or Automatic wipers set: texture, not a "
+"decision."
+msgstr ""
+
+msgid "As the wiper swipe."
+msgstr ""
+
+msgid "Rain on the glass names itself."
+msgstr ""
 
 msgid "A fuel pump, at a fuel pump."
 msgstr "加油泵，就在加油泵旁边。"
@@ -17582,6 +18052,12 @@ msgstr "玩家正按着喇叭键。"
 msgid "It means you braked hard, which you know."
 msgstr "它表示你猛踩了刹车，这你自己知道。"
 
+msgid "The brake valve as you press the pedal, right after you pressed it."
+msgstr ""
+
+msgid "The rear axle under load: texture, not a decision."
+msgstr ""
+
 msgid "The air letting off after you released the brake pedal."
 msgstr "你松开刹车踏板后的放气声。"
 
@@ -17590,6 +18066,12 @@ msgstr "卡车换挡时的换挡声。"
 
 msgid "Banked gear changes, same reason."
 msgstr "预录的换挡声，理由相同。"
+
+msgid ""
+"Nothing in play starts a lane keeping dropout: lane keeping stays on in "
+"snow and freezing rain (Orinks, 2026-11-27). Only a staged scenario sounds "
+"it."
+msgstr ""
 
 msgid "A vehicle going past sounds like a vehicle going past."
 msgstr "一辆车驶过的声音，听起来就是一辆车驶过。"
@@ -17617,6 +18099,11 @@ msgstr "游戏已经报出名字的地方的环境背景声。"
 
 msgid "Menu feedback at a facility, not a road cue."
 msgstr "厂区里的菜单反馈，不是道路提示。"
+
+msgid ""
+"The cattle's footing behind the cab: settled, restless, scrambling, one "
+"down, and a hit against the gate."
+msgstr ""
 
 msgid "safety"
 msgstr "安全"
@@ -17946,11 +18433,12 @@ msgid ""
 "base {base_country}"
 msgstr ""
 
-#. placeholders: {map_or}, {key}, {restart_remaining_min}, {key2}, {key3}, {tour}, {status_value}, {key4}
+#. placeholders: {status_text}, {key}, {map_or}, {key2}, {restart_remaining_min}, {key3}, {key4}, {tour}, {status_value}, {key5}
 msgid ""
-"cycle_left {map_or}; restart_offer {key}; restart_rest_left "
-"{restart_remaining_min} min; hos_rules {key2}; safe_parking_grace={key3}; "
-"planned_tour={tour}; destination_goal={status_value}; personal_travel={key4}"
+"{status_text}; counted_under {key}; cycle_left {map_or}; restart_offer "
+"{key2}; restart_rest_left {restart_remaining_min} min; hos_rules {key3}; "
+"safe_parking_grace={key4}; planned_tour={tour}; "
+"destination_goal={status_value}; personal_travel={key5}"
 msgstr ""
 
 msgid "unenforced"
@@ -18002,6 +18490,14 @@ msgstr ""
 msgid ""
 "{key}; driver_city {driver_city}; truck_city {current_city}; terminal_city "
 "{home_terminal_city}"
+msgstr ""
+
+#. placeholders: {home}, {police}
+msgid "; home_words {home}; police_words {police}"
+msgstr ""
+
+#. placeholders: {home}
+msgid "; home_words {home}"
 msgstr ""
 
 #. placeholders: {i}
@@ -18139,9 +18635,6 @@ msgstr " 场站菜单已打开，注意听。"
 #. placeholders: {version}
 msgid "Freight Fate {version}"
 msgstr "Freight Fate {version}"
-
-msgid "window"
-msgstr "窗口"
 
 msgid "speech"
 msgstr "语音"
@@ -20173,6 +20666,9 @@ msgstr "培训证书"
 msgid "none yet"
 msgstr "暂无"
 
+msgid "Training and certificates"
+msgstr "培训和证书"
+
 msgid "Endorsements"
 msgstr "驾照签注"
 
@@ -21197,6 +21693,9 @@ msgstr "目的地：{city}。"
 msgid "Pay for driving empty: {grouped} dollars."
 msgstr "空车行驶报酬：{grouped}美元。"
 
+msgid "No cargo, no trailer program, no training needed."
+msgstr "没有货物，不需要挂车计划，也不需要培训。"
+
 msgid "No cargo, no trailer program, no endorsement needed."
 msgstr "没有货物，不需要挂车计划，也不需要驾照签注。"
 
@@ -21591,6 +22090,15 @@ msgid "{span_text} off duty."
 msgstr ""
 
 #. placeholders: {city}, {weekday}, {time}, {span_text}
+msgid "Docked in {city}. {weekday}, {time}. {span_text} of rest."
+msgstr "已在{city}靠台。{weekday}，{time}。休息{span_text}。"
+
+#. placeholders: {span_text}
+#. one sentence of a longer line
+msgid "{span_text} of rest."
+msgstr "休息{span_text}。"
+
+#. placeholders: {city}, {weekday}, {time}, {span_text}
 msgid ""
 "Docked in {city}. {weekday}, {time}. {span_text} in the sleeper berth."
 msgstr ""
@@ -21600,8 +22108,8 @@ msgstr ""
 msgid "{span_text} in the sleeper berth."
 msgstr ""
 
-msgid " Cycle clock reset."
-msgstr " 周期时钟已重置。"
+msgid " Weekly hours reset."
+msgstr " 每周工时已重置。"
 
 #. placeholders: {grouped}
 msgid ""
@@ -21636,6 +22144,15 @@ msgstr ""
 #. one sentence of a longer line
 msgid "{span_text} off duty.{owed}"
 msgstr ""
+
+#. placeholders: {sails}, {arrives}, {span_text}, {owed}
+msgid "Sails {sails}. You arrive {arrives}. {span_text} of rest.{owed}"
+msgstr ""
+
+#. placeholders: {span_text}, {owed}
+#. one sentence of a longer line
+msgid "{span_text} of rest.{owed}"
+msgstr "休息{span_text}。{owed}"
 
 #. placeholders: {sails}, {arrives}, {span_text}, {owed}
 msgid ""
@@ -21690,6 +22207,12 @@ msgstr ""
 #. placeholders: {destination}
 #. one sentence of a longer line
 msgid "The carrier pays your ferry to {destination}."
+msgstr ""
+
+#. placeholders: {destination}, {sails}, {arrives}, {span_text}
+msgid ""
+"Dispatch has no load for you here. The carrier pays your ferry to "
+"{destination}. Sails {sails}. You arrive {arrives}. {span_text} of rest."
 msgstr ""
 
 #. placeholders: {destination}, {sails}, {arrives}, {span_text}
@@ -21855,6 +22378,21 @@ msgid ""
 "Slept 10 hours. It is {clock_text}, {time_of_day}.{cycle}{board_note}"
 msgstr ""
 
+#. one sentence of a longer line
+msgid "Nothing to wait out."
+msgstr "没有什么要等的。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+#. one sentence of a longer line
+msgid "Your {licence} is clear."
+msgstr "你的{licence}没有问题。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid "Your {licence} is clear. Nothing to wait out."
+msgstr "你的{licence}没有问题。没有什么要等的。"
+
 msgid "Your CDL is clear. Nothing to wait out."
 msgstr "你的CDL没有问题。没有什么要等的。"
 
@@ -21862,6 +22400,18 @@ msgstr "你的CDL没有问题。没有什么要等的。"
 #. one sentence of a longer line
 msgid "It is {clock_text}, {time_of_day}."
 msgstr "现在是{clock_text}，{time_of_day}。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {py_capitalize}, {licence}
+#. one sentence of a longer line
+msgid "{py_capitalize} served, {licence} clear."
+msgstr "{py_capitalize}已服满，{licence}恢复正常。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {py_capitalize}, {licence}, {clock_text}, {time_of_day}
+msgid ""
+"{py_capitalize} served, {licence} clear. It is {clock_text}, {time_of_day}."
+msgstr "{py_capitalize}已服满，{licence}恢复正常。现在是{clock_text}，{time_of_day}。"
 
 #. placeholders: {py_capitalize}
 #. one sentence of a longer line
@@ -22018,8 +22568,11 @@ msgid "Take time off here"
 msgstr ""
 
 msgid ""
-"Take one to three days off duty. Two or more days reset the weekly cycle."
-msgstr ""
+"Take one to three days off. Two or more days reset your weekly hours."
+msgstr "休息一到三天。休息两天或以上会重置你的每周工时。"
+
+msgid "Take one to three days off."
+msgstr "休息一到三天。"
 
 msgid "Destination request: none"
 msgstr ""
@@ -22051,6 +22604,11 @@ msgid ""
 msgstr "查看承运商、职级、下一项经营解锁、车主司机购车入股，以及转投其他承运商。"
 
 msgid ""
+"Level, reputation, dispatch trust, driving record and licence, balance and "
+"debt, training and certificates, lifetime numbers, and rest."
+msgstr "等级、声誉、调度信任度、驾驶记录和驾照、余额和债务、培训和证书、累计数据，以及休息。"
+
+msgid ""
 "Level, reputation, dispatch trust, driving record and CDL, balance and "
 "debt, endorsements, lifetime numbers, and rest."
 msgstr "等级、声誉、调度信任度、驾驶记录和CDL、余额和债务、驾照签注、累计数据，以及休息。"
@@ -22060,6 +22618,11 @@ msgstr "成就"
 
 msgid "Licenses and training"
 msgstr "驾照与培训"
+
+msgid ""
+"Carrier certificates, licence training, the dangerous goods certificate and "
+"the port pass. Courses cost money and game time, and some add a wait."
+msgstr "承运商培训证书、驾照培训、危险品培训证书和港口通行证。课程要花钱和游戏时间，有些还要等待。"
 
 msgid ""
 "Carrier certificates, CDL endorsements, the TWIC port card and the LCV "
@@ -22090,16 +22653,11 @@ msgid ""
 "A pre-trip walk-around: what a roadside inspector would find on the tractor."
 msgstr "出车前绕车检查：查看路检员会在牵引车上发现的问题。"
 
-#. placeholders: {f}
+#. placeholders: {work_minutes_sentence}
 msgid ""
 "A pre-trip walk-around: what a roadside inspector would find on the "
-"tractor. {f} minutes on duty."
-msgstr "出车前绕车检查：查看路检员会在牵引车上发现的问题。计入当班时间{f}分钟。"
-
-#. placeholders: {f}
-#. one sentence of a longer line
-msgid "{f} minutes on duty."
-msgstr "值班{f}分钟。"
+"tractor. {work_minutes_sentence}"
+msgstr "出车前绕车检查：查出路边检查员会在牵引车上发现的问题。{work_minutes_sentence}"
 
 msgid "Clock, career day, and the conditions outside."
 msgstr "时钟、职业天数和外面的天气状况。"
@@ -22258,8 +22816,8 @@ msgstr ""
 msgid "Sleep or take time off here before another road trip."
 msgstr ""
 
-msgid "Sleep or take time off here before driving on duty."
-msgstr ""
+msgid "Sleep or take time off here before you drive for work."
+msgstr "开车工作之前，先在这里睡觉或休假。"
 
 msgid "No route to that city."
 msgstr "没有通往那个城市的路线。"
@@ -22389,19 +22947,14 @@ msgstr ""
 msgid "Back to regions"
 msgstr ""
 
-msgid ""
-"Take one to three days off duty. Two or more days reset the weekly cycle. "
-"Escape returns to the terminal."
-msgstr ""
+msgid "Take one to three days off. Escape returns to the terminal."
+msgstr "休息一到三天。Escape返回货运站。"
 
 msgid "time off"
 msgstr ""
 
 msgid "days"
 msgstr "天"
-
-msgid " Weekly cycle reset."
-msgstr ""
 
 #. placeholders: {cycle_note}, {board_note}
 #. one sentence of a longer line
@@ -22447,20 +23000,32 @@ msgstr ""
 msgid "Take 1 day off: 24 hours"
 msgstr ""
 
-msgid "Advance 24 hours off duty with full rest."
-msgstr ""
+msgid "Advance 24 hours with full rest."
+msgstr "充分休息，时间前进24小时。"
 
-msgid "Take 2 days off: 48 hours, resets weekly cycle"
-msgstr ""
+msgid "Take 2 days off: 48 hours, resets weekly hours"
+msgstr "休息2天：48小时，重置每周工时"
 
-msgid "Advance 48 hours off duty with full rest and weekly cycle reset."
-msgstr ""
+msgid "Advance 48 hours with full rest. Resets your weekly hours."
+msgstr "充分休息，时间前进48小时。重置你的每周工时。"
 
-msgid "Take 3 days off: 72 hours, resets weekly cycle"
-msgstr ""
+msgid "Take 2 days off: 48 hours"
+msgstr "休息2天：48小时"
 
-msgid "Advance 72 hours off duty with full rest and weekly cycle reset."
-msgstr ""
+msgid "Advance 48 hours with full rest."
+msgstr "充分休息，时间前进48小时。"
+
+msgid "Take 3 days off: 72 hours, resets weekly hours"
+msgstr "休息3天：72小时，重置每周工时"
+
+msgid "Advance 72 hours with full rest. Resets your weekly hours."
+msgstr "充分休息，时间前进72小时。重置你的每周工时。"
+
+msgid "Take 3 days off: 72 hours"
+msgstr "休息3天：72小时"
+
+msgid "Advance 72 hours with full rest."
+msgstr "充分休息，时间前进72小时。"
 
 #. placeholders: {city}
 msgid "Move home base to {city}: double tap again to confirm"
@@ -22510,20 +23075,20 @@ msgid "Drive without a trailer to {spoken}"
 msgstr ""
 
 msgid ""
-"Choose empty commercial move on duty, or personal road trip off duty. "
-"Escape goes back."
-msgstr ""
+"Choose an empty commercial move, which uses driving hours, or a personal "
+"road trip, which uses none. Escape goes back."
+msgstr "选择空车营运调车，计入驾驶时间；或个人公路旅行，不计时间。Escape返回。"
 
-msgid "Empty reposition (on duty)"
-msgstr ""
+msgid "Empty reposition, uses driving hours"
+msgstr "空车调车，计入驾驶时间"
 
 msgid ""
 "Commercial empty move. Costs fuel and hours of service. Opens the "
 "destination dispatch board on arrival."
 msgstr ""
 
-msgid "Personal road trip (off duty)"
-msgstr ""
+msgid "Personal road trip, uses no hours"
+msgstr "个人公路旅行，不计工时"
 
 #. one sentence of a longer line
 msgid ""
@@ -23097,6 +23662,11 @@ msgid "The carrier supplies the trailer for every load."
 msgstr "每单货物的挂车都由承运商提供。"
 
 msgid ""
+"Enter books a course. Courses take game time, and some finish while you "
+"drive. Escape returns to the terminal."
+msgstr "按 Enter 预订课程。课程会花费游戏时间，有些会在你开车期间完成。Escape 返回车场。"
+
+msgid ""
 "Enter books a course. Courses take game time, and a background check runs "
 "while you drive. Escape returns to the terminal."
 msgstr "按 Enter 预订课程。课程会花费游戏时间，开车期间会进行背景调查。Escape 返回车场。"
@@ -23118,41 +23688,6 @@ msgid ""
 "Course complete, and you earned the {gate_label}. Matching freight is "
 "unlocked."
 msgstr "课程完成，你拿到了{gate_label}。对应的货物已解锁。"
-
-#. one sentence of a longer line
-msgid "Matching freight is unlocked."
-msgstr "匹配的货物已解锁。"
-
-#. placeholders: {grouped}
-#. one sentence of a longer line
-msgid "Course complete, application submitted: {grouped} dollars."
-msgstr "课程完成，申请已提交：{grouped}美元。"
-
-#. placeholders: {grouped}, {wait_days}, {grouped2}
-msgid ""
-"Course complete, application submitted: {grouped} dollars. The background "
-"check takes about {wait_days} days and clears while you drive. You have "
-"{grouped2} dollars left."
-msgstr ""
-"课程完成，申请已提交：{grouped}美元。背景调查大约需要{wait_days}天，会在你开车期间完成。你还剩{grouped2}美元。"
-
-#. placeholders: {wait_days}
-#. one sentence of a longer line
-msgid ""
-"The background check takes about {wait_days} days and clears while you "
-"drive."
-msgstr "背景调查大约需要{wait_days}天，会在你开车期间完成。"
-
-#. placeholders: {grouped}, {gate_label}
-#. one sentence of a longer line
-msgid "Course complete: {grouped} dollars, and you earned the {gate_label}."
-msgstr "课程完成：{grouped}美元，你获得了{gate_label}。"
-
-#. placeholders: {grouped}, {gate_label}, {grouped2}
-msgid ""
-"Course complete: {grouped} dollars, and you earned the {gate_label}. "
-"Matching freight is unlocked. You have {grouped2} dollars left."
-msgstr "课程完成：{grouped}美元，你获得了{gate_label}。匹配的货物已解锁。你还剩{grouped2}美元。"
 
 msgid "You're dangerously drowsy after the course. Sleep before you drive."
 msgstr "上完课你已经困得很危险了。开车前先睡一觉。"
@@ -23191,18 +23726,21 @@ msgstr "已经在你的驾照上了。它解锁{unlocks}。"
 msgid "It unlocks {unlocks}."
 msgstr "它解锁{unlocks}。"
 
-#. placeholders: {py_capitalize}, {days}
-msgid ""
-"{py_capitalize}: background check in progress, about {days} days left"
-msgstr "{py_capitalize}：背景调查进行中，大约还剩{days}天"
-
-#. placeholders: {gate_label}
-msgid "Your {gate_label} background check clears while you drive."
-msgstr "你的{gate_label}背景调查会在你开车期间完成。"
-
 #. one sentence of a longer line
 msgid "Course done, paperwork filed."
 msgstr "课程已上完，文件已提交。"
+
+#. placeholders: {unlocks}
+msgid ""
+"Course done, paperwork filed. The credential activates when it comes "
+"through, and unlocks {unlocks}."
+msgstr "课程已上完，文件已提交。手续办好后资质就会生效，并解锁{unlocks}。"
+
+#. placeholders: {unlocks}
+#. one sentence of a longer line
+msgid ""
+"The credential activates when it comes through, and unlocks {unlocks}."
+msgstr "手续办好后资质就会生效，并解锁{unlocks}。"
 
 #. placeholders: {unlocks}
 msgid ""
@@ -23303,11 +23841,6 @@ msgstr ""
 
 #. one sentence of a longer line
 msgid "Approval takes about 10 days and comes through while you drive."
-msgstr ""
-
-#. placeholders: {left}
-#. one sentence of a longer line
-msgid "You have {left} dollars left."
 msgstr ""
 
 #. placeholders: {fee}
@@ -23583,11 +24116,6 @@ msgstr "{label}要{grouped}美元，你有{grouped2}美元。"
 msgid " tier {owned}"
 msgstr " 第{owned}级"
 
-#. placeholders: {grouped2}
-#. one sentence of a longer line
-msgid "You have {grouped2} dollars left."
-msgstr "你还剩{grouped2}美元。"
-
 #. placeholders: {label}, {tier_part}, {grouped}
 #. one sentence of a longer line
 msgid ""
@@ -23711,6 +24239,10 @@ msgstr "承运商维修厂维修"
 msgid ""
 " The carrier shop repaired {f} percent damage first, {f2} minutes on duty."
 msgstr "承运商维修厂先修好了百分之{f}的损伤，在岗{f2}分钟。"
+
+#. placeholders: {f}, {f2}
+msgid " The carrier shop repaired {f} percent damage first, {f2} minutes."
+msgstr " 承运商维修厂先修复了百分之{f}的损伤，用时{f2}分钟。"
 
 #. one sentence of a longer line
 msgid "The unpaid balance is debt."
@@ -24618,8 +25150,8 @@ msgstr "到达{facility}。"
 msgid "Wait for pickup at {when} ({f} hours)"
 msgstr ""
 
-msgid "Rests off duty in the berth until the shipping office opens."
-msgstr ""
+msgid "Rests in the berth until the shipping office opens."
+msgstr "在卧铺休息，直到发货办公室开门。"
 
 msgid "Depart for destination"
 msgstr "出发前往目的地"
@@ -24724,8 +25256,8 @@ msgstr "状态：{state}"
 #. placeholders: {f}
 msgid ""
 "Doubles: two hook-ups and a walk-around of both trailers and the dolly, {f} "
-"extra minutes on duty"
-msgstr "双挂车：两次挂接，再绕两节挂车和台车检查一圈，多{f}分钟当班时间"
+"extra minutes of work"
+msgstr "双挂车：两次挂接，以及对两台挂车和台车的绕车检查，多出{f}分钟工作"
 
 #. placeholders: {hud_speed_text}
 msgid "Speed: {hud_speed_text}"
@@ -25995,8 +26527,8 @@ msgid "{now} Pickup {facility}, {remaining}.{tail}"
 msgstr "{now}提货点{facility}，{remaining}。{tail}"
 
 #. one sentence of a longer line
-msgid "Off duty, hours of service paused, no deadline."
-msgstr ""
+msgid "Hours of service paused, no deadline."
+msgstr "驾驶工时暂停，没有截止时间。"
 
 #. placeholders: {now}, {eta}
 #. one sentence of a longer line
@@ -26005,9 +26537,9 @@ msgstr ""
 
 #. placeholders: {now}, {eta}
 msgid ""
-"{now} Personal road trip, arrival in {eta} hours. Off duty, hours of "
-"service paused, no deadline."
-msgstr ""
+"{now} Personal road trip, arrival in {eta} hours. Hours of service paused, "
+"no deadline."
+msgstr "{now}个人公路旅行，{eta}小时后到达。驾驶工时暂停，没有截止时间。"
 
 #. one sentence of a longer line
 msgid ""
@@ -26071,33 +26603,11 @@ msgid ""
 msgstr ""
 "{now} {verdict}。到达时间 {eta} 小时 {basis}。截止日期{remaining}，到期{appointment}.{tail}"
 
-msgid "Break overdue."
-msgstr "中途休息已逾期。"
-
-#. placeholders: {left}
-msgid "30-minute break due in {left}."
-msgstr "30 分钟休息时间为 {left}。"
-
-#. placeholders: {left}
-msgid "Driving time left: {left}."
-msgstr "剩余驾驶时间：{left}。"
-
-#. placeholders: {left}
-msgid "Shift time left: {left}."
-msgstr "班次时间剩余：{left}。"
-
-#. placeholders: {left}
-msgid "Duty window closes in {left}."
-msgstr "当班时段在{left}后结束。"
-
 #. placeholders: {control_name}, {control_name2}, {control_name3}
 msgid ""
 " Hours of service moved to {control_name}, {control_name2}, and "
 "{control_name3}."
 msgstr " 驾驶工时已移到{control_name}、{control_name2}和{control_name3}。"
-
-msgid "Personal road trip, off duty, hours of service paused."
-msgstr ""
 
 msgid "Fatigue is severe, and no route stop is nearby."
 msgstr "疲劳很严重，附近没有路线上的停靠点。"
@@ -27689,12 +28199,6 @@ msgstr "送货还剩{remaining}小时，截止{deadline_appointment}。"
 msgid "You are now {remaining} hours past the deadline."
 msgstr "你现在已超过截止时间{remaining}小时。"
 
-#. placeholders: {after_clocks}
-#. one sentence of a longer line
-msgid ""
-"Driving and duty clocks reset, but you are still tired.{after_clocks}"
-msgstr ""
-
 #. placeholders: {engine_off}
 #. one sentence of a longer line
 msgid ""
@@ -27702,12 +28206,19 @@ msgid ""
 "passing trucks."
 msgstr "{engine_off}你在检查站的停车区睡得很差，不断被过往卡车吵醒。"
 
-#. placeholders: {engine_off}, {clock_text}, {after_clocks}
+#. placeholders: {engine_off}, {clock_text}, {hours_reset_text}, {after_clocks}
 msgid ""
 "{engine_off}You sleep poorly at the chain control, woken again and again by "
-"passing trucks. It is {clock_text}. Driving and duty clocks reset, but you "
-"are still tired.{after_clocks}"
+"passing trucks. It is {clock_text}. {hours_reset_text} You are still "
+"tired.{after_clocks}"
 msgstr ""
+"{engine_off}你在防滑链检查站睡得很差，一次次被过往的卡车吵醒。现在是{clock_text}。{hours_reset_text}你仍然很累"
+"。{after_clocks}"
+
+#. placeholders: {hours_reset_text}, {after_clocks}
+#. one sentence of a longer line
+msgid "{hours_reset_text} You are still tired.{after_clocks}"
+msgstr "{hours_reset_text}你仍然很累。{after_clocks}"
 
 #. placeholders: {engine_off}
 #. one sentence of a longer line
@@ -27716,12 +28227,21 @@ msgid ""
 "passing trucks."
 msgstr "{engine_off}你在路肩上睡得很差，一次又一次被路过的卡车吵醒。"
 
-#. placeholders: {engine_off}, {clock_text}, {after_clocks}
+#. placeholders: {engine_off}, {clock_text}, {hours_reset_text}, {after_clocks}
 msgid ""
 "{engine_off}You sleep poorly on the shoulder, woken again and again by "
-"passing trucks. It is {clock_text}. Driving and duty clocks reset, but you "
-"are still tired.{after_clocks}"
+"passing trucks. It is {clock_text}. {hours_reset_text} You are still "
+"tired.{after_clocks}"
 msgstr ""
+"{engine_off}你在路肩上睡得很差，一次次被过往的卡车吵醒。现在是{clock_text}。{hours_reset_text}你仍然很累。{a"
+"fter_clocks}"
+
+#. placeholders: {grouped}, {construction_zone_fine_clause}, {grouped2}
+msgid ""
+"Police ticketed you for illegal parking, {grouped} "
+"dollars.{construction_zone_fine_clause} You have {grouped2} dollars."
+msgstr ""
+"警察因违规停车给你开了罚单，{grouped}美元。{construction_zone_fine_clause}你有{grouped2}美元。"
 
 #. placeholders: {grouped}, {construction_zone_fine_clause}, {grouped2}
 msgid ""
@@ -28788,22 +29308,13 @@ msgid ""
 "fatigue."
 msgstr "这个驾驶模式下不强制执行驾驶工时。根据疲劳情况安排你需要的休息。"
 
-#. placeholders: {due}
 #. one sentence of a longer line
-msgid "Park safely now; {due}."
-msgstr "现在就安全停车；{due}。"
+msgid "Park safely now."
+msgstr "现在请安全停车。"
 
-#. one sentence of a longer line
-msgid "You are out of legal time."
-msgstr "你的法定时间用完了。"
-
-#. placeholders: {due}
-msgid "You are out of legal time. Park safely now; {due}."
-msgstr "你的法定时间用完了。现在就安全停车；{due}。"
-
-#. placeholders: {duration_text}, {due}
-msgid "Your next limit is in about {duration_text}: {due}."
-msgstr "大约{duration_text}后到下一个限制：{due}。"
+#. placeholders: {spent_sentence}
+msgid "Park safely now. {spent_sentence}"
+msgstr "现在请安全停车。{spent_sentence}"
 
 #. one sentence of a longer line
 msgid "I have no active weather warning on your current stretch."
@@ -29136,6 +29647,23 @@ msgstr "select"
 #. placeholders: {reason}, {detail}
 #. one sentence of a longer line
 msgid ""
+"A police officer on this {reason} looked the truck over as they passed and "
+"saw {detail}."
+msgstr "这段{reason}上的一位警察经过时打量了卡车，看到了{detail}。"
+
+#. placeholders: {reason}, {detail}
+msgid ""
+"A police officer on this {reason} looked the truck over as they passed and "
+"saw {detail}. They are pulling you in for a walk-around inspection."
+msgstr "这段{reason}上的一位警察经过时打量了卡车，看到了{detail}。他要把你叫过去做一次绕车检查。"
+
+#. one sentence of a longer line
+msgid "They are pulling you in for a walk-around inspection."
+msgstr "他要把你叫过去做一次绕车检查。"
+
+#. placeholders: {reason}, {detail}
+#. one sentence of a longer line
+msgid ""
 "A trooper on this {reason} looked the truck over as they passed and saw "
 "{detail}."
 msgstr "这段{reason}上的一位州警经过时打量了卡车，看到了{detail}。"
@@ -29146,15 +29674,12 @@ msgid ""
 "{detail}. They are pulling you in for a walk-around inspection."
 msgstr "这段{reason}上的一位州警经过时打量了卡车，看到了{detail}。他要把你叫过去做一次绕车检查。"
 
-#. one sentence of a longer line
-msgid "They are pulling you in for a walk-around inspection."
-msgstr "他要把你叫过去做一次绕车检查。"
-
 #. placeholders: {reason}, {detail}
 #. one sentence of a longer line
 msgid ""
-"A trooper on this {reason} saw {detail} and wants a look at the truck."
-msgstr "这段{reason}上的一位州警看到了{detail}，想检查一下卡车。"
+"A police officer on this {reason} saw {detail} and wants a look at the "
+"truck."
+msgstr "这段{reason}上的一位警察看到了{detail}，想检查一下卡车。"
 
 #. one sentence of a longer line
 msgid "Double tap to signal, then stop on the shoulder."
@@ -29166,9 +29691,30 @@ msgstr "后面有警灯和警笛。"
 
 #. placeholders: {reason}, {detail}
 msgid ""
+"Lights and siren behind you. A police officer on this {reason} saw {detail} "
+"and wants a look at the truck. Double tap to signal, then stop on the "
+"shoulder."
+msgstr "后方警灯闪烁，警笛响起。这段{reason}上的一位警察看到了{detail}，要检查卡车。双击打转向灯，然后停到路肩。"
+
+#. placeholders: {reason}, {detail}
+#. one sentence of a longer line
+msgid ""
+"A trooper on this {reason} saw {detail} and wants a look at the truck."
+msgstr "这段{reason}上的一位州警看到了{detail}，想检查一下卡车。"
+
+#. placeholders: {reason}, {detail}
+msgid ""
 "Lights and siren behind you. A trooper on this {reason} saw {detail} and "
 "wants a look at the truck. Double tap to signal, then stop on the shoulder."
 msgstr "后方警灯闪烁，警笛响起。正在{reason}的巡警看到{detail}，要检查卡车。双击打转向灯，然后停到路肩。"
+
+#. placeholders: {reason}, {detail}, {control_hint}
+msgid ""
+"Lights and siren behind you. A police officer on this {reason} saw {detail} "
+"and wants a look at the truck. Signal with {control_hint} and stop on the "
+"shoulder."
+msgstr ""
+"后面有警灯和警笛。这段{reason}上的一位警察看到了{detail}，想检查一下卡车。用{control_hint}打转向灯，停到路肩上。"
 
 #. placeholders: {reason}, {detail}, {control_hint}
 msgid ""
@@ -29180,13 +29726,30 @@ msgstr ""
 
 #. placeholders: {reason}, {detail}
 msgid ""
-"Lights and siren behind you. A trooper on this {reason} saw {detail} and "
-"wants a look at the truck. Signal and stop on the shoulder."
-msgstr "后方警灯闪烁，警笛响起。正在{reason}的巡警看到{detail}，要检查卡车。打转向灯，停到路肩。"
+"Lights and siren behind you. A police officer on this {reason} saw {detail} "
+"and wants a look at the truck. Signal and stop on the shoulder."
+msgstr "后方警灯闪烁，警笛响起。这段{reason}上的一位警察看到了{detail}，要检查卡车。打转向灯，停到路肩。"
 
 #. one sentence of a longer line
 msgid "Signal and stop on the shoulder."
 msgstr "发出信号并停在路肩上。"
+
+#. placeholders: {reason}, {detail}
+msgid ""
+"Lights and siren behind you. A trooper on this {reason} saw {detail} and "
+"wants a look at the truck. Signal and stop on the shoulder."
+msgstr "后方警灯闪烁，警笛响起。正在{reason}的巡警看到{detail}，要检查卡车。打转向灯，停到路肩。"
+
+#. placeholders: {reason}, {what}
+#. one sentence of a longer line
+msgid "A police officer on this {reason} saw {what}."
+msgstr "这段{reason}上的一位警察看到了{what}。"
+
+#. placeholders: {reason}, {what}
+msgid ""
+"Lights and siren behind you. A police officer on this {reason} saw {what}. "
+"Double tap to signal, then stop on the shoulder."
+msgstr "后方警灯闪烁，警笛响起。这段{reason}上的一位警察看到了{what}。双击打转向灯，然后停到路肩。"
 
 #. placeholders: {reason}, {what}
 #. one sentence of a longer line
@@ -29201,9 +29764,21 @@ msgstr "后方警灯闪烁，警笛响起。正在{reason}的巡警看到{what}�
 
 #. placeholders: {reason}, {what}, {control_hint}
 msgid ""
+"Lights and siren behind you. A police officer on this {reason} saw {what}. "
+"Signal with {control_hint} and stop on the shoulder."
+msgstr "后面有警灯和警笛。这段{reason}上的一位警察看到了{what}。用{control_hint}打转向灯，停到路肩上。"
+
+#. placeholders: {reason}, {what}, {control_hint}
+msgid ""
 "Lights and siren behind you. A trooper on this {reason} saw {what}. Signal "
 "with {control_hint} and stop on the shoulder."
 msgstr "后面有警灯和警笛。这段{reason}上的一位州警看到了{what}。用{control_hint}打转向灯，停到路肩上。"
+
+#. placeholders: {reason}, {what}
+msgid ""
+"Lights and siren behind you. A police officer on this {reason} saw {what}. "
+"Signal and stop on the shoulder."
+msgstr "后方警灯闪烁，警笛响起。这段{reason}上的一位警察看到了{what}。打转向灯，停到路肩。"
 
 #. placeholders: {reason}, {what}
 msgid ""
@@ -29219,12 +29794,24 @@ msgstr "路边拦停"
 
 #. placeholders: {reason}, {damage_pct}
 msgid ""
+"A police officer on this {reason} saw visible truck damage at {damage_pct} "
+"percent and ordered a roadside safety inspection."
+msgstr "这段{reason}上的一位警察看到卡车有明显损坏，损坏百分之{damage_pct}，下令做路边安全检查。"
+
+#. placeholders: {reason}, {damage_pct}
+msgid ""
 "A trooper on this {reason} saw visible truck damage at {damage_pct} percent "
 "and ordered a roadside safety inspection."
 msgstr "这段{reason}上的一位州警看到卡车有明显损坏，损坏百分之{damage_pct}，下令做路边安全检查。"
 
 msgid "Back on the highway. Repair the truck at the next safe stop."
 msgstr "回到公路上了。在下一个安全停靠点修好卡车。"
+
+#. placeholders: {reason}
+msgid ""
+"A police officer on this {reason} saw you running the chain control without "
+"chains on the drives."
+msgstr "这段{reason}上的一位警察看到你驱动轮没装防滑链就闯过了防滑链管制。"
 
 #. placeholders: {reason}
 msgid ""
@@ -29237,6 +29824,12 @@ msgstr "回到公路上了。下一个管制点之前装好防滑链。"
 
 #. placeholders: {reason}
 msgid ""
+"A police officer on this {reason} watched you close right up on the vehicle "
+"ahead."
+msgstr "这段{reason}上的一位警察看到你紧贴着前车开。"
+
+#. placeholders: {reason}
+msgid ""
 "A trooper on this {reason} watched you close right up on the vehicle ahead."
 msgstr "这段{reason}上的一位州警看到你紧贴着前车开。"
 
@@ -29244,11 +29837,19 @@ msgid "Back on the highway. Leave yourself a gap."
 msgstr "回到公路上了。给自己留出间距。"
 
 #. placeholders: {reason}
+msgid "A police officer on this {reason} saw you running dark."
+msgstr "这段{reason}上的一位警察看到你没开车灯。"
+
+#. placeholders: {reason}
 msgid "A trooper on this {reason} saw you running dark."
 msgstr "这段{reason}上的一位州警看到你没开车灯。"
 
 msgid "Back on the highway. Keep your lights on after dark."
 msgstr "回到公路上了。天黑后保持车灯打开。"
+
+#. placeholders: {reason}, {what}
+msgid "A police officer on this {reason} pulled you over for {what}."
+msgstr "这段{reason}上的一位警察因为{what}把你拦了下来。"
 
 #. placeholders: {reason}, {what}
 msgid "A trooper on this {reason} pulled you over for {what}."
@@ -29672,76 +30273,136 @@ msgstr "用{f}分钟卸下了防滑链。{state_word}现在是{clock_text}。{de
 msgid "{state_word} It is {clock_text}."
 msgstr "{state_word}现在是{clock_text}。"
 
+msgid "Chain broke. Pulling over to fix it with a spare link"
+msgstr "防滑链断了。靠边用备用链节修理"
+
+msgid "Chain slapping. Pulling over to tighten"
+msgstr "防滑链正在拍打车身。靠边收紧"
+
+msgid "Bare road. Taking chains off"
+msgstr "路面已无冰雪。拆下防滑链"
+
 #. one sentence of a longer line
 msgid "Chain broke."
 msgstr "防滑链断了。"
 
-#. placeholders: {f}
+#. placeholders: {m}
 msgid ""
-"Chain broke. Pulling over to fix it with a spare link, about {f} minutes on "
+"Chain broke. Pulling over to fix it with a spare link, about {m} minutes on "
 "duty."
-msgstr "防滑链断了。正在靠边用备用链节修理，大约占用{f}分钟在岗时间。"
+msgstr "防滑链断了。靠边用备用链节修理，当班约{m}分钟。"
 
-#. placeholders: {f}
+#. placeholders: {m}
 #. one sentence of a longer line
-msgid "Pulling over to fix it with a spare link, about {f} minutes on duty."
-msgstr "正在靠边用备用链节修理，大约占用{f}分钟在岗时间。"
+msgid "Pulling over to fix it with a spare link, about {m} minutes on duty."
+msgstr "靠边用备用链节修理，当班约{m}分钟。"
 
 #. one sentence of a longer line
 msgid "Chain slapping."
 msgstr "防滑链正在拍打车身。"
 
-#. placeholders: {f}
-msgid "Chain slapping. Pulling over to tighten, about {f} minutes on duty."
-msgstr "防滑链正在拍打车身。正在靠边收紧，大约占用{f}分钟在岗时间。"
+#. placeholders: {m}
+msgid "Chain slapping. Pulling over to tighten, about {m} minutes on duty."
+msgstr "防滑链正在拍打车身。靠边收紧，当班约{m}分钟。"
 
-#. placeholders: {f}
+#. placeholders: {m}
 #. one sentence of a longer line
-msgid "Pulling over to tighten, about {f} minutes on duty."
-msgstr "正在靠边收紧，大约占用{f}分钟在岗时间。"
+msgid "Pulling over to tighten, about {m} minutes on duty."
+msgstr "靠边收紧，当班约{m}分钟。"
 
 #. one sentence of a longer line
 msgid "Bare road."
 msgstr "路面已无冰雪。"
 
-#. placeholders: {f}
-msgid "Bare road. Taking chains off, about {f} minutes on duty."
-msgstr "路面已无冰雪。正在拆除防滑链，大约占用{f}分钟在岗时间。"
+#. placeholders: {m}
+msgid "Bare road. Taking chains off, about {m} minutes on duty."
+msgstr "路面已无冰雪。拆下防滑链，当班约{m}分钟。"
 
-#. placeholders: {f}
+#. placeholders: {m}
 #. one sentence of a longer line
-msgid "Taking chains off, about {f} minutes on duty."
-msgstr "正在拆除防滑链，大约占用{f}分钟在岗时间。"
+msgid "Taking chains off, about {m} minutes on duty."
+msgstr "拆下防滑链，当班约{m}分钟。"
+
+msgid "Stopping to put chains on"
+msgstr "停车安装防滑链"
+
+#. placeholders: {m}
+msgid "Stopping to put chains on, about {m} minutes on duty."
+msgstr "停车安装防滑链，当班约{m}分钟。"
+
+msgid "Chain-up area. Stopping to put chains on"
+msgstr "防滑链安装区。停车安装防滑链"
+
+#. one sentence of a longer line
+msgid "Chain-up area."
+msgstr "防滑链安装区。"
+
+#. placeholders: {m}
+msgid "Chain-up area. Stopping to put chains on, about {m} minutes on duty."
+msgstr "防滑链安装区。停车安装防滑链，当班约{m}分钟。"
+
+#. placeholders: {m}
+msgid ""
+"Chain broke. Pulling over to fix it with a spare link, about {m} minutes."
+msgstr "防滑链断了。靠边用备用链节修理，约{m}分钟。"
+
+#. placeholders: {m}
+#. one sentence of a longer line
+msgid "Pulling over to fix it with a spare link, about {m} minutes."
+msgstr "靠边用备用链节修理，约{m}分钟。"
+
+#. placeholders: {m}
+msgid "Chain slapping. Pulling over to tighten, about {m} minutes."
+msgstr "防滑链正在拍打车身。靠边收紧，约{m}分钟。"
+
+#. placeholders: {m}
+#. one sentence of a longer line
+msgid "Pulling over to tighten, about {m} minutes."
+msgstr "靠边收紧，约{m}分钟。"
+
+#. placeholders: {m}
+msgid "Bare road. Taking chains off, about {m} minutes."
+msgstr "路面已无冰雪。拆下防滑链，约{m}分钟。"
+
+#. placeholders: {m}
+#. one sentence of a longer line
+msgid "Taking chains off, about {m} minutes."
+msgstr "拆下防滑链，约{m}分钟。"
+
+#. placeholders: {m}
+msgid "Stopping to put chains on, about {m} minutes."
+msgstr "停车安装防滑链，约{m}分钟。"
+
+#. placeholders: {m}
+msgid "Chain-up area. Stopping to put chains on, about {m} minutes."
+msgstr "防滑链安装区。停车安装防滑链，约{m}分钟。"
+
+#. placeholders: {lead}, {m}
+msgid "{lead}, about {m} minutes on duty."
+msgstr "{lead}，当班约{m}分钟。"
+
+#. placeholders: {lead}, {m}
+msgid "{lead}, about {m} minutes."
+msgstr "{lead}，约{m}分钟。"
 
 msgid "No chains aboard. Facility stopping can't chain you up."
 msgstr "车上没有防滑链。厂区停车辅助无法替你安装。"
 
 #. placeholders: {f}, {f2}
 #. one sentence of a longer line
-msgid "Chain-up needs about {f} minutes and your duty window has {f2} left."
-msgstr "安装防滑链大约需要{f}分钟，而你的14小时工作窗口只剩{f2}。"
+msgid ""
+"Chain-up needs about {f} minutes and your work day has {f2} minutes left."
+msgstr "安装防滑链约需{f}分钟，而你的工作日只剩{f2}分钟。"
 
 #. placeholders: {f}, {f2}
 msgid ""
-"Chain-up needs about {f} minutes and your duty window has {f2} left. Find a "
-"place to stop."
-msgstr "安装防滑链大约需要{f}分钟，而你的14小时工作窗口只剩{f2}。找个地方停车。"
+"Chain-up needs about {f} minutes and your work day has {f2} minutes left. "
+"Find a place to stop."
+msgstr "安装防滑链约需{f}分钟，而你的工作日只剩{f2}分钟。找个地方停车。"
 
 #. one sentence of a longer line
 msgid "Find a place to stop."
 msgstr "找个地方停车。"
-
-#. placeholders: {f}
-msgid "Stopping to put chains on, about {f} minutes on duty."
-msgstr "正在停车安装防滑链，大约占用{f}分钟在岗时间。"
-
-#. one sentence of a longer line
-msgid "Chain-up area."
-msgstr "防滑链安装区。"
-
-#. placeholders: {f}
-msgid "Chain-up area. Stopping to put chains on, about {f} minutes on duty."
-msgstr "防滑链安装区。正在停车安装防滑链，大约占用{f}分钟在岗时间。"
 
 msgid "Chain stop canceled. Chains are yours."
 msgstr "已取消防滑链停车辅助。防滑链由你接管。"
@@ -30420,6 +31081,10 @@ msgid ""
 msgstr "路口的巡逻车看到你闯{offense}，给了你一个警告。"
 
 #. placeholders: {reason}
+msgid "A police officer working this {reason} saw it"
+msgstr "在这段{reason}上执勤的一位警察看到了"
+
+#. placeholders: {reason}
 msgid "A trooper working this {reason} saw it"
 msgstr "在这段{reason}上执勤的一位州警看到了"
 
@@ -30701,8 +31366,8 @@ msgstr "已规划加油并睡觉的停靠点"
 msgid "Food stop planned"
 msgstr "已规划吃饭停靠点"
 
-msgid "Sleep stop planned, the last one before your cycle limit"
-msgstr ""
+msgid "Sleep stop planned, the last one before your weekly hours run out"
+msgstr "已计划睡眠停靠点，是每周工时用完前的最后一个"
 
 msgid "Sleep stop planned, the last one before your sleep limit"
 msgstr "已规划睡眠停靠点；这是达到睡眠时限前的最后一个停靠点"
@@ -30711,9 +31376,9 @@ msgid "Sleep stop planned"
 msgstr "计划停止睡眠"
 
 msgid ""
-"Nearest sleep stop planned, but none is reachable before your cycle limit. "
-"Stop somewhere safe sooner"
-msgstr ""
+"Nearest sleep stop planned, but none is reachable before your weekly hours "
+"run out. Stop somewhere safe sooner"
+msgstr "已规划最近的睡眠停靠点，但在每周工时用完之前一个也到不了。请提前在安全的地方停车"
 
 msgid ""
 "Nearest sleep stop planned, but none is reachable before your hours limit. "
@@ -30757,6 +31422,19 @@ msgstr "续航只剩{range_text}。"
 
 msgid "Rest-stop planning unavailable during a police stop."
 msgstr "警察拦停期间无法规划休息停靠点。"
+
+msgid "Resolve the police stop first. Double tap to signal the police stop."
+msgstr "先处理完警察拦停。双击打转向灯，配合警察拦停。"
+
+#. placeholders: {exit_hint}
+#. one sentence of a longer line
+msgid "Press {exit_hint} to signal the police stop."
+msgstr "按{exit_hint}打转向灯，配合警察拦停。"
+
+#. placeholders: {exit_hint}
+msgid ""
+"Resolve the police stop first. Press {exit_hint} to signal the police stop."
+msgstr "先处理完警察拦停。按{exit_hint}打转向灯，配合警察拦停。"
 
 msgid ""
 "Resolve the police stop first. Double tap to signal the trooper stop."
@@ -30927,8 +31605,8 @@ msgstr "巡航保持{keeper}。"
 msgid "Back on the highway after the 30-minute break."
 msgstr "30分钟休息后回到公路上。"
 
-msgid "Back on the highway with a fresh cycle."
-msgstr "带着全新的周期回到公路上。"
+msgid "Back on the highway with fresh weekly hours."
+msgstr "带着新的每周工时回到公路上。"
 
 msgid "Back on the highway with a reset clock."
 msgstr "工时已重置，回到公路上。"
@@ -31664,15 +32342,15 @@ msgstr "卡车服务站：{distance_text}后是{name}，{poi_offers_text}。"
 msgid "Road chatter: reports are informal and may be stale."
 msgstr "沿途见闻：报告是非正式的，可能已经过时。"
 
-msgid "ELD: personal road trip, off duty, hours of service paused."
-msgstr ""
+msgid "ELD: personal road trip, hours of service paused."
+msgstr "ELD: 个人公路旅行，驾驶工时暂停。"
 
 msgid "ELD route note: rest in town before opening the dispatch board."
 msgstr ""
 
 #. placeholders: {summary}
 msgid "ELD: {summary}"
-msgstr "场：{summary}"
+msgstr "ELD：{summary}"
 
 msgid "ELD route note: no legal stop warning."
 msgstr "ELD路线提示：没有合法停车警告。"
@@ -32641,6 +33319,15 @@ msgid "{span_text} off duty.{fare}"
 msgstr ""
 
 #. placeholders: {sails}, {arrives}, {span_text}, {fare}
+msgid "Sails {sails}. You arrive {arrives}. {span_text} of rest.{fare}"
+msgstr ""
+
+#. placeholders: {span_text}, {fare}
+#. one sentence of a longer line
+msgid "{span_text} of rest.{fare}"
+msgstr "休息{span_text}。{fare}"
+
+#. placeholders: {sails}, {arrives}, {span_text}, {fare}
 msgid ""
 "Sails {sails}. You arrive {arrives}. {span_text} in the sleeper berth.{fare}"
 msgstr ""
@@ -32730,8 +33417,8 @@ msgstr "货物：{tons}{cargo_label}，总重{gross}，货物状态{cargo_status
 msgid "Time: {clock}, {deadline_text}"
 msgstr "时间: {clock}, {deadline_text}"
 
-msgid "Off duty, hours of service paused (personal road trip)."
-msgstr ""
+msgid "Hours of service paused for the personal road trip."
+msgstr "个人公路旅行期间，驾驶工时暂停。"
 
 #. placeholders: {driver_name}
 msgid "Driver: {driver_name}"
@@ -32969,9 +33656,12 @@ msgid "Wait for the chain law to lift"
 msgstr "等待防滑链法规解除"
 
 msgid ""
-"Waits on duty, not driving, half an hour at a time, up to 8 hours or until "
-"your duty window runs out."
-msgstr "每次等待半小时，计入在岗时间而非驾驶时间，最多等待8小时或直到14小时工作窗口用尽。"
+"Waits on duty, half an hour at a time, up to 8 hours or until your work day "
+"ends."
+msgstr "当班等待，每次半小时，最多8小时或直到工作日结束。"
+
+msgid "Waits half an hour at a time, up to 8 hours."
+msgstr "等待，每次半小时，最多8小时。"
 
 #. placeholders: {city}
 msgid "Turn back to {city}"
@@ -33769,6 +34459,26 @@ msgstr "驾驶任务会从调度板上撤下，直到它结束，{clears_text}�
 msgid "Rest, repairs, and the garage are still open."
 msgstr "休息、维修和维修厂仍然开放。"
 
+#. one sentence of a longer line
+msgid "Your money and your truck are safe."
+msgstr "你的钱和卡车都没事。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {verb}, {left}
+#. one sentence of a longer line
+msgid "Your {licence} is {verb} for {left}."
+msgstr "你的{licence}被{verb}{left}。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {verb}, {left}, {clears_text}
+msgid ""
+"Your {licence} is {verb} for {left}. Driving jobs are off the dispatch "
+"board until it ends, {clears_text}. Your money and your truck are safe. "
+"Rest, repairs, and the garage are still open."
+msgstr ""
+"你的{licence}被{verb}，还剩{left}。驾驶任务会从调度板上撤下，直到它结束，{clears_text}。你的钱和卡车都安全。休息、维修"
+"和修理厂仍然开放。"
+
 #. placeholders: {verb}, {left}
 #. one sentence of a longer line
 msgid "Your CDL is {verb} for {left}."
@@ -33783,9 +34493,26 @@ msgstr ""
 "你的CDL被{verb}，还剩{left}。驾驶任务会从调度板上撤下，直到它结束，{clears_text}。你的钱和卡车都安全。休息、维修和修理厂仍然"
 "开放。"
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {SERIOUS_WINDOW_DAYS}, {licence}
 #. one sentence of a longer line
-msgid "Your money and your truck are safe."
-msgstr "你的钱和卡车都没事。"
+msgid ""
+"One more inside {SERIOUS_WINDOW_DAYS} days and your {licence} is suspended "
+"for 60 days, and driving jobs stop until it ends."
+msgstr "在{SERIOUS_WINDOW_DAYS}天内再有一次，你的{licence}就会被暂扣60天，期间不能接驾驶任务。"
+
+#. one sentence of a longer line
+msgid "That is a serious violation on your record."
+msgstr "这会在你的驾驶记录上记一次严重违规。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {SERIOUS_WINDOW_DAYS}, {licence}
+msgid ""
+"That is a serious violation on your record. One more inside "
+"{SERIOUS_WINDOW_DAYS} days and your {licence} is suspended for 60 days, and "
+"driving jobs stop until it ends."
+msgstr ""
+"这是你记录上的一次严重违规。在{SERIOUS_WINDOW_DAYS}天内再有一次，你的{licence}就会被暂扣60天，期间不能接驾驶任务。"
 
 #. placeholders: {SERIOUS_WINDOW_DAYS}
 #. one sentence of a longer line
@@ -33793,10 +34520,6 @@ msgid ""
 "One more inside {SERIOUS_WINDOW_DAYS} days and your CDL is suspended for 60 "
 "days, and driving jobs stop until it ends."
 msgstr "在{SERIOUS_WINDOW_DAYS}天内再有一次，你的CDL就会被暂扣60天，期间不能接驾驶任务。"
-
-#. one sentence of a longer line
-msgid "That is a serious violation on your record."
-msgstr "这会在你的驾驶记录上记一次严重违规。"
 
 #. placeholders: {SERIOUS_WINDOW_DAYS}
 msgid ""
@@ -33821,6 +34544,12 @@ msgid "This driver"
 msgstr "这位司机"
 
 #. one sentence of a longer line
+msgid ""
+"A second major offence disqualifies a commercial licence for life, so this "
+"driver will not drive commercially again."
+msgstr "第二次重大违法会导致商用驾照被终身吊销，因此这名司机不能再从事商业驾驶。"
+
+#. one sentence of a longer line
 msgid "Everything you learned still applies."
 msgstr "你学到的一切仍然有用。"
 
@@ -33836,6 +34565,30 @@ msgid ""
 "Rest, repairs, and the garage still work here, and the dispatch board can "
 "still be read, but there is no driving work and no date this clears."
 msgstr "休息、维修和维修厂在这里仍然可用，调度板也仍然可以查看，但没有驾驶工作，也没有解除的日期。"
+
+#. one sentence of a longer line
+msgid "That is your second major offence."
+msgstr "这是你的第二次重大违法。"
+
+#. placeholders: {name}
+msgid ""
+"That is your second major offence. A second major offence disqualifies a "
+"commercial licence for life, so this driver will not drive commercially "
+"again. Nothing is taken away: {name} keeps every dollar, the truck, and the "
+"whole record, and you can open this career any time to look back over it. "
+"Rest, repairs, and the garage still work here, and the dispatch board can "
+"still be read, but there is no driving work and no date this clears. When "
+"you want the road again, start a new career from the title menu. Everything "
+"you learned still applies."
+msgstr ""
+"这是你的第二次重大违法。第二次重大违法会导致商用驾照被终身吊销，因此这名司机不能再从事商业驾驶。现有内容不会被收走：{name}会保留全部资金、卡车和完"
+"整记录，你可以随时打开这个生涯回顾。休息、维修和车库仍可使用，也能查看调度板，但不会再有驾驶任务，吊销也没有解除日期。想重新上路时，请从主菜单开始新生涯"
+"。你学到的经验依然有用。"
+
+#. one sentence of a longer line
+msgid ""
+"When you want the road again, start a new career from the title menu."
+msgstr "想再上路时，从标题菜单开始一段新的职业生涯。"
 
 #. one sentence of a longer line
 msgid "That is your second major offense."
@@ -33862,10 +34615,30 @@ msgid ""
 "license for life, so this driver will not drive commercially again."
 msgstr "根据联邦规定，第二次重大违法行为将终身取消商业驾照资格，因此该司机将不会再次从事商业驾驶。"
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
 #. one sentence of a longer line
 msgid ""
-"When you want the road again, start a new career from the title menu."
-msgstr "想再上路时，从标题菜单开始一段新的职业生涯。"
+"Running from a police stop in a commercial vehicle is a criminal offence, "
+"and a major offence on your {licence}, which is a one-year disqualification."
+msgstr "驾驶商用车辆逃避警察拦停是刑事犯罪，也是你{licence}上的一次重大违法，会被取消资格一年。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}, {suspension_text}
+msgid ""
+"Running from a police stop in a commercial vehicle is a criminal offence, "
+"and a major offence on your {licence}, which is a one-year "
+"disqualification. {suspension_text} One more major offence is a lifetime "
+"disqualification."
+msgstr ""
+"驾驶商用车辆逃避警察拦停是刑事犯罪，也是你{licence}上的一次重大违法，会被取消资格一年。{suspension_text}再有一次重大违法就会终"
+"身取消资格。"
+
+#. placeholders: {suspension_text}
+#. one sentence of a longer line
+msgid ""
+"{suspension_text} One more major offence is a lifetime disqualification."
+msgstr "{suspension_text}再有一次重大违法就会终身取消资格。"
 
 #. one sentence of a longer line
 msgid ""
@@ -33897,9 +34670,12 @@ msgstr "已经{count_word}次了"
 msgid "Ran off the road asleep"
 msgstr "睡着后冲出道路"
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
 #. one sentence of a longer line
-msgid "Do it again and it becomes a fatigued-driving violation on your CDL."
-msgstr "再发生一次，就会成为你CDL上的一次疲劳驾驶违规。"
+msgid ""
+"Do it again and it becomes a fatigued-driving violation on your {licence}."
+msgstr "再发生一次，就会成为你{licence}上的一次疲劳驾驶违规。"
 
 #. placeholders: {f}
 #. one sentence of a longer line
@@ -33907,6 +34683,39 @@ msgid ""
 "Running off the road asleep is a preventable safety incident and it goes on "
 "your record: {f} points off your reputation."
 msgstr "睡着后冲出道路是可避免的安全事故，会记入你的记录：声誉扣{f}分。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {f}, {licence}
+msgid ""
+"Running off the road asleep is a preventable safety incident and it goes on "
+"your record: {f} points off your reputation. Do it again and it becomes a "
+"fatigued-driving violation on your {licence}."
+msgstr "睡着后冲出道路是可避免的安全事故，会记入你的记录：声誉扣{f}分。再发生一次，就会成为你{licence}上的一次疲劳驾驶违规。"
+
+#. placeholders: {f}
+#. one sentence of a longer line
+msgid ""
+"Driving impaired by fatigue is a violation, so this one counts against your "
+"licence as well as {f} points off your reputation."
+msgstr "疲劳驾驶属于违规，所以这次除了声誉扣{f}分，还会记在你的驾照上。"
+
+#. placeholders: {times_now_text}
+#. one sentence of a longer line
+msgid "That is {times_now_text} that you have run off the road asleep."
+msgstr "你睡着后冲出道路{times_now_text}。"
+
+#. placeholders: {times_now_text}, {f}, {serious_violation_text}
+msgid ""
+"That is {times_now_text} that you have run off the road asleep. Driving "
+"impaired by fatigue is a violation, so this one counts against your licence "
+"as well as {f} points off your reputation. {serious_violation_text}"
+msgstr ""
+"你睡着后冲出道路{times_now_text}。疲劳驾驶属于违规，所以这次除了声誉扣{f}分，还会记在你的驾照上。{serious_violation"
+"_text}"
+
+#. one sentence of a longer line
+msgid "Do it again and it becomes a fatigued-driving violation on your CDL."
+msgstr "再发生一次，就会成为你CDL上的一次疲劳驾驶违规。"
 
 #. placeholders: {f}
 msgid ""
@@ -33922,11 +34731,6 @@ msgid ""
 "against your license as well as {f} points off your reputation."
 msgstr "疲劳驾驶属于联邦违法行为，因此这会影响你的驾照，并且 {f} 也会影响你的声誉。"
 
-#. placeholders: {times_now_text}
-#. one sentence of a longer line
-msgid "That is {times_now_text} that you have run off the road asleep."
-msgstr "你睡着后冲出道路{times_now_text}。"
-
 #. placeholders: {times_now_text}, {f}, {serious_violation_text}
 msgid ""
 "That is {times_now_text} that you have run off the road asleep. Driving "
@@ -33938,6 +34742,15 @@ msgstr ""
 
 msgid "roadside"
 msgstr "路边"
+
+#. placeholders: {name}
+#. one sentence of a longer line
+msgid "Police pulled {name} over."
+msgstr "警察拦停了{name}。"
+
+#. placeholders: {name}, {outcome}
+msgid "Police pulled {name} over. {outcome}"
+msgstr "警察拦停了{name}。{outcome}"
 
 #. placeholders: {name}
 #. one sentence of a longer line
@@ -33985,15 +34798,15 @@ msgstr "{name}已超过"
 msgid "you had driven past"
 msgstr "你已超过"
 
-msgid "Your 14-hour duty window"
-msgstr "你的14小时当班时段"
+msgid "Your 14-hour work day"
+msgstr "你的14小时工作日"
 
 #. placeholders: {name}
-msgid "{name}'s 14-hour duty window"
-msgstr "{name}的14小时当班时段"
+msgid "{name}'s 14-hour work day"
+msgstr "{name}的14小时工作日"
 
-msgid "your 14-hour duty window"
-msgstr "你的14小时当班时段"
+msgid "your 14-hour work day"
+msgstr "你的14小时工作日"
 
 msgid "You were past the 30-minute"
 msgstr "你已超过30分钟"
@@ -34075,12 +34888,12 @@ msgid ""
 "Fills the tank at the posted diesel price plus a 35 dollar service fee."
 msgstr "按标示柴油价格加满油箱，另收35美元服务费。"
 
-#. placeholders: {f}
+#. placeholders: {work_minutes_sentence}
 msgid ""
 "Fills the tank at the posted diesel price plus a 35 dollar service fee. "
-"Buys what you can afford if cash is short. Engine must be off. {f} minutes "
-"on duty."
-msgstr "按标示柴油价格加满油箱，另收35美元服务费。现金不足时，只买你付得起的量。必须熄火。计入当班时间{f}分钟。"
+"Buys what you can afford if cash is short. Engine must be off. "
+"{work_minutes_sentence}"
+msgstr "按标示的柴油价格加满油箱，另收35美元服务费。现金不足时按你付得起的量加。必须熄火。{work_minutes_sentence}"
 
 msgid "You cannot afford fuel here."
 msgstr "你在这里买不起燃油。"
@@ -34273,29 +35086,31 @@ msgstr "汽车旅馆房间要{grouped}美元，你只有{grouped2}。"
 msgid "{engine_off}Motel, {grouped} dollars, 8 hours."
 msgstr ""
 
-#. placeholders: {engine_off}, {grouped}, {clock_text}, {grouped2}, {control_hint}
+#. placeholders: {engine_off}, {grouped}, {clock_text}, {hours_reset_text}, {grouped2}, {control_hint}
 msgid ""
-"{engine_off}Motel, {grouped} dollars, 8 hours. {clock_text}. Driving and "
-"duty clocks reset. {grouped2} dollars. {control_hint} starts the engine."
+"{engine_off}Motel, {grouped} dollars, 8 hours. {clock_text}. "
+"{hours_reset_text} {grouped2} dollars. {control_hint} starts the engine."
 msgstr ""
+"{engine_off}汽车旅馆，{grouped}美元，8小时。{clock_text}。{hours_reset_text}{grouped2}美元"
+"。{control_hint}启动发动机。"
 
-#. placeholders: {grouped2}
+#. placeholders: {hours_reset_text}, {grouped2}
 #. one sentence of a longer line
-msgid "{grouped2} dollars."
-msgstr "{grouped2} 美元。"
+msgid "{hours_reset_text} {grouped2} dollars."
+msgstr "{hours_reset_text}{grouped2}美元。"
 
 #. placeholders: {engine_off}, {grouped}
 #. one sentence of a longer line
 msgid "{engine_off}Motel, {grouped} dollars, 10 hours."
 msgstr "{engine_off}Motel，{grouped} 元，10小时。"
 
-#. placeholders: {engine_off}, {grouped}, {clock_text}, {grouped2}, {control_hint}
+#. placeholders: {engine_off}, {grouped}, {clock_text}, {hours_reset_text}, {grouped2}, {control_hint}
 msgid ""
-"{engine_off}Motel, {grouped} dollars, 10 hours. {clock_text}. Driving and "
-"duty clocks reset. {grouped2} dollars. {control_hint} starts the engine."
+"{engine_off}Motel, {grouped} dollars, 10 hours. {clock_text}. "
+"{hours_reset_text} {grouped2} dollars. {control_hint} starts the engine."
 msgstr ""
-"{engine_off}Motel，{grouped} 元，10小时。{clock_text}。驾驶和值班时钟重置。{grouped2} "
-"美元。{control_hint} 启动发动机。"
+"{engine_off}汽车旅馆，{grouped}美元，10小时。{clock_text}。{hours_reset_text}{grouped2}美"
+"元。{control_hint}启动发动机。"
 
 #. placeholders: {control_hint}
 msgid "{control_hint} starts the engine."
@@ -34327,58 +35142,51 @@ msgstr ""
 msgid "A full 10-hour sleep resets your driving hours."
 msgstr ""
 
-msgid ""
-"A full 8-hour sleep resets your driving hours and legal driving window."
-msgstr ""
+msgid "A full 8-hour sleep resets your driving hours and your work day."
+msgstr "睡满8小时会重置你的驾驶时间和工作日。"
 
-msgid ""
-"A full 10-hour sleep resets your driving hours and legal driving window."
-msgstr "完整的10小时睡眠会重置你的驾驶时间和法定驾驶时段。"
+msgid "A full 10-hour sleep resets your driving hours and your work day."
+msgstr "睡满10小时会重置你的驾驶时间和工作日。"
 
 msgid "This finishes a split rest, and both parts count."
 msgstr "这就完成了一次分段休息，两部分都算数。"
 
 msgid ""
-"Your legal driving window pauses while you sleep. This rest alone does not "
-"restore driving time. Pairing the split can."
-msgstr "你睡觉时法定驾驶时段会暂停。单靠这次休息不能恢复驾驶时间。配成分段休息就可以。"
+"Your work day pauses while you sleep. This rest alone does not restore "
+"driving time. Pairing the split can."
+msgstr "睡觉期间你的工作日暂停计时。仅这次休息不会恢复驾驶时间。完成分段配对才可以。"
 
 msgid ""
 "This rest alone does not restore driving time. Pairing the split can."
 msgstr ""
 
 msgid ""
-"This sleep alone does not restore driving time. Your legal driving window "
-"keeps counting until the split is paired."
-msgstr "单靠这次睡眠不能恢复驾驶时间。在分段休息配对之前，你的法定驾驶时段会继续计时。"
+"This sleep alone does not restore driving time. Your work day keeps "
+"counting until the split is paired."
+msgstr "仅这次睡眠不会恢复驾驶时间。在分段休息配对之前，你的工作日会继续计时。"
 
 msgid ""
 "This sleep alone does not restore driving time until the split is paired."
 msgstr ""
 
-#. placeholders: {f}
-msgid "Afterward, driving allowance is {f} hours."
-msgstr "之后可驾驶时间为{f}小时。"
+#. placeholders: {hours_text}
+msgid "Afterward, {hours_text} of driving left."
+msgstr "之后，还可驾驶{hours_text}。"
 
-#. placeholders: {f}
+#. placeholders: {hours_text}
+msgid "Afterward, {hours_text} of driving left, but your work day is over."
+msgstr "之后，还可驾驶{hours_text}，但你的工作日已结束。"
+
+#. placeholders: {hours_text}, {hours_text2}, {cutoff}
 msgid ""
-"Afterward, driving allowance is {f} hours, but your legal driving window is "
-"closed."
-msgstr "之后可驾驶时间为{f}小时，但你的法定驾驶时段已经结束。"
+"Afterward, {hours_text} of driving left. Your work day ends in "
+"{hours_text2} at {cutoff}."
+msgstr "之后，还可驾驶{hours_text}。你的工作日将在{hours_text2}后、{cutoff}结束。"
 
-#. placeholders: {f}, {f2}, {cutoff}
-msgid ""
-"Afterward, driving allowance is {f} hours. Your legal driving window closes "
-"in {f2} hours at {cutoff}."
-msgstr "之后可驾驶时间为{f}小时。你的法定驾驶时段在{f2}小时后，也就是{cutoff}结束。"
-
-#. placeholders: {f2}, {cutoff}
+#. placeholders: {hours_text2}, {cutoff}
 #. one sentence of a longer line
-msgid "Your legal driving window closes in {f2} hours at {cutoff}."
-msgstr "你的法定驾驶时段在{f2}小时后，也就是{cutoff}结束。"
-
-msgid "Hours of service enforcement is off."
-msgstr "驾驶工时强制执行已关闭。"
+msgid "Your work day ends in {hours_text2} at {cutoff}."
+msgstr "你的工作日将在{hours_text2}后、{cutoff}结束。"
 
 #. placeholders: {f}
 msgid "The delivery deadline will be in {f} hours."
@@ -34611,16 +35419,11 @@ msgid ""
 "trailer."
 msgstr "出车前绕车检查：查看检查员会在牵引车和挂车上发现的问题。"
 
-#. placeholders: {walk_min}
+#. placeholders: {work_minutes_sentence}
 msgid ""
 "A pre-trip walk-around: what an inspector would find on the tractor and the "
-"trailer. {walk_min} minutes on duty."
-msgstr "出车前绕车检查，查出检查员会在牵引车和挂车上发现的问题。当班{walk_min}分钟。"
-
-#. placeholders: {walk_min}
-#. one sentence of a longer line
-msgid "{walk_min} minutes on duty."
-msgstr "当班{walk_min}分钟。"
+"trailer. {work_minutes_sentence}"
+msgstr "出车前绕车检查：查出检查员会在牵引车和挂车上发现的问题。{work_minutes_sentence}"
 
 msgid "Cash against this load, repaid from the delivery settlement."
 msgstr "用这单货物预支现金，从送货结算中偿还。"
@@ -34643,9 +35446,6 @@ msgid ""
 "have {grouped2}, owe {grouped3}."
 msgstr "在 {destination} 货物上预付 {grouped} 美元，在交货时到期。你有{grouped2}，欠{grouped3}。"
 
-msgid "Driving and duty clocks reset. "
-msgstr "驾驶和值班时钟重置。"
-
 #. one sentence of a longer line
 msgid "Sleeper split credited."
 msgstr "卧铺分段休息已计入。"
@@ -34656,6 +35456,14 @@ msgstr "卧铺分段休息已计入。{summary} "
 
 msgid "Sleeper berth rest recorded."
 msgstr "卧铺休息已记录。"
+
+#. one sentence of a longer line
+msgid "This sleep did not reset your hours."
+msgstr "这次睡眠没有重置你的工时。"
+
+#. placeholders: {pending}
+msgid "This sleep did not reset your hours. {pending} "
+msgstr "这次睡眠没有重置你的工时。{pending} "
 
 #. placeholders: {duration_text}
 msgid "sleep {duration_text} more here to finish a 10-hour reset"
@@ -34678,47 +35486,42 @@ msgstr "开车之前先完成分段休息，或者{reset}。"
 
 #. one sentence of a longer line
 msgid ""
-"Warning: this sleep did not reset your hours, and your duty window has "
-"closed."
-msgstr "警告：这次睡眠没有重置你的工时，而且你的当班时段已经结束。"
+"Warning: this sleep did not reset your hours, and your work day is over."
+msgstr "警告：这次睡眠没有重置你的工时，而且你的工作日已结束。"
 
 #. placeholders: {reset}
 msgid ""
-"Warning: this sleep did not reset your hours, and your duty window has "
-"closed. Finish the split or {reset} before driving. "
-msgstr "警告：这次睡眠没有重置你的工时，而且你的当班时段已经结束。开车之前先完成分段休息，或者{reset}。 "
+"Warning: this sleep did not reset your hours, and your work day is over. "
+"Finish the split or {reset} before driving. "
+msgstr "警告：这次睡眠没有重置你的工时，而且你的工作日已结束。开车之前先完成分段休息，或者{reset}。 "
 
-#. placeholders: {f}, {closes}
+#. placeholders: {hours_text}, {closes}
 #. one sentence of a longer line
-msgid "It closes in {f} hours, at {closes}."
-msgstr "它在{f}小时后，也就是{closes}结束。"
+msgid "It ends in {hours_text}, at {closes}."
+msgstr "它将在{hours_text}后、{closes}结束。"
 
 #. one sentence of a longer line
 msgid ""
-"This sleep did not reset your hours, but your duty window paused while you "
+"This sleep did not reset your hours, but your work day paused while you "
 "slept."
-msgstr "这次睡眠没有重置你的工时，但你睡觉时当班时段暂停了。"
+msgstr "这次睡眠没有重置你的工时，但睡觉期间你的工作日暂停了。"
 
-#. placeholders: {f}, {closes}
+#. placeholders: {hours_text}, {closes}
 msgid ""
-"This sleep did not reset your hours, but your duty window paused while you "
-"slept. It closes in {f} hours, at {closes}. "
-msgstr "这次睡眠没有重置你的工时，但你睡觉时当班时段暂停了。它在{f}小时后，也就是{closes}结束。 "
+"This sleep did not reset your hours, but your work day paused while you "
+"slept. It ends in {hours_text}, at {closes}. "
+msgstr "这次睡眠没有重置你的工时，但睡觉期间你的工作日暂停了。工作日将在{hours_text}后、{closes}结束。 "
 
-#. one sentence of a longer line
-msgid "This sleep did not reset your hours."
-msgstr "这次睡眠没有重置你的工时。"
-
-#. placeholders: {f}, {closes}
+#. placeholders: {hours_text}, {closes}
 msgid ""
-"This sleep did not reset your hours. Your duty window closes in {f} hours, "
-"at {closes}. "
-msgstr "这次睡眠没有重置你的工时。你的当班时段在{f}小时后，也就是{closes}结束。 "
+"This sleep did not reset your hours. Your work day ends in {hours_text}, at "
+"{closes}. "
+msgstr "这次睡眠没有重置你的工时。你的工作日将在{hours_text}后、{closes}结束。 "
 
-#. placeholders: {f}, {closes}
+#. placeholders: {hours_text}, {closes}
 #. one sentence of a longer line
-msgid "Your duty window closes in {f} hours, at {closes}."
-msgstr "你的当班时段在{f}小时后，也就是{closes}结束。"
+msgid "Your work day ends in {hours_text}, at {closes}."
+msgstr "你的工作日将在{hours_text}后、{closes}结束。"
 
 #. placeholders: {engine_off}, {hours}
 #. one sentence of a longer line
@@ -34861,12 +35664,6 @@ msgstr "刹车维修：磨损百分之{f}，记承运商的账"
 msgid "Resting at a stop"
 msgstr "在停靠点休息"
 
-msgid "Driving, duty and cycle clocks reset."
-msgstr "驾驶、当班和周期时钟都已重置。"
-
-msgid "Driving and duty clocks reset."
-msgstr "驾驶和值班时钟重置。"
-
 #. placeholders: {grouped}, {rest}
 msgid "{grouped} dollars and {rest} cents"
 msgstr "{grouped}美元{rest}美分"
@@ -34890,13 +35687,14 @@ msgid ""
 "CAT Scale ticket: steer, drive, trailer, and gross, ahead of a state scale."
 msgstr "先取得CAT Scale称重单，列明转向轴、驱动轴、挂车轴及总重，再前往州称重站。"
 
-#. placeholders: {dollars_and_cents}, {f}
+#. placeholders: {dollars_and_cents}, {work_minutes_sentence}
 msgid ""
 "CAT Scale ticket: steer, drive, trailer, and gross, ahead of a state scale. "
-"Reweigh within 24 hours is {dollars_and_cents}. {f} minutes on duty."
+"Reweigh within 24 hours is {dollars_and_cents}. {work_minutes_sentence}"
 msgstr ""
-"先取得CAT "
-"Scale称重单，列明转向轴、驱动轴、挂车轴及总重，再前往州称重站。24小时内复称费用为{dollars_and_cents}。占用{f}分钟当班时间。"
+"CAT "
+"Scale称重单：在州立地磅之前称出转向轴、驱动轴、挂车轴和总重。24小时内重新称重为{dollars_and_cents}。{work_minutes"
+"_sentence}"
 
 #. placeholders: {dollars_and_cents}
 #. one sentence of a longer line
@@ -34934,9 +35732,14 @@ msgstr "{ticket}{billing}现在是{clock_text}。"
 msgid "Check the cattle"
 msgstr "检查牛群"
 
+#. one sentence of a longer line
+msgid "Walk the trailer and count the cattle on their feet."
+msgstr "绕挂车走一圈，清点站着的牛。"
+
+#. placeholders: {work_minutes_sentence}
 msgid ""
-"Walk the trailer and count the cattle on their feet. 5 minutes on duty."
-msgstr "绕挂车走一圈，清点站着的牛。当班5分钟。"
+"Walk the trailer and count the cattle on their feet. {work_minutes_sentence}"
+msgstr "绕挂车走一圈，清点站着的牛。{work_minutes_sentence}"
 
 msgid "checked the cattle"
 msgstr "检查了牛群"
@@ -34952,9 +35755,9 @@ msgstr "购买防滑链，向承运商结账"
 msgid "A new set with two spare repair links."
 msgstr "一套新的，带2个备用修补链环。"
 
-#. placeholders: {f}
-msgid "A new set with two spare repair links. {f} minutes on duty."
-msgstr "一套新的，带2个备用修补链环。计入当班时间{f}分钟。"
+#. placeholders: {work_minutes_sentence}
+msgid "A new set with two spare repair links. {work_minutes_sentence}"
+msgstr "一套新的防滑链，带两个备用修理链节。{work_minutes_sentence}"
 
 #. placeholders: {grouped}, {grouped2}
 msgid ""
@@ -35363,14 +36166,30 @@ msgstr "{load}，替班司机把卡车开回{city}。"
 msgid "Enter or Escape pulls back onto the highway."
 msgstr "Enter或Escape开回公路上。"
 
-#. one sentence of a longer line
-msgid "The trooper lets it go with a warning."
-msgstr "巡警只给了警告，放你走了。"
-
 #. placeholders: {over_text}, {limit_text}
 #. one sentence of a longer line
 msgid "{over_text} over the {limit_text} limit."
 msgstr "超过{limit_text}限速{over_text}。"
+
+#. placeholders: {over_text}, {limit_text}
+msgid ""
+"{over_text} over the {limit_text} limit. The officer lets it go with a "
+"warning."
+msgstr "超过{limit_text}的限制{over_text}。警员只给了警告，放你走了。"
+
+#. one sentence of a longer line
+msgid "The officer lets you off with a warning."
+msgstr "警员给了你一个警告就放你走了。"
+
+#. placeholders: {over_text}, {limit_text}
+msgid ""
+"{over_text} over the {limit_text} limit. The officer lets you off with a "
+"warning."
+msgstr "超过{limit_text}限速{over_text}。警员给了你一个警告就放你走了。"
+
+#. one sentence of a longer line
+msgid "The trooper lets it go with a warning."
+msgstr "巡警只给了警告，放你走了。"
 
 #. placeholders: {over_text}, {limit_text}
 msgid ""
@@ -35387,6 +36206,16 @@ msgid ""
 "{over_text} over the {limit_text} limit. The trooper lets you off with a "
 "warning."
 msgstr "超过{limit_text}限速{over_text}。州警给了你一个警告就放你走了。"
+
+#. one sentence of a longer line
+msgid "You pulled over promptly, so the officer lets it go with a warning."
+msgstr "你及时靠边停车，所以警员只给了警告就算了。"
+
+#. placeholders: {over_text}, {limit_text}
+msgid ""
+"{over_text} over the {limit_text} limit. You pulled over promptly, so the "
+"officer lets it go with a warning."
+msgstr "超过{limit_text}限速{over_text}。你及时靠边停车，所以警员只给了警告就算了。"
 
 #. one sentence of a longer line
 msgid "You pulled over promptly, so the trooper lets it go with a warning."
@@ -35479,17 +36308,17 @@ msgstr "{why} 现在是{clock_text}。30分钟休息已完成，送货期限仍�
 #. placeholders: {wake_air_instruction}
 #. one sentence of a longer line
 msgid ""
-"The order is served after 34 hours, your 70-hour cycle is fresh, and the "
+"The order is served after 34 hours, your weekly hours are reset, and the "
 "delivery deadline kept counting.{wake_air_instruction}"
-msgstr "停驶令在34小时后服满，你的70小时周期已刷新，而送货截止时间一直在走。{wake_air_instruction}"
+msgstr "停运令在34小时后执行完毕，你的每周工时已重置，交货截止时间一直在计时。{wake_air_instruction}"
 
 #. placeholders: {why}, {clock_text}, {wake_air_instruction}
 msgid ""
-"{why} It is {clock_text}. The order is served after 34 hours, your 70-hour "
-"cycle is fresh, and the delivery deadline kept "
+"{why} It is {clock_text}. The order is served after 34 hours, your weekly "
+"hours are reset, and the delivery deadline kept "
 "counting.{wake_air_instruction}"
 msgstr ""
-"{why}现在是{clock_text}。停驶令在34小时后服满，你的70小时周期已刷新，而送货截止时间一直在走。{wake_air_instructi"
+"{why}现在是{clock_text}。停运令在34小时后执行完毕，你的每周工时已重置，交货截止时间一直在计时。{wake_air_instructi"
 "on}"
 
 #. placeholders: {wake_air_instruction}
@@ -35524,6 +36353,11 @@ msgstr "拦停已经处理完。{summary}{outcome}{current}"
 msgid ""
 "Enter or Escape hands the truck to the relief driver and ends the run."
 msgstr "Enter或Escape把卡车交给替班司机，结束这趟行程。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid "{licence} disqualified for life"
+msgstr "{licence}被终身取消资格"
 
 msgid "CDL disqualified for life"
 msgstr "CDL被终身取消资格"
@@ -35563,10 +36397,32 @@ msgstr ""
 "保释金：{grouped}美元，声誉受到重创。{construction_zone_fine_clause}钉刺带让卡车多损坏了百分之{f}{booki"
 "ng}。"
 
+#. one sentence of a longer line
+msgid ""
+"Police laid spike strips across the lane after you kept driving with lights "
+"and siren behind you."
+msgstr "你在后面有警灯和警笛的情况下继续开，警察在车道上铺了破胎钉带。"
+
+#. placeholders: {grouped}, {construction_zone_fine_clause}, {f}, {booking}, {load_text}, {towed_to}
+msgid ""
+"Police laid spike strips across the lane after you kept driving with lights "
+"and siren behind you. Bond: {grouped} dollars, and a major reputation "
+"hit.{construction_zone_fine_clause} Spike strips added {f} percent truck "
+"damage{booking}. {load_text} You are released after booking. The truck was "
+"towed to {towed_to}."
+msgstr ""
+"你不顾身后的警灯和警笛继续开，警察在车道上铺了钉刺带。保释金：{grouped}美元，声誉受到重创。{construction_zone_fine_cl"
+"ause}钉刺带让卡车多损坏了百分之{f}{booking}。{load_text}登记后你被释放。卡车被拖到了{towed_to}。"
+
 #. placeholders: {towed_to}
 #. one sentence of a longer line
 msgid "The truck was towed to {towed_to}."
 msgstr "卡车被拖到了{towed_to}。"
+
+#. placeholders: {load_text}
+#. one sentence of a longer line
+msgid "{load_text} You are released after booking."
+msgstr "{load_text}登记后你被释放。"
 
 #. one sentence of a longer line
 msgid ""
@@ -35584,11 +36440,6 @@ msgid ""
 msgstr ""
 "你不顾身后的警灯和警笛继续开，警察在车道上铺了钉刺带。保释金：{grouped}美元，声誉受到重创。{construction_zone_fine_cl"
 "ause}钉刺带让卡车多损坏了百分之{f}{booking}。{load_text}登记后你被释放。卡车被拖到了{towed_to}。"
-
-#. placeholders: {load_text}
-#. one sentence of a longer line
-msgid "{load_text} You are released after booking."
-msgstr "{load_text}登记后你被释放。"
 
 msgid "No loaded trailer to lose, but the assignment is canceled."
 msgstr "没有满载的挂车可丢，但指派已取消。"
@@ -36166,8 +37017,8 @@ msgid ""
 "{target}, {ahead} ahead? {current}"
 msgstr "{title}你已经有一个在{where_}的计划停靠点。把你的计划改到前方{ahead}的{target}吗？{current}"
 
-msgid "Your cycle restarted."
-msgstr "你的周期已重置。"
+msgid "Your weekly hours reset."
+msgstr "你的每周工时已重置。"
 
 msgid "reason"
 msgstr "原因"
@@ -36395,6 +37246,14 @@ msgstr "{co_driver_name}开了{distance_text}"
 #. placeholders: {stop}
 msgid " and fueled at {stop}"
 msgstr " 并在{stop}加了油"
+
+#. one sentence of a longer line
+msgid "Police have the truck stopped."
+msgstr "警察拦停了卡车。"
+
+#. placeholders: {co_driver_name}
+msgid "{co_driver_name} needs you. Police have the truck stopped."
+msgstr "{co_driver_name}需要你。警察拦停了卡车。"
 
 #. placeholders: {co_driver_name}, {booth_name}
 msgid "{co_driver_name} cleared customs into Canada at {booth_name}."
@@ -37135,15 +37994,14 @@ msgstr "从暂停菜单选择在检查站睡觉，或者掉头。"
 
 #. placeholders: {waited_text}
 #. one sentence of a longer line
-msgid "You waited {waited_text}, and your duty window is nearly used up."
-msgstr "你已等待{waited_text}，14小时工作窗口即将用尽。"
+msgid "You waited {waited_text}, and your work day is nearly over."
+msgstr "你等了{waited_text}，你的工作日快结束了。"
 
 #. placeholders: {waited_text}
 msgid ""
-"You waited {waited_text}, and your duty window is nearly used up. The chain "
-"law still stands. Sleep at the chain control from the pause menu, or turn "
-"back."
-msgstr "你已等待{waited_text}，14小时工作窗口即将用尽。防滑链法规仍然生效。从暂停菜单选择在检查站睡觉，或者掉头。"
+"You waited {waited_text}, and your work day is nearly over. The chain law "
+"still stands. Sleep at the chain control from the pause menu, or turn back."
+msgstr "你等了{waited_text}，你的工作日快结束了。防滑链法规仍然有效。从暂停菜单选择在检查站睡觉，或者掉头。"
 
 #. one sentence of a longer line
 msgid "Sleep at the chain control from the pause menu."
@@ -37151,19 +38009,19 @@ msgstr "从暂停菜单选择在检查站睡觉。"
 
 #. placeholders: {waited_text}
 msgid ""
-"You waited {waited_text}, and your duty window is nearly used up. The chain "
-"law still stands. Sleep at the chain control from the pause menu."
-msgstr "你已等待{waited_text}，14小时工作窗口即将用尽。防滑链法规仍然生效。从暂停菜单选择在检查站睡觉。"
+"You waited {waited_text}, and your work day is nearly over. The chain law "
+"still stands. Sleep at the chain control from the pause menu."
+msgstr "你等了{waited_text}，你的工作日快结束了。防滑链法规仍然有效。从暂停菜单选择在检查站睡觉。"
 
 msgid ""
-"Your duty window is nearly used up. The chain law still stands. Sleep at "
-"the chain control from the pause menu, or turn back."
-msgstr "你的14小时工作窗口即将用尽。防滑链法规仍然生效。从暂停菜单选择在检查站睡觉，或者掉头。"
+"Your work day is nearly over. The chain law still stands. Sleep at the "
+"chain control from the pause menu, or turn back."
+msgstr "你的工作日快结束了。防滑链法规仍然有效。从暂停菜单选择在检查站睡觉，或者掉头。"
 
 msgid ""
-"Your duty window is nearly used up. The chain law still stands. Sleep at "
-"the chain control from the pause menu."
-msgstr "你的14小时工作窗口即将用尽。防滑链法规仍然生效。从暂停菜单选择在检查站睡觉。"
+"Your work day is nearly over. The chain law still stands. Sleep at the "
+"chain control from the pause menu."
+msgstr "你的工作日快结束了。防滑链法规仍然有效。从暂停菜单选择在检查站睡觉。"
 
 #. one sentence of a longer line
 msgid "Wait again, or turn back."
@@ -37421,6 +38279,12 @@ msgstr "回到公路上了。留意下一个开放的称重站。"
 
 #. placeholders: {reason}, {damage_pct}
 msgid ""
+"A police officer in this {reason} saw visible truck damage at {damage_pct} "
+"percent and ordered a roadside safety inspection."
+msgstr "这段{reason}上的一位警察看到卡车有明显损坏，损坏百分之{damage_pct}，下令做路边安全检查。"
+
+#. placeholders: {reason}, {damage_pct}
+msgid ""
 "A trooper in this {reason} saw visible truck damage at {damage_pct} percent "
 "and ordered a roadside safety inspection."
 msgstr "这段{reason}上的一位州警看到卡车有明显损坏，损坏百分之{damage_pct}，下令做路边安全检查。"
@@ -37455,9 +38319,14 @@ msgid "Pulling over to the shoulder."
 msgstr "正靠边停到路肩上。"
 
 msgid ""
-"US hours rules: 11 hours of driving in a 14-hour window, and a 30-minute "
+"US hours rules: 11 hours of driving in a 14-hour work day, and a 30-minute "
 "break after 8 hours of driving."
-msgstr "美国工时规则：14小时时段内驾驶11小时，驾驶满8小时后须有30分钟中途休息。"
+msgstr "美国工时规则：14小时工作日内可驾驶11小时，驾驶8小时后需要30分钟休息。"
+
+msgid ""
+"US hours rules: 11 hours of driving, then a 10-hour rest, and a 30-minute "
+"break after 8 hours of driving."
+msgstr "美国工时规则：驾驶11小时，然后休息10小时，驾驶8小时后需要30分钟休息。"
 
 msgid ""
 "Alaska hours rules: 15 hours of driving and 20 on duty, with no 30-minute "
@@ -37465,14 +38334,25 @@ msgid ""
 msgstr "Alaska工时规则：驾驶15小时、当班20小时，不要求30分钟中途休息。"
 
 msgid ""
-"Canadian hours rules: 13 hours of driving and 14 on duty in a 16-hour "
-"window."
-msgstr "加拿大工时规则：16小时时段内驾驶13小时、当班14小时。"
+"Alaska hours rules: 15 hours of driving, then a 10-hour rest, with no "
+"30-minute break."
+msgstr "阿拉斯加工时规则：驾驶15小时，然后休息10小时，不需要30分钟休息。"
+
+msgid ""
+"Canadian hours rules: 13 hours of driving and 14 on duty in a 16-hour work "
+"day."
+msgstr "加拿大工时规则：16小时工作日内驾驶13小时、当班14小时。"
+
+msgid "Canadian hours rules: 13 hours of driving, then an 8-hour rest."
+msgstr "加拿大工时规则：驾驶13小时，然后休息8小时。"
 
 msgid ""
 "North of 60 hours rules: 15 hours of driving and 18 on duty in a 20-hour "
-"window."
-msgstr "北纬60度以北的工时规则：20小时时段内驾驶15小时、当班18小时。"
+"work day."
+msgstr "北纬60度以北工时规则：20小时工作日内驾驶15小时、当班18小时。"
+
+msgid "North of 60 hours rules: 15 hours of driving, then an 8-hour rest."
+msgstr "北纬60度以北工时规则：驾驶15小时，然后休息8小时。"
 
 msgid ""
 "Past 75 kilometers of personal use in Canada. The rest of this road trip "
@@ -38078,6 +38958,20 @@ msgstr "已恢复控制。"
 msgid "Back under control. Damage {damage} percent."
 msgstr "已恢复控制。损伤{damage}%。"
 
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid ""
+"A second major offence disqualifies your {licence} for life, and this "
+"career will not drive again."
+msgstr "第二次重大违法会终身取消你的{licence}资格，这段职业生涯再也不能开车了。"
+
+# {licence} is "Class 1 licence" or "AZ licence". Both names must take the same gender and article.
+#. placeholders: {licence}
+msgid ""
+"It is a criminal offence, it cancels this load, and it disqualifies your "
+"{licence} for a year."
+msgstr "这是刑事犯罪，会取消这单货物，并取消你的{licence}资格一年。"
+
 msgid ""
 "A second major offense disqualifies your CDL for life, and this career will "
 "not drive again."
@@ -38124,6 +39018,11 @@ msgstr "未停车警告。打转向灯，停到路肩。"
 
 msgid "Failure-to-stop stop"
 msgstr "拒不停车拦停"
+
+msgid ""
+"Police boxed you in and stopped the truck. Failing to pull over promptly "
+"for an officer is a serious violation."
+msgstr "警察把你围住，逼停了卡车。没有及时为警官靠边停车属于严重违规。"
 
 msgid ""
 "Troopers boxed you in and stopped the truck. Failing to pull over promptly "
@@ -39425,12 +40324,12 @@ msgid ""
 "On the last stretch to a facility, rest stop or open weigh station, it "
 "works the throttle and brakes: up to 12 miles per hour, a slow creep for "
 "the last 200 feet, then a stop. It never picks an exit, enters a yard or "
-"docks. In a chain-law area it also stops to put chains on, about 30 minutes "
-"on duty, and to take them off, about 10. It never buys chains. Realistic "
+"docks. In a chain-law area it also stops to put chains on, about 30 "
+"minutes, and to take them off, about 10. It never buys chains. Realistic "
 "leaves it off. Balanced and All assists turn it on."
 msgstr ""
-"在通往厂区、休息区或开放称重站的最后一段，它操作油门和刹车：最高每小时12英里，最后200英尺缓慢前行，然后停车。它从不选择出口、不进场院、不靠码头。在"
-"链条管制区域，它还会停车装链条，约30分钟值班时间，拆链条约10分钟。它从不买链条。写实档保持关闭。均衡和全部辅助会开启它。"
+"在驶向设施、休息站或开放的地磅站的最后一段路上，它会控制油门和刹车：最高每小时12英里，最后200英尺缓慢挪动，然后停车。它从不选择出口、驶入场站或靠台"
+"。在防滑链法规区域，它还会停车安装防滑链，约30分钟，以及拆下防滑链，约10分钟。它从不购买防滑链。写实设为关闭。均衡和全部辅助设为开启。"
 
 msgid "Curve assistance"
 msgstr "弯道辅助"
@@ -39782,11 +40681,12 @@ msgid "Hours of service: {hos_label}"
 msgstr "驾驶工时：{hos_label}"
 
 msgid ""
-"Relaxed: 11-hour drive limit, 30-minute break, and 10-hour sleep reset (8 "
-"in Canada), with lighter fines, fewer inspections, and no 14-hour shift "
-"window or weekly cap. Realistic: full 11-hour drive, 14-hour shift window, "
-"30-minute break, and 70-hour 8-day cycle."
+"Relaxed: a daily driving limit, a 30-minute break and a nightly rest. Fines "
+"are lighter and inspections fewer. Realistic adds the work day and weekly "
+"hours, which a 34-hour restart resets. The limits follow the country you "
+"are driving in."
 msgstr ""
+"轻松：每日驾驶上限、30分钟休息和夜间休息。罚款更轻，检查更少。写实再加上工作日和每周工时，34小时重置可将其清零。这些限制按你所在的国家执行。"
 
 #. placeholders: {road_hazards_label}
 msgid "Road hazards: {road_hazards_label}"
@@ -41785,22 +42685,24 @@ msgstr "{control_hos_break}读出中途休息什么时候到期。"
 #. placeholders: {control_hos_drive}
 #. one sentence of a longer line
 msgid ""
-"{control_hos_drive} reads what ends the shift and reachable legal rest."
-msgstr "{control_hos_drive}读出什么会结束这一班，以及能到达的合法休息地点。"
+"{control_hos_drive} reads what ends your shift, what clears it, and the "
+"rest stops you can reach."
+msgstr "{control_hos_drive}读出什么会结束你的班次、什么能解除它，以及你能到达的休息站。"
 
 #. placeholders: {control_hos_wheel}
 #. one sentence of a longer line
-msgid "{control_hos_wheel} speaks time at the wheel and on duty."
-msgstr "{control_hos_wheel}说出已驾驶时间和当班时间。"
+msgid ""
+"{control_hos_wheel} reads how long you have driven since your last rest."
+msgstr "{control_hos_wheel}读出上次休息后你已驾驶多久。"
 
 #. placeholders: {control_hos_wheel}, {control_hos_break}, {control_hos_drive}
 msgid ""
-"{control_hos_wheel} speaks time at the wheel and on duty. "
+"{control_hos_wheel} reads how long you have driven since your last rest. "
 "{control_hos_break} reads when the break is due. {control_hos_drive} reads "
-"what ends the shift and reachable legal rest."
+"what ends your shift, what clears it, and the rest stops you can reach."
 msgstr ""
-"{control_hos_wheel}说出已驾驶时间和当班时间。{control_hos_break}读出中途休息什么时候到期。{control_hos"
-"_drive}读出什么会结束这一班，以及能到达的合法休息地点。"
+"{control_hos_wheel}读出上次休息后你已驾驶多久。{control_hos_break}读出何时需要休息。{control_hos_dr"
+"ive}读出什么会结束你的班次、什么能解除它，以及你能到达的休息站。"
 
 #. one sentence of a longer line
 msgid "A planned stop changes the distance to that stop."
@@ -42265,25 +43167,33 @@ msgid "Hours, fatigue, and rest stops"
 msgstr "工时、疲劳和休息停靠点"
 
 msgid ""
-"The hours clock permits eleven driving hours after ten hours off, inside a "
-"fourteen-hour duty window. A thirty-minute break is due after eight "
-"cumulative driving hours."
-msgstr "工时时钟规定，休息10小时后可以驾驶11小时，并且要在14小时的当班时段内。累计驾驶8小时后，需要一次30分钟的中途休息。"
-
-msgid ""
-"Any thirty minutes in a row without driving count as that break, including "
-"loading or inspection. They do not necessarily reset the duty window."
-msgstr "任何连续三十分钟不驾驶，包括装货或检查，都算作这次休息。它不一定会重置当班时段。"
-
-msgid ""
-"Realistic and Relaxed hours use the same limits. Relaxed brings lighter "
-"fines, fewer inspections, and rare road hazards. A warning comes before "
-"each limit: at one hour left on Relaxed pacing and two hours on Standard. "
-"Real time warns at two hours, one hour and thirty minutes. No warning comes "
-"for a limit you will not reach before the trip ends."
+"Hours of service limit your driving. On Relaxed, the default, you may drive "
+"11 hours after a 10-hour rest. A 30-minute break is due after 8 hours of "
+"driving. Canada and Alaska have their own numbers, and the game says them "
+"when you cross."
 msgstr ""
-"真实和轻松工时使用相同的上限。轻松带来更轻的罚款、更少的检查和少见的道路危险。每个上限前都会有警告：轻松驾驶模式下提前一小时，标准下提前两小时。真实时间"
-"会在提前两小时、一小时和三十分钟时警告。行程结束前到不了的上限不会警告。"
+"驾驶工时限制你的驾驶。默认的轻松模式下，休息10小时后可驾驶11小时。驾驶8小时后需要30分钟休息。加拿大和阿拉斯加有各自的数字，越境时游戏会播报。"
+
+msgid ""
+"Any 30 minutes in a row away from the wheel count as that break, including "
+"loading or an inspection."
+msgstr "离开方向盘连续30分钟都算作这次休息，包括装货或检查。"
+
+msgid ""
+"Realistic adds two limits. Your work day ends 14 hours after your last "
+"rest, however much of it you drove. Weekly hours allow 70 hours of work in "
+"8 days, and a 34-hour restart resets them."
+msgstr "写实再加两项限制。你的工作日在上次休息后14小时结束，无论其中驾驶了多久。每周工时允许8天内工作70小时，34小时重置可将其清零。"
+
+msgid ""
+"Relaxed also brings lighter fines, fewer inspections, and rare road "
+"hazards. A warning comes before each limit: at one hour left on Relaxed "
+"pacing and two hours on Standard. Real time warns at two hours, one hour "
+"and thirty minutes. No warning comes for a limit you will not reach before "
+"the trip ends."
+msgstr ""
+"轻松模式还带来更轻的罚款、更少的检查和罕见的道路危险。每项限制到来前都会警告：轻松节奏下剩1小时时，标准节奏下剩2小时时。实时节奏在剩2小时、1小时和3"
+"0分钟时警告。行程结束前不会达到的限制不发出警告。"
 
 #. one sentence of a longer line
 msgid "Check again as traffic or weather changes."
@@ -42292,40 +43202,41 @@ msgstr "车流或天气变化时再查一次。"
 #. placeholders: {control_hos_wheel}, {control_hos_break}, {control_hos_drive}
 #. one sentence of a longer line
 msgid ""
-"{control_hos_wheel} reads time used, {control_hos_break} the break, and "
-"{control_hos_drive} the shift limits and reachable rest."
+"{control_hos_wheel} reads time driven, {control_hos_break} the break, and "
+"{control_hos_drive} what ends your shift and the rest you can reach."
 msgstr ""
-"{control_hos_wheel}读出已用时间，{control_hos_break}读出中途休息，{control_hos_drive}读出这一班"
-"的限制和能到达的休息地点。"
+"{control_hos_wheel}读出已驾驶时间，{control_hos_break}读出休息，{control_hos_drive}读出什么会结"
+"束你的班次以及你能到达的休息地点。"
 
 #. placeholders: {control_hos_wheel}, {control_hos_break}, {control_hos_drive}
 msgid ""
-"{control_hos_wheel} reads time used, {control_hos_break} the break, and "
-"{control_hos_drive} the shift limits and reachable rest. Check again as "
-"traffic or weather changes."
+"{control_hos_wheel} reads time driven, {control_hos_break} the break, and "
+"{control_hos_drive} what ends your shift and the rest you can reach. Check "
+"again as traffic or weather changes."
 msgstr ""
-"{control_hos_wheel}读出已用时间，{control_hos_break}读出中途休息，{control_hos_drive}读出这一班"
-"的限制和能到达的休息地点。车流或天气变化时再查一次。"
+"{control_hos_wheel}读出已驾驶时间，{control_hos_break}读出休息，{control_hos_drive}读出什么会结"
+"束你的班次以及你能到达的休息地点。交通或天气变化时再查一次。"
 
 msgid ""
-"Ten-hour sleep is the simplest reset. Sleeper parking also offers 2, 3, 7 "
-"or 8 hours. Pair 8 with 2, or 7 with 3, for a split rest. The long part "
-"pauses the duty window. The short part does not, until the pair is done."
+"A 10-hour sleep is the simplest reset. Sleeper parking also offers 2, 3, 7 "
+"or 8 hours. Pair 8 with 2, or 7 with 3, for a split rest. Under Realistic "
+"the long part pauses your work day, and the short part does not until the "
+"pair is done."
 msgstr ""
-"睡十小时是最简单的重置。带卧铺的停车场还提供 2、3、7 或 8 小时。8 配 2，或 7 配 "
-"3，构成分段休息。较长的部分会暂停当班时段。较短的部分不会，直到配对完成。"
+"睡10小时是最简单的重置。卧铺停车还可选2、3、7或8小时。8配2，或7配3，组成分段休息。写实模式下，较长的部分会暂停你的工作日，较短的部分在配对完成"
+"前不会。"
 
-msgid "A nap that is not part of a split leaves the duty window running."
-msgstr "不属于分段休息的小睡会让当班时段继续计时。"
+msgid "A nap that is not part of a split does not reset your hours."
+msgstr "不属于分段休息的小睡不会重置你的工时。"
 
 msgid ""
-"Fatigue rises faster at night and reduces reaction time. On-duty time at a "
-"stop, such as fueling, a dock or an inspection, builds it at a third of the "
+"Fatigue rises faster at night and reduces reaction time. Work at a stop, "
+"such as fueling, a dock or an inspection, builds it at a third of the "
 "driving rate. Respond to nod-off warnings by steering or braking. Repeated "
 "misses can force you off the road."
 msgstr ""
-"夜间疲劳增长更快，反应也会变慢。在停靠点加油、装卸或检查等当班时间，疲劳增长速度是驾驶时的3分之1。收到打盹警告时，转向或刹车回应。连续未回应可能迫使你"
-"驶离道路。"
+"疲劳在夜间上升更快，会降低反应速度。在停靠点工作，比如加油、装卸或检查，疲劳增长速度是驾驶时的三分之一。出现打瞌睡警告时，要转向或刹车回应。多次错过可能"
+"让你被迫驶离道路。"
 
 msgid ""
 "Job details and the departure line say how many hours of a run fall at "
@@ -42395,8 +43306,8 @@ msgstr "会过去10小时，休息效果差，还可能吃停车罚单或受到�
 
 msgid ""
 "The deadline keeps running during all rest. Logbook at the terminal and the "
-"ELD app show your duty time and limits."
-msgstr "截止时间在所有休息期间都会继续走。场站的“驾驶日志”和ELD应用显示你的当班时间和各项限制。"
+"ELD app show your hours and limits."
+msgstr "截止时间在所有休息期间都会继续走。场站的“驾驶日志”和ELD应用显示你的工时和各项限制。"
 
 msgid "Career, equipment, and money"
 msgstr "职业生涯、设备和钱"
@@ -42529,11 +43440,11 @@ msgstr ""
 "Wyoming接受雪地轮胎。安装区前会有标志说明要求。"
 
 msgid ""
-"Chain work uses on-duty time and adds fatigue, especially at night. Keep "
-"under chain speed, 30 miles per hour or 48 kilometers per hour, and remove "
-"chains on a bare road before they break."
+"Chain work takes time and adds fatigue, especially at night. Keep under "
+"chain speed, 30 miles per hour or 48 kilometers per hour, and remove chains "
+"on a bare road before they break."
 msgstr ""
-"安装和维护防滑链会占用当班时间并增加疲劳，夜间尤其如此。安装后车速不得超过每小时30英里或每小时48公里；驶上无冰雪路面后应及时拆除，以免断裂。"
+"安装和维护防滑链需要时间并增加疲劳，夜间尤其如此。安装后车速不得超过每小时30英里或每小时48公里；驶上无冰雪路面后应及时拆除，以免断裂。"
 
 msgid ""
 "Worn tires and strong engine braking make slippery roads harder to control. "
@@ -43633,10 +44544,10 @@ msgstr "在“卡车”下，“燃油”读出燃油和续航里程。"
 
 msgid ""
 "Under Hours and clock, Clock reads the clock, deadline, and nearest hours "
-"limit. Time at the wheel adds time on duty. What ends this shift adds "
-"reachable legal rest."
+"limit. Time at the wheel reads how long you have driven since your last "
+"rest. What ends this shift adds the rest stops you can reach."
 msgstr ""
-"在“工时与时钟”下，“时钟”读出时间、截止时间和最近的工时上限。“已驾驶时间”还会加上当班时间。“什么会结束这个班次”还会加上能到达的合法休息。"
+"在工时与时钟下，时钟读出时间、截止时间和最近的工时限制。已驾驶时间读出上次休息后你已驾驶多久。什么会结束这个班次还会读出你能到达的休息站。"
 
 msgid ""
 "Tap with two fingers to stop the driving event voice. Flick down with two "
@@ -47340,6 +48251,790 @@ msgstr "{count}厘米"
 
 msgid "{count} centimeter"
 msgstr "{count}厘米"
+
+#~ msgid ""
+#~ "A set of doubles adds {doubles_hook_extra_min} minutes on duty: a second "
+#~ "hook-up and a walk-around of both trailers and the converter dolly."
+#~ msgstr "一组双挂车会多出{doubles_hook_extra_min}分钟当班时间：多一次挂接，再绕两节挂车和转换台车检查一圈。"
+
+#~ msgid ""
+#~ "Breaking the set adds about {doubles_break_extra_min} minutes on duty: drop "
+#~ "the rear trailer, park the converter dolly, then drop the lead trailer."
+#~ msgstr "拆开双挂车大约多出{doubles_break_extra_min}分钟当班时间：先甩下后挂车，停好转换台车，再甩下前挂车。"
+
+#~ msgid ""
+#~ "Doubles: drop the rear trailer, park the converter dolly, drop the lead, "
+#~ "{doubles_break_extra_min} extra minutes on duty"
+#~ msgstr "双挂车：甩下后挂车，停好转换台车，甩下前挂车，多{doubles_break_extra_min}分钟当班时间"
+
+#~ msgid "Hours enforcement off."
+#~ msgstr "驾驶工时执法已关闭。"
+
+#~ msgid ""
+#~ "Take 36 hours off to restart your cycle, or wait for hours to age off your "
+#~ "7-day ledger."
+#~ msgstr "连续休息36小时来重置周期，或者等工时从7天记录中逐渐过期。"
+
+#~ msgid "Take 8 hours off at a rest stop to reset."
+#~ msgstr "在停靠点休息8小时来重置。"
+
+#~ msgid ""
+#~ "Take a 34-hour restart, or wait for hours to age off your 8-day ledger."
+#~ msgstr "完成34小时重置，或者等工时从8天记录中逐渐过期。"
+
+#~ msgid "Sleep 10 hours at a rest stop to reset."
+#~ msgstr "找个停靠点睡满10小时来重置。"
+
+#~ msgid "out of driving time for this shift"
+#~ msgstr "本班次的驾驶时间已用完"
+
+#~ msgid "Out of driving time for this shift."
+#~ msgstr "本班次的驾驶时间已用完。"
+
+#~ msgid "Your duty window has closed."
+#~ msgstr "你的当班时段已经结束。"
+
+#~ msgid "past your duty window"
+#~ msgstr "已超出当班时段"
+
+#~ msgid "past your on-duty limit"
+#~ msgstr "已超出当班上限"
+
+#~ msgid "Your on-duty limit has been reached."
+#~ msgstr "你的当班上限已到。"
+
+#~ msgid "past your driving limit"
+#~ msgstr "已超出驾驶上限"
+
+#~ msgid "Your driving limit has been reached."
+#~ msgstr "你的驾驶上限已到。"
+
+#~ msgid "past your shift limit"
+#~ msgstr "已超出班次上限"
+
+#~ msgid "Your shift limit has been reached."
+#~ msgstr "你的班次上限已到。"
+
+#~ msgid "Your 70-hour cycle is used up."
+#~ msgstr "你的70小时周期已用完。"
+
+#~ msgid "out of cycle hours"
+#~ msgstr "周期工时已用完"
+
+#~ msgid "Your 80-hour cycle is used up."
+#~ msgstr "你的80小时周期已用完。"
+
+#~ msgid "Your 70-hour Canadian cycle is used up."
+#~ msgstr "你的70小时加拿大周期已用完。"
+
+#~ msgid "Your 80-hour Canadian cycle is used up."
+#~ msgstr "你的80小时加拿大周期已用完。"
+
+#~ msgid "Your break is overdue."
+#~ msgstr "你的中途休息已经逾期。"
+
+#~ msgid "past your break limit"
+#~ msgstr "已超出中途休息时限"
+
+#~ msgid "past your hours limit"
+#~ msgstr "已超出工时上限"
+
+#~ msgid "Your hours limit has been reached."
+#~ msgstr "你的工时上限已到。"
+
+#~ msgid "your 14-hour duty window had expired"
+#~ msgstr "你的14小时当班时段已经过期"
+
+#~ msgid "you had used up your 70-hour cycle"
+#~ msgstr "你的70小时周期已经用完"
+
+#~ msgid "you had used up your 80-hour cycle"
+#~ msgstr "你的80小时周期已经用完"
+
+#~ msgid "{duration_text} of driving and {duration_text2} on duty left."
+#~ msgstr "驾驶还剩{duration_text}，当班还剩{duration_text2}。"
+
+#~ msgid "Hours of service: 30-minute break overdue."
+#~ msgstr "驾驶工时：30分钟中途休息已经逾期。"
+
+#~ msgid ""
+#~ "Hours of service: your 70-hour cycle is used up. Take a 34-hour restart, or "
+#~ "wait for hours to age off your 8-day ledger."
+#~ msgstr "驾驶工时：你的70小时周期已用完。完成34小时重置，或者等工时从8天记录中逐渐过期。"
+
+#~ msgid ""
+#~ "Hours of service: past your limit. Sleep 10 hours at a rest stop to reset."
+#~ msgstr "驾驶工时：已超出上限。在停靠点睡满10小时来重置。"
+
+#~ msgid "ELD status driving."
+#~ msgstr "ELD 状态：驾驶中。"
+
+#~ msgid "ELD status on duty not driving."
+#~ msgstr "ELD 状态：当班，未驾驶。"
+
+#~ msgid "ELD status off duty."
+#~ msgstr "ELD 状态：下班。"
+
+#~ msgid "ELD status sleeper berth."
+#~ msgstr "ELD 状态：卧铺。"
+
+#~ msgid "ELD status {replace}."
+#~ msgstr "ELD 状态：{replace}。"
+
+#~ msgid ""
+#~ "Hours of service: {duration_text} of driving left, {duration_text2} left in "
+#~ "the duty window."
+#~ msgstr "驾驶工时：剩余驾驶时间{duration_text}，14小时当班时段剩余{duration_text2}。"
+
+#~ msgid ""
+#~ "Hours of service: {duration_text} of driving left, 30-minute break due in "
+#~ "{duration_text2}, {duration_text3} left in the duty window."
+#~ msgstr ""
+#~ "驾驶工时：剩余驾驶时间{duration_text}，再过{duration_text2}须进行30分钟中途休息，14小时当班时段剩余{duration"
+#~ "_text3}。"
+
+#~ msgid "Cycle: {duration_text} of 70 hours used, {duration_text2} left."
+#~ msgstr "周期：70小时中已用{duration_text}，剩余{duration_text2}。"
+
+#~ msgid "your 80-hour cycle is used up"
+#~ msgstr "你的80小时周期已用完"
+
+#~ msgid "your 70-hour Canadian cycle is used up"
+#~ msgstr "你的70小时加拿大周期已用完"
+
+#~ msgid "your 80-hour Canadian cycle is used up"
+#~ msgstr "你的80小时加拿大周期已用完"
+
+#~ msgid "Hours of service: {cycle_text}."
+#~ msgstr "驾驶工时：{cycle_text}。"
+
+#~ msgid "Hours of service: past your limit."
+#~ msgstr "驾驶工时：已超出上限。"
+
+#~ msgid "Hours of service: past your limit. {advice}"
+#~ msgstr "驾驶工时：已超出上限。{advice}"
+
+#~ msgid ""
+#~ "Alaska hours rules. {duration_text} of driving and {duration_text2} on duty "
+#~ "left."
+#~ msgstr "Alaska工时规则。驾驶还剩{duration_text}，当班还剩{duration_text2}。"
+
+#~ msgid ""
+#~ "Canadian hours rules. {duration_text} of driving, {duration_text2} on duty, "
+#~ "and {duration_text3} of shift left."
+#~ msgstr ""
+#~ "加拿大工时规则。驾驶还剩{duration_text}，当班还剩{duration_text2}，班次还剩{duration_text3}。"
+
+#~ msgid ""
+#~ "{duration_text} of driving, {duration_text2} on duty, and {duration_text3} "
+#~ "of shift left."
+#~ msgstr "驾驶还剩{duration_text}，当班还剩{duration_text2}，班次还剩{duration_text3}。"
+
+#~ msgid ""
+#~ "North of 60 hours rules. {duration_text} of driving, {duration_text2} on "
+#~ "duty, and {duration_text3} of shift left."
+#~ msgstr ""
+#~ "北纬60度以北的工时规则。驾驶还剩{duration_text}，当班还剩{duration_text2}，班次还剩{duration_text3}。"
+
+#~ msgid ""
+#~ " Cycle: {duration_text} used of {duration_text2}, {duration_text3} left."
+#~ msgstr " 周期：{duration_text2}中已用{duration_text}，剩余{duration_text3}。"
+
+#~ msgid "Driving left: {duration_text}."
+#~ msgstr "剩余驾驶时间：{duration_text}。"
+
+#~ msgid "30-minute break due in {duration_text}."
+#~ msgstr "30 分钟休息时间为 {duration_text}。"
+
+#~ msgid "Duty window left: {duration_text}."
+#~ msgstr "当班时段剩余：{duration_text}。"
+
+#~ msgid "Duty window closes in {duration_text}."
+#~ msgstr "当班时段{duration_text}后结束。"
+
+#~ msgid "Out of hours."
+#~ msgstr "工时已用完。"
+
+#~ msgid "At the wheel: no driving yet"
+#~ msgstr "已驾驶时间：还没开车"
+
+#~ msgid "At the wheel {driven}"
+#~ msgstr "已驾驶时间{driven}"
+
+#~ msgid "no driving yet"
+#~ msgstr "还没开车"
+
+#~ msgid "{driven} driving"
+#~ msgstr "驾驶{driven}"
+
+#~ msgid "At the wheel so far: {spent}, {duration_text} on duty this shift"
+#~ msgstr "目前已驾驶时间：{spent}，本班次当班{duration_text}"
+
+#~ msgid "nothing yet"
+#~ msgstr "还没有什么"
+
+#~ msgid "Driven {spent}."
+#~ msgstr "已驾驶{spent}。"
+
+#~ msgid "Driven {spent}. On duty {duration_text}"
+#~ msgstr "已驾驶{spent}。已当班{duration_text}。"
+
+#~ msgid "On duty {duration_text}"
+#~ msgstr "值班 {duration_text}"
+
+#~ msgid "Your 30-minute break is overdue."
+#~ msgstr "你的30分钟中途休息已经逾期。"
+
+#~ msgid "Break: none required."
+#~ msgstr "中途休息：无需。"
+
+#~ msgid "Break: none required. {ENFORCEMENT_OFF}"
+#~ msgstr "中途休息：无需。{ENFORCEMENT_OFF}"
+
+#~ msgid "No 30-minute break is required."
+#~ msgstr "不需要30分钟中途休息。"
+
+#~ msgid "No 30-minute break is required. {shift_over} {reset_advice}"
+#~ msgstr "不需要30分钟中途休息。{shift_over} {reset_advice}"
+
+#~ msgid "Break overdue"
+#~ msgstr "中途休息已逾期"
+
+#~ msgid " Take a 30 minute break at a rest stop."
+#~ msgstr " 在停靠点进行30分钟中途休息。"
+
+#~ msgid "30-minute break due in {duration_text}{else}"
+#~ msgstr "30 分钟休息时间为 {duration_text}{else}"
+
+#~ msgid " of driving"
+#~ msgstr "驾驶时间"
+
+#~ msgid ", duty window {duration_text}"
+#~ msgstr "，当班时段{duration_text}"
+
+#~ msgid "duty window {duration_text}"
+#~ msgstr "当班时段 {duration_text}"
+
+#~ msgid ", {duration_text} left in the duty window"
+#~ msgstr ", {duration_text} 留在 14 小时窗口内"
+
+#~ msgid "{duration_text} left in the duty window"
+#~ msgstr "{duration_text} 留在 14 小时窗口内"
+
+#~ msgid "{answer}, but you are {shift_over}."
+#~ msgstr "{answer}，但你{shift_over}。"
+
+#~ msgid "{answer}, but you are {shift_over}. {reset_advice}"
+#~ msgstr "{answer}，但你{shift_over}。{reset_advice}"
+
+#~ msgid "Driving time left: no limit{else}"
+#~ msgstr "剩余驾驶时间：不限{else}"
+
+#~ msgid ", and no duty window"
+#~ msgstr "，也没有当班时段限制"
+
+#~ msgid "and no duty window"
+#~ msgstr "且没有当班时段"
+
+#~ msgid "Driving time left: {duration_text}"
+#~ msgstr "剩余驾驶时间：{duration_text}"
+
+#~ msgid "On-duty time left: {duration_text}"
+#~ msgstr "当班时间剩余：{duration_text}"
+
+#~ msgid "Shift time left: {duration_text}"
+#~ msgstr "班次时间剩余：{duration_text}"
+
+#~ msgid ", break overdue"
+#~ msgstr "，中途休息已逾期"
+
+#~ msgid ". Your 30-minute break is overdue and comes first"
+#~ msgstr "。你的30分钟中途休息已逾期，要先休息"
+
+#~ msgid "Duty window closes in {duration_text}"
+#~ msgstr "当班时段{duration_text}后结束"
+
+#~ msgid "Duty window {duration_text}, {drive_text}"
+#~ msgstr "当班时段{duration_text}，{drive_text}"
+
+#~ msgid "{drive_text}, duty window {duration_text}"
+#~ msgstr "{drive_text}，当班时段{duration_text}"
+
+#~ msgid "your Alaska driving limit runs out"
+#~ msgstr "你的Alaska驾驶上限将用完"
+
+#~ msgid "your 20-hour on-duty limit runs out"
+#~ msgstr "你的20小时当班上限将用完"
+
+#~ msgid "your 80-hour cycle runs out"
+#~ msgstr "你的80小时周期将用完"
+
+#~ msgid "80-hour cycle"
+#~ msgstr "80小时周期"
+
+#~ msgid "your Canadian driving limit runs out"
+#~ msgstr "你的加拿大驾驶上限将用完"
+
+#~ msgid "your Canadian on-duty limit runs out"
+#~ msgstr "你的加拿大当班上限将用完"
+
+#~ msgid "your 70-hour Canadian cycle runs out"
+#~ msgstr "你的70小时加拿大周期将用完"
+
+#~ msgid "70-hour Canadian cycle"
+#~ msgstr "70小时加拿大周期"
+
+#~ msgid "your 80-hour Canadian cycle runs out"
+#~ msgstr "你的80小时加拿大周期将用完"
+
+#~ msgid "80-hour Canadian cycle"
+#~ msgstr "80小时加拿大周期"
+
+#~ msgid "driving limit"
+#~ msgstr "驾驶上限"
+
+#~ msgid "on-duty limit"
+#~ msgstr "当班上限"
+
+#~ msgid "your shift reaches 16 hours after your last 8 hours off"
+#~ msgstr "自上次休息8小时起，你的班次满16小时"
+
+#~ msgid "your shift reaches 20 hours after your last 8 hours off"
+#~ msgstr "自上次休息8小时起，你的班次满20小时"
+
+#~ msgid "shift limit"
+#~ msgstr "班次上限"
+
+#~ msgid " You would arrive before {nearest}."
+#~ msgstr " 你会在{nearest}之前到达。"
+
+#~ msgid ""
+#~ " Your {nearest} comes about {duration_text} before you would reach it."
+#~ msgstr " 你的{nearest}会比你到达的时间早约{duration_text}出现。"
+
+#~ msgid "your driving time for this shift runs out"
+#~ msgstr "你本班次的驾驶时间用完"
+
+#~ msgid "your duty window closes"
+#~ msgstr "你的当班时段结束"
+
+#~ msgid "your 70-hour cycle runs out"
+#~ msgstr "你的70小时周期将用完"
+
+#~ msgid " You would arrive before {phrase}."
+#~ msgstr " 你会在{phrase}之前到达。"
+
+#~ msgid "driving-time limit"
+#~ msgstr "驾驶时间上限"
+
+#~ msgid "duty window"
+#~ msgstr "当班时段"
+
+#~ msgid "70-hour cycle"
+#~ msgstr "70小时周期"
+
+#~ msgid ""
+#~ " Your {limit_name} comes about {duration_text} before you would reach it."
+#~ msgstr " 你的{limit_name}会在你到达之前大约{duration_text}到来。"
+
+#~ msgid ""
+#~ "Split rest started: 2 more hours off duty or in the sleeper finish it."
+#~ msgstr "卧铺分段休息尚未配对：还需离岗或在卧铺休息2小时。"
+
+#~ msgid ""
+#~ "Split rest started: 3 more hours off duty or in the sleeper finish it."
+#~ msgstr "卧铺分段休息尚未配对：还需离岗或在卧铺休息3小时。"
+
+#~ msgid ""
+#~ "A real bed, paid from your own pocket. A fresh cycle and fresh hours of "
+#~ "service. Sleep takes off 8 points of fatigue an hour. Clock and deadline "
+#~ "advance {span}."
+#~ msgstr "睡真正的床，自掏腰包。全新的周期和全新的工时。睡眠每小时消除8点疲劳。时钟和截止时间前进{span}。"
+
+#~ msgid "2 hours"
+#~ msgstr "2小时"
+
+#~ msgid "30 minutes"
+#~ msgstr "30分钟"
+
+#~ msgid "Driving on risks fines at inspections."
+#~ msgstr "继续开车，检查时可能被罚款。"
+
+#~ msgid "Hours of service violation: {due}."
+#~ msgstr "驾驶工时违规：{due}。"
+
+#~ msgid ""
+#~ "Hours of service violation: {due}. Driving on risks fines at inspections."
+#~ msgstr "驾驶工时违规：{due}。继续开车，检查时可能被罚款。"
+
+#~ msgid "Hours of service: {phrase} until {due}."
+#~ msgstr "驾驶工时：再过{phrase}，{due}。"
+
+#~ msgid " Cycle clock reset."
+#~ msgstr " 周期时钟已重置。"
+
+#~ msgid ""
+#~ "A pre-trip walk-around: what a roadside inspector would find on the "
+#~ "tractor. {f} minutes on duty."
+#~ msgstr "出车前绕车检查：查看路检员会在牵引车上发现的问题。计入当班时间{f}分钟。"
+
+#~ msgid "{f} minutes on duty."
+#~ msgstr "值班{f}分钟。"
+
+#~ msgid ""
+#~ "Doubles: two hook-ups and a walk-around of both trailers and the dolly, {f} "
+#~ "extra minutes on duty"
+#~ msgstr "双挂车：两次挂接，再绕两节挂车和台车检查一圈，多{f}分钟当班时间"
+
+#~ msgid "Break overdue."
+#~ msgstr "中途休息已逾期。"
+
+#~ msgid "30-minute break due in {left}."
+#~ msgstr "30 分钟休息时间为 {left}。"
+
+#~ msgid "Driving time left: {left}."
+#~ msgstr "剩余驾驶时间：{left}。"
+
+#~ msgid "Shift time left: {left}."
+#~ msgstr "班次时间剩余：{left}。"
+
+#~ msgid "Duty window closes in {left}."
+#~ msgstr "当班时段在{left}后结束。"
+
+#~ msgid "Park safely now; {due}."
+#~ msgstr "现在就安全停车；{due}。"
+
+#~ msgid "You are out of legal time."
+#~ msgstr "你的法定时间用完了。"
+
+#~ msgid "You are out of legal time. Park safely now; {due}."
+#~ msgstr "你的法定时间用完了。现在就安全停车；{due}。"
+
+#~ msgid "Your next limit is in about {duration_text}: {due}."
+#~ msgstr "大约{duration_text}后到下一个限制：{due}。"
+
+#~ msgid ""
+#~ "Chain broke. Pulling over to fix it with a spare link, about {f} minutes on "
+#~ "duty."
+#~ msgstr "防滑链断了。正在靠边用备用链节修理，大约占用{f}分钟在岗时间。"
+
+#~ msgid "Pulling over to fix it with a spare link, about {f} minutes on duty."
+#~ msgstr "正在靠边用备用链节修理，大约占用{f}分钟在岗时间。"
+
+#~ msgid "Chain slapping. Pulling over to tighten, about {f} minutes on duty."
+#~ msgstr "防滑链正在拍打车身。正在靠边收紧，大约占用{f}分钟在岗时间。"
+
+#~ msgid "Pulling over to tighten, about {f} minutes on duty."
+#~ msgstr "正在靠边收紧，大约占用{f}分钟在岗时间。"
+
+#~ msgid "Bare road. Taking chains off, about {f} minutes on duty."
+#~ msgstr "路面已无冰雪。正在拆除防滑链，大约占用{f}分钟在岗时间。"
+
+#~ msgid "Taking chains off, about {f} minutes on duty."
+#~ msgstr "正在拆除防滑链，大约占用{f}分钟在岗时间。"
+
+#~ msgid "Chain-up needs about {f} minutes and your duty window has {f2} left."
+#~ msgstr "安装防滑链大约需要{f}分钟，而你的14小时工作窗口只剩{f2}。"
+
+#~ msgid ""
+#~ "Chain-up needs about {f} minutes and your duty window has {f2} left. Find a "
+#~ "place to stop."
+#~ msgstr "安装防滑链大约需要{f}分钟，而你的14小时工作窗口只剩{f2}。找个地方停车。"
+
+#~ msgid "Stopping to put chains on, about {f} minutes on duty."
+#~ msgstr "正在停车安装防滑链，大约占用{f}分钟在岗时间。"
+
+#~ msgid "Chain-up area. Stopping to put chains on, about {f} minutes on duty."
+#~ msgstr "防滑链安装区。正在停车安装防滑链，大约占用{f}分钟在岗时间。"
+
+#~ msgid "Back on the highway with a fresh cycle."
+#~ msgstr "带着全新的周期回到公路上。"
+
+#~ msgid ""
+#~ "Waits on duty, not driving, half an hour at a time, up to 8 hours or until "
+#~ "your duty window runs out."
+#~ msgstr "每次等待半小时，计入在岗时间而非驾驶时间，最多等待8小时或直到14小时工作窗口用尽。"
+
+#~ msgid "Your 14-hour duty window"
+#~ msgstr "你的14小时当班时段"
+
+#~ msgid "{name}'s 14-hour duty window"
+#~ msgstr "{name}的14小时当班时段"
+
+#~ msgid "your 14-hour duty window"
+#~ msgstr "你的14小时当班时段"
+
+#~ msgid ""
+#~ "Fills the tank at the posted diesel price plus a 35 dollar service fee. "
+#~ "Buys what you can afford if cash is short. Engine must be off. {f} minutes "
+#~ "on duty."
+#~ msgstr "按标示柴油价格加满油箱，另收35美元服务费。现金不足时，只买你付得起的量。必须熄火。计入当班时间{f}分钟。"
+
+#~ msgid "{grouped2} dollars."
+#~ msgstr "{grouped2} 美元。"
+
+#~ msgid ""
+#~ "{engine_off}Motel, {grouped} dollars, 10 hours. {clock_text}. Driving and "
+#~ "duty clocks reset. {grouped2} dollars. {control_hint} starts the engine."
+#~ msgstr ""
+#~ "{engine_off}Motel，{grouped} 元，10小时。{clock_text}。驾驶和值班时钟重置。{grouped2} "
+#~ "美元。{control_hint} 启动发动机。"
+
+#~ msgid ""
+#~ "A full 10-hour sleep resets your driving hours and legal driving window."
+#~ msgstr "完整的10小时睡眠会重置你的驾驶时间和法定驾驶时段。"
+
+#~ msgid ""
+#~ "Your legal driving window pauses while you sleep. This rest alone does not "
+#~ "restore driving time. Pairing the split can."
+#~ msgstr "你睡觉时法定驾驶时段会暂停。单靠这次休息不能恢复驾驶时间。配成分段休息就可以。"
+
+#~ msgid ""
+#~ "This sleep alone does not restore driving time. Your legal driving window "
+#~ "keeps counting until the split is paired."
+#~ msgstr "单靠这次睡眠不能恢复驾驶时间。在分段休息配对之前，你的法定驾驶时段会继续计时。"
+
+#~ msgid "Afterward, driving allowance is {f} hours."
+#~ msgstr "之后可驾驶时间为{f}小时。"
+
+#~ msgid ""
+#~ "Afterward, driving allowance is {f} hours, but your legal driving window is "
+#~ "closed."
+#~ msgstr "之后可驾驶时间为{f}小时，但你的法定驾驶时段已经结束。"
+
+#~ msgid ""
+#~ "Afterward, driving allowance is {f} hours. Your legal driving window closes "
+#~ "in {f2} hours at {cutoff}."
+#~ msgstr "之后可驾驶时间为{f}小时。你的法定驾驶时段在{f2}小时后，也就是{cutoff}结束。"
+
+#~ msgid "Your legal driving window closes in {f2} hours at {cutoff}."
+#~ msgstr "你的法定驾驶时段在{f2}小时后，也就是{cutoff}结束。"
+
+#~ msgid "Hours of service enforcement is off."
+#~ msgstr "驾驶工时强制执行已关闭。"
+
+#~ msgid ""
+#~ "A pre-trip walk-around: what an inspector would find on the tractor and the "
+#~ "trailer. {walk_min} minutes on duty."
+#~ msgstr "出车前绕车检查，查出检查员会在牵引车和挂车上发现的问题。当班{walk_min}分钟。"
+
+#~ msgid "{walk_min} minutes on duty."
+#~ msgstr "当班{walk_min}分钟。"
+
+#~ msgid "Driving and duty clocks reset. "
+#~ msgstr "驾驶和值班时钟重置。"
+
+#~ msgid ""
+#~ "Warning: this sleep did not reset your hours, and your duty window has "
+#~ "closed."
+#~ msgstr "警告：这次睡眠没有重置你的工时，而且你的当班时段已经结束。"
+
+#~ msgid ""
+#~ "Warning: this sleep did not reset your hours, and your duty window has "
+#~ "closed. Finish the split or {reset} before driving. "
+#~ msgstr "警告：这次睡眠没有重置你的工时，而且你的当班时段已经结束。开车之前先完成分段休息，或者{reset}。 "
+
+#~ msgid "It closes in {f} hours, at {closes}."
+#~ msgstr "它在{f}小时后，也就是{closes}结束。"
+
+#~ msgid ""
+#~ "This sleep did not reset your hours, but your duty window paused while you "
+#~ "slept."
+#~ msgstr "这次睡眠没有重置你的工时，但你睡觉时当班时段暂停了。"
+
+#~ msgid ""
+#~ "This sleep did not reset your hours, but your duty window paused while you "
+#~ "slept. It closes in {f} hours, at {closes}. "
+#~ msgstr "这次睡眠没有重置你的工时，但你睡觉时当班时段暂停了。它在{f}小时后，也就是{closes}结束。 "
+
+#~ msgid ""
+#~ "This sleep did not reset your hours. Your duty window closes in {f} hours, "
+#~ "at {closes}. "
+#~ msgstr "这次睡眠没有重置你的工时。你的当班时段在{f}小时后，也就是{closes}结束。 "
+
+#~ msgid "Your duty window closes in {f} hours, at {closes}."
+#~ msgstr "你的当班时段在{f}小时后，也就是{closes}结束。"
+
+#~ msgid "Driving, duty and cycle clocks reset."
+#~ msgstr "驾驶、当班和周期时钟都已重置。"
+
+#~ msgid "Driving and duty clocks reset."
+#~ msgstr "驾驶和值班时钟重置。"
+
+#~ msgid ""
+#~ "CAT Scale ticket: steer, drive, trailer, and gross, ahead of a state scale. "
+#~ "Reweigh within 24 hours is {dollars_and_cents}. {f} minutes on duty."
+#~ msgstr ""
+#~ "先取得CAT "
+#~ "Scale称重单，列明转向轴、驱动轴、挂车轴及总重，再前往州称重站。24小时内复称费用为{dollars_and_cents}。占用{f}分钟当班时间。"
+
+#~ msgid ""
+#~ "Walk the trailer and count the cattle on their feet. 5 minutes on duty."
+#~ msgstr "绕挂车走一圈，清点站着的牛。当班5分钟。"
+
+#~ msgid "A new set with two spare repair links. {f} minutes on duty."
+#~ msgstr "一套新的，带2个备用修补链环。计入当班时间{f}分钟。"
+
+#~ msgid ""
+#~ "The order is served after 34 hours, your 70-hour cycle is fresh, and the "
+#~ "delivery deadline kept counting.{wake_air_instruction}"
+#~ msgstr "停驶令在34小时后服满，你的70小时周期已刷新，而送货截止时间一直在走。{wake_air_instruction}"
+
+#~ msgid ""
+#~ "{why} It is {clock_text}. The order is served after 34 hours, your 70-hour "
+#~ "cycle is fresh, and the delivery deadline kept "
+#~ "counting.{wake_air_instruction}"
+#~ msgstr ""
+#~ "{why}现在是{clock_text}。停驶令在34小时后服满，你的70小时周期已刷新，而送货截止时间一直在走。{wake_air_instructi"
+#~ "on}"
+
+#~ msgid "Your cycle restarted."
+#~ msgstr "你的周期已重置。"
+
+#~ msgid "You waited {waited_text}, and your duty window is nearly used up."
+#~ msgstr "你已等待{waited_text}，14小时工作窗口即将用尽。"
+
+#~ msgid ""
+#~ "You waited {waited_text}, and your duty window is nearly used up. The chain "
+#~ "law still stands. Sleep at the chain control from the pause menu, or turn "
+#~ "back."
+#~ msgstr "你已等待{waited_text}，14小时工作窗口即将用尽。防滑链法规仍然生效。从暂停菜单选择在检查站睡觉，或者掉头。"
+
+#~ msgid ""
+#~ "You waited {waited_text}, and your duty window is nearly used up. The chain "
+#~ "law still stands. Sleep at the chain control from the pause menu."
+#~ msgstr "你已等待{waited_text}，14小时工作窗口即将用尽。防滑链法规仍然生效。从暂停菜单选择在检查站睡觉。"
+
+#~ msgid ""
+#~ "Your duty window is nearly used up. The chain law still stands. Sleep at "
+#~ "the chain control from the pause menu, or turn back."
+#~ msgstr "你的14小时工作窗口即将用尽。防滑链法规仍然生效。从暂停菜单选择在检查站睡觉，或者掉头。"
+
+#~ msgid ""
+#~ "Your duty window is nearly used up. The chain law still stands. Sleep at "
+#~ "the chain control from the pause menu."
+#~ msgstr "你的14小时工作窗口即将用尽。防滑链法规仍然生效。从暂停菜单选择在检查站睡觉。"
+
+#~ msgid ""
+#~ "US hours rules: 11 hours of driving in a 14-hour window, and a 30-minute "
+#~ "break after 8 hours of driving."
+#~ msgstr "美国工时规则：14小时时段内驾驶11小时，驾驶满8小时后须有30分钟中途休息。"
+
+#~ msgid ""
+#~ "Canadian hours rules: 13 hours of driving and 14 on duty in a 16-hour "
+#~ "window."
+#~ msgstr "加拿大工时规则：16小时时段内驾驶13小时、当班14小时。"
+
+#~ msgid ""
+#~ "North of 60 hours rules: 15 hours of driving and 18 on duty in a 20-hour "
+#~ "window."
+#~ msgstr "北纬60度以北的工时规则：20小时时段内驾驶15小时、当班18小时。"
+
+#~ msgid ""
+#~ "On the last stretch to a facility, rest stop or open weigh station, it "
+#~ "works the throttle and brakes: up to 12 miles per hour, a slow creep for "
+#~ "the last 200 feet, then a stop. It never picks an exit, enters a yard or "
+#~ "docks. In a chain-law area it also stops to put chains on, about 30 minutes "
+#~ "on duty, and to take them off, about 10. It never buys chains. Realistic "
+#~ "leaves it off. Balanced and All assists turn it on."
+#~ msgstr ""
+#~ "在通往厂区、休息区或开放称重站的最后一段，它操作油门和刹车：最高每小时12英里，最后200英尺缓慢前行，然后停车。它从不选择出口、不进场院、不靠码头。在"
+#~ "链条管制区域，它还会停车装链条，约30分钟值班时间，拆链条约10分钟。它从不买链条。写实档保持关闭。均衡和全部辅助会开启它。"
+
+#~ msgid ""
+#~ "{control_hos_drive} reads what ends the shift and reachable legal rest."
+#~ msgstr "{control_hos_drive}读出什么会结束这一班，以及能到达的合法休息地点。"
+
+#~ msgid "{control_hos_wheel} speaks time at the wheel and on duty."
+#~ msgstr "{control_hos_wheel}说出已驾驶时间和当班时间。"
+
+#~ msgid ""
+#~ "{control_hos_wheel} speaks time at the wheel and on duty. "
+#~ "{control_hos_break} reads when the break is due. {control_hos_drive} reads "
+#~ "what ends the shift and reachable legal rest."
+#~ msgstr ""
+#~ "{control_hos_wheel}说出已驾驶时间和当班时间。{control_hos_break}读出中途休息什么时候到期。{control_hos"
+#~ "_drive}读出什么会结束这一班，以及能到达的合法休息地点。"
+
+#~ msgid ""
+#~ "The hours clock permits eleven driving hours after ten hours off, inside a "
+#~ "fourteen-hour duty window. A thirty-minute break is due after eight "
+#~ "cumulative driving hours."
+#~ msgstr "工时时钟规定，休息10小时后可以驾驶11小时，并且要在14小时的当班时段内。累计驾驶8小时后，需要一次30分钟的中途休息。"
+
+#~ msgid ""
+#~ "Any thirty minutes in a row without driving count as that break, including "
+#~ "loading or inspection. They do not necessarily reset the duty window."
+#~ msgstr "任何连续三十分钟不驾驶，包括装货或检查，都算作这次休息。它不一定会重置当班时段。"
+
+#~ msgid ""
+#~ "Realistic and Relaxed hours use the same limits. Relaxed brings lighter "
+#~ "fines, fewer inspections, and rare road hazards. A warning comes before "
+#~ "each limit: at one hour left on Relaxed pacing and two hours on Standard. "
+#~ "Real time warns at two hours, one hour and thirty minutes. No warning comes "
+#~ "for a limit you will not reach before the trip ends."
+#~ msgstr ""
+#~ "真实和轻松工时使用相同的上限。轻松带来更轻的罚款、更少的检查和少见的道路危险。每个上限前都会有警告：轻松驾驶模式下提前一小时，标准下提前两小时。真实时间"
+#~ "会在提前两小时、一小时和三十分钟时警告。行程结束前到不了的上限不会警告。"
+
+#~ msgid ""
+#~ "{control_hos_wheel} reads time used, {control_hos_break} the break, and "
+#~ "{control_hos_drive} the shift limits and reachable rest."
+#~ msgstr ""
+#~ "{control_hos_wheel}读出已用时间，{control_hos_break}读出中途休息，{control_hos_drive}读出这一班"
+#~ "的限制和能到达的休息地点。"
+
+#~ msgid ""
+#~ "{control_hos_wheel} reads time used, {control_hos_break} the break, and "
+#~ "{control_hos_drive} the shift limits and reachable rest. Check again as "
+#~ "traffic or weather changes."
+#~ msgstr ""
+#~ "{control_hos_wheel}读出已用时间，{control_hos_break}读出中途休息，{control_hos_drive}读出这一班"
+#~ "的限制和能到达的休息地点。车流或天气变化时再查一次。"
+
+#~ msgid ""
+#~ "Ten-hour sleep is the simplest reset. Sleeper parking also offers 2, 3, 7 "
+#~ "or 8 hours. Pair 8 with 2, or 7 with 3, for a split rest. The long part "
+#~ "pauses the duty window. The short part does not, until the pair is done."
+#~ msgstr ""
+#~ "睡十小时是最简单的重置。带卧铺的停车场还提供 2、3、7 或 8 小时。8 配 2，或 7 配 "
+#~ "3，构成分段休息。较长的部分会暂停当班时段。较短的部分不会，直到配对完成。"
+
+#~ msgid "A nap that is not part of a split leaves the duty window running."
+#~ msgstr "不属于分段休息的小睡会让当班时段继续计时。"
+
+#~ msgid ""
+#~ "Fatigue rises faster at night and reduces reaction time. On-duty time at a "
+#~ "stop, such as fueling, a dock or an inspection, builds it at a third of the "
+#~ "driving rate. Respond to nod-off warnings by steering or braking. Repeated "
+#~ "misses can force you off the road."
+#~ msgstr ""
+#~ "夜间疲劳增长更快，反应也会变慢。在停靠点加油、装卸或检查等当班时间，疲劳增长速度是驾驶时的3分之1。收到打盹警告时，转向或刹车回应。连续未回应可能迫使你"
+#~ "驶离道路。"
+
+#~ msgid ""
+#~ "The deadline keeps running during all rest. Logbook at the terminal and the "
+#~ "ELD app show your duty time and limits."
+#~ msgstr "截止时间在所有休息期间都会继续走。场站的“驾驶日志”和ELD应用显示你的当班时间和各项限制。"
+
+#~ msgid ""
+#~ "Chain work uses on-duty time and adds fatigue, especially at night. Keep "
+#~ "under chain speed, 30 miles per hour or 48 kilometers per hour, and remove "
+#~ "chains on a bare road before they break."
+#~ msgstr ""
+#~ "安装和维护防滑链会占用当班时间并增加疲劳，夜间尤其如此。安装后车速不得超过每小时30英里或每小时48公里；驶上无冰雪路面后应及时拆除，以免断裂。"
+
+#~ msgid ""
+#~ "Under Hours and clock, Clock reads the clock, deadline, and nearest hours "
+#~ "limit. Time at the wheel adds time on duty. What ends this shift adds "
+#~ "reachable legal rest."
+#~ msgstr ""
+#~ "在“工时与时钟”下，“时钟”读出时间、截止时间和最近的工时上限。“已驾驶时间”还会加上当班时间。“什么会结束这个班次”还会加上能到达的合法休息。"
+
+#~ msgid ""
+#~ "The driver window, the wind through it and the fan, right after the key "
+#~ "that set them, which says what changed."
+#~ msgstr "驾驶侧车窗、窗外风声和风扇声，紧接着操作按键的说明音，告诉你改变了什么。"
 
 #~ msgid "Callouts crossing a named river or a big bridge."
 #~ msgstr "跨过有名字的河流或大桥时播报。"

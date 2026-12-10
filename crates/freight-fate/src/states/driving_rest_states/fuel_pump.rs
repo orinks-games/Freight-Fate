@@ -110,8 +110,11 @@ pub trait FuelPump: Menu {
     fn fuel_help(&self, ctx: &GameContext, d: &DrivingState) -> String {
         format!(
             "Fills the tank at the posted diesel price plus a 35 dollar service fee. Buys what \
-             you can afford if cash is short. Engine must be off. {} minutes on duty.",
-            fmt_f(d.hand_work_min(ctx, FUEL_STOP_MIN), 0)
+             you can afford if cash is short. Engine must be off. {}",
+            ff_core::sim::hos::work_minutes_sentence(
+                &ctx.settings.hos_mode,
+                d.hand_work_min(ctx, FUEL_STOP_MIN)
+            )
         )
     }
 

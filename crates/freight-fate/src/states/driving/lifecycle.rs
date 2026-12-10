@@ -44,10 +44,14 @@ impl DrivingState {
         // ("gary_in_us"), which a logbook line read out loud.
         let city = |key: &str| ctx.world.spoken_city(key, None);
         if self.surface_chain {
-            return format!("{} in {}", leg.highway, city(&self.job.destination));
+            return format!(
+                "{} in {}",
+                leg.spoken_highway(),
+                city(&self.job.destination)
+            );
         }
         if self.departure_chain {
-            return format!("{} in {}", leg.highway, city(&self.job.origin));
+            return format!("{} in {}", leg.spoken_highway(), city(&self.job.origin));
         }
         let start = route.cities.get(index).map(|c| city(c)).unwrap_or_default();
         let end = route
@@ -55,7 +59,7 @@ impl DrivingState {
             .get(index + 1)
             .map(|c| city(c))
             .unwrap_or_default();
-        format!("{} from {start} to {end}", leg.highway)
+        format!("{} from {start} to {end}", leg.spoken_highway())
     }
 
     /// Whether driving lines may name a key (the Driving hints setting).

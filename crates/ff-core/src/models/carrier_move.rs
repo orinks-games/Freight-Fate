@@ -60,6 +60,14 @@ impl CarrierMovePage {
     }
 }
 
+/// "Hold a clear CDL.", in this career's licence words.
+fn hold_a_clear_licence(profile: &Profile) -> String {
+    match profile.home_words().licence() {
+        Some(licence) => format!("Hold a clear {licence}."),
+        None => "Hold a clear CDL.".to_string(),
+    }
+}
+
 pub fn carrier_move_status(profile: &Profile) -> CarrierMoveStatus {
     let Some(carrier) = profile.hiring_carrier() else {
         return CarrierMoveStatus::Unavailable;
@@ -82,18 +90,15 @@ pub fn carrier_move_status(profile: &Profile) -> CarrierMoveStatus {
             ));
         }
         if standing_band(profile) != TRUST_FULL {
-            reasons.push(
-                match standing_cause(profile) {
-                    CAUSE_LICENCE => "Hold a clear CDL.",
-                    CAUSE_RECORD => "Let your driving record clear the carrier's review.",
-                    CAUSE_DEBT => "Pay down what you owe.",
-                    _ => "Bring dispatch trust back to full with clean on-time runs.",
-                }
-                .to_string(),
-            );
+            reasons.push(match standing_cause(profile) {
+                CAUSE_LICENCE => hold_a_clear_licence(profile),
+                CAUSE_RECORD => "Let your driving record clear the carrier's review.".to_string(),
+                CAUSE_DEBT => "Pay down what you owe.".to_string(),
+                _ => "Bring dispatch trust back to full with clean on-time runs.".to_string(),
+            });
         }
     } else if licence_band(profile) != TRUST_FULL {
-        reasons.push("Hold a clear CDL.".to_string());
+        reasons.push(hold_a_clear_licence(profile));
     } else if record_band(profile) == TRUST_POOR {
         reasons.push("Let your driving record clear the carrier's review.".to_string());
     } else if profile.career.reputation < REPUTATION_TERMINATION {

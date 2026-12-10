@@ -981,7 +981,7 @@ fn test_waiting_at_the_checkpoint_runs_the_clock_on_duty_until_the_law_lifts() {
 }
 
 #[test]
-fn test_waiting_stops_at_the_duty_window() {
+fn test_waiting_stops_at_the_end_of_the_work_day() {
     let mut app = TestApp::new();
     app.ctx.settings.hos_mode = "realistic".to_string();
     let drive = held_with_no_chains(&mut app);
@@ -990,7 +990,7 @@ fn test_waiting_stops_at_the_duty_window() {
     let line = drive_and_ctx(&drive, &mut app, |d, ctx| d.wait_for_chain_law_to_lift(ctx))
         .expect("held, so it waits");
     assert!(
-        line.starts_with("You waited 30 minutes, and your duty window"),
+        line.starts_with("You waited 30 minutes, and your work day is nearly over."),
         "{line}"
     );
     assert!(with_drive(&drive, |d| d.chain_checkpoint_hold));
@@ -1260,7 +1260,7 @@ fn test_an_expired_window_does_not_offer_a_turn_back_that_would_be_refused() {
     let line = drive_and_ctx(&drive, &mut app, |d, ctx| d.wait_for_chain_law_to_lift(ctx))
         .expect("held, so it answers");
     assert!(
-        line.starts_with("Your duty window is nearly used up.")
+        line.starts_with("Your work day is nearly over.")
             && line.ends_with(
                 "The chain law still stands. Sleep at the chain control from the pause menu."
             ),

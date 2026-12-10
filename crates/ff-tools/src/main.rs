@@ -354,6 +354,12 @@ const COMMANDS: &[(&str, &str, Command)] = &[
     ),
     #[cfg(feature = "world")]
     (
+        "audit-routes",
+        "list where legs leave the road they are named for, from an OpenStreetMap extract (dry run)",
+        world::reroute::audit::main,
+    ),
+    #[cfg(feature = "world")]
+    (
         "reroute-leg",
         "put a leg on the road a loaded truck takes, from the Valhalla truck router",
         world::reroute::leg_main,

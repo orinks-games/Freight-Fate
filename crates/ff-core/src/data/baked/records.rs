@@ -99,6 +99,7 @@ mirror!(BakedInterchange => Interchange {
     ramp_length_ft_forward: Option<f64>, ramp_length_ft_backward: Option<f64>,
     ramp_length_source: String, ramp_terminal_node_forward: Option<i64>,
     ramp_terminal_node_backward: Option<i64>, ramp_terminal_source: String,
+    state: String,
 });
 
 mirror!(BakedSpeedLimitSample => SpeedLimitSample {

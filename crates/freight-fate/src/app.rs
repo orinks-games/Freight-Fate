@@ -271,6 +271,10 @@ pub struct DrivingObservation {
     pub livestock: Option<LivestockObservation>,
     /// Whether the keeper is matching a slower vehicle ahead.
     pub keeper_following: bool,
+    /// The clock this frame, and the traffic hold's state
+    /// (`ff_core::sim::traffic_clock`).
+    pub time_scale: f64,
+    pub traffic_clock: &'static str,
     /// Engine speed, the gear (0 neutral, negative reverse), the pedal, and
     /// the smoothed load the engine sound mixes pull and coast by.
     pub engine: EngineReadout,
@@ -315,6 +319,9 @@ pub struct DrivingObservation {
     /// wheel is under, and why the co-driver last handed back.
     pub off_wheel_rules: Option<ff_core::sim::hos::HosRules>,
     pub co_driver_handback: Option<String>,
+    /// Whether the rest that ended at this stop can still be rejoined by
+    /// a parked handover (held or broken).
+    pub parked_rest: &'static str,
     /// The driver window's state machine.
     pub window: ff_core::sim::cab::Window,
     /// Windshield wiper position, blower fan/mode, glass band/issue, and clarity/frost/fog levels.
@@ -497,8 +504,19 @@ impl PlayerInputFrame<'_> {
                     active_job.as_ref(),
                     Some(self.app.ctx.world),
                 );
+                let paused = active_job
+                    .as_ref()
+                    .is_some_and(|job| job.personal_road_trip)
+                    && !p.hos.personal_travel.on_hours();
+                let state = if paused {
+                    ff_core::sim::hos::HoursState::Paused
+                } else {
+                    p.hos.hours_state(mode, true)
+                };
                 format!(
-                    "cycle_left {}; restart_offer {}; restart_rest_left {:.0} min; hos_rules {}; safe_parking_grace={}; planned_tour={}; destination_goal={}; personal_travel={}",
+                    "{}; counted_under {}; cycle_left {}; restart_offer {}; restart_rest_left {:.0} min; hos_rules {}; safe_parking_grace={}; planned_tour={}; destination_goal={}; personal_travel={}",
+                    state.status_text(),
+                    p.hos.counted_under.key(),
                     p.hos
                         .cycle_remaining_min(mode)
                         .map_or("unenforced".to_string(), |left| format!("{left:.0} min")),
@@ -653,6 +671,29 @@ impl PlayerInputFrame<'_> {
     /// (`ff_core::app_lifecycle`).
     pub fn app_lifecycle(&self) -> ff_core::app_lifecycle::AppLifecycle {
         self.app.app_lifecycle()
+    }
+
+    /// Which country's words the career and the road use, for `status`:
+    /// `; home_words canada_ontario; police_words us`. The police words
+    /// read where the truck is, and only on a drive.
+    pub fn country_words_state(&self) -> String {
+        let home = self
+            .app
+            .ctx
+            .profile
+            .as_ref()
+            .map_or("none", |p| p.home_words().as_str());
+        let police = self.app.state().and_then(|state| {
+            let state = state.borrow();
+            state
+                .as_any()
+                .downcast_ref::<crate::states::driving::DrivingState>()
+                .map(|drive| drive.trip.police_words().as_str())
+        });
+        match police {
+            Some(police) => format!("; home_words {home}; police_words {police}"),
+            None => format!("; home_words {home}"),
+        }
     }
 
     /// The dispatch board's state for `status`, when the board is on top:
@@ -1452,6 +1493,8 @@ impl App {
                 hours_aboard: load.hours_aboard(),
             }),
             keeper_following: drive.keeper_follow.following(),
+            time_scale: drive.trip.effective_time_scale(),
+            traffic_clock: drive.trip.traffic_clock.label(),
             engine: EngineReadout {
                 rpm: drive.trip.truck.rpm,
                 gear: drive.trip.truck.transmission.gear,
@@ -1498,6 +1541,7 @@ impl App {
                 .team
                 .as_ref()
                 .and_then(|team| team.last_handback.clone()),
+            parked_rest: drive.parked_rest.key(),
             window: drive.cab.window(),
             wipers: drive.cab.wipers(),
             fan: drive.cab.fan,
@@ -1942,6 +1986,13 @@ impl App {
     /// poll, disconnects, cloud notices, audio fades, the duck, the state
     /// update, presence, the achievement notice.
     pub fn tick(&mut self, dt: f64) {
+        // The clock remembers which hours rules it counts under, so a
+        // switch to the full rules starts the work day and weekly hours
+        // fresh instead of out of hours (director ruling, 2026-12-09).
+        let mode = self.ctx.settings.hos_mode.clone();
+        if let Some(profile) = self.ctx.profile.as_mut() {
+            profile.hos.observe_mode(&mode);
+        }
         // Auto-repeat (held D-pad left/right) and analog smoothing.
         // Synthetic repeats go straight to the state (bypassing the manager,
         // whose press state must not be reset) and only where the menu

@@ -1,6 +1,7 @@
 //! The bubble's vehicles and the situations they raise (the data half of
 //! `freight_fate/sim/traffic_manager.py`).
 
+use crate::models::country_words::CountryWords;
 use crate::sim::trip_models::NPCVehicle;
 use crate::speech_text::SpokenMessage;
 
@@ -60,6 +61,10 @@ pub struct TrafficVehicle {
     /// True for vehicles traveling in the opposite direction on an undivided
     /// two-lane highway (`lane == -1`).
     pub oncoming: bool,
+    /// For a patrol car: the words of the country it patrols, so a cruiser
+    /// in Canada is a police car and one in the US a state trooper. The
+    /// class itself stays `"state trooper"` for the sounds and the rules.
+    pub police_words: CountryWords,
 }
 
 /// Real-time lane-change glide rate (lanes per second; ~2.5s per lane change).
@@ -93,6 +98,17 @@ impl TrafficVehicle {
             holding_behind: None,
             visual_lane: 0.0,
             oncoming: false,
+            police_words: CountryWords::Us,
+        }
+    }
+
+    /// The class as the traffic calls say it: a patrol car in Canada is a
+    /// police car.
+    pub fn spoken_class(&self) -> &str {
+        if self.vehicle_class == "state trooper" && self.police_words.is_canadian() {
+            "police car"
+        } else {
+            &self.vehicle_class
         }
     }
 
@@ -187,6 +203,9 @@ impl TrafficVehicle {
     /// semi (census sweep, 2026-11-04).
     pub fn reason(&self) -> String {
         if self.vehicle_class == "state trooper" {
+            if self.police_words.is_canadian() {
+                return "police car ahead".to_string();
+            }
             return "state trooper ahead".to_string();
         }
         match self.intent.as_str() {
@@ -210,7 +229,7 @@ impl TrafficVehicle {
         let class = self.vehicle_class.trim();
         let class = if class.is_empty() { "vehicle" } else { class };
         if class == "state trooper" {
-            return class.to_string();
+            return self.spoken_class().to_string();
         }
         if self.oncoming {
             return format!("Oncoming {class}");
@@ -301,6 +320,7 @@ impl From<NPCVehicle> for TrafficVehicle {
             slowdown_mph: 0.0,
             home_lane: None,
             holding_behind: None,
+            police_words: CountryWords::Us,
         }
     }
 }

@@ -65,7 +65,8 @@ impl<'w> JobBoard<'w> {
     }
 
     /// Plan a cattle load on its real route. False when it does not fit
-    /// inside the limit, which a dispatcher would not book.
+    /// inside the limit after one full rest, which a dispatcher would not
+    /// book. The team branch is a guard: no run that fits reaches it.
     pub(crate) fn plan_cattle_run(
         &self,
         job: &mut Job,

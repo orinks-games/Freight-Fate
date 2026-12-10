@@ -193,12 +193,12 @@ fn reversed_local_legs(city: &str, legs: &[std::sync::Arc<Leg>]) -> Vec<Leg> {
         // first leg out is started on, not turned onto, so it has no corner.
         let inbound = (i > 0).then(|| &legs[legs.len() - i]);
         let cue = match inbound {
-            None => format!("Start on {}.", src.highway),
+            None => format!("Start on {}.", src.spoken_highway()),
             Some(inbound) => match cue_direction(&inbound.local_cue) {
-                "left" => format!("Turn right onto {}.", src.highway),
-                "right" => format!("Turn left onto {}.", src.highway),
-                "ahead" => format!("Continue onto {}.", src.highway),
-                _ => format!("Turn onto {}.", src.highway),
+                "left" => format!("Turn right onto {}.", src.spoken_highway()),
+                "right" => format!("Turn left onto {}.", src.spoken_highway()),
+                "ahead" => format!("Continue onto {}.", src.spoken_highway()),
+                _ => format!("Turn onto {}.", src.spoken_highway()),
             },
         };
         out.push(
