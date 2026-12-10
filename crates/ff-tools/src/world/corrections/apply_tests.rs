@@ -286,6 +286,27 @@ fn an_assumed_record_says_so_in_its_source() {
 }
 
 #[test]
+fn a_derived_record_says_so_in_its_source() {
+    let mut rec = record(4.0, 8.0, "");
+    rec.span.kind = Kind::Derived;
+    rec.span.agency = "Colorado Department of Transportation (CDOT)".into();
+    rec.span.dataset = "Highways layer reads 65 mph here; OpenStreetMap, edited 2026, reads 55. \
+                        The lower of the two stands"
+        .into();
+    rec.span.date_read = "2026-12-09".into();
+    let source = source_of(&rec.span);
+    assert!(source.starts_with(DERIVED_PREFIX), "{source}");
+    assert_eq!(
+        source,
+        "Derived (lower of two sources): Colorado Department of Transportation (CDOT), \
+         Highways layer reads 65 mph here; OpenStreetMap, edited 2026, reads 55. The lower of \
+         the two stands, read 2026-12-09."
+    );
+    // Not an agency reading: the loader does not treat it as one.
+    assert!(!source.starts_with(READ_PREFIX));
+}
+
+#[test]
 fn agreement_compares_the_truck_flag_too() {
     let rec = record(4.0, 8.0, "");
     // The right number as a truck limit is not the pinned car value.
@@ -423,4 +444,33 @@ fn a_confirmed_record_with_a_standing_truck_limit_verifies() {
             (8.0, Some(45))
         ]
     );
+}
+
+#[test]
+fn a_span_on_unposted_miles_writes_the_first_posting() {
+    // Nothing posted before the 65 at mile 3.
+    let before = rows(&[(3.0, Some(65), false), (10.0, Some(55), false)]);
+    let forty = record(1.0, 2.0, r#", "mph": 40"#);
+    let fifty_five = record(2.0, 3.0, r#", "mph": 55"#);
+    // Each ends at a posting or where the other starts.
+    assert_eq!(unposted_end(&before, &forty, miles(), &[1.0, 2.0]), None);
+    assert_eq!(unposted_end(&before, &fifty_five, miles(), &[1.0, 2.0]), None);
+    // Alone, the 40 would end on unposted miles.
+    let alone = unposted_end(&before, &forty, miles(), &[1.0]).unwrap();
+    assert!(alone.contains("ends at mile 2"), "{alone}");
+    let after = apply(&before, &forty, miles(), RowShape::World);
+    let after = apply(&after, &fifty_five, miles(), RowShape::World);
+    assert_eq!(
+        steps(&after),
+        vec![
+            (1.0, Some(40)),
+            (2.0, Some(55)),
+            (3.0, Some(65)),
+            (10.0, Some(55)),
+        ]
+    );
+    // Miles 0 to 1 stay unposted, and applying again changes nothing.
+    let again = apply(&after, &forty, miles(), RowShape::World);
+    let again = apply(&again, &fifty_five, miles(), RowShape::World);
+    assert_eq!(text(&after), text(&again));
 }

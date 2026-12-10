@@ -22,6 +22,7 @@ pub const PLACEMENT_M: f64 = 150.0;
 /// drift.
 pub use ff_core::data::world_parsing::AGENCY_READ_PREFIX as READ_PREFIX;
 pub const ASSUMED_PREFIX: &str = "Assumed (statute default): ";
+pub const DERIVED_PREFIX: &str = "Derived (lower of two sources): ";
 
 const EPS: f64 = 1e-6;
 
@@ -50,6 +51,7 @@ pub fn source_of(span: &SpanRecord) -> String {
     let prefix = match span.kind {
         Kind::Read => READ_PREFIX,
         Kind::Assumed => ASSUMED_PREFIX,
+        Kind::Derived => DERIVED_PREFIX,
     };
     let mut parts: Vec<&str> = [span.agency.as_str(), span.dataset.as_str()]
         .into_iter()
@@ -250,6 +252,33 @@ pub fn truck_guard(rows: &[Value], rec: &LimitRecord) -> Option<String> {
                 at(r)
             )
         })
+}
+
+/// A span may start on miles the map has no posting for (before a leg's
+/// first posting), but it must not end on them: the step function it writes
+/// cannot go back to "no posting". `Some(message)` when the record ends where
+/// no posting is in force in `rows` and none of `starts` (the other records
+/// of the leg) begins.
+pub fn unposted_end(
+    rows: &[Value],
+    rec: &LimitRecord,
+    leg_miles: f64,
+    starts: &[f64],
+) -> Option<String> {
+    let to = rec.span.to_mi;
+    if to >= leg_miles - EPS || starts.iter().any(|s| (s - to).abs() < EPS) {
+        return None;
+    }
+    let mut sorted: Vec<Value> = rows.to_vec();
+    sorted.sort_by(|a, b| at(a).total_cmp(&at(b)));
+    if in_force(&sorted, to).is_some_and(|r| mph_of(r).is_some()) {
+        return None;
+    }
+    Some(format!(
+        "{}: ends at mile {to}, where the map has no posting and no other record starts; a \
+         span on unposted miles must end at a posting or where another span starts",
+        rec.span.name()
+    ))
 }
 
 /// Miles inside the span where `rows` do not already read the record.

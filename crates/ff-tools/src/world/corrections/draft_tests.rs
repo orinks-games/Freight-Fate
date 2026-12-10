@@ -282,3 +282,69 @@ fn a_confirmed_candidate_that_would_change_a_number_is_refused() {
     .unwrap();
     assert!(got.refused[0].contains("verdict"), "{:?}", got.refused);
 }
+
+/// A leg whose first posting is the 65 at mile 2: the town before it is
+/// unposted.
+const UNPOSTED_START: &[(f64, i64, bool)] = &[(2.0, 65, false), (8.0, 25, false)];
+
+#[test]
+fn spans_on_unposted_miles_draft_when_they_end_at_a_posting_or_another_span() {
+    let f = Fixture::new(UNPOSTED_START);
+    let forty = candidate("a:b", 0.5, 1.0, "").replace(r#""mph": 65"#, r#""mph": 40"#);
+    let fifty_five = candidate("a:b", 1.0, 2.0, "").replace(r#""mph": 65"#, r#""mph": 55"#);
+    let got = draft(&format!("{forty}\n{fifty_five}\n"), &[], &f.view()).unwrap();
+    assert!(got.refused.is_empty(), "{:?}", got.refused);
+    assert_eq!(got.drafted.len(), 2);
+    for d in &got.drafted {
+        // Nothing was posted there: the span replaced no row.
+        assert!(d.record.span.replaced.is_empty(), "{:?}", d.raw);
+        assert_eq!(
+            d.raw.get("replaced").and_then(Value::as_array).map(Vec::len),
+            Some(0)
+        );
+    }
+    assert!((got.drafted[0].miles - 0.5).abs() < 1e-9);
+    // The drafted ledger loads back.
+    let text = ledger_text("", &got.drafted).unwrap();
+    assert_eq!(ledger::parse_limit_ledger(&text).unwrap().len(), 2);
+}
+
+#[test]
+fn a_span_that_would_end_on_unposted_miles_is_refused() {
+    let f = Fixture::new(UNPOSTED_START);
+    let alone = candidate("a:b", 0.5, 1.5, "").replace(r#""mph": 65"#, r#""mph": 40"#);
+    let got = draft(&alone, &[], &f.view()).unwrap();
+    assert!(got.drafted.is_empty());
+    assert!(
+        got.refused[0].contains("where the map has no posting"),
+        "{:?}",
+        got.refused
+    );
+    // Refusing the second strands the first, which ended where it started.
+    let first = candidate("a:b", 0.2, 0.5, "").replace(r#""mph": 65"#, r#""mph": 30"#);
+    let second = candidate("a:b", 0.5, 1.2, "").replace(r#""mph": 65"#, r#""mph": 40"#);
+    let got = draft(&format!("{first}\n{second}\n"), &[], &f.view()).unwrap();
+    assert!(got.drafted.is_empty(), "{:?}", got.drafted.len());
+    assert_eq!(got.refused.len(), 2, "{:?}", got.refused);
+}
+
+#[test]
+fn the_summary_counts_derived_miles_apart() {
+    let f = Fixture::new(TOWN);
+    let derived = candidate(
+        "a:b",
+        8.0,
+        11.0,
+        r#", "note": "Highways layer reads 65; OpenStreetMap reads 55. The lower stands.""#,
+    )
+    .replace(r#""kind": "read""#, r#""kind": "derived""#)
+    .replace(r#""mph": 65"#, r#""mph": 55"#);
+    let read = candidate("a:b", 11.0, 14.0, "");
+    let got = draft(&format!("{derived}\n{read}\n"), &[], &f.view()).unwrap();
+    assert!(got.refused.is_empty(), "{:?}", got.refused);
+    let said = summary(&got);
+    assert!(
+        said.contains("6.0 miles would change: 3.0 read, 3.0 derived, 0.0 assumed"),
+        "{said}"
+    );
+}
