@@ -18498,6 +18498,19 @@ msgstr ""
 "который просил маршрут. Он не значит, что полоса съезда готова. Поворотник "
 "съезда звучит, пока вы не съедете на рампу или не отмените сигнал."
 
+msgid "Blind spot chirp"
+msgstr ""
+
+msgid ""
+"A quick, high double chirp from one side. A vehicle is in the lane on that "
+"side, and you are steering or signaling toward it. Stay in your lane until "
+"it has gone by. On full lane keeping, a lane change you asked for waits for "
+"a gap and then goes."
+msgstr ""
+
+msgid "Lane keeping partial or full."
+msgstr ""
+
 msgid "Air and brakes"
 msgstr "Воздух и тормоза"
 
@@ -18644,6 +18657,32 @@ msgstr ""
 
 msgid "Manual transmission only."
 msgstr "Только механическая коробка передач."
+
+msgid "Cruise following"
+msgstr ""
+
+msgid ""
+"A low, rising two-note tone. Cruise has locked onto a slower vehicle ahead "
+"and now matches its speed, down to a stop if the queue stops. It lets go "
+"when that vehicle speeds up or leaves your lane."
+msgstr ""
+
+msgid ""
+"Low-speed cruise on, with cruise holding the speed in a work zone, a town "
+"or on city streets."
+msgstr ""
+
+msgid "Curve assistance slowing"
+msgstr ""
+
+msgid ""
+"A soft, falling two-note tone. Curve assistance has started braking for the "
+"bend ahead and holds the truck at the bend's speed through it. Your own "
+"brake hands the bend back to you."
+msgstr ""
+
+msgid "Curve assistance on."
+msgstr ""
 
 msgid "Ramps and stop bars"
 msgstr "Съезды и стоп-линии"
@@ -19023,17 +19062,53 @@ msgstr ""
 "назад, потому что именно этот удар опрокидывает грузовики. Он приходит, "
 "когда вы уже повернули или сменили полосу."
 
+msgid "Windshield"
+msgstr ""
+
+msgid "Windshield frosting"
+msgstr ""
+
+msgid ""
+"A dry crackle with small icy pings. Frost is forming on the glass, and the "
+"road gets harder to see. Run the heat with the fan on and the window up to "
+"clear it."
+msgstr ""
+
+msgid ""
+"Below freezing, with the fan off, on air conditioning, or with the driver "
+"window open. Automatic climate keeps it away."
+msgstr ""
+
+msgid "Windshield fogging"
+msgstr ""
+
+msgid ""
+"A soft, misty swell. The inside of the glass is fogging up. Turn the fan "
+"on, with heat or air conditioning, to clear it."
+msgstr ""
+
+msgid "Cold, wet weather with the fan off. Automatic climate keeps it away."
+msgstr ""
+
+msgid "Windshield clear"
+msgstr ""
+
+msgid ""
+"A rush of air and a gentle rising two-note tone. The frost or fog has "
+"cleared, and the road is easy to see again."
+msgstr ""
+
 msgid "An engine starting, immediately after you started it."
 msgstr "Запуск двигателя сразу после того, как вы его запустили."
 
 msgid "It is the running engine."
 msgstr "Это работающий двигатель."
 
-msgid "The same engine, in its earlier sound."
-msgstr "Тот же двигатель, в своём прежнем звучании."
-
 msgid "An engine stopping, immediately after you stopped it."
 msgstr "Остановка двигателя сразу после того, как вы его заглушили."
+
+msgid "The same engine, in its earlier sound."
+msgstr "Тот же двигатель, в своём прежнем звучании."
 
 msgid "Rain, wind, snow and thunder name themselves."
 msgstr "Дождь, ветер, снег и гром говорят сами за себя."
@@ -19093,11 +19168,29 @@ msgid "A door."
 msgstr "Дверь."
 
 msgid ""
-"The driver window, the wind through it and the fan, right after the key "
-"that set them, which says what changed."
+"The driver window, right after the key that moved it, which says what "
+"changed."
 msgstr ""
-"Окно водителя, ветер в нём и вентилятор, сразу после клавиши, которая их "
-"переключила, и сообщение о том, что изменилось."
+
+msgid "The wind through the open window, same reason."
+msgstr ""
+
+msgid "The fan, right after the key that set it."
+msgstr ""
+
+msgid "As the fan."
+msgstr ""
+
+msgid ""
+"The wipers at the speed you or Automatic wipers set: texture, not a "
+"decision."
+msgstr ""
+
+msgid "As the wiper swipe."
+msgstr ""
+
+msgid "Rain on the glass names itself."
+msgstr ""
 
 msgid "A fuel pump, at a fuel pump."
 msgstr "Топливный насос, у топливного насоса."
@@ -19111,6 +19204,12 @@ msgstr "Игрок держит клавишу гудка."
 msgid "It means you braked hard, which you know."
 msgstr "Он означает, что вы резко затормозили, а это вы и так знаете."
 
+msgid "The brake valve as you press the pedal, right after you pressed it."
+msgstr ""
+
+msgid "The rear axle under load: texture, not a decision."
+msgstr ""
+
 msgid "The air letting off after you released the brake pedal."
 msgstr "Воздух стравливается после того, как вы отпустили педаль тормоза."
 
@@ -19119,6 +19218,12 @@ msgstr "Переключение передачи в грузовике, кот�
 
 msgid "Banked gear changes, same reason."
 msgstr "Записанные переключения передач, по той же причине."
+
+msgid ""
+"Nothing in play starts a lane keeping dropout: lane keeping stays on in "
+"snow and freezing rain (Orinks, 2026-11-27). Only a staged scenario sounds "
+"it."
+msgstr ""
 
 msgid "A vehicle going past sounds like a vehicle going past."
 msgstr "Проезжающая машина звучит как проезжающая машина."
@@ -19146,6 +19251,11 @@ msgstr "Звуковой фон для места, которое игра уж�
 
 msgid "Menu feedback at a facility, not a road cue."
 msgstr "Отклик меню на объекте, а не дорожная подсказка."
+
+msgid ""
+"The cattle's footing behind the cab: settled, restless, scrambling, one "
+"down, and a hit against the gate."
+msgstr ""
 
 msgid "safety"
 msgstr "безопасность"
@@ -33437,14 +33547,26 @@ msgstr "красный свет"
 msgid "Through the light, far too fast. Stop at the entrance."
 msgstr "Проехали светофор слишком быстро. Остановитесь у въезда."
 
+msgid "Through the light, far too fast."
+msgstr "Проехали светофор слишком быстро."
+
 msgid "Through on the yellow. Stop at the entrance."
 msgstr "Проехали на жёлтый. Остановитесь у въезда."
+
+msgid "Through on the yellow."
+msgstr "Проехали на жёлтый."
 
 msgid "Through the intersection. Stop at the entrance."
 msgstr "Проехали перекрёсток. Остановитесь у въезда."
 
+msgid "Through the intersection."
+msgstr "Проехали перекрёсток."
+
 msgid "Green light. Through the intersection. Stop at the entrance."
 msgstr "Зелёный свет. Проехали перекрёсток. Остановитесь у въезда."
+
+msgid "Green light. Through the intersection."
+msgstr "Зелёный свет. Проехали перекрёсток."
 
 #. placeholders: {what}
 msgid "Stopped at the sign. {what}. Wait for your gap."
@@ -53125,28 +53247,6 @@ msgid "{count} centimeter"
 msgstr "{count} {count:сантиметр|сантиметра|сантиметров}"
 
 #~ msgid ""
-#~ "The deadline keeps running during all rest. Logbook at the terminal and the "
-#~ "ELD app show your duty time and limits."
-#~ msgstr ""
-#~ "Срок доставки идёт и во время любого отдыха. Путевой журнал на базе и "
-#~ "приложение электронного журнала показывают ваше рабочее время и пределы."
-
-#~ msgid ""
-#~ "Chain work uses on-duty time and adds fatigue, especially at night. Keep "
-#~ "under chain speed, 30 miles per hour or 48 kilometers per hour, and remove "
-#~ "chains on a bare road before they break."
-#~ msgstr ""
-#~ "Работа с цепями расходует время на смене и добавляет усталости, особенно "
-#~ "ночью. Не превышайте скорость с цепями, 30 миль в час или 48 километров в "
-#~ "час, и снимайте цепи на чистом асфальте, пока они не порвались."
-
-#~ msgid "{n} hours"
-#~ msgstr "{n} {n:час|часа|часов}"
-
-#~ msgid "{hours} {m} minutes"
-#~ msgstr "{hours} {m} {m:минута|минуты|минут}"
-
-#~ msgid ""
 #~ "A set of doubles adds {doubles_hook_extra_min} minutes on duty: a second "
 #~ "hook-up and a walk-around of both trailers and the converter dolly."
 #~ msgstr ""
@@ -54040,6 +54140,22 @@ msgstr "{count} {count:сантиметр|сантиметра|сантимет�
 #~ "тормозом. Повторные промахи могут увести вас с дороги."
 
 #~ msgid ""
+#~ "The deadline keeps running during all rest. Logbook at the terminal and the "
+#~ "ELD app show your duty time and limits."
+#~ msgstr ""
+#~ "Срок доставки идёт и во время любого отдыха. Путевой журнал на базе и "
+#~ "приложение электронного журнала показывают ваше рабочее время и пределы."
+
+#~ msgid ""
+#~ "Chain work uses on-duty time and adds fatigue, especially at night. Keep "
+#~ "under chain speed, 30 miles per hour or 48 kilometers per hour, and remove "
+#~ "chains on a bare road before they break."
+#~ msgstr ""
+#~ "Работа с цепями расходует время на смене и добавляет усталости, особенно "
+#~ "ночью. Не превышайте скорость с цепями, 30 миль в час или 48 километров в "
+#~ "час, и снимайте цепи на чистом асфальте, пока они не порвались."
+
+#~ msgid ""
 #~ "Under Hours and clock, Clock reads the clock, deadline, and nearest hours "
 #~ "limit. Time at the wheel adds time on duty. What ends this shift adds "
 #~ "reachable legal rest."
@@ -54047,6 +54163,13 @@ msgstr "{count} {count:сантиметр|сантиметра|сантимет�
 #~ "В пункте «Часы и время» «Часы» называет время, срок доставки и ближайший "
 #~ "предел режима труда и отдыха. «Время за рулём» добавляет время на смене. "
 #~ "«Что завершит эту смену» добавляет достижимый законный отдых."
+
+#~ msgid ""
+#~ "The driver window, the wind through it and the fan, right after the key "
+#~ "that set them, which says what changed."
+#~ msgstr ""
+#~ "Окно водителя, ветер в нём и вентилятор, сразу после клавиши, которая их "
+#~ "переключила, и сообщение о том, что изменилось."
 
 #~ msgid "Callouts crossing a named river or a big bridge."
 #~ msgstr ""

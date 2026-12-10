@@ -142,6 +142,7 @@
 
 ### Changed
 
+- **Learn game sounds now teaches the blind spot chirp, cruise following, curve assistance slowing and the windshield frost and fog sounds.** Windshield is a new group.
 - **Ontario, Quebec, New Brunswick and Prince Edward Island traffic now follows real counts.** Highway 401 near Toronto is busy, and northern roads are quiet.
 - **Two-lane highways in Canada and Alaska now have one lane each way.** Twinned highways like Calgary to Edmonton no longer drop to one lane.
 - **The Thousand Islands Bridge toll is now 18.50 dollars for five axles.** The Ivy Lea booth in Canada says the Canadian price, 23.75 dollars.
@@ -219,6 +220,11 @@
 - **The chain-up assist and chain-law wait ignore the work day under Relaxed hours.** Relaxed never enforced it, but both stopped for it.
 - **Crossing into the US, hours readouts name the US rules when they decide.** They said "Canadian hours rules." over a US limit.
 - **Durations in hours readouts are translated whole.** Spanish no longer says "3 hours 20 minutos".
+- **On facility streets cruise no longer crawls after a corner or slows early before one.** It builds back once the trailer clears and meets the advised speed just before the next turn.
+- **A green light at the end of the exit ramp, crossed without stopping, no longer leaves the truck coasting to a stop.** Facility stopping assistance drives on as it does after a red.
+- **"Stop at the entrance." is no longer said at the ramp light when facility streets lie ahead, and "Air ready." is no longer said at the delivery gate.**
+- **The early warning for a street turn is skipped when the turn call would follow right behind it,** so the two no longer cut each other off.
+- **Whole distances read "2 miles", not "2.0 miles".** This covers turn calls, scales and border crossings. A short street route to the gate now gives its real length.
 - **Lumber and paper mills post loads again.** A load now goes to a town in reach that takes its freight.
 - **A dispatch board is empty only when no load can be built.** Docks and remote towns that showed "No jobs available" now post loads.
 - **White Pass is named on the Klondike Highway.** It is called near the summit, just before the border, in both directions.
@@ -242,6 +248,7 @@
 - **Interstate routes hold highway speed past towns.** The limit no longer drops to 25 or 30 at a city, before the receiver's exit, or mid-route.
 - **About 1,000 miles of highway now read the limit the state or province posts.** Town speeds no longer run on past the town, as they did on US-2, US-54 and the Yellowknife Highway.
 - **US, state and Canadian highways hold highway speed past a city the route only passes.** Changing highways at a city no longer drops the limit to 25 or 30.
+- **Speed limits now change at the right mile on long straight roads.** Before, a change could be called miles early or late.
 - **A slept co-driver shift passes in seconds in snow, on ice and over mountain passes.** The run to the receiver's gate does too.
 - **A driver based in Canada no longer hears that LCV training opens at level 20.** Doubles and LCV are not offered there.
 

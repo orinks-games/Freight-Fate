@@ -16856,6 +16856,19 @@ msgstr ""
 "一声短促的确认音。它表示你有意做的动作：并入另一条车道、靠上路肩、驶上匝道，或驶入路线要求的出口。它不表示出口车道已经就绪。出口转向灯会一直响到你驶上匝"
 "道或取消。"
 
+msgid "Blind spot chirp"
+msgstr ""
+
+msgid ""
+"A quick, high double chirp from one side. A vehicle is in the lane on that "
+"side, and you are steering or signaling toward it. Stay in your lane until "
+"it has gone by. On full lane keeping, a lane change you asked for waits for "
+"a gap and then goes."
+msgstr ""
+
+msgid "Lane keeping partial or full."
+msgstr ""
+
 msgid "Air and brakes"
 msgstr "气压与刹车"
 
@@ -16970,6 +16983,32 @@ msgstr "换挡没换进去。把离合踩到底，再试一次这个挡位；打
 
 msgid "Manual transmission only."
 msgstr "仅限手动变速箱。"
+
+msgid "Cruise following"
+msgstr ""
+
+msgid ""
+"A low, rising two-note tone. Cruise has locked onto a slower vehicle ahead "
+"and now matches its speed, down to a stop if the queue stops. It lets go "
+"when that vehicle speeds up or leaves your lane."
+msgstr ""
+
+msgid ""
+"Low-speed cruise on, with cruise holding the speed in a work zone, a town "
+"or on city streets."
+msgstr ""
+
+msgid "Curve assistance slowing"
+msgstr ""
+
+msgid ""
+"A soft, falling two-note tone. Curve assistance has started braking for the "
+"bend ahead and holds the truck at the bend's speed through it. Your own "
+"brake hands the bend back to you."
+msgstr ""
+
+msgid "Curve assistance on."
+msgstr ""
 
 msgid "Ramps and stop bars"
 msgstr "匝道与停止线"
@@ -17266,17 +17305,53 @@ msgid ""
 "you have already turned or changed lanes."
 msgstr "货物撞到罐体侧面。它和前后撞击的声音不同，因为正是这种撞击会让卡车翻车。它在你已经转弯或变道之后才到来。"
 
+msgid "Windshield"
+msgstr ""
+
+msgid "Windshield frosting"
+msgstr ""
+
+msgid ""
+"A dry crackle with small icy pings. Frost is forming on the glass, and the "
+"road gets harder to see. Run the heat with the fan on and the window up to "
+"clear it."
+msgstr ""
+
+msgid ""
+"Below freezing, with the fan off, on air conditioning, or with the driver "
+"window open. Automatic climate keeps it away."
+msgstr ""
+
+msgid "Windshield fogging"
+msgstr ""
+
+msgid ""
+"A soft, misty swell. The inside of the glass is fogging up. Turn the fan "
+"on, with heat or air conditioning, to clear it."
+msgstr ""
+
+msgid "Cold, wet weather with the fan off. Automatic climate keeps it away."
+msgstr ""
+
+msgid "Windshield clear"
+msgstr ""
+
+msgid ""
+"A rush of air and a gentle rising two-note tone. The frost or fog has "
+"cleared, and the road is easy to see again."
+msgstr ""
+
 msgid "An engine starting, immediately after you started it."
 msgstr "一台发动机启动，就在你启动它之后。"
 
 msgid "It is the running engine."
 msgstr "这是运转中的发动机。"
 
-msgid "The same engine, in its earlier sound."
-msgstr "同一台发动机，用的是它早期的声音。"
-
 msgid "An engine stopping, immediately after you stopped it."
 msgstr "一台发动机熄火，就在你关掉它之后。"
+
+msgid "The same engine, in its earlier sound."
+msgstr "同一台发动机，用的是它早期的声音。"
 
 msgid "Rain, wind, snow and thunder name themselves."
 msgstr "雨、风、雪和雷声一听就知道是什么。"
@@ -17330,9 +17405,29 @@ msgid "A door."
 msgstr "一扇门。"
 
 msgid ""
-"The driver window, the wind through it and the fan, right after the key "
-"that set them, which says what changed."
-msgstr "驾驶侧车窗、窗外风声和风扇声，紧接着操作按键的说明音，告诉你改变了什么。"
+"The driver window, right after the key that moved it, which says what "
+"changed."
+msgstr ""
+
+msgid "The wind through the open window, same reason."
+msgstr ""
+
+msgid "The fan, right after the key that set it."
+msgstr ""
+
+msgid "As the fan."
+msgstr ""
+
+msgid ""
+"The wipers at the speed you or Automatic wipers set: texture, not a "
+"decision."
+msgstr ""
+
+msgid "As the wiper swipe."
+msgstr ""
+
+msgid "Rain on the glass names itself."
+msgstr ""
 
 msgid "A fuel pump, at a fuel pump."
 msgstr "加油泵，就在加油泵旁边。"
@@ -17346,6 +17441,12 @@ msgstr "玩家正按着喇叭键。"
 msgid "It means you braked hard, which you know."
 msgstr "它表示你猛踩了刹车，这你自己知道。"
 
+msgid "The brake valve as you press the pedal, right after you pressed it."
+msgstr ""
+
+msgid "The rear axle under load: texture, not a decision."
+msgstr ""
+
 msgid "The air letting off after you released the brake pedal."
 msgstr "你松开刹车踏板后的放气声。"
 
@@ -17354,6 +17455,12 @@ msgstr "卡车换挡时的换挡声。"
 
 msgid "Banked gear changes, same reason."
 msgstr "预录的换挡声，理由相同。"
+
+msgid ""
+"Nothing in play starts a lane keeping dropout: lane keeping stays on in "
+"snow and freezing rain (Orinks, 2026-11-27). Only a staged scenario sounds "
+"it."
+msgstr ""
 
 msgid "A vehicle going past sounds like a vehicle going past."
 msgstr "一辆车驶过的声音，听起来就是一辆车驶过。"
@@ -17381,6 +17488,11 @@ msgstr "游戏已经报出名字的地方的环境背景声。"
 
 msgid "Menu feedback at a facility, not a road cue."
 msgstr "厂区里的菜单反馈，不是道路提示。"
+
+msgid ""
+"The cattle's footing behind the cab: settled, restless, scrambling, one "
+"down, and a hit against the gate."
+msgstr ""
 
 msgid "safety"
 msgstr "安全"
@@ -30165,14 +30277,26 @@ msgstr "红灯"
 msgid "Through the light, far too fast. Stop at the entrance."
 msgstr "闯过了路口，速度太快了。在入口处停车。"
 
+msgid "Through the light, far too fast."
+msgstr "闯过了路口，速度太快了。"
+
 msgid "Through on the yellow. Stop at the entrance."
 msgstr "黄灯时通过。在入口处停车。"
+
+msgid "Through on the yellow."
+msgstr "黄灯时通过。"
 
 msgid "Through the intersection. Stop at the entrance."
 msgstr "通过路口。在入口处停车。"
 
+msgid "Through the intersection."
+msgstr "通过路口。"
+
 msgid "Green light. Through the intersection. Stop at the entrance."
 msgstr "绿灯。通过路口。在入口处停车。"
+
+msgid "Green light. Through the intersection."
+msgstr "绿灯。通过路口。"
 
 #. placeholders: {what}
 msgid "Stopped at the sign. {what}. Wait for your gap."
@@ -47186,24 +47310,6 @@ msgid "{count} centimeter"
 msgstr "{count}厘米"
 
 #~ msgid ""
-#~ "The deadline keeps running during all rest. Logbook at the terminal and the "
-#~ "ELD app show your duty time and limits."
-#~ msgstr "截止时间在所有休息期间都会继续走。场站的“驾驶日志”和ELD应用显示你的当班时间和各项限制。"
-
-#~ msgid ""
-#~ "Chain work uses on-duty time and adds fatigue, especially at night. Keep "
-#~ "under chain speed, 30 miles per hour or 48 kilometers per hour, and remove "
-#~ "chains on a bare road before they break."
-#~ msgstr ""
-#~ "安装和维护防滑链会占用当班时间并增加疲劳，夜间尤其如此。安装后车速不得超过每小时30英里或每小时48公里；驶上无冰雪路面后应及时拆除，以免断裂。"
-
-#~ msgid "{n} hours"
-#~ msgstr "{n}小时"
-
-#~ msgid "{hours} {m} minutes"
-#~ msgstr "{hours}{m}分钟"
-
-#~ msgid ""
 #~ "A set of doubles adds {doubles_hook_extra_min} minutes on duty: a second "
 #~ "hook-up and a walk-around of both trailers and the converter dolly."
 #~ msgstr "一组双挂车会多出{doubles_hook_extra_min}分钟当班时间：多一次挂接，再绕两节挂车和转换台车检查一圈。"
@@ -47964,11 +48070,28 @@ msgstr "{count}厘米"
 #~ "驶离道路。"
 
 #~ msgid ""
+#~ "The deadline keeps running during all rest. Logbook at the terminal and the "
+#~ "ELD app show your duty time and limits."
+#~ msgstr "截止时间在所有休息期间都会继续走。场站的“驾驶日志”和ELD应用显示你的当班时间和各项限制。"
+
+#~ msgid ""
+#~ "Chain work uses on-duty time and adds fatigue, especially at night. Keep "
+#~ "under chain speed, 30 miles per hour or 48 kilometers per hour, and remove "
+#~ "chains on a bare road before they break."
+#~ msgstr ""
+#~ "安装和维护防滑链会占用当班时间并增加疲劳，夜间尤其如此。安装后车速不得超过每小时30英里或每小时48公里；驶上无冰雪路面后应及时拆除，以免断裂。"
+
+#~ msgid ""
 #~ "Under Hours and clock, Clock reads the clock, deadline, and nearest hours "
 #~ "limit. Time at the wheel adds time on duty. What ends this shift adds "
 #~ "reachable legal rest."
 #~ msgstr ""
 #~ "在“工时与时钟”下，“时钟”读出时间、截止时间和最近的工时上限。“已驾驶时间”还会加上当班时间。“什么会结束这个班次”还会加上能到达的合法休息。"
+
+#~ msgid ""
+#~ "The driver window, the wind through it and the fan, right after the key "
+#~ "that set them, which says what changed."
+#~ msgstr "驾驶侧车窗、窗外风声和风扇声，紧接着操作按键的说明音，告诉你改变了什么。"
 
 #~ msgid "Callouts crossing a named river or a big bridge."
 #~ msgstr "跨过有名字的河流或大桥时播报。"

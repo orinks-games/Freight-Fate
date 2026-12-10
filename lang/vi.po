@@ -18692,6 +18692,19 @@ msgstr ""
 "trình. Âm này không có nghĩa làn rẽ ra đã sẵn sàng. Đèn xi-nhan lối ra vẫn "
 "tiếp tục kêu cho tới khi bạn rẽ vào nhánh hoặc hủy."
 
+msgid "Blind spot chirp"
+msgstr ""
+
+msgid ""
+"A quick, high double chirp from one side. A vehicle is in the lane on that "
+"side, and you are steering or signaling toward it. Stay in your lane until "
+"it has gone by. On full lane keeping, a lane change you asked for waits for "
+"a gap and then goes."
+msgstr ""
+
+msgid "Lane keeping partial or full."
+msgstr ""
+
 msgid "Air and brakes"
 msgstr "Hệ thống hơi và phanh"
 
@@ -18835,6 +18848,32 @@ msgstr ""
 
 msgid "Manual transmission only."
 msgstr "Chỉ có ở hộp số sàn."
+
+msgid "Cruise following"
+msgstr ""
+
+msgid ""
+"A low, rising two-note tone. Cruise has locked onto a slower vehicle ahead "
+"and now matches its speed, down to a stop if the queue stops. It lets go "
+"when that vehicle speeds up or leaves your lane."
+msgstr ""
+
+msgid ""
+"Low-speed cruise on, with cruise holding the speed in a work zone, a town "
+"or on city streets."
+msgstr ""
+
+msgid "Curve assistance slowing"
+msgstr ""
+
+msgid ""
+"A soft, falling two-note tone. Curve assistance has started braking for the "
+"bend ahead and holds the truck at the bend's speed through it. Your own "
+"brake hands the bend back to you."
+msgstr ""
+
+msgid "Curve assistance on."
+msgstr ""
 
 msgid "Ramps and stop bars"
 msgstr "Đường dẫn và vạch dừng"
@@ -19218,17 +19257,53 @@ msgstr ""
 "trước sau vì chính lực ngang này làm lật xe. Nó ập tới sau khi bạn đã đánh "
 "lái vào cua hoặc chuyển làn xong."
 
+msgid "Windshield"
+msgstr ""
+
+msgid "Windshield frosting"
+msgstr ""
+
+msgid ""
+"A dry crackle with small icy pings. Frost is forming on the glass, and the "
+"road gets harder to see. Run the heat with the fan on and the window up to "
+"clear it."
+msgstr ""
+
+msgid ""
+"Below freezing, with the fan off, on air conditioning, or with the driver "
+"window open. Automatic climate keeps it away."
+msgstr ""
+
+msgid "Windshield fogging"
+msgstr ""
+
+msgid ""
+"A soft, misty swell. The inside of the glass is fogging up. Turn the fan "
+"on, with heat or air conditioning, to clear it."
+msgstr ""
+
+msgid "Cold, wet weather with the fan off. Automatic climate keeps it away."
+msgstr ""
+
+msgid "Windshield clear"
+msgstr ""
+
+msgid ""
+"A rush of air and a gentle rising two-note tone. The frost or fog has "
+"cleared, and the road is easy to see again."
+msgstr ""
+
 msgid "An engine starting, immediately after you started it."
 msgstr "Tiếng đề nổ máy, vang lên ngay sau khi bạn khởi động động cơ."
 
 msgid "It is the running engine."
 msgstr "Đây là tiếng động cơ đang nổ máy."
 
-msgid "The same engine, in its earlier sound."
-msgstr "Cùng là tiếng động cơ đó, nhưng ở phiên bản âm thanh cũ."
-
 msgid "An engine stopping, immediately after you stopped it."
 msgstr "Tiếng tắt máy, vang lên ngay sau khi bạn tắt động cơ."
+
+msgid "The same engine, in its earlier sound."
+msgstr "Cùng là tiếng động cơ đó, nhưng ở phiên bản âm thanh cũ."
 
 msgid "Rain, wind, snow and thunder name themselves."
 msgstr "Tiếng mưa, gió, tuyết và sấm tự nghe là nhận ra ngay."
@@ -19297,11 +19372,29 @@ msgid "A door."
 msgstr "Tiếng đóng mở cửa xe."
 
 msgid ""
-"The driver window, the wind through it and the fan, right after the key "
-"that set them, which says what changed."
+"The driver window, right after the key that moved it, which says what "
+"changed."
 msgstr ""
-"Tiếng kính cửa lái xế, gió lùa qua cửa và quạt gió, phát ngay sau khi nhấn "
-"phím chỉnh nên bạn biết ngay thứ gì vừa thay đổi."
+
+msgid "The wind through the open window, same reason."
+msgstr ""
+
+msgid "The fan, right after the key that set it."
+msgstr ""
+
+msgid "As the fan."
+msgstr ""
+
+msgid ""
+"The wipers at the speed you or Automatic wipers set: texture, not a "
+"decision."
+msgstr ""
+
+msgid "As the wiper swipe."
+msgstr ""
+
+msgid "Rain on the glass names itself."
+msgstr ""
 
 msgid "A fuel pump, at a fuel pump."
 msgstr "Tiếng trụ bơm dầu, khi đang ở trụ bơm dầu."
@@ -19315,6 +19408,12 @@ msgstr "Người chơi đang giữ phím bấm còi."
 msgid "It means you braked hard, which you know."
 msgstr "Nghĩa là bạn vừa phanh gấp, điều mà chính bạn đã biết rõ."
 
+msgid "The brake valve as you press the pedal, right after you pressed it."
+msgstr ""
+
+msgid "The rear axle under load: texture, not a decision."
+msgstr ""
+
 msgid "The air letting off after you released the brake pedal."
 msgstr "Tiếng xì hơi sau khi bạn nhả bàn đạp phanh."
 
@@ -19323,6 +19422,12 @@ msgstr "Tiếng sang số trên một chiếc xe tải đang chuyển số."
 
 msgid "Banked gear changes, same reason."
 msgstr "Kho mẫu âm thanh sang số, cùng lý do như trên."
+
+msgid ""
+"Nothing in play starts a lane keeping dropout: lane keeping stays on in "
+"snow and freezing rain (Orinks, 2026-11-27). Only a staged scenario sounds "
+"it."
+msgstr ""
 
 msgid "A vehicle going past sounds like a vehicle going past."
 msgstr "Xe chạy lướt qua nghe đúng như tiếng xe chạy lướt qua."
@@ -19350,6 +19455,11 @@ msgstr "Âm nền khung cảnh cho một địa điểm mà trò chơi đã đ�
 
 msgid "Menu feedback at a facility, not a road cue."
 msgstr "Âm phản hồi thao tác tại cơ sở, không phải tín hiệu trên đường."
+
+msgid ""
+"The cattle's footing behind the cab: settled, restless, scrambling, one "
+"down, and a hit against the gate."
+msgstr ""
 
 msgid "safety"
 msgstr "an toàn"
@@ -33210,14 +33320,26 @@ msgstr "đèn đỏ"
 msgid "Through the light, far too fast. Stop at the entrance."
 msgstr "Qua đèn giao thông quá nhanh. Dừng tại lối vào."
 
+msgid "Through the light, far too fast."
+msgstr "Qua đèn giao thông quá nhanh."
+
 msgid "Through on the yellow. Stop at the entrance."
 msgstr "Vừa kịp qua đèn vàng. Dừng tại lối vào."
+
+msgid "Through on the yellow."
+msgstr "Vừa kịp qua đèn vàng."
 
 msgid "Through the intersection. Stop at the entrance."
 msgstr "Đã qua giao lộ. Dừng tại lối vào."
 
+msgid "Through the intersection."
+msgstr "Đã qua giao lộ."
+
 msgid "Green light. Through the intersection. Stop at the entrance."
 msgstr "Đèn xanh. Đã qua giao lộ. Dừng tại lối vào."
+
+msgid "Green light. Through the intersection."
+msgstr "Đèn xanh. Đã qua giao lộ."
 
 #. placeholders: {what}
 msgid "Stopped at the sign. {what}. Wait for your gap."
@@ -52617,29 +52739,6 @@ msgid "{count} centimeter"
 msgstr "{count} xen-ti-mét"
 
 #~ msgid ""
-#~ "The deadline keeps running during all rest. Logbook at the terminal and the "
-#~ "ELD app show your duty time and limits."
-#~ msgstr ""
-#~ "Hạn giao hàng vẫn tiếp tục đếm trong suốt thời gian nghỉ. Mục Nhật ký lái "
-#~ "xe tại trạm và ứng dụng ELD hiển thị ca làm việc cùng các giới hạn của bạn."
-
-#~ msgid ""
-#~ "Chain work uses on-duty time and adds fatigue, especially at night. Keep "
-#~ "under chain speed, 30 miles per hour or 48 kilometers per hour, and remove "
-#~ "chains on a bare road before they break."
-#~ msgstr ""
-#~ "Việc tháo lắp xích tính vào thời gian vào ca và làm tăng độ mệt mỏi, nhất "
-#~ "là vào ban đêm. Khi gắn xích hãy chạy dưới giới hạn 30 dặm/giờ hoặc 48 "
-#~ "kilômét/giờ, và tháo xích ngay khi ra mặt đường khô ráo trước khi xích bị "
-#~ "đứt."
-
-#~ msgid "{n} hours"
-#~ msgstr "{n} giờ"
-
-#~ msgid "{hours} {m} minutes"
-#~ msgstr "{hours} {m} phút"
-
-#~ msgid ""
 #~ "A set of doubles adds {doubles_hook_extra_min} minutes on duty: a second "
 #~ "hook-up and a walk-around of both trailers and the converter dolly."
 #~ msgstr ""
@@ -53518,6 +53617,23 @@ msgstr "{count} xen-ti-mét"
 #~ "đường."
 
 #~ msgid ""
+#~ "The deadline keeps running during all rest. Logbook at the terminal and the "
+#~ "ELD app show your duty time and limits."
+#~ msgstr ""
+#~ "Hạn giao hàng vẫn tiếp tục đếm trong suốt thời gian nghỉ. Mục Nhật ký lái "
+#~ "xe tại trạm và ứng dụng ELD hiển thị ca làm việc cùng các giới hạn của bạn."
+
+#~ msgid ""
+#~ "Chain work uses on-duty time and adds fatigue, especially at night. Keep "
+#~ "under chain speed, 30 miles per hour or 48 kilometers per hour, and remove "
+#~ "chains on a bare road before they break."
+#~ msgstr ""
+#~ "Việc tháo lắp xích tính vào thời gian vào ca và làm tăng độ mệt mỏi, nhất "
+#~ "là vào ban đêm. Khi gắn xích hãy chạy dưới giới hạn 30 dặm/giờ hoặc 48 "
+#~ "kilômét/giờ, và tháo xích ngay khi ra mặt đường khô ráo trước khi xích bị "
+#~ "đứt."
+
+#~ msgid ""
 #~ "Under Hours and clock, Clock reads the clock, deadline, and nearest hours "
 #~ "limit. Time at the wheel adds time on duty. What ends this shift adds "
 #~ "reachable legal rest."
@@ -53525,6 +53641,13 @@ msgstr "{count} xen-ti-mét"
 #~ "Trong mục Giờ lái và đồng hồ, Giờ hiện tại đọc giờ, hạn giao hàng và giới "
 #~ "hạn giờ lái gần nhất. Thời gian đã cầm lái đọc thêm thời gian làm việc. Mốc "
 #~ "kết thúc ca lái đọc thêm điểm nghỉ hợp lệ có thể tới kịp."
+
+#~ msgid ""
+#~ "The driver window, the wind through it and the fan, right after the key "
+#~ "that set them, which says what changed."
+#~ msgstr ""
+#~ "Tiếng kính cửa lái xế, gió lùa qua cửa và quạt gió, phát ngay sau khi nhấn "
+#~ "phím chỉnh nên bạn biết ngay thứ gì vừa thay đổi."
 
 #~ msgid "Callouts crossing a named river or a big bridge."
 #~ msgstr "Đọc thông báo khi băng qua con sông có tên hoặc một cây cầu lớn."
