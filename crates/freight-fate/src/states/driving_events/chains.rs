@@ -50,20 +50,18 @@ impl DrivingState {
         if !self.facility_streets_on {
             return None;
         }
+        let (city, location) = self.arrival_facility();
         if let Some(node) = self.destination_terminal_node(ctx) {
             let exit_chain = ctx
                 .world
-                .facility_exit_route(&self.job.destination, &self.job.destination_location, node)
+                .facility_exit_route(city, location, node)
                 .ok()
                 .flatten();
             if let Some(route) = exit_chain.filter(|route| !route.legs.is_empty()) {
                 return Some(route);
             }
         }
-        let route = ctx
-            .world
-            .facility_approach_route(&self.job.destination, &self.job.destination_location)
-            .ok()?;
+        let route = ctx.world.facility_approach_route(city, location).ok()?;
         if route.legs.len() < 2 {
             return None;
         }
@@ -77,7 +75,7 @@ impl DrivingState {
     /// this delivery arrives in: the key of the street chain from there. Read
     /// off the highway trip, which is parked aside once the streets begin.
     pub fn destination_terminal_node(&self, ctx: &GameContext) -> Option<i64> {
-        if self.phase != DRIVE_PHASE_DELIVERY {
+        if !self.arrives_by_town_exit() {
             return None;
         }
         let highway = if self.surface_chain {
@@ -136,7 +134,8 @@ impl DrivingState {
         let Some(route) = self.surface_chain_route(ctx) else {
             return false;
         };
-        let local_state = self.city_state(ctx, &self.job.destination.clone());
+        let arrival_city = self.arrival_facility().0.to_string();
+        let local_state = self.city_state(ctx, &arrival_city);
         let first_corner = self.enter_streets(ctx, &route, local_state, false, announce);
         self.surface_chain = true;
         if announce {

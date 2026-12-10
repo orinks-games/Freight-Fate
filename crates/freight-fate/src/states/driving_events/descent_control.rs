@@ -18,7 +18,7 @@ use crate::states::driving_core::*;
 impl DrivingState {
     /// The speed descent control is actually working to: the set speed
     /// under the posted cap cruise keeps, the grade's safe descent speed,
-    /// and any ceiling a brake or the interactive level put on this grade.
+    /// and any ceiling a brake put on this grade.
     ///
     /// The posted cap is here because it is what the truck holds. "Descent
     /// control holding 85 miles per hour" was said on a 5.8 percent grade
@@ -146,8 +146,8 @@ impl DrivingState {
     /// "Descent control can't hold this grade. Brake." is the
     /// loudest thing the assist says, and it used to be a single frame's
     /// arithmetic: speed over the ceiling by ten. On the interactive level
-    /// that ceiling is [`DESCENT_SAFE_MAX_MPH`], imposed the moment a
-    /// downgrade starts, so on a 75 mph road with cruise set at 80 the sum was
+    /// that ceiling was a flat 55, imposed the moment a
+    /// downgrade started, so on a 75 mph road with cruise set at 80 the sum was
     /// already true on the first frame of every dip -- before the control had
     /// done anything, and while it was about to do it. The owner heard it
     /// three times in a minute on I-70 west of Vail (2026-08-24) and the G key
@@ -188,8 +188,8 @@ impl DrivingState {
     /// dip. A number already said is not news; a new one is, whenever it
     /// comes, which is why this has no cooldown of its own.
     ///
-    /// And only descent control's OWN number: the hill's safe descent speed,
-    /// interactive's ceiling, or a brake's capture. Where none of them binds,
+    /// And only descent control's OWN number: the hill's safe descent speed
+    /// or a brake's capture. Where none of them binds,
     /// cruise is holding its own target down the grade, and "holding 70" on
     /// a 65 road named the limit plus five -- a number cruise already had
     /// and the hill never asked for (descent bench, 2026-09-24).
@@ -236,8 +236,7 @@ impl DrivingState {
                 let previous = self.cruise_descent_mph;
                 self.descent_capture_active = true;
                 // A CAP FOR THIS GRADE, never a rewrite of the driver's set
-                // speed -- the same correction the interactive branch below
-                // already carries, which this one was missed out of. Assigning
+                // speed. Assigning
                 // into cruise_mph made every brake on a downgrade permanent
                 // and cumulative: 65 becomes 55 on one hill, 49 on the next,
                 // and cruise never climbs back on the flat because 49 IS the
@@ -272,21 +271,13 @@ impl DrivingState {
                 return true;
             }
             self.descent_capture_active = false;
-            if descent_level == "interactive" {
-                // A cap that lives as long as the grade does, not a rewrite
-                // of the driver's set speed. It used to assign straight into
-                // _cruise_mph, so one 3 percent dip on a 65 road knocked
-                // cruise down to 55 permanently -- on the flat, uphill, the
-                // rest of the run (bench trace, 2026-07-25: 62 set, 55 held
-                // ever after). The driver's number now survives the hill.
-                // Never above a cap the driver's own brake already set on
-                // this grade: capture is an instruction, not a suggestion.
-                // Set before the number is spoken, so the first line names it.
-                self.cruise_descent_mph = Some(
-                    DESCENT_SAFE_MAX_MPH
-                        .min(self.cruise_descent_mph.unwrap_or(DESCENT_SAFE_MAX_MPH)),
-                );
-            }
+            // No flat ceiling on Strong. It used to cap every grade of 2.5
+            // percent or more at 55, whatever the truck weighed, so an empty
+            // pickup on I-90's 4 percent dips into Sheridan braked from 62
+            // to 55 again and again with nothing on the road to slow for
+            // (owner's log, 2026-12-10). The hill's own safe descent speed,
+            // worked from the truck's weight and brakes, is the number to
+            // hold; Strong's difference is that it brakes for it sooner.
             if !self.descent_control_active {
                 self.descent_control_active = true;
                 self.say_descent_hold(ctx);

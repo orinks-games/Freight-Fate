@@ -164,7 +164,7 @@ pub(super) const DRIVING_ASSIST_SPECS: [(&str, &str, &str); 14] = [
     (
         "descent_speed_control",
         "Descent speed control",
-        "With cruise on, holds a steep downhill grade at the speed your truck and load can take. It uses the engine brake and short brake applications. On Standard and Strong, braking sets a new, lower speed to hold. Strong also caps every descent at 55 miles per hour and steps in sooner.",
+        "With cruise on, holds a steep downhill grade at the speed your truck and load can take. It uses the engine brake and short brake applications. On Standard and Strong, braking sets a new, lower speed to hold. Strong also brakes sooner to hold that speed.",
     ),
     (
         "exit_speed_assist",
