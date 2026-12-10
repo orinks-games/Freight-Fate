@@ -177,12 +177,15 @@ fn test_each_corner_chimes_with_its_own_call_in_order() {
         settings.speed_keeper = true;
         settings.automatic_transmission = true;
     }
+    // Ardmore's yard streets held this left-right-left until the
+    // 2026-12-10 re-bake by travel time took their jog out; Cartersville's
+    // streets turn left, right, left inside 0.12 mile.
     harness.start_route(
-        "oklahoma_city_ok_us",
-        "ardmore_ok_us",
+        "atlanta_ga_us",
+        "cartersville_ga_us",
         RouteSetup::seeded(4242)
-            .named("Ardmore Corners")
-            .destination_location("Ardmore Company Yard"),
+            .named("Cartersville Corners")
+            .destination_location("Cartersville Cross-Dock"),
     );
     let log = harness.app.record_audio();
     let corners = harness.with_drive(|d, ctx| {
@@ -340,17 +343,19 @@ fn test_a_resumed_street_chain_calls_its_first_corner_fresh() {
     // corner was marked as called in a line that is never spoken on a
     // resume, so the resumed drive heard no approach call for it, and an
     // armed session asked the speed keeper to take a parked, engine-off
-    // truck ("needs the engine running") as the drive loaded. Ardmore's yard
-    // streets open with a corner inside the first call's window.
+    // truck ("needs the engine running") as the drive loaded. Bristol's
+    // manufacturing plant streets open with a corner inside the first call's window
+    // (Ardmore's did until the 2026-12-10 re-bake gave its exit a chain of
+    // its own).
     use freight_fate::playtest::harness::{PlaytestHarness, RouteSetup};
     let mut harness = PlaytestHarness::new();
     harness.app.ctx.settings.speed_keeper = true;
     harness.start_route(
-        "oklahoma_city_ok_us",
-        "ardmore_ok_us",
+        "abingdon_va_us",
+        "bristol_tn_us",
         RouteSetup::seeded(4242)
-            .named("Ardmore Resume")
-            .destination_location("Ardmore Company Yard"),
+            .named("Bristol Resume")
+            .destination_location("Bristol Manufacturing Plant"),
     );
     let key = harness.with_drive(|d, ctx| {
         d.destination_exit_taken = true;
