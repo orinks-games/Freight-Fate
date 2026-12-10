@@ -684,7 +684,7 @@ pub struct Routed {
 
 /// The search gives up past this many miles: 1.8 times the expected road
 /// miles, never under 3.
-fn budget(approach_miles: f64) -> f64 {
+pub(super) fn budget(approach_miles: f64) -> f64 {
     (approach_miles * 1.8).max(3.0)
 }
 
@@ -774,6 +774,29 @@ pub fn shortest(
         }
         return Err(why_disconnected(g, start_ref, end_ref));
     };
+    Ok(path_of(g, start_ref, &steps))
+}
+
+/// The fastest public path from `start_ref` to exactly `end_ref`, within the
+/// budget of `approach_miles`: no snapping, and no yard-road fallback.
+pub fn fastest_between(
+    g: &RouteGraph,
+    start_ref: i64,
+    end_ref: i64,
+    approach_miles: f64,
+) -> Option<RoutePath> {
+    if !g.nodes.contains_key(&start_ref) || !g.nodes.contains_key(&end_ref) {
+        return None;
+    }
+    let steps = if start_ref == end_ref {
+        Vec::new()
+    } else {
+        fastest(g, start_ref, end_ref, budget(approach_miles))?
+    };
+    Some(path_of(g, start_ref, &steps))
+}
+
+fn path_of(g: &RouteGraph, start_ref: i64, steps: &[(i64, Edge)]) -> RoutePath {
     let mut nodes = vec![start_ref];
     nodes.extend(steps.iter().map(|(_, edge)| edge.to));
     let labels: Vec<(&Arc<str>, Option<f64>)> = steps
@@ -795,13 +818,13 @@ pub fn shortest(
         .windows(2)
         .map(|pair| public_kind(g, pair[0], pair[1]))
         .collect();
-    Ok(RoutePath {
+    RoutePath {
         nodes,
         coords,
         edges,
         kinds,
         yard_miles: 0.0,
-    })
+    }
 }
 
 fn public_kind(g: &RouteGraph, a: i64, b: i64) -> EdgeKind {
@@ -897,4 +920,77 @@ pub fn route(
         total_miles,
         path,
     })
+}
+
+/// A diagnostic of the tool, for `FF_DISCONNECT_TRACE`: why a target the
+/// router calls disconnected is cut off. The start's and the end's snaps, the
+/// size of each one's component on the graph with one-way streets ignored,
+/// whether the two meet once one-way streets are ignored, and the end
+/// component's nodes when it is small. Nothing in the bake reads it.
+pub fn disconnect_diag(g: &RouteGraph, start: Start, end: (f64, f64)) -> String {
+    let start_snap = match start {
+        Start::Terminal(node) => Some((node, 0.0)),
+        Start::Near(lat, lon) => nearest(&g.nodes, lat, lon),
+    };
+    let end_snap = nearest(&g.nodes, end.0, end.1);
+    let (Some((s, s_mi)), Some((e, e_mi))) = (start_snap, end_snap) else {
+        return "{\"snap\": \"none\"}".into();
+    };
+    let mut both: HashMap<i64, Vec<i64>> = HashMap::new();
+    for (from, edges) in &g.edges {
+        for edge in edges {
+            both.entry(*from).or_default().push(edge.to);
+            both.entry(edge.to).or_default().push(*from);
+        }
+    }
+    for (from, edges) in &g.yard_edges {
+        for (to, _) in edges {
+            both.entry(*from).or_default().push(*to);
+            both.entry(*to).or_default().push(*from);
+        }
+    }
+    let component = |root: i64| {
+        let mut seen = HashSet::from([root]);
+        let mut stack = vec![root];
+        while let Some(n) = stack.pop() {
+            for &m in both.get(&n).into_iter().flatten() {
+                if seen.insert(m) {
+                    stack.push(m);
+                }
+            }
+        }
+        seen
+    };
+    let end_comp = component(e);
+    let start_comp_len = component(s).len();
+    let meet = end_comp.contains(&s);
+    let directed_from_start = {
+        let mut seen = HashSet::from([s]);
+        let mut stack = vec![s];
+        while let Some(n) = stack.pop() {
+            for edge in g.edges.get(&n).into_iter().flatten() {
+                if seen.insert(edge.to) {
+                    stack.push(edge.to);
+                }
+            }
+        }
+        seen.len()
+    };
+    let mut small: Vec<i64> = if end_comp.len() <= 400 {
+        end_comp.iter().copied().collect()
+    } else {
+        Vec::new()
+    };
+    small.sort_unstable();
+    let ids: Vec<String> = small.iter().map(i64::to_string).collect();
+    let (elat, elon) = g.nodes[&e];
+    format!(
+        "{{\"start\": {s}, \"start_snap_mi\": {s_mi:.3}, \"end\": {e}, \"end_lat\": {elat}, \
+         \"end_lon\": {elon}, \"end_snap_mi\": {e_mi:.3}, \"start_component\": {start_comp_len}, \
+         \"end_component\": {}, \"meet_ignoring_oneway\": {meet}, \"reached_from_start\": \
+         {directed_from_start}, \"yard_nodes\": {}, \"end_component_nodes\": [{}]}}",
+        end_comp.len(),
+        g.yard_nodes.len(),
+        ids.join(", ")
+    )
 }

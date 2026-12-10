@@ -143,8 +143,7 @@ impl OsmRouter {
         let (path, mut segments) = departure_path(
             g,
             &turned,
-            start,
-            (t.lat, t.lon),
+            &arrival.path,
             approach_miles,
             Some(MAX_SPOKEN_SEGMENTS),
         )?;
@@ -243,6 +242,29 @@ fn trace_nodes(t: &ApproachTarget, from: &str, path_nodes: &[i64]) {
     }
 }
 
+/// With `FF_DISCONNECT_TRACE=FILE` set, one JSON line per default chain the
+/// router calls disconnected (`router::disconnect_diag`). A diagnostic of the
+/// tool; nothing in the bake reads it.
+fn trace_disconnect(t: &ApproachTarget, g: &RouteGraph, start: Start) {
+    let Some(path) = std::env::var_os("FF_DISCONNECT_TRACE") else {
+        return;
+    };
+    let line = format!(
+        "{{\"facility\": \"{}\", \"city\": \"{}\", \"diag\": {}}}\n",
+        t.facility_id,
+        t.city,
+        super::router::disconnect_diag(g, start, (t.lat, t.lon))
+    );
+    use std::io::Write;
+    if let Ok(mut file) = std::fs::OpenOptions::new()
+        .create(true)
+        .append(true)
+        .open(path)
+    {
+        let _ = file.write_all(line.as_bytes());
+    }
+}
+
 fn written(segments: &[Segment]) -> Vec<Value> {
     segments
         .iter()
@@ -287,7 +309,12 @@ impl Router for OsmRouter {
         let start = Start::Near(t.start_lat, t.start_lon);
         let miles = routed_approach_miles(t);
         match self.chain(&g, t, start, miles, Some(MAX_SPOKEN_SEGMENTS)) {
-            Err(failure) => RouteOutcome::Failed(failure),
+            Err(failure) => {
+                if failure == RouteFailure::Disconnected {
+                    trace_disconnect(t, &g, start);
+                }
+                RouteOutcome::Failed(failure)
+            }
             Ok((routed, mut fields)) => {
                 if routed.path.yard_miles != 0.0 {
                     let block = yard_road_block(t, &routed, &self.inputs.accessed);

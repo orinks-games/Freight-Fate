@@ -131,18 +131,77 @@ fn test_a_chain_that_ends_on_the_street_posts_no_gate_zone() {
     assert_eq!(trip.driveway_mi(), None);
 }
 
+/// The first facility with a multi-leg chain that ends in its yard, and
+/// whether the layer stores a departure for it.
+fn yard_chain_site(stored_departure: bool) -> (String, String) {
+    let world = get_world();
+    let approaches = world.facility_approaches().expect("the layer loads");
+    world
+        .cities
+        .iter()
+        .find_map(|(key, city)| {
+            city.locations.iter().find_map(|location| {
+                let route = world.facility_approach_route(key, &location.name).ok()?;
+                let stored = approaches
+                    .get(&location.id)
+                    .is_some_and(|a| a.departure.is_some());
+                (route.legs.len() >= 2
+                    && route.legs.last()?.local_yard
+                    && stored == stored_departure)
+                    .then(|| (key.clone(), location.name.clone()))
+            })
+        })
+        .unwrap_or_else(|| panic!("no yard chain with stored departure {stored_departure}"))
+}
+
+fn outbound_trip(route: Route) -> Trip {
+    Trip::new(
+        route,
+        TruckState::default(),
+        WeatherSystem::new("", Some(3), None, None, false),
+        TripOptions {
+            seed: Some(3),
+            outbound: true,
+            ..Default::default()
+        },
+    )
+}
+
 #[test]
 fn test_outbound_the_yard_comes_first_and_has_no_driveway_to_find() {
+    // A site with a departure routed out of it drives that chain, not the
+    // arrival backwards: its own streets, with the controls that face it.
     let world = get_world();
-    let Some((city, name)) = world.cities.iter().find_map(|(key, city)| {
-        city.locations.iter().find_map(|location| {
-            let route = world.facility_approach_route(key, &location.name).ok()?;
-            (route.legs.len() >= 2 && route.legs.last()?.local_yard)
-                .then(|| (key.clone(), location.name.clone()))
-        })
-    }) else {
-        panic!("no facility chain with a driveway in the shipped data");
-    };
+    let (city, name) = yard_chain_site(true);
+    let location = world.facility_location(&city, &name).unwrap();
+    let stored = world.facility_approaches().unwrap()[&location.id]
+        .departure
+        .clone()
+        .unwrap();
+    let outbound = world
+        .facility_departure_route(&city, &name)
+        .expect("the world answers")
+        .expect("a chain facility departs on its chain");
+    assert!(outbound.legs[0].local_yard);
+    let stored_miles: f64 = stored.segments.iter().map(|s| s.miles).sum();
+    let driven: f64 = outbound.legs.iter().map(|l| l.miles).sum();
+    assert!(
+        (stored_miles - driven).abs() < 0.05,
+        "{stored_miles} vs {driven}"
+    );
+    let trip = outbound_trip(outbound);
+    assert_eq!(trip.zones[0].reason, "yard");
+    assert_eq!(trip.zones[0].start_mi, 0.0);
+    assert_eq!(trip.driveway_mi(), None);
+}
+
+#[test]
+fn test_outbound_without_a_stored_departure_reverses_the_arrival() {
+    // A chain kept from an older bake has no departure of its own: the
+    // arrival is driven backwards. The same streets carry the same limits
+    // the other way; their controls face the inbound truck and stay behind.
+    let world = get_world();
+    let (city, name) = yard_chain_site(false);
     let inbound = world
         .facility_approach_route(&city, &name)
         .expect("inbound");
@@ -151,24 +210,13 @@ fn test_outbound_the_yard_comes_first_and_has_no_driveway_to_find() {
         .expect("the world answers")
         .expect("a chain facility departs on its chain");
     assert!(outbound.legs[0].local_yard);
-    // The same streets carry the same limits the other way; their controls
-    // face the inbound truck and stay behind.
     let last = inbound.legs.len() - 1;
     assert_eq!(outbound.legs[last].local_limit, inbound.legs[0].local_limit);
     assert!(outbound
         .legs
         .iter()
         .all(|leg| leg.local_controls.is_empty()));
-    let trip = Trip::new(
-        outbound,
-        TruckState::default(),
-        WeatherSystem::new("", Some(3), None, None, false),
-        TripOptions {
-            seed: Some(3),
-            outbound: true,
-            ..Default::default()
-        },
-    );
+    let trip = outbound_trip(outbound);
     assert_eq!(trip.zones[0].reason, "yard");
     assert_eq!(trip.zones[0].start_mi, 0.0);
     assert_eq!(trip.driveway_mi(), None);

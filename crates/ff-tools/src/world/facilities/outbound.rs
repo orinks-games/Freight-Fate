@@ -18,7 +18,7 @@
 use std::collections::HashMap;
 
 use super::common::haversine_mi;
-use super::router::{route, Edge, EdgeKind, RouteGraph, RoutePath, Start};
+use super::router::{budget, fastest_between, Edge, EdgeKind, RouteGraph, RoutePath};
 use super::segments::{collapse_segments, RawEdge, Segment};
 
 /// The graph with every public edge turned around. Its headings are the
@@ -63,19 +63,55 @@ pub fn reversed(g: &RouteGraph) -> RouteGraph {
     }
 }
 
-/// The departure from the target at `end` to the node `start`, routed on
+/// The departure from where `arrival` ends to where it starts, routed on
 /// `turned` (the [`reversed`] graph of `g`), as the real path on `g` and its
 /// spoken segments. `None` where no legal path leaves the site.
+///
+/// The departure leaves from the arrival's own last node, never from a
+/// fresh snap of the site: a site the arrival reached over its own private
+/// road is left by that road, and the public search ends exactly at the node
+/// where the arrival came off the street.
 pub fn departure_path(
     g: &RouteGraph,
     turned: &RouteGraph,
-    start: i64,
-    end: (f64, f64),
+    arrival: &RoutePath,
     approach_miles: f64,
     max_segments: Option<usize>,
 ) -> Option<(RoutePath, Vec<Segment>)> {
-    let back = route(turned, Start::Terminal(start), end, approach_miles, None).ok()?;
-    let path = driven_backwards(g, &back.path)?;
+    let start = *arrival.nodes.first()?;
+    // The arrival's trailing run of private yard edges, left the way it came.
+    let yard = arrival
+        .kinds
+        .iter()
+        .rev()
+        .take_while(|kind| **kind == EdgeKind::Private)
+        .count();
+    let street_end = arrival.nodes[arrival.nodes.len() - 1 - yard];
+    let back = fastest_between(turned, start, street_end, approach_miles)?;
+    let public = driven_backwards(g, &back)?;
+    let path = if yard == 0 {
+        public
+    } else {
+        let tail = arrival.nodes.len() - 1 - yard;
+        let mut nodes: Vec<i64> = arrival.nodes[tail..].iter().rev().copied().collect();
+        let mut coords: Vec<(f64, f64)> = arrival.coords[tail..].iter().rev().copied().collect();
+        let mut edges: Vec<RawEdge> = arrival.edges[tail..].iter().rev().cloned().collect();
+        let mut kinds = vec![EdgeKind::Private; yard];
+        nodes.extend(public.nodes.iter().skip(1));
+        coords.extend(public.coords.iter().skip(1));
+        edges.extend(public.edges);
+        kinds.extend(public.kinds);
+        RoutePath {
+            nodes,
+            coords,
+            edges,
+            kinds,
+            yard_miles: arrival.yard_miles,
+        }
+    };
+    if path.edges.iter().map(|e| e.miles).sum::<f64>() > budget(approach_miles) {
+        return None;
+    }
     let segments = collapse_segments(&path.edges, Some(&path.coords), max_segments);
     (!segments.is_empty()).then_some((path, segments))
 }
@@ -127,6 +163,7 @@ mod tests {
     use std::sync::Arc;
 
     use super::*;
+    use crate::world::facilities::router::{route, Start};
 
     /// First Street runs one way, east, from the city (1) to the site (3);
     /// Second Street loops back north of it both ways (3-4-5-1).
@@ -170,11 +207,52 @@ mod tests {
 
         let turned = reversed(&g);
         assert!(turned.mirrored);
-        let (path, segments) = departure_path(&g, &turned, 1, site, 3.0, None).unwrap();
+        let (path, segments) = departure_path(&g, &turned, &arrival.path, 3.0, None).unwrap();
         // Reversed, the arrival would drive First Street west, against it.
         assert_eq!(path.nodes, vec![3, 4, 5, 1]);
         let roads: Vec<&str> = segments.iter().map(|s| s.road.as_str()).collect();
         assert_eq!(roads, vec!["Second Street"]);
+    }
+
+    #[test]
+    fn a_departure_leaves_by_the_yard_road_the_arrival_came_in_on() {
+        // The arrival came off First Street at 3 onto the site's own road to
+        // 6. The departure starts at 6, not at a fresh snap of the site.
+        let g = one_way_town();
+        let yard = (41.0005, -86.98);
+        let arrival = RoutePath {
+            nodes: vec![1, 2, 3, 6],
+            coords: vec![g.nodes[&1], g.nodes[&2], g.nodes[&3], yard],
+            edges: vec![
+                RawEdge {
+                    road: "First Street".into(),
+                    miles: 0.5,
+                    mph: Some(25.0),
+                    roundabout: false,
+                },
+                RawEdge {
+                    road: "First Street".into(),
+                    miles: 0.5,
+                    mph: Some(25.0),
+                    roundabout: false,
+                },
+                RawEdge {
+                    road: "a service road".into(),
+                    miles: 0.03,
+                    mph: None,
+                    roundabout: false,
+                },
+            ],
+            kinds: vec![EdgeKind::Street, EdgeKind::Street, EdgeKind::Private],
+            yard_miles: 0.03,
+        };
+        let turned = reversed(&g);
+        let (path, segments) = departure_path(&g, &turned, &arrival, 3.0, None).unwrap();
+        assert_eq!(path.nodes, vec![6, 3, 4, 5, 1]);
+        assert_eq!(path.kinds[0], EdgeKind::Private);
+        assert_eq!(path.yard_miles, 0.03);
+        let roads: Vec<&str> = segments.iter().map(|s| s.road.as_str()).collect();
+        assert_eq!(roads.last(), Some(&"Second Street"));
     }
 
     #[test]
