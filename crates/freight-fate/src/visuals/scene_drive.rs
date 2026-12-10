@@ -510,7 +510,9 @@ fn lane_look(d: &DrivingState) -> LaneLook {
     let count = if ramp {
         1
     } else {
-        d.lane.lane_count.clamp(1, 6) as i32
+        d.lane
+            .lane_count
+            .clamp(1, ff_core::sim::trip_models::MAX_MAPPED_LANES) as i32
     };
     let lane = d.lane.lane;
     let blocked =

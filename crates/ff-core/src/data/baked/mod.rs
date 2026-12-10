@@ -148,7 +148,10 @@ pub const MAGIC: &[u8; 8] = b"FFDATA\0\0";
 /// (`state`), so its route refs are said as words.
 ///
 /// 22: a facility approach carries its outbound chain (`departure`).
-pub const FORMAT_VERSION: u32 = 22;
+///
+/// 23: a lane segment says whether its directional counts run with the leg
+/// (`sides_follow_leg`).
+pub const FORMAT_VERSION: u32 = 23;
 
 const HEADER_LEN: usize = 32;
 

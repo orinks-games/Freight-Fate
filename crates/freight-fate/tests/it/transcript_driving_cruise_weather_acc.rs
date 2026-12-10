@@ -476,7 +476,7 @@ fn test_adaptive_cruise_follows_the_lane_being_entered_mid_change() {
     // the change itself to read the lead mid-change.
     harness.with_drive(|d, ctx| d.tap_lane_change(ctx, 1));
     assert_eq!(harness.read_drive(|d| d.lane_change_target), None);
-    assert!(said_any(&harness, "Left lane blocked by a"));
+    assert!(said_any(&harness, "Blocked on your left by a"));
     harness.with_drive(|d, _| {
         d.lane_change_target = Some(1);
         d.lane_change_timer = 3.0;

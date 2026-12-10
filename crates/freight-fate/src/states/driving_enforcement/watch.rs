@@ -119,7 +119,7 @@ impl DrivingState {
             // Same story: nothing ever set `_left_lane_restricted` on the
             // drive, so the defensive read was always False.
             left_lane_restricted: false,
-            in_left_lane: self.lane.lane > 0,
+            in_left_lane: self.lane.lane_count > 1 && self.lane.lane == self.lane.lane_count - 1,
             pack_neighbours,
             crest_between,
             paced_mi: self.paced_mi(post),

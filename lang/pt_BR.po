@@ -7499,6 +7499,9 @@ msgstr "sete"
 msgid "eight"
 msgstr "oito"
 
+msgid "nine"
+msgstr "nove"
+
 msgid "highway change"
 msgstr "troca de rodovia"
 
@@ -11439,9 +11442,6 @@ msgstr "{line} Pagar a dívida traz de volta."
 
 msgid "Clean on-time runs rebuild it."
 msgstr "Viagens limpas e no prazo recuperam a confiança."
-
-msgid "nine"
-msgstr "nove"
 
 msgid "no"
 msgstr "nenhuma"
@@ -16067,6 +16067,9 @@ msgstr "única"
 msgid "middle"
 msgstr "central"
 
+msgid "eighth"
+msgstr "oitava"
+
 msgid "the lane"
 msgstr "a faixa"
 
@@ -16085,6 +16088,64 @@ msgstr "Na faixa da esquerda"
 
 msgid "In the middle lane"
 msgstr "Na faixa do meio"
+
+msgid "In the second lane"
+msgstr "Na segunda faixa"
+
+msgid "In the third lane"
+msgstr "Na terceira faixa"
+
+msgid "In the fourth lane"
+msgstr "Na quarta faixa"
+
+msgid "In the fifth lane"
+msgstr "Na quinta faixa"
+
+msgid "In the sixth lane"
+msgstr "Na sexta faixa"
+
+msgid "In the seventh lane"
+msgstr "Na sétima faixa"
+
+msgid "In the eighth lane"
+msgstr "Na oitava faixa"
+
+msgid "Staying in the lane."
+msgstr "Mantendo a faixa."
+
+msgid "Staying in the right lane."
+msgstr "Mantendo a faixa da direita."
+
+msgid "Staying in the left lane."
+msgstr "Mantendo a faixa da esquerda."
+
+msgid "Staying in the middle lane."
+msgstr "Mantendo a faixa do meio."
+
+msgid "Staying in the second lane."
+msgstr "Mantendo a segunda faixa."
+
+msgid "Staying in the third lane."
+msgstr "Mantendo a terceira faixa."
+
+msgid "Staying in the fourth lane."
+msgstr "Mantendo a quarta faixa."
+
+msgid "Staying in the fifth lane."
+msgstr "Mantendo a quinta faixa."
+
+msgid "Staying in the sixth lane."
+msgstr "Mantendo a sexta faixa."
+
+msgid "Staying in the seventh lane."
+msgstr "Mantendo a sétima faixa."
+
+msgid "Staying in the eighth lane."
+msgstr "Mantendo a oitava faixa."
+
+#. placeholders: {lane_label}, {lane_word}
+msgid "{lane_label} lane of {lane_word}"
+msgstr "faixa {lane_label} de {lane_word}"
 
 #. placeholders: {lane_part}
 msgid "{lane_part}, centered."
@@ -18013,21 +18074,17 @@ msgstr "fluxo constante de caminhões"
 msgid "slow car ahead"
 msgstr "carro lento à frente"
 
-msgid "Left lane open."
-msgstr "Faixa da esquerda livre."
+msgid "Open on your left."
+msgstr "Livre à sua esquerda."
 
-msgid "Right lane open."
-msgstr "Faixa da direita livre."
+msgid "Open on your right."
+msgstr "Livre à sua direita."
 
-msgid "Either lane open."
-msgstr "As duas faixas livres."
+msgid "Open on both sides."
+msgstr "Livre dos dois lados."
 
 msgid "No lane open."
 msgstr "Nenhuma faixa livre."
-
-#. placeholders: {name}
-msgid "{name} lane open."
-msgstr "Faixa {name} livre."
 
 msgid "a ladder fallen from a truck in the lane"
 msgstr "uma escada caída de um caminhão na faixa"
@@ -35232,10 +35289,6 @@ msgstr "{kind_cap} à frente, à {side_lower}."
 msgid "{side_word} clear."
 msgstr "{side_word} livre."
 
-#. placeholders: {capitalized}
-msgid "{capitalized} lane open."
-msgstr "Faixa da {capitalized} livre."
-
 #. placeholders: {name}
 msgid "Changing to the {name} lane for the exit."
 msgstr "Mudando para a faixa da {name} para a saída."
@@ -35248,26 +35301,27 @@ msgstr "Mudando para a faixa {name} por causa do fechamento de faixa."
 msgid "The road narrows to {lane_count_words}."
 msgstr "A estrada estreita para {lane_count_words}."
 
-msgid "Staying in the left lane."
-msgstr "Mantendo a faixa da esquerda."
+msgid "Closed on your left for construction."
+msgstr "Fechado para obras à sua esquerda."
 
-msgid "Staying in the right lane."
-msgstr "Mantendo a faixa da direita."
+msgid "Closed on your right for construction."
+msgstr "Fechado para obras à sua direita."
 
-msgid "Staying in the middle lane."
-msgstr "Mantendo a faixa do meio."
+#. placeholders: {vehicle}
+msgid "Blocked on your left by an {vehicle}."
+msgstr "Bloqueado à sua esquerda por um {vehicle}."
 
-#. placeholders: {name}
-msgid "{name} lane closed for construction."
-msgstr "Faixa da {name} fechada por obras."
+#. placeholders: {vehicle}
+msgid "Blocked on your left by a {vehicle}."
+msgstr "Bloqueado à sua esquerda por um {vehicle}."
 
-#. placeholders: {name}, {vehicle}
-msgid "{name} lane blocked by an {vehicle}."
-msgstr "Faixa da {name} bloqueada por um {vehicle}."
+#. placeholders: {vehicle}
+msgid "Blocked on your right by an {vehicle}."
+msgstr "Bloqueado à sua direita por um {vehicle}."
 
-#. placeholders: {name}, {vehicle}
-msgid "{name} lane blocked by a {vehicle}."
-msgstr "Faixa da {name} bloqueada por um {vehicle}."
+#. placeholders: {vehicle}
+msgid "Blocked on your right by a {vehicle}."
+msgstr "Bloqueado à sua direita por um {vehicle}."
 
 msgid "Load running sideways. Ease off."
 msgstr "Carga jogando para o lado. Alivie."
@@ -41684,18 +41738,9 @@ msgstr "Você perdeu a conversão. Deu a volta no quarteirão."
 msgid "one lane"
 msgstr "uma faixa"
 
-msgid "two lanes"
-msgstr "duas faixas"
-
-msgid "three lanes"
-msgstr "três faixas"
-
-msgid "four lanes"
-msgstr "quatro faixas"
-
-#. placeholders: {other}
-msgid "{other} lanes"
-msgstr "{other} faixas"
+#. placeholders: {lane_word}
+msgid "{lane_word} lanes"
+msgstr "{lane_word} faixas"
 
 msgid "Start the engine before releasing the brakes."
 msgstr "Dê a partida antes de soltar os freios."
@@ -47935,12 +47980,12 @@ msgstr ""
 
 msgid ""
 "When you hear Brake now, slow down right away. Change lanes or brake means "
-"something is in your lane: move to the open lane it names, or slow to 30 "
-"and take it. Rockfall or a stopped car needs a stop."
+"something is in your lane: move to the side it names, or slow to 30 and "
+"take it. Rockfall or a stopped car needs a stop."
 msgstr ""
 "Quando ouvir Freie agora, reduza na hora. Mude de faixa ou freie significa "
-"que há algo na sua faixa: passe para a faixa livre indicada, ou reduza para "
-"30 e passe por cima. Pedras caídas ou um carro parado exigem parar."
+"que há algo na sua faixa: passe para o lado indicado, ou reduza para 30 e "
+"passe por cima. Pedras caídas ou um carro parado exigem parar."
 
 msgid ""
 "Tire debris is called out and driven over. Nothing brakes for it. Full lane "
@@ -52475,16 +52520,44 @@ msgid "Escape cancels, Tab reads progress."
 msgstr "Escape cancela, Tab lê o progresso."
 
 #. placeholders: {lane_assist}
-msgid "Middle lane  ·  lane keeping {lane_assist}"
-msgstr "Faixa do meio  ·  manutenção de faixa {lane_assist}"
+msgid "Right lane  ·  lane keeping {lane_assist}"
+msgstr "Faixa da direita  ·  manutenção de faixa {lane_assist}"
 
 #. placeholders: {lane_assist}
 msgid "Left lane  ·  lane keeping {lane_assist}"
 msgstr "Faixa da esquerda  ·  manutenção de faixa {lane_assist}"
 
 #. placeholders: {lane_assist}
-msgid "Right lane  ·  lane keeping {lane_assist}"
-msgstr "Faixa da direita  ·  manutenção de faixa {lane_assist}"
+msgid "Middle lane  ·  lane keeping {lane_assist}"
+msgstr "Faixa do meio  ·  manutenção de faixa {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Second lane  ·  lane keeping {lane_assist}"
+msgstr "Segunda faixa  ·  manutenção de faixa {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Third lane  ·  lane keeping {lane_assist}"
+msgstr "Terceira faixa  ·  manutenção de faixa {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Fourth lane  ·  lane keeping {lane_assist}"
+msgstr "Quarta faixa  ·  manutenção de faixa {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Fifth lane  ·  lane keeping {lane_assist}"
+msgstr "Quinta faixa  ·  manutenção de faixa {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Sixth lane  ·  lane keeping {lane_assist}"
+msgstr "Sexta faixa  ·  manutenção de faixa {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Seventh lane  ·  lane keeping {lane_assist}"
+msgstr "Sétima faixa  ·  manutenção de faixa {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Eighth lane  ·  lane keeping {lane_assist}"
+msgstr "Oitava faixa  ·  manutenção de faixa {lane_assist}"
 
 #. placeholders: {lane_assist}
 msgid "Single lane  ·  lane keeping {lane_assist}"
@@ -54115,6 +54188,51 @@ msgstr "{count} centímetros"
 
 msgid "{count} centimeter"
 msgstr "{count} centímetro"
+
+#~ msgid "Left lane open."
+#~ msgstr "Faixa da esquerda livre."
+
+#~ msgid "Right lane open."
+#~ msgstr "Faixa da direita livre."
+
+#~ msgid "Either lane open."
+#~ msgstr "As duas faixas livres."
+
+#~ msgid "{name} lane open."
+#~ msgstr "Faixa {name} livre."
+
+#~ msgid "{capitalized} lane open."
+#~ msgstr "Faixa da {capitalized} livre."
+
+#~ msgid "{name} lane closed for construction."
+#~ msgstr "Faixa da {name} fechada por obras."
+
+#~ msgid "{name} lane blocked by an {vehicle}."
+#~ msgstr "Faixa da {name} bloqueada por um {vehicle}."
+
+#~ msgid "{name} lane blocked by a {vehicle}."
+#~ msgstr "Faixa da {name} bloqueada por um {vehicle}."
+
+#~ msgid "two lanes"
+#~ msgstr "duas faixas"
+
+#~ msgid "three lanes"
+#~ msgstr "três faixas"
+
+#~ msgid "four lanes"
+#~ msgstr "quatro faixas"
+
+#~ msgid "{other} lanes"
+#~ msgstr "{other} faixas"
+
+#~ msgid ""
+#~ "When you hear Brake now, slow down right away. Change lanes or brake means "
+#~ "something is in your lane: move to the open lane it names, or slow to 30 "
+#~ "and take it. Rockfall or a stopped car needs a stop."
+#~ msgstr ""
+#~ "Quando ouvir Freie agora, reduza na hora. Mude de faixa ou freie significa "
+#~ "que há algo na sua faixa: passe para a faixa livre indicada, ou reduza para "
+#~ "30 e passe por cima. Pedras caídas ou um carro parado exigem parar."
 
 #~ msgid ""
 #~ "With cruise on, holds a steep downhill grade at the speed your truck and "
