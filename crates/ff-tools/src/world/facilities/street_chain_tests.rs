@@ -277,14 +277,15 @@ fn a_written_segment_carries_its_detail() {
     );
 }
 
-/// A posted 50 in Ontario is 50 km/h: read, and 30 mph.
+/// A posted 50 in Ontario is 50 km/h: read, and its exact 31.07 mph, never
+/// the 30 that a game in km/h speaks as 48.
 #[test]
 fn canadian_bare_maxspeed_is_kmh() {
     let chain = bake(&fixture("50"), Start::Terminal(100), "Ontario", true);
     let exit = detail(&chain.segments[0]);
     assert_eq!(
         (exit.limit_mph, exit.limit_source),
-        (30.0, LimitSource::Read)
+        (31.07, LimitSource::Read)
     );
     // The unposted street beside it takes the province's 50 km/h built-up
     // default, kept to the cent as the table holds it.

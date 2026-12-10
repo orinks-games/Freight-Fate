@@ -1,0 +1,297 @@
+//! What a street chain costs a truck: time, not miles.
+//!
+//! The router used to take the shortest path by miles, every class and every
+//! turn alike. A street the game's truck drives is timed by two things: the
+//! street's limit and its corners. A corner costs the time to shed from the
+//! street's speed to the corner speed and build back, less the time the same
+//! road takes at speed. Both rates and the corner speed are the game's own,
+//! so the chain the bake picks is the one the game's truck drives fastest.
+//!
+//! # Inputs, each named
+//!
+//! * **Link time** is length over speed. The speed is the one the bake
+//!   already resolves for a street: the way's posted `maxspeed` (READ), else
+//!   the statutory default in `data/street_limits.json` judged at the edge's
+//!   midpoint, in town or outside (STATUTORY), else the bake's assumed
+//!   defaults: 25 mph for a named street, 15 for a nameless one (ASSUMED,
+//!   `segments::resolve_speed`). No class table is added.
+//! * **Corner speed** is `ff_core::data::corners::corner_speed_side_mph` at
+//!   the corner's measured angle and side, priced loaded
+//!   ([`PLANNED_LOAD_FRACTION`]).
+//! * **Shed rate** is `APPROACH_DECEL_MPS2`, the rate the speed keeper plans
+//!   a slowdown at. **Build rate** is `KEEPER_BUILD_MPS2`, the rate it
+//!   builds speed on a street at.
+//! * **What counts as a turn** is what gets a turn cue in the chain:
+//!   a change of street (`segments::collapse_segments`) whose heading swings
+//!   [`TURN_MIN_DEG`] or more. A straight-through, a gentle "Continue onto"
+//!   and a bend within one street cost nothing.
+//!
+//! The shed and the build are priced apart, each against its own street, so
+//! two corners a short block apart are charged a little more than a truck
+//! that never reaches the street's speed between them spends. The search
+//! never turns back on the edge it arrived on: a combination cannot U-turn
+//! on a street.
+
+use std::cmp::Reverse;
+use std::collections::{BinaryHeap, HashMap};
+use std::sync::Arc;
+
+use ff_core::data::corners::{corner_speed_side_mph, CornerSide};
+use ff_core::sim::trip_models::{APPROACH_DECEL_MPS2, KEEPER_BUILD_MPS2, MPH_PER_MPS};
+
+use super::router::{Edge, Miles, RouteGraph};
+use super::segments::{is_named, street_name, JUNCTION_LINK, TURN_MIN_DEG};
+
+/// The load a corner is priced at: full. A chain is baked once for every
+/// trip, and the loaded corner is the slower one.
+pub const PLANNED_LOAD_FRACTION: f64 = 1.0;
+/// The bake's assumed limit for a named street with no reading and no
+/// statute (`segments::resolve_speed`).
+pub const ASSUMED_NAMED_MPH: f64 = 25.0;
+/// The same for a road with no name of its own.
+pub const ASSUMED_NAMELESS_MPH: f64 = 15.0;
+
+/// The leading or trailing compass word of a street name: "Northwest 36th
+/// Street" and "North 36th Street" are one street whose quadrant changed.
+const COMPASS_WORDS: [&str; 16] = [
+    "north",
+    "south",
+    "east",
+    "west",
+    "northeast",
+    "northwest",
+    "southeast",
+    "southwest",
+    "n",
+    "s",
+    "e",
+    "w",
+    "ne",
+    "nw",
+    "se",
+    "sw",
+];
+
+/// The street name with any leading or trailing compass word dropped, in
+/// lower case: the part a quadrant change does not touch.
+pub fn street_stem(road: &str) -> String {
+    let base = street_name(road).to_lowercase();
+    let mut words: Vec<&str> = base.split_whitespace().collect();
+    let is_compass = |w: &str| COMPASS_WORDS.contains(&w.trim_end_matches('.'));
+    if words.len() > 2 && words.first().is_some_and(|w| is_compass(w)) {
+        words.remove(0);
+    }
+    if words.len() > 2 && words.last().is_some_and(|w| is_compass(w)) {
+        words.pop();
+    }
+    words.join(" ")
+}
+
+/// The limit an edge is timed at, in mph.
+pub fn edge_mph(g: &RouteGraph, from: i64, edge: &Edge) -> f64 {
+    if let Some(mph) = edge.mph {
+        return mph;
+    }
+    if let Some(&mph) = g.fill_mph.get(&(from.min(edge.to), from.max(edge.to))) {
+        return mph;
+    }
+    if is_named(&edge.road) {
+        ASSUMED_NAMED_MPH
+    } else {
+        ASSUMED_NAMELESS_MPH
+    }
+}
+
+/// Seconds to drive `miles` at `mph`.
+pub fn link_secs(miles: f64, mph: f64) -> f64 {
+    miles * 3600.0 / mph.max(1.0)
+}
+
+/// Seconds lost changing speed between `street_mph` and `corner_mph` at
+/// `rate` m/s2, against driving the same road at the street's speed. Zero
+/// where the corner is as fast as the street.
+pub fn change_loss_s(street_mph: f64, corner_mph: f64, rate_mps2: f64) -> f64 {
+    let v = street_mph / MPH_PER_MPS;
+    let vc = corner_mph / MPH_PER_MPS;
+    if v <= vc {
+        return 0.0;
+    }
+    (v - vc) * (v - vc) / (2.0 * rate_mps2 * v)
+}
+
+/// The signed heading change from `inbound` to `outbound`, degrees, right
+/// positive (as `segments::turn_geometry` reads it).
+pub fn heading_change(inbound: f64, outbound: f64) -> f64 {
+    (outbound - inbound + 180.0).rem_euclid(360.0) - 180.0
+}
+
+/// The seconds a corner of `delta` degrees costs between a street at
+/// `in_mph` and one at `out_mph`. Zero under [`TURN_MIN_DEG`].
+pub fn turn_secs(delta: f64, in_mph: f64, out_mph: f64) -> f64 {
+    if delta.abs() < TURN_MIN_DEG {
+        return 0.0;
+    }
+    let side = if delta > 0.0 {
+        CornerSide::Right
+    } else {
+        CornerSide::Left
+    };
+    let corner = corner_speed_side_mph(Some(delta.abs()), side, PLANNED_LOAD_FRACTION);
+    change_loss_s(in_mph, corner.min(in_mph), APPROACH_DECEL_MPS2)
+        + change_loss_s(out_mph, corner.min(out_mph), KEEPER_BUILD_MPS2)
+}
+
+/// Does going from the street `current` onto `next` start a new spoken
+/// street? The same rule `collapse_segments` joins runs by: the same label,
+/// or one named street whose route ref or compass word changed.
+pub fn new_street(current: &str, next: &str) -> bool {
+    if current == next {
+        return false;
+    }
+    if !(is_named(current) && is_named(next)) {
+        return true;
+    }
+    street_name(current) != street_name(next) && street_stem(current) != street_stem(next)
+}
+
+/// One search state: the edge `edges[from][idx]` just driven.
+type State = (i64, u32);
+
+struct Reached {
+    secs: f64,
+    miles: f64,
+    prev: Option<State>,
+    /// The street the truck is on; `None` before the first named street
+    /// (a junction link at the very start joins the street after it).
+    street: Option<Arc<str>>,
+}
+
+/// The fastest path, as nodes and the edges between them, from `start` to
+/// `end`, never past `limit_mi` road miles. `None` when the end is not
+/// reached.
+pub fn fastest(g: &RouteGraph, start: i64, end: i64, limit_mi: f64) -> Option<Vec<(i64, Edge)>> {
+    let mut best: HashMap<State, Reached> = HashMap::new();
+    let mut heap: BinaryHeap<Reverse<(Miles, State)>> = BinaryHeap::new();
+    let allowed =
+        |from: i64, edge: &Edge| !(g.truck_legal && g.no_truck.contains(&(from, edge.to)));
+    let offer = |best: &mut HashMap<State, Reached>,
+                 heap: &mut BinaryHeap<Reverse<(Miles, State)>>,
+                 state: State,
+                 reached: Reached| {
+        if reached.miles > limit_mi {
+            return;
+        }
+        if best.get(&state).is_none_or(|have| reached.secs < have.secs) {
+            heap.push(Reverse((Miles(reached.secs), state)));
+            best.insert(state, reached);
+        }
+    };
+    for (idx, edge) in g.edges.get(&start).into_iter().flatten().enumerate() {
+        if !allowed(start, edge) {
+            continue;
+        }
+        let street = (edge.road.as_ref() != JUNCTION_LINK).then(|| Arc::clone(&edge.road));
+        let reached = Reached {
+            secs: link_secs(edge.miles, edge_mph(g, start, edge)),
+            miles: edge.miles,
+            prev: None,
+            street,
+        };
+        offer(&mut best, &mut heap, (start, idx as u32), reached);
+    }
+    let mut done: Option<State> = None;
+    while let Some(Reverse((Miles(secs), state))) = heap.pop() {
+        let Some(at) = best.get(&state) else { continue };
+        if secs > at.secs {
+            continue;
+        }
+        let (from, idx) = state;
+        let edge = &g.edges[&from][idx as usize];
+        let node = edge.to;
+        if node == end {
+            done = Some(state);
+            break;
+        }
+        // A gate is reached and never driven through.
+        if g.truck_legal && g.barriers.contains(&node) {
+            continue;
+        }
+        let (miles, street) = (at.miles, at.street.clone());
+        let in_mph = edge_mph(g, from, edge);
+        for (next_idx, next) in g.edges.get(&node).into_iter().flatten().enumerate() {
+            if next.to == from || !allowed(node, next) {
+                continue;
+            }
+            let out_mph = edge_mph(g, node, next);
+            let link = next.road.as_ref() == JUNCTION_LINK;
+            let turn = match &street {
+                Some(current) if !link && new_street(current, &next.road) => turn_secs(
+                    heading_change(edge.tail_deg, next.head_deg),
+                    in_mph,
+                    out_mph,
+                ),
+                _ => 0.0,
+            };
+            let reached = Reached {
+                secs: secs + turn + link_secs(next.miles, out_mph),
+                miles: miles + next.miles,
+                prev: Some(state),
+                street: if link {
+                    street.clone()
+                } else {
+                    Some(Arc::clone(&next.road))
+                },
+            };
+            offer(&mut best, &mut heap, (node, next_idx as u32), reached);
+        }
+    }
+    let mut state = done?;
+    let mut steps = Vec::new();
+    loop {
+        let (from, idx) = state;
+        steps.push((from, g.edges[&from][idx as usize].clone()));
+        match best[&state].prev {
+            Some(prev) => state = prev,
+            None => break,
+        }
+    }
+    steps.reverse();
+    Some(steps)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_square_right_off_a_25_street_costs_the_shed_and_the_build() {
+        // 25 mph is 11.18 m/s; a loaded square right is 9 mph, 4.02 m/s.
+        let v: f64 = 25.0 / MPH_PER_MPS;
+        let vc: f64 = 9.0 / MPH_PER_MPS;
+        let want = (v - vc).powi(2) / (2.0 * APPROACH_DECEL_MPS2 * v)
+            + (v - vc).powi(2) / (2.0 * KEEPER_BUILD_MPS2 * v);
+        assert!((turn_secs(90.0, 25.0, 25.0) - want).abs() < 1e-9);
+        assert!(turn_secs(90.0, 25.0, 25.0) > 10.0);
+        // A square left is taken faster, so it costs less.
+        assert!(turn_secs(-90.0, 25.0, 25.0) < turn_secs(90.0, 25.0, 25.0));
+    }
+
+    #[test]
+    fn a_straight_through_and_a_slow_street_cost_no_corner() {
+        assert_eq!(turn_secs(20.0, 45.0, 45.0), 0.0);
+        assert_eq!(turn_secs(-27.9, 45.0, 45.0), 0.0);
+        // A street already under the corner speed loses nothing to it.
+        assert_eq!(turn_secs(90.0, 8.0, 8.0), 0.0);
+    }
+
+    #[test]
+    fn a_quadrant_change_is_one_street() {
+        assert!(!new_street("Northwest 36th Street", "North 36th Street"));
+        assert!(!new_street("Main Street NW", "Main Street NE"));
+        assert!(!new_street("Gateway Drive (US 2)", "Gateway Drive"));
+        assert!(new_street("North Street", "South Street"));
+        assert!(new_street("Bay Street", "East 26th Street"));
+        assert!(new_street("a side street", "a service road"));
+        assert!(!new_street("a side street", "a side street"));
+    }
+}

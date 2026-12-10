@@ -112,6 +112,7 @@ impl OsmRouter {
         max_segments: Option<usize>,
     ) -> std::result::Result<(Routed, Object), RouteFailure> {
         let mut routed = route(g, start, (t.lat, t.lon), approach_miles, max_segments)?;
+        trace_path(t, start, &routed);
         let (driveway, counts) = annotate(
             &mut routed.segments,
             &routed.path,
@@ -167,6 +168,30 @@ impl OsmRouter {
             }
         }
         pyobj! { "exit_chains" => chains, "exit_chains_failed" => failed }
+    }
+}
+
+/// With `FF_CHAIN_TRACE=FILE` set, one JSON line per routed chain: the
+/// facility, where it started and the node path, for comparing two bakes
+/// street by street. A diagnostic of the tool; nothing in the bake reads it.
+fn trace_path(t: &ApproachTarget, start: Start, routed: &Routed) {
+    let Some(path) = std::env::var_os("FF_CHAIN_TRACE") else {
+        return;
+    };
+    let from = match start {
+        Start::Terminal(node) => node.to_string(),
+        Start::Near(..) => "city".to_string(),
+    };
+    let nodes: Vec<String> = routed.path.nodes.iter().map(i64::to_string).collect();
+    let line = format!(
+        "{{\"facility\": \"{}\", \"city\": \"{}\", \"from\": \"{from}\", \"nodes\": [{}]}}\n",
+        t.facility_id,
+        t.city,
+        nodes.join(", ")
+    );
+    use std::io::Write;
+    if let Ok(mut file) = std::fs::OpenOptions::new().create(true).append(true).open(path) {
+        let _ = file.write_all(line.as_bytes());
     }
 }
 

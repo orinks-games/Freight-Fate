@@ -50,6 +50,7 @@ pub mod segments;
 pub mod street_chain;
 #[cfg(test)]
 mod street_chain_tests;
+pub mod street_cost;
 #[allow(dead_code)]
 pub mod town;
 pub mod town_census;

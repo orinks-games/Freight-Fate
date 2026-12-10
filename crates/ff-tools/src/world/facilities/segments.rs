@@ -7,6 +7,7 @@ use ff_core::pyfmt::round_py_n;
 
 use super::common::haversine_mi;
 use super::street_chain::StreetDetail;
+use super::street_cost::street_stem;
 use crate::pyjson::{Object, Value};
 
 /// What to call a road the map has no name for. A service way really is a
@@ -26,10 +27,10 @@ pub const JUNCTION_LINK: &str = "<junction link>";
 pub const MAX_SPOKEN_SEGMENTS: usize = 8;
 /// A junction counts as a turn once the heading swings this far; gentler
 /// bends read "Continue onto".
-const TURN_MIN_DEG: f64 = 28.0;
+pub(super) const TURN_MIN_DEG: f64 = 28.0;
 /// Bearings are read this far out from the junction on each side, so a
 /// node-dense kerb radius does not decide the whole manoeuvre.
-const TURN_LOOKOUT_MI: f64 = 0.04;
+pub(super) const TURN_LOOKOUT_MI: f64 = 0.04;
 
 /// Does this label name a road, or merely describe one?
 pub fn is_named(road: &str) -> bool {
@@ -121,7 +122,7 @@ fn resolve_speed(speed_miles: &[(f64, f64)], road: &str) -> f64 {
 
 /// The label without its trailing route ref: "Gateway Drive (US 2)" and
 /// "Gateway Drive" are one street whose ways are tagged unevenly.
-fn street_name(road: &str) -> &str {
+pub(super) fn street_name(road: &str) -> &str {
     match road.rfind(" (") {
         Some(at) if road.ends_with(')') => &road[..at],
         _ => road,
@@ -173,6 +174,19 @@ fn merge_same_street(mut runs: Vec<Run>, coords: Option<&[(f64, f64)]>) -> Vec<R
     };
     loop {
         if let Some(i) = (1..runs.len()).find(|&i| same_street(&runs[i - 1], &runs[i])) {
+            let joined = join(&runs[i - 1], &runs[i]);
+            runs.splice(i - 1..=i, [joined]);
+            continue;
+        }
+        // "Northwest 36th Street" running straight on as "North 36th
+        // Street" is one street whose quadrant changed: no "Continue onto".
+        let quadrant = (1..runs.len()).find(|&i| {
+            is_named(&runs[i - 1].road)
+                && is_named(&runs[i].road)
+                && street_stem(&runs[i - 1].road) == street_stem(&runs[i].road)
+                && straight_into(&runs, i)
+        });
+        if let Some(i) = quadrant {
             let joined = join(&runs[i - 1], &runs[i]);
             runs.splice(i - 1..=i, [joined]);
             continue;
@@ -252,7 +266,7 @@ fn point_along(coords: &[(f64, f64)], start: usize, forward: bool, stop: usize) 
 }
 
 /// Initial great-circle bearing from `a` to `b`, degrees 0 to 360.
-fn bearing_deg(a: (f64, f64), b: (f64, f64)) -> f64 {
+pub(super) fn bearing_deg(a: (f64, f64), b: (f64, f64)) -> f64 {
     let (p1, p2) = (a.0.to_radians(), b.0.to_radians());
     let dlmb = (b.1 - a.1).to_radians();
     let x = dlmb.sin() * p2.cos();
@@ -463,6 +477,24 @@ mod tests {
         assert_eq!(turned[2].cue, "Turn right onto Main Street.");
         // Without coordinates there is no way to tell, so nothing is folded.
         assert_eq!(collapse_segments(&gap, None, Some(8)).len(), 3);
+    }
+
+    #[test]
+    fn a_quadrant_change_straight_on_is_one_street() {
+        let east: Vec<(f64, f64)> = (0..3)
+            .map(|i| (41.0, -87.0 + 0.005 * f64::from(i)))
+            .collect();
+        let renamed = [
+            edge("Northwest 36th Street", 0.4),
+            edge("North 36th Street", 0.26),
+        ];
+        let straight = collapse_segments(&renamed, Some(&east), None);
+        assert_eq!(roads(&straight), vec!["Northwest 36th Street"]);
+        // Turning onto the other quadrant's street is still a turn.
+        let corner = [east[0], east[1], (41.005, east[1].1)];
+        let turned = collapse_segments(&renamed, Some(&corner), None);
+        assert_eq!(turned.len(), 2);
+        assert_eq!(turned[1].cue, "Turn left onto North 36th Street.");
     }
 
     #[test]

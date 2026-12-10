@@ -333,7 +333,8 @@ fn a_posted_limit_is_read_in_the_countrys_unit() {
             .segments[0]
             .speed_mph
     };
-    assert_eq!(speed(true), 30.0);
+    // 50 km/h is its exact conversion, so the game speaks it as 50 again.
+    assert_eq!(speed(true), 31.07);
     assert_eq!(speed(false), 50.0);
 }
 
@@ -539,4 +540,90 @@ fn the_yard_rule_reads_tags_and_nothing_else() {
         ("barrier", "gate"),
         ("access", "yes")
     ])));
+}
+
+/// Every way of a fixture is its own named tertiary street.
+fn street(name: &str) -> Vec<(&str, &str)> {
+    vec![("highway", "tertiary"), ("name", name)]
+}
+
+#[test]
+fn a_chain_with_fewer_corners_beats_a_staircase_a_little_shorter() {
+    // From 1 to the dock at 20: an L of two streets with one corner, which
+    // dips a little south and so runs 0.07 mile longer, or a staircase of
+    // eight streets and seven corners.
+    let mut nodes = vec![(1, 41.0, -87.0), (10, 40.9995, -86.98), (20, 41.01, -86.98)];
+    for k in 0..8 {
+        let lat = 41.0 + 0.0025 * f64::from((k + 2) / 2);
+        let lon = -87.0 + 0.005 * f64::from((k + 1) / 2);
+        nodes.push((30 + i64::from(k), lat, lon));
+    }
+    let map = Map::new(&nodes);
+    let names: Vec<String> = (0..8).map(|k| format!("Step {k} Street")).collect();
+    let mut stair_refs: Vec<[i64; 2]> = Vec::new();
+    let mut prev = 1;
+    for k in 0..8 {
+        let next = if k == 7 { 20 } else { 30 + k };
+        stair_refs.push([prev, next]);
+        prev = next;
+    }
+    let stair_tags: Vec<Vec<(&str, &str)>> = names.iter().map(|n| street(n)).collect();
+    let main = street("Main Street");
+    let dock = street("Dock Road");
+    let mut ways: Vec<Way> = vec![(&[1, 10], &main), (&[10, 20], &dock)];
+    for (refs, t) in stair_refs.iter().zip(&stair_tags) {
+        ways.push((refs, t));
+    }
+    let routed = map.route(&ways, 20).unwrap();
+    assert_eq!(roads(&routed), vec!["Main Street", "Dock Road"]);
+}
+
+#[test]
+fn a_one_way_street_is_driven_only_its_own_way() {
+    let map = plant();
+    let wrong = [
+        ("highway", "tertiary"),
+        ("name", "Main Street"),
+        ("oneway", "-1"),
+    ];
+    assert!(map.route(&[(&[1, 2, 3, 4], &wrong)], 4).is_err());
+    let right = [
+        ("highway", "tertiary"),
+        ("name", "Main Street"),
+        ("oneway", "yes"),
+    ];
+    assert_eq!(
+        roads(&map.route(&[(&[1, 2, 3, 4], &right)], 4).unwrap()),
+        vec!["Main Street"]
+    );
+}
+
+#[test]
+fn a_low_or_light_street_is_closed_to_the_truck() {
+    let map = plant();
+    let low = [
+        ("highway", "tertiary"),
+        ("name", "Main Street"),
+        ("maxheight", "12'6\""),
+    ];
+    assert_eq!(
+        map.route(&[(&[1, 2, 3, 4], &low)], 4).unwrap_err(),
+        RouteFailure::TruckBanned
+    );
+    let light = [
+        ("highway", "tertiary"),
+        ("name", "Main Street"),
+        ("maxweight", "10"),
+    ];
+    assert_eq!(
+        map.route(&[(&[1, 2, 3, 4], &light)], 4).unwrap_err(),
+        RouteFailure::TruckBanned
+    );
+    // 13 ft 6 in is the truck's own legal height, signed as the law.
+    let legal = [
+        ("highway", "tertiary"),
+        ("name", "Main Street"),
+        ("maxheight", "13'6\""),
+    ];
+    assert!(map.route(&[(&[1, 2, 3, 4], &legal)], 4).is_ok());
 }
