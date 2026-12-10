@@ -903,7 +903,7 @@ impl Trip {
         };
         // Its own sentence, so a catalog has it whole when the lane and
         // grade around it change.
-        let highway = &leg.highway;
+        let highway = leg.spoken_highway();
         let on_road = format!("On {highway} toward {toward_text}.");
         format!("{dist}. {on_road}{lane_part} {terrain_text}. {next_context}")
     }

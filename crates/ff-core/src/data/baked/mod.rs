@@ -140,7 +140,10 @@ pub const MAGIC: &[u8; 8] = b"FFDATA\0\0";
 /// structure its National Bridge Inventory deck, record and grating span.
 ///
 /// 19: a corridor carries its named bridges (`bridges`).
-pub const FORMAT_VERSION: u32 = 19;
+///
+/// 20: an exit carries the code of the state or province it is in
+/// (`state`), so its route refs are said as words.
+pub const FORMAT_VERSION: u32 = 20;
 
 const HEADER_LEN: usize = 32;
 

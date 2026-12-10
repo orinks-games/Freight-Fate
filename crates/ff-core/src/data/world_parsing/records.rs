@@ -946,6 +946,7 @@ pub fn parse_interchange(
         ramp_terminal_node_forward,
         ramp_terminal_node_backward,
         ramp_terminal_source,
+        state: String::new(),
     })
 }
 

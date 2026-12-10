@@ -714,7 +714,8 @@ impl DrivingState {
         if !self.chain_reminder_said.insert(ahead.key.clone()) {
             return;
         }
-        let highway = ahead.highway;
+        let highway =
+            ff_core::data::route_words::spoken_leg_highway(&ahead.state, true, &ahead.highway);
         let line = if ahead.exit_label.is_empty() {
             format!("Chain law on {highway}. You have no chains.")
         } else {

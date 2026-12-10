@@ -334,7 +334,7 @@ impl DrivingState {
         let legs = &self.trip.route.legs;
         if let Some(leg) = legs.get(index) {
             if !leg.highway.is_empty() {
-                return leg.highway.clone();
+                return leg.spoken_highway();
             }
         }
         "the next street".to_string()

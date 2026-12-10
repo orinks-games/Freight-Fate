@@ -155,7 +155,7 @@ impl DrivingState {
     fn start_street_text(route: &Route) -> String {
         let first = &route.legs[0];
         if first.local_cue.is_empty() {
-            format!("Start on {}", first.highway)
+            format!("Start on {}", first.spoken_highway())
         } else {
             first.local_cue.trim_end_matches('.').to_string()
         }
@@ -447,7 +447,7 @@ impl DrivingState {
             .route
             .legs
             .first()
-            .map(|leg| leg.highway.clone())
+            .map(|leg| leg.spoken_highway())
             .unwrap_or_default();
         let surface = Trip::new(
             route.clone(),
@@ -471,7 +471,7 @@ impl DrivingState {
         if announce {
             let first = &route.legs[0];
             let street = if first.local_cue.is_empty() {
-                format!("Start on {}", first.highway)
+                format!("Start on {}", first.spoken_highway())
             } else {
                 first.local_cue.trim_end_matches('.').to_string()
             };
@@ -522,7 +522,7 @@ impl DrivingState {
             .route
             .legs
             .first()
-            .map(|leg| leg.highway.clone())
+            .map(|leg| leg.spoken_highway())
             .unwrap_or_default();
         // The acceleration lane is a real stretch of road with a real length,
         // not a moment. Handing straight to the highway meant arriving at the

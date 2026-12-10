@@ -269,7 +269,8 @@ impl DrivingState {
         let timing_key = format!(
             "street-light|{}|{}|{node_mi:.3}",
             self.trip.route.cities.first().map_or("", String::as_str),
-            self.street_under_the_wheels(),
+            self.leg_under_the_wheels()
+                .map_or("", |leg| leg.highway.as_str()),
         );
         // At an all-way stop the cross street stops too: the truck's turn
         // comes after its own stop, with no gap to wait for.

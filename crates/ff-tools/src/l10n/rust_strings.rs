@@ -61,6 +61,8 @@ const SKIP_PATH_PARTS: &[&str] = &[
     "jaws_script", "/build.rs", "/l10n",
     // Place names, song titles and radio clip names stay as they are.
     "/legacy_aliases.rs", "/real_traffic", "/music/", "/radio_content.rs", "/world_parsing",
+    // Route words: pieces of a road's name ("Oregon 99"), said as the sign says them.
+    "/data/route_words",
     // Plumbing: integrity checks, the network clients, the settings file.
     "profile_integrity_invariants", "profile_invariants", "cloud_save_integrity",
     "/cloud_saves/api", "/settings/migrate", "/settings/paths", "/net.rs", "/net/",
