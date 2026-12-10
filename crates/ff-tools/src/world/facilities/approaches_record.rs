@@ -399,6 +399,7 @@ pub fn approach_record(t: &ApproachTarget, outcome: &RouteOutcome) -> Value {
             "driveway",
             "departure",
             "end_resnapped",
+            "corner_reading",
         ] {
             if let Some(v) = c.fields.get(key).filter(|v| !matches!(v, Value::Null)) {
                 if key == "yard_road" && yard_miles == 0.0 {
