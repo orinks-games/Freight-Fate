@@ -316,7 +316,7 @@ fn a_span_that_would_end_on_unposted_miles_is_refused() {
     let got = draft(&alone, &[], &f.view()).unwrap();
     assert!(got.drafted.is_empty());
     assert!(
-        got.refused[0].contains("where the map has no posting"),
+        got.refused[0].contains("before the leg's first posting"),
         "{:?}",
         got.refused
     );

@@ -256,9 +256,11 @@ pub fn truck_guard(rows: &[Value], rec: &LimitRecord) -> Option<String> {
 
 /// A span may start on miles the map has no posting for (before a leg's
 /// first posting), but it must not end on them: the step function it writes
-/// cannot go back to "no posting". `Some(message)` when the record ends where
-/// no posting is in force in `rows` and none of `starts` (the other records
-/// of the leg) begins.
+/// cannot go back to "no posting" before its first row. `Some(message)` when
+/// the record ends where no row at all is in force in `rows` and none of
+/// `starts` (the other records of the leg) begins. A coverage gap's own row
+/// (`mph` null) is a row: a span may end where a gap starts or inside one,
+/// and the gap resumes after it.
 pub fn unposted_end(
     rows: &[Value],
     rec: &LimitRecord,
@@ -271,11 +273,11 @@ pub fn unposted_end(
     }
     let mut sorted: Vec<Value> = rows.to_vec();
     sorted.sort_by(|a, b| at(a).total_cmp(&at(b)));
-    if in_force(&sorted, to).is_some_and(|r| mph_of(r).is_some()) {
+    if in_force(&sorted, to).is_some() {
         return None;
     }
     Some(format!(
-        "{}: ends at mile {to}, where the map has no posting and no other record starts; a \
+        "{}: ends at mile {to}, before the leg's first posting, where no other record starts; a \
          span on unposted miles must end at a posting or where another span starts",
         rec.span.name()
     ))

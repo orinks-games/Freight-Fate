@@ -469,6 +469,9 @@ fn a_span_on_unposted_miles_writes_the_first_posting() {
             (10.0, Some(55)),
         ]
     );
+    // A coverage gap's own row is a row: a span may end where one starts.
+    let gap = rows(&[(0.0, Some(35), false), (2.0, None, false)]);
+    assert_eq!(unposted_end(&gap, &forty, miles(), &[1.0]), None);
     // Miles 0 to 1 stay unposted, and applying again changes nothing.
     let again = apply(&after, &forty, miles(), RowShape::World);
     let again = apply(&again, &fifty_five, miles(), RowShape::World);
