@@ -300,6 +300,12 @@ const COMMANDS: &[(&str, &str, Command)] = &[
     ),
     #[cfg(feature = "world")]
     (
+        "facility-wheel-seconds",
+        "price each stored facility street chain in seconds at the wheel (read only)",
+        world::facilities::wheel_seconds::main,
+    ),
+    #[cfg(feature = "world")]
+    (
         "osm-stops",
         "list stop leads near a leg from OpenStreetMap, or place a curated stop list on the legs",
         world::layers::stops::main,

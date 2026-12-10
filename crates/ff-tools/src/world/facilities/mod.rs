@@ -55,5 +55,6 @@ pub mod street_cost;
 #[allow(dead_code)]
 pub mod town;
 pub mod town_census;
+pub mod wheel_seconds;
 #[allow(dead_code)]
 pub mod yard_roads;

@@ -1,4 +1,5 @@
-//! What a street chain costs a truck: time, not miles.
+//! What a street chain costs a truck: the seconds the player spends at the
+//! wheel, not miles.
 //!
 //! The router used to take the shortest path by miles, every class and every
 //! turn alike. A street the game's truck drives is timed by two things: the
@@ -6,6 +7,30 @@
 //! street's speed to the corner speed and build back, less the time the same
 //! road takes at speed. Both rates and the corner speed are the game's own,
 //! so the chain the bake picks is the one the game's truck drives fastest.
+//!
+//! # The clock (director ruling 2026-12-10)
+//!
+//! A chain is priced at the game's default pacing, relaxed
+//! ([`priced_time_scale`], from `Settings`). The game compresses the road a
+//! truck covers by its speed (`limit_ease::paced_time_scale`: 4x crawling,
+//! rising to the full pace at 50 mph), but it pins the clock to real time
+//! from a street corner's brake point until the corner is driven
+//! (`Trip::real_time_override`, "street corner"). So:
+//!
+//! * a link costs its world seconds over the compression at its speed;
+//! * the shed into a corner costs its whole duration in real seconds, less
+//!   the paced seconds the same road would take at the street's speed;
+//! * the build out of a corner runs on the paced clock: its real seconds are
+//!   the same at any pacing (the truck's physics steps in real seconds), but
+//!   the road it covers is compressed by the rising speed, from 4x at the
+//!   corner toward the full pace, so it covers more road than at real time
+//!   and costs less against the street.
+//!
+//! Priced in world seconds, a corner was worth seven times too little street
+//! at relaxed pacing, and the router traded short corners for long detours
+//! that were slower at the wheel (Carlisle, 2026-12-10). At real-time pacing
+//! the chains come out a little longer in world time than the fastest; that
+//! is accepted, and a combination prefers fewer corners anyway.
 //!
 //! # Inputs, each named
 //!
@@ -44,6 +69,8 @@ use std::collections::{BinaryHeap, HashMap};
 use std::sync::Arc;
 
 use ff_core::data::corners::{corner_speed_side_mph, CornerSide};
+use ff_core::settings::Settings;
+use ff_core::sim::limit_ease::{paced_time_scale, slowdown_mi, EaseClock};
 use ff_core::sim::trip_models::{APPROACH_DECEL_MPS2, KEEPER_BUILD_MPS2, MPH_PER_MPS};
 
 use super::router::{Edge, Miles, RouteGraph};
@@ -108,11 +135,14 @@ pub fn street_stem(road: &str) -> String {
 /// `generated.street_choice` on every run.
 pub fn street_choice_sources() -> Value {
     Value::Object(pyobj! {
-        "cost" => "derived: the fastest path by travel time. Each edge is timed at its read \
-            maxspeed (a km/h sign converted exactly), else 25 mph on a named street and 15 mph \
-            on a nameless one (assumed). A change of street that turns 28 degrees or more adds \
-            the truck's corner losses: braking from the street's speed to the loaded corner \
-            speed of ff_core's corner model at 0.4 m/s2, and building back at 0.4 m/s2. The \
+        "cost" => "derived: the fastest path in seconds at the wheel at the game's default \
+            pacing (relaxed). Each edge's world time, at its read maxspeed (a km/h sign \
+            converted exactly), else 25 mph on a named street and 15 mph on a nameless one \
+            (assumed), is divided by the game's clock compression at that speed. A change of \
+            street that turns 28 degrees or more adds the truck's corner losses: braking from \
+            the street's speed to the loaded corner speed of ff_core's corner model at the \
+            keeper's planning rate on the real clock (the game pins a street corner to real \
+            time), and building back at the keeper's build rate on the paced clock. The \
             search runs on edges, so no chain turns back on itself, and it takes no turnaround: \
             two corners back onto the street just left, the other way, through a median opening \
             or cross piece of 420 ft or less, unless no other path reaches the end.",
@@ -152,21 +182,39 @@ pub fn edge_mph(g: &RouteGraph, from: i64, edge: &Edge) -> f64 {
     }
 }
 
-/// Seconds to drive `miles` at `mph`.
-pub fn link_secs(miles: f64, mph: f64) -> f64 {
-    miles * 3600.0 / mph.max(1.0)
+/// The pacing a chain is priced at: the game's default (`Settings`), which
+/// is relaxed. A chain is baked once for every pacing; the default is the
+/// one most players drive.
+pub fn priced_time_scale() -> f64 {
+    Settings::default().time_scale
 }
 
-/// Seconds lost changing speed between `street_mph` and `corner_mph` at
-/// `rate` m/s2, against driving the same road at the street's speed. Zero
-/// where the corner is as fast as the street.
-pub fn change_loss_s(street_mph: f64, corner_mph: f64, rate_mps2: f64) -> f64 {
-    let v = street_mph / MPH_PER_MPS;
-    let vc = corner_mph / MPH_PER_MPS;
-    if v <= vc {
+/// Seconds at the wheel to drive `miles` at `mph` on a clock paced at
+/// `full`: world seconds over the game's compression at that speed
+/// (`limit_ease::paced_time_scale`).
+pub fn link_secs(miles: f64, mph: f64, full: f64) -> f64 {
+    let mph = mph.max(1.0);
+    miles * 3600.0 / (mph * paced_time_scale(full.max(1.0), mph))
+}
+
+/// Seconds at the wheel lost changing speed between `street_mph` and
+/// `corner_mph` at `rate_mps2`, against driving the same road at the
+/// street's speed on the `full` clock. `clock` is the clock the change runs
+/// on. Zero where the corner is as fast as the street.
+pub fn change_loss_s(
+    street_mph: f64,
+    corner_mph: f64,
+    rate_mps2: f64,
+    clock: EaseClock,
+    full: f64,
+) -> f64 {
+    if street_mph <= corner_mph || rate_mps2 <= 0.0 {
         return 0.0;
     }
-    (v - vc) * (v - vc) / (2.0 * rate_mps2 * v)
+    let rate_mph_s = rate_mps2 * MPH_PER_MPS;
+    let taken = (street_mph - corner_mph) / rate_mph_s;
+    let miles = slowdown_mi(street_mph, corner_mph, rate_mph_s, clock);
+    taken - link_secs(miles, street_mph, full)
 }
 
 /// The signed heading change from `inbound` to `outbound`, degrees, right
@@ -175,9 +223,12 @@ pub fn heading_change(inbound: f64, outbound: f64) -> f64 {
     (outbound - inbound + 180.0).rem_euclid(360.0) - 180.0
 }
 
-/// The seconds a corner of `delta` degrees costs between a street at
-/// `in_mph` and one at `out_mph`. Zero under [`TURN_MIN_DEG`].
-pub fn turn_secs(delta: f64, in_mph: f64, out_mph: f64) -> f64 {
+/// The seconds at the wheel a corner of `delta` degrees costs between a
+/// street at `in_mph` and one at `out_mph`, on a clock paced at `full`.
+/// Zero under [`TURN_MIN_DEG`]. The shed runs on the real clock (the game
+/// pins it from the corner's brake point in, `Trip::real_time_override`);
+/// the build runs on the paced clock, compressed by the truck's speed.
+pub fn turn_secs(delta: f64, in_mph: f64, out_mph: f64, full: f64) -> f64 {
     if delta.abs() < TURN_MIN_DEG {
         return 0.0;
     }
@@ -187,8 +238,20 @@ pub fn turn_secs(delta: f64, in_mph: f64, out_mph: f64) -> f64 {
         CornerSide::Left
     };
     let corner = corner_speed_side_mph(Some(delta.abs()), side, PLANNED_LOAD_FRACTION);
-    change_loss_s(in_mph, corner.min(in_mph), APPROACH_DECEL_MPS2)
-        + change_loss_s(out_mph, corner.min(out_mph), KEEPER_BUILD_MPS2)
+    let full = full.max(1.0);
+    change_loss_s(
+        in_mph,
+        corner.min(in_mph),
+        APPROACH_DECEL_MPS2,
+        EaseClock::Fixed(1.0),
+        full,
+    ) + change_loss_s(
+        out_mph,
+        corner.min(out_mph),
+        KEEPER_BUILD_MPS2,
+        EaseClock::Paced(full),
+        full,
+    )
 }
 
 /// Does going from the street `current` onto `next` start a new spoken
@@ -312,6 +375,7 @@ fn fastest_with(
         };
         stretch.next(way, !service_at_ends)
     };
+    let full = priced_time_scale();
     let mut best: HashMap<State, Reached> = HashMap::new();
     let mut heap: BinaryHeap<Reverse<(Miles, State)>> = BinaryHeap::new();
     let allowed =
@@ -337,7 +401,7 @@ fn fastest_with(
         };
         let street = (edge.road.as_ref() != JUNCTION_LINK).then(|| Arc::clone(&edge.road));
         let reached = Reached {
-            secs: link_secs(edge.miles, edge_mph(g, start, edge)),
+            secs: link_secs(edge.miles, edge_mph(g, start, edge), full),
             miles: edge.miles,
             prev: None,
             street,
@@ -391,15 +455,15 @@ fn fastest_with(
                     // the angle is the same on the other hand. The two
                     // streets' speeds swap ends as well.
                     if g.mirrored {
-                        turn_secs(-delta, out_mph, in_mph)
+                        turn_secs(-delta, out_mph, in_mph, full)
                     } else {
-                        turn_secs(delta, in_mph, out_mph)
+                        turn_secs(delta, in_mph, out_mph, full)
                     }
                 }
                 _ => 0.0,
             };
             let reached = Reached {
-                secs: secs + turn + link_secs(next.miles, out_mph),
+                secs: secs + turn + link_secs(next.miles, out_mph, full),
                 miles: miles + next.miles,
                 prev: Some(state),
                 street: if link {
@@ -512,23 +576,44 @@ mod tests {
 
     #[test]
     fn a_square_right_off_a_25_street_costs_the_shed_and_the_build() {
-        // 25 mph is 11.18 m/s; a loaded square right is 9 mph, 4.02 m/s.
+        // At real time: 25 mph is 11.18 m/s; a loaded square right is 9 mph,
+        // 4.02 m/s.
         let v: f64 = 25.0 / MPH_PER_MPS;
         let vc: f64 = 9.0 / MPH_PER_MPS;
         let want = (v - vc).powi(2) / (2.0 * APPROACH_DECEL_MPS2 * v)
             + (v - vc).powi(2) / (2.0 * KEEPER_BUILD_MPS2 * v);
-        assert!((turn_secs(90.0, 25.0, 25.0) - want).abs() < 1e-9);
-        assert!(turn_secs(90.0, 25.0, 25.0) > 10.0);
+        assert!((turn_secs(90.0, 25.0, 25.0, 1.0) - want).abs() < 1e-9);
+        assert!(turn_secs(90.0, 25.0, 25.0, 1.0) > 10.0);
         // A square left is taken faster, so it costs less.
-        assert!(turn_secs(-90.0, 25.0, 25.0) < turn_secs(90.0, 25.0, 25.0));
+        assert!(turn_secs(-90.0, 25.0, 25.0, 1.0) < turn_secs(90.0, 25.0, 25.0, 1.0));
+    }
+
+    #[test]
+    fn under_compression_a_corner_costs_more_than_the_street_it_replaces() {
+        // Relaxed pacing: a mile of 25 mph street goes by at 7x (the game's
+        // paced clock at 25 mph), but the shed into the corner runs on the
+        // real clock, so the corner is worth far more street than at 1x.
+        let full = priced_time_scale();
+        assert_eq!(full, 10.0);
+        let mile_real = link_secs(1.0, 25.0, 1.0);
+        let mile_paced = link_secs(1.0, 25.0, full);
+        assert!((mile_real / mile_paced - paced_time_scale(full, 25.0)).abs() < 1e-9);
+        let corner_real = turn_secs(90.0, 25.0, 25.0, 1.0);
+        let corner_paced = turn_secs(90.0, 25.0, 25.0, full);
+        assert!(corner_paced / mile_paced > 3.0 * corner_real / mile_real);
+        // The shed alone is all real seconds less the road it covers at pace.
+        let a = APPROACH_DECEL_MPS2 * MPH_PER_MPS;
+        let shed = change_loss_s(25.0, 9.0, APPROACH_DECEL_MPS2, EaseClock::Fixed(1.0), full);
+        let road = (25.0_f64.powi(2) - 81.0) / (7200.0 * a);
+        assert!((shed - (16.0 / a - link_secs(road, 25.0, full))).abs() < 1e-9);
     }
 
     #[test]
     fn a_straight_through_and_a_slow_street_cost_no_corner() {
-        assert_eq!(turn_secs(20.0, 45.0, 45.0), 0.0);
-        assert_eq!(turn_secs(-27.9, 45.0, 45.0), 0.0);
+        assert_eq!(turn_secs(20.0, 45.0, 45.0, 10.0), 0.0);
+        assert_eq!(turn_secs(-27.9, 45.0, 45.0, 10.0), 0.0);
         // A street already under the corner speed loses nothing to it.
-        assert_eq!(turn_secs(90.0, 8.0, 8.0), 0.0);
+        assert_eq!(turn_secs(90.0, 8.0, 8.0, 10.0), 0.0);
     }
 
     #[test]
