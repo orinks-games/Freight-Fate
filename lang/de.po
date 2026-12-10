@@ -18978,6 +18978,19 @@ msgstr ""
 "bedeutet nicht, dass die Ausfahrspur bereit ist. Der Ausfahrtsblinker läuft "
 "weiter, bis du die Rampe nimmst oder abbrichst."
 
+msgid "Blind spot chirp"
+msgstr ""
+
+msgid ""
+"A quick, high double chirp from one side. A vehicle is in the lane on that "
+"side, and you are steering or signaling toward it. Stay in your lane until "
+"it has gone by. On full lane keeping, a lane change you asked for waits for "
+"a gap and then goes."
+msgstr ""
+
+msgid "Lane keeping partial or full."
+msgstr ""
+
 msgid "Air and brakes"
 msgstr "Luft und Bremsen"
 
@@ -19126,6 +19139,32 @@ msgstr ""
 
 msgid "Manual transmission only."
 msgstr "Nur mit Schaltgetriebe."
+
+msgid "Cruise following"
+msgstr ""
+
+msgid ""
+"A low, rising two-note tone. Cruise has locked onto a slower vehicle ahead "
+"and now matches its speed, down to a stop if the queue stops. It lets go "
+"when that vehicle speeds up or leaves your lane."
+msgstr ""
+
+msgid ""
+"Low-speed cruise on, with cruise holding the speed in a work zone, a town "
+"or on city streets."
+msgstr ""
+
+msgid "Curve assistance slowing"
+msgstr ""
+
+msgid ""
+"A soft, falling two-note tone. Curve assistance has started braking for the "
+"bend ahead and holds the truck at the bend's speed through it. Your own "
+"brake hands the bend back to you."
+msgstr ""
+
+msgid "Curve assistance on."
+msgstr ""
 
 msgid "Ramps and stop bars"
 msgstr "Rampen und Haltelinien"
@@ -19514,17 +19553,53 @@ msgstr ""
 "Schlag nach vorn und hinten, weil dieser Schlag Lkw umwirft. Er kommt, "
 "nachdem du schon abgebogen bist oder die Spur gewechselt hast."
 
+msgid "Windshield"
+msgstr ""
+
+msgid "Windshield frosting"
+msgstr ""
+
+msgid ""
+"A dry crackle with small icy pings. Frost is forming on the glass, and the "
+"road gets harder to see. Run the heat with the fan on and the window up to "
+"clear it."
+msgstr ""
+
+msgid ""
+"Below freezing, with the fan off, on air conditioning, or with the driver "
+"window open. Automatic climate keeps it away."
+msgstr ""
+
+msgid "Windshield fogging"
+msgstr ""
+
+msgid ""
+"A soft, misty swell. The inside of the glass is fogging up. Turn the fan "
+"on, with heat or air conditioning, to clear it."
+msgstr ""
+
+msgid "Cold, wet weather with the fan off. Automatic climate keeps it away."
+msgstr ""
+
+msgid "Windshield clear"
+msgstr ""
+
+msgid ""
+"A rush of air and a gentle rising two-note tone. The frost or fog has "
+"cleared, and the road is easy to see again."
+msgstr ""
+
 msgid "An engine starting, immediately after you started it."
 msgstr "Ein Motor, der anspringt, direkt nachdem du ihn gestartet hast."
 
 msgid "It is the running engine."
 msgstr "Das ist der laufende Motor."
 
-msgid "The same engine, in its earlier sound."
-msgstr "Derselbe Motor, in seinem früheren Klang."
-
 msgid "An engine stopping, immediately after you stopped it."
 msgstr "Ein Motor, der ausgeht, direkt nachdem du ihn abgestellt hast."
+
+msgid "The same engine, in its earlier sound."
+msgstr "Derselbe Motor, in seinem früheren Klang."
 
 msgid "Rain, wind, snow and thunder name themselves."
 msgstr "Regen, Wind, Schnee und Donner erklären sich selbst."
@@ -19586,11 +19661,29 @@ msgid "A door."
 msgstr "Eine Tür."
 
 msgid ""
-"The driver window, the wind through it and the fan, right after the key "
-"that set them, which says what changed."
+"The driver window, right after the key that moved it, which says what "
+"changed."
 msgstr ""
-"Das Fahrerfenster, der Wind durchs Fenster und die Lüftung, direkt nach der "
-"Taste, die sie eingestellt hat, und die sagt, was sich geändert hat."
+
+msgid "The wind through the open window, same reason."
+msgstr ""
+
+msgid "The fan, right after the key that set it."
+msgstr ""
+
+msgid "As the fan."
+msgstr ""
+
+msgid ""
+"The wipers at the speed you or Automatic wipers set: texture, not a "
+"decision."
+msgstr ""
+
+msgid "As the wiper swipe."
+msgstr ""
+
+msgid "Rain on the glass names itself."
+msgstr ""
 
 msgid "A fuel pump, at a fuel pump."
 msgstr "Eine Zapfsäule, an einer Zapfsäule."
@@ -19604,6 +19697,12 @@ msgstr "Der Spieler hält die Hupentaste."
 msgid "It means you braked hard, which you know."
 msgstr "Es heißt, dass du hart gebremst hast, und das weißt du."
 
+msgid "The brake valve as you press the pedal, right after you pressed it."
+msgstr ""
+
+msgid "The rear axle under load: texture, not a decision."
+msgstr ""
+
 msgid "The air letting off after you released the brake pedal."
 msgstr ""
 "Die Luft, die entweicht, nachdem du das Bremspedal losgelassen hast."
@@ -19613,6 +19712,12 @@ msgstr "Ein Gangwechsel in einem Lkw, der gerade schaltet."
 
 msgid "Banked gear changes, same reason."
 msgstr "Gangwechsel aus der Sammlung, aus demselben Grund."
+
+msgid ""
+"Nothing in play starts a lane keeping dropout: lane keeping stays on in "
+"snow and freezing rain (Orinks, 2026-11-27). Only a staged scenario sounds "
+"it."
+msgstr ""
 
 msgid "A vehicle going past sounds like a vehicle going past."
 msgstr ""
@@ -19642,6 +19747,11 @@ msgstr "Hintergrundklang für einen Ort, den das Spiel schon genannt hat."
 
 msgid "Menu feedback at a facility, not a road cue."
 msgstr "Menü-Rückmeldung an einem Betrieb, kein Straßenhinweis."
+
+msgid ""
+"The cattle's footing behind the cab: settled, restless, scrambling, one "
+"down, and a hit against the gate."
+msgstr ""
 
 msgid "safety"
 msgstr "Sicherheit"
@@ -33638,14 +33748,26 @@ msgstr "die rote Ampel"
 msgid "Through the light, far too fast. Stop at the entrance."
 msgstr "Über die Ampel, viel zu schnell. Halt an der Einfahrt an."
 
+msgid "Through the light, far too fast."
+msgstr "Über die Ampel, viel zu schnell."
+
 msgid "Through on the yellow. Stop at the entrance."
 msgstr "Bei Gelb drüber. Halt an der Einfahrt an."
+
+msgid "Through on the yellow."
+msgstr "Bei Gelb drüber."
 
 msgid "Through the intersection. Stop at the entrance."
 msgstr "Durch die Kreuzung. Halt an der Einfahrt an."
 
+msgid "Through the intersection."
+msgstr "Durch die Kreuzung."
+
 msgid "Green light. Through the intersection. Stop at the entrance."
 msgstr "Grün. Durch die Kreuzung. Halt an der Einfahrt an."
+
+msgid "Green light. Through the intersection."
+msgstr "Grün. Durch die Kreuzung."
 
 #. placeholders: {what}
 msgid "Stopped at the sign. {what}. Wait for your gap."
@@ -53332,6 +53454,13 @@ msgstr "{count} Zentimeter"
 
 msgid "{count} centimeter"
 msgstr "{count} Zentimeter"
+
+#~ msgid ""
+#~ "The driver window, the wind through it and the fan, right after the key "
+#~ "that set them, which says what changed."
+#~ msgstr ""
+#~ "Das Fahrerfenster, der Wind durchs Fenster und die Lüftung, direkt nach der "
+#~ "Taste, die sie eingestellt hat, und die sagt, was sich geändert hat."
 
 #~ msgid "Callouts crossing a named river or a big bridge."
 #~ msgstr ""

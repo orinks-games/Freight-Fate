@@ -344,6 +344,19 @@ fn dwell_bar_s(sample: &SpeedLimitSample, last: &SpeedLimitSample, places: &[f64
     }
 }
 
+/// Whether the posting at `i` lasts long enough to be played after `last`:
+/// the dwell filter's own test ([`holds_alone`]), for a caller judging the
+/// profile the filter kept.
+pub fn posting_holds(
+    samples: &[SpeedLimitSample],
+    i: usize,
+    last: &SpeedLimitSample,
+    leg_miles: f64,
+    places: &[f64],
+) -> bool {
+    holds_alone(samples, i, last, leg_miles, places)
+}
+
 /// Whether the posting at `i` lasts long enough to be read alone, after
 /// `last`.
 fn holds_alone(
