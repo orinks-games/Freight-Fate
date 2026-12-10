@@ -1,18 +1,20 @@
 //! `osm-landmarks`: the roadside features the ride-along names
 //! (`corridor.landmarks`): parks, forests and wilderness the road enters,
-//! rivers it crosses, mountain passes and museums it passes.
+//! mountain passes and museums it passes. Rivers and other water the road
+//! crosses are `osm-water`'s (`river` and `water` records), kept here as
+//! they are.
 //!
 //! A port of the deleted `tools/bake_landmarks.py` and its filter,
 //! `tools/enrich_routes_landmarks.py`. What it reads: relations tagged
 //! `boundary=national_park|protected_area`, ways tagged
-//! `leisure=nature_reserve` and `waterway=river`, and nodes tagged
+//! `leisure=nature_reserve`, and nodes tagged
 //! `tourism=museum` or `mountain_pass=yes`; unnamed ones are dropped. Where
 //! each meets the leg, by geometry:
 //!
 //! * a zone (park, forest, wilderness, reserve) at the first road vertex
 //!   inside its outer ring, spoken "Entering ...";
-//! * a river where the road first crosses it (only names ending in
-//!   "River", so creeks mistagged as rivers stay quiet);
+//! * (no longer read: rivers are `osm-water`'s) a river where the road
+//!   first crosses it;
 //! * a museum at its projection on the road, within 4 miles;
 //! * a pass only where the road goes over it: its node
 //!   lies within 0.4 mile of the leg's road, so trail passes and
@@ -39,7 +41,13 @@ const USAGE: &str = "usage: osm-landmarks --pbf FILE [--pbf FILE ...] [--only fr
                      [--per-leg N] [--extract-date YYYY-MM-DD] [--snapshot NAME] [--write]";
 
 /// Landmark categories other tools own; a re-bake keeps them.
-pub const CURATED: &[&str] = &["highway_marker", "billboard_sign", "village"];
+pub const CURATED: &[&str] = &[
+    "highway_marker",
+    "billboard_sign",
+    "village",
+    "river",
+    "water",
+];
 pub const POINT_OFF_MI: f64 = 4.0;
 /// A pass is spoken only when the road goes over it: its node lies within
 /// this distance of the leg's archived road. Calibrated on 2026-11-22
@@ -559,8 +567,7 @@ pub fn read_catalog(pbfs: &[std::path::PathBuf]) -> Result<Catalog> {
             && (has(t, "tourism") == Some("museum") || has(t, "mountain_pass") == Some("yes"))
     };
     let way = |t: &[(&str, &str)]| {
-        has(t, "name").is_some()
-            && (has(t, "waterway") == Some("river") || has(t, "leisure") == Some("nature_reserve"))
+        has(t, "name").is_some() && has(t, "leisure") == Some("nature_reserve")
     };
     let relation = |t: &[(&str, &str)]| {
         has(t, "name").is_some()

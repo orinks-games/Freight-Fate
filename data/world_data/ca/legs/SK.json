@@ -7,7 +7,7 @@
       "highway": "Hwy 39 / US 52",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Truck parking near North Portal",
@@ -655,16 +655,6 @@
         "restrictions": [],
         "landmarks": [
           {
-            "name": "Souris River",
-            "category": "river",
-            "kind": "point",
-            "at_mi": 2.4,
-            "lat": 49.12228,
-            "lon": -103.02264,
-            "spoken": "Crossing the Souris River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 164425271 (Souris River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
-          },
-          {
             "name": "Hitchcock",
             "at_mi": 2.4,
             "off_mi": 8.32,
@@ -672,6 +662,18 @@
             "kind": "point",
             "source": "OpenStreetMap place=village node 5178223761, projected onto the leg's checked-in route geometry",
             "spoken": "Passing Hitchcock"
+          },
+          {
+            "name": "Souris River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 2.44,
+            "lat": 49.12228,
+            "lon": -103.02264,
+            "spoken": "Crossing the Souris River",
+            "water": "river",
+            "osm": "way 164425271",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 164425271 (Souris River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Bienfait",
@@ -690,6 +692,19 @@
             "kind": "point",
             "source": "OpenStreetMap place=village node 5178123254, projected onto the leg's checked-in route geometry",
             "spoken": "Passing Roche Perc\u00e9e"
+          },
+          {
+            "name": "Souris River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 16.33,
+            "lat": 49.07577,
+            "lon": -102.76536,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 164554996",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 164554996 (Souris River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
           },
           {
             "name": "North Portal",
@@ -731,11 +746,13 @@
             "name": "Des Lacs River",
             "category": "river",
             "kind": "point",
-            "at_mi": 60.4,
+            "at_mi": 60.39,
             "lat": 48.80726,
             "lon": -102.12073,
             "spoken": "Crossing the Des Lacs River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 1115194707 (Des Lacs River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 1115194707",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1115194707 (Des Lacs River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Kenmare",
@@ -853,7 +870,8 @@
           "note": "North Portal and Portal port at the line, ref SK 39; the commercial crossing on US 52."
         }
       ],
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "estevan_sk_ca",
@@ -862,7 +880,7 @@
       "highway": "Hwy 39",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [],
       "corridor": {
         "tollway_detected": false,
@@ -1031,11 +1049,13 @@
             "name": "Souris River",
             "category": "river",
             "kind": "point",
-            "at_mi": 2.5,
+            "at_mi": 2.46,
             "lat": 49.12228,
             "lon": -103.02264,
             "spoken": "Crossing the Souris River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 164425271 (Souris River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 164425271",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 164425271 (Souris River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Roche Perc\u00e9e",
@@ -1101,6 +1121,33 @@
             "spoken": "Passing Goodwater"
           },
           {
+            "name": "Souris River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 58.26,
+            "lat": 49.65834,
+            "lon": -103.85145,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 1297359752",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1297359752 (Souris River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 58.62,
+            "silent": "named_before"
+          },
+          {
+            "name": "Souris River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 58.61,
+            "lat": 49.65954,
+            "lon": -103.85808,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 1297359752",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1297359752 (Souris River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
+          },
+          {
             "name": "McTaggart",
             "at_mi": 58.8,
             "off_mi": 8.35,
@@ -1134,7 +1181,8 @@
           "note": "On Hwy 39 midway, from the opposite direction's truck route (mile 52.0 of weyburn_sk_ca to estevan_sk_ca), ref Hwy 39. The truck router names this stretch by the street it starts on, so the label check needs the pin."
         }
       ],
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "kindersley_sk_ca",
@@ -1143,7 +1191,7 @@
       "highway": "Hwy 7 / Hwy 9",
       "terrain": "hills",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Alsask Rest Area",
@@ -1940,6 +1988,19 @@
         "restrictions": [],
         "landmarks": [
           {
+            "name": "Teo Lakes",
+            "category": "water",
+            "kind": "point",
+            "at_mi": 7.97,
+            "lat": 51.47494,
+            "lon": -109.34315,
+            "spoken": "Crossing Teo Lakes",
+            "water": "lake",
+            "osm": "relation 3418611",
+            "source": "derived: name and kind read from the OpenStreetMap tags of relation 3418611 (Teo Lakes); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 18.9 times the road over the water, and 97 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 8.33
+          },
+          {
             "name": "Pinkham",
             "at_mi": 12.6,
             "off_mi": 2.87,
@@ -2055,7 +2116,8 @@
           "note": "On Hwy 7 midway, from the opposite direction's truck route (mile 77.71 of hanna_ab_ca to kindersley_sk_ca), ref Hwy 7. The truck router names this stretch by the street it starts on, so the label check needs the pin."
         }
       ],
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "kindersley_sk_ca",
@@ -2064,7 +2126,7 @@
       "highway": "Hwy 7",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [],
       "corridor": {
         "tollway_detected": false,
@@ -2667,7 +2729,8 @@
         }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "moose_jaw_sk_ca",
@@ -2675,7 +2738,7 @@
       "miles": 44,
       "highway": "Hwy 1 / Trans-Canada Highway",
       "terrain": "flat",
-      "divided": false,
+      "divided": true,
       "lanes": 2,
       "stops": [],
       "corridor": {
@@ -2990,11 +3053,26 @@
             "name": "Moose Jaw River",
             "category": "river",
             "kind": "point",
-            "at_mi": 0.3,
+            "at_mi": 0.28,
             "lat": 50.38962,
             "lon": -105.51392,
             "spoken": "Crossing the Moose Jaw River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 121967795 (Moose Jaw River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 121967795",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 121967795 (Moose Jaw River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Moose Jaw River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 2.16,
+            "lat": 50.39441,
+            "lon": -105.47578,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 121967794",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 121967794 (Moose Jaw River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
           },
           {
             "name": "Pasqua",
@@ -3132,7 +3210,8 @@
         }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "moose_jaw_sk_ca",
@@ -3140,7 +3219,7 @@
       "miles": 113,
       "highway": "Hwy 1 / Trans-Canada Highway",
       "terrain": "flat",
-      "divided": false,
+      "divided": true,
       "lanes": 2,
       "stops": [
         {
@@ -3670,11 +3749,13 @@
             "name": "Moose Jaw River",
             "category": "river",
             "kind": "point",
-            "at_mi": 0.3,
+            "at_mi": 0.29,
             "lat": 50.38962,
             "lon": -105.51392,
             "spoken": "Crossing the Moose Jaw River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 121967795 (Moose Jaw River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 121967795",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 121967795 (Moose Jaw River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Pasqua",
@@ -3848,7 +3929,8 @@
         }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "north_battleford_sk_ca",
@@ -3856,7 +3938,7 @@
       "miles": 88,
       "highway": "Hwy 16 / Yellowhead Highway",
       "terrain": "flat",
-      "divided": false,
+      "divided": true,
       "lanes": 2,
       "stops": [
         {
@@ -4022,11 +4104,14 @@
             "name": "North Saskatchewan River",
             "category": "river",
             "kind": "point",
-            "at_mi": 1.8,
+            "at_mi": 1.67,
             "lat": 52.75831,
             "lon": -108.31831,
             "spoken": "Crossing the North Saskatchewan River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 881100376 (North Saskatchewan River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 881100376",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 881100376 (North Saskatchewan River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 1.84
           },
           {
             "name": "Prince",
@@ -4278,7 +4363,8 @@
         ]
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "north_battleford_sk_ca",
@@ -4286,7 +4372,7 @@
       "miles": 86,
       "highway": "Hwy 16 / Yellowhead Highway",
       "terrain": "flat",
-      "divided": false,
+      "divided": true,
       "lanes": 2,
       "stops": [
         {
@@ -4648,11 +4734,13 @@
             "name": "North Saskatchewan River",
             "category": "river",
             "kind": "point",
-            "at_mi": 58.4,
+            "at_mi": 58.38,
             "lat": 52.3734,
             "lon": -107.14961,
             "spoken": "Crossing the North Saskatchewan River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 200018482 (North Saskatchewan River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 200018482",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 200018482 (North Saskatchewan River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Langham District Heritage Village & Museum",
@@ -4743,7 +4831,8 @@
           "note": "On Hwy 16 midway, from the opposite direction's truck route (mile 52.41 of saskatoon_sk_ca to north_battleford_sk_ca), ref Hwy 16. The truck router names this stretch by the street it starts on, so the label check needs the pin."
         }
       ],
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "prince_albert_sk_ca",
@@ -4751,7 +4840,7 @@
       "miles": 86,
       "highway": "Hwy 11",
       "terrain": "flat",
-      "divided": false,
+      "divided": true,
       "lanes": 2,
       "stops": [
         {
@@ -5294,7 +5383,8 @@
         }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "regina_sk_ca",
@@ -5302,7 +5392,7 @@
       "miles": 228,
       "highway": "Hwy 1 / Trans-Canada Highway",
       "terrain": "flat",
-      "divided": false,
+      "divided": true,
       "lanes": 2,
       "stops": [
         {
@@ -6143,6 +6233,34 @@
             "spoken": "Entering Wapella"
           },
           {
+            "name": "",
+            "category": "water",
+            "kind": "point",
+            "at_mi": 128.62,
+            "lat": 50.22433,
+            "lon": -101.83871,
+            "spoken": "",
+            "water": "lake",
+            "osm": "way 85461982",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 85461982 (unnamed); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 1.1 times the road over the water, and 58 percent of it has water 60 m to both sides; kind assumed lake: the area carries no water=* tag and its name no kind word; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 128.77,
+            "silent": "unnamed"
+          },
+          {
+            "name": "",
+            "category": "water",
+            "kind": "point",
+            "at_mi": 130.62,
+            "lat": 50.21072,
+            "lon": -101.79903,
+            "spoken": "",
+            "water": "lake",
+            "osm": "way 85460520",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 85460520 (unnamed); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 2.1 times the road over the water, and 0 percent of it has water 60 m to both sides; kind assumed lake: the area carries no water=* tag and its name no kind word; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 130.74,
+            "silent": "unnamed"
+          },
+          {
             "name": "Moosomin",
             "at_mi": 137.9,
             "off_mi": 0.57,
@@ -6237,11 +6355,13 @@
             "name": "Assiniboine River",
             "category": "river",
             "kind": "point",
-            "at_mi": 218.6,
+            "at_mi": 218.62,
             "lat": 49.86819,
             "lon": -100.09954,
             "spoken": "Crossing the Assiniboine River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 80492295 (Assiniboine River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 80492295",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 80492295 (Assiniboine River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Forrest",
@@ -6251,6 +6371,19 @@
             "kind": "point",
             "source": "OpenStreetMap place=village node 1101070965, projected onto the leg's checked-in route geometry",
             "spoken": "Passing Forrest"
+          },
+          {
+            "name": "Assiniboine River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 226.95,
+            "lat": 49.86081,
+            "lon": -99.96202,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 80492295",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 80492295 (Assiniboine River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
           },
           {
             "name": "Chater",
@@ -6270,7 +6403,8 @@
         }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "regina_sk_ca",
@@ -6278,7 +6412,7 @@
       "miles": 45,
       "highway": "Hwy 1 / Trans-Canada Highway",
       "terrain": "flat",
-      "divided": false,
+      "divided": true,
       "lanes": 2,
       "stops": [],
       "corridor": {
@@ -6737,7 +6871,22 @@
             "lat": 50.39501,
             "lon": -105.47552,
             "spoken": "Crossing the Moose Jaw River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 121967794 (Moose Jaw River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 121967794",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 121967794 (Moose Jaw River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Moose Jaw River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 44.71,
+            "lat": 50.38962,
+            "lon": -105.51392,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 121967795",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 121967795 (Moose Jaw River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
           },
           {
             "name": "Boharm",
@@ -6773,7 +6922,8 @@
           "note": "On Hwy 1 midway, from the opposite direction's truck route (mile 40.1 of moose_jaw_sk_ca to regina_sk_ca), ref Hwy 1. The truck router names this stretch by the street it starts on, so the label check needs the pin."
         }
       ],
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "regina_sk_ca",
@@ -6781,7 +6931,7 @@
       "miles": 166,
       "highway": "Hwy 11",
       "terrain": "flat",
-      "divided": false,
+      "divided": true,
       "lanes": 2,
       "stops": [
         {
@@ -7423,11 +7573,13 @@
             "name": "Qu'Appelle River",
             "category": "river",
             "kind": "point",
-            "at_mi": 20.1,
+            "at_mi": 20.09,
             "lat": 50.65462,
             "lon": -104.85117,
             "spoken": "Crossing the Qu'Appelle River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 260020841 (Qu'Appelle River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 260020841",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 260020841 (Qu'Appelle River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Lumsden",
@@ -7659,11 +7811,14 @@
             "name": "South Saskatchewan River",
             "category": "river",
             "kind": "point",
-            "at_mi": 164.4,
+            "at_mi": 164.33,
             "lat": 52.15386,
             "lon": -106.63464,
             "spoken": "Crossing the South Saskatchewan River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 760402882 (South Saskatchewan River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 760402882",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 760402882 (South Saskatchewan River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 164.44
           },
           {
             "name": "Martensville",
@@ -7690,7 +7845,8 @@
           "note": "On Hwy 11 midway, from the opposite direction's truck route (mile 104.55 of saskatoon_sk_ca to regina_sk_ca), ref Hwy 11. The truck router names this stretch by the street it starts on, so the label check needs the pin."
         }
       ],
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "regina_sk_ca",
@@ -7699,7 +7855,7 @@
       "highway": "Hwy 39",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [],
       "corridor": {
         "tollway_detected": false,
@@ -8106,11 +8262,13 @@
             "name": "Souris River",
             "category": "river",
             "kind": "point",
-            "at_mi": 70.9,
+            "at_mi": 70.88,
             "lat": 49.6683,
             "lon": -103.87415,
             "spoken": "Crossing the Souris River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 1297359752 (Souris River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 1297359752",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1297359752 (Souris River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Talmage",
@@ -8137,7 +8295,8 @@
           "note": "On Hwy 39 midway, from the opposite direction's truck route (mile 55.61 of weyburn_sk_ca to regina_sk_ca), ref Hwy 39. The truck router names this stretch by the street it starts on, so the label check needs the pin."
         }
       ],
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "regina_sk_ca",
@@ -8981,11 +9140,13 @@
             "name": "Qu'Appelle River",
             "category": "river",
             "kind": "point",
-            "at_mi": 46.2,
+            "at_mi": 46.19,
             "lat": 50.7712,
             "lon": -103.77424,
             "spoken": "Crossing the Qu'Appelle River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 205105101 (Qu'Appelle River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 205105101",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 205105101 (Qu'Appelle River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Lipton",
@@ -9104,7 +9265,7 @@
       "highway": "Hwy 7",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [],
       "corridor": {
         "tollway_detected": false,
@@ -9698,7 +9859,8 @@
         }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "saskatoon_sk_ca",
@@ -9706,7 +9868,7 @@
       "miles": 84,
       "highway": "Hwy 16 / Yellowhead Highway",
       "terrain": "flat",
-      "divided": false,
+      "divided": true,
       "lanes": 2,
       "stops": [
         {
@@ -10037,11 +10199,13 @@
             "name": "North Saskatchewan River",
             "category": "river",
             "kind": "point",
-            "at_mi": 27.9,
+            "at_mi": 27.88,
             "lat": 52.37368,
             "lon": -107.14938,
             "spoken": "Crossing the North Saskatchewan River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 200018482 (North Saskatchewan River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 200018482",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 200018482 (North Saskatchewan River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Borden",
@@ -10152,7 +10316,8 @@
         }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "saskatoon_sk_ca",
@@ -10160,7 +10325,7 @@
       "miles": 86,
       "highway": "Hwy 11",
       "terrain": "flat",
-      "divided": false,
+      "divided": true,
       "lanes": 2,
       "stops": [
         {
@@ -10650,7 +10815,8 @@
         }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "saskatoon_sk_ca",
@@ -10658,7 +10824,7 @@
       "miles": 166,
       "highway": "Hwy 11",
       "terrain": "flat",
-      "divided": false,
+      "divided": true,
       "lanes": 2,
       "stops": [
         {
@@ -11485,11 +11651,14 @@
             "name": "South Saskatchewan River",
             "category": "river",
             "kind": "point",
-            "at_mi": 1.6,
+            "at_mi": 1.57,
             "lat": 52.1535,
             "lon": -106.63469,
             "spoken": "Crossing the South Saskatchewan River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 760402882 (South Saskatchewan River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 760402882",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 760402882 (South Saskatchewan River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 1.69
           },
           {
             "name": "Furdale",
@@ -11702,11 +11871,13 @@
             "name": "Qu'Appelle River",
             "category": "river",
             "kind": "point",
-            "at_mi": 142.9,
+            "at_mi": 142.92,
             "lat": 50.65435,
             "lon": -104.8513,
             "spoken": "Crossing the Qu'Appelle River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 260020841 (Qu'Appelle River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 260020841",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 260020841 (Qu'Appelle River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Craven",
@@ -11790,7 +11961,8 @@
         }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "saskatoon_sk_ca",
@@ -11799,7 +11971,7 @@
       "highway": "Hwy 16 / Yellowhead Highway",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Lanigan Rest Area",
@@ -12418,11 +12590,14 @@
             "name": "South Saskatchewan River",
             "category": "river",
             "kind": "point",
-            "at_mi": 1.6,
+            "at_mi": 1.57,
             "lat": 52.1535,
             "lon": -106.63469,
             "spoken": "Crossing the South Saskatchewan River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 760402882 (South Saskatchewan River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 760402882",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 760402882 (South Saskatchewan River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 1.69
           },
           {
             "name": "Bergheim",
@@ -12694,7 +12869,8 @@
         }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "swift_current_sk_ca",
@@ -12702,7 +12878,7 @@
       "miles": 141,
       "highway": "Hwy 1 / Trans-Canada Highway",
       "terrain": "flat",
-      "divided": false,
+      "divided": true,
       "lanes": 2,
       "stops": [
         {
@@ -13658,7 +13834,8 @@
         }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "swift_current_sk_ca",
@@ -13666,7 +13843,7 @@
       "miles": 112,
       "highway": "Hwy 1 / Trans-Canada Highway",
       "terrain": "flat",
-      "divided": false,
+      "divided": true,
       "lanes": 2,
       "stops": [
         {
@@ -14411,11 +14588,13 @@
             "name": "Moose Jaw River",
             "category": "river",
             "kind": "point",
-            "at_mi": 111.7,
+            "at_mi": 111.71,
             "lat": 50.38962,
             "lon": -105.51392,
             "spoken": "Crossing the Moose Jaw River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 121967795 (Moose Jaw River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 121967795",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 121967795 (Moose Jaw River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Archive",
@@ -14435,7 +14614,8 @@
         }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "weyburn_sk_ca",
@@ -14444,7 +14624,7 @@
       "highway": "Hwy 39",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [],
       "corridor": {
         "tollway_detected": false,
@@ -14642,11 +14822,26 @@
             "name": "Souris River",
             "category": "river",
             "kind": "point",
-            "at_mi": 0.4,
+            "at_mi": 0.42,
             "lat": 49.65958,
             "lon": -103.85824,
             "spoken": "Crossing the Souris River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 1297359752 (Souris River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 1297359752",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1297359752 (Souris River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Souris River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 0.77,
+            "lat": 49.65824,
+            "lon": -103.85136,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 1297359752",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1297359752 (Souris River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
           },
           {
             "name": "Goodwater",
@@ -14710,6 +14905,19 @@
             "kind": "point",
             "source": "OpenStreetMap place=village node 5178123254, projected onto the leg's checked-in route geometry",
             "spoken": "Passing Roche Perc\u00e9e"
+          },
+          {
+            "name": "Souris River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 56.05,
+            "lat": 49.12228,
+            "lon": -103.02264,
+            "spoken": "",
+            "water": "river",
+            "osm": "way 164425271",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 164425271 (Souris River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "silent": "named_before"
           }
         ],
         "hpms_terrain": {
@@ -14720,7 +14928,8 @@
         }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "weyburn_sk_ca",
@@ -14729,7 +14938,7 @@
       "highway": "Hwy 39",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [],
       "corridor": {
         "tollway_detected": false,
@@ -14948,11 +15157,13 @@
             "name": "Souris River",
             "category": "river",
             "kind": "point",
-            "at_mi": 1.1,
+            "at_mi": 1.14,
             "lat": 49.6683,
             "lon": -103.87415,
             "spoken": "Crossing the Souris River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 1297359752 (Souris River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 1297359752",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1297359752 (Souris River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "McTaggart",
@@ -15135,7 +15346,8 @@
         }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "yorkton_sk_ca",
@@ -15144,7 +15356,7 @@
       "highway": "Hwy 16 / Yellowhead Highway",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Churchbridge rest area",
@@ -16383,11 +16595,13 @@
             "name": "Assiniboine River",
             "category": "river",
             "kind": "point",
-            "at_mi": 58.6,
+            "at_mi": 58.56,
             "lat": 50.76653,
             "lon": -101.43788,
             "spoken": "Crossing the Assiniboine River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 197456042 (Assiniboine River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 197456042",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 197456042 (Assiniboine River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Harrowby",
@@ -16470,7 +16684,9 @@
             "lat": 50.5067,
             "lon": -100.952,
             "spoken": "Crossing the Birdtail River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 202337413 (Birdtail River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 202337413",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 202337413 (Birdtail River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Oakburn",
@@ -16530,11 +16746,13 @@
             "name": "Little Saskatchewan River",
             "category": "river",
             "kind": "point",
-            "at_mi": 147.2,
+            "at_mi": 147.22,
             "lat": 50.25455,
             "lon": -99.87242,
             "spoken": "Crossing the Little Saskatchewan River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 1124988684 (Little Saskatchewan River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 1124988684",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1124988684 (Little Saskatchewan River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Minnedosa",
@@ -16580,6 +16798,18 @@
             "kind": "point",
             "source": "OpenStreetMap place=village node 7217558816, projected onto the leg's checked-in route geometry",
             "spoken": "Passing Arden"
+          },
+          {
+            "name": "Whitemud River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 178.11,
+            "lat": 50.22582,
+            "lon": -99.21738,
+            "spoken": "Crossing the Whitemud River",
+            "water": "river",
+            "osm": "way 78600624",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 78600624 (Whitemud River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Helston",
@@ -16653,7 +16883,8 @@
         }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "yorkton_sk_ca",
@@ -17418,11 +17649,13 @@
             "name": "Qu'Appelle River",
             "category": "river",
             "kind": "point",
-            "at_mi": 71.8,
+            "at_mi": 71.82,
             "lat": 50.7712,
             "lon": -103.77424,
             "spoken": "Crossing the Qu'Appelle River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 205105101 (Qu'Appelle River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 205105101",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 205105101 (Qu'Appelle River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Fort Qu'Appelle",
@@ -17630,7 +17863,7 @@
       "highway": "Hwy 16 / Yellowhead Highway",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Foam Lake Rest Area",
@@ -18504,11 +18737,14 @@
             "name": "South Saskatchewan River",
             "category": "river",
             "kind": "point",
-            "at_mi": 204.4,
+            "at_mi": 204.31,
             "lat": 52.15375,
             "lon": -106.63466,
             "spoken": "Crossing the South Saskatchewan River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 760402882 (South Saskatchewan River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 760402882",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 760402882 (South Saskatchewan River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 204.44
           },
           {
             "name": "Martensville",
@@ -18528,7 +18764,8 @@
         }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     }
   ]
 }

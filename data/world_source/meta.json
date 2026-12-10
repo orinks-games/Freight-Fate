@@ -213,5 +213,56 @@
       "rolling": 198
     },
     "source": "Canadian legs' hpms_terrain and terrain word, from ground relief read from Natural Resources Canada MRDEM-30; boundaries fitted to FHWA HPMS Terrain_Type on US legs read from USGS 3DEP 1 arc-second. Alaska keeps HPMS."
+  },
+  "ca_traffic_bake": {
+    "kind": "read where a province publishes a placeable count table, assumed elsewhere",
+    "read_share": 0.395,
+    "provinces": {
+      "Alberta": {
+        "read_mi": 0.0,
+        "assumed_mi": 5892.6
+      },
+      "British Columbia": {
+        "read_mi": 0.0,
+        "assumed_mi": 9200.7
+      },
+      "Manitoba": {
+        "read_mi": 0.0,
+        "assumed_mi": 2100.2
+      },
+      "New Brunswick": {
+        "read_mi": 1918.5,
+        "assumed_mi": 2.1
+      },
+      "Northwest Territories": {
+        "read_mi": 0.0,
+        "assumed_mi": 734.8
+      },
+      "Nova Scotia": {
+        "read_mi": 0.0,
+        "assumed_mi": 918.6
+      },
+      "Ontario": {
+        "read_mi": 8607.8,
+        "assumed_mi": 106.5
+      },
+      "Prince Edward Island": {
+        "read_mi": 199.1,
+        "assumed_mi": 0.0
+      },
+      "Quebec": {
+        "read_mi": 4999.5,
+        "assumed_mi": 0.0
+      },
+      "Saskatchewan": {
+        "read_mi": 0.0,
+        "assumed_mi": 3074.9
+      },
+      "Yukon": {
+        "read_mi": 0.0,
+        "assumed_mi": 2022.8
+      }
+    },
+    "accessed": "2026-12-09"
   }
 }

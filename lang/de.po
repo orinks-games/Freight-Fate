@@ -11702,9 +11702,6 @@ msgstr "Massengut-Kraftstoff"
 msgid "liquid food products"
 msgstr "flüssige Lebensmittel"
 
-msgid "intermodal container chassis"
-msgstr "Container-Chassis für den kombinierten Verkehr"
-
 msgid "48-foot turnpike doubles freight"
 msgstr "48-Fuß-Turnpike-Doppelzugfracht"
 
@@ -12335,29 +12332,28 @@ msgstr ""
 "Diese Kopie des Spiels kann diese Karriere nicht öffnen. Nutze eine "
 "veröffentlichte Version von Freight Fate."
 
-#. placeholders: {reason}
-#. one sentence of a longer line
-msgid "The career file could not be verified: {reason}."
-msgstr "Die Karrieredatei konnte nicht geprüft werden: {reason}."
-
-#. placeholders: {reason}
-msgid ""
-"The career file could not be verified: {reason}. Under Online, restore a "
-"cloud backup."
-msgstr ""
-"Die Karrieredatei konnte nicht geprüft werden: {reason}. Stell unter Online "
-"eine Cloud-Sicherung wieder her."
-
-#. one sentence of a longer line
-msgid "Under Online, restore a cloud backup."
-msgstr "Stell unter Online eine Cloud-Sicherung wieder her."
-
 msgid ""
 "The career file was left unchanged. Try again; if it still fails, use "
 "Report a problem."
 msgstr ""
 "Die Karrieredatei wurde nicht verändert. Versuch es noch einmal; wenn es "
 "weiter fehlschlägt, nutze Problem melden."
+
+msgid ""
+"This career was saved by version 1.9.5 or earlier, or was edited, and "
+"cannot be verified. Under Online, restore a cloud backup."
+msgstr ""
+"Diese Karriere wurde mit Version 1.9.5 oder früher gespeichert oder "
+"bearbeitet und kann nicht geprüft werden. Stell unter Online eine "
+"Cloud-Sicherung wieder her."
+
+msgid ""
+"This career file does not match what the game saved and cannot be verified. "
+"Under Online, restore a cloud backup."
+msgstr ""
+"Diese Karrieredatei stimmt nicht mit dem überein, was das Spiel gespeichert "
+"hat, und kann nicht geprüft werden. Stell unter Online eine Cloud-Sicherung "
+"wieder her."
 
 msgid "This build cannot replace a sealed career. Use the released game."
 msgstr ""
@@ -44003,9 +43999,8 @@ msgstr ""
 msgid "Speak rivers and bridges: {on_off}"
 msgstr "Flüsse und Brücken ansagen: {on_off}"
 
-msgid "Callouts crossing a named river or a big bridge."
+msgid "Callouts crossing a named river, lake or bay, or a big bridge."
 msgstr ""
-"Ansagen beim Überqueren eines benannten Flusses oder einer großen Brücke."
 
 #. placeholders: {on_off}
 msgid "Speak mountain passes: {on_off}"
@@ -53342,6 +53337,26 @@ msgstr "{count} Zentimeter"
 
 msgid "{count} centimeter"
 msgstr "{count} Zentimeter"
+
+#~ msgid "Callouts crossing a named river or a big bridge."
+#~ msgstr ""
+#~ "Ansagen beim Überqueren eines benannten Flusses oder einer großen Brücke."
+
+#~ msgid "intermodal container chassis"
+#~ msgstr "Container-Chassis für den kombinierten Verkehr"
+
+#~ msgid "The career file could not be verified: {reason}."
+#~ msgstr "Die Karrieredatei konnte nicht geprüft werden: {reason}."
+
+#~ msgid ""
+#~ "The career file could not be verified: {reason}. Under Online, restore a "
+#~ "cloud backup."
+#~ msgstr ""
+#~ "Die Karrieredatei konnte nicht geprüft werden: {reason}. Stell unter Online "
+#~ "eine Cloud-Sicherung wieder her."
+
+#~ msgid "Under Online, restore a cloud backup."
+#~ msgstr "Stell unter Online eine Cloud-Sicherung wieder her."
 
 #~ msgid "inert"
 #~ msgstr "inaktiv"

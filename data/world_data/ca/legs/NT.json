@@ -7,7 +7,7 @@
       "highway": "Hwy 2 / Hwy 1",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Kakisa rest area",
@@ -380,24 +380,29 @@
             "source": "derived: name and category read from the OpenStreetMap tags of relation 12701151 (Mackenzie Bison Sanctuary); placed at the first road vertex inside it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           },
           {
-            "name": "Deh-Cho / Mackenzie River",
+            "name": "Mackenzie River",
             "category": "river",
             "kind": "point",
-            "at_mi": 4.2,
+            "at_mi": 3.96,
             "lat": 61.26482,
             "lon": -117.52551,
             "spoken": "Crossing the Mackenzie River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 970461598 (Deh-Cho / Mackenzie River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/. Spoken name shortened by hand 2026-11-22 to the river's everyday name."
+            "water": "river",
+            "osm": "way 970461598",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 970461598 (Mackenzie River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 4.57
           },
           {
             "name": "Kakisa River",
             "category": "river",
             "kind": "point",
-            "at_mi": 30.3,
+            "at_mi": 30.26,
             "lat": 60.98454,
             "lon": -117.24445,
             "spoken": "Crossing the Kakisa River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 254894213 (Kakisa River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 254894213",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 254894213 (Kakisa River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           }
         ],
         "hpms_terrain": {
@@ -419,7 +424,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "fort_providence_nt_ca",
@@ -428,7 +434,7 @@
       "highway": "Hwy 3 / Yellowknife Highway",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Yellowknife Highway rest area",
@@ -800,11 +806,13 @@
             "name": "Bluefish River",
             "category": "river",
             "kind": "point",
-            "at_mi": 8.0,
+            "at_mi": 8.04,
             "lat": 61.39833,
             "lon": -117.44672,
             "spoken": "Crossing the Bluefish River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 1287457741 (Bluefish River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 1287457741",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1287457741 (Bluefish River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
             "name": "Behchok\u01eb\u0300",
@@ -816,14 +824,43 @@
             "spoken": "Entering Behchok\u01eb\u0300"
           },
           {
+            "name": "Great Slave Lake",
+            "category": "water",
+            "kind": "point",
+            "at_mi": 131.98,
+            "lat": 62.78387,
+            "lon": -115.94787,
+            "spoken": "",
+            "water": "lake",
+            "osm": "relation 1834172",
+            "source": "derived: name and kind read from the OpenStreetMap tags of relation 1834172 (Great Slave Lake); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 138.8 times the road over the water, and 89 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 132.09,
+            "silent": "enclosing"
+          },
+          {
+            "name": "Frank Channel",
+            "category": "water",
+            "kind": "point",
+            "at_mi": 131.98,
+            "lat": 62.78387,
+            "lon": -115.94787,
+            "spoken": "Crossing the Frank Channel",
+            "water": "channel",
+            "osm": "relation 13107953",
+            "source": "derived: name and kind read from the OpenStreetMap tags of relation 13107953 (Frank Channel); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 26.1 times the road over the water, and 89 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 132.09
+          },
+          {
             "name": "Stagg River",
             "category": "river",
             "kind": "point",
-            "at_mi": 139.8,
+            "at_mi": 139.82,
             "lat": 62.74356,
             "lon": -115.72444,
             "spoken": "Crossing the Stagg River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 106851977 (Stagg River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 106851977",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 106851977 (Stagg River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           }
         ],
         "hpms_terrain": {
@@ -833,7 +870,8 @@
           "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         }
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "hay_river_nt_ca",
@@ -842,7 +880,7 @@
       "highway": "Hwy 2 / Hwy 1",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Twin Falls Motel Enterprise",
@@ -1187,21 +1225,26 @@
             "name": "Kakisa River",
             "category": "river",
             "kind": "point",
-            "at_mi": 73.8,
+            "at_mi": 73.78,
             "lat": 60.98456,
             "lon": -117.24444,
             "spoken": "Crossing the Kakisa River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 254894213 (Kakisa River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 254894213",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 254894213 (Kakisa River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           },
           {
-            "name": "Deh-Cho / Mackenzie River",
+            "name": "Mackenzie River",
             "category": "river",
             "kind": "point",
-            "at_mi": 99.8,
+            "at_mi": 99.42,
             "lat": 61.26482,
             "lon": -117.52551,
             "spoken": "Crossing the Mackenzie River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 970461598 (Deh-Cho / Mackenzie River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/. Spoken name shortened by hand 2026-11-22 to the river's everyday name."
+            "water": "river",
+            "osm": "way 970461598",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 970461598 (Mackenzie River); placed where the leg's archived road crosses the line; span is the road's run over the mapped water area that holds that point; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 100.04
           },
           {
             "name": "Mackenzie Bison Sanctuary",
@@ -1248,7 +1291,8 @@
           }
         ]
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "hay_river_nt_ca",
@@ -1257,7 +1301,7 @@
       "highway": "Hwy 35 / Mackenzie Highway",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Twin Falls Motel Enterprise",
@@ -1790,14 +1834,28 @@
             ]
           },
           {
+            "name": "Steen River",
+            "category": "river",
+            "kind": "point",
+            "at_mi": 103.03,
+            "lat": 59.57611,
+            "lon": -117.19252,
+            "spoken": "Crossing the Steen River",
+            "water": "river",
+            "osm": "way 1269137174",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1269137174 (Steen River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
             "name": "Hay River",
             "category": "river",
             "kind": "point",
-            "at_mi": 138.2,
+            "at_mi": 138.21,
             "lat": 59.14895,
             "lon": -117.63605,
             "spoken": "Crossing the Hay River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 801706022 (Hay River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 801706022",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 801706022 (Hay River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           }
         ],
         "hpms_terrain": {
@@ -1807,7 +1865,8 @@
           "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         }
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     },
     {
       "from": "yellowknife_nt_ca",
@@ -1816,7 +1875,7 @@
       "highway": "Hwy 3 / Yellowknife Highway",
       "terrain": "flat",
       "divided": false,
-      "lanes": 2,
+      "lanes": 1,
       "stops": [
         {
           "name": "Yellowknife Highway rest area",
@@ -2190,11 +2249,40 @@
             "name": "Stagg River",
             "category": "river",
             "kind": "point",
-            "at_mi": 51.2,
+            "at_mi": 51.18,
             "lat": 62.74367,
             "lon": -115.72453,
             "spoken": "Crossing the Stagg River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 106851977 (Stagg River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 106851977",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 106851977 (Stagg River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
+          },
+          {
+            "name": "Great Slave Lake",
+            "category": "water",
+            "kind": "point",
+            "at_mi": 58.92,
+            "lat": 62.78441,
+            "lon": -115.94509,
+            "spoken": "",
+            "water": "lake",
+            "osm": "relation 1834172",
+            "source": "derived: name and kind read from the OpenStreetMap tags of relation 1834172 (Great Slave Lake); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 139.5 times the road over the water, and 78 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 59.03,
+            "silent": "enclosing"
+          },
+          {
+            "name": "Frank Channel",
+            "category": "water",
+            "kind": "point",
+            "at_mi": 58.92,
+            "lat": 62.78441,
+            "lon": -115.94509,
+            "spoken": "Crossing the Frank Channel",
+            "water": "channel",
+            "osm": "relation 13107953",
+            "source": "derived: name and kind read from the OpenStreetMap tags of relation 13107953 (Frank Channel); span is where the leg's archived road runs inside the area's outline (and any touching unnamed water), sampled every 20 m; shore to shore: the way round the shore is 26.0 times the road over the water, and 78 percent of it has water 60 m to both sides; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/.",
+            "to_mi": 59.03
           },
           {
             "name": "Behchok\u01eb\u0300",
@@ -2219,11 +2307,13 @@
             "name": "Bluefish River",
             "category": "river",
             "kind": "point",
-            "at_mi": 183.0,
+            "at_mi": 182.96,
             "lat": 61.39833,
             "lon": -117.44672,
             "spoken": "Crossing the Bluefish River",
-            "source": "derived: name and category read from the OpenStreetMap tags of way 1287457741 (Bluefish River); placed at the crossing of the road with it on the leg's archived route geometry, rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
+            "water": "river",
+            "osm": "way 1287457741",
+            "source": "derived: name and kind read from the OpenStreetMap tags of way 1287457741 (Bluefish River); placed where the leg's archived road crosses the line; rescaled to leg miles. OpenStreetMap, OpenStreetMap planet file of 2026-11-30: https://www.openstreetmap.org/."
           }
         ],
         "hpms_terrain": {
@@ -2233,7 +2323,8 @@
           "source": "DERIVED, not read: Canada has no national road terrain inventory like HPMS. Input: ground heights read from Natural Resources Canada MRDEM-30 (and USGS 3DEP 1/3 arc-second where a leg leaves Canada) every 0.1 mi along the leg's archived road. Rule: the median, over the leg, of the height range within 1 mi either side of each point; 40 ft or more is rolling, 100 ft or more mountainous, else level. The two boundaries were fitted to the HPMS Terrain_Type of 238 US legs profiled from USGS 3DEP 1 arc-second; they agree with HPMS 67 percent of the time by mean recall (64 percent on held-out halves), so a third of legs would read another class than HPMS gives. Independent of the stored grade profile."
         }
       },
-      "rerouted": true
+      "rerouted": true,
+      "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out."
     }
   ]
 }

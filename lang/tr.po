@@ -11309,9 +11309,6 @@ msgstr "dökme yakıt"
 msgid "liquid food products"
 msgstr "sıvı gıda ürünleri"
 
-msgid "intermodal container chassis"
-msgstr "intermodal konteyner şasisi"
-
 msgid "48-foot turnpike doubles freight"
 msgstr "48 fitlik paralı yol çift dorse yükü"
 
@@ -11938,29 +11935,27 @@ msgstr ""
 "Oyunun bu kopyası bu kariyeri açamaz. Freight Fate'in yayımlanmış bir "
 "sürümünü kullanın."
 
-#. placeholders: {reason}
-#. one sentence of a longer line
-msgid "The career file could not be verified: {reason}."
-msgstr "Kariyer dosyası doğrulanamadı: {reason}."
-
-#. placeholders: {reason}
-msgid ""
-"The career file could not be verified: {reason}. Under Online, restore a "
-"cloud backup."
-msgstr ""
-"Kariyer dosyası doğrulanamadı: {reason}. Çevrim içi bölümünden bir bulut "
-"yedeğini geri yükleyin."
-
-#. one sentence of a longer line
-msgid "Under Online, restore a cloud backup."
-msgstr "Çevrim içi menüsünden bir bulut yedeğini geri yükleyin."
-
 msgid ""
 "The career file was left unchanged. Try again; if it still fails, use "
 "Report a problem."
 msgstr ""
 "Kariyer dosyası değişmedi. Yeniden deneyin. Yine olmazsa Sorun bildir "
 "seçeneğini kullanın."
+
+msgid ""
+"This career was saved by version 1.9.5 or earlier, or was edited, and "
+"cannot be verified. Under Online, restore a cloud backup."
+msgstr ""
+"Bu kariyer 1.9.5 veya daha eski bir sürümle kaydedilmiş ya da düzenlenmiş, "
+"bu yüzden doğrulanamıyor. Çevrim içi menüsünden bir bulut yedeğini geri "
+"yükleyin."
+
+msgid ""
+"This career file does not match what the game saved and cannot be verified. "
+"Under Online, restore a cloud backup."
+msgstr ""
+"Bu kariyer dosyası oyunun kaydettiğiyle eşleşmiyor, bu yüzden "
+"doğrulanamıyor. Çevrim içi menüsünden bir bulut yedeğini geri yükleyin."
 
 msgid "This build cannot replace a sealed career. Use the released game."
 msgstr ""
@@ -42936,8 +42931,8 @@ msgstr ""
 msgid "Speak rivers and bridges: {on_off}"
 msgstr "Nehirleri ve köprüleri söyle: {on_off}"
 
-msgid "Callouts crossing a named river or a big bridge."
-msgstr "Adı olan bir nehri ya da büyük bir köprüyü geçerken anons."
+msgid "Callouts crossing a named river, lake or bay, or a big bridge."
+msgstr ""
 
 #. placeholders: {on_off}
 msgid "Speak mountain passes: {on_off}"
@@ -52044,6 +52039,25 @@ msgstr "{count} santimetre"
 
 msgid "{count} centimeter"
 msgstr "{count} santimetre"
+
+#~ msgid "Callouts crossing a named river or a big bridge."
+#~ msgstr "Adı olan bir nehri ya da büyük bir köprüyü geçerken anons."
+
+#~ msgid "intermodal container chassis"
+#~ msgstr "intermodal konteyner şasisi"
+
+#~ msgid "The career file could not be verified: {reason}."
+#~ msgstr "Kariyer dosyası doğrulanamadı: {reason}."
+
+#~ msgid ""
+#~ "The career file could not be verified: {reason}. Under Online, restore a "
+#~ "cloud backup."
+#~ msgstr ""
+#~ "Kariyer dosyası doğrulanamadı: {reason}. Çevrim içi bölümünden bir bulut "
+#~ "yedeğini geri yükleyin."
+
+#~ msgid "Under Online, restore a cloud backup."
+#~ msgstr "Çevrim içi menüsünden bir bulut yedeğini geri yükleyin."
 
 #~ msgid "inert"
 #~ msgstr "durağan"

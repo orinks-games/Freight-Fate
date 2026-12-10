@@ -247,8 +247,14 @@ const COMMANDS: &[(&str, &str, Command)] = &[
     #[cfg(feature = "world")]
     (
         "osm-landmarks",
-        "re-place the parks, forests, rivers, passes and museums along every leg",
+        "re-place the parks, forests, passes and museums along every leg",
         world::layers::landmarks::main,
+    ),
+    #[cfg(feature = "world")]
+    (
+        "osm-water",
+        "place every river, lake, reservoir and bay each leg crosses, named by its kind",
+        world::layers::water::main,
     ),
     #[cfg(feature = "world")]
     (
@@ -315,6 +321,18 @@ const COMMANDS: &[(&str, &str, Command)] = &[
         "dem-terrain",
         "class Canadian legs' terrain from elevation-model relief, calibrated on HPMS (dry run unless --write)",
         world::dem::terrain::main,
+    ),
+    #[cfg(feature = "world")]
+    (
+        "ca-traffic",
+        "read Canadian legs' traffic volumes from the provinces' count tables",
+        world::layers::ca_traffic::main,
+    ),
+    #[cfg(feature = "world")]
+    (
+        "leg-lanes",
+        "derive Canadian and Alaska legs' lanes and divided from their lane record",
+        world::layers::leg_lanes::main,
     ),
     #[cfg(feature = "world")]
     (

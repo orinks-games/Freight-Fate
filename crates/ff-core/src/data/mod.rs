@@ -31,6 +31,8 @@ pub mod state_welcome;
 pub mod stop_bounds;
 pub mod stop_twins;
 pub mod street_limits;
+pub mod street_route_refs;
+pub mod water_names;
 pub mod world;
 pub mod world_constants;
 pub mod world_corridor;
