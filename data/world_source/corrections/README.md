@@ -145,6 +145,20 @@ the name, the record matches nothing and can be removed.
 3. Run `cargo tools osm-water` with `--write`, then run
    `cargo tools index-world` and `cargo tools index-world --check`.
 
+### Rejections
+
+A record with a `reject` field instead of `name` rejects a landmark.
+`reject` is the landmark's category, such as `mountain_pass`.
+`cargo tools osm-landmarks` never places a feature of that category whose
+`name` tag equals `osm_name` and that is the element `osm` names, so a
+re-read cannot bring it back. A pass of the same name on another element
+is still placed. A record with no `osm` rejects the name everywhere.
+`osm-water` skips these records. Use a rejection for a feature that
+OpenStreetMap tags as a landmark but that the road does not pass, such as a
+peak tagged as a pass. The `agency`, `dataset`, `url` and `date_read` fields
+name what was checked. When a rejection is added, delete the stored
+landmark records it names from the legs in the same change.
+
 ## villages_across_water.jsonl
 
 One JSON record per line, one village left out because it is across wide
