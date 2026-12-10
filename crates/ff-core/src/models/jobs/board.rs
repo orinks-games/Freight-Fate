@@ -506,7 +506,18 @@ impl<'w> JobBoard<'w> {
         );
         let mut in_state_cycle: Option<Vec<Candidate>> = None;
         let mut attempts = 0;
-        while jobs.len() < count && attempts < count * 30 {
+        // A board that drew nothing in its attempts draws once more, allowed
+        // to look past the spread to the nearest town in reach that takes the
+        // freight, so a board is empty only when no load can be built at all.
+        let mut widen = false;
+        while jobs.len() < count {
+            if attempts >= count * 30 {
+                if !jobs.is_empty() || widen {
+                    break;
+                }
+                widen = true;
+                attempts = 0;
+            }
             attempts += 1;
             let Some(location) = self.choose_origin_location(city_obj, level, carrier_key, &held)
             else {
@@ -582,34 +593,32 @@ impl<'w> JobBoard<'w> {
             // placards that stay home; freight that is not road freight on a
             // lane through the other country) takes the next destination in
             // the spread whose lane it fits, instead of being dropped, so no
-            // board near the border thins out.
-            // A carrier with a highway home state steps past a town with no
-            // receiver too: its runs reach the Yukon and northern British
-            // Columbia, where many towns take only some freight, and a slot
-            // that kept landing on one thinned the board (Skagway 8 loads
-            // to 3.7, Haines to 1.2).
+            // board near the border thins out. A town with no receiver for
+            // the cargo is stepped past the same way: only about one city in
+            // five takes lumber and paper, and a mill whose slot landed on a
+            // town that takes none lost the load (Kap Paper posted 1 load
+            // from 31 picks), as did the Surrey docks' containers.
             let highway = self
                 .carrier_record(carrier_key)
                 .is_some_and(|c| c.highway_home_state.is_some());
-            let needs_receiver = in_state || highway;
-            let fits = |board: &Self, c: &Candidate| {
+            let fits_cargo = |board: &Self, c: &Candidate, cargo: &CargoType| {
                 let lane_fits = match ferry.get(&c.0) {
                     Some((lane, _)) => {
                         board.cargo_fits_ferry(carrier_key, &city, &c.0, lane, cargo)
                     }
                     None => board.cargo_fits(carrier_key, &city, &c.0, cargo),
                 };
-                lane_fits && (!needs_receiver || board.city_receives(&c.0, cargo))
+                lane_fits && board.city_receives(&c.0, cargo)
             };
-            // Such a carrier also looks past the spread to the nearest town
-            // in reach that takes the freight: away from home its board
-            // holds only loads home, and eight spread towns that take none
-            // of a shipper's freight emptied the board (Dawson City).
-            let Some((destination, miles, _legs)) = (0..cycle.len())
-                .map(|step| &cycle[(slot + step) % cycle.len()])
-                .find(|c| fits(self, c))
+            let fits = |board: &Self, c: &Candidate| fits_cargo(board, c, cargo);
+            // A carrier with a highway home state also looks past the spread
+            // to the nearest town in reach that takes the freight: away from
+            // home its board holds only loads home, and eight spread towns
+            // that take none of a shipper's freight emptied the board (Dawson
+            // City). Any carrier does on a board's second draw (`widen`).
+            let Some((destination, miles, _legs)) = step_past(cycle, slot, |c| fits(self, c))
                 .or_else(|| {
-                    (highway && !in_state)
+                    ((highway || widen) && !in_state)
                         .then(|| {
                             reachable
                                 .iter()
@@ -622,6 +631,41 @@ impl<'w> JobBoard<'w> {
             else {
                 continue;
             };
+            // Stepping past can pile a board onto the one spread town that
+            // takes most freight: a rookie's spread holds about four towns,
+            // and often only one takes most of what the city ships. Once a
+            // town holds half the board, a pick bound there re-draws its
+            // cargo from the same site, among the freight this driver may
+            // haul that another spread town takes. When there is none, the
+            // pick stands as drawn, so the cap never shortens a board.
+            let mut cargo = cargo;
+            let (mut destination, mut miles) = (destination, miles);
+            let to_town = jobs.iter().filter(|j| j.destination == destination).count();
+            if 2 * to_town >= count {
+                let capped = destination.clone();
+                let options: Vec<(&'static CargoType, &Candidate)> =
+                    Self::cargo_for_location(location, "ships", Some(level))
+                        .into_iter()
+                        .filter_map(cargo_type)
+                        .filter(|other| other.missing_credentials(endorsements).is_empty())
+                        .filter_map(|other| {
+                            step_past(cycle, slot, |c| c.0 != capped && fits_cargo(self, c, other))
+                                .map(|c| (other, c))
+                        })
+                        .collect();
+                if !options.is_empty() {
+                    let weights: Vec<f64> = options
+                        .iter()
+                        .map(|(other, _)| {
+                            self.board_cargo_weight(city_obj, other.key, carrier_key, level)
+                        })
+                        .collect();
+                    let (other, town) = options[self.rng.choices_indices_weighted(&weights, 1)[0]];
+                    cargo = other;
+                    destination = town.0.clone();
+                    miles = town.1;
+                }
+            }
             // LCV freight only runs where the frozen network reaches: both
             // ends of the lane must sit in states that allow the combination.
             if cargo.lcv_lanes && !self.lcv_lane(&city, &destination) {
@@ -1505,6 +1549,20 @@ impl<'w> JobBoard<'w> {
         job.hazmat = material;
         Some(job)
     }
+}
+
+/// The first destination in the spread, from `slot` on and wrapping round,
+/// that `fits` the load: its lane may carry the freight and the town has a
+/// receiver for it. A town that does not fit is stepped past, never a
+/// reason to drop the load.
+pub(crate) fn step_past(
+    cycle: &[Candidate],
+    slot: usize,
+    mut fits: impl FnMut(&Candidate) -> bool,
+) -> Option<&Candidate> {
+    (0..cycle.len())
+        .map(|step| &cycle[(slot + step) % cycle.len()])
+        .find(|c| fits(c))
 }
 
 /// Initial compass bearing from `a` to `b`, in degrees from north, for

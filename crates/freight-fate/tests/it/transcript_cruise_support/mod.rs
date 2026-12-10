@@ -175,11 +175,23 @@ pub fn start_drive(profile_name: &str) -> PlaytestHarness {
 /// built, which is where the Python cases that care about it set it: the trip
 /// takes its pacing at construction, so a later assignment lasts one tick.
 pub fn start_drive_scaled(profile_name: &str, time_scale: Option<f64>) -> PlaytestHarness {
+    start_drive_ranked(profile_name, time_scale, 0)
+}
+
+/// [`start_drive_scaled`] taking the first load from board row `job_rank`.
+pub fn start_drive_ranked(
+    profile_name: &str,
+    time_scale: Option<f64>,
+    job_rank: usize,
+) -> PlaytestHarness {
     let mut harness = PlaytestHarness::new();
     if let Some(scale) = time_scale {
         harness.app.ctx.settings.time_scale = scale;
     }
-    harness.start_delivery(StartDelivery::named(profile_name));
+    harness.start_delivery(StartDelivery {
+        job_rank,
+        ..StartDelivery::named(profile_name)
+    });
     harness.with_drive(|d, _| {
         // The origin yard may carry a turn-level street chain; these feature
         // tests exercise highway machinery, so skip the departure chain.
