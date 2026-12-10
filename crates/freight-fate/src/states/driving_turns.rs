@@ -114,6 +114,9 @@ pub const ADVICE_IN_CALL: &str = "advice";
 /// The `announced_navigation` half that says the route's early warning for
 /// a corner was skipped because the turn call came too soon behind it.
 pub const TURN_LEAD_SKIPPED: &str = "lead_skipped";
+/// Marks a corner whose advise speed waits for the route's act-now call,
+/// because that call follows the corner's own call too closely for both.
+pub const ADVICE_DEFERRED: &str = "advice_deferred";
 
 /// `_is_judged_turn(cue)`: a baked street maneuver with a real side to it.
 ///
@@ -701,15 +704,26 @@ impl DrivingState {
                 .trip
                 .announced_navigation
                 .contains(&format!("{}:{TURN_LEAD_SKIPPED}", cue.key));
+            // A lead skipped because the route's act-now call follows right
+            // behind it: the full call in its place met that act-now call and
+            // was cut off by it, advise speed and all (Virginia Beach
+            // after-drive, 2026-12-10), and so was the advise speed alone
+            // (Carlisle re-drive). The corner's call keeps quiet and the
+            // act-now call carries the advise speed, as one line.
+            let defer_advice = lead_skipped && !near_heard && ahead > TURN_NOW_MI;
             let lead_heard = (ahead > TURN_NOW_MI
-                && !lead_skipped
                 && heard(self, "advance", SpeechCategory::NavigationAdvisory))
                 || near_heard;
             let advice_in_call = self
                 .trip
                 .announced_navigation
                 .contains(&format!("{}:{ADVICE_IN_CALL}", cue.key));
-            let message = if advice_in_call {
+            if defer_advice && !advice_in_call {
+                self.trip
+                    .announced_navigation
+                    .insert(format!("{}:{ADVICE_DEFERRED}", cue.key));
+            }
+            let message = if advice_in_call || defer_advice {
                 String::new()
             } else if lead_heard {
                 self.turn_advice_text(ctx, &cue)
