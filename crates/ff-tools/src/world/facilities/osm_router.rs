@@ -23,7 +23,7 @@ use super::router::{
 use super::segments::{collapse_segments, Segment, MAX_SPOKEN_SEGMENTS};
 use super::street_chain::{annotate, annotate_way, exit_budget_mi, ExitTerminal, LimitTable};
 use super::street_cost::{path_secs, priced_time_scale};
-use super::street_fill::fill_limits;
+use super::street_fill::{fill_limits, TownCache};
 use super::town::TownJudge;
 use super::wheel_seconds::segments_wheel_secs;
 use crate::pyjson::{Object, Value};
@@ -48,6 +48,7 @@ pub struct OsmRouter {
     /// The exit chains of the target last routed, until its row takes them.
     exits: RefCell<HashMap<String, Object>>,
     checks: RefCell<PriceCheck>,
+    town: RefCell<TownCache>,
 }
 
 /// The bake's check of the router against what it stores: for each chain,
@@ -63,6 +64,10 @@ struct PriceCheck {
     apart: usize,
     capped: usize,
     capped_apart: usize,
+    /// Of `apart`: chains whose router price moves to within the margin once
+    /// each edge is timed at its stored segment's limit. The rest part on
+    /// corners or street lengths.
+    apart_on_limits: usize,
 }
 
 const PRICE_CHECK_S: f64 = 10.0;
@@ -124,6 +129,7 @@ impl OsmRouter {
             inputs,
             exits: RefCell::new(HashMap::new()),
             checks: RefCell::new(PriceCheck::default()),
+            town: RefCell::new(TownCache::default()),
         })
     }
 
@@ -138,8 +144,31 @@ impl OsmRouter {
         segments: &[Segment],
     ) {
         let full = priced_time_scale();
-        let router_s = path_secs(g, &path.nodes, &path.edges, full);
+        let router_s = path_secs(g, &path.nodes, &path.edges, full, None);
         let stored_s = segments_wheel_secs(segments, full);
+        let mut stored_limits = vec![f64::NAN; path.edges.len()];
+        for seg in segments {
+            let mph = seg.detail.as_ref().map_or(seg.speed_mph, |d| d.limit_mph);
+            for slot in stored_limits
+                .iter_mut()
+                .take(seg.end_edge)
+                .skip(seg.first_edge)
+            {
+                *slot = mph;
+            }
+        }
+        let limits: Vec<f64> = stored_limits
+            .iter()
+            .zip(&path.edges)
+            .map(|(mph, e)| {
+                if mph.is_nan() {
+                    e.mph.unwrap_or(25.0)
+                } else {
+                    *mph
+                }
+            })
+            .collect();
+        let at_stored_s = path_secs(g, &path.nodes, &path.edges, full, Some(&limits));
         let path_mi: f64 = path.edges.iter().map(|e| e.miles).sum();
         let kept_mi: f64 = segments.iter().map(|s| s.raw_miles).sum();
         let capped = path_mi - kept_mi > 0.01;
@@ -147,7 +176,12 @@ impl OsmRouter {
         let mut checks = self.checks.borrow_mut();
         checks.chains += 1;
         match (capped, apart) {
-            (false, true) => checks.apart += 1,
+            (false, true) => {
+                checks.apart += 1;
+                if (at_stored_s - stored_s).abs() < PRICE_CHECK_S {
+                    checks.apart_on_limits += 1;
+                }
+            }
             (true, true) => {
                 checks.capped += 1;
                 checks.capped_apart += 1;
@@ -159,8 +193,8 @@ impl OsmRouter {
             return;
         };
         let line = format!(
-            "{{\"facility\": \"{}\", \"chain\": \"{kind}\", \"router_s\": {:.1}, \"stored_s\": {:.1}, \"capped\": {capped}}}\n",
-            t.facility_id, router_s, stored_s
+            "{{\"facility\": \"{}\", \"chain\": \"{kind}\", \"router_s\": {:.1}, \"at_stored_limits_s\": {:.1}, \"stored_s\": {:.1}, \"capped\": {capped}}}\n",
+            t.facility_id, router_s, at_stored_s, stored_s
         );
         use std::io::Write;
         if let Ok(mut out) = std::fs::OpenOptions::new()
@@ -409,6 +443,7 @@ impl Router for OsmRouter {
             self.inputs.judge.as_ref(),
             &self.inputs.limits,
             &t.state,
+            &mut self.town.borrow_mut(),
         );
         let exits = self.exit_chains(&g, t);
         self.exits.borrow_mut().insert(t.facility_id.clone(), exits);
@@ -484,10 +519,12 @@ impl Router for OsmRouter {
         Some(format!(
             "Price check, the router's price of each chain against the estimate of its \
              stored streets (relaxed pacing): {} chains; {} of the {} whole chains differ \
-             by {PRICE_CHECK_S} s or more; {} of the {} chains cut to {} streets do.",
+             by {PRICE_CHECK_S} s or more ({} of them only on the limit the router \
+             guessed for a street); {} of the {} chains cut to {} streets do.",
             c.chains,
             c.apart,
             c.chains - c.capped,
+            c.apart_on_limits,
             c.capped_apart,
             c.capped,
             MAX_SPOKEN_SEGMENTS

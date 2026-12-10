@@ -74,7 +74,9 @@ use ff_core::sim::limit_ease::{paced_time_scale, slowdown_mi, EaseClock};
 use ff_core::sim::trip_models::{APPROACH_DECEL_MPS2, KEEPER_BUILD_MPS2, MPH_PER_MPS};
 
 use super::router::{Edge, Miles, RouteGraph};
-use super::segments::{is_named, street_name, RawEdge, JUNCTION_LINK, TURN_MIN_DEG};
+use super::segments::{
+    is_named, street_name, RawEdge, JUNCTION_LINK, TURN_LOOKOUT_MI, TURN_MIN_DEG,
+};
 use crate::pyjson::Value;
 use crate::pyobj;
 
@@ -287,12 +289,20 @@ fn corner_secs(
 /// The router's price, in seconds at the wheel at `full`, of a path found on
 /// `g` ([`fastest`]) and given as its nodes: the same links and corners the
 /// search added up. An edge `g` does not hold (the facility's private road)
-/// is timed at its own limit, or 15 mph, with no corner. For the bake's
-/// check of the router against the stored chain.
-pub fn path_secs(g: &RouteGraph, nodes: &[i64], raw: &[RawEdge], full: f64) -> f64 {
+/// is timed at its own limit, or 15 mph, with no corner. With `limits`,
+/// edge `i` is timed at `limits[i]` instead (the stored segments' limits),
+/// which tells a limit the router guessed apart from a corner it measured
+/// apart. For the bake's check of the router against the stored chain.
+pub fn path_secs(
+    g: &RouteGraph,
+    nodes: &[i64],
+    raw: &[RawEdge],
+    full: f64,
+    limits: Option<&[f64]>,
+) -> f64 {
     let mut secs = 0.0;
     let mut street: Option<Arc<str>> = None;
-    let (mut tail, mut mph_on) = (0.0, 0.0);
+    let (mut tail, mut mph_on, mut link_mi) = (0.0, 0.0, 0.0);
     for (i, pair) in nodes.windows(2).enumerate() {
         let (from, to) = (pair[0], pair[1]);
         let found = g
@@ -310,17 +320,24 @@ pub fn path_secs(g: &RouteGraph, nodes: &[i64], raw: &[RawEdge], full: f64) -> f
             continue;
         };
         let link = edge.road.as_ref() == JUNCTION_LINK;
-        let mph = step_mph(g, from, edge, street.is_some().then_some(mph_on));
+        let mph = match limits.and_then(|l| l.get(i)) {
+            Some(&mph) => mph,
+            None => step_mph(g, from, edge, street.is_some().then_some(mph_on)),
+        };
         if matches!(&street, Some(current) if !link && new_street(current, &edge.road)) {
             secs += corner_secs(g, (tail, mph_on), (edge.head_deg, mph), full);
         }
         secs += link_secs(edge.miles, mph, full);
-        if !link || street.is_none() {
+        if link && street.is_some() {
+            link_mi += edge.miles;
+            tail = carried_tail(tail, link_mi, edge.tail_deg);
+        } else {
             if !link {
                 street = Some(Arc::clone(&edge.road));
             }
             tail = edge.tail_deg;
             mph_on = mph;
+            link_mi = 0.0;
         }
     }
     secs
@@ -395,11 +412,25 @@ struct Reached {
     street_mi: f64,
     /// The street before `street`, and the heading the truck left it on.
     before: Option<(Arc<str>, f64)>,
-    /// The heading and limit of the last street edge driven. A junction
-    /// link carries them through, so a corner taken on a slip lane is
-    /// priced from the street the truck left, as the spoken cue measures it.
+    /// The heading the next corner is measured from, and the limit of the
+    /// last street driven ([`carried_tail`]).
     street_tail: f64,
     street_mph: f64,
+    /// Miles of junction link driven since that street.
+    link_mi: f64,
+}
+
+/// The heading a corner after a junction link is measured from: the street
+/// the truck left while the link is shorter than [`TURN_LOOKOUT_MI`], the
+/// link's own beyond that. The spoken cue reads its corner that far back
+/// along the path (`segments::turn_geometry`), so a slip lane's bend is part
+/// of the corner and a long connector's is not.
+fn carried_tail(street_tail: f64, link_mi: f64, link_tail: f64) -> f64 {
+    if link_mi < TURN_LOOKOUT_MI {
+        street_tail
+    } else {
+        link_tail
+    }
 }
 
 /// The fastest path, as nodes and the edges between them, from `start` to
@@ -487,6 +518,7 @@ fn fastest_with(
             before: None,
             street_tail: edge.tail_deg,
             street_mph: mph,
+            link_mi: 0.0,
         };
         offer(&mut best, &mut heap, (start, idx as u32, stretch), reached);
     }
@@ -509,7 +541,7 @@ fn fastest_with(
         }
         let (miles, street) = (at.miles, at.street.clone());
         let (street_mi, before) = (at.street_mi, at.before.clone());
-        let (in_tail, in_mph) = (at.street_tail, at.street_mph);
+        let (in_tail, in_mph, link_mi) = (at.street_tail, at.street_mph, at.link_mi);
         for (next_idx, next) in g.edges.get(&node).into_iter().flatten().enumerate() {
             if next.to == from || !allowed(node, next) {
                 continue;
@@ -550,8 +582,13 @@ fn fastest_with(
                     Some(current) if changes => Some((Arc::clone(current), in_tail)),
                     _ => before.clone(),
                 },
-                street_tail: if link { in_tail } else { next.tail_deg },
+                street_tail: if link {
+                    carried_tail(in_tail, link_mi + next.miles, next.tail_deg)
+                } else {
+                    next.tail_deg
+                },
                 street_mph: if link { in_mph } else { out_mph },
+                link_mi: if link { link_mi + next.miles } else { 0.0 },
             };
             offer(
                 &mut best,
@@ -670,6 +707,15 @@ mod tests {
         assert_eq!(turn_secs(45.0, 25.0, 25.0, full), 0.0);
         assert!(turn_secs(90.0, 25.0, 25.0, full) > link_secs(0.6, 25.0, full));
         assert_eq!(nodes(fastest(&g, 1, 4, 5.0).unwrap()), vec![2, 5, 4]);
+        // A connector longer than the cue's lookout is a road of its own:
+        // the cue reads the corner off its end, and so does the price.
+        let mut long = RouteGraph::default();
+        long.add_directed(1, 2, &commerce, 0.1, Some(25.0), (90.0, 90.0));
+        long.add_directed(2, 3, &link, 0.1, Some(25.0), (100.0, 135.0));
+        long.add_directed(3, 4, &riverfront, 0.1, Some(25.0), (180.0, 180.0));
+        long.add_directed(2, 5, &commerce, 0.35, Some(25.0), (90.0, 90.0));
+        long.add_directed(5, 4, &commerce, 0.35, Some(25.0), (200.0, 200.0));
+        assert_eq!(nodes(fastest(&long, 1, 4, 5.0).unwrap()), vec![2, 3, 4]);
     }
 
     #[test]
