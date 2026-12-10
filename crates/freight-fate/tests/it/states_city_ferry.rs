@@ -140,7 +140,7 @@ fn haines_lists_its_sailings_and_boards_for_bellingham() {
         .find(|l| l.starts_with("Docked in Bellingham, Washington. Friday, 8 AM. "))
         .unwrap_or_else(|| panic!("{lines:?}"));
     assert!(
-        docked.contains(" off duty. Cycle clock reset. Pacific Time. US hours rules"),
+        docked.contains(" off duty. Weekly hours reset. Pacific Time. US hours rules"),
         "{docked}"
     );
 }

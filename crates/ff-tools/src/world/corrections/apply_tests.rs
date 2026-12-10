@@ -330,3 +330,97 @@ fn a_confirmed_record_rewrites_the_source_and_leaves_the_number() {
         text(&apply(&after, &rec, miles(), RowShape::World))
     );
 }
+
+#[test]
+fn a_reviewed_truck_limit_stands_inside_a_car_record() {
+    // A 20 truck limit from 5 to 6 and a 65 truck limit from 7, inside a
+    // car record over 3 to 9; the read around them is 45.
+    let before = rows(&[
+        (0.0, Some(45), false),
+        (5.0, Some(20), true),
+        (6.0, Some(45), false),
+        (7.0, Some(65), true),
+        (8.5, Some(45), false),
+        (12.0, Some(55), false),
+    ]);
+    let rec = record(3.0, 9.0, r#", "mph": 55, "truck_limit_stands": true"#);
+    assert!(rec.truck_limit_stands);
+    assert!(truck_guard(&before, &rec).is_none());
+    // Without the flag the same record is still refused.
+    let plain = record(3.0, 9.0, r#", "mph": 55"#);
+    assert!(!plain.truck_limit_stands);
+    assert!(truck_guard(&before, &plain).is_some());
+    let after = apply(&before, &rec, miles(), RowShape::World);
+    let hgv = |i: usize| hgv_of(&after[i]);
+    assert_eq!(
+        steps(&after),
+        vec![
+            (0.0, Some(45)),
+            (3.0, Some(55)),
+            (5.0, Some(20)),
+            (6.0, Some(55)),
+            (7.0, Some(65)),
+            (8.5, Some(55)),
+            (9.0, Some(45)),
+            (12.0, Some(55)),
+        ]
+    );
+    assert!(hgv(2) && hgv(4) && !hgv(1) && !hgv(3) && !hgv(5));
+    assert!(after[2]
+        .get("source")
+        .map(Value::py_str)
+        .unwrap()
+        .starts_with("OpenStreetMap"));
+    // Changed miles are the car parts that did not read 55: 3-5, 6-7, 8.5-9.
+    assert!((miles_changed(&before, &rec, miles()) - 3.5).abs() < 1e-9);
+    assert_eq!(
+        truck_limits_standing(&before, &rec),
+        vec![(20, 5.0, 6.0), (65, 7.0, 8.5)]
+    );
+    // Applying again changes nothing; the car parts now agree.
+    assert_eq!(
+        text(&after),
+        text(&apply(&after, &rec, miles(), RowShape::World))
+    );
+    assert_eq!(miles_changed(&after, &rec, miles()), 0.0);
+    assert_eq!(agreement(&after, &rec), Agreement::Agrees);
+}
+
+#[test]
+fn a_truck_limit_in_force_at_the_span_start_stands_too() {
+    let before = rows(&[(0.0, Some(20), true), (4.0, Some(45), false)]);
+    let rec = record(2.0, 6.0, r#", "mph": 55, "truck_limit_stands": true"#);
+    let after = apply(&before, &rec, miles(), RowShape::World);
+    assert_eq!(
+        steps(&after),
+        vec![(0.0, Some(20)), (4.0, Some(55)), (6.0, Some(45))]
+    );
+}
+
+#[test]
+fn a_confirmed_record_with_a_standing_truck_limit_verifies() {
+    let before = rows(&[
+        (0.0, Some(45), false),
+        (5.0, Some(20), true),
+        (6.0, Some(45), false),
+    ]);
+    let mut rec = record(3.0, 8.0, r#", "mph": 45, "truck_limit_stands": true"#);
+    rec.span.verdict = super::super::ledger::Verdict::Confirmed;
+    assert_eq!(miles_changed(&before, &rec, miles()), 0.0);
+    assert_eq!(agreement(&before, &rec), Agreement::Agrees);
+    let after = apply(&before, &rec, miles(), RowShape::World);
+    assert_eq!(
+        text(&after),
+        text(&apply(&after, &rec, miles(), RowShape::World))
+    );
+    assert_eq!(
+        steps(&after),
+        vec![
+            (0.0, Some(45)),
+            (3.0, Some(45)),
+            (5.0, Some(20)),
+            (6.0, Some(45)),
+            (8.0, Some(45))
+        ]
+    );
+}

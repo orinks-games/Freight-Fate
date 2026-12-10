@@ -68,7 +68,7 @@ bookmarks usable.
 - [x] (Found along the way) A full lot at night hid the 30-minute break and Save at this stop (player report, 2026-11-23: a stop planned and announced as a break stop had neither row). The full-lot menu now keeps every short stay (fuel, food and coffee, the break, the save) and turns away only sleep; the co-driver already took breaks there. `ff_core::sim::stop_lot::StopLot` is the one rule both read. Fixed 2026-11-23.
 - [x] (Found along the way) The highway limit on town streets at a leg's ends (missing-roads pass, 2026-11-23: out of Marshalltown the driver heard "Speed limit 65", the speed keeper reached 42 mph a quarter mile short of two 20 mph corners, and a one-second brake on the call rolled the truck). The speed profile is a step function, so the miles before a leg's first posting read that posting, and the last highway posting ran on into the next town. On dev, 935 of 1,285 legs start before their first posting (686 with a bend advised 25 or less in town) and 464 carry a highway posting into town over such a bend; on `feat/career-2.0` Canada adds 196 and 30, Alaska 0 and 5. Fixed 2026-11-23 by a load-time screen (`ff_core::sim::town_limits`): the town stretch at each end runs to the last town bend (a connector arc or one advised 25 or less, within 6 miles), takes the state's district limit from `street_limits.json`, marked assumed, never above the posting beyond it; short of the first posting past that, the unposted rule answers, never above the first posting. Calibration and the sweep test are in the module and in `sim_town_limits`.
 - [x] (Found along the way) Real town postings dropped at the ends of Interstate legs (2026-11-23). `osm-speed-limits` treated any leg labelled "I-..." as all Interstate and threw away every reading under 45, along with the town streets the route takes to reach the Interstate (Washington to Philadelphia read 65 from mile 0). The floor now applies where a way carrying the leg's Interstate number lies within 90 m, or more than 6 miles from either end; `repair()` leaves Interstate legs alone. 658 Interstate legs were re-read from the 2026-10-19 planet extract, all 1,908 new postings under 45 within 6 miles of a leg end. Seven legs whose old-rule re-read already differs from the committed profile were left for a full refresh: Kenosha, Milwaukee, Gary and South Bend to Chicago, and Harrisburg, Philadelphia and Baltimore to Pittsburgh. Cruise handed over by the speed keeper on town streets now builds to the first highway limit within 15 miles of the start instead of holding the town figure. With Facility streets on, the streets just driven stand in for the town miles the leg starts with, so the on-ramp joins at the highway limit (Carlisle's 25 and 35 before I-76). A leg whose only postings are town figures beside a coverage gap (Midland to Odessa: 40 for 0.3 miles, then nothing) keeps its class design speed for the curve model.
-- [ ] (Found along the way) Leaving Carlisle Dry Warehouse with Facility streets on, "Up the ramp onto I-76. 1600 feet of acceleration lane." was spoken twice in a row, the second time interrupting (agent drive, 2026-11-23). Not checked against dev; read the pacer's flush hand-back for a queued line with nothing ahead of it.
+- [x] (Found along the way) Leaving Carlisle Dry Warehouse with Facility streets on, "Up the ramp onto I-76. 1600 feet of acceleration lane." was spoken twice in a row, the second time interrupting (agent drive, 2026-11-23). Traced 2026-12-10 (facility streets playtest, brief A): every doubled line in fourteen drives ("Speed limit N.", "Continue onto", "Merge onto", "Light red.") is the speech pacer's stale-backlog flush. A line still waiting in the queue is purged and handed back ahead, interrupting the line being spoken. The player hears it once; the agent server's ears log both submissions. What the player does lose is the end of the line in front, cut by the hand-back (the "Start on North Birdneck Road" briefing at Virginia Beach).
 - [ ] (Found along the way) The Interstate floor still drops real readings under 45 in the middle of Interstate legs (Sioux Falls to Minneapolis at 90.8, 30 mph; Mystic, 35). Some are the town an Interstate leg passes through on a US route; read them against the way's own ref before lifting the floor there.
 - [x] (Found along the way) The town limit falls back to 25 mph for the Canadian provinces and Alaska, which have no row in `street_limits.json` (most provinces set 50 km/h in a built-up area). Canadian highway postings of 80 km/h sit under the 55 mph threshold the far-end town screen uses, so a Canadian highway posting carried into town is not screened yet. Added Alaska (20/25 mph, `13 AAC 02.275`) and all 12 Canadian provinces/territories (50 km/h / 31.07 mph statutory urban default) to `street_limits.json` and `world.ffdata`, and lowered the far-end town screen threshold to 49 mph on Canadian legs so 80 km/h postings are screened into town. Fixed 2026-11-26.
 - [x] (Found along the way) An Interstate route slowed to 25 to 40 mph at every city it passed (owner, 2026-12-08: "I shouldn't be approaching a town going 25, or leaving etc, not on the interstate"). Each leg runs from city centre to city centre, so its baked route leaves the Interstate on a ramp and runs streets at both ends, and the town limit screen read those miles as town streets at a city the trip only passes. Measured in Standard from Chicago toward St. Louis: 35 mph from mile 42 to 49.5 at Joliet and again at Bloomington, and miles 5 to 138 took 451 real seconds. Fixed 2026-12-08 (`ff_core::sim::through_town`): at a node with an Interstate on both sides, a window derived from the leg's own profile covers the miles off the Interstate (a town bend, or a limit under 50, the Interstate's minimum design speed in AASHTO's Interstate standard, 23 CFR 625.4) out to 10 miles and the middle of the leg, ending once 2 miles pass with none; inside it the limit is the lower Interstate posting just outside, never under 50, and the window's street bends, lanes and traffic postings are the Interstate's. The same holds before the receiver's signed exit, and on the origin's town miles once the facility streets are driven (their street bends now leave the road too, and a resumed save keeps it). US routes, state routes, in-town arrivals and every street the truck drives keep their limits. After: Joliet at 70, Bloomington at 74, miles 5 to 138 in 374 seconds. Gap calibration at the 50 threshold over 54 long routes and 83 passed Interstate nodes: a window at every node at a gap of 1, 2 and 3 miles; going from 1 to 2 changes 13 windows, from 2 to 3 changes 7 (3 raise the held limit, 4 only grow), so 2 stays. At 2, 5 of the 83 hold under 55, all at 50. Springfield, Illinois and Casa Grande now hold 65, Springfield, Missouri 60, Brunswick and Raleigh 55. A street posting of 50 to 54 that runs on past the window's edge for less than the gap is taken in. Each "Continue on" line for a passed city now starts just past its window, so "Passing Joliet, Illinois." is spoken first in Standard too. Regression: `sim_through_town`, `states_driving_through_town`. Extended 2026-12-08 to the whole Interstate leg (`ff_core::sim::stray_posting`; owner: on an Interstate "speed decreases to 25 for seemingly no reason"): a run under 50 anywhere on an Interstate leg, with a posting of 50 or more on both sides, is held at the lower of the two, unless a bend left on the road costs a loaded truck at that speed, so a real ramp keeps its number. Its bends stay on the road; lanes and traffic read the Interstate where the held limit was read. Runs 1 mile apart or less join, from a calibration over the 841 Interstate legs. Over those legs as one-leg trips: 53 runs held (160.7 miles), 44 left for a bend. Split 2026-12-09: a run with a costly bend keeps its own posting only over the bend and the road to slow for it; the rest is held (New Orleans to Houston on I-10 now reads 55 for 13.2 of its 13.3 miles at 45). Regression: `sim_stray_posting`, `states_driving_through_town`.
@@ -83,10 +83,17 @@ bookmarks usable.
   - [x] The baseline counts what no agency vouched for (2026-12-09): `sim_limit_baseline` leaves out a mile whose posting is an agency reading or a zone derived from them. Open road under 49 mph that nobody has checked: 2,746 miles on US highways (3,521 before stage 2), 1,236 on state routes (1,502), 808 in Canada (892), 48 on Interstates (71).
   - [x] Bends a raised limit brings the truck to faster (2026-12-09): 16 bends, each driven clean with All assists; the slow test `ledger_bends_are_taken_cleanly_with_all_assists` drives them on every run of the ledger. With Curve assistance off and cruise held at the posted 55, the truck rolls on WV-97 between Beckley and Pikeville at the bends at miles 34.96 and 36.18, where it stayed upright at the old 40. The same road already has a 35 mph bend at mile 31.4 under the map's own 60, and both bends carry an advised 35. West Virginia's 55 is kept.
   - [x] Cruise slows for a lower limit as soon as the limit is announced, up to 5 miles out, and reaches the lower speed miles before the sign (measured 2026-12-09, older than stage 2). Great Bend toward Hays: the truck is at 25 from mile 32.5 for La Crosse's zone at mile 35.25, 2.7 miles of open 65. With more real town zones read, this costs more road than before. Time the ease so the truck reaches the lower speed at the sign. On the same drives two "Cruise easing" lines for two zones close together came 2 seconds apart and the first was cut off, and "Speed limit raised to 65" came about 3 seconds late. Fixed 2026-12-09: the window is priced in real seconds on the clock the truck slows on (`ff_core::sim::limit_ease`), planned on the brake trim cruise really uses, with a 7 second margin calibrated on a 63-case bench (`cruise_ease_bench`, slow). Measured after: on the number 4.5 to 10 real seconds before the sign at pacing 1, 10 and 20, never more than 0.8 mph over, and the spoken drop warning comes before the ease. Two zones whose eases start within 4 real seconds get one easing line, naming the lower number. "Speed limit raised" was not late: the 3 seconds was the earlier drive script's sampling.
+  - [x] The limit reader reads straight road too (2026-12-10). It took a limit only at the stored line's points, which lie miles apart on straight road, so a change of limit there played miles early or late. It now reads about every quarter mile between far points as well, and such a reading takes only a way on the road both ends of its segment are on, or the last limit holds. Measured on the 2026-11-30 planet against the old reader: readings 253,969 to 1,015,186; 8,440 postings added, 2,419 removed, 8,796 moved within a mile; 5,008 miles changed up by 10 mph or more and 2,972 down; gaps 1,088 to 978 (1,241 fewer gap miles). Wrong-road reads in the in-between readings: 0. Low open-road miles nobody vouched for: US highways 2,789 to 2,598, state routes 1,245 to 1,054, Canada 808 to 670, Interstates 50.6 to 52.7 (each added stretch listed in `sim_limit_baseline.json`). A first posting too short to be heard no longer caps the road before it (38.4 capped miles to 20.0). Bends the re-read brought the truck to faster: 175 driven with All assists, no damage and no rollover (159 to the end; 16 stopped at a border booth). The ledger re-applied cleanly.
+  - [ ] (Found along the way) Re-read the speed limits of the 73 legs the reroute work moved (`map-cleanup/brief-3/rerouted-legs.txt`) once it lands: this re-read used their old lines.
+  - [ ] (Found along the way) Before a one-mile town zone, cruise is at the lower speed 1.4 to 2.5 miles early at pacing 20 (agent drives, 2026-12-10). On US-95, "Cruise easing to 30" came 3.9 miles before Luning's 25 and the truck was at 32 with 1.3 miles to go; Mina, and the 30 on Brownwood to Lampasas, went the same way. The 2026-12-09 timing fix was measured in real seconds, so measure these in real seconds and in miles: the re-read added many short zones. On the same drives, "Speed limit raised to 110" came about 1.5 miles after an "80 for 3 kilometers" stretch ended (Calgary to Brooks), "Speed limit raised to 65" was said twice half a mile apart at the start of an unposted stretch (Brownwood to Lampasas), and "Speed limit drops to 35 in 5 miles" was said twice 1.2 miles apart (Lewiston to Coeur d'Alene).
   - [ ] Work zones and heavy traffic still ease from their spoken warning, 2 miles out: 150 real seconds early at pacing 1, 19 at pacing 10, 15 at pacing 20 (measured 2026-12-09). Pricing the zone from its own start broke five tests that pin the cap from the warning, so it needs its own change.
   - [ ] After the lane closure near mile 20 on Great Bend to Hays, cruise came back at 55 in a 65 ("Cruise resuming, 55.") and held 55 (agent drives, 2026-12-09). Not yet looked at.
   - [ ] `cruise_loop.rs` is 1,230 lines after the limit lookahead moved to `cruise_limit_ahead.rs`; split it under the 1,000 line rule.
   - [ ] Left for later passes: Canada's unposted stretches (14 records; Saskatchewan Highway 39, Quebec village zones); confirmed spans for the 24 postings where the agency agreed with the map throughout; truck postings (US-395 Sherwin Grade, where Caltrans posts 45 for southbound trucks and the map has 35; I-5 Grapevine; I-90 in Montana); postings with no agency data (Nevada, Caltrans District 10, British Columbia, Alberta, Manitoba, Yukon); about 17,300 United States miles with no posting where the FHWA layer has one. Seen outside the checked postings: US-82 west of Gordo, Alabama reads 65 where ALDOT has 45, and the leg still follows the old road past the Gordo Bypass opened 2026-07-28; US-17 at Murrells Inlet reads 55 where SCDOT signs 45 from mile 79.6 to 83.8; the Green Bay to Grand Rapids and Hanover to Lancaster leg lines leave their highway for a short loop.
+  - [ ] (Found along the way) The stored lines of 309 legs cut corners of their road by more than the 90 m the speed limit reading matches within, by up to 290 m (measured 2026-12-09 on the 2026-11-30 planet), about 2,000 quarter-mile readings. A reading between two stored points there reads only the road its segment is on, so a change of limit on such a corner lands at the next reading that finds the road. Storing those lines more densely fixes it. Worst: Lake Havasu City to Yuma and Blythe to Lake Havasu City (AZ-95, about 90 readings each), Atlanta to Dallas (I-20), Brownsville to Laredo (US-83), Spokane to Seattle (I-90), Dallas to Albuquerque (US-287), Provo to Las Vegas (I-15), Hobbs to Lubbock (US-62), Springfield to St. Louis (I-44), Cleveland to Chicago (I-80).
+  - [ ] (Found along the way) At a leg's start the limit reader skips the road between a town street and a numbered highway, so the town's limit can run on along a freeway: Denver to Silverthorne plays Denver's 30 on the 6th Avenue Freeway to mile 11.7. Stage 3's agency records cover the known cases; the other held stretches are listed in the brief 11 notes.
+  - [ ] (Found along the way) The Mackinac Bridge's 20 mph truck limit applies only to vehicles over 30 tons (60,000 lb), by the Mackinac Bridge Authority's Rules and Regulations page (mackinacbridge.org). The map reads OpenStreetMap's `maxspeed:hgv` there and applies 20 to every truck.
+  - [ ] (Found along the way) Truck limits are read only where OpenStreetMap tags them (`maxspeed:hgv`), so Michigan's 65 mph freeway limit for trucks and California's 55 mph for trucks appear on some stretches and not on others.
 - [ ] (Found along the way) Stage 3: trip starts and ends on US, state and Canadian highways, with the Bismarck and Great Falls bridges.
 - [x] (Found along the way; owner, 2026-12-09: no, cruise lets go and the driver brakes) Whether cruise and the speed keeper should brake for an advised bend with Curve assistance off, or only stop pushing as now, is the owner's call; written up with a recommendation in the project files, `missing-roads/false-limit/cruise-braking-question.md`.
 - [ ] (Found along the way) A co-driver with no chains aboard still drives into a staffed chain control and is cited before waking the player.
@@ -170,14 +177,18 @@ bookmarks usable.
 - [ ] (Found along the way, 2026-12-09) The other 39 US cities of that list (140 sites: the missing roads towns, Plattsburgh, Cape May and the rest) still have no street chains. Run `cargo tools facility-approaches --country US --city ...` over a 2026 planet cut of their boxes, after a dry run of `facility-endpoints --curated-by-name` for them (its dry run on 2026-12-09 moved 86 rows by name, a few onto the wrong object before two fixes).
 - [ ] (Found along the way, 2026-12-09) `facility-endpoints` moves a hand-placed site onto the nearest object of its trade, which can be another business (Costco Anchorage onto Greatlands Food, Sourdough Express onto Sourdough Fuel). The `--curated-by-name` flag holds a curated site to an object with its own name or operator within a mile, else a labelled stand-in at its pin; Alaska used it. Re-run the 259 hand-placed Canadian sites with the flag in their own change and review what moves.
 - [x] (Found along the way, 2026-12-09) Hearst and Kapuskasing each keep an older stand-in site ("Hearst Industrial Area", "Kapuskasing Mill Area") on the same pin as a real mill added that day. Kept on purpose, after a check on 2026-12-09: each stand-in is the town's only level 1 shipper of bulk, machinery and construction, and the mills (from level 2) ship only lumber and building materials. Remove a stand-in only once real sites cover those trades from level 1.
-- [ ] (Found along the way, 2026-12-09) Lumber and paper loads seldom reach a board. Probe at level 8, 40 boards of 8, the driver holding every certificate: Kap Paper made 1 load from 31 picks, GreenFirst Kapuskasing 1 from 15 lumber picks, Quesnel River Pulp 4 from 92, West Fraser Quesnel 5 from 103, Sierra Pacific Aberdeen 21 from 298, and Roseburg's Dillard sawmill 6 from 47. Almost every failed pick dies at `destination_location`: the destination drawn from the board's spread has no receiver for lumber_paper. Only 162 of the 841 cities have such a receiver, while 233 ship it. The board draws destinations without checking for a receiver; only a carrier with a highway home state, or a site shipping in-state, looks for one. A dispatch fix of its own, for the owner.
+- [x] (Found along the way, 2026-12-09) Lumber and paper loads reach a board. A pick whose spread town has no receiver for the freight now goes to the next spread town that has one, for every carrier and every cargo. Before, the pick was dropped. At level 8, over 40 boards of 8 with every certificate, a driver on their own authority now gets these lumber and paper loads (before, then after): Kap Paper 3 then 9, GreenFirst Kapuskasing 2 then 6, Quesnel River Pulp 7 then 14, West Fraser Quesnel 9 then 19, Sierra Pacific Aberdeen 29 then 85, and Roseburg's Dillard sawmill 5 then 15. Once one town holds half a board, a pick bound there draws its cargo again from the same site, choosing freight another spread town takes. When no such freight exists, the pick stands. Fixed 2026-12-09.
+- [x] (Found along the way, 2026-12-09) A Canadian driver on their own authority opened an empty board at Surrey on board seed 2. The docks' only freight that needs no certificate is containers, and none of the spread towns took containers. A board that draws nothing now draws once more. That second draw may go to the nearest town in reach that takes the freight. Every rule of the first draw still holds: certificates, authority, the border, the lane and the reach. A sweep of 200 seeds at each of the 141 Canadian home cities had 574 empty boards before the fix and none after. Fixed 2026-12-09.
+- [ ] (Found along the way, 2026-12-09) At level 1, 84 pairs of city and carrier still send more than half of a board's loads to one town (59 before the fix above). Examples are Dickinson to Watertown and Stockton to Riverside. A rookie's reach holds about four towns, and often only one of them takes most freight. More receivers on the map would fix this; a change to the draw would not.
 - [ ] (Found along the way, 2026-12-09) The eight sites added on 2026-12-09 in Kenora, Hearst, Kapuskasing and Thompson have no street chain. The population centre file for `--statcan` is no longer the blocker: the 2021 polygons were read from Agriculture and Agri-Food Canada's republication of the StatCan layer (`/mnt/project-files/map-roadmap/brief-9/statcan-population-centres-2021/`). A run with it routed none, because each site's endpoint is a representative fallback: the mapped buildings they cite carry no name, so the endpoint match does not take them. That is the curated-pin bullet below (the pin kept as its own endpoint).
 - [x] (Found along the way, 2026-11-30) Canadian street chains landed (2.0): of the 1,240 Canadian facilities, 437 stand at a real mapped site, and 320 of those now have a turn-by-turn street chain from the city (103 of the 150 cities have at least one), plus 620 chains from the ramp terminals a delivery can arrive at. Each street's limit is labelled: 633 miles read from a posted sign, 341 from the province's unposted default (in town or out, judged by Statistics Canada's 2021 population centres), 34 assumed past the driveway. The other 803 facilities sit on the city's representative spot and keep the made-up approach by design. Since 2026-12-01 (the matcher words and the re-sweep below): 445 at a real mapped site and 4 more whose mapped site is refused, 327 with a chain, 105 cities with at least one, 791 on the representative spot.
 - [ ] (Found along the way, 2026-11-30) 122 Canadian sites at a real mapped location have no chain (counts as of 2026-12-01): 72 because the roads at the site do not join the city's streets (a motorway, water or a closed road between, or the site was matched across town), 32 because the path is shorter than the playable floor, 7 over the search budget, 4 refused (the Abbotsford ramp and three Gatineau sites, in the re-sweep bullet below), 3 with a private yard road over a mile, 2 beyond 18 miles, 1 gated, 1 with no road near it. 45 cities have no chain at all. The disconnected ones are worth a look city by city.
 - [ ] (Found along the way, 2026-11-30) Street chains take the shortest path by miles, so a chain from a ramp can thread a run of residential streets where a truck would stay on the arterial (the Highway 410 exit 13 chain to the CN Brampton terminal names 24 streets; the chain to the Loblaws centre in Regina leaves Garnet Street for a 600 metre service road, 80 metres of Princess Street and another service road before Dewdney Avenue, driven 2026-12-01 and not checked against the map). True of the US chains too. Weighting by road class, or refusing residential streets mid-chain, is a design call for the owner.
-- [ ] (Found along the way, 2026-12-01, driven by Daniel) "Through the intersection. Stop at the entrance." is spoken at the end of the exit ramp on some deliveries with a street chain still ahead: 6 kilometres of streets to the Gatineau Manufacturing Plant, 4 miles to the Niagara Frontier Food Terminal in Buffalo. The entrance is not next, so the line is untrue there. Regina's ramp said "Slowing for the ramp." in the same place and the Gatineau Company Yard run said neither, so what picks the line has not been found. Game code, not data; owner may promote.
+- [x] (Found along the way, 2026-12-01, driven by Daniel) "Through the intersection. Stop at the entrance." is spoken at the end of the exit ramp on some deliveries with a street chain still ahead: 6 kilometres of streets to the Gatineau Manufacturing Plant, 4 miles to the Niagara Frontier Food Terminal in Buffalo. The entrance is not next, so the line is untrue there. Regina's ramp said "Slowing for the ramp." in the same place and the Gatineau Company Yard run said neither, so what picks the line has not been found. Game code, not data; owner may promote. Fixed 2026-12-10 (brief A): the line is chosen by whether the delivery's streets follow the ramp, and with streets ahead the light, sign and yield lines end at what happened ("Through the intersection."). Lines with no streets ahead are unchanged.
 - [ ] (Found along the way, 2026-12-01, driven by Daniel) The chain to the Gatineau Company Yard (Kruger Products) names Boulevard Fournier and Boulevard Maisonneuve twice each, so the driver hears three "Continue onto" lines in about a kilometre. The chain has Fournier 1.29 miles, Maisonneuve 0.05, Fournier 0.19, Maisonneuve 0.51; whether the road really changes name back and forth or the path hops between two carriageways has not been checked against the map.
-- [ ] (Found along the way, 2026-11-30) On a long street chain the truck spends most of the chain at corner speed. Found when the exit assist matrix's pick moved to Abbotsford (6 km, eleven turns from the ramp): 15 of its 72 cases crawled under 5 mph for 10 to 17 minutes, 7 presets on the plain chain and all 8 with street lights and signs on, where the truck also stops about 400 metres short of a stop sign and inches up 20 metres at a time. A United States chain of the same shape (Bentonville Food Processing Plant from Fayetteville) fails the same 15 the same way, so it is the long chain, not the Canadian data. A person's drive of the Abbotsford chain on All assists at the relaxed pace (2026-11-30) held about 10 km/h through every short block, with cruise set to 60 on a 48 street, and built to the limit only on the one 1.6 km block. Unconfirmed reading: the speed keeper's corner window is sized in real seconds, so at the relaxed pace it covers a whole short block. The matrix is pinned to the Albert Lea chain it always drove until this is fixed; owner may promote.
+- [x] (Found along the way, 2026-11-30) On a long street chain the truck spends most of the chain at corner speed. Found when the exit assist matrix's pick moved to Abbotsford (6 km, eleven turns from the ramp): 15 of its 72 cases crawled under 5 mph for 10 to 17 minutes, 7 presets on the plain chain and all 8 with street lights and signs on, where the truck also stops about 400 metres short of a stop sign and inches up 20 metres at a time. A United States chain of the same shape (Bentonville Food Processing Plant from Fayetteville) fails the same 15 the same way, so it is the long chain, not the Canadian data. A person's drive of the Abbotsford chain on All assists at the relaxed pace (2026-11-30) held about 10 km/h through every short block, with cruise set to 60 on a 48 street, and built to the limit only on the one 1.6 km block. Unconfirmed reading: the speed keeper's corner window is sized in real seconds, so at the relaxed pace it covers a whole short block. The matrix is pinned to the Albert Lea chain it always drove until this is fixed; owner may promote. Mostly fixed 2026-12-10 (facility streets playtest, brief A): the keeper held each corner's number 0.15 mile past it (now until the trailer clears, 73.5 feet), and stepped down to the number as the corner's window opened, then crawled the rest at 9 mph for 10 to 16 real seconds (now it sheds along a profile that meets the number two seconds before the corner; 3 to 7 real seconds at the number in the Albert Lea bench at pacing 1, 10 and 20). What is left is below.
+- [x] (Found along the way, 2026-12-10) A short block between two corners is still driven at corner speed. Where the block is too short to build to the street's limit and shed again, the keeper holds the corner's number from one corner to the next: Albert Lea's 0.24 mile block takes 103 real seconds at pacing 1 and 25 at pacing 20. Building part way would cut it, but that hold is what stopped the build-and-brake see-saw (Abilene, 2026-09-23), so it waited for a decision. Ruled 2026-12-10 (playtest director): leave it flat, since at relaxed and standard pacing a build and shed costs more real seconds than the flat hold. The street lights and signs case (stopping 400 metres short of a stop sign) was not looked at.
+- [ ] (Found along the way, 2026-12-10) The agent server's ears log a line the speech pacer handed back twice, so a transcript shows doubled lines the player hears once. Mark the hand-back in the ears so a drive transcript reads the way the player heard it.
 - [ ] (Found along the way, 2026-11-30) A posted Canadian limit is stored rounded to 5 mph (50 km/h reads 30) while the unposted default keeps the exact figure (50 km/h is 31.07), so the same sign value is two numbers in one chain. Check what the driver hears in km/h on each.
 - [ ] (Found along the way, 2026-11-29) The 259 hand-placed Canadian sites (the curated facilities in `cities.json`, against 258 facilities the road snap reached) should be their own endpoint: a curated pin that is already a checked location should be kept as the endpoint instead of being re-matched to the map. Owner decision pending.
 - [x] (Found along the way, 2026-11-29; landed 2026-12-01) French and Canadian words are in the site matcher: transport, entrepôt, usine, fonderie, aluminerie, aciers, aliments, béton, asphalte, meunerie, produits forestiers, papiers, parc industriel, Canada Post, Canpar, Canadian Tire, Sobeys and Loblaw, each taken from a real object the run had left unmatched (`--unmatched-report`) and each with a test naming one. The province's road depots, city bus garages and water works called "usine" are vetoed. 252 more objects now state a trade, and 12 facilities moved to a real site, 10 of them with a street chain (the Horne smelter in Rouyn-Noranda, Alcoa Baie-Comeau, Resolute Gatineau, Loblaws Regina among them): Quebec has 48 of 110 at a real site (44 percent, after the three Gatineau refusals below), Ontario 156 of 386. Before this, Quebec had 43 of 110 (39 percent) and Ontario 155 of 386 (40 percent). "Metro" is not vetoed in general: Metro Distribution Centre and Metro Frozen Distribution Centre match as Toronto and Mississauga company yards and cross-docks. The passenger-rail veto blocks it only for the intermodal and rail-yard types. The veto did not know VIA Rail, so "Toronto Intermodal Ramp" matched "VIA Toronto Maintenance Centre", a passenger train shop. Fixed on 2026-11-29: VIA Rail is now vetoed, and that ramp matches CPKC Lambton Yard (3.9 miles out, so it keeps the made-up approach). No other Canadian row changed.
@@ -4999,6 +5010,24 @@ in the sections below stay open and do not block 2.0.
 - [ ] The branch's unreleased changelog lines curated, and the manual's
       hours-of-service and home-terminal pages
       ([first nightly](#the-first-20-nightly)).
+- [ ] A loaded truck that stops on an icy uphill ramp can pull away again,
+      or the game says why it cannot. On exit 135's uphill ramp into
+      Tacoma in freezing rain (4.1 percent), the truck stopped and never
+      restarted, and nothing was said (facility streets playtest,
+      2026-12-09). Forced ice at a Seattle shipper's yard did the same:
+      0.07 mile in about six minutes, with only "Drive wheels spinning. Ease
+      off the throttle." (brief A, 2026-12-10). Physics, not street
+      driving; nothing changed yet.
+- [ ] A truck on All assists ran the red light at the end of exit 49 into
+      Carlisle at 38 mph ("Through the light, far too fast."). The exit assist
+      was not armed for that ramp: there was no "Slowing for the ramp.", and
+      the ramp line led with "Exit speed 38.". The truck then rolled past the
+      Carlisle Cross-Dock gate at 15 mph with no arrival stop (agent drive,
+      2026-12-10, run while two other games and the test suite shared the
+      CPU; transcript
+      /mnt/project-files/facility-approaches/brief-a/drives3/harrisburg-carlisle-p10.txt).
+      Not reproduced in three runs. Suspected, not confirmed: a long frame
+      under CPU load stepped over the window where the exit assist arms.
 - [ ] Gates before the first tag: the full test pair and the battery green
       on the merged dev, one whole-map sweep, agent-server drives of a
       carrier-terminal start, one Alcan leg and one street arrival, and the
@@ -5014,7 +5043,7 @@ Each release after 2.0 carries one feature.
   on their named roads, water names, Newfoundland, Vancouver Island (Delta,
   Nanaimo and Port Alberni), the four border crossings, northern Ontario
   and Manitoba, Canadian grades, Canadian exit names and traffic counts,
-  and lumber and paper loads reaching a board.
+  and lumber and paper loads reaching a board (done 2026-12-09).
 - Home time: the truck parks at the terminal, or at home where the
   carrier allows it, while the driver goes home and comes back to work;
   local carriers paid by the hour or the move, with their own short-haul
@@ -5023,12 +5052,15 @@ Each release after 2.0 carries one feature.
   dangerous goods, port and police terms (money stays in US dollars).
   Built 2026-12-09
   ([ALCAN and Alaska](#alcan-and-alaska-b3-road-graph-international-systems-partial)).
+- Plain hours of service readouts: one sentence for the limit that comes
+  first, "work day" and "weekly hours" in place of duty window and cycle,
+  and none of either under Relaxed (owner, 2026-12-09).
 - Real bends on the Alaska legs, as the BC and Yukon legs have
   ([map audit](#map-audit-seven-layers-one-planet-cut-rust-tools)). Done:
   they came with the Alaska rebuild of 2026-11-22 (checked 2026-12-09).
 - Fixes: the container load card stops naming a chassis the truck does
   not pull (done 2026-12-09; [Canada](#canada-all-routes-in-and-baked)); cattle loads stay
-  short enough that the 28-hour limit cannot be reached
+  short enough that the 28-hour limit cannot be reached (done 2026-12-09)
   ([freight review](#november-22-freight-review-doubles-laredo-cattle-reefer-hazmat));
   a lane change is a sideswipe only when a vehicle is alongside (done
   2026-12-09, [moved to 2.0](#found-along-the-way-in-19-moved-to-20)).
@@ -5148,7 +5180,7 @@ is in the [detailed roadmap](docs/roadmap-details.md#not-for-20-owner-2026-12-09
 - [x] (Found along the way) A slept shift skips the customs booth (agent drive, 2026-11-28: a team load out of Seattle handed over 5 miles before Abbotsford-Huntingdon woke 531 miles into British Columbia with no stop, no clearance and no police). Owner ruling changed 2026-11-28 13:00 UTC, replacing that morning's hand-back short of the border: the co-driver clears customs alone. On All assists the truck stops at the booth as it does for a solo driver, and the clearance's effects follow with no menu (one shared function with the officer's menu: the primary minutes, plus 45 on a secondary referral, on duty on the co-driver's logbook with the player's berth time running). One note says it, heard riding along and in the wake summary: "Dan cleared customs into Canada at Abbotsford-Huntingdon Port of Entry.", or "... after a 45-minute secondary inspection." The officer's lines and the booth's notice are not said for the co-driver's crossing, and `first_customs` is not earned by it. A co-driver who reaches a booth moving is stopped there and cleared, never charged with running it. A slept shift's jump ends short of the booth's stop and of any line where the hours rules change (60 north has no booth), so both are driven live and jumped time is always counted under one rule set; once the booth is cleared the next jump starts (Beaver Creek, Fraser and Skagway, miles past their lines, included). The units and hours rules lines wait for the player to have the wheel. `driving_team::customs`; the agent server's `status` reports `off_wheel_rules` and `hos_rules`. Regression: `states_driving_team_customs`. Fixed 2026-11-28.
 - [x] (Found along the way) A player who wakes themselves from a slept shift (pause, Take the wheel back) heard only "You have the wheel.": the shift's wake notes, including a customs clearance, were in the message review but not read. Owner's call 2026-12-07, on the recommendation: the same wake summary a hand-back gives comes first, then "You have the wheel.", the rest still owed and a finished restart (`DrivingState::wake_and_take_wheel_back`). Regression: `taking_the_wheel_back_from_a_slept_shift_reads_the_wake_summary`.
 - [x] (Found along the way) A co-driver driving across a line that changes only the hours rules (British Columbia into the Yukon or the Northwest Territories) said the new rules to nobody, and a player who cleared customs at a booth on the line and handed the wheel straight back lost the units and hours rules lines the same way (agent drive, 2026-11-28, Abbotsford-Huntingdon). The units and hours rules lines now wait while a co-driver has the wheel and are said once the player is driving again; the crossing call and the clock change pass with the shift (`driving_updates::after_crossing`). Regression: `what_changed_at_a_line_waits_for_the_player_to_have_the_wheel`. Fixed 2026-11-28.
-- [ ] (Found along the way) "Your cycle restarted." is not reachable in play (agent drive, 2026-11-28). Every handover is made from the wheel, and taking the wheel, even parked with the engine off, starts the off-duty count over, so the berth time that reaches the handback is one shift's 10 to 11 hours; the restart is finished at the stop's row instead. The owner's call: let a straight handover from a parked truck keep the count, or keep the line for staged tests only. Owner, 2026-12-09: a straight handover from a parked truck with the engine off keeps the count.
+- [x] (Found along the way) "Your cycle restarted." is reachable in play (built 2026-12-09, owner ruling that day). A handover from a parked truck with the engine off, made before the truck moves or the engine starts after a rest, joins that rest to the berth time after it: one off-duty stretch on the clock and in the logbook. Driving, starting the engine or work at the truck in between break it, as before. Found 2026-11-28 on an agent drive: every handover is made from the wheel, and the parked frames before it put the driver on duty, so only one shift of berth time reached the handback.
 - [ ] (Found along the way) The committed pack carries the recut idle, low, mid and upper-mid loops, the trimmed cab shutdown, the 2.75 second starter, and the high pull (52,848 frames) and high coast (16,372 frames) loops (owner, 2026-11-25). With pull and coast in the pack the game no longer plays the earlier high loop: it carries a steady 596 Hz tone, heard as a dirt-bike whine on every run-up to a shift in the first full drive recording. The newer high on the owner's PC (52,648 frames) is a piece of the same recording with the same tone. The earlier high stays in the pack only because packaging requires the entry. Still owed: a clean high loop for a pack without pull and coast, the owner's ear on the pull loop (its firing line at 2,160 RPM is weak next to a 139 Hz tone, and its right channel is 5.6 dB louder), and a ruling on the 6.7 second starter in the owner's copy.
 - [x] Career level cap 40 (owner, 2026-11-27; plan in the project files, `career-level-cap/plan.md`). Levels 31 to 40 cost 25,000 experience each (412,000 to 637,000; 1 to 30 unchanged), with new titles on both ladders. A level that opens nothing speaks its level and title only. The board grows to nine offers at 31; company drivers get experience pay (1, 2, 3 percent of the load at 33, 36, 39, `business::experience_pay`); owner-operator settlement service and billing fees drop half a point at the same levels (`business::owner_fee_discount_share`). Experience already past level 30 counts, with one terminal line (`Career::banked_levels_heard`). Seven achievements for levels 35 and 40, 300 and 500 deliveries, and 250,000, 500,000 and 1,000,000 miles. The pay and fee steps are starting values for the owner's ear.
 - [x] (Found along the way) Levels 19 to 30 still speak unlock lines that open nothing, such as "Owner-operator settlements are now routine." Each now keeps a line only for what opens there: LCV training at 20, liquid food loads (and authority prep on the owner-operator ladder) at 21, own authority at 25; the rest say their level and title (2026-11-28). The LCV line is untrue for a Canadian-based driver, who cannot take doubles or LCV; still open, below.
@@ -5408,9 +5440,10 @@ in the audited Windows run.
       `alaska-canada-freight/canadian-carriers-proposed.md`.
 - [ ] **Canadian homes waiting for freight sites (Found along the way).**
       Watson Lake, Haines Junction, Fort St. John, Dawson Creek, Fort Nelson,
-      Terrace, Smithers, Kitimat and Sept-Îles wait for real freight sites:
-      none ships a load a new driver can take (the last four ship only
-      flatbed lumber or steel).
+      Terrace, Smithers, Kitimat, Sept-Îles and Flin Flon wait for real
+      freight sites: none ships a load a new driver can take (Terrace,
+      Smithers, Kitimat and Sept-Îles ship only flatbed lumber or steel;
+      Flin Flon's one site, the Co-op food store, only receives).
 - [ ] **The first-load rule in the United States (Found along the way).**
       Run over the United States, the home rule would close 27 homes offered
       today: Blaine, Cape May, Coldfoot, Delta Junction, Denton, Elmira, Fort
@@ -5948,8 +5981,35 @@ branch. The older Phase A/B plan checklists are not a live completion list.
 - [x] (Found along the way) **No building-supply receiver in Juneau.** The
       Home Depot at 5201 Commercial Boulevard takes building materials and
       lumber since 2026-12-09.
-- [ ] **Newfoundland ferry** (Marine Atlantic, North Sydney to Port aux
-      Basques).
+- [x] **Newfoundland ferry** (2026-12-09). Marine Atlantic sails North
+      Sydney to Port aux Basques all year and to Argentia from June 19 to
+      October 3, fares in Canadian dollars. Eight island towns (Port aux
+      Basques, Corner Brook, Deer Lake, Grand Falls-Windsor, Gander,
+      Clarenville, St. John's, Argentia) and 16 legs on the Trans-Canada
+      Highway and the Argentia road, Newfoundland Time at UTC-3:30 by
+      position, and the island's climate row read at Gander. No carrier
+      hires on the island. Route 510 and the Blanc-Sablon ferry are a
+      report only (map roadmap files, brief 11).
+- [ ] (Found along the way) **Newfoundland side roads.** The Burin and
+      Bonavista peninsulas and the Northern Peninsula (Route 430 to St.
+      Barbe and the Blanc-Sablon ferry) are not on the map.
+- [ ] (Found along the way) **Re-read the Newfoundland speed limits** with
+      `osm-speed-limits` once its sampler reads between the road line's
+      points. The island's legs were read with the old sampler.
+- [ ] (Found along the way) **Marine Atlantic's restricted sailings.** Some
+      06:30 and 17:45 sailings take commercial or dangerous-goods traffic
+      only, and December 24 to 26 run fewer sailings; the game treats every
+      stored sailing as open to any truck.
+- [ ] (Found along the way) **Read real shippers in Gander, Grand
+      Falls-Windsor and Port aux Basques.** Their only read site is a
+      grocery store that ships nothing, so their boards post from template
+      sites (a company yard, a cross-dock, a warehouse, a plant). The rail
+      ramp template is switched off on the island, which has had no railway
+      since 1988.
+- [ ] (Found along the way) **`leg-lanes` can split one road's two
+      directions.** It judges `divided` on each direction's own read share,
+      so St. John's to Clarenville reads undivided while Clarenville to St.
+      John's reads divided.
 - [x] **Ferries for more than one operator** (2026-12-09). `data/ferries.json`
       holds a list of operators, each with its own ports, currency, limits,
       freight rule and routes. Fares may be length bands or a base plus a
@@ -6517,12 +6577,29 @@ with Facility streets off (transcripts in the project's
       deductible, a balance a load could not cover, on-the-spot speeding
       tickets and engine brake citations) now sit on the delivery screen
       beside the charges they explain. (Found along the way)
-- [ ] *(Found along the way)* Past the 28-hour limit the game only says
+- [x] *(Found along the way)* Past the 28-hour limit the game only says
       "The cattle have been aboard 28 hours." and keeps costing condition;
-      there is no way to unload, feed and water for 5 hours as the law
-      requires. For 2.0, cattle loads stay short enough that the limit
-      cannot be reached; a feed-and-water stop is not planned (owner,
-      2026-12-09).
+      there is no way to unload, feed and water. A feed-and-water stop is
+      not planned (owner, 2026-12-09). Instead the board books a cattle run
+      only when it still arrives inside the limit after one full 10-hour
+      rest (49 CFR 395.3(a)(1)) with the 2-hour margin: at most 15 hours
+      of driving, about 825 road miles at the planning speed. The longest
+      load on the board is now 824 miles (Billings to Grand Island; 1,136
+      before), and none is booked for a team (29 of 2,124 in the probe
+      before). Every cattle town still gets loads. Driven at default pacing
+      with one 10-hour rest and a fuel stop, that load delivered on time at
+      25 hours aboard. The limit, its warnings and the condition cost stay
+      for a driver who parks for a day.
+- [ ] *(Found along the way)* The Scottsbluff feed yard never ships
+      cattle: fed cattle go only to a beef plant inside its 150-air-mile
+      circle, and none is that close. It still receives calves. Either a
+      beef plant nearby or leaving the town's feed yard as a receiver only
+      would settle it (found 2026-12-09, before and after the cattle cap).
+- [ ] *(Found along the way)* Cattle offers in the 40-seed level 30 probe
+      fell from 2,124 to 1,803 when every board pick began stepping past a
+      town with no receiver (PR 1014). The drop is spread over the cattle
+      towns (San Angelo 47 to 31, North Platte 123 to 86), and no town lost
+      its loads. The cause was not looked into (found 2026-12-10).
 - [x] The Load row of the status readout says the cattle's state in the
       words their events use ("Load: 19 tons of live cattle, gross 33
       tons. Cattle restless, 12 percent"), and the cattle row after it
@@ -6899,13 +6976,28 @@ a carrier slice (owner, 2026-10-26).
       900 m; 140 dropped, 223 kept (the Alaska rebuild's 25 included). 179
       of the old records carried no node id and were matched by name
       through Nominatim to the nearest node.
-- [ ] (Found along the way) White Pass (Skagway to Whitehorse) is dropped
+- [x] (Found along the way) White Pass (Skagway to Whitehorse) is dropped
       by that rule: the OpenStreetMap node is the railway summit, 1.5 km
-      from the Klondike Highway's own summit. Curate the highway's crossing
-      if it should be named.
-- [ ] (Found along the way) "pic de Melette" (Quebec, 2 legs) is a peak
+      from the Klondike Highway's own summit. Curated 2026-12-10 in both
+      directions from The Milepost's road log (White Pass Summit at S 14.3,
+      3,292 feet; the border at S 14.7), placed at mile 13.8 from Skagway.
+      "Approaching White Pass." is heard, then "Crossing into British
+      Columbia near White Pass." A record marked `"curation": "curated"`
+      now survives an `osm-landmarks` re-read.
+- [x] (Found along the way) "pic de Melette" (Quebec, 2 legs) is a peak
       tagged as a pass on a cycleway 300 m from the road, and stays in
-      under the 0.4-mile rule.
+      under the 0.4-mile rule. Removed 2026-12-10 with Carlton Notch
+      (Maine, a track): both are rejections in
+      `corrections/landmark_names.jsonl`, which `osm-landmarks` now reads,
+      so a re-read cannot bring them back.
+- [ ] (Found along the way) 50 stored passes that carry an OpenStreetMap
+      node lie south of the 2026-11-30 cut brief 8 read (41.5 N), so the
+      rule that a pass node must sit on a road way, not only on a path or
+      track, was not checked for them. Check them on a cut that covers the
+      southern states.
+- [ ] (Found along the way) 138 stored US pass records carry no
+      OpenStreetMap node and no source, from before the 0.4-mile rule.
+      Each needs its node found, or a road log, before it can be checked.
 - [x] A country line keeps its first speed sign (2026-11-22): the
       loader moves the first posting in the new country's unit to the line
       itself and keeps it however short; a line with no such posting
@@ -7107,9 +7199,10 @@ a carrier slice (owner, 2026-10-26).
 - [ ] (Found along the way) The load card's hours plan does not say it
       counts customs time; a border load's plan reads the same as a home
       one. Wording for the director.
-- [ ] (Found along the way) Atlantic and Newfoundland time zones: the
+- [x] (Found along the way) Atlantic and Newfoundland time zones: the
       clock knows Pacific to Central in Canada; the Atlantic provinces and
-      Newfoundland's half hour arrive with their corridors.
+      Newfoundland's half hour arrive with their corridors. Newfoundland
+      Time (UTC-3:30) landed with the Newfoundland ferry, 2026-12-09.
 - [x] The Ontario and Quebec trunk (401, 400, 11, 17, 20, 40), Windsor to
       Quebec City and Thunder Bay, with the Detroit, Sarnia, Niagara,
       Lansdowne, Cornwall, Lacolle and Stanstead crossings: the first pass
@@ -7272,10 +7365,14 @@ a carrier slice (owner, 2026-10-26).
       Cartier). Earlier text: no 10-hour stop with a source; eight northern Ontario
       stops are town stations or unnamed rest areas with truck access
       assumed. Ontario's rest area rules and operator pages would read them.
-- [ ] (Found along the way) Not built in the first pass: Fort Frances to
+- [x] (Found along the way) Not built in the first pass: Fort Frances to
       International Falls (CBSA and CBP both 24 hours), and Highway 101
       from Wawa through Chapleau to Timmins, which needs Chapleau as a
-      fuel town.
+      fuel town. Built 2026-12-09 (map roadmap brief 1): International
+      Falls is a Minnesota city (the PCA mill, Menards) with US-53 to
+      Duluth and US-71 to Bemidji; the toll bridge (USD 22 for five axles,
+      northbound only) and both ports, 24 hours; Chapleau is a fuel town
+      (Esso, 7 AM to 9 PM) on Wawa to Timmins.
 - [x] Atlantic Canada, Rivière-du-Loup to Halifax, Charlottetown and
       Sydney (2026-11-22): 19 cities in New Brunswick, Nova Scotia and
       Prince Edward Island (Kentville and Bridgewater added for the
@@ -7379,10 +7476,48 @@ a carrier slice (owner, 2026-10-26).
       stops, with truck parking and overnight stays assumed. Every stop's
       truck access on this corridor is assumed.
 - [ ] (Found along the way) Not built in the first pass: Route 138 east of
-      Sept-Îles to Havre-Saint-Pierre; Highway 10 to The Pas and Flin Flon
-      and Highway 39 to Thompson; Route 155 through La Tuque to Lac
-      Saint-Jean. Thompson has no named freight site in OpenStreetMap (its
-      pins are unnamed industrial land and the CN yard).
+      Sept-Îles to Havre-Saint-Pierre; Route 155 through La Tuque to Lac
+      Saint-Jean; Highway 39 to Thompson. Highway 10 to The Pas and Flin
+      Flon was built 2026-12-09 (map roadmap brief 1): Dauphin, Swan River,
+      The Pas and Flin Flon are cities, and Brandon reaches Dauphin on
+      Highways 10, 16 and 5, because Highway 10 through Riding Mountain
+      National Park is closed to trucks. Thompson has no named freight site
+      in OpenStreetMap (its pins are unnamed industrial land and the CN
+      yard).
+- [ ] (Found along the way) Northern Manitoba after brief 1: Highway 10
+      from Dauphin to The Pas and Flin Flon has no 10-hour stop with a
+      source, and every new Manitoba stop's truck access is assumed; The
+      Pas to Flin Flon has no posted limit in OpenStreetMap; the Canadian
+      Kraft Paper mill at The Pas is not mapped in OpenStreetMap, so The
+      Pas has no mill site.
+- [ ] (Found along the way) `osm-speed-limits` samples only at the
+      archived road's vertices, which are miles apart on straight rural
+      road, so a change of limit lands at the next vertex and a short
+      posting between two vertices is lost (found 2026-12-09: 60 km/h at
+      St. Laurent read to mile 157.6 where OpenStreetMap ends it at 149.8;
+      the same at Neepawa and north of Brandon). Sampling every 402 m
+      along each segment, then a map-wide re-read, fixes it.
+- [ ] (Found along the way) After the `osm-speed-limits` sampler fix,
+      re-run it on the 16 brief 1 legs (Fort Frances to International
+      Falls and on to Duluth and Bemidji, Highway 101 Wawa to Timmins,
+      Highway 10 Brandon to Flin Flon). Until then the truck holds 50 km/h
+      through Neepawa to mile 92.9 of Dauphin to Brandon (the tag ends at
+      88.1) and 70 km/h north of Brandon to mile 8.5 (100 km/h from 4.9).
+- [ ] (Found along the way) Southbound from Fort Frances to International
+      Falls, the bridge's name is not spoken (found 2026-12-09). The water
+      and the deck play, but the turn-off approach for International Falls
+      starts before the bridge, and the name waits behind it. Northbound,
+      the name is spoken.
+- [ ] (Found along the way) Some route lines are spoken twice (found
+      2026-12-09). The first merge line: The Pas to Flin Flon staged at mile
+      0 said "Merge onto Hwy 10 North toward Flin Flon, then 140 kilometers
+      on it." at the wheel, then again a few seconds later; the leg's data
+      holds one route start. The ramp line on in-town ramps: "300 meters of
+      ramp, stop at the end." is said twice at Fort Erie and Prescott, once
+      cutting in and once again. Both come from the game, not the map.
+- [ ] (Found along the way) Neepawa (the HyLife plant) as a city on Highway
+      16 needs the Portage la Prairie to Yorkton leg split, with a retired
+      leg entry; left for a pass when no other thread edits that leg.
 - [ ] Held for a pass after the ferry work (director, 2026-11-22): Route
       389 and the Trans-Labrador Highway, and the James Bay Road (Route 109
       and the Billy Diamond Highway).
@@ -7516,11 +7651,10 @@ a carrier slice (owner, 2026-10-26).
       no water unless the sheet says so. Reading `natural=water` areas
       would catch them.
 - [ ] (Found along the way) No leg drives the Baudette-Rainy River,
-      International Falls-Fort Frances, Ambassador, Alex Fraser or Angus
-      L. Macdonald bridges, so they are not on the sheet; a leg over any
-      of them gets its bridge from the next `osm-bridges` run. The Peace,
-      Seaway International and Ogdensburg-Prescott bridges were placed on
-      2026-12-09.
+      Ambassador, Alex Fraser or Angus L. Macdonald bridges, so they are not
+      on the sheet; a leg over any of them gets its bridge from the next
+      `osm-bridges` run. The Peace, Seaway International, Ogdensburg-Prescott
+      and Fort Frances-International Falls bridges were placed on 2026-12-09.
 
 ### South Jersey roads (missing roads brief 1, November 22)
 

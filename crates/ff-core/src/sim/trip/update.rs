@@ -537,6 +537,19 @@ impl Trip {
         }
     }
 
+    /// How far past a street corner the front has to be before the rear is
+    /// round it too: the combination's length, or the tractor's when it runs
+    /// bobtail.
+    pub fn corner_clear_mi(&self) -> f64 {
+        use crate::sim::cross_traffic::{COMBINATION_LENGTH_FT, TRACTOR_LENGTH_FT};
+        let length_ft = if self.truck.trailer_attached {
+            COMBINATION_LENGTH_FT
+        } else {
+            TRACTOR_LENGTH_FT
+        };
+        length_ft / 5280.0
+    }
+
     /// Whether the truck is still going round a street corner it has reached:
     /// the front is past the corner by less than the truck's own length.
     ///
@@ -546,13 +559,7 @@ impl Trip {
     /// taken, four turns out of four (agent drive, Tucson, 2026-09-24). The
     /// next call waits until the rear is round.
     pub fn turning_through_corner(&self) -> bool {
-        use crate::sim::cross_traffic::{COMBINATION_LENGTH_FT, TRACTOR_LENGTH_FT};
-        let length_ft = if self.truck.trailer_attached {
-            COMBINATION_LENGTH_FT
-        } else {
-            TRACTOR_LENGTH_FT
-        };
-        let clear_mi = length_ft / 5280.0;
+        let clear_mi = self.corner_clear_mi();
         self.navigation_cues.iter().any(|cue| {
             let past = self.position_mi - cue.at_mi;
             cue.kind == "local_turn"

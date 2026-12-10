@@ -291,6 +291,10 @@ pub struct Trip {
     pub waiting: bool,
     /// set by the UI layer; gates inspections
     pub hos_violation: bool,
+    /// The full hours rules are in force (Realistic), so a wait is worded
+    /// as on-duty time. Under Relaxed on-duty time limits nothing and goes
+    /// unsaid (Orinks, 2026-12-09). The game sets it every frame.
+    pub full_hours_rules: bool,
     /// How much more often than a clean driver a routine roadside inspection
     /// stops this truck (`roadside_inspection::roadside_inspection_scale`):
     /// set by the UI layer from the safety record, the hours mode and the
@@ -557,6 +561,7 @@ impl Trip {
             facility_leg: 0,
             waiting: false,
             hos_violation: false,
+            full_hours_rules: false,
             roadside_inspection_scale: 1.0,
             roadcheck_blitz: false,
             seed,

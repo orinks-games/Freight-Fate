@@ -91,8 +91,8 @@ fn a_sleeper_stop_forecasts_then_takes_the_restart() {
     let said = harness.transcript_text();
     assert!(
         said.contains(
-            "Rest 34 hours at sleeper berth. 34 hours off in a row restart your cycle and reset \
-             your driving hours and legal driving window."
+            "Rest 34 hours at sleeper berth. 34 hours off in a row reset your weekly hours, \
+             your driving hours and your work day."
         ),
         "{said}"
     );
@@ -105,7 +105,7 @@ fn a_sleeper_stop_forecasts_then_takes_the_restart() {
     let said = harness.transcript_text();
     assert!(said.contains("You rested 34 hours and woke "), "{said}");
     assert!(
-        said.contains("Driving, duty and cycle clocks reset."),
+        said.contains("Driving hours, work day and weekly hours reset."),
         "{said}"
     );
     assert!(
@@ -162,7 +162,7 @@ fn a_lot_stop_offers_the_restart_in_the_lot() {
     let said = harness.transcript_text();
     assert!(said.contains("You rested 34 hours and woke "), "{said}");
     assert!(
-        said.contains("Driving, duty and cycle clocks reset."),
+        said.contains("Driving hours, work day and weekly hours reset."),
         "{said}"
     );
     assert!((game_minutes(&harness) - before - 34.0 * 60.0).abs() < 1e-6);
@@ -183,8 +183,8 @@ fn a_night_that_leaves_the_cycle_spent_says_so_and_the_row_counts_it() {
     let said = harness.transcript_text();
     assert!(
         said.contains(
-            "Driving and duty clocks reset. Your cycle is still used up. Rest 24 hours more to \
-             restart it."
+            "Driving hours and work day reset. Weekly hours still used up. Rest 24 hours more \
+             to finish the restart."
         ),
         "{said}"
     );
@@ -250,7 +250,7 @@ fn a_lot_stop_offers_the_restart_in_a_motel_room_too() {
         "{said}"
     );
     assert!(
-        said.contains("Driving, duty and cycle clocks reset."),
+        said.contains("Driving hours, work day and weekly hours reset."),
         "{said}"
     );
     assert!((game_minutes(&harness) - before - 34.0 * 60.0).abs() < 1e-6);

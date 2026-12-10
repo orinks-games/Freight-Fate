@@ -492,8 +492,8 @@ impl CityMenuState {
         let zone = local_zone(ctx);
         let hour = to_local(profile(ctx).game_hours, zone).rem_euclid(24.0);
         // The week starting over is news; every other night is not.
-        let cycle = if cycle_restarted {
-            " Cycle clock reset."
+        let cycle = if cycle_restarted && hos::cycle_limit(&ctx.settings.hos_mode).is_some() {
+            " Weekly hours reset."
         } else {
             ""
         };
@@ -1136,7 +1136,11 @@ impl Menu for CityMenuState {
                         ctx.push_state(crate::states::city::TimeOffState::new());
                     })
                     .help(
-                        "Take one to three days off duty. Two or more days reset the weekly cycle.",
+                        if hos::cycle_limit(&ctx.settings.hos_mode).is_some() {
+                            "Take one to three days off. Two or more days reset your weekly hours."
+                        } else {
+                            "Take one to three days off."
+                        },
                     ),
                 );
             }
@@ -1241,8 +1245,11 @@ impl Menu for CityMenuState {
                 })
                 .help(format!(
                     "A pre-trip walk-around: what a roadside inspector would find on the \
-                     tractor. {} minutes on duty.",
-                    ff_core::pyfmt::fmt_f(town_hand_work_min(ctx, WALK_AROUND_MIN), 0)
+                     tractor. {}",
+                    hos::work_minutes_sentence(
+                        &ctx.settings.hos_mode,
+                        town_hand_work_min(ctx, WALK_AROUND_MIN)
+                    )
                 )),
             );
         }

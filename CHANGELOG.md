@@ -16,6 +16,10 @@
 
 ### Added
 
+- **Newfoundland is on the map.** Marine Atlantic ferries sail from North Sydney to Port aux Basques all year and to Argentia in summer.
+- **Eight Newfoundland towns line the Trans-Canada Highway.** Loads run from Port aux Basques to St. John's.
+- **Canadian ferry fares are spoken in Canadian dollars.** The US dollar amount follows.
+- **A Canadian ferry crossing over 5 hours goes in the logbook as sleeper berth.** Under US rules a crossing stays off duty.
 - **Lakes, bays and other water are named as you cross them.** Each crossing says its own kind, such as "Crossing Lake Pontchartrain".
 - **Kenora, Hearst and Kapuskasing have their real mills.** Weyerhaeuser, GreenFirst, Columbia Forest Products and Kap Paper ship from level 2.
 - **Gardewine's terminals in Kenora and Thompson now post general freight.**
@@ -63,6 +67,7 @@
 - **The map now joins Winnipeg to Thunder Bay, Sault Ste. Marie, Timmins and North Bay** on Highways 17 and 11.
 - **The map now reaches Ontario and Quebec,** from Windsor and Sarnia through Toronto, Ottawa and Montreal to Quebec City.
 - **The map now reaches Thompson, Baie-Comeau, Sept-Îles and Chibougamau,** on Manitoba's Highway 6 and Quebec's northern routes.
+- **The map now reaches The Pas, Flin Flon, Dauphin, Swan River, Chapleau and International Falls.** A toll bridge joins Fort Frances and International Falls.
 - **The map now reaches New Brunswick, Nova Scotia and Prince Edward Island,** through Houlton and Calais, with the Cobequid Pass and Confederation Bridge tolls.
 - **Big bridges are on the map by name.** You hear the bridge under the wheels for its whole length, and its name as you drive onto it.
 - **Loads now leave Alaska from Anchorage, Fairbanks and Haines.** Seafood plants and Alaska West Express ship to Canada and the lower 48, and Haines has a board.
@@ -139,12 +144,17 @@
 
 - **A Canadian career hears Canadian licence and training words.** It holds a Class 1 or AZ licence and a dangerous goods certificate.
 - **Police, not troopers, work Canadian roads.** Every driver hears police in Canada and troopers in the United States.
+- **Cattle loads now fit the 28-hour limit with a 10-hour rest on the way.** The longest run is about 800 miles.
+- **Learn game sounds now teaches the blind spot chirp, cruise following, curve assistance slowing and the windshield frost and fog sounds.** Windshield is a new group.
 - **Ontario, Quebec, New Brunswick and Prince Edward Island traffic now follows real counts.** Highway 401 near Toronto is busy, and northern roads are quiet.
 - **Two-lane highways in Canada and Alaska now have one lane each way.** Twinned highways like Calgary to Edmonton no longer drop to one lane.
 - **The Thousand Islands Bridge toll is now 18.50 dollars for five axles.** The Ivy Lea booth in Canada says the Canadian price, 23.75 dollars.
 - **Knik-Goose Bay Road now has Alaska's spring weight limit.** From April 20 to June 8, heavy loads cannot take it to Port MacKenzie.
 - **Carrier dispatch boards now honor their minimum haul distance.**
-- **Relaxed hours of service is now the default, with hours planning hints turned on.** It enforces daily driving limits and the 30-minute break without a duty window or 70-hour cycle.
+- **Relaxed hours of service is now the default, with hours planning hints turned on.** It enforces daily driving limits and the 30-minute break without a work day or weekly hours.
+- **Hours readouts say one plain sentence for the limit that comes first.** "3 hours 20 minutes of driving left. Then a 10-hour rest."
+- **Relaxed hours of service never mentions duty time, a work day or weekly hours.** It tracks driving hours, the break and the nightly rest.
+- **Realistic hours of service says work day and weekly hours.** They replace duty window and cycle in every readout.
 - **Road hazards now have their own setting under Difficulty and hours of service.** Existing Relaxed profiles keep rare hazards, while new profiles start on normal.
 - **Cycle restarts are free at your home city or home terminal, and cost a motel room on the road.** A free parking-lot restart stays open if you are short on cash.
 - **Logbook times and daily totals now follow your home terminal's time zone.** The opening logbook line names the time zone you are reading.
@@ -208,6 +218,20 @@
 
 ### Fixed
 
+- **A parked handover to your co-driver keeps your rest going.** With the engine off since the rest, berth time can finish a 34-hour restart.
+- **Switching from Relaxed to Realistic starts your work day and weekly hours fresh.** You are no longer out of hours the moment you switch.
+- **The chain-up assist and chain-law wait ignore the work day under Relaxed hours.** Relaxed never enforced it, but both stopped for it.
+- **Crossing into the US, hours readouts name the US rules when they decide.** They said "Canadian hours rules." over a US limit.
+- **Durations in hours readouts are translated whole.** Spanish no longer says "3 hours 20 minutos".
+- **On facility streets cruise no longer crawls after a corner or slows early before one.** It builds back once the trailer clears and meets the advised speed just before the next turn.
+- **A green light at the end of the exit ramp, crossed without stopping, no longer leaves the truck coasting to a stop.** Facility stopping assistance drives on as it does after a red.
+- **"Stop at the entrance." is no longer said at the ramp light when facility streets lie ahead, and "Air ready." is no longer said at the delivery gate.**
+- **The early warning for a street turn is skipped when the turn call would follow right behind it,** so the two no longer cut each other off.
+- **Whole distances read "2 miles", not "2.0 miles".** This covers turn calls, scales and border crossings. A short street route to the gate now gives its real length.
+- **Lumber and paper mills post loads again.** A load now goes to a town in reach that takes its freight.
+- **A dispatch board is empty only when no load can be built.** Docks and remote towns that showed "No jobs available" now post loads.
+- **White Pass is named on the Klondike Highway.** It is called near the summit, just before the border, in both directions.
+- **Two mountain passes the road never crosses are no longer called.** Pic de Melette in Quebec and Carlton Notch in Maine are removed.
 - **A lane change hits only a vehicle beside the truck.** Moving over a few hundred feet from a car is no longer a sideswipe.
 - **Cruise no longer slows for a car behind the truck.** It did after a lane change that put the truck just ahead of one.
 - **The mirror glance says SUV and RV as letters.** It read them as the words Suv and Rv.
@@ -223,12 +247,11 @@
 - **Two Yukon fuel stops carry their real names.** They are 1202 Motor Inn at Beaver Creek and Talbot Arm Motel at Destruction Bay.
 - **Interstates no longer narrow to one lane where the real road keeps two.** The truck stays in its lane there.
 - **Cruise no longer slows for a lower speed limit miles before the sign.** It reaches the new speed a few seconds ahead of it.
-- **Cruise no longer turns the engine brake on for short dips on gentle or level road.** It still comes on for long descents. (Reported by Armstrong25)
-- **The automatic engine brake stays off when armed at cruising speed on mild grades or when cruise slows for lower limits on flats.**
+- **The engine brake no longer comes on for short dips, mild grades or a lower limit on flat road.** It still comes on for long descents. (Reported by Armstrong25)
 - **Interstate routes hold highway speed past towns.** The limit no longer drops to 25 or 30 at a city, before the receiver's exit, or mid-route.
-- **A town's speed limit no longer applies to the open road leading to it.** Long stretches of US-2, US-54 and the Yellowknife Highway now read highway speed.
+- **About 1,000 miles of highway now read the limit the state or province posts.** Town speeds no longer run on past the town, as they did on US-2, US-54 and the Yellowknife Highway.
 - **US, state and Canadian highways hold highway speed past a city the route only passes.** Changing highways at a city no longer drops the limit to 25 or 30.
-- **About 1,000 miles of highway now read the limit the state or province posts.** Most had kept a town speed long after the town.
+- **Speed limits now change at the right mile on long straight roads.** Before, a change could be called miles early or late.
 - **A slept co-driver shift passes in seconds in snow, on ice and over mountain passes.** The run to the receiver's gate does too.
 - **A driver based in Canada no longer hears that LCV training opens at level 20.** Doubles and LCV are not offered there.
 

@@ -774,7 +774,7 @@ fn test_the_scale_notice_expires_once_the_distance_it_names_is_wrong() {
 
         drive.check_weigh_station_enforcement(&mut app.ctx, 7.8);
         assert_eq!(notices(&app).len(), 1, "{:?}", app.event_lines());
-        assert!(notices(&app)[0].starts_with("Open weigh station in 2.0 miles"));
+        assert!(notices(&app)[0].starts_with("Open weigh station in 2 miles"));
         app.ctx.say_event(CUTTER);
         assert_eq!(
             notices(&app).len(),

@@ -1092,7 +1092,7 @@ fn speed_value_short_distance_and_gap_follow_the_unit() {
     let m = metric();
     assert_eq!(m.short_distance_text(0.25), "400 meters");
     assert_eq!(m.short_distance_text(0.01), "100 meters");
-    assert_eq!(m.short_distance_text(0.6), "1.0 kilometer");
+    assert_eq!(m.short_distance_text(0.6), "1 kilometer");
     assert_eq!(s.gap_text(2.0), "2.0 miles");
     assert_eq!(m.gap_text(2.0), "3.2 kilometers");
     assert_eq!(s.hud_speed_text(55.0), "55 mph");

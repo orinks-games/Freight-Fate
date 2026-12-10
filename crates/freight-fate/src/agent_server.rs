@@ -146,6 +146,7 @@ mod gestures;
 mod holder;
 mod lifeline;
 mod protocol;
+pub mod street_readout;
 mod tilt;
 
 pub use ears::{install_ears, Ears, SharedEars};
@@ -400,8 +401,9 @@ fn fatigue_state_line(
                 format!("; co_driver_handback {reason}")
             });
         format!(
-            "; co_driver_shift {}; co_driver_left {left}{rest}{rules}{handback}",
-            shift.key()
+            "; co_driver_shift {}; co_driver_left {left}{rest}{rules}{handback}; parked_rest {}",
+            shift.key(),
+            o.parked_rest
         )
     });
     format!(
@@ -1150,6 +1152,10 @@ impl AgentPolicy {
                                     l.hours_aboard
                                 )
                             });
+                            let street = o
+                                .street
+                                .as_ref()
+                                .map_or(String::new(), |line| format!(" {line}"));
                             let rear =
                                 o.rear_trailer
                                     .map_or(String::new(), |(swing, whip, eased)| {
@@ -1164,7 +1170,7 @@ impl AgentPolicy {
                              {}. Keeper: {}. Cruise: {}. Hazard active: {}. Pull-over active: \
                              {}. Off pavement: {}. Truck damage: {:.0}%. Cargo damage: \
                              {:.0}%. Engine: {:.0} rpm, gear {}, throttle {:.2}, sound load \
-                             {:.2}. {rear}{}{cattle}",
+                             {:.2}. {rear}{}{cattle}{street}",
                                 o.position_mi,
                                 o.speed_mph,
                                 o.speed_limit_mph.map_or("not read yet".to_string(), |mph| {

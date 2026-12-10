@@ -2,18 +2,42 @@
 //! been crossed, and the one line a crossing earns.
 
 use super::clock::{HosClock, HosLimit};
+use super::hours_state::{HoursLeft, HoursLimit, HoursOwed};
 use super::WARNING_THRESHOLDS_MIN;
 use crate::pyfmt::fmt_f;
 
-fn threshold_phrase(threshold: f64) -> &'static str {
-    if threshold == 120.0 {
-        "2 hours"
-    } else if threshold == 60.0 {
-        "1 hour"
-    } else if threshold == 30.0 {
-        "30 minutes"
-    } else {
-        panic!("no phrase for HOS warning threshold {threshold}")
+/// One hours notice spoken while driving. `urgent` marks a spent limit,
+/// which interrupts speech; a countdown does not.
+#[derive(Clone, Debug, PartialEq)]
+pub struct HoursNotice {
+    pub text: String,
+    pub urgent: bool,
+}
+
+impl PartialEq<&str> for HoursNotice {
+    fn eq(&self, other: &&str) -> bool {
+        self.text == *other
+    }
+}
+
+impl std::ops::Deref for HoursNotice {
+    type Target = str;
+    fn deref(&self) -> &str {
+        &self.text
+    }
+}
+
+/// What clears a limit of `kind` under the rules in force, for the
+/// countdown's "Then a 10-hour rest."
+fn owed_for(clock: &HosClock, limit: HoursLimit) -> HoursOwed {
+    match limit {
+        HoursLimit::Break => HoursOwed::Break,
+        HoursLimit::Weekly => HoursOwed::Restart {
+            hours: (clock.restart_threshold_min() / 60.0).round() as i64,
+        },
+        HoursLimit::Driving | HoursLimit::WorkDay => HoursOwed::Rest {
+            hours: clock.full_night(true).hours(),
+        },
     }
 }
 
@@ -38,7 +62,7 @@ impl HosClock {
     /// Call this every frame while driving. Crossing several thresholds at
     /// once (a long menu action, say) speaks only the most urgent one, but
     /// marks them all so nothing fires late.
-    pub fn check_warnings(&mut self, mode: &str) -> Vec<String> {
+    pub fn check_warnings(&mut self, mode: &str) -> Vec<HoursNotice> {
         self.check_warnings_with(mode, &WARNING_THRESHOLDS_MIN, |_| false)
     }
 
@@ -67,8 +91,8 @@ impl HosClock {
         mode: &str,
         marks: &[f64],
         mut fits: impl FnMut(&HosLimit) -> bool,
-    ) -> Vec<String> {
-        let mut candidates: Vec<(i32, f64, String)> = Vec::new();
+    ) -> Vec<HoursNotice> {
+        let mut candidates: Vec<(i32, f64, HoursNotice)> = Vec::new();
         // Driving time and the duty window both end in the same 10-hour
         // sleep, so one countdown covers them: the nearer limit speaks, and
         // each mark it crosses is spent for the other too. Two countdowns
@@ -89,6 +113,8 @@ impl HosClock {
             due,
         } in statuses
         {
+            let limit_said = HoursLimit::from_kind(kind);
+            let owed = owed_for(self, limit_said);
             if rem <= 0.0 {
                 if self.safe_parking_grace == super::SafeParkingGrace::Active {
                     continue;
@@ -114,10 +140,13 @@ impl HosClock {
                     candidates.push((
                         priority,
                         rem,
-                        format!(
-                            "Hours of service violation: {due}. \
-                             Driving on risks fines at inspections."
-                        ),
+                        HoursNotice {
+                            text: format!(
+                                "{} Driving on risks fines at inspections.",
+                                limit_said.spent_sentence(owed)
+                            ),
+                            urgent: true,
+                        },
                     ));
                 }
                 continue;
@@ -162,8 +191,19 @@ impl HosClock {
                     .chain(crossed.iter().copied())
                     .filter(|t| rem <= *t)
                     .fold(f64::INFINITY, f64::min);
-                let phrase = threshold_phrase(smallest);
-                candidates.push((10, rem, format!("Hours of service: {phrase} until {due}.")));
+                let said = HoursLeft {
+                    limit: limit_said,
+                    left_min: smallest,
+                    owed,
+                };
+                candidates.push((
+                    10,
+                    rem,
+                    HoursNotice {
+                        text: said.left_sentence(),
+                        urgent: false,
+                    },
+                ));
             }
         }
         if candidates.is_empty() {

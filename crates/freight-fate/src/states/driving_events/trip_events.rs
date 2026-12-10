@@ -18,7 +18,9 @@ use ff_core::speech_text::{
 use crate::app::{GameContext, Say, SayEvent};
 use crate::states::driving::DrivingState;
 use crate::states::driving_core::*;
-use crate::states::driving_turns::{is_judged_turn, ADVICE_IN_CALL, TURN_COMMIT_TAIL_MI};
+use crate::states::driving_turns::{
+    is_judged_turn, ADVICE_DEFERRED, ADVICE_IN_CALL, TURN_COMMIT_TAIL_MI,
+};
 use crate::states::driving_updates::after_crossing::AfterCrossing;
 use crate::states::driving_updates::live;
 
@@ -67,7 +69,7 @@ impl DrivingState {
         if self.should_ignore_unsignalled_exit_pressure(ctx, event) {
             return;
         }
-        if self.corner_already_called(event) {
+        if self.corner_already_called(event) || self.turn_lead_lands_on_call(ctx, event) {
             return;
         }
         if self.scale_notice_covers(ctx, event) {
@@ -180,7 +182,10 @@ impl DrivingState {
         }
         if kind == TripEventKind::GpsCue && event.data.advance != Some(true) {
             if let Some(cue) = event.data.cue.as_ref() {
-                if is_judged_turn(cue) && !self.turn_advised.contains(&cue.key) {
+                let nav = &self.trip.announced_navigation;
+                let deferred = nav.contains(&format!("{}:{ADVICE_DEFERRED}", cue.key))
+                    && !nav.contains(&format!("{}:{ADVICE_IN_CALL}", cue.key));
+                if is_judged_turn(cue) && (!self.turn_advised.contains(&cue.key) || deferred) {
                     // A corner's act-now call carries its advise speed. Said
                     // as a line of its own in the same tick, the advise
                     // flushed the voice and the call was said twice ("Turn
@@ -1621,7 +1626,7 @@ impl DrivingState {
             let return_message = if break_only {
                 "Back on the highway after the 30-minute break."
             } else if oos_minutes >= hos::RESTART_MIN {
-                "Back on the highway with a fresh cycle."
+                "Back on the highway with fresh weekly hours."
             } else {
                 "Back on the highway with a reset clock."
             };

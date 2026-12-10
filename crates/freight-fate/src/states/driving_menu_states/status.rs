@@ -225,7 +225,7 @@ impl DrivingStatusScreenState {
                 let objective = d.objective_text(ctx);
                 let gear = d.gear_text();
                 let hours = if d.road_trip_off_duty(ctx) {
-                    "Off duty, hours of service paused (personal road trip).".to_string()
+                    "Hours of service paused for the personal road trip.".to_string()
                 } else {
                     d.player_hos_now(ctx).summary(&ctx.settings.hos_mode)
                 };

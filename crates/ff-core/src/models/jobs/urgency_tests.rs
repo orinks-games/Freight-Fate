@@ -46,6 +46,11 @@ fn the_mix_leaves_average_pay_within_one_percent() {
 fn hot_loads_are_tight_and_flexible_loads_are_wide() {
     let world = get_world();
     for job in boards("Chicago", 12, 40) {
+        if job.ferry.is_some() {
+            // A ferry load's deadline also holds the wait and the
+            // crossing; the ferry board tests hold it.
+            continue;
+        }
         if job.team && job.urgency == LoadUrgency::Flexible {
             // Held short of a solo sleep; its own test below.
             continue;

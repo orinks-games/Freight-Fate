@@ -204,10 +204,16 @@ pub fn cruise_step_target_in(target_mph: f64, direction: i32, fine: bool, imperi
 /// remains accepted while the truck finishes decelerating.
 /// (`speech_rate` defaulted to 0.5 in Python.)
 pub fn ramp_arrival_grace_seconds(message: &str, speech_rate: f64) -> f64 {
+    RAMP_ARRIVAL_GRACE_MIN_S
+        .max(modeled_speech_seconds(message, speech_rate) + RAMP_ARRIVAL_REACTION_S)
+}
+
+/// How long `message` takes to say in the deliberately slow voice the ramp
+/// grace models, at the player's event-voice rate.
+pub fn modeled_speech_seconds(message: &str, speech_rate: f64) -> f64 {
     let rate = speech_rate.clamp(0.0, 1.0);
     let modeled_wpm = RAMP_SPEECH_WPM_MIN + (RAMP_SPEECH_WPM_MAX - RAMP_SPEECH_WPM_MIN) * rate;
-    let spoken_seconds = message.split_whitespace().count() as f64 * 60.0 / modeled_wpm;
-    RAMP_ARRIVAL_GRACE_MIN_S.max(spoken_seconds + RAMP_ARRIVAL_REACTION_S)
+    message.split_whitespace().count() as f64 * 60.0 / modeled_wpm
 }
 
 /// The spoken zone crossing: terse mode says only the zone itself.

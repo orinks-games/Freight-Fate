@@ -308,10 +308,16 @@ pub struct DrivingObservation {
     /// On a load with a co-driver: the off-duty minutes the restart still
     /// needs on the logbook off the wheel (the player's while they sleep).
     pub off_wheel_restart_rest_left: Option<f64>,
+    /// On a street chain: the next corner, what the keeper is easing for,
+    /// and the clock, as `agent_server::street_readout` words it.
+    pub street: Option<String>,
     /// On a load with a co-driver: the hours rules the logbook off the
     /// wheel is under, and why the co-driver last handed back.
     pub off_wheel_rules: Option<ff_core::sim::hos::HosRules>,
     pub co_driver_handback: Option<String>,
+    /// Whether the rest that ended at this stop can still be rejoined by
+    /// a parked handover (held or broken).
+    pub parked_rest: &'static str,
     /// The driver window's state machine.
     pub window: ff_core::sim::cab::Window,
     /// Windshield wiper position, blower fan/mode, glass band/issue, and clarity/frost/fog levels.
@@ -494,8 +500,19 @@ impl PlayerInputFrame<'_> {
                     active_job.as_ref(),
                     Some(self.app.ctx.world),
                 );
+                let paused = active_job
+                    .as_ref()
+                    .is_some_and(|job| job.personal_road_trip)
+                    && !p.hos.personal_travel.on_hours();
+                let state = if paused {
+                    ff_core::sim::hos::HoursState::Paused
+                } else {
+                    p.hos.hours_state(mode, true)
+                };
                 format!(
-                    "cycle_left {}; restart_offer {}; restart_rest_left {:.0} min; hos_rules {}; safe_parking_grace={}; planned_tour={}; destination_goal={}; personal_travel={}",
+                    "{}; counted_under {}; cycle_left {}; restart_offer {}; restart_rest_left {:.0} min; hos_rules {}; safe_parking_grace={}; planned_tour={}; destination_goal={}; personal_travel={}",
+                    state.status_text(),
+                    p.hos.counted_under.key(),
                     p.hos
                         .cycle_remaining_min(mode)
                         .map_or("unenforced".to_string(), |left| format!("{left:.0} min")),
@@ -1508,6 +1525,7 @@ impl App {
                 );
                 (team.shift, left)
             }),
+            street: crate::agent_server::street_readout::street_readout(drive),
             off_wheel_restart_rest_left: drive
                 .team
                 .as_ref()
@@ -1517,6 +1535,7 @@ impl App {
                 .team
                 .as_ref()
                 .and_then(|team| team.last_handback.clone()),
+            parked_rest: drive.parked_rest.key(),
             window: drive.cab.window(),
             wipers: drive.cab.wipers(),
             fan: drive.cab.fan,
@@ -1961,6 +1980,13 @@ impl App {
     /// poll, disconnects, cloud notices, audio fades, the duck, the state
     /// update, presence, the achievement notice.
     pub fn tick(&mut self, dt: f64) {
+        // The clock remembers which hours rules it counts under, so a
+        // switch to the full rules starts the work day and weekly hours
+        // fresh instead of out of hours (director ruling, 2026-12-09).
+        let mode = self.ctx.settings.hos_mode.clone();
+        if let Some(profile) = self.ctx.profile.as_mut() {
+            profile.hos.observe_mode(&mode);
+        }
         // Auto-repeat (held D-pad left/right) and analog smoothing.
         // Synthetic repeats go straight to the state (bypassing the manager,
         // whose press state must not be reset) and only where the menu

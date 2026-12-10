@@ -257,8 +257,12 @@ impl PauseMenuState {
                     s.wait_for_chain_law(ctx)
                 })
                 .help(
-                    "Waits on duty, not driving, half an hour at a time, up to 8 hours or until \
-                     your duty window runs out.",
+                    if ff_core::sim::hos::says_on_duty(&ctx.settings.hos_mode) {
+                        "Waits on duty, half an hour at a time, up to 8 hours or until your work \
+                     day ends."
+                    } else {
+                        "Waits half an hour at a time, up to 8 hours."
+                    },
                 ),
             );
             items.insert(
