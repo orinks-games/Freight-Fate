@@ -55,7 +55,7 @@ use crate::app::{GameContext, SayEvent};
 use crate::states::driving::DrivingState;
 use crate::states::driving_core::*;
 use crate::states::driving_speed_control::{
-    KEEPER_EASE_DECEL_MPS2, KEEPER_EASE_REAL_S, KEEPER_SETTLE_REAL_S,
+    KEEPER_EASE_DECEL_MPS2, KEEPER_EASE_REAL_S, KEEPER_SETTLE_REAL_S, KEEPER_SNUB_OVER_MPH,
 };
 
 /// The approach call is sized in REAL seconds of hearing-and-braking time, the
@@ -452,9 +452,14 @@ impl DrivingState {
     /// (facility streets playtest, 2026-12-09).
     ///
     /// Only for the corner the demand is for, while the truck is short of
-    /// it; anything lower that won the demand stands, and so does the flat
-    /// hold where there is no room to build and shed between corners. The
-    /// snub keeps its own rate, which is the margin over this plan.
+    /// it; anything lower that won the demand stands. Where there is no room
+    /// to build and shed between corners, a truck already at the corner's
+    /// number is held flat at it, as before: that hold is what stops the
+    /// build-and-brake see-saw. A truck still above the number sheds along
+    /// the profile. "No room" comes true part way down from the limit, as
+    /// soon as the truck is under it, and snapping to the corner's number
+    /// there undid the profile half way through (corner profile bench,
+    /// 2026-12-10). The snub keeps its own rate, the margin over this plan.
     pub(crate) fn keeper_corner_profile_mph(
         &self,
         demand: Option<&(f64, f64, String)>,
@@ -468,7 +473,8 @@ impl DrivingState {
             return None;
         }
         let scale = self.keeper_turn_ease_scale();
-        if ahead <= self.keeper_build_and_shed_mi(limit_mph, advise, scale) {
+        let shedding = self.trip.truck.speed_mph() > advise + KEEPER_SNUB_OVER_MPH;
+        if !shedding && ahead <= self.keeper_build_and_shed_mi(limit_mph, advise, scale) {
             return None; // no room: the corner's number, held flat
         }
         let decel = (KEEPER_EASE_DECEL_MPS2 - self.trip.truck.surge_decel_penalty_mps2())

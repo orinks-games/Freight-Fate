@@ -150,6 +150,7 @@ mod states_driving_closure_merge;
 mod states_driving_commands;
 mod states_driving_controls;
 mod states_driving_core;
+mod states_driving_corner_profile;
 mod states_driving_crossing_lines;
 mod states_driving_damage;
 mod states_driving_debris;
