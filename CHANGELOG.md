@@ -206,8 +206,8 @@
 
 ### Fixed
 
-- **The Klondike Highway names White Pass at its summit.** "Approaching White Pass" is heard at the border crossing, both ways.
-- **Two passes the road never crosses are no longer announced.** Pic de Melette on Route 117 and Carlton Notch in Maine are gone.
+- **White Pass is named on the Klondike Highway.** It is called near the summit, just before the border, in both directions.
+- **Two mountain passes the road never crosses are no longer called.** Pic de Melette in Quebec and Carlton Notch in Maine are removed.
 - **A lane change hits only a vehicle beside the truck.** Moving over a few hundred feet from a car is no longer a sideswipe.
 - **Cruise no longer slows for a car behind the truck.** It did after a lane change that put the truck just ahead of one.
 - **The mirror glance says SUV and RV as letters.** It read them as the words Suv and Rv.

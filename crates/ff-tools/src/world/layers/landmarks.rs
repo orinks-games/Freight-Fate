@@ -558,10 +558,19 @@ impl Catalog {
     }
 }
 
-/// The landmarks the corrections ledger rejects: (category, name as
-/// OpenStreetMap tags it). A rejected feature is never placed, so a
-/// re-read cannot bring it back. See `corrections/README.md`.
-pub fn rejected() -> Result<Vec<(String, String)>> {
+/// A landmark the corrections ledger rejects: its category, its name as
+/// OpenStreetMap tags it, and the element it was found on ("node
+/// 277308818"), when the record names one.
+pub struct Rejection {
+    pub category: String,
+    pub osm_name: String,
+    pub osm: Option<String>,
+}
+
+/// The landmarks the corrections ledger rejects. A rejected feature is
+/// never placed, so a re-read cannot bring it back. See
+/// `corrections/README.md`.
+pub fn rejected() -> Result<Vec<Rejection>> {
     let path = crate::world::source_root().join(super::water::write::NAME_LEDGER);
     let Ok(text) = std::fs::read_to_string(&path) else {
         return Ok(Vec::new());
@@ -585,19 +594,27 @@ pub fn rejected() -> Result<Vec<(String, String)>> {
                 n + 1
             ));
         }
-        out.push((get("reject").to_string(), get("osm_name").to_string()));
+        out.push(Rejection {
+            category: get("reject").to_string(),
+            osm_name: get("osm_name").to_string(),
+            osm: Some(get("osm").to_string()).filter(|o| !o.is_empty()),
+        });
     }
     Ok(out)
 }
 
-/// Drop the features a ledger rejection names.
-fn without_rejected(features: Vec<Feature>, rejected: &[(String, String)]) -> Vec<Feature> {
+/// Drop the features a ledger rejection names: same category and name, and
+/// the same element where the record names one, so a real pass of the same
+/// name on another road stays.
+fn without_rejected(features: Vec<Feature>, rejected: &[Rejection]) -> Vec<Feature> {
     features
         .into_iter()
         .filter(|f| {
-            !rejected
-                .iter()
-                .any(|(cat, name)| cat == f.category.name() && *name == f.name)
+            !rejected.iter().any(|r| {
+                r.category == f.category.name()
+                    && r.osm_name == f.name
+                    && r.osm.as_ref().is_none_or(|osm| *osm == f.osm)
+            })
         })
         .collect()
 }
@@ -822,18 +839,33 @@ mod tests {
 
     #[test]
     fn a_rejected_pass_is_not_placed() {
-        let point = |name: &str| Feature {
-            osm: "node 1".into(),
+        let point = |osm: &str, name: &str| Feature {
+            osm: osm.into(),
             category: Category::MountainPass,
             name: name.into(),
             shape: Shape::Point(46.12, -74.46),
         };
-        let kept = without_rejected(
-            vec![point("pic de Melette"), point("Road Pass")],
-            &[("mountain_pass".into(), "pic de Melette".into())],
-        );
-        let names: Vec<&str> = kept.iter().map(|f| f.name.as_str()).collect();
-        assert_eq!(names, ["Road Pass"]);
+        let rejection = |osm: Option<&str>| Rejection {
+            category: "mountain_pass".into(),
+            osm_name: "pic de Melette".into(),
+            osm: osm.map(str::to_string),
+        };
+        let features = || {
+            vec![
+                point("node 277308818", "pic de Melette"),
+                point("node 9", "pic de Melette"),
+                point("node 2", "Road Pass"),
+            ]
+        };
+        // A record that names its node rejects that node only: a pass of
+        // the same name on another road stays.
+        let kept = without_rejected(features(), &[rejection(Some("node 277308818"))]);
+        let ids: Vec<&str> = kept.iter().map(|f| f.osm.as_str()).collect();
+        assert_eq!(ids, ["node 9", "node 2"]);
+        // One with no node rejects the name map-wide.
+        let kept = without_rejected(features(), &[rejection(None)]);
+        let ids: Vec<&str> = kept.iter().map(|f| f.osm.as_str()).collect();
+        assert_eq!(ids, ["node 2"]);
     }
 
     #[test]
