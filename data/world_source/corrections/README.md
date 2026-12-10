@@ -52,8 +52,10 @@ day read:
 - `Derived (lower of two sources): ` for a `derived` record.
 - `Assumed (statute default): ` for an `assumed` record.
 
-Only `Agency read: ` postings take the game's shorter bar for how long a
-posting must hold to be played. A derived posting is judged like any other.
+`Agency read: ` and `Derived (lower of two sources): ` postings take the
+game's shorter bar for how long a posting must hold to be played: both
+sources read a sign there. Only an `Agency read: ` posting counts as an
+agency's own number (`sim_limit_baseline` leaves those miles out).
 
 `osm-speed-limits` re-reads a leg with these postings like any other leg,
 then applies the ledger again.

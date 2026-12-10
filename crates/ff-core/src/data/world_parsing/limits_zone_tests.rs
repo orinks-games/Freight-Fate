@@ -380,3 +380,38 @@ fn enid_to_oklahoma_city_around_mile_20_5() {
         ]
     );
 }
+
+#[test]
+fn a_derived_lower_of_two_posting_is_a_sign_like_an_agency_reading() {
+    // Denver to Silverthorne on the 6th Avenue Freeway (stage 3): the map's
+    // 30 from mile 0, then the ledger's derived 45 from 2.25 to 3.5 (1.25
+    // mile, under the 1.38-mile bar an OpenStreetMap 45 needs), then the
+    // agency's 55. Without the sign treatment the 45 is dropped and the 30
+    // runs on to 3.5.
+    let derived = "Derived (lower of two sources): Colorado Department of Transportation, \
+                   Highways layer reads 55 mph here; OpenStreetMap, edited 2026, reads 45. The \
+                   lower of the two stands, read 2026-12-09.";
+    let samples = [
+        osm(0.0, 30.0),
+        row(2.25, Some(45.0), derived),
+        agency(3.5, 55.0),
+        agency(4.8, 65.0),
+    ];
+    let kept = dwell_filter_speed_limits(&samples, 30.0, &[]);
+    assert_eq!(
+        read(&kept),
+        vec![
+            (0.0, Some(30.0)),
+            (2.25, Some(45.0)),
+            (3.5, Some(55.0)),
+            (4.8, Some(65.0))
+        ]
+    );
+    // It is a sign, not an agency's own number.
+    assert!(!is_agency_read(&kept[1]));
+    // The same 45 read from OpenStreetMap alone is too short and folds.
+    let mut osm_only = samples.clone();
+    osm_only[1] = osm(2.25, 45.0);
+    let kept = dwell_filter_speed_limits(&osm_only, 30.0, &[]);
+    assert!(kept.iter().all(|s| s.mph != Some(45.0)), "{:?}", read(&kept));
+}

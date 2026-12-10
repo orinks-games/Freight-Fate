@@ -22,7 +22,7 @@ pub const PLACEMENT_M: f64 = 150.0;
 /// drift.
 pub use ff_core::data::world_parsing::AGENCY_READ_PREFIX as READ_PREFIX;
 pub const ASSUMED_PREFIX: &str = "Assumed (statute default): ";
-pub const DERIVED_PREFIX: &str = "Derived (lower of two sources): ";
+pub use ff_core::data::world_parsing::DERIVED_LOWER_PREFIX as DERIVED_PREFIX;
 
 const EPS: f64 = 1e-6;
 
