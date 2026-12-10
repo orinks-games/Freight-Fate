@@ -312,9 +312,13 @@ fn bench(d: &mut DrivingState, kind: Kind) {
 /// minutes. A United States chain of the same shape (Bentonville Food
 /// Processing Plant, from Fayetteville) fails the same 15 the same way, so
 /// the long chain is the finding, not the country. It is open in ROADMAP;
-/// until it is fixed this matrix keeps covering the chain it always has.
-const CHAIN_CITY: &str = "albert_lea_mn_us";
-const CHAIN_LOCATION: &str = "Lou-Rich Manufacturing";
+/// until it is fixed this matrix keeps covering a chain of this shape.
+/// Albert Lea's Lou-Rich Manufacturing was it until the 2026-12-10 re-bake,
+/// which dropped its chain (its map point is a power-grid object).
+/// Trenton's is a 2.75 mile run of four streets from the city centre,
+/// with its corners well apart.
+const CHAIN_CITY: &str = "trenton_nj_us";
+const CHAIN_LOCATION: &str = "Trenton Dry Warehouse";
 
 pub(crate) fn start(preset: Preset, kind: Kind) -> PlaytestHarness {
     let mut harness = PlaytestHarness::new();

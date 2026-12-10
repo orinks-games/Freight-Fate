@@ -7,6 +7,7 @@ use ff_core::pyfmt::round_py_n;
 
 use super::common::haversine_mi;
 use super::street_chain::StreetDetail;
+use super::street_cost::street_stem;
 use crate::pyjson::{Object, Value};
 
 /// What to call a road the map has no name for. A service way really is a
@@ -26,10 +27,10 @@ pub const JUNCTION_LINK: &str = "<junction link>";
 pub const MAX_SPOKEN_SEGMENTS: usize = 8;
 /// A junction counts as a turn once the heading swings this far; gentler
 /// bends read "Continue onto".
-const TURN_MIN_DEG: f64 = 28.0;
+pub(super) const TURN_MIN_DEG: f64 = 28.0;
 /// Bearings are read this far out from the junction on each side, so a
 /// node-dense kerb radius does not decide the whole manoeuvre.
-const TURN_LOOKOUT_MI: f64 = 0.04;
+pub(super) const TURN_LOOKOUT_MI: f64 = 0.04;
 
 /// Does this label name a road, or merely describe one?
 pub fn is_named(road: &str) -> bool {
@@ -43,6 +44,8 @@ pub struct RawEdge {
     pub road: String,
     pub miles: f64,
     pub mph: Option<f64>,
+    /// READ: the edge is on a `junction=roundabout` (or `circular`) way.
+    pub roundabout: bool,
 }
 
 /// One spoken street of a chain.
@@ -93,6 +96,8 @@ struct Run {
     end_edge: usize,
     /// (posted mph, miles carrying it), in first-seen order.
     speed_miles: Vec<(f64, f64)>,
+    /// Every edge of the run is on a roundabout.
+    roundabout: bool,
 }
 
 fn add_speed(speed_miles: &mut Vec<(f64, f64)>, mph: f64, miles: f64) {
@@ -121,7 +126,7 @@ fn resolve_speed(speed_miles: &[(f64, f64)], road: &str) -> f64 {
 
 /// The label without its trailing route ref: "Gateway Drive (US 2)" and
 /// "Gateway Drive" are one street whose ways are tagged unevenly.
-fn street_name(road: &str) -> &str {
+pub(super) fn street_name(road: &str) -> &str {
     match road.rfind(" (") {
         Some(at) if road.ends_with(')') => &road[..at],
         _ => road,
@@ -147,6 +152,7 @@ fn join(first: &Run, second: &Run) -> Run {
         first_edge: first.first_edge,
         end_edge: second.end_edge,
         speed_miles,
+        roundabout: first.roundabout && second.roundabout,
     }
 }
 
@@ -177,11 +183,33 @@ fn merge_same_street(mut runs: Vec<Run>, coords: Option<&[(f64, f64)]>) -> Vec<R
             runs.splice(i - 1..=i, [joined]);
             continue;
         }
-        let gap = (1..runs.len().saturating_sub(1)).find(|&i| {
-            !is_named(&runs[i].road)
-                && same_street(&runs[i - 1], &runs[i + 1])
+        // "Northwest 36th Street" running straight on as "North 36th
+        // Street" is one street whose quadrant changed: no "Continue onto".
+        let quadrant = (1..runs.len()).find(|&i| {
+            is_named(&runs[i - 1].road)
+                && is_named(&runs[i].road)
+                && street_stem(&runs[i - 1].road) == street_stem(&runs[i].road)
                 && straight_into(&runs, i)
-                && straight_into(&runs, i + 1)
+        });
+        if let Some(i) = quadrant {
+            let joined = join(&runs[i - 1], &runs[i]);
+            runs.splice(i - 1..=i, [joined]);
+            continue;
+        }
+        // A piece between two runs of one street is that street: a gap in
+        // its name tag or a ref-only way, or a differently named piece no
+        // longer than the "now" distance with the truck straight at both
+        // ends (a divided road's median crossing), each run straight through;
+        // or a roundabout the truck leaves on the street it came in on, at
+        // any length, since `junction=roundabout` is the reading.
+        let gap = (1..runs.len().saturating_sub(1)).find(|&i| {
+            same_street(&runs[i - 1], &runs[i + 1])
+                && (runs[i].roundabout
+                    || ((!is_named(&runs[i].road)
+                        || ref_of(&runs[i].road, &runs[i - 1].road)
+                        || runs[i].miles <= START_STUB_MI)
+                        && straight_into(&runs, i)
+                        && straight_into(&runs, i + 1)))
         });
         let Some(i) = gap else {
             return runs;
@@ -191,6 +219,36 @@ fn merge_same_street(mut runs: Vec<Run>, coords: Option<&[(f64, f64)]>) -> Vec<R
         let joined = join(&folded, &runs[i + 1]);
         runs.splice(i - 1..=i + 1, [joined]);
     }
+}
+
+/// Is `label` only a route ref that `street` carries: "US 66 Hist" inside
+/// "Central Avenue Northwest (US 66 Hist)"? A way tagged with the ref and no
+/// name is a gap in that street's name tag, not another street.
+fn ref_of(label: &str, street: &str) -> bool {
+    let Some(refs) = street
+        .strip_suffix(')')
+        .and_then(|s| s.rfind(" (").map(|at| &s[at + 2..]))
+    else {
+        return false;
+    };
+    refs.split(';').any(|r| r.trim() == label)
+}
+
+/// A first street this short is heard as "Start on X. Then turn right now
+/// onto Y.": the game says "now" for a turn this close (`TURN_NOW_MI` in
+/// `driving_turns.rs`, 0.05 mile). A nameless one is the stub where the
+/// ramp meets the street, and it joins the street after it.
+pub const START_STUB_MI: f64 = 0.05;
+
+/// Fold a nameless first run no longer than [`START_STUB_MI`] into the
+/// street after it, so the chain starts where the ramp meets that street.
+fn fold_start_stub(mut runs: Vec<Run>) -> Vec<Run> {
+    if runs.len() > 1 && !is_named(&runs[0].road) && runs[0].miles <= START_STUB_MI {
+        let mut joined = join(&runs[0], &runs[1]);
+        joined.road = runs[1].road.clone();
+        runs.splice(0..=1, [joined]);
+    }
+    runs
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -252,7 +310,7 @@ fn point_along(coords: &[(f64, f64)], start: usize, forward: bool, stop: usize) 
 }
 
 /// Initial great-circle bearing from `a` to `b`, degrees 0 to 360.
-fn bearing_deg(a: (f64, f64), b: (f64, f64)) -> f64 {
+pub(super) fn bearing_deg(a: (f64, f64), b: (f64, f64)) -> f64 {
     let (p1, p2) = (a.0.to_radians(), b.0.to_radians());
     let dlmb = (b.1 - a.1).to_radians();
     let x = dlmb.sin() * p2.cos();
@@ -273,6 +331,18 @@ pub fn collapse_segments(
     coords: Option<&[(f64, f64)]>,
     max_segments: Option<usize>,
 ) -> Vec<Segment> {
+    collapse_segments_from(edges, coords, max_segments, true)
+}
+
+/// [`collapse_segments`], with `fold_start` false for a chain that starts on
+/// a yard's own road (a departure): that first stretch is the yard, not the
+/// stub where a ramp meets the street, and it stays its own segment.
+pub fn collapse_segments_from(
+    edges: &[RawEdge],
+    coords: Option<&[(f64, f64)]>,
+    max_segments: Option<usize>,
+    fold_start: bool,
+) -> Vec<Segment> {
     let mut runs: Vec<Run> = Vec::new();
     let mut lead_link_miles = 0.0;
     for (i, edge) in edges.iter().enumerate() {
@@ -290,6 +360,7 @@ pub fn collapse_segments(
             Some(run) if run.road == edge.road => {
                 run.miles += edge.miles;
                 run.end_edge = i + 1;
+                run.roundabout &= edge.roundabout;
             }
             _ => {
                 runs.push(Run {
@@ -299,6 +370,7 @@ pub fn collapse_segments(
                     first_edge: if lead_link_miles != 0.0 { 0 } else { i },
                     end_edge: i + 1,
                     speed_miles: Vec::new(),
+                    roundabout: edge.roundabout,
                 });
                 lead_link_miles = 0.0;
             }
@@ -308,6 +380,11 @@ pub fn collapse_segments(
         }
     }
     let runs = merge_same_street(runs, coords);
+    let runs = if fold_start {
+        fold_start_stub(runs)
+    } else {
+        runs
+    };
     let mut out: Vec<Segment> = Vec::with_capacity(runs.len());
     for (i, run) in runs.iter().enumerate() {
         let road = &run.road;
@@ -365,6 +442,7 @@ mod tests {
             road: road.to_string(),
             miles,
             mph: None,
+            roundabout: false,
         }
     }
 
@@ -466,11 +544,119 @@ mod tests {
     }
 
     #[test]
+    fn a_ref_only_way_inside_a_named_street_is_that_street() {
+        let east: Vec<(f64, f64)> = (0..4)
+            .map(|i| (35.08, -106.65 + 0.005 * f64::from(i)))
+            .collect();
+        let gap = [
+            edge("Central Avenue Northwest (US 66 Hist)", 0.3),
+            edge("US 66 Hist", 0.26),
+            edge("Central Avenue Northwest (US 66 Hist)", 0.3),
+        ];
+        let folded = collapse_segments(&gap, Some(&east), None);
+        assert_eq!(
+            roads(&folded),
+            vec!["Central Avenue Northwest (US 66 Hist)"]
+        );
+    }
+
+    #[test]
+    fn a_nameless_stub_at_the_start_joins_the_first_street() {
+        let stub = collapse_segments(
+            &[edge(UNNAMED_STREET, 0.04), edge("Clearbrook Road", 0.6)],
+            None,
+            None,
+        );
+        assert_eq!(roads_miles(&stub), vec![("Clearbrook Road", 0.64)]);
+        assert_eq!(stub[0].cue, "Start on Clearbrook Road.");
+        // A named first street is where the ramp really lands: kept.
+        let named = collapse_segments(
+            &[
+                edge("South Canal Street", 0.04),
+                edge("West Harrison Street", 0.6),
+            ],
+            None,
+            None,
+        );
+        assert_eq!(named.len(), 2);
+    }
+
+    #[test]
+    fn a_short_median_piece_straight_through_is_the_street() {
+        // BC 11's divided carriageways, with the 0.04 mile median piece
+        // tagged McCallum Road, all due east.
+        let east: Vec<(f64, f64)> = [0.0, 0.004, 0.0048, 0.009]
+            .iter()
+            .map(|d| (49.05, -122.3 + d))
+            .collect();
+        let chain = [
+            edge("Abbotsford-Mission Highway (BC 11)", 0.18),
+            edge("McCallum Road", 0.04),
+            edge("Abbotsford-Mission Highway (BC 11)", 0.2),
+        ];
+        let folded = collapse_segments(&chain, Some(&east), None);
+        assert_eq!(roads(&folded), vec!["Abbotsford-Mission Highway (BC 11)"]);
+        // A longer piece is a street of its own.
+        let long = [
+            chain[0].clone(),
+            edge("McCallum Road", 0.06),
+            chain[2].clone(),
+        ];
+        assert_eq!(collapse_segments(&long, Some(&east), None).len(), 3);
+    }
+
+    #[test]
+    fn a_roundabout_left_on_the_same_street_is_that_street() {
+        // Vye Road through the Riverside Roundabout: in, round, and out on
+        // Vye Road again, however it bends.
+        let coords = [
+            (49.0, -122.3),
+            (49.0, -122.29),
+            (49.001, -122.289),
+            (49.0, -122.288),
+            (49.0, -122.28),
+        ];
+        let mut round = edge("Riverside Roundabout", 0.05);
+        round.roundabout = true;
+        let chain = [
+            edge("Vye Road", 0.5),
+            round.clone(),
+            round,
+            edge("Vye Road", 0.4),
+        ];
+        let folded = collapse_segments(&chain, Some(&coords), None);
+        assert_eq!(roads(&folded), vec!["Vye Road"]);
+        // Leaving on another street keeps the roundabout's own name.
+        let mut away = chain.clone();
+        away[3] = edge("Riverside Road", 0.4);
+        assert_eq!(collapse_segments(&away, Some(&coords), None).len(), 3);
+    }
+
+    #[test]
+    fn a_quadrant_change_straight_on_is_one_street() {
+        let east: Vec<(f64, f64)> = (0..3)
+            .map(|i| (41.0, -87.0 + 0.005 * f64::from(i)))
+            .collect();
+        let renamed = [
+            edge("Northwest 36th Street", 0.4),
+            edge("North 36th Street", 0.26),
+        ];
+        let straight = collapse_segments(&renamed, Some(&east), None);
+        assert_eq!(roads(&straight), vec!["Northwest 36th Street"]);
+        // Turning onto the other quadrant's street is still a turn.
+        let corner = [east[0], east[1], (41.005, east[1].1)];
+        let turned = collapse_segments(&renamed, Some(&corner), None);
+        assert_eq!(turned.len(), 2);
+        assert_eq!(turned[1].cue, "Turn left onto North 36th Street.");
+    }
+
+    #[test]
     fn speed_is_the_limit_covering_the_most_miles() {
         let posted = |miles: f64, mph: Option<f64>| RawEdge {
             road: "Dock Road".to_string(),
             miles,
             mph,
+            roundabout: false,
         };
         let seg = collapse_segments(
             &[

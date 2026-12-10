@@ -231,6 +231,8 @@ fn test_a_chain_that_begins_on_the_yards_own_road_speaks_it_as_a_service_road() 
     // 2026-11-30 Canadian chain build, which added 14 Canadian yards. 136
     // after the 2026-12-01 matcher words gave ten more Canadian sites a
     // chain, one of them over its own yard road. 137 after the 2026-12-09
-    // Alaska chains.
-    assert_eq!(yard_chains, 137, "the 2026-12-09 Alaska chains");
+    // Alaska chains. 142 after the 2026-12-10 re-bake by travel time, which
+    // honours one-way streets: eight sites are now reached over their own
+    // road and three no longer are.
+    assert_eq!(yard_chains, 142, "the 2026-12-10 street-choice re-bake");
 }

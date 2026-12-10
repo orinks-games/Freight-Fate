@@ -66,17 +66,22 @@ fn test_accepting_a_relayed_load_drives_the_deadhead_and_the_approach_as_one_pic
         (d.phase.to_string(), d.trip.route.cities.clone())
     });
     assert_eq!(phase, DRIVE_PHASE_PICKUP);
-    // Corridor from here to the shipper's city, then that city's approach:
-    // the city appears at the join and again at the very end.
+    // Corridor from here to the shipper's city. The shipper's streets join
+    // on only when the drive takes them; otherwise the town's exit is the
+    // gate, the way a delivery arrives.
     assert_eq!(cities.first(), Some(&here), "{cities:?}");
     assert_eq!(cities.last(), Some(&origin), "{cities:?}");
-    assert!(cities.len() > 2, "{cities:?}");
-    if world
-        .facility_approach_route(&origin, &job.origin_location)
-        .is_ok()
-    {
-        assert_eq!(cities[cities.len() - 2], origin, "{cities:?}");
-    }
+    let corridor = world
+        .supported_route(&here, &origin, None)
+        .unwrap()
+        .unwrap();
+    let expected = world.pickup_deadhead_route(
+        &corridor,
+        &origin,
+        &job.origin_location,
+        app.ctx.settings.facility_streets,
+    );
+    assert_eq!(cities, expected.cities);
 
     // A save mid-deadhead rebuilds the same road.
     let snapshot = with_state::<DrivingState, _>(&app, |d, ctx| d.snapshot(ctx));
@@ -101,12 +106,13 @@ fn test_a_relayed_loads_appointment_counts_from_the_loaded_departure() {
         .supported_route(&here, &origin, None)
         .unwrap()
         .unwrap();
-    let approach_h = world
-        .facility_approach_route(&job.origin, &job.origin_location)
-        .map(|approach| route_drive_hours(Some(&approach), 0.0, Some(world)))
-        .unwrap_or(0.0);
-    let departure_h = route_drive_hours(Some(&corridor), 0.0, Some(world))
-        + approach_h
+    let deadhead = world.pickup_deadhead_route(
+        &corridor,
+        &origin,
+        &job.origin_location,
+        app.ctx.settings.facility_streets,
+    );
+    let departure_h = route_drive_hours(Some(&deadhead), 0.0, Some(world))
         + (PICKUP_CHECK_IN_MIN + PICKUP_LOADING_MIN) / 60.0;
     let zone = world
         .city(&job.destination)

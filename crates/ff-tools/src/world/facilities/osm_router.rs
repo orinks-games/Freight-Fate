@@ -16,9 +16,10 @@ use super::approaches_record::{
 };
 use super::chain_match::{match_path, same_chain, MATCH_SHAPE};
 use super::clip::{read_clip, BBox};
+use super::outbound::{departure_path, reversed};
 use super::router::{nearest, route, target_bounds, GraphOpts, RoadNet, RouteGraph, Routed, Start};
 use super::segments::{collapse_segments, Segment, MAX_SPOKEN_SEGMENTS};
-use super::street_chain::{annotate, exit_budget_mi, ExitTerminal, LimitTable};
+use super::street_chain::{annotate, annotate_way, exit_budget_mi, ExitTerminal, LimitTable};
 use super::town::TownJudge;
 use crate::pyjson::{Object, Value};
 use crate::pyobj;
@@ -112,6 +113,7 @@ impl OsmRouter {
         max_segments: Option<usize>,
     ) -> std::result::Result<(Routed, Object), RouteFailure> {
         let mut routed = route(g, start, (t.lat, t.lon), approach_miles, max_segments)?;
+        trace_path(t, start, &routed);
         let (driveway, counts) = annotate(
             &mut routed.segments,
             &routed.path,
@@ -124,7 +126,46 @@ impl OsmRouter {
         if let Some(driveway) = driveway {
             fields.insert("driveway", driveway.to_value());
         }
+        if let Some(moved) = resnapped(g, t, &routed) {
+            fields.insert("end_resnapped", moved);
+        }
         Ok((routed, fields))
+    }
+
+    /// The chain out of the site to where `arrival` starts, routed on its
+    /// own so it keeps to one-way streets (`outbound.rs`).
+    fn departure(
+        &self,
+        g: &RouteGraph,
+        t: &ApproachTarget,
+        arrival: &Routed,
+        approach_miles: f64,
+    ) -> Option<Value> {
+        let start = *arrival.path.nodes.first()?;
+        let turned = reversed(g);
+        let (path, mut segments) = departure_path(
+            g,
+            &turned,
+            &arrival.path,
+            approach_miles,
+            Some(MAX_SPOKEN_SEGMENTS),
+        )?;
+        let limits = (
+            self.inputs.judge.as_ref(),
+            &self.inputs.limits,
+            t.state.as_str(),
+        );
+        let (driveway, counts) = annotate_way(&mut segments, &path, g, limits, true);
+        let mut chain = pyobj! {
+            "terminal_node" => start,
+            "total_miles" => round_py_n(segments.iter().map(|s| s.miles).sum(), 2),
+            "segments" => written(&segments),
+            "street_counts" => counts.to_value(),
+        };
+        if let Some(driveway) = driveway {
+            chain.insert("driveway", driveway.to_value());
+        }
+        Some(Value::Object(chain))
     }
 
     fn exit_chains(&self, g: &RouteGraph, t: &ApproachTarget) -> Object {
@@ -167,6 +208,85 @@ impl OsmRouter {
             }
         }
         pyobj! { "exit_chains" => chains, "exit_chains_failed" => failed }
+    }
+}
+
+/// With `FF_CHAIN_TRACE=FILE` set, one JSON line per routed chain: the
+/// facility, where it started and the node path, for comparing two bakes
+/// street by street. A diagnostic of the tool; nothing in the bake reads it.
+fn trace_path(t: &ApproachTarget, start: Start, routed: &Routed) {
+    let from = match start {
+        Start::Terminal(node) => node.to_string(),
+        Start::Near(..) => "city".to_string(),
+    };
+    trace_nodes(t, &from, &routed.path.nodes);
+}
+
+/// One trace line: `from` is the start terminal, `city`, or `matched` for an
+/// older chain read back off the map.
+fn trace_nodes(t: &ApproachTarget, from: &str, path_nodes: &[i64]) {
+    let Some(path) = std::env::var_os("FF_CHAIN_TRACE") else {
+        return;
+    };
+    let nodes: Vec<String> = path_nodes.iter().map(i64::to_string).collect();
+    let line = format!(
+        "{{\"facility\": \"{}\", \"city\": \"{}\", \"from\": \"{from}\", \"nodes\": [{}]}}\n",
+        t.facility_id,
+        t.city,
+        nodes.join(", ")
+    );
+    use std::io::Write;
+    if let Ok(mut file) = std::fs::OpenOptions::new()
+        .create(true)
+        .append(true)
+        .open(path)
+    {
+        let _ = file.write_all(line.as_bytes());
+    }
+}
+
+/// DERIVED: where a chain over public roads ends at a node other than the
+/// one nearest the endpoint, because the truck cannot legally reach that
+/// one (`router::reachable_snap`), how far its end stands from the endpoint.
+fn resnapped(g: &RouteGraph, t: &ApproachTarget, routed: &Routed) -> Option<Value> {
+    if routed.path.yard_miles != 0.0 {
+        return None;
+    }
+    let last = *routed.path.nodes.last()?;
+    let (snap, _) = super::router::nearest(&g.nodes, t.lat, t.lon)?;
+    if last == snap {
+        return None;
+    }
+    let (lat, lon) = g.nodes[&last];
+    let miles = super::common::haversine_mi(t.lat, t.lon, lat, lon);
+    Some(Value::Object(pyobj! {
+        "miles" => round_py_n(miles, 2),
+        "source" => "derived: the road node nearest the endpoint cannot be reached on \
+                     legal streets (one-way streets, gates and truck signs honoured), so the \
+                     chain ends at the nearest node that can, this far from the endpoint",
+    }))
+}
+
+/// With `FF_DISCONNECT_TRACE=FILE` set, one JSON line per default chain the
+/// router calls disconnected (`router::disconnect_diag`). A diagnostic of the
+/// tool; nothing in the bake reads it.
+fn trace_disconnect(t: &ApproachTarget, g: &RouteGraph, start: Start) {
+    let Some(path) = std::env::var_os("FF_DISCONNECT_TRACE") else {
+        return;
+    };
+    let line = format!(
+        "{{\"facility\": \"{}\", \"city\": \"{}\", \"diag\": {}}}\n",
+        t.facility_id,
+        t.city,
+        super::router::disconnect_diag(g, start, (t.lat, t.lon))
+    );
+    use std::io::Write;
+    if let Ok(mut file) = std::fs::OpenOptions::new()
+        .create(true)
+        .append(true)
+        .open(path)
+    {
+        let _ = file.write_all(line.as_bytes());
     }
 }
 
@@ -214,11 +334,19 @@ impl Router for OsmRouter {
         let start = Start::Near(t.start_lat, t.start_lon);
         let miles = routed_approach_miles(t);
         match self.chain(&g, t, start, miles, Some(MAX_SPOKEN_SEGMENTS)) {
-            Err(failure) => RouteOutcome::Failed(failure),
+            Err(failure) => {
+                if failure == RouteFailure::Disconnected {
+                    trace_disconnect(t, &g, start);
+                }
+                RouteOutcome::Failed(failure)
+            }
             Ok((routed, mut fields)) => {
                 if routed.path.yard_miles != 0.0 {
                     let block = yard_road_block(t, &routed, &self.inputs.accessed);
                     fields.insert("yard_road", block);
+                }
+                if let Some(departure) = self.departure(&g, t, &routed, miles) {
+                    fields.insert("departure", departure);
                 }
                 RouteOutcome::Chain(Chain {
                     segments: routed.segments.iter().map(Segment::to_value).collect(),
@@ -246,6 +374,7 @@ impl Router for OsmRouter {
             Ok(path) => path,
             Err(code) => return failure(code),
         };
+        trace_nodes(t, "matched", &path.nodes);
         let mut segments = collapse_segments(&path.edges, Some(&path.coords), None);
         let (driveway, counts) = annotate(
             &mut segments,

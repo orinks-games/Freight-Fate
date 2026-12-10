@@ -159,13 +159,20 @@ fn test_a_relayed_pickup_turns_through_the_shippers_streets() {
         .filter(|cue| cue.kind == "local_turn")
         .map(|cue| (cue.near_text.as_str(), cue.direction.as_str()))
         .collect();
+    // Re-baked 2026-12-10 by time at the wheel with one-way streets: from
+    // the city centre round Monument Circle, east on Market Street and a mile
+    // south on Pennsylvania Street (it threaded seven blocks by South
+    // Meridian and Mechanic Street before, then West Street).
     assert_eq!(
         turns.first().map(|t| t.0),
-        Some("Continue onto South Meridian Street, then a quarter mile on it."),
+        Some("Continue onto Monument Circle."),
         "{turns:?}"
     );
     assert!(
-        turns.contains(&("Turn left onto Mechanic Street.", "left")),
+        turns.contains(&(
+            "Turn right onto South Pennsylvania Street, then 1 mile on it.",
+            "right"
+        )),
         "{turns:?}"
     );
     assert_eq!(turns.len(), approach.legs.len(), "{turns:?}");

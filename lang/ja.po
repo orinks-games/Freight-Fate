@@ -6623,6 +6623,10 @@ msgstr "{p} 施設のアプローチ {rid} は理由のない代替データで�
 msgid "{p} facility approach {rid}"
 msgstr "{p} 施設のアプローチ {rid}"
 
+#. placeholders: {who}
+msgid "{who} departure"
+msgstr ""
+
 #. placeholders: {p}, {rid}
 msgid "{p} facility approach {rid} has no turn segments"
 msgstr "{p} 施設のアプローチ {rid} に曲がる区分がありません"
@@ -40777,10 +40781,8 @@ msgid ""
 "With cruise on, holds a steep downhill grade at the speed your truck and "
 "load can take. It uses the engine brake and short brake applications. On "
 "Standard and Strong, braking sets a new, lower speed to hold. Strong also "
-"caps every descent at 55 miles per hour and steps in sooner."
+"brakes sooner to hold that speed."
 msgstr ""
-"クルーズがオンのとき、急な下り坂を、トラックと積み荷が耐えられる速度に保ちます。エンジンブレーキと短いブレーキ操作を使います。標準と強では、ブレーキを踏"
-"むと、保つ速度が新しく低い値になります。強はさらに、どの下り坂も時速55マイルまでに抑え、早めに介入します。"
 
 msgid "Exit speed assistance"
 msgstr "出口速度アシスト"
@@ -49097,6 +49099,15 @@ msgstr "{count}センチメートル"
 
 msgid "{count} centimeter"
 msgstr "{count}センチメートル"
+
+#~ msgid ""
+#~ "With cruise on, holds a steep downhill grade at the speed your truck and "
+#~ "load can take. It uses the engine brake and short brake applications. On "
+#~ "Standard and Strong, braking sets a new, lower speed to hold. Strong also "
+#~ "caps every descent at 55 miles per hour and steps in sooner."
+#~ msgstr ""
+#~ "クルーズがオンのとき、急な下り坂を、トラックと積み荷が耐えられる速度に保ちます。エンジンブレーキと短いブレーキ操作を使います。標準と強では、ブレーキを踏"
+#~ "むと、保つ速度が新しく低い値になります。強はさらに、どの下り坂も時速55マイルまでに抑え、早めに介入します。"
 
 #~ msgid ""
 #~ "A set of doubles adds {doubles_hook_extra_min} minutes on duty: a second "

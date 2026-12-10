@@ -12,11 +12,10 @@
 //!   `GradeSegment` over the whole leg; the loop still writes `t.grade` by
 //!   hand each frame exactly as Python did.
 
-use ff_core::sim::vehicle::RUNAWAY_SPEED_MPH;
+use ff_core::sim::vehicle::{REFERENCE_CARGO_KG, RUNAWAY_SPEED_MPH};
 use freight_fate::playtest::harness::PlaytestHarness;
 use freight_fate::states::driving_core::{
-    ACC_LIMIT_OFFSET_MPH, CRUISE_BRAKE_OVER_MPH, CRUISE_MAX_MPH, DESCENT_SAFE_MAX_MPH, MPH_PER_MPS,
-    PCC_CREST_SAG_MPH,
+    ACC_LIMIT_OFFSET_MPH, CRUISE_BRAKE_OVER_MPH, CRUISE_MAX_MPH, MPH_PER_MPS, PCC_CREST_SAG_MPH,
 };
 
 use crate::transcript_cruise_support::*;
@@ -160,12 +159,15 @@ fn test_interactive_descent_control_caps_the_target_without_rewriting_it() {
         harness.read_drive(|d| d.cruise_mph).expect("cruise"),
         62.0
     ));
-    assert!(approx(
-        harness
-            .read_drive(|d| d.cruise_descent_mph)
-            .expect("a ceiling"),
-        55.0
-    ));
+    // The hill's own number, where this truck needs one, is what holds it;
+    // no flat ceiling is written over the driver's.
+    assert!(harness.read_drive(|d| d.cruise_descent_mph).is_none());
+    let hold = harness.read_drive(|d| d.descent_hold_mph());
+    let safe = harness.read_drive(|d| d.descent_safe_mph);
+    assert!(
+        approx(hold, safe.map_or(62.0, |safe| safe.min(62.0))),
+        "{hold}"
+    );
 
     // Back on the level: the ceiling lifts and the driver's number returns.
     harness.with_drive(|d, _| {
@@ -604,6 +606,57 @@ fn test_climb_cue_stays_quiet_when_cruise_is_winning() {
     );
 }
 
+/// Strong descent control on `grade_pct` for a truck carrying `cargo_kg`,
+/// in the driving loop's order (`grade_hold`): the slowest speed over a
+/// minute on the grade, and the hill's safe descent speed.
+fn strong_descent(cargo_kg: f64, grade_pct: f64) -> (f64, Option<f64>) {
+    let mut harness = cruising(
+        "Strong Descent",
+        70.0,
+        75.0,
+        &[(0.0, BENCH_MILES, grade_pct)],
+    );
+    harness.app.ctx.settings.descent_speed_control = "interactive".to_string();
+    harness.with_drive(move |d, _| d.truck_mut().cargo_kg = cargo_kg);
+    let grade = grade_pct / 100.0;
+    let mut slowest = f64::MAX;
+    for _ in 0..(60 * 60) {
+        harness.advance_clock(DT);
+        let speed = harness.with_drive(move |d, ctx| {
+            d.truck_mut().grade = grade;
+            let ramp = DT * 2.2;
+            let throttle = d.truck().throttle;
+            let brake = d.truck().brake;
+            d.truck_mut().throttle = 0.0f64.max(throttle - ramp * 2.0);
+            d.truck_mut().brake = 0.0f64.max(brake - ramp * 3.0);
+            d.update_cruise(ctx, DT, false, false, false);
+            d.update_auto_jake(ctx, DT);
+            if d.truck().transmission.automatic && d.truck().engine_on {
+                d.truck_mut().auto_shift();
+            }
+            d.truck_mut().update(DT);
+            d.truck().speed_mph()
+        });
+        slowest = slowest.min(speed);
+    }
+    (slowest, harness.read_drive(|d| d.descent_safe_mph))
+}
+
+#[test]
+fn test_strong_descent_control_holds_the_hills_number_not_a_flat_55() {
+    // Strong used to cap every grade of 2.5 percent or more at 55, whatever
+    // the truck weighed. The owner's empty pickup on I-90's 4 percent dips
+    // into Sheridan braked from 62 to 55 again and again (log, 2026-12-10).
+    let (slowest, safe) = strong_descent(0.0, -4.0);
+    assert_eq!(safe, None, "an empty truck needs no descent speed here");
+    assert!(slowest >= 65.0, "slowed to {slowest:.1}");
+    // A heavy load on a steep grade still gets a number, and holds it.
+    let (slowest, safe) = strong_descent(REFERENCE_CARGO_KG, -6.0);
+    let safe = safe.expect("a heavy truck on 6 percent has a descent speed");
+    assert!(safe < 70.0, "{safe}");
+    assert!(slowest <= safe + 1.0, "slowest {slowest:.1}, safe {safe}");
+}
+
 #[test]
 fn test_cruise_leaves_the_retarder_alone_when_descent_control_is_off() {
     // The stalk decides. The drums still hold the speed either way.
@@ -714,9 +767,8 @@ fn test_braking_on_a_grade_caps_it_without_rewriting_the_set_speed() {
 fn test_the_automatic_grade_cap_never_undoes_the_drivers_own_brake() {
     // Capture is an instruction; the automatic ceiling must not raise it.
     //
-    // Both write `cruise_descent_mph`, and on the frame after a deliberate
-    // brake the interactive ceiling would otherwise hand the speed straight
-    // back.
+    // On the frame after a deliberate brake the automatic number must not
+    // hand the speed straight back.
     let mut harness = bench_drive("Grade Brake Instruction", 200.0, 0.0);
     harness.app.ctx.settings.descent_speed_control = "interactive".to_string();
     harness.with_drive(|d, _| {
@@ -726,7 +778,7 @@ fn test_the_automatic_grade_cap_never_undoes_the_drivers_own_brake() {
         d.cruise_working_mph = Some(65.0);
     });
 
-    let slowed_to = DESCENT_SAFE_MAX_MPH - 10.0;
+    let slowed_to = 45.0;
     harness.with_drive(move |d, ctx| {
         d.truck_mut().grade = -0.05;
         d.truck_mut().velocity_mps = slowed_to / MPH_PER_MPS;

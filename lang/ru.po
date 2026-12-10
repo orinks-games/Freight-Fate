@@ -7338,6 +7338,10 @@ msgstr ""
 msgid "{p} facility approach {rid}"
 msgstr "{p}: подъезд к объекту {rid}"
 
+#. placeholders: {who}
+msgid "{who} departure"
+msgstr ""
+
 #. placeholders: {p}, {rid}
 msgid "{p} facility approach {rid} has no turn segments"
 msgstr "{p}: у подъезда к объекту {rid} нет сегментов с поворотами"
@@ -44841,13 +44845,8 @@ msgid ""
 "With cruise on, holds a steep downhill grade at the speed your truck and "
 "load can take. It uses the engine brake and short brake applications. On "
 "Standard and Strong, braking sets a new, lower speed to hold. Strong also "
-"caps every descent at 55 miles per hour and steps in sooner."
+"brakes sooner to hold that speed."
 msgstr ""
-"При включённом круиз-контроле держит крутой спуск на скорости, которую "
-"выдерживают ваш грузовик и груз. Использует моторный тормоз и короткие "
-"торможения. В режимах «Стандартный» и «Сильный» торможение задаёт новую, "
-"более низкую скорость. «Сильный» также ограничивает каждый спуск 55 милями "
-"в час и вмешивается раньше."
 
 msgid "Exit speed assistance"
 msgstr "Помощь со скоростью съезда"
@@ -54382,6 +54381,18 @@ msgstr "{count} {count:сантиметр|сантиметра|сантимет�
 
 msgid "{count} centimeter"
 msgstr "{count} {count:сантиметр|сантиметра|сантиметров}"
+
+#~ msgid ""
+#~ "With cruise on, holds a steep downhill grade at the speed your truck and "
+#~ "load can take. It uses the engine brake and short brake applications. On "
+#~ "Standard and Strong, braking sets a new, lower speed to hold. Strong also "
+#~ "caps every descent at 55 miles per hour and steps in sooner."
+#~ msgstr ""
+#~ "При включённом круиз-контроле держит крутой спуск на скорости, которую "
+#~ "выдерживают ваш грузовик и груз. Использует моторный тормоз и короткие "
+#~ "торможения. В режимах «Стандартный» и «Сильный» торможение задаёт новую, "
+#~ "более низкую скорость. «Сильный» также ограничивает каждый спуск 55 милями "
+#~ "в час и вмешивается раньше."
 
 #~ msgid ""
 #~ "A set of doubles adds {doubles_hook_extra_min} minutes on duty: a second "

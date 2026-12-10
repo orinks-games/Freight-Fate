@@ -55,13 +55,9 @@ pub const KEEPER_SETTLE_REAL_S: f64 = ff_core::sim::trip_models::APPROACH_SETTLE
 // costs a stretch at the lower number, arriving late costs the corner, the
 // loop-back, and the session with it.
 pub const KEEPER_EASE_DECEL_MPS2: f64 = APPROACH_DECEL_MPS2;
-// How fast the keeper builds speed on a street, for the build-and-shed test
-// between close corners (`keeper_build_and_shed_mi`). Measured on the bench,
-// not assumed (`test_the_keepers_build_rate_is_the_one_its_planner_assumes`):
-// 10 to 28 mph on the flat at 0.94 m/s2 empty and 0.49 with 18 t aboard.
-// Planned under the loaded figure, for the reason the ease plans at 0.4: a
-// build priced too fast is a corner the truck reaches over its number.
-pub const KEEPER_BUILD_MPS2: f64 = 0.4;
+// How fast the keeper builds speed on a street. It lives in ff-core beside
+// `APPROACH_DECEL_MPS2` because the street-chain bake prices corners with it.
+pub use ff_core::sim::trip_models::KEEPER_BUILD_MPS2;
 // A ceiling, so a long access road is never crawled from one end.
 pub const KEEPER_EASE_MAX_MI: f64 = 0.75;
 // Scan step for the posted-limit look ahead. A city block is shorter than the

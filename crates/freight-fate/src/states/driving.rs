@@ -47,6 +47,7 @@ use ff_core::radio::RadioState;
 use ff_core::sim::alertness::{Alertness, NodState};
 use ff_core::sim::cross_traffic::CrossTraffic;
 use ff_core::sim::enforcement_observe::Observation;
+use ff_core::sim::facility_arrival::ArrivalWay;
 use ff_core::sim::fatigue_costs::RestCall;
 use ff_core::sim::lane::LaneKeeping;
 use ff_core::sim::lane_guidance::LaneGuidance;
@@ -683,6 +684,11 @@ pub struct DrivingState {
     // change in Settings applies from the next drive and a resumed chain
     // rebuilds as it was driven.
     pub facility_streets_on: bool,
+    // How this drive reaches its facility, decided once as it starts
+    // (`ff_core::sim::facility_arrival`): by the town's exit, or by driving
+    // the route to the gate. Read wherever the exit machinery used to ask
+    // whether the drive was a delivery.
+    pub arrival_way: ArrivalWay,
     pub highway_trip: Option<Trip>,
     // Departure chain: the mirror. A loaded run out of a chain-capable
     // origin facility starts on its streets and merges onto the highway.
