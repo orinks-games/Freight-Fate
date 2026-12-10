@@ -177,15 +177,15 @@ fn test_each_corner_chimes_with_its_own_call_in_order() {
         settings.speed_keeper = true;
         settings.automatic_transmission = true;
     }
-    // Ardmore's yard streets held this left-right-left until the
-    // 2026-12-10 re-bake by travel time took their jog out; Cartersville's
-    // streets turn left, right, left inside 0.12 mile.
+    // Ardmore's yard streets held a left-right-left until the 2026-12-10
+    // re-bakes took their jog out; Walla Walla's cross-dock streets turn
+    // right, left, right inside 0.14 mile.
     harness.start_route(
-        "atlanta_ga_us",
-        "cartersville_ga_us",
+        "tri_cities_wa_us",
+        "walla_walla_wa_us",
         RouteSetup::seeded(4242)
-            .named("Cartersville Corners")
-            .destination_location("Cartersville Cross-Dock"),
+            .named("Walla Walla Corners")
+            .destination_location("Walla Walla Cross-Dock"),
     );
     let log = harness.app.record_audio();
     let corners = harness.with_drive(|d, ctx| {
@@ -211,7 +211,7 @@ fn test_each_corner_chimes_with_its_own_call_in_order() {
             .collect::<Vec<_>>()
     });
     let sides: Vec<&str> = corners.iter().map(|(_, side)| side.as_str()).collect();
-    assert_eq!(sides, ["left", "right", "left"], "{corners:?}");
+    assert_eq!(sides, ["right", "left", "right"], "{corners:?}");
     assert!(corners[2].0 - corners[0].0 < 0.15, "{corners:?}");
     let mut tones = Vec::new();
     let mut played = 0;

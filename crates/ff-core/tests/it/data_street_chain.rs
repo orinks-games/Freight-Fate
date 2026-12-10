@@ -210,17 +210,19 @@ fn controls_are_listed_where_osm_reads_them_and_nowhere_else() {
         .facility_exit_route(COLUMBUS, YARD, EXIT_68_TERMINAL)
         .unwrap()
         .unwrap();
-    let third = route.legs[0].miles + route.legs[1].miles;
+    // Jonesville Road's signal, 1.58 mile along it.
+    let read_signal = route.legs[0].miles + 1.58;
     let trip = trip_on(route);
     let controls = trip.street_controls_between(0.0, trip.total_miles());
     assert!(controls
         .iter()
         .all(|(_, kind)| *kind == "signal" || ["all_way_stop", "stop", "give_way"].contains(kind)));
-    // The signal at the corner onto County Road 450 South stands at the
-    // corner (Goeller Boulevard's, before the 2026-12-10 re-bake).
+    // The signal OSM reads on Jonesville Road stands where it is read. (It
+    // was the corner onto County Road 450 South, then Goeller Boulevard's,
+    // before the 2026-12-10 re-bakes by time at the wheel.)
     assert!(controls
         .iter()
-        .any(|(at, kind)| (*at - third).abs() < 1e-9 && *kind == "signal"));
+        .any(|(at, kind)| (*at - read_signal).abs() < 1e-6 && *kind == "signal"));
     let highway = trip_on(first_route_option(world(), LOUISVILLE, COLUMBUS));
     assert!(highway.street_controls_between(0.0, 72.0).is_empty());
 }

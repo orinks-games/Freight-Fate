@@ -315,8 +315,8 @@ fn bench(d: &mut DrivingState, kind: Kind) {
 /// until it is fixed this matrix keeps covering a chain of this shape.
 /// Albert Lea's Lou-Rich Manufacturing was it until the 2026-12-10 re-bake,
 /// which dropped its chain (its map point is a power-grid object).
-/// Trenton's is a 1.7 mile run of streets from the city centre, with its
-/// three corners at least 0.3 mile apart.
+/// Trenton's is a 2.75 mile run of four streets from the city centre,
+/// with its corners well apart.
 const CHAIN_CITY: &str = "trenton_nj_us";
 const CHAIN_LOCATION: &str = "Trenton Dry Warehouse";
 
