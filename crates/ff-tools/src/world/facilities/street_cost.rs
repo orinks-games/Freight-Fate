@@ -1011,6 +1011,54 @@ mod tests {
     }
 
     #[test]
+    fn a_quicker_longer_path_does_not_shut_out_a_shorter_one_within_the_miles() {
+        // Main Street from 0 to 9 within 1.6 miles: fast and long by 7
+        // (1.7 miles), or slow and short by 8 (1.2 miles). Both drive 5-6;
+        // the fast path reaches it first and only runs out of miles after.
+        let mut g = RouteGraph::default();
+        let main: Arc<str> = Arc::from("Main Street");
+        for (a, b, miles, mph) in [
+            (0, 7, 1.0, 55.0),
+            (7, 5, 0.2, 55.0),
+            (0, 8, 0.5, 15.0),
+            (8, 5, 0.2, 15.0),
+            (5, 6, 0.2, 25.0),
+            (6, 9, 0.3, 25.0),
+        ] {
+            g.add_directed(a, b, &main, miles, Some(mph), (90.0, 90.0));
+        }
+        let nodes = |limit: f64| -> Option<Vec<i64>> {
+            fastest(&g, 0, 9, limit).map(|steps| steps.iter().map(|(_, e)| e.to).collect())
+        };
+        assert_eq!(nodes(5.0), Some(vec![7, 5, 6, 9]));
+        assert_eq!(nodes(1.6), Some(vec![8, 5, 6, 9]));
+    }
+
+    #[test]
+    fn both_corner_readings_route_a_corner_with_a_bend_past_it() {
+        // A right off Oak Street (1-2) onto Elm Street, which bends right
+        // again just past the corner (2-3-4). At the turn the search reads
+        // ahead along the straightest way on; after the lookout it reads
+        // the path driven. Both are priced, and both route the chain.
+        let mut g = RouteGraph::default();
+        let oak: Arc<str> = Arc::from("Oak Street");
+        let elm: Arc<str> = Arc::from("Elm Street");
+        g.nodes.insert(1, (0.0, -0.003));
+        g.nodes.insert(2, (0.0, 0.0));
+        g.nodes.insert(3, (-0.0003, 0.0));
+        g.nodes.insert(4, (-0.0006, -0.003));
+        g.add_directed(1, 2, &oak, 0.2, Some(25.0), (90.0, 90.0));
+        g.add_directed(2, 3, &elm, 0.02, Some(25.0), (180.0, 180.0));
+        g.add_directed(3, 4, &elm, 0.2, Some(25.0), (264.0, 264.0));
+        for reading in [CornerReading::AtTurn, CornerReading::AfterLookout] {
+            let found = with_corner_reading(reading, || fastest(&g, 1, 4, 5.0));
+            let nodes: Vec<i64> = found.unwrap().iter().map(|(_, e)| e.to).collect();
+            assert_eq!(nodes, vec![2, 3, 4]);
+        }
+        assert_eq!(READING.with(Cell::get), CornerReading::AfterLookout);
+    }
+
+    #[test]
     fn a_square_right_off_a_25_street_costs_the_shed_and_the_build() {
         // At real time: 25 mph is 11.18 m/s; a loaded square right is 9 mph,
         // 4.02 m/s.
