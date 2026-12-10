@@ -533,3 +533,89 @@ fn ledger_bends_are_taken_cleanly_with_all_assists() {
     );
     assert!(failures.is_empty(), "{}", failures.join("\n"));
 }
+
+/// Limits the ledger raised OUTSIDE its own spans, kept because the game
+/// now plays the leg's own stored posting there (brief 10, 2026-12-10):
+/// `(a, b, from_mi, to_mi, mph before, mph now)`, leg miles driven a to b.
+const OUTSIDE_RAISED_RUNS: [(&str, &str, f64, f64, f64, f64); 5] = [
+    ("altus_ok_us", "lawton_ok_us", 2.35, 2.85, 35.0, 40.0),
+    ("billings_mt_us", "miles_city_mt_us", 0.35, 0.55, 25.0, 35.0),
+    ("clovis_nm_us", "hobbs_nm_us", 2.85, 3.25, 25.0, 55.0),
+    (
+        "daytona_beach_fl_us",
+        "palm_bay_fl_us",
+        6.65,
+        7.05,
+        45.0,
+        55.0,
+    ),
+    // The ramp between US 6 and I-70 west of Denver.
+    (
+        "denver_co_us",
+        "silverthorne_co_us",
+        11.25,
+        11.65,
+        30.0,
+        65.0,
+    ),
+];
+
+/// The guard for those runs: every bend under one, driven loaded on cruise
+/// at the limit with the All assists preset, comes through with no damage,
+/// no cargo damage and no rollover, the same rule as the ledger's spans.
+#[test]
+#[cfg_attr(
+    not(feature = "slow-tests"),
+    ignore = "slow: drives every bend under a limit raised outside the ledger's spans"
+)]
+fn bends_under_limits_raised_outside_the_ledger_are_taken_cleanly_with_all_assists() {
+    let mut driven = 0;
+    let mut failures = Vec::new();
+    for (a, b, from_mi, to_mi, before, now) in OUTSIDE_RAISED_RUNS {
+        let trip = leg_trip(a, b).unwrap_or_else(|| panic!("{a}:{b} is on the map"));
+        let record = Record {
+            line: 0,
+            a: a.to_string(),
+            b: b.to_string(),
+            from_mi,
+            to_mi,
+            mph: now,
+            kmh: None,
+            replaced: vec![(from_mi, Some(before))],
+            confirmed: false,
+        };
+        for bend in trip
+            .curves
+            .iter()
+            .filter(|c| c.end_mi >= from_mi && c.start_mi <= to_mi)
+        {
+            let f = Flagged {
+                record: record.clone(),
+                bend: *bend,
+                safe_mph: trip.stray_bend_safe_mph(bend),
+                old_mph: Some(before),
+                run_out: false,
+                limit_at_bend: trip.corridor_limit_at(bend.start_mi),
+            };
+            let Some(d) = drive(&f, true, None) else {
+                failures.push(format!("not staged: {}", flagged_line(&f)));
+                continue;
+            };
+            driven += 1;
+            println!(
+                "OUTSIDE {}\n    {}",
+                flagged_line(&f),
+                drive_line(&f, &Some(d.clone()))
+            );
+            if d.rolled || d.damage != 0.0 || d.cargo != 0.0 || !d.reached {
+                failures.push(format!(
+                    "{}\n    {}",
+                    flagged_line(&f),
+                    drive_line(&f, &Some(d))
+                ));
+            }
+        }
+    }
+    println!("bends under outside raised runs driven {driven}");
+    assert!(failures.is_empty(), "{}", failures.join("\n"));
+}

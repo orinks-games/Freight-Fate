@@ -454,8 +454,10 @@ fn silverthorne_to_denver_reads_highway_speed_unless_the_trip_ends_in_denver() {
             .any(|s| s.run.from_mi <= 56.0 && 56.0 <= s.run.to_mi),
         "{runs:?}"
     );
-    // A trip that passes Denver on the Interstate holds the leg's 55 there.
-    // The ramp's bend stays on the road; a loaded truck takes it at 55.
+    // A trip that passes Denver on the Interstate reads the leg's own
+    // posting at the ramp onto US 6, 65 (CDOT reads 65 on both roads it
+    // joins). Nothing is held there; the ramp's bend stays on the road, and
+    // its advisory and curve assistance slow the truck for it.
     let route = route_from_cities(
         world(),
         &["silverthorne_co_us", "denver_co_us", "fort_collins_co_us"],
@@ -476,7 +478,18 @@ fn silverthorne_to_denver_reads_highway_speed_unless_the_trip_ends_in_denver() {
         .iter()
         .find(|c| c.connector && c.start_mi > 55.4 && c.start_mi < 55.8)
         .expect("the ramp's bend stays");
-    assert!(trip.stray_bend_safe_mph(ramp) >= trip.corridor_limit_at(55.6));
+    assert!(
+        !trip
+            .through_towns
+            .iter()
+            .any(|w| w.overlaps(ramp.start_mi, ramp.end_mi) || w.contains(55.6)),
+        "{:?}",
+        trip.through_towns
+    );
+    assert_eq!(
+        trip.corridor_limit_at(55.6),
+        trip.raw_corridor_limit_at(55.6)
+    );
 }
 
 #[test]
