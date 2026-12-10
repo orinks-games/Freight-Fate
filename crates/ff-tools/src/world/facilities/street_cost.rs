@@ -323,6 +323,11 @@ struct Reached {
     street_mi: f64,
     /// The street before `street`, and the heading the truck left it on.
     before: Option<(Arc<str>, f64)>,
+    /// The heading and limit of the last street edge driven. A junction
+    /// link carries them through, so a corner taken on a slip lane is
+    /// priced from the street the truck left, as the spoken cue measures it.
+    street_tail: f64,
+    street_mph: f64,
 }
 
 /// The fastest path, as nodes and the edges between them, from `start` to
@@ -400,13 +405,16 @@ fn fastest_with(
             continue;
         };
         let street = (edge.road.as_ref() != JUNCTION_LINK).then(|| Arc::clone(&edge.road));
+        let mph = edge_mph(g, start, edge);
         let reached = Reached {
-            secs: link_secs(edge.miles, edge_mph(g, start, edge), full),
+            secs: link_secs(edge.miles, mph, full),
             miles: edge.miles,
             prev: None,
             street,
             street_mi: edge.miles,
             before: None,
+            street_tail: edge.tail_deg,
+            street_mph: mph,
         };
         offer(&mut best, &mut heap, (start, idx as u32, stretch), reached);
     }
@@ -429,7 +437,7 @@ fn fastest_with(
         }
         let (miles, street) = (at.miles, at.street.clone());
         let (street_mi, before) = (at.street_mi, at.before.clone());
-        let in_mph = edge_mph(g, from, edge);
+        let (in_tail, in_mph) = (at.street_tail, at.street_mph);
         for (next_idx, next) in g.edges.get(&node).into_iter().flatten().enumerate() {
             if next.to == from || !allowed(node, next) {
                 continue;
@@ -449,7 +457,7 @@ fn fastest_with(
             }
             let turn = match &street {
                 Some(current) if changes => {
-                    let delta = heading_change(edge.tail_deg, next.head_deg);
+                    let delta = heading_change(in_tail, next.head_deg);
                     // On a turned-around graph the truck drives this corner
                     // the other way, onto `edge`'s street from `next`'s, and
                     // the angle is the same on the other hand. The two
@@ -477,9 +485,11 @@ fn fastest_with(
                     street_mi + next.miles
                 },
                 before: match &street {
-                    Some(current) if changes => Some((Arc::clone(current), edge.tail_deg)),
+                    Some(current) if changes => Some((Arc::clone(current), in_tail)),
                     _ => before.clone(),
                 },
+                street_tail: if link { in_tail } else { next.tail_deg },
+                street_mph: if link { in_mph } else { out_mph },
             };
             offer(
                 &mut best,
@@ -572,6 +582,32 @@ mod tests {
         // With no way round, the opening is still taken.
         g.edges.get_mut(&4).unwrap().clear();
         assert_eq!(nodes(fastest(&g, 1, 11, 5.0).unwrap()), vec![2, 12, 11]);
+    }
+
+    #[test]
+    fn a_right_taken_on_a_slip_lane_costs_the_whole_corner() {
+        // Commerce Street east (1-2), then a slip lane (2-3) that bends 45
+        // degrees right before it meets Riverfront Boulevard south (3-4):
+        // a square right in all. Staying on Commerce (2-5-4) is 0.6 mile
+        // longer but has no corner. Measured from the slip lane's end the
+        // right is 45 degrees and costs nothing at 25 mph; measured from
+        // Commerce, as the cue is, it costs more than the extra street.
+        let mut g = RouteGraph::default();
+        let commerce: Arc<str> = Arc::from("Commerce Street");
+        let link: Arc<str> = Arc::from(JUNCTION_LINK);
+        let riverfront: Arc<str> = Arc::from("Riverfront Boulevard");
+        g.add_directed(1, 2, &commerce, 0.1, Some(25.0), (90.0, 90.0));
+        g.add_directed(2, 3, &link, 0.02, Some(25.0), (100.0, 135.0));
+        g.add_directed(3, 4, &riverfront, 0.1, Some(25.0), (180.0, 180.0));
+        g.add_directed(2, 5, &commerce, 0.35, Some(25.0), (90.0, 90.0));
+        g.add_directed(5, 4, &commerce, 0.35, Some(25.0), (200.0, 200.0));
+        let nodes = |steps: Vec<(i64, Edge)>| -> Vec<i64> {
+            steps.iter().map(|(_, edge)| edge.to).collect()
+        };
+        let full = priced_time_scale();
+        assert_eq!(turn_secs(45.0, 25.0, 25.0, full), 0.0);
+        assert!(turn_secs(90.0, 25.0, 25.0, full) > link_secs(0.6, 25.0, full));
+        assert_eq!(nodes(fastest(&g, 1, 4, 5.0).unwrap()), vec![2, 5, 4]);
     }
 
     #[test]
