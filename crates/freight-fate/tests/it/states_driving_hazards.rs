@@ -15,6 +15,7 @@
 //! instant the clock is moved with the truck so the pacer is not deciding
 //! what the hazard machinery said.
 
+use ff_core::sim::facility_arrival::ArrivalWay;
 use ff_core::sim::traffic_manager::TrafficVehicle;
 use ff_core::sim::trip_models::{NavigationCue, TripEvent, TripEventData, TripEventKind, Zone};
 use ff_core::sim::weather::WeatherKind;
@@ -264,7 +265,10 @@ fn test_entering_the_yard_access_road_is_a_notice_not_slowing_traffic() {
     // entry: a soft notice, never the traffic-slowing earcon the sound
     // catalog promises means a jam.
     let mut harness = a_drive("Yard Zone");
-    harness.with_drive(|drive, _| drive.phase = DRIVE_PHASE_PICKUP);
+    harness.with_drive(|drive, _| {
+        drive.phase = DRIVE_PHASE_PICKUP;
+        drive.arrival_way = ArrivalWay::RouteEnd;
+    });
     let log = harness.app.record_audio();
     arm(
         &mut harness,
