@@ -398,25 +398,21 @@ impl DrivingState {
                 .get("origin_location")
                 .and_then(Value::as_str)
                 .unwrap_or_default();
-            let approach = ctx
-                .world
-                .facility_approach_route_with(origin, location, facility_streets)
-                .ok();
             if s(data, "route_kind") == "deadhead_approach" {
                 // A relayed load: the corridor the save names, then the
-                // shipper's approach rebuilt fresh, joined as it was driven.
+                // shipper's streets rebuilt fresh when the drive takes them.
                 // The approach's own duplicated end city comes off first.
                 let mut cities = strings(data, "route_cities");
                 while cities.len() > 2 && cities.last() == cities.get(cities.len() - 2) {
                     cities.pop();
                 }
                 let corridor = rebuild(&cities)?;
-                match approach {
-                    Some(approach) => corridor.then(&approach),
-                    None => corridor,
-                }
+                ctx.world
+                    .pickup_deadhead_route(&corridor, origin, location, facility_streets)
             } else {
-                approach?
+                ctx.world
+                    .facility_approach_route_with(origin, location, facility_streets)
+                    .ok()?
             }
         } else {
             let cities = strings(data, "route_cities");
