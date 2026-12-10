@@ -151,6 +151,14 @@ pub fn unposted_truck_cap(leg: &Leg, offset_mi: f64) -> Option<(f64, String)> {
     Some((cap, state))
 }
 
+/// The posting that caps an unposted offset short of the leg's first
+/// posting, or `None` where the unposted rule answers alone.
+pub fn capping_posting(leg: &Leg, offset_mi: f64) -> Option<&SpeedLimitSample> {
+    first_posting_caps(leg, offset_mi)
+        .then(|| leg.speed_limits().first())
+        .flatten()
+}
+
 /// Whether a leg offset lies short of the leg's first posting: the town
 /// streets and the road out of town before the map read any number.
 pub fn before_first_posting(leg: &Leg, offset_mi: f64) -> bool {
@@ -226,6 +234,91 @@ mod tests {
         assert!(is_unposted(&leg, 40.0));
         // At and past the posting the rule has nothing to say.
         assert!(!first_posting_caps(&leg, 82.7));
+    }
+
+    /// A leg with the given postings, `(at_mi, mph)`; `None` is a gap.
+    fn profile(state: &str, highway: &str, miles: f64, rows: &[(f64, Option<f64>)]) -> Leg {
+        Leg::new("A", "B", miles, highway, "flat", Vec::new()).with_detail(CorridorDetail {
+            speed_limits: rows
+                .iter()
+                .map(|&(at_mi, mph)| SpeedLimitSample {
+                    at_mi,
+                    mph,
+                    source: String::new(),
+                    hgv: false,
+                })
+                .collect(),
+            state_miles: vec![StateMileage::new(state, miles)],
+            ..Default::default()
+        })
+    }
+
+    fn cap_mph(leg: &Leg, offset: f64) -> Option<f64> {
+        capping_posting(leg, offset).and_then(|p| p.mph)
+    }
+
+    #[test]
+    fn a_short_first_posting_does_not_speak_for_the_road_before_it() {
+        // Wolf Point to Glendive: 57 unposted miles, a 0.3 mile 45 at
+        // Circle, then the 70. The 70 covers the road before the 45.
+        let leg = profile(
+            "Montana",
+            "MT-13",
+            106.0,
+            &[(57.3, Some(45.0)), (57.6, Some(70.0)), (104.5, Some(45.0))],
+        );
+        assert_eq!(cap_mph(&leg, 50.0), Some(70.0));
+        assert_eq!(cap_mph(&leg, 10.0), Some(70.0));
+        assert!(first_posting_caps(&leg, 50.0));
+        // The 45 keeps its own miles: the rule only speaks short of it.
+        assert!(before_first_posting(&leg, 57.2));
+        assert!(!before_first_posting(&leg, 57.3));
+    }
+
+    #[test]
+    fn short_first_postings_before_a_gap_leave_the_road_to_the_unposted_rule() {
+        // Stuttgart to Pine Bluff: a 0.2 mile 45 and a 0.4 mile 35, then
+        // a gap. Nothing long enough to be played speaks before the gap.
+        let leg = profile(
+            "Arkansas",
+            "US-79",
+            38.0,
+            &[
+                (18.7, Some(45.0)),
+                (18.9, Some(35.0)),
+                (19.3, None),
+                (35.0, Some(45.0)),
+            ],
+        );
+        assert_eq!(cap_mph(&leg, 10.0), None);
+        assert_eq!(cap_mph(&leg, 18.0), None);
+        assert!(!first_posting_caps(&leg, 10.0));
+    }
+
+    #[test]
+    fn a_45_long_enough_to_be_played_still_caps_the_short_gap() {
+        let leg = profile(
+            "Montana",
+            "MT-13",
+            106.0,
+            &[(57.3, Some(45.0)), (60.0, Some(70.0))],
+        );
+        assert_eq!(cap_mph(&leg, 50.0), Some(45.0));
+        assert_eq!(cap_mph(&leg, 47.0), None, "past the short gap");
+    }
+
+    #[test]
+    fn a_first_posting_in_the_start_town_still_caps_the_streets() {
+        // Marshalltown's 65 at mile 3.3, and a town 30 at the radius.
+        let leg = profile("Iowa", "US-30", 90.0, &[(3.3, Some(65.0)), (89.0, Some(30.0))]);
+        assert_eq!(cap_mph(&leg, 0.5), Some(65.0));
+        let leg = profile(
+            "Kansas",
+            "US-54",
+            90.0,
+            &[(URBAN_RADIUS_MI, Some(30.0)), (89.0, Some(55.0))],
+        );
+        assert_eq!(cap_mph(&leg, 0.1), Some(30.0));
     }
 
     #[test]
