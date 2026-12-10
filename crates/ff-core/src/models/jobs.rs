@@ -1035,12 +1035,9 @@ pub const PREMIUM_LANE_LONG_HAUL_BIAS: f64 = 0.5;
 ///
 /// Recalibrated 2026-12-10, after every load began going only to a town
 /// that takes its freight (a pick steps past a spread town that takes
-/// none). The fleet is now 551 pairs, 1,653 cells, 1,647 with loads:
-/// 40.91% with no weight, and 0.15 fell to 18.34%. Bisection puts p at
-/// about w = 0.163, which rounds to 0.16; 0.16 measures 19.00%, on the
-/// floor of the survey range, and fails the range test. w = 0.17, the
-/// nearest two-figure value inside the range, measures 19.64% of loads,
-/// 30.94% of loaded miles pooled.
+/// none), with the Newfoundland towns on the map. 551 pairs, 1,653 cells,
+/// 1,647 with loads: 40.50% with no weight, 19.12% at w = 0.17 (19.04% at
+/// 0.168). Pooled, 29.98% of loaded miles.
 ///
 /// Recalibrated 2026-12-08, after boards began holding each carrier's
 /// run-band minimum, with the Canadian nationals' minimum lowered from 400
