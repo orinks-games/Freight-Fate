@@ -6638,6 +6638,9 @@ msgstr "七"
 msgid "eight"
 msgstr "八"
 
+msgid "nine"
+msgstr "九"
+
 msgid "highway change"
 msgstr "公路变更"
 
@@ -10094,9 +10097,6 @@ msgstr "{line}把它还掉就能恢复。"
 
 msgid "Clean on-time runs rebuild it."
 msgstr "准时、干净的行程能把它重建起来。"
-
-msgid "nine"
-msgstr "九"
 
 msgid "no"
 msgstr "零"
@@ -14337,6 +14337,9 @@ msgstr "唯一"
 msgid "middle"
 msgstr "中间"
 
+msgid "eighth"
+msgstr "第八"
+
 msgid "the lane"
 msgstr "车道"
 
@@ -14355,6 +14358,64 @@ msgstr "在左车道"
 
 msgid "In the middle lane"
 msgstr "在中间车道"
+
+msgid "In the second lane"
+msgstr "在第二车道"
+
+msgid "In the third lane"
+msgstr "在第三车道"
+
+msgid "In the fourth lane"
+msgstr "在第四车道"
+
+msgid "In the fifth lane"
+msgstr "在第五车道"
+
+msgid "In the sixth lane"
+msgstr "在第六车道"
+
+msgid "In the seventh lane"
+msgstr "在第七车道"
+
+msgid "In the eighth lane"
+msgstr "在第八车道"
+
+msgid "Staying in the lane."
+msgstr "留在车道上。"
+
+msgid "Staying in the right lane."
+msgstr "留在正确的车道上。"
+
+msgid "Staying in the left lane."
+msgstr "留在左侧车道。"
+
+msgid "Staying in the middle lane."
+msgstr "留在中间车道。"
+
+msgid "Staying in the second lane."
+msgstr "留在第二车道。"
+
+msgid "Staying in the third lane."
+msgstr "留在第三车道。"
+
+msgid "Staying in the fourth lane."
+msgstr "留在第四车道。"
+
+msgid "Staying in the fifth lane."
+msgstr "留在第五车道。"
+
+msgid "Staying in the sixth lane."
+msgstr "留在第六车道。"
+
+msgid "Staying in the seventh lane."
+msgstr "留在第七车道。"
+
+msgid "Staying in the eighth lane."
+msgstr "留在第八车道。"
+
+#. placeholders: {lane_label}, {lane_word}
+msgid "{lane_label} lane of {lane_word}"
+msgstr "{lane_word}条车道中的{lane_label}"
 
 #. placeholders: {lane_part}
 msgid "{lane_part}, centered."
@@ -16251,21 +16312,17 @@ msgstr "卡车车流稳定"
 msgid "slow car ahead"
 msgstr "前方有慢车"
 
-msgid "Left lane open."
-msgstr "左侧车道畅通。"
+msgid "Open on your left."
+msgstr "左侧畅通。"
 
-msgid "Right lane open."
-msgstr "右侧车道畅通。"
+msgid "Open on your right."
+msgstr "右侧畅通。"
 
-msgid "Either lane open."
-msgstr "两侧车道都畅通。"
+msgid "Open on both sides."
+msgstr "两侧都畅通。"
 
 msgid "No lane open."
 msgstr "没有车道畅通。"
-
-#. placeholders: {name}
-msgid "{name} lane open."
-msgstr "{name}车道畅通。"
 
 msgid "a ladder fallen from a truck in the lane"
 msgstr "一架从卡车上掉下来的梯子横在车道上"
@@ -31948,10 +32005,6 @@ msgstr "{side_lower}侧前方有{kind_cap}。"
 msgid "{side_word} clear."
 msgstr "{side_word}畅通。"
 
-#. placeholders: {capitalized}
-msgid "{capitalized} lane open."
-msgstr "{capitalized}车道畅通。"
-
 #. placeholders: {name}
 msgid "Changing to the {name} lane for the exit."
 msgstr "正换到{name}车道准备驶出。"
@@ -31964,26 +32017,27 @@ msgstr "为避开封闭车道，正在变到{name}车道。"
 msgid "The road narrows to {lane_count_words}."
 msgstr "道路变窄为{lane_count_words}。"
 
-msgid "Staying in the left lane."
-msgstr "留在左侧车道。"
+msgid "Closed on your left for construction."
+msgstr "左侧因施工封闭。"
 
-msgid "Staying in the right lane."
-msgstr "留在正确的车道上。"
+msgid "Closed on your right for construction."
+msgstr "右侧因施工封闭。"
 
-msgid "Staying in the middle lane."
-msgstr "留在中间车道。"
+#. placeholders: {vehicle}
+msgid "Blocked on your left by an {vehicle}."
+msgstr "左侧被一辆{vehicle}挡住了。"
 
-#. placeholders: {name}
-msgid "{name} lane closed for construction."
-msgstr "{name}车道因施工封闭。"
+#. placeholders: {vehicle}
+msgid "Blocked on your left by a {vehicle}."
+msgstr "左侧被一辆{vehicle}挡住了。"
 
-#. placeholders: {name}, {vehicle}
-msgid "{name} lane blocked by an {vehicle}."
-msgstr "{name}车道被一辆{vehicle}挡住了。"
+#. placeholders: {vehicle}
+msgid "Blocked on your right by an {vehicle}."
+msgstr "右侧被一辆{vehicle}挡住了。"
 
-#. placeholders: {name}, {vehicle}
-msgid "{name} lane blocked by a {vehicle}."
-msgstr "{name}车道被一辆{vehicle}挡住了。"
+#. placeholders: {vehicle}
+msgid "Blocked on your right by a {vehicle}."
+msgstr "右侧被一辆{vehicle}挡住了。"
 
 msgid "Load running sideways. Ease off."
 msgstr "货物在横向晃。收油。"
@@ -37746,18 +37800,9 @@ msgstr "错过了转弯。绕着街区走了一圈。"
 msgid "one lane"
 msgstr "一条车道"
 
-msgid "two lanes"
-msgstr "两条车道"
-
-msgid "three lanes"
-msgstr "三条车道"
-
-msgid "four lanes"
-msgstr "四条车道"
-
-#. placeholders: {other}
-msgid "{other} lanes"
-msgstr "{other}条车道"
+#. placeholders: {lane_word}
+msgid "{lane_word} lanes"
+msgstr "{lane_word}条车道"
 
 msgid "Start the engine before releasing the brakes."
 msgstr "松开制动之前先启动发动机。"
@@ -43062,10 +43107,10 @@ msgstr "在入口匝道上，主线车流在你的左边。远处高速公路的
 
 msgid ""
 "When you hear Brake now, slow down right away. Change lanes or brake means "
-"something is in your lane: move to the open lane it names, or slow to 30 "
-"and take it. Rockfall or a stopped car needs a stop."
+"something is in your lane: move to the side it names, or slow to 30 and "
+"take it. Rockfall or a stopped car needs a stop."
 msgstr ""
-"听到“马上刹车”时，立即减速。“变道或刹车”表示你的车道里有东西：并到它说的空闲车道，或减到每小时30英里压过去。落石或停着的车需要停下。"
+"听到“马上刹车”时，立即减速。“变道或刹车”表示你的车道里有东西：并到它说的那一侧，或减到每小时30英里压过去。落石或停着的车需要停下。"
 
 msgid ""
 "Tire debris is called out and driven over. Nothing brakes for it. Full lane "
@@ -46699,16 +46744,44 @@ msgid "Escape cancels, Tab reads progress."
 msgstr "Escape取消，Tab读出进度。"
 
 #. placeholders: {lane_assist}
-msgid "Middle lane  ·  lane keeping {lane_assist}"
-msgstr "中间车道  ·  车道保持 {lane_assist}"
+msgid "Right lane  ·  lane keeping {lane_assist}"
+msgstr "右车道  ·  车道保持 {lane_assist}"
 
 #. placeholders: {lane_assist}
 msgid "Left lane  ·  lane keeping {lane_assist}"
 msgstr "左车道  ·  车道保持 {lane_assist}"
 
 #. placeholders: {lane_assist}
-msgid "Right lane  ·  lane keeping {lane_assist}"
-msgstr "右车道  ·  车道保持 {lane_assist}"
+msgid "Middle lane  ·  lane keeping {lane_assist}"
+msgstr "中间车道  ·  车道保持 {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Second lane  ·  lane keeping {lane_assist}"
+msgstr "第二车道  ·  车道保持 {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Third lane  ·  lane keeping {lane_assist}"
+msgstr "第三车道  ·  车道保持 {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Fourth lane  ·  lane keeping {lane_assist}"
+msgstr "第四车道  ·  车道保持 {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Fifth lane  ·  lane keeping {lane_assist}"
+msgstr "第五车道  ·  车道保持 {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Sixth lane  ·  lane keeping {lane_assist}"
+msgstr "第六车道  ·  车道保持 {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Seventh lane  ·  lane keeping {lane_assist}"
+msgstr "第七车道  ·  车道保持 {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Eighth lane  ·  lane keeping {lane_assist}"
+msgstr "第八车道  ·  车道保持 {lane_assist}"
 
 #. placeholders: {lane_assist}
 msgid "Single lane  ·  lane keeping {lane_assist}"
@@ -48250,6 +48323,49 @@ msgstr "{count}厘米"
 
 msgid "{count} centimeter"
 msgstr "{count}厘米"
+
+#~ msgid "Left lane open."
+#~ msgstr "左侧车道畅通。"
+
+#~ msgid "Right lane open."
+#~ msgstr "右侧车道畅通。"
+
+#~ msgid "Either lane open."
+#~ msgstr "两侧车道都畅通。"
+
+#~ msgid "{name} lane open."
+#~ msgstr "{name}车道畅通。"
+
+#~ msgid "{capitalized} lane open."
+#~ msgstr "{capitalized}车道畅通。"
+
+#~ msgid "{name} lane closed for construction."
+#~ msgstr "{name}车道因施工封闭。"
+
+#~ msgid "{name} lane blocked by an {vehicle}."
+#~ msgstr "{name}车道被一辆{vehicle}挡住了。"
+
+#~ msgid "{name} lane blocked by a {vehicle}."
+#~ msgstr "{name}车道被一辆{vehicle}挡住了。"
+
+#~ msgid "two lanes"
+#~ msgstr "两条车道"
+
+#~ msgid "three lanes"
+#~ msgstr "三条车道"
+
+#~ msgid "four lanes"
+#~ msgstr "四条车道"
+
+#~ msgid "{other} lanes"
+#~ msgstr "{other}条车道"
+
+#~ msgid ""
+#~ "When you hear Brake now, slow down right away. Change lanes or brake means "
+#~ "something is in your lane: move to the open lane it names, or slow to 30 "
+#~ "and take it. Rockfall or a stopped car needs a stop."
+#~ msgstr ""
+#~ "听到“马上刹车”时，立即减速。“变道或刹车”表示你的车道里有东西：并到它说的空闲车道，或减到每小时30英里压过去。落石或停着的车需要停下。"
 
 #~ msgid ""
 #~ "Place names along the road. Sparse speaks only the town names that explain "

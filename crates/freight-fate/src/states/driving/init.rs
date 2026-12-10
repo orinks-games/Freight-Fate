@@ -888,6 +888,7 @@ impl DrivingState {
             passing: None,
             pass_clear_mi: None,
             pass_returning: false,
+            exit_drop_in: false,
             keeping_lane_change: false,
             pass_return_ease_mph: None,
             keep_right_excused_s: 0.0,

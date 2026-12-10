@@ -25,16 +25,16 @@ fn quiet_speaks_a_real_lane_opening_but_urgent_only_does_not_buffer_it() {
         clear_the_box_truck(&mut drive);
         drive.update_lane_gap(&mut app.ctx, 0.1);
         if mode == "quiet" {
-            assert_eq!(openings(&app), vec!["Right lane open."]);
+            assert_eq!(openings(&app), vec!["Open on your right."]);
             assert_eq!(
                 app.ctx.message_log.messages.last().unwrap().text,
-                "Right lane open."
+                "Open on your right."
             );
         } else {
             assert!(openings(&app).is_empty());
             assert_eq!(app.ctx.message_log.messages.len(), before);
         }
-        assert!(drive.lane_status_text().contains("Right lane open."));
+        assert!(drive.lane_status_text().contains("Open on your right."));
         app.shutdown();
     }
 }

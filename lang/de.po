@@ -7568,6 +7568,9 @@ msgstr "sieben"
 msgid "eight"
 msgstr "acht"
 
+msgid "nine"
+msgstr "neun"
+
 msgid "highway change"
 msgstr "Straßenwechsel"
 
@@ -11542,9 +11545,6 @@ msgstr "{line} Abbezahlen bringt es zurück."
 
 msgid "Clean on-time runs rebuild it."
 msgstr "Saubere, pünktliche Fahrten bauen es wieder auf."
-
-msgid "nine"
-msgstr "neun"
 
 msgid "no"
 msgstr "keine"
@@ -16209,6 +16209,9 @@ msgstr "einspurig"
 msgid "middle"
 msgstr "Mitte"
 
+msgid "eighth"
+msgstr "achte"
+
 msgid "the lane"
 msgstr "Spur"
 
@@ -16227,6 +16230,64 @@ msgstr "Auf der linken Spur"
 
 msgid "In the middle lane"
 msgstr "Auf der mittleren Spur"
+
+msgid "In the second lane"
+msgstr "Auf der zweiten Spur"
+
+msgid "In the third lane"
+msgstr "Auf der dritten Spur"
+
+msgid "In the fourth lane"
+msgstr "Auf der vierten Spur"
+
+msgid "In the fifth lane"
+msgstr "Auf der fünften Spur"
+
+msgid "In the sixth lane"
+msgstr "Auf der sechsten Spur"
+
+msgid "In the seventh lane"
+msgstr "Auf der siebten Spur"
+
+msgid "In the eighth lane"
+msgstr "Auf der achten Spur"
+
+msgid "Staying in the lane."
+msgstr "Du bleibst auf der Spur."
+
+msgid "Staying in the right lane."
+msgstr "Du bleibst auf der rechten Spur."
+
+msgid "Staying in the left lane."
+msgstr "Du bleibst auf der linken Spur."
+
+msgid "Staying in the middle lane."
+msgstr "Du bleibst auf der mittleren Spur."
+
+msgid "Staying in the second lane."
+msgstr "Du bleibst auf der zweiten Spur."
+
+msgid "Staying in the third lane."
+msgstr "Du bleibst auf der dritten Spur."
+
+msgid "Staying in the fourth lane."
+msgstr "Du bleibst auf der vierten Spur."
+
+msgid "Staying in the fifth lane."
+msgstr "Du bleibst auf der fünften Spur."
+
+msgid "Staying in the sixth lane."
+msgstr "Du bleibst auf der sechsten Spur."
+
+msgid "Staying in the seventh lane."
+msgstr "Du bleibst auf der siebten Spur."
+
+msgid "Staying in the eighth lane."
+msgstr "Du bleibst auf der achten Spur."
+
+#. placeholders: {lane_label}, {lane_word}
+msgid "{lane_label} lane of {lane_word}"
+msgstr "{lane_label} Spur von {lane_word}"
 
 #. placeholders: {lane_part}
 msgid "{lane_part}, centered."
@@ -18156,21 +18217,17 @@ msgstr "stetiger Lkw-Verkehr"
 msgid "slow car ahead"
 msgstr "langsames Auto voraus"
 
-msgid "Left lane open."
-msgstr "Linke Spur frei."
+msgid "Open on your left."
+msgstr "Links frei."
 
-msgid "Right lane open."
-msgstr "Rechte Spur frei."
+msgid "Open on your right."
+msgstr "Rechts frei."
 
-msgid "Either lane open."
-msgstr "Beide Spuren frei."
+msgid "Open on both sides."
+msgstr "Beidseitig frei."
 
 msgid "No lane open."
 msgstr "Keine Spur frei."
-
-#. placeholders: {name}
-msgid "{name} lane open."
-msgstr "Spur {name} frei."
 
 msgid "a ladder fallen from a truck in the lane"
 msgstr "eine Leiter, die von einem Lkw auf die Spur gefallen ist"
@@ -35465,10 +35522,6 @@ msgstr "{kind_cap} vorne {side_lower}."
 msgid "{side_word} clear."
 msgstr "{side_word} frei."
 
-#. placeholders: {capitalized}
-msgid "{capitalized} lane open."
-msgstr "Spur {capitalized} frei."
-
 #. placeholders: {name}
 msgid "Changing to the {name} lane for the exit."
 msgstr "Wechsel auf die Spur {name} für die Ausfahrt."
@@ -35481,26 +35534,27 @@ msgstr "Wechsel auf die Spur {name} wegen der Spursperrung."
 msgid "The road narrows to {lane_count_words}."
 msgstr "Die Straße verengt sich auf {lane_count_words}."
 
-msgid "Staying in the left lane."
-msgstr "Du bleibst auf der linken Spur."
+msgid "Closed on your left for construction."
+msgstr "Links wegen Baustelle gesperrt."
 
-msgid "Staying in the right lane."
-msgstr "Du bleibst auf der rechten Spur."
+msgid "Closed on your right for construction."
+msgstr "Rechts wegen Baustelle gesperrt."
 
-msgid "Staying in the middle lane."
-msgstr "Du bleibst auf der mittleren Spur."
+#. placeholders: {vehicle}
+msgid "Blocked on your left by an {vehicle}."
+msgstr "Links belegt durch einen {vehicle}."
 
-#. placeholders: {name}
-msgid "{name} lane closed for construction."
-msgstr "Spur {name} wegen Baustelle gesperrt."
+#. placeholders: {vehicle}
+msgid "Blocked on your left by a {vehicle}."
+msgstr "Links belegt durch einen {vehicle}."
 
-#. placeholders: {name}, {vehicle}
-msgid "{name} lane blocked by an {vehicle}."
-msgstr "Spur {name} belegt durch einen {vehicle}."
+#. placeholders: {vehicle}
+msgid "Blocked on your right by an {vehicle}."
+msgstr "Rechts belegt durch einen {vehicle}."
 
-#. placeholders: {name}, {vehicle}
-msgid "{name} lane blocked by a {vehicle}."
-msgstr "Spur {name} belegt durch einen {vehicle}."
+#. placeholders: {vehicle}
+msgid "Blocked on your right by a {vehicle}."
+msgstr "Rechts belegt durch einen {vehicle}."
 
 msgid "Load running sideways. Ease off."
 msgstr "Die Ladung schwappt seitlich. Nimm Gas weg."
@@ -41966,18 +42020,9 @@ msgstr "Abzweigung verpasst. Du bist um den Block gefahren."
 msgid "one lane"
 msgstr "eine Spur"
 
-msgid "two lanes"
-msgstr "zwei Spuren"
-
-msgid "three lanes"
-msgstr "drei Spuren"
-
-msgid "four lanes"
-msgstr "vier Spuren"
-
-#. placeholders: {other}
-msgid "{other} lanes"
-msgstr "{other} Spuren"
+#. placeholders: {lane_word}
+msgid "{lane_word} lanes"
+msgstr "{lane_word} Spuren"
 
 msgid "Start the engine before releasing the brakes."
 msgstr "Starte den Motor, bevor du die Bremsen löst."
@@ -48282,13 +48327,13 @@ msgstr ""
 
 msgid ""
 "When you hear Brake now, slow down right away. Change lanes or brake means "
-"something is in your lane: move to the open lane it names, or slow to 30 "
-"and take it. Rockfall or a stopped car needs a stop."
+"something is in your lane: move to the side it names, or slow to 30 and "
+"take it. Rockfall or a stopped car needs a stop."
 msgstr ""
 "Wenn du Jetzt bremsen hörst, sofort langsamer werden. Spur wechseln oder "
-"bremsen heißt, dass etwas in deiner Spur ist: wechsle auf die freie Spur, "
-"die genannt wird, oder geh auf 30 runter und nimm es. Ein Steinschlag oder "
-"ein stehendes Auto verlangt einen Halt."
+"bremsen heißt, dass etwas in deiner Spur ist: wechsle auf die Seite, die "
+"genannt wird, oder geh auf 30 runter und nimm es. Ein Steinschlag oder ein "
+"stehendes Auto verlangt einen Halt."
 
 msgid ""
 "Tire debris is called out and driven over. Nothing brakes for it. Full lane "
@@ -52861,16 +52906,44 @@ msgid "Escape cancels, Tab reads progress."
 msgstr "Escape bricht ab, Tab liest den Fortschritt vor."
 
 #. placeholders: {lane_assist}
-msgid "Middle lane  ·  lane keeping {lane_assist}"
-msgstr "Mittlere Spur  ·  Spurhaltung {lane_assist}"
+msgid "Right lane  ·  lane keeping {lane_assist}"
+msgstr "Rechte Spur  ·  Spurhaltung {lane_assist}"
 
 #. placeholders: {lane_assist}
 msgid "Left lane  ·  lane keeping {lane_assist}"
 msgstr "Linke Spur  ·  Spurhaltung {lane_assist}"
 
 #. placeholders: {lane_assist}
-msgid "Right lane  ·  lane keeping {lane_assist}"
-msgstr "Rechte Spur  ·  Spurhaltung {lane_assist}"
+msgid "Middle lane  ·  lane keeping {lane_assist}"
+msgstr "Mittlere Spur  ·  Spurhaltung {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Second lane  ·  lane keeping {lane_assist}"
+msgstr "Zweite Spur  ·  Spurhaltung {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Third lane  ·  lane keeping {lane_assist}"
+msgstr "Dritte Spur  ·  Spurhaltung {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Fourth lane  ·  lane keeping {lane_assist}"
+msgstr "Vierte Spur  ·  Spurhaltung {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Fifth lane  ·  lane keeping {lane_assist}"
+msgstr "Fünfte Spur  ·  Spurhaltung {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Sixth lane  ·  lane keeping {lane_assist}"
+msgstr "Sechste Spur  ·  Spurhaltung {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Seventh lane  ·  lane keeping {lane_assist}"
+msgstr "Siebte Spur  ·  Spurhaltung {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Eighth lane  ·  lane keeping {lane_assist}"
+msgstr "Achte Spur  ·  Spurhaltung {lane_assist}"
 
 #. placeholders: {lane_assist}
 msgid "Single lane  ·  lane keeping {lane_assist}"
@@ -54490,6 +54563,52 @@ msgstr "{count} Zentimeter"
 
 msgid "{count} centimeter"
 msgstr "{count} Zentimeter"
+
+#~ msgid "Left lane open."
+#~ msgstr "Linke Spur frei."
+
+#~ msgid "Right lane open."
+#~ msgstr "Rechte Spur frei."
+
+#~ msgid "Either lane open."
+#~ msgstr "Beide Spuren frei."
+
+#~ msgid "{name} lane open."
+#~ msgstr "Spur {name} frei."
+
+#~ msgid "{capitalized} lane open."
+#~ msgstr "Spur {capitalized} frei."
+
+#~ msgid "{name} lane closed for construction."
+#~ msgstr "Spur {name} wegen Baustelle gesperrt."
+
+#~ msgid "{name} lane blocked by an {vehicle}."
+#~ msgstr "Spur {name} belegt durch einen {vehicle}."
+
+#~ msgid "{name} lane blocked by a {vehicle}."
+#~ msgstr "Spur {name} belegt durch einen {vehicle}."
+
+#~ msgid "two lanes"
+#~ msgstr "zwei Spuren"
+
+#~ msgid "three lanes"
+#~ msgstr "drei Spuren"
+
+#~ msgid "four lanes"
+#~ msgstr "vier Spuren"
+
+#~ msgid "{other} lanes"
+#~ msgstr "{other} Spuren"
+
+#~ msgid ""
+#~ "When you hear Brake now, slow down right away. Change lanes or brake means "
+#~ "something is in your lane: move to the open lane it names, or slow to 30 "
+#~ "and take it. Rockfall or a stopped car needs a stop."
+#~ msgstr ""
+#~ "Wenn du Jetzt bremsen hörst, sofort langsamer werden. Spur wechseln oder "
+#~ "bremsen heißt, dass etwas in deiner Spur ist: wechsle auf die freie Spur, "
+#~ "die genannt wird, oder geh auf 30 runter und nimm es. Ein Steinschlag oder "
+#~ "ein stehendes Auto verlangt einen Halt."
 
 #~ msgid ""
 #~ "Place names along the road. Sparse speaks only the town names that explain "

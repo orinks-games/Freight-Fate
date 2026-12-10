@@ -36,20 +36,23 @@ pub(super) const LANE_LINE_WIDTH: f32 = 190.0;
 
 /// The lane line under the telltales, a whole line for each lane. The
 /// spoken lane names are shaped for sentences ("carril de la mitad"), so
-/// the drawn line never fills one in; anything but the middle, left or
-/// right lane of a multi-lane road reads as the single lane.
+/// the drawn line never fills one in; a name it does not know, the one lane
+/// of a one-lane road among them, reads as the single lane.
 pub(super) fn lane_line(text: &Text, lane_name: &str, lane_assist: &str) -> String {
-    use ff_core::sim::lane::lane_label;
-    let is = |index, count| lane_name.eq_ignore_ascii_case(lane_label(index, count));
-    if is(1, 3) {
-        text.tr_drawn(&format!("Middle lane  ·  lane keeping {lane_assist}"))
-    } else if is(1, 2) {
-        text.tr_drawn(&format!("Left lane  ·  lane keeping {lane_assist}"))
-    } else if is(0, 2) {
-        text.tr_drawn(&format!("Right lane  ·  lane keeping {lane_assist}"))
-    } else {
-        text.tr_drawn(&format!("Single lane  ·  lane keeping {lane_assist}"))
-    }
+    let line = match lane_name.to_ascii_lowercase().as_str() {
+        "right" => format!("Right lane  ·  lane keeping {lane_assist}"),
+        "left" => format!("Left lane  ·  lane keeping {lane_assist}"),
+        "middle" => format!("Middle lane  ·  lane keeping {lane_assist}"),
+        "second" => format!("Second lane  ·  lane keeping {lane_assist}"),
+        "third" => format!("Third lane  ·  lane keeping {lane_assist}"),
+        "fourth" => format!("Fourth lane  ·  lane keeping {lane_assist}"),
+        "fifth" => format!("Fifth lane  ·  lane keeping {lane_assist}"),
+        "sixth" => format!("Sixth lane  ·  lane keeping {lane_assist}"),
+        "seventh" => format!("Seventh lane  ·  lane keeping {lane_assist}"),
+        "eighth" => format!("Eighth lane  ·  lane keeping {lane_assist}"),
+        _ => format!("Single lane  ·  lane keeping {lane_assist}"),
+    };
+    text.tr_drawn(&line)
 }
 
 /// The next bend's advisory and severity, in the player's units: the number

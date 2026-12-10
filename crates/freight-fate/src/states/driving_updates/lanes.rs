@@ -621,6 +621,7 @@ impl DrivingState {
                 } => {
                     self.lane_change_target = Some(target_lane);
                     self.pass_returning = false;
+                    self.exit_drop_in = false;
                     self.keeping_lane_change = false;
                     self.lane_change_timer = LANE_TAP_CHANGE_S;
                     self.lane_signal_timer = 0.0;
@@ -740,16 +741,18 @@ impl DrivingState {
     /// into, resolve any dodgeable hazard, and reset keep-right pressure.
     pub fn finish_lane_change(&mut self, ctx: &mut GameContext, quiet: bool) {
         let pass_return = std::mem::take(&mut self.pass_returning);
+        let drop_in = pass_return | std::mem::take(&mut self.exit_drop_in);
         self.left_lane_s = 0.0;
         self.keep_right_nags = 0;
         let lane_index = self.lane.lane;
         let lane_count = self.lane.lane_count;
-        // Lane keeping's move back keeps a real headway (`pass_return_blocker`)
-        // and re-checked it every frame of the move, so dropping in behind a
-        // vehicle that just went by is not contact.
-        // Anything else is contact only with a vehicle alongside: one that
-        // lands a few hundred feet behind a car is the following logic's.
-        let other = if pass_return {
+        // Lane keeping's move back, and its move right for an exit, keep a
+        // real headway (`pass_return_blocker`) and re-checked it every frame
+        // of the move, so dropping in behind a vehicle that just went by is
+        // not contact. Anything else is contact only with a vehicle
+        // alongside: one that lands a few hundred feet behind a car is the
+        // following logic's.
+        let other = if drop_in {
             self.pass_return_blocker(lane_index)
         } else {
             self.trip.vehicle_alongside_in(lane_index)

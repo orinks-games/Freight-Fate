@@ -113,6 +113,7 @@ pub fn lanes(leg: &Value) -> Vec<LaneSegment> {
                 lanes_forward: int("lanes_forward"),
                 lanes_backward: int("lanes_backward"),
                 oneway: s.get("oneway").and_then(Value::as_bool).unwrap_or(false),
+                sides_follow_leg: s.get("lanes_sides").and_then(Value::as_str) == Some("leg"),
                 source: String::new(),
             }
         })

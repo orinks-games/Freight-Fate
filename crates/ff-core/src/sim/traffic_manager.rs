@@ -21,8 +21,7 @@ use crate::sim::hos::is_night;
 use crate::sim::through_town::{held_lane_mile, held_road_mile};
 use crate::sim::trip_models::{
     hourly_volume_fraction, leg_aadt_at, leg_lane_count, leg_speed_limit_at, TrafficContext,
-    DEFAULT_LEG_LANES, DIRECTIONAL_SPLIT, MAX_DRIVABLE_LANES, RUSH_HOUR_WINDOWS,
-    TRAFFIC_LOOKAHEAD_MI,
+    DEFAULT_LEG_LANES, DIRECTIONAL_SPLIT, RUSH_HOUR_WINDOWS, TRAFFIC_LOOKAHEAD_MI,
 };
 use crate::sim::vehicle::{AIR_DENSITY, G as GRAVITY_MPS2, MPS_TO_MPH};
 use crate::sim::weather::{effects, WeatherEffects, WeatherKind};
@@ -176,6 +175,32 @@ pub fn traffic_speed_shares(intent: &str) -> (f64, f64) {
         other => panic!("unknown traffic intent {other:?}"),
     }
 }
+/// The lane a drawn vehicle takes on a road `count` lanes wide: see
+/// [`TrafficManager::intent_lane_for`]. Where it sits inside its half
+/// follows where its share sits inside its intent's band, so the fastest of
+/// a band is furthest left and the same draw always lands in the same lane.
+pub fn lane_for_draw(count: i64, intent: &str, limit_share: f64, vehicle_class: &str) -> i64 {
+    if count <= 1 {
+        return 0;
+    }
+    let (low, high) = traffic_speed_shares(intent);
+    let place = ((limit_share - low) / (high - low)).clamp(0.0, 1.0);
+    // The right half: the right lane alone up to three lanes, then the lanes
+    // up to the middle.
+    let right_top = if count >= 4 { (count - 1) / 2 } else { 0 };
+    let lane = if intent == "passing" {
+        let bottom = count / 2;
+        bottom + (place * (count - 1 - bottom) as f64).round() as i64
+    } else {
+        (place * right_top as f64).round() as i64
+    };
+    if count >= 3 && matches!(vehicle_class, "semi" | "box truck") {
+        lane.min(1)
+    } else {
+        lane
+    }
+}
+
 /// The floor is a share of the limit, not one absolute number: the bottom
 /// of the ordinary band. A braker inside a congestion zone runs at the
 /// zone's own pace, which is set separately and may be lower.
@@ -622,7 +647,7 @@ impl TrafficManager {
                 // Passing traffic lives in the left lane where the road has
                 // one; everyone else holds the right lane, where trucks are
                 // supposed to be.
-                let lane = self.intent_lane_at(intent, position_mi);
+                let lane = self.intent_lane_for(intent, position_mi, limit_share, vehicle_class);
                 // Nobody shares a whole corridor with you -- the same rule the
                 // rolling bubble already applied. Without it the route's
                 // opening population was permanent: a slow vehicle placed at
@@ -819,9 +844,11 @@ impl TrafficManager {
         let pace = 10.0_f64.max(zone_limit_mph);
         let anchor = (position_mi + 0.25).max(zone_start_mi + 0.2);
         let mut added = Vec::new();
-        let count = rng.randint(3, 5);
+        // Every lane jams, not two of them, at the density two lanes always
+        // had: three to five vehicles per two lanes.
+        let lanes = self.lane_count_at(anchor).max(2);
+        let count = (rng.randint(3, 5) * lanes + 1) / 2;
         for i in 0..count {
-            let lane = i % 2;
             let speed = 6.0_f64.max(pace + rng.uniform(-9.0, 4.0));
             let position = anchor + i as f64 * rng.uniform(0.25, 0.6);
             let intent = if i == 0 {
@@ -830,6 +857,14 @@ impl TrafficManager {
                 *rng.choice(&["following", "cruising"])
             };
             let vehicle_class = *rng.choice(&["car", "car", "semi", "box truck"]);
+            // On three lanes or more, semis and box trucks queue in the two
+            // right lanes, as they do in open traffic.
+            let heavy = matches!(vehicle_class, "semi" | "box truck");
+            let lane = if heavy && lanes >= 3 {
+                i % 2
+            } else {
+                i % lanes
+            };
             // A jam vehicle belongs to its jam: it keeps the injected crawl
             // (no road-speed draw -- the posted limit under it is the OPEN
             // road's, and a draw would dissolve the jam on the spot), and it
@@ -1006,7 +1041,7 @@ impl TrafficManager {
     pub fn lane_count_at(&self, mile: f64) -> i64 {
         let mile = held_lane_mile(&self.held_road, mile);
         match self.leg_offset_forward_at(mile) {
-            Some((leg, offset, _)) => Self::lane_count_on(leg, offset),
+            Some((leg, offset, forward)) => Self::lane_count_on(leg, offset, forward),
             None => DEFAULT_LEG_LANES,
         }
     }
@@ -1033,22 +1068,41 @@ impl TrafficManager {
     }
 
     /// [`TrafficManager::lane_count_at`] for an already resolved leg.
-    fn lane_count_on(leg: &Leg, offset: f64) -> i64 {
-        for seg in leg.lane_segments() {
-            if seg.start_mi <= offset && offset <= seg.end_mi {
-                return 1.max(MAX_DRIVABLE_LANES.min(seg.your_side()));
-            }
+    fn lane_count_on(leg: &Leg, offset: f64, forward: bool) -> i64 {
+        if let Some((lanes, _)) = leg.lanes_toward(offset, forward) {
+            return lanes.max(1);
         }
         if leg.divided == Some(false) {
             return 1;
         }
-        MAX_DRIVABLE_LANES.min(leg_lane_count(Some(leg)))
+        leg_lane_count(Some(leg)).max(1)
     }
 
-    /// The lane a vehicle with this intent takes here. Passing traffic lives
-    /// in the left lane where the road has one, and in the only lane there is
-    /// where it does not.
+    /// The lane a vehicle with this intent takes here, drawn at the middle
+    /// of its intent's speed band. See [`TrafficManager::intent_lane_for`].
     pub fn intent_lane_at(&self, intent: &str, mile: f64) -> i64 {
+        let (low, high) = traffic_speed_shares(intent);
+        self.intent_lane_for(intent, mile, (low + high) / 2.0, "car")
+    }
+
+    /// The lane a vehicle with this intent, speed share and class takes
+    /// here. Faster traffic sits further left (owner approved, 2026-12-09):
+    /// passing traffic in the left half of the road, the fastest of it in
+    /// the left lane, and everyone else in the right half, the faster of them
+    /// further from the right lane. On three or more lanes a semi or box
+    /// truck is drawn in the two right lanes whatever its intent, the way
+    /// trucks drive; that is where trucks are placed, not a rule the player
+    /// is held to.
+    ///
+    /// Two lanes your side come out as they always have: passing traffic in
+    /// the left lane, the rest in the right lane.
+    pub fn intent_lane_for(
+        &self,
+        intent: &str,
+        mile: f64,
+        limit_share: f64,
+        vehicle_class: &str,
+    ) -> i64 {
         if intent == "merging" {
             // -1 is the ramp beside the right lane. It is deliberately not a
             // drivable player lane: update() keeps the vehicle there until a
@@ -1056,10 +1110,7 @@ impl TrafficManager {
             // truck and making the player solve the NPC's yield sign.
             return -1;
         }
-        if intent != "passing" {
-            return 0;
-        }
-        (self.lane_count_at(mile) - 1).clamp(0, 1)
+        lane_for_draw(self.lane_count_at(mile), intent, limit_share, vehicle_class)
     }
 
     /// The posted limit for a car here -- the posted number rather than the
@@ -1352,7 +1403,7 @@ impl TrafficManager {
             let vehicle_class = freeway_class(&mut rng);
             let (limit_share, governor) = Self::intent_speed_draw(intent, &mut rng, vehicle_class);
             let speed = self.road_speed_mph(mile, limit_share, governor, 0.0);
-            let lane = self.intent_lane_at(intent, mile);
+            let lane = self.intent_lane_for(intent, mile, limit_share, vehicle_class);
             let exit_at =
                 self.turn_off_mile(mile + rng.uniform(EXIT_AFTER_MIN_MI, EXIT_AFTER_MAX_MI));
             self.vehicles.push(
@@ -1438,7 +1489,7 @@ impl TrafficManager {
         // behind arrival keeps the normal passing-lane draw and is heard as
         // it overtakes.
         let lane = if behind_player {
-            self.intent_lane_at(intent, mile)
+            self.intent_lane_for(intent, mile, limit_share, vehicle_class)
         } else {
             self.player_lane
         };
@@ -1518,7 +1569,7 @@ impl TrafficManager {
                 self.leg_offset_forward_at(held_mi)
             };
             let lanes_here = match lane_road {
-                Some((leg, offset, _)) => Self::lane_count_on(leg, offset),
+                Some((leg, offset, forward)) => Self::lane_count_on(leg, offset, forward),
                 None => DEFAULT_LEG_LANES,
             };
             // A passed town keeps its lanes but runs the held limit.

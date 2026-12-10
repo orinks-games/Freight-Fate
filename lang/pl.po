@@ -7462,6 +7462,9 @@ msgstr "siedem"
 msgid "eight"
 msgstr "osiem"
 
+msgid "nine"
+msgstr "dziewięć"
+
 msgid "highway change"
 msgstr "zmiana drogi"
 
@@ -11397,9 +11400,6 @@ msgstr "{line} Spłata długu to przywróci."
 
 msgid "Clean on-time runs rebuild it."
 msgstr "Czyste kursy na czas je odbudowują."
-
-msgid "nine"
-msgstr "dziewięć"
 
 msgid "no"
 msgstr "zero"
@@ -16028,6 +16028,9 @@ msgstr "jedyny"
 msgid "middle"
 msgstr "środkowy"
 
+msgid "eighth"
+msgstr "ósmy"
+
 msgid "the lane"
 msgstr "pas"
 
@@ -16046,6 +16049,64 @@ msgstr "Na lewym pasie"
 
 msgid "In the middle lane"
 msgstr "Na środkowym pasie"
+
+msgid "In the second lane"
+msgstr "Na drugim pasie"
+
+msgid "In the third lane"
+msgstr "Na trzecim pasie"
+
+msgid "In the fourth lane"
+msgstr "Na czwartym pasie"
+
+msgid "In the fifth lane"
+msgstr "Na piątym pasie"
+
+msgid "In the sixth lane"
+msgstr "Na szóstym pasie"
+
+msgid "In the seventh lane"
+msgstr "Na siódmym pasie"
+
+msgid "In the eighth lane"
+msgstr "Na ósmym pasie"
+
+msgid "Staying in the lane."
+msgstr "Zostajesz na pasie."
+
+msgid "Staying in the right lane."
+msgstr "Zostajesz na prawym pasie."
+
+msgid "Staying in the left lane."
+msgstr "Zostajesz na lewym pasie."
+
+msgid "Staying in the middle lane."
+msgstr "Zostajesz na środkowym pasie."
+
+msgid "Staying in the second lane."
+msgstr "Zostajesz na drugim pasie."
+
+msgid "Staying in the third lane."
+msgstr "Zostajesz na trzecim pasie."
+
+msgid "Staying in the fourth lane."
+msgstr "Zostajesz na czwartym pasie."
+
+msgid "Staying in the fifth lane."
+msgstr "Zostajesz na piątym pasie."
+
+msgid "Staying in the sixth lane."
+msgstr "Zostajesz na szóstym pasie."
+
+msgid "Staying in the seventh lane."
+msgstr "Zostajesz na siódmym pasie."
+
+msgid "Staying in the eighth lane."
+msgstr "Zostajesz na ósmym pasie."
+
+#. placeholders: {lane_label}, {lane_word}
+msgid "{lane_label} lane of {lane_word}"
+msgstr "pas {lane_label} z {lane_word}"
 
 #. placeholders: {lane_part}
 msgid "{lane_part}, centered."
@@ -17973,21 +18034,17 @@ msgstr "stały ruch ciężarówek"
 msgid "slow car ahead"
 msgstr "wolny samochód przed tobą"
 
-msgid "Left lane open."
-msgstr "Lewy pas otwarty."
+msgid "Open on your left."
+msgstr "Wolne po lewej."
 
-msgid "Right lane open."
-msgstr "Prawy pas otwarty."
+msgid "Open on your right."
+msgstr "Wolne po prawej."
 
-msgid "Either lane open."
-msgstr "Oba pasy otwarte."
+msgid "Open on both sides."
+msgstr "Wolne po obu stronach."
 
 msgid "No lane open."
 msgstr "Żaden pas nie jest otwarty."
-
-#. placeholders: {name}
-msgid "{name} lane open."
-msgstr "{name} pas otwarty."
 
 msgid "a ladder fallen from a truck in the lane"
 msgstr "drabina, która spadła z ciężarówki na pas"
@@ -35342,10 +35399,6 @@ msgstr "{kind_cap} z przodu, pas {side_lower}."
 msgid "{side_word} clear."
 msgstr "{side_word}: czysto."
 
-#. placeholders: {capitalized}
-msgid "{capitalized} lane open."
-msgstr "{capitalized} pas otwarty."
-
 #. placeholders: {name}
 msgid "Changing to the {name} lane for the exit."
 msgstr "Zmiana na {name} pas przed zjazdem."
@@ -35358,26 +35411,27 @@ msgstr "Zmiana na pas {name} z powodu zamknięcia pasa."
 msgid "The road narrows to {lane_count_words}."
 msgstr "Droga się zwęża: {lane_count_words}."
 
-msgid "Staying in the left lane."
-msgstr "Zostajesz na lewym pasie."
+msgid "Closed on your left for construction."
+msgstr "Po lewej zamknięte z powodu robót."
 
-msgid "Staying in the right lane."
-msgstr "Zostajesz na prawym pasie."
+msgid "Closed on your right for construction."
+msgstr "Po prawej zamknięte z powodu robót."
 
-msgid "Staying in the middle lane."
-msgstr "Zostajesz na środkowym pasie."
+#. placeholders: {vehicle}
+msgid "Blocked on your left by an {vehicle}."
+msgstr "Po lewej zajęte, {vehicle}."
 
-#. placeholders: {name}
-msgid "{name} lane closed for construction."
-msgstr "{name} pas zamknięty z powodu robót."
+#. placeholders: {vehicle}
+msgid "Blocked on your left by a {vehicle}."
+msgstr "Po lewej zajęte, {vehicle}."
 
-#. placeholders: {name}, {vehicle}
-msgid "{name} lane blocked by an {vehicle}."
-msgstr "{name} pas zablokowany, {vehicle}."
+#. placeholders: {vehicle}
+msgid "Blocked on your right by an {vehicle}."
+msgstr "Po prawej zajęte, {vehicle}."
 
-#. placeholders: {name}, {vehicle}
-msgid "{name} lane blocked by a {vehicle}."
-msgstr "{name} pas zablokowany, {vehicle}."
+#. placeholders: {vehicle}
+msgid "Blocked on your right by a {vehicle}."
+msgstr "Po prawej zajęte, {vehicle}."
 
 msgid "Load running sideways. Ease off."
 msgstr "Ładunek przelewa się na bok. Zwolnij."
@@ -41842,18 +41896,9 @@ msgstr "Przegapiony skręt. Objazd dookoła kwartału zrobiony."
 msgid "one lane"
 msgstr "jeden pas"
 
-msgid "two lanes"
-msgstr "dwa pasy"
-
-msgid "three lanes"
-msgstr "trzy pasy"
-
-msgid "four lanes"
-msgstr "cztery pasy"
-
-#. placeholders: {other}
-msgid "{other} lanes"
-msgstr "{other} {other:pas|pasy|pasów}"
+#. placeholders: {lane_word}
+msgid "{lane_word} lanes"
+msgstr "{lane_word} pasów"
 
 msgid "Start the engine before releasing the brakes."
 msgstr "Uruchom silnik przed zwolnieniem hamulców."
@@ -48105,12 +48150,12 @@ msgstr ""
 
 msgid ""
 "When you hear Brake now, slow down right away. Change lanes or brake means "
-"something is in your lane: move to the open lane it names, or slow to 30 "
-"and take it. Rockfall or a stopped car needs a stop."
+"something is in your lane: move to the side it names, or slow to 30 and "
+"take it. Rockfall or a stopped car needs a stop."
 msgstr ""
 "Gdy usłyszysz „Hamuj”, od razu zwolnij. „Zmień pas albo hamuj” znaczy, że "
-"coś jest na twoim pasie: przejedź na wskazany wolny pas albo zwolnij do 30 "
-"i przejedź. Obryw skalny albo stojący samochód wymagają zatrzymania."
+"coś jest na twoim pasie: zjedź na wskazaną stronę albo zwolnij do 30 i "
+"przejedź. Obryw skalny albo stojący samochód wymagają zatrzymania."
 
 msgid ""
 "Tire debris is called out and driven over. Nothing brakes for it. Full lane "
@@ -52626,16 +52671,44 @@ msgid "Escape cancels, Tab reads progress."
 msgstr "Escape anuluje, Tab odczytuje postęp."
 
 #. placeholders: {lane_assist}
-msgid "Middle lane  ·  lane keeping {lane_assist}"
-msgstr "Środkowy pas  ·  utrzymanie pasa {lane_assist}"
+msgid "Right lane  ·  lane keeping {lane_assist}"
+msgstr "Prawy pas  ·  utrzymanie pasa {lane_assist}"
 
 #. placeholders: {lane_assist}
 msgid "Left lane  ·  lane keeping {lane_assist}"
 msgstr "Lewy pas  ·  utrzymanie pasa {lane_assist}"
 
 #. placeholders: {lane_assist}
-msgid "Right lane  ·  lane keeping {lane_assist}"
-msgstr "Prawy pas  ·  utrzymanie pasa {lane_assist}"
+msgid "Middle lane  ·  lane keeping {lane_assist}"
+msgstr "Środkowy pas  ·  utrzymanie pasa {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Second lane  ·  lane keeping {lane_assist}"
+msgstr "Drugi pas  ·  utrzymanie pasa {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Third lane  ·  lane keeping {lane_assist}"
+msgstr "Trzeci pas  ·  utrzymanie pasa {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Fourth lane  ·  lane keeping {lane_assist}"
+msgstr "Czwarty pas  ·  utrzymanie pasa {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Fifth lane  ·  lane keeping {lane_assist}"
+msgstr "Piąty pas  ·  utrzymanie pasa {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Sixth lane  ·  lane keeping {lane_assist}"
+msgstr "Szósty pas  ·  utrzymanie pasa {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Seventh lane  ·  lane keeping {lane_assist}"
+msgstr "Siódmy pas  ·  utrzymanie pasa {lane_assist}"
+
+#. placeholders: {lane_assist}
+msgid "Eighth lane  ·  lane keeping {lane_assist}"
+msgstr "Ósmy pas  ·  utrzymanie pasa {lane_assist}"
 
 #. placeholders: {lane_assist}
 msgid "Single lane  ·  lane keeping {lane_assist}"
@@ -54253,6 +54326,51 @@ msgstr "{count} {count:centymetr|centymetry|centymetrów}"
 
 msgid "{count} centimeter"
 msgstr "{count} {count:centymetr|centymetry|centymetrów}"
+
+#~ msgid "Left lane open."
+#~ msgstr "Lewy pas otwarty."
+
+#~ msgid "Right lane open."
+#~ msgstr "Prawy pas otwarty."
+
+#~ msgid "Either lane open."
+#~ msgstr "Oba pasy otwarte."
+
+#~ msgid "{name} lane open."
+#~ msgstr "{name} pas otwarty."
+
+#~ msgid "{capitalized} lane open."
+#~ msgstr "{capitalized} pas otwarty."
+
+#~ msgid "{name} lane closed for construction."
+#~ msgstr "{name} pas zamknięty z powodu robót."
+
+#~ msgid "{name} lane blocked by an {vehicle}."
+#~ msgstr "{name} pas zablokowany, {vehicle}."
+
+#~ msgid "{name} lane blocked by a {vehicle}."
+#~ msgstr "{name} pas zablokowany, {vehicle}."
+
+#~ msgid "two lanes"
+#~ msgstr "dwa pasy"
+
+#~ msgid "three lanes"
+#~ msgstr "trzy pasy"
+
+#~ msgid "four lanes"
+#~ msgstr "cztery pasy"
+
+#~ msgid "{other} lanes"
+#~ msgstr "{other} {other:pas|pasy|pasów}"
+
+#~ msgid ""
+#~ "When you hear Brake now, slow down right away. Change lanes or brake means "
+#~ "something is in your lane: move to the open lane it names, or slow to 30 "
+#~ "and take it. Rockfall or a stopped car needs a stop."
+#~ msgstr ""
+#~ "Gdy usłyszysz „Hamuj”, od razu zwolnij. „Zmień pas albo hamuj” znaczy, że "
+#~ "coś jest na twoim pasie: przejedź na wskazany wolny pas albo zwolnij do 30 "
+#~ "i przejedź. Obryw skalny albo stojący samochód wymagają zatrzymania."
 
 #~ msgid ""
 #~ "Place names along the road. Sparse speaks only the town names that explain "
