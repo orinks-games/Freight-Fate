@@ -373,3 +373,57 @@ fn test_lane_runs_carry_the_real_count() {
         "a run claims {worst} lanes your side"
     );
 }
+
+#[test]
+fn test_a_jam_fills_every_lane_and_keeps_heavy_trucks_right() {
+    // Brief 6 ruling 4 (2026-12-09): a jam keeps today's density, three to
+    // five vehicles per two lanes, spread over the real count; semis and box
+    // trucks stay in the two right lanes on three lanes or more.
+    let w = world();
+    let route = route_from_cities(w, &["Chicago", "Indianapolis"]);
+    let mut wide = with_corridor(&route.legs[0], |detail| {
+        detail.lane_segments = vec![LaneSegment {
+            start_mi: 0.0,
+            end_mi: 100.0,
+            lanes: 5,
+            oneway: true,
+            ..Default::default()
+        }]
+    });
+    wide.lanes = 5;
+    let route = replace_leg(&route, 0, wide);
+    for seed in 1..=12 {
+        let mut trip = Trip::new(
+            route.clone(),
+            TruckState::default(),
+            weather("midwest", 1),
+            TripOptions {
+                seed: Some(seed),
+                world: Some(w),
+                ..Default::default()
+            },
+        );
+        trip.traffic_manager.vehicles = Vec::new();
+        trip.traffic_manager.inject_congestion(10.0, 14.0, 20.0, 10.0);
+        let jam: Vec<_> = trip
+            .traffic_manager
+            .vehicles
+            .iter()
+            .filter(|v| v.key.starts_with("congestion:"))
+            .collect();
+        assert!(
+            (8..=13).contains(&jam.len()),
+            "seed {seed}: {} vehicles",
+            jam.len()
+        );
+        assert!(jam.iter().all(|v| (0..5).contains(&v.lane)), "seed {seed}");
+        assert!(
+            jam.iter()
+                .filter(|v| matches!(v.vehicle_class.as_str(), "semi" | "box truck"))
+                .all(|v| v.lane <= 1),
+            "seed {seed}: a heavy truck jammed left of the second lane"
+        );
+        let used: std::collections::HashSet<i64> = jam.iter().map(|v| v.lane).collect();
+        assert!(used.len() >= 3, "seed {seed}: lanes {used:?}");
+    }
+}

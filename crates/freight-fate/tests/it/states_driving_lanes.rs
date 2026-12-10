@@ -1134,7 +1134,7 @@ fn test_traffic_pressure_hazard_keeps_the_lane_offer_when_one_exists() {
     assert!(!events.is_empty());
     assert_eq!(
         events[0].text(),
-        "Change lanes or brake! Brake lights. Left lane open."
+        "Change lanes or brake! Brake lights. Open on your left."
     );
 }
 

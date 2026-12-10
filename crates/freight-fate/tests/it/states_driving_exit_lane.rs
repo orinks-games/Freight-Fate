@@ -349,7 +349,7 @@ fn the_lane_readout_holds_steady_where_the_lane_count_does() {
     let (mut harness, _stop) = rig("partial", 0, 1.2);
     harness.press_key(Key::X, None);
     let first = neighbour_readout(&mut harness);
-    assert!(first.ends_with("lane open."), "{first}");
+    assert!(first.starts_with("Open on"), "{first}");
     let mut exit_lane_seen = false;
     for step in 0..(30 * 90) {
         if harness.read_drive(|d| d.ramp_mi.is_some()) {

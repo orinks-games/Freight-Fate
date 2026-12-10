@@ -1535,11 +1535,11 @@ fn test_traffic_context_and_warning_are_grounded_in_lead_vehicle() {
     // three lanes and no closure, so the lane change is a move the driver can
     // actually make and the dodge call is the right one. A bare "Brake!" here
     // would mean the open-lane test had stopped seeing the road. From the
-    // right lane of three, the lane a tap lands in is the middle lane, and
-    // the call names it the way the L key does.
+    // right lane of three, the call names the open side, the way the L key
+    // does.
     assert_eq!(
         hazards[0].text(),
-        "Change lanes or brake! Brake lights. Middle lane open."
+        "Change lanes or brake! Brake lights. Open on your left."
     );
     assert_eq!(hazards[0].data.dodgeable, Some(true));
     assert!(hazards[0].data.traffic.is_some());
@@ -1836,7 +1836,7 @@ fn test_a_staged_hazard_fires_on_the_next_rolling_update_with_its_class() {
         hazard.text()
     );
     assert!(
-        hazard.text().ends_with("lane open."),
+        hazard.text().contains("Open on your"),
         "the lane answer ends the call: {:?}",
         hazard.text()
     );

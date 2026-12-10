@@ -802,7 +802,6 @@ impl TrafficManager {
         let lanes = self.lane_count_at(anchor).max(2);
         let count = (rng.randint(3, 5) * lanes + 1) / 2;
         for i in 0..count {
-            let lane = i % lanes;
             let speed = 6.0_f64.max(pace + rng.uniform(-9.0, 4.0));
             let position = anchor + i as f64 * rng.uniform(0.25, 0.6);
             let intent = if i == 0 {
@@ -811,6 +810,10 @@ impl TrafficManager {
                 *rng.choice(&["following", "cruising"])
             };
             let vehicle_class = *rng.choice(&["car", "car", "semi", "box truck"]);
+            // On three lanes or more, semis and box trucks queue in the two
+            // right lanes, as they do in open traffic.
+            let heavy = matches!(vehicle_class, "semi" | "box truck");
+            let lane = if heavy && lanes >= 3 { i % 2 } else { i % lanes };
             // A jam vehicle belongs to its jam: it keeps the injected crawl
             // (no road-speed draw -- the posted limit under it is the OPEN
             // road's, and a draw would dissolve the jam on the spot), and it
