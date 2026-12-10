@@ -6524,8 +6524,10 @@ with Facility streets off (transcripts in the project's
       of driving, about 825 road miles at the planning speed. The longest
       load on the board is now 824 miles (Billings to Grand Island; 1,136
       before), and none is booked for a team (29 of 2,124 in the probe
-      before). Every cattle town still gets loads. The limit, its warnings
-      and the condition cost stay for a driver who parks for a day.
+      before). Every cattle town still gets loads. Driven at default pacing
+      with one 10-hour rest and a fuel stop, that load delivered on time at
+      25 hours aboard. The limit, its warnings and the condition cost stay
+      for a driver who parks for a day.
 - [ ] *(Found along the way)* The Scottsbluff feed yard never ships
       cattle: fed cattle go only to a beef plant inside its 150-air-mile
       circle, and none is that close. It still receives calves. Either a
