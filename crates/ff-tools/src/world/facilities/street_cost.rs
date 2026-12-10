@@ -64,6 +64,7 @@
 //! cannot make. The search allows one only where no other path reaches the
 //! end.
 
+use std::cell::Cell;
 use std::cmp::Reverse;
 use std::collections::{BinaryHeap, HashMap};
 use std::sync::Arc;
@@ -73,7 +74,7 @@ use ff_core::settings::Settings;
 use ff_core::sim::limit_ease::{paced_time_scale, slowdown_mi, EaseClock};
 use ff_core::sim::trip_models::{APPROACH_DECEL_MPS2, KEEPER_BUILD_MPS2, MPH_PER_MPS};
 
-use super::corner_geometry::Pending;
+use super::corner_geometry::{ahead_points, corner_delta, Pending};
 use super::router::{Edge, Miles, RouteGraph};
 use super::segments::{
     is_named, street_name, RawEdge, JUNCTION_LINK, TURN_LOOKOUT_MI, TURN_MIN_DEG, UNNAMED_SERVICE,
@@ -427,12 +428,17 @@ pub fn new_street(current: &str, next: &str) -> bool {
     street_name(current) != street_name(next) && street_stem(current) != street_stem(next)
 }
 
+/// The width of a band of driven miles that tells two states apart in a
+/// search under a mileage bound ([`fastest`]).
+const MILE_BAND: f64 = 0.25;
+
 /// One search state: the edge `edges[from][idx]` just driven, where the
 /// chain stands in [`Stretch`] order, and the corner still waiting on its
 /// lookout ([`Pending::key`], 0 for none). The waiting corner is part of
 /// the state because its price is added later: a path that has paid its
-/// corners must not lose this edge to one that only owes them.
-type State = (i64, u32, Stretch, u64);
+/// corners must not lose this edge to one that only owes them. Under a
+/// mileage bound, last, the band of miles driven ([`MILE_BAND`]).
+type State = (i64, u32, Stretch, u64, u32);
 
 /// A public service way belongs at a chain's ends, where a yard or a ramp
 /// is reached; a chain that leaves a street for one and comes back to a
@@ -517,11 +523,59 @@ fn carried_tail(street_tail: f64, link_mi: f64, link_tail: f64) -> f64 {
 ///
 /// A turnaround through a short connector ([`TURNAROUND_MAX_MI`]) is taken
 /// only where no path without one reaches the end.
+///
+/// The search first runs with no mileage bound and keeps its path if that
+/// is within `limit_mi`. A bound applied edge by edge depends on the path
+/// behind a state, so a quicker but longer path could take a state from a
+/// shorter one, run out of miles past it, and leave the end unreached
+/// (Augusta parcel hub, 2026-12-10). Only when the quickest path is too long
+/// does the bounded search look for a shorter one.
 pub fn fastest(g: &RouteGraph, start: i64, end: i64, limit_mi: f64) -> Option<Vec<(i64, Edge)>> {
-    fastest_with(g, start, end, limit_mi, true, true)
-        .or_else(|| fastest_with(g, start, end, limit_mi, false, true))
-        .or_else(|| fastest_with(g, start, end, limit_mi, true, false))
-        .or_else(|| fastest_with(g, start, end, limit_mi, false, false))
+    for (service_at_ends, no_turnaround) in
+        [(true, true), (false, true), (true, false), (false, false)]
+    {
+        let Some(steps) =
+            fastest_with(g, start, end, f64::INFINITY, service_at_ends, no_turnaround)
+        else {
+            // Unreached with no bound, so unreached within one.
+            continue;
+        };
+        let miles: f64 = steps.iter().map(|(_, edge)| edge.miles).sum();
+        if miles <= limit_mi {
+            return Some(steps);
+        }
+        if let Some(steps) = fastest_with(g, start, end, limit_mi, service_at_ends, no_turnaround) {
+            return Some(steps);
+        }
+    }
+    None
+}
+
+/// When the search prices a corner. Neither is exact: the cue reads a
+/// corner's angle from the path the truck drives on past it, which the
+/// search does not know at the turn.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum CornerReading {
+    /// At the turn, reading ahead along the straightest way on
+    /// (`corner_geometry::ahead_points`). The state is exact; the angle is
+    /// a guess where the path turns again within the lookout.
+    AtTurn,
+    /// Once the path has run the lookout past the corner ([`Pending`]).
+    /// The angle is the cue's; the state keeps only part of the history
+    /// the price reads.
+    AfterLookout,
+}
+
+thread_local! {
+    static READING: Cell<CornerReading> = const { Cell::new(CornerReading::AfterLookout) };
+}
+
+/// Runs `f` with the search pricing corners by `reading`.
+pub fn with_corner_reading<T>(reading: CornerReading, f: impl FnOnce() -> T) -> T {
+    let before = READING.with(|r| r.replace(reading));
+    let out = f();
+    READING.with(|r| r.set(before));
+    out
 }
 
 /// Does turning, after `street_mi` on the current street, onto `next`, at heading
@@ -559,7 +613,17 @@ fn fastest_with(
         };
         stretch.next(way, !service_at_ends)
     };
+    // Under a mileage bound, a quicker but longer path must not take a state
+    // from a shorter one that still fits: states differ by band of miles.
+    let band = |miles: f64| {
+        if limit_mi.is_finite() {
+            (miles / MILE_BAND).floor() as u32
+        } else {
+            0
+        }
+    };
     let full = priced_time_scale();
+    let at_turn = READING.with(Cell::get) == CornerReading::AtTurn;
     let mut best: HashMap<State, Reached> = HashMap::new();
     let mut heap: BinaryHeap<Reverse<(Miles, State)>> = BinaryHeap::new();
     let allowed =
@@ -600,7 +664,7 @@ fn fastest_with(
         offer(
             &mut best,
             &mut heap,
-            (start, idx as u32, stretch, 0),
+            (start, idx as u32, stretch, 0, 0),
             reached,
         );
     }
@@ -610,7 +674,7 @@ fn fastest_with(
         if secs > at.secs {
             continue;
         }
-        let (from, idx, stretch, _) = state;
+        let (from, idx, stretch, ..) = state;
         let edge = &g.edges[&from][idx as usize];
         let node = edge.to;
         if node == end {
@@ -660,7 +724,11 @@ fn fastest_with(
                     pending = Some(p);
                 }
             }
-            if changes || named_on {
+            if (changes || named_on) && at_turn {
+                let back = back.get_or_insert_with(|| back_points(g, &best, state));
+                let delta = corner_delta(back, &ahead_points(g, node, next));
+                turn += corner_secs(g, delta, in_mph, out_mph, full);
+            } else if changes || named_on {
                 let back = back.get_or_insert_with(|| back_points(g, &best, state));
                 let mut p = Pending::new(back.clone(), in_mph, out_mph);
                 if p.extend(to_point, next.miles) || ends {
@@ -700,7 +768,13 @@ fn fastest_with(
             offer(
                 &mut best,
                 &mut heap,
-                (node, next_idx as u32, next_stretch, waits),
+                (
+                    node,
+                    next_idx as u32,
+                    next_stretch,
+                    waits,
+                    band(reached.miles),
+                ),
                 reached,
             );
         }

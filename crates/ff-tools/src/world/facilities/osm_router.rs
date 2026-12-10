@@ -22,7 +22,7 @@ use super::router::{
 };
 use super::segments::{collapse_segments, Segment, MAX_SPOKEN_SEGMENTS};
 use super::street_chain::{annotate, annotate_way, exit_budget_mi, ExitTerminal, LimitTable};
-use super::street_cost::{path_secs, priced_time_scale};
+use super::street_cost::{path_secs, priced_time_scale, with_corner_reading, CornerReading};
 use super::street_fill::{fill_limits, TownCache};
 use super::town::TownJudge;
 use super::wheel_seconds::segments_wheel_secs;
@@ -68,6 +68,56 @@ struct PriceCheck {
     /// each edge is timed at its stored segment's limit. The rest part on
     /// corners or street lengths.
     apart_on_limits: usize,
+    /// Chains whose two searches ([`CornerReading`]) found one path.
+    same_path: usize,
+    /// Chains kept from the search that prices a corner at the turn, where
+    /// the other search found another path.
+    at_turn: usize,
+    /// Chains kept from the search that prices a corner after the lookout.
+    after_lookout: usize,
+}
+
+/// The value of a chain's `corner_reading` field when its streets come from
+/// the search that prices each corner after the lookout. A chain without
+/// the field comes from the search that prices it at the turn.
+pub const AFTER_LOOKOUT: &str = "after_lookout";
+
+/// Of two routings of one chain, one per [`CornerReading`], the one whose
+/// stored streets the wheel-seconds estimate prices lower; the at-the-turn
+/// one on a tie. Each is `(nodes, segments, item)`. Neither search is
+/// exact (see `CornerReading`), so the estimate of what the game will drive
+/// decides. True when the chain comes from the after-the-lookout search.
+fn cheaper<T>(
+    checks: &RefCell<PriceCheck>,
+    at_turn: Option<(&[i64], &[Segment], T)>,
+    after: Option<(&[i64], &[Segment], T)>,
+) -> Option<(T, bool)> {
+    let full = priced_time_scale();
+    let mut c = checks.borrow_mut();
+    match (at_turn, after) {
+        (Some(a), Some(b)) if a.0 == b.0 => {
+            c.same_path += 1;
+            Some((a.2, false))
+        }
+        (Some(a), Some(b)) => {
+            if segments_wheel_secs(b.1, full) < segments_wheel_secs(a.1, full) {
+                c.after_lookout += 1;
+                Some((b.2, true))
+            } else {
+                c.at_turn += 1;
+                Some((a.2, false))
+            }
+        }
+        (Some(a), None) => {
+            c.at_turn += 1;
+            Some((a.2, false))
+        }
+        (None, Some(b)) => {
+            c.after_lookout += 1;
+            Some((b.2, true))
+        }
+        (None, None) => None,
+    }
 }
 
 const PRICE_CHECK_S: f64 = 10.0;
@@ -215,16 +265,40 @@ impl OsmRouter {
         approach_miles: f64,
         max_segments: Option<usize>,
     ) -> std::result::Result<(Routed, Object), RouteFailure> {
-        let mut routed = route(g, start, (t.lat, t.lon), approach_miles, max_segments)?;
+        let routing = |reading| {
+            with_corner_reading(reading, || {
+                let mut routed = route(g, start, (t.lat, t.lon), approach_miles, max_segments)?;
+                let notes = annotate(
+                    &mut routed.segments,
+                    &routed.path,
+                    g,
+                    self.inputs.judge.as_ref(),
+                    &self.inputs.limits,
+                    &t.state,
+                );
+                Ok((routed, notes))
+            })
+        };
+        let at_turn = routing(CornerReading::AtTurn);
+        let after = routing(CornerReading::AfterLookout);
+        let late = cheaper(
+            &self.checks,
+            at_turn
+                .as_ref()
+                .ok()
+                .map(|(r, _)| (r.path.nodes.as_slice(), r.segments.as_slice(), ())),
+            after
+                .as_ref()
+                .ok()
+                .map(|(r, _)| (r.path.nodes.as_slice(), r.segments.as_slice(), ())),
+        )
+        .map(|(_, late)| late);
+        let (routed, (driveway, counts)) = match late {
+            Some(true) => after?,
+            Some(false) => at_turn?,
+            None => return Err(after.err().unwrap_or(RouteFailure::Disconnected)),
+        };
         trace_path(t, start, &routed);
-        let (driveway, counts) = annotate(
-            &mut routed.segments,
-            &routed.path,
-            g,
-            self.inputs.judge.as_ref(),
-            &self.inputs.limits,
-            &t.state,
-        );
         let kind = match start {
             Start::Terminal(_) => "exit",
             Start::Near(..) => "default",
@@ -233,6 +307,9 @@ impl OsmRouter {
         let mut fields = pyobj! { "street_counts" => counts.to_value() };
         if let Some(driveway) = driveway {
             fields.insert("driveway", driveway.to_value());
+        }
+        if late == Some(true) {
+            fields.insert("corner_reading", AFTER_LOOKOUT.into());
         }
         if let Some(moved) = resnapped(g, t, &routed) {
             fields.insert("end_resnapped", moved);
@@ -251,19 +328,36 @@ impl OsmRouter {
     ) -> Option<Value> {
         let start = *arrival.path.nodes.first()?;
         let turned = reversed(g);
-        let (path, mut segments) = departure_path(
-            g,
-            &turned,
-            &arrival.path,
-            approach_miles,
-            Some(MAX_SPOKEN_SEGMENTS),
-        )?;
         let limits = (
             self.inputs.judge.as_ref(),
             &self.inputs.limits,
             t.state.as_str(),
         );
-        let (driveway, counts) = annotate_way(&mut segments, &path, g, limits, true);
+        let routing = |reading| {
+            with_corner_reading(reading, || {
+                let (path, mut segments) = departure_path(
+                    g,
+                    &turned,
+                    &arrival.path,
+                    approach_miles,
+                    Some(MAX_SPOKEN_SEGMENTS),
+                )?;
+                let notes = annotate_way(&mut segments, &path, g, limits, true);
+                Some((path, segments, notes))
+            })
+        };
+        let at_turn = routing(CornerReading::AtTurn);
+        let after = routing(CornerReading::AfterLookout);
+        let (_, late) = cheaper(
+            &self.checks,
+            at_turn
+                .as_ref()
+                .map(|(p, s, _)| (p.nodes.as_slice(), s.as_slice(), ())),
+            after
+                .as_ref()
+                .map(|(p, s, _)| (p.nodes.as_slice(), s.as_slice(), ())),
+        )?;
+        let (path, segments, (driveway, counts)) = if late { after? } else { at_turn? };
         self.check_price(g, t, "departure", &path, &segments);
         let mut chain = pyobj! {
             "terminal_node" => start,
@@ -273,6 +367,9 @@ impl OsmRouter {
         };
         if let Some(driveway) = driveway {
             chain.insert("driveway", driveway.to_value());
+        }
+        if late {
+            chain.insert("corner_reading", AFTER_LOOKOUT.into());
         }
         Some(Value::Object(chain))
     }
@@ -520,14 +617,19 @@ impl Router for OsmRouter {
             "Price check, the router's price of each chain against the estimate of its \
              stored streets (relaxed pacing): {} chains; {} of the {} whole chains differ \
              by {PRICE_CHECK_S} s or more ({} of them only on the limit the router \
-             guessed for a street); {} of the {} chains cut to {} streets do.",
+             guessed for a street); {} of the {} chains cut to {} streets do. Corner \
+             readings: {} chains found one path both ways; of the rest, {} kept the \
+             path priced at the turn and {} the path priced after the lookout.",
             c.chains,
             c.apart,
             c.chains - c.capped,
             c.apart_on_limits,
             c.capped_apart,
             c.capped,
-            MAX_SPOKEN_SEGMENTS
+            MAX_SPOKEN_SEGMENTS,
+            c.same_path,
+            c.at_turn,
+            c.after_lookout
         ))
     }
 
