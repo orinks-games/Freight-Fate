@@ -73,6 +73,7 @@ fn the_closed_canadian_homes_are_the_ones_without_a_first_load() {
         closed,
         [
             "dawson_creek_bc_ca",
+            "flin_flon_mb_ca",
             "fort_nelson_bc_ca",
             "fort_st_john_bc_ca",
             "haines_junction_yt_ca",
