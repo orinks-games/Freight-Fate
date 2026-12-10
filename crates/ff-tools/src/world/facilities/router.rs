@@ -808,30 +808,57 @@ fn reachable_snap(
     end: (f64, f64),
     limit: f64,
 ) -> Option<RoutePath> {
-    let honour = g.truck_legal;
-    let mut seen = HashSet::from([start_ref]);
-    let mut stack = vec![start_ref];
-    while let Some(node) = stack.pop() {
-        if honour && g.barriers.contains(&node) && node != start_ref {
-            continue;
-        }
-        for edge in g.edges.get(&node).into_iter().flatten() {
-            if !(honour && g.no_truck.contains(&(node, edge.to))) && seen.insert(edge.to) {
-                stack.push(edge.to);
-            }
-        }
-    }
-    let reachable: HashMap<i64, (f64, f64)> = seen
-        .iter()
-        .filter(|n| !(honour && g.barriers.contains(n)))
+    // The node must be one the truck can reach and also leave again for the
+    // start, or the departure fails where the arrival worked.
+    let there = legal_reach(g, start_ref, true);
+    let back = legal_reach(g, start_ref, false);
+    let both: HashMap<i64, (f64, f64)> = there
+        .intersection(&back)
         .filter_map(|n| g.nodes.get(n).map(|at| (*n, *at)))
         .collect();
-    let (snap, dist) = nearest(&reachable, end.0, end.1)?;
+    let (snap, dist) = nearest(&both, end.0, end.1)?;
     if dist > TARGET_SNAP_RADIUS_MI || snap == start_ref {
         return None;
     }
     let steps = fastest(g, start_ref, snap, limit)?;
     Some(path_of(g, start_ref, &steps))
+}
+
+/// The nodes the truck can legally reach from `root` (`forward`), or that
+/// can legally reach it: one-way streets, gates and truck signs honoured. A
+/// gate is arrived at but not driven through.
+fn legal_reach(g: &RouteGraph, root: i64, forward: bool) -> HashSet<i64> {
+    let honour = g.truck_legal;
+    let mut step: HashMap<i64, Vec<i64>> = HashMap::new();
+    for (from, edges) in &g.edges {
+        for edge in edges {
+            if honour && g.no_truck.contains(&(*from, edge.to)) {
+                continue;
+            }
+            let (a, b) = if forward {
+                (*from, edge.to)
+            } else {
+                (edge.to, *from)
+            };
+            step.entry(a).or_default().push(b);
+        }
+    }
+    let mut seen = HashSet::from([root]);
+    let mut stack = vec![root];
+    while let Some(node) = stack.pop() {
+        if honour && node != root && g.barriers.contains(&node) {
+            continue;
+        }
+        for &next in step.get(&node).into_iter().flatten() {
+            if seen.insert(next) {
+                stack.push(next);
+            }
+        }
+    }
+    if honour {
+        seen.retain(|n| *n == root || !g.barriers.contains(n));
+    }
+    seen
 }
 
 /// Whether `a` and `b` share a component of the public graph with every
@@ -868,32 +895,14 @@ fn start_snap_reaching(
     end_ref: i64,
     limit: f64,
 ) -> Option<RoutePath> {
-    let honour = g.truck_legal;
-    let mut into: HashMap<i64, Vec<i64>> = HashMap::new();
-    for (from, edges) in &g.edges {
-        for edge in edges {
-            if !(honour && g.no_truck.contains(&(*from, edge.to))) {
-                into.entry(edge.to).or_default().push(*from);
-            }
-        }
-    }
-    let mut seen = HashSet::from([end_ref]);
-    let mut stack = vec![end_ref];
-    while let Some(node) = stack.pop() {
-        for &from in into.get(&node).into_iter().flatten() {
-            if honour && g.barriers.contains(&from) {
-                continue;
-            }
-            if seen.insert(from) {
-                stack.push(from);
-            }
-        }
-    }
-    let can_reach: HashMap<i64, (f64, f64)> = seen
-        .iter()
+    // The start must reach the site, and the departure must get back to it.
+    let to_site = legal_reach(g, end_ref, false);
+    let from_site = legal_reach(g, end_ref, true);
+    let both: HashMap<i64, (f64, f64)> = to_site
+        .intersection(&from_site)
         .filter_map(|n| g.nodes.get(n).map(|at| (*n, *at)))
         .collect();
-    let (start_ref, dist) = nearest(&can_reach, centre.0, centre.1)?;
+    let (start_ref, dist) = nearest(&both, centre.0, centre.1)?;
     if dist > CITY_SNAP_RADIUS_MI || start_ref == end_ref {
         return None;
     }

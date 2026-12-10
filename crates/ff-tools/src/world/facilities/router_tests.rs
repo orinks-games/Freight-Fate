@@ -727,3 +727,38 @@ fn a_town_centre_on_a_one_way_stub_starts_at_the_nearest_node_that_leaves() {
     assert_eq!(routed.path.nodes.first(), Some(&2));
     assert_eq!(roads(&routed), vec!["Main Street"]);
 }
+
+#[test]
+fn a_resnapped_end_is_one_the_truck_can_also_leave() {
+    // As above, but In Lane (3 -> 5) runs one way into a dead end beside the
+    // site: the truck could drive in and never out, so the chain ends at 3.
+    let map = Map::new(&[
+        (1, 41.0, -87.0),
+        (2, 41.0, -86.99),
+        (3, 41.0, -86.98),
+        (4, 41.0006, -86.979),
+        (5, 41.0005, -86.9792),
+    ]);
+    let main: Way = (
+        &[1, 2, 3],
+        &[("highway", "tertiary"), ("name", "Main Street")],
+    );
+    let exit: Way = (
+        &[4, 3],
+        &[
+            ("highway", "service"),
+            ("name", "Exit Lane"),
+            ("oneway", "yes"),
+        ],
+    );
+    let dead_end: Way = (
+        &[3, 5],
+        &[
+            ("highway", "service"),
+            ("name", "In Lane"),
+            ("oneway", "yes"),
+        ],
+    );
+    let routed = map.route(&[main, exit, dead_end], 4).unwrap();
+    assert_eq!(routed.path.nodes.last(), Some(&3));
+}
