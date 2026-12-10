@@ -1093,7 +1093,15 @@ impl DrivingState {
             && self
                 .descent_safe_mph
                 .is_some_and(|safe| speed_now > safe + CRUISE_JAKE_OVER_MPH);
-        let steep_hill = (may_retard && self.descent_safe_mph.is_some()) || over_hill_number;
+        // Full retard for a steep hill is set near or over its number, not
+        // well under it. Well under the number in a gear that tops out short
+        // of it, the retarder steps down even with a steep pitch in sight: a
+        // stage on holds the gear, and a loaded truck slowed to a stop where
+        // a pitch eased (Coquihalla, map roadmap drive, 2026-12-10).
+        let well_under = over < -CRUISE_JAKE_UNDER_MPH;
+        let dragged_under = well_under && self.held_gear_short_of_number();
+        let steep_hill =
+            (may_retard && self.descent_safe_mph.is_some() && !well_under) || over_hill_number;
         let anticipated_jake = if stalk_open && over > -1.0 {
             self.predictive_cruise.anticipated_jake_stage().min(ceiling)
         } else {
@@ -1110,7 +1118,9 @@ impl DrivingState {
             wanted = current + 1;
         } else if may_retard && anticipated_jake > current && over > 0.25 && !slowing {
             wanted = anticipated_jake;
-        } else if over < -CRUISE_JAKE_UNDER_MPH && self.descent_safe_mph.is_none() {
+        } else if dragged_under
+            || (over < -CRUISE_JAKE_UNDER_MPH && self.descent_safe_mph.is_none())
+        {
             // Not with a steep pitch in sight: the easier quarter mile
             // between two of them is not the bottom of the hill, and a
             // retarder let down there only comes straight back up.

@@ -156,8 +156,19 @@ impl DrivingState {
             // whole hill onto the drums.
             desired = 0;
             at_once = true;
+        } else if err < -AUTO_JAKE_UNDER_MPH && self.held_gear_short_of_number() {
+            // Well under the number in a gear that tops out short of it: a
+            // stage comes off whatever hill is in sight, because a stage on
+            // holds the gear and the truck can only reach its number in a
+            // taller one. Holding full stage there walked a loaded truck from
+            // 33 to 0 km/h where the Coquihalla eases from 7.3 to 5 percent,
+            // each downshift biting harder, until it sat in first gear with
+            // cruise set (map roadmap drive, 2026-12-10). In a gear that can
+            // reach the number, the stage is still held between two pitches.
+            desired = stage - 1;
         } else if self.descent_safe_mph.is_some()
-            && (self.retarder_warranted() || (err > AUTO_JAKE_OVER_MPH && self.on_downgrade()))
+            && ((self.retarder_warranted() && err >= -AUTO_JAKE_UNDER_MPH)
+                || (err > AUTO_JAKE_OVER_MPH && self.on_downgrade()))
         {
             // A hill steep enough to have a safe descent speed: full retard,
             // set once at the top the way a driver sets it, and the drums

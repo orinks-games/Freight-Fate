@@ -14,6 +14,7 @@ use ff_core::speech_pacing::SpeechCategory;
 use crate::app::{GameContext, SayEvent};
 use crate::states::driving::DrivingState;
 use crate::states::driving_core::*;
+use crate::states::driving_updates::AUTO_JAKE_UNDER_MPH;
 
 impl DrivingState {
     /// The speed descent control is actually working to: the set speed
@@ -59,6 +60,36 @@ impl DrivingState {
             let top_rpm = JAKE_MAX_RPM - 2.0 * DESCENT_RPM_GUARD;
             truck.speed_mph() * (1.0 - top_rpm / rpm)
         })
+    }
+
+    /// Is the truck in a gear too low for the number descent control holds?
+    ///
+    /// True when the top speed of the gear (the revs a guard band under the
+    /// retarder's ceiling, as `held_gear_overspeed_mph` reads it) falls more
+    /// than the retarder's under band short of that number. Off a 7.3
+    /// percent pitch held at 20 mph onto a 5 percent one held at 45, sixth
+    /// gear tops out at 23: holding it there pinned the truck at 23 on the
+    /// retarder while the box waited for revs it was never allowed to reach
+    /// (Coquihalla, map roadmap drive, 2026-12-10). A driver takes a taller
+    /// gear there, and so does the box once descent control lets it.
+    ///
+    /// Read off the gear's ratio rather than the revs, so a truck dragged
+    /// to a stop in first still reads first gear as short of the number.
+    pub fn held_gear_short_of_number(&self) -> bool {
+        let truck = &self.trip.truck;
+        let tr = &truck.transmission;
+        let ratio = if tr.gear >= 1 {
+            tr.ratio_for(tr.gear).abs()
+        } else {
+            0.0
+        };
+        if !tr.automatic || ratio <= 0.0 || tr.gear >= tr.num_gears() {
+            return false;
+        }
+        let top_rpm = JAKE_MAX_RPM - 2.0 * DESCENT_RPM_GUARD;
+        let top_mps = top_rpm / 60.0 / ratio * std::f64::consts::TAU * truck.specs.wheel_radius_m;
+        let top_mph = top_mps * 2.23694;
+        top_mph < self.descent_hold_mph() - AUTO_JAKE_UNDER_MPH
     }
 
     /// The safe descent speed for the hill under and just ahead of the
@@ -228,7 +259,8 @@ impl DrivingState {
         let descending = descent_level != "off"
             && (self.trip.truck.grade <= -DESCENT_CONTROL_GRADE
                 || (self.descent_control_active && self.on_downgrade()));
-        self.trip.truck.descent_gear_hold = descending && self.cruise_mph.is_some();
+        self.trip.truck.descent_gear_hold =
+            descending && self.cruise_mph.is_some() && !self.held_gear_short_of_number();
         if descending && self.cruise_mph.is_some() {
             if braking && matches!(descent_level.as_str(), "balanced" | "interactive") {
                 self.descent_control_active = true;
