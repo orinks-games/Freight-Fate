@@ -18,6 +18,11 @@
 //!   trucks ([`bans_trucks`]), and a barrier node met on a PUBLIC way. A gate
 //!   on the yard's own private stretch, or where the private road meets the
 //!   street, is the yard's gate and is fine.
+//! * DERIVED: a gate within [`BRIDGE_GATE_RADIUS_FT`] of a movable bridge
+//!   on a public road is that bridge's traffic gate, which closes only while
+//!   the span is raised, so it does not close the street
+//!   ([`is_bridge_traffic_gate`]). Chicago tags each river bascule bridge's
+//!   gates as `barrier=lift_gate` nodes on the approach.
 //! * DERIVED: the private stretch is ONLY AT THE FACILITY END. The search
 //!   grows outward from the endpoint over private ways and stops at the first
 //!   node the city context reaches over public roads. The public search never
@@ -70,6 +75,30 @@ pub fn is_yard_road(tags: &TagList, routable_highways: &[&str]) -> bool {
         return false;
     }
     !bans_trucks(tags)
+}
+
+/// How far from a movable bridge's own nodes its traffic gates stand.
+/// Calibrated on Chicago's 2026-11-30 map: the Grand Avenue, Clark Street and
+/// LaSalle Street bridge gates sit 29 to 45 ft from the bridge way; 150 ft
+/// keeps a margin and stays well inside a city block (330 ft or more).
+pub const BRIDGE_GATE_RADIUS_FT: f64 = 150.0;
+/// The gate kinds a movable bridge's traffic gate is tagged as.
+const BRIDGE_GATE_KINDS: [&str; 2] = ["lift_gate", "gate"];
+
+/// READ: the way is a movable bridge (`bridge=movable`, or any
+/// `bridge:movable=*` kind).
+pub fn is_movable_bridge(tags: &TagList) -> bool {
+    tag(tags, "bridge") == Some("movable") || tag(tags, "bridge:movable").is_some()
+}
+
+/// DERIVED: a gate node `gap_ft` from the nearest movable bridge node, on a
+/// public road, is the bridge's traffic gate. It closes only while the span
+/// is raised, so the street stays open to the truck.
+pub fn is_bridge_traffic_gate(tags: &TagList, on_public_road: bool, gap_ft: f64) -> bool {
+    on_public_road
+        && gap_ft <= BRIDGE_GATE_RADIUS_FT
+        && BRIDGE_GATE_KINDS.contains(&tag(tags, "barrier").unwrap_or(""))
+        && !tag(tags, "access").is_some_and(|v| v != "yes")
 }
 
 /// READ: a node that stops a vehicle on the way it sits on.

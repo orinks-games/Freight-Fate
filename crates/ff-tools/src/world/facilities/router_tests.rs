@@ -489,6 +489,43 @@ fn a_gate_on_a_public_way_is_not_routed_through() {
     assert_eq!(got.err(), Some(RouteFailure::Disconnected));
 }
 
+/// A movable bridge's traffic gate drops only while the span is up: Chicago
+/// tags the river bridges' gates as `barrier=lift_gate` nodes on the
+/// approach, and read as gates they closed every bridge downtown.
+#[test]
+fn a_movable_bridges_traffic_gate_does_not_close_the_street() {
+    let mut map = plant();
+    // The bascule span runs from node 3 to node 8, some 110 ft east.
+    map.nodes.insert(8, (41.0, -86.9796));
+    map.node_tags.insert(3, tags(&[("barrier", "lift_gate")]));
+    let approach: Way = (
+        &[1, 2, 3],
+        &[("highway", "tertiary"), ("name", "Main Street")],
+    );
+    let span: Way = (
+        &[3, 8],
+        &[
+            ("highway", "tertiary"),
+            ("name", "Main Street"),
+            ("bridge", "movable"),
+            ("bridge:movable", "bascule"),
+        ],
+    );
+    let beyond: Way = (&[8, 4], &[("highway", "tertiary"), ("name", "Main Street")]);
+    let ways = [approach, span, beyond, PUBLIC_PLANT, DOCK_LANE];
+    let routed = map.route(&ways, 7).unwrap();
+    assert_eq!(
+        roads(&routed),
+        vec!["Main Street", "Plant Road", "Dock Lane"]
+    );
+
+    // The same gate half a mile from any bridge still closes the street.
+    let mut far = map;
+    far.node_tags.remove(&3);
+    far.node_tags.insert(2, tags(&[("barrier", "lift_gate")]));
+    assert!(far.route(&ways, 7).is_err());
+}
+
 /// Owner ruling 2026-09-20. A way signed against trucks is a FACT about the
 /// road; an untagged gate is a GUESS. The two get their own codes so a merge
 /// can drop a chain for the first and keep one through the second.

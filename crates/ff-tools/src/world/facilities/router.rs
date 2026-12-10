@@ -24,7 +24,10 @@ use super::segments::{
 };
 use super::street_chain::{control_of, ControlKind, Facing};
 use super::street_cost::fastest;
-use super::yard_roads::{bans_trucks, is_blocking_barrier, is_yard_road, yard_road_path};
+use super::yard_roads::{
+    bans_trucks, is_blocking_barrier, is_bridge_traffic_gate, is_movable_bridge, is_yard_road,
+    yard_road_path, BRIDGE_GATE_RADIUS_FT,
+};
 use crate::world::layers::restrictions::{parse_maxheight_ft, parse_maxweight_tons};
 use crate::world::osm::bake::way_reading_in;
 
@@ -286,6 +289,18 @@ pub struct RoadNet {
     truck_legal: bool,
 }
 
+/// A grid cell 0.002 degree across, for the bridge-gate lookup: at least
+/// 249 ft east to west as far north as 70 degrees (cos 70 = 0.342), wider
+/// than [`BRIDGE_GATE_RADIUS_FT`], so a cell and its neighbours cover it.
+fn gate_cell(lat: f64, lon: f64) -> (i64, i64) {
+    const CELL_DEG: f64 = 0.002;
+    const _: () = assert!(BRIDGE_GATE_RADIUS_FT < CELL_DEG * 69.0 * 5280.0 * 0.342);
+    (
+        (lat / CELL_DEG).floor() as i64,
+        (lon / CELL_DEG).floor() as i64,
+    )
+}
+
 fn cell_of(v: f64) -> i32 {
     (v * 10.0).floor() as i32
 }
@@ -311,8 +326,23 @@ impl RoadNet {
                 .map(|(id, _)| *id)
                 .collect();
         }
+        let mut public_nodes: HashSet<i64> = HashSet::new();
+        let mut span_cells: HashMap<(i64, i64), Vec<(f64, f64)>> = HashMap::new();
         for way in &clip.ways {
             let road = road_label(&way.tags);
+            if road.is_some() && is_movable_bridge(&way.tags) {
+                for node in &way.refs {
+                    if let Some(&(lat, lon)) = clip.nodes.get(node) {
+                        span_cells
+                            .entry(gate_cell(lat, lon))
+                            .or_default()
+                            .push((lat, lon));
+                    }
+                }
+            }
+            if road.is_some() && opts.yard_roads {
+                public_nodes.extend(way.refs.iter().copied());
+            }
             let private =
                 road.is_none() && opts.yard_roads && is_yard_road(&way.tags, &ROUTABLE_HIGHWAYS);
             if road.is_none() && !private {
@@ -369,6 +399,20 @@ impl RoadNet {
                 bbox,
             });
         }
+        net.barriers.retain(|id| {
+            let (Some(tags), Some(&(lat, lon))) = (clip.node_tags.get(id), clip.nodes.get(id))
+            else {
+                return true;
+            };
+            let (cy, cx) = gate_cell(lat, lon);
+            let gap_ft = (cy - 1..=cy + 1)
+                .flat_map(|y| (cx - 1..=cx + 1).map(move |x| (y, x)))
+                .filter_map(|cell| span_cells.get(&cell))
+                .flatten()
+                .map(|&(slat, slon)| haversine_mi(lat, lon, slat, slon) * 5280.0)
+                .fold(f64::INFINITY, f64::min);
+            !is_bridge_traffic_gate(tags, public_nodes.contains(id), gap_ft)
+        });
         net
     }
 
