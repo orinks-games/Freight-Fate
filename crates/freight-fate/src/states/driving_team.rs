@@ -85,7 +85,7 @@ pub struct ShiftLog {
 /// The sentence a handback adds after the rest sentence when the berth
 /// time restarted the player's cycle.
 pub fn cycle_restarted_sentence(log: &ShiftLog) -> Option<&'static str> {
-    log.cycle_restarted.then_some("Your cycle restarted.")
+    log.cycle_restarted.then_some("Your weekly hours reset.")
 }
 
 /// The co-driver while they hold the wheel.
@@ -359,6 +359,10 @@ impl DrivingState {
         if team.wheel.is_some() {
             return;
         }
+        self.rejoin_parked_rest(ctx);
+        let Some(team) = self.team.as_mut() else {
+            return;
+        };
         std::mem::swap(hos_mut_of(ctx), &mut team.off_wheel_hos);
         let player_rest_owed = !co_driver::fully_rested(&team.off_wheel_hos);
         let cycle_used_before = team.off_wheel_hos.cycle_used_min();
@@ -409,9 +413,9 @@ impl DrivingState {
         std::mem::swap(hos_mut_of(ctx), &mut team.off_wheel_hos);
         // Berth time is off duty, so a long enough shift restarts the
         // player's cycle (34 hours, 36 under Canadian rules; owner ruling
-        // 2026-11-28). Said once, at the handback, when hours count.
-        wheel.log.cycle_restarted = !hos::HOS_NON_ENFORCED_MODES
-            .contains(&ctx.settings.hos_mode.as_str())
+        // 2026-11-28). Said once, at the handback, and only under the full
+        // rules: Relaxed has no weekly hours.
+        wheel.log.cycle_restarted = hos::cycle_limit(&ctx.settings.hos_mode).is_some()
             && hos_of(ctx).cycle_restarted_since(wheel.cycle_used_before);
         self.team_shift_event(TeamShiftEvent::TakenBack);
         ctx.settings.take_assists_back();

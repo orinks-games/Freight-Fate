@@ -174,7 +174,7 @@ pub(super) const DRIVING_ASSIST_SPECS: [(&str, &str, &str); 14] = [
     (
         "destination_approach_assist",
         "Facility stopping assistance",
-        "On the last stretch to a facility, rest stop or open weigh station, it works the throttle and brakes: up to 12 miles per hour, a slow creep for the last 200 feet, then a stop. It never picks an exit, enters a yard or docks. In a chain-law area it also stops to put chains on, about 30 minutes on duty, and to take them off, about 10. It never buys chains. Realistic leaves it off. Balanced and All assists turn it on.",
+        "On the last stretch to a facility, rest stop or open weigh station, it works the throttle and brakes: up to 12 miles per hour, a slow creep for the last 200 feet, then a stop. It never picks an exit, enters a yard or docks. In a chain-law area it also stops to put chains on, about 30 minutes, and to take them off, about 10. It never buys chains. Realistic leaves it off. Balanced and All assists turn it on.",
     ),
     (
         "curve_speed_assist",
@@ -621,10 +621,10 @@ impl SettingsCategoryState {
                 row(
                     dyn_label(|s| format!("Hours of service: {}", hos_label(s))),
                     adjust(|s, ctx, d| s.cycle_hos(ctx, d)),
-                    "Relaxed: 11-hour drive limit, 30-minute break, and 10-hour sleep reset \
-                     (8 in Canada), with lighter fines, fewer inspections, and no 14-hour shift \
-                     window or weekly cap. Realistic: full 11-hour drive, 14-hour shift window, \
-                     30-minute break, and 70-hour 8-day cycle.",
+                    "Relaxed: a daily driving limit, a 30-minute break and a nightly rest. \
+                     Fines are lighter and inspections fewer. Realistic adds the work day and \
+                     weekly hours, which a 34-hour restart resets. The limits follow the country \
+                     you are driving in.",
                 ),
                 row(
                     dyn_label(|s| format!("Road hazards: {}", road_hazards_label(s))),

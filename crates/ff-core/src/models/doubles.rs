@@ -277,7 +277,7 @@ pub fn doubles_hook_text(cargo_key: &str) -> String {
         return String::new();
     }
     format!(
-        "A set of doubles adds {} minutes on duty: a second hook-up and a walk-around of \
+        "A set of doubles adds {} minutes of work: a second hook-up and a walk-around of \
          both trailers and the converter dolly.",
         doubles_hook_extra_min(cargo_key) as i64
     )
@@ -290,7 +290,7 @@ pub fn doubles_break_text(cargo_key: &str) -> String {
         return String::new();
     }
     format!(
-        "Breaking the set adds about {} minutes on duty: drop the rear trailer, park the \
+        "Breaking the set adds about {} minutes of work: drop the rear trailer, park the \
          converter dolly, then drop the lead trailer.",
         doubles_break_extra_min(cargo_key) as i64
     )
@@ -302,7 +302,7 @@ pub fn doubles_break_line(cargo_key: &str) -> Option<String> {
     is_doubles_cargo(cargo_key).then(|| {
         format!(
             "Doubles: drop the rear trailer, park the converter dolly, drop the lead, {} \
-             extra minutes on duty",
+             extra minutes of work",
             doubles_break_extra_min(cargo_key) as i64
         )
     })
@@ -338,7 +338,7 @@ mod tests {
         assert_eq!(walk_around_extra_min(1), 0.0);
         let text = doubles_hook_text("parcel_doubles");
         assert!(text.contains("a second hook-up"), "{text}");
-        assert!(text.contains("adds 25 minutes on duty"), "{text}");
+        assert!(text.contains("adds 25 minutes of work"), "{text}");
         assert!(doubles_hook_text("general").is_empty());
     }
 

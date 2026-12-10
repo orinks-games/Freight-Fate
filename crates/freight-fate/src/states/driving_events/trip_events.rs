@@ -1626,7 +1626,7 @@ impl DrivingState {
             let return_message = if break_only {
                 "Back on the highway after the 30-minute break."
             } else if oos_minutes >= hos::RESTART_MIN {
-                "Back on the highway with a fresh cycle."
+                "Back on the highway with fresh weekly hours."
             } else {
                 "Back on the highway with a reset clock."
             };

@@ -53,7 +53,10 @@ fn driving_frame_uses_the_opt_in_and_keeps_required_warnings_without_it() {
     drive_and_ctx(&drive, &mut app, |d, ctx| {
         d.update_hours_and_fatigue(ctx, 0.0)
     });
-    assert!(app.event_lines().join(" ").contains("Hours of service"));
+    assert!(app
+        .event_lines()
+        .join(" ")
+        .contains("left in your work day."));
 }
 
 #[test]

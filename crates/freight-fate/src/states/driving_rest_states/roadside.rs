@@ -586,8 +586,8 @@ impl EnforcementStopState {
                 )
             } else if minutes >= hos::RESTART_MIN {
                 format!(
-                    "{why} It is {}. The order is served after 34 hours, your 70-hour cycle is \
-                     fresh, and the delivery deadline kept counting.{}",
+                    "{why} It is {}. The order is served after 34 hours, your weekly hours are \
+                     reset, and the delivery deadline kept counting.{}",
                     clock_text(d.trip.local_hour()),
                     wake_air_instruction(d)
                 )

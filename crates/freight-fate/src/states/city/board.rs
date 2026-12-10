@@ -724,12 +724,7 @@ impl JobBoardState {
             first_drive_route(ctx.world, job),
             Some(route) if !cross_border::route_stays_in_canada(&route)
         );
-        if hos.rules.is_canadian() && enters_us {
-            if let Some(us) = hos.us_hours_readout(mode) {
-                return us;
-            }
-        }
-        hos.hours_summary(mode)
+        hos.summary_ahead(mode, !(hos.rules.is_canadian() && enters_us))
     }
 
     fn job_exceeds_current_hos(&self, ctx: &GameContext, job: &Job) -> bool {

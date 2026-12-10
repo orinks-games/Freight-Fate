@@ -400,12 +400,12 @@ fn co_driver_outcome(outcome: &str, name: &str) -> String {
         .replace("You had driven past", &format!("{name} had driven past"))
         .replace("you had driven past", &format!("{name} had driven past"))
         .replace(
-            "Your 14-hour duty window",
-            &format!("{name}'s 14-hour duty window"),
+            "Your 14-hour work day",
+            &format!("{name}'s 14-hour work day"),
         )
         .replace(
-            "your 14-hour duty window",
-            &format!("{name}'s 14-hour duty window"),
+            "your 14-hour work day",
+            &format!("{name}'s 14-hour work day"),
         )
         .replace(
             "You were past the 30-minute",
@@ -439,14 +439,14 @@ mod tests {
     fn an_hours_order_is_told_of_the_co_driver_too() {
         let order = co_driver_outcome(
             "Fined 400 dollars and a reputation hit. You had driven past the 11-hour driving \
-             limit and your 14-hour duty window had expired. It is 4:04 AM.",
+             limit and your 14-hour work day had ended. It is 4:04 AM.",
             "Dan",
         );
         assert!(
             order.contains("Dan had driven past the 11-hour driving limit"),
             "{order}"
         );
-        assert!(order.contains("Dan's 14-hour duty window"), "{order}");
+        assert!(order.contains("Dan's 14-hour work day"), "{order}");
         assert!(!order.to_lowercase().contains("you"), "{order}");
         let rest = co_driver_outcome("You were past the 30-minute break requirement.", "Dan");
         assert_eq!(rest, "Dan was past the 30-minute break requirement.");
