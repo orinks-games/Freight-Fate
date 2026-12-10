@@ -10,7 +10,7 @@
 //! that gap, so a queue forms where the road has one lane and a pass is
 //! heard where it has two. The truck is a vehicle on this road like any
 //! other: traffic behind it passes it or waits behind it, and nothing moves
-//! into its lane inside the window the sideswipe test reads.
+//! into its lane inside the window the mirror check reads.
 //!
 //! Everything here reads the road as the frame FOUND it, so the order the
 //! vehicles are stepped in cannot change what any of them decides.
@@ -144,7 +144,7 @@ impl TrafficManager {
     /// clearance the truck would need: an occupant behind keeps the room
     /// ahead of it, an occupant ahead the room behind it, both swept forward
     /// through the relative motion the way the truck's own read is. So a
-    /// vehicle never arrives in the truck's lane inside the sideswipe test.
+    /// vehicle never arrives in the truck's lane inside the mirror check.
     pub(super) fn lane_has_room(
         &self,
         road: &Road,
