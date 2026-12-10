@@ -39039,6 +39039,11 @@ msgstr ""
 msgid " and fueled at {stop}"
 msgstr ""
 
+#. placeholders: {cost}
+#: crates/freight-fate/src/states/driving_team.rs
+msgid "Fuel on this shift cost {cost}."
+msgstr ""
+
 #. placeholders: {co_driver_name}, {round}
 #: crates/freight-fate/src/states/driving_team/handover.rs
 msgid ""
@@ -39506,6 +39511,11 @@ msgstr ""
 #. placeholders: {co_driver_name}, {place}
 #: crates/freight-fate/src/states/driving_team/stop_work.rs
 msgid "{co_driver_name} stopped at {place}."
+msgstr ""
+
+#. placeholders: {money_text}
+#: crates/freight-fate/src/states/driving_team/stop_work.rs
+msgid "The fuel cost {money_text}."
 msgstr ""
 
 #. one sentence of a longer line
