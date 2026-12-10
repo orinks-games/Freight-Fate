@@ -813,7 +813,11 @@ impl TrafficManager {
             // On three lanes or more, semis and box trucks queue in the two
             // right lanes, as they do in open traffic.
             let heavy = matches!(vehicle_class, "semi" | "box truck");
-            let lane = if heavy && lanes >= 3 { i % 2 } else { i % lanes };
+            let lane = if heavy && lanes >= 3 {
+                i % 2
+            } else {
+                i % lanes
+            };
             // A jam vehicle belongs to its jam: it keeps the injected crawl
             // (no road-speed draw -- the posted limit under it is the OPEN
             // road's, and a draw would dissolve the jam on the spot), and it

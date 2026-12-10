@@ -722,6 +722,12 @@ impl DrivingState {
                 Some(blocked) => parts.push(blocked),
             }
         }
+        // Both sides open is one line, the hazard call's own (brief 6
+        // ruling 1, 2026-12-09).
+        if parts.len() == 3 && parts[1..].iter().all(|p| p.starts_with("Open on your")) {
+            parts.truncate(1);
+            parts.push("Open on both sides.".to_string());
+        }
         parts.join(" ")
     }
 

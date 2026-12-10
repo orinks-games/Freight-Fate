@@ -404,7 +404,8 @@ fn test_a_jam_fills_every_lane_and_keeps_heavy_trucks_right() {
             },
         );
         trip.traffic_manager.vehicles = Vec::new();
-        trip.traffic_manager.inject_congestion(10.0, 14.0, 20.0, 10.0);
+        trip.traffic_manager
+            .inject_congestion(10.0, 14.0, 20.0, 10.0);
         let jam: Vec<_> = trip
             .traffic_manager
             .vehicles

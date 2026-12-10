@@ -507,6 +507,29 @@ fn test_the_lane_readout_says_whether_the_next_lane_over_is_open() {
 }
 
 #[test]
+fn test_the_lane_readout_says_both_sides_once_from_an_inner_lane() {
+    // Brief 6 ruling 1 (2026-12-09): both sides open is one line.
+    let mut app = TestApp::new();
+    let mut drive = a_gap_drive(&mut app);
+    rolling(&mut drive, 60.0);
+    drive.lane.lane_count = 5;
+    drive.lane.lane = 2;
+    drive.trip.traffic_manager.vehicles = Vec::new();
+
+    let text = drive.lane_status_text();
+    assert!(text.ends_with("Open on both sides."), "{text}");
+    assert!(!text.contains("Open on your"), "{text}");
+
+    drive.trip.traffic_manager.vehicles =
+        vec![npc(drive.trip.position_mi + 0.05, 3, 60.0, "car", "")];
+    let text = drive.lane_status_text();
+    assert!(
+        text.ends_with("Open on your right. Blocked on your left by a car."),
+        "{text}"
+    );
+}
+
+#[test]
 fn test_the_lane_readout_reports_a_coned_off_lane_as_closed() {
     let mut app = TestApp::new();
     let mut drive = a_gap_drive(&mut app);
