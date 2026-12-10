@@ -112,7 +112,13 @@ pub fn departure_path(
     if path.edges.iter().map(|e| e.miles).sum::<f64>() > budget(approach_miles) {
         return None;
     }
-    let segments = collapse_segments_from(&path.edges, Some(&path.coords), max_segments, yard == 0);
+    let mut segments = collapse_segments_from(&path.edges, Some(&path.coords), None, yard == 0);
+    // A departure runs from the site outward, so a long one keeps its FIRST
+    // streets: the ones the truck drives out of the yard. (An arrival keeps
+    // its last ones for the same reason.)
+    if let Some(max) = max_segments {
+        segments.truncate(max);
+    }
     (!segments.is_empty()).then_some((path, segments))
 }
 
@@ -254,6 +260,11 @@ mod tests {
         let roads: Vec<&str> = segments.iter().map(|s| s.road.as_str()).collect();
         assert_eq!(roads.first(), Some(&"a service road"));
         assert_eq!(roads.last(), Some(&"Second Street"));
+        // Over the spoken cap, a departure keeps the streets nearest the
+        // site, where the truck starts; the far end is dropped.
+        let (_, capped) = departure_path(&g, &turned, &arrival, 3.0, Some(1)).unwrap();
+        let capped: Vec<&str> = capped.iter().map(|s| s.road.as_str()).collect();
+        assert_eq!(capped, vec!["a service road"]);
     }
 
     #[test]
