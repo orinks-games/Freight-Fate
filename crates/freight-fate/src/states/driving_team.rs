@@ -569,14 +569,13 @@ fn wake_summary(co_driver_name: &str, log: &ShiftLog, distance_text: &str) -> St
     let mut drove = format!("{co_driver_name} drove {distance_text}");
     if let Some(stop) = log.fuel_stops.last() {
         drove.push_str(&format!(" and fueled at {stop}"));
-        if log.fuel_spent > 0.0 {
-            drove.push_str(&format!(
-                " for {}",
-                ff_core::models::solvency::money_text(log.fuel_spent)
-            ));
-        }
     }
     drove.push('.');
+    if log.fuel_spent > 0.0 {
+        let cost = ff_core::models::solvency::money_text(log.fuel_spent);
+        drove.push(' ');
+        drove.push_str(&format!("Fuel on this shift cost {cost}."));
+    }
     let mut summary = format!("{slept} {drove}");
     for note in &log.notes {
         summary.push(' ');
@@ -729,7 +728,7 @@ mod tests {
         assert_eq!(
             wake_summary("Dan", &log, "522 kilometers"),
             "You slept 5.4 hours. Dan drove 522 kilometers and fueled at \
-             Pilot Travel Center Stratford for 1,010 dollars."
+             Pilot Travel Center Stratford. Fuel on this shift cost 1,010 dollars."
         );
         let unpaid = ShiftLog {
             fuel_spent: 0.0,

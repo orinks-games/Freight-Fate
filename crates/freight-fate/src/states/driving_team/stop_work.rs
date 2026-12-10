@@ -157,35 +157,36 @@ impl DrivingState {
             self.co_driver_break(ctx, stop);
         }
         let place = stop.spoken_name();
-        // Fuel comes out of the player's money while they sleep, so the
-        // note says what it cost (player report, 2026-12-10).
-        let cost = if paid > 0.0 {
-            format!(" for {}", money_text(paid))
-        } else {
-            String::new()
-        };
         let imperial = ctx.settings.imperial();
         let line = match (gallons > 0.0, took_break) {
             (true, true) if imperial => format!(
-                "{co_driver_name} fueled {} gallons{cost} and took a 30-minute break at {place}.",
+                "{co_driver_name} fueled {} gallons and took a 30-minute break at {place}.",
                 gallons.round()
             ),
             (true, false) if imperial => {
                 format!(
-                    "{co_driver_name} fueled {} gallons{cost} at {place}.",
+                    "{co_driver_name} fueled {} gallons at {place}.",
                     gallons.round()
                 )
             }
             (true, true) => format!(
-                "{co_driver_name} fueled {}{cost} and took a 30-minute break at {place}.",
+                "{co_driver_name} fueled {} and took a 30-minute break at {place}.",
                 ctx.settings.volume_text(gallons)
             ),
             (true, false) => format!(
-                "{co_driver_name} fueled {}{cost} at {place}.",
+                "{co_driver_name} fueled {} at {place}.",
                 ctx.settings.volume_text(gallons)
             ),
             (false, true) => format!("{co_driver_name} took a 30-minute break at {place}."),
             (false, false) => format!("{co_driver_name} stopped at {place}."),
+        };
+        // Fuel comes out of the player's money while they sleep, so the
+        // note says what it cost (player report, 2026-12-10).
+        let line = if paid > 0.0 {
+            let cost = format!("The fuel cost {}.", money_text(paid));
+            format!("{line} {cost}")
+        } else {
+            line
         };
         self.co_driver_note(ctx, line, NoteWeight::Passing);
         self.co_driver_clear_plan_at(stop, making_for);
