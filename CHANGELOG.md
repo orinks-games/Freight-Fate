@@ -137,7 +137,7 @@
 
 ### Changed
 
-- **Cattle loads are now short enough to deliver inside the 28-hour limit, even after a full 10-hour rest.** The longest run is about 800 miles, and none needs a team.
+- **Cattle loads now fit the 28-hour limit with a 10-hour rest on the way.** The longest run is about 800 miles.
 - **Ontario, Quebec, New Brunswick and Prince Edward Island traffic now follows real counts.** Highway 401 near Toronto is busy, and northern roads are quiet.
 - **Two-lane highways in Canada and Alaska now have one lane each way.** Twinned highways like Calgary to Edmonton no longer drop to one lane.
 - **The Thousand Islands Bridge toll is now 18.50 dollars for five axles.** The Ivy Lea booth in Canada says the Canadian price, 23.75 dollars.
