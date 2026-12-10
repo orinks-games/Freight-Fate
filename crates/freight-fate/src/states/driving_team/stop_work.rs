@@ -7,6 +7,7 @@
 
 use ff_core::models::co_driver;
 use ff_core::models::loyalty::loyalty_earnings_text;
+use ff_core::models::solvency::money_text;
 use ff_core::sim::hos;
 use ff_core::sim::roadside_inspection::InspectionLevel;
 use ff_core::sim::team_shift::TeamShift;
@@ -21,14 +22,20 @@ use super::overlay::TOP_UP_FRACTION;
 use super::pilot::{StopPurpose, FUEL_STOP_FRACTION};
 
 impl DrivingState {
-    /// Fill the tank at `stop` the way the pump does. Returns the gallons.
-    pub(crate) fn co_driver_refuel(&mut self, ctx: &mut GameContext, stop: &RoadStop) -> f64 {
+    /// Fill the tank at `stop` the way the pump does. Returns the gallons
+    /// and what the player paid for them.
+    pub(crate) fn co_driver_refuel(
+        &mut self,
+        ctx: &mut GameContext,
+        stop: &RoadStop,
+    ) -> (f64, f64) {
         let truck = &self.trip.truck;
         let mut need = truck.specs.fuel_tank_gal - truck.fuel_gal;
         if need < 1.0 {
-            return 0.0;
+            return (0.0, 0.0);
         }
         let region = self.trip.current_region().to_string();
+        let mut paid = 0.0;
         if player_pays_operating_costs(&profile_of(ctx).business_status) {
             let mut cost = ctx.economy.fuel_cost(&region, need) + 35.0;
             let money = profile_of(ctx).money();
@@ -40,11 +47,12 @@ impl DrivingState {
                         "[co-driver] cannot afford fuel at {}",
                         stop.spoken_name()
                     );
-                    return 0.0;
+                    return (0.0, 0.0);
                 }
                 cost = ctx.economy.fuel_cost(&region, need) + 35.0;
             }
             profile_mut_of(ctx).spend(cost);
+            paid = cost;
         }
         self.trip.truck.refuel(Some(need));
         self.stop_visit(stop).fueled = true;
@@ -55,14 +63,15 @@ impl DrivingState {
             .add_fueling(need, None, &stop.name, &region);
         log::info!(
             target: TRANSCRIPT_TARGET,
-            "[co-driver] fuels {need:.0} gallons at {}. {}",
+            "[co-driver] fuels {need:.0} gallons at {} for {paid:.0} dollars. {}",
             stop.spoken_name(),
             loyalty_earnings_text(need, result.points_earned, &result.rewards)
         );
         if let Some(wheel) = self.team.as_mut().and_then(|team| team.wheel.as_mut()) {
             wheel.log.fuel_stops.push(stop.spoken_name());
+            wheel.log.fuel_spent += paid;
         }
-        need
+        (need, paid)
     }
 
     /// The co-driver's 30-minute break at `stop`.
@@ -130,10 +139,10 @@ impl DrivingState {
         let fuel = self.trip.truck.fuel_fraction();
         let wants_fuel =
             fuel < TOP_UP_FRACTION || (purpose == Some(StopPurpose::Fuel) && fuel < 0.98);
-        let gallons = if sells_fuel && wants_fuel {
+        let (gallons, paid) = if sells_fuel && wants_fuel {
             self.co_driver_refuel(ctx, stop)
         } else {
-            0.0
+            (0.0, 0.0)
         };
         if sells_fuel && gallons <= 0.0 && fuel < FUEL_STOP_FRACTION {
             // The money will not cover the tank, and driving on is driving
@@ -159,6 +168,14 @@ impl DrivingState {
             ),
             (false, true) => format!("{co_driver_name} took a 30-minute break at {place}."),
             (false, false) => format!("{co_driver_name} stopped at {place}."),
+        };
+        // Fuel comes out of the player's money while they sleep, so the
+        // note says what it cost (player report, 2026-12-10).
+        let line = if paid > 0.0 {
+            let cost = format!("The fuel cost {}.", money_text(paid));
+            format!("{line} {cost}")
+        } else {
+            line
         };
         self.co_driver_note(ctx, line, NoteWeight::Passing);
         self.co_driver_clear_plan_at(stop, making_for);
