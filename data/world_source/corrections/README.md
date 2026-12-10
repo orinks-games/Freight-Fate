@@ -119,6 +119,32 @@ that no agency data confirmed.
 3. Run the tool again with `--write`. Then run `cargo tools index-world`
    and `cargo tools index-world --check`.
 
+## landmark_names.jsonl
+
+One JSON record per line. Each record corrects a water name that
+OpenStreetMap misspells. `cargo tools osm-water` reads it on every run and
+renames every water element whose `name` tag equals `osm_name`. The
+record's source goes into the landmark's `source`. When OpenStreetMap fixes
+the name, the record matches nothing and can be removed.
+
+### Fields
+
+- `osm_name`: the name exactly as OpenStreetMap tags it.
+- `name`: the name the game says.
+- `osm`: the element where the misspelling was found, for reference.
+- `leg`: a leg that crosses it, for reference.
+- `agency`, `dataset`, `url`, `date_read`: the official record checked,
+  and when. For a US name, the USGS Geographic Names Information System.
+- `origin`: the work that added the record.
+- `note`: free text, optional.
+
+### Adding a record
+
+1. Check the name against the official gazetteer.
+2. Write one line here.
+3. Run `cargo tools osm-water` with `--write`, then run
+   `cargo tools index-world` and `cargo tools index-world --check`.
+
 ## villages_across_water.jsonl
 
 One JSON record per line, one village left out because it is across wide
@@ -154,4 +180,3 @@ Do not edit records by hand. Run `cargo tools osm-villages --pbf FILE
 --water FILE ... --stored --write` with the water cut (see
 `/mnt/project-files/map-cleanup/water-cut/README.txt` for how it is made).
 Then run `cargo tools index-world` and `cargo tools index-world --check`.
-
